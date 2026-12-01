@@ -173,6 +173,82 @@ def micro_position(row, dt):
     return result
 
 
+def position_interval(row, start, end):
+    """Endpoint displacement only; never imply an unobserved path was stationary."""
+    elapsed = end["time"] - start["time"]
+    delta = [end["position"][i] - start["position"][i] for i in (0, 1)]
+    settle = row["scenario"]["settle_ticks"]
+    origin_x = row["final"]["position"][0] - row["distance"]
+    return {"observed_control_tick_range": [start["tick"] - settle - 1, end["tick"] - settle - 1],
+        "observed_seconds": elapsed, "position_delta_cells": delta,
+        "horizontal_net_drift_cells": delta[0],
+        "endpoint_displacement_from_settled_origin_cells": end["position"][0] - origin_x,
+        "endpoint_solver_velocity_cells_per_second": end.get("velocity")}
+
+
+def checkpoint_interval(row, start_tick, end_tick):
+    checkpoints = row.get("checkpoints", {})
+    start, end = checkpoints.get(str(start_tick)), checkpoints.get(str(end_tick))
+    if not start or not end:
+        return {"status": "missing_checkpoint", "requested_checkpoint_ticks": [start_tick, end_tick]}
+    result = position_interval(row, start, end)
+    result.update({"status": "checkpoint_interval", "requested_checkpoint_ticks": [start_tick, end_tick],
+                   "command_ticks_between_endpoints": end_tick - start_tick,
+                   "interpretation": "Includes braking travel; a nonzero endpoint delta alone does not prove continuing hold drift."})
+    return result
+
+
+def sampled_control_phase(row, dt, start_tick, end_tick):
+    settle = row["scenario"]["settle_ticks"]
+    samples = [s for s in row.get("trace", []) if start_tick <= s["tick"] - settle - 1 <= end_tick]
+    endpoint = row.get("checkpoints", {}).get(str(end_tick))
+    endpoint_from_checkpoint = bool(endpoint and
+        (not samples or endpoint["tick"] > samples[-1]["tick"]))
+    if endpoint_from_checkpoint:
+        samples.append(endpoint)
+    result = {"status": "not_observed", "requested_control_tick_range": [start_tick, end_tick],
+              "nominal_sample_seconds": row.get("trace_stride_ticks", 6) * dt}
+    if not samples:
+        return result
+    result.update(position_interval(row, samples[0], samples[-1]))
+    xs = [s["position"][0] for s in samples]
+    result.update({"status": "sampled_interval", "sampled_position_range_cells": max(xs) - min(xs),
+                   "endpoint_source": "checkpoint" if endpoint_from_checkpoint else "trace"})
+    return result
+
+
+def control_phase_metrics(row, dt):
+    profile = row["scenario"].get("profile")
+    if profile not in {"hold", "reverse", "micro"}:
+        return None
+    result = {"profile": profile, "units": "cells",
+        "final_solver_velocity_cells_per_second": row.get("final", {}).get("velocity"),
+        "solver_velocity_scope": "Raw recorded endpoint velocity; sampled displacement is reported independently.",
+        "final_displacement_cells": row["distance"]}
+    if profile in {"reverse", "micro"}:
+        result["final_return_error_cells"] = row["distance"]
+    trace = row.get("trace", [])
+    if len(trace) >= 2:
+        elapsed = trace[-1]["time"] - trace[-2]["time"]
+        if elapsed > 0:
+            result["final_pose_velocity_cells_per_second"] = [
+                (trace[-1]["position"][i] - trace[-2]["position"][i]) / elapsed for i in (0, 1)]
+            result["final_pose_velocity_interval_seconds"] = elapsed
+    if profile == "hold":
+        result["held_brake"] = checkpoint_interval(row, 179, 539)
+        result["held_brake_tail"] = sampled_control_phase(row, dt, 480, 539)
+    elif profile == "reverse":
+        result["initial_stop"] = checkpoint_interval(row, 359, 539)
+        result["initial_stop_tail"] = sampled_control_phase(row, dt, 480, 539)
+        result["final_stop_tail"] = sampled_control_phase(row, dt, 1020, 1079)
+    else:
+        result["brake_phases"] = [
+            {"phase": name, **sampled_control_phase(row, dt, start, end)}
+            for name, start, end in [("before_first_pulse", 0, 119),
+                ("after_forward_pulse", 132, 299), ("after_reverse_pulse", 312, 599)]]
+    return result
+
+
 def case_record(row, repeat, dt):
     identity = row["initial_assembly"]
     final = row.get("final", {})
@@ -204,6 +280,7 @@ def case_record(row, repeat, dt):
         "canonical_trace_sha256": hashlib.sha256(canonical(row["trace"]).encode()).hexdigest(),
         "recovery": recovery_metrics(row, dt),
         "micro_position": micro_position(row, dt),
+        "control_phases": control_phase_metrics(row, dt),
     }
 
 def analyze_cases(reports):
@@ -446,6 +523,29 @@ def markdown(report):
                     number((micro.get("last_stop") or {}).get("net_drift_cells")),
                     number((micro.get("last_stop") or {}).get("position_range_cells"))])
     lines += table(["Architecture", "Repeat", "Record", "Forward held", "Return error", "Last drift", "Last range"], rows)
+    lines += ["", "## Hold and stop phases", "",
+        "Hill hold uses checkpoint539 minus checkpoint179 (360 brake ticks); the reverse initial stop uses "
+        "checkpoint539 minus checkpoint359 (180 brake ticks). These deltas include braking travel; "
+        "the sampled final-second tails distinguish continuing drift. Micro phases use the recorded trace, plus an "
+        "end checkpoint when available. Their displayed tick endpoints expose sampling gaps. "
+        "Endpoint displacement from origin includes the movement preceding that phase. "
+        "Raw final solver velocity and displacement-derived final velocity remain separate fields in JSON.", ""]
+    rows = []
+    for item in report["cases"]:
+        for run in item["repeats"]:
+            controls = run.get("control_phases") or {}
+            phases = list(controls.get("brake_phases", []))
+            for key in ("held_brake", "held_brake_tail", "initial_stop", "initial_stop_tail", "final_stop_tail"):
+                if controls.get(key):
+                    phases.append({"phase": key, **controls[key]})
+            for phase in phases:
+                rows.append([item["architecture"], item["case"], run["repeat"], phase["phase"],
+                    phase.get("observed_control_tick_range", phase.get("requested_checkpoint_ticks", [])),
+                    number(phase.get("horizontal_net_drift_cells")),
+                    number(phase.get("endpoint_displacement_from_settled_origin_cells")),
+                    number(phase.get("observed_seconds"))])
+    lines += table(["Architecture", "Case", "Repeat", "Phase", "Recorded ticks", "Interval Δx",
+                    "Endpoint Δx from origin", "Seconds"], rows)
     lines += ["", "## Retained faults and derailment", ""]
     for architecture in report["architectures"]:
         for fault in architecture["runtime_faults"] + architecture["derailments"]:
@@ -462,10 +562,75 @@ def markdown(report):
     return "\n".join(lines)
 
 
+def console_receipt(report):
+    """Compact, lossless selected measurements; no raw motion trace duplication."""
+    repeat_columns = ["repeat", "outcome", "fault", "completed_ticks", "distance_cells",
+        "traversal_seconds", "max_pitch_degrees", "common_command_error_abs_mean",
+        "model_slip_abs_mean", "loaded_footprint_tick_fraction",
+        "any_suspension_saturation_tick_fraction", "derailment_ticks", "joint_anchor_gap_max",
+        "body_nodes_surviving"]
+    case_rows, observations = [], []
+    for item in report["cases"]:
+        case_rows.append([item["architecture"], item["case"], item["group"],
+            item["same_sampled_trace"], [[run.get(key) for key in repeat_columns]
+                                       for run in item["repeats"]]])
+        for run in item["repeats"]:
+            observed = {"architecture": item["architecture"], "case": item["case"],
+                        "repeat": run["repeat"]}
+            recovery = run.get("recovery") or {}
+            if recovery.get("scripted_disturbances") or recovery.get("support_loss"):
+                observed["recovery"] = {key: value for key, value in recovery.items() if key != "envelope"}
+            for key in ("micro_position", "control_phases"):
+                if run.get(key) is not None:
+                    observed[key] = run[key]
+            if len(observed) > 3:
+                observations.append(observed)
+    return {"schema": "cybersand-track-comparison-receipt-v1",
+        "source_sha": report["source_sha"], "platform": report["platform"], "dt": report["dt"],
+        "qualification_status": report["qualification_status"],
+        "qualification_errors": report.get("qualification_errors", []),
+        "qualification_sha256": report["qualification_sha256"],
+        "source_manifest_sha256": report["source_manifest_sha256"],
+        "analysis_tool_sha256": report["analysis_tool_sha256"], "report_files": report["report_files"],
+        "physical_owner_accepted": False, "case_count": len(case_rows),
+        "baseline_definition": report["baseline_definition"], "architectures": report["architectures"],
+        "case_columns": ["architecture", "case", "group", "same_sampled_trace", "repeats"],
+        "repeat_columns": repeat_columns, "case_rows": case_rows,
+        "recovery_envelope": ENVELOPE.copy(), "control_observations": observations,
+        "focused_findings": report.get("focused_findings", []), "caveats": report["caveats"]}
+
+
+def emit_console_receipt(receipt):
+    """Keep each scientific log record bounded and independently identifiable."""
+    header = {key: value for key, value in receipt.items()
+              if key not in {"case_rows", "control_observations", "architectures"}}
+    header["architectures"] = [
+        {key: value for key, value in architecture.items() if key not in {"runtime_faults", "derailments"}}
+        for architecture in receipt["architectures"]]
+    header["case_line_prefix"] = "TRACK_LAB_COMPARISON_CASE"
+    print("TRACK_LAB_COMPARISON_RECEIPT " + canonical(header), flush=True)
+    observations = {}
+    for observed in receipt["control_observations"]:
+        observations.setdefault((observed["architecture"], observed["case"]), []).append(observed)
+    for row in receipt["case_rows"]:
+        architecture, case, group_name, same_trace, repeats = row
+        record = {"schema": "cybersand-track-comparison-case-v1",
+            "source_sha": receipt["source_sha"], "platform": receipt["platform"],
+            "comparison_json_sha256": receipt["comparison_json_sha256"],
+            "architecture": architecture, "case": case, "group": group_name,
+            "same_sampled_trace": same_trace,
+            "repeats": [dict(zip(receipt["repeat_columns"], values)) for values in repeats]}
+        if (architecture, case) in observations:
+            record["control_observations"] = observations[(architecture, case)]
+        print("TRACK_LAB_COMPARISON_CASE " + canonical(record), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=Path, help="One platform's qualification artifact directory")
     parser.add_argument("--output", type=Path, help="Output directory; defaults to input")
+    parser.add_argument("--console-receipt", action="store_true",
+                        help="Print compact validated measurements as TRACK_LAB_COMPARISON_RECEIPT JSON")
     args = parser.parse_args()
     try:
         report = summarize(args.input)
@@ -475,6 +640,11 @@ def main():
         output.mkdir(parents=True, exist_ok=True)
         (output / "comparison.json").write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
         (output / "comparison.md").write_text(markdown(report), encoding="utf-8")
+        receipt = console_receipt(report)
+        receipt["comparison_json_sha256"] = digest(output / "comparison.json")
+        (output / "comparison-receipt.json").write_text(canonical(receipt) + "\n", encoding="utf-8")
+        if args.console_receipt:
+            emit_console_receipt(receipt)
         print(json.dumps({"comparison": str(output / "comparison.json"), "cases": len(report["cases"]),
                           "source_sha": report["source_sha"], "qualification_status": report["qualification_status"]}))
         return 0

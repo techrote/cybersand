@@ -60,6 +60,19 @@ jobs:
           --work "$RUNNER_TEMP/track-lab-work"
           --output "$RUNNER_TEMP/track-lab-evidence"
           --repeats 2 --graphics
+      - name: Summarize completed physics experiments
+        if: always()
+        run: >-
+          python tools/track_lab/compare_if_complete.py
+          --input "$RUNNER_TEMP/track-lab-evidence"
+          --output "$RUNNER_TEMP/track-lab-evidence/comparison"
+      - name: Evaluate additive track-laboratory retrieval routes
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/track-lab-evidence"
+          python tools/docs/retrieval_eval.py \
+          --queries docs/reference/retrieval-questions-track-lab.json \
+          --output "$RUNNER_TEMP/track-lab-evidence/track-retrieval.json"
       - name: Retain Linux raw reports and graphics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -100,6 +113,12 @@ jobs:
           --output "$env:RUNNER_TEMP/track-lab-evidence"
           --package-output "$env:RUNNER_TEMP/track-lab-package"
           --repeats 2 --graphics
+      - name: Summarize completed physics experiments
+        if: always()
+        run: >-
+          python tools/track_lab/compare_if_complete.py
+          --input "$env:RUNNER_TEMP/track-lab-evidence"
+          --output "$env:RUNNER_TEMP/track-lab-evidence/comparison"
       - name: Retain Windows raw reports and launcher checks
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
