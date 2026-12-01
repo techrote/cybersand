@@ -38,7 +38,7 @@ PIXELTANKS-GENESIS-001 or its explicit successor owns final vehicle integration.
 
 The first complete hosted scientific corpus is **Linux, source `95297ec2a4590893af3f6f3d1f19aa16eb0e48bd`**, [run 46558331392](https://github.com/techrote/cybersand/actions/runs/46558331392), Linux job 142338992368. It contains five architectures × 42 cases × two fresh processes: **420 complete case executions and 210 matching pairs of six-tick sampled traces**, with no common-run runtime fault, missing case or surviving body node.
 
-[Original Linux artifact 15445670801](https://github.com/techrote/cybersand/actions/runs/46558331392/artifacts/15445670801), ZIP SHA256 `f26fd47fc6026d2a7dd0d500ce06a936007dd05b8b85c169de1c91d3972e8b49`, preserves the raw reports, source/project/runtime manifests, logs and five 1920×1080 rendered captures. Its configured retention is 30 days; the source, mechanism evidence and compact decision record remain versioned. The apparatus can regenerate the experiment after artifact expiry; regeneration is a new observation, not recovery of the old bytes.
+[Original Linux artifact 15445670801](https://github.com/techrote/cybersand/actions/runs/46558331392/artifacts/15445670801), ZIP SHA256 `f26fd47fc6026d2a7dd0d500ce06a936007dd05b8b85c169de1c91d3972e8b49`, preserves the raw reports, source/project/runtime manifests, logs and five 1920×1080 rendered captures. Its configured retention is 30 days; the source, mechanism evidence and compact decision record remain versioned. [Receipt byte custody](evidence/receipt-byte-custody.json) records LF normalization of a Windows compact receipt and preserves the original-byte identity and Git revision; its JSON values are unchanged. The apparatus can regenerate the experiment after artifact expiry; regeneration is a new observation, not recovery of the old bytes.
 
 Godot is `4.7.stable.official.5b4e0cb0f`; Linux executable SHA256 `f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75`. Accepted Rapier Linux SHA256 is `566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a`; Windows is `b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7`. The standalone project does not load the native game extension.
 
@@ -99,12 +99,16 @@ The [separate full-grade specimen](../../../godot/track_lab/tests/test_full_grad
 
 Two fresh local processes completed 61 assertions each and all 6,300 total steps, with byte-identical reports/logs, no fixture faults, no off-plane loaded contacts and no surviving bodies/joints. [Raw local report](evidence/full-grade-local-report.json) and [repeat receipt](evidence/full-grade-local-repeat.json) retain exact file hashes. Their source commit field is empty because the added test was not yet committed when those local processes ran; this is file-hash-bound development evidence. The hosted qualifier includes this as its eighth focused suite and binds its later result to the exact committed source.
 
-| Local full-grade observation | Raycast | Physical wheels | Bogie | Continuous | Articulated |
+Source `11efb435483335635d628b2d35f7be038dc5001e`, [run 46568520262](https://github.com/techrote/cybersand/actions/runs/46568520262), subsequently passed all eight focused suites, 420 common case executions, five captures and applicable package checks on each platform. The Documentation and provenance workflow also passed. Both full-grade reports passed 61 assertions, all five × 1,260 steps, zero occupancy violations and complete cleanup. Every post-settling tick retained full-grade loaded support. [Cross-platform grade audit](evidence/full-grade-hosted-11ef-audit.json) binds the source, reports and per-platform observations.
+
+| Local full-grade observation, matching source 11ef Windows | Raycast | Physical wheels | Bogie | Continuous | Articulated |
 |---|---:|---:|---:|---:|---:|
 | Downhill displacement during five-second hold, cells | 0 | 14.184799 | 15.877634 | 0 | 4.441405 |
 | Commanded-descent final-second mean, cells/s downhill | 3.708750 | 5.080462 | 5.424504 | 3.708751 | −0.414991 |
 | After commanded descent: final-second mean absolute stopping speed, cells/s | 0.002724 | 2.837854 | 3.175063 | 0.002596 | 0.311545 |
 | After neutral release: speed at two-second stopping deadline, cells/s | 0.036621 | 2.692385 | 3.142325 | 0.035706 | 0.478224 |
+
+Linux confirms the same qualitative outcomes for raycast, physical wheels, bogie and continuous; small numerical differences remain. Articulated differs substantially: Linux holds drift 18.628525 cells, its commanded-descent tail is +5.499240 cells/s downhill, and its final stopping endpoint is 5.013829 cells/s. Windows records the values in the table. Both platform variants miss holding, tracking and stopping criteria. This additional discrepancy reinforces the existing articulated repeatability caveat without assigning a cause.
 
 Raycast/continuous hold the uninterrupted grade and stop after the low-speed command. **All five miss the ±25% downhill target band.** Their traction speed regulation therefore needs explicit load/grade calibration before promotion. Articulated's negative signed tail is uphill drift, not successful downhill control.
 
