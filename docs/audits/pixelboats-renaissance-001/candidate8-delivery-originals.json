@@ -1,0 +1,32 @@
+{
+  "schema": "cybersand-pixelboats-delivery-verification-v1",
+  "status": "passed",
+  "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+  "source_tree": "f3c710a1eed86dc94f79612f0054f96cfd6acb7b",
+  "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+  "artifact_id": 15451396886,
+  "artifact_sha256": "273944ddec9921377181d066076825f625c466170b3e51e75c4f71cc116a4795",
+  "artifact_bytes": 96794426,
+  "package_receipt": {
+    "archive": "CyberSand-Pixelboats-Windows.zip",
+    "archive_bytes": 97199570,
+    "archive_sha256": "fea7d2cb8f0cc524c0c2d9123e5e53f0b62fb756914516bc93bc337442b84081",
+    "extracted_execution": "pending",
+    "manifest_sha256": "cf5df14991f2e2452043c301a8d15eaed26b8ff06877a7ae796a779d7c929b74",
+    "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+    "owner_accepted": false,
+    "qualification_sha256": "406b78238e292c8d63a1dd0cc9d82232ba5bc70fd6e9843ac504ffe3a020df7c",
+    "schema": "cybersand-pixelboats-package-v1",
+    "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+    "source_tree": "f3c710a1eed86dc94f79612f0054f96cfd6acb7b"
+  },
+  "verified_payload_files": 1643,
+  "payload_uncompressed_bytes_excluding_manifest": 219971870,
+  "verified_source_git_blobs": {
+    "tools/pixelboats/launch.ps1": "6bb436f65e97ef184d8f80d12f0e85ab72cbe6d1",
+    "godot/scripts/pixelboats_lab_panel.gd": "8ef0ea559f75af8fb9e2851714d30cb74a4c69f3",
+    "godot/tests/test_pixelboats_workbench.gd": "fcc2fa85a90e6ff02c4a0a62264406c946cea1dc"
+  },
+  "scope": "Downloaded archive bytes, complete sealed payload hashes and selected exact source blobs. Actual Windows execution is separately qualified by the extracted Windows job.",
+  "archive_filename": "CyberSand-Pixelboats-Windows.zip"
+}

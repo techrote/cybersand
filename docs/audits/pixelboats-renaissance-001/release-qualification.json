@@ -1,0 +1,1789 @@
+{
+  "schema": "cybersand-pixelboats-renaissance-release-v1",
+  "mission": "PIXELBOATS-RENAISSANCE-001",
+  "disposition": "HOLD",
+  "owner_physical_evaluation_required": true,
+  "automatic_merge": false,
+  "pull_request": "https://github.com/techrote/cybersand/pull/816",
+  "integration_branch": "integration/pixelboats-renaissance-001",
+  "tested_source": {
+    "commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+    "tree": "f3c710a1eed86dc94f79612f0054f96cfd6acb7b",
+    "candidate": 8
+  },
+  "inheritance": {
+    "main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "pixelboats_predecessor": "99a28299703b94bb4403b27c2cfcd88852e134f1",
+    "predecessor_pr": 814
+  },
+  "workflow": {
+    "run_id": 46567484613,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46567484613",
+    "build_job": 142369996608,
+    "native_job": 142369996092,
+    "linux_source_job": 142377275303,
+    "windows_source_job": 142377275328,
+    "extracted_job": 142393321044,
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": {
+      "pinned_build": {
+        "id": 142369996608,
+        "conclusion": "success"
+      },
+      "native_regressions": {
+        "id": 142369996092,
+        "conclusion": "success"
+      },
+      "linux_source": {
+        "id": 142377275303,
+        "conclusion": "success"
+      },
+      "windows_source_and_seal": {
+        "id": 142377275328,
+        "conclusion": "success"
+      },
+      "extracted_windows": {
+        "id": 142393321044,
+        "conclusion": "success"
+      }
+    }
+  },
+  "native_runtime": {
+    "linux": {
+      "sha256": "911644a787cb5c0f90989cb0859ca99d56cd11d8da3ad04712eea562c00c8a98",
+      "bytes": 5804392,
+      "artifact": 15450095682
+    },
+    "windows": {
+      "sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+      "bytes": 7048192,
+      "artifact": 15450660555
+    }
+  },
+  "pinned_dependencies": {
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "rapier": "0.35.2",
+    "linux_release_compiler": "GCC13.3"
+  },
+  "native_regressions": {
+    "status": "passed",
+    "platform": "GitHub-hosted Linux",
+    "artifact": 15450436662,
+    "artifact_zip_sha256": "bd8019a657e75dc9ea76b59587e83756cd16ee4953de3a8fbe9c8c56b9d33cdd",
+    "core_tests": 192,
+    "hydromechanics_checks": 122,
+    "compartment_checks": 78020,
+    "compartment_relaxation_ticks": 12600,
+    "compartment_transfer_cycles": 10000,
+    "water_boundary_runs": 50,
+    "water_boundary_ticks": 6000,
+    "waterline_crossings": 350,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "original_members_receipt": "candidate8-native-originals.json"
+  },
+  "application": {
+    "linux": {
+      "schema": "cybersand-pixelboats-original-source-receipt-v1",
+      "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+      "platform": "linux",
+      "native_sha256": "911644a787cb5c0f90989cb0859ca99d56cd11d8da3ad04712eea562c00c8a98",
+      "qualification_scope": "complete_source",
+      "status": "passed",
+      "artifact_id": 15452146418,
+      "artifact_sha256": "a18f29b50ff10b4b79529eb2b6aa4214cd6b2270db9012ebc792f8f3713d09ff",
+      "qualification_sha256": "a265a56c1b2d590a829cb6edf05d732b29b7b68c188310d010e3a7b2755760ae",
+      "original_case_logs_verified": 30,
+      "results": [
+        {
+          "name": "import",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/import.log",
+          "log_sha256": "7dab288140faee2187909173cf5dc9e3e7aa39f587b0f759e349d2f3d3b8d0f4",
+          "log_bytes": 73018,
+          "process_seconds": 10.269,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_worker",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_worker.log",
+          "log_sha256": "ad258bf58a24cbd68d056842efb3780e2b2198ebc3f035b783b157eef497c540",
+          "log_bytes": 262,
+          "process_seconds": 1.672,
+          "checks": 23,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_water_driver",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_water_driver.log",
+          "log_sha256": "11a1f1400704d0d34eaf5d232042dfcba9845e7dd098fa3847f5bc0bbba7b422",
+          "log_bytes": 1259,
+          "process_seconds": 0.467,
+          "checks": 269,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_hydromechanics",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_hydromechanics.log",
+          "log_sha256": "5aef578533bed80ade7929336507ec3c30d299b194e688719e13fba00bca1204",
+          "log_bytes": 21867,
+          "process_seconds": 20.198,
+          "checks": 123,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_workbench",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_workbench.log",
+          "log_sha256": "88efafafc5689e1b7ab23e4bf9036b1adcb8a85f6056dafa5035f520c350b0e9",
+          "log_bytes": 326606,
+          "process_seconds": 434.08,
+          "checks": 265,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_canvas_contract",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_canvas_contract.log",
+          "log_sha256": "80fbb9afd3e81a0ddda606288f23d750a401a4d54486ea3ad5a9cd5c10d57e2a",
+          "log_bytes": 258,
+          "process_seconds": 0.668,
+          "checks": 53,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_checkpoint",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_checkpoint.log",
+          "log_sha256": "dce9120e6f9d34cfd4493103d58dc8ebbceb614e18783aa57cd6cd041dcacd3b",
+          "log_bytes": 444,
+          "process_seconds": 7.339,
+          "checks": 501,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_renaissance_contracts",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_renaissance_contracts.log",
+          "log_sha256": "26d8c36d3548608bba9df29fba1fd8f3075a6d845c2e80d7dcc1b2212aba4aa6",
+          "log_bytes": 337,
+          "process_seconds": 1.013,
+          "checks": 162771,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_flooding",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_flooding.log",
+          "log_sha256": "22ef7e8668d536a85bea9c261717a1742c4c7bf6b995c50cd3aa32f47f8325d4",
+          "log_bytes": 505,
+          "process_seconds": 2.88,
+          "checks": 8025,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_renaissance_mechanics",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_renaissance_mechanics.log",
+          "log_sha256": "e254999a188d31b7954632aec3fc776bffbab8adcbca5cf129f3b29215a8d72e",
+          "log_bytes": 23375,
+          "process_seconds": 44.072,
+          "checks": 435,
+          "semantic_steps": 7679
+        },
+        {
+          "name": "test_pixelboats_legacy_import",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_legacy_import.log",
+          "log_sha256": "3794a91764d924a4fab9688c7b64ee4ec0e30d1a7ad172c8a56e32ad6007f294",
+          "log_bytes": 340,
+          "process_seconds": 1.013,
+          "checks": 34,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_cruise",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_cruise.log",
+          "log_sha256": "04fe59e4f5d82d8d7e962e4fd5bf26858611e3cbebbe3138bc22dacaed50ee3b",
+          "log_bytes": 17552,
+          "process_seconds": 39.222,
+          "checks": 37,
+          "semantic_steps": 5040
+        },
+        {
+          "name": "test_pixelboats_rectangle_sweep",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_rectangle_sweep.log",
+          "log_sha256": "62644c800eb1693a600e798ad5887db2849796ab5847a9ecb1652076f9712cf5",
+          "log_bytes": 2173,
+          "process_seconds": 3.617,
+          "checks": 253,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_hydro_geometry",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_hydro_geometry.log",
+          "log_sha256": "816a5f839c95cf34a127471cefab8720341aacb3cbe052453b509ce302a073d5",
+          "log_bytes": 2847,
+          "process_seconds": 1.773,
+          "checks": 43,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_actor_canvas",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_actor_canvas.log",
+          "log_sha256": "60d5025a976cb5d54c86a75605aa64ae877410308581ab74e0aa44dd84a29170",
+          "log_bytes": 337,
+          "process_seconds": 1.207,
+          "checks": 163,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_large_world_native",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_large_world_native.log",
+          "log_sha256": "af2bfe2ecc0d237138aff1e117f0af65decef97c34e8497572b506517d5e1b24",
+          "log_bytes": 8761,
+          "process_seconds": 45.033,
+          "checks": 4074,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_flooding_workbench",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_flooding_workbench.log",
+          "log_sha256": "c134ec48fff4d7fed3725b2ecbd08873eea0e55a1e675b402b5d549c164bdc91",
+          "log_bytes": 31210,
+          "process_seconds": 26.468,
+          "checks": 47,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage_create",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_voyage_create.log",
+          "log_sha256": "434091f7f4c7b48231cc7b3e0718db350c825d05d7857b9dc6d36dc3a3ff8f29",
+          "log_bytes": 22523,
+          "process_seconds": 12.198,
+          "checks": 30,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_voyage.log",
+          "log_sha256": "e4327e6b877d27a6ca34030d5b37313470591638cd1224b378e912d9653a2ace",
+          "log_bytes": 7467,
+          "process_seconds": 8.845,
+          "checks": 76,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage_principal_create",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_voyage_principal_create.log",
+          "log_sha256": "df62ab395b1df1cfb7a36020a92481378e310a2c1c7223445babcbf34958d9ba",
+          "log_bytes": 22563,
+          "process_seconds": 40.714,
+          "checks": 33,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage_principal",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_voyage_principal.log",
+          "log_sha256": "4b88be2131edc1fc6892eed008c0f797bd65e7cb876ee7feae104ac1e02139e5",
+          "log_bytes": 7549,
+          "process_seconds": 30.183,
+          "checks": 79,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_large_world_display",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_large_world_display.log",
+          "log_sha256": "3a3ff0889abcf79bb7481d6e8d660b6969cc4a9638fe8e2bb584919980281fe2",
+          "log_bytes": 34390,
+          "process_seconds": 112.3,
+          "checks": 504,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_large_world",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_pixelboats_large_world.log",
+          "log_sha256": "25ba383ec193935d2aaca00ee5e6c1eec40cf14405c969277deb92460fbfe38f",
+          "log_bytes": 38134,
+          "process_seconds": 1428.777,
+          "checks": 68129,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_actor_catalog",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_workbench_actor_catalog.log",
+          "log_sha256": "cce4ecb340380bc01ff4e0484d3cc55bf38a83c29bcaabffc0debf8cc948878a",
+          "log_bytes": 298,
+          "process_seconds": 0.836,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_input",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_workbench_input.log",
+          "log_sha256": "b9ee622fabd6a842bde9fa28862da4c331d93142e86fcbfe6ba24f2136651c36",
+          "log_bytes": 1465,
+          "process_seconds": 7.469,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_physics_play",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_workbench_physics_play.log",
+          "log_sha256": "282b7fef2dfcded779bd529b699669e5b2ccd99d7fcd191ad35370a59df0608b",
+          "log_bytes": 10387,
+          "process_seconds": 23.824,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_wave",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_workbench_wave.log",
+          "log_sha256": "13ea63d3c368c2cabc88f3c3ddbeaf3bc0054f11649ace677b5ec703f48dd5f7",
+          "log_bytes": 74313,
+          "process_seconds": 23.675,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_wave_spill",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_workbench_wave_spill.log",
+          "log_sha256": "b6b12a8acd651a2ef1630a1bcbd85407e7b35ca8fdc864580f8a8ac450e12fb8",
+          "log_bytes": 478,
+          "process_seconds": 9.612,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_water_composition_native",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_workbench_water_composition_native.log",
+          "log_sha256": "f6e6c3441802f481348b67e2d724df90599be85efa7709e23af30ae98b33ec5a",
+          "log_bytes": 1177,
+          "process_seconds": 88.93,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_actor_composition_native",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "linux/test_workbench_actor_composition_native.log",
+          "log_sha256": "242329e599bf229dcdf3231c6158ce1b49068ea56b17159e3045e948b7e2056e",
+          "log_bytes": 535,
+          "process_seconds": 3.179,
+          "checks": null,
+          "semantic_steps": null
+        }
+      ]
+    },
+    "windows": {
+      "schema": "cybersand-pixelboats-original-source-receipt-v1",
+      "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+      "platform": "windows",
+      "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+      "qualification_scope": "complete_source",
+      "status": "passed",
+      "artifact_id": 15451148900,
+      "artifact_sha256": "22fec993b2d03b676304572fd36fb5eb7eab4757f31016a1e821947bada59b9c",
+      "qualification_sha256": "406b78238e292c8d63a1dd0cc9d82232ba5bc70fd6e9843ac504ffe3a020df7c",
+      "original_case_logs_verified": 30,
+      "results": [
+        {
+          "name": "import",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/import.log",
+          "log_sha256": "9379c68ddc4202f1045dc69de7d2a50c6a94f25bcd48871cef67e152aee413b6",
+          "log_bytes": 74217,
+          "process_seconds": 10.874,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_worker",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_worker.log",
+          "log_sha256": "abd754e0d6f8f6f48e967aeeb44f364a196ff974384893cba599803fbdc78e69",
+          "log_bytes": 266,
+          "process_seconds": 1.763,
+          "checks": 23,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_water_driver",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_water_driver.log",
+          "log_sha256": "0a8bcdaeca08cd946fa3b55c9f641c9dd1035a8f3a084efa7417cb5c14fafd67",
+          "log_bytes": 1265,
+          "process_seconds": 0.461,
+          "checks": 269,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_hydromechanics",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_hydromechanics.log",
+          "log_sha256": "8a119c846956d89833dc45cf37143292753b9cf055ac95e1a277f0409e51f0a2",
+          "log_bytes": 21865,
+          "process_seconds": 16.262,
+          "checks": 123,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_workbench",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_workbench.log",
+          "log_sha256": "91033c7c55e70365c328c281d74181812633f9012146c74b652e9903aae6c736",
+          "log_bytes": 322681,
+          "process_seconds": 403.581,
+          "checks": 265,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_canvas_contract",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_canvas_contract.log",
+          "log_sha256": "e2e82e4e0de4a5f31fd81d4cb4f1dbeceb9f5f0d105f4c21b02c1c9f34af8d93",
+          "log_bytes": 262,
+          "process_seconds": 0.649,
+          "checks": 53,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_checkpoint",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_checkpoint.log",
+          "log_sha256": "bd5e7c08205ff494876d1072dca63f49b454f8e3d23d61e781fddbe1967d07a0",
+          "log_bytes": 448,
+          "process_seconds": 6.132,
+          "checks": 501,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_renaissance_contracts",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_renaissance_contracts.log",
+          "log_sha256": "0063abec27fd32224671e4fac6cbd08b0728fa1e73b35bcff2f47763aa3f3ccb",
+          "log_bytes": 341,
+          "process_seconds": 1.02,
+          "checks": 162771,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_flooding",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_flooding.log",
+          "log_sha256": "79c14b5c828bad9cea2cf2d9212ae4e3fabc584541b4330007019431c2c40c38",
+          "log_bytes": 510,
+          "process_seconds": 2.318,
+          "checks": 8025,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_renaissance_mechanics",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_renaissance_mechanics.log",
+          "log_sha256": "d7e5eb56e97f23ee4b30e707e3818f9dba0c848853b11f65e31f72bac96c5b3c",
+          "log_bytes": 23325,
+          "process_seconds": 34.482,
+          "checks": 435,
+          "semantic_steps": 7679
+        },
+        {
+          "name": "test_pixelboats_legacy_import",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_legacy_import.log",
+          "log_sha256": "f0717177779cbc35d23ec2176b404f4b7826ad7ceea4259534462b8674104415",
+          "log_bytes": 344,
+          "process_seconds": 1.114,
+          "checks": 34,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_cruise",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_cruise.log",
+          "log_sha256": "fbc53249bfc4c58fc663e437958362e19839c83fb7875ca326e919208b21e2c3",
+          "log_bytes": 17571,
+          "process_seconds": 30.759,
+          "checks": 37,
+          "semantic_steps": 5040
+        },
+        {
+          "name": "test_pixelboats_rectangle_sweep",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_rectangle_sweep.log",
+          "log_sha256": "2505062cb97e117c2011dffa06e29033827c580d6bf4321058bcf8d0f360e7d3",
+          "log_bytes": 2182,
+          "process_seconds": 2.97,
+          "checks": 253,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_hydro_geometry",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_hydro_geometry.log",
+          "log_sha256": "be9ecf8c7a0fab55265cc4291378c020478bd31505168282231dae2e84f27630",
+          "log_bytes": 2852,
+          "process_seconds": 1.67,
+          "checks": 43,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_actor_canvas",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_actor_canvas.log",
+          "log_sha256": "305c5eb87302f2256cc4b672f7a49482dd1b8c1d4ceb3f5381e1cebea96a4e22",
+          "log_bytes": 341,
+          "process_seconds": 1.207,
+          "checks": 163,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_large_world_native",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_large_world_native.log",
+          "log_sha256": "a2989ead72415fdd7d9d9f132b99dcf0e6f106f8e0e2b884bf6457da69bd33e1",
+          "log_bytes": 8763,
+          "process_seconds": 35.598,
+          "checks": 4074,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_flooding_workbench",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_flooding_workbench.log",
+          "log_sha256": "25b2ab93854fd7af0193c785fe3bb26eed23a377f5317fc841b4ef8d6490e764",
+          "log_bytes": 31182,
+          "process_seconds": 23.758,
+          "checks": 47,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage_create",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_voyage_create.log",
+          "log_sha256": "45358755f38c6397481e4525158bdb658a7a1e014078e7e9d687926ec3b2951f",
+          "log_bytes": 22624,
+          "process_seconds": 12.268,
+          "checks": 30,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_voyage.log",
+          "log_sha256": "513ce9d6598e27511096086e6be5c3c9a423ed4109d417c6e8e9445e34b5abe2",
+          "log_bytes": 7509,
+          "process_seconds": 9.106,
+          "checks": 76,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage_principal_create",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_voyage_principal_create.log",
+          "log_sha256": "1b86d42e7aa8fccfc9b992b41a299495b634effa0c7ea629addd6250a8ed0f99",
+          "log_bytes": 22568,
+          "process_seconds": 33.839,
+          "checks": 33,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage_principal",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_voyage_principal.log",
+          "log_sha256": "8747a07de194d3b18d67f8d5d16308b8cc0b6fab4fd38bacef24113d5fee6671",
+          "log_bytes": 7561,
+          "process_seconds": 25.614,
+          "checks": 79,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_large_world_display",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_large_world_display.log",
+          "log_sha256": "0122134f4b41683b2130bc347aaa3e6c81f15598d151081ef5dee9d9fe4d9f41",
+          "log_bytes": 30605,
+          "process_seconds": 150.963,
+          "checks": 308,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_large_world",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_pixelboats_large_world.log",
+          "log_sha256": "81e816bf7d79699265f02b150005c5bce802cc75a3be86f674c02685484b1994",
+          "log_bytes": 34520,
+          "process_seconds": 1160.379,
+          "checks": 67997,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_actor_catalog",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_workbench_actor_catalog.log",
+          "log_sha256": "c5b2abe8ab062db9cec4d2cb481b334dd0038aa4ab3f37cde3e40c4e302ad1d1",
+          "log_bytes": 302,
+          "process_seconds": 0.927,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_input",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_workbench_input.log",
+          "log_sha256": "4034e6c838e722c67969ce45c2c32e280a78a399af3968912bc861337edc1fc9",
+          "log_bytes": 1469,
+          "process_seconds": 7.529,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_physics_play",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_workbench_physics_play.log",
+          "log_sha256": "71b3672e804e123a118b01ac1e24b5638fe3db8fcfc5db74da858c7d9d69cac5",
+          "log_bytes": 10378,
+          "process_seconds": 24.037,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_wave",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_workbench_wave.log",
+          "log_sha256": "c27593bc8b4ba174f193f84a79b0cf8976e5fb3a7e27b8f803bafe85517d8367",
+          "log_bytes": 74293,
+          "process_seconds": 21.184,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_wave_spill",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_workbench_wave_spill.log",
+          "log_sha256": "51ff3f62bb87a1aa0e3a37ea3905b834b579c3f44c6e09659e967a63f0c06d1b",
+          "log_bytes": 482,
+          "process_seconds": 9.291,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_water_composition_native",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_workbench_water_composition_native.log",
+          "log_sha256": "1de8e1e83da3a50fd164915ab2b84779d9dac2908f8f45df42268dc8d065aab1",
+          "log_bytes": 1206,
+          "process_seconds": 89.185,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_actor_composition_native",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "windows/test_workbench_actor_composition_native.log",
+          "log_sha256": "26f48c39da53638a18b91dd139603d5c8d60c2d08517fcf1ca322f3c53c8e3ad",
+          "log_bytes": 540,
+          "process_seconds": 2.88,
+          "checks": null,
+          "semantic_steps": null
+        }
+      ]
+    },
+    "extracted_windows": {
+      "schema": "cybersand-pixelboats-original-extracted-receipt-v1",
+      "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+      "platform": "windows",
+      "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+      "qualification_scope": "packaged_application",
+      "status": "passed",
+      "artifact_id": 15453736248,
+      "artifact_sha256": "6a5088e7f2a9390788f545e1bbde419316de4ce686fec47c2412bffcdf369696",
+      "qualification_sha256": "bc140198d593732aa407642e464ec0203f81c70e29cfbb7ab2e2c9ec989ace9d",
+      "original_case_logs_verified": 28,
+      "results": [
+        {
+          "name": "import",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/import.log",
+          "log_sha256": "d5685c92c54aaf14e7f6c3553a27d01ac1cb17b0eb7a60bb844e6cca08bcb242",
+          "log_bytes": 74217,
+          "process_seconds": 11.415,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_worker",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_worker.log",
+          "log_sha256": "abd754e0d6f8f6f48e967aeeb44f364a196ff974384893cba599803fbdc78e69",
+          "log_bytes": 266,
+          "process_seconds": 2.152,
+          "checks": 23,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_water_driver",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_water_driver.log",
+          "log_sha256": "0a8bcdaeca08cd946fa3b55c9f641c9dd1035a8f3a084efa7417cb5c14fafd67",
+          "log_bytes": 1265,
+          "process_seconds": 0.475,
+          "checks": 269,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_hydromechanics",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_hydromechanics.log",
+          "log_sha256": "8a119c846956d89833dc45cf37143292753b9cf055ac95e1a277f0409e51f0a2",
+          "log_bytes": 21865,
+          "process_seconds": 20.255,
+          "checks": 123,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_workbench",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_workbench.log",
+          "log_sha256": "7aa232e1ed50bf3376ba6c6257d9e7b4d1caa9c66fc2bd301006df5fb7c5849b",
+          "log_bytes": 322978,
+          "process_seconds": 441.773,
+          "checks": 265,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_canvas_contract",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_canvas_contract.log",
+          "log_sha256": "e2e82e4e0de4a5f31fd81d4cb4f1dbeceb9f5f0d105f4c21b02c1c9f34af8d93",
+          "log_bytes": 262,
+          "process_seconds": 0.85,
+          "checks": 53,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_checkpoint",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_checkpoint.log",
+          "log_sha256": "bd5e7c08205ff494876d1072dca63f49b454f8e3d23d61e781fddbe1967d07a0",
+          "log_bytes": 448,
+          "process_seconds": 7.457,
+          "checks": 501,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_renaissance_contracts",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_renaissance_contracts.log",
+          "log_sha256": "0063abec27fd32224671e4fac6cbd08b0728fa1e73b35bcff2f47763aa3f3ccb",
+          "log_bytes": 341,
+          "process_seconds": 1.31,
+          "checks": 162771,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_flooding",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_flooding.log",
+          "log_sha256": "79c14b5c828bad9cea2cf2d9212ae4e3fabc584541b4330007019431c2c40c38",
+          "log_bytes": 510,
+          "process_seconds": 2.983,
+          "checks": 8025,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_renaissance_mechanics",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_renaissance_mechanics.log",
+          "log_sha256": "acda7fc6dfeec10a3a7cba974d549eba7511d1df7aa4c5af7b4cce841abb7f77",
+          "log_bytes": 23325,
+          "process_seconds": 45.082,
+          "checks": 435,
+          "semantic_steps": 7679
+        },
+        {
+          "name": "test_pixelboats_legacy_import",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_legacy_import.log",
+          "log_sha256": "f0717177779cbc35d23ec2176b404f4b7826ad7ceea4259534462b8674104415",
+          "log_bytes": 344,
+          "process_seconds": 1.404,
+          "checks": 34,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_cruise",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_cruise.log",
+          "log_sha256": "fbc53249bfc4c58fc663e437958362e19839c83fb7875ca326e919208b21e2c3",
+          "log_bytes": 17571,
+          "process_seconds": 39.603,
+          "checks": 37,
+          "semantic_steps": 5040
+        },
+        {
+          "name": "test_pixelboats_rectangle_sweep",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_rectangle_sweep.log",
+          "log_sha256": "e823a3e34365c6778ac2f6a66028a26cb93eed48f09c89efa6303fb62c742bf8",
+          "log_bytes": 2184,
+          "process_seconds": 3.823,
+          "checks": 253,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_hydro_geometry",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_hydro_geometry.log",
+          "log_sha256": "be9ecf8c7a0fab55265cc4291378c020478bd31505168282231dae2e84f27630",
+          "log_bytes": 2852,
+          "process_seconds": 2.057,
+          "checks": 43,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_actor_canvas",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_actor_canvas.log",
+          "log_sha256": "305c5eb87302f2256cc4b672f7a49482dd1b8c1d4ceb3f5381e1cebea96a4e22",
+          "log_bytes": 341,
+          "process_seconds": 1.501,
+          "checks": 163,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_flooding_workbench",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_flooding_workbench.log",
+          "log_sha256": "e095b0329c6c531fd9c2243cc3cc15471583ef9a8518dc836753589be20e31d1",
+          "log_bytes": 31182,
+          "process_seconds": 28.293,
+          "checks": 47,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage_create",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_voyage_create.log",
+          "log_sha256": "cbe16ac1dbf91b48200f2b1adea4b040182e948dddaee6bcd6eb1572896137e3",
+          "log_bytes": 22630,
+          "process_seconds": 13.877,
+          "checks": 30,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_voyage.log",
+          "log_sha256": "6a158973036aaa9f638d1c95a3d511ecd333ae0ab01fb97de677fef7f4865044",
+          "log_bytes": 7513,
+          "process_seconds": 10.702,
+          "checks": 76,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage_principal_create",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_voyage_principal_create.log",
+          "log_sha256": "d5c98ec0db72636a45176a9fbbf2d66f4fdd138ede36eb01d5c2d8b977587e15",
+          "log_bytes": 22573,
+          "process_seconds": 42.974,
+          "checks": 33,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_voyage_principal",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_voyage_principal.log",
+          "log_sha256": "2e5f158efcde8ec93dfff8cb9298e9635a8da2321043f551192d5967e570f7e3",
+          "log_bytes": 7565,
+          "process_seconds": 31.016,
+          "checks": 79,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_pixelboats_large_world_display",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_pixelboats_large_world_display.log",
+          "log_sha256": "017ed475b5415cb09072981f57fd19bdec817ded9ac6a5a366b41af071798531",
+          "log_bytes": 28705,
+          "process_seconds": 182.518,
+          "checks": 316,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_actor_catalog",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_workbench_actor_catalog.log",
+          "log_sha256": "c5b2abe8ab062db9cec4d2cb481b334dd0038aa4ab3f37cde3e40c4e302ad1d1",
+          "log_bytes": 302,
+          "process_seconds": 1.129,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_input",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_workbench_input.log",
+          "log_sha256": "714aa691f56e33ff65b5b77ccfcb67b53a2f13cd3aacf36b88a57f84e16c5b5d",
+          "log_bytes": 1469,
+          "process_seconds": 9.031,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_physics_play",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_workbench_physics_play.log",
+          "log_sha256": "d4745c006e395efcc41223279a5ff322242a7c4ea60688063e3e7c4a96980cd6",
+          "log_bytes": 10373,
+          "process_seconds": 25.546,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_wave",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_workbench_wave.log",
+          "log_sha256": "db490eac9f2162c06b462a400a17d6a10f49078da748a48afe7625339a5ef476",
+          "log_bytes": 74307,
+          "process_seconds": 25.376,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_wave_spill",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_workbench_wave_spill.log",
+          "log_sha256": "51ff3f62bb87a1aa0e3a37ea3905b834b579c3f44c6e09659e967a63f0c06d1b",
+          "log_bytes": 482,
+          "process_seconds": 11.447,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_water_composition_native",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_workbench_water_composition_native.log",
+          "log_sha256": "ee8f642c5323154f8de9eccc71c36e64ef8586041dd1642b2ecf54cad25312dd",
+          "log_bytes": 1206,
+          "process_seconds": 90.727,
+          "checks": null,
+          "semantic_steps": null
+        },
+        {
+          "name": "test_workbench_actor_composition_native",
+          "status": "passed",
+          "natural_completion": true,
+          "returncode": 0,
+          "diagnostic_error": false,
+          "log": "extracted/test_workbench_actor_composition_native.log",
+          "log_sha256": "26f48c39da53638a18b91dd139603d5c8d60c2d08517fcf1ca322f3c53c8e3ad",
+          "log_bytes": 540,
+          "process_seconds": 3.634,
+          "checks": null,
+          "semantic_steps": null
+        }
+      ],
+      "package_binding": {
+        "entry_points": [
+          "Open Pixelboats.cmd",
+          "Open Shared Workbench.cmd"
+        ],
+        "generator_profiles_sha256": {
+          "architectural-three-style.json": "b875540d53c0c43309808383868c0ca20d0163185d6b75aa921ea4754361b0fa",
+          "district-arcology.json": "3838962ee2cbccc76b8e7a5634efab055631ec3b3c85a6296b12d8c22e3885da",
+          "flow-ruins.json": "5e7d952d3490b72cf80ae492aed319050428524e77145ae7af4ae90cec1017b7",
+          "gen007-deepworks.json": "688e5ee0cddf630109219030821baf38a82ef6f06afe8002fc720bd4c319186b",
+          "gen007-qualification.json": "e2f8055cbd99addb6ca52979650d66aa8b942e580eb097c03e839ce0f27fea33",
+          "hierarchy-multi-district.json": "e5aae69f28ba96add7bc3dbfdfad6f954954b389df7241ad16382122f76705d1",
+          "hilbert-seams.json": "efbcad5dfbf057f50f7c72f0478740d682b6b1e822c9dde6e79c48ce79cc7552",
+          "semantic-flooded-cavern.json": "5c191c90c3c6daf61a0bff00806ae0c99340d339ae5de4e0fdac8370da8fb370",
+          "semantic-refinery.json": "e6872ef1bf8a8919a195cf9d4670a1a346e7ce09ab23c6abe94cf53a1b8ba52d",
+          "sidechained-arcology.json": "0b5791a9e79b4519952c2b5a2f723de6e6277cbcd527a266b929620abd22a3d3",
+          "strata-natural.json": "f25ab6aa8c17b8473a9c84bf8c8de7f108f6ea0aab66f396dea80f91f2a15172",
+          "typed-categorical-districts.json": "3b0288fb2f10e66314b0d1f6e32cb386e0195424ba3314f8af3894afbd82e5c5",
+          "typed-industrial-structure.json": "0451176da2312ae44a9339f864dab45c722cc0ac0fbe95e5c16bcf8ecd4985d7",
+          "typed-multiscale-seeds.json": "e5c6edfa52413df802f4fd7aeafaf3ae9f189893ec363bbf6d4d020a13ff158e",
+          "typed-reusable-decay.json": "f896da97d7aad502207de2798d4f99acb09a47c1d2a916c8b04a2d620455c972",
+          "typed-vector-utilities.json": "bd80dd4e7a58aaff739af0ee73e74df2e74d06af9aa557b1eb3127dc24fae511",
+          "weathered-aggregate.json": "0f91dca73e5920722d0d30fc078cfb5faaaa7ff7d9726b9ea03527cd572b37a7"
+        },
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+        "owner_accepted": false,
+        "purpose": "PIXELBOATS-RENAISSANCE-001 Windows owner evaluation; Draft/HOLD",
+        "qualification_report_sha256": "406b78238e292c8d63a1dd0cc9d82232ba5bc70fd6e9843ac504ffe3a020df7c",
+        "schema": 1,
+        "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+        "source_tree": "f3c710a1eed86dc94f79612f0054f96cfd6acb7b",
+        "vc_runtime_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "verified_payload_files": 1643,
+        "exact_original_sealed_manifest_match": true,
+        "manifest_sha256": "cf5df14991f2e2452043c301a8d15eaed26b8ff06877a7ae796a779d7c929b74"
+      },
+      "small_original_members": [
+        {
+          "path": "extraction.log",
+          "bytes": 217,
+          "sha256": "00ee34c563677b60324339067f385d2862a9dbcd0372b46fbfdd0078ce2f783c"
+        },
+        {
+          "path": "launcher-restored.log",
+          "bytes": 326,
+          "sha256": "fc6cc78e712c8f5927a5101176c0d1c1e39c30c993d0f96077254067693b1f3f"
+        },
+        {
+          "path": "launcher-tamper-refusal.log",
+          "bytes": 704,
+          "sha256": "d8106ebd4463b69e32e328bc47a399a32d0632cb00046b87faf3221de05b72d8"
+        },
+        {
+          "path": "launcher-verification.log",
+          "bytes": 217,
+          "sha256": "fe74c4892b196bae2440096a6e92d266f7242122aa0b388dbf0ce6dbe7eb96c9"
+        },
+        {
+          "path": "owner-launch-2.log",
+          "bytes": 1095,
+          "sha256": "4208e8d1d4981d8912985797c72276e1acd0ee1ee7cc88f0a7b657275d96483c"
+        },
+        {
+          "path": "owner-launch-1.log",
+          "bytes": 1095,
+          "sha256": "7ef0d2d690bdca14b769dcf33900a63e27f53180f93f95b7de2a1e42cfb8f13b"
+        },
+        {
+          "path": "runtime-modules.json",
+          "bytes": 10610,
+          "sha256": "58add3ca11609da71af558e1918ed692f5d16dd6e1633ca4ebc95f3fa51bc982"
+        }
+      ],
+      "entrypoint_and_module_assertions": {
+        "owner_launches": 2,
+        "source_native_and_three_seal_markers_per_launch": true,
+        "owner_import_game_empty_stderr_members": [
+          "owner-process-logs/0de68dfeef1f436b89301d20dc4a5cda/game.stderr.log",
+          "owner-process-logs/0de68dfeef1f436b89301d20dc4a5cda/import.stderr.log",
+          "owner-process-logs/f5b0f872f9994c488925bc443868c3fa/game.stderr.log",
+          "owner-process-logs/f5b0f872f9994c488925bc443868c3fa/import.stderr.log"
+        ],
+        "module_status": "passed",
+        "copied_executable_and_three_dependencies_verified": true,
+        "module_probe_cleanup": "deliberately terminated after inspection; separate from 28 natural zero-exit application processes",
+        "tampered_controller_refused": true,
+        "restored_original_verified": true
+      }
+    }
+  },
+  "package": {
+    "archive": "CyberSand-Pixelboats-Windows.zip",
+    "archive_bytes": 97199570,
+    "archive_sha256": "fea7d2cb8f0cc524c0c2d9123e5e53f0b62fb756914516bc93bc337442b84081",
+    "manifest_sha256": "cf5df14991f2e2452043c301a8d15eaed26b8ff06877a7ae796a779d7c929b74",
+    "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+    "owner_accepted": false,
+    "qualification_sha256": "406b78238e292c8d63a1dd0cc9d82232ba5bc70fd6e9843ac504ffe3a020df7c",
+    "schema": "cybersand-pixelboats-package-v1",
+    "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+    "source_tree": "f3c710a1eed86dc94f79612f0054f96cfd6acb7b",
+    "artifact_id": 15451396886,
+    "artifact_sha256": "273944ddec9921377181d066076825f625c466170b3e51e75c4f71cc116a4795",
+    "artifact_bytes": 96794426,
+    "verified_payload_files": 1643,
+    "payload_uncompressed_bytes_excluding_manifest": 219971870,
+    "verified_source_git_blobs": {
+      "tools/pixelboats/launch.ps1": "6bb436f65e97ef184d8f80d12f0e85ab72cbe6d1",
+      "godot/scripts/pixelboats_lab_panel.gd": "8ef0ea559f75af8fb9e2851714d30cb74a4c69f3",
+      "godot/tests/test_pixelboats_workbench.gd": "fcc2fa85a90e6ff02c4a0a62264406c946cea1dc"
+    },
+    "download_url": "https://github.com/techrote/cybersand/actions/runs/46567484613/artifacts/15451396886",
+    "independent_extracted_status": "passed",
+    "sealed_original_receipt_extracted_execution": "pending",
+    "independent_extracted_evidence_record": "candidate8-extracted-originals.json",
+    "original_sealed_receipt_note": "The original immutable package receipt predates the extracted campaign and retains pending. This later release ledger records the completed passing campaign without modifying the sealed ZIP.",
+    "longest_relative_payload_path_characters": 82
+  },
+  "dimensions_height_width": [
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      768
+    ],
+    [
+      512,
+      2048
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      2048
+    ],
+    [
+      1024,
+      4096
+    ],
+    [
+      1024,
+      8192
+    ]
+  ],
+  "principal_world": {
+    "height": 1024,
+    "width": 8192,
+    "cells": 8388608,
+    "environment": "Long Coast",
+    "landmarks": 10
+  },
+  "qualification_scope": {
+    "complete_source": {
+      "focused_families": 20,
+      "inherited_regressions": 7,
+      "processes_including_import_and_separate_voyage_creators": 30,
+      "requires_full_physical_coast": true,
+      "requires_graphical_principal_world": true,
+      "requires_compact_and_principal_fresh_process_voyages": true
+    },
+    "packaged_application": {
+      "focused_families": 18,
+      "inherited_regressions": 7,
+      "processes_including_import_and_separate_voyage_creators": 28,
+      "omitted_duplicate_campaigns": [
+        "test_pixelboats_large_world_native",
+        "test_pixelboats_large_world"
+      ],
+      "requires_actual_owner_entry_twice": true,
+      "requires_graphical_principal_world": true,
+      "requires_compact_and_principal_fresh_process_voyages": true,
+      "requires_loaded_windows_module_check": true,
+      "requires_altered_source_refusal_and_restored_seal": true
+    }
+  },
+  "evidence_limits": [
+    "Hosted Windows is not physical Windows11/Ryzen5600X/TITAN RTX qualification.",
+    "Native throughput, full headless application throughput and rendered FPS are distinct measurements.",
+    "The full physical journey is headless; the distinct graphical principal-world witness samples ten rendered views and active on/offscreen simulation.",
+    "Mechanical campaigns combine reset trials; 7679 steps is not one continuous soak. The principal journey is about283 simulated seconds, not an hour-scale soak.",
+    "All11 laboratory schedules exist; complete end-to-end executions of every schedule are not established.",
+    "Local dynamic-fluid redistribution is a bounded hydrostatic approximation without resolved slosh velocity, pressure, trapped air or hull fracture.",
+    "Water quantity transfer is conservative; inlet momentum and mass-transfer kinetics remain bounded approximations.",
+    "Live voyage persistence supports Wave Flow only and reconstructs Rapier warm-start state; future trajectories are not promised bit-identical.",
+    "Wet preserve-world roster replacement is refused until bilged; conservative spill-on-destruction is not implemented.",
+    "Full material/history planes remain; partial RG8 blits can detach a16MiB retained CPU image at principal size. This alone is not established as the cause of all measured rendering latency.",
+    "Maximum-speed anchor deployment, grounded Pump, crest-timed re-entry, airborne ballast changes and some compound peak-load/recovery envelopes lack dedicated qualification.",
+    "Long Coast uses finite reservoirs; no new general source/sink/gate/variable-level apparatus or standalone hull editor is delivered.",
+    "Large fleets, live payload refill and long-duration total-process memory stability are not qualified.",
+    "Regional publication retains full-extent current/previous RGBA8 targets and bounded staging, rather than a virtual tiled renderer. Principal-world presentation requires an8192-wide-capable backend; the two hosted software backends passed, while physical target hardware remains unqualified."
+  ],
+  "performance": {
+    "linux": {
+      "route": {
+        "native_ticks": 16997,
+        "physical_ticks": 16997,
+        "wall_seconds": 1417.841434,
+        "semantic_steps_per_second": 11.9879413821673,
+        "first_x": 168.000549316406,
+        "furthest_x": 7984.1220703125,
+        "destination_x": 7984,
+        "initial_sample_records": 1,
+        "actual_internal_chunk_transitions": 122,
+        "all_internal_transitions_forward_and_contiguous": true,
+        "initial_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "final_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "initial_memory": {
+          "godot_static_bytes": 183340667
+        },
+        "final_memory": {
+          "godot_static_bytes": 215853965
+        },
+        "rendered_fps": null
+      },
+      "display": {
+        "checks": 504,
+        "actual_render_fps": 2.94959752332128,
+        "play_frames": 180,
+        "play_seconds": 61.025275,
+        "total_native_ticks": 193,
+        "total_physical_ticks": 192,
+        "distinct_views": 10,
+        "offscreen_native_ticks": 11,
+        "offscreen_physical_ticks": 12,
+        "owners_retired": true,
+        "initial_memory": {
+          "godot_static_bytes": 265005234
+        },
+        "final_memory": {
+          "godot_static_bytes": 286088868
+        },
+        "motion_samples": [
+          {
+            "native_ms": 0,
+            "frame_ms": 143.316666666667,
+            "upload_ms": 24.317,
+            "image_patch_usec": 1654,
+            "updated_tiles": 1,
+            "history_copy": true
+          },
+          {
+            "native_ms": 189.762832,
+            "frame_ms": 134.647666666667,
+            "upload_ms": 4.691,
+            "image_patch_usec": 1880,
+            "updated_tiles": 7,
+            "history_copy": false
+          },
+          {
+            "native_ms": 174.692866,
+            "frame_ms": 135.819666666667,
+            "upload_ms": 7.598,
+            "image_patch_usec": 2984,
+            "updated_tiles": 8,
+            "history_copy": false
+          },
+          {
+            "native_ms": 216.003427,
+            "frame_ms": 141.558999999998,
+            "upload_ms": 4.383,
+            "image_patch_usec": 1821,
+            "updated_tiles": 9,
+            "history_copy": false
+          },
+          {
+            "native_ms": 28.445648,
+            "frame_ms": 133.333333333333,
+            "upload_ms": 4.509,
+            "image_patch_usec": 1795,
+            "updated_tiles": 9,
+            "history_copy": false
+          },
+          {
+            "native_ms": 33.844196,
+            "frame_ms": 130,
+            "upload_ms": 4.236,
+            "image_patch_usec": 1529,
+            "updated_tiles": 10,
+            "history_copy": false
+          }
+        ]
+      },
+      "principal_native": {
+        "active_chunks": 21,
+        "authored_construction_usec": 23576,
+        "canvas_id": "long_coast",
+        "cellular_positions": 8388608,
+        "checkpoint_capture_usec": 2918260,
+        "checkpoint_captured_tick": 192,
+        "checkpoint_exact_continuation": true,
+        "checkpoint_file_bytes": 184081212,
+        "checkpoint_native_bytes": 184079314,
+        "checkpoint_read_usec": 247641,
+        "checkpoint_restore_usec": 4218693,
+        "checkpoint_resumed_ticks": 16,
+        "checkpoint_scope": "native World and driver; integrated owner witness covers vessel and UI",
+        "checkpoint_write_usec": 252044,
+        "elapsed_usec": 2279337,
+        "full_refresh_packets": 0,
+        "gpu_texture_transfer_usec": null,
+        "height": 1024,
+        "initial_terrain_full_mask_copies": 1,
+        "local_edit_witnesses": 127,
+        "maximum_dirty_patches": 19,
+        "measured_semantic_ticks": 128,
+        "native_initialization_usec": 3424644,
+        "native_step_max_usec": 23170,
+        "native_step_p50_usec": 17126,
+        "native_step_p95_usec": 19989,
+        "native_step_p99_usec": 20452,
+        "native_workers_observed": 4,
+        "native_workers_requested": 4,
+        "process_peak_rss_bytes": null,
+        "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+        "render_packet_bytes": 14064404,
+        "render_packet_p50_usec": 193,
+        "render_packet_p95_usec": 277,
+        "rendered_frames_per_second": null,
+        "resident_cell_bytes": 108303360,
+        "resident_chunks": 660,
+        "simulation_steps_per_second": 56.1566806488027,
+        "warmup_ticks": 64,
+        "water_cells": 886509,
+        "water_quantity": "225278475",
+        "wave_side_storage_bytes": 99145128,
+        "width": 8192,
+        "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+      }
+    },
+    "windows": {
+      "route": {
+        "native_ticks": 16964,
+        "physical_ticks": 16964,
+        "wall_seconds": 1150.65699,
+        "semantic_steps_per_second": 14.7428818035512,
+        "first_x": 168.000549316406,
+        "furthest_x": 7984.41650390625,
+        "destination_x": 7984,
+        "initial_sample_records": 1,
+        "actual_internal_chunk_transitions": 122,
+        "all_internal_transitions_forward_and_contiguous": true,
+        "initial_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "final_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "initial_memory": {
+          "godot_static_bytes": 186265452
+        },
+        "final_memory": {
+          "godot_static_bytes": 218757196
+        },
+        "rendered_fps": null
+      },
+      "display": {
+        "checks": 308,
+        "actual_render_fps": 1.92409704276245,
+        "play_frames": 85,
+        "play_seconds": 44.176566,
+        "total_native_ticks": 199,
+        "total_physical_ticks": 197,
+        "distinct_views": 10,
+        "offscreen_native_ticks": 15,
+        "offscreen_physical_ticks": 15,
+        "owners_retired": true,
+        "initial_memory": {
+          "godot_static_bytes": 269087930
+        },
+        "final_memory": {
+          "godot_static_bytes": 290592933
+        },
+        "motion_samples": [
+          {
+            "native_ms": 0,
+            "frame_ms": 131.058,
+            "upload_ms": 5.462,
+            "image_patch_usec": 2242,
+            "updated_tiles": 1,
+            "history_copy": true
+          },
+          {
+            "native_ms": 197.0718,
+            "frame_ms": 133.333333333333,
+            "upload_ms": 6.47,
+            "image_patch_usec": 3119,
+            "updated_tiles": 7,
+            "history_copy": false
+          },
+          {
+            "native_ms": 106.6271,
+            "frame_ms": 143.445000000001,
+            "upload_ms": 7.086,
+            "image_patch_usec": 3518,
+            "updated_tiles": 8,
+            "history_copy": false
+          },
+          {
+            "native_ms": 20.8583,
+            "frame_ms": 139.886666666667,
+            "upload_ms": 7.127,
+            "image_patch_usec": 3605,
+            "updated_tiles": 10,
+            "history_copy": false
+          }
+        ]
+      },
+      "principal_native": {
+        "active_chunks": 21,
+        "authored_construction_usec": 18251,
+        "canvas_id": "long_coast",
+        "cellular_positions": 8388608,
+        "checkpoint_capture_usec": 2009202,
+        "checkpoint_captured_tick": 192,
+        "checkpoint_exact_continuation": true,
+        "checkpoint_file_bytes": 184081212,
+        "checkpoint_native_bytes": 184079314,
+        "checkpoint_read_usec": 112518,
+        "checkpoint_restore_usec": 3207557,
+        "checkpoint_resumed_ticks": 16,
+        "checkpoint_scope": "native World and driver; integrated owner witness covers vessel and UI",
+        "checkpoint_write_usec": 627230,
+        "elapsed_usec": 1765277,
+        "full_refresh_packets": 0,
+        "gpu_texture_transfer_usec": null,
+        "height": 1024,
+        "initial_terrain_full_mask_copies": 1,
+        "local_edit_witnesses": 127,
+        "maximum_dirty_patches": 19,
+        "measured_semantic_ticks": 128,
+        "native_initialization_usec": 2432864,
+        "native_step_max_usec": 15105,
+        "native_step_p50_usec": 13455,
+        "native_step_p95_usec": 14825,
+        "native_step_p99_usec": 14905,
+        "native_workers_observed": 4,
+        "native_workers_requested": 4,
+        "process_peak_rss_bytes": null,
+        "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+        "render_packet_bytes": 14064404,
+        "render_packet_p50_usec": 163,
+        "render_packet_p95_usec": 202,
+        "rendered_frames_per_second": null,
+        "resident_cell_bytes": 108303360,
+        "resident_chunks": 660,
+        "simulation_steps_per_second": 72.5098667234661,
+        "warmup_ticks": 64,
+        "water_cells": 886509,
+        "water_quantity": "225278475",
+        "wave_side_storage_bytes": 99145128,
+        "width": 8192,
+        "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+      }
+    }
+  },
+  "recorded_utc": "2026-12-01",
+  "documentation_checkpoint": {
+    "application_source_frozen": true,
+    "tested_application_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+    "purpose": "Record final original evidence and correct stale canvas documentation; no runtime, launcher, fixture or qualification-driver changes.",
+    "generated_logs_retired_from_current_tree": 8,
+    "history_rewritten": false,
+    "custody": "generated-log-custody.json",
+    "inherited_pixelboats_logs_retained": 4
+  },
+  "adversarial_review": {
+    "reviewers": [
+      "principal commander",
+      "large-worlds Pro subagent",
+      "hydromechanics Pro subagent",
+      "flooding and Lab Pro subagent"
+    ],
+    "exactly_three_actual_subagents": true,
+    "repairs": [
+      "Paused unchanged-body native-state preservation with strict negative and changed-state controls",
+      "Physics Lab accepted-value/status synchronization preserving pending user drafts",
+      "Physics Lab untouched-default precision grids",
+      "Real Windows owner-entry SHA256 implementation"
+    ],
+    "final_original_zip_and_all_process_log_hashes_independently_verified": true,
+    "all_delivered_payload_hashes_verified": 1643,
+    "owner_hardware_test": false
+  },
+  "original_evidence_records": [
+    "candidate8-native-originals.json",
+    "candidate8-linux-source-originals.json",
+    "candidate8-windows-source-originals.json",
+    "candidate8-extracted-originals.json",
+    "candidate8-delivery-originals.json"
+  ],
+  "final_reviews": [
+    "mechanics-final-qualification.md",
+    "mechanics-candidate8-evidence.json",
+    "flooding-lab-final-qualification.md",
+    "large-world-final-qualification.json",
+    "performance-comparison.md"
+  ]
+}

@@ -18,32 +18,64 @@ native prepared construction. Individual edit budgets remain unchanged.
 
 Pixelboats offers seven presets, labelled as **height × width**: 512×512,
 512×768 (legacy), 512×2048, 1024×1024, 1024×2048, 1024×4096 and 1024×8192.
-Internal Vector2i values use width first. The principal material-ID plane
-requires 16 MiB and an RGBA8 plane requires 32 MiB; native simulation,
-rendering and checkpoint storage are additional.
+Internal Vector2i values use width first. The default material/condition RG8
+CPU image requires 16 MiB at the principal extent, and one RGBA8 GPU plane
+requires 32 MiB. Additional native state, history images, GPU staging and
+checkpoint storage have separate costs. Regional publication retains full-extent
+GPU current/previous targets, so principal rendering requires support for an
+8192-wide target. The display witnesses qualify the tested backends; the
+renderer does not split the destination into independent smaller textures.
 
 The complete finite canvas remains the physical simulation region. Camera
 visibility is not permission to suspend physically active offscreen Water.
 Existing sparse native activity, Wave sleeping, dirty rendering packets and
 regional hard-surface invalidation remain the intended processing facilities.
 
-## Qualification and recovery status
+## Qualification and evidence scopes
 
-The original local admission implementation passed its standalone native
-extent contract and 47 Godot assertions before the first execution-environment
-loss. Fresh pinned candidate-2 CI independently exercised the reconstructed
-source: the seven-canvas native campaign passed 4,074 checks, and the actual
-actor-admission campaign passed 163 checks with 288 Rapier steps across the
-seven presets and five vessel profiles. The bounded native campaign includes
-exact principal-world disk checkpoint continuation. It does not qualify the
-failed candidate-2 full voyage or establish a graphical or owner-hardware pass.
-The [pinned native evidence](../audits/pixelboats-renaissance-001/candidate2-native-canvas-ci.json)
-retains the exact source, runtime and hosted-job identities, complete timing
-rows, explicit qualification limits, and the failed route receipt.
+The principal world is selectable through the normal Pixelboats world picker.
+Opening the picker reads preferences without constructing the selected world;
+the explicit **Create selected world** action performs construction. The
+Pixelboats launcher retains the compact legacy inlet entry point.
 
-Canvas admission alone does not establish realistic 8192-wide navigation,
-frame rates, physical Windows qualification or save/reopen correctness.
-Those remain explicit gates for the integrated production candidate.
+The seven-canvas native campaign, actual actor admission, complete physical
+journey, bounded graphical display and integrated save/reopen are distinct
+qualification gates. Native throughput is not render FPS, and the graphical
+camera inspection does not substitute for navigating the real vessel.
+
+Candidate four first completed the actual end-to-end principal route on both
+hosted platforms, with 122 contiguous internal 64-cell transitions. Its exact
+paused voyage check still failed. Candidate five corrected the unchanged paused
+mask publication and passed the strict native equality check together with
+compact and principal fresh-process UI voyages. Candidate six repeated those
+source passes. The final candidate is C8,
+`4a86ff073231651fb3a0a6db94e360dbc68f5d6f`; its final source-bound evidence is
+recorded in the mission performance comparison and qualification record.
+Both original C8 source campaigns passed. Linux completed 16,997 native and
+physical journey steps; Windows completed 16,964 of each, reaching the far
+harbour at x7984. Each route crossed 122 internal 64-cell boundaries. These
+published tick values are already deltas from the captured journey starts;
+raw crossing records use absolute counters.
+
+The mandatory graphical witness separately passed ten post-draw landmark views
+and continued offscreen owners. The seven-canvas native run passed 4,074 checks,
+the actual actor-admission run passed 163 checks with 288 Rapier steps, and the
+unchanged-paused-checkpoint regression passed 501 checks. Compact and principal
+live voyages reopened in independent processes with exact native bytes/hash at
+the paused boundary, then continued real native and physical ticks. The
+[source-bound final audit](../audits/pixelboats-renaissance-001/large-world-final-qualification.json)
+records these scopes and their limits.
+
+The [performance comparison](../audits/pixelboats-renaissance-001/performance-comparison.md)
+retains baseline and intermediate measurements, exact source/runtime identities,
+full journey clocks, graphical frame counts, native latency distributions and
+persistence costs. Earlier failures remain attributed to their original source.
+All seven presets exercise native material packets and actual Rapier owner
+admission. Independent graphical Workbench cases cover the compact, legacy and
+principal extents; intermediate sizes do not have separate full graphical
+journeys. Hosted software rendering does not establish performance on the owner's
+Windows 11 / Ryzen 5 5600X / TITAN RTX configuration. The integration remains
+Draft/HOLD pending that physical evaluation.
 
 ## Exact runtime checkpoint ownership
 
@@ -111,6 +143,8 @@ worker. This is a bounded qualification run, not a soak test.
 
 Reported cell and Wave side storage are component counts, not process RSS. The
 native witness has no rigid bodies and no GPU; its rates must not be presented
-as rendered FPS or total gameplay throughput. Integrated voyage, flooding,
-Rapier constraints, and physical Windows evaluation are separate gates.
+as rendered FPS or total gameplay throughput. The complete physical journey and bounded graphical witness use actual Main,
+native cellular and Rapier owners; the integrated voyage separately saves and
+reopens wet compartments, ballast, trim, payload, equipment and far-edge edits.
+Physical Windows evaluation remains a separate owner gate.
 

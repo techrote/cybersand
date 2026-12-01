@@ -1,0 +1,63 @@
+{
+  "schema": "cybersand-generated-log-retirement-v1",
+  "source_commit_preserving_originals": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+  "reason": "The repository AGENTS.md excludes generated logs from the source tree. The final documentation-only checkpoint removes only eight newly added Renaissance raw logs, retains structured evidence and immutable original Git objects/CI artifacts, and preserves all four inherited Pixelboats audit logs unchanged. History is not rewritten.",
+  "removed_from_final_current_tree": [
+    {
+      "path": "docs/audits/pixelboats-renaissance-001/checkpoint-negative-original.log",
+      "sha": "54851fac9702cfdb06707e476928cb86aa8c2410",
+      "size": 11425,
+      "sha256": "dbaa45a65ce8006e99c01858ee38cc1bb13463d5607b93c405f129b3288af80b",
+      "historical_url": "https://github.com/techrote/cybersand/blob/4a86ff073231651fb3a0a6db94e360dbc68f5d6f/docs/audits/pixelboats-renaissance-001/checkpoint-negative-original.log"
+    },
+    {
+      "path": "docs/audits/pixelboats-renaissance-001/diagnostic-candidate5/build.log",
+      "sha": "eda4daaac800ef7c2d9a17ff4a746f5dfdfcd1aa",
+      "size": 21732,
+      "sha256": "b4d656bdf8663001cd0edaf3e2e8203e69334e5752f5ff4edf518a949d28d1b1",
+      "historical_url": "https://github.com/techrote/cybersand/blob/4a86ff073231651fb3a0a6db94e360dbc68f5d6f/docs/audits/pixelboats-renaissance-001/diagnostic-candidate5/build.log"
+    },
+    {
+      "path": "docs/audits/pixelboats-renaissance-001/diagnostic-candidate5/checkpoint.log",
+      "sha": "97fce3ccd781196e30cfcf5ddf8ef2b9d93f6b64",
+      "size": 444,
+      "sha256": "dce9120e6f9d34cfd4493103d58dc8ebbceb614e18783aa57cd6cd041dcacd3b",
+      "historical_url": "https://github.com/techrote/cybersand/blob/4a86ff073231651fb3a0a6db94e360dbc68f5d6f/docs/audits/pixelboats-renaissance-001/diagnostic-candidate5/checkpoint.log"
+    },
+    {
+      "path": "docs/audits/pixelboats-renaissance-001/diagnostic-candidate5/voyage/create.log",
+      "sha": "ef1a4c83aa0b68603edd4434ca70580cc20ea40d",
+      "size": 22593,
+      "sha256": "821d4e18aa0094a6268950c1de290285f62831a5155ab3ad09ff392b485e9d0b",
+      "historical_url": "https://github.com/techrote/cybersand/blob/4a86ff073231651fb3a0a6db94e360dbc68f5d6f/docs/audits/pixelboats-renaissance-001/diagnostic-candidate5/voyage/create.log"
+    },
+    {
+      "path": "docs/audits/pixelboats-renaissance-001/diagnostic-candidate5/voyage/reopen.log",
+      "sha": "9bf9c767d378aaa92a48b81bb41429d566b5224e",
+      "size": 7473,
+      "sha256": "37abd9fd4801fd812bfc8adf1d68cc7b694483d3e7128db505c0b0bafa02de93",
+      "historical_url": "https://github.com/techrote/cybersand/blob/4a86ff073231651fb3a0a6db94e360dbc68f5d6f/docs/audits/pixelboats-renaissance-001/diagnostic-candidate5/voyage/reopen.log"
+    },
+    {
+      "path": "docs/audits/pixelboats-renaissance-001/owner-launch-candidate5-negative/extraction.log",
+      "sha": "2a1c9122984e4b7b6d08763af043e51268deb9e7",
+      "size": 217,
+      "sha256": "5e201fd1852dfdc30b747f1461d5ec23711514009a57e52b5f478f88a04bcd0e",
+      "historical_url": "https://github.com/techrote/cybersand/blob/4a86ff073231651fb3a0a6db94e360dbc68f5d6f/docs/audits/pixelboats-renaissance-001/owner-launch-candidate5-negative/extraction.log"
+    },
+    {
+      "path": "docs/audits/pixelboats-renaissance-001/owner-launch-candidate5-negative/launcher-verification.log",
+      "sha": "c06948c5e70528ddfd03fd764dfaad3cd190c101",
+      "size": 217,
+      "sha256": "08705116c9a3ccdd42d9813658b3bdd23b1051069f80b6542ce9681f347f2777",
+      "historical_url": "https://github.com/techrote/cybersand/blob/4a86ff073231651fb3a0a6db94e360dbc68f5d6f/docs/audits/pixelboats-renaissance-001/owner-launch-candidate5-negative/launcher-verification.log"
+    },
+    {
+      "path": "docs/audits/pixelboats-renaissance-001/owner-launch-candidate5-negative/owner-launch-1.log",
+      "sha": "35dbf4470c352624df4b7fbd34b0e894fd077742",
+      "size": 726,
+      "sha256": "e171e7add4917a31a6e4881255885af0a9f8310be9f0578c0199540290e46049",
+      "historical_url": "https://github.com/techrote/cybersand/blob/4a86ff073231651fb3a0a6db94e360dbc68f5d6f/docs/audits/pixelboats-renaissance-001/owner-launch-candidate5-negative/owner-launch-1.log"
+    }
+  ]
+}

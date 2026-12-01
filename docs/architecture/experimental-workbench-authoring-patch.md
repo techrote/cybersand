@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: SWARM-004 Draft/HOLD native retained-patch interface and experimental controller; qualification is separately evidenced
 canonical-for: [swarm004-workbench-native-transaction, swarm004-experimental-controller]
-last-reviewed: 2026-11-20
+last-reviewed: 2026-12-01
 related-documents: [shared-workbench-authoring-data.md, liquid-prepared-setup-and-receipts.md, ../operations/swarm004-workbench-playtest.md, ../operations/swarm006-workbench-playtest.md]
 ---
 
@@ -59,9 +59,12 @@ It is forwarded as `workbench_authoring_patch` through the MicroScenario host to
 
 Unknown fields, coercions, duplicate points and unsorted inputs are refused.
 The patch contains 1..262144 cells; the protected set contains at most 262144
-points. Coordinates must fit the existing native canvas. Native extent limits
-remain 256..2048 in multiples of 64; the existing authoring UI can impose a
-narrower lower bound. Material IDs are validated before narrowing.
+points. Coordinates must fit the existing native canvas. Native extent admission
+uses the shared `workbench_canvas::valid(width, height, 256)` contract:
+256..8192 per axis in multiples of 64 and at most 8,388,608 cells in total.
+The ordinary authored-canvas UI retains its 512-cell minimum. This wider finite
+canvas does not increase the 262144-cell patch or protected-set budgets.
+Material IDs are validated before narrowing.
 
 `build` requires every original cell to be native Empty and every target to be a
 supported hard-surface material or native Stone (ID 13), which the unchanged

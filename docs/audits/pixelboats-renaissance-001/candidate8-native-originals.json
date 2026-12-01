@@ -1,0 +1,86 @@
+{
+  "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+  "run_id": 46567484613,
+  "job_id": 142369996092,
+  "artifact_id": 15450436662,
+  "artifact_sha256": "bd8019a657e75dc9ea76b59587e83756cd16ee4953de3a8fbe9c8c56b9d33cdd",
+  "members": [
+    {
+      "name": "hydromechanics-sanitizers.log",
+      "bytes": 39,
+      "sha256": "9c3e95c0dcfff2202314ddafa6624e70d802bf364afd9aab904d2da14720dc57",
+      "completion": [
+        "HYDROMECHANICS: 122 checks, 0 failures"
+      ]
+    },
+    {
+      "name": "hydromechanics.log",
+      "bytes": 39,
+      "sha256": "9c3e95c0dcfff2202314ddafa6624e70d802bf364afd9aab904d2da14720dc57",
+      "completion": [
+        "HYDROMECHANICS: 122 checks, 0 failures"
+      ]
+    },
+    {
+      "name": "build-native.log",
+      "bytes": 12646,
+      "sha256": "aea4d68693541813079810419d0b2ce5c7fa02b04d3f24742e8f6bf33812d56a",
+      "completion": []
+    },
+    {
+      "name": "native.log",
+      "bytes": 14705,
+      "sha256": "bc6f0eb72e194c8788384c0641e28b255409542a2809081709bcf4a7e782662d",
+      "completion": [
+        "[pass] Active-core capacity counts distinct cores",
+        "[pass] Hard-surface bits match the display projection",
+        "[pass] Hard-surface invalidation is independent and tile exact",
+        "[pass] Hard-surface invalidation matches across worker counts",
+        "[pass] LCB-002 PressureFlow pocket sealed from open air is atmospheric",
+        "192 tests passed"
+      ]
+    },
+    {
+      "name": "pixelboat-compartments-sanitizers.log",
+      "bytes": 112,
+      "sha256": "dce3386e9935b6df28b1b351ee87fa26b31dec9acc6f66ecb7ef051b94a84721",
+      "completion": [
+        "{\"suite\":\"pixelboat_compartments\",\"checks\":78020,\"relaxation_ticks\":12600,\"transfer_cycles\":10000,\"failures\":0}"
+      ]
+    },
+    {
+      "name": "pixelboat-compartments.log",
+      "bytes": 112,
+      "sha256": "dce3386e9935b6df28b1b351ee87fa26b31dec9acc6f66ecb7ef051b94a84721",
+      "completion": [
+        "{\"suite\":\"pixelboat_compartments\",\"checks\":78020,\"relaxation_ticks\":12600,\"transfer_cycles\":10000,\"failures\":0}"
+      ]
+    },
+    {
+      "name": "water-contracts.log",
+      "bytes": 19324,
+      "sha256": "30dc7205156950b7b58c98859dca8a584edcc369a47ad45bad58d7a2fbf17031",
+      "completion": [
+        "PASS push-observation-only substeps=8 workers=1,6 push=0,1024 by_mass=0,1",
+        "WAVE_BODY_BOUNDARY: seeds=2 runs=50 ticks=6000 scripted_waterline_crossings=350 relocations=438578 launches=26950 masked_refusals=6000 capacity_refusals=78442 paused_refusals=9204 region_changes=186 overfill_edits=150 drains=100 maximum_live=4096 parity=checkpoints failures=0",
+        "WORKBENCH_CANVAS PASS",
+        "PIXELBOATS_CANVAS_ADMISSION PASS checks=23 presets=7 principal_native_ticks=1 width=8192 height=1024 chunks=660 scope=construction_and_initial_schedule_not_voyage",
+        "PREPARED_MOVE PASS checks=168 actual_native_ticks=32",
+        "WAVE_CHECKPOINT PASS"
+      ]
+    },
+    {
+      "name": "water-sanitizers.log",
+      "bytes": 20530,
+      "sha256": "fb73afe1ccb731d10ee2765512e8c110b3856c68db82289062d9e18a3920dbc3",
+      "completion": [
+        "PASS boundary mode=2 seed=1 substeps=1 workers=1,2,4,6 ticks=120",
+        "PASS boundary mode=2 seed=1 substeps=3 workers=1,2,4,6 ticks=120",
+        "PASS push-observation-only substeps=8 workers=1,6 push=0,1024 by_mass=0,1",
+        "WAVE_BODY_BOUNDARY: seeds=2 runs=50 ticks=6000 scripted_waterline_crossings=350 relocations=438578 launches=26950 masked_refusals=6000 capacity_refusals=78442 paused_refusals=9204 region_changes=186 overfill_edits=150 drains=100 maximum_live=4096 parity=checkpoints failures=0",
+        "PREPARED_MOVE PASS checks=168 actual_native_ticks=32",
+        "WAVE_CHECKPOINT PASS"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Shared authored baseline, acknowledged edits, material-only Flatten, standalone persistence and live-session separation
 canonical-for: [shared-workbench-authoring-data, workbench-convergence-plan]
-last-reviewed: 2026-11-22
+last-reviewed: 2026-12-01
 related-documents: [../systems/explore001-generated-playable-maps.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, data-ownership-and-lifetimes.md, liquid-prepared-setup-and-receipts.md, ../operations/github-development-and-release.md]
 ---
 
@@ -265,13 +265,19 @@ row-major**: cell `(x,y)` starts at `2*(y*width+x)`. The live material catalogue
 remains IDs **0–131 except reserved 10**. A 16-bit file does not widen `Material`,
 change the eight-byte `PrecisionStorage` carrier or admit unsupported IDs.
 
-| Extent | Exact raw material bytes | Raw size |
+| Extent (height × width) | Exact raw material bytes | Raw size |
 |---|---:|---:|
 | 512 × 512 | 524,288 | 0.5 MiB |
 | 1024 × 1024 | 2,097,152 | 2 MiB |
 | 2048 × 2048 | 8,388,608 | 8 MiB |
+| 1024 × 8192 | 16,777,216 | 16 MiB |
 
-Each dimension is 512–2048 in multiples of 64. The file keeps existing named-start
+Each dimension is 512–8192 in multiples of 64, with at most 8,388,608
+cells in total. These are the shared finite-canvas limits in
+`native/include/cybersand/workbench_canvas.hpp` and
+`godot/scripts/workbench_canvas_limits.gd`; the rectangular principal Pixelboats
+world fits this same contract. Individual authoring and transaction budgets
+remain unchanged. The file keeps existing named-start
 path discovery (`user://workbench/setup-<name>.json`); its contents are explicitly
 sniffed for the binary magic before legacy JSON readers. No existing file is
 migrated merely by loading it.
@@ -281,7 +287,7 @@ migrated merely by loading it.
 | 0 | 8 bytes | `CYSFLAT` followed by zero |
 | 8 | uint32 LE | Container version 1 |
 | 12 | uint32 LE | Manifest length, at most 1 MiB |
-| 16 | uint32 LE | Plane length, exactly `2*width*height`, at most 8 MiB |
+| 16 | uint32 LE | Plane length, exactly `2*width*height`, at most 16 MiB |
 | 20 | 32 bytes | SHA-256 over manifest bytes followed by plane bytes |
 | 52 | UTF-8 JSON | Bounded manifest |
 | 52 + manifest length | uint16 LE array | Complete row-major stored material plane |
@@ -294,7 +300,9 @@ metadata. `starting_setup` retains the existing Setup-v2 schema. Post-Flatten
 edits are ordered overlays including Empty; they must not be compacted as a blank
 canvas. Existing 32,768-record, native reconstruction-work and 1 MiB metadata
 bounds remain; the dense plane is not disguised as rectangle edits. Maximum
-container size is **9 MiB + 52 bytes**.
+container size is **17 MiB + 52 bytes**. This material-only container remains
+distinct from the [Pixelboats live-voyage checkpoint](../systems/pixelboats-large-worlds.md#exact-runtime-checkpoint-ownership),
+which owns its separate physical-state payload and limits.
 
 Read validates version, exact keys, dimensions, lengths, complete checksum,
 current supported material IDs and the Setup metadata before preparation.
