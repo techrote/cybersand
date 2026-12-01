@@ -1,0 +1,73 @@
+name: Rapier synthesis retained delivery receipt
+
+on:
+  push:
+    branches: [integration/rapier-renaissance-synthesis-001]
+    paths: ['.github/workflows/rapier-synthesis-retained-receipt.yml']
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  inspect-retained-delivery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read exact retained Windows launch receipt
+        env:
+          GH_ACTIONS_READ_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import http.client
+          import io
+          import json
+          import os
+          import urllib.request
+          import urllib.parse
+          import zipfile
+
+          artifact = 15442697072
+          expected = "f7bbabbe84b3750f3761dca0213367bfcb27aaac3c60a4a9c564fe467ca92f21"
+          connection = http.client.HTTPSConnection("api.github.com", timeout=60)
+          connection.request("GET", f"/repos/techrote/cybersand/actions/artifacts/{artifact}/zip",
+              headers={"Authorization": "Bearer " + os.environ["GH_ACTIONS_READ_TOKEN"],
+                       "Accept": "application/vnd.github+json", "User-Agent": "CyberSand-retained-receipt"})
+          response = connection.getresponse()
+          if response.status != 302:
+              raise RuntimeError("Artifact redirect failed with HTTP " + str(response.status))
+          location = response.getheader("Location")
+          response.read()
+          connection.close()
+          if urllib.parse.urlsplit(location).scheme != "https":
+              raise RuntimeError("Artifact redirect is not HTTPS")
+          # New unauthenticated request: never forward the GitHub token to storage.
+          with urllib.request.urlopen(location, timeout=120) as stream:
+              payload = stream.read()
+          actual = hashlib.sha256(payload).hexdigest()
+          if actual != expected:
+              raise RuntimeError("Retained artifact SHA256 mismatch")
+          print(json.dumps({"artifact": artifact, "sha256": actual, "bytes": len(payload),
+                            "source": "e4a9b6e901f546a441ef5fa258e95a06e4571261"}))
+          with zipfile.ZipFile(io.BytesIO(payload)) as bundle:
+              if bundle.testzip() is not None:
+                  raise RuntimeError("Retained artifact ZIP integrity failure")
+              wanted = ["fresh-artifact-review.json", "fresh-zip-default-owner.process.json",
+                        "fresh-zip-default-owner.log"]
+              for suffix in wanted:
+                  names = [name for name in bundle.namelist() if name.endswith("/" + suffix)]
+                  if len(names) != 1:
+                      raise RuntimeError("Expected exactly one retained receipt: " + suffix)
+                  content = bundle.read(names[0]).decode("utf-8", errors="replace")
+                  if suffix == "fresh-artifact-review.json":
+                      value = json.loads(content)
+                      content = json.dumps({key: value[key] for key in [
+                          "source_commit", "archive_sha256", "ok", "error", "default_owner", "graphical"]
+                          if key in value}, indent=2)
+                  print("RAPIER_RETAINED_RECEIPT_BEGIN " + suffix)
+                  print(content[-65536:])
+                  print("RAPIER_RETAINED_RECEIPT_END " + suffix)
+          PY
