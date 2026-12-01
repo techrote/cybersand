@@ -217,6 +217,11 @@ void sweeps_and_refusal() {
           "rotational travel contributes to swept coverage and work");
     after.generation = 2;
     check(footprint(before, after, domain, true).status == Status::Invalid, "sweep cannot join different body generations");
+    Body tiny; tiny.center={64,32}; tiny.half={0.5,0.5}; tiny.angle=0.25*std::acos(-1.0);
+    check(footprint(tiny,tiny,domain,false).status==Status::NoCoverage,
+          "tiny rotated fragment with no covered cell centre is explicitly refused");
+    std::cout << "{\"type\":\"negative_result\",\"lane\":\"granular_solid\",\"case\":\"tiny_fragment_raster_gap\","
+              << "\"shape_area\":1,\"covered_cell_centres\":0,\"angle_degrees\":45,\"outcome\":\"no_coverage_refusal\"}\n";
     std::cout << "{\"type\":\"observation\",\"lane\":\"granular_solid\",\"case\":\"fast_thin_contact\","
               << "\"endpoint_hard_hits\":" << hard_hits(endpoint) << ",\"swept_hard_hits\":" << hard_hits(swept)
               << ",\"swept_samples\":" << swept.samples << ",\"affected_cells\":" << swept.count
@@ -232,7 +237,7 @@ struct Trajectory {
     std::uint32_t completed = 0;
 };
 Trajectory drive(World& world, Body body, const char* specimen, std::uint32_t ticks,
-                 std::uint32_t phase_offset = 0, bool emit_frames = true) {
+                 std::uint32_t phase_offset = 0, bool emit_frames = true, bool contact_band = true) {
     Trajectory result; result.body = body;
     constexpr double dt = 1.0 / 60.0, gravity = 92.0;
     for (std::uint32_t step = 0; step < ticks; ++step) {
@@ -242,9 +247,10 @@ Trajectory drive(World& world, Body body, const char* specimen, std::uint32_t ti
         if (body.center.y + body.half.y >= 90 || body.center.x - body.half.x <= 2 ||
             body.center.x + body.half.x >= 125) break;
         const auto coupling_start = Clock::now();
-        const auto contact = support(world, body, 16, 2, 0);
+        const auto contact = support(world, body, 16, 2, contact_band ? 1U : 0U);
         result.support_queries += contact.packing_calls;
-        if (contact.hits && body.velocity.y > 0.0) {
+        const bool gap_admitted = !contact_band || contact.mean_surface_y <= body.center.y + body.half.y + 0.5;
+        if (contact.hits && gap_admitted && body.velocity.y > 0.0) {
             const auto gravity_impulse = gravity * dt * body.mass;
             const auto yielding = gravity_impulse + std::max(0.0, body.velocity.y - gravity * dt) * body.mass * 0.18;
             const auto capacity = std::min(20.0, contact.represented_width * contact.fraction * 2.0);
@@ -279,9 +285,17 @@ Trajectory drive(World& world, Body body, const char* specimen, std::uint32_t ti
     return result;
 }
 void dynamics_and_friction() {
+    Body body; body.center = {45, 42}; body.half = {8, 4}; body.mass = 1.5; body.velocity.x = 8;
+    auto point_only = fixture(); fill(*point_only, {1, 50, 126, 45}, Material::Sand);
+    const auto original_amount = amount(*point_only, Material::Sand);
+    const auto rejected = drive(*point_only, body, "point_only_rejected", 180, 0, true, false);
+    check(rejected.body.center.y > 56, "retained negative: point-only support loses the external contact row");
+    check(amount(*point_only, Material::Sand) == original_amount, "failed support candidate still preserves material quantity");
+    std::cout << "{\"type\":\"negative_result\",\"lane\":\"granular_solid\",\"case\":\"point_only_support\","
+              << "\"final_y\":" << rejected.body.center.y << ",\"nominal_rest_y\":46,\"late_sink_cells\":" << rejected.body.center.y - 46
+              << ",\"conclusion\":\"Sampling only floor(bottom) loses the immediately external occupancy row; candidate rejected\"}\n";
     auto light = fixture(); fill(*light, {1, 50, 126, 45}, Material::Sand);
     const auto initial_count = amount(*light, Material::Sand);
-    Body body; body.center = {45, 42}; body.half = {8, 4}; body.mass = 1.5; body.velocity.x = 8;
     frame("light_ground_contact", *light, body, 0);
     const auto standing = drive(*light, body, "light_ground_contact", 180);
     check(standing.completed == 180 && std::isfinite(standing.body.center.y), "light proxy finishes stable finite trajectory");
@@ -339,6 +353,8 @@ void representation_transition() {
     check(amount(*world, Material::Wood) == 0 && aggregate.live && aggregate.count == 32,
           "cell authority transfers once with no duplicate material in World");
     check(close(aggregate.body.center.x, 24) && close(aggregate.body.center.y, 22), "aggregate COM reconstructed from membership");
+    for (auto p : source)
+        check(world->stored_temperature(p.x, p.y) == 200, "promoted thermal payload is not duplicated at its old empty source");
     for (std::size_t i = 0; i < aggregate.count; ++i)
         check(aggregate.members[i].origin_identity == 1001 && aggregate.members[i].member == i + 1,
               "member provenance survives outside cell authority");
@@ -360,7 +376,7 @@ void representation_transition() {
     const auto result = release(*world, aggregate, 1001, 1, loose, domain, 1002, true);
     check(result.status == Status::Ok && result.released == 8 && result.retained == 24,
           "damage partitions only the selected corner into cellular debris");
-    check(aggregate.live && aggregate.body.identity == 1002 && aggregate.body.generation == 1,
+    check(aggregate.live && aggregate.body.identity == 1002 && aggregate.body.generation == 2,
           "damaged coherent child has fresh identity");
     check(amount(*world, Material::Wood) + aggregate.count == 32, "partial fracture preserves complete quantity ledger");
     const auto momentum_error = length(result.before.momentum - result.after.momentum - result.explicitly_discarded_motion.momentum);
@@ -393,7 +409,7 @@ void representation_transition() {
     std::array<bool, 256> all_loose{}; all_loose.fill(true);
     check(release(*world, aggregate, 1001, 1, std::span<const bool>(all_loose.data(), aggregate.count), domain, 0, true).status == Status::Stale,
           "retired parent handle cannot release its child a second time");
-    const auto final = release(*world, aggregate, 1002, 1, std::span<const bool>(all_loose.data(), aggregate.count), domain, 0, true);
+    const auto final = release(*world, aggregate, 1002, 2, std::span<const bool>(all_loose.data(), aggregate.count), domain, 0, true);
     check(final.status == Status::Ok && !aggregate.live && final.released == 24, "remaining coherent body can return through an explicit final transition");
     check(amount(*world, Material::Wood) == 32 && payload_sum(*world, Material::Wood) == inventory,
           "closed cells-body-damaged-body-cells loop restores exact payload inventory");
@@ -433,6 +449,231 @@ void transition_refusals() {
     std::cout << "{\"type\":\"negative_result\",\"lane\":\"granular_solid\",\"case\":\"rotated_debris_alias\","
               << "\"angle_degrees\":45,\"members\":4,\"outcome\":\"blocked_before_writes\","
               << "\"conclusion\":\"Nearest-cell rasterization is not injective; relocation or retained body ownership is required\"}\n";
+    std::array<bool,4> one_loose{{false,true,false,false}};
+    check(release(*world,aggregate,2002,1,one_loose,domain,2003,true).status==Status::Blocked,
+          "debris cannot occupy a grid square overlapping retained coherent member geometry");
+    WorldConfig warmer_config; warmer_config.ambient_temperature=500;
+    World warmer(warmer_config); warmer.reserve_region(domain); warmer.reserve_temperature_region(domain);
+    warmer.configure_transient_obstacles(domain,true); warmer.set(20,20,Material::Wood);
+    warmer.set_temperature(20,20,900);
+    Aggregate warm_aggregate;
+    check(promote(warmer,water,domain,warm_aggregate,2004)==Status::Ok &&
+          warmer.stored_temperature(20,20)==500 && warm_aggregate.members[0].temperature==900,
+          "promotion uses actual World ambient and retains original body thermal payload");
+    auto lineage=fixture(false);
+    for (auto p:square) lineage->set(p.x,p.y,Material::Wood);
+    Aggregate ancestor;
+    check(promote(*lineage,square,domain,ancestor,3001)==Status::Ok,"lineage source promotion");
+    const std::array<bool,4> split_one{{true,false,false,false}};
+    check(release(*lineage,ancestor,3001,1,split_one,domain,3002,true).status==Status::Ok &&
+          ancestor.body.generation==2,"first child advances generation");
+    const std::array<bool,3> split_two{{true,false,false}};
+    check(release(*lineage,ancestor,3002,2,split_two,domain,3001,true).status==Status::Ok &&
+          ancestor.body.generation==3,"ancestor identity reuse cannot reuse ancestor generation");
+    const std::array<bool,2> split_final{{true,false}};
+    check(release(*lineage,ancestor,3001,1,split_final,domain,3003,true).status==Status::Stale,
+          "ancestor handle remains retired after identity reuse");
+    ancestor.body.generation=std::numeric_limits<std::uint64_t>::max();
+    const auto count_before_exhaustion=amount(*lineage,Material::Wood);
+    check(release(*lineage,ancestor,3001,ancestor.body.generation,split_final,domain,3003,true).status==Status::Exhausted &&
+          ancestor.count==2 && amount(*lineage,Material::Wood)==count_before_exhaustion &&
+          ancestor.body.generation==std::numeric_limits<std::uint64_t>::max(),
+          "generation exhaustion refuses before writes and never wraps");
+    auto long_world=fixture(false); const std::array<Pixel,2> long_source{{{20,20},{300,20}}};
+    for (auto p:long_source) long_world->set(p.x,p.y,Material::Wood);
+    Aggregate oversized_body;
+    check(promote(*long_world,long_source,{0,0,1024,96},oversized_body,4001)==Status::Invalid &&
+          !oversized_body.live && long_world->stored_material(20,20)==Material::Wood &&
+          long_world->stored_material(300,20)==Material::Wood,
+          "invalid derived aggregate extent refuses before source erasure");
+    auto unbalanced=fixture(false); const std::array<Pixel,4> broad{{{0,20},{1,20},{126,20},{127,20}}};
+    for (auto p:broad) unbalanced->set(p.x,p.y,Material::Wood);
+    Aggregate edge_parent;
+    check(promote(*unbalanced,broad,domain,edge_parent,4002)==Status::Ok,
+          "admissible broad parent created for child COM test");
+    const std::array<bool,4> offcentre_loss{{false,true,false,false}};
+    check(release(*unbalanced,edge_parent,4002,1,offcentre_loss,domain,4003,true).status==Status::Invalid &&
+          edge_parent.count==4 && edge_parent.body.identity==4002 &&
+          unbalanced->stored_material(1,20)==Material::Empty && amount(*unbalanced,Material::Wood)==0,
+          "invalid derived child extent refuses before debris writes or ownership transfer");
+}
+
+struct CrashReceipt {
+    Status status = Status::Invalid;
+    bool contact = false;
+    std::uint32_t endpoint_hits = 0, swept_hits = 0, sweep_samples = 0;
+    std::uint64_t affected_cells = 0, contact_search_reads = 0;
+    double first_contact_fraction = 0.0, collision_energy_dissipated = 0.0;
+    Vec requested_arrest{}, admitted_impulse{}, unapplied_request{}, wall_reaction{}, contact_point{};
+    Mechanics incoming{}, after_impulse{};
+    ReleaseReceipt transition{};
+};
+
+// A single finite ballistic/impact experiment. The normal is admitted only for
+// this fixture's exposed vertical wall and positive horizontal approach. This
+// is an authored collision/damage law, not a production rigid solver.
+CrashReceipt crash_once(World& world, Aggregate& body, double dt, std::uint32_t interval_limit) {
+    CrashReceipt out;
+    if (!body.live || !admitted(body.body) || dt <= 0.0 || dt > 0.1 ||
+        body.body.velocity.x <= 0.0 || body.body.velocity.y != 0.0 ||
+        body.body.angle != 0.0 || body.body.angular_velocity != 0.0) return out;
+    const auto initial = body.body;
+    auto predicted = initial; predicted.center = initial.center + initial.velocity * dt;
+    const auto sweep = footprint(initial, predicted, domain, true, Footprint::capacity, interval_limit);
+    out.status = sweep.status;
+    if (sweep.status != Status::Ok) return out;
+    out.sweep_samples = sweep.samples; out.affected_cells = sweep.count;
+    const auto count_hard = [&](const Footprint& plan, bool contact_search = false) {
+        std::uint32_t hits = 0;
+        for (std::size_t i = 0; i < plan.count; ++i) {
+            if (contact_search) ++out.contact_search_reads;
+            const auto p = plan.cells[i];
+            hits += MaterialRules::is_hard_surface(world.stored_material(p.x, p.y));
+        }
+        return hits;
+    };
+    out.endpoint_hits = count_hard(footprint(initial, predicted, domain, false));
+    out.swept_hits = count_hard(sweep);
+    if (out.swept_hits == 0) { body.body = predicted; return out; }
+    Body last_clear = initial, contact_pose = initial;
+    bool found = false;
+    for (std::uint32_t i = 0; i < sweep.samples; ++i) {
+        const double t = sweep.samples == 1 ? 1.0 : static_cast<double>(i) / (sweep.samples - 1);
+        auto candidate = initial;
+        candidate.center = initial.center * (1.0 - t) + predicted.center * t;
+        const auto local = footprint(candidate, candidate, domain, false);
+        if (local.status != Status::Ok) { out.status = local.status; return out; }
+        if (count_hard(local, true) != 0) {
+            if (i == 0) { out.status = Status::Blocked; return out; }
+            contact_pose = candidate; out.first_contact_fraction = t; found = true; break;
+        }
+        last_clear = candidate;
+    }
+    if (!found) { out.status = Status::Invalid; return out; }
+    const auto contact_mask = footprint(contact_pose, contact_pose, domain, false);
+    std::uint32_t face_count = 0;
+    for (std::size_t i = 0; i < contact_mask.count; ++i) {
+        const auto p = contact_mask.cells[i];
+        if (!MaterialRules::is_hard_surface(world.stored_material(p.x, p.y))) continue;
+        if (MaterialRules::is_hard_surface(world.stored_material(p.x - 1, p.y))) {
+            out.status = Status::Invalid; return out;
+        }
+        out.contact_point = out.contact_point + Vec{static_cast<double>(p.x), static_cast<double>(p.y) + 0.5};
+        ++face_count;
+    }
+    if (face_count == 0) { out.status = Status::Invalid; return out; }
+    out.contact_point = out.contact_point / face_count;
+    out.contact = true;
+    // Last-clear placement is a declared <=1-cell sampling uncertainty, not an
+    // exact TOI or a claim that the capped impulse completely arrests the body.
+    body.body = last_clear;
+    out.incoming = mechanics(body);
+    out.requested_arrest = {-body.body.mass * body.body.velocity.x, 0};
+    constexpr double impulse_budget = 5120.0, energy_per_debris_unit = 500000.0;
+    out.admitted_impulse = {std::max(-impulse_budget, out.requested_arrest.x), 0};
+    out.unapplied_request = out.requested_arrest - out.admitted_impulse;
+    out.wall_reaction = out.admitted_impulse * -1.0;
+    body.body.velocity = body.body.velocity + out.admitted_impulse / body.body.mass;
+    out.after_impulse = mechanics(body);
+    out.collision_energy_dissipated = out.incoming.energy - out.after_impulse.energy;
+    const auto damage = std::min<std::size_t>({8, body.count - 1,
+        static_cast<std::size_t>(std::max(0.0, std::floor(out.collision_energy_dissipated / energy_per_debris_unit)))});
+    if (damage == 0) return out;
+    std::array<std::size_t, Aggregate::capacity> order{};
+    for (std::size_t i = 0; i < body.count; ++i) order[i] = i;
+    std::sort(order.begin(), order.begin() + static_cast<std::ptrdiff_t>(body.count), [&](std::size_t a, std::size_t b) {
+        const auto ax = body.members[a].local.x, bx = body.members[b].local.x;
+        return ax != bx ? ax > bx : a < b;
+    });
+    std::array<bool, Aggregate::capacity> loose{};
+    for (std::size_t i = 0; i < damage; ++i) loose[order[i]] = true;
+    out.transition = release(world, body, initial.identity, initial.generation,
+        std::span<const bool>(loose.data(), body.count), domain, 5002, true);
+    out.status = out.transition.status;
+    return out;
+}
+
+void connected_high_speed_impact() {
+    auto prepare = [](World& world, Aggregate& aggregate, bool wall) {
+        std::array<Pixel,32> source{};
+        for (std::size_t i=0;i<source.size();++i) {
+            source[i]={20+static_cast<std::int64_t>(i%8),20+static_cast<std::int64_t>(i/8)};
+            const auto p=source[i];
+            (void)world.set_cell_state(p.x,p.y,Material::Wood,static_cast<std::uint16_t>(i+1),
+                                        static_cast<std::uint8_t>(i%8));
+            world.set_temperature(p.x,p.y,static_cast<std::int16_t>(300+i));
+        }
+        check(promote(world,source,domain,aggregate,5001)==Status::Ok,"ballistic structure promotion");
+        aggregate.body.center={40,40}; aggregate.body.velocity={1440,0};
+        if (wall) fill(world,{64,28,1,28},Material::SteelPlate);
+        (void)world.tick();
+    };
+    constexpr double dt=1.0/30.0;
+    auto empty=fixture(); Aggregate control; prepare(*empty,control,false);
+    const auto no_contact=crash_once(*empty,control,dt,64);
+    check(no_contact.status==Status::Ok && !no_contact.contact && no_contact.swept_hits==0 &&
+          control.count==32 && control.body.identity==5001 && control.body.generation==1 &&
+          close(control.body.center.x,88) && amount(*empty,Material::Wood)==0,
+          "same fast motion without native obstacle cannot trigger damage or material release");
+    auto world=fixture(); Aggregate body; prepare(*world,body,true);
+    const auto old_hash=world->content_hash(); const auto old_pose=body.body;
+    const auto insufficient=crash_once(*world,body,dt,8);
+    check(insufficient.status==Status::TooFast && !insufficient.contact && body.count==32 &&
+          body.body.identity==old_pose.identity && body.body.generation==old_pose.generation &&
+          close(body.body.center.x,old_pose.center.x) && close(body.body.velocity.x,old_pose.velocity.x) &&
+          world->content_hash()==old_hash,"insufficient sweep budget refuses before body motion or cell writes");
+    frame("high_speed_impact_before",*world,body.body,0);
+    const auto start=Clock::now(); const auto impact=crash_once(*world,body,dt,64);
+    const auto coupling_us=std::chrono::duration<double,std::micro>(Clock::now()-start).count();
+    check(impact.status==Status::Ok && impact.contact && impact.endpoint_hits==0 && impact.swept_hits>0,
+          "actual native thin-wall sweep contact triggers the connected impact specimen");
+    check(impact.transition.released==8 && body.count==24 && body.body.identity==5002 &&
+          body.body.generation==2 && amount(*world,Material::Wood)==8,
+          "contact-driven finite damage releases only front members and retains one coherent child");
+    check(amount(*world,Material::Wood)+body.count==32 && amount(*world,Material::SteelPlate)==28,
+          "connected crash preserves source material and native obstacle quantity");
+    const auto after=mechanics(body);
+    const auto p_error=length(impact.incoming.momentum-after.momentum-
+        impact.transition.explicitly_discarded_motion.momentum-impact.wall_reaction);
+    const auto angular_error=std::abs(impact.incoming.angular_momentum-after.angular_momentum-
+        impact.transition.explicitly_discarded_motion.angular_momentum-cross(impact.contact_point,impact.wall_reaction));
+    const auto energy_error=std::abs(impact.incoming.energy-after.energy-
+        impact.transition.explicitly_discarded_motion.energy-impact.collision_energy_dissipated);
+    check(p_error<1e-8 && angular_error<1e-7 && energy_error<1e-6,
+          "crash ledger closes across retained body, explicit debris motion loss and fixed obstacle reservoir");
+    check(close(impact.requested_arrest.x,impact.admitted_impulse.x+impact.unapplied_request.x),
+          "requested arrest beyond impulse capacity is explicitly unapplied rather than silently absorbed");
+    std::array<bool,32> seen{};
+    for(std::size_t i=0;i<body.count;++i) {
+        const auto id=static_cast<std::size_t>(body.members[i].member-1);
+        check(id<seen.size() && !seen[id] && body.members[i].origin_identity==5001,
+              "surviving crash members retain distinct source provenance"); seen[id]=true;
+    }
+    for(std::size_t i=0;i<impact.transition.released;++i) {
+        const auto id=static_cast<std::size_t>(impact.transition.released_members[i]-1);
+        const auto target=impact.transition.destinations[i];
+        check(id<seen.size() && !seen[id] && world->stored_material(target.x,target.y)==Material::Wood &&
+              world->stored_state_a(target.x,target.y)==id+1 && world->stored_state_b(target.x,target.y)==id%8 &&
+              world->stored_temperature(target.x,target.y)==300+static_cast<std::int16_t>(id),
+              "crash debris has exact source identity and stored payload"); seen[id]=true;
+    }
+    check(std::all_of(seen.begin(),seen.end(),[](bool value){return value;}),"crash membership partitions source exactly once");
+    std::cout << "{\"type\":\"observation\",\"lane\":\"granular_solid\",\"case\":\"connected_high_speed_impact\","
+              << "\"backend\":\"ballistic scalar host plus real native World obstacle\",\"speed_cells_s\":1440,\"dt\":"<<dt
+              << ",\"travel_cells\":48,\"endpoint_hard_hits\":"<<impact.endpoint_hits<<",\"swept_hard_hits\":"<<impact.swept_hits
+              << ",\"sweep_samples\":"<<impact.sweep_samples<<",\"affected_cells\":"<<impact.affected_cells
+              << ",\"contact_search_reads\":"<<impact.contact_search_reads<<",\"first_contact_fraction\":"<<impact.first_contact_fraction
+              << ",\"requested_impulse_x\":"<<impact.requested_arrest.x<<",\"admitted_impulse_x\":"<<impact.admitted_impulse.x
+              << ",\"unapplied_requested_impulse_x\":"<<impact.unapplied_request.x<<",\"fixed_wall_reaction_x\":"<<impact.wall_reaction.x
+              << ",\"collision_energy_dissipated\":"<<impact.collision_energy_dissipated<<",\"energy_per_debris_unit\":500000,\"maximum_damage_units\":8"
+              << ",\"source_cells\":32,\"cellular_debris\":8,\"coherent_members\":24,\"quantity_delta\":0"
+              << ",\"retired_identity\":5001,\"child_identity\":5002,\"child_generation\":2,\"retained_vx\":"<<body.body.velocity.x
+              << ",\"debris_discarded_px\":"<<impact.transition.explicitly_discarded_motion.momentum.x
+              << ",\"debris_discarded_energy\":"<<impact.transition.explicitly_discarded_motion.energy
+              << ",\"momentum_accounting_error\":"<<p_error<<",\"angular_momentum_accounting_error\":"<<angular_error
+              << ",\"energy_accounting_error\":"<<energy_error<<",\"coupling_us\":"<<coupling_us
+              << ",\"policy\":\"declared finite impact/damage law; fixed obstacle reservoir; no Rapier or exact TOI claim\"}\n";
+    frame("high_speed_impact_after",*world,body.body,1);
 }
 
 double percentile(std::vector<double> samples, double q) {
@@ -452,7 +693,7 @@ void benchmarks() {
         }
         const auto witness=support(*world,body,probes,2,2);
         std::cout<<"{\"type\":\"benchmark\",\"lane\":\"granular_solid\",\"case\":\"support_quadrature\",\"probes_per_body\":"<<probes
-                 <<",\"packing_calls\":"<<witness.packing_calls<<",\"maximum_internal_material_reads\":"<<witness.packing_calls*10U
+                 <<",\"packing_calls\":"<<witness.packing_calls<<",\"maximum_internal_material_reads\":"<<witness.packing_calls*11U
                  <<",\"median_us\":"<<percentile(batches,0.5)<<",\"p95_us\":"<<percentile(batches,0.95)
                  <<",\"batch_count\":9,\"calls_per_batch\":512,\"timing_scope\":\"native support query only; no World tick, mask, fixture or rigid step\"}\n";
     }
@@ -502,6 +743,7 @@ int main() {
     test("ground_proxy_dynamics",dynamics_and_friction);
     test("representation_transition",representation_transition);
     test("transition_refusals",transition_refusals);
+    test("connected_high_speed_impact",connected_high_speed_impact);
     test("cost_measurements",benchmarks);
     std::cout<<"{\"type\":\"summary\",\"lane\":\"granular_solid\",\"cases\":"<<cases<<",\"checks\":"<<checks
              <<",\"failures\":"<<failures<<",\"pass\":"<<(failures==0?"true":"false")<<"}\n";

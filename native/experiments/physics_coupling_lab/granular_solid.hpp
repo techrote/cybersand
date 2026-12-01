@@ -67,7 +67,7 @@ inline bool contains(const Body& b, Pixel p) {
     return std::abs(local.x) < b.half.x && std::abs(local.y) < b.half.y;
 }
 
-enum class Status : std::uint8_t { Ok, Invalid, Capacity, Outside, TooFast, Stale, Blocked, MotionPolicy };
+enum class Status : std::uint8_t { Ok, Invalid, Capacity, Outside, TooFast, Stale, Blocked, MotionPolicy, Exhausted, NoCoverage };
 inline const char* name(Status s) {
     switch (s) {
     case Status::Ok: return "ok";
@@ -78,6 +78,8 @@ inline const char* name(Status s) {
     case Status::Stale: return "stale";
     case Status::Blocked: return "blocked";
     case Status::MotionPolicy: return "motion_policy";
+    case Status::Exhausted: return "exhausted";
+    case Status::NoCoverage: return "no_coverage";
     }
     return "invalid";
 }
@@ -106,6 +108,9 @@ inline Footprint footprint(const Body& prior, const Body& current, RectI64 domai
     const auto travel = length(current.center - prior.center) +
         std::max(length(current.half), length(prior.half)) * std::abs(angle_delta) +
         length(current.half - prior.half);
+    if (!std::isfinite(travel) || travel > 1'000'000.0) {
+        result.status = Status::TooFast; return result;
+    }
     const auto intervals = swept ? static_cast<std::uint32_t>(std::ceil(travel)) : 0U;
     if (intervals > interval_limit) { result.status = Status::TooFast; return result; }
     result.samples = intervals + 1U;
@@ -156,11 +161,14 @@ inline Footprint footprint(const Body& prior, const Body& current, RectI64 domai
         for (std::int64_t x = 0; x < width; ++x)
             if (seen[static_cast<std::size_t>(y * width + x)])
                 result.cells[result.count++] = {x + x0, y + y0};
+    if (result.count == 0) result.status = Status::NoCoverage;
     return result;
 }
 inline bool install(World& world, const Footprint& mask, std::uint16_t body_id = 1) {
     if (mask.status != Status::Ok || world.has_failed() || world.is_tick_in_progress() ||
         body_id == 0 || body_id > World::kMaximumTransientBodies) return false;
+    for (std::size_t i = 0; i < mask.count; ++i)
+        if (world.transient_obstacle_at(mask.cells[i].x, mask.cells[i].y) != 0) return false;
     for (std::size_t i = 0; i < mask.count; ++i)
         if (!world.set_transient_obstacle(mask.cells[i].x, mask.cells[i].y, body_id)) return false;
     return true;
@@ -194,6 +202,7 @@ inline Support support(const World& world, const Body& body, std::uint32_t probe
             const auto t = (x - a.x) / (b.x - a.x);
             bottom = std::max(bottom, a.y + t * (b.y - a.y));
         }
+        if (!std::isfinite(bottom)) { result.status = Status::Invalid; return result; }
         const auto cell_x = static_cast<std::int64_t>(std::floor(x));
         const auto bottom_cell = static_cast<std::int64_t>(std::floor(bottom));
         for (std::int64_t y = bottom_cell - search_above; y <= bottom_cell + search_below; ++y) {
@@ -220,7 +229,9 @@ struct Displacement {
 };
 inline bool legal_path(const World& world, Pixel from, Pixel to, std::uint16_t own,
                        RectI64 domain, Displacement& metrics) {
+    if (!admitted_domain(domain) || !inside(domain, from) || !inside(domain, to)) return false;
     const auto dx = static_cast<double>(to.x - from.x), dy = static_cast<double>(to.y - from.y);
+    if (std::max(std::abs(dx), std::abs(dy)) > 8.0) return false;
     const auto steps = static_cast<int>(std::ceil(std::max(std::abs(dx), std::abs(dy)) * 2.0));
     for (int i = 1; i <= steps; ++i) {
         const auto t = static_cast<double>(i) / steps;
@@ -240,7 +251,7 @@ inline Displacement displace(World& world, const Body& body, const Footprint& ma
                              RectI64 domain, std::uint32_t source_limit = 64,
                              std::uint32_t radius = 8, std::uint16_t body_id = 1) {
     Displacement result;
-    if (mask.status != Status::Ok || !admitted(body) || source_limit > 256 || radius > 8 ||
+    if (mask.status != Status::Ok || !admitted(body) || !admitted_domain(domain) || source_limit > 256 || radius > 8 ||
         world.has_failed() || world.is_tick_in_progress()) return result;
     for (std::size_t i = 0; i < mask.count; ++i) {
         const auto from = mask.cells[i];
@@ -359,20 +370,37 @@ inline Status promote(World& world, std::span<const Pixel> source, RectI64 domai
         staged.body.half.x = std::max(staged.body.half.x, std::abs(staged.members[i].local.x) + 0.5);
         staged.body.half.y = std::max(staged.body.half.y, std::abs(staged.members[i].local.y) + 0.5);
     }
-    for (auto p : source) world.set(p.x, p.y, Material::Empty);
+    if (!admitted(staged.body)) return Status::Invalid;
+    for (auto p : source) {
+        world.set(p.x, p.y, Material::Empty);
+        // Reset the empty source to its actual World ambient rather than
+        // leaving a second thermal payload or assuming a global default.
+        world.set_temperature(p.x, p.y, world.config().ambient_temperature);
+    }
     aggregate = staged;
     return Status::Ok;
 }
 
 struct ReleaseReceipt {
     Status status = Status::Ok;
-    std::uint64_t retired_identity = 0, retired_generation = 0, child_identity = 0;
+    std::uint64_t retired_identity = 0, retired_generation = 0, child_identity = 0, child_generation = 0;
     std::uint32_t released = 0, retained = 0;
     std::array<std::uint64_t, Aggregate::capacity> released_members{};
     std::array<Pixel, Aggregate::capacity> destinations{};
     Mechanics before{}, after{}, explicitly_discarded_motion{};
     double maximum_position_error = 0.0;
 };
+inline bool overlaps_retained_square(Pixel destination, Vec retained_center, double angle) {
+    // Four separating axes for one grid square and one rotated member square.
+    // The 1e-10 boundary tolerance is a declared laboratory geometry tolerance,
+    // not a production collision-separation admission rule.
+    const auto delta = Vec{static_cast<double>(destination.x) + 0.5,
+                           static_cast<double>(destination.y) + 0.5} - retained_center;
+    const auto local = rotate(delta, -angle);
+    const auto reach = 0.5 + 0.5 * (std::abs(std::cos(angle)) + std::abs(std::sin(angle))) - 1e-10;
+    return std::abs(delta.x) < reach && std::abs(delta.y) < reach &&
+           std::abs(local.x) < reach && std::abs(local.y) < reach;
+}
 inline ReleaseReceipt release(World& world, Aggregate& parent, std::uint64_t expected_identity,
                               std::uint64_t expected_generation, std::span<const bool> loose,
                               RectI64 domain, std::uint64_t child_identity,
@@ -384,7 +412,7 @@ inline ReleaseReceipt release(World& world, Aggregate& parent, std::uint64_t exp
         !admitted(parent.body)) { result.status = Status::Invalid; return result; }
     result.before = mechanics(parent);
     Aggregate child; child.body = parent.body;
-    child.body.identity = child_identity; child.body.generation = 1;
+    child.body.identity = child_identity;
     child.body.center = {};
     for (std::size_t i = 0; i < parent.count; ++i) {
         const auto& member = parent.members[i];
@@ -403,6 +431,10 @@ inline ReleaseReceipt release(World& world, Aggregate& parent, std::uint64_t exp
         if (!inside(domain, destination)) { result.status = Status::Outside; return result; }
         for (std::size_t j = 0; j < result.released; ++j)
             if (destination == result.destinations[j]) { result.status = Status::Blocked; return result; }
+        for (std::size_t j = 0; j < parent.count; ++j)
+            if (!loose[j] && overlaps_retained_square(destination, world_position(parent, parent.members[j]), parent.body.angle)) {
+                result.status = Status::Blocked; return result;
+            }
         if (world.stored_material(destination.x, destination.y) != Material::Empty ||
             world.transient_obstacle_at(destination.x, destination.y) != 0) {
             result.status = Status::Blocked; return result;
@@ -412,6 +444,7 @@ inline ReleaseReceipt release(World& world, Aggregate& parent, std::uint64_t exp
         result.maximum_position_error = std::max(result.maximum_position_error,
             length(Vec{static_cast<double>(destination.x) + 0.5, static_cast<double>(destination.y) + 0.5} - position));
         auto& loss = result.explicitly_discarded_motion;
+        // loss.mass counts released cell-owned material; it is not a mass sink.
         loss.mass += 1.0;
         loss.momentum = loss.momentum + velocity;
         loss.angular_momentum += cross(position, velocity) + parent.body.angular_velocity / 6.0;
@@ -421,6 +454,10 @@ inline ReleaseReceipt release(World& world, Aggregate& parent, std::uint64_t exp
         result.status = Status::Invalid; return result;
     }
     if (child.count) {
+        if (parent.body.generation == std::numeric_limits<std::uint64_t>::max()) {
+            result.status = Status::Exhausted; return result;
+        }
+        child.body.generation = parent.body.generation + 1;
         child.live = true;
         child.body.mass = static_cast<double>(child.count);
         child.body.center = child.body.center / static_cast<double>(child.count);
@@ -432,6 +469,7 @@ inline ReleaseReceipt release(World& world, Aggregate& parent, std::uint64_t exp
             child.body.half.x = std::max(child.body.half.x, std::abs(child.members[i].local.x) + 0.5);
             child.body.half.y = std::max(child.body.half.y, std::abs(child.members[i].local.y) + 0.5);
         }
+        if (!admitted(child.body)) { result.status = Status::Invalid; return result; }
     }
     std::size_t written = 0;
     for (std::size_t i = 0; i < parent.count; ++i) if (loose[i]) {
@@ -446,6 +484,7 @@ inline ReleaseReceipt release(World& world, Aggregate& parent, std::uint64_t exp
     }
     result.retired_identity = parent.body.identity; result.retired_generation = parent.body.generation;
     result.child_identity = child.live ? child.body.identity : 0;
+    result.child_generation = child.live ? child.body.generation : 0;
     result.retained = static_cast<std::uint32_t>(child.count);
     parent = child;
     result.after = mechanics(parent);

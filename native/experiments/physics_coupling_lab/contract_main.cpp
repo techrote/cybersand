@@ -26,6 +26,11 @@ bool near(double a, double b) { return std::abs(a - b) < 1e-10; }
 
 void run_contract_cases() {
     FrameToken token;
+    auto invalid_token = token;
+    invalid_token.session = 0;
+    ReplyGate invalid_gate(invalid_token);
+    check(invalid_gate.accept(invalid_token, 1.0 / 60) == ReplyStatus::Invalid,
+          "zero identity accepted");
     ReplyGate gate(token);
     auto stale = token;
     for (int field = 0; field < 7; ++field) {
@@ -42,6 +47,7 @@ void run_contract_cases() {
         check(gate.accept(stale, 1.0 / 60) == ReplyStatus::Stale, "stale identity applied");
     }
     check(gate.accept(token, 0) == ReplyStatus::Invalid, "zero interval accepted");
+    check(gate.accept(token, 1.0 / 30) == ReplyStatus::Invalid, "wrong observation interval accepted");
     check(gate.accept(token, std::numeric_limits<double>::quiet_NaN()) == ReplyStatus::Invalid,
           "NaN interval accepted");
     check(gate.accept(token, 1.0 / 60) == ReplyStatus::Accepted, "fresh response refused");
@@ -54,12 +60,21 @@ void run_contract_cases() {
     check(near(length(wrench.impulse), 0) && near(wrench.angular_impulse, -24),
           "force couple lost its torque");
     auto capped = cap_wrench(wrench, 10, 12);
+    check(capped.valid, "finite wrench refused");
+    check(!cap_wrench(wrench, -1, 12).valid, "invalid cap became a zero impulse");
     check(near(capped.scale, 0.5) && near(capped.admitted.angular_impulse, -12),
           "angular capacity wrong");
     check(near(capped.discarded.angular_impulse, -12), "unreported cap loss");
     const auto equal_opposite = Wrench{wrench.impulse * -1, -wrench.angular_impulse};
     check(near(equal_opposite.angular_impulse + wrench.angular_impulse, 0), "reaction imbalance");
     result("point_response_torque_and_cap_ledger", ",\"raw_angular_impulse\":-24,\"accepted\":-12,\"discarded\":-12,\"cellular_momentum_deposition\":false");
+
+    for (int hz : {15, 30, 60, 120}) {
+        double accumulated = 0;
+        for (int i = 0; i < hz; ++i) accumulated += 12.0 / hz;
+        check(near(accumulated, 12), "force integral depends on update frequency");
+    }
+    result("elapsed_interval_force_integral", ",\"rates_hz\":[15,30,60,120],\"impulse_after_one_second\":12");
 
     World world;
     world.reserve_region({0, 0, 128, 128});
@@ -121,6 +136,20 @@ void run_contract_cases() {
     auto invalid = sample_sweep(world, before, {{std::numeric_limits<double>::infinity(), 0}, 0}, points, {});
     check(invalid.coverage == Coverage::Invalid, "infinite geometry admitted");
     result("bounds_angular_travel_and_capacity_refusal");
+
+    world.set(60, 62, Material::SteelPlate);
+    const std::array<Vec2, 1> rotating_tip{{{3, 0}}};
+    auto hidden_turn = sample_sweep(world, {{60, 60}, 0}, {{60, 60}, 0}, rotating_tip, {});
+    auto witnessed_turn = sample_sweep(world, {{60, 60}, 0}, {{60, 60}, 0}, rotating_tip,
+                                      {}, {}, false, 2 * std::numbers::pi);
+    check(hidden_turn.hits == 0 && hidden_turn.shortest_arc_assumed, "full-turn negative changed");
+    check(witnessed_turn.hits > 0 && !witnessed_turn.shortest_arc_assumed,
+          "unwrapped full-turn path was not charged and sampled");
+    check(sample_sweep(world, {{60, 60}, 0}, {{60, 60}, 0}, rotating_tip,
+                       {}, {}, false, 0.5).coverage == Coverage::Invalid,
+          "inconsistent motion witness accepted");
+    result("retained_full_turn_alias_and_motion_witness", ",\"unwitnessed_hits\":0,\"witnessed_hits\":" +
+           std::to_string(witnessed_turn.hits) + ",\"witnessed_reads\":" + std::to_string(witnessed_turn.cell_reads));
 
     constexpr int batches = 25, iterations = 400;
     std::vector<double> timings;

@@ -145,22 +145,33 @@ void corrosion_release_deposit() {
         pending_energy+=p.energy;
     }
     require(body.energy+pending_energy==initial_energy,"released energy stays accounted");
-    std::array<Point,8> blocked{};
-    for(std::size_t i=0;i<blocked.size();++i) {
-        blocked[i]={30+static_cast<std::int64_t>(i),30};world.set(blocked[i].x,blocked[i].y,Material::Wall);
-    }
+    const std::array<Point,10> destinations{{{12,10},{13,10},{12,11},{13,11},{11,10},
+        {14,10},{11,11},{14,11},{12,9},{13,9}}};
+    const std::span<const Point> blocked(destinations.data(),8);
+    for(const auto p:blocked) world.set(p.x,p.y,Material::Wall);
     auto result=deposit(world,body,blocked);
     require(result.transfers==0 && body.pending_count==10,"blocked release keeps pending ownership");
+    for(const auto p:blocked) world.set(p.x,p.y,Material::Empty);
     std::int64_t emitted_energy=0,quantization=0;
+    Vec uninstalled_momentum;
+    double maximum_displacement=0;
     for(int batch=0;batch<2;++batch) {
-        std::array<Point,8> free{};
-        for(std::size_t i=0;i<free.size();++i) free[i]={30+static_cast<std::int64_t>(i),40+batch};
+        const std::span<const Point> free(destinations.data()+batch*8,batch==0?8U:2U);
         result=deposit(world,body,free);
         emitted_energy+=result.emitted_energy;quantization+=result.quantization_energy;
+        uninstalled_momentum=uninstalled_momentum+result.uninstalled_momentum;
+        maximum_displacement=std::max(maximum_displacement,result.maximum_displacement);
     }
     require(body.pending_count==0 && body.emitted_units==10 && body.accounted_units()==20,"debris complete quantity");
     require(body.energy+emitted_energy==initial_energy,"body and emitted heat ledger");
-    require(quantization>=0 && quantization<10*body.heat_capacity_per_unit,"explicit thermal quantization residue");
+    std::int64_t native_energy=0;
+    for(const auto p:destinations) {
+        require(world.stored_material(p.x,p.y)==Material::Dust,"actual deposited native product");
+        native_energy+=world.stored_temperature(p.x,p.y); // declared destination capacity 1
+    }
+    require(body.energy+native_energy+quantization==initial_energy,"native deposited energy matches next-step heat sampler");
+    require(close(uninstalled_momentum.x,20) && close(uninstalled_momentum.y,40),"uninstalled solid-cell momentum reported");
+    require(maximum_displacement<=2,"nearby raster deposit displacement explicit");
     require(world.set_cell_state(50,50,Material::Acid,48,0),"invalid body control acid");
     auto invalid=body;invalid.velocity.x=std::numeric_limits<double>::quiet_NaN();
     const std::array<Contact,1> acid{{capture(world,{50,50},1)}};
@@ -171,7 +182,10 @@ void corrosion_release_deposit() {
         <<"\"initial_units\":20,\"rigid_units\":"<<body.units<<",\"cellular_debris_units\":"<<body.emitted_units
         <<",\"pending_units\":0,\"material_residual\":"<<static_cast<std::int64_t>(body.accounted_units())-20
         <<",\"energy_residual\":"<<body.energy+emitted_energy-initial_energy
-        <<",\"thermal_quantization_residue\":"<<quantization<<",\"acid_strength_consumed\":240}\n";
+        <<",\"thermal_quantization_residue\":"<<quantization
+        <<",\"uninstalled_native_momentum\":["<<uninstalled_momentum.x<<","<<uninstalled_momentum.y
+        <<"],\"maximum_deposition_displacement\":"<<maximum_displacement
+        <<",\"native_deposit_heat_capacity\":1,\"acid_strength_consumed\":240}\n";
     pass("corrosion_transform_velocity_identity_and_blocked_release");
 }
 
@@ -269,6 +283,7 @@ void roots_crush_and_regrowth() {
         require(world.set_transient_obstacle(40+i,40,1),"heavy proxy occupancy");
         foliage[static_cast<std::size_t>(i)]=capture(world,{40+i,40},1);
     }
+    require(world.set_transient_obstacle(49,40,1),"empty cell under moving proxy for regrowth witness");
     Limits limit;limit.writes=3;
     const auto masked=crush(world,foliage,1,2,limit);
     require(masked.transfers==0 && masked.deferred==8 && masked.skipped_masked==8,
@@ -284,6 +299,7 @@ void roots_crush_and_regrowth() {
     require(world.set_cell_state(regrowth.x,regrowth.y,Material::Plant,8,0),"new finite regrowth budget");
     for(int i=0;i<8;++i) regrowth=grow(world,regrowth,-1).next;
     require(regrowth.y<40,"regrowth after occupancy removed");
+    require(world.stored_material(49,40)==Material::Plant,"growth enters the actual vacated occupancy cell");
     std::cout<<"{\"kind\":\"specimen\",\"lane\":\"reactive\",\"name\":\"roots_foliage_and_regrowth\","
         <<"\"root_growth_cells\":"<<grown<<",\"crush_contacts\":8,\"crushed_cells\":3,"
         <<"\"deferred_cells\":5,\"masked_writes_deferred\":8,\"quantity_residual\":0,\"new_regrowth_budget\":8}\n";

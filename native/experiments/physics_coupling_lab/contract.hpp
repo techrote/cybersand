@@ -11,6 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <numbers>
+#include <optional>
 #include <span>
 
 namespace coupling_lab {
@@ -42,11 +43,18 @@ struct FrameToken {
 enum class ReplyStatus { Accepted, Stale, Duplicate, Invalid };
 class ReplyGate {
     FrameToken expected_;
+    double expected_dt_;
     bool consumed_ = false;
 public:
-    explicit ReplyGate(FrameToken expected) : expected_(expected) {}
+    explicit ReplyGate(FrameToken expected, double dt = 1.0 / 60)
+        : expected_(expected), expected_dt_(dt) {}
     ReplyStatus accept(FrameToken observed, double dt) {
-        if (!std::isfinite(dt) || dt <= 0 || dt > 1) return ReplyStatus::Invalid;
+        if (expected_.session == 0 || expected_.world_generation == 0 ||
+            expected_.body_id == 0 || expected_.body_generation == 0 ||
+            expected_.geometry_revision == 0 || expected_.sample == 0)
+            return ReplyStatus::Invalid;
+        if (!std::isfinite(dt) || dt <= 0 || dt > 1 || !std::isfinite(expected_dt_) ||
+            std::abs(dt - expected_dt_) > 1e-12) return ReplyStatus::Invalid;
         if (!(observed == expected_)) return ReplyStatus::Stale;
         if (consumed_) return ReplyStatus::Duplicate;
         consumed_ = true;
@@ -62,11 +70,11 @@ struct Wrench {
         angular_impulse += cross(world_point - centre, value);
     }
 };
-struct CappedWrench { Wrench admitted, discarded; double scale = 1; };
+struct CappedWrench { Wrench admitted, discarded; double scale = 1; bool valid = false; };
 inline CappedWrench cap_wrench(Wrench raw, double linear_cap, double angular_cap) {
     CappedWrench out;
     const double linear = length(raw.impulse), angular = std::abs(raw.angular_impulse);
-    if (!finite(raw.impulse) || !std::isfinite(raw.angular_impulse) ||
+    if (!finite(raw.impulse) || !std::isfinite(linear) || !std::isfinite(raw.angular_impulse) ||
         !std::isfinite(linear_cap) || !std::isfinite(angular_cap) ||
         linear_cap < 0 || angular_cap < 0) {
         out.scale = 0;
@@ -77,6 +85,7 @@ inline CappedWrench cap_wrench(Wrench raw, double linear_cap, double angular_cap
     out.admitted = {raw.impulse * out.scale, raw.angular_impulse * out.scale};
     out.discarded = {raw.impulse - out.admitted.impulse,
                      raw.angular_impulse - out.admitted.angular_impulse};
+    out.valid = true;
     return out;
 }
 
@@ -99,13 +108,15 @@ struct SweepResult {
     Coverage coverage = Coverage::Invalid;
     std::uint32_t cell_reads = 0, hits = 0, intervals = 0;
     double maximum_point_travel = 0;
+    bool shortest_arc_assumed = true;
 };
 
 // Covers the submitted probe paths at <=0.5-cell arc/travel spacing. It does NOT
 // cover the area between probes and is not continuous rigid-shape collision.
 inline SweepResult sample_sweep(const cybersand::World& world, Pose before, Pose after,
                                std::span<const Vec2> local_probes, Region region,
-                               WorkBudget budget = {}, bool endpoint_only = false) {
+                               WorkBudget budget = {}, bool endpoint_only = false,
+                               std::optional<double> unwrapped_rotation = std::nullopt) {
     SweepResult out;
     if (local_probes.empty() || local_probes.size() > 64 ||
         local_probes.size() > budget.probes || !finite(before.centre) ||
@@ -116,7 +127,12 @@ inline SweepResult sample_sweep(const cybersand::World& world, Pose before, Pose
         if (!finite(p)) return out;
         radius = std::max(radius, length(p));
     }
-    const double angle = std::remainder(after.angle - before.angle, 2 * std::numbers::pi);
+    const double angle = unwrapped_rotation.value_or(
+        std::remainder(after.angle - before.angle, 2 * std::numbers::pi));
+    out.shortest_arc_assumed = !unwrapped_rotation.has_value();
+    if (!std::isfinite(angle) || (unwrapped_rotation.has_value() &&
+        std::abs(std::remainder(after.angle - before.angle - angle,
+                               2 * std::numbers::pi)) > 1e-9)) return out;
     out.maximum_point_travel = length(after.centre - before.centre) + radius * std::abs(angle);
     const double required = std::ceil(out.maximum_point_travel / 0.5);
     if (!std::isfinite(required)) return out;

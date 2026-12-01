@@ -173,6 +173,8 @@ inline bool expose(Body& body, double dt, double ignition_temperature = 700) {
 
 inline bool release_one(Body& body, Vec local, Material product) {
     if(!valid_body(body) || body.units==0 || body.pending_count==body.pending.size() ||
+       !valid_material(static_cast<std::uint16_t>(product)) ||
+       product==Material::Empty || product==Material::Water ||
        body.shape_revision==std::numeric_limits<std::uint64_t>::max() ||
        body.next_ordinal==std::numeric_limits<std::uint32_t>::max() ||
        !finite(local) || !finite(body.position) || !finite(body.velocity) ||
@@ -223,6 +225,8 @@ inline Work corrode(World& world, Body& body, std::span<const Contact> samples,
 
 struct DepositReceipt : Work {
     std::int64_t emitted_energy = 0, quantization_energy = 0;
+    Vec uninstalled_momentum;
+    double maximum_displacement = 0;
 };
 // Explicit caller destinations; no search or overwrite. Failed placements stay
 // owned by pending. Thermal remainder belongs to the returned ledger, not a
@@ -242,14 +246,27 @@ inline DepositReceipt deposit(World& world, Body& body, std::span<const Point> d
             ++result.deferred;continue;
         }
         const auto& parcel=body.pending[consumed];
-        const auto t=parcel.energy/body.heat_capacity_per_unit;
+        // Match exchange_heat's declared native-cell capacity of one. Retaining
+        // the body's capacity here would hide energy in metadata while losing
+        // it from the native temperature field sampled on the following step.
+        constexpr std::int64_t destination_heat_capacity=1;
+        const auto t=parcel.energy/destination_heat_capacity;
         if(t<std::numeric_limits<std::int16_t>::min() || t>std::numeric_limits<std::int16_t>::max()) {
             ++result.deferred;continue;
         }
-        world.set(p.x,p.y,parcel.product_material);
+        if(!world.set_cell_state(p.x,p.y,parcel.product_material,0,0)) {
+            ++result.deferred;continue;
+        }
         world.set_temperature(p.x,p.y,static_cast<std::int16_t>(t));
         result.emitted_energy+=parcel.energy;
-        result.quantization_energy+=parcel.energy-t*body.heat_capacity_per_unit;
+        result.quantization_energy+=parcel.energy-t*destination_heat_capacity;
+        // Native solid cells have no admitted general rigid velocity carrier.
+        // Record the missing momentum and raster displacement, never imply that
+        // a material/temperature write installed velocity as well.
+        result.uninstalled_momentum=result.uninstalled_momentum+
+            parcel.velocity*static_cast<double>(parcel.units);
+        result.maximum_displacement=std::max(result.maximum_displacement,
+            length(Vec{static_cast<double>(p.x)+.5,static_cast<double>(p.y)+.5}-parcel.position));
         body.emitted_units+=parcel.units;
         ++consumed; ++result.writes; ++result.transfers;
     }

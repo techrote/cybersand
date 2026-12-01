@@ -65,11 +65,12 @@ def inventory(paths: list[Path]) -> dict[str, str]:
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(set(paths))}
 
 
-def run_process(command: list[str], log: Path, timeout: float) -> dict:
+def run_process(command: list[str], log: Path, timeout: float,
+                env: dict[str, str] | None = None) -> dict:
     start = time.perf_counter()
     try:
         done = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                              timeout=timeout, check=False)
+                              timeout=timeout, check=False, env=env)
         stdout, stderr, code = done.stdout, done.stderr, done.returncode
         timed_out = False
     except subprocess.TimeoutExpired as error:
@@ -88,16 +89,41 @@ def run_process(command: list[str], log: Path, timeout: float) -> dict:
 
 def semantic_rows(rows: list[dict]) -> list[dict]:
     # Only declared timings are removed; fixture state/counters remain exact.
+    timings = {"us_max", "us_p50", "us_p95", "median_us", "p95_us",
+               "p50_us_batch", "p50_us_body", "p95_us_batch",
+               "coupling_us", "coupling_mean_us", "world_tick_mean_us", "elapsed_s"}
     def strip(value: object) -> object:
         if isinstance(value, dict):
             return {k: strip(v) for k, v in value.items()
-                    if not (k.startswith("us_") or k.endswith("_us") or
-                            k.startswith("ns_") or k.endswith("_ns") or
-                            k in {"elapsed_s", "cpu_us", "timing"})}
+                    if k not in timings}
         if isinstance(value, list):
             return [strip(v) for v in value]
         return value
-    return [strip(row) for row in rows if row.get("type") not in {"benchmark", "timing"}]
+    return [strip(row) for row in rows]
+
+
+def complete_rows(rows: list[dict]) -> bool:
+    summaries = [r for r in rows if r.get("type", r.get("kind")) == "summary"]
+    return (len(summaries) == 1 and
+            summaries[0].get("pass", summaries[0].get("passed")) is True and
+            summaries[0].get("checks", summaries[0].get("assertions", 0)) > 0 and
+            not any(r.get("pass", r.get("passed")) is False for r in rows))
+
+
+def reject_nonfinite(value: str) -> None:
+    raise ValueError(f"non-finite JSON number: {value}")
+
+
+def host_identity() -> dict:
+    model = platform.processor()
+    cpuinfo = Path("/proc/cpuinfo")
+    if not model and cpuinfo.is_file():
+        model = next((line.split(":", 1)[1].strip() for line in cpuinfo.read_text().splitlines()
+                      if line.startswith("model name") and ":" in line), "")
+    return {"platform": platform.platform(), "machine": platform.machine(),
+            "processor": model, "cpu_count": os.cpu_count(),
+            "affinity_cpu_count": len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
+            "timing_environment": "shared cloud host; no frequency or core-isolation guarantee"}
 
 
 def main() -> int:
@@ -109,6 +135,7 @@ def main() -> int:
     parser.add_argument("--repeat", type=int, default=2)
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--sanitize", action="store_true")
+    parser.add_argument("--trace", action="store_true", help="retain fluid trajectory frames")
     args = parser.parse_args()
     if not 1 <= args.repeat <= 10 or not 1 <= args.jobs <= 8:
         parser.error("repeat must be 1..10 and jobs 1..8")
@@ -123,7 +150,14 @@ def main() -> int:
     flags = ["-std=c++20", "-O2", "-g0", "-pthread", "-Wall", "-Wextra", "-Wpedantic",
              "-I" + str(ROOT / "native/include")]
     if args.sanitize:
-        flags[1:3] = ["-O1", "-g", "-fno-omit-frame-pointer", "-fsanitize=address,undefined"]
+        flags[1:3] = ["-O1", "-g", "-fno-omit-frame-pointer", "-fsanitize=address,undefined",
+                      "-fno-sanitize-recover=all"]
+    runtime_env = os.environ.copy()
+    sanitizer_options = {}
+    if args.sanitize:
+        runtime_env.setdefault("ASAN_OPTIONS", "detect_leaks=1:strict_string_checks=1")
+        runtime_env["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
+        sanitizer_options = {key: runtime_env[key] for key in ("ASAN_OPTIONS", "UBSAN_OPTIONS")}
     paths = core_inputs() + [Path(__file__).resolve()]
     for lane in args.lanes:
         if not LANES[lane].is_file():
@@ -138,18 +172,18 @@ def main() -> int:
         "schema": "physics-coupling-lab-v1", "created_utc": datetime.now(timezone.utc).isoformat(),
         "source_head": git("rev-parse", "HEAD"), "source_branch": git("branch", "--show-current"),
         "source_inputs_sha256": before, "source_input_digest": hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest(),
-        "host": {"platform": platform.platform(), "machine": platform.machine(), "processor": platform.processor(),
-                 "cpu_count": os.cpu_count()},
+        "host": host_identity(),
         "compiler": {"path": compiler, "version": version, "flags": flags},
         "scope": "native World plus isolated coupling laws; no rigid solver or rendered application in timings",
-        "sanitizers": args.sanitize, "builds": [], "lanes": {}, "pass": False,
+        "sanitizers": args.sanitize, "sanitizer_runtime_options": sanitizer_options,
+        "builds": [], "lanes": {}, "pass": False,
     }
     def compile_core(source: Path) -> tuple[Path, dict]:
         target = build / (source.stem + ".o")
         if target.exists():
             return target, {"source": source.relative_to(ROOT).as_posix(), "reused_exact_input_object": True,
                             "sha256": digest(target), "exit_code": 0}
-        partial = target.with_suffix(".partial.o")
+        partial = target.with_suffix(f".{os.getpid()}.partial.o")
         command = [compiler, *flags, "-c", str(source), "-o", str(partial)]
         record = run_process(command, out / (source.stem + "-compile.log"), 600)
         record.pop("stdout")
@@ -181,11 +215,12 @@ def main() -> int:
         lane_receipt["binary_sha256"] = digest(target)
         expected = None
         for repeat in range(args.repeat):
-            run = run_process([str(target)], out / f"{lane}-{repeat + 1}.log", 180)
+            arguments = [str(target)] + (["--trace"] if args.trace and lane == "fluids" else [])
+            run = run_process(arguments, out / f"{lane}-{repeat + 1}.log", 180, runtime_env)
             rows, unparsed = [], []
             for line in run.pop("stdout").splitlines():
                 try:
-                    row = json.loads(line)
+                    row = json.loads(line, parse_constant=reject_nonfinite)
                     if isinstance(row, dict):
                         rows.append(row)
                     else:
@@ -202,7 +237,7 @@ def main() -> int:
             elif current != expected:
                 lane_receipt["same_host_semantics_equal"] = False
                 passed = False
-            if run["exit_code"] != 0 or not rows or unparsed or any(r.get("pass") is False for r in rows):
+            if run["exit_code"] != 0 or not complete_rows(rows) or unparsed:
                 passed = False
         print(f"{lane}: exit codes {[r['exit_code'] for r in lane_receipt['runs']]}, "
               f"same-host semantic repeat {lane_receipt['same_host_semantics_equal']}", flush=True)

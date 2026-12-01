@@ -185,6 +185,22 @@ void current_and_drag() {
             "four drag sites must damp fully submerged spin");
     require(body.angular_velocity + distributed.angular_impulse / body.inertia() >= -1e-12,
             "aggregate rotational drag overshot reversal");
+    fluid::ForceConfig accuracy; accuracy.gravity = 0; accuracy.drag = 3;
+    const double exact_angular = -accuracy.drag * body.angular_velocity *
+        (4 * body.half.x * body.half.y) * (body.half.x * body.half.x + body.half.y * body.half.y) / 3 * accuracy.dt;
+    accuracy.drag_subdivisions = 1;
+    const auto one_site = fluid::fluid_wrench(body, surface, accuracy);
+    accuracy.drag_subdivisions = 2;
+    const auto four_sites = fluid::fluid_wrench(body, surface, accuracy);
+    accuracy.drag_subdivisions = 4;
+    const auto sixteen_sites = fluid::fluid_wrench(body, surface, accuracy);
+    require(!four_sites.drag_clamped && !sixteen_sites.drag_clamped, "accuracy oracle unexpectedly clamped");
+    require(near(four_sites.angular_impulse / exact_angular, 0.75) &&
+            near(sixteen_sites.angular_impulse / exact_angular, 0.9375), "rotational quadrature moment convergence");
+    std::cout << "{\"fixture\":\"rotational_drag_quadrature\",\"analytic_angular_impulse\":" << exact_angular
+        << ",\"one_site_impulse\":" << one_site.angular_impulse << ",\"four_site_impulse\":" << four_sites.angular_impulse
+        << ",\"sixteen_site_impulse\":" << sixteen_sites.angular_impulse
+        << ",\"four_site_relative_error\":0.25,\"sixteen_site_relative_error\":0.0625}\n";
     for (int i = 0; i < 50; ++i) {
         body.angle = i * 0.07; body.velocity = {i * 0.3 - 7, 2 - i * 0.15}; body.angular_velocity = i * 0.2 - 5;
         const auto wrench = fluid::fluid_wrench(body, surface, config);
@@ -331,8 +347,11 @@ void run_benchmarks() {
     const NativeReader reader{world};
     std::array<fluid::Body, 64> bodies{};
     for (std::size_t i = 0; i < bodies.size(); ++i) {
+        bodies[i].id = i + 1;
         bodies[i].center = {24.0 + static_cast<double>(i % 8) * 12.0, 32.0 + static_cast<double>(i / 8) * 0.1};
         bodies[i].half = {4, 2}; bodies[i].angle = static_cast<double>(i) * 0.003;
+        bodies[i].velocity = {1.0 + static_cast<double>(i) * 0.03, -2.0 + static_cast<double>(i) * 0.02};
+        bodies[i].angular_velocity = (static_cast<double>(i % 3) - 1.0) * 0.3;
     }
     for (int count : {1, 16, 64}) {
         for (std::uint32_t side : {2U, 4U, 8U}) {
