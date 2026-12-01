@@ -1,0 +1,168 @@
+name: Save integrity exact-source Linux and Windows qualification
+
+on:
+  push:
+    branches: [maintenance/save-integrity-closure-001]
+    paths:
+      - '.github/workflows/save-integrity-closure.yml'
+      - 'godot/scripts/**'
+      - 'godot/tests/**'
+      - 'tools/ci/run_*save*qualification.py'
+      - 'tools/ci/qualify_save_integrity_closure.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: save-integrity-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+
+jobs:
+  linux:
+    name: Linux baseline negative control and exact-source authored save qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+          lfs: false
+      - name: Check out unchanged accepted main for the negative control
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 164d58671994f3ef797cf9920a4490521cf1bf8f
+          path: baseline
+          persist-credentials: false
+          lfs: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify provider policy and acquire committed runtime objects
+        run: |
+          set -euo pipefail
+          python tools/ci/check_ci_provider_policy.py
+          python - <<'PY'
+          import os, subprocess, sys
+          paths = subprocess.check_output(["git", "lfs", "ls-files", "--name-only"], text=True).splitlines()
+          if not paths:
+              raise SystemExit("No committed LFS inputs")
+          cmd = [sys.executable, "tools/ci/materialize_lfs.py", "--expected-source", os.environ["GITHUB_SHA"],
+                 "--allowance-seconds", "1200", "--output", "build/save-integrity-lfs"]
+          for path in paths:
+              cmd.extend(["--include", path])
+          subprocess.run(cmd, check=True)
+          # Materialize the exact same objects into the untouched baseline.
+          # Refuse if any committed pointer differs; do not use a substitute.
+          from pathlib import Path
+          import shutil
+          for path in paths:
+              a = subprocess.check_output(["git", "show", "HEAD:" + path])
+              b = subprocess.check_output(["git", "-C", "../baseline", "show", "HEAD:" + path])
+              if a != b:
+                  raise SystemExit("Baseline pointer differs: " + path)
+              shutil.copyfile(path, Path("../baseline") / path)
+          PY
+      - name: Acquire pinned official engine
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 \
+            --output "$RUNNER_TEMP/save-godot.zip" \
+            'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+      - name: Prepare accepted software display for registered graphical fixtures
+        run: bash tools/ci/prepare_linux_display.sh
+      - name: Execute source-matched save-integrity campaign
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' python tools/ci/qualify_save_integrity_closure.py \
+            --archive "$RUNNER_TEMP/save-godot.zip" --source "$GITHUB_SHA" \
+            --output build/save-integrity --baseline ../baseline
+      - name: Retain exact-source qualification and failed controls
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: save-integrity-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            candidate/build/save-integrity-lfs/**
+            candidate/build/save-integrity/**/*.json
+            candidate/build/save-integrity/**/*.log
+          if-no-files-found: error
+          retention-days: 90
+  windows:
+    name: Windows exact-source authored save qualification
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+          lfs: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify provider policy and acquire committed runtime objects
+        run: |
+          set -euo pipefail
+          python tools/ci/check_ci_provider_policy.py
+          python - <<'PY'
+          import os, subprocess, sys
+          paths = subprocess.check_output(["git", "lfs", "ls-files", "--name-only"], text=True).splitlines()
+          if not paths:
+              raise SystemExit("No committed LFS inputs")
+          cmd = [sys.executable, "tools/ci/materialize_lfs.py", "--expected-source", os.environ["GITHUB_SHA"],
+                 "--allowance-seconds", "1200", "--output", "build/save-integrity-lfs"]
+          for path in paths:
+              cmd.extend(["--include", path])
+          subprocess.run(cmd, check=True)
+          PY
+      - name: Acquire pinned official engine
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 \
+            --output "$RUNNER_TEMP/save-godot.zip" \
+            'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+      - name: Execute source-matched save-integrity campaign
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          python tools/ci/qualify_save_integrity_closure.py \
+            --archive "$RUNNER_TEMP/save-godot.zip" --source "$GITHUB_SHA" \
+            --output build/save-integrity
+      - name: Retain exact-source qualification and failed controls
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: save-integrity-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            candidate/build/save-integrity-lfs/**
+            candidate/build/save-integrity/**/*.json
+            candidate/build/save-integrity/**/*.log
+          if-no-files-found: error
+          retention-days: 90
