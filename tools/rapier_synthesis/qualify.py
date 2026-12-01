@@ -118,14 +118,15 @@ def compare_traces(summaries):
     return comparisons
 
 
-def execute(label, command, out, timeout, marker=None):
-    row = {"label": label, "command": command, "timeout_seconds": timeout, "status": "running"}
+def execute(label, command, out, timeout, marker=None, cwd=None):
+    run_cwd = ROOT if cwd is None else Path(cwd)
+    row = {"label": label, "command": command, "cwd": str(run_cwd), "timeout_seconds": timeout, "status": "running"}
     receipt = out / (label + ".process.json")
     workloads.write(receipt, row)
     start = time.monotonic()
     log = out / (label + ".log")
     with log.open("wb") as stream:
-        process = subprocess.Popen(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
+        process = subprocess.Popen(command, cwd=run_cwd, stdout=stream, stderr=subprocess.STDOUT,
             start_new_session=os.name != "nt", creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
         row["pid"] = process.pid
         try: row["returncode"] = process.wait(timeout=timeout)
@@ -142,7 +143,7 @@ def execute(label, command, out, timeout, marker=None):
     row["diagnostics"] = [line for line in text.splitlines() if re.match(r"\s*(SCRIPT ERROR:|ERROR:|FATAL:)", line)]
     row.update(seconds=time.monotonic() - start, log_sha256=workloads.sha(log), joined=process.poll() is not None,
                marker_present=marker is None or marker in text)
-    if marker and marker.strip() in {"WEB_RAPIER_TEST", "RAPIER_OWNED_SESSION_TEST", "RAPIER_SYNTHESIS_WORKSHOP_SMOKE", "RAPIER_SYNTHESIS_WORKSHOP_CAPTURE"}:
+    if marker and marker.strip() in {"WEB_RAPIER_TEST", "RAPIER_OWNED_SESSION_TEST", "RAPIER_SYNTHESIS_WORKSHOP_SMOKE", "RAPIER_SYNTHESIS_WORKSHOP_CAPTURE", "RAPIER_SYNTHESIS_EVALUATOR_TEST"}:
         try: row["terminal_report"] = terminal_report(text, marker)
         except ValueError as error: row.update(marker_present=False, terminal_error=str(error))
     row["status"] = "pass" if row["returncode"] == 0 and not row.get("timed_out") and not row["diagnostics"] and row["marker_present"] else "fail"
@@ -193,7 +194,8 @@ def main():
         tests = [("preflight", "test_rapier_backend_preflight.gd", "Rapier2D dependency and project selection preflight passed"),
                  ("manual", "test_rapier_manual_step.gd", "Rapier2D manual-step coupling fixture passed"),
                  ("web-host", "test_web_rapier.gd", "WEB_RAPIER_TEST "),
-                 ("owned-session", "test_rapier_owned_session.gd", "RAPIER_OWNED_SESSION_TEST ")]
+                 ("owned-session", "test_rapier_owned_session.gd", "RAPIER_OWNED_SESSION_TEST "),
+                 ("evaluator", "test_rapier_synthesis_evaluator.gd", "RAPIER_SYNTHESIS_EVALUATOR_TEST ")]
         for label, script, marker in tests:
             report["rows"].append(bounded(label, base + ["--script", "res://tests/" + script], 600, marker))
             workloads.write(path, report)

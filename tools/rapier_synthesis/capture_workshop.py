@@ -33,15 +33,29 @@ def main():
         row = qualify.execute("workshop-capture", command, out, 180, "RAPIER_SYNTHESIS_WORKSHOP_CAPTURE")
         report["process"] = row
         if row["status"] != "pass": raise ValueError("Graphical capture did not finish cleanly")
-        header = image.read_bytes()[:24]
-        if header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
-            raise ValueError("Capture is not a PNG")
-        dimensions = struct.unpack(">II", header[16:24])
         terminal = row["terminal_report"]
-        if dimensions != (1920, 1080) or dimensions != (terminal.get("width"), terminal.get("height")):
-            raise ValueError("Capture dimensions differ from the requested 1920x1080")
-        report["image"] = {"path": image.name, "sha256": workloads.sha(image),
-                           "bytes": image.stat().st_size, "width": dimensions[0], "height": dimensions[1]}
+        images = terminal.get("images", [])
+        expected_cases = {"bodies", "terrain", "fragments", "mechanism", "vehicle", "breakup"}
+        if len(images) != 6 or {item.get("specimen") for item in images} != expected_cases:
+            raise ValueError("Capture did not cover all six specimens exactly once")
+        report["images"] = []
+        for item in images:
+            name = item.get("path", "")
+            if not name or Path(name).name != name:
+                raise ValueError("Capture reported a non-local image path")
+            frame = out / name
+            header = frame.read_bytes()[:24]
+            if header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+                raise ValueError("Capture is not a PNG")
+            dimensions = struct.unpack(">II", header[16:24])
+            if dimensions != (1920, 1080) or dimensions != (item.get("width"), item.get("height")):
+                raise ValueError("Capture dimensions differ from the requested 1920x1080")
+            digest = workloads.sha(frame)
+            if item.get("ok") is not True or item.get("sha256") != digest:
+                raise ValueError("Capture image differs from the runtime receipt")
+            report["images"].append({"specimen":item["specimen"], "path":name, "sha256":digest,
+                                     "bytes":frame.stat().st_size, "width":dimensions[0], "height":dimensions[1]})
+        report["image"] = report["images"][0]
         report["source_after"] = qualify.source_custody(True)
         report["ok"] = (source["sha256"] == report["source_after"]["sha256"]
                         and source["head"] == report["source_after"]["head"])

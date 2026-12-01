@@ -5,7 +5,7 @@ document-kind: contract
 canonical-for: [rapier-synthesis-owner-candidate]
 scope: Draft/HOLD synthesis decision, opt-in physics owner interface and qualification boundaries
 keywords: [Rapier, physics, generation, concurrency, reconstruction, ObjectShard, vehicles]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [../decisions/ADR-009-rapier-2d-rigid-body-backend.md, ../reference/level-saves-and-replay.md]
 ---
 
@@ -97,7 +97,15 @@ A capture-only control exposed an existing defect: native level copying cleared 
 
 ## Owner evaluation scene
 
-Launch `godot/rapier_synthesis.tscn` with the pinned Godot 4.7 compatibility renderer, or use the prepared Windows candidate launcher. It combines a real native World, native sand/terrain and 1/8/32/64/256 rigid bodies. Controls admit impulses, pause/single-step, remove support and replace the World. F2 uses the existing launcher transition. Its bounded `--rapier-synthesis-smoke` mode executes 240 coupled steps, replacement and stale-command refusal, then verifies actual launcher navigation, old-scene release and retired space-lease release. It does not add a main-menu default or import an active programme branch. The full-cell visual projection is deliberately a simple evaluator, not a rendering performance optimization.
+The portable Windows evaluator opens `godot/rapier_synthesis.tscn` through the generated **Open Physics Workshop.cmd** entry point. It verifies the sealed manifest and every shipped input, imports the packaged project, and opens the pinned Godot 4.7 compatibility renderer at 1920-by-1080. It resolves the engine and project relative to its own location, including a freshly extracted path containing spaces; no development tools or repository checkout are required. A manifest/file refusal occurs before engine startup and names the failed item. The source-bound artifact review exercises the actual generated entry point, including negative controls and process exit status. Its receipt identifies the exact final ZIP and separates any unavailable hosted graphics from owner physical acceptance.
+
+Six selectable real-World specimens cover bodies with native sand (1/2/3/8/32/64/256 bodies), two independently supported terrain bodies, a coherent fragment pile, eight actual pinned links, a three-body hull/wheel proxy, and release of eight actual pins into breakup. The joint and vehicle specimens provide an enlarged view drawn from detached observations. These are bounded mechanical proxies, not imports of ObjectShard or vehicle programme branches. The wheel collider is circular in Rapier; the existing cellular coupling footprint remains the admitted bounding rectangle.
+
+Controls admit impulses and sleep/wake commands, pause/single-step, remove support, release breakup joints, replace the World and return through F2. Generation, completed physics/native tick counts, terrain-install backlog, stale refusals, sleeping bodies, capped contact reports, pin-anchor error and replacement cost are visible. Timing tails retain at most 360 samples: coupled-step work includes owner/native/diagnostic work but excludes texture refresh/rendering; frame intervals are wall time between process callbacks; publication cost is snapshot construction, not display latency. A stalled counter or pathological tail is evidence to record, not an automatic performance PASS.
+
+**Record PASS / Record FAIL** saves a separate JSON observation under `user://rapier-synthesis-evaluation`; **Open reports** opens that directory. Each record contains package/source identity, runtime/platform/CPU/renderer, complete current body observations, counters, timing scope and the user's note. PASS requires at least 180 completed steps with no stopped diagnostic failure; terrain additionally requires support removal, and breakup requires joint release. FAIL is available immediately. These are declared observations, explicitly not automatic physical acceptance. The six records, repeated replacement/F2, process exit and owner machine inspection form the physical review.
+
+The bounded `--rapier-synthesis-smoke` mode executes 240 coupled steps, replacement and stale-command refusal, then verifies actual launcher navigation, old-scene release and retired space-lease release. A separate real-scene regression exercises all six specimens, actual constraints, support removal, release, observation files and teardown. Runtime evidence belongs to the exact qualified source; a generated fixture or successful parse alone is not qualification. The evaluator does not add a main-menu default or change the selected architecture. Its full-cell visual projection is deliberately simple, not a rendering performance optimization.
 
 ## Platforms and promotion gates
 

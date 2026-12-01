@@ -87,6 +87,25 @@ class QualificationGuards(unittest.TestCase):
                 self.assertEqual(row["status"], status)
                 self.assertTrue(row["joined"])
 
+    def test_explicit_unrelated_cwd_with_spaces_is_used(self):
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            root = Path(temp)
+            cwd = root / "unrelated cwd with spaces"
+            cwd.mkdir()
+            row = qualify.execute("cwd", [sys.executable, "-c", "import os; print(os.getcwd()); print('DONE')"],
+                                  root, 5, "DONE", cwd=cwd)
+            self.assertEqual(row["status"], "pass")
+            self.assertEqual((root / "cwd.log").read_text().splitlines()[0], str(cwd))
+
+    def test_engine_control_status_is_preserved_and_not_reported_as_success(self):
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            row = qualify.execute("exit-23", [sys.executable, "-c", "print('ENGINE_CONTROL'); raise SystemExit(23)"],
+                                  Path(temp), 5, "ENGINE_CONTROL")
+            self.assertEqual(row["returncode"], 23)
+            self.assertEqual(row["status"], "fail")
+            self.assertTrue(row["joined"])
+            self.assertTrue(row["marker_present"])
+
     def test_package_timeout_and_false_terminal_keep_receipts(self):
         with tempfile.TemporaryDirectory() as temp:
             log = Path(temp) / "blocked.log"

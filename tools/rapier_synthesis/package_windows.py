@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+import package_artifact_review as artifact
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/ci")]
@@ -24,7 +25,7 @@ def sha(path):
 
 def inventory(root):
     return {path.relative_to(root).as_posix(): sha(path) for path in sorted(root.rglob("*"))
-            if path.is_file() and path != root / "physics-package.json" and ".godot" not in path.parts}
+            if path.is_file() and path.relative_to(root).as_posix() not in artifact.METADATA and ".godot" not in path.parts}
 
 
 def clean_generated_products(output, baseline):
@@ -120,38 +121,41 @@ def main():
         shutil.copyfile(args.engine_notices / name, output / ("Godot-" + name))
     vc_sha = desktop.stage_vc_runtime(args.vc_runtime, output)
     shutil.copyfile(args.qualification, output / "hosted-qualification.json")
-    launcher = """param([switch]$Smoke)
-$ErrorActionPreference = 'Stop'
-Set-StrictMode -Version Latest
-$root = $PSScriptRoot
-$manifest = Get-Content -Raw -LiteralPath (Join-Path $root 'physics-package.json') | ConvertFrom-Json
-if ($manifest.source_commit -ne '__SOURCE__') { throw 'Package source mismatch' }
-foreach ($file in $manifest.files_sha256.PSObject.Properties) {
-    $path = Join-Path $root $file.Name
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw ('Missing package file: ' + $file.Name) }
-    if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.Value) {
-        throw ('Package file changed: ' + $file.Name)
-    }
-}
-$engine = Join-Path $root '__ENGINE__'
-& $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') --editor --quit
-if ($LASTEXITCODE -ne 0) { throw 'Physics workshop import failed' }
-if ($Smoke) {
-    & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') '__SCENE__' -- --rapier-synthesis-smoke
-} else {
-    & $engine --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 '__SCENE__'
-}
-exit $LASTEXITCODE
-""".replace("__SOURCE__", source).replace("__ENGINE__", console.name).replace("__SCENE__", args.scene)
-    (output / "Start Physics Workshop.ps1").write_text(launcher, encoding="utf-8", newline="\r\n")
-    (output / "Open Physics Workshop.cmd").write_text('@echo off\nsetlocal\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start Physics Workshop.ps1" %*\nset "rapier_exit=%errorlevel%"\nif not "%rapier_exit%"=="0" if /i not "%~1"=="-Smoke" pause\nexit /b %rapier_exit%\n', encoding="utf-8", newline="\r\n")
-    (output / "READ-ME.md").write_text("# CyberSand physics workshop\n\nDraft/HOLD for owner evaluation. Extract this ZIP into a new directory, then open **Open Physics Workshop.cmd**. The launcher verifies shipped file hashes, imports the project, and opens the physics scene at 1920×1080 using the compatibility renderer.\n\nThe intended physical target is Windows 11, Ryzen 5 5600X and TITAN RTX. Hosted qualification is recorded separately and does not establish owner physical acceptance.\n\nSource: " + source + "\n\nThe architecture and workload reports are included under docs/. Save observations and reproducible failures alongside this source identity.\n", encoding="utf-8")
+    (output / "READ-ME.md").write_text("""# CyberSand physics workshop
+
+**Draft/HOLD — owner evaluation required.** Extract the entire ZIP into a new directory, then double-click **Open Physics Workshop.cmd**. The launcher verifies the manifest and shipped file hashes, imports this packaged project, and opens the workshop at 1920×1080 with the compatibility renderer. No checkout, developer console or installed Godot is needed. Keep both manifest files with the package; an integrity refusal identifies the missing or changed file before starting Godot.
+
+The physical target is Windows 11, Ryzen 5 5600X and TITAN RTX. Hosted qualification does not establish owner GPU acceptance. The source identity is **""" + source + """**.
+
+## Evaluate six specimens
+
+Use the specimen selector at the top of the workshop. Let each case reach at least **180 physics steps**, inspect its behavior, add an optional observation in the notes field, and press **Record PASS** or **Record FAIL**. FAIL is available immediately; PASS also requires no diagnostic failure and the case-specific action below. Every record includes the specimen, source/package identity, runtime, counters and timing diagnostics.
+
+| Specimen | What to observe and try |
+| --- | --- |
+| Bodies + sand | Watch coherent bodies meet native sand. Try 32 then 256 bodies; use Launch bodies, Pause and Single step. |
+| Terrain removal | Press Remove support. The left body should fall while the right body stays supported. This action is required before PASS. |
+| Coherent fragments | Let the 64-body pile settle, then launch it. Look for jitter, tunnelling, disappearing bodies or motion that never settles. |
+| Articulated mechanism | Watch eight pinned links hang from a fixed anchor. Look for stretching or broken attachment. |
+| Vehicle proxy | Watch the hull and two pinned wheels cross native terrain. Check attachment and smooth motion. This is a physics proxy, not a completed vehicle programme. |
+| Breakup proxy | Press Release joints. Detached bodies should preserve their motion and collide with terrain. This action is required before PASS. |
+
+## Lifecycle and reports
+
+Use Sleep/Wake, Pause/Single step and Replace World while observing the diagnostics. Replacement should restart the selected specimen cleanly and retire the previous generation. Repeat replacement several times. Press **Open reports** to open the folder containing saved JSON observations; this uses the built-in UI and requires no developer tools. Retain a FAIL report and its notes when behavior is unexpected.
+
+Test **Return to launcher** or **F2**, then close the application window. Reopen this CMD to return directly to the physics workshop. Check that scene transition and process exit finish cleanly. Record any visible error, freeze or process that remains running in your evaluation notes. PASS/FAIL records are individual observations and do not automatically promote this Draft/HOLD candidate.
+
+Architecture and workload reports are under docs/. The separate hosted qualification and artifact-review receipts describe the exact automation performed; they do not substitute for this physical evaluation.
+""", encoding="utf-8")
+    artifact.write_launchers(output, source, console.name, args.scene)
     baseline = inventory(output)
     smoke_dir = archive.parent / (archive.stem + "-smoke")
     smoke_dir.mkdir(parents=True, exist_ok=False)
     base = [str(output / console.name), "--headless", "--audio-driver", "Dummy", "--path", str(output / "godot")]
     smoke = [checked(base + ["--editor", "--quit"], smoke_dir / "import.log"),
-             checked(base + ["--script", "res://tests/test_rapier_owned_session.gd"], smoke_dir / "owned-session.log", "RAPIER_OWNED_SESSION_TEST ")]
+             checked(base + ["--script", "res://tests/test_rapier_owned_session.gd"], smoke_dir / "owned-session.log", "RAPIER_OWNED_SESSION_TEST "),
+             checked(base + ["--script", "res://tests/test_rapier_synthesis_evaluator.gd"], smoke_dir / "evaluator.log", "RAPIER_SYNTHESIS_EVALUATOR_TEST ")]
     generated = clean_generated_products(output, baseline)
     manifest = {"schema": "cybersand-rapier-synthesis-windows-package/v1", "source_commit": source,
                 "disposition": "Draft/HOLD", "owner_physical_acceptance": False, "scene": args.scene,
@@ -160,18 +164,17 @@ exit $LASTEXITCODE
                 "package_helper_sha256": {name: sha(ROOT / name) for name in helpers},
                 "omitted_regenerated_imports_sha256": omitted, "removed_generated_smoke_products": generated,
                 "files_sha256": inventory(output)}
-    (output / "physics-package.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    artifact.write_manifest(output, manifest)
     # Exercise the same CMD and manifest-verifying PowerShell entry point that
     # the owner receives. The watchdog owns its entire Windows process tree.
     from qualify import execute
-    launcher_command = [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c",
-                        str(output / "Open Physics Workshop.cmd"), "-Smoke"]
+    launcher_command = artifact.launch_command(output)
     launcher_receipt = execute("owner-launcher", launcher_command, smoke_dir, 240, "RAPIER_SYNTHESIS_WORKSHOP_SMOKE")
     if launcher_receipt["status"] != "pass": raise RuntimeError("Actual package launcher smoke failed")
     launcher_generated = clean_generated_products(output, manifest["files_sha256"])
     manifest.update(owner_launcher_smoke=launcher_receipt, removed_launcher_products=launcher_generated,
                     files_sha256=inventory(output))
-    (output / "physics-package.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    artifact.write_manifest(output, manifest)
     archive.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as bundle:
         for path in sorted(output.rglob("*")):
@@ -181,8 +184,16 @@ exit $LASTEXITCODE
         for path, digest in manifest["files_sha256"].items():
             if hashlib.sha256(bundle.read(path)).hexdigest() != digest:
                 raise ValueError("Package ZIP readback differs: " + path)
+        for name in artifact.METADATA:
+            if hashlib.sha256(bundle.read(name)).hexdigest() != sha(output / name):
+                raise ValueError("Sealed metadata ZIP readback differs: " + name)
+    artifact_review = artifact.review(archive, output, manifest, gui.name, smoke_dir, clean_generated_products)
     receipt = {"source": source, "zip": archive.name, "bytes": archive.stat().st_size, "sha256": sha(archive),
-               "manifest_sha256": sha(output / "physics-package.json"), "ok": True, "owner_physical_acceptance": False}
+               "manifest_sha256": sha(output / "physics-package.json"), "ok": True, "owner_physical_acceptance": False,
+               "fresh_artifact_review_sha256": sha(smoke_dir / "fresh-artifact-review.json"),
+               "graphical_smoke_qualified": artifact_review["graphical"]["qualified"],
+               "default_owner_launch_qualified": artifact_review["default_owner"]["qualified"],
+               "graphical_scope": artifact_review["graphical_scope"]}
     archive.with_suffix(".json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(receipt))
 
