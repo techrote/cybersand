@@ -77,8 +77,10 @@ Repeat separately with `--browser firefox`. The default is software rendering
 in a fresh browser context. The report retains the actual browser version,
 renderer, canvas pixel and CSS sizes, device-pixel ratio, logical Godot viewport,
 native extent, source commit/tree, original source manifest/checksum seal and
-exact harness hashes. `--fixture FILE` imports a corpus start. `--entry wave`
-selects the existing Wave Flow launcher entry.
+exact harness hashes. `--fixture FILE` imports a corpus start. The ordinary
+runner supports `--entry workbench`. The earlier unexercised `--entry wave`
+option selected a separate Wave diagnostic scene with different controls and
+telemetry; it is now refused before browser startup.
 
 After the throughput windows, the default input probe starts a separate window,
 arms a pause-state witness and clicks the ordinary Play/Pause control. The
@@ -108,6 +110,46 @@ fixed-tick comparisons and representative corpus repeats remain separate gates.
 WASM linear memory is recorded as allocated capacity. The wrapper does not
 reinterpret it as live native use, browser-process RSS or a leak measurement.
 Snapshots and screenshots are outside the measured scheduling windows.
+
+## Ordinary Water and actual Rapier workloads
+
+`--workload wave512` imports a 512 × 512 authored start through the real file
+chooser, then uses Water Lab's **Wave Flow · default** and **Apply solver /
+tuning** controls. Native acknowledgement must establish the new generation,
+healthy Wave configuration and exactly 64,266 Water cells before ticks begin.
+The reservoir rectangles match the common native corpus geometry; solver
+settings, host work and dynamic state remain separately recorded. Each running
+window retains actual Wave rounds and upload-serial changes. If the world
+settles, the receipt records that state and does not force it awake or present a
+stale upload duration as a new upload. `--fixture` and a named workload are
+mutually exclusive. Water import/apply costs remain outside warm throughput.
+
+`--actor-probe` adds a separate real-Rapier episode after the viewport, observer
+and input windows. It downloads the original authored start, copies its policy
+envelope into three ordinary Setup-v2 documents, and imports each through the
+actual file chooser. All three have the same 512 × 512 hard floor/walls: zero
+bodies, eight separated falling passive barrels, and eight near-floor barrels.
+The original authored start is restored and paused after successful completion.
+The downloaded original, generated fixture bytes and helper sources are hashed.
+
+The opt-in application observer reads existing owned RIDs, capped at 64 parts.
+It reports actual server sleep states and the contact reports already enabled
+by the normal rig. It never enables contact monitoring, alters an impulse or
+forces sleep/wake. An active-contact witness requires a reported contact on an
+awake body; contacts belonging only to sleeping peers do not satisfy it. Natural
+sleep requires two distinct observations of all eight sleeping bodies. Contact
+waits stop at 30 wall seconds or 360 completed physics steps; natural-sleep waits
+stop at 120 seconds or 720 steps. Missing witnesses are explicitly unobserved.
+Falling/contact windows can transition into settling; unique copied samples
+retain those classifications. Contact counts are capped reports and may include
+duplicate pairs, rather than a count of all solver contacts.
+
+The extended source passed 16 Node contracts: the prior 12 plus three actor
+fixture/readback guards and an independent raster count of the Water recipe.
+Pinned Godot 4.7/Rapier 0.35.2 also validated actual read-only RID sleep state,
+the 64-part bound and ordinary Setup admission. These checks establish fixture
+and observer behavior; browser actor/Water throughput still requires a separate
+source-bound run.
 
 ## Local execution and retained failures
 
@@ -183,12 +225,12 @@ independent lossless actor lifetime; event/witness/two-RAF timing; interrupted i
 overlap and disposal behavior. These execute deterministic clock/event controls,
 not CyberSand physics or a graphical performance test.
 
-The final local check ran the actual Node test runner after executor restoration:
+The restored pre-actor checkpoint ran the actual Node test runner:
 12 tests passed. `node --check` accepted the runner and Python compiled the
 wrapper. A temporary outage had required reconstruction from the published
 `f70455b5` files in an isolated JavaScript context; that shim result was never
 treated as a Node/browser pass. Restored files and original failed-run receipts
-were re-read before this final check. No failed attempt was promoted to a
+were re-read before that check. No failed attempt was promoted to a
 completed benchmark by the recovery.
 
 The tools are independently consumable by WEB-RENAISSANCE-002. Their default

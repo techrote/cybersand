@@ -8,14 +8,16 @@ import {performance} from 'node:perf_hooks';
 import {chromium, firefox} from 'playwright';
 import {installBrowserSchedulingProbe, startBrowserSchedulingWindow, finishBrowserSchedulingWindow}
   from './performance_lab_browser.mjs';
+import {runActorLab} from './performance_lab_actor_scenarios.mjs';
+import {prepareWave512Workload} from './performance_lab_workloads.mjs';
 
 const args = new Map();
 for (let index = 2; index < process.argv.length; index += 2) args.set(process.argv[index], process.argv[index + 1]);
 if (!args.has('--url') || !args.has('--output')) {
   throw new Error('Usage: --url URL --output NEW_DIR [--browser chromium|firefox] [--window-ms 8000] '
     + '[--viewports 1280x800,640x400,640x400,1280x800] [--modes paused,running] '
-    + '[--fixture authored-start.cybersand] [--entry workbench|wave] [--warmup-ticks 120] '
-    + '[--input-probe true|false] [--overhead true|false] [--overhead-window-ms 4000] '
+    + '[--fixture authored-start.cybersand] [--entry workbench] [--workload default|wave512] [--warmup-ticks 120] '
+    + '[--input-probe true|false] [--actor-probe true|false] [--overhead true|false] [--overhead-window-ms 4000] '
     + '[--timeout-ms 600000] [--headed true] [--executable PATH]');
 }
 const browserName = args.get('--browser') ?? 'chromium';
@@ -29,6 +31,7 @@ const booleanArgument = (name, fallback) => {
   return value === 'true';
 };
 const inputProbe = booleanArgument('--input-probe', 'true');
+const actorProbe = booleanArgument('--actor-probe', 'false');
 const overheadProbe = booleanArgument('--overhead', 'false');
 const overheadWindowMs = Number(args.get('--overhead-window-ms') ?? 4000);
 if (!Number.isInteger(windowMs) || windowMs < 1000 || windowMs > 60000
@@ -48,13 +51,16 @@ if (!sizes.length || sizes.length > 16) throw new Error('Request 1–16 viewport
 const modes = (args.get('--modes') ?? 'paused,running').split(',');
 if (!modes.length || modes.some(value => !['paused', 'running'].includes(value))) throw new Error('Unknown mode');
 const entry = args.get('--entry') ?? 'workbench';
-if (!['workbench', 'wave'].includes(entry)) throw new Error('Unknown ordinary launcher entry');
+if (entry !== 'workbench') throw new Error('Only --entry workbench is supported. The separate Wave diagnostic scene has a different owner and controls; use --workload wave512 for ordinary Workbench Water.');
+const workload = args.get('--workload') ?? 'default';
+if (!['default', 'wave512'].includes(workload)) throw new Error('Unknown ordinary Workbench workload');
+if (workload !== 'default' && args.has('--fixture')) throw new Error('Choose either --fixture or --workload; no silent fixture replacement');
 const output = resolve(args.get('--output'));
 mkdirSync(output, {recursive: true});
 if (existsSync(output + '/report.json')) throw new Error('Use a fresh evidence directory');
 const url = new URL(args.get('--url'));
 url.searchParams.set('web_test', '1');
-for (const name of ['web_native_test', 'web_memory_test', 'web_residency_test', 'web_performance_test']) {
+for (const name of ['web_native_test', 'web_memory_test', 'web_memory_replacement_test', 'web_residency_test', 'web_performance_test']) {
   if (url.searchParams.has(name)) throw new Error('Private qualification probes cannot share this ordinary-workload measurement');
 }
 if (args.has('--render-quality')) {
@@ -75,13 +81,14 @@ const report = {
   scope: 'Ordinary browser Workbench; same live native World across viewport changes. Paused windows hold authoritative ticks/revisions constant. Running windows have evolving state, so their viewport ordering alone is not an equal-work causal speedup proof. Hosted software rendering is not owner Firefox/TITAN RTX performance.',
   conditions: [], startup: {}, checks: [], console: [], page_errors: [],
   host_start: hostState(), options: {url: url.toString(), window_ms: windowMs, timeout_ms: timeoutMs,
-    viewports: sizes, modes, entry, warmup_ticks: warmupTicks, headless: args.get('--headed') !== 'true'},
+    viewports: sizes, modes, entry, workload, warmup_ticks: warmupTicks, headless: args.get('--headed') !== 'true'},
   harness_sources: {},
 };
 report.options.input_probe = inputProbe;
+report.options.actor_probe = actorProbe;
 report.options.observer_overhead_probe = overheadProbe;
 report.options.observer_overhead_window_ms = overheadWindowMs;
-for (const filename of ['performance_lab_runner.mjs', 'performance_lab_browser.mjs']) {
+for (const filename of ['performance_lab_runner.mjs', 'performance_lab_browser.mjs', 'performance_lab_actor_scenarios.mjs', 'performance_lab_workloads.mjs']) {
   const bytes = readFileSync(new URL(filename, import.meta.url));
   report.harness_sources[filename] = sha256(bytes);
   writeFileSync(output + '/harness-' + filename, bytes);
@@ -119,13 +126,14 @@ const freshObservation = async (frames = 1) => {
   await page.waitForFunction(({frame, amount}) => window.cybersand.process_frames >= frame + amount,
     {frame: before.process_frames, amount: frames}, {timeout: remaining(60000), polling: 100});
 };
-async function clickControl(pattern) {
-  await page.waitForFunction(({source, flags}) => window.cybersand?.controls?.some(control =>
-    new RegExp(source, flags).test(control.text) && !control.disabled),
-  {source: pattern.source, flags: pattern.flags}, {timeout: remaining(30000), polling: 100});
+async function clickControl(pattern, expectedPath = null) {
+  await page.waitForFunction(({source, flags, path}) => window.cybersand?.controls?.some(control =>
+    new RegExp(source, flags).test(control.text) && !control.disabled && (path === null || control.path === path)),
+  {source: pattern.source, flags: pattern.flags, path: expectedPath}, {timeout: remaining(30000), polling: 100});
   let observed = await state();
   for (let attempt = 0; attempt < 16; attempt++) {
-    const control = observed.controls.find(item => pattern.test(item.text) && !item.disabled);
+    const control = observed.controls.find(item => pattern.test(item.text) && !item.disabled
+      && (expectedPath === null || item.path === expectedPath));
     if (!control) throw new Error('Control disappeared: ' + pattern);
     const canvas = await page.locator('canvas').boundingBox(), viewport = observed.viewport;
     if (!canvas || !viewport) throw new Error('Missing observed canvas coordinate mapping');
@@ -292,7 +300,7 @@ try {
   report.startup.launcher = await snapshot();
   check('real-native-extension-available', report.startup.launcher.application.capabilities.native_available === true);
   const adoptionStarted = performance.now();
-  await clickControl(entry === 'wave' ? /^Wave Flow/ : /^Development workbench/);
+  await clickControl(/^Development workbench/);
   await waitState(() => window.cybersand?.workbench?.ready && window.cybersand.native
     && !window.cybersand.native.failed);
   await setPaused(true);
@@ -310,6 +318,8 @@ try {
       && !window.cybersand.native.failed, before.native.generation, {timeout: remaining(180000)});
     report.fixture.adopted = await snapshot();
   }
+  if (workload === 'wave512') await prepareWave512Workload({page, report, output, remaining, check,
+    save, setPhase: value => { phase = value; }, state, snapshot, clickControl, setPaused, freshObservation});
   const world = (await state()).native.generation;
   for (const mode of modes) {
     phase = mode + '-preparation';
@@ -359,6 +369,17 @@ try {
           revision_after: after.application.native.simulation_revision});
       } else {
         check(label + '-semantic-progress', receipt.application_rates.native_ticks.completed > 0);
+        if (workload === 'wave512') {
+          condition.wave_activity = {before: before.application.wave_flow, after: after.application.wave_flow,
+            active_rounds_observed: after.application.wave_flow.rounds > before.application.wave_flow.rounds,
+            upload_serial_start: receipt.application_start.upload_serial,
+            upload_serial_end: receipt.application_end.upload_serial,
+            presentation_update_observed: receipt.application_end.upload_serial > receipt.application_start.upload_serial,
+            scope: 'Actual per-window activity. A settled window is retained without forcing wakefulness or calling stale upload timing a new upload.'};
+          check(label + '-wave-law-and-health-retained', after.application.wave_flow?.enabled === true
+            && after.application.wave_flow.healthy === true && after.application.wave_flow.water_cells > 0,
+          {wave_flow: after.application.wave_flow, activity: condition.wave_activity});
+        }
       }
       phase = label + '-screenshot';
       const image = await page.screenshot({path: output + '/' + label + '.png', timeout: remaining(60000)});
@@ -371,6 +392,9 @@ try {
   await setPaused(true);
   if (overheadProbe) await measureObserverOverhead(world);
   if (inputProbe) await measureInputLatency();
+  if (actorProbe) await runActorLab({page, report, output, remaining, check, save,
+    setPhase: value => { phase = value; }, state, snapshot, clickControl, setPaused,
+    phaseSummary, windowMs});
   phase = 'finish';
   check('no-browser-runtime-exceptions', report.page_errors.length === 0, {count: report.page_errors.length});
   const errors = report.console.filter(row => row.type === 'error' && !/favicon.*404/.test(row.text));

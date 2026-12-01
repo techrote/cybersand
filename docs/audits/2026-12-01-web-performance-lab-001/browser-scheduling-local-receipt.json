@@ -279,5 +279,43 @@
       "tools/web/run_performance_lab.py": "0452b82716c9cf86976ab6ef43ef2b74577f9fc135c355b35a689060674746c0",
       "tools/web/test_performance_lab_browser.mjs": "d04ca40d6587b77db40e0ab4afbc62a8824c23d7501ebf3a58f47ee80beede44"
     }
+  },
+  "actor_wave_contract_verification": {
+    "node_contracts": {
+      "command": "node --test tools/web/test_performance_lab_browser.mjs tools/web/test_performance_lab_actor_scenarios.mjs tools/web/test_performance_lab_workloads.mjs",
+      "tests": 16,
+      "passed": 16,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "runner_node_syntax_exit_code": 0,
+    "python_wrapper_compile_exit_code": 0,
+    "godot_import": {
+      "version": "4.7.stable.official.5b4e0cb0f",
+      "exit_code": 0,
+      "parse_or_runtime_errors_observed": false
+    },
+    "godot_contract": {
+      "script": "godot/tests/test_web_actor_physics_observation.gd",
+      "physics_engine": "Rapier2D 0.35.2",
+      "checks": 9,
+      "failures": 0,
+      "fixture_files_validated": 4,
+      "exit_code": 0,
+      "log_sha256": "7bcddd866d8e0f501930f26df76d9dbdf592c15e4da50071e927e942bf3c542c"
+    },
+    "scope": "Source checks and actual read-only PhysicsServer2D sleep-state observations; generated fixtures accepted by ordinary Setup.validate. No browser actor/Water performance result is claimed here.",
+    "source_sha256": {
+      "tools/web/performance_lab_browser.mjs": "f01cdc35e04f1fb87ef25e0505bd289eb6742229a0ebe3cc8b37cce7667311d0",
+      "tools/web/performance_lab_runner.mjs": "96080a461e7d21964d9f81ddc63b485ba22e40c4d6ab219509efef93712fe2a3",
+      "tools/web/performance_lab_actor_scenarios.mjs": "f8f9972966d73fafde862c113bcfa7f9e42a1c6022cf187abfdcc2be57ee02b3",
+      "tools/web/performance_lab_workloads.mjs": "d4cc21a5badbab8ed73cabb1d495092ef2df45d217d03ba22b7c3f785f8f8980",
+      "tools/web/run_performance_lab.py": "4dd3a55ce898caccdb086bea97f9a7197faa9edf9f496100d0f49b21e82f743b",
+      "tools/web/test_performance_lab_browser.mjs": "d04ca40d6587b77db40e0ab4afbc62a8824c23d7501ebf3a58f47ee80beede44",
+      "tools/web/test_performance_lab_actor_scenarios.mjs": "70b7d7e7824debf0c5fb7f90a7f2b214da70e986c7c756863968a79c39121ad9",
+      "tools/web/test_performance_lab_workloads.mjs": "27f88552b64e2954065ed4570b40246d808672873415847e7da02e9b949c3192",
+      "godot/scripts/web_platform.gd": "74ac55ee96a33a70a224b4643803ef4815b7885b743518c290a2c35ce327d17c",
+      "godot/tests/test_web_actor_physics_observation.gd": "d0e0320ccf85178ec020900b1e35ce1422d272324d8aafba6dc85b989aa964f2"
+    }
   }
 }

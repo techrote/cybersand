@@ -138,6 +138,18 @@ export function browserSchedulingProbeBootstrap(options = {}) {
       rapier_step_ms: finite(costs.rapier_step_last_ms), rapier_flush_ms: finite(costs.rapier_flush_last_ms),
       collider_build_ms: finite(costs.collider_build_last_ms),
       previous_observer_cost_ms: finite(state.observation_clock?.previous_sample_cost_ms),
+      actor_physics: state.actors?.physics_observation ? {
+        available: state.actors.physics_observation.available === true,
+        total_bodies: finite(state.actors.physics_observation.total_bodies),
+        observed_bodies: finite(state.actors.physics_observation.observed_bodies),
+        sleeping_bodies: finite(state.actors.physics_observation.sleeping_bodies),
+        awake_bodies: finite(state.actors.physics_observation.awake_bodies),
+        bodies_with_reported_contacts: finite(state.actors.physics_observation.bodies_with_reported_contacts),
+        awake_bodies_with_reported_contacts: finite(state.actors.physics_observation.awake_bodies_with_reported_contacts),
+        reported_contact_points: finite(state.actors.physics_observation.reported_contact_points),
+        unavailable_states: finite(state.actors.physics_observation.unavailable_states),
+        truncated: state.actors.physics_observation.truncated === true,
+      } : null,
     };
   }
 
