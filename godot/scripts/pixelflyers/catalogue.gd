@@ -199,8 +199,14 @@ static func mechanical_admission_error(geometry: Dictionary, properties: Diction
 	var mass := float(properties.mass)
 	var inertia := float(properties.inertia)
 	var center: Vector2 = properties.center_of_mass
-	if not is_finite(mass) or mass<=0.0 or mass>1000.0 or not is_finite(inertia) or inertia<=0.0 or inertia>1000000000.0 or not center.is_finite():
+	# Match native publication admission; retain smaller valid inertias exactly.
+	if not is_finite(mass) or mass<0.000000001 or mass>1000.0 or not is_finite(inertia) or inertia<0.000000001 or inertia>1000000000.0 or not center.is_finite():
 		return "Aircraft mass or inertia exceeds native physical admission."
+	# Pinned Rapier/godot-rust treats magnitudes below 1e-5 as zero when
+	# computing inverse mass/inertia. Refuse that domain instead of inventing
+	# a larger inertia; valid small material fragments retain exact values.
+	if is_zero_approx(mass) or is_zero_approx(inertia):
+		return "Aircraft mass or inertia is numerically zero to the pinned physical backend."
 	for rect: Dictionary in geometry.collision_rects:
 		var offset := Vector2(rect.center)-center
 		if not offset.is_finite() or absf(offset.x)>64.0 or absf(offset.y)>64.0:
@@ -227,7 +233,7 @@ static func definition(id: String, state: Dictionary = {}) -> Dictionary:
 	var entry := record(id)
 	var color := Color(str(entry.color))
 	return {"id":StringName(id),"name":str(entry.name),"description":str(entry.description),"controls":"W/S thrust • A/D torque • Ctrl pump • Space unweight • Shift brace • F boost • V dispense","color":color,"equipment_preparation":"none","equipment_managed":true,
-		"parts":[{"id":"chassis","offset":Vector2.ZERO,"size":bounds.size,"mass":float(properties.mass),"center_of_mass":properties.center_of_mass,"inertia":maxf(0.01,float(properties.inertia)),"angle":0.0,"shape":"rectangle_union","collision_rects":geometry.collision_rects,"native_mask":"matching_rectangle_union","friction":0.65,"bounce":0.02,"role":"hull","color":color}],
+		"parts":[{"id":"chassis","offset":Vector2.ZERO,"size":bounds.size,"mass":float(properties.mass),"center_of_mass":properties.center_of_mass,"inertia":float(properties.inertia),"angle":0.0,"shape":"rectangle_union","collision_rects":geometry.collision_rects,"native_mask":"matching_rectangle_union","friction":0.65,"bounce":0.02,"role":"hull","color":color}],
 		"joints":[],"mounts":[],"bounds":bounds,"body_size":bounds.size,"spawn_floor_clearance":bounds.end.y+3.0,"spawn_radius":maxf(bounds.size.x,bounds.size.y)*0.5+2.0,"part_count":1,
 		"profile":{"movement":"pixelflyers","gravity":float(state.flight.gravity),"air_drag":0.0,"angular_drag":0.0},"pixelflyers":state.duplicate(true),"material_runs":geometry.material_runs,"initial_speed":float(entry.speed),"limitations":["Planar game-scale aerodynamics.","Whole-cell cargo begins at rest.","Structure changes reconstruct at a safe boundary."]}
 

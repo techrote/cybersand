@@ -52,6 +52,7 @@ class RecorderWorkbench extends Control:
 var checks := 0
 var failures: Array[String] = []
 var records: Array = []
+var tiny_records: Array = []
 var scene_owner: Node2D
 var policy := PackedInt32Array()
 
@@ -90,8 +91,9 @@ func create_rig(model: String, state: Dictionary, position: Vector2, angle: floa
 	return rig
 
 func fixture(model: String, mass: float, offset: Vector2, angle: float,
-		omega: float, position := Vector2(220,220), isolated: bool = false) -> Dictionary:
-	var state := Aircraft.initial_state(model)
+		omega: float, position := Vector2(220,220), isolated: bool = false,
+		override_state: Dictionary = {}) -> Dictionary:
+	var state := Aircraft.initial_state(model) if override_state.is_empty() else override_state.duplicate(true)
 	state.ballast = mass
 	state.ballast_offset = [offset.x,offset.y]
 	var viewport: SubViewport
@@ -240,6 +242,136 @@ func release_case(model: String, mass: float, offset: Vector2, angle: float, ome
 	released.free()
 	bench.free()
 
+func tiny_angular_oracle(body: RigidBody2D, expected_inertia: float, label: String) -> Dictionary:
+	var rid := body.get_rid()
+	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,Vector2.ZERO)
+	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,0.0)
+	var before := observe(body)
+	var impulse := expected_inertia*0.5
+	PhysicsServer2D.body_apply_torque_impulse(rid,impulse)
+	ClassDB.class_call_static(&"RapierPhysicsServer2D",&"space_step",body.get_world_2d().space,DT)
+	ClassDB.class_call_static(&"RapierPhysicsServer2D",&"space_flush_queries",body.get_world_2d().space)
+	var after := observe(body)
+	var delta := float(after.angular_velocity)-float(before.angular_velocity)
+	var expected_energy := 0.5*impulse*impulse/expected_inertia
+	var observed_energy := 0.5*float(after.inertia)*float(after.angular_velocity)*float(after.angular_velocity)
+	check(absf(delta-0.5)<0.00001,label+" actual first angular impulse uses native inertia")
+	check(absf(observed_energy-expected_energy)<maxf(0.0000000001,expected_energy*0.0001),
+		label+" actual rotational energy agrees with native geometry")
+	return {"impulse":impulse,"expected_delta_omega":0.5,"actual_delta_omega":delta,
+		"expected_rotational_energy":expected_energy,"actual_rotational_energy":observed_energy}
+
+func tiny_fragment_case() -> void:
+	var initial_state := Aircraft.initial_state("pxf_wisp")
+	var scale := float(initial_state.structure.mass_scale)
+	var cells := PackedByteArray()
+	cells.resize(12*4)
+	for y: int in 4:
+		for x: int in 4: cells[y*12+x] = 7
+	for y: int in range(1,3):
+		for x: int in range(8,10): cells[y*12+x] = 7
+	var native := Structure.new()
+	if not check(bool(native.configure(Vector2i(12,4),cells,[],scale).get("accepted",false)),
+			"native disconnected specimen uses the actual WISP material scale"): return
+	initial_state.structure = native.export_state()
+	initial_state.flight.gravity = 0.0
+	initial_state.flight.max_thrust = 0.0
+	initial_state.flight.torque = 0.0
+	initial_state.flight.wing_area = 0.0
+	initial_state.flight.surfaces = []
+	var f := fixture("pxf_wisp",0.0,Structure.BALLAST_DEFAULT_OFFSET,0.37,3.0,Vector2(128,128),false,initial_state)
+	if f.is_empty(): return
+	var bench: Control = f.bench
+	var before := observe(f.rig.bodies()[0])
+	if not check(f.flight._commit_edit("fragment",{},false),"production extraction admits a four-cell material fragment / "+bench.message):
+		dispose(f)
+		return
+	if not check(bench.proposed.actors.size()==2,"tiny extraction creates exactly two independent material owners"):
+		dispose(f)
+		return
+	var parent: Dictionary = bench.proposed.actors[0]
+	var child: Dictionary = bench.proposed.actors[1]
+	var fragment := Structure.new()
+	if not check(bool(fragment.restore(child.pixelflyers.structure).get("accepted",false)),"tiny fragment restores exact native cells"):
+		dispose(f)
+		return
+	var geometry := fragment.snapshot()
+	check(int(geometry.occupied_cells)==4 and float(geometry.inertia)>=0.000000001 and float(geometry.inertia)<0.01,
+		"four Wood cells have an admitted positive inertia below the former artificial floor")
+	for property: String in ["mass","inertia"]:
+		for unsupported: float in [0.0000000005,0.000005]:
+			var invalid := {"valid":true,"mass":float(geometry.mass),"inertia":float(geometry.inertia),
+				"center_of_mass":geometry.center_of_mass}
+			invalid[property] = unsupported
+			check(not Aircraft.mechanical_admission_error(geometry,invalid).is_empty(),
+				"catalogue rejects "+property+" outside native or pinned-backend reciprocal admission")
+	var parent_definition := Aircraft.definition(str(parent.model),parent.pixelflyers)
+	var child_definition := Aircraft.definition(str(child.model),child.pixelflyers)
+	check(absf(float(child_definition.parts[0].inertia)-float(geometry.inertia))<float(geometry.inertia)*0.00001,
+		"tiny physical definition preserves native inertia without substitution")
+	var parent_velocity := Structure.velocity_after_com_shift(before.linear_velocity,float(before.angular_velocity),
+		float(before.rotation),before.center_of_mass,parent_definition.parts[0].center_of_mass)
+	f.rig.close()
+	f.rig.free()
+	var remaining := create_rig(str(parent.model),parent.pixelflyers,before.position,float(before.rotation),
+		parent_velocity,float(before.angular_velocity))
+	var released := create_rig(str(child.model),child.pixelflyers,Setup.point(child.spawn),
+		deg_to_rad(float(child.spawn_rotation_degrees)),Setup.point(child.pixelflyers_motion.velocity),
+		float(child.pixelflyers_motion.angular_velocity))
+	if remaining==null or released==null:
+		if is_instance_valid(remaining): remaining.close(); remaining.free()
+		if is_instance_valid(released): released.close(); released.free()
+		bench.free()
+		return
+	var after_parent := observe(remaining.bodies()[0])
+	var after_child := observe(released.bodies()[0])
+	check(absf(float(after_child.inertia)-float(geometry.inertia))<float(geometry.inertia)*0.00001,
+		"actual tiny Rapier body preserves native inertia")
+	var initial := quantities([before],world_com(before))
+	var final := quantities([after_parent,after_child],world_com(before))
+	var angular_error := absf(float(final.angular_momentum)-float(initial.angular_momentum))
+	var energy_error := absf(float(final.kinetic_energy)-float(initial.kinetic_energy))
+	check(Vector2(final.momentum).distance_to(initial.momentum)<0.00001,"tiny extraction preserves linear momentum")
+	check(angular_error<0.0001,"tiny extraction preserves angular momentum without invented inertia")
+	check(energy_error<0.0001,"tiny extraction does not inject rotational energy")
+	var first_impulse := tiny_angular_oracle(released.bodies()[0],float(geometry.inertia),"detached fragment")
+	remaining.close()
+	remaining.free()
+	released.close()
+	released.free()
+	bench.free()
+	# A second real owner exercises the live inventory acknowledgement path,
+	# which previously applied the same 0.01 floor even after a correct spawn.
+	var cargo := Payload.new()
+	if not check(cargo.configure({"material":2,"capacity":1,"stock":1,"mass_per_cell":0.001,
+			"local_offset":[geometry.center_of_mass.x,geometry.center_of_mass.y]}).is_empty(),
+			"tiny fragment configures one real Sand inventory cell"): return
+	var loaded_state: Dictionary = child.pixelflyers.duplicate(true)
+	loaded_state.payload = cargo.snapshot()
+	var loaded := create_rig(str(child.model),loaded_state,Vector2(300,180),0.37,Vector2(31,-12),3.0)
+	if loaded==null: return
+	var native_world: Object = ClassDB.instantiate(&"CyberNativeCellWorld")
+	if not check(native_world!=null and not native_world.has_failed(),"actual native World exists for tiny cargo transfer"):
+		loaded.close()
+		loaded.free()
+		return
+	var transfer := cargo.release_cells(native_world,Vector2i(1024,1024),[Vector2i(80,80)])
+	check(int(transfer.get("accepted",0))==1 and int(native_world.material_at(80,80))==2,
+		"tiny cargo leaves inventory only after an actual native Sand write")
+	check(loaded.accept_payload({"state":cargo.snapshot(),"receipt":transfer},1),
+		"actual completed cargo transfer updates tiny physical mass")
+	var unloaded := observe(loaded.bodies()[0])
+	check(absf(float(unloaded.mass)-float(geometry.mass))<float(geometry.mass)*0.00001
+		and absf(float(unloaded.inertia)-float(geometry.inertia))<float(geometry.inertia)*0.00001,
+		"live payload acknowledgement preserves the tiny native mass and inertia")
+	var after_transfer_impulse := tiny_angular_oracle(loaded.bodies()[0],float(geometry.inertia),"unloaded fragment")
+	loaded.close()
+	loaded.free()
+	tiny_records.append({"material":7,"occupied_cells":geometry.occupied_cells,"mass_scale":scale,
+		"native_mass":geometry.mass,"native_inertia":geometry.inertia,
+		"angular_momentum_error":angular_error,"kinetic_energy_error":energy_error,
+		"fragment_impulse":first_impulse,"live_transfer_impulse":after_transfer_impulse,"actual_transfer":transfer})
+
 func refusal_case(kind: String) -> void:
 	var offset := Vector2(-14,-1) if kind=="airframe_overlap" else Structure.BALLAST_DEFAULT_OFFSET
 	var position := Vector2(220,492) if kind=="canvas_bounds" else Vector2(220,220)
@@ -277,7 +409,7 @@ func refusal_case(kind: String) -> void:
 func finish(started: int) -> void:
 	var result := {"suite":"pixelflyers_actual_drop_weight","checks":checks,"failures":failures,
 		"passed":failures.is_empty(),"wall_seconds":float(Time.get_ticks_usec()-started)/1000000.0,
-		"cases":records,"scope":"Production Drop Weight planning, actual native material and Rapier reconstructed mass/motion; no cellular World allocation or physical Windows acceptance."}
+		"cases":records,"tiny_fragments":tiny_records,"scope":"Production Drop Weight and tiny-fragment planning, actual native material ownership, one-cell native cargo transfer and Rapier mass/motion; no full Workbench World or physical Windows acceptance."}
 	var path := OS.get_environment("PIXELFLYERS_DROP_WEIGHT_EVIDENCE")
 	if not path.is_empty():
 		var file := FileAccess.open(path,FileAccess.WRITE)
@@ -331,6 +463,7 @@ func run() -> void:
 		"loaded COM endpoint fixture currently satisfies native physical admission")
 	check(not Aircraft.validate_state(unloading,"pxf_wisp").is_empty(),
 		"aircraft refuses a latent COM violation before actual cargo can be released")
+	tiny_fragment_case()
 	for model: String in ["pxf_wisp","pxf_albatross","pxf_atlas"]:
 		for index: int in range(3):
 			release_case(model,[0.1,2.25,20.0][index],[Vector2(0,22),Vector2(16,22),Vector2(-16,22)][index],

@@ -87,6 +87,9 @@ func publication(label: String) -> Dictionary:
 		"Submitted camera mapping and content rectangle are valid: "+label)
 	require(host.world_shader!=null and host.world_shader.get_shader_parameter("world_size_px")==Vector2(extent),
 		"Rendered shader addresses the actual complete World extent: "+label)
+	var navigation: Control = ui.pixel_flight._navigation
+	require(is_instance_valid(navigation) and navigation.visible and navigation.extent==extent,
+		"Visible destination chart uses the actual World extent: "+label)
 	var result := {"valid":failures.size()==first_failure,"extent":[extent.x,extent.y],
 		"cpu_image_extent":[host.image.get_width(),host.image.get_height()] if host.image!=null else [],
 		"texture_extent":[host.texture.get_width(),host.texture.get_height()] if host.texture!=null else [],
@@ -130,6 +133,12 @@ func material_probe(label: String) -> Dictionary:
 	return {"valid":failures.size()==first_failure,"samples":rows,"scope":"Six actual GPU material-history readback samples spanning near/middle/far world columns; no full-world scan or live World read."}
 
 func capture(viewport: Viewport, label: String, probe_material: bool = false) -> void:
+	if viewport==root:
+		if not await wait_for(func() -> bool:
+			var ui = host.shared_workbench
+			return ui._flight_status.visible and is_instance_valid(ui.pixel_flight._navigation) \
+				and ui.pixel_flight._navigation.visible
+			,"Pilot instruments and destination chart: "+label,5000): return
 	if not await completed_draw(): return
 	var published := publication(label)
 	var image := viewport.get_texture().get_image()

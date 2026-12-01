@@ -18,6 +18,7 @@ var experiment := {"id":"","tick":0,"running":false,"start_tick":0,"events":[],"
 var _save_name := ""
 var _prepared_experiment := {}
 var _camera_lead := Vector2.ZERO
+var _navigation: Control
 var _environment_reaction_times := {}
 var environment_reactions: Array = []
 
@@ -70,7 +71,8 @@ func load_environment(id: String, extent: Vector2i, model: String) -> bool:
 
 func installed() -> void:
 	var metadata: Dictionary = workbench.applied.get("pixelflyers_environment",{})
-	if not metadata.is_empty(): environment = Environments.build(str(metadata.id),Setup.extent_of(workbench.applied),int(metadata.seed))
+	environment = Environments.build(str(metadata.id),Setup.extent_of(workbench.applied),int(metadata.seed)) if not metadata.is_empty() else {}
+	if is_instance_valid(_navigation): _navigation.hide()
 	if has_aircraft(workbench.applied):
 		workbench._camera.select(1)
 		workbench.set_camera(1)
@@ -85,6 +87,7 @@ func pilot_controls_active() -> bool:
 	return Aircraft.has_model(str(workbench.actor(workbench.applied,workbench.pilot_id()).get("model","")))
 
 func hud() -> String:
+	if is_instance_valid(_navigation): _navigation.hide()
 	var session = workbench.host.physical_actor_session
 	if session==null: return ""
 	var id: int = workbench.pilot_id()
@@ -98,6 +101,12 @@ func hud() -> String:
 	if body.is_empty(): return ""
 	var velocity: Vector2 = body.get("linear_velocity",Vector2.ZERO)
 	var position: Vector2 = body.get("position",Vector2.ZERO)
+	if not environment.is_empty():
+		if not is_instance_valid(_navigation):
+			_navigation = preload("res://scripts/pixelflyers/flight_navigation.gd").new()
+			workbench.host.get_node("Layout/World").add_child(_navigation)
+		_navigation.present(str(environment.get("id","Flight")).replace("_"," "),workbench.host.world_extent,
+			position,environment.get("landmarks",[]),Rect2(workbench.host.camera_origin,Vector2(workbench.host.current_view_size)))
 	var cargo: Dictionary = aircraft.get("payload",{})
 	var structure: Dictionary = aircraft.get("structure",{})
 	var held: Dictionary = aircraft.get("held",{})

@@ -18,54 +18,6 @@ concurrency:
   group: pixelflyers-evaluator-${{ github.event_name }}-${{ github.event_name == 'push' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
-  prior-checkpoint-diagnostics:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: pixelflyers-linux-runtime
-          run-id: 46544345901
-          github-token: ${{ github.token }}
-          path: prior-linux
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: pixelflyers-windows-evidence-46544345901
-          run-id: 46544345901
-          github-token: ${{ github.token }}
-          path: prior-windows
-      - name: Inspect original a405 evidence, never qualify this source
-        run: |
-          python3 - <<'PY'
-          import base64, json, pathlib
-          for path in (pathlib.Path("prior-windows/rendered/rendered.log"), pathlib.Path("prior-windows/rendered/receipt.json")):
-              print("PRIOR_SOURCE_a405ddf2", path)
-              text = path.read_text(encoding="utf-8", errors="replace")
-              for line in text.splitlines():
-                  if path.suffix == ".json" or any(marker in line for marker in ("ERROR", "WARNING", "PIXELFLYERS_RENDERED_RESULT")):
-                      print(line)
-          for root in (pathlib.Path("prior-linux/evidence"), pathlib.Path("prior-windows")):
-              path = root / "pixelflyers-test_aircraft_hydromechanics.log"
-              records = [json.loads(line.split("=", 1)[1]) for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("PIXELFLYERS_HYDROMECHANICS_REPORT=")]
-              for report in records:
-                  result = {key:report.get(key) for key in ("suite", "checks", "failures", "passed", "native_sha256", "sources")}
-                  result["artifact_root"] = str(root)
-                  result["source_commit"] = "a405ddf2d9e55c590f4df7759df9b8f3109c1920"
-                  result["cases"] = []
-                  for case in report["cases"]:
-                      compact = {key:case.get(key) for key in ("id", "ticks", "semantic_seconds", "initial", "end", "lifecycle", "maximum_wet_area", "wet_steps", "dry_after_wet", "readback_p50_usec", "readback_p95_usec", "initial_water", "final_water", "wall_seconds", "errors")}
-                      compact["impulse_oracles"] = [{key:sample.get(key) for key in ("tick", "velocity_error", "angular_velocity_error", "oracle_applicable", "first_nonzero_impulse")} for sample in case.get("application_samples", [])]
-                      result["cases"].append(compact)
-                  print("PIXELFLYERS_PRIOR_HYDRO", json.dumps(result, separators=(",", ":")))
-          for name in ("skyline-principal", "stratos-principal", "lab-4"):
-              path = pathlib.Path("prior-windows/rendered") / (name + ".png")
-              if path.is_file():
-                  print("PIXELFLYERS_CAPTURE_BASE64", name, base64.b64encode(path.read_bytes()).decode("ascii"))
-          PY
-
   build-windows:
     runs-on: ubuntu-24.04
     timeout-minutes: 80

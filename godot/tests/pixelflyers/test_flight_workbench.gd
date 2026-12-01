@@ -354,8 +354,8 @@ func verify_principal_reopened_material(expected: Dictionary) -> bool:
 	worker.material_capture_finish(token,false)
 	if not check(captured.get("ok",false) and captured.get("cells") is PackedByteArray,
 			"reopened principal native copy is complete and owned"): return false
-	var shape_matches := captured.extent==expected.extent and captured.generation==generation
-	var hash_matches := str(captured.sha256)==str(expected.sha256)
+	var shape_matches: bool = captured.extent==expected.extent and captured.generation==generation
+	var hash_matches: bool = str(captured.sha256)==str(expected.sha256)
 	var bytes_match: bool = captured.cells==expected.cells
 	check(shape_matches,"reopened native material copy matches the saved shape and current generation")
 	check(hash_matches and bytes_match,"actual reopened principal native plane equals every saved material byte and SHA")

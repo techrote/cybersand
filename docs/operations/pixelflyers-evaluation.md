@@ -28,7 +28,7 @@ no separate Godot installation or developer commands are required.
 
 AEROLAB starts paused. Press **P** to fly. **Flight Physics Lab…** opens aircraft,
 environments, material experiments, measurements and bounded recording. **F2**
-returns to feature selection and closes the current owner. The inherited flyer
+returns to feature selection and closes the current owner. The flight status line shows actual speed, altitude above the canvas bottom, mass, cargo and active controls. The destination chart shows observed position, camera extent and authored landmarks; it does not claim terrain clearance or a live terrain map. The inherited flyer
 fleet remains accessible through the original Workbench.
 
 ## Controls

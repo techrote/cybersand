@@ -276,7 +276,7 @@ func accept_payload(receipt: Dictionary, sample: int) -> bool:
 	var corrected := Structure.velocity_after_com_shift(velocity,omega,pose.get_rotation(),body.center_of_mass,properties.center_of_mass)
 	body.mass = float(properties.mass)
 	body.center_of_mass = properties.center_of_mass
-	body.inertia = maxf(0.01,float(properties.inertia))
+	body.inertia = float(properties.inertia)
 	if not MassSync.synchronize(body):
 		fault = "Accepted material transfer could not synchronize physical mass; reset required."
 		body.freeze = true

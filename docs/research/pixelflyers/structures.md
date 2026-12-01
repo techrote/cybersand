@@ -161,9 +161,13 @@ native geometry and reconstructed Rapier mass/motion, momentum/energy accounting
 inert aerodynamics and teardown. It also requires saved offset64 ballast to
 refuse if the resulting COM-relative geometry exceeds native admission.
 The recorder stops at the retained-World apply fence; the integrated Workbench
-gate separately exercises actual owner replacement. This test was recovered
-after local executor loss and had not been parsed or executed at recovery.
-Its isolated Linux and extracted Windows results remain required.
+gate separately exercises actual owner replacement. The initial 242-check
+version passed at checkpoint `a405ddf2d9e55c590f4df7759df9b8f3109c1920` in
+[pinned Linux CI](evidence/structures/ci-a405-linux.json) and the
+[actual extracted Windows application](https://github.com/techrote/cybersand/actions/runs/46544345901/job/142293679473).
+The separate Windows rendering gate failed at that checkpoint; these application
+results do not qualify the complete evaluator. The later tiny-fragment additions
+below require their own exact-source CI run.
 
 The pinned Rapier addon also needs immediate solver-matrix synchronization
 after custom COM/inertia changes and after provisional bodies thaw. The
@@ -173,6 +177,34 @@ Synchronization is restricted to a live dynamic body on the main thread.
 Ordinary Workbench pause gates stepping and input; provisional preparation
 separately freezes bodies until adoption. The helper does not replace the COM
 velocity correction or the independent runtime acceptance gates.
+
+## Small-fragment inertia
+
+The physical definition and live payload acknowledgement preserve the validated
+native inertia. The earlier `max(0.01, inertia)` substitution changed tiny-body
+response and could add rotational energy during fragmentation. At WISP's authored
+material scale, a 2 by 2 Wood fragment has an analytic inertia of approximately
+0.004764741. Its valid inertia must reach Rapier unchanged.
+
+Admission also protects the actual lower bounds. The
+[native publication adapter](../../../godot/native_extension/workbench_granular_coupling.inc)
+requires mass and inertia of at least `1e-9`. The pinned addon's
+[inverse mass and inertia calculation](https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/bodies/rapier_body.rs)
+uses approximate-zero checks; its locked godot-rust 0.5.5 dependency defines
+[that threshold as `1e-5`](https://github.com/godot-rust/gdext/blob/v0.5.5/godot-core/src/builtin/math/float.rs).
+The catalogue refuses that numerically zero domain, including empty/full cargo
+endpoints, before construction. It does not fabricate a larger mass or inertia
+and does not silently discard detached material.
+
+The added regression extracts an actual four-cell native component through the
+production fragment planner, reconstructs the two Rapier owners, and checks
+momentum and energy conservation. It then checks the physical angular response
+to a known impulse, followed by another first-impulse check after one actual Sand
+cell leaves a native payload inventory and the live mass acknowledgement runs.
+The native coupling suite independently admits the small positive inertia and
+rejects values below its existing lower bound. These additions remain unqualified
+until the corresponding new source is executed; the prior 242-check result does
+not include them.
 
 ## Containment and bounded native reactions
 

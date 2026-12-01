@@ -2,6 +2,8 @@ extends SceneTree
 
 ## Controlled published poses qualify the actual native adapter, not flight/CCD.
 const Contract = preload("res://scripts/microscenario_contract.gd")
+const Aircraft = preload("res://scripts/pixelflyers/catalogue.gd")
+const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
 const DT := 1.0 / 60.0
 var checks := 0
 var failures := 0
@@ -10,6 +12,7 @@ var world: Variant
 var checked: Dictionary
 var observations: Array[Dictionary] = []
 var stress_result: Dictionary = {}
+var tiny_inertia_result: Dictionary = {}
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -118,6 +121,42 @@ func changing_mass() -> void:
 	check(not live(sample(8,false,2,Vector2(180,80),Vector2.ZERO,4,900)),
 		"legacy immutable mass/inertia contract remains enforced")
 
+func tiny_inertia_admission() -> void:
+	var source := Aircraft.initial_state("pxf_wisp")
+	var material := Structure.new()
+	if not check(bool(material.configure(Vector2i(2,2),PackedByteArray([7,7,7,7]),[],
+			float(source.structure.mass_scale)).get("accepted",false)),"actual tiny Wood geometry configures"): return
+	var geometry := material.snapshot()
+	var mass := float(PackedFloat32Array([geometry.mass])[0])
+	var inertia := float(PackedFloat32Array([geometry.inertia])[0])
+	if not check(mass>=0.000000001 and inertia>=0.000000001 and inertia<0.01,
+			"native material fixture lies within real admission and below the former floor"): return
+	var value := sample(1,true,1,Vector2(180,80),Vector2.ZERO,mass,inertia)
+	value.states[4] = 2.0
+	value.states[5] = 2.0
+	value.geometry[2] = 2.0
+	value.geometry[3] = 2.0
+	value.generic[4] = 2.0
+	value.generic[5] = 2.0
+	if not check(install(value) and live(value),"actual native coupling accepts the tiny material mass and inertia"): return
+	var result: Dictionary = world.workbench_coupling_results()
+	check(result.rows.size()==1 and float(result.rows[0].mass)==mass and float(result.rows[0].inertia)==inertia,
+		"native response preserves tiny physical values without a 0.01 substitution")
+	var serial := 2
+	for property: String in ["mass","inertia"]:
+		var invalid: Dictionary = value.duplicate(true)
+		invalid.states[10] = serial
+		invalid.states[9 if property=="mass" else 11] = 0.0000000005
+		var revision: int = world.get_revision()
+		check(not live(invalid) and not world.has_failed() and world.get_revision()==revision,
+			"native "+property+" minimum of 1e-9 remains enforced atomically")
+		var valid: Dictionary = value.duplicate(true)
+		valid.states[10] = serial
+		check(live(valid),"tiny material owner remains usable after "+property+" refusal")
+		serial += 1
+	tiny_inertia_result = {"material":7,"occupied_cells":4,"mass":mass,"inertia":inertia,
+		"native_minimum":0.000000001,"accepted":true,"scope":"actual native preparation/live response and minimum-bound refusal"}
+
 func count_sand() -> int:
 	var count := 0
 	for y: int in range(60,140):
@@ -203,11 +242,12 @@ func run() -> void:
 	world = ClassDB.instantiate(&"CyberNativeCellWorld")
 	admission()
 	changing_mass()
+	tiny_inertia_admission()
 	fast_sweep()
 	repeated_publication()
 	var evidence := {"checks":checks,"failures":failures,"godot":Engine.get_version_info().string,
 		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so")),
-		"sweeps":observations,"stress":stress_result,"scope":"controlled actual native coupling; no flight or desktop claims"}
+		"sweeps":observations,"stress":stress_result,"tiny_inertia":tiny_inertia_result,"scope":"controlled actual native coupling; no flight or desktop claims"}
 	print("PIXELFLYERS_NATIVE_COUPLING ",JSON.stringify(evidence))
 	var path := OS.get_environment("PIXELFLYERS_COUPLING_EVIDENCE")
 	if not path.is_empty():
