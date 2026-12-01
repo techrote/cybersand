@@ -193,8 +193,9 @@ termination; the retained diagnostic replay records a content process exiting
 on signal 9. They remain failed/incomplete aggregate runs. This is not an
 assertion failure or a complete Firefox integration pass; neither the cause of
 the kill nor the remaining route outcomes is inferred. Hosted replay of the
-unchanged strict fixture remains required. The earlier 30-check Firefox lane
-pass does not qualify this later composed shell.
+unchanged strict fixture remained required at that checkpoint; the completed
+hosted sections below record later sources separately. The earlier 30-check
+Firefox lane pass does not qualify this later composed shell.
 
 Reproduction, using the pinned `tools/web/package-lock.json` installation:
 
@@ -209,3 +210,242 @@ node tools/web/test_ux_lab_dom.mjs --browser firefox --output /tmp/ux-integrated
 Run browsers sequentially on constrained shared hosts. Each output retains the
 module/CSS hashes, browser version, per-check scope and screenshots. Actual
 CyberSand WASM execution and physical owner evaluation remain separate gates.
+
+
+## Hosted native application qualification — 2026-12-01
+
+The completed [hosted campaign 46559637847](https://github.com/techrote/cybersand/actions/runs/46559637847)
+qualifies the actual Godot/WASM application at source
+`b94f81ea8a15684bce743e16c495b5803b1c144e`, clean tree
+`0263a7fc80e9688ff1b84602e1c8a2c574e4150a`. This is later evidence than the
+local fixture history above; it leaves those original failures unchanged.
+The [application scenario](../../../tools/web/ux_app_scenario.mjs), run by the
+[pinned workflow](../../../.github/workflows/web-ux-experiments.yml), used headless
+Chromium on Linux and headed Firefox on hosted Windows. Both used ordinary
+product controls and native observations with the opt-in LAB. Each full route
+passed **41/41 checks**, including **20 browser UX checks**. The job budget was
+1,200 seconds per browser command, with the scenario's existing bounded waits.
+
+| Host / browser | Profile | Isolated actual application | Plain static host | Original application artifact |
+|---|---|---|---|---|
+| Linux x64 / Chromium 141.0.7390.37 | Compatibility | 41/41 PASS | 41/41 PASS, same native UX route without isolation headers | [15446180502](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15446180502) |
+| Linux x64 / Chromium 141.0.7390.37 | Threaded | 41/41 PASS | 3/3 PASS, expected pre-application isolation refusal | [15444854197](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15444854197) |
+| Windows x64 / Firefox 142.0.1 | Compatibility | 41/41 PASS | 41/41 PASS, same native UX route without isolation headers | [15444469957](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15444469957) |
+| Windows x64 / Firefox 142.0.1 | Threaded | 41/41 PASS | 3/3 PASS, expected pre-application isolation refusal | [15445617487](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15445617487) |
+
+All four original artifact archives were downloaded and independently matched
+to GitHub's SHA-256 digest. Each report's `build_info` exactly equals its retained
+`served-build-info.json` and the corresponding delivery manifest. All four
+delivery manifests also exactly match the original sealed evaluator manifests
+retained from build artifacts `15444733744` (Compatibility) and `15445552019`
+(Threaded). Application input manifest hashes are profile-specific:
+Compatibility `989da38b98765f61a34eb57cfa903845c342960bfbd84506a4fbb583106455fa`;
+Threaded `4a8738ab86e89e6784777947cff984e6d02aa842fc314e14dd4b583cf30a90bd`.
+
+The served display module is
+`216ddd061e42fc882317b104534105c3b367d9fd032d70dbb866d6c5f77cafb6`, its CSS is
+`64df60f94fbc375272c88f8d6bbbb59dcb1cc97d69d9dc52253d1fcf08b8216a`, and the parent
+LAB module is `a1c93162bd3b1d3004495bdc66672edd7e0c66ba3d411daac9420a7cba6de65b`.
+The b94 application harness records
+`fa017194081b36fa668f8bb7f060f7be2ce14b604cc9425c6b86cce4309d2165` on Linux and
+`cb5f5b1e06c6d57fa33cffd78de947d7046b3b540777f01d28d50031a061ab38` on Windows.
+The latter is exactly the CRLF form of the same checked-in scenario; both byte
+identities were verified, rather than substituting one platform's source hash.
+
+### Native outcomes and limits
+
+The actual application kept its 1280 × 800 backing canvas and paused native
+identity through display changes. Browser controls entered and exited
+fullscreen. Exhibition controls remained summonable; Escape closed the tools
+panel and returned DOM focus to the canvas. Opening tools released an observed
+held engine key. Leaving the canvas cancelled an actual native paint gesture
+without committing a world mutation. The native scenario also reached the
+existing corrupt/valid import validators and round-tripped original authored
+start bytes through an actual browser download. Its idle observation check
+found no repeated semantic status renders. These are functional results, not
+frame-rate, latency or owner GPU acceptance.
+
+The native touch seam painted and released, and ordinary zoom/pan changed the
+real camera while preserving native world identity. Chromium used trusted
+browser input-protocol touch events. Firefox used explicitly synthetic touch
+PointerEvents through the real adapter, Godot input and native application.
+Neither establishes physical touchscreen, tablet palm rejection, virtual
+keyboard or comfortable touch authoring support. Touch remains **LAB**.
+
+One attribution limit remains in the b94 native integer-layout receipt. The
+scenario requests 1920 × 1080, but its wait accepts an already-true `integer`
+flag. Chromium therefore recorded the preceding 1600 × 1000 layout
+(`left=160`, `top=124`); Firefox recorded the settled 1920 × 1080 layout
+(`left=320`, `top=164`). Both receipts establish a 1280 × 800 canvas at 1× device
+scale. The Chromium receipt alone does not establish settled native geometry
+at the larger requested window. The independent generated-shell resize tests
+remain separate evidence.
+
+The subsequent test-only correction waits for the actual 1920 × 1080 browser
+viewport, the matching centered layout and the actual canvas bounds. It renames
+the gate to `ux-integer-device-presentation-at-1920x1080`, keeps the same 41 gates
+and timeouts, and changes no product behavior. Its LF source hash is
+`41f5988810e2376ad203a1c86cb3e69dd8e6aaa3cab8d830e2ecc87950d6e966`.
+Syntax and focused diff checks passed; hosted native replay was pending at that
+checkpoint. The corrected-source replay below closes that gap. The b94 outcomes
+are not assigned to the corrected bytes.
+
+All actual application reports contain zero unhandled page exceptions.
+Chromium has zero console errors. Each Firefox application route retains 33
+exact `InvalidStateError: Navigated away from page` messages during intentional
+reload, recognized only by the existing phase-and-text-specific teardown gate
+in [browser_smoke.mjs](../../../tools/web/browser_smoke.mjs). These messages were
+not deleted or relabelled as zero errors. Each threaded plain-host refusal
+retains its expected missing-isolation error, reports no application startup
+and records zero created workers.
+
+### Visual review of the real application
+
+The retained `ux-960-layout.png` and `ux-complete.png` were individually reviewed
+for all four primary browser/profile lanes, and their bytes matched the
+screenshot hashes in their reports. These are actual native application
+images, not the generated-shell fixture.
+
+At 960 × 700, the browser bar, readiness message, close control and labelled
+inputs are readable and fit within the window. The explicit fallback message
+correctly describes a 1280 × 800 backing canvas displayed at 960 × 600 CSS
+pixels. The real native toolbar and painted world remain present. However,
+native toolbar text and targets are small at this 0.75 fit, and the open
+424-pixel tools panel covers much of the right-hand Workbench. At 1600 × 1000,
+the native world and authoring controls are clearer; the completion screenshot
+intentionally has the panel scrolled to file/share controls. It still overlays
+native controls, with its top content above the scroll position. The bar's
+Web tools control remains available. The existing lower-right Browser tools
+control also overlaps the native Launcher corner.
+
+No inspected image shows a blank native canvas or browser controls escaping
+the viewport. Reachability, summonability and the tested native interactions
+pass; these images do not prove comfortable full authoring in a small window.
+Fixed scaling remains **CANDIDATE** with an explicit ergonomic/physical evaluation
+gap; focus/exhibition and touch remain **LAB**. There is no separate retained
+fullscreen screenshot; fullscreen acceptance here is the actual browser
+transition assertion. Physical Alt-Tab/browser chrome, monitor DPI appearance,
+owner Firefox/TITAN RTX and tablet behavior remain unqualified.
+
+### Exact artifact and report custody
+
+Archive hashes below identify the original GitHub evidence ZIPs. Report paths
+are relative to their named artifact, so the two host configurations are not
+confused.
+
+| Artifact | Original archive SHA-256 |
+|---|---|
+| `15446180502` | `77e9527c2e1fa890434ca45867fc512321540a9fb2bd8ff845777c1af216e482` |
+| `15444854197` | `2c08bce7b18a9a4c75af43f2e1b7616c2023dcf96fce04d1ff5e7ee7cb1be8fa` |
+| `15444469957` | `31b39c811c06f0185b1cc21dddc558487beba392c6bc90e317414022e88d3a2e` |
+| `15445617487` | `31eda3aca290083ed6faaa6ba94260086b15ee6eb542358d89dfbfd36bcf0c95` |
+
+| Artifact | Report | Original report SHA-256 |
+|---|---|---|
+| `15446180502` | `browser-ux-chromium-compat/report.json` | `0f2cb9c8a2803c05d04f4ead60a21ce436a8904fdf86d1e9eb5293a55b5481cc` |
+| `15446180502` | `plain-host-chromium-compat/report.json` | `bb7a2973f7832f1bbf5a255cec169ff6b6315570d92c297b6293b38b84130f62` |
+| `15444854197` | `browser-ux-chromium-threaded/report.json` | `0694b906ff48230d139d1c2d3ef02915f5207334a91647adad4191bda598d6ef` |
+| `15444854197` | `plain-host-chromium-threaded/report.json` | `d5bc2d2120fc231f992ae70cfebee88a501691ff3270ea839b937d8ea19350bc` |
+| `15444469957` | `browser-ux-firefox-compat/report.json` | `cf426cc66aeb012a8ab7541648359ca84d606591cc500281cd3fe432b7d1637c` |
+| `15444469957` | `plain-host-firefox-compat/report.json` | `78d670ea73405397087c91a62cdfa0554fd1e7d09a6fcf0fbb46d7c0bc1b38ff` |
+| `15445617487` | `browser-ux-firefox-threaded/report.json` | `6463c8b55243fea63afc7528f3a83acc12c6dd7682ce620c702861f804fe6177` |
+| `15445617487` | `plain-host-firefox-threaded/report.json` | `e219366e3fef210f99b170f418aff7cbb4790172a01c8df418d06b4493a15573` |
+
+The reviewed primary-lane screenshot identities are:
+
+| Artifact | Screenshot | SHA-256 |
+|---|---|---|
+| `15446180502` | `ux-960-layout.png` | `88eb55d70500d397b924cf709247f66fa572bd7446f33a3dcc42daeb543536e9` |
+| `15446180502` | `ux-complete.png` | `3aca08cdc931d5b646949cd5240c9a14f082bb64488dd18af44de14d7f3775d2` |
+| `15444854197` | `ux-960-layout.png` | `257b104afefd0de781daeb7b8966c2149293d6c0797b780af030ea2e060d55af` |
+| `15444854197` | `ux-complete.png` | `5b612f028cb5aacb973527ada541fae8a0ac01039e0113136db2d797267dffb7` |
+| `15444469957` | `ux-960-layout.png` | `a246d260dce12159d1359fcc9e25304437c3008adfa01c17ea91fe304c3651c6` |
+| `15444469957` | `ux-complete.png` | `c260a38b6cfc294fb08ddacac4606ad131afc4d998430fe094c9446eb733ce5c` |
+| `15445617487` | `ux-960-layout.png` | `857ccb35486b47e521e93ec4d1c722b967bc4d08081814c55a123d22cbf3e6e5` |
+| `15445617487` | `ux-complete.png` | `9c48452556e4975c52979b6144865799432207173282f6aa5b769d93bcdd04ee` |
+
+These cloud results support selective integration review. They do not promote
+the branch, change default launch, or supply owner-device acceptance.
+
+
+## Corrected native resize replay — 2026-12-01
+
+The four application jobs in [campaign 46562359888](https://github.com/techrote/cybersand/actions/runs/46562359888)
+passed on exact source `4809c59c1e6f7bfa0307039fe87ed1f4918974b0`, clean tree
+`b3d80c7011f54cc8e80ebf74ee64311503e2e471`. This independently qualifies the
+corrected resize synchronization; the earlier b94 attribution limit remains
+recorded above. No product or simulation code changed in the correction.
+
+| Browser / host | Profile | Isolated actual application | Plain static host | Original application artifact |
+|---|---|---|---|---|
+| Chromium 141.0.7390.37, headless Linux x64 | Compatibility | 41/41 PASS | 41/41 PASS | [15446503701](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446503701) |
+| Chromium 141.0.7390.37, headless Linux x64 | Threaded | 41/41 PASS | 3/3 PASS, expected isolation refusal | [15447057850](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15447057850) |
+| Firefox 142.0.1, headed hosted Windows x64 | Compatibility | 41/41 PASS | 41/41 PASS | [15447322418](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15447322418) |
+| Firefox 142.0.1, headed hosted Windows x64 | Threaded | 41/41 PASS | 3/3 PASS, expected isolation refusal | [15446188645](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446188645) |
+
+Every full application route, including both plain-host Compatibility routes,
+now records `ux-integer-device-presentation-at-1920x1080` with target viewport
+1920 × 1080, canvas/layout 1280 × 800, left 320, top 164, device scale 1, DPR 1,
+integer true and fallback false. The source-bound wait additionally requires
+the actual canvas bounding rectangle to match those dimensions and position.
+The report stores the layout and target viewport; the bounding rectangle is a
+passing wait condition, not a separately retained raw measurement. All 41
+previous gates are retained in order, with only the geometry gate renamed;
+all 20 UX assertions still pass. The remaining physical-DPI and small-window
+ergonomic limits above are unaffected.
+
+The actual scenario hashes are
+`41f5988810e2376ad203a1c86cb3e69dd8e6aaa3cab8d830e2ecc87950d6e966` (Linux LF) and
+`e6c4ea8c6dff4b95401b4e1a56eb4731cc70b74c8a2137b1963f733f34978928` (Windows CRLF).
+Browser modes come from the original reports: Chromium is headless; Firefox
+runs headed on the hosted Windows runner. Both are cloud automation, with no
+physical owner-device or tablet acceptance. Chromium retains trusted protocol
+touch; Firefox retains explicitly synthetic adapter integration.
+
+All four application artifact archives match GitHub's SHA-256 digests. Every
+report matches its served build identity and original delivery manifest, and
+each delivery manifest matches the original evaluator manifest byte for byte.
+Each retained served checksum file also equals the checksum file inside its
+original evaluator ZIP; all 38 listed payload hashes join to the manifest
+(the checksum file itself is the additional packaged file). The retained
+application source manifests match the original payload bytes and their
+profile-specific input identities. All twelve recorded UX screenshot hashes
+match their retained PNG bytes. These checks do not substitute for the visual
+review or physical evaluation limits already stated.
+
+The new evaluator artifacts are `15446507278` (Compatibility) and `15446307394`
+(Threaded), with original portable ZIP hashes respectively
+`5544e6c66dfb7565f0d57a791ce3ef9921d28a32f27884ffada517cc836ea90a` and
+`0b382748c91eb1d725831070d2cf5d5c7e5d5acb09f256a5094d98cd49af98e1`.
+Application input manifest hashes are respectively
+`8aeb14c478f1e4ec722dd466b5fa9f0a03089506d834ee18588e0cd44a62d0e4` and
+`2c8d759b620e526461ab1a0656268382282faecfd431bca46946e99ebaeaad65`.
+These fresh identities are not copied from b94.
+
+Runtime error qualification is unchanged: zero unhandled page exceptions in
+all reports, zero Chromium application console errors, and 33 retained exact
+intentional-reload teardown messages in each Firefox application route under
+the existing narrow gate. Each threaded plain-host report retains its expected
+startup refusal, with no application start and zero created workers.
+
+| Artifact | Original archive SHA-256 |
+|---|---|
+| `15446503701` | `b7135d6e06a9eb44bdf320483341c748b9af2511cdc9a8739ae90f1ea370f78e` |
+| `15447057850` | `37379df63312ccf20bfaf01563eeea7b1225b453c1f369c0925e51978b431551` |
+| `15447322418` | `d501449806e3068f65690e4e9f7c0e3b0a90490cdc0d5266af955bfa917a0d31` |
+| `15446188645` | `46d7321544fbedf546678b612bfa33e71cc89bbdda7082050663b8553cb27ebb` |
+
+| Artifact | Report | Original report SHA-256 |
+|---|---|---|
+| `15446503701` | `browser-ux-chromium-compat/report.json` | `2277010e6b97a0ee0113b38461bdb4aa41a68d1911330cbbd086433c2f8c5527` |
+| `15446503701` | `plain-host-chromium-compat/report.json` | `6770bf1ddadcd0be126fa3c6624f20268716c78b3a4bcc4a45e53b52faa578a1` |
+| `15447057850` | `browser-ux-chromium-threaded/report.json` | `a4ba66269be6edecebc9e1e38a7580e199eb112f6bad651016f35ed367ad3d4b` |
+| `15447057850` | `plain-host-chromium-threaded/report.json` | `483bfe012b2801b8a18c1d499b30a4656d3a1525d21e5887072da880b7b05ab5` |
+| `15447322418` | `browser-ux-firefox-compat/report.json` | `83c0c364343e5c5782baceb69d1f40104cbd73810bb32a73c0d2934e43809fcf` |
+| `15447322418` | `plain-host-firefox-compat/report.json` | `81af8555481493a824d563164f2d24c24b5cf1cfc419bda5d7e72dc7319068be` |
+| `15446188645` | `browser-ux-firefox-threaded/report.json` | `07d5f8fcce32bc8d650d40ebf5b9a57452fd5cf0bc1f0c59fe6686c249eaac52` |
+| `15446188645` | `plain-host-firefox-threaded/report.json` | `746cd4caae13d963533185319d97d23849713f924effe81d38c7d7475a81c388` |
+
+The source correction closes the cloud resize-attribution gap. Dispositions
+remain unchanged: selective integration review, Draft-HOLD, and the stated
+physical/ergonomic evaluation gaps.

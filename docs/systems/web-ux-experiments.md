@@ -184,8 +184,15 @@ Qualification keeps separate layers:
 | Static / Windows evaluator | Verify whole-payload identity and actual server headers; exercise extracted Windows preview separately from DOM fixtures. |
 | Physical acceptance | Owner Firefox/TITAN RTX and physical tablet evaluation are unavailable in this cloud-only mission. |
 
-At this documentation checkpoint, exported-application and Windows qualification
-remain pending. The files lane's [dated Firefox follow-up](../research/web-ux-experiments-001/files-recovery.md#firefox-reload-follow-up-2026-12-01)
+Source-bound cloud qualification covers both exported profiles in Chromium and
+hosted Windows Firefox, plus Compatibility checkpoint and two-tab recovery.
+Read the [dated qualification ledger](../research/web-ux-experiments-001/qualification.md)
+for exact sources, original reports, test corrections and remaining limits.
+Small-window authoring remains a candidate: native targets are small at 960
+pixels and an open panel covers right-hand controls. Physical DPI, browser-chrome
+and touch acceptance remain unavailable.
+
+The files lane's [dated Firefox follow-up](../research/web-ux-experiments-001/files-recovery.md#firefox-reload-follow-up-2026-12-01)
 records a reproducible reload-apparatus failure, its bounded investigation and
 a corrected 36-check local fixture pass with the product module unchanged.
 That pass exercises a trusted page-initiated reload and preserves a separate

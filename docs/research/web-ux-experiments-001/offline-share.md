@@ -238,3 +238,230 @@ execute Godot/WASM, establish native correctness or persistent-profile
 durability, certify a real static hosting service, test an installed PWA, or
 establish owner Windows/Firefox/TITAN RTX or physical tablet acceptance. Actual
 export/browser and final generated-bootstrap evidence remain separate gates.
+
+## 2026-12-01 sealed evaluator and live HTTP qualification
+
+The fresh hosted qualification required above completed at source
+`b94f81ea8a15684bce743e16c495b5803b1c144e`, tree
+`0263a7fc80e9688ff1b84602e1c8a2c574e4150a`.
+[Campaign 46559637847](https://github.com/techrote/cybersand/actions/runs/46559637847)
+completed **SUCCESS**, including both browser contract jobs, both profile builds,
+four actual-application jobs and four compatibility recovery jobs. Its original
+artifacts have 90-day retention. This section qualifies this lane's package and
+delivery evidence; the [qualification ledger](qualification.md) owns the complete
+application and recovery interpretation.
+
+The revised offline/share fixture passed 20/20 in each hosted browser. The
+original Firefox contract artifact
+[15445890972](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15445890972)
+has archive SHA-256
+`00103519233ad5aaef412c3f2654aa85110b4fa4fa62a5a0eb63fb01a08959b3`.
+Its `ux-offline-share/report.json` has SHA-256
+`b1067349ffdd65642653ae492d1830fa70423077e4bc9a965adf80c27803876c`,
+records Firefox 142.0.1 and binds the revised harness and unchanged product-module
+hashes recorded above. The earlier hosted navigation failure remains retained.
+
+### Package identity
+
+The original evaluator artifacts were downloaded and checked against GitHub's
+artifact byte count and SHA-256. Their inner portable ZIPs were independently
+hashed. Each packaged `build-info.json` exactly matched its sidecar manifest;
+both report this source/tree with `has_local_changes: false`. The actual main
+WASM, side WASM, PCK and CyberSand native module bytes were checked against those
+receipts. No evaluator was repacked or resealed for qualification.
+
+| Identity | Compatibility | Threaded |
+|---|---|---|
+| Original evaluator artifact | [15444733744](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15444733744) | [15445552019](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15445552019) |
+| Original Actions archive SHA-256 | `ff96cd3d13a02e1fd33d6e0a9a1072343b747258aead82940168dd3fb27c4279` | `158509c76d11074e30cd7e23c80ac31ea0e178ea748ede7447358cdb6dbbd4da` |
+| Portable evaluator ZIP SHA-256 | `a821724c68184bea37ebedfc9f4737813e7b97afc92332a3621c18af0d328f3f` | `33c9e9a96573b5885a3a2904a98c8d270756a41f064588292aa1e9d812e39987` |
+| CyberSand native module SHA-256 | `8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375` | `c4a52f31c6ad5538aed15d5e4e967a632bcf0dbe5d822ee55befd65c016d9ada` |
+| `index.pck` SHA-256 | `c880a49eda0b1daf876ea1024b7faff3beafa68439a2bda68792706dc1db51e2` | `5df7038f4e7e72ed3cbc828e037fb1a588a4f02bd08820c941cda3954c2445ad` |
+| Packaged `SHA256SUMS` SHA-256 | `90d3680f90ed0d0850aa52edbb37f669fcd11b9dae9a3c44e7d7ea97ff074dd0` | `7bf7132bc44deb70bc565792f3f34e1bda10012ff25d2e0064f978ee11bd4253` |
+
+Original ZIPs, manifests and independent `custody-receipt.json` files are retained
+outside the checkout under
+`../qualification/hosted/46559637847/15444733744/` and
+`../qualification/hosted/46559637847/15445552019/`. Build evidence artifacts
+[15445227504](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15445227504)
+and
+[15444444049](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15444444049)
+retain the original compatibility/threaded build logs and passing pre-package
+static inventories. The packaged seal includes the evaluator's additional
+launcher/documentation files; it is recorded separately from the export seal.
+
+### Live HTTP against the real sealed packages
+
+Fresh extractions of these exact portable ZIPs were served on loopback by each
+package's own `serve_web.py`. Compatibility used `--without-isolation`; threaded
+used the normal isolation headers. The auditor read every sealed file plus
+`SHA256SUMS`, including all seven optional UX assets. This used real exported
+application/native bytes, beyond the earlier synthetic HTTP controls.
+
+| Local HTTP gate | Result | Original report SHA-256 |
+|---|---|---|
+| Compatibility, no isolation headers | **43/43**, 39 files | `92e78dbd736b58ad7886997871dac37bb577d8acb6ebe9138a0f982d66097614` |
+| Threaded, required isolation headers | **44/44**, 39 files | `886074f0d04b51e30f36f1e17a1fc3b2bb1ce184b0a26e44096b75931f92adc6` |
+
+Every fetched file matched the sealed byte count and hash and its applicable
+MIME type. Every response recorded `Cache-Control: no-store`. All compatibility
+responses lacked the three isolation headers; every threaded file had the
+required COOP/COEP/CORP values. Missing-file requests returned 404, with threaded
+isolation headers retained. Before/after hashes of all 39 files were identical,
+including the application source manifest and seal. Both owned preview
+processes stopped cleanly with exit code 0.
+
+Raw `audit.json`, `audit-command.log`, `server.log`, `server-ready.json` and
+`commands-and-identity.json` are retained beneath
+`../qualification/static-http-b94-evaluators/evidence/{compat,threaded}/`.
+The command receipts preserve the full executable, arguments, paths and bound
+URLs. They record Python 3.12.14, `PYTHONDONTWRITEBYTECODE=1`, a 30-second
+per-request audit timeout and a 180-second server lifetime cap; each audit
+process also had a 120-second orchestration limit. The auditor source SHA-256 is
+`49293e9ca0b589115622525337a91e334966dc3dea9d4462c0388066c1892db1`;
+the bundled preview script in both packages is
+`757afdebe805d7f21c8f6039965235984455cb742cf1a3c403137d7cd476e258`.
+
+The first orchestration request encountered a workspace transport disconnect.
+After the workspace returned, the evidence directory was confirmed absent;
+there was no partial audit output to claim or replace. The unchanged operation
+then completed as recorded above. This infrastructure interruption is distinct
+from the retained Firefox navigation failure and from an HTTP assertion failure.
+
+### Actual Windows preview and remaining boundaries
+
+Both Windows jobs exercised their extracted evaluator through its actual bundled
+`Start-WebPreview.ps1`, with **18/18 checks passed per profile** and
+`synthetic_fixture: false`. The reports cover HTML/isolation, WASM MIME and size,
+the browser shell and all seven UX assets' MIME/bytes/no-store headers, refusal
+of an existing sibling path and a missing file, and pre-HTTP refusals for a
+damaged native module, a missing side module and three invalid resealed identity
+documents.
+
+| Windows PowerShell report | Original artifact | Report SHA-256 |
+|---|---|---|
+| `windows-preview-compat.json` | [15444469957](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15444469957) | `e57ae2024a7716736a893e95184b1365159114f1d7dbf622c006a609e0c6122d` |
+| `windows-preview-threaded.json` | [15445617487](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15445617487) | `bb5a5687f30db45e6f6bc369b6f282114a67b41a3a9c19e0b48dc0980102eda2` |
+
+Each delivery manifest was independently compared byte-for-byte with its
+original evaluator manifest, and each extracted audit matched that package's
+source, profile, native hash and packaged seal. The original Actions archives
+have SHA-256
+`31b39c811c06f0185b1cc21dddc558487beba392c6bc90e317414022e88d3a2e`
+(compatibility) and
+`31eda3aca290083ed6faaa6ba94260086b15ee6eb542358d89dfbfd36bcf0c95`
+(threaded).
+
+These results support the complete evaluator plus verified local preview route,
+strict presentation sharing and static audit as selective-adoption candidates.
+The HTTP checks measure file delivery; browser execution remains separately
+reported in the hosted application jobs. No external public hosting provider,
+CDN cache behavior, HTTP compression configuration, Internet-disconnected native
+session or installed PWA was qualified by these package checks. No service
+worker, install manifest or cache fallback was added. The PWA decision remains
+REJECT for a generic toggle and LAB for a future complete-version contract.
+GitHub-hosted Windows Firefox is cloud evidence, with no owner-device, TITAN RTX,
+physical touch/tablet or final mainline acceptance claim.
+
+## 2026-12-01 corrected resize-fixture checkpoint
+
+The follow-up source is `4809c59c1e6f7bfa0307039fe87ed1f4918974b0`, tree
+`b3d80c7011f54cc8e80ebf74ee64311503e2e471`, qualified in
+[campaign 46562359888](https://github.com/techrote/cybersand/actions/runs/46562359888).
+The source diff from the preceding checkpoint changes only
+`tools/web/ux_app_scenario.mjs`: the native viewport must settle before the integer
+resize assertion samples it. Product/runtime source code is unchanged. New
+exports were still built and inspected because commit-derived application and
+package identities must match this checkpoint. The preceding source's receipts
+remain separate.
+
+Both fresh contract jobs passed Python 63/63, Node 18/18, shell 41/41,
+display/input 30/30, files 36/36 and offline/share 20/20. Original contract
+artifacts are
+[Firefox 15447110235](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15447110235)
+and
+[Chromium 15445733606](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15445733606).
+Their API-verified archive SHA-256 values are respectively
+`0eda045f87883d5fe2e80ecdd9ec474b1baab24cef6c56c7192fafdad51dc91c`
+and `14a7e6e4d5d1bfc2e4098d9fc62cd4520a4d75759d285c8adfb31caad5a6856d`.
+The fresh offline/share report hashes are
+`b26533cd3e5b679e3303ed8c3052d05ee97ee48533538dc0346de981a7b08606`
+(Firefox) and
+`116a232d0c4fcc6cbd3977df097250772772d353e471bba14bf461e203698037`
+(Chromium).
+
+Both build/seal jobs passed. Fresh build evidence artifacts
+[compatibility 15447190964](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15447190964)
+and
+[threaded 15447090995](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15447090995)
+retain passing static inventories. The compatibility logs also record native
+profile archive 61/61, focus input 21/21 and synchronous owner 67/67 checks, with
+zero failures; their browser/native scope boundaries remain unchanged.
+
+### Fresh package identities
+
+Each original artifact archive and inner portable ZIP was independently hashed.
+Every sealed file in each new ZIP, its closed file set, checksum manifest and
+embedded build information were checked against the new original manifest.
+Both manifests declare this exact source/tree and a clean source state.
+
+| Identity | Compatibility | Threaded |
+|---|---|---|
+| Original evaluator artifact | [15446507278](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446507278) | [15446307394](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446307394) |
+| Original Actions archive SHA-256 | `6e0c9a364624f1cfed0caa95ba553a477447e1d16e4fec0c819035e3663eb54f` | `c725ecab5a8b24083872173d203be010067c2c7c14299ccef94bacba856cd26c` |
+| Portable evaluator ZIP SHA-256 | `5544e6c66dfb7565f0d57a791ce3ef9921d28a32f27884ffada517cc836ea90a` | `0b382748c91eb1d725831070d2cf5d5c7e5d5acb09f256a5094d98cd49af98e1` |
+| CyberSand native module SHA-256 | `8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375` | `c4a52f31c6ad5538aed15d5e4e967a632bcf0dbe5d822ee55befd65c016d9ada` |
+| `index.pck` SHA-256 | `4132bcec9c84d3d0d438ba8767a5494b6bb0db093df247402e105f61269bebe9` | `9b7effa3d28d35b0134b9949deb5945f818c06cac6ca1f162572cfefb05eb077` |
+| Application-input SHA-256 | `8aeb14c478f1e4ec722dd466b5fa9f0a03089506d834ee18588e0cd44a62d0e4` | `2c8d759b620e526461ab1a0656268382282faecfd431bca46946e99ebaeaad65` |
+| Packaged `SHA256SUMS` SHA-256 | `2b8bc2414c2402ba79151be748c52ecdffb15af73e94879bd71774617e4aed13` | `9129fce5a4012aa254957c734aa8f5d3763f0f1d4cf2a9014f6320879497c1fe` |
+
+The native-module hashes happen to match the preceding packages; that equality
+was measured from these newly downloaded bytes. The new PCK, application-input,
+seal and ZIP identities were measured independently. Local original artifacts,
+manifests and custody receipts are retained under
+`../qualification/hosted/46562359888/{15446507278,15446307394}/`.
+
+### Fresh real-package HTTP and Windows preview results
+
+The same auditor was run against fresh extractions of these new sealed packages,
+using each bundled Python preview and distinct evidence directories. Compatibility
+again used no isolation headers; threaded retained all required headers. Every
+file's bytes and applicable MIME type matched, every fetched file recorded
+`no-store`, and missing paths returned 404 with the required threaded headers.
+All 39 payload files and both source manifests were unchanged before/after.
+Both owned servers stopped cleanly with exit code 0.
+
+| Live HTTP audit | Result | New report SHA-256 |
+|---|---|---|
+| Compatibility | **43/43**, 39 files | `30420de3de908ba995ff59ee09349ddc27a8d91ade9a0a646db815764fd016e4` |
+| Threaded | **44/44**, 39 files | `793f6f17bf54969c4cb8b4e8971e4d9ddf2cb5be2bd6ba7ff04c379c125518a4` |
+
+Raw reports, command receipts and server logs are retained separately at
+`../qualification/static-http-4809-evaluators/evidence/{compat,threaded}/`.
+The exact commands and environment are in each `commands-and-identity.json`;
+the 30-second request timeout, 120-second audit process limit and 180-second
+preview lifetime cap were unchanged. These new runs completed without a
+transport interruption or retry.
+
+Both new Windows PowerShell preview reports passed **18/18** with
+`synthetic_fixture: false`. Each delivery manifest was compared byte-for-byte
+with its new original evaluator manifest. Each extracted audit matched the new
+source, profile, native hash and packaged seal; all seven UX asset hashes also
+matched the fresh package receipt.
+
+| Windows report | New original artifact | Report SHA-256 |
+|---|---|---|
+| `windows-preview-compat.json` | [15447322418](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15447322418) | `a5f0fd22b792302f58cde10498a7180a59c90bf3502e383c483ad045f08a7851` |
+| `windows-preview-threaded.json` | [15446188645](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446188645) | `c12b6bf283be1e99107959d6a82b192fc3bbeb258e0fce8cdaa7127a972a1210` |
+
+The original Windows artifact archive hashes are
+`d501449806e3068f65690e4e9f7c0e3b0a90490cdc0d5266af955bfa917a0d31`
+(compatibility) and
+`46d7321544fbedf546678b612bfa33e71cc89bbdda7082050663b8553cb27ebb`
+(threaded). The source-bound local handoff is
+`../qualification/hosted/46562359888/c-lane-summary.json`.
+The [qualification ledger](qualification.md) separately owns the corrected
+application scenario and recovery outcomes. External-host/CDN, installed PWA,
+Internet-disconnected native-session and physical-device limitations remain as
+stated above; no product promotion or mainline acceptance follows from these
+cloud delivery checks.

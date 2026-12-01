@@ -96,6 +96,9 @@ additional `clickControl` argument; no competing simulation design was selected.
 | `ac96a8a4` | Canonical guide, navigation, retrieval questions and evidence-custody limits. |
 | `d7bb2db7` | Activated reload correction and UX assertions alongside actual checkpoint/two-tab scenarios; no product warning-handler change. |
 | `7be09635` | Visible existing profile status and generated-shell regression coverage; reconciled full-campaign source. |
+| `b5a6f105` | Full 39-area curation, corrected Firefox evidence and explicit custody boundaries. |
+| `b94f81ea` | Isolated failed-navigation fixture and native paint-readiness guard; first successful 12-job native campaign. |
+| `4809c59c` | Tightened native 1920-window wait and neutral assertion name; original Chromium attribution limitation retained, fresh qualification separate. |
 
 Seven LAB assets are copied exactly and declared in the optional
 `browser_shell.ux_lab` receipt. Both closed-payload verifiers reject missing,
@@ -174,9 +177,27 @@ and Firefox shell41/display30/files36, then failed after 14 offline/share checks
 when returning from a deliberately failed offline navigation. The independent
 cache-control scenario now starts in a fresh page of the same context and origin;
 the corrected Firefox fixture passed 20/20 locally with product code unchanged.
-The [ledger](qualification.md) retains the original failures, artifact hashes,
-local replay identities and subsequent campaign boundary. Native export and
-application jobs remain unqualified until that campaign actually executes.
+The [ledger](qualification.md) retains those original failures and artifact hashes.
+Subsequent source `b94f81ea` completed full campaign `46559637847`: all 12 jobs
+passed. Each actual profile/browser route passed 41 checks; both plain-host
+Compatibility routes passed 41, and Threaded isolation refusal passed 3 each.
+Compatibility recovery passed 35 two-tab and 36 checkpoint/reload checks in
+both browsers. Both Windows previews passed 18 checks. Real sealed HTTP audits
+passed 43/44 checks over 39 files, with the intended profile-specific headers.
+
+Native image review retains a usability limit: at 960 pixels, native Workbench
+targets are small and the open browser panel obscures the right-hand controls.
+Reachability is established; comfortable small-window authoring is not.
+Review also found b94 Chromium's 1920 assertion could read the preceding
+window layout. Test-only `4809c59c` now waits for the target viewport, layout
+and actual canvas bounds. Its separate full campaign `46562359888` passed all
+12 jobs; all six full application reports record the settled 1920 × 1080
+viewport and 1280 × 800 canvas with top-left `(320, 164)`. Do not assign older
+receipts to this corrected harness. Fresh matching evaluators are available as
+[Compatibility](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446507278)
+and [Threaded](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446307394)
+artifacts. Exact hashes and the newer integration/docs merge boundary are in
+the ledger; native acceptance is tied to `4809c59c`, not that later union.
 Cloud Windows is not physical owner Firefox/TITAN RTX acceptance; touch emulation
 is not tablet support. Revision equality is not a full evolved-World hash, and
 no result promises recovery of work before a persistence acknowledgement.

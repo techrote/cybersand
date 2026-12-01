@@ -10,11 +10,11 @@ related-documents: [README.md, display-input.md, files-recovery.md, offline-shar
 
 # Qualification and disposition
 
-**Initial ledger, 1 December 2026. Experimental / Draft-HOLD.**
+**Cloud qualification ledger, 1 December 2026. Experimental / Draft-HOLD.**
 WEB-RENAISSANCE-002 owns selective adoption. This record maps all 39 programme
-areas to source, tests and explicit gaps. It does not certify the final native
-application, mainline adoption, a physical tablet or the owner's Firefox/TITAN
-RTX system. The [current guide](../../systems/web-ux-experiments.md) owns controls
+areas to source, tests and explicit gaps. Native results below are bounded
+functional evidence, not mainline adoption, physical tablet support or acceptance
+on the owner's Firefox/TITAN RTX system. The [current guide](../../systems/web-ux-experiments.md) owns controls
 and boundaries; the three lane reports own their detailed rationale.
 
 The starting integration source is
@@ -226,7 +226,139 @@ An unmodified local replay also passed, so this remains an intermittent failed-
 navigation lifecycle in the apparatus, not a reproducible product-module defect.
 The [offline lane follow-up](offline-share.md) retains the original hosted
 failure, separate missing-browser launch attempt and local replay identities.
-A new full campaign must qualify the corrected harness and exact native export.
+The completed campaigns below qualify the corrected harness and exact native exports separately.
+
+## Completed native campaign and resize qualification
+
+[Run 46559637847](https://github.com/techrote/cybersand/actions/runs/46559637847)
+completed **SUCCESS, all 12 jobs**, at source
+`b94f81ea8a15684bce743e16c495b5803b1c144e`, clean tree
+`0263a7fc80e9688ff1b84602e1c8a2c574e4150a`. Earlier failures remain separate.
+
+| Executed layer | Outcome |
+| --- | --- |
+| Linux Chromium and Firefox contracts | Each: 63 Python, 18 Node, 41 shell, 30 display/input, 36 files/recovery, 20 offline/share. |
+| Compatibility and Threaded exports | Both pinned builds, closed-payload audits and portable evaluator packages passed. |
+| Linux Godot 4.7 host-native contracts | Archive 61/61; focus/input 21/21; synchronous owner 67/67. Strict import/log gates passed. |
+| Actual application: two profiles × two browsers | All four passed 41/41, including 20 UX checks. Chromium 141.0.7390.37 on Linux; headed Firefox 142.0.1 on hosted Windows. |
+| Compatibility without isolation | Both actual browsers passed the complete 41-check route. |
+| Threaded without isolation | Both actual browsers passed 3/3 expected-refusal checks. |
+| Compatibility two-tab ownership | Both browsers passed 35/35, including 11 UX assertions and exact native-record preservation during transfer. |
+| Compatibility checkpoint/reload | Both browsers passed 36/36, including 7 UX assertions, corrupt-checkpoint refusal, independent copies and fresh-VM restore. |
+| Actual Windows PowerShell preview | Both profiles passed 18/18. |
+| Actual sealed packages over HTTP | Compatibility 43/43 without isolation; Threaded 44/44 with isolation; 39 files compared in each. |
+
+The lane records retain original artifact/archive/report hashes and exact
+source, native WASM, PCK and package-seal joins. Full delivery manifests and
+report build declarations matched the original evaluators byte-for-byte.
+Original artifacts have 90-day retention. Workspace custody is under
+`qualification/hosted/46559637847/`; its derived `campaign-index.json` lists
+12 jobs and 14 artifacts. Live package HTTP receipts are separately retained
+under `qualification/static-http-b94-evaluators/`. A brief executor disconnect
+occurred before that audit started; its confirmed retry preserved payload bytes
+and stopped owned servers cleanly.
+
+**Resize limitation:** b94 Chromium could sample the preceding 1600 × 1000
+layout after requesting 1920 × 1080, because its wait accepted an already-true
+integer flag. It proves 1280 × 800 backing and 1× scale, but not settled native
+centering at 1920. Firefox records the requested geometry. Test-only commit
+`4809c59c1e6f7bfa0307039fe87ed1f4918974b0` now waits for the target viewport,
+cached layout and actual canvas bounds with top-left `(320, 164)`. All 41 checks
+and timeouts remain. Its new full campaign is
+[46562359888](https://github.com/techrote/cybersand/actions/runs/46562359888),
+at tree `b3d80c7011f54cc8e80ebf74ee64311503e2e471`; its completed replay follows below.
+No product resize defect was observed. Do not assign b94 to the new harness.
+
+All eight primary native layout/completion images were inspected. The World
+and full Workbench render; browser tools are readable and reachable. At 960
+pixels, native text/targets are small and an open panel covers the right-hand
+Workbench. Existing lower-right Browser tools overlaps the Launcher corner.
+These results support scripted interaction, not comfortable small-window full
+authoring. Chromium touch uses its input protocol; Firefox touch is synthetic
+adapter integration. Physical ergonomics and touch remain unqualified.
+
+Reports pass page-exception/unexpected-engine-error gates, but are not all
+console-error-free. Adversarial routes retain expected lock-refusal diagnostics;
+Firefox backup retains 26 exact intentional-reload `InvalidStateError` records,
+and each Firefox interaction route retains 33, under the owner's unchanged
+narrow teardown filter. Original diagnostics remain in their lane evidence.
+
+Documentation/provenance [46559650237](https://github.com/techrote/cybersand/actions/runs/46559650237)
+passed on PR merge `a7518c11a30c9c12f6197a83e3c4cf224a800b2e`, whose tree equals
+the b94 campaign tree. The Draft-only materialization gate was skipped.
+Hosted frozen/challenge retrieval and the local four-question UX evaluation
+are separate: the latter passed 4/4 rank 1 with expected facts reviewed.
+Standalone docs retain six missing companion references; hosted current-doc
+checks include the pinned companion and pass.
+
+## Corrected final native campaign
+
+[Run 46562359888](https://github.com/techrote/cybersand/actions/runs/46562359888)
+completed **SUCCESS, all 12 jobs**, at exact source
+`4809c59c1e6f7bfa0307039fe87ed1f4918974b0`, clean tree
+`b3d80c7011f54cc8e80ebf74ee64311503e2e471`. The full matrix above was executed
+again with fresh exports and the corrected resize harness. It retained every
+gate: both contract lanes, native archive/focus/owner checks, four 41-check
+application routes, two additional 41-check plain Compatibility routes, two
+3-check Threaded refusals, and four 35/36-check recovery routes all passed.
+
+All six full application reports now record the requested **1920 × 1080**
+viewport and **1280 × 800** integer canvas at **left 320, top 164**, after the
+wait also checked actual canvas bounds. This closes the specific Chromium
+attribution gap. It does not alter b94's original receipts or establish physical
+monitor/DPI acceptance. The corrected scenario's Linux LF SHA-256 is
+`41f5988810e2376ad203a1c86cb3e69dd8e6aaa3cab8d830e2ecc87950d6e966`;
+the actual Windows CRLF checkout hashes to
+`e6c4ea8c6dff4b95401b4e1a56eb4731cc70b74c8a2137b1963f733f34978928`.
+
+The fresh portable evaluators are
+[Compatibility artifact 15446507278](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446507278)
+and [Threaded artifact 15446307394](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446307394).
+Their inner ZIP SHA-256 values are respectively
+`5544e6c66dfb7565f0d57a791ce3ef9921d28a32f27884ffada517cc836ea90a` and
+`0b382748c91eb1d725831070d2cf5d5c7e5d5acb09f256a5094d98cd49af98e1`.
+New archive, PCK, application-input and package-seal identities were verified;
+native bytes independently matched their previous hashes. No older identity
+was assigned to a new package without checking its original bytes.
+
+Actual local HTTP audits again passed **43/43 Compatibility and 44/44 Threaded**
+over 39 exact files each, using the intended isolation/no-store/MIME behavior.
+Both actual Windows previews again passed **18/18**. Original manifests and
+complete served build declarations matched the new evaluators. The same narrow
+Firefox reload diagnostics and expected two-tab refusals remain retained;
+there are no unexpected page/engine exceptions in the qualified reports.
+
+Fresh originals, the campaign index and derived A/B/C reviews are under
+`qualification/hosted/46562359888/`. HTTP receipts are under
+`qualification/static-http-4809-evaluators/`. The three lane documents retain
+exact artifact/report/checkpoint hashes and browser/platform boundaries.
+
+### Integration and documentation boundary
+
+The native campaign uses the laboratory branch after consuming owner source
+`afe40dae`. During qualification, the owner advanced to `ee43f8bd` with a
+large-world menu-navigation fixture and documentation updates. Main remained
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c`.
+
+Documentation run [46562365291](https://github.com/techrote/cybersand/actions/runs/46562365291)
+passed, but checked PR merge `90fa582e98d57637743edf5ad0037ab17170dcb7`, combining
+`ee43f8bd` and `4809c59c`, at tree
+`833c5bffe419aef62863b726377630e5152fda8f`. That differs from the native campaign
+tree. **Documentation success does not qualify native execution of the newer
+integration union.** Its existing Draft-only materialization gate remained
+skipped. Integration/default promotion stays with WEB-RENAISSANCE-002; this
+research branch and its delivered evaluators remain Draft/HOLD.
+
+Final local documentation verification retains only the six known missing
+companion-workspace references in `check_docs` and `check_repository`; no new
+documentation/link error was found. M11 passed 18 retained records and 28
+source hashes against historical source `05ea45fda7bdd7b0150eb86c4922c202e89e08f4`;
+that historical check is not current native-runtime acceptance. The final
+four-question UX retrieval result is **4/4 canonical hits in the top five,
+3/4 at rank one, MRR 0.875**. Expected facts were reviewed against the current
+guide and source. Earlier 4/4 rank-one results remain their own document
+checkpoints; the final text is not assigned their score. These additive visible
+questions are development checks, not an independent holdout.
 
 ## Coverage map for all 39 programme areas
 
@@ -244,49 +376,49 @@ row.
 | O | [Offline/share](../../../tools/web/ux_offline_share.mjs), [pure tests](../../../tools/web/test_ux_offline_share.mjs), [browser fixture](../../../tools/web/test_ux_offline_share_dom.mjs). |
 | I | [Generated-shell fixture](../../../tools/web/test_ux_lab_dom.mjs): actual installer output and explicit synthetic Engine startup sink. |
 | H | [Static auditor](../../../tools/web/audit_static_deployment.py), [HTTP tests](../../../tools/web/test_audit_static_deployment.py), existing [hosting guide](../../../tools/web/hosting/HOSTING.md) and payload verifier. |
-| N | [Native scenario](../../../tools/web/ux_app_scenario.mjs), [ordinary browser runner](../../../tools/web/browser_smoke.mjs), existing import/persistence/two-tab routes, [hosted workflow](../../../.github/workflows/web-ux-experiments.yml). Actual native results pending. |
+| N | [Native scenario](../../../tools/web/ux_app_scenario.mjs), [ordinary browser runner](../../../tools/web/browser_smoke.mjs), existing import/persistence/two-tab routes, [hosted workflow](../../../.github/workflows/web-ux-experiments.yml). b94 and corrected 4809 native functional results above; newer integration union separate. |
 
 | # | Programme area | Response / source | Qualification and remaining gap | Disposition |
 | --- | --- | --- | --- | --- |
-| 1 | Principal mandate | Opt-in additive modules; existing native/integration owners retained (S/D/F/O). | I verifies default launch loads no LAB assets and keeps ordinary sizing. N union pending. | PROMOTE boundary |
-| 2 | Product principle | Existing launcher, Workbench and import owners stay available (S/F). | I reopens full browser controls; N real authoring pending. No reduced application. | PROMOTE boundary |
+| 1 | Principal mandate | Opt-in additive modules; existing native/integration owners retained (S/D/F/O). | I verifies ordinary launch loads no LAB assets and keeps adaptive sizing. N executes the opt-in b94 union. | PROMOTE boundary |
+| 2 | Product principle | Existing launcher, Workbench and import owners stay available (S/F). | N ordinary Workbench authoring passes in both profiles/browsers. Other tool families are not newly requalified. | PROMOTE boundary |
 | 3 | Strike-team organisation | Principal plus exactly three specialists; [lane ownership](README.md). | Coherent slices and lane records; organisational accountability is not a runtime assertion. | PROMOTE ownership split |
 | 4 | First launch | Profile, readiness, storage and next-action text without a modal tour (S). | I covers loading/ready/refusal and separates readiness from save acknowledgement. | PROMOTE wording |
-| 5 | Fullscreen | Browser enter/exit/refusal, Escape boundary and geometry cancellation (S/D). | I/D actual enter/exit; Escape propagation synthetic while fullscreen. Native held-gesture and physical chrome evaluation remain gaps. | CANDIDATE |
-| 6 | Pixel scaling | Fixed 1280 × 800 backing, fit/integer/device alignment, letterboxing and explicit fallback (S/D). | I production geometry; D synthetic 1920 × 1080 high-DPI control. Native pixels/physical display quality pending. | CANDIDATE |
-| 7 | Responsive layout | Summonable bounded scrolling tools (S/D). | I checks 1600/1920/360 widths; small-window native Workbench ergonomics not established. | CANDIDATE |
-| 8 | Pointer behaviour | Capture/cancel on exit, lost capture, focus and geometry changes (D/bridge). | Browser sink tested; N painting/release pending. Cancel never emits a normal mouseup that commits a shape. | CANDIDATE |
-| 9 | Keyboard | Browser navigation/reload/tab/address defaults retained; app shortcuts pass through (D). | Pure/synthetic routing tests, not every OS shortcut. N actual held-key release pending. | PROMOTE routing contract |
-| 10 | Focus recovery | Existing native blur cancellation plus Focus canvas (S/D). | DOM focus/lifecycle covered; physical Alt-Tab/browser chrome unavailable. | CANDIDATE |
-| 11 | Touch feasibility | One-finger paint/tap, pan, last-touch zoom; multiple fingers cancel (D). | Trusted taps, Chromium protocol drag and labelled Firefox synthetic drag. N seam pending; selection uses existing tools. | LAB |
+| 5 | Fullscreen | Browser enter/exit/refusal, Escape boundary and geometry cancellation (S/D). | N enter/exit preserves paused native state in all four lanes. Physical Esc/chrome and held-gesture fullscreen transitions remain separate. | CANDIDATE |
+| 6 | Pixel scaling | Fixed 1280 × 800 backing, fit/integer/device alignment, letterboxing and explicit fallback (S/D). | N fixed backing and integer scale pass. b94 Chromium 1920 centering attribution is limited; corrected 4809 geometry passes in all six full routes. Physical DPI quality remains open. | CANDIDATE |
+| 7 | Responsive layout | Summonable bounded scrolling tools (S/D). | I checks 1600/1920/360 widths; N 960 controls are reachable. Native targets are small and the open panel occludes right-hand controls. | CANDIDATE |
+| 8 | Pointer behaviour | Capture/cancel on exit, lost capture, focus and geometry changes (D/bridge). | N held-pointer exit releases input without committing paused paint in four lanes. Physical device/chrome transitions remain separate. | CANDIDATE |
+| 9 | Keyboard | Browser navigation/reload/tab/address defaults retained; app shortcuts pass through (D). | Pure/synthetic shortcut routing plus N real held-key release pass. Not every OS shortcut is exercised. | PROMOTE routing contract |
+| 10 | Focus recovery | Existing native blur cancellation plus Focus canvas (S/D). | DOM lifecycle and actual native canvas focus/release pass. Physical Alt-Tab/browser chrome remains unavailable. | CANDIDATE |
+| 11 | Touch feasibility | One-finger paint/tap, pan, last-touch zoom; multiple fingers cancel (D). | N native paint/pan/zoom passes. Chromium protocol input; Firefox synthetic adapter seam. No physical tablet acceptance. | LAB |
 | 12 | Touch ergonomics | Only relevant/coarse-pointer targets enlarge (D/S). | CSS/bounds inspected; physical fingers, stylus and tablet comfort untested. | CANDIDATE |
-| 13 | File import | Opaque staging, explicit importer confirmation, existing validators (F). | Fixture byte transport; N corrupt/valid authored-start pending. Other native format families not newly qualified. | CANDIDATE |
+| 13 | File import | Opaque staging, explicit importer confirmation, existing validators (F). | N staged corrupt/valid authored starts and Compatibility checkpoint transport pass. Other import families retain validators but are not newly qualified. | CANDIDATE |
 | 14 | Drag and drop | File-only navigation prevention; type/count/size/folder refusals (F). | I/F use DOM DataTransfer files; physical OS dragging remains a gap. | CANDIDATE |
-| 15 | Export | Request-only notice; original exporter retained (F/S). | Actual browser downloads exercised; N exporter receipt pending. No durable-disk promise. | PROMOTE wording |
-| 16 | Persistence status | Observed dirty/busy/acknowledged/incompatible/locked/unavailable states (F/S). | I wording and Chromium F primitive coverage; ordinary authoring has no complete dirty-state oracle. | PROMOTE meaning |
-| 17 | Reload recovery | Conditional warning; existing atomic/acknowledgement semantics (F). | Original Firefox route failed; corrected real-dialog fixture passed 36 checks locally and on both hosted browsers. Native reload pending; no save-on-close. | CANDIDATE |
+| 15 | Export | Request-only notice; original exporter retained (F/S). | N byte-matched authored downloads and original checkpoint bytes pass. Handoff is not a durable-disk promise. | PROMOTE wording |
+| 16 | Persistence status | Observed dirty/busy/acknowledged/incompatible/locked/unavailable states (F/S). | I closed-panel badge; N actual unsaved/acknowledged/session/locked observations pass. Recovery/uncertain/incompatible advice is fixture-covered. Ordinary authoring has no complete dirty-state oracle. | PROMOTE meaning |
+| 17 | Reload recovery | Conditional warning; existing atomic/acknowledgement semantics (F). | Both browsers pass warning fixtures and actual Compatibility fresh-VM reload. No save-on-close or unacknowledged-save guarantee. | CANDIDATE |
 | 18 | Crash/restart UX | Guidance follows retained owner/acknowledged generation (F). | A crashed test is not crash-recovery proof. Native abrupt termination/power-loss matrix incomplete. | CANDIDATE guidance |
-| 19 | Two-tab UX | Explain owner tab, Save & Menu there, then retry; no lock stealing (F). | Chromium F real Web Locks control; N two-tab profile route pending. | PROMOTE guidance |
-| 20 | Profile management | Compatibility/Threaded and origin/port separation explained (S/F). | Existing import copies/bookmark retained; no new migration/deletion/silent switching. N restore pending. | PROMOTE explanation |
-| 21 | Offline feasibility | Complete verified evaluator plus running local preview (O/H). | Local reload with non-loopback blocked; synthetic inventory audit. Actual sealed evaluator/browser pending. | CANDIDATE route |
+| 19 | Two-tab UX | Explain owner tab, Save & Menu there, then retry; no lock stealing (F). | N two-tab Compatibility transfer passes in both browsers with exact native records and visible safe advice. No lock stealing. | PROMOTE guidance |
+| 20 | Profile management | Compatibility/Threaded and origin/port separation explained (S/F). | N both launch profiles and Compatibility restore pass. No cross-profile checkpoint migration or new profile deletion/silent switching. | PROMOTE explanation |
+| 21 | Offline feasibility | Complete verified evaluator plus running local preview (O/H). | Sealed evaluators, native browser routes and real loopback HTTP audits pass. Internet-disconnected native sessions remain separately bounded. | CANDIDATE route |
 | 22 | PWA experiment | No installer/worker; pre-start refusal of unknown cache control (S/O). | I real disposable controller refusal preserves registration. Immutable whole-version protocol only proposed. | REJECT generic PWA; LAB future protocol |
-| 23 | Static hosting | Exact bytes/MIME/headers/no-SPA audit; profile-specific guidance (H). | Actual local HTTP controls pass; real production host and extracted native runtime pending. | PROMOTE auditor |
+| 23 | Static hosting | Exact bytes/MIME/headers/no-SPA audit; profile-specific guidance (H). | Real sealed HTTP 43/44 and Windows preview 18 per profile pass. Public/CDN deployment remains untested. | PROMOTE auditor |
 | 24 | Capability refusal | Subprocess, unrestricted disk and private-service limits explained (S/app). | Mounted guidance tested; original tool refusals remain owners. No new dead control. | PROMOTE honesty |
-| 25 | Shareable artifacts | Existing authored exports plus tiny view-settings download (F/O). | O/I retain original JSON; scenes/checkpoints keep existing validators. No sharing backend. | CANDIDATE controls |
+| 25 | Shareable artifacts | Existing authored exports plus tiny view-settings download (F/O). | N authored/checkpoint downloads and O/I settings files pass. No sharing backend; original validators retain ownership. | CANDIDATE controls |
 | 26 | URL state | Four allowed keys; strict version/enums; one-time application; redaction (O). | O/I allowlist/refusal tests. Host/path visible for review; no World, profile or touch data encoded. | PROMOTE contract |
 | 27 | Browser-native notifications | Event-driven status regions and visible recovery text (S/D/F/O). | I request notice visible with panel closed; no OS notification permission or toast stream. | PROMOTE |
-| 28 | Long operations | Existing tool progress/cancel remains authoritative; late file bytes discarded (F/S). | No claim to cancel an indivisible native step or running arrayBuffer read. Expensive native routes pending. | CANDIDATE guidance |
-| 29 | Error UX | Actionable native refusal summaries and optional diagnostics (S/F/O). | Fixture errors tested; N corrupt import pending. Original validator messages retained. | PROMOTE wording |
-| 30 | Accessibility | Keyboard-reachable DOM, focus visibility, readable status, targeted scaling (S/D/F). | No new motion loop; keyboard/bounds coverage. Full screen-reader, measured contrast and native UI audit absent. | CANDIDATE |
-| 31 | Browser differences | Separate pinned Chromium/Firefox routes (D/F/O/I). | Reconciled hosted shell41/display30/files36 pass in both browsers. Firefox offline fixture lifecycle correction passes locally; full native matrix pending. | CANDIDATE |
-| 32 | Presentation modes | Standard/focus/exhibition with summonable full controls (S/D). | I closing/reopening tested; no separate app or private Godot UI hook. | LAB |
-| 33 | Web exhibition mode | Minimal outer UI; existing pause/reset/specimen/authoring remains in app (S/D). | Browser mode tested; no new scene-sharing system or native exhibition acceptance. | LAB |
+| 28 | Long operations | Existing tool progress/cancel remains authoritative; late file bytes discarded (F/S). | N observes actual profile busy/ready states; late file bytes are discarded. No cancellation promise for indivisible native steps. | CANDIDATE guidance |
+| 29 | Error UX | Actionable native refusal summaries and optional diagnostics (S/F/O). | N authored refusal preserves observed generation/tick/revisions; corrupt checkpoint refuses before World adoption. This is not a full evolved-World hash comparison. Original validators remain authoritative. | PROMOTE wording |
+| 30 | Accessibility | Keyboard-reachable DOM, focus visibility, readable status, targeted scaling (S/D/F). | DOM keyboard/bounds and native captures reviewed. Screen-reader, measured contrast and comfortable small-window authoring remain unqualified. | CANDIDATE |
+| 31 | Browser differences | Separate pinned Chromium/Firefox routes (D/F/O/I). | b94 full 12-job matrix passes with pinned browsers; expected Firefox teardown logs retained. Corrected 4809 replay passes with settled 1920 geometry. | CANDIDATE |
+| 32 | Presentation modes | Standard/focus/exhibition with summonable full controls (S/D). | I and N exhibition/summon/standard controls pass. No separate application or private Godot UI hook. | LAB |
+| 33 | Web exhibition mode | Minimal outer UI; existing pause/reset/specimen/authoring remains in app (S/D). | N same application remains available through view changes. No new scene-sharing system or physical exhibition acceptance. | LAB |
 | 34 | Touch/tablet LAB | Off by default; explicit bounded profile retained (D). | No tablet support from emulation; pinch/full mobile redesign excluded. | LAB |
-| 35 | Performance discipline | Existing cadence, semantic DOM writes, event-driven geometry (S/D/F/O). | I: 60 unchanged publications/zero mutations; F: 100/zero. No whole-app FPS or new performance-team result. | PROMOTE bounded design |
-| 36 | Qualification | Pure, fixture, generated shell, HTTP and exported-app apparatus (I/D/F/O/H/N). | Original failures retained; native builds skipped by failed contract dependency. Final union remains open. | CANDIDATE evidence set |
+| 35 | Performance discipline | Existing cadence, semantic DOM writes, event-driven geometry (S/D/F/O). | I: 60 and F: 100 identical publications cause zero mutations; N stable semantic observations pass. No whole-app FPS claim. | PROMOTE bounded design |
+| 36 | Qualification | Pure, fixture, generated shell, HTTP and exported-app apparatus (I/D/F/O/H/N). | b94 full 12-job campaign passed; original failures retained. Corrected resize harness 4809 also passed all 12 jobs; newer integration union remains separate. | CANDIDATE evidence set |
 | 37 | Experiment disposition | Four dispositions in lane records and this matrix. | Recommendations separate from integration approval and physical acceptance. | PROMOTE curation |
 | 38 | Continuous delivery | Independently consumable display/files/offline/shell/test commits. | Research branch Draft/HOLD; no automatic mainline merge. | PROMOTE delivery shape |
-| 39 | Success criteria | Source, controls, refusals and apparatus address the 16 outcomes through the rows above. | Full native union, all importer families, physical input/display and follow-up hosted gates remain open. | CANDIDATE for selective adoption |
+| 39 | Success criteria | Source, controls, refusals and apparatus address the 16 outcomes through the rows above. | Source-bound native/browser delivery addresses the laboratory outcomes. Corrected resize replay passed; other import families, production hosts and physical ergonomics remain explicitly bounded. | CANDIDATE for selective adoption |
 
 ## Continuation and remaining gates
 
@@ -295,7 +427,7 @@ independent Linux Chromium/Firefox contracts, compatibility/threaded exports,
 sealed-payload/static checks, Linux Chromium application routes, hosted Windows
 Firefox/preview routes and existing recovery/two-tab routes. It retains source
 receipts and original outcomes on failure. Configuration alone is not execution;
-the first run reached only the contract layers described above.
+the first run reached only contracts; b94 completed all 12 jobs with the resize limitation recorded above.
 
 The native scenario uses ordinary controls and read-only observations.
 Chromium touch uses its input protocol; Firefox touch is explicitly synthetic

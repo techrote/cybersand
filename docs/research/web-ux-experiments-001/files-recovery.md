@@ -110,8 +110,9 @@ The final local Chromium replay passed **35/35** on the module SHA-256
 100 unchanged observations and observed zero DOM mutations. The final local
 Firefox replay again terminated before any checks, with parent SIGKILL and child
 signal 9; available host memory was approximately 1.3 GiB before that attempt.
-The cause is not proven to be memory exhaustion. Hosted Firefox qualification
-remains open; the local failed run is not treated as a product assertion pass.
+The cause is not proven to be memory exhaustion. At that initial checkpoint,
+hosted Firefox qualification remained open; the local failed run is not treated
+as a product assertion pass.
 
 The harness records source SHA-256 values, browser version, individual checks
 and original screenshots. The final harness also hashes its own source. Browser
@@ -132,7 +133,7 @@ The outcomes and hashes above remain the contemporaneous record in this page
 and the session tool history. They are not replacement raw receipts. Both the
 Chromium success and every failed/incomplete Firefox attempt keep that custody
 limitation; no missing artifact is represented as retained or reconstructed.
-Hosted qualification remains pending at this checkpoint. New runs must retain
+Hosted qualification was pending at that custody checkpoint. New runs must retain
 their exact source and original evidence in workspace-backed output or hosted
 artifacts. They can qualify the restored source independently, but cannot
 recreate the original lost reports or turn an incomplete attempt into a pass.
@@ -210,20 +211,137 @@ Workspace-backed records are distinct from the lost `/tmp` receipts. None of
 these later files recreates the original missing evidence. The fresh
 [hosted campaign 46557519543](https://github.com/techrote/cybersand/actions/runs/46557519543)
 was submitted at source `7be096356e5402d1eadef61c58701fd41aba4553`; its contracts,
-exported-application and Windows jobs have their own outcomes. At this checkpoint,
-native/exported-application qualification remains pending. The local fixture
+exported-application and Windows jobs have their own outcomes. At that local
+follow-up, native/exported-application qualification was pending. The local fixture
 pass does not establish native import validation, crash or power-loss recovery,
 physical Windows Firefox/TITAN RTX acceptance, or physical touch support.
+
+### Hosted Compatibility recovery follow-up (2026-12-01)
+
+[Campaign 46559637847, attempt 1](https://github.com/techrote/cybersand/actions/runs/46559637847)
+executed the actual Compatibility application at clean source
+`b94f81ea8a15684bce743e16c495b5803b1c144e`, tree
+`0263a7fc80e9688ff1b84602e1c8a2c574e4150a`. All four recovery jobs passed.
+Chromium 141.0.7390.37 ran headless on hosted Linux; Firefox 142.0.1 ran headed
+on hosted Windows. These results exercise the original Godot/WASM persistence
+and importer owners with `web_ux=1`, beyond the earlier synthetic-observer fixtures.
+
+| Actual application route | Result | Included recovery UX assertions | Original artifact and archive SHA-256 |
+|---|---|---|---|
+| Chromium: two-tab ownership and transfer | 35/35 | 11 | [15445761748](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15445761748) · `b4c76b405473b9650c7d913a088032c1f77a5e4d9173915b7c7e57eb9fb58c2f` |
+| Firefox Windows: two-tab ownership and transfer | 35/35 | 11 | [15445397224](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15445397224) · `d2058301b18c409573628f7fdb837d4be599421896ce0bfe4e5a5cfaf6ea73eb` |
+| Chromium: portable native checkpoint and reload | 36/36 | 7 | [15445707632](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15445707632) · `15f2aa4842ad31f272905a4073147780f3e3d6ead445f6a2d9cece13d91b844b` |
+| Firefox Windows: portable native checkpoint and reload | 36/36 | 7 | [15444589366](https://github.com/techrote/cybersand/actions/runs/46559637847/artifacts/15444589366) · `7f9ede2d5f27e5d9bcb74536ba8be7f8ea3f33a1d024fc408ac9730d0991c026` |
+
+The UX counts are included in each route's total. They compare the actual
+application observer, the Files snapshot and rendered recovery text, including
+leave-warning ownership; they do not inject dirty/save/lock states. Both
+two-tab runs showed unsaved and acknowledged transitions, the contender's
+readable lock refusal, visible Save & Menu / retry guidance, owner release and
+safe adoption. The original native checkpoint SHA-256, physical hash and
+completed tick matched across transfer for all three areas. The owning World
+also continued progressing and saving while the contender remained refused.
+
+Both backup runs downloaded an original native checkpoint, refused a corrupted
+checksum through the ordinary file chooser, imported a separate profile, and
+preserved the exact A/B/C native records. The imported copy then evolved and
+saved independently. A fresh application VM reopened its imported-profile
+bookmark and retained the saved copy records; reopening the default profile
+retained the original records. The remounted LAB reported a plain session at
+the launcher and then the actual restored profile state. Where resumed native
+play had already dirtied that profile, the panel correctly reported unsaved
+changes rather than treating restore as a current save acknowledgement.
+
+Each downloaded artifact was checked against its GitHub archive digest. All
+four delivery manifests are byte-identical to the published Compatibility
+evaluator manifest, SHA-256
+`001a1482cb2d13890d249244b97a96086190d49431b66317e7e11e6855d8bc7a`,
+and each report's full `build_info` equals that manifest's declaration. Relevant
+sealed identities are:
+
+| Payload | SHA-256 |
+|---|---|
+| `index.pck` | `c880a49eda0b1daf876ea1024b7faff3beafa68439a2bda68792706dc1db51e2` |
+| `index.wasm` | `d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a` |
+| `index.side.wasm` | `85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2` |
+| Compatibility native runtime | `8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375` |
+
+All four reports have zero page exceptions. Each two-tab report retains two
+console error records: the expected `PERSISTENT_AREAS_REFUSED` warning and its
+`push_warning` frame. The Firefox backup report additionally retains 26 exact
+`InvalidStateError: Navigated away from page` console records, all during the
+intentional reload. The existing browser runner classifies only that exact
+Firefox message in that phase as teardown; this experiment did not broaden
+the rule. All four unexpected-engine-error gates passed. This is not a blanket
+claim of an empty browser console.
+
+Original archives, inspected reports and manifests are retained under
+`../qualification/hosted/46559637847/<artifact-id>/`, relative to the checkout,
+as well as the linked hosted artifacts. The original checkpoint bytes inside
+each backup artifact also match its report's byte count and SHA-256. These
+source-bound results qualify ordinary acknowledged reload, independent native
+checkpoint transport and safe two-tab ownership for this Compatibility
+evaluator. They do not qualify abrupt termination before acknowledgement,
+power-loss durability, every native importer family, Threaded recovery,
+physical owner Firefox/TITAN RTX behavior or physical touch. Earlier failures
+and the lost temporary receipts above remain separate historical evidence.
+
+### Fresh-source recovery replay at 4809c59c (2026-12-01)
+
+[Campaign 46562359888, attempt 1](https://github.com/techrote/cybersand/actions/runs/46562359888)
+repeated all four Compatibility recovery routes at clean source
+`4809c59c1e6f7bfa0307039fe87ed1f4918974b0`, tree
+`b3d80c7011f54cc8e80ebf74ee64311503e2e471`. Each job passed with fresh original
+artifacts. Browser and platform scopes remain Chromium 141.0.7390.37 on hosted
+Linux and headed Firefox 142.0.1 on hosted Windows.
+
+| Actual application route | Result / included UX assertions | Original artifact and archive SHA-256 |
+|---|---|---|
+| Chromium: two-tab ownership and transfer | 35/35 / 11 | [15447562059](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15447562059) · `08b4245fdb13a32b92694bd8daf7cdf6824936d6f5e1f6b060bd361258da151c` |
+| Firefox Windows: two-tab ownership and transfer | 35/35 / 11 | [15446213152](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446213152) · `ae6192a07ea9196b244e2c8d25360518617adb5abba2326d041a598eef800c1e` |
+| Chromium: portable native checkpoint and reload | 36/36 / 7 | [15446383611](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15446383611) · `755e60f2c08b902cf5e202c6d01c8408ed42c1cf7041d985be12676ebb0369ff` |
+| Firefox Windows: portable native checkpoint and reload | 36/36 / 7 | [15447482492](https://github.com/techrote/cybersand/actions/runs/46562359888/artifacts/15447482492) · `afdb221d1f6866fba1b354d2676b6ae2af026415261ddfec5e1e7f7f7ffc12ae` |
+
+All four delivered manifests match the freshly published Compatibility manifest
+byte-for-byte, SHA-256
+`3c5c5891e300ff923d0305e31089db8de365062f01fccb6a3093bc8f947d3de0`,
+and their full `build_info` values match its declaration. This source's PCK is
+`4132bcec9c84d3d0d438ba8767a5494b6bb0db093df247402e105f61269bebe9`;
+its application-input digest is
+`8aeb14c478f1e4ec722dd466b5fa9f0a03089506d834ee18588e0cd44a62d0e4`.
+The newly verified Compatibility native bytes still have SHA-256
+`8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375`.
+The earlier PCK and receipts retain their original source boundary.
+
+The fresh reports again include actual rendered unsaved/acknowledged/session
+states, leave-warning attachment/removal, and safe locked-tab guidance. Their
+original native comparisons preserve all three area records through transfer,
+independent import, saved-copy reload and original-profile reopening. Retained
+checkpoint download bytes match their respective report hashes and sizes.
+
+All four have zero page exceptions and pass their unexpected-engine-error
+gates. Each two-tab report preserves its two expected lock-refusal console
+records; Firefox backup preserves 26 exact intentional-reload teardown
+messages under the existing narrow rule. No console diagnostic was removed
+to describe this replay as passing.
+
+Fresh archives and inspected reports are under
+`../qualification/hosted/46562359888/<artifact-id>/`; the source/identity joins,
+per-state UX observations, native gate results and console classifications are
+recorded in that run's `recovery-review.json`. The previous section's physical,
+Threaded, pre-acknowledgement termination and power-loss limitations still
+apply. These results do not reconstruct any earlier lost receipt.
 
 ## Disposition and selective adoption
 
 **PROMOTE candidate:** request-only download wording, explicit two-tab guidance,
 acknowledgement-aware recovery text and cancelled late-read rejection. Adoption
-still requires integration-owner review and source-matched application evidence.
+remains an integration-owner decision using the source-matched evidence above.
 
 **CANDIDATE:** the staged file inbox and explicit operation confirmation.
-Existing native validators remain authoritative; the full owner-visible route
-requires exported-application replay and physical desktop evaluation.
+Existing native validators remain authoritative. Staged authored starts passed
+the [exported-application replay](display-input.md); other staged importer
+families and physical desktop evaluation remain unqualified by that route.
 
 **LAB:** selective leave-page warnings. Browser lifecycle coverage is incomplete
 and the observer cannot supply a complete unsaved-state oracle.
