@@ -43,7 +43,9 @@ func _run() -> void:
 		retired_ids.clear()
 		if not lab.last_error.is_empty(): break
 		check(lab.paused and lab.controls._held.is_empty(), kind + ": switching clears active controls")
-		if kind in ["bulldozer","engineering"]: lab.set_grade(1)
+		if kind in ["bulldozer","engineering"]:
+			lab.set_grade(1)
+			check(lab._grade.selected == 1, kind + ": visible preset matches programmatic grade")
 		var work: Dictionary = {"peak_cargo":0,"deposited":0,"pushed":0,"tether_frames":0,"peak_tension":0.0,"hook_frames":0,"minimum_position":INF,"maximum_position":-INF,"payload_before":0.0,"payload_after":0.0}
 		var duration: int = 1080
 		for tick: int in range(duration):
@@ -68,6 +70,7 @@ func _run() -> void:
 		var before_tick: int = lab.runtime.tick if is_instance_valid(lab.runtime) else 0
 		var replaced: Array[int] = owner_ids()
 		for tick: int in range(45): lab.single_step({"drive":0.25,"equipment_axis":Vector3(0.2,0,0),"actuator":0.5,"trim":0.5})
+		if kind in ["bulldozer","engineering"]: lab.set_grade(3)
 		var valid_state: Dictionary = lab._saved
 		lab._saved = valid_state.duplicate(true)
 		lab._saved.schema = -1
@@ -76,6 +79,8 @@ func _run() -> void:
 		lab._saved = valid_state
 		var restored: bool = lab.reconstruct()
 		check(restored and lab.last_error.is_empty(), kind + ": UI reconstructs state: " + lab.last_error)
+		if kind in ["bulldozer","engineering"]:
+			check(lab._grade.selected == 1, kind + ": reconstruction restores visible saved grade")
 		await process_frame
 		if restored:
 			for id: int in replaced: check(not is_instance_id_valid(id),kind + ": reconstruction retires prior World, viewport and bodies")

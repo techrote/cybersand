@@ -249,9 +249,10 @@ func _update_hud() -> void:
 	_run.text = "Run  [Space]" if paused else "Pause  [Space]"
 	_state.text = "REFUSED" if not last_error.is_empty() else "PAUSED" if paused else "OPERATING"
 	var stats: Dictionary = telemetry.summary()
-	_metrics.text = "Steps  %d\nBodies  %d    Joints  %d\nReported contacts  %d\n\nPhysics p95  %.3f ms\nPhysics p99  %.3f ms\nCoupled step p95  %.3f ms\n\nSleep transitions  %d\nWake transitions  %d" % [
+	var step_scope: String = "Coupled step" if is_instance_valid(runtime) else "Control + bridge"
+	_metrics.text = "Steps  %d\nPeak bodies  %d    Peak joints  %d\nPeak reported contacts  %d\n\nPhysics p95  %.3f ms\nPhysics p99  %.3f ms\n%s p95  %.3f ms\n\nSleep transitions  %d\nWake transitions  %d" % [
 		stats.total_steps, stats.max_bodies, stats.max_joints, stats.max_reported_contacts,
-		stats.physics_p95_ms, stats.physics_p99_ms, stats.step_p95_ms, stats.sleep_transitions, stats.wake_transitions]
+		stats.physics_p95_ms, stats.physics_p99_ms, step_scope, stats.step_p95_ms, stats.sleep_transitions, stats.wake_transitions]
 	if not last_error.is_empty():
 		_mechanics.text = last_error
 		return
@@ -268,6 +269,7 @@ func _update_hud() -> void:
 			text_value += "\n%s  %.1f° / %.1f°%s" % [actuator.name, rad_to_deg(float(actuator.angle)), rad_to_deg(float(actuator.target)), " LIMIT" if actuator.saturated else ""]
 		var audit: Dictionary = item.get("excavation", {})
 		text_value += "\n\nCollected  %d    Deposited  %d\nMaterial audit  %s" % [int(audit.get("removed",0)), int(audit.get("deposited",0)), "balanced" if audit.get("accounting_verified",false) else "unavailable"]
+		if current in ["bulldozer", "engineering"]: text_value += "\nPush transfers  %d" % int(audit.get("pushed",0))
 		_mechanics.text = text_value
 	elif fixture != null:
 		var item: Dictionary = fixture.observation()
@@ -322,19 +324,29 @@ func reconstruct() -> bool:
 
 func set_grade(index: int) -> void:
 	if not is_instance_valid(runtime) or current not in ["bulldozer", "engineering"]: return
-	var points := PackedVector2Array([Vector2(110,351), Vector2(420,351)])
-	if index == 2: points = PackedVector2Array([Vector2(110,354), Vector2(420,348)])
-	elif index == 3: points = PackedVector2Array([Vector2(110,355), Vector2(420,355)])
-	if runtime.equipment.set_grade_profile(points, index > 0) != OK:
+	if index < 0 or index > 3: return
+	if runtime.equipment.set_grade_profile(_grade_points(index), index > 0) != OK:
 		_notice.text = "Grade profile refused."
 		return
 	_refresh_grade_marker()
 	_notice.text = "Blade guidance enabled. Only matter near the physical blade can move." if index > 0 else "Free pushing enabled."
 
+static func _grade_points(index: int) -> PackedVector2Array:
+	if index == 2: return PackedVector2Array([Vector2(110,354), Vector2(420,348)])
+	if index == 3: return PackedVector2Array([Vector2(110,355), Vector2(420,355)])
+	return PackedVector2Array([Vector2(110,351), Vector2(420,351)])
+
 func _refresh_grade_marker() -> void:
 	if is_instance_valid(_grade_line): _grade_line.queue_free()
 	_grade_line = null
+	_grade.select(0)
 	if not is_instance_valid(runtime) or not runtime.equipment.grade_enabled: return
+	_grade.select(-1)
+	_grade.text = "Custom profile"
+	for index: int in range(1,4):
+		if runtime.equipment._profile == _grade_points(index):
+			_grade.select(index)
+			break
 	_grade_line = Line2D.new()
 	_grade_line.width = 0.8
 	_grade_line.default_color = Color("77d1b1")

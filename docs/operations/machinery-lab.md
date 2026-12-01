@@ -81,9 +81,12 @@ public chassis state before restoring the tool. Live external hooks/tethers
 release; controls clear. This UI checkpoint is not an automatic disk save. The
 coupled custody test separately exercises the existing on-disk PixelTanks format.
 
-The HUD reports completed steps, body/joint counts, capped contacts, timing
+The HUD reports completed steps, peak body/joint and capped-contact counts, timing
 percentiles, selected targets, actual angles/extensions, cargo custody, support
-state, hook/tether state and bounded effort. A refusal pauses the apparatus and
+state, hook/tether state, blade push transfers and bounded effort. Native-machine
+step timing covers the coupled transaction; bare-mechanism step timing covers
+control plus the bridge. The grade selector reflects the actual restored profile.
+A refusal pauses the apparatus and
 shows its reason. Focus loss also pauses and clears held input. Cloud scripts
 exercise these routes; no keyboard/mouse handling-feel claim follows.
 
