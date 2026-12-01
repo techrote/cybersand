@@ -372,6 +372,7 @@ Each new diagnostic has its own source-bound receipts and a narrower question.
 | [Lifecycle](../../godot/qualification/rapier_adversarial/lifecycle_diagnostics.md) | Object/World retirement, capacity recovery, generation fences, sleeping replacement and bounded observation. The bridge/owned sleeping-initialization failure has a matching direct reference and material-assignment reduction. |
 | [Command bursts](../../godot/qualification/rapier_adversarial/command_diagnostics.md) | Fixed bursts through 4,096 commands, atomic refusal, backpressure, caller mutation and agreement between published values and actual server state. A candidate cannot shrink this workload by advertising a smaller capacity. |
 | [Public sleep/wake](../../godot/qualification/rapier_adversarial/owned_sleep_diagnostics.md) | Awake motion, public sleep delivery, stopped pose and public velocity-driven wake. A truthful publication of sleeping bodies still fails the omitted-wake control. |
+| [Maintained sleeping ratios](../../godot/qualification/rapier_adversarial/sleep_ratio_diagnostics.md) | Registered 0/50/90/100% target counts, moving awake bodies, a distinct 60-step maintained window and a final physical wake witness. Whole post-warmup timing also includes wake; only the marked sample slice describes the maintained-ratio phase. |
 | [Mixed-load witness](../../godot/qualification/rapier_adversarial/mixed_load_diagnostics.md) | An isolated awake analytic witness shares a loaded World with a compound-collider pile. The control integrates 30 times, then retains stale finite state and positive contacts while turns continue. A separate single-collider reference preserves the physical footprint and witness. |
 | [Machinery reductions](../../godot/qualification/rapier_adversarial/machinery_diagnostics.md) | Separates reported contacts, momentum transfer, narrow-phase impulse and callback dispatch. These standalone backend probes do not exercise candidate ownership. |
 | [Flight reductions](../../godot/qualification/rapier_adversarial/flight_diagnostics.md) | Raw-RID and scene-node probes of initial force/impulse loss, stale effective mass properties and CCD target/flag scope; includes an addon-only reproduction and prospective admission predicates. |
@@ -380,6 +381,13 @@ The original `shape_population` measures population and service cost. It has no
 independent motion oracle for that mixed configuration. A separate freefall case
 cannot prove integration under every other load. The new mixed-load case closes
 that gap without changing earlier result meanings.
+
+The original sleeping-ratio rows describe initial requests, not sustained ratio
+treatments. In the retained hosted 64-body rows, every measured sample had all
+bodies asleep, including the nominally awake reference. The separate
+maintained-ratio family holds its registered count while the awake subset moves.
+Its integer rounding and actual fraction are recorded explicitly. It preserves
+the original initialization failures and population-only verdicts.
 
 The apparatus also has hostile tests. Registered identity and physical-oracle
 coverage must survive request serialization. The retained audit reproduced a

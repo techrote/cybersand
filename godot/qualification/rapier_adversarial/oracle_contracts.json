@@ -4162,6 +4162,975 @@
           "count": 1
         }
       ]
+    },
+    "sleep_ratio_0": {
+      "required_checks": [
+        {
+          "code": "sleep_ratio_population_supported",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_maintained",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_phase_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_delivery_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "sleep_ratio_state_present",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_awake",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_member_state",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_window_count",
+          "count": 60
+        },
+        {
+          "code": "sleep_ratio_wake_count",
+          "count": {
+            "field": "steps",
+            "offset": -90
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_awake",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_velocity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_motion",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_command_admitted",
+          "count": 2
+        },
+        {
+          "code": "sleep_ratio_owned_prepared",
+          "count": 1,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "sleep_ratio_deferred_publication",
+          "count": 2,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_schema",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_identity",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_shape",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_body_identity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_physical_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        }
+      ]
+    },
+    "sleep_ratio_50": {
+      "required_checks": [
+        {
+          "code": "sleep_ratio_population_supported",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_maintained",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_phase_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_delivery_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "sleep_ratio_state_present",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_awake",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_member_state",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_window_count",
+          "count": 60
+        },
+        {
+          "code": "sleep_ratio_wake_count",
+          "count": {
+            "field": "steps",
+            "offset": -90
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_awake",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_velocity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_motion",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_command_admitted",
+          "count": 3
+        },
+        {
+          "code": "sleep_ratio_owned_prepared",
+          "count": 1,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "sleep_ratio_deferred_publication",
+          "count": 3,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_schema",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_identity",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_shape",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_body_identity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_physical_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        }
+      ]
+    },
+    "sleep_ratio_90": {
+      "required_checks": [
+        {
+          "code": "sleep_ratio_population_supported",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_maintained",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_phase_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_delivery_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "sleep_ratio_state_present",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_awake",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_member_state",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_window_count",
+          "count": 60
+        },
+        {
+          "code": "sleep_ratio_wake_count",
+          "count": {
+            "field": "steps",
+            "offset": -90
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_awake",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_velocity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_motion",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_command_admitted",
+          "count": 3
+        },
+        {
+          "code": "sleep_ratio_owned_prepared",
+          "count": 1,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "sleep_ratio_deferred_publication",
+          "count": 3,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_schema",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_identity",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_shape",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_body_identity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_physical_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        }
+      ]
+    },
+    "sleep_ratio_100": {
+      "required_checks": [
+        {
+          "code": "sleep_ratio_population_supported",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_maintained",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_phase_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_delivery_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "sleep_ratio_state_present",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_awake",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_member_state",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_window_count",
+          "count": 60
+        },
+        {
+          "code": "sleep_ratio_wake_count",
+          "count": {
+            "field": "steps",
+            "offset": -90
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_awake",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_velocity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_motion",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_command_admitted",
+          "count": 3
+        },
+        {
+          "code": "sleep_ratio_owned_prepared",
+          "count": 1,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "sleep_ratio_deferred_publication",
+          "count": 3,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_schema",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_identity",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_shape",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_body_identity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_physical_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        }
+      ]
+    },
+    "sleep_ratio_50_omitted_wake_control": {
+      "required_checks": [
+        {
+          "code": "sleep_ratio_population_supported",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_maintained",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_phase_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_delivery_coverage",
+          "count": 1
+        },
+        {
+          "code": "sleep_ratio_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "sleep_ratio_state_present",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_awake",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_warmup_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 30
+          }
+        },
+        {
+          "code": "sleep_ratio_member_state",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_velocity",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_member_motion",
+          "count": {
+            "field": "bodies",
+            "multiplier": 60
+          }
+        },
+        {
+          "code": "sleep_ratio_window_count",
+          "count": 60
+        },
+        {
+          "code": "sleep_ratio_wake_count",
+          "count": {
+            "field": "steps",
+            "offset": -90
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_awake",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_velocity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_wake_motion",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -90
+            }
+          }
+        },
+        {
+          "code": "sleep_ratio_command_admitted",
+          "count": 2
+        },
+        {
+          "code": "sleep_ratio_owned_prepared",
+          "count": 1,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "sleep_ratio_deferred_publication",
+          "count": 2,
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_schema",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_identity",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_shape",
+          "count": {
+            "field": "steps"
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_body_identity",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "command_publication_physical_state",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          },
+          "when": {
+            "adapter": "owned"
+          }
+        },
+        {
+          "code": "sleep_ratio_hostile_injection_exercised",
+          "count": 1
+        }
+      ]
     }
   },
   "schema": "cybersand.rapier-adversarial.oracles.v1",
