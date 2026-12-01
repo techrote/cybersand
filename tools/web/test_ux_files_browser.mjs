@@ -31,7 +31,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewp
 <title>Files UX browser fixture — no Godot</title><link rel="stylesheet" href="ux_files.css">
 <style>body{margin:0;background:#0c1c23;color:#eaf4f5;font:16px system-ui}main{padding:1rem;max-width:52rem}canvas{width:100%;height:120px;background:#26434c}button{font:inherit;padding:.5rem}#imports{display:flex;gap:1rem;flex-wrap:wrap}</style>
 </head><body><main><h1>Files UX browser fixture — no Godot</h1><canvas width="512" height="128" tabindex="0"></canvas>
-<div id="imports"><button id="import-json">Choose JSON import</button><button id="import-checkpoint">Choose checkpoint import</button><button id="fixture-download">Download fixture</button></div>
+<div id="imports"><button id="import-json">Choose JSON import</button><button id="import-checkpoint">Choose checkpoint import</button><button id="fixture-download">Download fixture</button><button id="fixture-reload">Reload this fixture</button></div>
 <section id="files"></section><p id="result" role="status"></p></main>
 <script>${platformJS}</script><script>${persistentJS}</script>
 <script>
@@ -42,6 +42,7 @@ window.cybersand={capabilities:JSON.parse(window.CyberSandPlatform.capabilities(
 window.publishProfile=p=>window.CyberSandPlatform.publish(JSON.stringify({...window.cybersand,persistent_areas:p}));
 document.querySelector('#import-json').onclick=()=>window.CyberSandPlatform.chooseFile('.json',1024);
 document.querySelector('#import-checkpoint').onclick=()=>window.CyberSandPlatform.chooseFile('.cyspbackup',64*1024*1024);
+document.querySelector('#fixture-reload').onclick=()=>window.location.reload();
 document.querySelector('#fixture-download').onclick=()=>{
  const blob=new Blob(['original-fixture-bytes'],{type:'application/octet-stream'}),url=URL.createObjectURL(blob);
  const a=document.createElement('a');a.href=url;a.download='fixture.json';a.click();
@@ -173,12 +174,22 @@ try {
   await page.evaluate(()=>publishProfile({ready:true,durable_generation:1,areas:{a:{dirty:true}}}));
   check('dirty-profile-attaches-scoped-leave-warning',(await snap(page)).leave_warning_attached&&(await snap(page)).recovery.code==='unsaved');
   await page.locator('canvas').click();
+  const reloadState=await page.evaluate(()=>({marker:window.fixtureReloadMarker=Math.random(),
+    activation:{isActive:navigator.userActivation.isActive,hasBeenActive:navigator.userActivation.hasBeenActive}}));
+  report.reload_warning={trigger:'Trusted fixture button calling window.location.reload()',activation:reloadState.activation,
+    scope:'A real page-initiated reload warning; browser chrome and automation reload are distinct routes.'};
+  check('reload-warning-has-sticky-user-activation',reloadState.activation.hasBeenActive,report.reload_warning);
+  // Pinned Playwright Firefox Page.reload invokes Browser:Reload. A minimal
+  // activated-page probe showed that command bypassing beforeunload entirely,
+  // while a trusted button calling location.reload reached the original handler.
+  // Keep this strict real-dialog gate; ordinary page.reload is exercised below.
   const dialogPending=page.waitForEvent('dialog');
-  const reload=page.reload({timeout:10000}).catch(error=>String(error));
+  const reload=page.locator('#fixture-reload').click({timeout:10000}).catch(error=>({error:String(error)}));
   const leaveDialog=await dialogPending;
   check('real-browser-reload-warning',leaveDialog.type()==='beforeunload');
-  await leaveDialog.dismiss();await reload;
-  check('dismissed-reload-retains-current-page', (await snap(page)).recovery.code==='unsaved');
+  await leaveDialog.dismiss();const reloadResult=await reload;
+  check('dismissed-reload-retains-current-page',!reloadResult?.error&&(await snap(page)).recovery.code==='unsaved'&&
+    await page.evaluate(marker=>window.fixtureReloadMarker===marker,reloadState.marker),{reload_error:reloadResult?.error||null});
   await page.evaluate(()=>publishProfile({ready:true,durable_generation:2,areas:{}}));
   check('acknowledgement-removes-leave-listener',!(await snap(page)).leave_warning_attached);
   await page.reload();await ready(page);

@@ -3,6 +3,55 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
 
+// Observe the opt-in shell alongside the original application state. This helper
+// never calls its observer, persistence API or native commands.
+export async function checkUXRecovery({page,enabled,report,check,label,expected,timeout,visible=false}) {
+  if(!enabled)return;
+  await page.waitForFunction(code=>{
+    const lab=window.CyberSandUX?.snapshot?.(),files=lab?.files;
+    return lab?.schema==='cybersand-web-ux-lab-v1'&&files?.observer_available&&
+      (code==='ready'?['acknowledged','unsaved'].includes(files.recovery?.code):files.recovery?.code===code);
+  },expected,{timeout,polling:250});
+  const panel=page.locator('#cybersand-ux-panel');
+  const opened=visible&&!await panel.isVisible();
+  if(opened)await page.locator('#cybersand-ux-open').click({timeout});
+  const observed=await page.evaluate(()=>{
+    const lab=window.CyberSandUX.snapshot(),profile=window.cybersand?.persistent_areas;
+    return {opt_in:new URL(location.href).searchParams.get('web_ux')==='1',
+      source:lab.application_source,profile:lab.profile,launch:lab.launch,files:lab.files,
+      application:profile?{ready:profile.ready,busy:profile.busy,
+        generation:profile.durable_generation,
+        dirty:!!profile.resident_clock_dirty||Object.values(profile.areas||{}).some(area=>area?.dirty),
+        recovery_required:!!(profile.quarantined||profile.publication_uncertain||
+          profile.resident_storage_recovery_required||profile.owner_cleanup_required),message:profile.message}:null,
+      rendered:{code:document.getElementById('cybersand-ux-files-host')?.dataset.profileStatus,
+        title:document.querySelector('.cyux-files-recovery-title')?.textContent,
+        detail:document.querySelector('.cyux-files-recovery')?.textContent}};
+  });
+  const application=observed.application,recovery=observed.files.recovery;
+  // Restoring a saved profile may resume native play before the harness pauses
+  // it. Its actual dirty flags decide whether the current RAM state is saved.
+  const code=expected==='ready'?(application?.dirty?'unsaved':'acknowledged'):expected;
+  const healthy=application?.ready&&!application.busy&&!application.recovery_required;
+  const phase=code==='session'?!application:code==='locked'?
+    application&&!application.ready&&!application.busy&&/open in another browser tab/i.test(application.message):
+    healthy&&(code==='unsaved'?application.dirty:code==='acknowledged'&&!application.dirty&&application.generation>0);
+  const generation=Number.isSafeInteger(application?.generation)&&application.generation>0?application.generation:null;
+  check(label+'-ux-recovery-matches-application',observed.opt_in&&
+    observed.source===report.build_info.source_commit&&observed.profile===report.build_info.profile&&
+    observed.launch==='ready'&&phase&&recovery.code===code&&recovery.generation===generation&&
+    recovery.guard===(code==='unsaved')&&observed.files.leave_warning_attached===recovery.guard&&
+    observed.rendered.code===code&&observed.rendered.title===recovery.title&&
+    observed.rendered.detail===recovery.detail,{expected:code,...observed});
+  if(visible)check(label+'-ux-release-and-retry-guidance-visible',
+    await page.locator('.cyux-files-recovery-title').isVisible()&&
+    await page.locator('.cyux-files-recovery').isVisible()&&
+    /another tab/i.test(observed.rendered.title)&&/Save & Menu/.test(observed.rendered.detail)&&
+    /retry here/i.test(observed.rendered.detail)&&/will not take ownership/i.test(observed.rendered.detail),
+    {title:observed.rendered.title,detail:observed.rendered.detail});
+  if(opened)await page.locator('#cybersand-ux-focus').click({timeout});
+}
+
 // Original native checkpoint transport, exercised through product buttons,
 // downloads and file choosers. Page evaluation only observes application state.
 export async function runPersistentBackupScenarios({page,report,output,deadline,
@@ -10,6 +59,9 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
   const begun=performance.now();
   const limit=(maximum=180000)=>({timeout:Math.min(deadline(),maximum),polling:250});
   const current=()=>page.evaluate(()=>window.cybersand);
+  const uxEnabled=new URL(page.url()).searchParams.get('web_ux')==='1';
+  const uxRecovery=(label,expected)=>checkUXRecovery({page,enabled:uxEnabled,report,check,
+    label,expected,timeout:limit().timeout});
   const records=state=>Object.fromEntries(['a','b','c'].map(id=>{
     const row=state.persistent_manifest?.areas?.[id]||{};
     return [id,{native_sha256:row.native_sha256,physical_hash:row.physical_hash,completed_tick:row.completed_tick}];
@@ -42,6 +94,7 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
     check(label+'-native-progress',after.native.generation===before.native.generation&&
       after.native.tick>before.native.tick+8&&!after.native.failed,
       {before_tick:before.native.tick,after_tick:after.native.tick});
+    await uxRecovery(label,'unsaved');
     return after;
   }
   async function save(label) {
@@ -50,7 +103,9 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
     await page.waitForFunction(generation=>window.cybersand?.persistent_areas?.ready&&
       !window.cybersand.persistent_areas.busy&&window.cybersand.persistent_areas.durable_generation>generation,
       before.persistent_areas.durable_generation,limit());
-    return snapshot(label);
+    const state=await snapshot(label);
+    await uxRecovery(label,'acknowledged');
+    return state;
   }
   async function importFile(path) {
     const pending=page.waitForEvent('filechooser',{timeout:Math.min(deadline(),30000)});
@@ -75,6 +130,7 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
     !window.cybersand.persistent_areas.busy&&window.cybersand.persistent_areas.checkpoint_download?.sha256===hash,
     sha256,limit());
   const saved=await snapshot('backup-download-acknowledged');
+  await uxRecovery('backup-download-acknowledged','acknowledged');
   const originalRecords=records(saved),downloadReceipt=saved.persistent_areas.checkpoint_download;
   check('ordinary-checkpoint-download-is-original-bounded-bytes',bytes.length>1024&&bytes.length<=64*1024*1024&&
     downloadReceipt.bytes===bytes.length&&downloadReceipt.sha256===sha256&&
@@ -126,12 +182,14 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
   await page.goto(reloaded.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
   await page.waitForFunction(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn')&&
     window.cybersand.process_frames>4,null,limit());
+  await uxRecovery('backup-lab-remounted-after-reload','session');
   setPhase('portable-checkpoint-reload-bookmark');
   await clickControl(/^Continue imported profile/);
   const continued=await ready('backup-copy-continued-after-new-vm');
   check('fresh-vm-restores-imported-profile-bookmark',continued.persistent_areas.imported_profile===true&&
     continued.persistent_areas.profile===importedProfile,{profile:continued.persistent_areas.profile});
   sameRecords(copyRecords,records(continued),'checkpoint-reload-preserves-copy-record');
+  await uxRecovery('backup-copy-continued-after-new-vm','ready');
   await capture('05-persistent-checkpoint-continued');
   await menu('backup-continued-copy-released');
 
@@ -141,6 +199,7 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
   check('default-profile-selection-remains-independent',retained.persistent_areas.profile===originalProfile&&
     retained.persistent_areas.imported_profile===false,{profile:retained.persistent_areas.profile});
   sameRecords(originalRecords,records(retained),'checkpoint-transport-retains-original-record');
+  await uxRecovery('backup-original-profile-reopened','ready');
   await capture('06-persistent-original-retained');
   await menu('backup-original-final-release');
   report.persistent_backup={schema:'cybersand-browser-native-checkpoint-transport-v1',

@@ -1,4 +1,5 @@
 import {performance} from 'node:perf_hooks';
+import {checkUXRecovery} from './persistent_backup_scenarios.mjs';
 
 // Exercise real product entry, refusal, save and retry actions in two independent
 // WASM VMs that share one browser origin. Observation never writes application
@@ -9,6 +10,9 @@ export async function runPersistenceAdversarialScenarios({
 }) {
   const begun = performance.now();
   const bound = (maximum = 120000) => Math.min(deadline(), maximum);
+  const uxEnabled = new URL(page.url() || url).searchParams.get('web_ux') === '1';
+  const uxRecovery = (target, label, expected, visible = false) => checkUXRecovery({
+    page: target, enabled: uxEnabled, report, check, label, expected, visible, timeout: bound()});
   const terminal = async target => target.waitForFunction(() => {
     const state = window.cybersand?.persistent_areas;
     return state && (!state.busy || state.quarantined);
@@ -27,6 +31,7 @@ export async function runPersistenceAdversarialScenarios({
     const after = await snapshot(label + '-after', target);
     check(label + '-native-progress', after.native.tick > before.native.tick + 8 &&
       !after.native.failed, {before_tick: before.native.tick, after_tick: after.native.tick});
+    await uxRecovery(target, label, 'unsaved');
     return after;
   };
   const save = async (target, label) => {
@@ -42,6 +47,7 @@ export async function runPersistenceAdversarialScenarios({
       after.persistent_areas.durable_generation > before.persistent_areas.durable_generation,
     {before_generation: before.persistent_areas.durable_generation,
       after_generation: after.persistent_areas.durable_generation});
+    await uxRecovery(target, label, 'acknowledged');
     return after;
   };
   const retained = state => Object.fromEntries(['a', 'b', 'c'].map(id => {
@@ -84,6 +90,7 @@ export async function runPersistenceAdversarialScenarios({
   setPhase('persistent-contending-tab');
   await contender.goto(contenderUrl.toString(), {waitUntil: 'load', timeout: bound()});
   await launcher(contender);
+  await uxRecovery(contender, 'contender-lab-mounted', 'session');
   await clickControl(/^Persistent areas/, contender);
   await terminal(contender);
   const refused = await snapshot('contender-open-refused', contender);
@@ -96,6 +103,7 @@ export async function runPersistenceAdversarialScenarios({
     Object.keys(refused.persistent_manifest?.areas || {}).length === 0 &&
     refusal.durable_generation === 0, {manifest: refused.persistent_manifest || {},
       durable_generation: refusal.durable_generation});
+  await uxRecovery(contender, 'contender-open-refused', 'locked', true);
   await capture('03-contender-informative-refusal', contender);
 
   await page.bringToFront();
@@ -123,6 +131,7 @@ export async function runPersistenceAdversarialScenarios({
   await clickControl(/^Save & Menu$/, page);
   await launcher(page);
   await snapshot('exclusive-owner-released-through-menu', page);
+  await uxRecovery(page, 'exclusive-owner-released-through-menu', 'session');
 
   setPhase('persistent-contender-retry');
   await contender.bringToFront();
@@ -141,6 +150,7 @@ export async function runPersistenceAdversarialScenarios({
   {session_id: adopted.persistent_areas.session_id,
     durable_generation: adopted.persistent_areas.durable_generation});
   const adoptedRecords = retained(adopted);
+  await uxRecovery(contender, 'contender-retry-restored-native-profile', 'ready');
   for (const area of ['a', 'b', 'c']) {
     const before = finalRecords[area], after = adoptedRecords[area];
     check('lease-transfer-preserves-exact-native-checkpoint-' + area,
