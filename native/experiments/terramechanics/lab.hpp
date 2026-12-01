@@ -63,6 +63,7 @@ struct Response {
     std::uint32_t mean_sinkage_q8 = 0, max_sinkage_q8 = 0, mean_compaction_q8 = 0;
     std::uint32_t saturated_requests = 0, cover_crushed = 0;
     bool work_limited = false, history_limited = false, metrics_complete = true;
+    bool constitutive_clamped = false, depth_limited = false;
     std::array<CellMove, 128> moves{};
     std::uint32_t move_count = 0;
 };

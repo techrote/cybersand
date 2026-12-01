@@ -97,6 +97,10 @@ WorldConfig world_config() {
     WorldConfig config;
     config.backend = SimulationBackend::SerialInPlace;
     config.worker_threads = 1;
+    // Local 256x176 prepared geometry uses about twelve 64-cell cores.
+    // Keep eager JobResults scratch independent of the logical world extent.
+    config.active_core_capacity = 256;
+    config.active_chunk_capacity = 64;
     config.maximum_chunk_count = 1024;
     return config;
 }
@@ -224,6 +228,7 @@ struct Stats {
     std::uint64_t removed = 0, deposited = 0, transformed = 0, lost = 0;
     std::uint64_t work_limited = 0, history_limited = 0, incomplete = 0;
     std::uint64_t saturated = 0, cover_crushed = 0, digest = kFnvOffset;
+    std::uint64_t constitutive_clamped_calls = 0, depth_limited_calls = 0;
     std::uint32_t maximum_examined = 0, maximum_moves = 0;
     std::uint32_t peak_compaction_q8 = 0, peak_sinkage_q8 = 0;
     Response last{};
@@ -266,6 +271,8 @@ void step(World&, TerrainLab& lab, const Operation& op, Stats& stats, bool time)
     stats.work_limited += r.work_limited; stats.history_limited += r.history_limited;
     stats.incomplete += !r.metrics_complete; stats.saturated += r.saturated_requests;
     stats.cover_crushed += r.cover_crushed;
+    stats.constitutive_clamped_calls += r.constitutive_clamped;
+    stats.depth_limited_calls += r.depth_limited;
     stats.maximum_examined = std::max(stats.maximum_examined, r.examined_cells);
     stats.maximum_moves = std::max(stats.maximum_moves, r.move_count);
     stats.peak_compaction_q8 = std::max(stats.peak_compaction_q8, r.mean_compaction_q8);
@@ -273,11 +280,12 @@ void step(World&, TerrainLab& lab, const Operation& op, Stats& stats, bool time)
     mix(stats.digest, static_cast<std::uint8_t>(r.outcome));
     for (const auto value : {r.supported_columns,r.examined_cells,r.history_probes,
         r.removed_cells,r.deposited_cells,r.pressure_moves,r.shear_moves,r.refused_moves,
-        r.pressure_q8,r.support_q8,r.traction_q8,r.resistance_q8,r.mean_sinkage_q8,
+        r.pressure_q8,r.support_q8,r.traction_q8,r.traction_capacity_q8,r.resistance_q8,r.mean_sinkage_q8,
         r.max_sinkage_q8,r.mean_compaction_q8,r.saturated_requests,r.cover_crushed})
         mix(stats.digest, value);
     mix(stats.digest, r.work_limited); mix(stats.digest, r.history_limited);
     mix(stats.digest, r.metrics_complete);
+    mix(stats.digest, r.constitutive_clamped); mix(stats.digest, r.depth_limited);
     for (std::uint32_t i = 0; i < r.move_count; ++i) {
         const auto& move = r.moves[i];
         for (const auto v : {move.sx,move.sy,move.dx,move.dy})
@@ -434,6 +442,8 @@ void result_json(std::ostream& out, const Result& r) {
         << ",\"history_limited_calls\":" << s.history_limited
         << ",\"incomplete_metric_calls\":" << s.incomplete
         << ",\"saturated_requests\":" << s.saturated << ",\"cover_crushed_units\":" << s.cover_crushed
+        << ",\"constitutive_clamped_calls\":" << s.constitutive_clamped_calls
+        << ",\"depth_limited_calls\":" << s.depth_limited_calls
         << ",\"changed_cells\":" << r.geometry.changed
         << ",\"max_geometric_rut_cells\":" << r.geometry.max_rut
         << ",\"max_geometric_berm_cells\":" << r.geometry.max_berm
@@ -442,6 +452,9 @@ void result_json(std::ostream& out, const Result& r) {
         << ",\"peak_contact_compaction_q8\":" << s.peak_compaction_q8
         << ",\"final_support_q8\":" << s.last.support_q8
         << ",\"final_traction_q8\":" << s.last.traction_q8
+        << ",\"final_traction_capacity_q8\":" << s.last.traction_capacity_q8
+        << ",\"final_constitutive_clamped\":" << (s.last.constitutive_clamped?"true":"false")
+        << ",\"final_depth_limited\":" << (s.last.depth_limited?"true":"false")
         << ",\"final_resistance_q8\":" << s.last.resistance_q8
         << ",\"runtime_us_mean\":" << (timings.empty()?0.0:
             std::accumulate(timings.begin(),timings.end(),0.0)/static_cast<double>(timings.size()))

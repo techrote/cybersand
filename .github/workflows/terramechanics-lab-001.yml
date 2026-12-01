@@ -1,0 +1,144 @@
+name: TERRAMECHANICS-LAB-001 — native terrain qualification
+on:
+  push:
+    branches: [research/terramechanics-lab-001]
+    paths: ['.github/terramechanics-lab-001-request.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: terramechanics-lab-001-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+jobs:
+  linux:
+    name: Linux optimized native specimens and full resident scale
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Provider policy
+        run: python3 tools/ci/check_ci_provider_policy.py
+      - name: Exact-source native campaign
+        run: |
+          python3 native/experiments/terramechanics/run.py --output "$RUNNER_TEMP/terrain-linux" --build-dir "$RUNNER_TEMP/terrain-build" --long-ticks 10000
+      - name: Preserve complete evidence and specimen viewer
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: terramechanics-linux-${{ github.sha }}
+          path: ${{ runner.temp }}/terrain-linux
+          if-no-files-found: error
+          retention-days: 30
+  windows:
+    name: Windows optimized native specimens and full resident scale
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Provider policy
+        run: python tools/ci/check_ci_provider_policy.py
+      - name: Exact-source native campaign with installed LLVM and MSVC SDK
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $installation = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $installation) { throw 'MSVC toolchain is unavailable' }
+          $vcvars = Join-Path $installation 'VC\Auxiliary\Build\vcvars64.bat'
+          $evidence = Join-Path $env:RUNNER_TEMP 'terrain-windows'
+          $build = Join-Path $env:RUNNER_TEMP 'terrain-build'
+          $line = 'call "' + $vcvars + '" && python native/experiments/terramechanics/run.py --compiler clang++ --output "' + $evidence + '" --build-dir "' + $build + '" --long-ticks 10000'
+          cmd.exe /d /s /c $line
+          if ($LASTEXITCODE -ne 0) { throw 'Windows native terramechanics campaign failed' }
+      - name: Preserve complete evidence and specimen viewer
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: terramechanics-windows-${{ github.sha }}
+          path: ${{ runner.temp }}/terrain-windows
+          if-no-files-found: error
+          retention-days: 30
+  sanitized:
+    name: Linux ASan and UBSan native integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Instrumented native tests
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: |
+          python3 native/experiments/terramechanics/run.py --output "$RUNNER_TEMP/terrain-sanitized" --build-dir "$RUNNER_TEMP/terrain-sanitized-build" --sanitize --tests-only
+      - name: Preserve sanitizer evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: terramechanics-sanitized-${{ github.sha }}
+          path: ${{ runner.temp }}/terrain-sanitized
+          if-no-files-found: error
+          retention-days: 30
+  documentation:
+    name: Documentation provenance and retrieval
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Acquire retained historical comparison object
+        run: git fetch --depth 1 origin 05ea45fda7bdd7b0150eb86c4922c202e89e08f4
+      - name: Run all independent documentation gates
+        run: |
+          python3 native/experiments/terramechanics/check_documentation.py --output "$RUNNER_TEMP/terrain-docs"
+      - name: Preserve documentation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: terramechanics-docs-${{ github.sha }}
+          path: ${{ runner.temp }}/terrain-docs
+          if-no-files-found: error
+          retention-days: 30
+  parity:
+    name: Exact-source Windows Linux deterministic parity
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: terramechanics-linux-${{ github.sha }}
+          path: ${{ runner.temp }}/linux
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: terramechanics-windows-${{ github.sha }}
+          path: ${{ runner.temp }}/windows
+      - name: Compare complete deterministic specimen outputs
+        run: |
+          python3 native/experiments/terramechanics/check_platform_parity.py --linux "$RUNNER_TEMP/linux" --windows "$RUNNER_TEMP/windows" --source "${{ github.sha }}" --output "$RUNNER_TEMP/platform-parity.json"
+      - name: Preserve parity receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: terramechanics-parity-${{ github.sha }}
+          path: ${{ runner.temp }}/platform-parity.json
+          if-no-files-found: error
+          retention-days: 30

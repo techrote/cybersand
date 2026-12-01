@@ -255,6 +255,8 @@ Response TerrainLab::apply(const Contact& c) {
         const auto pr = evaluate_pressure(pressure_law(p, s.terrain),
             {c.normal_load, area, depth, h->soil.compaction_q8, c.duration_q8, h->soil.compaction_residual});
         if (!pr.valid) { sample.blocked = true; continue; }
+        result.constitutive_clamped = result.constitutive_clamped || pr.clamped;
+        result.depth_limited = result.depth_limited || pr.sinkage_limited;
         h->soil.compaction_q8 = pr.compaction_next_q8;
         h->soil.compaction_residual = pr.compaction_residual;
         sum_pressure += pr.pressure_q8; sum_support += pr.support_q8;
@@ -288,7 +290,9 @@ Response TerrainLab::apply(const Contact& c) {
             requested = true;
             const auto y = s.surface.y + s.moved;
             if (y - s.history->soil.reference_y >= 32 || !spend(budget)) {
-                s.blocked = true; result.work_limited = true; continue;
+                s.blocked = true; result.work_limited = true;
+                result.depth_limited = result.depth_limited || y - s.history->soil.reference_y >= 32;
+                continue;
             }
             if (store.material(s.surface.x, y) != s.surface.material || store.is_blocked(s.surface.x, y)) {
                 s.blocked = true; ++result.refused_moves; continue;

@@ -44,7 +44,7 @@ def sources() -> dict:
     for directory in [ROOT / "native/include", ROOT / "native/src", HERE]:
         files.extend(p for p in directory.rglob("*")
                      if p.is_file() and p.suffix in {".hpp", ".h", ".cpp", ".inc", ".py"})
-    return {str(p.relative_to(ROOT)): sha256(p) for p in sorted(set(files))}
+    return {p.relative_to(ROOT).as_posix(): sha256(p) for p in sorted(set(files))}
 
 
 def git_info(*args) -> str:
@@ -120,12 +120,20 @@ def main() -> int:
     parser.add_argument("--build-dir", type=Path)
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--optimization", choices=["O0", "O2"], default="O2")
+    parser.add_argument("--sanitize", action="store_true",
+                        help="Linux ASan/UBSan build at O1; errors fail the gate.")
+    parser.add_argument("--tests-only", action="store_true",
+                        help="Run four suites without specimens, full-scale probe or viewer.")
     parser.add_argument("--long-ticks", type=int, default=10000)
-    parser.add_argument("--case", help="One native specimen; unit tests still run.")
+    parser.add_argument("--case", help="One native specimen; suites and full-scale probe still run.")
     parser.add_argument("--compiler", default=os.environ.get("CXX", "g++"))
     args = parser.parse_args()
     if not 1 <= args.long_ticks <= 100000:
         parser.error("--long-ticks must be 1..100000")
+    if args.sanitize and os.name == "nt":
+        parser.error("--sanitize is the Linux qualification lane")
+    if args.tests_only and args.case:
+        parser.error("--case cannot be combined with --tests-only")
     output = args.output.resolve()
     if output.exists() and any(output.iterdir()):
         parser.error("--output must be empty; preserve old evidence and use --build-dir to reuse compiled objects")
@@ -136,7 +144,11 @@ def main() -> int:
     logs.mkdir(exist_ok=True)
     compiler = [args.compiler] if Path(args.compiler).is_file() else shlex.split(args.compiler)
     records = []
-    flags = [f"-{args.optimization}" if flag == "-O2" else flag for flag in FLAGS]
+    optimization = "O1" if args.sanitize else args.optimization
+    flags = [f"-{optimization}" if flag == "-O2" else flag for flag in FLAGS]
+    if args.sanitize:
+        flags.extend(["-fno-omit-frame-pointer", "-fsanitize=address,undefined",
+                      "-fno-sanitize-recover=all"])
     if os.name == "nt":
         flags = [flag for flag in flags if flag != "-pthread"]
     suffix = ".exe" if os.name == "nt" else ""
@@ -149,7 +161,10 @@ def main() -> int:
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "git_head": git_info("rev-parse", "HEAD"), "git_branch": git_info("branch", "--show-current"),
         "git_status": git_info("status", "--short"), "source_tree_sha256": identity,
-        "source_files": before, "compiler": version, "flags": flags, "optimization": args.optimization,
+        "source_files": before, "compiler": version, "flags": flags, "optimization": optimization,
+        "sanitizers": ["address", "undefined"] if args.sanitize else [],
+        "tests_only": args.tests_only,
+        "timing_classification": "diagnostic only" if args.sanitize or optimization == "O0" else "optimized cloud reference",
         "platform": platform.platform(), "python": sys.version,
         "quick": args.quick, "single_case": args.case, "status": "running",
     }
@@ -174,45 +189,62 @@ def main() -> int:
         records.append(run([*compiler, *flags, *includes, "-c", str(HERE / "lab.cpp"),
                             "-o", str(lab)], logs / "compile-lab.log"))
         binaries = {}
-        for name in [*TESTS, "experiment"]:
+        programs = TESTS if args.tests_only else [*TESTS, "experiment", "full_scale"]
+        for name in programs:
             source = HERE / f"{name}.cpp"
             if not source.exists():
                 raise RuntimeError(f"required qualification source missing: {source}")
             target = build / (name + suffix)
-            shared = [*objects, str(lab)] if name in {"test_lab", "experiment"} else []
+            shared = [*objects, str(lab)] if name in {"test_lab", "experiment", "full_scale"} else []
             records.append(run([*compiler, *flags, *includes, str(source), *shared, "-o", str(target)],
                                logs / f"link-{name}.log"))
             binaries[name] = {"path": str(target), "sha256": sha256(target)}
-            if name != "experiment":
+            if name in TESTS:
                 records.append(run([str(target)], logs / f"{name}.log"))
-        evidence["binaries"], evidence["binary_sha256"] = binaries, binaries["experiment"]["sha256"]
-        command = [str(build / ("experiment" + suffix)), "--output", str(output),
-                   "--long-ticks", str(args.long_ticks)]
-        if args.quick:
-            command.append("--quick")
-        if args.case:
-            command.extend(["--case", args.case])
-        records.append(run(command, logs / "experiment.log", timeout=1800))
+        evidence["binaries"] = binaries
+        evidence["binary_sha256"] = None if args.tests_only else binaries["experiment"]["sha256"]
+        report = None
+        if not args.tests_only:
+            command = [str(build / ("experiment" + suffix)), "--output", str(output),
+                       "--long-ticks", str(args.long_ticks)]
+            if args.quick:
+                command.append("--quick")
+            if args.case:
+                command.extend(["--case", args.case])
+            records.append(run(command, logs / "experiment.log", timeout=1800))
+            records.append(run([str(build / ("full_scale" + suffix)), "--output",
+                                str(output / "full-scale.json")],
+                               logs / "full-scale.log", timeout=900))
+            evidence["full_scale"] = json.loads((output / "full-scale.json").read_text())
+            if evidence["full_scale"].get("status") != "pass":
+                raise RuntimeError("full-scale probe did not report status=pass")
+            report = json.loads((output / "report.json").read_text())
         after = sources()
         if before != after:
             changed = sorted(n for n in set(before) | set(after) if before.get(n) != after.get(n))
             evidence["changed_during_run"] = changed
             raise RuntimeError("source changed during qualification: " + ", ".join(changed))
-        report = json.loads((output / "report.json").read_text())
-        for row in report["specimens"]:
-            if not all(row[k] for k in ("deterministic_replay", "exact_checkpoint_continuation",
-                                        "material_payload_temperature_conserved")) or row["lost_cells"]:
-                raise RuntimeError("failed specimen invariant: " + row["name"])
-        viewer(output, report, evidence)
-        evidence.update(status="pass", specimen_count=len(report["specimens"]), commands=records)
+        if report is not None:
+            for row in report["specimens"]:
+                if not all(row[k] for k in ("deterministic_replay", "exact_checkpoint_continuation",
+                                            "material_payload_temperature_conserved")) or row["lost_cells"]:
+                    raise RuntimeError("failed specimen invariant: " + row["name"])
+            viewer_report = dict(report)
+            viewer_report["full_scale"] = evidence["full_scale"]
+            viewer(output, viewer_report, evidence)
+        specimen_count = 0 if report is None else len(report["specimens"])
+        evidence.update(status="pass", specimen_count=specimen_count, commands=records)
         write_json(output / "source_manifest.json", evidence)
         artifacts = {}
         for path in sorted(output.rglob("*")):
             if not path.is_file() or path == output / "artifact_sha256.json" or build in path.parents:
                 continue
-            artifacts[str(path.relative_to(output))] = {"sha256": sha256(path), "bytes": path.stat().st_size}
+            artifacts[path.relative_to(output).as_posix()] = {"sha256": sha256(path), "bytes": path.stat().st_size}
         write_json(output / "artifact_sha256.json", artifacts)
-        print(f"PASS: {len(report['specimens'])} native specimens; viewer {output / 'index.html'}")
+        if args.tests_only:
+            print("PASS: four native suites (tests-only; no specimen/report/viewer claim)")
+        else:
+            print(f"PASS: {specimen_count} native specimens plus full-scale probe; viewer {output / 'index.html'}")
         return 0
     except Exception as error:
         evidence.update(status="fail", error=str(error), commands=records)

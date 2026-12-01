@@ -24,6 +24,9 @@ void require(bool condition, std::string_view message) {
     if (!condition) throw std::runtime_error(std::string(message));
 }
 
+// TerrainLab owns a fixed history array of about 300 KiB. Test owners use
+// construction-time heap allocation so paired checkpoint cases do not exhaust
+// the default Windows thread stack; all per-contact allocation bounds remain.
 WorldConfig world_config() {
     WorldConfig config;
     config.chunk_size = 64;
@@ -32,7 +35,10 @@ WorldConfig world_config() {
     config.initial_chunk_reserve = 16;
     config.maximum_chunk_count = 4096;
     config.active_chunk_capacity = 4096;
-    config.active_core_capacity = 16'384;
+    // Largest prepared fixture is 8192x128: 1024 scheduling cores at size 32.
+    // This 2048-core envelope retains headroom while reducing the native
+    // per-core job reservation eightfold from the original 16384-core harness.
+    config.active_core_capacity = 2048;
     config.worker_threads = 1;
     return config;
 }
@@ -147,7 +153,8 @@ void complete_payload_conservation() {
                 static_cast<std::uint16_t>(31 + (x + y) % 180), 0), "seed partial Water");
             world.set_temperature(x, y, -37);
         }
-    terrain::TerrainLab lab(world, config);
+    auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& lab = *lab_owner;
     const auto before = census(world, config.prepared_region);
     const auto before_positions = positions(world, config.prepared_region);
     const auto ledger = world.quantity_ledger();
@@ -185,7 +192,8 @@ void masks_and_barriers_preserve_authority() {
     terrain::LabConfig config;
     World world(world_config());
     seed_bed(world, config);
-    terrain::TerrainLab lab(world, config);
+    auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& lab = *lab_owner;
     world.configure_transient_obstacles(config.prepared_region);
     terrain::Contact contact;
     contact.width = 12;
@@ -219,7 +227,10 @@ void narrow_wide_and_repeated_passes() {
     World wide_world(world_config());
     seed_bed(narrow_world, config);
     seed_bed(wide_world, config);
-    terrain::TerrainLab narrow(narrow_world, config), wide(wide_world, config);
+    auto narrow_owner = std::make_unique<terrain::TerrainLab>(narrow_world, config);
+    auto wide_owner = std::make_unique<terrain::TerrainLab>(wide_world, config);
+    auto& narrow = *narrow_owner;
+    auto& wide = *wide_owner;
     terrain::Contact wheel;
     wheel.left = 80;
     wheel.width = 4;
@@ -259,7 +270,10 @@ void stationary_load_settles_and_spin_stays_local() {
     World slip_world(world_config());
     seed_bed(pressure_world, config);
     seed_bed(slip_world, config);
-    terrain::TerrainLab pressure(pressure_world, config), slip(slip_world, config);
+    auto pressure_owner = std::make_unique<terrain::TerrainLab>(pressure_world, config);
+    auto slip_owner = std::make_unique<terrain::TerrainLab>(slip_world, config);
+    auto& pressure = *pressure_owner;
+    auto& slip = *slip_owner;
     const auto before = census(slip_world, config.prepared_region);
     terrain::Contact plate;
     plate.width = 16;
@@ -297,7 +311,10 @@ void slip_causally_changes_native_geometry() {
     World still_world(world_config()), spin_world(world_config());
     seed_bed(still_world, config);
     seed_bed(spin_world, config);
-    terrain::TerrainLab still(still_world, config), spin(spin_world, config);
+    auto still_owner = std::make_unique<terrain::TerrainLab>(still_world, config);
+    auto spin_owner = std::make_unique<terrain::TerrainLab>(spin_world, config);
+    auto& still = *still_owner;
+    auto& spin = *spin_owner;
     terrain::Contact control;
     control.width = 16;
     // Pressure 16 is below loose Sand's bearing threshold. A matched slip
@@ -329,7 +346,8 @@ void invalid_zero_tiny_and_extreme_contacts() {
     terrain::LabConfig config;
     World world(world_config());
     seed_bed(world, config);
-    terrain::TerrainLab lab(world, config);
+    auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& lab = *lab_owner;
     const auto unchanged = positions(world, config.prepared_region);
     const auto expect_no_change = [&](terrain::Contact contact, bool must_refuse) {
         const auto result = lab.apply(contact);
@@ -376,6 +394,14 @@ void invalid_zero_tiny_and_extreme_contacts() {
     require(tiny.outcome == terrain::ContactOutcome::Applied && tiny.supported_columns == 1,
             "valid one-cell footprint is supported without division failure");
     check_receipt(tiny, config);
+    require(tiny.traction_capacity_q8 > 0 && tiny.traction_q8 == 0,
+            "zero-slip support retains available grip without inventing mobilized shear");
+    contact.normal_load = 1'000'000;
+    const auto saturated = lab.apply(contact);
+    require(saturated.outcome == terrain::ContactOutcome::Applied &&
+            saturated.constitutive_clamped && saturated.depth_limited,
+            "maximum admitted one-cell load explicitly reports pressure and depth saturation");
+    check_receipt(saturated, config);
     contact.width = 16;
     contact.normal_load = 8192;
     contact.velocity_q8 = 16'384;
@@ -394,14 +420,15 @@ void constructor_and_world_lifetime_refusals() {
         if (variant == 2) config.move_budget = 129;
         if (variant == 3) config.prepared_region.x = std::numeric_limits<std::int64_t>::max();
         bool refused = false;
-        try { terrain::TerrainLab invalid(world, config); }
+        try { auto invalid = std::make_unique<terrain::TerrainLab>(world, config); (void)invalid; }
         catch (const std::invalid_argument&) { refused = true; }
         require(refused && world.chunk_count() == 0, "invalid lab config refused before reservation");
     }
     terrain::LabConfig config;
     World world(world_config());
     seed_bed(world, config);
-    terrain::TerrainLab lab(world, config);
+    auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& lab = *lab_owner;
     const auto result = lab.apply(terrain::Contact{});
     require(result.outcome == terrain::ContactOutcome::Applied, "initial owner admitted");
     world.clear();
@@ -409,7 +436,8 @@ void constructor_and_world_lifetime_refusals() {
             world.chunk_count() == 0, "cleared World cannot reuse old soil owner/history");
     World failed(world_config());
     seed_bed(failed, config);
-    terrain::TerrainLab failed_lab(failed, config);
+    auto failed_lab_owner = std::make_unique<terrain::TerrainLab>(failed, config);
+    auto& failed_lab = *failed_lab_owner;
     failed.quarantine_external_coupling();
     require(failed_lab.apply(terrain::Contact{}).outcome == terrain::ContactOutcome::WorldUnavailable,
             "failed native World refuses terrain coupling");
@@ -422,7 +450,10 @@ void world_size_does_not_expand_contact_work() {
     World small_world(world_config()), large_world(world_config());
     seed_bed(small_world, small);
     seed_bed(large_world, large);
-    terrain::TerrainLab a(small_world, small), b(large_world, large);
+    auto a_owner = std::make_unique<terrain::TerrainLab>(small_world, small);
+    auto b_owner = std::make_unique<terrain::TerrainLab>(large_world, large);
+    auto& a = *a_owner;
+    auto& b = *b_owner;
     const auto small_chunks = small_world.chunk_count();
     const auto large_chunks = large_world.chunk_count();
     terrain::Contact contact;
@@ -458,7 +489,8 @@ void low_budget_and_rock_control() {
     config.move_budget = 1;
     World world(world_config());
     seed_bed(world, config);
-    terrain::TerrainLab lab(world, config);
+    auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& lab = *lab_owner;
     const auto before = census(world, config.prepared_region);
     terrain::Contact contact;
     contact.normal_load = 8192;
@@ -470,7 +502,8 @@ void low_budget_and_rock_control() {
     config = {};
     World rock(world_config());
     seed_bed(rock, config, Material::GraniteBlock);
-    terrain::TerrainLab rock_lab(rock, config);
+    auto rock_lab_owner = std::make_unique<terrain::TerrainLab>(rock, config);
+    auto& rock_lab = *rock_lab_owner;
     const auto rock_before = positions(rock, config.prepared_region);
     contact.normal_load = 1'000'000;
     contact.slip_q8 = 16'384;
@@ -490,7 +523,8 @@ void exact_checkpoint_continuation_and_refusal() {
     const auto execution = world_config();
     World world(execution);
     seed_bed(world, config);
-    terrain::TerrainLab original(world, config);
+    auto original_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& original = *original_owner;
     terrain::Contact contact;
     contact.width = 12;
     contact.normal_load = 512;
@@ -504,7 +538,8 @@ void exact_checkpoint_continuation_and_refusal() {
     const auto metadata = original.save_state();
     require(!physical.empty() && !metadata.empty(), "native and soil state both saved");
     auto restored_world = World::restore_physical_state(execution, physical);
-    terrain::TerrainLab restored(*restored_world, config);
+    auto restored_owner = std::make_unique<terrain::TerrainLab>(*restored_world, config);
+    auto& restored = *restored_owner;
     std::string error;
     require(restored.restore_state(metadata, error), "matching soil/native checkpoint admitted");
     require(original.state_hash() == restored.state_hash() &&
@@ -546,14 +581,16 @@ void exact_checkpoint_continuation_and_refusal() {
             "truncated soil state refused atomically");
     auto foreign_world = World::restore_physical_state(execution, physical);
     foreign_world->set(10, 10, Material::Metal);
-    terrain::TerrainLab foreign(*foreign_world, config);
+    auto foreign_owner = std::make_unique<terrain::TerrainLab>(*foreign_world, config);
+    auto& foreign = *foreign_owner;
     const auto foreign_hash = foreign.state_hash();
     require(!foreign.restore_state(metadata, error) && !error.empty() &&
             foreign.state_hash() == foreign_hash, "wrong native companion cannot adopt soil history");
     auto different_world = World::restore_physical_state(execution, physical);
     auto different_config = config;
     different_config.examination_budget /= 2;
-    terrain::TerrainLab different(*different_world, different_config);
+    auto different_owner = std::make_unique<terrain::TerrainLab>(*different_world, different_config);
+    auto& different = *different_owner;
     require(!different.restore_state(metadata, error) && !error.empty(),
             "checkpoint cannot silently change local work policy");
 }
@@ -562,7 +599,8 @@ void recovery_conservation_and_history_invalidation() {
     terrain::LabConfig config;
     World world(world_config());
     seed_bed(world, config);
-    terrain::TerrainLab lab(world, config);
+    auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& lab = *lab_owner;
     terrain::Contact contact;
     contact.normal_load = 8192;
     contact.slip_q8 = 2048;
@@ -603,7 +641,10 @@ void wet_sediment_and_vegetation_boundary() {
     seed_bed(wet_world, config);
     require(wet_world.set_cell_state(79, 64, Material::Water, 137, 0),
             "wet sediment uses real partial native Water beside Sand");
-    terrain::TerrainLab dry(dry_world, config), wet(wet_world, config);
+    auto dry_owner = std::make_unique<terrain::TerrainLab>(dry_world, config);
+    auto wet_owner = std::make_unique<terrain::TerrainLab>(wet_world, config);
+    auto& dry = *dry_owner;
+    auto& wet = *wet_owner;
     const auto wet_inventory = census(wet_world, config.prepared_region);
     terrain::Contact contact;
     contact.left = 80;
@@ -628,7 +669,8 @@ void wet_sediment_and_vegetation_boundary() {
     for (auto x = contact.left; x < contact.left + contact.width; ++x)
         require(covered_world.set_cell_state(x, 64, Material::Plant, 96, 24),
                 "seed existing native ground cover");
-    terrain::TerrainLab covered(covered_world, config);
+    auto covered_owner = std::make_unique<terrain::TerrainLab>(covered_world, config);
+    auto& covered = *covered_owner;
     const auto cover_inventory = census(covered_world, config.prepared_region);
     std::uint32_t crushed = 0;
     for (int step = 0; step < 4; ++step) {
@@ -657,7 +699,8 @@ void granular_stone_cannot_excavate_braced_stone() {
     for (auto x = contact.left; x < contact.left + contact.width; ++x)
         require(world.set_cell_state(x, 64, Material::Stone, 0, 1),
                 "granular Stone layer over brace-aware Stone");
-    terrain::TerrainLab lab(world, config);
+    auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& lab = *lab_owner;
     const auto before = census(world, config.prepared_region);
     std::uint32_t moved = 0;
     for (int step = 0; step < 12; ++step) {
@@ -691,7 +734,8 @@ void native_ticks_between_contacts() {
             world.set(0, y, Material::Wall);
             world.set(255, y, Material::Wall);
         }
-        terrain::TerrainLab lab(world, config);
+        auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+        auto& lab = *lab_owner;
         if (fixture == 0) {
             for (int quiet = 0; quiet < 24; ++quiet) (void)world.tick();
             require(world.active_chunk_count() == 0, "bounded flat Sand control actually sleeps");
@@ -727,7 +771,8 @@ void history_capacity_has_explicit_incomplete_metrics() {
     config.prepared_region = config.world_bounds;
     World world(world_config());
     for (std::int64_t x = 0; x < 8192; ++x) world.set(x, 64, Material::Sand);
-    terrain::TerrainLab lab(world, config);
+    auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& lab = *lab_owner;
     terrain::Contact contact;
     contact.width = 128;
     contact.normal_load = 1;
@@ -754,7 +799,8 @@ void lower_edge_recovery_checkpoint() {
     World world(execution);
     world.set(80, 158, Material::Sand);
     world.set(80, 159, Material::Wall);
-    terrain::TerrainLab lab(world, config);
+    auto lab_owner = std::make_unique<terrain::TerrainLab>(world, config);
+    auto& lab = *lab_owner;
     terrain::Contact contact;
     contact.width = 1;
     contact.surface_y = 158;
@@ -770,7 +816,8 @@ void lower_edge_recovery_checkpoint() {
     const auto physical = world.save_physical_state();
     const auto metadata = lab.save_state();
     auto restored_world = World::restore_physical_state(execution, physical);
-    terrain::TerrainLab restored(*restored_world, config);
+    auto restored_owner = std::make_unique<terrain::TerrainLab>(*restored_world, config);
+    auto& restored = *restored_owner;
     std::string error;
     require(restored.restore_state(metadata, error) && lab.state_hash() == restored.state_hash(),
             "every valid lower-edge recovery remains exactly checkpoint-restorable");
