@@ -95,9 +95,21 @@ jobs:
     name: Documentation provenance and retrieval
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: workspace/source
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check out pinned companion workspace documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Check out exact campaign source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: workspace/source
           persist-credentials: false
           fetch-depth: 2
       - name: Acquire retained historical comparison object

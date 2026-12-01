@@ -1,6 +1,6 @@
 // TERRAMECHANICS-LAB-001: actual full-residency scaling probe.
-// This allocates all 8192x1024 native cell positions and thermal fields, but
-// seeds matter only in a 256x160 local region. No World::tick(), whole-world
+// This independently allocates all native cell positions and thermal fields
+// for both 8192x1024 and 1024x8192 worlds, but seeds matter only in a 256x160 local region. No World::tick(), whole-world
 // census, whole-world hash or checkpoint occurs in the measured contact loop.
 // This is not evidence of a fully active eight-million-cell granular solve.
 
@@ -33,7 +33,8 @@ using Clock = std::chrono::steady_clock;
 
 constexpr std::uint32_t operation_count = 256;
 constexpr std::int64_t local_width = 256, local_height = 160;
-constexpr std::int64_t full_width = 8192, full_height = 1024;
+constexpr std::int64_t wide_width = 8192, wide_height = 1024;
+enum class CaseKind { Control, Wide, Tall };
 constexpr std::int32_t chunk_size = 128;
 constexpr std::uint64_t fnv_offset = 14695981039346656037ULL;
 
@@ -195,15 +196,30 @@ struct CaseResult {
     Snapshot before{}, after{};
     bool chunks_unchanged = false, accounting_valid = false;
 };
-CaseResult run_case(bool full) {
+CaseResult run_case(CaseKind kind) {
     CaseResult result;
-    result.world_width = full ? full_width : local_width;
-    result.world_height = full ? full_height : local_height;
+    const bool full = kind != CaseKind::Control;
+    // Wide x offset is a multiple of the fixed history hash-table capacity;
+    // Tall keeps control x coordinates and moves the bed to distant y coordinates.
+    // Both preserve column-history collision topology and native chunk alignment.
+    switch (kind) {
+    case CaseKind::Control:
+        result.world_width = local_width;
+        result.world_height = local_height;
+        result.prepared = {0, 0, local_width, local_height};
+        break;
+    case CaseKind::Wide:
+        result.world_width = wide_width;
+        result.world_height = wide_height;
+        result.prepared = {4096, 384, local_width, local_height};
+        break;
+    case CaseKind::Tall:
+        result.world_width = wide_height;
+        result.world_height = wide_width;
+        result.prepared = {0, 4096, local_width, local_height};
+        break;
+    }
     result.logical_positions = static_cast<std::uint64_t>(result.world_width * result.world_height);
-    // x offset is also a multiple of the fixed history hash-table capacity,
-    // preserving probe collision topology while changing actual native chunks.
-    result.prepared = full ? RectI64{4096, 384, local_width, local_height}
-                           : RectI64{0, 0, local_width, local_height};
     result.prepared_positions = static_cast<std::uint64_t>(local_width * local_height);
     tm::LabConfig config;
     config.world_bounds = {0, 0, result.world_width, result.world_height};
@@ -223,7 +239,7 @@ CaseResult run_case(bool full) {
     const std::uint64_t expected_chunks = full ? 512U : 4U;
     require(result.resident_chunks == expected_chunks, "native resident chunk count differs from full reservation");
     require(result.resident_positions >= result.logical_positions, "native positions were not fully reserved");
-    if (full) require(result.resident_positions == 8'388'608U, "full 8192x1024 residency not established");
+    if (full) require(result.resident_positions == 8'388'608U, "full eight-million-position residency not established");
     result.resident_cell_bytes = world->resident_cell_bytes();
     result.resident_storage_bytes = world->current_resident_storage_bytes();
     result.history_storage_bytes = lab->history_storage_bytes();
@@ -327,14 +343,15 @@ void write_case(std::ostream& out, const CaseResult& r) {
     write_metrics(out, r.deterministic);
     out << '}';
 }
-void write_report(std::ostream& out, const CaseResult& control, const CaseResult& full) {
+void write_report(std::ostream& out, const CaseResult& control,
+                  const CaseResult& full_wide, const CaseResult& full_tall) {
     out.imbue(std::locale::classic());
     out << std::fixed << std::setprecision(3);
-    out << "{\"schema\":\"terramechanics-full-residency-v1\",\"status\":\"pass\""
+    out << "{\"schema\":\"terramechanics-full-residency-v2\",\"status\":\"pass\""
         << ",\"operation_count\":" << operation_count << ",\"native_cellular_ticks\":0"
         << ",\"deterministic_equal\":true,\"work_equal\":true,\"material_grid_equal\":true"
         << ",\"payload_equal\":true,\"accounting_equal\":true,\"chunks_unchanged\":true"
-        << ",\"scope\":\"Actual 8192x1024 native cell and thermal residency; matter is seeded only in a 256x160 local region. No fully active granular solve is claimed.\""
+        << ",\"scope\":\"Actual native cell and thermal residency is established independently for width 8192, height 1024 and width 1024, height 8192. Each case seeds matter only in a 256x160 local region and performs 256 contacts. No fully active granular solve is claimed.\""
         << ",\"timing_scope\":\"TerrainLab.apply only; World/Lab construction, full reservation, seeding, local census, sorting, hashing and output excluded. Setup is reported separately.\""
         << ",\"storage_scope\":\"Native owned-storage estimate, not process RSS; resident_cell_bytes also includes temperatures and activity blocks.\""
         << ",\"configuration\":{\"active_core_capacity\":256,\"active_chunk_capacity\":512"
@@ -343,8 +360,10 @@ void write_report(std::ostream& out, const CaseResult& control, const CaseResult
         << ",\"examination_budget\":32768,\"move_budget\":64}"
         << ",\"control\":";
     write_case(out, control);
-    out << ",\"full\":";
-    write_case(out, full);
+    out << ",\"full_wide\":";
+    write_case(out, full_wide);
+    out << ",\"full_tall\":";
+    write_case(out, full_tall);
     out << "}\n";
 }
 } // namespace
@@ -357,24 +376,30 @@ int main(int argc, char** argv) {
         require(!output.empty(), "output file path is empty");
         require(!fs::exists(output), "output already exists; preserve previous evidence and choose a new file");
         if (!output.parent_path().empty()) fs::create_directories(output.parent_path());
-        const auto control = run_case(false);
-        const auto full = run_case(true);
-        require(control.deterministic == full.deterministic,
-                "full residency changed deterministic normalized contact feedback/work");
-        require(control.before.grid == full.before.grid && control.after.grid == full.after.grid,
-                "full residency changed actual normalized local material grids");
-        require(control.before.payloads == full.before.payloads &&
-                control.after.payloads == full.after.payloads,
-                "full residency changed native material/state/temperature payloads");
-        require(control.accounting_valid && full.accounting_valid &&
-                control.chunks_unchanged && full.chunks_unchanged,
-                "full-residency accounting/residency invariant failed");
+        const auto control = run_case(CaseKind::Control);
+        const auto full_wide = run_case(CaseKind::Wide);
+        const auto full_tall = run_case(CaseKind::Tall);
+        const auto require_equivalent = [&control](const CaseResult& full) {
+            require(control.deterministic == full.deterministic,
+                    "full residency changed deterministic normalized contact feedback/work");
+            require(control.before.grid == full.before.grid && control.after.grid == full.after.grid,
+                    "full residency changed actual normalized local material grids");
+            require(control.before.payloads == full.before.payloads &&
+                    control.after.payloads == full.after.payloads,
+                    "full residency changed native material/state/temperature payloads");
+            require(control.accounting_valid && full.accounting_valid &&
+                    control.chunks_unchanged && full.chunks_unchanged,
+                    "full-residency accounting/residency invariant failed");
+        };
+        require_equivalent(full_wide);
+        require_equivalent(full_tall);
         std::ofstream out(output, std::ios::binary | std::ios::trunc);
         require(bool(out), "cannot create full-residency report");
-        write_report(out, control, full);
+        write_report(out, control, full_wide, full_tall);
         out.flush();
         require(bool(out), "cannot finish full-residency report");
-        std::cout << "PASS: actual 8,388,608 native positions / 512 chunks; 256 local contacts "
+        std::cout << "PASS: both width 8192, height 1024 and width 1024, height 8192 independently "
+                  << "reserve 8,388,608 native positions / 512 chunks; each case's 256 local contacts "
                   << "match control in native grids, payload accounting and deterministic work. "
                   << "Report: " << output.string() << '\n';
         return 0;

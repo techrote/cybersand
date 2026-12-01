@@ -20,7 +20,7 @@ The runner builds and executes the focused native tests and specimen campaign.
 Use a fresh, empty output directory outside the checkout. The runner refuses a
 nonempty output directory so failed reruns cannot leave an older viewer looking
 like current evidence; it does not delete prior results. The output includes `report.json`,
-`source_manifest.json`, the offline `index.html` specimen viewer, per-specimen
+`source_manifest.json`, `full-scale.json`, the offline `index.html` specimen viewer, per-specimen
 native-material grids and images, and execution logs. Open `index.html` to compare
 before/after cellular geometry. Source hashes and compiler identity accompany
 results; a prior successful run does not qualify different source.
@@ -32,11 +32,12 @@ python3 native/experiments/terramechanics/run.py --output /tmp/terramechanics-qu
 ```
 
 Quick output is explicitly labelled and does not stand in for the full campaign.
-The full long-run length is selectable with `--long-ticks`; `--build-dir` chooses
+The full long-run length is selectable with `--long-ticks` (10,000 by default); `--build-dir` chooses
 the compilation cache, which can be reused across separate fresh output
 directories. Operation timing includes both contact and local recovery calls.
-No owner physical Windows or hardware-feel result is
-implied by either mode.
+`--sanitize --tests-only` runs the four native suites with Linux ASan/UBSan
+at O1, without a specimen viewer or full-residency timing claim. No owner
+physical Windows or hardware-feel result is implied by either mode.
 
 The pure material/history tests can also be built without the World library:
 
@@ -81,7 +82,7 @@ sink depth is not a completed deformation.
 
 ## Local history and recovery
 
-`SoilHistory` is a 24-byte value on the qualified GCC build. The owner stores it
+`SoilHistory` is a 24-byte value on the qualified Linux GCC and Windows Clang builds. The owner stores it
 inside a finite sparse column table. It retains the original surface reference,
 Q8 compaction and its fractional remainder, recovery phase, a native-material
 fingerprint, a wetness indicator and vegetation cover metadata. No global cell
@@ -134,7 +135,10 @@ the source in place. No hidden loss, off-grid discard, invented soil or track
 decal is used to satisfy a requested response.
 
 The full owner distinguishes removed, deposited, transformed and lost cells,
-completed moves, refused moves, work saturation and sampled feedback. World
+completed moves, refused moves, work saturation and sampled feedback.
+`constitutive_clamped` and `depth_limited` distinguish numeric/depth ceilings
+from exhausted work or history. The 32-cell excavation floor is relative to each
+material history; exposing a different material establishes a new reference. World
 state hashes, material counts and exact checkpoint continuation are independent
 checks. Native chemistry or gravity outside a contact may change terrain under
 their existing rules; those effects must not be booked as contact-created matter.
@@ -161,9 +165,12 @@ Current main has no separate Mud, Gravel or loose Snow IDs. This lab's explicit
 aliases avoid allocating overlapping identities while other material programmes
 are active.
 
-Cloud timing measures this apparatus on the observed host. A 1024-high by
-8192-wide logical world with a prepared local terrain region demonstrates local
-deformation cost and address-space independence; it does not by itself qualify
-a fully populated eight-million-cell simulation, track physics, physical Windows
-rendering, or owner driving feel. Those remain distinct integration/evaluation
-questions.
+Cloud timing measures this apparatus on the observed host. Logical wide-world
+specimens test local near/far work. The separate full-residency probe reserves
+8,388,608 native cell/thermal positions in both 8192-wide × 1024-high and
+1024-wide × 8192-high Worlds, then compares 256 local contacts with a small
+control. Only a 256 × 160 region contains matter, with no native material ticks.
+This qualifies actual residency and bounded local deformation; a fully active
+eight-million-cell granular solve, track physics and owner driving feel remain
+distinct questions. The canonical [evaluation guide](../../../docs/operations/terramechanics-lab-evaluation.md)
+records exact source identities, outcomes and remaining limits.

@@ -12,7 +12,7 @@ def load(directory, source):
     manifest = json.loads((directory / "source_manifest.json").read_text())
     if (manifest.get("status") != "pass" or manifest.get("git_head") != source
             or manifest.get("quick") or manifest.get("single_case")
-            or manifest.get("tests_only") or manifest.get("sanitize")):
+            or manifest.get("tests_only") or manifest.get("sanitizers")):
         raise ValueError("Wrong-source, incomplete or non-optimized platform campaign")
     if manifest.get("optimization") != "O2":
         raise ValueError("Platform timing campaign must use its declared optimized build")
@@ -40,7 +40,7 @@ def load(directory, source):
             if "specimens/" + row["name"] + "/" + stage + ".mat8" not in artifacts:
                 raise ValueError("Raw authoritative grid missing from inventory")
     scale = json.loads((directory / "full-scale.json").read_text())
-    if scale.get("schema") != "terramechanics-full-residency-v1" or scale.get("status") != "pass":
+    if scale.get("schema") != "terramechanics-full-residency-v2" or scale.get("status") != "pass":
         raise ValueError("Full residency probe did not pass")
     for key in ("deterministic_equal", "work_equal", "material_grid_equal", "payload_equal",
                 "accounting_equal", "chunks_unchanged"):
@@ -48,8 +48,23 @@ def load(directory, source):
             raise ValueError("Failed full residency invariant: " + key)
     if scale["operation_count"] != 256 or scale["native_cellular_ticks"] != 0:
         raise ValueError("Unexpected full residency scope")
-    if scale["full"]["logical_positions"] != 8388608 or scale["full"]["resident_positions"] < 8388608:
-        raise ValueError("The intended world is not actually resident")
+    for key, dimensions in (("full_wide", (8192, 1024)), ("full_tall", (1024, 8192))):
+        case = scale[key]
+        if (case["world_width"], case["world_height"]) != dimensions:
+            raise ValueError("Wrong width/height for full residency: " + key)
+        if (case["logical_positions"] != 8388608 or case["resident_positions"] != 8388608
+                or case["resident_chunks"] != 512 or case["chunk_size"] != 128
+                or case["resident_cell_bytes"] < 8388608 * 10
+                or case["prepared_positions"] != 40960):
+            raise ValueError("The intended cell/thermal world is not actually resident: " + key)
+        if case["deterministic"] != scale["control"]["deterministic"]:
+            raise ValueError("Local operation work/state differs from the control: " + key)
+        record = case["deterministic"]
+        if (record["calls"] != 256 or record["removed_cells"] != record["deposited_cells"]
+                or record["lost_cells"] != 0 or record["transformed_cells"] != 0
+                or record["max_examined_per_call"] > scale["configuration"]["examination_budget"]
+                or record["max_moves_per_call"] > scale["configuration"]["move_budget"]):
+            raise ValueError("Full residency accounting or work bounds failed: " + key)
     return manifest, rows, scale
 
 def deterministic(row):
@@ -63,7 +78,7 @@ def main():
     p.add_argument("--source", required=True)
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
-    result = {"schema":"terramechanics-platform-parity-v1","source":args.source,"status":"fail"}
+    result = {"schema":"terramechanics-platform-parity-v2","source":args.source,"status":"fail"}
     try:
         lm, lr, ls = load(args.linux, args.source)
         wm, wr, ws = load(args.windows, args.source)
@@ -79,10 +94,11 @@ def main():
         if differences:
             result["differences"] = differences
             raise ValueError("Deterministic platform outputs differ")
-        for key in ("full", "control"):
+        for key in ("full_wide", "full_tall", "control"):
             if ls[key]["deterministic"] != ws[key]["deterministic"]:
                 raise ValueError("Full residency platform outputs differ: " + key)
         result.update(status="pass", specimen_count=len(left), full_residency_equal=True,
+                      world_dimensions=[[8192, 1024], [1024, 8192]],
                       source_tree_sha256=lm["source_tree_sha256"],
                       linux_report_sha256=digest(args.linux/"report.json"),
                       windows_report_sha256=digest(args.windows/"report.json"),

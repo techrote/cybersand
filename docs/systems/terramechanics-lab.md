@@ -51,7 +51,11 @@ Pressure/support/traction are sampled at contact entry, before that call's
 compaction gain and relocation. Sinkage is re-read from actual cell geometry
 after movement. A consumer must respect `metrics_complete`, `history_limited`
 and `work_limited`; an incomplete observation is not a zero-cost full answer.
-Neither requested depth nor requested excavation is credited as executed work.
+`constitutive_clamped` reports numeric clipping in a constitutive evaluation;
+`depth_limited` reports a material depth cap or the owner's 32-cell excavation
+floor relative to a retained soil reference. These flags are separate from work
+and history exhaustion. Neither requested depth nor requested excavation is
+credited as executed work.
 
 ## Pressure, sinkage and retained compaction
 
@@ -69,7 +73,7 @@ remainder survive small time steps. The pure pressure test establishes exact
 compaction time subdivision at constant load/area/law; coupled cell motion,
 geometry changes and clipped durations do not inherit that claim.
 
-`SoilHistory` is 24 bytes. The complete fixed-capacity history entry also stores
+`SoilHistory` is 24 bytes on the qualified Linux GCC and Windows Clang builds. The complete fixed-capacity history entry also stores
 its column key, shear dose, pressure fraction and owner metadata; report its
 actual allocated size with `history_storage_bytes()`. History represents a
 location, not particle identity. Different-material replacement resets it;
@@ -88,10 +92,10 @@ claim new native material identities or change ordinary material behavior.
 | Rock | Brace-aware Stone, Wall and selected masonry | Rigid support; no soil excavation |
 | Gravel | Stone with nonzero native `state_b` | Higher bearing, smaller normal sinkage, slower local slumping |
 | Sand | Sand without observed adjacent Water | Moderate bearing, easy shear displacement, retained compaction |
-| Mud | Paste | Low bearing, high resistance and finite wet relaxation |
+| Mud | Paste | Low bearing, low friction, cohesive resistance and finite wet relaxation |
 | Snow | PackedSnow | Low virgin bearing, strong compaction gain and deep initial response |
 | Clay | RawClay, PackedEarth, RammedEarth | Cohesive response and slow local recovery |
-| Wet sediment | Sand beside existing Water | Reduced bearing and wet recovery; Water quantity stays native |
+| Wet sediment | Sand with existing Water observed beside or above its surface | Reduced bearing and wet recovery; Water quantity stays native |
 | Vegetation cover | Plant or Fungus | Cohesion/cover metadata, conservative biomass displacement |
 
 PackedSnow and RawClay remain hard construction materials under ordinary native
@@ -155,7 +159,7 @@ and checkpoint hashing are separate from timed contact work.
 | Actual relocated cells per call | At most 128; default 64 |
 | Examined locations per call | At most 65,536; default 32,768 |
 | History | 4,096 column entries, at most 16 probes per lookup |
-| Maximum introduced rut depth | 32 cells below retained reference |
+| Maximum introduced rut depth | 32 cells below each retained soil reference |
 | Recovery | At most 128 registered columns and 64 elapsed ticks per column per call |
 
 Every surface, wet-neighbor and path location consumes the shared examination
@@ -163,7 +167,10 @@ budget. A location probe can make a fixed number of native accessor reads;
 the metric counts examined locations, not CPU instructions. History probes are
 reported separately. Neither apply nor recovery scans an entire world because a
 single footprint moved. Capacity saturation is explicit; history never grows
-without limit or silently evicts an established road.
+without limit or silently evicts an established road. A material transition resets
+its local reference: crushing a two-cell vegetation cover and then excavating
+soil can therefore exceed 32 cells measured from the original cover surface.
+This is not a global before/after depth guarantee across material transitions.
 
 `recover` represents an explicitly unloaded interval. It visits only the bounded
 registered roster, including deposited berm columns. It proposes at most one

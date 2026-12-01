@@ -491,6 +491,14 @@ std::vector<Spec> specimens(bool quick, std::uint32_t long_ticks) {
         s.vegetation=s.soil==TerrainClass::Vegetation;
         result.push_back(s);
     }
+    // The baseline gravel load stays below one whole-cell displacement after
+    // compaction. This matched higher-load pair exposes granular Stone motion
+    // without retuning its material law or weakening rigid rock.
+    for (const auto soil : {TerrainClass::Rock, TerrainClass::Gravel}) {
+        Spec heavy; heavy.soil=soil; heavy.load=2048;
+        heavy.name=std::string(soil_profile(soil).name)+"-higher-load";
+        result.push_back(heavy);
+    }
     for (const auto& pair : std::array<std::pair<const char*,std::uint16_t>,4>{{
         {"narrow-wheel",4},{"wide-track",24},{"broad-plate",64},{"stabiliser-foot",8}}}) {
         Spec s; s.name=std::string("sand-footprint-")+pair.first;

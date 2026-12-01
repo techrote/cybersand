@@ -22,6 +22,7 @@ def main():
         ("repository", [sys.executable, "tools/ci/check_repository.py"]),
         ("historical-m11", [sys.executable, "tools/ci/check_m11_consistency.py"]),
         ("retrieval", [sys.executable, "tools/docs/retrieval_eval.py", "--output", str(out / "retrieval.json")]),
+        ("terramechanics-retrieval", [sys.executable, "tools/docs/retrieval_eval.py", "--queries", "docs/reference/retrieval-questions-terramechanics.json", "--output", str(out / "terramechanics-retrieval.json")]),
         ("provider", [sys.executable, "tools/ci/check_ci_provider_policy.py"]),
         ("whitespace", ["git", "diff", "--check", "HEAD^", "HEAD"]),
     ]
