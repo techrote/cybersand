@@ -7,14 +7,15 @@ set -euo pipefail
 # Use this wrapper for both godot-cpp and the final Linux GDExtension.
 real_cxx="${CYBERSAND_REAL_CXX:-/usr/bin/g++}"
 
-if [[ "$real_cxx" == "$0" ]]; then
-    echo "CYBERSAND_REAL_CXX must not point back to this wrapper" >&2
-    exit 2
-fi
-
-if ! command -v "$real_cxx" >/dev/null 2>&1; then
+if ! resolved_cxx="$(command -v "$real_cxx")"; then
     echo "Linux C++ compiler not found: $real_cxx" >&2
     exit 2
 fi
 
-exec "$real_cxx" -fno-math-errno "$@"
+# PATH may name this wrapper as g++; compare the resolved file before exec.
+if [[ "$resolved_cxx" -ef "${BASH_SOURCE[0]}" ]]; then
+    echo "CYBERSAND_REAL_CXX must not point back to this wrapper" >&2
+    exit 2
+fi
+
+exec "$resolved_cxx" -fno-math-errno "$@"

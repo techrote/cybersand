@@ -252,11 +252,13 @@ def write_launchers(output: Path, source_sha: str, bundled_python: bool) -> None
         'set "RESULT=%ERRORLEVEL%"\r\nif not "%RESULT%"=="0" pause\r\nexit /b %RESULT%\r\n')
     (output / "Open World Art.cmd").write_bytes(viewer.encode("utf-8"))
     (output / "Open Gallery.cmd").write_bytes((preamble + 'start "" "%~dp0Gallery.html"\r\n').encode("utf-8"))
+    # The owner command must be independent of installed Python configuration,
+    # just like the package smoke; preserve UTF-8 explicitly in isolated mode.
     python = '"%~dp0dependencies\\python\\python.exe"' if bundled_python else 'py -3'
     capture = preamble + (
         'if "%~1"=="" (\r\n  echo Usage: "Capture example.cmd" "C:\\ArtCaptures\\new-run"\r\n'
         '  echo Choose a new empty output directory.\r\n  exit /b 2\r\n)\r\n'
-        + python + ' -B "%~dp0tools\\world_art_preview_launcher.py" '
+        + python + ' -I -B -X utf8 "%~dp0tools\\world_art_preview_launcher.py" '
         '--godot "%~dp0Godot_v4.7-stable_win64_console.exe" --rendering-driver opengl3_angle '
         '--capture --art-root "%~dp0docs\\world-design" --collection lumen-fault '
         '--shots full,viewport,detail --scale 1 --output-dir "%~1" '

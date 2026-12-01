@@ -84,19 +84,25 @@ static func resolve(candidate: Dictionary = {}) -> Dictionary:
 	for key: String in NUMERIC_LIMITS:
 		if not profile.has(key):
 			return {"ok": false, "error": "missing numeric field " + key}
+		if not (profile[key] is int or profile[key] is float):
+			return {"ok": false, "error": "%s must be numeric" % key}
 		var value: float = float(profile[key])
 		var limits: Array = NUMERIC_LIMITS[key]
-		if value != value or value < float(limits[0]) or value > float(limits[1]):
+		if not is_finite(value) or value < float(limits[0]) or value > float(limits[1]):
 			return {"ok": false, "error": "%s outside allowed range" % key}
 		profile[key] = value
 
 	for key: String in ["step_height", "knee_height", "clamber_height"]:
 		if not profile.has(key):
 			return {"ok": false, "error": "missing traversal field " + key}
-		var height: int = int(profile[key])
-		if height < 0 or height > 32:
-			return {"ok": false, "error": "%s outside 0..32" % key}
-		profile[key] = height
+		if not (profile[key] is int or profile[key] is float):
+			return {"ok": false, "error": "%s must be numeric" % key}
+		# Check before integer conversion: coercion can hide negative fractions
+		# or turn a malformed value into a valid zero/one-pixel threshold.
+		var height: float = float(profile[key])
+		if not is_finite(height) or height != floor(height) or height < 0 or height > 32:
+			return {"ok": false, "error": "%s must be a whole number within 0..32" % key}
+		profile[key] = int(height)
 
 	if int(profile.step_height) > int(profile.knee_height):
 		return {"ok": false, "error": "step height must be <= knee height"}

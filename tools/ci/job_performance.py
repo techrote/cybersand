@@ -28,6 +28,8 @@ def observations(jobs: list, records: list, run_id: str, attempt: str) -> tuple[
             unavailable.append({"job_id": job.get("id"), "reason": "inconsistent_source_observations"})
             continue
         try:
+            if not all(isinstance(job.get(field), str) for field in ("started_at", "completed_at")):
+                raise ValueError("missing or nonstring job clock")
             started = datetime.fromisoformat(job["started_at"].replace("Z", "+00:00"))
             completed = datetime.fromisoformat(job["completed_at"].replace("Z", "+00:00"))
             if started.tzinfo is None or completed.tzinfo is None or completed <= started:

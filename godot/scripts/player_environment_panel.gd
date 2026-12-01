@@ -155,6 +155,11 @@ func _on_field_changed(_value: float) -> void:
 
 
 func _on_apply() -> void:
+	# Apply does not take focus from the spin-box editor. Commit its text
+	# first so value_changed can select Custom before we assign the identity.
+	for spin: SpinBox in _fields.values():
+		if spin.get_line_edit().has_focus():
+			spin.apply()
 	var base: Dictionary = (
 		_profiles.preset(_preset_selector.selected)
 		if _preset_selector.selected == 0 or _preset_selector.selected == 1

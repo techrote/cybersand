@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: PENV-001 sampled-player mass, gravity, terminal/jetpack tuning, material-response identity and step/knee/clamber traversal; excludes Water semantic changes and generic-body physics
 canonical-for: [player-environment-tuning, sampled-character-traversal-bands]
-last-reviewed: 2026-09-25
+last-reviewed: 2026-11-30
 related-documents: [granular-interaction-policy.md, ../operations/gameplay-recording.md, ../architecture/rigid-body-and-cellular-coupling.md, ../reference/configuration-reference.md, ../audits/2026-09-25-pchar001-player-representation-experiment.md]
 ---
 
@@ -50,6 +50,10 @@ values:
 | liquid response sensitivity | 1.0 | Exposed/captured identity only in PENV-001; no production Water response hook is introduced |
 | step / knee / clamber height | 1 / 1 / 1 px | Preserves the historical one-pixel traversal envelope |
 | knee / clamber speed factor | 0.65 / 0.35 | Dormant in the exact-current profile because knee/clamber do not extend beyond one pixel |
+
+Numeric tuning fields accept finite numbers only. Step, knee and clamber heights
+must be whole numbers within 0–32 pixels; JSON numeric values such as `1.0` remain
+valid. Malformed values are refused before a profile can be queued for fresh reset.
 
 The schema also retains separate granular and liquid response identity strings so
 captures cannot imply that one generic material-response scalar owns both systems.
@@ -111,8 +115,9 @@ stamina, arbitrary collision-shape climbing or a generic Rapier-body semantic.
 ## Desktop visibility and recording provenance
 
 The desktop exposes a compact **Player / Environment Tuning** panel with the
-active profile ID/hash and core values. Applying any accepted edit performs the
-fresh reset described above.
+active profile ID/hash and core values. Apply commits the visible numeric text
+before reading the profile, and changed fields select the Custom identity.
+Applying any accepted edit performs the fresh reset described above.
 
 REC-001 recording binds the full resolved player/environment profile to the exact
 render generation represented by each retained material frame. It appears in

@@ -2,18 +2,77 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import package_explore001_candidate as package
 
 
 class SwarmPackageTests(unittest.TestCase):
+    def test_archive_preserves_lfs_pointers_until_platform_staging(self):
+        try:
+            subprocess.run(["git", "lfs", "version"], check=True, capture_output=True, timeout=30)
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            self.skipTest("Git LFS is unavailable; hosted packaging explicitly installs it")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args],
+                                               stderr=subprocess.PIPE, timeout=30)
+
+            def pointer(payload):
+                return ("version https://git-lfs.github.com/spec/v1\noid sha256:"
+                        + hashlib.sha256(payload).hexdigest() + "\nsize " + str(len(payload)) + "\n").encode()
+
+            git("init", "-q")
+            git("lfs", "install", "--local")
+            (root / ".gitattributes").write_bytes(
+                b"godot/tools/gentek_reciprocal* filter=lfs diff=lfs merge=lfs -text\n")
+            linux_name = "godot/tools/gentek_reciprocal"
+            windows_name = linux_name + ".exe"
+            windows_payload = b"synthetic Windows CLI; not runtime qualification\x00\xff"
+            pointers = {linux_name: pointer(b"unavailable Linux CLI"),
+                        windows_name: pointer(windows_payload)}
+            (root / "godot/tools").mkdir(parents=True)
+            for name, data in pointers.items():
+                (root / name).write_bytes(data)
+            (root / "godot/tools/swarm004-runtime.windows.json").write_text(json.dumps({
+                "platform": "windows", "artifact": windows_name,
+                "sha256": hashlib.sha256(windows_payload).hexdigest(), "bytes": len(windows_payload),
+            }))
+            git("add", ".")
+            git("-c", "user.name=Package archive regression", "-c", "user.email=fixture@invalid",
+                "commit", "-qm", "Committed pointers without cached LFS objects")
+            # The Windows bytes are available for checked staging. The Linux
+            # payload is deliberately absent, with no remote or local LFS cache.
+            (root / windows_name).write_bytes(windows_payload)
+            self.assertEqual(git("remote").strip(), b"")
+            objects = root / ".git/lfs/objects"
+            self.assertFalse(any(path.is_file() for path in objects.rglob("*")))
+            with patch.dict(os.environ, {"GIT_LFS_SKIP_SMUDGE": "0"}):
+                payload = package.committed_archive(["godot"], root)
+                self.assertEqual(os.environ["GIT_LFS_SKIP_SMUDGE"], "0")
+            with tarfile.open(fileobj=io.BytesIO(payload)) as archive:
+                for name, expected in pointers.items():
+                    self.assertEqual(archive.extractfile(name).read(), expected)
+            delivered = root / "delivered"
+            package.stage_project_archive(payload, None, delivered, root)
+            self.assertEqual((delivered / windows_name).read_bytes(), windows_payload)
+            self.assertFalse((delivered / linux_name).exists())
+            self.assertFalse(any(path.is_file() for path in objects.rglob("*")))
+            # Avoiding smudge must not bypass the existing required-byte check.
+            (root / windows_name).write_bytes(windows_payload + b"changed")
+            with self.assertRaisesRegex(ValueError, "Unmaterialized or changed LFS payload"):
+                package.stage_project_archive(payload, None, root / "rejected", root)
+
     def test_windows_archive_preserves_import_bytes_and_explicit_attributes(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
