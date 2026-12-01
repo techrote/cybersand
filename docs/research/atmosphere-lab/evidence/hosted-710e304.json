@@ -1,0 +1,1003 @@
+{
+  "schema": "atmosphere-hosted-checkpoint-index-v1",
+  "disposition": "Research / Draft-HOLD",
+  "source_commit": "710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+  "source_dirty": false,
+  "qualification_run": {
+    "id": 46560373685,
+    "head_sha": "710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+    "tree_sha": "69712996f6762e9155c2e84aac2f8be636b26935",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46560373685",
+    "created_at": "2026-12-01T02:20:53Z",
+    "updated_at": "2026-12-01T02:24:08Z"
+  },
+  "documentation_run": {
+    "id": 46560373690,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46560373690",
+    "source_commit": "710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "physical_owner_acceptance": false,
+  "artifacts": [
+    {
+      "id": 15446086756,
+      "name": "atmosphere-linux-software-710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15446086756",
+      "size_in_bytes": 117912,
+      "digest": "sha256:8554ab3339a9d8d2dd0e380f9e27604ed0237f01ae9e8c3d9cd0fdac3ff9a2e1",
+      "created_at": "2026-12-01T02:23:41Z",
+      "expires_at": "2026-12-31T02:23:39Z"
+    },
+    {
+      "id": 15445972214,
+      "name": "atmosphere-windows-rendered-710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15445972214",
+      "size_in_bytes": 2603664,
+      "digest": "sha256:1d5c88bf37109e75092e41c0a37ce7b8bc4cbf9e579e77a2cc572d71325e17bf",
+      "created_at": "2026-12-01T02:24:00Z",
+      "expires_at": "2026-12-31T02:23:59Z"
+    },
+    {
+      "id": 15445817655,
+      "name": "atmosphere-windows-portable-710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15445817655",
+      "size_in_bytes": 83936937,
+      "digest": "sha256:4568ed42d6823e70da3c7528a5f1b22f0be7ad6098502bbc1f20b4e283cd4df1",
+      "created_at": "2026-12-01T02:24:04Z",
+      "expires_at": "2026-12-31T02:24:01Z"
+    },
+    {
+      "id": 15445218025,
+      "name": "atmosphere-linux-rendered-710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15445218025",
+      "size_in_bytes": 2459796,
+      "digest": "sha256:1208beeed4df71869c7265645da7aad661f5ac689bc91e82d2367d1f648b5c4f",
+      "created_at": "2026-12-01T02:23:43Z",
+      "expires_at": "2026-12-31T02:23:41Z"
+    },
+    {
+      "id": 15445053482,
+      "name": "atmosphere-windows-software-710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15445053482",
+      "size_in_bytes": 94563,
+      "digest": "sha256:e2f955449140bd913a7fdaadd9115c9422ae7cdaafb0794e8dc2fe5eec72689a",
+      "created_at": "2026-12-01T02:23:59Z",
+      "expires_at": "2026-12-31T02:23:58Z"
+    }
+  ],
+  "software": {
+    "linux": {
+      "job_id": 142346001418,
+      "receipt": {
+        "schema": "atmosphere-lab-qualification-v1",
+        "passed": true,
+        "suite_count": 11,
+        "full_suite_run": true,
+        "checks": 1220,
+        "source_commit": "710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+        "source_dirty": false,
+        "manifest_sha256": "3ba383ca9f8e0157059b618ca02683d9c94f25a409b76bc79bfaa1df9c8e8960",
+        "results_sha256": "a279877d6f647cc2637bff342fd91ae5c749d8a6b40d2c56382ecc4784234c9a",
+        "physical_owner_acceptance": false
+      },
+      "python_acceptance_tests": {
+        "tests": 16,
+        "passed": true
+      }
+    },
+    "windows": {
+      "job_id": 142346001676,
+      "receipt": {
+        "schema": "atmosphere-lab-qualification-v1",
+        "passed": true,
+        "suite_count": 11,
+        "full_suite_run": true,
+        "checks": 1220,
+        "source_commit": "710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+        "source_dirty": false,
+        "manifest_sha256": "20e949b03841fbede0df1126865835f6bd79e63b4bcbba394ad1792f3d6187fe",
+        "results_sha256": "6290ab6631e88c20abf3d6992305fa00fa5d3d0e6388698c6ed5cb1ebd244614",
+        "physical_owner_acceptance": false
+      },
+      "python_acceptance_tests": {
+        "tests": 16,
+        "passed": true
+      }
+    }
+  },
+  "rendering": {
+    "linux": {
+      "campaign_receipt": {
+        "schema": "atmosphere-graphical-campaign-v1",
+        "passed": true,
+        "captures": 16,
+        "full_default_campaign": true,
+        "source_commit": "710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+        "source_dirty": false,
+        "manifest_sha256": "2808eb0d8faddf078759e7669b8f53e21a6a68a777b0062a12982cecb3259d18",
+        "results_sha256": "d79313dc5492ed503f379b68c942620cc58da96c582ebcb5aab2ba5eb3c7f191",
+        "physical_owner_acceptance": false
+      },
+      "runtime": {
+        "engine_version": "4.7.stable.official.5b4e0cb0f",
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "platform": "Linux",
+        "pillow_version": "13.0.0"
+      },
+      "captures": [
+        {
+          "specimen": "calm_day",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "calm_day-0.png",
+          "image_sha256": "1c04d3ee0077f6a4919277d9b6e794b489128f0d1cdfb1e5b73c2073a30d11a7",
+          "receipt_sha256": "878e6715ec52bb7b070fba9bc874f2f05ef3bd89c913eabb67fb16b2743e9f90",
+          "log_sha256": "453b8411e141f55b0961614c13ca0ef1cfc3250a4a7f5eb996aa3ffcc0560bfc",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "gust_front",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "gust_front-0.png",
+          "image_sha256": "bbae67ef98b67296e2575fd6342e884e2b6e4668580f09d47549558ace273d3b",
+          "receipt_sha256": "a1e3a33535d91e51c52e7bf930a6f254f487ed37c707143f404b265dd94290b5",
+          "log_sha256": "461125868a22a42bc6ea7a72dc19e2d3715a4af18c232e8267447ca4a5d4dbf1",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "thermal_field",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "thermal_field-0.png",
+          "image_sha256": "31bc173a3ac3e6e96da1592d0dfef6fece89044a08c57d5df7bfda3a88d6009b",
+          "receipt_sha256": "eb57409c2e33fb1ad1e588b7492c10ef9398c803dda555c08f55c0fca6b622d7",
+          "log_sha256": "0b1c5f865779ff76261f3321eba1a37b263784d093c963bdf11acd43c44b6f2c",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "ridge_flow",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "ridge_flow-0.png",
+          "image_sha256": "4cec3f8a0ea49b080a5de9d607090546087d0a810caf14dcadc38e79bcc68499",
+          "receipt_sha256": "1ace58db2024364252d9d7693d18af93548babbf102340a5fdb31eedaf5dfefc",
+          "log_sha256": "94e940c4f521ae66c786e7264fcfca255a345ff1fda979aa8eeb4c6e2c101c75",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "cloud_bank",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "cloud_bank-0.png",
+          "image_sha256": "8c89b8026eab040ef47ce72c4193070d79a0edf65915d0df6d83dfea9dd2dc82",
+          "receipt_sha256": "08cfb989382751d3793266faa7747bb21400d6540bcb6495e9641f5a1e26d684",
+          "log_sha256": "8250feee791aa362112f79817495bb83e42f55ba63b59536e06df6c6789021dc",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "storm_cell",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "storm_cell-0.png",
+          "image_sha256": "0a1e85cddccb72431f4f0ff4657debeb3af3d89894ad71c9ec27585d10b4a13c",
+          "receipt_sha256": "8b443a92cb21e8b0b5225688c41ed4c1bf3e476bef90f624ac354732dcee39ee",
+          "log_sha256": "99aab50a35b783d30afbf586c2e4f90bb9d3895ff9415195f61e556dc2cc49a4",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "forest_fire",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "forest_fire-0.png",
+          "image_sha256": "70e2ec3a4debb82c2031cb47bf925bc97f166502da94daa93f0734350698bb68",
+          "receipt_sha256": "7bd363afe3a3e77e52ff232ecf1cb74af6d037db294140b669916b3ff2890a9d",
+          "log_sha256": "f327e2a0d0c1cf44b83333a72a60d979b934e73a259d14993311043858948165",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "dust_basin",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "dust_basin-0.png",
+          "image_sha256": "0a3fc41f197608702ad2a45c3a5e1fad69ae1d6d53f8a7feb5e23bfe02b89c92",
+          "receipt_sha256": "f1a0951e49d6560911703a35d95a452b9e99e0e08d0715d12687faf66cb6920f",
+          "log_sha256": "3307cd8062545c74663a364554d7e3477471e2f3b0b5be2ee3018ac16c1e161b",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "vapour_trails",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "vapour_trails-0.png",
+          "image_sha256": "098e561116701819b4ba4723bf83fcc8d0fc0fc5d45f946be46cb0eb7204f96b",
+          "receipt_sha256": "e8a5c1668bc27968e0808d1e4602d381e1974db0cf238d1f1256e196871563c7",
+          "log_sha256": "03bb43a3d629c1f0bb9fc7b66315bbd574540a4daeb0807065355483d9122aa4",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "vortex_street",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "vortex_street-0.png",
+          "image_sha256": "1dc8fd7f36887708b21ce420c5ffa9ec8a096bb65583f0b5f60a80b521710b7b",
+          "receipt_sha256": "411711b209a373411e80fbb3b2f9e2444d94eb9d604adc89dbb87f046f030ca4",
+          "log_sha256": "b49a63411febff78597d816fcb67316ac814fab023025e11a26e794855414b7b",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "thermal_streets",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "thermal_streets-0.png",
+          "image_sha256": "b65e24c7ca59517ac0e90c713930a497cf9e12b68d66b2c29193b65034e1bdb2",
+          "receipt_sha256": "3626d003181bdc7d5fb13615724eba0978b21509e0664441b5ff7754c7fe9415",
+          "log_sha256": "4a88faef398d229b7c2d9d2dede691103136409f680c2763a4171888b9d4f87e",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "ash_cloud",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "ash_cloud-0.png",
+          "image_sha256": "cdb5868a8c1acfd404387343667ac9115896e2496b04b2492912dfd6caae6a8e",
+          "receipt_sha256": "1798bde5a8e6a4c9077efe6c9eab76104b4765395b34369c702ec8d09be8538a",
+          "log_sha256": "5aed3f68a761321e899cf8faef16446065e83f2b8efe7df2e42fc09f4bb6b2c3",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "alien_field",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "alien_field-0.png",
+          "image_sha256": "12b7a1989a83b3af736f880719d5ef844ea60d53cb293509d881dbbadc92df08",
+          "receipt_sha256": "0acb6e96cb63512071aa39e431c0623ae5c99e35453938b61faeb79cf6b72a5e",
+          "log_sha256": "e086d034874be609144e638eaa87ac13a33c912b4a9952f8ca898e733ed0fb8a",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "thermal_field",
+          "mode": 1,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "thermal_field-1.png",
+          "image_sha256": "dede62227c0b6a64707038c041bb48bd9452320abad799eb3355dff3fc934f68",
+          "receipt_sha256": "e5c16d6ca5ef1586fe9bcaf48ca8a322dd45bdf2710571970969ddb0b7f83320",
+          "log_sha256": "9c9473188b0a6fde43c7cc425d7b138fa28e5ac478cb3e96c80cc91fb579e1c7",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "cloud_bank",
+          "mode": 2,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "cloud_bank-2.png",
+          "image_sha256": "58e3d833b2029a41c565e10f0209f3d34659d6d56a21f9aef22d6812c01b26ec",
+          "receipt_sha256": "cc271aa66fa354d50f536f84f49f733ce10b28a77641adbac1f51d83f50417e2",
+          "log_sha256": "aeb26b58bf9cef8cbc722ff2396cb0c1cc6253c26938a432bee2df148ac30235",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "forest_fire",
+          "mode": 3,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "forest_fire-3.png",
+          "image_sha256": "c30c4095fefd9e3b7d7aeceea0e487dcece525bd1feb0b55f69892c2bdb92656",
+          "receipt_sha256": "8fe2a96ee6134768fa574813da70e5c3b30af3b163e93ebb4ae0d5ae94632b38",
+          "log_sha256": "d48986872a49aec369865abbab5ea4b06c3671b05e33c1d33b57ac81b93b64ff",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "X11",
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "window_size": [
+            1440,
+            900
+          ],
+          "physical_owner_acceptance": false
+        }
+      ]
+    },
+    "source_inputs": {
+      "godot/scripts/atmosphere_lab/atmosphere_view.gd": "584bded60c571bffae12a52685b4d712fd898a4d179487cf42951169482ad70d",
+      "godot/scripts/atmosphere_lab/atmosphere_world.gd": "7eb29726d378fb31c50800a82544174ffc578593ff341ad81271ea2e59cce868",
+      "godot/scripts/atmosphere_lab/cloud_field.gd": "45020ea9e5c26dd19e6c9c9a57ad3a8ae190fee5be3f690de7f53a3cedecf190",
+      "godot/scripts/atmosphere_lab/evaluator.gd": "6a6e3cf405a5b75e8a6948b299167c79568fd9cea8ffe4798cb2551820e552b5",
+      "godot/scripts/atmosphere_lab/plume_field.gd": "0b3b7bdfa110784452b01dcd5c0a2134dcd9eece6adb68166731116558b0e1b6",
+      "godot/scripts/atmosphere_lab/source_bridge.gd": "53163cbfde98c685cd0ed80a56e2c04bf401c85ac94b14d338a87ca7cf28ff08",
+      "godot/scripts/atmosphere_lab/specimens.gd": "c5b6cd6059cf62b7f981e2fb4e2f3cfd2e8692045311117d065c670cd0710edb",
+      "godot/scripts/atmosphere_lab/velocity_grid.gd": "5518a586c277239fff4bafc449e4f748199297760403f99a9e9f1bfb913c4114",
+      "godot/scripts/atmosphere_lab/wind_field.gd": "3fe4cb033b60aa30e3ffe0b68df44b809c5afca55cfec9da566144eacd83ac8e",
+      "godot/tests/atmosphere_lab/test_air_query.gd": "a66a072fde999ab0bd061f648f292ee5cacf9be7cf44872702594178c8853cbc",
+      "godot/tests/atmosphere_lab/test_clouds.gd": "8625adad5729a2bb00f71110e06ee20005f56ada68774cab0750eb024d92c830",
+      "godot/tests/atmosphere_lab/test_composition_edges.gd": "3a9f924482acf675290f1fc71fa158ef3426823c0a7fa738aef6581ae40a1e5a",
+      "godot/tests/atmosphere_lab/test_evaluator.gd": "57b516b85ef542dd5f67b0f6838fd592767e292841c42b0a3bd6e72f18d465b6",
+      "godot/tests/atmosphere_lab/test_performance.gd": "82503b727e981cd00ef2aea5b8d3b5290b7853c4fd8cb8a87b9578fa86ad5989",
+      "godot/tests/atmosphere_lab/test_plumes.gd": "9c5c872bae77699fba24e383bee7c8962f4dd73d4023569b522e94b6f0c6d72c",
+      "godot/tests/atmosphere_lab/test_source_bridge.gd": "b17b7d3c1b54116c321bcf5e4d9463ef0716e13591c297adb5373916ed198d51",
+      "godot/tests/atmosphere_lab/test_traversal.gd": "afda5df3ed3393dae6b767f97bc6dbc3b373d5be421bb4493c47d3da2f99c454",
+      "godot/tests/atmosphere_lab/test_velocity_grid.gd": "8493ba9ea1c5680f4f5bc7fde7066fe751d130afbe1572afadcee9e278374718",
+      "godot/tests/atmosphere_lab/test_wind.gd": "9c199d83824284aa2881074f9c311c1cc04f61f6dcaadee0c71f81a4df623ba6",
+      "godot/tests/atmosphere_lab/test_world.gd": "99875ee498f16e0c1e3b20cbe271f8963c8280759dc13877707543259acca3ad",
+      "godot/scenes/atmosphere_lab.tscn": "aa1eee67ed56048dc4e8709b2356d8abd53716a631af2fd628bc96c1810ef2c8"
+    },
+    "harness_inputs": {
+      "tools/atmosphere_lab/capture.py": "d4fafb72d284d14500a18d2884612dae935e04adf0c0092e6832d7d069c0d2a9",
+      "tools/atmosphere_lab/package.py": "3fd4d12809b5e335329290d2b0a4b4e14b553b896e235fbb7afd251a5e309262",
+      "tools/atmosphere_lab/qualify.py": "b7571b669299bb79645a559270b6fc87821e27f7380479bb627c722e82a78f56",
+      "tools/atmosphere_lab/runtime.py": "d3ba85eb65be51660cd875b1753e74a9ef4b520b49b9ecdf1f2014dfb199a416",
+      "tools/atmosphere_lab/stage.py": "2c8a35e5cb442674f75c281601a7074e01d27c1704453b74b616152a0a19c51b",
+      "tools/atmosphere_lab/test_harness.py": "0bba5d5b6f652d36261dad15d83aa67257f67237917fd0d0bd3753a7636a5ec7"
+    },
+    "windows": {
+      "campaign_receipt": {
+        "schema": "atmosphere-graphical-campaign-v1",
+        "passed": true,
+        "captures": 16,
+        "full_default_campaign": true,
+        "source_commit": "710e304bd87f1844a851a53d0e05ab7ed82c01a8",
+        "source_dirty": false,
+        "manifest_sha256": "04cea1f5f6085ddb41f3dba8c3c94a59f2875f4a19520caf19aaf6fdcf818674",
+        "results_sha256": "6f61ec8ed786e27a0f1cffecd3792ab671718d06ed8b4a1381b0edc1f5581189",
+        "physical_owner_acceptance": false
+      },
+      "runtime": {
+        "engine_version": "4.7.stable.official.5b4e0cb0f",
+        "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "platform": "Windows",
+        "pillow_version": "13.0.0"
+      },
+      "captures": [
+        {
+          "specimen": "calm_day",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "calm_day-0.png",
+          "image_sha256": "1159cd2414f6d647b06f9ec25ae1880052104b11c9f8e9da985313d7c9609dfb",
+          "receipt_sha256": "1aa4c196feb2e478b6061b46c1d87294fc0fd9b652c305360bad3cf79e4a7178",
+          "log_sha256": "39573544e4c356552b1ad390bfb6181528980241f4eec65b60de06fe93382054",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "gust_front",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "gust_front-0.png",
+          "image_sha256": "2a794a1bd300cbec253c042280d2553b50e1418e75d259a9fb134e37eab32482",
+          "receipt_sha256": "afa15ac3a6dce0cd94b0165c86e34cc38272a7ff37ec2aff51cb322491b9a274",
+          "log_sha256": "016e46b527fb6179fe93884d3d6a793def4e7741f958402986e52bc1442082da",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "thermal_field",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "thermal_field-0.png",
+          "image_sha256": "264f94e33da1a16dc424aeee9b8fb2ef798785c0650376a21fc4d19a5566d376",
+          "receipt_sha256": "9428e1e809c41b19a49d4532468b3b6302a032c24202c94a81cb019c75748e56",
+          "log_sha256": "6b38e66549ecbba933f85fb836b5ec19cb1c92acc5f59eb20c48756787d2fe07",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "ridge_flow",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "ridge_flow-0.png",
+          "image_sha256": "2aac4080d0877fe520a5cf10013dafb5bfdfa0d8ea8ed2ddd131d0feea8cc299",
+          "receipt_sha256": "694acc0b5a48ed2cb9de80cb5e425a68bc45346152f21dc3e6796748edab844d",
+          "log_sha256": "adc32e95b0e1bf520904dc1e0a5c7ff026efa2a16174e98a8c1cb88c7ded0970",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "cloud_bank",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "cloud_bank-0.png",
+          "image_sha256": "7a258be2c844326775c343e97eabe7a5839e50a14189636e2dc3295bdda9acf0",
+          "receipt_sha256": "b511ee907dcfe4562dbfe69eee14753a4964100515dbf0914c0cbfb2b94facdc",
+          "log_sha256": "2f2629de4f4523b1d1e915e10d63e076bd8c242821131722738d571d2c9fa09d",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "storm_cell",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "storm_cell-0.png",
+          "image_sha256": "4c978267bbc89e9c6d7f5c7b892161d2529197feaca5f4f8fd193455f3cd2cec",
+          "receipt_sha256": "53866c6ccd6273be8d2740b7a8f52e96ff1c0e64398051ecd1db4b350e331bfa",
+          "log_sha256": "5a6fb3d9eb46ce1e83d41cfa2a1cdb169f4773f7260c093366d3842d334cb481",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "forest_fire",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "forest_fire-0.png",
+          "image_sha256": "2cf1b9a22c73e2a5555caa239b4d93d109cf80a83e0f2e6e8774e352bdcad71d",
+          "receipt_sha256": "30ccd64d9684892a16f0e59d9c2441359506ea7af061407174a382a59c012842",
+          "log_sha256": "72feaed3d9b380fc1645962354fe70aae6448a77a1c0d139b34bd8ccaa281459",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "dust_basin",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "dust_basin-0.png",
+          "image_sha256": "90845c19eac553b6541f3c3974d587684a8293de765b2dc2c6e5d4356a833136",
+          "receipt_sha256": "4427a10b91649793460b09414f6629adcda0be868fc61db5d7cf6aa7e293cd54",
+          "log_sha256": "224c68879c203190f56a69a90a376f842f1db4cf28e88a8b52b1cf3344a78ea8",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "vapour_trails",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "vapour_trails-0.png",
+          "image_sha256": "4f087ad5a25d66bc4ea55d1db0d74c517746a548be9cbab2415db8ba6837e404",
+          "receipt_sha256": "7b916784fe717dae263c4614d8d05ee64b91c2719d8f210b2ed33a559682f956",
+          "log_sha256": "1e0165e4b1aa021ef0d7ee2e3770dc8ac4e078376d3c83874ed538feb2cd4635",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "vortex_street",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "vortex_street-0.png",
+          "image_sha256": "cb0268cc713da4762a9baeec98f118e6b38a453f080466d6eb7670814080768b",
+          "receipt_sha256": "850fc2fcebe12d3df8b227c904d9ce0b3eb6e94cb6f28d400a72d343495272b4",
+          "log_sha256": "76f3e267cc60805db3367c8a6bfdf89e85a90a20a445d203e1dcec5eb6af8538",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "thermal_streets",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "thermal_streets-0.png",
+          "image_sha256": "5d43f7ab6b58b01ded1510806ee9f44492742d1f067f3d55ba5b44c8ea2e8133",
+          "receipt_sha256": "08807710438b0a0eb53dfd8fdbd709af675f3346265a984556d07d4ce65b7ea5",
+          "log_sha256": "610ebe338407179c8e12a006f59fdc1a53e2759bd6ab773638acab107eef086b",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "ash_cloud",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "ash_cloud-0.png",
+          "image_sha256": "1e4498fb10ad984f5e0589393607182fc43b63b56975bd9f6a872986b48fb387",
+          "receipt_sha256": "7cff5b33212e84de3ce47bbe998ceea2529303fa8e357161372c839a6dd08472",
+          "log_sha256": "bf38535b682476ea1e24bae1788f45a979bbbd7afe1e0d3990c1d961e7f83729",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "alien_field",
+          "mode": 0,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "alien_field-0.png",
+          "image_sha256": "18ade40e6bfec279c7fca73c621c844505639a8dc1743460dba3e4d316553d36",
+          "receipt_sha256": "45a1d9fb9d489085079315dfcf81a2ba9f4ed37ca8abd012dfc4e66518dd30e4",
+          "log_sha256": "37c48cc47804917cce9770151b754f3b55ee6d4828d3a4d5a56ed5a109d2c666",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "thermal_field",
+          "mode": 1,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "thermal_field-1.png",
+          "image_sha256": "acc3a5f6cbceeca584e34e61186adca59eccc914f87035f9faa849040617347e",
+          "receipt_sha256": "011322951d1cbb4f98cc36921b4df2ddf3be0ccd98f4203bd3ca7f5c7e5961da",
+          "log_sha256": "9ca2732f389f995066ad80b1bb3c2e7c0595606a1d60d4a3818c76cbeaeba4fb",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "cloud_bank",
+          "mode": 2,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "cloud_bank-2.png",
+          "image_sha256": "c04d02e6ad22ea4fb7faf23679533fee3e1bc5ba07b06109488c92ab6854f962",
+          "receipt_sha256": "fcd854644a92e008e703b0b649da00ee0ffefcbd566a366a03b520ae7696b602",
+          "log_sha256": "027bfe39665b70040ad34467e7cf81b1e8c9b8fdd3e62a764ff50ecf536858b6",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        },
+        {
+          "specimen": "forest_fire",
+          "mode": 3,
+          "requested_tick": 240,
+          "passed": true,
+          "image": "forest_fire-3.png",
+          "image_sha256": "12089ffaba9f4f8c6235232b1ce800745634cb07ca8752185df2c301c198bf23",
+          "receipt_sha256": "cb1074dc1eba368ebf8e9d4b6773c97beed82dcf1d62f409dfe54443699fcb80",
+          "log_sha256": "70b2bc87e6cf96db765ba85650aac3c26fc88b6c049dd0c70742beab9bd1b826",
+          "decoded_image": {
+            "width": 1440,
+            "height": 900,
+            "mode": "RGBA",
+            "format": "PNG",
+            "pixel_decode": true
+          },
+          "display": "Windows",
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "window_size": [
+            1028,
+            749
+          ],
+          "physical_owner_acceptance": false
+        }
+      ]
+    }
+  },
+  "windows_portable": {
+    "archive": "CyberSand Atmosphere Lab 710e304bd87f.zip",
+    "archive_sha256": "f16df8296cc26740a4552d9035dc60168912b69c87fdb609c57bd9502647b2a2",
+    "launcher_qualification": "passed",
+    "cases": 13,
+    "case_scope": [
+      "payload verification",
+      "headless scene startup",
+      "graphical scene startup",
+      "editor startup",
+      "actual engine exit code 23 propagation",
+      "eight missing or tampered payload refusals with exit code 2"
+    ],
+    "path_scope": "Extracted directory and foreign working directory contain spaces; foreign directory includes a decoy project.",
+    "physical_owner_acceptance": false
+  },
+  "review_scope": {
+    "decoded_images": 32,
+    "dimensions": [
+      1440,
+      900
+    ],
+    "semantic_tick": 240,
+    "semantic_seconds": 8,
+    "natural_specimens": 13,
+    "extra_diagnostics": [
+      "vertical flow",
+      "optical density",
+      "heat"
+    ],
+    "independently_reviewed_examples": [
+      "cloud_bank-0",
+      "cloud_bank-2",
+      "storm_cell-0",
+      "vapour_trails-0",
+      "thermal_streets-0",
+      "forest_fire-0",
+      "forest_fire-3",
+      "dust_basin-0"
+    ],
+    "limitations": [
+      "Static frames complement semantic dynamics tests; they are not time-series proof.",
+      "Vector and lattice overlays are not separately enabled in this gallery.",
+      "The storm cloud and thermal-street groups are modest research visuals at this capture time.",
+      "Departing dynamic atmosphere is discarded; distant background regenerates without catch-up.",
+      "The capture label 0.00 ms was unmeasured because batch capture bypassed the interactive timing samples; dedicated performance receipts own measured timing.",
+      "No native-world integration, calibrated meteorology, cross-platform bit identity or physical flight-feel acceptance."
+    ]
+  }
+}
