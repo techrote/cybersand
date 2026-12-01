@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-01",
+  "purpose": "Focused additive development questions authored before this checkpoint's retrieval run. The general frozen set is unchanged; no held-out or embedding-system claim.",
+  "questions": [
+    {
+      "id": "AF01",
+      "query": "How can torn skin remain attached after wing spars stop carrying lift?",
+      "canonical": [
+        "systems/cellular-airframe-structure.md",
+        "research/pixelflyers-airframe-destruction-lab.md"
+      ],
+      "facts": [
+        "Material adjacency and authored structural support are separate.",
+        "Retained surface can have zero supported aerodynamic area; support does not silently reroute through skin."
+      ],
+      "sources": [
+        "../native/include/cybersand/airframe_lab.hpp"
+      ]
+    },
+    {
+      "id": "AF02",
+      "query": "Does losing the left wing reduce lift symmetrically on both sides?",
+      "canonical": [
+        "research/pixelflyers-airframe-destruction-lab.md"
+      ],
+      "facts": [
+        "Regional side, effective area and application points remain independent.",
+        "Final coefficients, atmosphere and propulsion remain downstream."
+      ],
+      "sources": [
+        "../native/include/cybersand/airframe_aerodynamics.hpp"
+      ]
+    },
+    {
+      "id": "AF03",
+      "query": "Where is aircraft material held if small debris cannot enter the World?",
+      "canonical": [
+        "systems/cellular-airframe-structure.md",
+        "research/pixelflyers-airframe-destruction-lab.md"
+      ],
+      "facts": [
+        "Exclusive custody preserves counts and mass; blocked parcels remain pending.",
+        "Acknowledgement follows actual writes, with default material state bytes; paired durable stores are not crash-atomic."
+      ],
+      "sources": [
+        "../native/include/cybersand/airframe_world_return.hpp"
+      ]
+    },
+    {
+      "id": "AF04",
+      "query": "When can a detached wing become a rigid body?",
+      "canonical": [
+        "research/pixelflyers-airframe-destruction-lab.md",
+        "systems/cellular-airframe-structure.md"
+      ],
+      "facts": [
+        "Plan binds generation, revision and signature; real capacity is reserved before commit.",
+        "The sample floor is twelve cells, eight live fragments and 128 aggregate native rectangles; excess is explicit."
+      ],
+      "sources": [
+        "../native/include/cybersand/airframe_breakup.hpp"
+      ]
+    },
+    {
+      "id": "AF05",
+      "query": "What happens when another impact splits an already moving fragment?",
+      "canonical": [
+        "systems/cellular-airframe-structure.md",
+        "research/pixelflyers-airframe-destruction-lab.md"
+      ],
+      "facts": [
+        "Contact uses the actual fragment transform and owner.",
+        "An incoherent remainder demotes without daughter bodies; old parcels keep their sealed release positions and velocities."
+      ],
+      "sources": [
+        "../native/include/cybersand/airframe_fragment_damage.hpp",
+        "../godot/scripts/airframe_lab/host.gd"
+      ]
+    },
+    {
+      "id": "AF06",
+      "query": "How do payload loss and damage change centre of mass and inertia?",
+      "canonical": [
+        "systems/cellular-airframe-structure.md",
+        "research/pixelflyers-airframe-destruction-lab.md"
+      ],
+      "facts": [
+        "Properties derive from material density and current coherent custody with square-cell inertia.",
+        "Strength-only cracks retain mass; recomputation occurs on state change, not each physics substep."
+      ],
+      "sources": [
+        "../native/include/cybersand/airframe_lab.hpp"
+      ]
+    },
+    {
+      "id": "AF07",
+      "query": "Can an aileron fail while some of its material remains?",
+      "canonical": [
+        "research/pixelflyers-airframe-destruction-lab.md",
+        "systems/cellular-airframe-structure.md"
+      ],
+      "facts": [
+        "Control authority depends on area, structural root and linkage.",
+        "Partial damage, severed linkage and complete loss are distinct; command surfaces do not double-count passive lift."
+      ],
+      "sources": [
+        "../native/tests/airframe_lab/test_aerodynamics.cpp"
+      ]
+    },
+    {
+      "id": "AF08",
+      "query": "Is landing gear already a production material-backed assembly?",
+      "canonical": [
+        "research/pixelflyers-airframe-destruction-lab.md"
+      ],
+      "facts": [
+        "Two wheel bodies, two groove joints and two spring joints form a real articulation workload.",
+        "Each wheel has auxiliary mass0.25 outside native custody; material partition is needed, so gear remains LAB."
+      ],
+      "sources": [
+        "../godot/scripts/airframe_lab/gear_fixture.gd"
+      ]
+    },
+    {
+      "id": "AF09",
+      "query": "Do the high-speed tests prove CCD prevents all tunnelling?",
+      "canonical": [
+        "research/pixelflyers-airframe-destruction-lab.md"
+      ],
+      "facts": [
+        "Twenty-seven specimens include thin walls, terrain, fragments and rotation.",
+        "Both disabled and enabled translation stopped; no incremental benefit or universal speed limit is established.",
+        "Requested mode2 is reported as effective mode1 by the selected backend."
+      ],
+      "sources": [
+        "../godot/tests/airframe_lab/test_crash_physics.gd"
+      ]
+    },
+    {
+      "id": "AF10",
+      "query": "Does reconstructing damaged aircraft restore opaque solver internals?",
+      "canonical": [
+        "research/pixelflyers-airframe-destruction-lab.md",
+        "systems/cellular-airframe-structure.md"
+      ],
+      "facts": [
+        "Persistence uses native values, motions, per-parcel placements and gear state.",
+        "Strict validation rejects invalid rosters and extra solver fields; fresh geometry and bodies are rebuilt."
+      ],
+      "sources": [
+        "../godot/scripts/airframe_lab/session_codec.gd"
+      ]
+    },
+    {
+      "id": "AF11",
+      "query": "How often must structural and aerodynamic geometry be recomputed?",
+      "canonical": [
+        "research/pixelflyers-airframe-destruction-lab.md",
+        "systems/cellular-airframe-structure.md"
+      ],
+      "facts": [
+        "Damage batches trigger bounded local rebuilds.",
+        "Unchanged native aero update is O(1), force sampling O(regions), keyed by revision plus signature.",
+        "Successful native force sampling is allocation-free; Godot copied values and damage transactions are not."
+      ],
+      "sources": [
+        "../native/include/cybersand/airframe_aerodynamics.hpp"
+      ]
+    },
+    {
+      "id": "AF12",
+      "query": "Has the laboratory passed owner Windows flight-feel acceptance?",
+      "canonical": [
+        "research/pixelflyers-airframe-destruction-lab.md"
+      ],
+      "facts": [
+        "No owner physical evaluation is available; hosted tests are source-specific cloud evidence.",
+        "Draft-HOLD remains; #820 owns integration and #825 owns physics architecture or their accepted successors."
+      ],
+      "sources": [
+        "../.github/workflows/airframe-destruction-runtime.yml"
+      ]
+    }
+  ]
+}

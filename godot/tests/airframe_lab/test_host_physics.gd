@@ -17,6 +17,7 @@ var _trim_rows: Array = []
 var _damage_rows: Array = []
 var _impulse_rows: Array = []
 var _fragment_rows: Array = []
+var _fragment_damage_rows: Array = []
 var _invalid_rows: Array = []
 var _step_costs: Array[int] = []
 var _reset_cycles: int = 0
@@ -46,7 +47,9 @@ func _run() -> void:
 	_run_trim()
 	_run_damage_flight()
 	_run_fragment_momentum()
+	_run_fragment_second_action()
 	_run_invalid_restore()
+	_run_derived_bound_refusal()
 	_run_lifecycle()
 	_drop_world()
 	_finish()
@@ -62,7 +65,8 @@ func _finish() -> void:
 		"engine": Engine.get_version_info(), "actual_server": PhysicsServer2D.get_class(), "dt": DT,
 		"assertions": _assertions, "failures": _failures, "passed": _failures.is_empty(),
 		"intact_trim": _trim_rows, "damage_flight": _damage_rows, "first_impulses": _impulse_rows,
-		"fragment_momentum": _fragment_rows, "invalid_reconstruction": _invalid_rows,
+		"fragment_momentum": _fragment_rows, "fragment_second_action": _fragment_damage_rows,
+		"invalid_reconstruction": _invalid_rows,
 		"reset_cycles": _reset_cycles, "world_replacement_cycles": _world_cycles, "host_solve_flush_cost": costs,
 		"qualification": "cloud neutral-force host; application-state reconstruction; no solver-continuation or owner flight-feel acceptance"}))
 	quit(0 if _failures.is_empty() else 1)
@@ -415,6 +419,7 @@ func _run_invalid_restore() -> void:
 	for variation: Dictionary in variations:
 		var before: String = JSON.stringify(_host.export_session())
 		var owners: Array[int] = _body_ids()
+		var scene_owners: Array[int] = _scene_body_ids()
 		var native_id: int = _host.native.get_instance_id()
 		var generation: int = _host.generation
 		var accepted: bool = _host.restore_session(variation.value)
@@ -422,8 +427,10 @@ func _run_invalid_restore() -> void:
 			and native_id == _host.native.get_instance_id() and generation == _host.generation
 		_expect(not accepted, "malformed session refuses " + str(variation.label))
 		_expect(unchanged, "failed reconstruction leaves native and physical session unchanged " + str(variation.label))
+		_expect(scene_owners == _scene_body_ids(), "failed admission removes every provisional scene body " + str(variation.label))
 		_invalid_rows.append({"case": variation.label, "accepted": accepted, "unchanged": unchanged,
-			"reason": _host.last_result.get("reason", "")})
+			"reason": _host.last_result.get("reason", ""),
+			"scene_body_count_before": scene_owners.size(), "scene_body_count_after": _scene_body_ids().size()})
 
 
 func _run_lifecycle() -> void:
@@ -455,3 +462,208 @@ func _run_lifecycle() -> void:
 		for identifier: int in retired:
 			_expect(not is_instance_id_valid(identifier), "reset retires former bodies and gear wheels")
 		_reset_cycles += 1
+
+func _collect_rigid_ids(node: Node, result: Array[int]) -> void:
+	if node is RigidBody2D:
+		result.append(node.get_instance_id())
+	for child: Node in node.get_children():
+		_collect_rigid_ids(child, result)
+
+
+func _scene_body_ids() -> Array[int]:
+	var result: Array[int] = []
+	_collect_rigid_ids(_host, result)
+	result.sort()
+	return result
+
+
+func _run_derived_bound_refusal() -> void:
+	for spin_overflow: bool in [true, false]:
+		_reset()
+		var boundary: Dictionary = _host.export_session()
+		if spin_overflow:
+			boundary.parent_motion[5] = Host.Codec.MAX_ANGULAR_VELOCITY
+		else:
+			boundary.parent_motion[0] = -Host.Codec.MAX_POSITION
+		_expect(bool(Host.Codec.validate_session(boundary).get("accepted", false)),
+			"boundary motion is valid application input")
+		_expect(_host.restore_session(boundary), "boundary motion reconstructs while paused")
+		var before: String = JSON.stringify(_host.export_session())
+		var owners: Array[int] = _scene_body_ids()
+		var native_id: int = _host.native.get_instance_id()
+		var generation: int = _host.generation
+		_host.request_damage("wing_root")
+		_host._physics_process(DT)
+		var accepted: bool = bool(_host.last_result.get("accepted", false))
+		var unchanged: bool = before == JSON.stringify(_host.export_session()) \
+			and owners == _scene_body_ids() and native_id == _host.native.get_instance_id() \
+			and generation == _host.generation
+		_expect(not accepted, "damage refuses derived motion or parcel placement beyond persistence bounds")
+		_expect(unchanged, "derived-bound refusal preserves authority and removes every provisional scene body")
+		_expect(bool(Host.Codec.validate_session(_host.export_session()).get("accepted", false)),
+			"derived-bound refusal leaves the original session reconstructible")
+		_invalid_rows.append({"case": "valid_spin_derived_velocity_overflow" if spin_overflow else "valid_origin_derived_position_overflow",
+			"accepted": accepted, "unchanged": unchanged, "reason": _host.last_result.get("reason", ""),
+			"scene_body_count_before": owners.size(), "scene_body_count_after": _scene_body_ids().size()})
+
+func _fragment_row(identifier: int) -> Dictionary:
+	for fragment: Dictionary in _host.structure.fragments:
+		if int(fragment.id) == identifier:
+			return fragment
+	return {}
+
+
+func _rectangles_match(body: RigidBody2D, rectangles: Array) -> bool:
+	var actual: Array[CollisionShape2D] = []
+	for child: Node in body.get_children():
+		if child is CollisionShape2D:
+			actual.append(child)
+	if actual.size() != rectangles.size():
+		return false
+	var offset: Vector2 = Vector2(_host.structure.width, _host.structure.height) * 0.5
+	for index: int in range(rectangles.size()):
+		var rectangle: Rect2i = rectangles[index]
+		var shape: RectangleShape2D = actual[index].shape as RectangleShape2D
+		if shape == null or shape.size != Vector2(rectangle.size):
+			return false
+		var expected: Vector2 = Vector2(rectangle.position) + Vector2(rectangle.size) * 0.5 - offset
+		if actual[index].position.distance_to(expected) > 0.00001:
+			return false
+	return true
+
+
+func _collider_covers(body: RigidBody2D, point: Vector2) -> bool:
+	for child: Node in body.get_children():
+		if child is CollisionShape2D:
+			var collider: CollisionShape2D = child as CollisionShape2D
+			var rectangle: RectangleShape2D = collider.shape as RectangleShape2D
+			if rectangle != null and Rect2(collider.position - rectangle.size * 0.5, rectangle.size).has_point(point):
+				return true
+	return false
+
+
+func _run_fragment_second_action() -> void:
+	for sever: bool in [false, true]:
+		_reset()
+		_damage("wing_root")
+		_expect(_host.fragments.size() == 1, "second-action witness starts with one promoted wing")
+		if _host.fragments.size() != 1:
+			continue
+		var identifier: int = int(_host.fragments.keys()[0])
+		var original: Dictionary = _fragment_row(identifier)
+		var original_mass: float = float(original.mass)
+		var original_com: Vector2 = original.center_of_mass
+		var previous_parcels: Dictionary = _host.parcel_placements.duplicate(true)
+		var wing: RigidBody2D = _host.fragments[identifier]
+		var retired_id: int = wing.get_instance_id()
+		_ballistic()
+		_host.set_running(true)
+		wing.global_transform = Transform2D(1.1, Vector2(190.0, -120.0))
+		wing.linear_velocity = Vector2(5.0, -2.0)
+		wing.angular_velocity = 0.8
+		var start: Dictionary = _actual(wing)
+		_advance(12)
+		var release: Dictionary = _actual(wing)
+		_expect(Vector2(release.position).distance_to(Vector2(start.position)) > 0.5 \
+			and absf(float(release.angle) - float(start.angle)) > 0.1,
+			"promoted wing moves and rotates in the actual solver before second damage")
+		var minimum := Vector2(INF, INF)
+		var maximum := Vector2(-INF, -INF)
+		var wing_cells: Array = []
+		for cell: Dictionary in _host.structure.cells:
+			if int(cell.custody) == 2 and int(cell.fragment_id) == identifier:
+				wing_cells.append(cell)
+				var center: Vector2 = cell.center
+				minimum.x = minf(minimum.x, center.x)
+				minimum.y = minf(minimum.y, center.y)
+				maximum.x = maxf(maximum.x, center.x)
+				maximum.y = maxf(maximum.y, center.y)
+		var middle: Vector2 = (minimum + maximum) * 0.5
+		var target: Vector2 = middle
+		var radius: float = (maximum.y - minimum.y) * 0.5 + 0.6
+		var selected_skin: bool = sever
+		var closest: float = INF
+		if not sever:
+			radius = 0.6
+			for cell: Dictionary in wing_cells:
+				var center: Vector2 = cell.center
+				if int(cell.role) != 1 or center.x <= minimum.x or center.x >= maximum.x \
+					or center.y <= minimum.y or center.y >= maximum.y:
+					continue
+				var distance: float = center.distance_squared_to(middle)
+				if distance < closest:
+					closest = distance
+					target = center
+					selected_skin = true
+		_expect(selected_skin, "targeted fragment impact chooses interior skin or a full-height cut")
+		_host.request_impact(target, 1000000.0, radius, identifier, false)
+		_host._physics_process(DT)
+		_expect(bool(_host.last_result.get("accepted", false)), "targeted impact commits a replacement fragment cohort")
+		_ballistic()
+		_advance(2)
+		_host.set_running(true)
+		var after: Dictionary = _fragment_row(identifier)
+		var remains: bool = _host.fragments.has(identifier)
+		_expect(remains != sever, "punctured fragment survives; internally severed fragment retires")
+		_expect(not is_instance_id_valid(retired_id), "second damage releases the old fragment physical owner")
+		var remaining_mass: float = 0.0
+		var impulse_error: float = 0.0
+		var torque_error: float = 0.0
+		if remains:
+			var replacement: RigidBody2D = _host.fragments[identifier]
+			remaining_mass = float(after.mass)
+			_expect(bool(after.coherent) and int(after.components) == 1,
+				"surviving fragment remains one connected structural component")
+			_expect(absf(replacement.mass - remaining_mass) < 0.00001 \
+				and absf(replacement.inertia - float(after.inertia)) < 0.001 \
+				and replacement.center_of_mass.distance_to(Vector2(after.center_of_mass)) < 0.00001,
+				"second damage updates physical mass, COM and inertia")
+			_expect(_rectangles_match(replacement, after.rectangles) and not _collider_covers(replacement, target),
+				"surviving exact collider rectangles preserve the new hole")
+			var before_impulse: Dictionary = _actual(replacement)
+			replacement.apply_central_impulse(Vector2(replacement.mass, 0.0))
+			var after_impulse: Dictionary = _actual(replacement)
+			impulse_error = Vector2(after_impulse.velocity).distance_to(Vector2(before_impulse.velocity) + Vector2(1.0, 0.0))
+			replacement.apply_torque_impulse(replacement.inertia * 0.2)
+			var after_torque: Dictionary = _actual(replacement)
+			torque_error = absf(float(after_torque.omega) - float(after_impulse.omega) - 0.2)
+			_expect(impulse_error < 0.0003 and torque_error < 0.0003,
+				"first impulses use the second-action fragment's actual new physical matrix")
+		else:
+			_expect(after.is_empty(), "native registry retires the disconnected fragment identity")
+		var new_parcels: int = 0
+		var emitted_mass: float = 0.0
+		var max_position_error: float = 0.0
+		var max_velocity_error: float = 0.0
+		for parcel: Dictionary in _host.structure.pending_debris:
+			var serial: int = int(parcel.serial)
+			var placement: Dictionary = _host.parcel_placements[serial]
+			if previous_parcels.has(serial):
+				_expect(placement == previous_parcels[serial], "earlier sealed parcel retains its first release placement")
+				continue
+			new_parcels += 1
+			emitted_mass += float(parcel.mass)
+			_expect(int(parcel.source_fragment_id) == identifier, "second-action parcel retains its actual fragment source")
+			var center: Vector2 = parcel.center
+			var expected_position: Vector2 = Vector2(release.position) + center.rotated(float(release.angle))
+			var offset: Vector2 = (center - original_com).rotated(float(release.angle))
+			var expected_velocity: Vector2 = Vector2(release.velocity) + Vector2(-offset.y, offset.x) * float(release.omega)
+			max_position_error = maxf(max_position_error, Vector2(placement.position).distance_to(expected_position))
+			max_velocity_error = maxf(max_velocity_error, Vector2(placement.velocity).distance_to(expected_velocity))
+		_expect(new_parcels > 0 and max_position_error < 0.0001 and max_velocity_error < 0.0001,
+			"new debris uses the fragment's actual release pose and COM point velocity")
+		_expect(absf(original_mass - remaining_mass - emitted_mass) < 0.00001,
+			"second damage preserves fragment material through survivor and native outbox")
+		var published: Array[int] = _body_ids()
+		published.sort()
+		_expect(published == _scene_body_ids(), "second damage leaves no unpublished provisional physical owners")
+		var sealed: Dictionary = _host.parcel_placements.duplicate(true)
+		var saved: Dictionary = _host.export_session()
+		_expect(_host.restore_session(saved), "second-action state reconstructs with surviving or retired fragment source")
+		_expect(_host.parcel_placements == sealed, "reconstruction preserves every sealed release placement")
+		_fragment_damage_rows.append({"case": "internal_sever" if sever else "skin_puncture",
+			"fragment_id": identifier, "surviving_fragment": remains, "original_mass": original_mass,
+			"remaining_mass": remaining_mass, "emitted_mass": emitted_mass, "new_parcels": new_parcels,
+			"old_parcels": previous_parcels.size(), "max_release_position_error": max_position_error,
+			"max_point_velocity_error": max_velocity_error, "first_impulse_error": impulse_error,
+			"first_torque_impulse_error": torque_error, "scene_body_count": _scene_body_ids().size()})
