@@ -10,6 +10,8 @@ related-documents: [../architecture/rigid-body-and-cellular-coupling.md, ../arch
 
 # PixelTanks native terrain and cargo
 
+[MACHINERY-LAB-001](machinery-lab.md) consumes this native material contract for bounded cargo and local blade work. Its accounting observer adds no competing soil law or material inventory; [grading limitations](../research/machinery-lab-001/excavation.md) preserve ordinary native settling.
+
 **Implementation candidate / Draft-HOLD.** This contract describes source in the
 PixelTanks integration branch. Actual native, Godot and Windows qualification
 must be recorded against the exact integrated source; authored tests are not

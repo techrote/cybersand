@@ -58,6 +58,20 @@ var _run_steps: int = 0
 var _topology_dirty: bool = false
 var _adopted_container: Node
 
+# Small construction seam for separately owned machinery laboratories. The
+# default Workshop still constructs exactly its original equipment and owner.
+func _create_equipment() -> Node2D:
+	return Equipment.new()
+
+func _create_continuation_candidate() -> Node:
+	return load("res://scripts/pixeltanks/pixeltanks_runtime.gd").new()
+
+func _finish_material_receipts() -> bool:
+	return true
+
+func _advance_equipment(apparatus: Node2D, controls: Dictionary, delta: float) -> void:
+	apparatus.advance(controls, delta)
+
 func configure(value: Dictionary) -> bool:
 	if not is_inside_tree(): return _refuse("Workshop needs a scene owner.")
 	var extent: Variant = value.get("extent",Vector2i(1024,512))
@@ -95,7 +109,7 @@ func configure(value: Dictionary) -> bool:
 	if next_vehicle.configure(definition,layout.spawn,next_viewport.world_2d.space) != OK:
 		next_viewport.free()
 		return _refuse("Vehicle construction refused.")
-	var next_equipment: Node2D = Equipment.new()
+	var next_equipment: Node2D = _create_equipment()
 	next_viewport.add_child(next_equipment)
 	var equipment_spec: Dictionary = definition.equipment.duplicate(true)
 	equipment_spec["gravity"] = float(definition.gravity)
@@ -246,7 +260,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		crawler.register_equipment_bodies(attached)
 		apparatus.exclude_assembly_bodies(crawler.assembly_bodies())
 		crawler.advance(controls,DT,Callable(terrain,"probe"))
-		apparatus.advance(controls,DT)
+		_advance_equipment(apparatus,controls,DT)
 		attached = apparatus.bodies()
 		attached.append_array(apparatus.attached_payload_bodies())
 		crawler.register_equipment_bodies(attached)
@@ -264,10 +278,17 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	var requests: Array[Dictionary] = []
 	for member: Dictionary in fleet: requests.append_array(member.equipment.material_requests())
 	for receipt: Dictionary in terrain.apply_requests(requests):
+		var admitted: bool = false
 		for member: Dictionary in fleet:
 			if int(member.id)==int(receipt.get("bucket_id",-1)):
-				member.equipment.accept_material_receipt(receipt)
+				admitted = member.equipment.accept_material_receipt(receipt)
 				break
+		if not admitted:
+			_fail("Native material receipt refused before mechanical sampling.")
+			return observation()
+	if not _finish_material_receipts():
+		_fail("Native material accounting refused before mechanical sampling.")
+		return observation()
 	var vehicle_before: Dictionary = vehicle.refresh_observation()
 	var contacts: Array = vehicle.wheel_contacts()
 	terrain.apply_track_contacts(contacts,float(input.get("drive",0.0)),
@@ -467,7 +488,7 @@ func _construct_member(definition: Dictionary, position: Vector2, id: int) -> Di
 		crawler.free()
 		_refuse("Vehicle construction refused.")
 		return {}
-	var apparatus: Node2D = Equipment.new()
+	var apparatus: Node2D = _create_equipment()
 	viewport.add_child(apparatus)
 	var equipment_spec: Dictionary = definition.equipment.duplicate(true)
 	equipment_spec["gravity"] = float(definition.gravity)
@@ -641,7 +662,7 @@ func restore_state(state: Dictionary) -> bool:
 		return _refuse("Malformed continuation fields; running workshop retained.")
 	var restored_view: Rect2i = state.get("view",Rect2i(0,0,512,288))
 	var definition: Dictionary = state.definition
-	var candidate := CyberPixelTanksRuntime.new()
+	var candidate: Node = _create_continuation_candidate()
 	add_child(candidate)
 	var settings := {"extent":state.extent,"environment":str(state.get("environment","suspension")),
 		"vehicle":str(definition.get("id","scout")),"architecture":str(definition.get("track_architecture","sampled")),
@@ -727,7 +748,11 @@ func restore_state(state: Dictionary) -> bool:
 			member.vehicle.topology_changed.disconnect(connection.callable)
 		member.vehicle.topology_changed.connect(func() -> void: _topology_dirty = true)
 	_topology_dirty = false
-	candidate.fleet = []
+	# The construction seam is dynamically typed. Supply typed replacement
+	# arrays, and do not clear arrays now shared by the adopted live owner.
+	var retired_fleet: Array[Dictionary] = []
+	var retired_bodies: Array[RigidBody2D] = []
+	candidate.fleet = retired_fleet
 	candidate._body_members = PackedInt32Array()
 	candidate._chassis_indices = PackedInt32Array()
 	candidate.world = null
@@ -737,7 +762,7 @@ func restore_state(state: Dictionary) -> bool:
 	candidate.objects = null
 	candidate.terrain = null
 	candidate.bridge = null
-	candidate._bodies = []
+	candidate._bodies = retired_bodies
 	_render_revision = -1
 	set_view(restored_view)
 	refresh_render(true)

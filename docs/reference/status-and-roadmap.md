@@ -10,6 +10,10 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## MACHINERY-LAB-001 — 2026-12-01
+
+[Research machinery](../research/machinery-lab-001/README.md) supplies bounded articulation, conserved native cargo, local grading, physical supports, endpoint recovery, small tool sockets and movable ballast to PixelTanks. [PR #831](https://github.com/techrote/cybersand/pull/831) remains Draft/HOLD. Source-bound cloud evidence, final integration and physical acceptance are distinct; durable soil geometry and unrestricted crane/recovery envelopes remain experimental.
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.

@@ -10,6 +10,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+**MACHINERY-LAB-001 — Research / Draft-HOLD:** [mechanical contracts](systems/machinery-lab.md), [graphical laboratory and controls](operations/machinery-lab.md), and [measured dispositions](research/machinery-lab-001/README.md). Native material custody, bounded actuation, real supports and honest anchors remain separate from final PixelTanks integration and physical owner acceptance.
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Persistent authored areas · GEN-006

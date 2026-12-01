@@ -208,7 +208,14 @@
     "systems/pixeltanks-equipment.md",
     "operations/pixeltanks-evaluation.md",
     "systems/pixeltanks-mobility.md",
-    "operations/pixeltanks-owner-checklist.md"
+    "operations/pixeltanks-owner-checklist.md",
+    "systems/machinery-lab.md",
+    "operations/machinery-lab.md",
+    "research/machinery-lab-001/README.md",
+    "research/machinery-lab-001/excavation.md",
+    "research/machinery-lab-001/recovery.md",
+    "research/machinery-lab-001/cranes-and-articulated-tools.md",
+    "research/machinery-lab-001/comparative-evaluator.md"
   ],
   "navigation": [
     "README.md",
@@ -221,6 +228,10 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "research/machinery-lab-001/final-qualification.md",
+      "reason": "Exact-source MACHINERY-LAB-001 cloud evidence snapshot for b5c04e0 and run46567223558, explicitly linked from the indexed decision packet and operator guide. Read directly for this cohort; canonical machinery contracts, controls and comparative recommendations remain in the indexed current documents. Draft/HOLD, not production or physical-owner acceptance."
+    },
     {
       "path": "audits/swarm006-finisher-native-review.md",
       "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."

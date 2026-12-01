@@ -10,6 +10,8 @@ related-documents: [physical-actor-rigs.md]
 
 # PixelTanks equipment and recovery
 
+The additive [MACHINERY-LAB-001 contract](machinery-lab.md) consumes this equipment owner through narrow factory/material-audit seams. Its [measured decisions](../research/machinery-lab-001/README.md) retain overloaded cranes, unsuccessful recovery and ballast preparation limits. Final integration remains with PixelTanks.
+
 This candidate implements a main-thread equipment owner in
 [the runtime module](../../godot/scripts/pixeltanks/pixeltanks_equipment.gd).
 The shared Rapier bridge remains the sole physics step owner. Native cells

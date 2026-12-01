@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "mission": "MACHINERY-LAB-001",
+  "lane": "recovery",
+  "captured_utc": "2026-12-01T01:50:44.061854+00:00",
+  "repository_head_at_capture": "948e84b65eec7fd39aa43e45c373cb5b3b2d7636",
+  "binding": "Exact file content hashes; lane sources may be uncommitted at capture. This is not a full-repository exact-head qualification.",
+  "source_sha256": {
+    "godot/addons/cybersand_native/cybersand_native.gdextension": "9f02ab03e73abbe65eed39c55dd6af9bd7c35953893165067e0dcafa570297c7",
+    "godot/addons/godot-rapier2d/runtime-provenance.linux.json": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+    "godot/project.godot": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+    "godot/scripts/machinery_lab/recovery.gd": "3b86e37f55076ca650319a966eda1d11d6596ba11ef727bb86373ef065f872c5",
+    "godot/scripts/machinery_lab/segmented_cable.gd": "2d7802562b9073999d9951831c912726205c0db1167c5e7d520251b42b50d4eb",
+    "godot/scripts/pixeltanks/pixeltanks_equipment.gd": "1b85fa6a83c746095e83510463d286d7b9c7bd93d8261d6aed9e67789b99aef2",
+    "godot/scripts/pixeltanks/pixeltanks_linked_track.gd": "ec3824ee3af344cce8f632246610748237866d8af4eb5859ecad04b3fd710a86",
+    "godot/scripts/pixeltanks/pixeltanks_vehicle.gd": "67c2ded193ed87fe0b11c43305e649ff4c1b2685a8a39d6876b9926778bd9759",
+    "godot/scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "880a0c01d48352c87d631e9173e346c7fef58e51da1281d56d28b7e4235c196f",
+    "godot/scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+    "godot/tests/machinery_lab/test_recovery.gd": "92084b8b87d9cd7c69ded2531338a85420fae4e0622e7a698e0db1814b40c106",
+    "godot/tests/machinery_lab/test_recovery_scenarios.gd": "1841348f8b9b8ecdf49444f9b4206d1223c33eafc45528a18f78571a595d0282",
+    "godot/tests/pixeltanks/equipment_outriggers.gd": "6c577d67fd344a88664d3d4e75638c5a7379997ffefcd8f394b0f0722ef1df9a",
+    "godot/addons/godot-rapier2d/godot-rapier2d.gdextension": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14"
+  },
+  "runtime_sha256": {
+    "/workspace/scratch/pixelboats-toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "a80f331cb444e6d4df1d66e6d26e4f18317fa1584894f4e7c3e22fb4db672a18",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "artifact_sha256": {
+    "recovery-handoff-interrupted.log": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8",
+    "recovery-scenarios-final-process.json": "c3d52e4630a690a11806f3280f0274e265f37669b85bb93ee7155a12039220af",
+    "recovery-final-process.json": "985950c0f22f09064563b9253d141525d7c39bd137fb7f19cf760b90b1525b29",
+    "run_recovery_bounded.py": "69ea05747249aed2ec59355f6da1251e6947b1a3110e69422c81ef26eeef9718",
+    "recovery-supports-final.json": "888bb23f3a677e549ee2ee2b67775dfdd9500dbaaf2ad67afb646033079595d9",
+    "recovery-supports-final.log": "5478b20272262fb66fea6e0f1bfd878840a14424f3291da388c1929f3f89f921",
+    "recovery-final.log": "b116aabd5e360336f741ec5ffc8c9abf0b383e6a30dfbdba414d073cd5d01c33",
+    "recovery-scenarios-final.json": "85e0eac6c7c2153c4095ced389038b3e3976eaf6d47bc4ca46c0fa510d59dc26",
+    "recovery-handoff-interrupted-process.json": "823c46bbe0db3cd67440f87d4284eb15d8efd54e00264137bd53b5e1b4ff28c8",
+    "recovery-supports-final-process.json": "718bc4df1693be0f57b5048faf0c6bc32ffa469001bdae70e12b984cca58c005",
+    "run_recovery_bounded-before-output-cleanup.py": "fde7c595811b3097f5270771446c33e559a0e717258ac43f28aff1ec71f88e44",
+    "recovery-final.json": "3e50c839890b355525962d07713284f80e4d91daaa58d12709e958018dd45793",
+    "recovery-scenarios-final.log": "43c77b7069cbdac47f89bd73a12bab3ecae8ab34956a4045a0865b4c446499e0"
+  },
+  "runs": {
+    "recovery-final": {
+      "command": [
+        "/workspace/scratch/pixelboats-toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/14fa72afadf7/cybersand/godot",
+        "--script",
+        "res://tests/machinery_lab/test_recovery.gd",
+        "--",
+        "--machinery-output=/workspace/scratch/14fa72afadf7/machinery-evidence/recovery-final.json"
+      ],
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 5.612862136000331,
+      "sampled_peak_rss_kib": 139928,
+      "rss_limit_kib": 1228800,
+      "rss_sample_seconds": 0.2,
+      "timeout_seconds": 240.0,
+      "scope": "sampled process RSS; not a leak proof"
+    },
+    "recovery-scenarios-final": {
+      "command": [
+        "/workspace/scratch/pixelboats-toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/14fa72afadf7/cybersand/godot",
+        "--script",
+        "res://tests/machinery_lab/test_recovery_scenarios.gd",
+        "--",
+        "--machinery-output=/workspace/scratch/14fa72afadf7/machinery-evidence/recovery-scenarios-final.json"
+      ],
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 1.4028732220003803,
+      "sampled_peak_rss_kib": 136260,
+      "rss_limit_kib": 1228800,
+      "rss_sample_seconds": 0.2,
+      "timeout_seconds": 240.0,
+      "scope": "sampled process RSS; not a leak proof"
+    },
+    "recovery-supports-final": {
+      "command": [
+        "/workspace/scratch/pixelboats-toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/14fa72afadf7/cybersand/godot",
+        "--script",
+        "res://tests/pixeltanks/equipment_outriggers.gd",
+        "--",
+        "--pixeltanks-output=/workspace/scratch/14fa72afadf7/machinery-evidence/recovery-supports-final.json"
+      ],
+      "returncode": 0,
+      "termination_reason": null,
+      "elapsed_seconds": 1.402988730999823,
+      "sampled_peak_rss_kib": 139696,
+      "rss_limit_kib": 1228800,
+      "rss_sample_seconds": 0.2,
+      "timeout_seconds": 240.0,
+      "scope": "sampled process RSS; not a leak proof"
+    }
+  },
+  "semantic_counts": {
+    "core_loaded_endurance_ticks": 36000,
+    "core_loaded_endurance_simulated_seconds": 600,
+    "core_create_operate_destroy_cycles": 24,
+    "core_lifecycle_operation_ticks": 2880,
+    "scenario_pair_count": 5,
+    "scenario_settle_and_operation_ticks": 9900,
+    "inherited_support_settle_and_loaded_ticks": 3060,
+    "count_scope": "Fixture admission/initialization steps excluded from these stated subtest counts; dt=1/60s."
+  },
+  "qualification_scope": "Actual selected Rapier Linux cloud; neutral rigid supports and declared external resistance. No native soil evolution or physical owner acceptance.",
+  "interrupted_attempt": {
+    "exit_code": 137,
+    "status": "FAILED_INTERRUPTED",
+    "retained_raw_artifacts": false,
+    "reason": "Executor became unavailable and volatile /dev/shm evidence was lost. This records a directly observed process exit, not a completed soak or established physics defect diagnosis."
+  },
+  "dispositions": {
+    "direct_tension": "PRODUCTION_CANDIDATE",
+    "simplified_line": "PRODUCTION_CANDIDATE",
+    "physical_supports": "PRODUCTION_CANDIDATE",
+    "terrain_strength_anchors": "EXPERIMENTAL",
+    "segmented_cable": "REFERENCE",
+    "single_cable_partial_rollover_self_righting": "REJECT_FOR_THIS_FIXTURE"
+  },
+  "physical_owner_acceptance": false,
+  "additional_interrupted_attempt": {
+    "status": "FAILED_INTERRUPTED",
+    "returncode": -9,
+    "process_receipt": "recovery-handoff-interrupted-process.json",
+    "log": "recovery-handoff-interrupted.log",
+    "runner": "run_recovery_bounded-before-output-cleanup.py",
+    "note": "Natural completion was not observed. RSS/timeout monitor did not request termination; subsequent executor transport closure was observed. Cause remains undiagnosed. A previously present272-check JSON was excluded, and runner output cleanup was then added. The retry on the identical guarded GDScript completed273 checks naturally."
+  }
+}
