@@ -1,0 +1,320 @@
+{
+  "schema": "cybersand-airframe-documentation-review-v1",
+  "source_commit": "2c085083b248b565e7db2fe409288e6fdb62b695",
+  "workflow_blob": "6004ad4ffbb202e2d38f3bd3b20c9bbfed7be8c9",
+  "run_id": 46562948417,
+  "job_id": 142354756650,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46562948417",
+  "artifact": {
+    "id": 15446831713,
+    "name": "airframe-documentation-2c085083b248b565e7db2fe409288e6fdb62b695-46562948417-1",
+    "size_in_bytes": 336069,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15446831713",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15446831713/zip",
+    "expired": false,
+    "created_at": "2026-12-01T02:42:24Z",
+    "expires_at": "2027-03-01T02:41:13Z",
+    "updated_at": "2026-12-01T02:42:24Z",
+    "digest": "sha256:b51902c08adaf6b1c8f7cab0bd245c6ead860e57ccd24c41bd4fe994cf8a999d",
+    "workflow_run": {
+      "id": 46562948417,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "research/pixelflyers-airframe-destruction-lab-001",
+      "head_sha": "2c085083b248b565e7db2fe409288e6fdb62b695"
+    }
+  },
+  "automated_result": {
+    "schema": "cybersand-airframe-documentation-v1",
+    "status": "passed",
+    "source_commit": "2c085083b248b565e7db2fe409288e6fdb62b695",
+    "comparison_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "companion_commit": "6a58311982941b75f46e22109a0829e5acb83c7e",
+    "source_unchanged": true,
+    "runtime_materialization_required": false,
+    "step_outcomes": {
+      "provider": "success",
+      "docs": "success",
+      "repository": "success",
+      "m11": "success",
+      "whitespace": "success",
+      "frozen": "success",
+      "focused": "success"
+    },
+    "checks": {
+      "provider": {
+        "status": "passed",
+        "errors": []
+      },
+      "docs": {
+        "status": "passed",
+        "documents": 201,
+        "canonical_claims": 361,
+        "local_links": 4717,
+        "heading_anchors": 826,
+        "questions": 33,
+        "errors": []
+      },
+      "repository": {
+        "status": "passed",
+        "errors": []
+      },
+      "m11": {
+        "status": "passed",
+        "records_checked": 18,
+        "source_hashes_checked": 28,
+        "errors": []
+      }
+    },
+    "retrieval": {
+      "frozen": {
+        "documents": 201,
+        "chunks": 2512,
+        "questions": 33,
+        "canonical_hit_at_1": 19,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7273,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "focused": {
+        "documents": 201,
+        "chunks": 2512,
+        "questions": 12,
+        "canonical_hit_at_1": 11,
+        "canonical_hit_at_k": 12,
+        "mrr_at_k": 0.9444,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      }
+    },
+    "qualification": "Source/documentation identity and lexical retrieval evidence; no runtime or factual-answer acceptance."
+  },
+  "review_scope": "First retrieved chunk against each preauthored expected-facts list. This is a source-bound manual/model review, not an automated answer-correctness metric or runtime qualification.",
+  "review_summary": {
+    "questions": 12,
+    "first_chunks_covering_expected_facts": 6,
+    "first_chunks_missing_expected_facts": 6,
+    "contradictions_detected": 0,
+    "canonical_top1_miss": [
+      "AF12"
+    ],
+    "incomplete_ids": [
+      "AF03",
+      "AF04",
+      "AF05",
+      "AF10",
+      "AF11",
+      "AF12"
+    ],
+    "gate_defects": [],
+    "changes_made": [],
+    "recommendation": "Preserve the successful documentation checks and lexical metrics while reporting these factual first-hit gaps. Consult the relevant canonical sections before answering; do not infer answer sufficiency from a document-path hit."
+  },
+  "review": [
+    {
+      "id": "AF01",
+      "query": "How can torn skin remain attached after wing spars stop carrying lift?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Material adjacency and authored structural support are separate.",
+        "Retained surface can have zero supported aerodynamic area; support does not silently reroute through skin."
+      ],
+      "top_path": "systems/cellular-airframe-structure.md",
+      "top_heading": "Cellular airframe structure and material custody > Material connectivity and structural support",
+      "coverage": "sufficient",
+      "note": "The first hit distinguishes four-neighbour material attachment from authored support, excludes skin/linkage structural bridges, and explains zero supported area despite retained skin.",
+      "retrieved_text": "Document: Cellular airframe structure and material custody\nPath: systems/cellular-airframe-structure.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: Opt-in native airframe-local structure, connectivity, damage, mass and material-return candidates; research branch only\ncanonical-for: [airframe-local-material-authority, airframe-local-connectivity, airframe-material-return]\nlast-reviewed: 2026-12-01\nSection: Cellular airframe structure and material custody > Material connectivity and structural support\n**Current:** two different local questions are answered by [`Model::rebuild`](../../native/include/cybersand/airframe_lab.hpp). Material connectivity traverses the four neighbours of each cell in `Custody::Airframe`. Skin, ribs, spars, engines and other solid roles can all connect material. The selected primary component contains an anchor whenever one survives. If several components contain anchors, the component with the most cells wins; equal-size choices retain the lowest-index component. If every anchor has been removed, the largest remaining component still has a deterministic primary identity, but no structural support can reach a lost anchor. Only cells in the primary component receive `attached = true`. Structural connectivity starts at surviving anchors in that primary component. It traverses load-bearing roles: Core, Spar, Rib, Engine, Payload and Gear. Skin and Linkage do not become load-bearing bridges. Skin and linkage support are then resolved through their authored support references. A cell can remain materially attached while its `supported` observation is false. The neutral fixtures author two wing spars and ribs, a tail spar, a fuselage skeleton and distinct control linkages. Fixture construction assigns deterministic nearest-skeleton support references once. Damage preserves those references. It does not let unsupported skin choose a convenient new spar after the original path has failed. This yields a useful negative control: cutting both spars at the wing root can leave a skin bridge and substantial visible wing area, while the supported aerodynamic area falls to zero. The [structure tests](../../native/tests/airframe_lab/test_structure.cpp) and [aerodynamic tests](../../native/tests/airframe_lab/test_aerodynamics.cpp) exercise that distinction. These support references are authored abstractions. They do not model bending directions, joint compliance, glue chemistry, deformation or finite-element stress. Four-neighbour material connectivity is a local geometric witness, not a general material-cohesion certificate. Downstream material/thermal systems must supply their own laws before a temperature or fire state can change structural strength. A region reports initial, current, attached and supported cell counts separately, alongside structural-cell counts, strength fraction, root connectivity, linkage connectivity and current centroid. `Custody::Airframe` expresses authority; it does not guarantee that every owned component remains attached to the primary aircraft. Detached components remain accounted in that custody until the breakup transaction can transfer them. Consumers must use attached/support observations when deciding flight contribution."
+    },
+    {
+      "id": "AF02",
+      "query": "Does losing the left wing reduce lift symmetrically on both sides?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Regional side, effective area and application points remain independent.",
+        "Final coefficients, atmosphere and propulsion remain downstream."
+      ],
+      "top_path": "research/pixelflyers-airframe-destruction-lab.md",
+      "top_heading": "PixelFlyers airframe destruction laboratory > Damage-to-aerodynamics contract",
+      "coverage": "sufficient",
+      "note": "Independent sides, retained/effective area and local force points are explicit; the untouched right wing and downstream atmosphere/coefficient/propulsion ownership are explicit.",
+      "retrieved_text": "Document: PixelFlyers airframe destruction laboratory\nPath: research/pixelflyers-airframe-destruction-lab.md\nauthority: current-documentation\ndocument-kind: research\nstatus: Current\nscope: AIRFRAME-DESTRUCTION-LAB-001 research donor, value interfaces, comparative evaluator and source-specific cloud qualification; no production or physical-owner acceptance\ncanonical-for: [airframe-destruction-lab-handoff, airframe-damage-to-aero-contract, airframe-crash-transition]\nlast-reviewed: 2026-12-01\nSection: PixelFlyers airframe destruction laboratory > Damage-to-aerodynamics contract\n[Native aerodynamics](../../native/include/cybersand/airframe_aerodynamics.hpp) consumes revision plus complete structural signature. A reset or reconstructed aircraft reusing a revision cannot inherit another geometry's cached coefficients. At most sixteen independently addressable regions are published. | Value | Meaning and downstream responsibility | | --- | --- | | Region ID, kind and side | Wings, tail, controls and engines remain independently addressable | | Reference, retained and effective area | Original shape, material still present and supported lifting area are distinct | | Lift point and drag point | Local application points; the motion owner supplies their transform | | Lift/stall modifiers | Explicit comparative geometry penalties; final coefficient law stays PixelFlyers-owned | | Drag coefficient and damage increment | Exposed-edge, scar and leading/trailing-edge proxies | | Control authority, root and linkage flags | Remaining material, structural support and control linkage can fail independently | | Engine thrust fraction | Structural availability for the downstream propulsion owner | | Mass, COM and polar inertia | Current native coherent-custody properties | Overlapping aileron/elevator/rudder regions add command forces without counting passive wing/tail area twice. Partial control damage scales area once. Left-wing loss does not symmetrically reduce the undamaged right wing. The neutral proxy accepts dynamic pressure, lift/drag axes, coefficients, angle of attack, stall angle and control commands. It returns a fixed sixteen-slot force array and total force/torque about native COM. Apply the individual forces at their points, or the central aggregate plus torque, once. Atmosphere sampling, final flight coefficients and propulsion remain downstream. The ordinary force forms follow [NASA lift](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/), [drag](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/) and [force application points](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/center-of-pressure/). Damage coefficients are authored laboratory proxies, not measured aircraft data. Unchanged native update is O(1); force sampling is O(regions), with no cell scan and no native allocation on its successful path. Changed geometry scans at most 4,096 cells by sixteen regions. The Godot dictionary/array bridge and damage transactions allocate; the native hot-path result does not qualify the complete host as allocation-free."
+    },
+    {
+      "id": "AF03",
+      "query": "Where is aircraft material held if small debris cannot enter the World?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Exclusive custody preserves counts and mass; blocked parcels remain pending.",
+        "Acknowledgement follows actual writes, with default material state bytes; paired durable stores are not crash-atomic."
+      ],
+      "top_path": "research/pixelflyers-airframe-destruction-lab.md",
+      "top_heading": "PixelFlyers airframe destruction laboratory > Breakup and source-motion custody",
+      "coverage": "incomplete",
+      "note": "The first hit says small pieces become pending parcels and excess large components remain accounted. It does not establish occupied-destination blocking, exclusive ledger custody, acknowledgement only after actual World writes, default condition bytes, or the absence of cross-store crash atomicity.",
+      "missing": [
+        "Blocked World destinations retain pending parcels",
+        "Exclusive custody and count/mass ledger",
+        "Actual-write acknowledgement",
+        "Default material condition bytes",
+        "No paired-store crash-atomic persistence"
+      ],
+      "retrieved_text": "Document: PixelFlyers airframe destruction laboratory\nPath: research/pixelflyers-airframe-destruction-lab.md\nauthority: current-documentation\ndocument-kind: research\nstatus: Current\nscope: AIRFRAME-DESTRUCTION-LAB-001 research donor, value interfaces, comparative evaluator and source-specific cloud qualification; no production or physical-owner acceptance\ncanonical-for: [airframe-destruction-lab-handoff, airframe-damage-to-aero-contract, airframe-crash-transition]\nlast-reviewed: 2026-12-01\nSection: PixelFlyers airframe destruction laboratory > Breakup and source-motion custody\nThe [breakup planner](../../native/include/cybersand/airframe_breakup.hpp) prepares a plan bound to host generation, revision and signature without moving matter. The consumer reserves real bodies, colliders and debris capacity, then commits that exact plan. Stale, replayed, tampered or incomplete reservations refuse without consuming the live structure. The sample promotion floor is twelve cells, with positive mass/inertia floors. A wing, tail, engine pod or payload can become one coherent body. Small sections become pending cellular parcels. Large sections exceeding reservation capacity remain explicitly deferred and accounted. No unbounded body creation occurs. Crash stages expose intact coherent, damaged coherent, structural failure, fragments and pending debris. They describe topology and custody rather than a single aircraft health value. The laboratory contact/impulse damage law produces at most 64 local edits; it is not finite-element fracture or calibrated crash energy absorption."
+    },
+    {
+      "id": "AF04",
+      "query": "When can a detached wing become a rigid body?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Plan binds generation, revision and signature; real capacity is reserved before commit.",
+        "The sample floor is twelve cells, eight live fragments and 128 aggregate native rectangles; excess is explicit."
+      ],
+      "top_path": "systems/cellular-airframe-structure.md",
+      "top_heading": "Cellular airframe structure and material custody > Material connectivity and structural support",
+      "coverage": "incomplete",
+      "note": "The first hit is a material-versus-support connectivity section. It mentions an eventual breakup transaction but omits admission identity, reservation, promotion floor and aggregate capacity.",
+      "missing": [
+        "Generation/revision/signature-bound plan",
+        "Real capacity reserved before commit",
+        "Twelve-cell sample floor",
+        "Eight live fragments",
+        "128 aggregate native rectangles",
+        "Explicit excess-capacity policy"
+      ],
+      "retrieved_text": "Document: Cellular airframe structure and material custody\nPath: systems/cellular-airframe-structure.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: Opt-in native airframe-local structure, connectivity, damage, mass and material-return candidates; research branch only\ncanonical-for: [airframe-local-material-authority, airframe-local-connectivity, airframe-material-return]\nlast-reviewed: 2026-12-01\nSection: Cellular airframe structure and material custody > Material connectivity and structural support\n**Current:** two different local questions are answered by [`Model::rebuild`](../../native/include/cybersand/airframe_lab.hpp). Material connectivity traverses the four neighbours of each cell in `Custody::Airframe`. Skin, ribs, spars, engines and other solid roles can all connect material. The selected primary component contains an anchor whenever one survives. If several components contain anchors, the component with the most cells wins; equal-size choices retain the lowest-index component. If every anchor has been removed, the largest remaining component still has a deterministic primary identity, but no structural support can reach a lost anchor. Only cells in the primary component receive `attached = true`. Structural connectivity starts at surviving anchors in that primary component. It traverses load-bearing roles: Core, Spar, Rib, Engine, Payload and Gear. Skin and Linkage do not become load-bearing bridges. Skin and linkage support are then resolved through their authored support references. A cell can remain materially attached while its `supported` observation is false. The neutral fixtures author two wing spars and ribs, a tail spar, a fuselage skeleton and distinct control linkages. Fixture construction assigns deterministic nearest-skeleton support references once. Damage preserves those references. It does not let unsupported skin choose a convenient new spar after the original path has failed. This yields a useful negative control: cutting both spars at the wing root can leave a skin bridge and substantial visible wing area, while the supported aerodynamic area falls to zero. The [structure tests](../../native/tests/airframe_lab/test_structure.cpp) and [aerodynamic tests](../../native/tests/airframe_lab/test_aerodynamics.cpp) exercise that distinction. These support references are authored abstractions. They do not model bending directions, joint compliance, glue chemistry, deformation or finite-element stress. Four-neighbour material connectivity is a local geometric witness, not a general material-cohesion certificate. Downstream material/thermal systems must supply their own laws before a temperature or fire state can change structural strength. A region reports initial, current, attached and supported cell counts separately, alongside structural-cell counts, strength fraction, root connectivity, linkage connectivity and current centroid. `Custody::Airframe` expresses authority; it does not guarantee that every owned component remains attached to the primary aircraft. Detached components remain accounted in that custody until the breakup transaction can transfer them. Consumers must use attached/support observations when deciding flight contribution."
+    },
+    {
+      "id": "AF05",
+      "query": "What happens when another impact splits an already moving fragment?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Contact uses the actual fragment transform and owner.",
+        "An incoherent remainder demotes without daughter bodies; old parcels keep their sealed release positions and velocities."
+      ],
+      "top_path": "systems/cellular-airframe-structure.md",
+      "top_heading": "Cellular airframe structure and material custody > Secondary damage to an existing fragment",
+      "coverage": "incomplete",
+      "note": "The first hit specifies the exact fragment owner, atomic demotion of an incoherent remainder, no child bodies and captured placement retention. It does not describe transforming an actual moving-fragment contact or explicitly freezing older parcel positions and velocities across later movement.",
+      "missing": [
+        "Actual contact transformed using the struck fragment pose",
+        "Previously emitted parcel positions and velocities stay immutable across later fragment motion"
+      ],
+      "retrieved_text": "Document: Cellular airframe structure and material custody\nPath: systems/cellular-airframe-structure.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: Opt-in native airframe-local structure, connectivity, damage, mass and material-return candidates; research branch only\ncanonical-for: [airframe-local-material-authority, airframe-local-connectivity, airframe-material-return]\nlast-reviewed: 2026-12-01\nSection: Cellular airframe structure and material custody > Secondary damage to an existing fragment\n**Current candidate source; later source-specific qualification is recorded below:** [`airframe_fragment_damage.hpp`](../../native/include/cybersand/airframe_fragment_damage.hpp) adds a conservative bounded policy around the raw native edit primitive. The core Model preserves exact fragment custody after raw edits, including a state whose remaining cells are disconnected. It does not independently decide how many physics bodies should replace that fragment. `inspect_fragment_integrity(model, id)` traverses only that fragment's cells within the 4,096-cell roster and reports its connected-component count. `apply_fragment_damage` requires the current host generation, exact revision/signature, one existing fragment ID and edits belonging only to that owner. It stages all edits and any ensuing demotion privately. | Post-edit fragment state | Accepted policy result | |---|---| | One connected remainder | Retain the fragment ID; the updated snapshot supplies shape and mass properties | | More than one connected remainder | Demote every remaining cell of that fragment to accounted pending debris and request retirement of its one body | | No remaining cells | Retire the empty body; the damage parcels already account for all its matter | | Identity, ownership, geometry, serial or debris-capacity failure | Refuse the entire event with zero committed changes and no body-retirement action | The policy creates no child rigid bodies. It deliberately uses a conservative cellular return when an existing fragment becomes incoherent; recursively promoting large daughter fragments would require separate general fragmentation ownership. The earlier impact parcels and the demoted remainder retain the same source-fragment provenance. Available pending-debris capacity is supplied by the caller. If the complete staged event cannot fit, both the initial cut and the demotion roll back. A failure on the second internal transition reports the original live revision, not a revision reached only in private scratch. The 128 exact-rectangle limit still applies while validating the initial cut; the helper does not bypass it because a possible later demotion would reduce geometry. A raw damaged-state restore can therefore require admission repair before creating its body. Calling the helper with no new edits demotes an already incoherent restored fragment through the same accounting contract. After an accepted result with `retire_body = true`, the host must remove or stop publishing that body before another simulation step and retain each parcel's captured release placement. A coherent result still requires a shape/mass refresh under the established physics owner. The [focused policy corpus](../../native/tests/airframe_lab/test_fragment_damage.cpp) covers a connected crack/corner loss, a severed dumbbell, atomic capacity refusal and retry, raw-state reconstruction repair, complete loss, wrong-owner edits, replay, revision exhaustion during staged demotion, exact collider capacity and repeated replacement/contact cycles. These tests are separate from the earlier"
+    },
+    {
+      "id": "AF06",
+      "query": "How do payload loss and damage change centre of mass and inertia?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Properties derive from material density and current coherent custody with square-cell inertia.",
+        "Strength-only cracks retain mass; recomputation occurs on state change, not each physics substep."
+      ],
+      "top_path": "systems/cellular-airframe-structure.md",
+      "top_heading": "Cellular airframe structure and material custody > Mass, centre of mass and inertia",
+      "coverage": "sufficient",
+      "note": "Existing material density, custody-specific properties, the square-cell 1/6 polar contribution, strength-only mass preservation and state-change rather than substep recomputation are all explicit.",
+      "retrieved_text": "Document: Cellular airframe structure and material custody\nPath: systems/cellular-airframe-structure.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: Opt-in native airframe-local structure, connectivity, damage, mass and material-return candidates; research branch only\ncanonical-for: [airframe-local-material-authority, airframe-local-connectivity, airframe-material-return]\nlast-reviewed: 2026-12-01\nSection: Cellular airframe structure and material custody > Mass, centre of mass and inertia\n[`detail::properties`](../../native/include/cybersand/airframe_lab.hpp) accumulates mass from each cell's existing material density and the configured mass scale. Each local cell is a unit square. For a component of cells with masses `m_i` and local centres `p_i`: ```text mass = sum(m_i) COM = sum(m_i * p_i) / mass inertia_about_COM = sum(m_i * (distance(p_i, COM)^2 + 1/6)) ``` The square's own polar moment is included. The implementation evaluates the equivalent origin-moment/parallel-axis expression and clamps numerical roundoff at zero. Parent and fragment properties are derived from their respective custody sets. Removed skin, an engine or an asymmetric payload therefore changes mass, centre of mass and inertia; a strength-only crack does not. Material density and mass scale are laboratory conventions until the flight and physics owners choose their physical unit mapping. Recalculation occurs when native state changes, not on every coherent-body physics substep. A body adapter must apply the resulting mass, centre of mass and inertia under the existing Rapier owner. The native Model does not move the body, modify solver state or preserve its momentum by itself. Component promotion uses the [breakup value contract](../../native/include/cybersand/airframe_breakup.hpp) to derive point velocities and momentum witnesses. Dropping a large section without updating the corresponding body properties is an integration error. The model has no fuel-consumption solver or arbitrary per-cell moving mass. Its current distributed-mass witnesses are actual material damage and fixture release. Adding consumable state or retained fuel mass requires an explicit versioned contract rather than an unaccounted change to the mass ledger."
+    },
+    {
+      "id": "AF07",
+      "query": "Can an aileron fail while some of its material remains?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Control authority depends on area, structural root and linkage.",
+        "Partial damage, severed linkage and complete loss are distinct; command surfaces do not double-count passive lift."
+      ],
+      "top_path": "research/pixelflyers-airframe-destruction-lab.md",
+      "top_heading": "PixelFlyers airframe destruction laboratory > Damage-to-aerodynamics contract",
+      "coverage": "sufficient",
+      "note": "The independent material/support/linkage failure flags, partial-damage area scaling and non-double-counted command surfaces support the expected distinction.",
+      "retrieved_text": "Document: PixelFlyers airframe destruction laboratory\nPath: research/pixelflyers-airframe-destruction-lab.md\nauthority: current-documentation\ndocument-kind: research\nstatus: Current\nscope: AIRFRAME-DESTRUCTION-LAB-001 research donor, value interfaces, comparative evaluator and source-specific cloud qualification; no production or physical-owner acceptance\ncanonical-for: [airframe-destruction-lab-handoff, airframe-damage-to-aero-contract, airframe-crash-transition]\nlast-reviewed: 2026-12-01\nSection: PixelFlyers airframe destruction laboratory > Damage-to-aerodynamics contract\n[Native aerodynamics](../../native/include/cybersand/airframe_aerodynamics.hpp) consumes revision plus complete structural signature. A reset or reconstructed aircraft reusing a revision cannot inherit another geometry's cached coefficients. At most sixteen independently addressable regions are published. | Value | Meaning and downstream responsibility | | --- | --- | | Region ID, kind and side | Wings, tail, controls and engines remain independently addressable | | Reference, retained and effective area | Original shape, material still present and supported lifting area are distinct | | Lift point and drag point | Local application points; the motion owner supplies their transform | | Lift/stall modifiers | Explicit comparative geometry penalties; final coefficient law stays PixelFlyers-owned | | Drag coefficient and damage increment | Exposed-edge, scar and leading/trailing-edge proxies | | Control authority, root and linkage flags | Remaining material, structural support and control linkage can fail independently | | Engine thrust fraction | Structural availability for the downstream propulsion owner | | Mass, COM and polar inertia | Current native coherent-custody properties | Overlapping aileron/elevator/rudder regions add command forces without counting passive wing/tail area twice. Partial control damage scales area once. Left-wing loss does not symmetrically reduce the undamaged right wing. The neutral proxy accepts dynamic pressure, lift/drag axes, coefficients, angle of attack, stall angle and control commands. It returns a fixed sixteen-slot force array and total force/torque about native COM. Apply the individual forces at their points, or the central aggregate plus torque, once. Atmosphere sampling, final flight coefficients and propulsion remain downstream. The ordinary force forms follow [NASA lift](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/), [drag](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/) and [force application points](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/center-of-pressure/). Damage coefficients are authored laboratory proxies, not measured aircraft data. Unchanged native update is O(1); force sampling is O(regions), with no cell scan and no native allocation on its successful path. Changed geometry scans at most 4,096 cells by sixteen regions. The Godot dictionary/array bridge and damage transactions allocate; the native hot-path result does not qualify the complete host as allocation-free."
+    },
+    {
+      "id": "AF08",
+      "query": "Is landing gear already a production material-backed assembly?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Two wheel bodies, two groove joints and two spring joints form a real articulation workload.",
+        "Each wheel has auxiliary mass0.25 outside native custody; material partition is needed, so gear remains LAB."
+      ],
+      "top_path": "research/pixelflyers-airframe-destruction-lab.md",
+      "top_heading": "PixelFlyers airframe destruction laboratory > Gear, water and environment seams",
+      "coverage": "sufficient",
+      "note": "Two wheel bodies, two groove joints and two damped springs are explicit, as are auxiliary mass 0.25 per wheel outside native custody, the missing material partition and LAB disposition.",
+      "retrieved_text": "Document: PixelFlyers airframe destruction laboratory\nPath: research/pixelflyers-airframe-destruction-lab.md\nauthority: current-documentation\ndocument-kind: research\nstatus: Current\nscope: AIRFRAME-DESTRUCTION-LAB-001 research donor, value interfaces, comparative evaluator and source-specific cloud qualification; no production or physical-owner acceptance\ncanonical-for: [airframe-destruction-lab-handoff, airframe-damage-to-aero-contract, airframe-crash-transition]\nlast-reviewed: 2026-12-01\nSection: PixelFlyers airframe destruction laboratory > Gear, water and environment seams\n[Landing gear](../../godot/scripts/airframe_lab/gear_fixture.gd) uses two actual wheel bodies, two groove joints and two damped-spring joints. Extension, retraction, hard landing and asymmetric collapse change the real articulation. Each wheel has auxiliary mass 0.25, separate from the native material ledger; native gear attachment cells stay in the parent. A production material-backed wheel partition needs explicit ownership, so this fixture remains **LAB**. The native 128-rectangle cap excludes the two auxiliary wheel colliders. Staging can temporarily hold old and new cohorts, so a downstream global allocator must reserve transient peak bodies as well as steady-state capacity. Ground specimens cover belly, nose, wingtip, cartwheel and high-speed impact. The ditching specimen uses a water plane, bounded impact edits and neutral buoyancy/damping for coherent and detached sections. It is not native cellular water, calibrated hydrodynamics or Pixelboats. Heat, burning, smoke, engine fire and flooding remain future event/value consumers. This branch exposes structural/material identity and local damage input without implementing their behaviour. Fuel consumption is not implemented; distributed mass changes are demonstrated by damage and payload release."
+    },
+    {
+      "id": "AF09",
+      "query": "Do the high-speed tests prove CCD prevents all tunnelling?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Twenty-seven specimens include thin walls, terrain, fragments and rotation.",
+        "Both disabled and enabled translation stopped; no incremental benefit or universal speed limit is established.",
+        "Requested mode2 is reported as effective mode1 by the selected backend."
+      ],
+      "top_path": "research/pixelflyers-airframe-destruction-lab.md",
+      "top_heading": "PixelFlyers airframe destruction laboratory > Source-specific qualification > Actual crash apparatus and CCD limits",
+      "coverage": "sufficient",
+      "note": "The passage includes 27 specimens, thin walls/terrain/detached sections/rotation, requested mode2 becoming effective mode1, successful disabled and enabled controls, and no incremental or universal-speed claim.",
+      "retrieved_text": "Document: PixelFlyers airframe destruction laboratory\nPath: research/pixelflyers-airframe-destruction-lab.md\nauthority: current-documentation\ndocument-kind: research\nstatus: Current\nscope: AIRFRAME-DESTRUCTION-LAB-001 research donor, value interfaces, comparative evaluator and source-specific cloud qualification; no production or physical-owner acceptance\ncanonical-for: [airframe-destruction-lab-handoff, airframe-damage-to-aero-contract, airframe-crash-transition]\nlast-reviewed: 2026-12-01\nSection: PixelFlyers airframe destruction laboratory > Source-specific qualification > Actual crash apparatus and CCD limits\nAt 513d4f8d the selected Rapier backend passed 656 crash/gear/water assertions per platform, alongside 194,057 native-bridge and 255 codec assertions. The crash apparatus used 1/60-second steps, 27 CCD specimens, five ground impact cases, gentle/hard gear landings, three water-plane cases and 64 teardown cycles. Translation speeds were 240, 2,000, 8,000 and 32,000 laboratory units per second against thin walls, one-cell terrain and detached sections. Rotating thin sections used angular speeds 8, 60 and 240. Highest-speed/rotation specimens remain **LAB**. Requested shape-cast mode 2 was reported as effective mode 1 by the backend. Both disabled and enabled translational controls stopped without observed tunnelling. This establishes neither an incremental CCD benefit nor a universal safe maximum speed. The dense water-plane negative case sank while a light fragment floated. Hard landing collapsed both gear legs and removed four joints; gentle landing retained them. Asymmetric collapse retained two joints and a detached moving wheel. These are actual physics workloads with explicitly neutral material and water assumptions. Across 2,901 crash-apparatus solve-and-flush samples, Linux p50/p95 was 31/68 microseconds and Windows was 69/116 microseconds. These exclude graphical rendering and do not turn the failing complete-host checkpoint into a pass."
+    },
+    {
+      "id": "AF10",
+      "query": "Does reconstructing damaged aircraft restore opaque solver internals?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Persistence uses native values, motions, per-parcel placements and gear state.",
+        "Strict validation rejects invalid rosters and extra solver fields; fresh geometry and bodies are rebuilt."
+      ],
+      "top_path": "systems/cellular-airframe-structure.md",
+      "top_heading": "Cellular airframe structure and material custody > Refusal and reconstruction invariants",
+      "coverage": "incomplete",
+      "note": "The first hit thoroughly covers native value validation, rederived geometry and exclusion of opaque solver state. Its final paragraph names host motions, parcel placements, attachment states and the session codec. It does not itself state the codec's extra-field rejection or concretely describe reconstructing fresh solver bodies.",
+      "missing": [
+        "Strict session-codec rejection of extra solver fields",
+        "Fresh coherent bodies rebuilt from admitted values"
+      ],
+      "retrieved_text": "Document: Cellular airframe structure and material custody\nPath: systems/cellular-airframe-structure.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: Opt-in native airframe-local structure, connectivity, damage, mass and material-return candidates; research branch only\ncanonical-for: [airframe-local-material-authority, airframe-local-connectivity, airframe-material-return]\nlast-reviewed: 2026-12-01\nSection: Cellular airframe structure and material custody > Refusal and reconstruction invariants\n`Model::restore` consumes application-owned `State` values. It revalidates the authored/current roster, material and strength definitions, custody, region/anchor/support references, serial uniqueness and capacity. It then derives connectivity, observations, geometry, mass and ledger again. It does not deserialize a cached component result, collider handle, Rapier body, contact manifold or opaque solver memory. The validation and mutation contracts preserve the following invariants: - Every originally empty slot remains empty, and every authored material cell has a valid exclusive custody category. - Airframe and Fragment cells have positive remaining strength and no parcel serial; Fragment cells have a nonzero admitted fragment ID. - Debris and Returned cells have zero remaining strength and a unique nonzero parcel serial below the next serial. Their fragment ID may remain as source provenance after its live body has disappeared. - Current strength never exceeds authored strength. Invalid support targets, support cycles, duplicate anchors/regions, invalid attachments and malformed bounds refuse reconstruction. - Revisions and generated IDs do not wrap. Capacity or exhaustion refusal preserves the previously accepted State and snapshot. - Derived exact geometry and count/mass accounting must pass before a candidate State becomes visible. - A component ID is meaningful only in its source snapshot. Body reservations additionally bind the host generation, revision and signature. - Reset, restore and World replacement require the host's normal generation and ownership reset. Native cell IDs alone cannot identify a lease from an abandoned physics session. The [structure corpus](../../native/tests/airframe_lab/test_structure.cpp) tests strict restore, damaged-state reconstruction, deterministic edit order, invalid input, refusal atomicity, analytic mass/inertia and custody transitions. The [scenario corpus](../../native/tests/airframe_lab/test_scenarios.cpp) runs the monoplane, unpowered glider, twin-engine proxy and heavy proxy through named damage specimens and repeats damage with existing fragment custody. Engine/payload release specimens cut the bounded exterior attachment seam, preserving the attachment's matter for a later transfer. Tail loss cuts the local row ahead of the tail, preserving a detached tail component. This avoids treating a removed marker cell as proof that every material path was severed. The unpowered glider explicitly refuses engine loss. The small monoplane nose engine may remain below promotion size; twin/heavy pods and the 12-cell payload fixtures provide coherent detachable candidates. These are specimen expectations, not general promotion laws. A native structural save is not sufficient to reconstruct a moving session. The host must also persist admitted application values for coherent body poses/velocities, outstanding parcel placements and attachment states, and reconstruct them through its normal physics owner. The [session codec](../../godot/scripts/airframe_lab/session_codec.gd) is the narrow value-validation seam. Actual World reconstruction remains a distinct material-state operation. Claims of exact whole-solver replay or"
+    },
+    {
+      "id": "AF11",
+      "query": "How often must structural and aerodynamic geometry be recomputed?",
+      "canonical_rank": 1,
+      "expected_facts": [
+        "Damage batches trigger bounded local rebuilds.",
+        "Unchanged native aero update is O(1), force sampling O(regions), keyed by revision plus signature.",
+        "Successful native force sampling is allocation-free; Godot copied values and damage transactions are not."
+      ],
+      "top_path": "systems/cellular-airframe-structure.md",
+      "top_heading": "Cellular airframe structure and material custody > Material connectivity and structural support",
+      "coverage": "incomplete",
+      "note": "The first hit explains connectivity but not the requested geometry cadence or aerodynamic hot-path costs.",
+      "missing": [
+        "Bounded rebuild once per damage batch",
+        "Unchanged native aerodynamic update O(1)",
+        "Force sampling O(regions)",
+        "Revision plus signature cache key",
+        "Successful native force sampling allocation-free; Godot values and damage transactions allocate"
+      ],
+      "retrieved_text": "Document: Cellular airframe structure and material custody\nPath: systems/cellular-airframe-structure.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: Opt-in native airframe-local structure, connectivity, damage, mass and material-return candidates; research branch only\ncanonical-for: [airframe-local-material-authority, airframe-local-connectivity, airframe-material-return]\nlast-reviewed: 2026-12-01\nSection: Cellular airframe structure and material custody > Material connectivity and structural support\n**Current:** two different local questions are answered by [`Model::rebuild`](../../native/include/cybersand/airframe_lab.hpp). Material connectivity traverses the four neighbours of each cell in `Custody::Airframe`. Skin, ribs, spars, engines and other solid roles can all connect material. The selected primary component contains an anchor whenever one survives. If several components contain anchors, the component with the most cells wins; equal-size choices retain the lowest-index component. If every anchor has been removed, the largest remaining component still has a deterministic primary identity, but no structural support can reach a lost anchor. Only cells in the primary component receive `attached = true`. Structural connectivity starts at surviving anchors in that primary component. It traverses load-bearing roles: Core, Spar, Rib, Engine, Payload and Gear. Skin and Linkage do not become load-bearing bridges. Skin and linkage support are then resolved through their authored support references. A cell can remain materially attached while its `supported` observation is false. The neutral fixtures author two wing spars and ribs, a tail spar, a fuselage skeleton and distinct control linkages. Fixture construction assigns deterministic nearest-skeleton support references once. Damage preserves those references. It does not let unsupported skin choose a convenient new spar after the original path has failed. This yields a useful negative control: cutting both spars at the wing root can leave a skin bridge and substantial visible wing area, while the supported aerodynamic area falls to zero. The [structure tests](../../native/tests/airframe_lab/test_structure.cpp) and [aerodynamic tests](../../native/tests/airframe_lab/test_aerodynamics.cpp) exercise that distinction. These support references are authored abstractions. They do not model bending directions, joint compliance, glue chemistry, deformation or finite-element stress. Four-neighbour material connectivity is a local geometric witness, not a general material-cohesion certificate. Downstream material/thermal systems must supply their own laws before a temperature or fire state can change structural strength. A region reports initial, current, attached and supported cell counts separately, alongside structural-cell counts, strength fraction, root connectivity, linkage connectivity and current centroid. `Custody::Airframe` expresses authority; it does not guarantee that every owned component remains attached to the primary aircraft. Detached components remain accounted in that custody until the breakup transaction can transfer them. Consumers must use attached/support observations when deciding flight contribution."
+    },
+    {
+      "id": "AF12",
+      "query": "Has the laboratory passed owner Windows flight-feel acceptance?",
+      "canonical_rank": 3,
+      "expected_facts": [
+        "No owner physical evaluation is available; hosted tests are source-specific cloud evidence.",
+        "Draft-HOLD remains; #820 owns integration and #825 owns physics architecture or their accepted successors."
+      ],
+      "top_path": "operations/local-build-and-validation.md",
+      "top_heading": "Local build and validation > Actor control prototype checks > Physical free-flight checks",
+      "coverage": "incomplete",
+      "note": "The first hit belongs to the separate 4LY actor-control flight programme. Its caution about physical acceptance must not be attributed as airframe evidence. The relevant airframe canonical document is rank3.",
+      "missing": [
+        "Airframe-specific lack of owner physical evaluation",
+        "Source-specific hosted evidence",
+        "Airframe Draft-HOLD disposition",
+        "PixelFlyers integration owner#820 and physics architecture owner#825 or successors"
+      ],
+      "retrieved_text": "Document: Local build and validation\nPath: operations/local-build-and-validation.md\nauthority: current-documentation\ndocument-kind: guide\nstatus: Current\nscope: Pinned source build entry points, Windows workspace wrappers, platform boundaries and freshness limits\ncanonical-for: [build-entry-points, dependency-pins, build-freshness]\nlast-reviewed: 2026-11-27\nSection: Local build and validation > Actor control prototype checks > Physical free-flight checks\nunmeasured platforms separately. These are reproduction instructions and fixture scopes, **not a statement that the current checkout has passed**. 4LY-002 [real-Rapier measured envelopes](../audits/2026-10-23-4ly002-measured-handling-qualification.md) pass their prospective criteria at the recorded prior implementation head, while new visual capture/final-head validation and human owner-feel acceptance remain separate. The literal `candidate_4ly002` must remain unchanged until a new measured identity is intentionally qualified; do not hand this candidate to learning as already accepted. The flight lab, qualified teacher, learned navigation, target-PC human feel and new Web runtime support have separate 4LY follow-up gates."
+    }
+  ]
+}

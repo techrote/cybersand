@@ -4,11 +4,15 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-01
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
+
+## PixelFlyers cellular airframe destruction — research donor
+
+Use the [native structural/material contract](systems/cellular-airframe-structure.md) and [damage-to-aero, breakup and source-bound handoff](research/pixelflyers-airframe-destruction-lab.md). [Draft #833](https://github.com/techrote/cybersand/pull/833) supplies selective donors to #820 or its successor; Rapier architecture stays with #825. Cloud results are distinct from unavailable physical owner acceptance. No production defaults change.
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 

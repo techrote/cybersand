@@ -4,11 +4,15 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-01
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## PixelFlyers airframe destruction laboratory — 2026-12-01
+
+**Current research source / Draft-HOLD:** [AIRFRAME-DESTRUCTION-LAB-001](../research/pixelflyers-airframe-destruction-lab.md), [Draft #833](https://github.com/techrote/cybersand/pull/833), supplies [native cellular structure and custody](../systems/cellular-airframe-structure.md), regional damage-to-aero values, reserved coherent breakup, actual World return, strict reconstruction and an isolated evaluator. Source-specific qualification distinguishes reusable primitives from lab coefficients, auxiliary gear mass and neutral water hooks. Integration remains #820 or its explicit successor; physics architecture remains #825 or its accepted successor. Production defaults and physical owner acceptance do not change.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

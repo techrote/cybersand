@@ -1,0 +1,102 @@
+name: Airframe destruction actual Rapier research
+on:
+  push:
+    branches: [research/pixelflyers-airframe-destruction-lab-001]
+    paths:
+      - 'native/include/cybersand/airframe*'
+      - 'godot/native_extension/airframe*'
+      - 'godot/scripts/airframe_lab/**'
+      - 'godot/tests/airframe_lab/**'
+      - 'godot/airframe_lab.tscn'
+      - 'tools/airframe_lab/**'
+      - '.github/workflows/airframe-destruction-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: airframe-runtime-${{ github.event_name }}-${{ github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore selected Rapier
+        run: git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+      - name: Build isolated native bridge and pinned engine
+        run: |
+          python3 tools/airframe_lab/bootstrap.py
+          python3 tools/airframe_lab/build.py --godot-cpp build/airframe-lab/toolchain/godot-cpp
+          python3 tools/airframe_lab/fetch_engine.py --output build/airframe-lab/engine
+          python3 tools/airframe_lab/stage_project.py
+      - name: Actual reconstruction and crash apparatus
+        run: |
+          python3 tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_linux.x86_64 --output build/airframe-lab/godot-results
+      - name: Render the actual evaluator under software OpenGL
+        env:
+          AIRFRAME_PRINT_PREVIEW: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+          python3 -m pip install Pillow==11.3.0
+          xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_linux.x86_64 --capture --output build/airframe-lab/render-results
+      - name: Retain source-bound runtime evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: airframe-runtime-linux-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/airframe-lab/build-receipt.json
+            build/airframe-lab/engine/engine-receipt.json
+            build/airframe-lab/*-results
+            build/airframe-lab/project
+          if-no-files-found: error
+          retention-days: 90
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore selected Rapier
+        run: git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --exclude=''
+      - name: Build isolated native bridge and pinned engine
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          python tools/airframe_lab/bootstrap.py
+          if errorlevel 1 exit /b 1
+          python tools/airframe_lab/build.py --godot-cpp build/airframe-lab/toolchain/godot-cpp
+          if errorlevel 1 exit /b 1
+          python tools/airframe_lab/fetch_engine.py --output build/airframe-lab/engine
+          if errorlevel 1 exit /b 1
+          python tools/airframe_lab/stage_project.py
+          if errorlevel 1 exit /b 1
+      - name: Actual reconstruction and crash apparatus
+        run: |
+          python tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_win64_console.exe --output build/airframe-lab/godot-results
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Assemble and qualify the private portable Windows evaluator
+        run: |
+          & tools/pubpres_final/prepare_windows_dependencies.ps1 -Output build/airframe-lab/windows-dependencies
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/airframe_lab/package_windows.py build --stage build/airframe-lab/project --engine-dir build/airframe-lab/engine --dependencies build/airframe-lab/windows-dependencies --qualification build/airframe-lab/godot-results/results.json --output build/airframe-lab/portable-stage --archive build/airframe-lab/airframe-windows.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/airframe_lab/package_windows.py qualify --archive build/airframe-lab/airframe-windows.zip --receipt build/airframe-lab/airframe-windows.receipt.json --extraction "build/airframe-lab/Fresh Extraction With Spaces" --output build/airframe-lab/package-results
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Retain source-bound runtime evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: airframe-runtime-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/airframe-lab/build-receipt.json
+            build/airframe-lab/engine/engine-receipt.json
+            build/airframe-lab/*-results
+            build/airframe-lab/project
+            build/airframe-lab/airframe-windows.zip
+            build/airframe-lab/airframe-windows.receipt.json
+          if-no-files-found: error
+          retention-days: 90

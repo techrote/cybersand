@@ -4,11 +4,15 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-01
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Destructible aircraft, spars and crash transition
+
+For skin/spar topology, loads, mass, exact shapes and actual World return, retrieve [cellular airframe structure](../systems/cellular-airframe-structure.md). For regional aerodynamic damage, breakup, controls, gear, ditching, CCD and cloud qualification, retrieve [the laboratory handoff](../research/pixelflyers-airframe-destruction-lab.md). [Focused questions](retrieval-questions-airframe-destruction.json) supplement the unchanged frozen general set. Research / Draft-HOLD; no owner physical acceptance.
 
 ## PUBPRES mainline convergence and ordinary Workbench
 

@@ -1,0 +1,62 @@
+name: Airframe destruction native research
+on:
+  push:
+    branches: [research/pixelflyers-airframe-destruction-lab-001]
+    paths:
+      - 'native/**'
+      - 'tools/airframe_lab/run_native.py'
+      - '.github/workflows/airframe-destruction-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: airframe-native-${{ github.event_name }}-${{ github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Provider policy and recovered native corpus
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 tools/airframe_lab/run_native.py --output build/airframe-lab/native
+      - name: Sanitized structure and aero
+        run: |
+          python3 tools/airframe_lab/run_native.py --suite structure --sanitize --output build/airframe-lab/structure-sanitized
+          python3 tools/airframe_lab/run_native.py --suite aerodynamics --sanitize --output build/airframe-lab/aerodynamics-sanitized
+          python3 tools/airframe_lab/run_native.py --suite breakup --sanitize --output build/airframe-lab/breakup-sanitized
+          python3 tools/airframe_lab/run_native.py --suite scenarios --sanitize --output build/airframe-lab/scenarios-sanitized
+          python3 tools/airframe_lab/run_native.py --suite fragment_damage --sanitize --output build/airframe-lab/fragment-damage-sanitized
+      - name: Preserve source-bound evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: airframe-native-linux-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/airframe-lab/**/*.json
+            build/airframe-lab/**/*.log
+          if-no-files-found: error
+          retention-days: 90
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Recovered native corpus on MSVC
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          python tools/airframe_lab/run_native.py --output build/airframe-lab/native
+          if errorlevel 1 exit /b 1
+      - name: Preserve source-bound evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: airframe-native-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/airframe-lab/**/*.json
+            build/airframe-lab/**/*.log
+          if-no-files-found: error
+          retention-days: 90
