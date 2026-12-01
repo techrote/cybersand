@@ -9,7 +9,7 @@ def main(args):
     args.output.mkdir(parents=True,exist_ok=False)
     log=args.output/"rendered.log"
     env=os.environ | {"PIXELFLYERS_RENDERED_EVIDENCE":str(args.output.resolve())}
-    command=[str(args.godot.resolve()),"--path",str(args.project.resolve()),"--rendering-method","gl_compatibility","--rendering-driver","opengl3_angle" if os.name=="nt" else "opengl3","--render-thread","safe","--script","res://tests/pixelflyers/test_flight_rendered.gd","--","--pixelflyers"]
+    command=[str(args.godot.resolve()),"--path",str(args.project.resolve()),"--rendering-method","gl_compatibility","--rendering-driver","opengl3_angle" if os.name=="nt" else "opengl3","--render-thread","safe","--audio-driver","Dummy","--script","res://tests/pixelflyers/test_flight_rendered.gd","--","--pixelflyers"]
     begun=time.monotonic()
     with log.open("w",encoding="utf-8") as stream:
         process=subprocess.run(command,stdout=stream,stderr=subprocess.STDOUT,env=env,timeout=300)
@@ -17,7 +17,11 @@ def main(args):
     if process.returncode != 0:
         print(text[-131072:])
         raise ValueError("Rendered application failed; original log retained")
-    reject_errors(text)
+    try:
+        reject_errors(text)
+    except ValueError:
+        print(text[-131072:])
+        raise
     receipt=json.loads((args.output/"receipt.json").read_text(encoding="utf-8"))
     if receipt.get("passed") is not True or receipt.get("source_commit")!=os.environ.get("CYBERSAND_SOURCE_REVISION") or len(receipt.get("captures",[]))!=8: raise ValueError("Rendered source/frames did not pass")
     native_name="cybersand_native.windows.x86_64.dll" if os.name=="nt" else "libcybersand_native.linux.x86_64.so"

@@ -208,7 +208,7 @@ static func read_named(label: String) -> Dictionary:
 	if not Setup._keys(metadata,MANIFEST_KEYS) or metadata.format != FORMAT \
 			or not Setup._integer(metadata.version,VERSION,VERSION) or metadata.encoding != ENCODING:
 		return _error("Unsupported material-baseline metadata or encoding.")
-	if not Setup._integer(metadata.width,512,2048) or not Setup._integer(metadata.height,512,2048) \
+	if not Setup._integer(metadata.width,512,8192) or not Setup._integer(metadata.height,512,8192) \
 			or not Setup._integer(metadata.byte_count,1,PLANE_LIMIT) or int(metadata.byte_count) != plane_size:
 		return _error("Material-baseline dimensions or byte count are invalid.")
 	var extent := Vector2i(int(metadata.width),int(metadata.height))

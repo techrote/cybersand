@@ -28,39 +28,39 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: pixelflyers-linux-runtime
-          run-id: 46539340273
+          run-id: 46544345901
           github-token: ${{ github.token }}
-          path: prior-checkpoint
+          path: prior-linux
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: pixelflyers-windows-evidence-46539340273
-          run-id: 46539340273
+          name: pixelflyers-windows-evidence-46544345901
+          run-id: 46544345901
           github-token: ${{ github.token }}
           path: prior-windows
-      - name: Inspect original prior checkpoint evidence, never qualify this source
+      - name: Inspect original a405 evidence, never qualify this source
         run: |
           python3 - <<'PY'
-          import base64, pathlib
-          for path in (
-              pathlib.Path("prior-checkpoint/evidence/pixelflyers-test_flight_workbench.log"),
-              pathlib.Path("prior-windows/pixelflyers-test_flight_workbench.log"),
-              pathlib.Path("prior-windows/rendered/rendered.log"),
-              pathlib.Path("prior-windows/rendered/receipt.json"),
-          ):
-              print("PRIOR_SOURCE_a8f989222c7a", path)
-              if not path.is_file():
-                  print("Missing original artifact member")
-                  continue
-              lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-              selected = set()
-              for i, line in enumerate(lines):
-                  if any(marker in line for marker in ("ERROR", "FAIL", "STAGE", "WAIT", "REPORT=", "WARNING")):
-                      selected.update(range(max(0, i-3), min(len(lines), i+12)))
-              if path.suffix == ".json":
-                  selected.update(range(len(lines)))
-              for i in sorted(selected):
-                  print(lines[i])
-          for name in ("flight-depot", "lab-0", "lab-4"):
+          import base64, json, pathlib
+          for path in (pathlib.Path("prior-windows/rendered/rendered.log"), pathlib.Path("prior-windows/rendered/receipt.json")):
+              print("PRIOR_SOURCE_a405ddf2", path)
+              text = path.read_text(encoding="utf-8", errors="replace")
+              for line in text.splitlines():
+                  if path.suffix == ".json" or any(marker in line for marker in ("ERROR", "WARNING", "PIXELFLYERS_RENDERED_RESULT")):
+                      print(line)
+          for root in (pathlib.Path("prior-linux/evidence"), pathlib.Path("prior-windows")):
+              path = root / "pixelflyers-test_aircraft_hydromechanics.log"
+              records = [json.loads(line.split("=", 1)[1]) for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("PIXELFLYERS_HYDROMECHANICS_REPORT=")]
+              for report in records:
+                  result = {key:report.get(key) for key in ("suite", "checks", "failures", "passed", "native_sha256", "sources")}
+                  result["artifact_root"] = str(root)
+                  result["source_commit"] = "a405ddf2d9e55c590f4df7759df9b8f3109c1920"
+                  result["cases"] = []
+                  for case in report["cases"]:
+                      compact = {key:case.get(key) for key in ("id", "ticks", "semantic_seconds", "initial", "end", "lifecycle", "maximum_wet_area", "wet_steps", "dry_after_wet", "readback_p50_usec", "readback_p95_usec", "initial_water", "final_water", "wall_seconds", "errors")}
+                      compact["impulse_oracles"] = [{key:sample.get(key) for key in ("tick", "velocity_error", "angular_velocity_error", "oracle_applicable", "first_nonzero_impulse")} for sample in case.get("application_samples", [])]
+                      result["cases"].append(compact)
+                  print("PIXELFLYERS_PRIOR_HYDRO", json.dumps(result, separators=(",", ":")))
+          for name in ("skyline-principal", "stratos-principal", "lab-4"):
               path = pathlib.Path("prior-windows/rendered") / (name + ".png")
               if path.is_file():
                   print("PIXELFLYERS_CAPTURE_BASE64", name, base64.b64encode(path.read_bytes()).decode("ascii"))

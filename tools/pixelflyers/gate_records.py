@@ -13,6 +13,7 @@ APPLICATION_RECORDS = {
     "pixelflyers/test_aircraft_native_coupling.gd": ("PIXELFLYERS_NATIVE_COUPLING ", None, None),
     "pixelflyers/test_aircraft_hydromechanics.gd": ("PIXELFLYERS_HYDROMECHANICS_REPORT=", "suite", "pixelflyers_actual_water_hydromechanics"),
     "pixelflyers/test_drop_weight.gd": ("PIXELFLYERS_DROP_WEIGHT_REPORT=", "suite", "pixelflyers_actual_drop_weight"),
+    "pixelflyers/test_world_persistence.gd": ("PIXELFLYERS_WORLD_PERSISTENCE_RESULT ", "schema", "pixelflyers-principal-binary-persistence-v1"),
     "pixelflyers/test_flight_mass_transition.gd": ("PIXELFLYERS_FLIGHT_MASS_REPORT=", "suite", "pixelflyers_live_flight_mass"),
     "pixelflyers/test_flight_routes.gd": ("PIXELFLYERS_FLIGHT_ROUTE_REPORT=", "suite", "pixelflyers_force_only_route_calibration"),
     "pixelflyers/test_material_flight.gd": ("PIXELFLYERS_MATERIAL_FLIGHT_REPORT=", "suite", "pixelflyers_native_material_flight"),
@@ -95,6 +96,24 @@ def application_result(suite: str, text: str) -> dict:
     successful_counts(result)
     if suite == "pixelflyers/test_flight_workbench.gd":
         need(result.get("principal_worlds_requested") is True, "Compact-only run cannot qualify principal worlds")
+    if suite == "pixelflyers/test_world_persistence.gd":
+        cases = result.get("cases", [])
+        need(isinstance(cases, list) and len(cases) == 2 and all(isinstance(row, dict) for row in cases),
+             "Both principal binary persistence cases are required")
+        expected = {(8192, 1024), (4096, 2048)}
+        observed = []
+        for row in cases:
+            extent = row.get("extent")
+            need(isinstance(extent, list) and len(extent) == 2 and all(type(side) is int for side in extent),
+                 "Principal persistence extent must be an exact integer pair")
+            observed.append(tuple(extent))
+            need(row.get("roundtrip") is True and type(row.get("cells")) is int and row["cells"] == 8388608 and
+                 type(row.get("payload_bytes")) is int and row["payload_bytes"] == 16777216 and
+                 type(row.get("file_bytes")) is int and 16777268 < row["file_bytes"] <= 16777268 + 1048576,
+                 "Principal persistence must execute complete binary payloads and bounded manifests")
+            need(all(isinstance(row.get(key), str) and re.fullmatch(r"[0-9a-f]{64}", row[key])
+                     for key in ("plane_sha256", "file_sha256")), "Principal persisted byte identities are missing")
+        need(set(observed) == expected, "Principal binary persistence extent is missing, repeated or substituted")
     return result
 
 

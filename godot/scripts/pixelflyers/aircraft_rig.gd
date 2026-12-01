@@ -164,6 +164,9 @@ func _publish_observation() -> void:
 	_observation["pixelflyers"] = {"model":str(rig_id),"flight_model":str(_aircraft_state.get("flight",{}).get("model","")),"forces":_flight_forces.duplicate(true),"atmosphere":_air_sample.duplicate(true),"structure":structure.mechanical_state(),"payload":_aircraft_state.get("payload",{}).duplicate(true),"payload_receipt":_cargo_receipt.duplicate(true),"mass":body.mass,"inertia":body.inertia,"center_of_mass":body.center_of_mass,"acceleration":_acceleration,"ballast":float(_aircraft_state.get("ballast",0.0)),"energy":float(_aircraft_state.get("energy",100.0)),"unlimited_energy":bool(_aircraft_state.get("unlimited_energy",true)),"trim":float(_aircraft_state.get("trim",0.0)),"glide":bool(_aircraft_state.get("glide",false)),"elapsed":float(_aircraft_state.get("elapsed",0.0)),"mass_revision":_mass_revision,"held":_held.duplicate(true)}
 	_observation.pixelflyers["leaking"] = compartment_leaking()
 	_observation.pixelflyers["environment_damage"] = bool(_aircraft_state.get("environment_damage",false))
+	_observation.pixelflyers["assistance"] = str(_aircraft_state.get("assistance","manual"))
+	_observation.pixelflyers["airbrake"] = bool(_aircraft_state.get("airbrake",false)) or bool(_held.get("airbrake",false))
+	_observation.pixelflyers["flaps"] = bool(_aircraft_state.get("flaps",false)) or bool(_held.get("flaps",false))
 
 func capture_aircraft_state() -> Dictionary:
 	var result := _aircraft_state.duplicate(true)

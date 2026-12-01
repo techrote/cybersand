@@ -2,6 +2,9 @@ extends VBoxContainer
 
 const FlightWorkbench = preload("res://scripts/pixelflyers/workbench_flight.gd")
 var pixel_flight = FlightWorkbench.new()
+var _flight_status := Label.new()
+var _flight_reset_button: Button
+var _flight_burst_button: Button
 const Setup = preload("res://scripts/workbench_setup.gd")
 const WaterComparisonScenes = preload("res://scripts/workbench_water_comparison_scenes.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
@@ -274,7 +277,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_fill_roster()
 	_button(row,"Play / Pause [P]",toggle_pause)
 	_button(row,"Step [.]",step_once)
-	_button(row,"Reset selected [R]",reset_selected)
+	_flight_reset_button = _button(row,"Reset selected [R]",reset_selected)
 	_button(row,"Restore start",restore_start)
 	_button(row,"New blank",new_canvas)
 	_button(row,"New from generator…",func() -> void: _generated_dialog.open_new())
@@ -327,7 +330,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_brush.value_changed.connect(func(value: float) -> void:
 		if not applied.is_empty(): applied.brush = maxi(2,int(value)))
 	_button(row,"Source at X/Y",func() -> void: place_source(Vector2i(entered_position())))
-	_button(row,"Burst [B]",burst)
+	_flight_burst_button = _button(row,"Burst [B]",burst)
 	_stream.text = "Stream ≤600 ticks"
 	_stream.focus_mode = Control.FOCUS_NONE
 	_stream.toggled.connect(stream)
@@ -417,6 +420,13 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
+	_flight_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_flight_status.max_lines_visible = 2
+	_flight_status.mouse_filter = Control.MOUSE_FILTER_PASS
+	_flight_status.add_theme_color_override("font_color",Color("a8e6ef"))
+	_flight_status.tooltip_text = "Aircraft measurements update from the physical owner. Altitude is above the canvas bottom, not terrain clearance. W/S thrust · A/D torque · Ctrl Pump · Space Unweight · Shift Brace · F Boost · Q/E trim · R airbrake · T flaps · V dispense · C collect · B ballast · G drop · P pause."
+	_flight_status.hide()
+	add_child(_flight_status)
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
@@ -2195,6 +2205,11 @@ func _process(_delta: float) -> void:
 	_status.text += " · pilot " + pilot_description()
 	_status.text += " · granular %s · active Water %s" % [gcr.get("response","pending"),_water_identity(context)]
 	_status.tooltip_text = _status.text
+	_flight_status.text = pixel_flight.hud()
+	_flight_status.visible = not _flight_status.text.is_empty()
+	var flight_keys: bool = pixel_flight.pilot_controls_active()
+	_flight_reset_button.text = "Reset selected" if flight_keys else "Reset selected [R]"
+	_flight_burst_button.text = "Material burst" if flight_keys else "Burst [B]"
 	water_spray.refresh(context)
 	equipment.refresh(context)
 	if _details.visible:

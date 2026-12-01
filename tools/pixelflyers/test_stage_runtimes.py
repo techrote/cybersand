@@ -64,6 +64,12 @@ class StagerTests(unittest.TestCase):
             result[key] = value
         if suite == "pixelflyers/test_flight_workbench.gd":
             result["principal_worlds_requested"] = True
+        if suite == "pixelflyers/test_world_persistence.gd":
+            result.update({"source_commit": self.source, "native_sha256": self.manifest["sha256"],
+                           "cases": [{"extent": extent, "roundtrip": True, "cells": 8388608,
+                                      "payload_bytes": 16777216, "file_bytes": 16777396,
+                                      "plane_sha256": "d" * 64, "file_sha256": "e" * 64}
+                                     for extent in ([8192, 1024], [4096, 2048])]})
         return prefix + json.dumps(result) + "\n"
 
     def application_receipt(self):
@@ -143,6 +149,31 @@ class StagerTests(unittest.TestCase):
         self.rewrite_log(index, self.application_log(suite).replace('"principal_worlds_requested": true',
                                                                   '"principal_worlds_requested": false'))
         with self.assertRaises(ValueError): self.verify_application()
+
+    def test_principal_binary_persistence_cannot_be_replaced_with_compact_or_partial_cases(self):
+        suite = "pixelflyers/test_world_persistence.gd"
+        index = next(i for i, row in enumerate(self.receipt["cases"]) if row["suite"] == suite)
+        prefix, _, _ = gate_records.APPLICATION_RECORDS[suite]
+        original = json.loads(self.application_log(suite)[len(prefix):])
+        for mode in ("missing", "repeated", "compact", "fractional", "empty", "payload", "file",
+                     "roundtrip", "hash", "source", "native", "missing_source", "missing_native"):
+            with self.subTest(mode=mode):
+                record = copy.deepcopy(original)
+                if mode == "missing": record["cases"].pop()
+                elif mode == "repeated": record["cases"][0] = record["cases"][1]
+                elif mode == "compact": record["cases"][0]["extent"] = [512, 512]
+                elif mode == "fractional": record["cases"][0]["extent"] = [8192.0, 1024.0]
+                elif mode == "empty": record["cases"][0]["cells"] = 0
+                elif mode == "payload": record["cases"][0]["payload_bytes"] -= 2
+                elif mode == "file": record["cases"][0]["file_bytes"] = 16777268
+                elif mode == "roundtrip": record["cases"][0]["roundtrip"] = False
+                elif mode == "hash": record["cases"][0]["plane_sha256"] = ""
+                elif mode == "source": record["source_commit"] = "c" * 40
+                elif mode == "native": record["native_sha256"] = "c" * 64
+                elif mode == "missing_source": record.pop("source_commit")
+                else: record.pop("native_sha256")
+                self.rewrite_log(index, prefix + json.dumps(record) + "\n")
+                with self.assertRaises(ValueError): self.verify_application()
 
     def native_receipt(self):
         compiler = self.evidence / "native-compiler.txt"

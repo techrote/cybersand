@@ -159,6 +159,9 @@ def verify_execution(directory, platform, manifest, source):
         result = gate_records.application_result(name,log.read_text(encoding="utf-8",errors="replace"))
         if "native_sha256" in result:
             need(result["native_sha256"]==manifest["sha256"],"Test-reported native runtime differs: "+name)
+        if name=="pixelflyers/test_world_persistence.gd":
+            need(result.get("source_commit")==source and result.get("native_sha256")==manifest["sha256"],
+                 "Principal binary persistence source/native identity is missing or differs")
     return {"receipt_sha256":gates.sha(directory/"qualification.json"), "suite_count":len(rows), "platform":platform,"source_commit":source,"native_sha256":manifest["sha256"]}
 
 def stage(args):

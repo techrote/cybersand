@@ -79,6 +79,47 @@ func installed() -> void:
 		experiment = {"id":str(_prepared_experiment.id),"tick":0,"running":false,"start_tick":0,"events":[],"last_event":-1}
 		_prepared_experiment = {}
 
+
+func pilot_controls_active() -> bool:
+	if workbench.host.paused: return false
+	return Aircraft.has_model(str(workbench.actor(workbench.applied,workbench.pilot_id()).get("model","")))
+
+func hud() -> String:
+	var session = workbench.host.physical_actor_session
+	if session==null: return ""
+	var id: int = workbench.pilot_id()
+	if id<=0: id = workbench.selected_id()
+	var slot: int = session.slot_for_instance(id)
+	if slot<0: return ""
+	var observation: Dictionary = session._view(slot,false)
+	var aircraft: Dictionary = observation.get("pixelflyers",{})
+	if aircraft.is_empty(): return ""
+	var body: Dictionary = workbench.body_state(id)
+	if body.is_empty(): return ""
+	var velocity: Vector2 = body.get("linear_velocity",Vector2.ZERO)
+	var position: Vector2 = body.get("position",Vector2.ZERO)
+	var cargo: Dictionary = aircraft.get("payload",{})
+	var structure: Dictionary = aircraft.get("structure",{})
+	var held: Dictionary = aircraft.get("held",{})
+	var flags: PackedStringArray = []
+	for item: Array in [["pump","PUMP"],["unweight","UNWEIGHT"],["brace","BRACE"],["dispense","DISPENSING"],["collect","COLLECTING"]]:
+		if bool(held.get(item[0],false)): flags.append(item[1])
+	for item: Array in [["glide","GLIDE"],["airbrake","AIRBRAKE"],["flaps","FLAPS"],["leaking","LEAKING"]]:
+		if bool(aircraft.get(item[0],false)): flags.append(item[1])
+	if not str(observation.get("fault","")).is_empty(): flags.append("STOPPED · "+str(observation.fault))
+	var entry: Dictionary = Aircraft.record(str(observation.get("model","")))
+	var energy := "unlimited" if bool(aircraft.get("unlimited_energy",true)) else "%.0f%%" % float(aircraft.get("energy",0.0))
+	var text := "%s · %s / %s · speed %.1f cells/s · altitude %.0f above bottom · mass %.2f · cargo %d/%d · energy %s · structure %d cells" % [
+		str(entry.get("name",observation.get("model","Aircraft"))),str(aircraft.get("flight_model","")),str(aircraft.get("assistance","manual")),
+		velocity.length(),float(workbench.host.world_extent.y)-position.y,float(aircraft.get("mass",0.0)),
+		int(cargo.get("stock",0)),int(cargo.get("capacity",0)),energy,int(structure.get("occupied_cells",0))]
+	var forces: Dictionary = aircraft.get("forces",{})
+	if not workbench.host.paused and bool(forces.get("boost_active",false)): flags.append("BOOST")
+	if forces.has("gravity_multiplier"): text += " · weight ×%.2f" % float(forces.gravity_multiplier)
+	if not flags.is_empty(): text += " · "+" / ".join(flags)
+	if workbench.host.paused: text += "\nP to fly · W/S thrust · A/D rotate · Ctrl Pump · Space Unweight · Flight Physics Lab for aircraft, worlds and experiments."
+	return text
+
 func snapshot() -> Dictionary:
 	var host = workbench.host
 	var session = host.physical_actor_session

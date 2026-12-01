@@ -18,6 +18,7 @@ SUITES = [
     ("pixelflyers/test_aircraft_native_coupling.gd",120),
     ("pixelflyers/test_flight_mass_transition.gd",120),
     ("pixelflyers/test_drop_weight.gd",120),
+    ("pixelflyers/test_world_persistence.gd",120),
     ("pixelflyers/test_flight_routes.gd",120),
     ("pixelflyers/test_aircraft_hydromechanics.gd",180),
     ("pixelflyers/test_material_flight.gd",120),

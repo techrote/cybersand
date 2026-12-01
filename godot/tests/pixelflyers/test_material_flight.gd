@@ -2,6 +2,8 @@ extends SceneTree
 # Native cells -> occupied aerodynamic region/centroid -> actual Rapier motion.
 const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
+const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
+const MassSync = preload("res://scripts/pixelflyers/mass_properties_sync.gd")
 const DT: float = 1.0 / 60.0
 var failures: Array[String] = []
 var assertions: int = 0
@@ -60,6 +62,7 @@ func body_fixture(snapshot: Dictionary) -> RigidBody2D:
 		collider.position = rectangle.center
 		body.add_child(collider)
 	root_owner.add_child(body)
+	check(MassSync.synchronize(body),"material fixture uses production custom mass synchronization")
 	PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(160,0))
 	return body
 
@@ -123,26 +126,56 @@ func material_point_velocity(state: Dictionary, point: Vector2) -> Vector2:
 	var radius: Vector2 = (point-Vector2(state.center_of_mass)).rotated(float(state.angle))
 	return Vector2(state.velocity)+Vector2(-radius.y,radius.x)*float(state.angular_velocity)
 
-func live_geometry_change() -> Dictionary:
+func compound_controls(tick: int) -> Dictionary:
+	var both: bool = tick >= 720 and tick < 750
+	return {"thrust":0.55,"glide":false,"trim":0.1,
+		"boost":tick==180 or tick==600,
+		"pump":(tick>=180 and tick<240) or both,
+		"unweight":(tick>=480 and tick<540) or both,
+		"brace":(tick>=170 and tick<260) or (tick>=480 and tick<620)}
+
+func live_geometry_change(compound: bool = false) -> Dictionary:
 	var structure: RefCounted = structure_fixture()
 	var original: Dictionary = structure.snapshot()
 	var body := body_fixture(original)
 	var model := Flight.new()
 	var profile := Flight.default_profile("surfaces")
-	profile.max_thrust = 0.0
+	profile.max_thrust = float(original.mass)*60.0 if compound else 0.0
 	var scale: float = float(original.mass)/2.0
 	for surface: Dictionary in profile.surfaces: surface.area = float(surface.area)*scale
 	profile.body_drag_area = float(profile.body_drag_area)*scale
 	check(model.configure(profile),"live modification uses the same flight model")
+	# Separate diagnostic samples must not consume extra control timesteps on
+	# the actual flown model during the cut. Both use the production evaluator.
+	var diagnostic_model := Flight.new()
+	check(diagnostic_model.configure(profile),"geometry force diagnostic uses production evaluator")
+	var atmosphere := Atmosphere.new()
+	var weather: Dictionary = Atmosphere.preset("storm",Vector2(8192,1024))
+	weather.seed = 17
+	if compound:check(atmosphere.configure(weather),"compound geometry run configures actual seeded storm")
 	var field := {"valid":true,"density":1.0,"wind":Vector2(12,-8)}
 	var change := {}
 	var trace: Array = []
 	var current := observe(body)
 	var maximum_omega := 0.0
+	var maximum_speed := 0.0
+	var maximum_linear_step_error := 0.0
+	var maximum_angular_step_error := 0.0
+	var expected_material_mass: float = float(original.mass)
+	var wind_changes := 0
+	var previous_wind := Vector2.ZERO
+	var observed: Dictionary = {"boost":false,"pump":false,"unweight":false,"both":false,"brace":false,"cut_during_boost_and_pump":false}
 	for tick: int in range(900):
+		var controls: Dictionary = compound_controls(tick) if compound else {"glide":true}
+		if compound:
+			field = atmosphere.sample(current.position,tick*DT)
+			check(bool(field.valid),"compound storm sample is admitted")
+			if tick>0 and Vector2(field.wind)!=previous_wind:wind_changes+=1
+			previous_wind=field.wind
+		var diagnostic_controls: Dictionary = {"glide":true,"trim":float(controls.get("trim",0.0))}
 		if tick==180:
 			var before: Dictionary = current.duplicate(true)
-			var before_force := model.advance(before,{"glide":true},field,DT,structure.mechanical_state())
+			var before_force := diagnostic_model.advance(before,diagnostic_controls,field,DT,structure.mechanical_state())
 			var removed: Dictionary = structure.remove_rect(Rect2i(25,5,11,3))
 			check(removed.accepted and removed.changed_cells==33,"mid-flight edit removes actual native wing cells")
 			var geometry: Dictionary = structure.snapshot()
@@ -163,9 +196,11 @@ func live_geometry_change() -> Dictionary:
 			body.mass = geometry.mass
 			body.inertia = geometry.inertia
 			body.center_of_mass = geometry.center_of_mass
+			check(MassSync.synchronize(body),"live material fixture synchronizes actual custom solver properties")
+			expected_material_mass = float(geometry.mass)
 			PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,corrected)
 			current = observe(body)
-			var after_force := model.advance(current,{"glide":true},field,DT,structure.mechanical_state())
+			var after_force := diagnostic_model.advance(current,diagnostic_controls,field,DT,structure.mechanical_state())
 			check(Vector2(before.position).distance_to(current.position)<0.000001
 				and absf(float(before.angle)-float(current.angle))<0.000001,"live collider edit preserves pose")
 			check(absf(float(before.angular_velocity)-float(current.angular_velocity))<0.000001,"live edit preserves angular velocity")
@@ -205,8 +240,31 @@ func live_geometry_change() -> Dictionary:
 				"collider_count":body.get_child_count(),"point_velocity_error":maximum_error,
 				"linear_momentum_error":linear_error,"angular_momentum_error":angular_error,
 				"momentum_scope":"remaining rigid body and pending parcels assigned pre-cut material-point velocity; not at-rest World transfer"}
-		var force := model.advance(current,{"glide":true},field,DT,structure.mechanical_state())
+		var force := model.advance(current,controls,field,DT,structure.mechanical_state())
 		check(force.valid,"live edited geometry produces admitted forces")
+		if compound:
+			var pump: bool = bool(controls.get("pump",false))
+			var unweight: bool = bool(controls.get("unweight",false))
+			var multiplier: float = 2.0 if pump and not unweight else (0.2 if unweight and not pump else 1.0)
+			check(absf(float(force.gravity_multiplier)-multiplier)<0.000001,
+				"compound loading uses exact local gravity multiplier")
+			check(absf(body.mass-expected_material_mass)<0.000001 and float(force.mass)==body.mass
+				and float(force.inertia)==body.inertia,"compound controls preserve actual native inertial properties")
+			check((Vector2(force.total_force)-Vector2(force.gravity_modifier)).length()<=body.mass*float(profile.max_acceleration)+0.01
+				and absf(float(force.total_torque))<=body.inertia*float(profile.max_angular_acceleration)+0.01,
+				"compound material/weather actuation remains within physical acceleration bounds")
+			observed.boost = bool(observed.boost) or bool(force.boost_active)
+			observed.pump = bool(observed.pump) or (pump and not unweight)
+			observed.unweight = bool(observed.unweight) or (unweight and not pump)
+			observed.both = bool(observed.both) or (pump and unweight)
+			observed.brace = bool(observed.brace) or bool(controls.get("brace",false))
+			if tick==180:
+				observed.cut_during_boost_and_pump = bool(force.boost_active) and pump
+				change["applied_force_at_cut"]=force.duplicate(true)
+				change["atmosphere_at_cut"]=field.duplicate(true)
+				change["controls_at_cut"]=controls.duplicate(true)
+		var expected_velocity: Vector2 = Vector2(current.velocity)+(Vector2(force.total_force)/body.mass+Vector2(0.0,156.0))*DT
+		var expected_omega: float = float(current.angular_velocity)+float(force.total_torque)/body.inertia*DT
 		PhysicsServer2D.body_set_constant_force(body.get_rid(),force.total_force)
 		PhysicsServer2D.body_set_constant_torque(body.get_rid(),force.total_torque)
 		ClassDB.class_call_static(&"RapierPhysicsServer2D",&"space_step",root_owner.get_world_2d().space,DT)
@@ -217,9 +275,27 @@ func live_geometry_change() -> Dictionary:
 		check(Vector2(current.position).is_finite() and Vector2(current.velocity).is_finite()
 			and is_finite(float(current.angular_velocity)),"physical motion remains finite through live geometry change")
 		maximum_omega = maxf(maximum_omega,absf(float(current.angular_velocity)))
-		if tick%60==59: trace.append({"tick":tick+1,"state":current.duplicate(true),"lift":force.lift,"aero_torque":force.aerodynamic_torque})
-	var result := {"case":"live_wing_removal","steps":900,"semantic_seconds":15.0,"change":change,
-		"end":current,"trace":trace,"max_angular_speed":maximum_omega,"geometry_rebuilds":structure.mechanical_state().geometry_rebuilds}
+		maximum_speed = maxf(maximum_speed,Vector2(current.velocity).length())
+		if compound:
+			maximum_linear_step_error = maxf(maximum_linear_step_error,Vector2(current.velocity).distance_to(expected_velocity))
+			maximum_angular_step_error = maxf(maximum_angular_step_error,absf(float(current.angular_velocity)-expected_omega))
+		if tick%60==59 or tick in [180,201,240,480,540,600,620,720,750]:
+			trace.append({"tick":tick+1,"state":current.duplicate(true),"lift":force.lift,"aero_torque":force.aerodynamic_torque,
+				"thrust":force.thrust,"gravity_multiplier":force.gravity_multiplier,"boost_active":force.boost_active,
+				"controls":controls,"wind":field.wind,"density":field.density})
+	if compound:
+		for event: String in observed:check(bool(observed[event]),"compound physical witness exercised "+event)
+		check(wind_changes>800,"compound material flight samples changing seeded storm throughout")
+		check(maximum_linear_step_error<0.002 and maximum_angular_step_error<0.001,
+			"actual compound force steps agree with current F*dt/m and torque*dt/I after material change")
+		var ledger: Dictionary=structure.snapshot()
+		check(int(ledger.pending_material_cells)==33 and absf(float(ledger.mass_balance_error))<0.000001,
+			"compound forces do not duplicate or discard cut native material")
+	var result := {"case":"compound_geometry_controls_storm" if compound else "live_wing_removal","steps":900,"semantic_seconds":15.0,"change":change,
+		"end":current,"trace":trace,"max_angular_speed":maximum_omega,"max_speed":maximum_speed,"geometry_rebuilds":structure.mechanical_state().geometry_rebuilds,
+		"controls_observed":observed if compound else {},"wind_changes":wind_changes,
+		"maximum_linear_step_error":maximum_linear_step_error,"maximum_angular_step_error":maximum_angular_step_error,
+		"atmosphere_configuration":weather if compound else {},"flight_configuration":profile}
 	check(int(result.geometry_rebuilds)==2,"mid-flight edit causes one bounded geometry cache revision")
 	body.free()
 	return result
@@ -260,13 +336,18 @@ func run() -> void:
 	check(damaged.geometry_rebuilds <= 2 and intact.geometry_rebuilds <= 1, "unchanged geometry does not rescan every flight tick")
 	await process_frame
 	var live := live_geometry_change()
-	cases = [intact, damaged, live]
+	await process_frame
+	var compound := live_geometry_change(true)
+	cases = [intact, damaged, live, compound]
 	root_owner.free()
 	var report: Dictionary = {"suite": "pixelflyers_native_material_flight", "engine": Engine.get_version_info().string,
 		"physics_engine": "Rapier2D", "assertions": assertions, "failures": failures, "passed": failures.is_empty(), "cases": cases,
 		"scope": "actual native aircraft cells and Rapier flight; no main native cellular World or rendered Workbench",
 		"flight_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/flight_model.gd"),
 		"structure_adapter_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/aircraft_structure.gd"),
+		"atmosphere_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/atmosphere.gd"),
+		"mass_sync_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/mass_properties_sync.gd"),
+		"test_source_sha256": FileAccess.get_sha256("res://tests/pixelflyers/test_material_flight.gd"),
 		"native_runtime_sha256": FileAccess.get_sha256("res://addons/cybersand_native/bin/" + ("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"))}
 	report = json_value(report)
 	var output_path: String = OS.get_environment("PIXELFLYERS_FLIGHT_REPORT")

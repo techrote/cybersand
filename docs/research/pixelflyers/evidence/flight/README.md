@@ -282,3 +282,38 @@ are observed Linux executor measurements, not owner-hardware frame-rate claims.
 
 See `docs/systems/pixelflyers-hydromechanics.md` for force ownership, approximation
 limits, and the single-application receipt contract.
+
+
+## Compound geometry and flight controls — qualification pending
+
+A targeted extension to `test_material_flight.gd` closes a previously uncovered
+combination. The original live wing-removal case used constant wind and no
+propulsion; the sustained hover case exercised gusts and loading controls with
+unchanged geometry; the general Boost stress case evaluated forces without a
+physical body.
+
+The new `compound_geometry_controls_storm` case executes 900 actual Rapier steps
+with the existing native material aircraft. After 180 completed steps, it removes
+the same 33 real wing cells while Boost and Pump are active, then exercises
+Unweight, simultaneous Pump/Unweight, and Brace in a seed-17 storm sampled from
+the production atmosphere. It preserves the original pose, material-point
+velocity, mass ledger, aerodynamic-change and exactly-two geometry-rebuild
+oracles. Every physical force step is compared with the independent current-mass
+`F*dt/m` and `torque*dt/I` equations, including base gravity. Loading controls
+must not change actual inertial mass or inertia. The independent force tolerances
+are the existing one-step flight-physics tolerances, 0.002 cells/s and 0.001 rad/s;
+no existing assertion is weakened.
+
+Geometry force snapshots use a separate instance of the production evaluator so
+inspection does not consume extra Boost/control timesteps on the actual flown
+model. The direct Rapier material fixture also uses the production custom mass
+synchronization helper after creation and the admitted geometry edit. The strict
+first-impulse and payload-transition suites remain independent tests of the
+production rig's own synchronization call sites.
+
+This extension is prepared source, pending isolated Linux and extracted Windows
+execution. Its terminal report retains the existing suite/prefix and records the
+new case, control overlap, changing wind samples, maximum step-oracle errors,
+exact source hashes and bounded trace. It does not allocate the main cellular
+World or claim rendered Workbench, full-world traversal, environmental transfer
+or owner-hardware performance.
