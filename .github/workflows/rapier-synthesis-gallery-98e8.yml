@@ -1,0 +1,144 @@
+name: Rapier synthesis retained gallery 98e8
+
+on:
+  push:
+    branches: [diagnostic/rapier-synthesis-gallery-98e8]
+    paths: ['.github/workflows/rapier-synthesis-gallery-98e8.yml']
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  inspect-retained-gallery:
+    if: github.ref == 'refs/heads/diagnostic/rapier-synthesis-gallery-98e8'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify and emit six exact retained PNGs
+        env:
+          GH_ACTIONS_READ_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import http.client
+          import io
+          import json
+          import os
+          from pathlib import PurePosixPath
+          import struct
+          import urllib.parse
+          import urllib.request
+          import zipfile
+          
+          SOURCE = "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+          ARTIFACT = 15443622639
+          RUN = 46555902066
+          EXPECTED = "17deded9137e3de6ff8278af4a230ec255180692f382c41b462d1ac516a07389"
+          EXPECTED_BYTES = 2221899
+          CASES = ["bodies", "terrain", "fragments", "mechanism", "vehicle", "breakup"]
+          MAX_ARCHIVE = 16 * 1024 * 1024
+          
+          def api(suffix):
+              connection = http.client.HTTPSConnection("api.github.com", timeout=60)
+              connection.request("GET", "/repos/techrote/cybersand/actions/artifacts/" + str(ARTIFACT) + suffix,
+                  headers={"Authorization": "Bearer " + os.environ["GH_ACTIONS_READ_TOKEN"],
+                           "Accept": "application/vnd.github+json", "User-Agent": "CyberSand-retained-gallery"})
+              response = connection.getresponse()
+              status, headers = response.status, dict(response.getheaders())
+              body = response.read(MAX_ARCHIVE + 1)
+              connection.close()
+              if len(body) > MAX_ARCHIVE:
+                  raise RuntimeError("API response exceeded the bounded reader")
+              return status, headers, body
+          
+          status, _, body = api("")
+          if status != 200:
+              raise RuntimeError("Artifact metadata HTTP " + str(status))
+          metadata = json.loads(body)
+          if (metadata["id"] != ARTIFACT or metadata["workflow_run"]["head_sha"] != SOURCE
+                  or metadata["workflow_run"]["id"] != RUN or metadata["size_in_bytes"] != EXPECTED_BYTES
+                  or metadata["digest"] != "sha256:" + EXPECTED):
+              raise RuntimeError("Retained artifact identity differs from the declared source")
+          
+          status, headers, _ = api("/zip")
+          if status != 302:
+              raise RuntimeError("Artifact redirect HTTP " + str(status))
+          location = next(value for key, value in headers.items() if key.lower() == "location")
+          if urllib.parse.urlsplit(location).scheme != "https":
+              raise RuntimeError("Artifact redirect is not HTTPS")
+          # A new unauthenticated request: never forward the GitHub token to storage.
+          with urllib.request.urlopen(location, timeout=120) as stream:
+              payload = stream.read(MAX_ARCHIVE + 1)
+          if len(payload) != EXPECTED_BYTES or hashlib.sha256(payload).hexdigest() != EXPECTED:
+              raise RuntimeError("Retained artifact bytes failed the pinned identity check")
+          
+          images = []
+          with zipfile.ZipFile(io.BytesIO(payload)) as bundle:
+              if bundle.testzip() is not None:
+                  raise RuntimeError("Retained ZIP integrity failed")
+              names = [name for name in bundle.namelist()
+                       if tuple(PurePosixPath(name).parts[-2:]) == ("layout", "capture.json")]
+              if len(names) != 1 or bundle.getinfo(names[0]).file_size > MAX_ARCHIVE:
+                  raise RuntimeError("Expected one bounded layout/capture.json")
+              capture_bytes = bundle.read(names[0])
+              capture = json.loads(capture_bytes)
+              if (capture.get("ok") is not True or capture["source"]["head"] != SOURCE
+                      or capture["source_after"]["head"] != SOURCE
+                      or capture["source"]["sha256"] != capture["source_after"]["sha256"]
+                      or capture["process"]["status"] != "pass"):
+                  raise RuntimeError("Capture is not a successful unchanged-source record")
+              expected_sources = {
+                  "godot/scripts/rapier_synthesis_workshop.gd":
+                      "f0d319b55fd7b1bce9a139ee969b911519f90ec6b4054f223ede2ef12c28144e",
+                  "godot/tests/test_rapier_synthesis_evaluator.gd":
+                      "2b0d4d6b190929c4e0b49632a400a4d107d57d409b4e39056c5fc856552a4a36",
+              }
+              if any(capture["source"]["sha256"].get(name) != digest for name, digest in expected_sources.items()):
+                  raise RuntimeError("Captured evaluator source differs from the qualified fixture")
+              records = capture["images"]
+              if len(records) != 6 or {item["specimen"] for item in records} != set(CASES):
+                  raise RuntimeError("Capture does not contain six distinct declared specimens")
+              for case in CASES:
+                  item = next(value for value in records if value["specimen"] == case)
+                  name = item["path"]
+                  if (PurePosixPath(name).name != name or "/" in name or "\\" in name
+                          or not name.endswith(".png")):
+                      raise RuntimeError("Non-local image name")
+                  original_path = str(PurePosixPath(names[0]).parent / name)
+                  if bundle.getinfo(original_path).file_size > 5 * 1024 * 1024:
+                      raise RuntimeError("PNG exceeds the bounded reader")
+                  png = bundle.read(original_path)
+                  digest = hashlib.sha256(png).hexdigest()
+                  if (len(png) < 24 or png[:8] != b"\x89PNG\r\n\x1a\n" or png[12:16] != b"IHDR"
+                          or struct.unpack(">II", png[16:24]) != (1920, 1080)
+                          or (item["width"], item["height"]) != (1920, 1080)
+                          or len(png) != item["bytes"] or digest != item["sha256"]):
+                      raise RuntimeError("PNG bytes differ from capture receipt: " + case)
+                  images.append({"specimen": case, "original_path": original_path, "path": name,
+                                 "sha256": digest, "bytes": len(png), "width": 1920, "height": 1080,
+                                 "png_base64": base64.b64encode(png).decode("ascii")})
+          
+          print("RAPIER_GALLERY_IDENTITY " + json.dumps({
+              "source": SOURCE, "artifact": ARTIFACT, "run": RUN,
+              "artifact_sha256": EXPECTED, "artifact_bytes": len(payload),
+              "capture_json_sha256": hashlib.sha256(capture_bytes).hexdigest(),
+              "renderer": capture["process"]["terminal_report"].get("renderer"),
+              "scope": "Exact retained Linux software-renderer layout bytes; no physics rerun or owner acceptance",
+              "owner_physical_acceptance": False,
+          }), flush=True)
+          for item in images:
+              encoded = item.pop("png_base64")
+              chunks = [encoded[index:index + 24000] for index in range(0, len(encoded), 24000)]
+              print("RAPIER_GALLERY_PNG " + json.dumps({**item, "chunks": len(chunks)}), flush=True)
+              for index, chunk in enumerate(chunks):
+                  print("RAPIER_GALLERY_CHUNK " + json.dumps({
+                      "specimen": item["specimen"], "index": index, "count": len(chunks), "base64": chunk
+                  }), flush=True)
+          print("RAPIER_GALLERY_END " + json.dumps({
+              "ok": True, "source": SOURCE, "count": len(images), "owner_physical_acceptance": False
+          }), flush=True)
+          PY
