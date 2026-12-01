@@ -214,8 +214,12 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		var id: String = str(surface.id)
 		var fraction: float = float(material.get("surface_availability", {}).get(id, 1.0))
 		var local_offset: Vector2 = _vector(surface.offset)
+		var retained_fraction: float = fraction
 		if material_surfaces.has(id):
-			fraction = float(material_surfaces[id].area_fraction)
+			retained_fraction = float(material_surfaces[id].area_fraction)
+			# #833 distinguishes occupied material from supported lifting material.
+			# Until its native owner is adopted, #820 supplies only occupied area.
+			fraction = float(material_surfaces[id].get("supported_fraction", retained_fraction))
 			local_offset = material_surfaces[id].center
 		var material_center: Vector2 = local_offset
 		if _profile.model == "lumped" and bool(_profile.lumped_at_center_of_mass):
@@ -243,7 +247,7 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		drag_force += drag
 		force_entries.append({"force": lift, "offset": offset, "kind": "lift", "id": id})
 		force_entries.append({"force": drag, "offset": offset, "kind": "drag", "id": id})
-		surface_receipts.append({"id": id, "area": area, "area_fraction": fraction, "center": local_offset, "material_center": material_center,
+		surface_receipts.append({"id": id, "area": area, "area_fraction": fraction, "retained_area_fraction": retained_fraction, "center": local_offset, "material_center": material_center,
 			"alpha": alpha, "stalled": bool(coefficients.stalled), "stall_blend": coefficients.stall_blend,
 			"lift_coefficient": coefficients.lift, "drag_coefficient": coefficients.drag,
 			"airspeed": speed, "lift": lift, "drag": drag, "offset": offset})
@@ -256,10 +260,13 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 	drag_force += body_drag
 	force_entries.append({"force": body_drag, "offset": com, "kind": "body_drag", "id": "fuselage"})
 	var steering: float = float(controls.get("torque", 0.0))
-	var commanded_torque: float = steering * float(_profile.torque)
+	var control_authority: float = float(material.get("control_authority", 1.0))
+	var commanded_torque: float = steering * float(_profile.torque) * control_authority
 	var damping: float = float(_profile.angular_damping) + (float(_profile.brace_damping) if bool(controls.get("brace", false)) else 0.0)
 	var damping_torque: float = -angular_velocity * inertia * minf(damping, 0.8 / dt)
 	var assist: Dictionary = _assistance(motion, controls, weight, dt, powered)
+	# Damage limits active rotation, not passive angular damping or base gravity.
+	assist.torque = float(assist.torque) * control_authority
 	# Manual propulsion and optional game assistance share one available engine
 	# envelope, including material degradation. Assistance cannot bypass a
 	# damaged propulsion region or double the available thrust budget.
@@ -297,7 +304,7 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 	return {"valid": true, "reason": "", "model": _profile.model, "forces": force_entries,
 		"total_force": net_force, "total_torque": total_torque, "control_torque": control_torque,
 		"aerodynamic_torque": _aerodynamic_torque(force_entries, com), "offset_torque": offset_torque,
-		"steering_torque": commanded_torque, "damping_torque": damping_torque, "stabilisation_torque": assist.torque,
+		"steering_torque": commanded_torque, "control_authority": control_authority, "damping_torque": damping_torque, "stabilisation_torque": assist.torque,
 		"torque_limited": not is_equal_approx(control_torque, requested_control_torque), "force_scale": scale,
 		"propulsion_force_scale": propulsion_scale,
 		"lift": lift_force, "drag": drag_force, "thrust": thrust, "effective_weight": weight,
@@ -393,6 +400,9 @@ func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictio
 	var fraction: Variant = material.get("propulsion_fraction", material.get("propulsion_availability", 1.0))
 	if not _number(fraction) or float(fraction) < 0.0 or float(fraction) > 1.0:
 		return "invalid material propulsion fraction"
+	var authority: Variant = material.get("control_authority", 1.0)
+	if not _number(authority) or float(authority) < 0.0 or float(authority) > 1.0:
+		return "invalid material control authority"
 	var surfaces: Variant = material.get("aerodynamic_surfaces", [])
 	if not surfaces is Array or surfaces.size() > MAX_SURFACES:
 		return "material aerodynamic surface capacity"
@@ -404,6 +414,8 @@ func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictio
 		if not _number(surface.get("area_fraction")) or float(surface.area_fraction) < 0.0 or float(surface.area_fraction) > 1.0 \
 			or not surface.get("center") is Vector2 or not surface.center.is_finite() or surface.center.length() > 512.0:
 			return "material aerodynamic geometry"
+		if surface.has("supported_fraction") and (not _number(surface.supported_fraction) or float(surface.supported_fraction) < 0.0 or float(surface.supported_fraction) > float(surface.area_fraction)):
+			return "invalid supported area fraction"
 	var availability: Variant = material.get("surface_availability", {})
 	if not availability is Dictionary or availability.size() > MAX_SURFACES:
 		return "invalid surface availability"

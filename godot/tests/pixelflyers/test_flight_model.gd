@@ -179,6 +179,51 @@ func test_atmosphere() -> void:
 		"p95_usec": timing[int(timing.size() * 0.95)], "reference_density": low.density,
 		"one_scale_height_density": high.density, "thermal_core": up.thermal, "storm_sample": a.wind}
 
+func test_wind_lab_preflight() -> void:
+	var field = Atmosphere.new()
+	var flight = Flight.new()
+	check(flight.configure({"model": "lumped", "max_thrust": 0.0}), "matched lab force profile")
+	var expected: Dictionary = {"lab_clear": Vector2.ZERO, "lab_headwind": Vector2(-20,0),
+		"lab_tailwind": Vector2(20,0), "lab_crosswind": Vector2(0,20)}
+	var force_cases: Dictionary = {}
+	for id: String in expected:
+		check(field.configure(Atmosphere.preset(id)), "Wind Lab preset " + id)
+		var sample: Dictionary = field.sample(motion().position, DT)
+		check(bool(sample.valid) and sample.wind == expected[id], "matched ambient velocity " + id)
+		var receipt: Dictionary = flight.advance(motion(), {}, sample, DT)
+		check(receipt.valid and receipt.relative_velocity == Vector2(100,0) - Vector2(expected[id]),
+			"actual air-relative force input " + id)
+		force_cases[id] = receipt
+	check(float(force_cases.lab_headwind.airspeed) > float(force_cases.lab_clear.airspeed)
+		and float(force_cases.lab_tailwind.airspeed) < float(force_cases.lab_clear.airspeed), "head/tail airspeed ordering")
+	check(field.configure(Atmosphere.preset("lab_gust_damage")), "bounded authored Wind Lab field")
+	var position := Vector2(8192 * 0.12, 1024 * 0.35)
+	var left: Dictionary = field.sample(position, 2.0 / 30.0)
+	var right: Dictionary = field.sample(position, 3.0 / 30.0)
+	var middle: Dictionary = field.sample(position, 2.5 / 30.0)
+	check(middle.valid and middle.field_samples == 2 and Vector2(middle.wind).distance_to(Vector2(left.wind).lerp(Vector2(right.wind),0.5)) < 0.001,
+		"two bounded donor queries interpolate the 30 Hz semantic field")
+	check(field.sample(position, 2.5 / 30.0).wind == middle.wind, "same semantic sample reproducible")
+	var prior: Dictionary = field.configuration()
+	var incompatible: Dictionary = prior.duplicate(true)
+	incompatible.gust_amplitude = 10.0
+	check(not field.configure(incompatible) and field.configuration() == prior, "mixed backend refusal preserves accepted configuration")
+	check(not field.sample(position, 1.0e100).valid, "donor clock overflow refused")
+	check(field.configure(Atmosphere.preset("clear")) and not field.sample(position, DT).has("backend"),
+		"legacy weather remains available after lab field")
+	var material: Dictionary = {"aerodynamic_surfaces": [{"id":"main_wing","area_fraction":1.0,
+		"supported_fraction":0.25,"center":Vector2.ZERO}], "control_authority":0.25}
+	var response: Dictionary = flight.advance(motion(), {"torque":0.5}, air(), DT, material)
+	var intact: Dictionary = flight.advance(motion(), {"torque":0.5}, air(), DT)
+	check(response.valid and response.surfaces[0].area_fraction == 0.25 and response.surfaces[0].retained_area_fraction == 1.0,
+		"supported-area contract distinguishes support from retained material")
+	check(is_equal_approx(float(response.steering_torque), float(intact.steering_torque) * 0.25),
+		"control authority scales active steering")
+	material.control_authority = 1.5
+	check(not flight.advance(motion(), {}, air(), DT, material).valid, "out-of-range authority refused")
+	measurements.wind_lab_preflight = {"cases":force_cases,"interpolated_wind":middle.wind}
+
+
 func test_bounded_stress() -> void:
 	var flight = Flight.new()
 	flight.configure({"model": "surfaces"})
@@ -222,6 +267,7 @@ func run() -> void:
 	test_material_geometry()
 	test_controls()
 	test_atmosphere()
+	test_wind_lab_preflight()
 	test_bounded_stress()
 	var report: Dictionary = {"suite": "pixelflyers_flight_model", "engine": Engine.get_version_info().string,
 		"assertions": assertions, "failures": failures, "passed": failures.is_empty(),

@@ -4,6 +4,7 @@ extends RefCounted
 # Analytic, sparse 2-D atmosphere in authored game units. +y is downward.
 # No native-cell ownership, heat solver or compressible-fluid claim is implied.
 # Sampling depends only on accepted configuration, position and semantic time.
+const WindLab = preload("res://scripts/atmosphere_lab/wind_field.gd")
 const VERSION: int = 1
 const MAX_REGIONS: int = 16
 const MAX_WIND: float = 320.0
@@ -11,6 +12,8 @@ const REGION_KEYS: Array[String] = ["id", "center", "radius", "wind", "updraft",
 
 var last_error: String = ""
 var _config: Dictionary = default_config()
+# Present only for the opt-in authored Wind Lab backend; old saves remain v1.
+var _lab_field: Variant = null
 
 
 static func default_config() -> Dictionary:
@@ -27,6 +30,24 @@ static func preset(id: String, world_size: Vector2 = Vector2(8192, 1024)) -> Dic
 	match id:
 		"clear":
 			pass
+		"lab_clear", "lab_headwind", "lab_tailwind", "lab_crosswind", "lab_gust_damage":
+			# Presence of this key opts in; existing fields remain editable by the Lab sliders.
+			value["lab_primitives"] = []
+			match id:
+				"lab_headwind": value.wind = [-20.0, 0.0]
+				"lab_tailwind": value.wind = [20.0, 0.0]
+				"lab_crosswind": value.wind = [0.0, 20.0]
+				"lab_gust_damage":
+					value.wind = [-12.0, 0.0]
+					value.shear = [5.0, 0.0]
+					value.turbulence = 9.0
+					var gust: Dictionary = WindLab.make_primitive("gust", world_size * Vector2(0.12, 0.35), Vector2(240, 150), 45.0, "flight_gust")
+					gust.direction = [-1.0, 0.0]
+					gust.propagation = [36.0, 0.0]
+					gust.lifetime_ticks = 300
+					value.lab_primitives = [gust,
+						WindLab.make_primitive("thermal", world_size * Vector2(0.35, 0.45), Vector2(130, 230), 48.0, "flight_thermal"),
+						WindLab.make_primitive("downdraft", world_size * Vector2(0.65, 0.45), Vector2(130, 230), 35.0, "flight_downdraft")]
 		"crosswind":
 			value.wind = [28.0, 0.0]
 			value.shear = [10.0, 0.0]
@@ -60,7 +81,14 @@ func configure(candidate: Dictionary) -> bool:
 	last_error = validate(value)
 	if not last_error.is_empty():
 		return false
+	var candidate_field: Variant = null
+	if value.has("lab_primitives"):
+		candidate_field = WindLab.new()
+		if not candidate_field.configure(_lab_config(value)):
+			last_error = candidate_field.last_error
+			return false
 	_config = value.duplicate(true)
+	_lab_field = candidate_field
 	return true
 
 
@@ -71,7 +99,7 @@ func configuration() -> Dictionary:
 static func validate(value: Dictionary) -> String:
 	var defaults: Dictionary = default_config()
 	for key: Variant in value:
-		if not key is String or not defaults.has(key):
+		if not key is String or (not defaults.has(key) and key != "lab_primitives"):
 			return "unknown atmosphere field: " + str(key)
 	for key: Variant in defaults:
 		if not value.has(key):
@@ -111,7 +139,55 @@ static func validate(value: Dictionary) -> String:
 			return "atmosphere region updraft"
 		if not _number(region.density_multiplier) or float(region.density_multiplier) < 0.1 or float(region.density_multiplier) > 4.0:
 			return "atmosphere region density"
+	if value.has("lab_primitives"):
+		# Do not double-apply the old gust and region terms, or silently drop them.
+		if float(value.gust_amplitude) != 0.0 or not value.regions.is_empty():
+			return "lab wind cannot combine legacy gust/region terms"
+		var field = WindLab.new()
+		if not field.configure(_lab_config(value)):
+			return str(field.last_error)
 	return ""
+
+
+static func _lab_config(value: Dictionary) -> Dictionary:
+	return {"seed": value.seed, "prevailing": value.wind, "shear": value.shear,
+		"reference_y": value.reference_y, "density": value.density,
+		"density_scale_height": value.density_scale_height, "minimum_density": value.minimum_density,
+		"turbulence": value.turbulence, "turbulence_scale": value.turbulence_scale,
+		"turbulence_period_ticks": roundi(float(value.turbulence_period) * WindLab.HZ),
+		"primitives": value.lab_primitives}
+
+
+func _sample_lab(position: Vector2, seconds: float, start_usec: int) -> Dictionary:
+	# Aircraft elapsed semantic seconds are authoritative. The donor uses 30 Hz.
+	# Interpolate adjacent samples; never advance a second simulation clock.
+	var clock: float = seconds * WindLab.HZ
+	if not is_finite(clock) or clock > float(WindLab.MAX_TICK):
+		return {"valid": false, "reason": "lab wind semantic time outside admitted range",
+			"wind": Vector2.ZERO, "density": 0.0, "field_samples": 0}
+	var tick: int = floori(clock)
+	var weight: float = clock - float(tick)
+	var left: Dictionary = _lab_field.sample(position, tick)
+	if not bool(left.valid):
+		return left
+	var right: Dictionary = left
+	var count: int = 1
+	if weight > 0.0:
+		right = _lab_field.sample(position, tick + 1)
+		count = 2
+		if not bool(right.valid):
+			return right
+	var wind: Vector2 = Vector2(left.wind).lerp(Vector2(right.wind), weight)
+	var turbulence: Vector2 = Vector2(left.turbulence_vector).lerp(Vector2(right.turbulence_vector), weight)
+	# Do not invent a per-source decomposition that the donor query does not return.
+	return {"valid": true, "reason": "", "backend": "wind_lab", "wind": wind,
+		"density": lerpf(float(left.density), float(right.density), weight),
+		"altitude": float(left.altitude), "vertical_flow": -wind.y, "turbulence": turbulence,
+		"temperature_proxy": lerpf(float(left.temperature_proxy), float(right.temperature_proxy), weight),
+		"humidity_proxy": lerpf(float(left.humidity_proxy), float(right.humidity_proxy), weight),
+		"wind_limited": wind.length() >= MAX_WIND - 0.001,
+		"field_tick": tick, "field_samples": count, "field_fraction": weight,
+		"sample_usec": Time.get_ticks_usec() - start_usec}
 
 
 func sample(position: Vector2, time_seconds: float) -> Dictionary:
@@ -120,6 +196,8 @@ func sample(position: Vector2, time_seconds: float) -> Dictionary:
 		return {"valid": false, "reason": "invalid atmosphere sample", "density": 0.0,
 			"wind": Vector2.ZERO, "thermal": Vector2.ZERO, "turbulence": Vector2.ZERO,
 			"gust": Vector2.ZERO, "regions_sampled": 0, "sample_usec": Time.get_ticks_usec() - start_usec}
+	if _lab_field != null:
+		return _sample_lab(position, time_seconds, start_usec)
 	# Clamp altitude before exp so even finite but very distant debug samples
 	# cannot overflow; density describes air, never aircraft inertial mass.
 	var altitude: float = float(_config.reference_y) - float(position.y)

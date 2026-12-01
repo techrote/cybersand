@@ -9,8 +9,8 @@ const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Experiments = preload("res://scripts/pixelflyers/lab_experiments.gd")
 const Timing = preload("res://scripts/pixelflyers/timing_observation.gd")
-const WEATHER := ["clear","crosswind","gusts","thermals","storm","shear"]
-const WEATHER_LABELS := ["Clear","Crosswind","Gusts","Thermal updraft","Storm field","Altitude shear"]
+const WEATHER := ["clear","crosswind","gusts","thermals","storm","shear","lab_clear","lab_headwind","lab_tailwind","lab_crosswind","lab_gust_damage"]
+const WEATHER_LABELS := ["Clear","Crosswind","Gusts","Thermal updraft","Storm field","Altitude shear","Lab: calm","Lab: headwind","Lab: tailwind","Lab: vertical crosswind","Lab: gust / thermal / downdraft"]
 const FLIGHT_FIELDS := ["max_thrust","torque","angular_damping","aero_scale","wing_area","body_drag_coefficient","pump_multiplier","unweight_multiplier"]
 const FLIGHT_LABELS := ["Maximum thrust","Steering torque","Angular damping","Aerodynamic force scale","Lumped wing area","Body drag coefficient","Pump weight multiplier","Unweight multiplier"]
 

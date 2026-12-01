@@ -10,13 +10,13 @@ const MAX_EXPORT_BYTES := 4194304
 const IDS := ["thrust_response","unpowered_glide","lift_drag_comparison","stall_recovery",
 	"crosswind_traverse","thermal_ascent","turbulence_encounter","pump_unweight","dynamic_ballast",
 	"material_release","structural_geometry","fragmentation","water_landing","ground_landing",
-	"high_speed_traverse","compound_flight"]
+	"high_speed_traverse","compound_flight","lab_wind_damage"]
 const TITLES := ["Thrust response","Unpowered glide","Lift and drag comparison","Stall and recovery",
 	"Crosswind traverse","Thermal ascent","Turbulence encounter","Pump and Unweight","Dynamic ballast",
 	"Material release","Structural geometry change","Fragmentation witness","Water landing","Ground landing",
-	"High-speed traverse","Compound environmental flight"]
+	"High-speed traverse","Compound environmental flight","Wind Lab / material wing damage"]
 const AIRCRAFT := ["wisp","zephyr","albatross","albatross","albatross","zephyr","stratus","wisp","wisp",
-	"nimbus","icarus","icarus","pelican","wisp","kestrel","nimbus"]
+	"nimbus","icarus","icarus","pelican","wisp","kestrel","nimbus","icarus"]
 var experiment := ""
 var metadata := {}
 var _samples: Array = []
@@ -59,6 +59,10 @@ static func definition(id: String, extent: Vector2i = Vector2i(2048,1024)) -> Di
 		"material_release":
 			for tick: int in [120,180,240,300]: result.events.append({"tick":tick,"operation":"dispense","count":8})
 		"structural_geometry": result.events = [{"tick":180,"operation":"remove_region","region":"main_wing"}]
+		"lab_wind_damage":
+			result.weather = "lab_gust_damage"
+			result.initial_velocity = Vector2(120,0)
+			result.events = [{"tick":180,"operation":"remove_region","region":"main_wing"}]
 		"fragmentation": result.events = [{"tick":180,"operation":"sever_tail"}]
 		"water_landing":
 			result.environment = "archipelago"
@@ -90,7 +94,7 @@ static func controls_at(id: String, tick: int) -> Dictionary:
 		"crosswind_traverse", "turbulence_encounter": return {"thrust":0.65,"torque":0.0,"assistance":"attitude"}
 		"pump_unweight": return {"thrust":0.5,"pump":(tick>=150 and tick<300) or tick>=450,"unweight":tick>=300,"torque":0.0}
 		"dynamic_ballast", "material_release": return {"thrust":0.6,"torque":0.0,"brace":true}
-		"structural_geometry", "fragmentation": return {"thrust":0.45,"torque":0.0}
+		"structural_geometry", "fragmentation", "lab_wind_damage": return {"thrust":0.45,"torque":0.0}
 		"water_landing", "ground_landing": return {"thrust":0.0,"glide":true,"brace":true}
 		"high_speed_traverse": return {"thrust":1.0,"torque":0.0,"boost":tick%120==0,"assistance":"attitude"}
 		"compound_flight": return {"thrust":0.7,"torque":0.0,"brace":tick>=300,"airbrake":tick>=450}
@@ -146,14 +150,14 @@ func record(tick: int, dt: float, motion: Dictionary, forces: Dictionary = {}, s
 			row["acceleration_magnitude"] = magnitude
 	_previous_velocity = motion.velocity
 	_previous_tick = tick
-	for key: String in ["lift","drag","thrust","effective_weight","assistance_force","relative_velocity"]:
+	for key: String in ["lift","drag","thrust","effective_weight","assistance_force","relative_velocity","wind"]:
 		if forces.get(key) is Vector2 and Vector2(forces[key]).is_finite():
 			var value: Vector2 = forces[key]
 			row[key] = [value.x,value.y]
 			row[key+"_magnitude"] = _length(value)
-	for key: String in ["aerodynamic_usec","aerodynamic_torque","stabilisation_torque","gravity_multiplier"]:
+	for key: String in ["aerodynamic_usec","aerodynamic_torque","stabilisation_torque","gravity_multiplier","airspeed","density","control_authority"]:
 		_copy_scalar(row,forces,key,key)
-	for key: String in ["occupied_cells","mass","material_mass","detached_material_mass","pending_material_cells","pending_material_mass","component_count","collider_count","revision","geometry_update_us","mass_balance_error","cell_balance_error"]:
+	for key: String in ["occupied_cells","mass","material_mass","detached_material_mass","pending_material_cells","pending_material_mass","component_count","collider_count","revision","geometry_update_us","mass_balance_error","cell_balance_error","propulsion_fraction","control_authority"]:
 		_copy_scalar(row,structure,key,"structure_"+key)
 	for key: String in ["mass","stock","released","collected"]:
 		_copy_scalar(row,payload,key,"payload_"+key)
