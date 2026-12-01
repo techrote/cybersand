@@ -15,12 +15,16 @@ The seven selectable canvases, principal Long Coast, vessel mechanics,
 conservative flooding, live voyages and Physics Lab use the ordinary CyberSand
 native World, Workbench and retained Rapier integration.
 
-**All final automated gates passed:** pinned Linux/Windows runtime build, native and targeted sanitizer regressions, both complete source-application campaigns, and the independently extracted Windows application. The actual distributed owner entry launched twice; the copied runtime modules, altered-source refusal and restored seal also passed. The evaluator is ready for the owner's physical assessment. The current evidence does **not** establish responsive real-time presentation on the target hardware, complete execution of every Lab preset, or a long-duration leak-free soak.
+**All final Pixelboats-specific automated gates passed:** pinned Linux/Windows runtime build, native and targeted sanitizer regressions, both complete source-application campaigns, and the independently extracted Windows application. The actual distributed owner entry launched twice; the copied runtime modules, altered-source refusal and restored seal also passed. The evaluator is ready for the owner's physical assessment. The current evidence does **not** establish responsive real-time presentation on the target hardware, complete execution of every Lab preset, or a long-duration leak-free soak.
 
-The final documentation checkpoint is separate from the tested application
-commit. It records results, corrects two stale shared-canvas documentation limits
-and removes eight newly added generated logs from the current tree. It changes
-no application, native, launcher, fixture or qualification-driver bytes. Original
+The documentation checkpoint `569b7d83c3b5ad33c97e0672d3e7b02b14ae94e6` is
+separate from the tested application commit. It records results, corrects two
+stale shared-canvas documentation limits and removes eight newly added generated
+logs from the current tree. Its [Documentation/provenance run](https://github.com/techrote/cybersand/actions/runs/46579719947)
+passed. A subsequent integration correction refreshes only the intentional portable
+Godot class cache for the two new canvas classes, as explained below. That cache is
+excluded from the sealed evaluator. Gameplay, native, launcher, fixture and
+qualification-driver bytes remain the tested candidate 8 bytes. Original
 logs remain recoverable by immutable Git objects and original CI artifact hashes;
 [generated-log-custody.json](generated-log-custody.json) records that boundary.
 The four inherited Pixelboats audit logs remain unchanged.
@@ -208,6 +212,32 @@ packet, attached versus released equipment gravity, mature payload collision
 grace after reconstruction, local Water ownership and unchanged Workbench
 shortcuts. The [mechanical audit](mechanics-final-qualification.md) maps all 20
 requested compound cases to their actual proof and remaining gaps.
+
+## Broader repository CI and portable bootstrap correction
+
+The separate Art Workbench workflow failed source admission on both platforms at
+candidate 8, and repeated the same rejection after the documentation checkpoint.
+Godot imported the two new canvas classes and updated the intentionally tracked
+`godot/.godot/global_script_class_cache.cfg`; the strict clean-source guard then
+correctly refused that modified checkout. Earlier Art component summaries passed,
+but a refused collaborative cohort is not a passing cohort.
+
+The integration correction refreshes that existing portable bootstrap file from
+actual pinned-engine import output. It adds only **CyberPixelboatsCanvas** and
+**CyberWorkbenchCanvasLimits**: 127 existing entries are unchanged, two entries
+are added, and no class is removed. The generated Git diff exactly matches the
+SHA-256 retained in the original CI admission-failure artifact. The repository
+instructions, three-bootstrap-file policy, ignore rules, required-file checker,
+source-identity guard and qualification thresholds remain unchanged.
+
+The actual sealed evaluator contains zero `.godot` cache members. Its launcher
+generates imports in the isolated execution copy. This correction therefore
+changes no delivered application member and does not replace or relabel the
+tested candidate 8 ZIP. The original failure and exact correction are retained in
+[bootstrap-cache-refresh.json](bootstrap-cache-refresh.json). The broader Art
+campaign must pass its existing clean-import gates on the corrected head; consult
+the current PR checks for that separate result. A Pixelboats campaign PASS alone
+does not assert that every repository workflow passed.
 
 ## Known limitations and acceptance work
 

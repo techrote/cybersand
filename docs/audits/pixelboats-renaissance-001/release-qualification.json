@@ -1752,7 +1752,13 @@
     "generated_logs_retired_from_current_tree": 8,
     "history_rewritten": false,
     "custody": "generated-log-custody.json",
-    "inherited_pixelboats_logs_retained": 4
+    "inherited_pixelboats_logs_retained": 4,
+    "commit": "569b7d83c3b5ad33c97e0672d3e7b02b14ae94e6",
+    "validation": {
+      "run_id": 46579719947,
+      "job_id": 142410928627,
+      "status": "passed"
+    }
   },
   "adversarial_review": {
     "reviewers": [
@@ -1785,5 +1791,33 @@
     "flooding-lab-final-qualification.md",
     "large-world-final-qualification.json",
     "performance-comparison.md"
-  ]
+  ],
+  "bootstrap_correction": {
+    "record": "bootstrap-cache-refresh.json",
+    "path": "godot/.godot/global_script_class_cache.cfg",
+    "old_git_blob": "28fc395b2a4587b76edac5f4a350952920f85410",
+    "new_git_blob": "e7a0952ad37aac43e48f480ca9bdc3f7ea0794f1",
+    "exact_original_ci_diff_match": true,
+    "application_payload_unchanged": true,
+    "original_art_campaign_failures": [
+      {
+        "run_id": 46567491441,
+        "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+        "jobs": [
+          142370827085,
+          142370827295
+        ],
+        "status": "failed_source_admission"
+      },
+      {
+        "run_id": 46579719927,
+        "source_commit": "569b7d83c3b5ad33c97e0672d3e7b02b14ae94e6",
+        "jobs": [
+          142411310522
+        ],
+        "status": "failed_source_admission"
+      }
+    ],
+    "scope": "Portable retained class registration only. Existing clean-source guard and all qualification thresholds unchanged. Current-head Art checks independently qualify the corrected bootstrap."
+  }
 }

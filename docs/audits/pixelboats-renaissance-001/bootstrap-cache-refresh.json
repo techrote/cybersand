@@ -1,0 +1,100 @@
+{
+  "schema": "cybersand-pixelboats-bootstrap-refresh-v1",
+  "recorded_date": "2026-12-01",
+  "tested_application_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+  "previous_documentation_commit": "569b7d83c3b5ad33c97e0672d3e7b02b14ae94e6",
+  "disposition": "HOLD; physical owner evaluation and remaining documented qualification limits unchanged",
+  "problem": "The separately triggered Art Workbench clean-source guard refused the import-modified intentional portable Godot class cache. Earlier Art component summaries had no failures; subsequent collaborative admission did not execute.",
+  "original_failures": [
+    {
+      "run_id": 46567491441,
+      "source_commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+      "jobs": [
+        142370827085,
+        142370827295
+      ],
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "rejected_tracked_path": "godot/.godot/global_script_class_cache.cfg"
+    },
+    {
+      "run_id": 46579719927,
+      "source_commit": "569b7d83c3b5ad33c97e0672d3e7b02b14ae94e6",
+      "job_id": 142411310522,
+      "platform": "linux",
+      "artifact_id": 15453904340,
+      "artifact_bytes": 420441,
+      "artifact_sha256": "b663ea3ddf204c6ea1b67b091933ab355c8267e3427884a7768ddcba1132fc13",
+      "original_member": "art-collaborative-headless/source-admission-failure.json",
+      "original_member_sha256": "d8f2d755dbe90684b24c4e5c145d175e813dcb56aa223289324c1526e31288ab",
+      "tracked_porcelain": "M godot/.godot/global_script_class_cache.cfg",
+      "unstaged_paths": [
+        "godot/.godot/global_script_class_cache.cfg"
+      ],
+      "staged_paths": [],
+      "unstaged_diff_sha256": "33b60c7b10d94c72028d7a59a1a0a1dda5e45088d08565597254fdd20211f1d2"
+    }
+  ],
+  "correction": {
+    "path": "godot/.godot/global_script_class_cache.cfg",
+    "old_git_blob": "28fc395b2a4587b76edac5f4a350952920f85410",
+    "new_git_blob": "e7a0952ad37aac43e48f480ca9bdc3f7ea0794f1",
+    "bytes": 24965,
+    "sha256": "93732950ef1eeb62eb5b9528d97efd70a06ac48e6e2f9e8832a8c063811a6783",
+    "origin": "Actual pinned Godot 4.7 import output retained locally from prior qualification; not synthesized class metadata.",
+    "classes_before": 127,
+    "classes_after": 129,
+    "added": [
+      {
+        "base": "RefCounted",
+        "class": "CyberPixelboatsCanvas",
+        "icon": "",
+        "is_abstract": false,
+        "is_tool": false,
+        "language": "GDScript",
+        "path": "res://scripts/pixelboats_canvas.gd"
+      },
+      {
+        "base": "RefCounted",
+        "class": "CyberWorkbenchCanvasLimits",
+        "icon": "",
+        "is_abstract": false,
+        "is_tool": false,
+        "language": "GDScript",
+        "path": "res://scripts/workbench_canvas_limits.gd"
+      }
+    ],
+    "changed_existing_entries": 0,
+    "removed_entries": 0,
+    "added_lines": 16,
+    "exact_ci_generated_diff_match": true,
+    "ci_matching_diff_command": "git -c core.abbrev=7 diff --no-ext-diff --binary -- godot/.godot/global_script_class_cache.cfg",
+    "matching_diff_sha256": "33b60c7b10d94c72028d7a59a1a0a1dda5e45088d08565597254fdd20211f1d2"
+  },
+  "preserved": {
+    "intentional_three_portable_bootstrap_contract": true,
+    "gitignore": true,
+    "agents_instructions": true,
+    "required_file_checker": true,
+    "strict_source_identity_guard": true,
+    "all_gameplay_native_launcher_fixture_driver_files": true
+  },
+  "delivered_package_boundary": {
+    "archive_sha256": "fea7d2cb8f0cc524c0c2d9123e5e53f0b62fb756914516bc93bc337442b84081",
+    "manifest_sha256": "cf5df14991f2e2452043c301a8d15eaed26b8ff06877a7ae796a779d7c929b74",
+    "sealed_payload_files": 1643,
+    "archive_dot_godot_members": 0,
+    "manifest_dot_godot_members": 0,
+    "packager_excludes": "godot/.godot/",
+    "owner_launcher_regenerates_imports": true,
+    "sealed_archive_modified": false,
+    "new_package_claim": false
+  },
+  "precedent": {
+    "commit": "7df2aff59642b61e45da58743dbeaf71bc00aba7",
+    "description": "Accepted one-file portable class-cache synchronization for added Lab classes; historical precedent, not independent present permission."
+  },
+  "qualification_boundary": "Exact original failed receipt and generated-diff equality establish the cause and proposed refresh. Only naturally completed clean-import collaborative campaigns on the corrected head may establish the broader Art gate PASS; these remain separate from the already completed C8 Pixelboats source and package qualification."
+}
