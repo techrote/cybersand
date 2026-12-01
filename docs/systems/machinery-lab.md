@@ -65,8 +65,10 @@ one selected actuator and context actions. It separates held input from edges an
 clears them on pause, focus loss and replacement. The laboratory does not expose
 the inherited gravity-modulation experiments as its Pump or Unweight operation.
 
-## Material custody and grading
+## Excavator bucket capture, payload accounting and dumping
 
+The excavator bucket captures cellular material, carries its native identity and
+state, then dumps only the quantity that native placement accepts.
 [Excavation supervision](../research/machinery-lab-001/excavation.md) proposes
 commands and observes the existing MechanicalTerrain result. There are eight
 existing cargo banks, each bounded to 512 cells. Captured cells retain material
@@ -77,7 +79,9 @@ There is no competing inventory. Copied manifests verify:
 
 `initial carried + collected = currently carried + deposited`
 
-Imported cargo becomes the fresh observer's explicit initial carried amount.
+For bucket commands, removed material is recorded as collected; carried material
+remains in native cargo until successful deposition. Imported cargo becomes the
+fresh observer's explicit initial carried amount.
 An unavailable audit never implies zero loss. Duplicate, future or contradictory
 receipts are refused. Native occupancy, material eligibility, reach, obstruction
 and capacity remain the native owner's responsibility.
@@ -97,6 +101,18 @@ Weak references, actual space membership and World generations reject stale
 attachments. Removed support, destroyed/withdrawn targets and World replacement
 release before further force. Same-World equivalent collider replacement retains
 the inherited narrow surface tolerance; a new World inherits no live attachment.
+
+Each winch admits at most 32 dynamic targets. A host refresh that exceeds that
+capacity or otherwise refuses explicitly releases the tether and withdraws the
+previous dynamic allowlist. It cannot retain permission to pull a body after
+that body's ownership changes. A full four-vehicle fleet with all released
+ballast and loose-object slots occupied can exceed this admission budget; the
+prototype reports `target_refresh_refused` and requires a smaller target set.
+Admissions are refreshed before each equipment owner advances in the existing
+serial fleet order. If an earlier crane claims a load, a later winch cannot
+apply a new impulse using the pre-claim list. An impulse legitimately applied
+before a later claim is not retroactively undone; the physics owner still steps
+the space once after the machinery transaction.
 
 The default endpoint controller caps applied force at 12,000 model units,
 positive retraction power at 60,000 and reel speed at 16 cells/s. Consecutive

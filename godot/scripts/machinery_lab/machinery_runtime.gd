@@ -31,6 +31,12 @@ func _finish_material_receipts() -> bool:
 		if not member.equipment.finish_material_observation(): return false
 	return true
 
+func _advance_equipment(apparatus: Node2D, controls: Dictionary, delta: float) -> void:
+	# An earlier member can claim or release a load during this same transaction.
+	# Refresh before the next equipment owner can apply a tether impulse.
+	_refresh_grapple_targets()
+	super._advance_equipment(apparatus, controls, delta)
+
 func _construct_member(definition: Dictionary, position: Vector2, id: int) -> Dictionary:
 	var member: Dictionary = super._construct_member(definition, position, id)
 	if member.is_empty(): return member
@@ -54,7 +60,13 @@ func _refresh_grapple_targets() -> void:
 			if other.id == member.id: continue
 			targets.append(other.vehicle.chassis_body())
 			for held: RigidBody2D in other.equipment.attached_payload_bodies(): targets.erase(held)
-		member.equipment.set_winch_targets(targets, machinery_generation)
+		if not member.equipment.set_winch_targets(targets, machinery_generation):
+			# The bounded admission API preserves its prior set on refusal. A host
+			# refresh must instead withdraw that authority: ownership may have
+			# changed since the previous accepted list (including a held payload).
+			member.equipment.detach_tether("target_refresh_refused")
+			var withdrawn: Array[RigidBody2D] = []
+			member.equipment.set_winch_targets(withdrawn, machinery_generation)
 
 func _cargo_consistent() -> bool:
 	if not super._cargo_consistent(): return false

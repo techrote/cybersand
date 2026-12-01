@@ -69,6 +69,9 @@ func _create_continuation_candidate() -> Node:
 func _finish_material_receipts() -> bool:
 	return true
 
+func _advance_equipment(apparatus: Node2D, controls: Dictionary, delta: float) -> void:
+	apparatus.advance(controls, delta)
+
 func configure(value: Dictionary) -> bool:
 	if not is_inside_tree(): return _refuse("Workshop needs a scene owner.")
 	var extent: Variant = value.get("extent",Vector2i(1024,512))
@@ -257,7 +260,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		crawler.register_equipment_bodies(attached)
 		apparatus.exclude_assembly_bodies(crawler.assembly_bodies())
 		crawler.advance(controls,DT,Callable(terrain,"probe"))
-		apparatus.advance(controls,DT)
+		_advance_equipment(apparatus,controls,DT)
 		attached = apparatus.bodies()
 		attached.append_array(apparatus.attached_payload_bodies())
 		crawler.register_equipment_bodies(attached)
