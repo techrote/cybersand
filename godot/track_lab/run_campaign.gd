@@ -14,6 +14,10 @@ func _run() -> void:
 	var suite: String = _arg("suite","full")
 	var selected: String = _arg("case","")
 	var output: String = _arg("output","user://track-lab-report.json")
+	if _arg("catalog","false") == "true":
+		var catalog_error: Error = Portable.write_json(output,{"schema":"track-lab-catalog-v1","cases":Scenarios.cases(suite),"architectures":Fixture.ARCHITECTURES})
+		quit(0 if catalog_error == OK else 2)
+		return
 	if not Fixture.ARCHITECTURES.has(architecture):
 		push_error("Unknown architecture: "+architecture)
 		quit(2)

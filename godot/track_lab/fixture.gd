@@ -110,6 +110,8 @@ func advance(command: Dictionary) -> Dictionary:
 			return {"fault":failure}
 	var start: int = Time.get_ticks_usec()
 	footprint.assign(model.step(DT,bounded))
+	for contact: Dictionary in footprint:
+		if not _finite_contact(contact): failure = "nonfinite_contact_observation"
 	var mechanics_us: int = Time.get_ticks_usec()-start
 	bridge.step()
 	tick_count += 1
@@ -132,7 +134,7 @@ func advance(command: Dictionary) -> Dictionary:
 		sleeping += int(state.sleeping)
 		max_speed = maxf(max_speed,state.linear_velocity.length())
 		max_angular = maxf(max_angular,absf(state.angular_velocity))
-		if not state.transform.origin.is_finite() or not state.linear_velocity.is_finite() or not is_finite(state.angular_velocity): failure = "nonfinite_body"
+		if not state.transform.is_finite() or not state.linear_velocity.is_finite() or not is_finite(state.angular_velocity): failure = "nonfinite_body"
 	var slip_sum: float = 0.0
 	var command_error_sum: float = 0.0
 	var command_target: float = 0.0 if bounded.brake > 0.0 else (bounded.left+bounded.right)*0.5*float(cfg.max_speed)
@@ -205,3 +207,11 @@ func _assembly_identity() -> Dictionary:
 	return {"mass":mass,"com":center,"com_offset_from_spawn":center-Vector2(course.spawn),
 		"explicit_assembly_inertia":inertia,"inertia_scope":"configured values; zero means solver computes shape inertia",
 		"body_count":assembly.size(),"joint_count":model.joints().size(),"parts":parts}
+
+func _finite_contact(row: Dictionary) -> bool:
+	for key: String in ["position","normal","tangent","footprint"]:
+		if not row.has(key) or not row[key] is Vector2 or not Vector2(row[key]).is_finite(): return false
+	for key: String in ["normal_load","traction_requested","slip","relative_speed","belt_speed"]:
+		if not row.has(key) or not is_finite(float(row[key])): return false
+	if row.get("traction_applied") != null and not is_finite(float(row.traction_applied)): return false
+	return true
