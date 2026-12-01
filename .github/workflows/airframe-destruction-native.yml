@@ -21,13 +21,13 @@ jobs:
       - name: Provider policy and recovered native corpus
         run: |
           python3 tools/ci/check_ci_provider_policy.py
-          python3 tools/airframe_lab/run_native.py --suite structure --output build/airframe-lab/structure
-          python3 tools/airframe_lab/run_native.py --suite aerodynamics --output build/airframe-lab/aerodynamics
-          python3 tools/airframe_lab/run_native.py --suite world_return --output build/airframe-lab/world-return
+          python3 tools/airframe_lab/run_native.py --output build/airframe-lab/native
       - name: Sanitized structure and aero
         run: |
           python3 tools/airframe_lab/run_native.py --suite structure --sanitize --output build/airframe-lab/structure-sanitized
           python3 tools/airframe_lab/run_native.py --suite aerodynamics --sanitize --output build/airframe-lab/aerodynamics-sanitized
+          python3 tools/airframe_lab/run_native.py --suite breakup --sanitize --output build/airframe-lab/breakup-sanitized
+          python3 tools/airframe_lab/run_native.py --suite scenarios --sanitize --output build/airframe-lab/scenarios-sanitized
       - name: Preserve source-bound evidence including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -47,11 +47,7 @@ jobs:
         shell: cmd
         run: |
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
-          python tools/airframe_lab/run_native.py --suite structure --output build/airframe-lab/structure
-          if errorlevel 1 exit /b 1
-          python tools/airframe_lab/run_native.py --suite aerodynamics --output build/airframe-lab/aerodynamics
-          if errorlevel 1 exit /b 1
-          python tools/airframe_lab/run_native.py --suite world_return --output build/airframe-lab/world-return
+          python tools/airframe_lab/run_native.py --output build/airframe-lab/native
           if errorlevel 1 exit /b 1
       - name: Preserve source-bound evidence including failures
         if: always()

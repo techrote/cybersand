@@ -14,7 +14,7 @@ def fingerprints():
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", type=Path, default=ROOT/"build/airframe-lab/native")
-    ap.add_argument("--suite", choices=["structure","aerodynamics","breakup","world_return","all"], default="all")
+    ap.add_argument("--suite", choices=["structure","aerodynamics","breakup","scenarios","world_return","all"], default="all")
     ap.add_argument("--sanitize", action="store_true")
     ap.add_argument("--disable-leak-check", action="store_true", help="Explicit unsupported-local-LSan qualification only")
     args = ap.parse_args()
@@ -24,7 +24,7 @@ def main():
     if windows and args.sanitize:
         raise SystemExit("This ASan/UBSan corpus requires GCC/Clang")
     before=fingerprints()
-    suites=["structure","aerodynamics","breakup","world_return"] if args.suite=="all" else [args.suite]
+    suites=["structure","aerodynamics","breakup","scenarios","world_return"] if args.suite=="all" else [args.suite]
     rows=[]
     for suite in suites:
         source=ROOT/"native/tests/airframe_lab"/("test_"+suite+".cpp")
