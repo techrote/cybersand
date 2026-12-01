@@ -220,7 +220,7 @@ class EngineBindingTests(unittest.TestCase):
             engine.write_bytes(b'pinned engine bytes')
             binding = memory.resolve_windows_engine(wrapper)
             self.assertEqual(binding['role'], 'descendant')
-            self.assertEqual(Path(binding['expected_image']), engine)
+            self.assertEqual(Path(binding['expected_image']), engine.resolve())
             self.assertEqual(memory.verify_engine_bytes(binding)['status'], 'ok')
             engine.write_bytes(b'changed engine bytes')
             self.assertEqual(memory.verify_engine_bytes(binding)['status'], 'engine_executable_changed')
