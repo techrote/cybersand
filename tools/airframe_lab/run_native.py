@@ -58,7 +58,7 @@ def main():
             if executed.returncode==0 and len(matches)==1:
                 try:
                     row["result"]=json.loads(matches[0],parse_constant=lambda v: (_ for _ in ()).throw(ValueError(v)))
-                    if row["result"].get("status","passed") not in ["passed","PASS","ok"]:
+                    if row["result"].get("status","passed") not in ["pass","passed","PASS","ok"]:
                         raise ValueError("test reported non-passing status")
                     row["status"]="passed"
                 except (ValueError,AttributeError) as exc:
