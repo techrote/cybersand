@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-01
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -630,6 +630,7 @@ moving Above/Below, choosing viewpoints, editing native cells and capturing imag
 | Investigate deep Water surge, hybrid Water sheets, trapped gas or decompression | [Water hybrid/pressure extension](operations/water-hybrid-pressure-extension-programme.md), [WEX-002 blocked disposition](audits/2026-09-24-wex002-water-sheet-blocked-disposition.md), [WEX-003 gas-region feasibility](research/lumped-gas-region-pressure-bookkeeping.md), [WEX-004 narrow-use disposition](audits/2026-09-24-wex004-decompression-disposition.md), [WEX-005 synthesis and #45 NARROW disposition](audits/2026-10-23-wex005-water-evidence-synthesis.md), [LCB-000 Gate A pressure-experiment admission](audits/2026-10-23-lcb000-gate-a-water-pressure-admission.md), then [Water Current semantics](systems/water-design.md) and [soliding programme](operations/soliding-programme.md) |
 | Run, budget or audit the credit-aware OpenAI API agent for Atlas world design (MAP-AUTO-02) | [Atlas agent runner](operations/atlas-agent-runner.md) |
 | Investigate powder penetration, barrel sinking or soliding | [Measured baseline tooling](operations/physics-characterisation.md), [dated results](audits/2026-09-09-physics-characterisation.md), [future soliding plan](operations/physics-characterisation-plan.md) |
+| Stress a Rapier candidate with destruction, machinery, fast-body and lifecycle workloads | [Adversarial laboratory usage, fixed envelopes and receipts (Research / Draft-HOLD)](operations/rapier-adversarial-lab.md) |
 | Inspect admitted physical-regression diagnosis and #234 repair qualification | [Dated #233 campaign](audits/2026-10-24-issue-233-physical-regression-timeouts.md), [#234 source-bound acceptance](audits/2026-10-24-issue-234-physical-hang-repair.md), [timeout diagnostic procedure](operations/testing-validation-and-replay.md#physical-regression-timeout-diagnostics), [CI/release policy](operations/github-development-and-release.md) |
 | Build or validate | [Build guide](operations/local-build-and-validation.md), [test selection](operations/testing-validation-and-replay.md), [dated evidence](reference/validation-evidence.md) |
 | Understand intent | [Product priorities](reference/product-intent-and-priorities.md), [principles](architecture/principles-and-non-goals.md), [ADRs](decisions) |
