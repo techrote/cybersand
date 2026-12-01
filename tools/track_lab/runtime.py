@@ -60,6 +60,9 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/window_width_override=1920
 window/size/window_height_override=1080
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale=1.0
 
 [physics]
 2d/physics_engine="Rapier2D"

@@ -22,7 +22,7 @@
         "bodies": 1,
         "elapsed": 8,
         "joints": 0,
-        "mass": 6.0
+        "mass": 6
       },
       {
         "architecture": "wheels",
@@ -43,7 +43,7 @@
         "bodies": 1,
         "elapsed": 8,
         "joints": 0,
-        "mass": 6.0
+        "mass": 6
       },
       {
         "architecture": "articulated",
@@ -54,10 +54,10 @@
       },
       {
         "case": "scripted_disturbance_parity",
-        "pitch_error": 0.0,
-        "position_error": 0.0,
+        "pitch_error": 0,
+        "position_error": 0,
         "ticks": 320,
-        "velocity_error": 0.0
+        "velocity_error": 0
       }
     ],
     "physical_owner_qualification": false,
@@ -155,15 +155,15 @@
           "schedule": [
             {
               "command": {
-                "brake": 1.0,
-                "left": 0.0,
-                "right": 0.0
+                "brake": 1,
+                "left": 0,
+                "right": 0
               },
               "tick": 0
             },
             {
               "command": {
-                "brake": 0.0,
+                "brake": 0,
                 "left": 0.02,
                 "right": 0.02
               },
@@ -171,15 +171,15 @@
             },
             {
               "command": {
-                "brake": 1.0,
-                "left": 0.0,
-                "right": 0.0
+                "brake": 1,
+                "left": 0,
+                "right": 0
               },
               "tick": 132
             },
             {
               "command": {
-                "brake": 0.0,
+                "brake": 0,
                 "left": -0.02,
                 "right": -0.02
               },
@@ -187,9 +187,9 @@
             },
             {
               "command": {
-                "brake": 1.0,
-                "left": 0.0,
-                "right": 0.0
+                "brake": 1,
+                "left": 0,
+                "right": 0
               },
               "tick": 312
             }
@@ -202,7 +202,7 @@
           "bodies": 1,
           "elapsed": 8,
           "joints": 0,
-          "mass": 6.0
+          "mass": 6
         },
         {
           "architecture": "wheels",
@@ -223,7 +223,7 @@
           "bodies": 1,
           "elapsed": 8,
           "joints": 0,
-          "mass": 6.0
+          "mass": 6
         },
         {
           "architecture": "articulated",
@@ -234,10 +234,10 @@
         },
         {
           "case": "scripted_disturbance_parity",
-          "pitch_error": 0.0,
-          "position_error": 0.0,
+          "pitch_error": 0,
+          "position_error": 0,
           "ticks": 320,
-          "velocity_error": 0.0
+          "velocity_error": 0
         }
       ],
       "physical_owner_qualification": false,
@@ -247,5 +247,79 @@
     "interaction_report_sha256": "d96477daa1fb7c1062d43adfa6e79655827ea45db371b6d95cd5bbdfab0eb42a",
     "render_status": "The two retained reviewed images predate this revision. Final hosted screenshots remain separate.",
     "physics_model_source_changed": false
+  },
+  "hosted_visual_review_95297": {
+    "source_sha": "95297ec2a4590893af3f6f3d1f19aa16eb0e48bd",
+    "workflow_run": "46558331392",
+    "evaluator_sha256": "b8b75fded17c070d8cc0b1abaa4bfc7fb4251c31d7387982ae94cf7778212817",
+    "all_five_visually_reviewed": true,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "settle_ticks": 180,
+    "script_ticks": 240,
+    "artifact_manifest_hashes_verified": true,
+    "images": [
+      {
+        "architecture": "raycast",
+        "png": "evaluator-raycast.png",
+        "sha256": "a5627b4a98a71459d112caa8fcf72d24b3c24f97655dd64feb1c563d872e8432",
+        "text_overlap_observed": false,
+        "stage_clipping_failure_observed": false,
+        "measurement_notes_readable": true
+      },
+      {
+        "architecture": "wheels",
+        "png": "evaluator-wheels.png",
+        "sha256": "b05d7665815eba49fe3e0f6e0ec506800b050c5b39c030e97ff94eeb61822745",
+        "text_overlap_observed": false,
+        "stage_clipping_failure_observed": false,
+        "measurement_notes_readable": true
+      },
+      {
+        "architecture": "bogie",
+        "png": "evaluator-bogie.png",
+        "sha256": "20d1444cb662c73689c677b280c7285629c1559fb03ef027f3735862b5c8d9b7",
+        "text_overlap_observed": false,
+        "stage_clipping_failure_observed": false,
+        "measurement_notes_readable": true
+      },
+      {
+        "architecture": "continuous",
+        "png": "evaluator-continuous.png",
+        "sha256": "1d17b95f9f8a9c7f9c2e322e0122f4c0e83637d3a50bc827669c86e5ff734925",
+        "text_overlap_observed": false,
+        "stage_clipping_failure_observed": false,
+        "measurement_notes_readable": true
+      },
+      {
+        "architecture": "articulated",
+        "png": "evaluator-articulated.png",
+        "sha256": "3240f114304aba53b597a8e305955483d807abdb85769a8b26cec2a7f8757c3a",
+        "text_overlap_observed": false,
+        "stage_clipping_failure_observed": false,
+        "measurement_notes_readable": true
+      }
+    ],
+    "findings": [
+      "All architecture-dependent slip labels, common command-speed errors and physical traction availability notes fit and remain readable.",
+      "Lower tuning Apply and damage controls require the intended sidebar scroll.",
+      "The continuous nominal lower envelope extends below terrain while loaded contact dots remain on the surface; this is the documented unloaded draw envelope, not a solver-tunnelling observation.",
+      "The reviewed plot clips absolute slip at 100%, while raw raycast telemetry correctly reports 103.2%."
+    ],
+    "corrective_evaluator": {
+      "git_blob": "66df1db46eb135037dbecef92c231dcda7d64f44",
+      "sha256": "f87f0d1484d67bcaebe45c9b907fb05a11157c815883e337eac7571b8cf2e521",
+      "changes": [
+        "Visible continuous nominal-envelope/contact-dot caption",
+        "Absolute slip plot range 0–2, legend Slip proxy / 200%; raw telemetry unchanged"
+      ],
+      "pinned_three_frame_headless_continuous_startup_exit": 0,
+      "graphical_revision_reviewed": false,
+      "physics_model_changes": false
+    },
+    "physical_owner_qualification": false,
+    "note": "Inspected image/manifest observations; final corrective-revision graphics and final source-wide qualification remain separately recorded."
   }
 }

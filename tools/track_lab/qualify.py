@@ -116,7 +116,7 @@ def png_dimensions(path):
         raise RuntimeError("Capture is not a PNG: " + str(path))
     width, height = struct.unpack(">II", data[16:24])
     if width < 1280 or height < 720:
-        raise RuntimeError("Evaluator capture is unexpectedly small")
+        raise RuntimeError(f"Evaluator capture is unexpectedly small: {width}x{height}; minimum 1280x720")
     return width, height
 
 

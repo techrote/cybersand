@@ -567,6 +567,8 @@ func draw_world(canvas: Node2D) -> void:
 	var font: Font = get_theme_default_font()
 	canvas.draw_string(font,Vector2(20,31),"SIDE PROFILE   /   %s" % TITLES[_architecture].to_upper(),HORIZONTAL_ALIGNMENT_LEFT,-1,16,TEXT)
 	canvas.draw_string(font,Vector2(20,54),"%s · μ %.2f · %s" % [_selected(_course).replace("_"," "),float(_fixture.cfg.terrain_mu),_damage_name],HORIZONTAL_ALIGNMENT_LEFT,-1,14,MUTED)
+	if Fixture.ARCHITECTURES[_architecture] == "continuous":
+		canvas.draw_string(font,Vector2(20,77),"Outline: unloaded nominal envelope · dots: loaded contact samples",HORIZONTAL_ALIGNMENT_LEFT,-1,13,AMBER)
 	canvas.draw_string(font,Vector2(size.x-180,31),"PAUSED" if _paused else "MANUAL" if _manual.button_pressed else "SCRIPT RUNNING",HORIZONTAL_ALIGNMENT_LEFT,-1,14,AMBER if _paused else CYAN)
 	_draw_chart(canvas,size,font)
 
@@ -575,7 +577,7 @@ func _draw_chart(canvas: Node2D, size: Vector2, font: Font) -> void:
 	canvas.draw_rect(panel,Color(0.045,0.075,0.12,0.94))
 	canvas.draw_string(font,panel.position+Vector2(13,22),"LAST 4 SECONDS",HORIZONTAL_ALIGNMENT_LEFT,-1,12,MUTED)
 	canvas.draw_string(font,panel.position+Vector2(150,22),"Speed / 46 cells·s⁻¹",HORIZONTAL_ALIGNMENT_LEFT,-1,12,CYAN)
-	canvas.draw_string(font,panel.position+Vector2(330,22),_slip_title()+" / 100%",HORIZONTAL_ALIGNMENT_LEFT,-1,12,AMBER)
+	canvas.draw_string(font,panel.position+Vector2(330,22),"Slip proxy / 200%",HORIZONTAL_ALIGNMENT_LEFT,-1,12,AMBER)
 	var overlay_legend: String = "Cyan: modeled load · amber: requested traction"
 	if Fixture.ARCHITECTURES[_architecture] in ["wheels", "bogie"]:
 		overlay_legend = "Cyan: measured load · amber: motor request · tangential traction unavailable"
@@ -590,7 +592,7 @@ func _draw_chart(canvas: Node2D, size: Vector2, font: Font) -> void:
 	for index: int in range(_history.size()):
 		var x: float = chart.position.x + float(index)/239.0*chart.size.x
 		speed_points.append(Vector2(x,chart.end.y-clampf(_history[index].x/46.0,0,1.0)*chart.size.y))
-		slip_points.append(Vector2(x,chart.end.y-clampf(_history[index].y,0,1.0)*chart.size.y))
+		slip_points.append(Vector2(x,chart.end.y-clampf(_history[index].y/2.0,0,1.0)*chart.size.y))
 	canvas.draw_polyline(speed_points,CYAN,1.6,true)
 	canvas.draw_polyline(slip_points,AMBER,1.2,true)
 
