@@ -38,6 +38,7 @@ func _run() -> void:
 		await _bounded_case(kind)
 	await _ballast_case()
 	await _socket_case()
+	await _fixture_reconstruction()
 	await _crane_matrix()
 	await _lifecycle()
 	_finish(started)
@@ -284,6 +285,89 @@ func _crane_matrix() -> void:
 		await process_frame
 
 
+func _fixture_reconstruction() -> void:
+	var cases: Array[Dictionary] = []
+	for kind: String in Tools.KINDS:
+		var options: Dictionary = {"fixed_base": kind != "ballast", "floor": false,
+			"gravity": 0.0 if kind in ["ballast", "turret_azimuth"] else 156.0}
+		var source = Fixture.new()
+		_check(source.setup(root, kind, options) == OK, kind + ": complete fixture source admitted")
+		if not source.fault.is_empty():
+			source.shutdown()
+			await process_frame
+			continue
+		for tick: int in range(60): source.step({"actuator": 0.65})
+		var saved: Dictionary = JSON.parse_string(JSON.stringify(source.capture_state()))
+		_check(not saved.is_empty() and int(saved.ticks) == 60, kind + ": portable snapshot includes the completed clock")
+		var saved_chassis: Vector2 = Vector2(float(saved.chassis.position[0]), float(saved.chassis.position[1]))
+		for tick: int in range(120): source.step({"actuator": -0.8})
+		var chassis_excursion: float = Tools.pose(source.chassis).origin.distance_to(saved_chassis)
+		if kind == "ballast": _check(chassis_excursion > 0.5, "Ballast persistence: the saved chassis actually moved before reconstruction")
+		var advanced: Dictionary = source.capture_state()
+		_check(not source.restore_state(saved) and source.capture_state() == advanced, kind + ": operated live fixture cannot rewind in place")
+		var candidate = Fixture.new()
+		_check(candidate.setup(root, kind, options) == OK, kind + ": fresh fixture candidate admitted")
+		var untouched: Dictionary = candidate.capture_state()
+		var malformed: Array[Dictionary] = []
+		var bad: Dictionary = saved.duplicate(true)
+		bad.chassis.velocity[0] = NAN
+		malformed.append(bad)
+		bad = saved.duplicate(true)
+		bad.chassis.mass = float(bad.chassis.mass) + 1.0
+		malformed.append(bad)
+		bad = saved.duplicate(true)
+		bad.chassis.position[1] = float(bad.chassis.position[1]) + 1000.0
+		malformed.append(bad)
+		bad = saved.duplicate(true)
+		bad.machine.bodies[0].position[0] = float(bad.machine.bodies[0].position[0]) + 1000.0
+		malformed.append(bad)
+		bad = saved.duplicate(true)
+		bad.ticks = 0.5
+		malformed.append(bad)
+		bad = saved.duplicate(true)
+		bad.chassis.frozen = not bool(bad.chassis.frozen)
+		malformed.append(bad)
+		for index: int in range(malformed.size()):
+			_check(not candidate.restore_state(malformed[index]), kind + ": malformed complete snapshot refused " + str(index))
+			_check(candidate.capture_state() == untouched, kind + ": refusal preserves both bodies, mechanism and clock " + str(index))
+		_check(candidate.restore_state(saved), kind + ": complete snapshot reconstructs into a fresh owner")
+		_check(candidate.ticks == 60 and candidate.machine.capture_state().target == saved.machine.target,
+			kind + ": semantic time and mechanical target restored")
+		for index: int in range(candidate._bodies.size()):
+			var body: RigidBody2D = candidate._bodies[index]
+			var expected: Dictionary = saved.chassis if index == 0 else saved.machine.bodies[index - 1]
+			var position_value := Vector2(float(expected.position[0]), float(expected.position[1]))
+			var speed := Vector2(float(expected.velocity[0]), float(expected.velocity[1]))
+			_check(Tools.pose(body).origin.distance_to(position_value) < 0.0001
+				and absf(wrapf(Tools.pose(body).get_rotation() - float(expected.angle), -PI, PI)) < 0.0001,
+				kind + ": body pose restored before any new step " + str(index))
+			_check(Tools.velocity(body).distance_to(speed) < 0.0001
+				and absf(Tools.omega(body) - float(expected.omega)) < 0.0001 and is_equal_approx(body.mass, float(expected.mass)),
+				kind + ": public body velocity, spin and mass preserved " + str(index))
+		_check(candidate.bridge.body_transform(0).origin.distance_to(saved_chassis) < 0.0001,
+			kind + ": selected bridge cache refreshed without stepping")
+		_check(candidate.scene.get_world_2d().space != source.scene.get_world_2d().space and source.capture_state() == advanced,
+			kind + ": candidate restoration never mutates the live source owner")
+		var restored: Dictionary = candidate.capture_state()
+		_check(not candidate.restore_state(saved) and candidate.capture_state() == restored, kind + ": admitted candidate cannot restore twice")
+		var retired: Array[int] = [source.viewport.get_instance_id()]
+		for body: RigidBody2D in source._bodies: retired.append(body.get_instance_id())
+		source.shutdown()
+		await process_frame
+		for identity: int in retired: _check(not is_instance_id_valid(identity), kind + ": original fixture and both bodies retire independently")
+		var finite: bool = true
+		for tick: int in range(30): finite = finite and bool(candidate.step({}).get("finite", false))
+		_check(finite and candidate.ticks == 90, kind + ": fresh reconstructed fixture continues at the saved clock")
+		cases.append({"kind": kind, "saved_ticks": 60, "source_ticks_before_retirement": 180,
+			"continued_ticks": candidate.ticks, "chassis_excursion_after_save": chassis_excursion,
+			"malformed_snapshots_refused": malformed.size(), "fresh_space": true})
+		candidate.shutdown()
+		await process_frame
+	_check(cases.size() == Tools.KINDS.size(), "Every bare fixture kind completes chassis-inclusive reconstruction")
+	rows.append({"case": "fixture_reconstruction", "cases": cases,
+		"scope": "public chassis and tool state; candidate owner only; no solver cache serialization"})
+
+
 func _lifecycle() -> void:
 	for iteration: int in range(12):
 		var fixture = Fixture.new()
@@ -299,7 +383,7 @@ func _lifecycle() -> void:
 
 
 func _finish(started: int) -> void:
-	_check(rows.size() == 12, "Every declared apparatus case must complete")
+	_check(rows.size() == 13, "Every declared apparatus case must complete")
 	_check(checks >= 150, "The complete mechanical assertion corpus must execute")
 	var result: Dictionary = {"suite": "machinery-crane-tools-v1", "checks": checks, "failures": failures,
 		"rows": rows, "wall_ms": (Time.get_ticks_usec() - started) / 1000.0,

@@ -56,7 +56,8 @@ registration pattern used by PixelTanks. `advance()`, `observation()`,
 separate control, detached values, reconstruction and ownership retirement.
 
 The shared fixture exposes `setup(parent, kind, options)`, `step(input)`,
-`observation()` and `shutdown()`, plus its `viewport`, `chassis`, `machine` and
+`observation()`, bare-tool `capture_state()` / `restore_state(state)`, and
+`shutdown()`, plus its `viewport`, `chassis`, `machine` and
 optional external `payload`. Options include fixed frame, floor, gravity,
 payload mass/dimensions/COM, lifetime generation and bounded component spec.
 An optional real pedestal, custom chassis size and outboard telescopic boom
@@ -131,6 +132,37 @@ body survives and may be explicitly reacquired. A detached ballast remains the
 same owned body; an already detached instance cannot restore an attached state
 without a fresh owner. Constraints retire before owned bodies. Shutdown is
 idempotent and does not free external payloads.
+
+The bare fixture's snapshot additionally preserves its owned chassis position,
+angle, linear velocity, angular velocity and mass, along with the machine state
+and completed semantic ticks. It validates chassis dimensions, inertia, COM,
+gravity scaling and frozen status against the newly authored apparatus. The
+format contains portable values and no body IDs, RIDs or solver caches.
+Compound outboard-boom specimens, independently owned fixture payloads and the
+GENESIS crane are outside this narrow contract; capture refuses those fixtures
+instead of silently discarding their bodies.
+
+`restore_state()` requires a freshly set-up compatible fixture. It rejects an
+operated fixture or a candidate already restored. The host builds this candidate
+and swaps it into the UI only after success. An optional explicit chassis frame
+in the component's `can_restore_state()` permits validating the complete saved
+linkage before either body changes. Admission restores the chassis first, then
+the tool, and refreshes the selected bridge's public-state cache without taking
+a simulation step. Bodies resume awake; timing windows and solver caches start
+fresh. Invalid state leaves the candidate's bodies, mechanism and clock intact,
+and the original live fixture remains untouched.
+
+An additional development run of the focused suite, with the persistence delta
+to checkpoint `485babcc`, completed **289 checks and 13 result rows** without
+failures, script errors or warnings. All four bare-tool kinds saved at tick 60,
+continued their original owner to tick 180, restored into a fresh private space
+at tick 60 and continued to tick 90. The ballast chassis had physically moved
+4.69342 cells after the save; its saved pose, velocity, spin and mass were
+recovered with its mechanism. Each kind refused six malformed snapshots without
+mutation: nonfinite chassis velocity, changed mass, disconnected chassis,
+disconnected tool, fractional clock and incompatible frozen state. The test
+also refuses in-place rewinds and repeated candidate restoration, checks bridge
+cache refresh, and verifies retirement of the original viewport and both bodies.
 
 ## Executed cloud evidence and retained failures
 

@@ -24,6 +24,7 @@ var _sizes := PackedVector2Array()
 var _closed: bool = false
 var _is_baseline: bool = false
 var _timing_summary: Dictionary = {}
+var _restored: bool = false
 
 
 func setup(parent: Node, requested_kind: String, options: Dictionary = {}) -> Error:
@@ -201,6 +202,80 @@ func _percentiles() -> Dictionary:
 		"p95": values[mini(values.size() - 1, int(values.size() * 0.95))],
 		"p99": values[mini(values.size() - 1, int(values.size() * 0.99))],
 		"samples": values.size(), "scope": "component control plus selected Rapier step; hosted wall time"}
+
+
+func _bare_state_available() -> bool:
+	return not _closed and fault.is_empty() and not _is_baseline and boom == null and payload == null \
+		and is_instance_valid(chassis) and is_instance_valid(machine) and bridge != null \
+		and bridge.is_initialized() and machine.configured and _bodies.size() == 2 and _sizes.size() == 2
+
+
+func _chassis_state() -> Dictionary:
+	var frame: Transform2D = Tools.pose(chassis)
+	var speed: Vector2 = Tools.velocity(chassis)
+	var centre: Vector2 = Tools.local_com(chassis)
+	return {"position": [frame.origin.x, frame.origin.y], "angle": frame.get_rotation(),
+		"velocity": [speed.x, speed.y], "omega": Tools.omega(chassis), "mass": chassis.mass,
+		"inertia": chassis.inertia, "centre_of_mass": [centre.x, centre.y],
+		"size": [_sizes[0].x, _sizes[0].y], "frozen": chassis.freeze, "gravity_scale": chassis.gravity_scale}
+
+
+func capture_state() -> Dictionary:
+	# The bare fixture owns this chassis and tool. Payload/compound fixtures need
+	# their external ownership contract and cannot silently omit those bodies.
+	if not _bare_state_available(): return {}
+	return {"schema": 1, "kind": "machinery-bare-fixture", "component_kind": kind,
+		"ticks": ticks, "chassis": _chassis_state(), "machine": machine.capture_state()}
+
+
+static func _finite_pair(value: Variant, bound: float) -> bool:
+	return value is Array and value.size() == 2 and Tools._number(value[0]) and Tools._number(value[1]) \
+		and absf(float(value[0])) <= bound and absf(float(value[1])) <= bound
+
+
+func _valid_chassis_state(value: Dictionary) -> bool:
+	if not _finite_pair(value.get("position"), 1000000.0) or not _finite_pair(value.get("velocity"), 10000.0): return false
+	if not Tools._number(value.get("angle")) or absf(float(value.angle)) > 10000.0 \
+		or not Tools._number(value.get("omega")) or absf(float(value.omega)) > 1000.0: return false
+	var expected: Dictionary = _chassis_state()
+	for key: String in ["mass", "inertia", "gravity_scale"]:
+		if not Tools._number(value.get(key)) or not is_equal_approx(float(value[key]), float(expected[key])): return false
+	if not value.get("frozen") is bool or value.frozen != expected.frozen: return false
+	for key: String in ["size", "centre_of_mass"]:
+		if not _finite_pair(value.get(key), 1000.0) or value[key] != expected[key]: return false
+	return true
+
+
+func _apply_chassis_state(value: Dictionary) -> void:
+	var frame := Transform2D(float(value.angle), Vector2(float(value.position[0]), float(value.position[1])))
+	chassis.global_transform = frame
+	PhysicsServer2D.body_set_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, frame)
+	PhysicsServer2D.body_set_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,
+		Vector2(float(value.velocity[0]), float(value.velocity[1])))
+	PhysicsServer2D.body_set_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, float(value.omega))
+	PhysicsServer2D.body_set_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
+
+
+func restore_state(value: Dictionary) -> bool:
+	# GUI hosts construct a candidate and swap only after this succeeds. Never
+	# rewind an already operated or previously reconstructed fixture in place.
+	if not _bare_state_available() or ticks != 0 or _restored: return false
+	if not Tools._integer(value.get("schema"), 1, 1) or value.get("kind") != "machinery-bare-fixture" \
+		or value.get("component_kind") != kind or not Tools._integer(value.get("ticks"), 0, 1000000000) \
+		or not value.get("chassis") is Dictionary or not value.get("machine") is Dictionary: return false
+	if not _valid_chassis_state(value.chassis): return false
+	var frame := Transform2D(float(value.chassis.angle), Vector2(float(value.chassis.position[0]), float(value.chassis.position[1])))
+	if not machine.can_restore_state(value.machine, frame): return false
+	var previous: Dictionary = _chassis_state()
+	_apply_chassis_state(value.chassis)
+	if not machine.restore_state(value.machine):
+		_apply_chassis_state(previous)
+		bridge.refresh_all_states()
+		return false
+	ticks = int(value.ticks)
+	_restored = true
+	bridge.refresh_all_states()
+	return true
 
 
 func shutdown() -> void:

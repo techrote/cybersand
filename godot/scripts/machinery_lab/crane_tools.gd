@@ -445,7 +445,9 @@ func capture_state() -> Dictionary:
 		"angles": [float(_spec.get("lower_angle", 0.0)), float(_spec.get("upper_angle", 0.0))]}
 
 
-func can_restore_state(value: Dictionary) -> bool:
+func can_restore_state(value: Dictionary, chassis_frame: Variant = null) -> bool:
+	# A host may preflight a fresh owner's saved chassis pose without moving it.
+	if chassis_frame != null and (not chassis_frame is Transform2D or not chassis_frame.is_finite()): return false
 	if not configured or _closing or not _integer(value.get("version"), VERSION, VERSION) or value.get("kind") != _kind: return false
 	if value.get("external_attachment_policy") != "release" or not value.get("released") is bool: return false
 	if bool(value.released) and _kind != "ballast": return false
@@ -469,7 +471,7 @@ func can_restore_state(value: Dictionary) -> bool:
 		# The host restores the chassis first. Reject a finite disconnected pose
 		# rather than asking the solver to repair an impossible linkage.
 		if not bool(value.released):
-			var frame: Transform2D = pose(_chassis)
+			var frame: Transform2D = pose(_chassis) if chassis_frame == null else chassis_frame
 			var restored := Transform2D(float(row.angle), Vector2(float(row.position[0]), float(row.position[1])))
 			var relative_angle: float = wrapf(float(row.angle) - frame.get_rotation(), -PI, PI)
 			if _slider():
