@@ -199,6 +199,16 @@ it does not claim custody of inaccessible files. Complete hosted native receipts
 and both registered/gallery raw campaigns are retained independently. Recovery
 and later passes never erase the earlier failures.
 
+The closing-head documentation check also refused three unregistered new pages.
+Its [original failure](evidence/closing-documentation-registration-failure.json)
+is retained at source `4ea6ecd703c1f90339f3d8824f6e8e8239872bfc`, run
+46565304830, job 142362621289. The experimental ledger was then registered in
+the current-answer corpus. The dated crystal-valve and exact-source
+qualification reports received explicit direct-evidence routes, following the
+existing performance-report policy. Existing corpus routes, retrieval questions,
+checker source and validation conditions remain unchanged. This documentation
+correction changes no native or application input.
+
 ## Save and compatibility boundary
 
 Append-only numeric identities, compact state and same-source native
