@@ -1,6 +1,6 @@
 {
   "mission": "PIXELTANKS-MECHANOGENESIS-PREFLIGHT-002",
-  "campaign": 3,
-  "scope": "Five native suites with Windows include portability correction; source-built Linux and Windows Godot combined raycast, native soil and powered machinery specimen, plus track and runtime regressions. Cloud evidence only.",
+  "campaign": 4,
+  "scope": "Exact-source native and combined Linux/Windows qualification; repair duplicate workflow job key from campaign 3 without altering any test criteria.",
   "source": "github.sha"
 }

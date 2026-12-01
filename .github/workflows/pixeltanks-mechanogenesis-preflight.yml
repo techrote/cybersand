@@ -54,7 +54,7 @@ jobs:
             ${{ runner.temp }}/terrain-provider.json
           if-no-files-found: error
           retention-days: 30
-  windows:
+  windows_native:
     name: Native conservation windows-optimized
     runs-on: windows-2022
     timeout-minutes: 60
