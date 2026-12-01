@@ -125,6 +125,7 @@ inline Plan reed(const Context& c) noexcept {
     const auto ph = phase(c.state);
     const int h = heading(c, 920U);
     if (r == Role::Anchor) {
+        if (!moist(c)) return p;
         add(p, 0, 1, Role::Root, 0U, 2U);
         add(p, 0, -1, Role::Stem, 0U, 18U);
     } else if (r == Role::Root) {
@@ -220,7 +221,14 @@ inline Plan vine(const Context& c) noexcept {
         const auto& n = c.at(d[0], d[1]);
         const bool our_child = n.material == c.species &&
             parent(n.state) == direction(-d[0], -d[1]);
-        if (touches_surface(c, d[0], d[1]) || our_child) {
+        if (our_child) {
+            // An exposed bridge can later touch another wall. Keep its actual
+            // child role/phase; changing this port to Stem would strand the
+            // existing Branch or incorrectly donate into a returning Root.
+            add(p, d[0], d[1], role(n.state), phase(n.state), 12U);
+            break;
+        }
+        if (touches_surface(c, d[0], d[1])) {
             add(p, d[0], d[1], Role::Stem, (ph + 1U) & 3U, 12U);
             break;
         }
@@ -272,6 +280,7 @@ inline Plan kelp(const Context& c) noexcept {
     const auto ph = phase(c.state);
     const int h = heading(c, 950U);
     if (r == Role::Anchor) {
+        if (!moist(c)) return p;
         add(p, 0, 1, Role::Root, 0U, 1U);
         add(p, 0, -1, Role::Stem, 0U, 20U);
     } else if (r == Role::Root) {
@@ -342,7 +351,9 @@ inline Plan floating(const Context& c) noexcept {
     Material species, std::uint8_t energy, std::uint8_t state, int x, int y) noexcept {
     const auto r = role(state);
     if (r == Role::Dead) return {101U, 76U, 45U, 255U};
-    if (r == Role::Root) return {91U, 66U, 36U, 255U};
+    if (r == Role::Root) return species == Material::CarpetMoss
+        ? std::array<std::uint8_t,4>{75U,102U,42U,255U}
+        : std::array<std::uint8_t,4>{91U,66U,36U,255U};
     std::array<int, 3> rgb{100, 160, 50};
     switch (species) {
         case Material::MeadowGrass: rgb = {108, 170, 42}; break;

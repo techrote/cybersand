@@ -10,6 +10,10 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Megaflora — landscape-scale candidate
+
+[MEGAFLORA-001 mission and original outcomes](../operations/megaflora/mission.md) owns the Draft/HOLD extension on [PR #827](https://github.com/techrote/cybersand/pull/827), stacked on #823. Nineteen candidate species at IDs 167–185 add local root/wood/canopy roles, finite resource transfer and support loss using existing cell storage. Catalogue schema 4 has 186 allocated slots. The owner positively evaluated the original #813 living materials and requested larger foliage; the original automated sparse-rest failure remains unresolved. Hosted native compilation succeeded, but the first execution failed a Reed fixture and visual review rejected several undersized crowns. Revised native and application qualification remain in progress. There is no physical Windows evaluation in this mission. Predecessor sections retain their original source scope.
+
 ## Material Renaissance 002 — experimental successor
 
 [Mission and dispositions](../operations/material-renaissance-002/mission.md) · [Owner gallery tour](../operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](../operations/material-renaissance-002/performance-closure.md).

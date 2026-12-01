@@ -96,6 +96,27 @@ void ecology_boundaries() {
     for (unsigned i = 0; i < detached.count; ++i)
         bridge |= detached.buds[i].role == Role::Branch && detached.buds[i].dy == 0;
     require(bridge, "vine cannot start a bounded bridge after losing external attachment");
+    for (unsigned i = 0; i < detached.count; ++i) {
+        const auto& bud = detached.buds[i];
+        if (bud.role != Role::Branch) continue;
+        const auto index = static_cast<std::size_t>((bud.dy+1)*3+bud.dx+1);
+        vine.cells[index] = Neighbour{vine.species,12U,
+            encode(Role::Branch,direction(-bud.dx,-bud.dy),bud.phase)};
+        const auto continuing = colony_plan(vine);
+        bool retained = false;
+        for (unsigned j = 0; j < continuing.count; ++j)
+            retained |= continuing.buds[j].dx == bud.dx && continuing.buds[j].dy == bud.dy &&
+                continuing.buds[j].role == Role::Branch && continuing.buds[j].phase == bud.phase;
+        require(retained,"vine rewrote its existing bridge port as another tissue role");
+    }
+    for (const auto species : {Material::MarshReed, Material::GiantKelp}) {
+        Context dry; dry.species = species; dry.energy = 255U;
+        dry.state = encode(Role::Anchor,0,0);
+        dry.cells[7].material = Material::PackedEarth;
+        require(colony_plan(dry).count == 0U,"aquatic seed initiated a dry aerial colony");
+        dry.cells[6].material = Material::Water;
+        require(colony_plan(dry).count > 0U,"wet contact did not admit an aquatic seed");
+    }
 }
 } // namespace
 

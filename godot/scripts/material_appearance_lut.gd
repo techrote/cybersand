@@ -612,6 +612,10 @@ static func create_program_image() -> Image:
 	# Recorded memory is a still amber state; only actual excitation emits.
 	_set_flair(program, [165], FLAIR_NONE)
 	_set_flair(program, [166], FLAIR_PLANT)
+	# Megaflora bit fields select tissue colours, with equal value endpoints.
+	_set_flair(program, range(167, 186), FLAIR_PLANT)
+	for luminous_id: int in [172, 183, 184, 185]:
+		_set_program_row(program, luminous_id, Color(0,0,0,0), Vector2(0,1), Vector2(1,1), Vector2(1,1), Vector2(0.06,0.06), Color(0.35,0.65,0.55,FLAIR_PLANT))
 	return program
 
 

@@ -17,6 +17,7 @@ case RuleKernel::Megaflora: {
     const bool aquatic=material==Material::GiantKelp||material==Material::FloatingFern||material==Material::FanCoral;
     if(tissue!=mf::Role::Anchor) {
         const auto p=mf::parent(bits);
+        if(transient_obstacle_at(x+mf::kDx[p],y+mf::kDy[p])!=0U) return false;
         const auto pm=cursor.visible(x+mf::kDx[p],y+mf::kDy[p]);
         if(!mf::is_flora(pm)) {
             if(tissue==mf::Role::Root && anchored && energy>=8U)
@@ -79,18 +80,35 @@ case RuleKernel::Megaflora: {
             for(const auto offset:kMooreNeighbours) {
                 const auto vx=x+offset.x,vy=y+offset.y;
                 if((vx==tx&&vy==ty)||cursor.visible(vx,vy)!=Material::Empty) continue;
-                if(find_chunk(address(vx,vy).chunk)==nullptr) continue;
+                const auto* destination=find_chunk(address(vx,vy).chunk);
+                if(destination==nullptr || (temperature(tx,ty)!=config_.ambient_temperature &&
+                    destination->temperatures==nullptr)) continue;
                 move_cell(tx,ty,vx,vy,false,effects);
                 changed=cursor.visible(tx,ty)==Material::Empty||changed;
                 break;
             }
             target=cursor.visible(tx,ty);
         }
-        if(target!=Material::Empty&&credit==0U) continue;
+        // Wood differentiates through its own young canopy. Leaves can race
+        // into a leader's next cell; letting them permanently stop that leader
+        // produces stunted saplings. The generated woody hierarchy never has
+        // a Twig/Foliage ancestor of a Stem/Branch, so this reparenting cannot
+        // introduce a cycle. Root/Anchor/competitor cells are never replaced.
+        const auto target_bits=state_b(tx,ty);
+        const auto target_role=mf::role(target_bits);
+        const auto parent_direction=mf::parent(bits);
+        const bool own_young_canopy=material<=Material::LatticeTree&&target==material&&
+            (tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Anchor)&&
+            (bud.role==mf::Role::Stem||bud.role==mf::Role::Branch)&&
+            !(bud.dx==mf::kDx[parent_direction]&&bud.dy==mf::kDy[parent_direction])&&
+            (target_role==mf::Role::Foliage||target_role==mf::Role::Twig||
+             (bud.role==mf::Role::Stem&&target_role==mf::Role::Branch&&mf::phase(target_bits)==3U));
+        const unsigned carried=own_young_canopy?state_a(tx,ty):0U;
+        if(target!=Material::Empty&&credit==0U&&!own_young_canopy) continue;
         const auto child=bud.species==Material::Empty?material:bud.species;
         if(!mf::is_flora(child)) continue;
         const auto bootstrap=bud.role==mf::Role::Root&&credit==0U?std::min<unsigned>(16U,energy-1U):0U;
-        if(write_kernel_cell(tx,ty,child,static_cast<std::uint16_t>(credit+bootstrap),
+        if(write_kernel_cell(tx,ty,child,static_cast<std::uint16_t>(credit+bootstrap+carried),
             mf::encode(bud.role,mf::direction(-bud.dx,-bud.dy),bud.phase),effects)) {
             energy-=1U+bootstrap; changed=true;
         }
@@ -101,7 +119,9 @@ case RuleKernel::Megaflora: {
         const auto& bud=plan.buds[i]; const auto tx=x+bud.dx,ty=y+bud.dy;
         const auto m=cursor.visible(tx,ty); const auto b=state_b(tx,ty);
         eligible[i]=bud.weight!=0U&&bud.role!=mf::Role::Root&&mf::is_flora(m)&&
-            mf::role(b)!=mf::Role::Anchor&&mf::parent(b)==mf::direction(-bud.dx,-bud.dy)&&state_a(tx,ty)<255U;
+            mf::role(b)==bud.role&&mf::phase(b)==bud.phase&&
+            m==(bud.species==Material::Empty?material:bud.species)&&
+            mf::role(b)!=mf::Role::Anchor&&mf::parent(b)==mf::direction(-bud.dx,-bud.dy)&&state_a(tx,ty)==0U;
         if(eligible[i]) total_weight+=bud.weight;
     }
     const auto available=tissue==mf::Role::Root?(energy>8U?(energy-8U)/2U:0U):energy;
@@ -111,7 +131,9 @@ case RuleKernel::Megaflora: {
         const auto& bud=plan.buds[i]; const auto tx=x+bud.dx,ty=y+bud.dy;
         const auto old=state_a(tx,ty);
         const auto share=std::max<unsigned>(1U,available*bud.weight/total_weight);
-        const auto amount=std::min({available-routed,255U-old,share});
+        // Refill an empty downstream packet, rather than parking 255 credits
+        // in each blocked branch. Every refused credit stays with its donor.
+        const auto amount=std::min({available-routed,16U,share});
         if(amount!=0U&&write_kernel_cell(tx,ty,cursor.visible(tx,ty),
             static_cast<std::uint16_t>(old+amount),state_b(tx,ty),effects)) {
             energy-=amount; routed+=amount; changed=true;
@@ -123,7 +145,7 @@ case RuleKernel::Megaflora: {
         const auto pm=cursor.visible(px,py);
         if(mf::is_flora(pm)) {
             const auto old=state_a(px,py);
-            const auto amount=std::min<unsigned>(energy-8U,255U-old);
+            const auto amount=std::min<unsigned>(energy-8U,old<96U?96U-old:0U);
             if(amount!=0U&&write_kernel_cell(px,py,pm,static_cast<std::uint16_t>(old+amount),state_b(px,py),effects)) {
                 energy-=amount; changed=true;
             }

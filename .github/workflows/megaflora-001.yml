@@ -36,6 +36,13 @@ jobs:
           name: megaflora-${{ runner.os }}-${{ github.run_attempt }}
           path: evidence/megaflora
           if-no-files-found: error
+      - name: Retain diagnostic executables from this exact source
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-native-${{ runner.os }}-${{ github.run_attempt }}
+          path: build/megaflora-qualified
+          if-no-files-found: warn
   windows:
     if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001'
     runs-on: windows-2022
@@ -62,3 +69,10 @@ jobs:
           name: megaflora-${{ runner.os }}-${{ github.run_attempt }}
           path: evidence/megaflora
           if-no-files-found: error
+      - name: Retain diagnostic executables from this exact source
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-native-${{ runner.os }}-${{ github.run_attempt }}
+          path: build/megaflora-qualified
+          if-no-files-found: warn

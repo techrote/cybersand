@@ -26,7 +26,7 @@ inline void append(Plan& plan, int dx, int dy, Role kind, unsigned stage,
     bud.dy = static_cast<std::int8_t>(dy);
     bud.role = kind;
     bud.phase = static_cast<std::uint8_t>(stage & 3U);
-    bud.weight = static_cast<std::uint8_t>(weight);
+    bud.weight = static_cast<std::uint8_t>(kind == Role::Foliage && stage >= 3U ? 0U : weight);
 }
 
 [[nodiscard]] inline int outward(const Context& c) noexcept {
@@ -41,13 +41,18 @@ inline void canopy(Plan& result, const Context& c, bool narrow, bool sparse) noe
     if (stage >= 3U) return;
     const int side = outward(c);
     if (sparse && stage >= 1U && (hash(c.x, c.y, 922U) & 3U) != 0U) return;
-    append(result, 0, -1, Role::Foliage, stage + 1U, 2U);
-    if (!narrow || stage == 0U) {
-        append(result, side, stage == 0U ? -1 : 0, Role::Foliage, stage + 1U);
-        append(result, -side, stage == 0U ? -1 : 0, Role::Foliage, stage + 1U);
+    const unsigned next = stage + 1U;
+    append(result, 0, -1, Role::Foliage, next, 2U);
+    if (!narrow) {
+        // Cardinal fans overlap into five-to-seven pixel leaf masses. Every
+        // generation is paid and terminal daughters receive zero packets.
+        append(result, side, 0, Role::Foliage, next);
+        append(result, -side, 0, Role::Foliage, next);
+        if (!sparse) append(result, 0, 1, Role::Foliage, next);
+    } else if (stage == 0U) {
+        append(result, side, -1, Role::Foliage, next);
+        append(result, -side, -1, Role::Foliage, next);
     }
-    if (!narrow && !sparse && stage == 1U)
-        append(result, side, 1, Role::Foliage, stage + 1U);
 }
 
 inline void roots(Plan& result, const Context& c, bool buttress) noexcept {
@@ -119,9 +124,9 @@ inline void roots(Plan& result, const Context& c, bool buttress) noexcept {
         const int dx = (spire || conifer) && stage != 1U ? 0 : side;
         append(result, dx, -1, Role::Twig, stage + 1U, 4U);
         if (!dry || stage == 1U)
-            append(result, -side, -1, Role::Foliage, conifer ? 2U : 1U, 2U);
+            append(result, -side, -1, Role::Foliage, conifer ? 2U : (oak || mangrove) ? 0U : 1U, 2U);
         if (oak || mangrove)
-            append(result, side, 0, Role::Foliage, 1U, 2U);
+            append(result, side, 0, Role::Foliage, 0U, 2U);
         return result;
     }
 
@@ -142,34 +147,41 @@ inline void roots(Plan& result, const Context& c, bool buttress) noexcept {
         if (dry) {
             const auto turn = band(c.y / 6, 4U);
             lean = turn == 1U ? 1 : turn == 3U ? -1 : 0;
-        } else if (mangrove && stage == 1U && band(c.y, 3U) == 0U) {
+        } else if (mangrove && stage == 1U) {
             lean = side;
         }
         append(result, lean, -1, Role::Stem, next, 16U);
 
         const unsigned branch_period = spire ? 43U : conifer ? 12U : lattice ? 16U
-                                         : oak ? 19U : mangrove ? 13U : 11U;
-        if (band(c.y, branch_period) == 0U) {
-            const unsigned branch_stage = conifer ? (stage > 2U ? 2U : stage) : 0U;
+                                         : oak ? 7U : mangrove ? 13U : 11U;
+        if (band(c.y, branch_period) == 0U && (!oak || stage >= 2U)) {
+            const unsigned branch_stage = conifer ? (stage > 2U ? 2U : stage) : oak && stage >= 3U ? 1U : 0U;
             if (!spire || ((static_cast<unsigned>(c.y) / branch_period) & 1U) == 0U)
                 append(result, -1, -1, Role::Branch, branch_stage, conifer ? 3U : 4U);
             if (!spire || ((static_cast<unsigned>(c.y) / branch_period) & 1U) != 0U)
                 append(result, 1, -1, Role::Branch, branch_stage, conifer ? 3U : 4U);
-        } else if (!spire && !dry && !lattice && (c.y & 1) == 0) {
+        } else if (!dry && !lattice) {
             // Weight-zero terminal wood thickens the bole without trapping
             // supply. It still costs one unit and has an exact support parent.
-            append(result, (c.y & 2) != 0 ? -1 : 1, 0, Role::Branch, 3U, 0U);
+            append(result, -1, 0, Role::Branch, 3U, 0U);
+            append(result, 1, 0, Role::Branch, 3U, 0U);
         }
+        if (mangrove && stage <= 1U && band(c.y, 9U) == 0U)
+            append(result, side, 1, Role::Root, 1U, 0U);
         return result;
     }
 
     if (kind != Role::Branch || stage == 3U) return result;
     int dx = side, dy = -1;
     if (spire) {
-        dx = band(c.y, 3U) == 0U ? side : 0;
+        dx = band(c.y, 2U) == 0U ? side : 0;
+        const auto& origin = c.at(kDx[parent(c.state)],kDy[parent(c.state)]);
+        if (origin.material == c.species && role(origin.state) == Role::Stem) dx = side;
     } else if (conifer) {
         dy = band(c.x, 4U) == 0U ? 1 : 0;
-    } else if (oak || mangrove) {
+    } else if (oak) {
+        dy = stage == 1U ? 0 : band(c.x, 2U) == 0U ? (stage == 0U ? -1 : 1) : 0;
+    } else if (mangrove) {
         dy = band(c.x, 3U) == 0U ? -1 : 0;
     } else if (dry) {
         dx = band(c.y, 4U) == 0U ? 0 : side;
@@ -177,11 +189,11 @@ inline void roots(Plan& result, const Context& c, bool buttress) noexcept {
         // Reverse once at a phase boundary, then inherit that bearing. The
         // alternating diagonals make open diamonds and stop at occupied joins.
         const auto& previous = c.at(kDx[parent(c.state)], kDy[parent(c.state)]);
-        if (previous.material == c.species && phase(previous.state) != stage)
+        if (previous.material == c.species && role(previous.state) == Role::Branch && phase(previous.state) != stage)
             dx = -side;
     }
-    const unsigned segment = spire ? 18U : conifer ? (stage == 0U ? 16U : 8U)
-                              : dry ? 13U : lattice ? 8U : stage == 0U ? 18U : 9U;
+    const unsigned segment = spire ? (stage == 0U ? 40U : 20U) : conifer ? (stage == 0U ? 16U : 8U)
+                              : dry ? 13U : lattice ? 8U : oak ? (stage == 0U ? 32U : stage == 1U ? 24U : 16U) : stage == 0U ? 18U : 9U;
     const bool turn = band((spire || lattice || dry) ? c.y : c.x, segment) == 0U;
     const unsigned next = stage + static_cast<unsigned>(turn);
     if (next >= 3U) {
@@ -189,7 +201,7 @@ inline void roots(Plan& result, const Context& c, bool buttress) noexcept {
         if (!dry) append(result, 0, -1, Role::Foliage, lattice ? 2U : 1U, 2U);
     } else {
         append(result, dx, dy, Role::Branch, next, 9U);
-        const unsigned twig_period = conifer ? 2U : lattice ? 7U : dry ? 9U : 4U;
+        const unsigned twig_period = conifer ? 2U : lattice ? 7U : dry ? 9U : oak ? 3U : 4U;
         if ((band(c.x, twig_period) + band(c.y, twig_period)) % twig_period == 0U)
             append(result, 0, -1, Role::Twig, conifer ? 2U : 0U, 2U);
         if ((oak || mangrove) && stage == 1U && band(c.x, 7U) == 0U)
