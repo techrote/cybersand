@@ -122,7 +122,9 @@ jobs:
       - name: Verify retained M11 records against their audited Git revision
         run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_m11_consistency.py
       - name: Test validation failure contracts
-        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/ci -p test_validation_contracts.py
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/ci -p test_validation_contracts.py
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_native_dependency_root.py
       - name: Test soliding evidence integrity contracts
         run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/experiments -p test_soliding_baseline_reduction.py
       - name: Test coupled-lockstep evidence reducer contracts

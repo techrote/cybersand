@@ -844,31 +844,6 @@ def inspect_pe(path: Path) -> dict:
     return {"file_sha256": _sha_bytes(data), **_pe_inspect_bytes(data)}
 
 
-def _manifest_targets(pe: dict) -> list[tuple[int, bytes]]:
-    result: list[tuple[int, bytes]] = []
-    for item in pe["resources"].values():
-        parts = item["path"]
-        if len(parts) == 3 and parts[0] == ["id", RT_MANIFEST] \
-                and parts[1] == ["id", CREATEPROCESS_MANIFEST_RESOURCE_ID] \
-                and isinstance(parts[2][1], int):
-            # Resource data itself is read by _resource_bytes below.
-            result.append((parts[2][1], b""))
-    return result
-
-
-def _resource_bytes(data: bytes, resource_key: str) -> bytes:
-    pe = _pe_inspect_bytes(data)
-    for item in pe["resources"].values():
-        parts = item["path"]
-        key = "/".join(kind + ":" + str(value) for kind, value in parts)
-        if key == resource_key:
-            # Re-read the path using the validated resource walker.
-            break
-    else:
-        raise CompilerMetadataError("Requested PE resource disappeared")
-    return _find_resource_data(data, parts)
-
-
 def _find_resource_data(data: bytes, wanted: list[list[object]]) -> bytes:
     """Return one resource payload after the full PE tree has been validated."""
     pe_offset = struct.unpack_from("<I", data, 0x3C)[0]

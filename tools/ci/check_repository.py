@@ -21,7 +21,10 @@ def digest(data):
 def verify_runtime(root, manifest):
     errors = []
     platform = manifest.get("validated_platform", "runtime")
-    for relative, expected in manifest["source_inputs"].items():
+    inputs = manifest.get("source_inputs")
+    if not isinstance(inputs, dict) or not inputs:
+        return [platform + " provenance requires a nonempty source_inputs object"]
+    for relative, expected in inputs.items():
         path = root / relative
         if not path.is_file() or digest(path.read_bytes().replace(b"\r\n", b"\n")) != expected:
             errors.append(platform + " requires rebuild for source input: " + relative)

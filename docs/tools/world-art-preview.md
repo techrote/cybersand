@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Standalone Godot World Art inspection, navigation, comparison and export controls
 canonical-for: [world-art-interactive-viewer]
-last-reviewed: 2026-11-20
+last-reviewed: 2026-11-30
 related-documents: [art-pipeline-unification.md, world-art-capture.md, world-art-evaluation.md]
 ---
 
@@ -47,11 +47,12 @@ is not automatically installed by the source launcher. To locate Godot on PATH,
 run `Get-Command godot, godot4 -ErrorAction SilentlyContinue` in PowerShell.
 The launcher reports a missing executable before opening the viewer.
 
+The viewer is included in accepted `main` via [PR #685](https://github.com/techrote/cybersand/pull/685).
 A fresh source checkout can omit all unrelated Git LFS runtimes:
 
 ```powershell
 $env:GIT_LFS_SKIP_SMUDGE = "1"
-git clone --depth 1 --single-branch --branch tools/art-pipeline-unification-001-20261120 https://github.com/techrote/cybersand.git cybersand-art
+git clone --depth 1 --single-branch --branch main https://github.com/techrote/cybersand.git cybersand-art
 Remove-Item Env:\GIT_LFS_SKIP_SMUDGE
 cd cybersand-art
 python tools/world_art_preview_launcher.py --godot="C:\Godot_v4.7-stable_win64_console.exe" --rendering-driver=opengl3_angle
@@ -164,5 +165,7 @@ xvfb-run -a python3 tools/world_art_preview_launcher.py --godot=godot \
 ```
 
 Inspect retained PNGs as well as logs. Windows hosted ANGLE results do not imply
-acceptance on the owner's physical NVIDIA GPU. The integration remains
-**Draft/HOLD** until explicit owner acceptance; donor PRs remain historical.
+acceptance on the owner's physical NVIDIA GPU. The integration is merged;
+the [physical acceptance procedure](world-art-evaluation.md#physical-windowsnvidia-acceptance-owner-hardware)
+remains separate. The archived evaluation package retains its original source
+identity and does not qualify a later checkout; donor PRs remain historical.

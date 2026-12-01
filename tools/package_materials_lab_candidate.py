@@ -38,6 +38,11 @@ CONTACT_SOURCES = {
 GIT_LOCATION = {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
                 "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE",
                 "GIT_CONFIG", "GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS", "GIT_EXEC_PATH", "GIT_TEMPLATE_DIR"}
+# Apply the same tool-search isolation to the owner CMD and package smoke.
+AUTHORING_OVERRIDES = {"PYTHONHOME", "PYTHONPATH", "PYTHONSTARTUP",
+                       "GCC_EXEC_PREFIX", "COMPILER_PATH", "LIBRARY_PATH", "GCC_SPECS", "CPATH",
+                       "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "OBJC_INCLUDE_PATH",
+                       "COLLECT_GCC", "COLLECT_LTO_WRAPPER", "COLLECT_GCC_OPTIONS"}
 
 
 def sha(path: Path) -> str:
@@ -149,10 +154,7 @@ def copy_git(source: Path, destination: Path) -> None:
 
 def dependency_environment(package: Path) -> dict[str, str]:
     result = clean_git_environment()
-    for key in ("PYTHONHOME", "PYTHONPATH", "PYTHONSTARTUP", "GIT_EXEC_PATH", "GIT_TEMPLATE_DIR",
-                "GCC_EXEC_PREFIX", "COMPILER_PATH", "LIBRARY_PATH", "GCC_SPECS", "CPATH",
-                "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "OBJC_INCLUDE_PATH",
-                "COLLECT_GCC", "COLLECT_LTO_WRAPPER", "COLLECT_GCC_OPTIONS"):
+    for key in AUTHORING_OVERRIDES:
         result.pop(key, None)
     system = Path(os.environ.get("SystemRoot", r"C:\Windows"))
     result["PATH"] = os.pathsep.join(str(path) for path in (
@@ -162,6 +164,22 @@ def dependency_environment(package: Path) -> dict[str, str]:
     result.update(CYBERSAND_LAB_CXX=str(package / "dependencies/cxx/bin/g++.exe"),
                   PYTHONUTF8="1", PYTHONNOUSERSITE="1")
     return result
+
+
+def materials_lab_launcher(source_sha: str) -> bytes:
+    """Emit the owner command with the same isolated tool search as qualification."""
+    launcher = (
+        '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n'
+        'set "PYTHONNOUSERSITE=1"\r\nset "PYTHONUTF8=1"\r\n'
+        + ''.join('set "' + key + '=\"\r\n' for key in sorted(GIT_LOCATION | AUTHORING_OVERRIDES)) +
+        'set "GIT_CONFIG_NOSYSTEM=1"\r\nset "GIT_CONFIG_GLOBAL=NUL"\r\n'
+        'set "PATH=%~dp0dependencies\\python;%~dp0dependencies\\git\\cmd;%~dp0dependencies\\git\\ucrt64\\bin;%~dp0dependencies\\git\\mingw64\\bin;%~dp0dependencies\\cxx\\bin;%SystemRoot%\\System32;%SystemRoot%"\r\n'
+        'set "CYBERSAND_LAB_CXX=%~dp0dependencies\\cxx\\bin\\g++.exe"\r\n'
+        f'set "CYBERSAND_SOURCE_REVISION={source_sha}"\r\n'
+        '"%~dp0Godot_v4.7-stable_win64_console.exe" --headless --path "%~dp0source\\godot" --editor --quit\r\n'
+        'if errorlevel 1 (pause & exit /b 1)\r\n'
+        '"%~dp0Godot_v4.7-stable_win64.exe" --rendering-method gl_compatibility --rendering-driver opengl3_angle --path "%~dp0source\\godot" res://materials_lab.tscn\r\n')
+    return launcher.encode("utf-8")
 
 
 def file_map(directory: Path) -> dict[str, str]:
@@ -223,18 +241,7 @@ def build(args: argparse.Namespace) -> Path:
         copy_git(args.git_root, dependencies / "git")
         copy_portable_tree(args.compiler_root, dependencies / "cxx")
         shutil.copytree(args.bundle, staging / "qualification")
-        launcher = (
-            '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n'
-            'set "PYTHONHOME="\r\nset "PYTHONPATH="\r\nset "PYTHONNOUSERSITE=1"\r\nset "PYTHONUTF8=1"\r\n'
-            + ''.join('set "' + key + '=\"\r\n' for key in sorted(GIT_LOCATION)) +
-            'set "GIT_CONFIG_NOSYSTEM=1"\r\nset "GIT_CONFIG_GLOBAL=NUL"\r\n'
-            'set "PATH=%~dp0dependencies\\python;%~dp0dependencies\\git\\cmd;%~dp0dependencies\\git\\ucrt64\\bin;%~dp0dependencies\\git\\mingw64\\bin;%~dp0dependencies\\cxx\\bin;%SystemRoot%\\System32;%SystemRoot%"\r\n'
-            'set "CYBERSAND_LAB_CXX=%~dp0dependencies\\cxx\\bin\\g++.exe"\r\n'
-            f'set "CYBERSAND_SOURCE_REVISION={args.source_sha}"\r\n'
-            '"%~dp0Godot_v4.7-stable_win64_console.exe" --headless --path "%~dp0source\\godot" --editor --quit\r\n'
-            'if errorlevel 1 (pause & exit /b 1)\r\n'
-            '"%~dp0Godot_v4.7-stable_win64.exe" --rendering-method gl_compatibility --rendering-driver opengl3_angle --path "%~dp0source\\godot" res://materials_lab.tscn\r\n')
-        (staging / "Open-Materials-Lab.cmd").write_bytes(launcher.encode("utf-8"))
+        (staging / "Open-Materials-Lab.cmd").write_bytes(materials_lab_launcher(args.source_sha))
         (staging / "README.txt").write_text(
             "CyberSand Materials Lab evaluation build\n\n"
             "Extract the whole ZIP into a writable folder, then double-click Open-Materials-Lab.cmd.\n"

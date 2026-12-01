@@ -8,6 +8,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -20,6 +21,56 @@ from unittest.mock import patch
 
 import check_worldgen_build_inventory as inventory
 import run_timed_command as timed
+
+
+class MakeCleanTests(unittest.TestCase):
+    def test_clean_removes_recipe_outputs_and_preserves_evaluation_evidence(self):
+        makefile = (inventory.ROOT / "Makefile").read_text()
+        # Discover actual compilation targets, independently of clean's file
+        # list. Include targets with more than one recipe command.
+        products = {name for name, recipe in re.findall(
+            r"^\$\(BUILD_DIR\)/([^/\s:%]+):[^\n]*\n((?:\t[^\n]*\n)+)",
+            makefile, re.MULTILINE) if " -o $@" in recipe}
+        # The Renaissance suites use pattern rules, which the direct-target
+        # inventory above deliberately excludes. Seed every explicit suite
+        # product independently of the clean recipe or its variable expansion.
+        self.assertIn("$(BUILD_DIR)/test_material_renaissance_%:", makefile)
+        self.assertIn("$(BUILD_DIR)/test_material_renaissance_%_sanitized:", makefile)
+        products.update(f"test_material_renaissance_{suite}{suffix}"
+                        for suite in ("quality", "exotic", "living", "persistence")
+                        for suffix in ("", "_sanitized"))
+        self.assertTrue({"tests", "test_wave_flow", "test_workbench_authoring_patch",
+                         "test_generation_planes", "test_megatruss_station"} <= products)
+        for output_dir in ("build", "custom-build"):
+            with self.subTest(output_dir=output_dir), tempfile.TemporaryDirectory(
+                    prefix="make-clean-") as directory:
+                root = Path(directory)
+                (root / "Makefile").write_text(makefile)
+                output = root / output_dir
+                output.mkdir()
+                for name in products:
+                    (output / name).write_bytes(b"stale compiler output")
+                object_dirs = ("worldgen-objects", "soliding-objects")
+                for name in object_dirs:
+                    (output / name / "normal").mkdir(parents=True)
+                    (output / name / "normal/source.o").write_bytes(b"stale object")
+                retained = ("test_owner_notes.json", "test_wave_flow.log", "worldgen-preview.ppm",
+                            "worldgen-showcase-logs/test_megatruss_station.log")
+                for name in retained:
+                    path = output / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(b"retained evaluation evidence")
+                env = os.environ.copy()
+                for name in ("MAKEFLAGS", "MFLAGS"):
+                    env.pop(name, None)
+                result = subprocess.run(["make", "--no-print-directory", f"BUILD_DIR={output_dir}",
+                                         "clean"], cwd=root, env=env, capture_output=True,
+                                        text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(sorted(name for name in products if (output / name).exists()), [])
+                self.assertFalse(any((output / name).exists() for name in object_dirs))
+                for name in retained:
+                    self.assertEqual((output / name).read_bytes(), b"retained evaluation evidence")
 
 
 class WorldgenBuildInventoryTests(unittest.TestCase):

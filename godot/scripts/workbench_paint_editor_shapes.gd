@@ -215,7 +215,7 @@ const MAX_FILL_SAMPLE_CELLS: int = 262144
 static func grow_fill_capture(region: Rect2i, unread_edge: String,
 		extent: Vector2i, cell_limit: int = MAX_FILL_SAMPLE_CELLS,
 		component_bounds: Rect2i = Rect2i()) -> Rect2i:
-	if not _valid_extent(extent) or not region.has_area() or cell_limit < 1 \
+	if not _valid_extent(extent) or not region.has_area() or not _valid_cell_limit(cell_limit) \
 			or region.position.x < 0 or region.position.y < 0 \
 			or region.end.x > extent.x or region.end.y > extent.y:
 		return Rect2i()

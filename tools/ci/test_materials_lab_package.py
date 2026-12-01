@@ -8,6 +8,7 @@ import base64
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -129,6 +130,30 @@ class PackageTests(unittest.TestCase):
         self.assertIn("dependencies", environment["CYBERSAND_LAB_CXX"])
         for prefix in ("ucrt64", "mingw64"):
             self.assertIn(str(Path("evaluation") / "dependencies/git" / prefix / "bin"), environment["PATH"])
+
+    def test_owner_launcher_resets_authoring_overrides_before_either_godot_command(self):
+        # Inspect the exact emitted command bytes without pretending to execute
+        # Windows CMD or qualify the bundled compiler on this host.
+        source = "a" * 40
+        raw = subject.materials_lab_launcher(source)
+        self.assertNotIn(b"\n", raw.replace(b"\r\n", b""))
+        script = raw.decode("utf-8")
+        setup, import_command = script.split('"%~dp0Godot_v4.7-stable_win64_console.exe"', 1)
+        # splitlines removes CR from the exact Windows line endings.
+        assignments = dict(re.fullmatch(r'set "([^=]+)=(.*)"', line).groups()
+                           for line in setup.splitlines() if line.startswith('set "'))
+        for key in ("PYTHONHOME", "PYTHONPATH", "PYTHONSTARTUP", "GCC_EXEC_PREFIX",
+                    "COMPILER_PATH", "LIBRARY_PATH", "GCC_SPECS", "CPATH", "C_INCLUDE_PATH",
+                    "CPLUS_INCLUDE_PATH", "OBJC_INCLUDE_PATH", "COLLECT_GCC",
+                    "COLLECT_LTO_WRAPPER", "COLLECT_GCC_OPTIONS", "GIT_EXEC_PATH", "GIT_TEMPLATE_DIR"):
+            with self.subTest(key=key):
+                self.assertEqual(assignments.get(key), "", f"Owner command inherits {key}")
+        self.assertEqual(assignments["PYTHONNOUSERSITE"], "1")
+        self.assertEqual(assignments["CYBERSAND_SOURCE_REVISION"], source)
+        self.assertEqual(assignments["CYBERSAND_LAB_CXX"], r"%~dp0dependencies\cxx\bin\g++.exe")
+        self.assertIn("--editor --quit", import_command)
+        self.assertIn('if errorlevel 1 (pause & exit /b 1)', import_command)
+        self.assertIn('res://materials_lab.tscn', import_command)
 
     def git_fixture(self, root, prefix):
         for name in ("cmd/git.exe", "LICENSE.txt", prefix + "/bin/git.exe",

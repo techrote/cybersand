@@ -2,9 +2,9 @@
 title: Runtime publication custody preflight
 status: Current
 document-kind: runbook
-scope: Additive offline custody verifier on the CI-ENGINEERING-CLOSURE-001 Draft candidate; no existing publisher integration or product acceptance
+scope: Accepted offline custody verifier and immutable evidence replay; publisher-specific adoption and product acceptance remain separate
 canonical-for: [publication-custody-preflight]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-11-30
 related-documents: [github-development-and-release.md, ci-execution-and-performance.md, ci-engineering-closure-001/FINAL-DECISION-PACKET.md]
 ---
 
@@ -21,19 +21,26 @@ contract**. It always emits `publication_authorized: false`,
 `qualification_semantics_verified: false` and
 `remote_lfs_storage_verified: false`.
 
-This helper is implemented only on the CI-ENGINEERING-CLOSURE-001 Draft candidate.
-No active Actor, PUBPRES, ObjectShard, Equipment, Art, Batch Lab, SWARM or other
-programme workflow consumes it. Existing source, execution, graphical,
-installed-package and human acceptance gates remain in force. It is an additive
-integrity check, not a replacement for the programme's semantic reducer.
+The helper is included in accepted `main` through [PR #771](https://github.com/techrote/cybersand/pull/771),
+merged as `5e29b111be6202a76c0042976f74de98bd8ead78`. It remains a standalone
+preflight: no active programme publisher invokes this generic helper. The
+[Actor workflow](../../.github/workflows/workbench-actor-sandbox.yml) instead uses
+its separate [Actor stage gate](../../tools/ci/check_actor_publication_stage.py),
+accepted through [PR #762](https://github.com/techrote/cybersand/pull/762). That gate
+already admits either changed or byte-identical binary pointers under its own
+source, provenance and staged-path checks; it is not a migration to this helper.
+Existing source, execution, graphical, installed-package and human acceptance
+gates remain in force. The generic helper is an additive integrity check, not a
+replacement for a programme's semantic reducer.
 
 ## Recovered publication evidence
 
-Accepted `main` inspected on 24 November is
-`00cdb02f103265b6dc5224c68283e9a0c8cb449f`. Its Actor publisher does not contain
+At the historical 24 November inspection, accepted `main` was
+`00cdb02f103265b6dc5224c68283e9a0c8cb449f`. Its Actor publisher did not contain
 the later unchanged-pointer helper. The permanent Actor-specific implementation
-belongs to [Draft #762](https://github.com/techrote/cybersand/pull/762), head
-`47e87cb84cf302b4e283cfc7e8f884e01b7b4c73`. It is not accepted-main behaviour.
+then belonged to [Draft #762](https://github.com/techrote/cybersand/pull/762), head
+`47e87cb84cf302b4e283cfc7e8f884e01b7b4c73`. That was not accepted-main behaviour
+at the time; the subsequent #762 merge is distinguished above.
 
 | Evidence | Exact identity | Observed disposition |
 |---|---|---|
