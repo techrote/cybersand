@@ -42,6 +42,10 @@ def proof(graphical: bool = False) -> dict:
         "source": {"commit": SOURCE, "tree": TREE, "clean": True},
         "graphical": graphical,
         "platform": "windows",
+        "prerequisites": [{"case": "test_native_module_catalogue_native",
+                          "source_commit": SOURCE, "source_tree": TREE, "platform": "windows",
+                          "summary_sha256": "1" * 64, "library_sha256": "2" * 64,
+                          "report_sha256": "3" * 64}] if graphical else [],
         "runtime": {"version": runner.VERSION, "engine_sha256": "c" * 64,
                     "payloads": {NATIVE: "d" * 64, RAPIER: "e" * 64}},
         "cases": [{"name": name, "status": "passed", "exit_code": 0,
@@ -53,9 +57,17 @@ def proof(graphical: bool = False) -> dict:
 
 def write_package(root: Path) -> dict:
     """Minimal bytes for inventory tests; explicitly no real executable payload."""
+    headless = proof()
+    native_case = next(item for item in headless["cases"]
+                       if item["name"] == "test_native_module_catalogue_native")
+    native_case["artifacts_sha256"] = {"curated-library-v2.json": "2" * 64,
+                                      "native-catalogue-report.json": "3" * 64}
+    headless_bytes = json.dumps(headless).encode()
+    displayed = proof(True)
+    displayed["prerequisites"][0]["summary_sha256"] = digest(headless_bytes)
     values = {
-        "qualification/headless.json": json.dumps(proof()).encode(),
-        "qualification/displayed.json": json.dumps(proof(True)).encode(),
+        "qualification/headless.json": headless_bytes,
+        "qualification/displayed.json": json.dumps(displayed).encode(),
         "Open Workbench.cmd": b"@echo Unit fixture, not an executable evaluator\r\n",
     }
     for name, data in values.items():
@@ -102,6 +114,27 @@ class ProcessReceiptTests(unittest.TestCase):
                 with self.subTest(graphical=graphical, field=field):
                     with self.assertRaises(ValueError):
                         runner.validate_summary(altered, SOURCE, TREE, graphical)
+
+    def test_displayed_prerequisite_cannot_be_omitted_or_retargeted(self) -> None:
+        original = proof(True)
+        cases = [[], {}, original["prerequisites"] * 2]
+        for field, replacement in (("case", "another-fixture"), ("source_commit", "f" * 40),
+                                   ("source_tree", "f" * 40), ("platform", "linux"),
+                                   ("summary_sha256", ""), ("library_sha256", "unknown"),
+                                   ("report_sha256", None)):
+            changed = deepcopy(original["prerequisites"])
+            changed[0][field] = replacement
+            cases.append(changed)
+        for entries in cases:
+            value = deepcopy(original)
+            value["prerequisites"] = entries
+            with self.subTest(prerequisite=entries):
+                with self.assertRaises(ValueError):
+                    runner.validate_summary(value, SOURCE, TREE, True)
+        value = proof()
+        value["prerequisites"] = original["prerequisites"]
+        with self.assertRaises(ValueError):
+            runner.validate_summary(value, SOURCE, TREE, False)
 
     def test_missing_duplicate_reordered_and_failed_cases_refuse(self) -> None:
         value = proof()
@@ -240,6 +273,22 @@ class PackageInventoryTests(unittest.TestCase):
             self.assertNotEqual(missing.returncode, 0, missing.stdout)
             self.assertIn("native_candidate_identity", missing.stdout)
 
+    def test_valid_hex_prerequisite_mismatch_refuses(self) -> None:
+        for field in ("summary_sha256", "library_sha256", "report_sha256"):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                identity = write_package(root)
+                displayed = root / "qualification/displayed.json"
+                value = json.loads(displayed.read_bytes())
+                value["prerequisites"][0][field] = "f" * 64
+                displayed.write_bytes(json.dumps(value).encode())
+                # The ordinary file inventory remains consistent, so only the
+                # cross-proof check can detect the unrelated original identity.
+                identity["files_sha256"]["qualification/displayed.json"] = digest(displayed.read_bytes())
+                (root / package.retained.MANIFEST).write_text(json.dumps(identity), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "does not match the supplied headless originals"):
+                    package.verify(root)
+
     def test_inventory_tamper_refuses(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -319,6 +368,130 @@ class OriginalEvidenceReplayTests(unittest.TestCase):
         path = root / "summary.json"
         path.write_text(json.dumps(value), encoding="utf-8")
         return path
+
+    def write_native_catalogue_evidence(self, root: Path) -> Path:
+        # Synthetic custody fixture only; these bytes do not qualify a World.
+        path = self.write_evidence(root)
+        value = json.loads(path.read_text())
+        case = next(item for item in value["cases"]
+                    if item["name"] == "test_native_module_catalogue_native")
+        folder = root / case["name"]
+        payloads = {
+            "curated-library-v2.json": {"unit_fixture": True, "native_execution": False},
+            "native-catalogue-report.json": {
+                "format": "cybersand-native-catalogue-qualification-v1",
+                "passed": True, "source_revision": SOURCE},
+        }
+        for name, payload in payloads.items():
+            data = json.dumps(payload).encode()
+            (folder / name).write_bytes(data)
+            case["artifacts_sha256"][name] = digest(data)
+        path.write_text(json.dumps(value), encoding="utf-8")
+        return path
+
+    def test_native_catalogue_prerequisite_requires_same_source_and_runtime(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = self.write_native_catalogue_evidence(root)
+            current = proof()
+            folder, binding = runner.native_catalogue_input(
+                path, current["source"], current["runtime"], "windows")
+            self.assertEqual(folder, root / "test_native_module_catalogue_native")
+            self.assertEqual(binding["source_commit"], SOURCE)
+            self.assertEqual(binding["source_tree"], TREE)
+            self.assertEqual(binding["summary_sha256"], digest(path.read_bytes()))
+            self.assertEqual(binding["library_sha256"], digest((folder / "curated-library-v2.json").read_bytes()))
+            with self.assertRaises(ValueError):
+                runner.native_catalogue_input(None, current["source"], current["runtime"], "windows")
+            changed_runtime = deepcopy(current["runtime"])
+            changed_runtime["engine_sha256"] = "f" * 64
+            for source, runtime, system in (
+                ({**current["source"], "commit": "f" * 40}, current["runtime"], "windows"),
+                ({**current["source"], "tree": "f" * 40}, current["runtime"], "windows"),
+                (current["source"], changed_runtime, "windows"),
+                (current["source"], current["runtime"], "linux"),
+            ):
+                with self.subTest(source=source, system=system, runtime=runtime):
+                    with self.assertRaises(ValueError):
+                        runner.native_catalogue_input(path, source, runtime, system)
+            displayed = root / "displayed"
+            displayed.mkdir()
+            displayed_path = self.write_evidence(displayed, True)
+            with self.assertRaises(ValueError):
+                runner.native_catalogue_input(
+                    displayed_path, current["source"], current["runtime"], "windows")
+
+    def test_native_catalogue_prerequisite_rejects_missing_or_changed_originals(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = self.write_native_catalogue_evidence(root)
+            original = json.loads(path.read_text())
+            current = proof()
+            folder = root / "test_native_module_catalogue_native"
+            invoke = lambda: runner.native_catalogue_input(
+                path, current["source"], current["runtime"], "windows")
+            for name in ("curated-library-v2.json", "native-catalogue-report.json"):
+                file = folder / name
+                data = file.read_bytes()
+                file.write_bytes(data + b" ")
+                with self.assertRaisesRegex(ValueError, "artifact changed"):
+                    invoke()
+                file.write_bytes(data)
+                changed = deepcopy(original)
+                case = next(item for item in changed["cases"]
+                            if item["name"] == "test_native_module_catalogue_native")
+                del case["artifacts_sha256"][name]
+                path.write_text(json.dumps(changed), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "lacks its recorded"):
+                    invoke()
+                path.write_text(json.dumps(original), encoding="utf-8")
+            report = folder / "native-catalogue-report.json"
+            original_report = report.read_bytes()
+            for payload in ([], {"format": "another-format", "passed": True, "source_revision": SOURCE},
+                            {"format": "cybersand-native-catalogue-qualification-v1",
+                             "passed": False, "source_revision": SOURCE},
+                            {"format": "cybersand-native-catalogue-qualification-v1",
+                             "passed": True, "source_revision": "f" * 40}):
+                data = json.dumps(payload).encode()
+                report.write_bytes(data)
+                changed = deepcopy(original)
+                case = next(item for item in changed["cases"]
+                            if item["name"] == "test_native_module_catalogue_native")
+                case["artifacts_sha256"]["native-catalogue-report.json"] = digest(data)
+                path.write_text(json.dumps(changed), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "does not describe this passed source"):
+                    invoke()
+            report.write_bytes(original_report)
+            path.write_text(json.dumps(original), encoding="utf-8")
+            with patch.object(evidence_report, "MAX_JSON_BYTES", 1):
+                with self.assertRaisesRegex(ValueError, "bounded"):
+                    invoke()
+
+    def test_displayed_cross_proof_binds_exact_headless_originals(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = self.write_native_catalogue_evidence(Path(temp))
+            headless = json.loads(path.read_bytes())
+            displayed = proof(True)
+            _folder, binding = runner.native_catalogue_input(
+                path, headless["source"], headless["runtime"], "windows")
+            displayed["prerequisites"] = [binding]
+            headless_hash = digest(path.read_bytes())
+            self.assertEqual(runner.validate_cross_proof(headless, displayed, headless_hash), binding)
+            for field in ("summary_sha256", "library_sha256", "report_sha256"):
+                changed = deepcopy(displayed)
+                changed["prerequisites"][0][field] = "f" * 64
+                with self.subTest(field=field):
+                    with self.assertRaisesRegex(ValueError, "does not match the supplied headless originals"):
+                        runner.validate_cross_proof(headless, changed, headless_hash)
+            other_run = deepcopy(headless)
+            other_run["independent_run_note"] = "Another valid same-source headless receipt"
+            other_bytes = json.dumps(other_run).encode()
+            with self.assertRaisesRegex(ValueError, "does not match the supplied headless originals"):
+                runner.validate_cross_proof(other_run, displayed, digest(other_bytes))
+            changed = deepcopy(headless)
+            changed["runtime"]["engine_sha256"] = "f" * 64
+            with self.assertRaisesRegex(ValueError, "source, platform or runtime differs"):
+                runner.validate_cross_proof(changed, displayed, headless_hash)
 
     def test_replays_complete_originals_and_source(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

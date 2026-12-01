@@ -49,6 +49,7 @@ HEADLESS = (
     "test_art_request_admission", "test_art_session_log",
     "test_art_history_receipt_identity", "test_art_provider_failure_lifecycle",
     "test_architecture_assembly_recipes", "test_architecture_assembly_workflow",
+    "test_native_module_catalogue_native",
 )
 DISPLAYED = (
     "test_art_collaboration_workspace", "test_art_collaboration_session",
@@ -58,6 +59,7 @@ DISPLAYED = (
     "test_architecture_workflow_003", "test_art_architecture_workbench",
     "test_art_workflow_extension", "test_art_workflow_mode_comparison",
     "test_architecture_assembly_workflow",
+    "test_architecture_collaborative_ui",
 )
 ERRORS = re.compile(r"SCRIPT ERROR:|Parse Error:|Failed to load script|Failed loading resource:|Error loading resource:")
 
@@ -130,6 +132,25 @@ def parse_result(text: str) -> dict:
     return {"summaries": found, "checks": sum(row["result"]["checks"] for row in found)}
 
 
+def validate_prerequisites(value: dict, source: str, tree: str, graphical: bool) -> list[dict]:
+    entries = value.get("prerequisites", [])
+    if not graphical:
+        if entries != []:
+            raise ValueError("Headless qualification cannot claim a displayed prerequisite")
+        return []
+    if not isinstance(entries, list) or len(entries) != 1 or not isinstance(entries[0], dict):
+        raise ValueError("Displayed qualification needs one exact native catalogue prerequisite")
+    entry = entries[0]
+    if (entry.get("case") != "test_native_module_catalogue_native"
+            or entry.get("source_commit") != source or entry.get("source_tree") != tree
+            or entry.get("platform") != value.get("platform")):
+        raise ValueError("Displayed native prerequisite uses another case, source, tree or platform")
+    for key in ("summary_sha256", "library_sha256", "report_sha256"):
+        if not isinstance(entry.get(key), str) or re.fullmatch(r"[0-9a-f]{64}", entry[key]) is None:
+            raise ValueError("Displayed native prerequisite is missing its original file identities")
+    return entries
+
+
 def validate_summary(value: dict, source: str, tree: str, graphical: bool) -> dict:
     expected = DISPLAYED if graphical else HEADLESS
     if value.get("schema") != SCHEMA or value.get("status") != "passed":
@@ -158,7 +179,66 @@ def validate_summary(value: dict, source: str, tree: str, graphical: bool) -> di
         checks = case.get("result", {}).get("checks", 0)
         if type(checks) is not int or checks <= 0 or not re.fullmatch(r"[0-9a-f]{64}", case.get("log_sha256", "")):
             raise ValueError("Missing original process assertion evidence")
+    validate_prerequisites(value, source, tree, graphical)
     return value
+
+
+def validate_cross_proof(headless: dict, displayed: dict, headless_sha256: str) -> dict:
+    """Bind displayed catalogue input to these exact supplied headless originals."""
+    if (headless.get("status") != "passed" or displayed.get("status") != "passed"
+            or headless.get("graphical") is not False or displayed.get("graphical") is not True):
+        raise ValueError("Cross-proof requires complete headless and displayed evidence")
+    source = headless.get("source", {})
+    other = displayed.get("source", {})
+    if (source.get("commit") != other.get("commit") or source.get("tree") != other.get("tree")
+            or source.get("clean") is not True or other.get("clean") is not True
+            or headless.get("platform") != displayed.get("platform")
+            or headless.get("runtime") != displayed.get("runtime")):
+        raise ValueError("Cross-proof source, platform or runtime differs")
+    binding = validate_prerequisites(displayed, source["commit"], source["tree"], True)[0]
+    case = next((item for item in headless.get("cases", [])
+                 if item.get("name") == "test_native_module_catalogue_native"), None)
+    artifacts = case.get("artifacts_sha256") if isinstance(case, dict) else None
+    if not isinstance(artifacts, dict):
+        raise ValueError("Headless native catalogue original inventory is missing")
+    expected = {"summary_sha256": headless_sha256,
+                "library_sha256": artifacts.get("curated-library-v2.json"),
+                "report_sha256": artifacts.get("native-catalogue-report.json")}
+    if any(not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None
+           or binding.get(key) != value for key, value in expected.items()):
+        raise ValueError("Displayed catalogue prerequisite does not match the supplied headless originals")
+    return binding
+
+
+def native_catalogue_input(summary: Path | None, source: dict, runtime: dict,
+                           system: str) -> tuple[Path, dict]:
+    """Use only the unchanged native fixture's checked same-source library."""
+    if summary is None:
+        raise ValueError("Displayed qualification requires its passed headless summary")
+    # Import after this module's declarations: the existing evidence reader
+    # reuses this runner's case/receipt contract and checks every original file.
+    from report_creative_workflow_003 import read_summary, contained, bounded_read, MAX_JSON_BYTES
+    report, _logs = read_summary(summary, source["commit"], source["tree"])
+    if report["graphical"] or report["platform"] != system or report["runtime"] != runtime:
+        raise ValueError("Native catalogue prerequisite uses another display scope, platform or runtime")
+    name = "test_native_module_catalogue_native"
+    case = next((item for item in report["cases"] if item["name"] == name), None)
+    required = ("curated-library-v2.json", "native-catalogue-report.json")
+    if case is None or not all(item in case["artifacts_sha256"] for item in required):
+        raise ValueError("Native catalogue prerequisite lacks its recorded library or report")
+    directory = contained(summary.parent, name)
+    native_report = json.loads(bounded_read(contained(directory, required[1]), MAX_JSON_BYTES))
+    if (not isinstance(native_report, dict)
+            or native_report.get("format") != "cybersand-native-catalogue-qualification-v1"
+            or native_report.get("passed") is not True
+            or native_report.get("source_revision") != source["commit"]):
+        raise ValueError("Native catalogue report does not describe this passed source")
+    binding = {"case": name, "source_commit": source["commit"], "source_tree": source["tree"],
+               "platform": system, "summary_sha256": report["summary_sha256"],
+               "library_sha256": case["artifacts_sha256"][required[0]],
+               "report_sha256": case["artifacts_sha256"][required[1]],
+               "scope": "Actual native catalogue fixture; imported geometry is historical, never current authority"}
+    return directory, binding
 
 
 def main() -> int:
@@ -166,6 +246,8 @@ def main() -> int:
     parser.add_argument("--godot", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--graphical", action="store_true")
+    parser.add_argument("--headless-summary", type=Path,
+                        help="Passed same-source native prerequisite for the displayed retained Architecture route")
     parser.add_argument("--package", action="store_true")
     parser.add_argument("--allow-dirty", action="store_true", help="Development only; never qualifies a package")
     args = parser.parse_args()
@@ -191,6 +273,14 @@ def main() -> int:
                          "payloads": {path: digest(ROOT / path) for path in runtime_paths}},
              "scope": "Deterministic fixtures and loopback mock transport; no genuine inference or physical owner acceptance",
              "status": "running", "cases": []}
+    catalogue_directory = None
+    if args.graphical:
+        catalogue_directory, binding = native_catalogue_input(
+            args.headless_summary, source, value["runtime"], system)
+        value["prerequisites"] = [binding]
+        print("WORKFLOW_NATIVE_CATALOGUE_INPUT " + json.dumps(binding, sort_keys=True), flush=True)
+    elif args.headless_summary is not None:
+        raise ValueError("--headless-summary is only used by the displayed campaign")
     summary = output / "summary.json"
     def save() -> None:
         summary.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -207,6 +297,13 @@ def main() -> int:
                    ARCHITECTURE_ASSEMBLY_WORKFLOW_DIR=str(case_dir), WB_ART_COLLAB_UI_EVIDENCE=str(case_dir),
                    WB_ART_WORKFLOW_EVIDENCE=str(case_dir), ARCHITECTURE_WORKFLOW_003_DIR=str(case_dir),
                    ARCHITECTURE_WORKFLOW_MODES="rapid,guided,structured")
+        if name == "test_native_module_catalogue_native":
+            env["NATIVE_CATALOGUE_EVIDENCE_DIR"] = str(case_dir)
+            env.pop("ARCHITECTURE_DEVELOPMENT_CORE_CAPACITY", None)
+        elif name == "test_architecture_collaborative_ui":
+            env["ARCHITECTURE_MODULE_CATALOGUE_DIR"] = str(catalogue_directory)
+            env["ARCHITECTURE_COLLABORATIVE_UI_DIR"] = str(case_dir)
+            env.pop("ARCHITECTURE_DEVELOPMENT_CORE_CAPACITY", None)
         command = [str(engine), "--path", str(ROOT / "godot"), "--audio-driver", "Dummy"]
         if args.graphical:
             command += ["--rendering-method", "gl_compatibility"]
@@ -218,7 +315,8 @@ def main() -> int:
         # Retain generous per-process watchdogs; these are not performance gates.
         timeout = 1200 if name in ("test_art_undo", "test_architecture_workflow_003",
                                    "test_art_workflow_extension", "test_art_workflow_mode_comparison",
-                                   "test_architecture_assembly_workflow") else 600
+                                   "test_architecture_assembly_workflow", "test_native_module_catalogue_native",
+                                   "test_architecture_collaborative_ui") else 600
         record = {"name": name, "command": command, "watchdog_seconds": timeout,
                   "status": "running", "exit_code": None, "timed_out": False}
         began = time.monotonic()

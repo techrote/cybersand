@@ -16,10 +16,10 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: art-workflow-003-${{ github.ref }}
-  # Superseded development candidates cannot qualify a newer source. Keep their
-  # original logs; the latest candidate still runs every required gate in full.
-  cancel-in-progress: true
+  # A push may supersede only another push on this branch. Each explicitly
+  # requested manual qualification keeps an independent, non-cancelling group.
+  group: art-workflow-003-${{ github.event_name }}-${{ github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   linux-source:
@@ -96,11 +96,11 @@ jobs:
         shell: bash
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
-        run: xvfb-run -a -s '-screen 0 1920x1080x24' python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical
+        run: xvfb-run -a -s '-screen 0 1920x1080x24' python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical --headless-summary evidence/workflow-headless/summary.json
       - name: Run displayed Windows workflows
         if: runner.os == 'Windows'
         shell: bash
-        run: python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical
+        run: python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical --headless-summary evidence/workflow-headless/summary.json
       - name: Recheck original logs and bounded workflow frames
         shell: bash
         run: |
@@ -242,11 +242,11 @@ jobs:
         shell: bash
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
-        run: xvfb-run -a -s '-screen 0 1920x1080x24' python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical
+        run: xvfb-run -a -s '-screen 0 1920x1080x24' python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical --headless-summary evidence/workflow-headless/summary.json
       - name: Run displayed Windows workflows
         if: runner.os == 'Windows'
         shell: bash
-        run: python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical
+        run: python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical --headless-summary evidence/workflow-headless/summary.json
       - name: Recheck original logs and bounded workflow frames
         shell: bash
         run: |
@@ -352,7 +352,7 @@ jobs:
           $engine = Join-Path $env:PACKAGE 'Godot_v4.7-stable_win64_console.exe'
           python tools/ci/run_creative_workflow_003.py --package --godot $engine --output "$env:EVIDENCE/headless"
           if ($LASTEXITCODE -ne 0) { throw 'Extracted native campaign failed' }
-          python tools/ci/run_creative_workflow_003.py --package --godot $engine --output "$env:EVIDENCE/displayed" --graphical
+          python tools/ci/run_creative_workflow_003.py --package --godot $engine --output "$env:EVIDENCE/displayed" --graphical --headless-summary "$env:EVIDENCE/headless/summary.json"
           if ($LASTEXITCODE -ne 0) { throw 'Extracted displayed campaign failed' }
           python tools/package_creative_workflow_003.py verify --output .
           if ($LASTEXITCODE -ne 0) { throw 'Immutable payload changed during qualification' }
@@ -360,7 +360,7 @@ jobs:
         shell: pwsh
         run: |
           Set-Location $env:PACKAGE
-          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/headless/summary.json" --summary "$env:EVIDENCE/displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json --include-logs --frame-limit 8 --frame-file test_art_workflow_extension/05-art-menu-arcology-review.png --frame-file test_art_workflow_extension/06-art-menu-arcology-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png
+          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/headless/summary.json" --summary "$env:EVIDENCE/displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json --include-logs --frame-limit 8 --frame-file test_art_workflow_extension/05-art-menu-arcology-review.png --frame-file test_art_workflow_extension/06-art-menu-arcology-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_architecture_collaborative_ui/collaborative-module-semantics.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png
           if ($LASTEXITCODE -ne 0) { throw 'Independent original evidence replay failed' }
       - name: Retain independent original receipts and screenshots
         if: always()

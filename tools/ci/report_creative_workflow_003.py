@@ -68,6 +68,7 @@ def read_summary(path: Path, expected_source: str, expected_tree: str) -> tuple[
     graphical = value.get("graphical")
     if type(graphical) is not bool or value.get("platform") not in ("linux", "windows"):
         raise ValueError("Evidence platform or display scope is invalid")
+    prerequisites = campaign.validate_prerequisites(value, expected_source, expected_tree, graphical)
     expected = campaign.DISPLAYED if graphical else campaign.HEADLESS
     cases = value.get("cases")
     if not isinstance(cases, list) or [case.get("name") for case in cases] != list(expected):
@@ -110,7 +111,7 @@ def read_summary(path: Path, expected_source: str, expected_tree: str) -> tuple[
                          "utf8": raw.decode("utf-8")})
     report = {"schema": "creative-workflow-original-evidence-v1",
               "source": source, "runtime": value["runtime"],
-              "platform": value["platform"], "graphical": graphical,
+              "platform": value["platform"], "graphical": graphical, "prerequisites": prerequisites,
               "summary_sha256": digest(original), "status": "passed",
               "case_count": len(records), "checks": sum(c["checks"] for c in records),
               "artifact_count": sum(len(c["artifacts_sha256"]) for c in records),
@@ -210,8 +211,17 @@ def main() -> None:
         raise ValueError("Complete application source and tree SHAs are required")
     if not 0 <= args.frame_limit <= MAX_FRAMES:
         raise ValueError("Frame review limit must be 0 through 8")
-    for path in args.summary:
-        report, logs = read_summary(path, args.source, args.tree)
+    checked = [(path, *read_summary(path, args.source, args.tree)) for path in args.summary]
+    modes = {}
+    for _path, report, _logs in checked:
+        if report["graphical"] in modes:
+            raise ValueError("Review one headless/displayed campaign pair per invocation")
+        modes[report["graphical"]] = report
+    if True in modes:
+        if False not in modes:
+            raise ValueError("Displayed evidence review needs its supplied headless originals")
+        campaign.validate_cross_proof(modes[False], modes[True], modes[False]["summary_sha256"])
+    for path, report, logs in checked:
         print("WORKFLOW_ORIGINAL_EVIDENCE " + json.dumps(report, sort_keys=True), flush=True)
         if args.include_logs:
             for log in logs:

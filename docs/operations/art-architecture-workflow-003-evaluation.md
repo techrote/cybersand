@@ -230,6 +230,14 @@ native stage admissions: one finite user approval still requires three native
 admissions and three exact readbacks. Scripted activations are not measured
 human clicks, minimum-click claims or task completion timings.
 
+The focused campaign contains 32 headless cases and 11 displayed cases. It also
+regenerates the unchanged original forty-part catalogue through its retained native
+fixture. The retained collaborative Architecture UI then consumes that checked,
+same-source library in Advanced mode to exercise metadata, detail and intent
+controls. The displayed run checks the producing headless summary, original file
+hashes and exact engine/native payload identities before using that fixture;
+imported geometry never becomes current native authority merely because it loads.
+
 The Windows package requires the matching Windows source results and raw process
 logs, then a separate Windows job downloads the archive, checks its inventory,
 executes the shipped CMD and repeats native and graphical workflows from a fresh

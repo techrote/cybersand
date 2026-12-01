@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ import package_art_workbench_final as retained
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/ci"))
-from run_creative_workflow_003 import validate_summary, parse_result
+from run_creative_workflow_003 import validate_summary, validate_cross_proof, parse_result
 
 PROGRAMME = "ART-WORKBENCH-WORKFLOW-003"
 GUIDE = "docs/operations/art-architecture-workflow-003-evaluation.md"
@@ -49,18 +50,23 @@ def verify(package: Path) -> dict:
         if target.is_symlink() or not target.resolve().is_relative_to(package.resolve()):
             raise ValueError("Inventory path escapes package")
     retained.verify(package)
+    proofs, original_bytes = {}, {}
     for graphical, name in ((False, "headless"), (True, "displayed")):
-        proof = json.loads((package / "qualification" / (name + ".json")).read_text(encoding="utf-8"))
-        validate_summary(proof, identity["source_commit"], identity["source_tree"], graphical)
+        original_bytes[name] = (package / "qualification" / (name + ".json")).read_bytes()
+        proof = json.loads(original_bytes[name])
+        proofs[name] = validate_summary(proof, identity["source_commit"], identity["source_tree"], graphical)
+    validate_cross_proof(proofs["headless"], proofs["displayed"],
+                         hashlib.sha256(original_bytes["headless"]).hexdigest())
     return identity
 
 
 def build(args: argparse.Namespace) -> dict:
     source = retained.git("rev-parse", "HEAD")
     tree = retained.git("rev-parse", "HEAD^{tree}")
-    proofs = {}
+    proofs, original_bytes = {}, {}
     for graphical, name, path in ((False, "headless", args.headless), (True, "displayed", args.displayed)):
-        proof = json.loads(path.read_text(encoding="utf-8"))
+        original_bytes[name] = path.read_bytes()
+        proof = json.loads(original_bytes[name])
         proofs[name] = validate_summary(proof, source, tree, graphical)
         for case in proof["cases"]:
             log = path.parent / case["name"] / "process.log"
@@ -74,6 +80,8 @@ def build(args: argparse.Namespace) -> dict:
         for relative, expected in proof["runtime"]["payloads"].items():
             if retained.sha(ROOT / relative) != expected:
                 raise ValueError("Executed runtime differs from package runtime")
+    validate_cross_proof(proofs["headless"], proofs["displayed"],
+                         hashlib.sha256(original_bytes["headless"]).hexdigest())
     retained.check_source_inputs(list(EXTRA))
     # Reuse native provenance, canonical Git export, official engine, dependency
     # notices and the SAME ordinary interactive launcher. No new native engine.
@@ -86,7 +94,8 @@ def build(args: argparse.Namespace) -> dict:
     shutil.copyfile(output / GUIDE, output / "READ-ME.md")
     (output / "qualification").mkdir()
     for name, proof in proofs.items():
-        (output / "qualification" / (name + ".json")).write_text(json.dumps(proof, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        # Preserve the exact checked summary bytes, including original line endings.
+        (output / "qualification" / (name + ".json")).write_bytes(original_bytes[name])
     identity.update({"programme": PROGRAMME, "workflow_guide": GUIDE,
                      "qualification_scope": "Targeted Art/Architecture keyless source campaign; independent extracted execution is a subsequent gate",
                      "owner_acceptance": "pending: genuine models, visual preference and physical Windows input",
