@@ -137,6 +137,84 @@ their exact source and original evidence in workspace-backed output or hosted
 artifacts. They can qualify the restored source independently, but cannot
 recreate the original lost reports or turn an incomplete attempt into a pass.
 
+### Firefox reload follow-up (2026-12-01)
+
+A fresh restored-host Firefox 142.0.1 run completed **19 positive checks** and
+then timed out after 30 seconds awaiting a `beforeunload` dialog. It exited
+cleanly, rather than being killed. The
+[original hosted Firefox job](https://github.com/techrote/cybersand/actions/runs/46555003985/job/142327735648)
+reproduced the same failure; its [raw artifact](https://github.com/techrote/cybersand/actions/runs/46555003985/artifacts/15443526274)
+is retained. This concrete failure is separate from the earlier lost local
+SIGKILL receipts. The restored-host run used original harness SHA-256
+`40bdd6375e3d054ad1b9d1581d9bfe5844155120ed8639ea8b02aadd560bc048` and bridge
+`6f28348fc07269c239ab4359551bf290a0b624e8a9764452a71120d38aaeaf2a`.
+
+A bounded probe isolated the navigation route. Actual sticky user activation
+was true in every case; the pinned browser configuration explicitly sets
+`dom.disable_beforeunload` to false. No browser preference was overridden.
+
+| Firefox 142.0.1 probe | Observed result |
+|---|---|
+| `preventDefault()` plus empty `returnValue`, followed by Playwright `page.reload()` | No `beforeunload` event or dialog; `pagehide` ran and the document marker changed. |
+| `preventDefault()` plus truthy `returnValue`, followed by `page.reload()` | The same omitted event and completed navigation. |
+| Unchanged product module observing dirty state, followed by `page.reload()` | Warning listener attached and activation true; the same omitted event and completed navigation. |
+| Trusted page button calling `window.location.reload()` with the empty-value handler | Actual `beforeunload` dialog; dismissing it retained the exact original document marker. |
+
+The pinned [Playwright Firefox Page.reload implementation](https://github.com/microsoft/playwright/blob/v1.56.1/browser_patches/firefox/juggler/protocol/PageHandler.js)
+(blob `1dab7d880378202093c7edcfdcaf0fcb04e74cdd`) invokes Firefox's privileged
+`Browser:Reload` command. Its [browser preferences](https://github.com/microsoft/playwright/blob/v1.56.1/browser_patches/firefox/preferences/playwright.cfg)
+do not disable unload prompting. [MDN's guidance](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event)
+requires event cancellation and sticky activation, while describing truthy
+`returnValue` as legacy support. The probe demonstrates a difference between
+the tested navigation routes; it does not establish universal browser-chrome
+behavior or change the browser's best-effort warning contract.
+
+Only the [browser fixture](../../../tools/web/test_ux_files_browser.mjs) changed.
+It now invokes a trusted fixture reload button for the strict real-dialog gate,
+records the trigger and sticky activation, and checks that dismissal retains
+both dirty state and the exact page marker. The separate acknowledged-state
+normal reload still uses `page.reload()`. A missing dialog remains a failure:
+there is no omitted-prompt pass branch, increased timeout or preference override.
+The product module and its warning handler remain unchanged at SHA-256
+`8c69f3c32145492cbb0c711e84dcbfbc98ee9896403e69b69d6213e350a6dba9`.
+
+The first corrected attempt could not launch because the browser cache under
+the restored home directory disappeared; its zero-check failure is retained.
+After installing the pinned browser into workspace-backed storage, the complete
+corrected fixture passed **36/36 checks** in Firefox 142.0.1 in 3.789 seconds,
+with no page errors. It retains all original 35 checks and adds the explicit
+sticky-activation check. The real warning/dismissal, ordinary acknowledged
+reload, original download bytes, two-tab lock/retry and atomic-generation checks
+all completed. Browser-internal diagnostics remain in the debug log; the process
+exited cleanly. This elapsed time is fixture duration, not a CyberSand speed claim.
+
+The corrected harness SHA-256 is
+`497436e177697ee15e783a1370809f37bb5fad59295e29d632310a78d1fcbd25`.
+That replay observed the separately merged integration bridge
+`db723ae0bb4ae54b7f6b48f45469b60a910557f162b7453ad2943b34e8fb4402` and unchanged
+atomic-storage primitive
+`2cb9e57a7312c13c7e70d82c8f79aa23b58511aeb4c0d2b7e391b6d632e352a9`.
+The earlier bridge receipt is not relabelled as this later source.
+
+These fresh records are currently retained under `../qualification/`, relative
+to the source checkout, with distinct directories for every attempt:
+
+| Workspace record | Custody |
+|---|---|
+| `files-firefox-restored/` | Original 19-check timeout report, stdout/debug log, failure screenshot and downloaded fixture. |
+| `beforeunload-probe/` | Probe source, four-case report, stdout/stderr and source-backed investigation. |
+| `files-firefox-reload-control/` | Corrected-source zero-check missing-browser launch failure. |
+| `files-firefox-reload-control-r2/` | Complete 36-check report, screenshot, downloaded fixture, install/debug logs and all five exact source inputs. |
+
+Workspace-backed records are distinct from the lost `/tmp` receipts. None of
+these later files recreates the original missing evidence. The fresh
+[hosted campaign 46557519543](https://github.com/techrote/cybersand/actions/runs/46557519543)
+was submitted at source `7be096356e5402d1eadef61c58701fd41aba4553`; its contracts,
+exported-application and Windows jobs have their own outcomes. At this checkpoint,
+native/exported-application qualification remains pending. The local fixture
+pass does not establish native import validation, crash or power-loss recovery,
+physical Windows Firefox/TITAN RTX acceptance, or physical touch support.
+
 ## Disposition and selective adoption
 
 **PROMOTE candidate:** request-only download wording, explicit two-tab guidance,

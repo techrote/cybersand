@@ -178,6 +178,49 @@ network-loss case blocks loopback too and correctly fails reload without an
 offline cache; it represents an unavailable local server, not just an Internet
 disconnect.
 
+### 2026-12-01 hosted Firefox navigation failure and fixture isolation
+
+The integrated campaign at source
+`7be096356e5402d1eadef61c58701fd41aba4553`,
+[run 46557519543](https://github.com/techrote/cybersand/actions/runs/46557519543),
+retains a Firefox failure after 14 offline/share checks. Immediately after the
+deliberately offline reload was refused, the next `page.goto()` at the then-current
+fixture line 123 failed with `NS_BINDING_ABORTED; maybe frame was detached?`.
+The later service-worker assertions had not run. The original
+[Firefox artifact 15444143301](https://github.com/techrote/cybersand/actions/runs/46557519543/artifacts/15444143301)
+is 1,309,860 bytes with SHA-256
+`ecb920af585d107615ec61154a02a321e1920a8e223d835e861b703aeb003c1c`.
+Chromium passed its contract job; the campaign's native build and actual-application
+jobs were blocked by the Firefox failure. This failed attempt remains evidence.
+
+The fixture now closes the page whose navigation deliberately failed and starts
+the independent cache-controller case in a fresh page of the same browser context
+and origin. This removes the race with Firefox's internal network-error document;
+it does not retry that navigation or claim to recover the failed page. The report
+records the expected offline rejection separately, labels both page scopes,
+includes its own harness digest, and rejects page crashes. All 20 original gates,
+the strict page/console-error checks, and the stale synthetic sentinel/controller
+checks remain. No product module, timeout or workflow gate changed.
+
+Targeted local Firefox 142.0.1 validation passed **20/20** with zero page errors,
+console errors or crashes. The expected reload rejection was `NS_ERROR_OFFLINE`.
+The report is retained outside the checkout at
+`../qualification/offline-share-ff-page-isolation/report.json`, SHA-256
+`2117e0b4721c82ac7824ce4377c850dde2ed0e84d85bbc0f5ca767dcf88c0375`.
+It binds harness SHA-256
+`14d42bd312b27609e8e545b2d197a5d97379378718cac368741eff3867dccd4c`
+and the unchanged module digest above. Its raw browser log is the sibling
+`../qualification/offline-share-ff-page-isolation.log`.
+
+An unmodified local replay also passed 20/20 before the fixture change, retained
+as `../qualification/offline-share-ff-before-page-isolation/report.json`, SHA-256
+`d9e32cf64cd1ea5d49cfcb6143f1c95163c83610dce5be624541e328e3614d0e`;
+that pass does not erase the hosted intermittent failure. An earlier local launch
+used the absent default browser-cache path and executed zero checks; its separate
+receipt remains in `../qualification/offline-share-ff-navigation-original/`.
+The targeted runs used the restored workspace-owned pinned browser cache.
+Fresh hosted qualification of the revised harness is still required.
+
 Reproduce with the pinned Playwright dependency, executing browsers sequentially
 on memory-constrained hosts:
 

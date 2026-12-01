@@ -38,7 +38,11 @@ Runtime, PCK, WASM and browser modules still belong to one verified payload.
 The toolbar identifies Compatibility or Threaded and reports storage separately
 from application readiness. “Ready” requires the existing application observer
 to report native availability. Browser-protected storage is an eviction policy,
-not proof of a saved checkpoint. The launch panel gives the existing specimen /
+not proof of a saved checkpoint. The header also shows observed unsaved,
+acknowledged, busy, locked, incompatible, unconfirmed-save or recovery state
+while Web tools is closed. These labels reuse the files lane's recovery result;
+other states retain the storage-capability label, without inferring a save.
+The launch panel gives the existing specimen /
 Shared Workbench entry and keyboard-focus instructions without a modal tour.
 
 | Owner | Source and responsibility |
@@ -181,15 +185,16 @@ Qualification keeps separate layers:
 | Physical acceptance | Owner Firefox/TITAN RTX and physical tablet evaluation are unavailable in this cloud-only mission. |
 
 At this documentation checkpoint, exported-application and Windows qualification
-remain pending. The files lane's final local Firefox attempt also remains
-unsuccessful: the browser terminated before its assertions. The subsequent
-workspace interruption lost the files lane's `/tmp`-only raw reports, logs,
-screenshots and memory snapshots. Source bytes survived; the recorded outcomes
-and hashes remain in the [custody note](../research/web-ux-experiments-001/files-recovery.md#raw-receipt-custody-after-the-workspace-interruption),
-with the raw-evidence gap explicit. Other fixture passes do not close that gate.
-Fresh hosted results require their own retained evidence and cannot recreate
-lost receipts. Read the dated research evidence before attributing any pass to
-the current source.
+remain pending. The files lane's [dated Firefox follow-up](../research/web-ux-experiments-001/files-recovery.md#firefox-reload-follow-up-2026-12-01)
+records a reproducible reload-apparatus failure, its bounded investigation and
+a corrected 36-check local fixture pass with the product module unchanged.
+That pass exercises a trusted page-initiated reload and preserves a separate
+ordinary automation-reload check; browser chrome, crash and physical-owner
+behavior remain separate. The earlier workspace interruption lost the files
+lane's `/tmp`-only raw receipts. Source bytes and contemporaneous outcome/hash
+records survived, with the [custody gap explicit](../research/web-ux-experiments-001/files-recovery.md#raw-receipt-custody-after-the-workspace-interruption).
+Fresh workspace/hosted results require their own retained source and evidence;
+they cannot recreate lost receipts or qualify native execution by inference.
 The [cloud workflow](../../.github/workflows/web-ux-experiments.yml) defines
 campaigns; workflow presence is not execution evidence. WEB-RENAISSANCE-002
 may selectively adopt qualified experiments without importing the entire LAB.

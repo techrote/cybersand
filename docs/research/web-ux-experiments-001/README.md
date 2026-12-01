@@ -42,3 +42,141 @@ owner-device acceptance.
 
 No service worker is installed, no site data is deleted, no native checkpoint
 identity is rewritten, and no private data or World content is encoded in URLs.
+
+## Implemented laboratory
+
+The [current controls guide](../../systems/web-ux-experiments.md) is the canonical
+entry point. The [qualification ledger](qualification.md) maps all 39 programme
+areas to source, evidence, disposition and remaining limits. Lane details are in
+[display/input](display-input.md), [files/recovery](files-recovery.md) and
+[offline/share](offline-share.md).
+
+The browser strip identifies the active Web profile and storage capability.
+When a persistent profile is open, it instead shows the existing observed
+unsaved, acknowledged, busy, locked or recovery state. **Storage protection alone
+never implies a saved World.** Web tools explains first use, file staging,
+recovery, sharing and unavailable capabilities. The full CyberSand launcher
+and authoring controls remain the application.
+
+The display experiment uses the Web export's existing **1280 × 800** reference
+buffer. CSS fit or integer-device-pixel scaling changes its presentation without
+raising the backing pixel workload. Letterboxing, explicit sub-1x fallback,
+fullscreen, focus restoration and browser shortcut boundaries are deliberate.
+Touch is off by default: one finger maps to the existing paint/tap or middle
+pan path; zoom buttons act at the last touch. Multiple fingers cancel a gesture.
+Native selection and tools retain their original controls. This is a bounded
+LAB, not a mobile redesign or tablet acceptance.
+
+Files enter an opaque, bounded inbox. The user then opens the intended ordinary
+importer and confirms the staged file. Extensions never choose among ambiguous
+JSON types. Original parsing, validation and adoption remain authoritative.
+Downloads are reported as requests; save labels report existing application
+acknowledgement. No save runs during unload and no tab can take another's lock.
+
+Presentation links contain only the LAB selector, link version, view and scale.
+Other query parameters, fragments, credentials, World data and profile identifiers
+are omitted. The address is visible before copying. The small settings download
+contains no scene or checkpoint; authored files remain the design-sharing route.
+
+## Selective adoption
+
+[Draft PR #834](https://github.com/techrote/cybersand/pull/834) remains on HOLD.
+Merge `3659c511` consumed the integration owner's `afe40dae` focus/popup and
+Windows-test refinements. Intake `83f68cca90dc` remains recorded above. The only
+text conflict combined the browser-scenario calls while retaining the owner's
+additional `clickControl` argument; no competing simulation design was selected.
+
+| Checkpoint | Purpose and adoption boundary |
+| --- | --- |
+| `a5d16bc4` | Offline/share module and independently usable static HTTP auditor. Sharing needs a presentation-settings provider. |
+| `3920dba6` | Display/input module and fixtures. Fixed geometry needs the LAB bootstrap; cancellation needs the existing native focus adapter. |
+| `b2f4afc0` | File inbox, recovery advice and narrow bridge integration. Validators and atomic storage remain unchanged; camera observation is read-only and test-only. |
+| `c79997b3` | Opt-in shell, content-bound assets, MIME handling and Python/Windows verifiers. Adopt shipping and verification together. |
+| `3320fb5f` | Hosted campaign and ordinary native UX scenario, including read-only middle-button observation. Its first Firefox file fixture failed; retain that original result. |
+| `ac96a8a4` | Canonical guide, navigation, retrieval questions and evidence-custody limits. |
+| `d7bb2db7` | Activated reload correction and UX assertions alongside actual checkpoint/two-tab scenarios; no product warning-handler change. |
+| `7be09635` | Visible existing profile status and generated-shell regression coverage; reconciled full-campaign source. |
+
+Seven LAB assets are copied exactly and declared in the optional
+`browser_shell.ux_lab` receipt. Both closed-payload verifiers reject missing,
+resealed-but-different or malformed declarations. Ordinary launch keeps its
+adaptive engine policy and requests no LAB modules/styles. Do not adopt only
+an HTML reference without its assets, receipt, MIME handling and verification.
+
+## Disposition summary
+
+These recommendations do not mean mainline promotion or owner acceptance.
+The detailed ledger retains the evidence limits for every programme area.
+
+| Disposition | Experiments |
+| --- | --- |
+| **PROMOTE** | Capability/save/download wording; visible existing profile state; explicit importer ownership; browser shortcut routing; source-bound assets/static auditor; allowlisted view links; event-driven DOM updates. |
+| **CANDIDATE** | Fullscreen, integer/fit display, small-window controls, native pointer/focus, real file/checkpoint workflows, reload/two-tab UX and complete local evaluator delivery. Consume the actual-application results and preserve physical gaps. |
+| **LAB** | One-finger touch/pan/zoom; focus/exhibition views; a future immutable whole-package offline-cache protocol. |
+| **REJECT** | Generic cache-first PWA, mixed caches, automatic worker/site-data removal, guessed JSON routing, unload-save promises, private/world URL data and a reduced separate mobile application. |
+
+## Offline decision
+
+The complete verified evaluator and its running local preview are the offline
+route. Compatibility can work without isolation headers; threaded mode requires
+them. The static auditor checks served bytes, MIME, headers, redirects and
+missing-file responses against the closed payload.
+
+No PWA is installed. With `web_ux=1`, an observed controlling service worker or
+an inability to inspect ownership refuses startup before the engine starts its
+native/application payload. Registrations and profile data are retained. A null
+controller is not independent proof of a correct export. A future installable
+version needs immutable whole-package identity, atomic activation and qualified
+rollback/recovery before promotion.
+
+## Reproduction
+
+Use the matching evaluator's bundled launcher and append `?web_ux=1` to its
+printed address. From a built source checkout:
+
+```sh
+python3 tools/serve_web.py --directory build/web --open
+```
+
+The default LAB address is `http://127.0.0.1:8000/?web_ux=1`. Keep the same
+browser, address and port for persistent profiles. Compatibility and threaded
+profiles are separate and cannot interchange native checkpoint identities.
+
+The native scenario retains ordinary brush, progression, download and original
+corrupt/valid-import gates:
+
+```sh
+python3 tools/web_browser_smoke.py --directory build/web \
+  --browser chromium --scenario browser-ux --ux-lab --skip-native-probe \
+  --timeout-seconds 1200 --output validation/web-ux-native-chromium
+```
+
+Use a fresh output directory. `--skip-native-probe` omits unrelated private
+qualification Worlds; it does not skip core interaction. The branch workflow
+also configures both profiles, Windows Firefox/preview, plain compatibility
+hosting, threaded isolation refusal, checkpoint restore and two-tab ownership.
+A `[web-ux-qualify]` scoped code commit requests the full campaign; ordinary
+scoped pushes run contracts. Neither changes readiness nor merges a branch.
+
+## Qualification boundary
+
+Playwright 1.56.1 pins Chromium 141.0.7390.37 and Firefox 142.0.1. The first
+hosted campaign passed Chromium contracts and Firefox shell/input, then failed
+the Firefox file fixture's privileged automation reload. A minimal probe
+distinguished that route from an activated page reload. The corrected fixture
+preserves all original checks and adds activation evidence: its fresh Firefox
+replay passed **36/36**. The updated generated shell passed **41/41** in Firefox,
+with zero page/console errors and no DOM writes across 60 identical observations.
+These are browser fixtures, not native application results.
+
+Full reconciled campaign `46557519543` at `7be09635` passed all Chromium contracts
+and Firefox shell41/display30/files36, then failed after 14 offline/share checks
+when returning from a deliberately failed offline navigation. The independent
+cache-control scenario now starts in a fresh page of the same context and origin;
+the corrected Firefox fixture passed 20/20 locally with product code unchanged.
+The [ledger](qualification.md) retains the original failures, artifact hashes,
+local replay identities and subsequent campaign boundary. Native export and
+application jobs remain unqualified until that campaign actually executes.
+Cloud Windows is not physical owner Firefox/TITAN RTX acceptance; touch emulation
+is not tablet support. Revision equality is not a full evolved-World hash, and
+no result promises recovery of work before a persistence acknowledgement.
