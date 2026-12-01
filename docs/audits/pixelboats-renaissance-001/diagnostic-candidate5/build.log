@@ -1,0 +1,115 @@
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp: In static member function ‘static void godot::CyberNativeCellWorld::parse_body_state_values(BodyStates&, const godot::PackedFloat32Array&, bool)’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:758:21: warning: narrowing conversion of ‘(double)std::max<double>(5.0e-1, (((double)((float)(& states)->godot::PackedFloat32Array::operator[]((((long int)offset) + ((long int)((int)godot::{anonymous}::kInputSizeX)))))) * 5.0e-1))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  758 |             std::max(0.5, static_cast<double>(states[offset + kInputSizeX]) * 0.5),
+      |             ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:759:21: warning: narrowing conversion of ‘(double)std::max<double>(5.0e-1, (((double)((float)(& states)->godot::PackedFloat32Array::operator[]((((long int)offset) + ((long int)((int)godot::{anonymous}::kInputSizeY)))))) * 5.0e-1))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  759 |             std::max(0.5, static_cast<double>(states[offset + kInputSizeY]) * 0.5),
+      |             ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp: In static member function ‘static void godot::CyberNativeCellWorld::rasterize_transform_in(cybersand::World&, godot::Vector2i, std::vector<int>*, uint16_t, godot::Vector2, double, godot::Vector2, bool)’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:813:40: warning: narrowing conversion of ‘((std::abs(((double)cosine)) * ((double)half_size.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x)) + (std::abs(((double)sine)) * ((double)half_size.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y)))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  813 |         std::abs(cosine) * half_size.x + std::abs(sine) * half_size.y,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:814:38: warning: narrowing conversion of ‘((std::abs(((double)sine)) * ((double)half_size.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x)) + (std::abs(((double)cosine)) * ((double)half_size.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y)))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  814 |         std::abs(sine) * half_size.x + std::abs(cosine) * half_size.y,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:828:62: warning: narrowing conversion of ‘(((double)x + 5.0e-1) - ((double)center.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  828 |             const Vector2 delta{static_cast<double>(x) + 0.5 - center.x,
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:829:62: warning: narrowing conversion of ‘(((double)y + 5.0e-1) - ((double)center.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  829 |                                 static_cast<double>(y) + 0.5 - center.y};
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:830:50: warning: narrowing conversion of ‘((((double)cosine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x))) + (((double)sine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y))))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  830 |             const Vector2 local{cosine * delta.x + sine * delta.y,
+      |                                 ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:831:49: warning: narrowing conversion of ‘(((- sine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x))) + (((double)cosine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y))))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  831 |                                 -sine * delta.x + cosine * delta.y};
+      |                                 ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp: In member function ‘bool godot::CyberNativeCellWorld::cell_inside_body(const BodyState&, int32_t, int32_t) const’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:925:54: warning: narrowing conversion of ‘(((double)x + 5.0e-1) - ((double)((godot::real_t)body.godot::CyberNativeCellWorld::BodyState::center.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x)))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  925 |     const Vector2 delta{static_cast<double>(x) + 0.5 - body.center.x,
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:926:54: warning: narrowing conversion of ‘(((double)y + 5.0e-1) - ((double)((godot::real_t)body.godot::CyberNativeCellWorld::BodyState::center.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y)))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  926 |                         static_cast<double>(y) + 0.5 - body.center.y};
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:927:42: warning: narrowing conversion of ‘((((double)cosine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x))) + (((double)sine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y))))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  927 |     const Vector2 local{cosine * delta.x + sine * delta.y,
+      |                         ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:928:41: warning: narrowing conversion of ‘(((- sine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x))) + (((double)cosine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y))))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  928 |                         -sine * delta.x + cosine * delta.y};
+      |                         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp: In member function ‘godot::Vector2 godot::CyberNativeCellWorld::overlap_normal(const BodyState&, int32_t, int32_t, double&) const’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:938:54: warning: narrowing conversion of ‘(((double)x + 5.0e-1) - ((double)((godot::real_t)body.godot::CyberNativeCellWorld::BodyState::center.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x)))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  938 |     const Vector2 delta{static_cast<double>(x) + 0.5 - body.center.x,
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:939:54: warning: narrowing conversion of ‘(((double)y + 5.0e-1) - ((double)((godot::real_t)body.godot::CyberNativeCellWorld::BodyState::center.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y)))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  939 |                         static_cast<double>(y) + 0.5 - body.center.y};
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:940:42: warning: narrowing conversion of ‘((((double)cosine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x))) + (((double)sine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y))))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  940 |     const Vector2 local{cosine * delta.x + sine * delta.y,
+      |                         ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:941:41: warning: narrowing conversion of ‘(((- sine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x))) + (((double)cosine) * ((double)((godot::real_t)delta.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y))))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  941 |                         -sine * delta.x + cosine * delta.y};
+      |                         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:946:40: warning: narrowing conversion of ‘((((double)((godot::real_t)local.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x)) >= 0.0) ? 1.0e+0 : -1.0e+0)’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  946 |         local_normal = {local.x >= 0.0 ? 1.0 : -1.0, 0.0};
+      |                         ~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:949:45: warning: narrowing conversion of ‘((((double)((godot::real_t)local.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y)) >= 0.0) ? 1.0e+0 : -1.0e+0)’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  949 |         local_normal = {0.0, local.y >= 0.0 ? 1.0 : -1.0};
+      |                              ~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:952:37: warning: narrowing conversion of ‘((((double)cosine) * ((double)local_normal.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x)) - (((double)sine) * ((double)local_normal.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y)))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  952 |     return {cosine * local_normal.x - sine * local_normal.y,
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:953:35: warning: narrowing conversion of ‘((((double)sine) * ((double)local_normal.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::x)) + (((double)cosine) * ((double)local_normal.godot::Vector2::<anonymous>.godot::Vector2::<unnamed union>::y)))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  953 |             sine * local_normal.x + cosine * local_normal.y};
+      |             ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp: In member function ‘godot::Vector2i godot::CyberNativeCellWorld::find_ejection_target(int32_t, int32_t, uint16_t, godot::Vector2, double) const’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:962:63: warning: narrowing conversion of ‘((double)source_x + 5.0e-1)’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  962 |     const Vector2 source_center{static_cast<double>(source_x) + 0.5,
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:963:63: warning: narrowing conversion of ‘((double)source_y + 5.0e-1)’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+  963 |                                 static_cast<double>(source_y) + 0.5};
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp: In member function ‘void godot::CyberNativeCellWorld::accumulate_boundary_pressure()’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:1033:34: warning: narrowing conversion of ‘-(double)(int32_t)direction.godot::Vector2i::<unnamed>.godot::Vector2i::._anon_212::x’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+ 1033 |             const Vector2 normal{-static_cast<double>(direction.x),
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:1034:34: warning: narrowing conversion of ‘-(double)(int32_t)direction.godot::Vector2i::<unnamed>.godot::Vector2i::._anon_213::y’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+ 1034 |                                  -static_cast<double>(direction.y)};
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp: In member function ‘void godot::CyberNativeCellWorld::accumulate_granular_bearing()’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:1082:37: warning: narrowing conversion of ‘- magnitude’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+ 1082 |         observation.bearing = {0.0, -magnitude};
+      |                                     ^~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp: In member function ‘godot::PackedFloat32Array godot::CyberNativeCellWorld::rigid_body_results() const’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:1129:53: warning: narrowing conversion of ‘(((double)(long int)contact_x / 1.0e+3) * ((double)((const godot::CyberNativeCellWorld*)this)->godot::CyberNativeCellWorld::contact_gain_))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+ 1129 |             static_cast<double>(contact_x) / 1000.0 * contact_gain_,
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:1130:53: warning: narrowing conversion of ‘(((double)(long int)contact_y / 1.0e+3) * ((double)((const godot::CyberNativeCellWorld*)this)->godot::CyberNativeCellWorld::contact_gain_))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+ 1130 |             static_cast<double>(contact_y) / 1000.0 * contact_gain_,
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp: In member function ‘godot::Array godot::CyberNativeCellWorld::diagnostic_body_metrics() const’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:3058:127: warning: narrowing conversion of ‘(((double)((const godot::CyberNativeCellWorld*)this)->godot::CyberNativeCellWorld::world_.std::unique_ptr<cybersand::World, std::default_delete<cybersand::World> >::operator->()()->transient_contact_impulse_x(uint16_t)((int)(uint16_t)id) / 1.0e+3) * ((double)((const godot::CyberNativeCellWorld*)this)->godot::CyberNativeCellWorld::contact_gain_))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+ 3058 |         const Vector2 pixel{static_cast<double>(world_->transient_contact_impulse_x(static_cast<std::uint16_t>(id))) / 1000.0 * contact_gain_,
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_native_cell_world.cpp:3059:127: warning: narrowing conversion of ‘(((double)((const godot::CyberNativeCellWorld*)this)->godot::CyberNativeCellWorld::world_.std::unique_ptr<cybersand::World, std::default_delete<cybersand::World> >::operator->()()->transient_contact_impulse_y(uint16_t)((int)(uint16_t)id) / 1.0e+3) * ((double)((const godot::CyberNativeCellWorld*)this)->godot::CyberNativeCellWorld::contact_gain_))’ from ‘double’ to ‘godot::real_t’ {aka ‘float’} [-Wnarrowing]
+ 3059 |                             static_cast<double>(world_->transient_contact_impulse_y(static_cast<std::uint16_t>(id))) / 1000.0 * contact_gain_};
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+In file included from /workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_demo_bridge.hpp:1247,
+                 from /workspace/library-files/cybersand-pixelboats-final/godot/native_extension/register_types.cpp:2:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_prepared_liquid_world.hpp: In member function ‘int64_t godot::CyberDemoBridge::prepare_liquid_candidate(const godot::Ref<godot::CyberNativeCellWorld>&, const godot::PackedInt32Array&, const godot::PackedInt32Array&, const godot::PackedInt32Array&, const godot::PackedInt32Array&, const godot::PackedInt32Array&, const godot::Dictionary&, const godot::PackedByteArray*, bool)’:
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_prepared_liquid_world.hpp:595:60: warning: narrowing conversion of ‘(int)a’ from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} [-Wnarrowing]
+  595 |                     input.cells.push_back({x, y, material, a, initial.initial_state_b, config->ambient_temperature});
+      |                                                            ^
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_prepared_liquid_world.hpp:632:29: warning: narrowing conversion of ‘((((cybersand::Material)material) == cybersand::Material::Water) ? ((int)config.std::unique_ptr<cybersand::WorldConfig, std::default_delete<cybersand::WorldConfig> >::operator->()->cybersand::WorldConfig::water_experiment_policy.cybersand::WaterExperimentPolicy::maximum()) : ((int)((uint8_t)initial.cybersand::MaterialDefinition::initial_state_a)))’ from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} [-Wnarrowing]
+  631 |                         material, material == cybersand::Material::Water
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  632 |                             ? config->water_experiment_policy.maximum() : initial.initial_state_a,
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_prepared_liquid_world.hpp:657:84: warning: narrowing conversion of ‘(int)a’ from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} [-Wnarrowing]
+  657 |                     map[static_cast<std::size_t>(dy) * extent.x + dx] = {material, a, initial.initial_state_b};
+      |                                                                                    ^
+/workspace/library-files/cybersand-pixelboats-final/godot/native_extension/cyber_prepared_liquid_world.hpp:710:25: warning: narrowing conversion of ‘((((cybersand::Material)material) == cybersand::Material::Water) ? ((int)config.std::unique_ptr<cybersand::WorldConfig, std::default_delete<cybersand::WorldConfig> >::operator->()->cybersand::WorldConfig::water_experiment_policy.cybersand::WaterExperimentPolicy::maximum()) : ((int)((uint8_t)initial.cybersand::MaterialDefinition::initial_state_a)))’ from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} [-Wnarrowing]
+  709 |                     const Tuple cell{material, material == cybersand::Material::Water
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  710 |                         ? config->water_experiment_policy.maximum() : initial.initial_state_a,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

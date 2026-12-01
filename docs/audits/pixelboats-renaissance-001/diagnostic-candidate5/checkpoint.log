@@ -1,0 +1,5 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+PIXELBOATS_CHECKPOINT PASS checks=501 captured_tick=96 resumed_ticks=96 bytes=10049202 exact_native_state=true driver_phase_retained=true paused_body_publications=33 body_counterexamples=3 resumed_material_interaction=true
