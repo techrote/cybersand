@@ -25,8 +25,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE = REPO_ROOT / "materials/catalogue/catalogue.json"
 DEFAULT_OUTPUT = REPO_ROOT / "materials/catalogue/generated"
 SCHEMA_ID = "cybersand.material-catalogue.shadow"
-SCHEMA_VERSION = 3
-GENERATOR_VERSION = 3
+SCHEMA_VERSION = 4
+GENERATOR_VERSION = 4
 MANIFEST_VERSION = 1
 GENERATOR_SHA256 = hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
@@ -57,6 +57,7 @@ synaptech pulse-cell inhibitor-cell grey-goo
 branch-vine tide-kelp shore-creeper bloom-climber lumen-coral mycelium
 living-spore nibblebyte bloomboing lanternsnail coilviper
 crystal-solution wick-fibre reactive-foam edge-weaver memory-mesh nutrient-vein
+broad-oak spire-tree blue-conifer drywood-tree mangrove-tree lattice-tree meadow-grass marsh-reed bramble-shrub climbing-vine carpet-moss giant-kelp floating-fern myco-network tower-fungus fan-coral prism-flora weave-flora lantern-bloom
 """.split())
 
 CURRENT_MATERIAL_COUNT = len(CURRENT_MATERIAL_NAMES)
@@ -70,7 +71,7 @@ ENUM_DOMAINS = {
         "Fungus", "Seed", "YieldingLiquid", "Steam", "Gunpowder", "Coal", "Metal",
         "Cement", "Spark", "MoltenGlass", "Foam",
         "RenaissanceExotic", "LivingPlant", "LivingSpore", "LivingCritter",
-        "ArtisticMatter", "LivingLaboratory",
+        "ArtisticMatter", "LivingLaboratory", "Megaflora",
     ],
     "DensityMotion": ["None", "Down", "Up"],
     "LateralFlowMode": ["None", "FreeMass", "CellularYield"],
@@ -276,7 +277,7 @@ def _material_records(value: Any, v: _Validator, p: str, isolated: bool) -> list
             v.equal(row["kernel"], 1, at + "/kernel")
             v.equal(row["valid"], True, at + "/valid")
         else:
-            v.fail(at + "/id", f"unallocated production ID; schema 3 admits only 0..{CURRENT_MATERIAL_COUNT - 1} ({SYNTHETIC_MATERIAL_ID} requires isolated synthetic mode)")
+            v.fail(at + "/id", f"unallocated production ID; schema 4 admits only 0..{CURRENT_MATERIAL_COUNT - 1} ({SYNTHETIC_MATERIAL_ID} requires isolated synthetic mode)")
         if row["kernel"] == 0 and row["maximum_write_radius"] != 0:
             v.fail(at + "/maximum_write_radius", "inert native kernel requires radius zero", at + "/kernel")
         if row["kernel"] != 0 and row["maximum_write_radius"] == 0:

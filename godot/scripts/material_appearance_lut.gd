@@ -9,7 +9,7 @@ const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 256
 const PROGRAM_WIDTH: int = 4
 const PROGRAM_HEIGHT: int = 256
-const MATERIAL_COUNT: int = 167
+const MATERIAL_COUNT: int = 186
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -242,6 +242,25 @@ const BASE_RGBA8: Array[int] = [
 	0xF0AA5FFF, # 164 edge-weaver
 	0x866FBDFF, # 165 memory-mesh
 	0x459067FF, # 166 nutrient-vein
+	0x519946FF, # 167 broad-oak
+	0x70AD67FF, # 168 spire-tree
+	0x3F8E9CFF, # 169 blue-conifer
+	0xA08655FF, # 170 drywood-tree
+	0x42955EFF, # 171 mangrove-tree
+	0x66D9ABFF, # 172 lattice-tree
+	0x84BB41FF, # 173 meadow-grass
+	0xA9B95DFF, # 174 marsh-reed
+	0x6F9847FF, # 175 bramble-shrub
+	0x5EB059FF, # 176 climbing-vine
+	0x63A247FF, # 177 carpet-moss
+	0x32AFA0FF, # 178 giant-kelp
+	0x64C078FF, # 179 floating-fern
+	0xC4A2D9FF, # 180 myco-network
+	0xD37CABFF, # 181 tower-fungus
+	0xF08F78FF, # 182 fan-coral
+	0x7ED3F3FF, # 183 prism-flora
+	0x66F0C0FF, # 184 weave-flora
+	0xF5C25DFF, # 185 lantern-bloom
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -270,6 +289,7 @@ const VALUE_VARIATION: Array[float] = [
 	0.065, 0.065, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.065, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10,
 	# Laboratory: readable wet fibres, cure fronts, memory and nutrient packets.
 	0.045, 0.085, 0.055, 0.040, 0.035, 0.060,
+	0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06,
 ]
 
 

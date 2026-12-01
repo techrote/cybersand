@@ -1,0 +1,64 @@
+name: MEGAFLORA-001 native landscape qualification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['native/**', 'tools/megaflora/**', '.github/workflows/megaflora-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: megaflora-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  linux:
+    if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Linux native invariants and captures
+        if: runner.os == 'Linux'
+        run: python3 tools/megaflora/qualify.py --compiler g++-13
+      - name: Windows native invariants and captures
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          python tools/megaflora/qualify.py --compiler cl
+      - name: Retain exact source and all original outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-${{ runner.os }}-${{ github.run_attempt }}
+          path: evidence/megaflora
+          if-no-files-found: error
+  windows:
+    if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001'
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Linux native invariants and captures
+        if: runner.os == 'Linux'
+        run: python3 tools/megaflora/qualify.py --compiler g++-13
+      - name: Windows native invariants and captures
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          python tools/megaflora/qualify.py --compiler cl
+      - name: Retain exact source and all original outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-${{ runner.os }}-${{ github.run_attempt }}
+          path: evidence/megaflora
+          if-no-files-found: error

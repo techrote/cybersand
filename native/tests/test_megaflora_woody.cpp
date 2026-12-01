@@ -1,0 +1,191 @@
+#include "cybersand/world.hpp"
+#include "cybersand/megaflora_woody.hpp"
+#include "cybersand/material_rules.hpp"
+
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace {
+using namespace cybersand;
+namespace mf=cybersand::megaflora;
+constexpr int width=256,height=768,origin_x=128,ground=640;
+constexpr std::array trees{Material::BroadOak,Material::SpireTree,Material::BlueConifer,
+    Material::DrywoodTree,Material::MangroveTree,Material::LatticeTree};
+unsigned checks=0;
+std::filesystem::path output;
+
+void require(bool condition,const char* reason) {
+    ++checks;
+    if (!condition) throw std::runtime_error(reason);
+}
+WorldConfig configuration() {
+    WorldConfig c;
+    c.worker_threads=1; c.parallel_job_threshold=1;
+    c.maximum_chunk_count=64; c.active_chunk_capacity=64; c.active_core_capacity=256;
+    return c;
+}
+void rect(World& w,int x,int y,int sx,int sy,Material m) {
+    for (int yy=y;yy<y+sy;++yy) for (int xx=x;xx<x+sx;++xx) w.set(xx,yy,m);
+}
+void specimen(World& w,Material tree) {
+    w.reserve_region({0,0,width,height});
+    w.set_simulation_region(RectI64{0,0,width,height});
+    rect(w,0,0,width,1,Material::Wall); rect(w,0,height-1,width,1,Material::Wall);
+    rect(w,0,0,1,height,Material::Wall); rect(w,width-1,0,1,height,Material::Wall);
+    rect(w,20,ground+1,width-40,height-ground-2,Material::PackedEarth);
+    w.set(origin_x,ground,tree);
+}
+
+struct Counts {
+    std::array<std::uint64_t,8> roles{};
+    std::uint64_t cells{},energy{},dormant{},fingerprint{1469598103934665603ULL};
+    int min_x{width},max_x{-1},min_y{height},max_y{-1},min_aerial{height};
+};
+Counts inspect(const World& w,Material tree) {
+    Counts result;
+    for (int y=0;y<height;++y) for (int x=0;x<width;++x) {
+        if (w.stored_material(x,y)!=tree) continue;
+        const auto b=w.stored_state_b(x,y);
+        const auto tissue=mf::role(b);
+        ++result.cells; ++result.roles[static_cast<unsigned>(tissue)];
+        result.energy+=w.stored_state_a(x,y);
+        result.dormant+=w.stored_state_a(x,y)==0U;
+        result.min_x=std::min(result.min_x,x); result.max_x=std::max(result.max_x,x);
+        result.min_y=std::min(result.min_y,y); result.max_y=std::max(result.max_y,y);
+        if (tissue!=mf::Role::Root) result.min_aerial=std::min(result.min_aerial,y);
+        result.fingerprint=(result.fingerprint^static_cast<std::uint64_t>(y*width+x))*1099511628211ULL;
+    }
+    return result;
+}
+void capture(const World& w,const std::string& name) {
+    if (output.empty()) return;
+    std::filesystem::create_directories(output);
+    // These are actual native simulated cells rendered through the same
+    // role-aware woody palette, not authored silhouettes or GPU screenshots.
+    std::ofstream f(output/(name+".ppm"),std::ios::binary);
+    if (!f) throw std::runtime_error("cannot open woody capture");
+    f<<"P6\n"<<width<<' '<<height<<"\n255\n";
+    for (int y=0;y<height;++y) for (int x=0;x<width;++x) {
+        const auto m=w.stored_material(x,y);
+        const auto color=m>=Material::BroadOak&&m<=Material::LatticeTree
+            ?mf::woody_color(m,static_cast<std::uint8_t>(w.stored_state_a(x,y)),w.stored_state_b(x,y),x,y)
+            :MaterialRules::descriptor(m).rgba;
+        for (unsigned channel=0;channel<3;++channel) f.put(static_cast<char>(color[channel]));
+    }
+    if (!f) throw std::runtime_error("woody capture write incomplete");
+}
+TickStats advance(World& w,int count) {
+    TickStats stats{};
+    for (int i=0;i<count;++i) stats=w.tick();
+    return stats;
+}
+
+void growth_and_continuation(int steps) {
+    std::array<std::uint64_t,trees.size()> shapes{};
+    for (unsigned i=0;i<trees.size();++i) {
+        const auto tree=trees[i];
+        World w(configuration()); specimen(w,tree);
+        const auto name=std::string(MaterialRules::descriptor(tree).name);
+        capture(w,name+"-seed");
+        const auto start=std::chrono::steady_clock::now();
+        TickStats stats{};
+        for (int tick=0;tick<steps;++tick) {
+            stats=w.tick();
+            if (tick==127||tick==511||tick==2047)
+                capture(w,name+"-tick"+std::to_string(tick+1));
+        }
+        const double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
+        const auto found=inspect(w,tree);
+        shapes[i]=found.fingerprint;
+        capture(w,name+"-mature");
+        std::cout<<"WOODY_FORM id="<<static_cast<unsigned>(tree)<<" name="<<name
+            <<" ticks="<<steps<<" cells="<<found.cells<<" width="<<found.max_x-found.min_x+1
+            <<" height="<<found.max_y-found.min_y+1<<" aerial="<<ground-found.min_aerial+1
+            <<" roots="<<found.roles[1]<<" stems="<<found.roles[2]<<" branches="<<found.roles[3]
+            <<" twigs="<<found.roles[4]<<" foliage="<<found.roles[5]<<" zero_energy="<<found.dormant
+            <<" stored_energy="<<found.energy<<" visited_last="<<stats.visited_cells
+            <<" active_blocks_last="<<stats.active_blocks_after<<" seconds="<<seconds<<'\n';
+        std::cout.flush();
+        require(found.roles[1]>=10U,"woody specimen failed to root through terrain");
+        require(found.roles[2]>=16U,"woody specimen failed to form a substantial trunk");
+        require(found.roles[3]>=4U,"woody specimen failed to form major branches");
+        require(found.roles[4]+found.roles[5]>=8U,"woody specimen lacked differentiated distal tissue");
+
+        if (tree==Material::SpireTree) {
+            const auto bytes=w.save_physical_state();
+            auto restored=World::restore_physical_state(configuration(),bytes);
+            require(restored!=nullptr,"woody physical-state restore refused current domain");
+            require(w.physical_state_hash()==restored->physical_state_hash(),"woody save/reload changed state");
+            advance(w,128); advance(*restored,128);
+            require(w.physical_state_hash()==restored->physical_state_hash(),"woody save/reload continuation diverged");
+        }
+        if (tree==Material::BroadOak) {
+            // A complete horizontal sever plus a solid blocker distinguishes
+            // disconnected old tissue from fresh shoots crossing the wound.
+            constexpr int wound=ground-24;
+            rect(w,1,wound,width-2,2,Material::Wall);
+            advance(w,768);
+            std::uint64_t living_above=0;
+            for (int y=1;y<wound;++y) for (int x=1;x<width-1;++x)
+                living_above+=w.stored_material(x,y)==tree;
+            capture(w,name+"-severed");
+            require(living_above==0U,"disconnected crown retained living support after sever");
+            require(w.stored_material(origin_x,ground)==tree,"sever unnecessarily killed surviving root anchor");
+            rect(w,1,wound,width-2,2,Material::Empty);
+            w.set(origin_x+1,ground,Material::NanoFeed);
+            advance(w,768);
+            capture(w,name+"-regrowth");
+            require(w.stored_material(origin_x,wound)==tree,"fed root failed to regrow a cut stem");
+        }
+    }
+    for (unsigned a=0;a<trees.size();++a) for (unsigned b=a+1;b<trees.size();++b)
+        require(shapes[a]!=shapes[b],"different woody families produced identical native occupancy");
+}
+
+void depleted_residue_does_not_refuel() {
+    World w(configuration());
+    w.reserve_region({0,0,128,128});
+    w.set_simulation_region(RectI64{0,0,128,128});
+    w.set(63,65,Material::Wall);
+    require(w.set_cell_state(64,64,Material::BroadOak,0U,mf::encode(mf::Role::Stem,4U,0U)),
+        "cannot author unsupported woody control");
+    advance(w,16);
+    require(w.stored_material(64,64)==Material::Wood&&w.stored_state_a(64,64)==255U,
+        "severed wood did not carry depleted-biomass marker");
+    require(w.set_cell_state(63,64,Material::MycoNetwork,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+        "cannot author exhausted recycler control");
+    advance(w,64);
+    require(w.stored_material(64,64)==Material::Wood&&w.stored_state_a(64,64)==255U,
+        "fungal recycler minted growth credits from depleted woody biomass");
+    require(w.stored_state_a(63,64)==0U,"depleted biomass refueled the fungal control");
+    // Deliberately authored old timber remains a distinct finite resource.
+    require(w.set_cell_state(64,64,Material::Wood,0U,0U),
+        "cannot replace depleted residue with authored timber control");
+    advance(w,64);
+    require(w.stored_material(64,64)!=Material::Wood,
+        "depleted marker accidentally disabled ordinary authored deadwood decomposition");
+}
+} // namespace
+
+int main(int argc,char** argv) {
+    try {
+        if (argc>1) output=argv[1];
+        const int steps=argc>2?std::stoi(argv[2]):4096;
+        if (steps<1||steps>32768) throw std::runtime_error("ticks must be 1..32768");
+        growth_and_continuation(steps);
+        depleted_residue_does_not_refuel();
+        std::cout<<"MEGAFLORA_WOODY checks="<<checks<<" PASS\n";
+        return 0;
+    } catch (const std::exception& error) {
+        std::cerr<<"MEGAFLORA_WOODY FAIL: "<<error.what()<<'\n';
+        return 1;
+    }
+}

@@ -8,8 +8,8 @@
 
 namespace cybersand::material_catalogue_shadow {
 
-inline constexpr std::uint32_t kSourceSchemaVersion = 3U;
-inline constexpr std::uint32_t kGeneratorVersion = 3U;
+inline constexpr std::uint32_t kSourceSchemaVersion = 4U;
+inline constexpr std::uint32_t kGeneratorVersion = 4U;
 inline constexpr std::string_view kScope = "current-shadow";
 inline constexpr bool kProductionAuthority = false;
 
@@ -31,7 +31,7 @@ struct MaterialDefinition {
     std::uint8_t lateral_flow;
     std::uint8_t viscosity_index;
 };
-inline constexpr std::array<MaterialDefinition, 167> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 186> kMaterialDefinitions{{
     {0U, "empty", 0U, 0U, {8U, 11U, 18U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {1U, "wall", 1U, 65535U, {82U, 91U, 106U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {2U, "sand", 2U, 1600U, {222U, 174U, 76U, 255U}, true, true, true, 1U, 0U, 0U, 1U, 1U, true, 0U, 0U},
@@ -199,6 +199,25 @@ inline constexpr std::array<MaterialDefinition, 167> kMaterialDefinitions{{
     {164U, "edge-weaver", 5U, 1100U, {240U, 170U, 95U, 255U}, true, true, true, 32U, 96U, 0U, 1U, 0U, false, 0U, 0U},
     {165U, "memory-mesh", 1U, 2400U, {134U, 111U, 189U, 255U}, false, true, true, 32U, 0U, 0U, 1U, 0U, false, 0U, 0U},
     {166U, "nutrient-vein", 1U, 540U, {69U, 144U, 103U, 255U}, false, true, true, 32U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {167U, "broad-oak", 1U, 600U, {81U, 153U, 70U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {168U, "spire-tree", 1U, 600U, {112U, 173U, 103U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {169U, "blue-conifer", 1U, 600U, {63U, 142U, 156U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {170U, "drywood-tree", 1U, 600U, {160U, 134U, 85U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {171U, "mangrove-tree", 1U, 600U, {66U, 149U, 94U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {172U, "lattice-tree", 1U, 600U, {102U, 217U, 171U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {173U, "meadow-grass", 1U, 600U, {132U, 187U, 65U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {174U, "marsh-reed", 1U, 600U, {169U, 185U, 93U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {175U, "bramble-shrub", 1U, 600U, {111U, 152U, 71U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {176U, "climbing-vine", 1U, 600U, {94U, 176U, 89U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {177U, "carpet-moss", 1U, 600U, {99U, 162U, 71U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {178U, "giant-kelp", 1U, 600U, {50U, 175U, 160U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {179U, "floating-fern", 1U, 600U, {100U, 192U, 120U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {180U, "myco-network", 1U, 600U, {196U, 162U, 217U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {181U, "tower-fungus", 1U, 600U, {211U, 124U, 171U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {182U, "fan-coral", 1U, 600U, {240U, 143U, 120U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {183U, "prism-flora", 1U, 600U, {126U, 211U, 243U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {184U, "weave-flora", 1U, 600U, {102U, 240U, 192U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {185U, "lantern-bloom", 1U, 600U, {245U, 194U, 93U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
 }};
 
 inline constexpr std::array<std::uint8_t, 1> kReservedIds{{10U}};
@@ -389,25 +408,25 @@ inline constexpr std::array<MaterialCapabilities, 256> kCapabilities{{
     {164U, true, true, false, false, false, false},
     {165U, true, true, true, false, false, false},
     {166U, true, true, true, false, false, false},
-    {167U, false, false, false, false, false, false},
-    {168U, false, false, false, false, false, false},
-    {169U, false, false, false, false, false, false},
-    {170U, false, false, false, false, false, false},
-    {171U, false, false, false, false, false, false},
-    {172U, false, false, false, false, false, false},
-    {173U, false, false, false, false, false, false},
-    {174U, false, false, false, false, false, false},
-    {175U, false, false, false, false, false, false},
-    {176U, false, false, false, false, false, false},
-    {177U, false, false, false, false, false, false},
-    {178U, false, false, false, false, false, false},
-    {179U, false, false, false, false, false, false},
-    {180U, false, false, false, false, false, false},
-    {181U, false, false, false, false, false, false},
-    {182U, false, false, false, false, false, false},
-    {183U, false, false, false, false, false, false},
-    {184U, false, false, false, false, false, false},
-    {185U, false, false, false, false, false, false},
+    {167U, true, true, true, false, false, false},
+    {168U, true, true, true, false, false, false},
+    {169U, true, true, true, false, false, false},
+    {170U, true, true, true, false, false, false},
+    {171U, true, true, true, false, false, false},
+    {172U, true, true, true, false, false, false},
+    {173U, true, true, false, false, false, false},
+    {174U, true, true, false, false, false, false},
+    {175U, true, true, true, false, false, false},
+    {176U, true, true, true, false, false, false},
+    {177U, true, true, false, false, false, false},
+    {178U, true, true, false, false, false, false},
+    {179U, true, true, false, false, false, false},
+    {180U, true, true, false, false, false, false},
+    {181U, true, true, true, false, false, false},
+    {182U, true, true, true, false, false, false},
+    {183U, true, true, true, false, false, false},
+    {184U, true, true, true, false, false, false},
+    {185U, true, true, false, false, false, false},
     {186U, false, false, false, false, false, false},
     {187U, false, false, false, false, false, false},
     {188U, false, false, false, false, false, false},
@@ -491,8 +510,8 @@ inline constexpr std::array<std::uint8_t, 256> kVisualStateSources{{
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 1U, 0U, 1U, 2U, 0U, 2U, 0U, 0U, 0U, 1U, 1U,
     0U, 0U, 1U, 2U, 0U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 1U, 1U, 1U, 1U,
-    1U, 0U, 1U, 2U, 1U, 2U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
-    0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
+    1U, 0U, 1U, 2U, 1U, 2U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U,
+    2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,

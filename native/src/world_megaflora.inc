@@ -1,0 +1,135 @@
+// MEGAFLORA-001: local cellular morphogenesis.
+case RuleKernel::Megaflora: {
+    namespace mf = megaflora;
+    const auto bits = state_b(x,y);
+    const auto tissue = mf::role(bits);
+    unsigned energy = state_a(x,y);
+    bool hot=false, chemical=false, moist=false, inhibited=false, anchored=false;
+    for (const auto offset : kMooreNeighbours) {
+        const auto m=cursor.visible(x+offset.x,y+offset.y);
+        hot=hot||is_hot(m);
+        chemical=chemical||m==Material::Acid||m==Material::ToxicSludge;
+        moist=moist||mf::wet(m); inhibited=inhibited||m==Material::InhibitorCell;
+        const auto s=MaterialRules::descriptor(m).state;
+        anchored=anchored||(!mf::is_flora(m)&&m!=Material::Empty&&
+            (s==MaterialState::Solid||s==MaterialState::Powder));
+    }
+    const bool aquatic=material==Material::GiantKelp||material==Material::FloatingFern||material==Material::FanCoral;
+    if(tissue!=mf::Role::Anchor) {
+        const auto p=mf::parent(bits);
+        const auto pm=cursor.visible(x+mf::kDx[p],y+mf::kDy[p]);
+        if(!mf::is_flora(pm)) {
+            if(tissue==mf::Role::Root && anchored && energy>=8U)
+                return write_kernel_cell(x,y,material,static_cast<std::uint16_t>(energy-8U),
+                    mf::encode(mf::Role::Anchor,0,mf::phase(bits)),effects);
+            const bool timber=tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Twig;
+            return write_kernel_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
+        }
+    }
+    if(hot||chemical) {
+        if(!(hot&&moist&&!chemical?temporal_lane_due(16U,212U):contact_chemistry_due)) {
+            keep_cell_active(x,y,effects); return false;
+        }
+        return write_kernel_cell(x,y,chemical?Material::Dust:Material::Fire,chemical?0U:24U,0,effects);
+    }
+    if(inhibited || (tissue==mf::Role::Anchor && !(anchored||(aquatic&&moist)))) return false;
+    mf::Context ctx;
+    ctx.species=material; ctx.x=static_cast<int>(x); ctx.y=static_cast<int>(y);
+    ctx.energy=static_cast<std::uint8_t>(energy); ctx.state=bits;
+    for(int dy=-1;dy<=1;++dy) for(int dx=-1;dx<=1;++dx) {
+        auto& n=ctx.cells[static_cast<std::size_t>((dy+1)*3+dx+1)];
+        n.material=cursor.visible(x+dx,y+dy);
+        n.energy=static_cast<std::uint8_t>(state_a(x+dx,y+dy)); n.state=state_b(x+dx,y+dy);
+    }
+    mf::Plan plan;
+    if(material<=Material::LatticeTree) plan=mf::woody_plan(ctx);
+    else if(material<=Material::FloatingFern) plan=mf::colony_plan(ctx);
+    else plan=mf::fungal_plan(ctx);
+    bool changed=false;
+    // Receiver-owned uptake respects local inhibition and exact donor debit.
+    if(energy<=63U) for(const auto offset:kMooreNeighbours) {
+        const auto tx=x+offset.x,ty=y+offset.y;
+        const auto m=cursor.visible(tx,ty);
+        if(m==Material::NanoFeed) {
+            if(write_kernel_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
+                energy+=192U; changed=true; break;
+            }
+        } else if(m==Material::NutrientVein && state_a(tx,ty)!=0U) {
+            const auto amount=std::min<unsigned>(32U,state_a(tx,ty));
+            if(write_kernel_cell(tx,ty,m,static_cast<std::uint16_t>(state_a(tx,ty)-amount),state_b(tx,ty),effects)) {
+                energy+=amount; changed=true; break;
+            }
+        } else if((material==Material::MycoNetwork||material==Material::TowerFungus)&&
+                  (m==Material::Wood||m==Material::CharredTimber||m==Material::Driftwood)&&state_a(tx,ty)!=255U) {
+            if(write_kernel_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
+                energy+=48U; changed=true; break;
+            }
+        }
+    }
+    // Four local proposals; zero-weight buds are paid terminal structure.
+    for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size()&&energy!=0U;++i) {
+        const auto& bud=plan.buds[i];
+        if((bud.dx==0&&bud.dy==0)||bud.dx< -1||bud.dx>1||bud.dy< -1||bud.dy>1) continue;
+        const auto tx=x+bud.dx,ty=y+bud.dy;
+        auto target=cursor.visible(tx,ty);
+        const unsigned credit=bud.role==mf::Role::Root?mf::soil_credit(target):0U;
+        if(plan.aquatic&&target==Material::Water) {
+            // Existing whole-tuple transport preserves Water state and optional
+            // backend data. Full sealed pools without a local vacancy refuse.
+            for(const auto offset:kMooreNeighbours) {
+                const auto vx=x+offset.x,vy=y+offset.y;
+                if((vx==tx&&vy==ty)||cursor.visible(vx,vy)!=Material::Empty) continue;
+                if(find_chunk(address(vx,vy).chunk)==nullptr) continue;
+                move_cell(tx,ty,vx,vy,false,effects);
+                changed=cursor.visible(tx,ty)==Material::Empty||changed;
+                break;
+            }
+            target=cursor.visible(tx,ty);
+        }
+        if(target!=Material::Empty&&credit==0U) continue;
+        const auto child=bud.species==Material::Empty?material:bud.species;
+        if(!mf::is_flora(child)) continue;
+        const auto bootstrap=bud.role==mf::Role::Root&&credit==0U?std::min<unsigned>(16U,energy-1U):0U;
+        if(write_kernel_cell(tx,ty,child,static_cast<std::uint16_t>(credit+bootstrap),
+            mf::encode(bud.role,mf::direction(-bud.dx,-bud.dy),bud.phase),effects)) {
+            energy-=1U+bootstrap; changed=true;
+        }
+    }
+    unsigned total_weight=0;
+    std::array<bool,4> eligible{};
+    for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size();++i) {
+        const auto& bud=plan.buds[i]; const auto tx=x+bud.dx,ty=y+bud.dy;
+        const auto m=cursor.visible(tx,ty); const auto b=state_b(tx,ty);
+        eligible[i]=bud.weight!=0U&&bud.role!=mf::Role::Root&&mf::is_flora(m)&&
+            mf::role(b)!=mf::Role::Anchor&&mf::parent(b)==mf::direction(-bud.dx,-bud.dy)&&state_a(tx,ty)<255U;
+        if(eligible[i]) total_weight+=bud.weight;
+    }
+    const auto available=tissue==mf::Role::Root?(energy>8U?(energy-8U)/2U:0U):energy;
+    unsigned routed=0;
+    for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size()&&routed<available;++i) {
+        if(!eligible[i]||total_weight==0U) continue;
+        const auto& bud=plan.buds[i]; const auto tx=x+bud.dx,ty=y+bud.dy;
+        const auto old=state_a(tx,ty);
+        const auto share=std::max<unsigned>(1U,available*bud.weight/total_weight);
+        const auto amount=std::min({available-routed,255U-old,share});
+        if(amount!=0U&&write_kernel_cell(tx,ty,cursor.visible(tx,ty),
+            static_cast<std::uint16_t>(old+amount),state_b(tx,ty),effects)) {
+            energy-=amount; routed+=amount; changed=true;
+        }
+    }
+    if(tissue==mf::Role::Root && energy>8U) {
+        // Eight finite credits stay as a coppicing reserve; blocked tissue sleeps.
+        const auto p=mf::parent(bits); const auto px=x+mf::kDx[p],py=y+mf::kDy[p];
+        const auto pm=cursor.visible(px,py);
+        if(mf::is_flora(pm)) {
+            const auto old=state_a(px,py);
+            const auto amount=std::min<unsigned>(energy-8U,255U-old);
+            if(amount!=0U&&write_kernel_cell(px,py,pm,static_cast<std::uint16_t>(old+amount),state_b(px,py),effects)) {
+                energy-=amount; changed=true;
+            }
+        }
+    }
+    if(energy!=state_a(x,y)) changed=write_kernel_cell(x,y,material,
+        static_cast<std::uint16_t>(energy),bits,effects)||changed;
+    return changed;
+}

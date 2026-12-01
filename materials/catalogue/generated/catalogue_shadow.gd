@@ -2,8 +2,8 @@
 # SHADOW ONLY: native-parity metadata; not the GDScript fallback's physical definitions.
 extends RefCounted
 
-const SOURCE_SCHEMA_VERSION: int = 3
-const GENERATOR_VERSION: int = 3
+const SOURCE_SCHEMA_VERSION: int = 4
+const GENERATOR_VERSION: int = 4
 const PRODUCTION_AUTHORITY: bool = false
 const SCOPE: String = "current-shadow"
 const BACKEND: String = "native"
@@ -679,79 +679,79 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 167,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 168,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 169,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 170,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 171,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 172,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 173,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 174,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 175,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 176,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 177,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 178,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 179,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 180,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 181,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 182,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 183,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 184,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 185,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 186,
@@ -2539,175 +2539,175 @@ const NATIVE_FACTS: Dictionary = {
       "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 167,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 168,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 169,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 170,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 171,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 172,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 173,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 174,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 175,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 176,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 177,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 178,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 179,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 180,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 181,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 182,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 183,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 184,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 185,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
       "current_rule": false,
@@ -3348,7 +3348,7 @@ const NATIVE_FACTS: Dictionary = {
         "target": 4
       }
     ],
-    "allocated_slots": 167,
+    "allocated_slots": 186,
     "reserved_ids": [
       10
     ]
@@ -8746,6 +8746,443 @@ const NATIVE_FACTS: Dictionary = {
         69,
         144,
         103,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 167,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "broad-oak",
+      "rgba": [
+        81,
+        153,
+        70,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 168,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "spire-tree",
+      "rgba": [
+        112,
+        173,
+        103,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 169,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "blue-conifer",
+      "rgba": [
+        63,
+        142,
+        156,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 170,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "drywood-tree",
+      "rgba": [
+        160,
+        134,
+        85,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 171,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "mangrove-tree",
+      "rgba": [
+        66,
+        149,
+        94,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 172,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "lattice-tree",
+      "rgba": [
+        102,
+        217,
+        171,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 173,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "meadow-grass",
+      "rgba": [
+        132,
+        187,
+        65,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 174,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "marsh-reed",
+      "rgba": [
+        169,
+        185,
+        93,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 175,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "bramble-shrub",
+      "rgba": [
+        111,
+        152,
+        71,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 176,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "climbing-vine",
+      "rgba": [
+        94,
+        176,
+        89,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 177,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "carpet-moss",
+      "rgba": [
+        99,
+        162,
+        71,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 178,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "giant-kelp",
+      "rgba": [
+        50,
+        175,
+        160,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 179,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "floating-fern",
+      "rgba": [
+        100,
+        192,
+        120,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 180,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "myco-network",
+      "rgba": [
+        196,
+        162,
+        217,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 181,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "tower-fungus",
+      "rgba": [
+        211,
+        124,
+        171,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 182,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "fan-coral",
+      "rgba": [
+        240,
+        143,
+        120,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 183,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "prism-flora",
+      "rgba": [
+        126,
+        211,
+        243,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 184,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "weave-flora",
+      "rgba": [
+        102,
+        240,
+        192,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 185,
+      "initial_state_a": 224,
+      "initial_state_b": 0,
+      "kernel": 33,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "lantern-bloom",
+      "rgba": [
+        245,
+        194,
+        93,
         255
       ],
       "state": 1,

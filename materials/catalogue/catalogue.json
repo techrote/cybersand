@@ -1,10 +1,10 @@
 {
   "schema_id": "cybersand.material-catalogue.shadow",
-  "schema_version": 3,
+  "schema_version": 4,
   "scope": "current-shadow",
   "native": {
     "identity": {
-      "allocated_slots": 167,
+      "allocated_slots": 186,
       "reserved_ids": [
         10
       ],
@@ -3857,6 +3857,443 @@
         "accepts_density_exchange": false,
         "lateral_flow": 0,
         "viscosity_index": 0
+      },
+      {
+        "id": 167,
+        "name": "broad-oak",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          81,
+          153,
+          70,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 168,
+        "name": "spire-tree",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          112,
+          173,
+          103,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 169,
+        "name": "blue-conifer",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          63,
+          142,
+          156,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 170,
+        "name": "drywood-tree",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          160,
+          134,
+          85,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 171,
+        "name": "mangrove-tree",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          66,
+          149,
+          94,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 172,
+        "name": "lattice-tree",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          102,
+          217,
+          171,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 173,
+        "name": "meadow-grass",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          132,
+          187,
+          65,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 174,
+        "name": "marsh-reed",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          169,
+          185,
+          93,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 175,
+        "name": "bramble-shrub",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          111,
+          152,
+          71,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 176,
+        "name": "climbing-vine",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          94,
+          176,
+          89,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 177,
+        "name": "carpet-moss",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          99,
+          162,
+          71,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 178,
+        "name": "giant-kelp",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          50,
+          175,
+          160,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 179,
+        "name": "floating-fern",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          100,
+          192,
+          120,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 180,
+        "name": "myco-network",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          196,
+          162,
+          217,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 181,
+        "name": "tower-fungus",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          211,
+          124,
+          171,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 182,
+        "name": "fan-coral",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          240,
+          143,
+          120,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 183,
+        "name": "prism-flora",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          126,
+          211,
+          243,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 184,
+        "name": "weave-flora",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          102,
+          240,
+          192,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 185,
+        "name": "lantern-bloom",
+        "state": 1,
+        "density": 600,
+        "rgba": [
+          245,
+          194,
+          93,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 33,
+        "initial_state_a": 224,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
       }
     ],
     "capabilities": [
@@ -5365,62 +5802,62 @@
       },
       {
         "id": 167,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 168,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 169,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 170,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 171,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 172,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 173,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5428,8 +5865,8 @@
       },
       {
         "id": 174,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5437,26 +5874,26 @@
       },
       {
         "id": 175,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 176,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 177,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5464,8 +5901,8 @@
       },
       {
         "id": 178,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5473,8 +5910,8 @@
       },
       {
         "id": 179,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5482,8 +5919,8 @@
       },
       {
         "id": 180,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5491,44 +5928,44 @@
       },
       {
         "id": 181,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 182,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 183,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 184,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 185,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -6836,79 +7273,79 @@
       },
       {
         "id": 167,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 168,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 169,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 170,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 171,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 172,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 173,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 174,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 175,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 176,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 177,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 178,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 179,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 180,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 181,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 182,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 183,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 184,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 185,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 186,
