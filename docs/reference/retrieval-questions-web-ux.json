@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-01",
+  "purpose": "Additive visible development questions for the experimental WEB-UX-EXPERIMENTS-001 boundary. Existing frozen questions and challenges remain unchanged; this is not an independent holdout or runtime qualification.",
+  "questions": [
+    {
+      "id": "WEBUX-ACTIVATION-OWNERSHIP",
+      "query": "How do I enable the Web UX laboratory, what does its 1280 by 800 canvas change, and who owns adoption into CyberSand?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "The experimental Draft/HOLD laboratory is opt-in through web_ux=1; ordinary launch keeps Godot adaptive sizing.",
+        "Only the opt-in bootstrap sets a 1280 by 800 backing surface before engine startup. Native World size, simulation laws and the shared Workbench remain owned by the application.",
+        "WEB-RENAISSANCE-002 owns selective integration; the experiment starts from integration source 83f68cca90dc3b221eed54a39c63d74be24ebdf4 and no automatic mainline merge is implied.",
+        "Readiness depends on the native capability observation, while browser storage protection remains distinct from save acknowledgement."
+      ],
+      "sources": [
+        "../tools/web/browser_shell.py",
+        "../tools/web/ux_lab.mjs",
+        "research/web-ux-experiments-001/README.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-EXPLICIT-FILES-RECOVERY",
+      "query": "In the Web UX experiment, does dropping a JSON file choose its importer, and does a download request or reload warning prove that my profile was saved?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "The inbox stages one opaque nonempty file up to 64 MiB. The user invokes an existing importer and confirms the staged file for that import; ambiguous JSON is never silently routed.",
+        "The original application validators still decide format, compatibility and adoption. A cancelled or superseded read cannot deliver into the next request.",
+        "Download requested means a browser handoff, not proof that a durable downloaded file exists. Check the browser downloads separately.",
+        "The recovery panel observes existing atomic IndexedDB acknowledgement and Web Lock ownership. It never saves, steals a tab lock or rewrites checkpoint identity.",
+        "A conditional beforeunload warning is not a save or crash recovery guarantee. Unsaved, busy and recovery states must use existing application controls."
+      ],
+      "sources": [
+        "../tools/web/ux_files.mjs",
+        "../godot/scripts/web_platform.gd",
+        "../godot/scripts/web_file_transfer.gd",
+        "../godot/scripts/web_persistent_storage.gd"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-OFFLINE-SHARE-IDENTITY",
+      "query": "Does the Web UX laboratory install an offline PWA, what happens under an existing service worker, and what information goes into a presentation link?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "The experiment installs no PWA or service worker. An existing controlling worker or unknown ownership refuses opt-in engine startup without deleting workers, caches or site data.",
+        "Offline use requires the complete verified evaluator and its running local server. A remote page previously opened is not a verified offline package.",
+        "Threaded hosting requires secure cross-origin isolation; compatibility is the separate option where those headers cannot be supplied.",
+        "Links include only the whitelisted web_ux, ux_link, ux_view and ux_scale fields. Link creation removes other query fields, URL credentials and the fragment.",
+        "Worlds, checkpoints, file or profile names, private data and touch settings are not presentation-link state; unknown or incomplete settings apply nothing."
+      ],
+      "sources": [
+        "../tools/web/browser_shell.py",
+        "../tools/web/ux_offline_share.mjs",
+        "../tools/web/audit_static_deployment.py",
+        "../tools/web/hosting/HOSTING.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-INPUT-QUALIFICATION",
+      "query": "Does the browser UX touch LAB establish tablet support, how does it avoid stuck painting during focus changes, and what separates browser fixtures from native application acceptance?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "Touch is off by default. Explicit one-finger paint and pan are bounded experiments; a second finger cancels, and all fingers must lift before a new gesture.",
+        "Pointer exit, lost capture, focus or visibility loss, controls and resize or fullscreen transitions cancel through the existing scene-owned canvas-blur path before held input is released.",
+        "Browser fixtures are executed separately in Firefox and Chromium and label synthetic application sinks. They do not validate native formats or qualify the real World.",
+        "Exported-application qualification requires exact PCK, WASM and shell identity, original results and failures. Physical owner Firefox/TITAN RTX and tablet evaluation are unavailable in this cloud mission."
+      ],
+      "sources": [
+        "../tools/web/ux_display_input.mjs",
+        "../tools/web/test_ux_display_input_dom.mjs",
+        "../tools/web/test_ux_files_browser.mjs",
+        "../tools/web/ux_app_scenario.mjs",
+        "research/web-ux-experiments-001/README.md"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}

@@ -4,11 +4,21 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-01
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Browser UX experiments — Draft/HOLD
+
+For `?web_ux=1`, fixed-canvas fit/integer presentation, focus/touch, explicit
+file staging, save acknowledgement and offline/share refusal, retrieve the
+[current experiment guide](../systems/web-ux-experiments.md). WEB-RENAISSANCE-002
+owns selective adoption; cloud fixtures do not establish native-application or
+physical-owner acceptance. [Focused questions](retrieval-questions-web-ux.json)
+are additive development checks. Existing frozen questions remain unchanged;
+dated research and qualification pages stay outside the default answer corpus.
 
 ## PUBPRES mainline convergence and ordinary Workbench
 

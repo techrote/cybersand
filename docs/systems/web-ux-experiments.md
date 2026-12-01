@@ -1,0 +1,195 @@
+---
+title: Browser UX experiments and adoption boundary
+status: Current
+document-kind: guide
+scope: Opt-in WEB-UX-EXPERIMENTS-001 presentation, input, file and offline experiments; experimental Draft/HOLD
+canonical-for: [web-ux-experiment-boundary, web-ux-lab-controls]
+last-reviewed: 2026-12-01
+related-documents: [../operations/web-threading.md, ../research/web-ux-experiments-001/README.md, ../research/web-ux-experiments-001/display-input.md, ../research/web-ux-experiments-001/files-recovery.md, ../research/web-ux-experiments-001/offline-share.md]
+---
+
+# Browser UX experiments and adoption boundary
+
+**WEB-UX-EXPERIMENTS-001 is experimental / Draft-HOLD.** This is the current
+guide to an opt-in laboratory, not a statement of mainline adoption or physical
+browser acceptance. WEB-RENAISSANCE-002 owns integration. The laboratory starts
+from `83f68cca90dc3b221eed54a39c63d74be24ebdf4` on that integration lineage and
+lives on `research/web-ux-experiments-001`, with
+[Draft PR #834](https://github.com/techrote/cybersand/pull/834) targeting the
+integration branch. Its
+[research record](../research/web-ux-experiments-001/README.md) owns dated
+evidence and PROMOTE / CANDIDATE / LAB / REJECT dispositions. Promotion remains
+a selective integration decision; there is no automatic merge.
+
+The shared Workbench retains its simulation, materials, authoring tools, native
+checkpoint identity and atomic persistence. The laboratory owns browser
+presentation and transport only. The [Web platform runbook](../operations/web-threading.md)
+continues to own the compatibility/threaded build, runtime and storage contracts.
+
+## Activation, ownership and launch
+
+Open the complete matching Web export through its preview launcher or static
+host and add `?web_ux=1` to the application URL. Without this opt-in, the
+laboratory does not mount and Godot retains ordinary adaptive canvas sizing.
+The opt-in bootstrap fixes the canvas backing size at **1280 × 800** before
+engine startup. This is a presentation surface, not the native World size.
+Runtime, PCK, WASM and browser modules still belong to one verified payload.
+
+The toolbar identifies Compatibility or Threaded and reports storage separately
+from application readiness. “Ready” requires the existing application observer
+to report native availability. Browser-protected storage is an eviction policy,
+not proof of a saved checkpoint. The launch panel gives the existing specimen /
+Shared Workbench entry and keyboard-focus instructions without a modal tour.
+
+| Owner | Source and responsibility |
+| --- | --- |
+| Packaged bootstrap | [browser_shell.py](../../tools/web/browser_shell.py): opt-in sizing, exact asset identity and startup refusal. |
+| Product shell | [ux_lab.mjs](../../tools/web/ux_lab.mjs): launch, profile/storage summary, fullscreen, focus and summonable Web tools. |
+| Display/input lane | [ux_display_input.mjs](../../tools/web/ux_display_input.mjs): presentation geometry and bounded input adaptation. |
+| Files/recovery lane | [ux_files.mjs](../../tools/web/ux_files.mjs): explicit staged-file choice and read-only recovery advice. |
+| Offline/share lane | [ux_offline_share.mjs](../../tools/web/ux_offline_share.mjs): presentation links and honest offline/install status. |
+| Existing application owners | [web_platform.gd](../../godot/scripts/web_platform.gd), [web_file_transfer.gd](../../godot/scripts/web_file_transfer.gd) and [web_persistent_storage.gd](../../godot/scripts/web_persistent_storage.gd): capability observation, original importer callbacks and atomic storage. |
+
+Optional DOM subscribers use the existing application publication. They retain
+no observer history and change text only when its meaning changes. No new
+continuous dashboard, storage writer or simulation owner is introduced.
+
+## Fullscreen, scaling, focus and bounded touch
+
+**Fullscreen** enters or exits through the browser API; unsupported or refused
+requests produce an actionable result. Browser Escape keeps its exit meaning.
+**Focus canvas** closes the browser panels and returns keyboard focus without
+resuming paused simulation. **Web tools** remains available to restore controls.
+
+Choose **fit** or **integer** scaling. Geometry is uniform, letterboxed and
+aligned to device pixels; integer scaling uses whole physical-pixel multiples
+when they fit. A window smaller than the reference surface uses an explicit
+fractional-fit fallback so controls remain reachable. High DPI changes this
+presentation calculation, not native World coordinates. The existing Browser
+tools crisp/filtered control remains the interpolation owner. Standard, focus
+and exhibition modes rearrange browser presentation and keep normal authoring
+available; they do not create a separate reduced application.
+
+Pointer capture is paired with cancellation when the pointer leaves the
+canvas, capture is lost, focus/visibility changes, a DOM control takes input,
+or resize/fullscreen changes geometry. Cancellation goes through the existing
+canvas-blur path so the scene cancels a gesture before releasing held input.
+Reserved browser navigation, reload, tab and address-bar shortcuts retain
+their browser defaults. Ordinary game shortcuts still belong to CyberSand.
+
+Touch starts **off**. The explicit LAB modes map one finger to paint or pan;
+zoom buttons operate around the most recent touch point. A second finger
+cancels the active gesture, and all fingers must lift before another starts.
+Changing from native touch to LAB ownership while fingers are down is refused.
+Only relevant touch controls receive larger targets. This is a bounded
+feasibility experiment: cloud PointerEvent emulation establishes neither
+physical tablet support nor desktop-equivalent mobile authoring.
+See the [display/input experiment](../research/web-ux-experiments-001/display-input.md)
+for executed cases and remaining ergonomic gates.
+
+## Files, save acknowledgement and reload recovery
+
+The file inbox stages one opaque, nonempty file of at most 64 MiB. It accepts
+`.cybersand`, `.cyspbackup`, `.json` or `.png` transport; a suffix is not format
+validation. Direct drop prevents browser navigation and reports multiple files,
+folders, unsupported types and limit refusals. Staging does not read the file
+or choose an importer. Open the intended existing import command, then confirm
+the staged file against that command's accepted types and bound. Ambiguous
+JSON is never silently routed between Material Audition, Architecture/Strata
+or Art. The original application validators decide whether those bytes are
+valid, compatible and adoptable.
+
+Cancellation discards ownership of an outstanding read; a late result cannot
+reach a replacement import request. Browser file reading itself is not claimed
+to be abortable. The ordinary file chooser remains available when there is no
+staged file. A **download requested** notice means bytes were handed to the
+browser: check its downloads for the completed file. Neither an in-memory save
+nor the download attribute proves a durable downloaded copy.
+
+Recovery advice reads the existing profile observer without writing storage:
+
+| Observed condition | User-facing action and limit |
+| --- | --- |
+| Unsaved or busy | Use the profile's Save / Cancel controls as offered and wait for acknowledgement. |
+| Acknowledged | Report the last observed durable generation; keep a portable checkpoint and matching evaluator. |
+| Confirmation missing or recovery required | Keep the tab open and use the application's recovery controls; the panel cannot confirm publication. |
+| Open in another tab | Switch to the owning tab, use Save & Menu, then retry; ordinary Workbench is a separate safe option. Ownership is never stolen. |
+| Incompatible checkpoint/runtime | Read the original refusal and use the matching evaluator; never alter identities to force restore. |
+| Storage unavailable | Use a supported HTTPS/localhost origin with storage allowed, or retain files through downloads. |
+
+Compatibility and Threaded have separate profile identities. Origin, including
+port, remains part of browser-storage ownership. The existing Web Lock,
+generation comparison and atomic IndexedDB transaction completion continue to
+own publication and acknowledgement. Reload before acknowledgement is not a
+save. A conditional `beforeunload` listener warns only for observed dirty,
+busy or recovery states; it performs no write and cannot guarantee crash or
+mobile recovery. It is removed after the observed state no longer needs it.
+Ordinary authoring controls are not all tracked as persistent-profile changes.
+The [files/recovery experiment](../research/web-ux-experiments-001/files-recovery.md)
+records exact coverage and this distinction.
+
+## Static/offline delivery, install refusal and sharing
+
+Use the complete verified evaluator with its local server for offline use;
+opening an extracted HTML file through `file://` is not a supported launch.
+Keep that server running and retain the evaluator beside native checkpoints
+that depend on its runtime. A page once loaded from a remote host is not a
+verified offline package. The status panel does not independently verify files.
+
+**No PWA or service worker is installed.** The opt-in bootstrap refuses engine
+startup when an existing controlling worker is present or worker ownership
+cannot be checked. It instructs the user to choose an intact evaluator on a
+clean origin or a version URL outside the worker's scope. It never unregisters
+a worker, clears caches or deletes site data. Export work before changing
+origins. Installability remains deferred until a complete version-bound cache
+and invalidation protocol can preserve application/native identity.
+
+The [static deployment auditor](../../tools/web/audit_static_deployment.py)
+compares a verified local inventory with every deployed response's bytes and
+required headers. Reports belong outside the sealed payload. Threaded hosting
+requires HTTPS or localhost and the documented COOP/COEP/CORP isolation headers;
+compatibility remains the separate choice where isolation cannot be supplied.
+Use the [hosting examples](../../tools/web/hosting/HOSTING.md) and existing
+payload verifier. HTTP integrity alone does not qualify browser execution.
+
+Presentation links encode only `web_ux=1`, `ux_link=1`, `ux_view` and `ux_scale`.
+Values are whitelisted; unknown, duplicate or incomplete settings apply
+nothing. Link creation rebuilds the query and removes credentials and the
+fragment. It carries no World, checkpoint, filename, profile name, credentials
+or touch setting. A small `cybersand-web-view-v1` download contains the same
+view/scale settings. Share authored starts/scenes through their existing file
+exporters and validators; there is no sharing backend. Read the
+[offline/share experiment](../research/web-ux-experiments-001/offline-share.md)
+for the cache-identity decision and static-host limitations.
+
+## Capabilities, qualification and selective adoption
+
+The panel explains unavailable subprocesses, unrestricted disk access and
+private model-service credentials instead of presenting dead browser controls.
+Long operations retain the active tool's progress/cancellation ownership; an
+indivisible native step must finish before the browser can respond. The shell
+does not promise cancellation or recovery beyond those application contracts.
+
+Qualification keeps separate layers:
+
+| Layer | Relevant checks and claim boundary |
+| --- | --- |
+| Pure contracts | `node --test tools/web/test_ux_lab.mjs tools/web/test_ux_display_input.mjs tools/web/test_ux_files.mjs tools/web/test_ux_offline_share.mjs`; Web Python contracts include shell/payload and static-auditor checks. |
+| Real browser fixtures | [generated shell](../../tools/web/test_ux_lab_dom.mjs), [input](../../tools/web/test_ux_display_input_dom.mjs), [files](../../tools/web/test_ux_files_browser.mjs), [offline/share](../../tools/web/test_ux_offline_share_dom.mjs), each separately in Chromium and Firefox. Synthetic application sinks are labelled; these do not execute native validators or qualify the World. |
+| Exported application | [browser-ux scenario](../../tools/web/ux_app_scenario.mjs) through [web_browser_smoke.py](../../tools/web_browser_smoke.py), alongside existing importer, persistence and two-tab routes; retain exact PCK/WASM/shell identity and original failed attempts. |
+| Static / Windows evaluator | Verify whole-payload identity and actual server headers; exercise extracted Windows preview separately from DOM fixtures. |
+| Physical acceptance | Owner Firefox/TITAN RTX and physical tablet evaluation are unavailable in this cloud-only mission. |
+
+At this documentation checkpoint, exported-application and Windows qualification
+remain pending. The files lane's final local Firefox attempt also remains
+unsuccessful: the browser terminated before its assertions. The subsequent
+workspace interruption lost the files lane's `/tmp`-only raw reports, logs,
+screenshots and memory snapshots. Source bytes survived; the recorded outcomes
+and hashes remain in the [custody note](../research/web-ux-experiments-001/files-recovery.md#raw-receipt-custody-after-the-workspace-interruption),
+with the raw-evidence gap explicit. Other fixture passes do not close that gate.
+Fresh hosted results require their own retained evidence and cannot recreate
+lost receipts. Read the dated research evidence before attributing any pass to
+the current source.
+The [cloud workflow](../../.github/workflows/web-ux-experiments.yml) defines
+campaigns; workflow presence is not execution evidence. WEB-RENAISSANCE-002
+may selectively adopt qualified experiments without importing the entire LAB.

@@ -10,6 +10,16 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## WEB-UX-EXPERIMENTS-001 — 2026-12-01
+
+**Implemented opt-in experiments under qualification; Draft/HOLD:** the
+[browser UX guide](../systems/web-ux-experiments.md) owns current controls,
+file/recovery advice and offline/share boundaries over `83f68cca90dc`.
+`?web_ux=1` enables the laboratory; simulation laws and ordinary launch defaults
+remain unchanged. WEB-RENAISSANCE-002 selects adoption candidates. Current
+exported-application / Windows qualification and physical owner acceptance
+are separate gates; dated fixture results do not imply either.
+
 ## WEB-RENAISSANCE-002 — 2026-12-01
 
 **Implemented successor under qualification; Draft/HOLD:** [PR #824](https://github.com/techrote/cybersand/pull/824)

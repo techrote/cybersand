@@ -79,8 +79,8 @@ Base: `83f68cca90dc3b221eed54a39c63d74be24ebdf4`. Commands:
 
 ```sh
 node --test tools/web/test_ux_files.mjs
-node tools/web/test_ux_files_browser.mjs --browser chromium --output /tmp/web-ux-files-chromium
-node tools/web/test_ux_files_browser.mjs --browser firefox --output /tmp/web-ux-files-firefox
+node tools/web/test_ux_files_browser.mjs --browser chromium --output ../qualification/files-chromium
+node tools/web/test_ux_files_browser.mjs --browser firefox --output ../qualification/files-firefox
 ```
 
 The browser apparatus serves the actual module/CSS, extracts the exact
@@ -92,14 +92,14 @@ choosers, downloads, reload dialogs, Web Locks and IndexedDB, with simulated DOM
 physical operating-system dragging, owner Firefox/TITAN RTX quality or power-loss
 durability.
 
-The pure boundary/precedence suite passes five tests. Initial Linux x86-64 / Node
-24.22.3 / Playwright 1.56.1 attempts retain a fixture startup error (observing
+The pure boundary/precedence suite passed five tests. Initial Linux x86-64 / Node
+24.22.3 / Playwright 1.56.1 attempts recorded a fixture startup error (observing
 capabilities before their async query) and browser-process termination. A
 sequential Chromium 141.0.7390.37 replay passed all 34 checks, including an actual
 dismissed reload warning, second-tab lock refusal, explicit retry after release,
 and retention of the original IndexedDB generation after unpublished staging
 was reloaded. Initial Firefox attempts terminated after positive prefixes;
-stderr includes child signal 9 and parent SIGKILL. These are retained failed
+stderr included child signal 9 and parent SIGKILL. These are recorded failed
 runs, not Firefox passes. Final-source replay and application-route evidence
 belong to the mission qualification record; an earlier pass does not certify
 later source edits.
@@ -113,10 +113,29 @@ signal 9; available host memory was approximately 1.3 GiB before that attempt.
 The cause is not proven to be memory exhaustion. Hosted Firefox qualification
 remains open; the local failed run is not treated as a product assertion pass.
 
-Each report records source SHA-256 values, browser version, individual checks
+The harness records source SHA-256 values, browser version, individual checks
 and original screenshots. The final harness also hashes its own source. Browser
-runs are sequential on the shared cloud host. Original failures remain separate
+runs are sequential on the shared cloud host. Original failure outcomes remain separate
 from any successful replay.
+
+### Raw-receipt custody after the workspace interruption
+
+The cloud workspace became unavailable and was restored on 1 December 2026.
+The original files module, stylesheet, browser harness and unchanged storage
+primitive survived with their previously recorded SHA-256 values. The files
+lane's reports, stdout/stderr, host-memory snapshots, downloaded fixture and
+screenshots had been written only under `/tmp`; they did **not** survive the
+restoration, and no workspace-backed copies were found. The earlier lightweight
+documentation/retrieval reports were also lost and are regenerated separately.
+
+The outcomes and hashes above remain the contemporaneous record in this page
+and the session tool history. They are not replacement raw receipts. Both the
+Chromium success and every failed/incomplete Firefox attempt keep that custody
+limitation; no missing artifact is represented as retained or reconstructed.
+Hosted qualification remains pending at this checkpoint. New runs must retain
+their exact source and original evidence in workspace-backed output or hosted
+artifacts. They can qualify the restored source independently, but cannot
+recreate the original lost reports or turn an incomplete attempt into a pass.
 
 ## Disposition and selective adoption
 

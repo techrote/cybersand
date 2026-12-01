@@ -10,6 +10,16 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## WEB-UX-EXPERIMENTS-001 — 2026-12-01
+
+Continue the opt-in [browser UX laboratory](../systems/web-ux-experiments.md)
+on `research/web-ux-experiments-001`, based on integration source `83f68cca90dc`.
+WEB-RENAISSANCE-002 owns selective adoption. Preserve the existing Workbench,
+native checkpoint identity, importer validators and atomic storage owners.
+The guide separates source behavior, browser fixtures, pending application /
+Windows qualification and unavailable physical-owner acceptance. Keep
+Draft/HOLD; the linked research evidence owns dated results and dispositions.
+
 ## WEB-RENAISSANCE-002 — 2026-12-01
 
 Continue [Draft/HOLD #824](https://github.com/techrote/cybersand/pull/824) from the
