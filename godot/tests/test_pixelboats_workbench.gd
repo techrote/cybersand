@@ -251,10 +251,31 @@ func _physics_lab() -> bool:
 	if not await _load("mechanical_basin"): return false
 	var lab: RefCounted = ui.pixelboats.laboratory
 	var rig: Variant = ui.pixelboats.selected_rig()
+	var untouched: Dictionary = rig.pixelboat_state().parameters.duplicate(true)
+	untouched.merge(rig.pixelboat_state().flood_settings,true)
 	lab.open()
 	await process_frame
 	check(is_instance_valid(lab.window) and lab.window.visible and lab.fields.size()>=20,
 		"Physics Lab exposes real vessel, constraint and flooding controls")
+	var display_differences: Array[String] = []
+	for key: String in lab.fields:
+		if not untouched.has(key) or not is_equal_approx(float(lab.fields[key].value),float(untouched.get(key,0))):
+			display_differences.append(key)
+	check(display_differences.is_empty(),
+		"opening Lab represents every untouched runtime default: "+str(display_differences))
+	lab.apply_fields()
+	check(lab._message=="Parameters applied to the selected vessel.",
+		"the actual runtime accepts applying untouched Lab defaults")
+	var reapplied_defaults: Dictionary = rig.pixelboat_state().parameters.duplicate(true)
+	reapplied_defaults.merge(rig.pixelboat_state().flood_settings,true)
+	var apply_differences: Array[String] = []
+	for key: String in untouched:
+		var expected: Variant = untouched[key]
+		var actual: Variant = reapplied_defaults.get(key)
+		var same: bool = is_equal_approx(float(actual),float(expected)) if (expected is int or expected is float) and (actual is int or actual is float) else actual==expected
+		if not same: apply_differences.append(key)
+	check(apply_differences.is_empty(),
+		"applying untouched Lab defaults preserves every vessel and flooding setting: "+str(apply_differences))
 	check(lab.preset.item_count==11,"eleven ordinary-runtime experiments are selectable")
 	lab.preset.select(8)
 	lab.preset.item_selected.emit(8)
