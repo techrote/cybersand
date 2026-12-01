@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT / 'tools/ci'))
 from execution_policy import watchdog_seconds, complex_process_seconds, identity as watchdog_identity
 
 RECORD = 'FOCUSED-QUALIFICATION.json'
+ADMISSION_CASES = {**CASES, 'test_object_shard_m4_workbench_completion': 'objectshard-m4-workbench-completion-v1'}
 ERROR = re.compile(r'(?mi)^\s*(?:SCRIPT ERROR:|ERROR:|SKIP\b)|\bskipped\b')
 
 
@@ -73,8 +74,8 @@ def receipt(raw, schema):
     return value
 
 
-def case_environment(environment, folder: Path, name: str):
-    require(name in CASES, 'Unknown focused inventory owner')
+def case_environment(environment, folder: Path, name: str, *, selection=CASES):
+    require(name in selection, 'Unknown focused inventory owner')
     inventory = folder.resolve() / 'inventory' / name
     require(not inventory.parent.is_symlink() and not getattr(inventory.parent, 'is_junction', lambda: False)(),
             'Linked inventory namespace refused')
@@ -83,9 +84,9 @@ def case_environment(environment, folder: Path, name: str):
     return {**environment, 'CYBERSAND_TEST_ARTIFACT_DIR': str(inventory)}
 
 
-def inventory_files(value, folder: Path, name: str):
+def inventory_files(value, folder: Path, name: str, *, selection=CASES):
     """Rebind retained bytes by case, never by a former host's absolute path."""
-    require(name in CASES, 'Unknown focused inventory owner')
+    require(name in selection, 'Unknown focused inventory owner')
     expected = {}
 
     def visit(item):
@@ -131,7 +132,8 @@ def inventory_files(value, folder: Path, name: str):
     return dict(sorted(actual.items()))
 
 
-def verify(folder: Path, source: Path, runtime: Path, platform: str):
+def verify(folder: Path, source: Path, runtime: Path, platform: str, *, selection=CASES):
+    require(selection in (CASES, ADMISSION_CASES), 'Unknown qualification selection')
     record = json.loads((folder / RECORD).read_bytes())
     require(record.get('schema') == 'objectshard-m4-resilience-focused-qualification-v1'
             and record.get('status') == 'passed' and record.get('failures') == [], 'Focused qualification failed or absent')
@@ -144,11 +146,11 @@ def verify(folder: Path, source: Path, runtime: Path, platform: str):
     require(record.get('executed_source') == source_custody.verify(source, observed),
             'Production source differs from the actual focused execution')
     source_custody.verify_import_settings(source, record.get('generated_imports', {}))
-    require(record.get('platform') == platform and record.get('cases_selected') == CASES,
+    require(record.get('platform') == platform and record.get('cases_selected') == selection,
             'Wrong platform or incomplete focused selection')
     require(record.get('engine_sha256') in ENGINE_SHA256[platform], 'Focused engine is not official pinned Godot 4.7')
     cases = record.get('cases', [])
-    require([case.get('name') for case in cases] == ['import', *CASES], 'Changed focused execution inventory')
+    require([case.get('name') for case in cases] == ['import', *selection], 'Changed focused execution inventory')
     for case in cases:
         log = folder / case['log']
         require(log.parent == folder and log.is_file() and not log.is_symlink()
@@ -156,13 +158,13 @@ def verify(folder: Path, source: Path, runtime: Path, platform: str):
         raw = log.read_text(encoding='utf-8', errors='strict')
         require(case.get('returncode') == 0 and case.get('natural_completion') is True
                 and case.get('timed_out') is False and not ERROR.search(raw), 'Original focused process failed or skipped')
-        if case['name'] in CASES:
-            require(receipt(raw, CASES[case['name']]) == case.get('receipt'), 'Original semantic receipt differs')
-            require(inventory_files(case['receipt'], folder, case['name']) == case.get('inventory_files'),
+        if case['name'] in selection:
+            require(receipt(raw, selection[case['name']]) == case.get('receipt'), 'Original semantic receipt differs')
+            require(inventory_files(case['receipt'], folder, case['name'], selection=selection) == case.get('inventory_files'),
                     'Original case inventory identity differs')
     for name, expected in record.get('script_inputs_sha256', {}).items():
         require(digest(source / name) == expected, 'Executed source changed: ' + name)
-    require(set(record.get('script_inputs_sha256', {})) >= {'godot/tests/' + name + '.gd' for name in CASES},
+    require(set(record.get('script_inputs_sha256', {})) >= {'godot/tests/' + name + '.gd' for name in selection},
             'Missing executed script custody')
     return record
 
@@ -174,7 +176,9 @@ def main():
     parser.add_argument('--engine', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--render', action='store_true')
+    parser.add_argument('--admission-save', action='store_true', help='Extend the frozen focus inventory with existing authored save/reopen assertions')
     args = parser.parse_args()
+    selection = ADMISSION_CASES if args.admission_save else CASES
     source, runtime = args.source.resolve(), args.runtime.resolve()
     require(source == ROOT, 'Execute the qualification driver from its own exact source checkout')
     platform = 'windows' if os.name == 'nt' else 'linux'
@@ -197,12 +201,12 @@ def main():
               'source': identity, 'platform': platform, 'status': 'running', 'failures': [],
               'runtime': observed, 'executed_source': executed_source,
               'runtime_observation_scope': 'exact committed extension mappings and source-bound native API execution; extracted Windows additionally inspects actual process modules',
-              'engine_sha256': digest(args.engine), 'cases_selected': CASES, 'cases': [],
+              'engine_sha256': digest(args.engine), 'cases_selected': selection, 'cases': [],
               'rendered': args.render, 'watchdog_policy': watchdog_identity(),
               'full_integrated_qualification': 'deferred until owner physical retest',
               'physical_owner_accepted': False,
               'script_inputs_sha256': {name: digest(source / name) for name in
-                  [*('godot/tests/' + name + '.gd' for name in CASES),
+                  [*('godot/tests/' + name + '.gd' for name in selection),
                    'godot/tests/support/object_shard_m4_workbench_fixture.gd',
                    'tools/objectshard_resilience/run_focus.py', 'tools/objectshard_resilience/support.py',
                    'tools/objectshard_resilience/source_custody.py']}}
@@ -216,16 +220,16 @@ def main():
         case['name'] = 'import'; record['cases'].append(case)
         require(case['natural_completion'] and not case['error_or_skip'], 'Engine import failed')
         record['generated_imports'] = source_custody.import_settings(source)
-        for name, schema in CASES.items():
+        for name, schema in selection.items():
             argv = [*flags, *([] if args.render else ['--headless']), '--script', 'res://tests/' + name + '.gd']
-            selected_environment = case_environment(environment, args.output, name)
+            selected_environment = case_environment(environment, args.output, name, selection=selection)
             case, raw = execute(argv, source, selected_environment, args.output / (name + '.log'), complex_process_seconds())
             case['name'] = name
             record['cases'].append(case)
             try:
                 require(case['natural_completion'] and not case['error_or_skip'], 'Engine case failed: ' + name)
                 case['receipt'] = receipt(raw, schema)
-                case['inventory_files'] = inventory_files(case['receipt'], args.output, name)
+                case['inventory_files'] = inventory_files(case['receipt'], args.output, name, selection=selection)
             except Exception as error:
                 record['failures'].append(str(error))
             print(json.dumps({'name': name, 'returncode': case['returncode'], 'wall_seconds': case['wall_seconds'],
@@ -242,7 +246,7 @@ def main():
         record['wall_seconds'] = time.monotonic() - started
         record['status'] = 'failed' if record['failures'] else 'passed'
         write_json(args.output / RECORD, record)
-    if record['status'] == 'passed': verify(args.output, source, runtime, platform)
+    if record['status'] == 'passed': verify(args.output, source, runtime, platform, selection=selection)
     print(json.dumps({'status': record['status'], 'source': identity, 'failures': record['failures']}), flush=True)
     return int(record['status'] != 'passed')
 
