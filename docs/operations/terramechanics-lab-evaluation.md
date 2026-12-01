@@ -5,7 +5,7 @@ document-kind: guide
 scope: Source-bound native specimens, cloud qualification and offline visual inspection; Research/Draft-HOLD
 canonical-for: [terramechanics-evaluation]
 last-reviewed: 2026-12-01
-related-documents: [../systems/terramechanics-lab.md, local-build-and-validation.md, ../reference/validation-evidence.md]
+related-documents: [../systems/terramechanics-lab.md, local-build-and-validation.md, ../reference/validation-evidence.md, ../audits/2026-12-01-terramechanics-lab-001-cloud-qualification.md]
 ---
 
 # Terramechanics laboratory evaluation
@@ -18,7 +18,8 @@ No production activation, mainline merge or physical Windows acceptance is impli
 
 ## Reproduce the specimens
 
-From a source checkout with Python 3 and a C++20 compiler:
+To reproduce the qualified campaign, use an isolated checkout of
+`1b50e75cfa227b0950c3dae95876e488b4ba1d4d`, with Python 3 and a C++20 compiler:
 
 ```sh
 python3 native/experiments/terramechanics/run.py --output /tmp/terrain-evidence-001 --build-dir /tmp/terrain-build
@@ -87,30 +88,46 @@ Working branch: `research/terramechanics-lab-001`. Exactly three specialist
 lanes contributed pressure, shear and material/recovery modules; the principal
 owns the common World adapter and integrated result.
 
-The first [hosted campaign](https://github.com/techrote/cybersand/actions/runs/46556092791)
-at source `63b7f5d7f83599007246cb2533abb5fd67e188da` passed optimized Linux GCC
-13.3 and Windows Clang 19.1 builds, pressure **1,289 assertions**, shear **10 groups**
-(20,000 dose steps and 4,096 transfers), material/recovery **94 checks**, all
-**16 native integration groups**, **33 specimens**, and the initial wide-world
-full-residency probe. Linux ASan/UBSan passed all four suites with leak detection
-enabled. The downloaded Linux/Windows artifacts also passed the exact platform
-comparison locally, including their complete source/artifact hash inventories.
+The final [hosted campaign 2](https://github.com/techrote/cybersand/actions/runs/46558070154)
+at qualified native source `1b50e75cfa227b0950c3dae95876e488b4ba1d4d` passed
+**all five gates**: optimized Linux GCC 13.3, optimized Windows Clang 19.1.5 with
+the MSVC SDK, Linux ASan/UBSan with leak detection, documentation/provenance,
+and exact Windows/Linux deterministic parity.
 
-The native source inventory hash for that campaign is
-`a45d2ab6d47484029827db7c94aa8a0cd1de627b198a7e58fa68c1513743eb8f`.
-The tall-world extension and corrected documentation setup are being qualified
-as a new source checkpoint; earlier passes do not qualify that extension.
-Full campaign results and delivery links will be recorded before mission closure.
+Every native lane passed pressure **1,289 assertions**, shear **10 groups**
+(20,000 dose steps and 4,096 transfers), material/recovery **94 checks** and
+**16 native integration groups**. Each optimized lane passed **35 specimens**
+and the full-residency probe in both world orientations. The instrumented lane
+ran the four suites at O1; its result does not claim instrumented specimen or
+full-residency timing.
+
+The complete native source inventory SHA-256 is
+`a48682274f3493e63e5f9cfc408f304400e14b97c67afbb0ea81becf1d72ef76`.
+All 35 specimen outputs passed replay, paired checkpoint continuation and native
+material/state/temperature conservation. Their reported trajectories total
+14,584 contacts, 512 explicit recovery calls and 25,133 removed/deposited cell
+transfers, with zero lost or transformed cells. All 70 Linux/Windows before/after
+native grids are byte-identical; viewer RLE and PNG pixels match those grids.
+
+The [final cloud qualification record](../audits/2026-12-01-terramechanics-lab-001-cloud-qualification.md)
+retains gate/job links, source and artifact hashes, exact work and timing,
+material results and interpretation limits. The earlier
+[campaign 1](https://github.com/techrote/cybersand/actions/runs/46556092791) at
+`63b7f5d7f83599007246cb2533abb5fd67e188da` remains evidence for its narrower
+33-specimen and wide-world native scope; its documentation-context failure is
+retained below.
 
 At the common load of 1,024 and width 16, measured whole-cell ruts were Rock 0,
 Gravel 0, Sand 3, Mud 12, Snow 8, Clay 4, Wet Sediment 8 and Vegetation 5.
 Gravel compacted while Rock did not; its initial subcell target did not remove a
-whole layer at this load. Snow packed faster than Mud and stopped shallower.
-Equal-load Sand footprints produced depths 16 (width 4), 7 (width 8), 1 (width 24)
+whole layer at this load. At the added matched load of 2,048, Gravel makes
+48 conservative transfers and a 3-cell rut/berm while Rock remains unchanged.
+Snow packed faster than Mud and stopped shallower. Equal-load Sand footprints produced depths 16 (width 4), 7 (width 8), 1 (width 24)
 and 0 (width 64). These are authored proxy outcomes, not calibrated predictions.
 
 Sand route passes 1/5/20 relocated 211/214/214 cells respectively, while
-precompacted routes made no additional moves. Stationary high slip relocated
+precompacted routes made no additional moves during the measured interval;
+their before-images already include preload history. Stationary high slip relocated
 273 cells, including 241 shear moves, and produced an 18-cell rut with a 16-cell
 berm. The 10,000-contact stress case remained at that finite geometry with zero
 lost cells. Its final feedback is explicitly incomplete after blocked local
@@ -118,12 +135,17 @@ search consumes the budget: 9,996 calls reported incomplete metrics and all
 10,000 reported work limits. Saturation is measured, not treated as free or
 complete computation.
 
-The wide full-residency case and small control both examined 3,060,685 locations,
-performed 17,056 history probes and relocated 13,984 cells over 256 calls.
+The wide and tall full-residency cases and small control each examined 3,060,685
+locations, performed 17,056 history probes and relocated 13,984 cells over
+256 calls on both platforms.
 Removed equaled deposited; transformed and lost were zero. Four chunks were
 active in each case. All 256 calls reported work limits and 10 reported
 incomplete final metrics; no history-capacity failure occurred. The world-size
 comparison is an exact work/state result despite that explicit approximation.
+Each large World actually reserves 8,388,608 native cell/thermal positions and
+reports 84,017,152 resident cell/thermal/activity bytes. The contact timer excludes
+setup and census; platform-specific timing and owned-storage estimates are
+retained in the final record, not treated as deterministic equality gates.
 
 Retained development failures: the shared execution host reset during initial
 checkout; two concurrent native translation-unit builds were killed under host
@@ -152,6 +174,31 @@ entries and moved large owners to the heap; this preserves all 16 test groups an
 avoids needless allocation and Windows stack pressure.
 
 ## Delivery and remaining scope
+
+Review the [final qualification record](../audits/2026-12-01-terramechanics-lab-001-cloud-qualification.md)
+and [native before/after specimen sheet](../images/terramechanics-lab-001.png).
+The sheet renders nine actual native-grid comparisons with load, footprint,
+measured rut, moves and berm labels, all tied to source `1b50e75c`. It uses the
+same native-cell crop and nearest-neighbor scale in every panel.
+
+![Nine native before/after terrain specimens](../images/terramechanics-lab-001.png)
+
+The complete offline viewer, all 35 specimen grids/PNGs, test logs, source
+manifest and full-scale JSON are retained in the
+[qualified campaign artifacts](https://github.com/techrote/cybersand/actions/runs/46558070154).
+The native images and final static sheet were visually inspected. Fresh
+desktop/mobile browser rendering remains unverified after the cloud browser
+reset and an HTTP 403 dependency download; earlier prototype rendering is not
+final-source browser acceptance.
+
+The specimen campaign advances zero ordinary native material ticks so contact
+and explicit recovery remain independently measurable. Native-tick coexistence
+is tested separately. A continuing spin contact still performs bounded searches
+after relocation stops. The 32-cell excavation ceiling is relative to each
+retained material datum; material transitions can reset it, and the vegetation
+route has a 34-cell geometric rut across cover and soil. Native gravity may later
+change visible walls. These limits remain separate from conservation and
+per-call work bounds.
 
 The dedicated GitHub-hosted workflow builds Linux and Windows native specimens
 from its exact commit and retains the entire evidence directory, including failures.

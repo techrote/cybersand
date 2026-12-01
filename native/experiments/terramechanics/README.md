@@ -8,6 +8,21 @@ the existing exclusive-owner API. Its numerical values are dimensionless authore
 gameplay parameters. They are not calibrated soil constants or physical vehicle
 performance predictions.
 
+## Qualified delivery
+
+[Campaign 2](https://github.com/techrote/cybersand/actions/runs/46558070154) passed
+all five cloud gates at qualified native source
+`1b50e75cfa227b0950c3dae95876e488b4ba1d4d`: optimized Linux and Windows,
+Linux ASan/UBSan, documentation/provenance and deterministic platform parity.
+The optimized campaign contains 35 specimens and independently qualifies actual
+8,388,608-position residency in both 8192-wide × 1024-high and
+1024-wide × 8192-high Worlds. Later documentation delivery does not relabel
+its implementation source.
+
+- [Final evidence, measurements, hashes and limits](../../../docs/audits/2026-12-01-terramechanics-lab-001-cloud-qualification.md)
+- [Native before/after specimen sheet](../../../docs/images/terramechanics-lab-001.png)
+- [Canonical evaluation and reproduction guide](../../../docs/operations/terramechanics-lab-evaluation.md)
+
 ## Run the experiment
 
 From the repository root, with Python 3 and a C++20 compiler:
