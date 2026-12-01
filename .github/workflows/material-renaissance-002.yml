@@ -54,6 +54,7 @@ jobs:
           python3 -m unittest discover -s tools/material_catalogue -p 'test_native_capability_guard.py' -q > evidence/capability-guard-tests.log 2>&1
           python3 -m unittest discover -s tools/material_catalogue -p 'test_catalogue_successor.py' -q > evidence/successor-guard-tests.log 2>&1
           python3 -m unittest discover -s tools/material_catalogue -p 'test_laboratory_successor.py' -q > evidence/laboratory-successor-guards.log 2>&1
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_fallback_successor.py' -q > evidence/fallback-successor-guards.log 2>&1
           python3 tools/material_renaissance_002/test_delivery.py > evidence/gallery-delivery-guards.log 2>&1
           python3 tools/material_renaissance_002/test_performance_status.py > evidence/gallery-performance-custody.log 2>&1
           python3 tools/lcb/inertial_parameter_contract.py --check > evidence/inertial-parameter-vectors.log 2>&1
