@@ -121,7 +121,7 @@ cannot isolate every contribution from scheduling and host load.
 
 Original first-source ten-second capture receipts demonstrate the clock cause:
 
-| Browser / profile | Monotonic wall duration | Accumulated process delta | Native / Rapier ticks | Process callbacks |
+| Browser / profile | Monotonic wall duration | Accumulated process delta | Native / Rapier ticks | Engine process-frame delta |
 |---|---:|---:|---:|---:|
 | Chromium / threaded | 10.122236 s | 1.227777778 s | 74 / 74 | 36 |
 | Firefox / compatibility | 10.031760 s | 1.887673333 s | 114 / 114 | 56 |
@@ -151,9 +151,12 @@ The historical `deb9c71c` compatibility build passed these pinned Godot 4.7 cont
 | Observer input coordinates | 18/18 |
 | Optimized collection, invalidation and teardown | 217/217 |
 
-At real **2 FPS**, the hosted capture completed in **10.000631 wall seconds**
-while process delta accumulated **0.483663 seconds** and the original timer
-retained **9.516337 seconds**. The first focus patch had referenced an internal
+At real **2 FPS**, the historical pinned native control at `87fb4849`
+completed in **10.000631 wall seconds**, accumulated **0.483663 process seconds**
+and left **9.516337 seconds** on the original timer. The separate `deb9c71c`
+control completed in **10.000397 wall seconds**, accumulated
+**0.487632667 process seconds** and left **9.512367333 seconds** on that timer.
+Both completed on the first eligible callback. The first focus patch had referenced an internal
 API unavailable to GDScript; its pinned failure was corrected before export.
 The later combined routes exposed a separate embedded-popup focus defect that
 the original 16 checks did not cover.
