@@ -156,6 +156,7 @@ namespace CyberSandPreview {
     public sealed class LoopbackServer {
         private const int HeaderLimit = 16384;
         private const int HeaderMilliseconds = 5000;
+        // Deadline for network writes in the file transfer loop; filesystem calls can block independently.
         private const int TransferMilliseconds = 30000;
         private readonly string root;
         private readonly int port;
@@ -260,6 +261,9 @@ namespace CyberSandPreview {
             return null;
         }
         private bool LocalHost(string value) {
+            if (port == 80 && (value.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+                value.Equals("127.0.0.1", StringComparison.OrdinalIgnoreCase) ||
+                value.Equals("[::1]", StringComparison.OrdinalIgnoreCase))) return true;
             string suffix = ":" + port.ToString(CultureInfo.InvariantCulture);
             return value.Equals("localhost" + suffix, StringComparison.OrdinalIgnoreCase) ||
                 value.Equals("127.0.0.1" + suffix, StringComparison.OrdinalIgnoreCase) ||

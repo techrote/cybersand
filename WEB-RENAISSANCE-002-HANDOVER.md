@@ -189,7 +189,10 @@ Those `deb9c71c` results remain failed historical routes; the corrected composit
 ## Expanded qualification at afe40dae
 
 The [complete source-bound run](https://github.com/techrote/cybersand/actions/runs/46554831244)
-retains every original report and screenshot. This application incorporates the
+retains every original report and screenshot. Its
+[correctness receipt](docs/audits/2026-12-01-web-renaissance-002-afe40dae-correctness.json)
+records the six composed-route archive/report hashes and original pose identities.
+This application incorporates the
 typed compatibility helper, actual DOM-focus guard, paused Engine Lab focus
 repair and correctly transformed fixture input. The paused Lab repair calls
 `grab_focus()` when opening the real window; the harness pairs its click and
