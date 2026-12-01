@@ -9,7 +9,7 @@ const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 256
 const PROGRAM_WIDTH: int = 4
 const PROGRAM_HEIGHT: int = 256
-const MATERIAL_COUNT: int = 161
+const MATERIAL_COUNT: int = 167
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -236,6 +236,12 @@ const BASE_RGBA8: Array[int] = [
 	0xFF9DD0FF, # 158 bloomboing
 	0xF0B44EFF, # 159 lanternsnail
 	0x9983F2FF, # 160 coilviper
+	0x70CBE1EE, # 161 crystal-solution
+	0xD1B16FFF, # 162 wick-fibre
+	0xB2E4D3EB, # 163 reactive-foam
+	0xF0AA5FFF, # 164 edge-weaver
+	0x866FBDFF, # 165 memory-mesh
+	0x459067FF, # 166 nutrient-vein
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -262,6 +268,8 @@ const VALUE_VARIATION: Array[float] = [
 	0.040, 0.050, 0.060,
 	# Renaissance: restrained per-cell variation.
 	0.065, 0.065, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.065, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10,
+	# Laboratory: readable wet fibres, cure fronts, memory and nutrient packets.
+	0.045, 0.085, 0.055, 0.040, 0.035, 0.060,
 ]
 
 
@@ -571,6 +579,19 @@ static func create_program_image() -> Image:
 	_set_flair(program, [156], FLAIR_ORGANIC)
 	_set_flair(program, [157, 158, 159, 160], FLAIR_MITE)
 	_set_flair(program, [149], FLAIR_REACTIVE_LIQUID)
+	# Experimental IDs only. Every predecessor atlas/program row stays intact.
+	_set_program_row(program, 162, Color(0.32,0.20,0.08,0.50), Vector2(0,1.0/255.0), Vector2(1.0,0.64), Vector2(1,1), Vector2(0,0), Color(0,0,0,0))
+	_set_program_row(program, 163, Color(0,0,0,0), Vector2(0,95.0/255.0), Vector2(1.15,0.83), Vector2(1,1), Vector2(0.02,0), Color(0.2,0.8,0.65,0))
+	_set_program_row(program, 164, Color(0,0,0,0), Vector2(0,96.0/255.0), Vector2(0.50,1.22), Vector2(1,1), Vector2(0,0.32), Color(1.5,0.62,0.14,0))
+	_set_program_row(program, 165, Color(0,0,0,0), Vector2(0.8,1), Vector2(0.72,1.20), Vector2(1,1), Vector2(0,0.55), Color(0.25,1.3,1.5,0))
+	_set_program_row(program, 166, Color(0,0,0,0), Vector2(0,96.0/255.0), Vector2(0.68,1.24), Vector2(1,1), Vector2(0,0.28), Color(0.72,1.10,0.2,0))
+	_set_flair(program, [161], FLAIR_WATER)
+	_set_flair(program, [162], FLAIR_TIMBER)
+	_set_flair(program, [163], FLAIR_FOAM)
+	_set_flair(program, [164], FLAIR_MITE)
+	# Recorded memory is a still amber state; only actual excitation emits.
+	_set_flair(program, [165], FLAIR_NONE)
+	_set_flair(program, [166], FLAIR_PLANT)
 	return program
 
 

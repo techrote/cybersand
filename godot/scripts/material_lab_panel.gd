@@ -313,7 +313,7 @@ func _build_candidate(page: VBoxContainer) -> void:
 		if not _loading and not candidate.is_empty():
 			candidate.appearance.visual_state_source = index
 			_mark_draft())
-	_label(_candidate_form,"Start by copying a material. You can change supported properties, but its material number and movement rules stay fixed. Build + check definition checks your settings; Compare edits shows their effect in a simulation. New powder 161 can only use the definition check.",true)
+	_label(_candidate_form,"Start by copying a material. You can change supported properties, but its material number and movement rules stay fixed. Build + check definition checks your settings; Compare edits shows their effect in a simulation. New powder 167 can only use the definition check.",true)
 	_text(split,_candidate_feedback,260)
 
 func _build_reactions(page: VBoxContainer) -> void:
@@ -641,7 +641,7 @@ func _refresh_candidate(preferred_slot: int = -1) -> void:
 		var rgba: Array = candidate.descriptor.rgba
 		_colour.color = Color8(rgba[0],rgba[1],rgba[2],rgba[3])
 		_hard.button_pressed = candidate.capabilities.hard_surface
-		_hard.disabled = int(candidate.target_id) == 161
+		_hard.disabled = int(candidate.target_id) == 167
 		_granular.button_pressed = candidate.capabilities.granular_support
 		_visual.select(int(candidate.appearance.visual_state_source))
 		var supported: bool = int(candidate.descriptor.kernel) in [18,23,25]
@@ -946,7 +946,7 @@ func _refresh_reaction_fields() -> void:
 		_reaction_fields.probability.value = rule.probability
 		_reaction_fields.match.select(int(rule.match))
 	else:
-		_reaction_report.text = "Duplicate a reactive material (for example Salt) to edit its authored rules. Powder 161 has no admitted pair-rule consumer."
+		_reaction_report.text = "Duplicate a reactive material (for example Salt) to edit its authored rules. Powder 167 has no admitted pair-rule consumer."
 	for endpoint: String in ["first","second"]:
 		var controls: Dictionary = _effect_fields[endpoint]
 		controls.kind.disabled = rule.is_empty()

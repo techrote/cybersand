@@ -1932,6 +1932,8 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
         case RuleKernel::LivingPlant:
         case RuleKernel::LivingSpore:
         case RuleKernel::LivingCritter:
+        case RuleKernel::ArtisticMatter:
+        case RuleKernel::LivingLaboratory:
             return true;
     }
     return false;
@@ -3697,6 +3699,8 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
     switch (kernel) {
 #include "material_renaissance_exotic.inc"
 #include "world_living_kernels.inc"
+#include "material_renaissance002_artistic.inc"
+#include "material_renaissance002_living.inc"
         case RuleKernel::None:
             return false;
 

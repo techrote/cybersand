@@ -53,9 +53,9 @@ template<class Range> void numbers(const Range& values) {
     std::cout << ']';
 }
 void verify_tables() {
-    require(kMaterialDefinitions.size() == 161 && generated::kMaterialDefinitions.size() == 161,
-            "World fixture must retain exactly 161 allocated slots");
-    require(!valid_material(10) && !valid_material(161), "Reserved/new material identity admitted");
+    require(kMaterialDefinitions.size() == 167 && generated::kMaterialDefinitions.size() == 167,
+            "World fixture must retain exactly 167 allocated slots");
+    require(!valid_material(10) && !valid_material(167), "Reserved/new material identity admitted");
     for (std::size_t index = 0; index < kMaterialDefinitions.size(); ++index) {
         const auto& actual = kMaterialDefinitions[index];
         const auto& row = generated::kMaterialDefinitions[index];
@@ -111,7 +111,7 @@ struct Snapshot {
     std::uint64_t tick = 0, active_chunks = 0, water = 0, target_below = 0;
     std::string content_hash, state_hash, physical_hash, policy_hash;
     QuantityLedgerSnapshot ledger;
-    std::array<std::uint64_t, 161> region_counts{}, sum_y{};
+    std::array<std::uint64_t, 167> region_counts{}, sum_y{};
     std::vector<Cell> cells;
 };
 Snapshot capture(const World& world, Material target) {
@@ -129,7 +129,7 @@ Snapshot capture(const World& world, Material target) {
         for (auto x = kRegion.x; x < kRegion.x + kRegion.width; ++x) {
             const auto material = world.stored_material(x, y);
             const auto id = static_cast<std::size_t>(material);
-            require(id < 161 && id != 10, "World stored an unallocated or reserved material");
+            require(id < 167 && id != 10, "World stored an unallocated or reserved material");
             ++out.region_counts[id];
             out.sum_y[id] += static_cast<std::uint64_t>(y);
             if (material == target && y >= 192) ++out.target_below;
@@ -314,9 +314,9 @@ void emit_endpoint_effects() {
 int main(int argc, char** argv) {
     try {
         if (argc != 7) throw std::invalid_argument("target first second seed ticks workers");
-        const auto target = static_cast<Material>(number(argv[1], 160));
-        const auto first = static_cast<Material>(number(argv[2], 160));
-        const auto second = static_cast<Material>(number(argv[3], 160));
+        const auto target = static_cast<Material>(number(argv[1], 166));
+        const auto first = static_cast<Material>(number(argv[2], 166));
+        const auto second = static_cast<Material>(number(argv[3], 166));
         const auto seed = number(argv[4], 0x7FFFFFFFU), ticks = number(argv[5], 600), workers = number(argv[6], 4);
         require(valid_material(static_cast<std::uint16_t>(target)) && target != Material::Empty &&
             valid_material(static_cast<std::uint16_t>(first)) && valid_material(static_cast<std::uint16_t>(second)) &&

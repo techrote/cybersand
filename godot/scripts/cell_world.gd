@@ -172,10 +172,17 @@ const NIBBLEBYTE: int = 157
 const BLOOMBOING: int = 158
 const LANTERNSNAIL: int = 159
 const COILVIPER: int = 160
+const CRYSTAL_SOLUTION: int = 161
+const WICK_FIBRE: int = 162
+const REACTIVE_FOAM: int = 163
+const EDGE_WEAVER: int = 164
+const MEMORY_MESH: int = 165
+const NUTRIENT_VEIN: int = 166
+const FIRST_LABORATORY_MATERIAL: int = 161
 const FIRST_RENAISSANCE_MATERIAL: int = 132
 const LAST_BUILDING_MATERIAL: int = 131
 const FIRST_BUILDING_MATERIAL: int = 81
-const LAST_MATERIAL: int = 160
+const LAST_MATERIAL: int = 166
 # Display names for IDs FIRST_BUILDING_MATERIAL..LAST_BUILDING_MATERIAL.
 const RENAISSANCE_MATERIAL_NAMES: Array[String] = [
 	"fuel gas",
@@ -207,6 +214,12 @@ const RENAISSANCE_MATERIAL_NAMES: Array[String] = [
 	"bloomboing",
 	"lanternsnail",
 	"coilviper",
+	"crystal solution · experimental",
+	"wick fibre · experimental",
+	"reactive foam · experimental",
+	"edge weaver · experimental",
+	"memory mesh · experimental",
+	"nutrient vein · experimental",
 ]
 const BUILDING_MATERIAL_NAMES: Array[String] = [
 	"pine planks",
@@ -2263,7 +2276,7 @@ func _is_hard_surface_material(material_id: int) -> bool:
 	if material_id >= LIMESTONE_BLOCK and material_id <= LAST_BUILDING_MATERIAL:
 		return true
 	match material_id:
-		WALL, CLONER, WOOD, ICE, METAL, CONCRETE, GLASS, CURED_RESIN, AEROGEL, NANO_SEED, BRANCHITE, SCAR_TISSUE, SYNAPTECH, PULSE_CELL, INHIBITOR_CELL, BRANCH_VINE, TIDE_KELP, SHORE_CREEPER, BLOOM_CLIMBER, LUMEN_CORAL, MYCELIUM:
+		WALL, CLONER, WOOD, ICE, METAL, CONCRETE, GLASS, CURED_RESIN, AEROGEL, NANO_SEED, BRANCHITE, SCAR_TISSUE, SYNAPTECH, PULSE_CELL, INHIBITOR_CELL, BRANCH_VINE, TIDE_KELP, SHORE_CREEPER, BLOOM_CLIMBER, LUMEN_CORAL, MYCELIUM, WICK_FIBRE, MEMORY_MESH, NUTRIENT_VEIN:
 			return true
 		_:
 			return false

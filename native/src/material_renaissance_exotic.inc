@@ -28,7 +28,8 @@ case RuleKernel::RenaissanceExotic: {
                 (candidate == Material::Metal && state_b(nx, ny) != 0U) ||
                 (candidate == Material::ConductiveGranules && state_b(nx, ny) != 0U) ||
                 (candidate == Material::PulseCell && state_b(nx, ny) >= 23U) ||
-                (candidate == Material::Synaptech && state_a(nx, ny) != 0U);
+                (candidate == Material::Synaptech && state_a(nx, ny) != 0U) ||
+                (candidate == Material::MemoryMesh && state_a(nx, ny) != 0U);
         });
     };
     const auto anchor = [](Material candidate) {

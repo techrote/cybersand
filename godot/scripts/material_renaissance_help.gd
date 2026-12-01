@@ -149,6 +149,36 @@ const RECIPES: Dictionary = {
 		"A selective crawler that eats those prey and leaves Nano Waste.",
 		"Finite lifespan; ignores pollinators, plants, Water and building materials.",
 	],
+	161: [
+		"Experimental: pour a finite bath around one-cell Quartz Crystal seeds; compare an unseeded bath.",
+		"Solution becomes existing Quartz cell-for-cell. Sparse tips advance faster than crowded crystal faces.",
+		"Stylised seeded deposition, not a concentration solver. Heat pauses precipitation; unseeded fluid remains fluid.",
+	],
+	162: [
+		"Experimental: draw a narrow rising fibre from a small Oil reservoir; add Fire at a wet tip.",
+		"A dark wet front climbs the fibre. Each pore holds one Oil cell and transfers it upward without copying it.",
+		"Oil only; no Water uptake, pressure or sideways pumping. Heat spends the fibre and its held fuel.",
+	],
+	163: [
+		"Experimental: paint a few dots in a tray, leaving room to expand; compare a covered or wet pocket.",
+		"Finite expansion credit is shared between daughters. Foam ages into Aerogel, which can react with Oil into Resin.",
+		"Precharged foaming resin, not a compressible gas. Heat leaves Ash; Water speeds cure without being consumed.",
+	],
+	164: [
+		"Experimental: put a single tip beside an exposed hard ledge and leave a one-cell route around it.",
+		"The tip follows a boundary and deposits paid Scar Tissue. Unlatched Memory Mesh gates it until a pulse arrives.",
+		"Finite paint/feed budget; cannot grow freely through air or follow its own deposited trail. Inhibitor stops it.",
+	],
+	165: [
+		"Experimental: draw a one-cell wire or ring, then touch it with Pulse Cell, Spark or firing Synaptech.",
+		"A cyan excitation travels once and leaves amber memory. A local Inhibitor clears that stored history.",
+		"A one-shot latch, not a general computer. A closed loop cannot rearm itself; heat or Acid destroys it.",
+	],
+	166: [
+		"Experimental: draw a conduit from trapped Nano Feed toward a depleted Branchite/plant or Edge Weaver.",
+		"Visible nutrient packets follow the vein. Feed becomes Waste; each hop and growth donation spends resource.",
+		"Finite local transport with dissipation; no distant sensing or global routing. Empty veins rest until contact changes.",
+	],
 }
 
 

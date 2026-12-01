@@ -77,11 +77,12 @@
         "None", "Sand", "Water", "Gas", "Cloner", "Fire", "Combustible", "Lava",
         "Ice", "Plant", "Acid", "Stone", "Dust", "Mite", "Oil", "Rocket", "Fungus",
         "Seed", "YieldingLiquid", "Steam", "Gunpowder", "Coal", "Metal", "Cement",
-        "Spark", "MoltenGlass", "Foam", "RenaissanceExotic", "LivingPlant", "LivingSpore", "LivingCritter"};
+        "Spark", "MoltenGlass", "Foam", "RenaissanceExotic", "LivingPlant", "LivingSpore", "LivingCritter",
+        "ArtisticMatter", "LivingLaboratory"};
     static constexpr std::array motion_names{"None", "Down", "Up"};
     static constexpr std::array flow_names{"None", "FreeMass", "CellularYield"};
     static constexpr std::array visual_names{"Zero", "StateA", "StateB"};
-    static_assert(kernel_names.size() == static_cast<std::size_t>(cybersand::RuleKernel::LivingCritter) + 1U);
+    static_assert(kernel_names.size() == static_cast<std::size_t>(cybersand::RuleKernel::LivingLaboratory) + 1U);
     Dictionary out;
     out["schema_version"] = 1;
     out["origin"] = "compiled-native-readback";

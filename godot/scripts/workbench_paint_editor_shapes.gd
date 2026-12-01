@@ -8,11 +8,11 @@ const MAX_OPERATION_CELLS: int = 262144
 const MAX_RADIUS: int = 24
 const MAX_EXTENT: int = 2048
 
-# Accepted native/include/cybersand/material.hpp currently enumerates 0..160
+# Accepted native/include/cybersand/material.hpp currently enumerates 0..166
 # with slot 10 explicitly invalid. A rejection-only source compatibility
 # fence, not an alternative material catalogue or a host authorization.
 # Integration must requalify this bound when MAT-AUTH/native source evolves.
-const MAX_ACCEPTED_NATIVE_MATERIAL_ID: int = 160
+const MAX_ACCEPTED_NATIVE_MATERIAL_ID: int = 166
 
 
 static func _valid_native_material_id(material_id: int) -> bool:

@@ -20,7 +20,7 @@ func _run() -> void:
 		CyberMaterialAppearanceLut.VALUE_VARIATION.size() == CyberMaterialAppearanceLut.MATERIAL_COUNT,
 		"variation table and material count diverged"
 	)
-	_expect(CyberMaterialAppearanceLut.MATERIAL_COUNT == 161, "building material extent changed")
+	_expect(CyberMaterialAppearanceLut.MATERIAL_COUNT == 167, "building material extent changed")
 	_expect(
 		CyberMaterialAppearanceLut.MATERIAL_COUNT == CyberCellWorld.LAST_MATERIAL + 1 and
 			CyberCellWorld.BUILDING_MATERIAL_NAMES.size() ==
@@ -242,7 +242,7 @@ func _run() -> void:
 		)
 
 	if _failures == 0:
-		print("Material appearance LUT regression passed; all 161 ID slots, 256 palette/program rows, 50 flair classes")
+		print("Material appearance LUT regression passed; all 167 ID slots, 256 palette/program rows, 50 flair classes")
 	quit(_failures)
 
 

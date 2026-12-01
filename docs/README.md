@@ -12,6 +12,12 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
+## Material Renaissance 002 — experimental successor
+
+[Mission and dispositions](operations/material-renaissance-002/mission.md) · [Owner gallery tour](operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](operations/material-renaissance-002/performance-closure.md).
+
+The separate Draft/HOLD successor preserves #813 and adds six candidate primitives at IDs 161–166: seeded crystals, capillary Oil transport, finite foam, boundary construction, persistent signal memory and paid nutrient delivery. Six ordinary editable gallery starts expose their interactions. Catalogue schema 3 has 167 allocated slots and isolated synthetic fixture 167. All experiments remain explicitly provisional; the original performance failure and physical owner acceptance remain separate gates. The predecessor section below retains its #813 scope.
+
 ## Material Renaissance — 2026-11-30 Draft/HOLD
 
 The [integrated material contract](systems/material-renaissance.md) owns the
@@ -32,9 +38,10 @@ There are 161 allocated slots: 159 paintable materials plus the Empty eraser,
 with reserved ID 10 retained. Existing IDs 0–131 remain stable. Authoring catalogue
 schema 2 moves the isolated synthetic fixture to ID 161; native save formats are
 unchanged. The [performance registration](operations/material-renaissance/performance-registration.md)
-defines the unchanged-workload gate. Integrated hosted Windows and performance
-results remain pending at this checkpoint; source and lane-local tests do not
-grant physical owner acceptance. [Focused retrieval questions](reference/retrieval-questions-material-renaissance.json)
+defines the unchanged-workload gate. Source `41da04299612101cebc5df9787a697329177d653`
+has Linux/Windows graphical and independently extracted portable-evaluator
+qualification. Eleven of twelve registered median gates pass; the sparse-rest
+four-worker row still fails. Physical owner acceptance remains pending. [Focused retrieval questions](reference/retrieval-questions-material-renaissance.json)
 are additive to the unchanged frozen sets.
 
 Supplementary evidence is explicitly scoped: the

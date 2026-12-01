@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import subprocess
 import sys
@@ -182,9 +183,97 @@ def file_fact(path: Path, root: Path) -> dict:
     return {"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def _fallback(native: dict, lock: dict) -> dict:
-    facts = lock["fallback_source_facts"]
+def _current_fallback_facts(root: Path, count: int) -> dict:
+    """Inspect only authenticated current literals; retain the old lock parser.
+
+    This deliberately recognizes the current bounded match expressions, not
+    arbitrary GDScript. Source custody is checked before and after the caller.
+    """
+    cell = (root / "godot/scripts/cell_world.gd").read_text(encoding="utf-8")
+    policy = (root / "godot/scripts/interaction_policy.gd").read_text(encoding="utf-8")
+    palette = (root / "godot/scripts/material_appearance_lut.gd").read_text(encoding="utf-8")
+    constants = dict((name, int(value)) for name, value in re.findall(
+        r"^const ([A-Z][A-Z0-9_]*): int = ([0-9]+)\s*$", cell, re.M))
+    identities = dict((name, int(value)) for name, value in re.findall(
+        r"^const ([A-Z][A-Z0-9_]*): int = ([0-9]+)\s*$",
+        cell.split("const FIRST_BUILDING_MATERIAL:", 1)[0], re.M)
+        if name not in {"WORLD_WIDTH", "WORLD_HEIGHT", "LAST_BUILDING_MATERIAL",
+                        "FIRST_RENAISSANCE_MATERIAL", "FIRST_LABORATORY_MATERIAL"})
+    if (len(identities) != count - 1 or set(identities.values()) != set(range(count)) - {10}
+            or constants.get("LAST_MATERIAL") != count - 1 or constants.get("LAST_BUILDING_MATERIAL") != 131
+            or constants.get("FIRST_RENAISSANCE_MATERIAL") != 132 or constants.get("FIRST_LABORATORY_MATERIAL") != 161):
+        raise ParityError("current fallback: identities must retain Invalid10 and exact append-only bounds")
+    density = [0] * 256
+    body = compatibility._function(cell, "_material_density")
+    pending, default = None, False
+    for line in body.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line or line == "match material_id:":
+            continue
+        case = re.fullmatch(r"([A-Z][A-Z0-9_]*|_):(?:\s*return ([0-9]+))?", line)
+        returned = re.fullmatch(r"return ([0-9]+)", line)
+        if case and pending is None:
+            pending = case[1]
+            value = int(case[2]) if case[2] is not None else None
+        elif returned and pending is not None:
+            value = int(returned[1])
+        else:
+            raise ParityError("current fallback: unsupported density expression")
+        if value is not None:
+            if pending == "_":
+                if value != 0:
+                    raise ParityError("current fallback: density default changed")
+                default = True
+            elif pending in identities:
+                density[identities[pending]] = value
+            else:
+                raise ParityError("current fallback: unknown density identity")
+            pending = None
+    if pending is not None or not default:
+        raise ParityError("current fallback: incomplete density expression")
+    support = re.fullmatch(r"\tmatch material:\n\t\t([0-9, ]+):\n\t\t\treturn true\n\t\t_:\n\t\t\treturn false",
+                           compatibility._function(policy, "supports_load"))
+    hard = re.fullmatch(
+        r"\tif material_id >= LIMESTONE_BLOCK and material_id <= LAST_BUILDING_MATERIAL:\n\t\treturn true\n"
+        r"\tmatch material_id:\n\t\t([A-Z_, ]+):\n\t\t\treturn true\n\t\t_:\n\t\t\treturn false",
+        compatibility._function(cell, "_is_hard_surface_material"))
+    if support is None or hard is None:
+        raise ParityError("current fallback: unsupported capability expression")
+    hard_names = [name.strip() for name in hard[1].split(",")]
+    if any(name not in identities for name in hard_names):
+        raise ParityError("current fallback: unknown hard-surface identity")
+    hard_ids = sorted(set(range(identities["LIMESTONE_BLOCK"], constants["LAST_BUILDING_MATERIAL"] + 1)) |
+                      {identities[name] for name in hard_names})
+    granular = sorted(int(number.strip()) for number in support[1].split(","))
+    rgba = re.search(r"const BASE_RGBA8: Array\[int\] = \[(.*?)\n\]", palette, re.S)
+    if rgba is None:
+        raise ParityError("current fallback: missing palette literals")
+    colors = []
+    for line in rgba[1].splitlines():
+        code = line.split("#", 1)[0].strip()
+        if not code:
+            continue
+        if not re.fullmatch(r"0x[0-9A-Fa-f]{8},", code):
+            raise ParityError("current fallback: unsupported palette expression")
+        colors.append(int(code[:-1], 16))
+    if len(colors) != count:
+        raise ParityError("current fallback: palette count differs from current identities")
+    return {"identity_constants": dict(sorted(identities.items())), "base_rgba8": colors,
+            "density_by_byte_id": density, "hard_surface_ids": hard_ids, "granular_support_ids": granular,
+            "slush_density": density[identities["SLUSH"]]}
+
+
+def _fallback(native: dict, lock: dict, root: Path = ROOT) -> dict:
+    retained = lock["fallback_source_facts"]
     materials, capabilities = native["materials"], native["capabilities"]
+    facts = _current_fallback_facts(root, len(materials))
+    old_count = len(retained["base_rgba8"])
+    for name in ("base_rgba8", "density_by_byte_id"):
+        compare(retained[name][:old_count], facts[name][:old_count], "fallback/retained-" + name)
+    for name in ("hard_surface_ids", "granular_support_ids"):
+        compare(retained[name], [value for value in facts[name] if value < old_count], "fallback/retained-" + name)
+    compare(retained["identity_constants"], {name: value for name, value in facts["identity_constants"].items()
+            if value < old_count}, "fallback/retained-identity-constants")
     native_rgba = []
     for row in materials:
         r, g, b, a = row["rgba"]
@@ -202,6 +291,7 @@ def _fallback(native: dict, lock: dict) -> dict:
     compare(1100, facts["slush_density"], "fallback/slush-density")
     compare(1100, facts["density_by_byte_id"][21], "fallback/slush-density-byte-id")
     return {"source_qualified_only": True, "godot_executed": False,
+            "retained_fallback_prefix_rows_equal": old_count,
             "palette_rgba8_rows_equal": len(native_rgba),
             "hard_surface_ids_equal": len(facts["hard_surface_ids"]),
             "granular_support_ids_equal": len(facts["granular_support_ids"]),
@@ -222,7 +312,7 @@ def check(root: Path = ROOT, *, source: Path | None = None, candidate: Path | No
     authored = read_json(source.read_text(encoding="utf-8"), str(source))
     if not isinstance(authored, dict) or "native" not in authored:
         raise ParityError(f"{source}#/: expected an authored object with /native")
-    compare({"schema_id": "cybersand.material-catalogue.shadow", "schema_version": 1, "scope": "current-shadow"},
+    compare({"schema_id": "cybersand.material-catalogue.shadow", "schema_version": 3, "scope": "current-shadow"},
             {key: value for key, value in authored.items() if key != "native"}, str(source))
     if not candidate.is_file():
         raise ParityError(f"{candidate}: missing shadow header; run the compiler explicitly")
@@ -264,7 +354,7 @@ def check(root: Path = ROOT, *, source: Path | None = None, candidate: Path | No
         parity = read_json(parity_output, "compiled candidate parity")
         if not isinstance(parity, dict) or parity.get("status") != "PASS":
             raise ParityError("compiled candidate did not report PASS")
-        fallback = _fallback(original, lock)
+        fallback = _fallback(original, lock, root)
         mirrors = _shadow_mirrors(original, gdscript, inspection)
         measurements["native_executable_bytes"] = native_executable.stat().st_size
         measurements["candidate_executable_bytes"] = candidate_executable.stat().st_size
@@ -338,7 +428,7 @@ def _report_output(path: Path, root: Path, *, source: Path | None = None,
                 Path("tools/material_catalogue/check_native_parity.py"),
                 Path("tools/material_catalogue/compatibility.py"),
                 Path("tools/material_catalogue/compiler.py"),
-                *map(Path, compatibility.SOURCE_ROLES),
+                *map(Path, compatibility.LABORATORY_SOURCE_ROLES),
                 *map(Path, compatibility.NATIVE_CAPABILITY_INPUTS),
             ))
             protected.update((repository / CANDIDATE).with_name(name).resolve() for name in (

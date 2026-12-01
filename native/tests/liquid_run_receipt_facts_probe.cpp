@@ -11,7 +11,7 @@ void dump(std::string_view name,const World& w,const SetupDescriptor& setup,bool
     const auto& q=w.quantity_ledger();
     demand(TransportPolicy::materials==81 && TransportPolicy::packed_size==39529,"transport schema changed");
     const auto request=w.liquid_solver_policy().envelope();
-    demand(request.size()==67 && request[19]==15,"current liquid catalogue count differs");
+    demand(request.size()==70 && request[19]==16,"current liquid catalogue count differs");
     demand(w.completed_tick_index()==0 && w.physical_state_hash_version()==2,"fixture is not tick-zero v2");
     for(int y=0;y<8;++y)for(int x=0;x<8;++x) {
         const bool cell=normalized && x==2 && y==1;
