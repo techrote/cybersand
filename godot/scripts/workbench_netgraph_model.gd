@@ -78,8 +78,8 @@ func reset(now_usec: int = -1) -> void:
 	_bucket_peak_usec = 0
 	frame_observations = 0
 	sample_count = 0
-	if _last_statistics_usec < 0 or now_usec - _last_statistics_usec >= STATISTICS_USEC:
-		_refresh_frame_statistics(now_usec)
+	# Reset discards the old callback population. Do not sort an obsolete
+	# population only to immediately replace its statistics.
 	latest = {}
 	_reset_frame_statistics()
 
@@ -166,11 +166,14 @@ func sample(now_usec: int, observation: Dictionary) -> Dictionary:
 	_next = (_next + 1) % CAPACITY
 	_count = mini(_count + 1, CAPACITY)
 	var first: int = slot
+	var recent_peak: float = _frame_peaks[slot]
+	# Rate endpoints and bucket peak use precisely the same time window.
 	for offset: int in range(1, _count):
 		var previous: int = posmod(slot - offset, CAPACITY)
 		if now_usec - _times[previous] > RATE_WINDOW_USEC:
 			break
 		first = previous
+		recent_peak = maxf(recent_peak, _frame_peaks[previous])
 	var span: int = now_usec - _times[first]
 	var native_rate: float = -1.0
 	var publication_rate: float = -1.0
@@ -184,12 +187,6 @@ func sample(now_usec: int, observation: Dictionary) -> Dictionary:
 		physics_rate = float(_physics_steps[slot] - _physics_steps[first]) * 1000000.0 / float(span)
 	if span > 0 and _drawn_frames[first] >= 0 and _drawn_frames[slot] >= _drawn_frames[first]:
 		draw_rate = float(_drawn_frames[slot] - _drawn_frames[first]) * 1000000.0 / float(span)
-	var recent_peak: float = _frame_peaks[slot]
-	for offset: int in range(_count):
-		var previous: int = posmod(slot - offset, CAPACITY)
-		if now_usec - _times[previous] > RATE_WINDOW_USEC:
-			break
-		recent_peak = maxf(recent_peak, _frame_peaks[previous])
 	var native_age: float = _age_ms(now_usec, observation.get("native_completed_usec", -1))
 	var snapshot_age: float = _age_ms(now_usec, observation.get("snapshot_published_usec", -1))
 	var tick_ms: float = _nonnegative_number(observation.get("native_tick_ms", -1)) if native_age >= 0.0 and native_available else -1.0
@@ -309,22 +306,22 @@ static func _percentile(ordered: PackedFloat64Array, fraction: float) -> float:
 
 
 func history() -> Dictionary:
-	# Preallocated local arrays avoid four dictionary lookups and growing-array
-	# appends per sample. Copies occur at presentation rate, not callback rate.
-	var times := PackedInt64Array()
-	var frames := PackedFloat64Array()
-	var native := PackedFloat64Array()
-	var publications := PackedFloat64Array()
-	times.resize(_count)
-	frames.resize(_count)
-	native.resize(_count)
-	publications.resize(_count)
-	for offset: int in range(_count):
-		var index: int = posmod(_next - _count + offset, CAPACITY)
-		times[offset] = _times[index]
-		frames[offset] = _frame_peaks[index]
-		native[offset] = _native_rates[index]
-		publications[offset] = _publication_rates[index]
+	# Chronological ring contents consist of at most two contiguous spans.
+	# Packed-array slice/append moves those spans in engine code rather than
+	# crossing the GDScript indexing boundary four times for every entry.
+	# These remain detached values for freeze, graph presentation and export.
+	var first: int = posmod(_next - _count, CAPACITY)
+	var end: int = mini(CAPACITY, first + _count)
+	var wrapped: int = _count - (end - first)
+	var times: PackedInt64Array = _times.slice(first, end)
+	var frames: PackedFloat64Array = _frame_peaks.slice(first, end)
+	var native: PackedFloat64Array = _native_rates.slice(first, end)
+	var publications: PackedFloat64Array = _publication_rates.slice(first, end)
+	if wrapped > 0:
+		times.append_array(_times.slice(0, wrapped))
+		frames.append_array(_frame_peaks.slice(0, wrapped))
+		native.append_array(_native_rates.slice(0, wrapped))
+		publications.append_array(_publication_rates.slice(0, wrapped))
 	return {"times_usec":times, "frame_peak_ms":frames, "native_steps_per_second":native,
 		"material_publications_per_second":publications}
 

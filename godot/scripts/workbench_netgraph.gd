@@ -33,6 +33,11 @@ var frozen: bool = false
 var _selected_mode: String = "compact"
 var _ui_scale: float = 1.0
 var _last_present_usec: int = -1
+var _presentation_deferred: bool = false
+var _scheduled_phase_deferrals: int = 0
+var _scheduled_phase_fallbacks: int = 0
+var _acquisition_usec: int = 0
+var _model_usec: int = 0
 var _display_data: Dictionary = {}
 var _shaped_lines: Array[TextLine] = []
 var _shaped_strings := PackedStringArray()
@@ -139,6 +144,11 @@ func set_enabled(value: bool) -> void:
 	_history.clear()
 	_lines.clear()
 	_last_present_usec = -1
+	_presentation_deferred = false
+	_scheduled_phase_deferrals = 0
+	_scheduled_phase_fallbacks = 0
+	_acquisition_usec = 0
+	_model_usec = 0
 	_display_data = {}
 	_shaped_lines.clear()
 	_shaped_strings.clear()
@@ -249,13 +259,22 @@ func _process(_delta: float) -> void:
 	if not enabled or not is_instance_valid(_workbench):
 		return
 	var started: int = Time.get_ticks_usec()
-	if model.observe_frame(started):
+	var sample_due: bool = model.observe_frame(started)
+	if sample_due:
 		sample_now(started, false, false)
-	# Fixed mode policy: observation and raw callback history continue at their
-	# existing rates even when the basic view is between scheduled refreshes.
+	# Preserve the owner sampling ceiling and every callback interval. If the
+	# presentation deadline coincides with acquisition, give presentation the
+	# next callback rather than stacking both phases. After one deferral it
+	# must run even if a slow frame makes sampling due again. No catch-up loop.
 	var interval: int = BASIC_PRESENT_USEC if _selected_mode == "micro" or _selected_mode == "compact" else PRESENT_USEC
 	if not frozen and (_last_present_usec < 0 or started - _last_present_usec >= interval):
-		_present_now(started)
+		if sample_due and not _presentation_deferred:
+			_presentation_deferred = true
+			_scheduled_phase_deferrals += 1
+		else:
+			if sample_due:
+				_scheduled_phase_fallbacks += 1
+			_present_now(started)
 	_processing_calls += 1
 	_processing_usec += Time.get_ticks_usec() - started
 
@@ -343,7 +362,14 @@ func sample_now(now_usec: int = -1, present: bool = true, full_details: bool = t
 	if now_usec < 0:
 		now_usec = started
 	var profile: String = "full" if full_details or expanded else ("micro" if _selected_mode == "micro" else "core")
-	model.sample(now_usec, _observation(profile))
+	# Separate these elapsed wall regions; both remain within sampling and
+	# scheduled processing totals, not additional additive observer work.
+	var observation: Dictionary = _observation(profile)
+	var acquired: int = Time.get_ticks_usec()
+	model.sample(now_usec, observation)
+	var modeled: int = Time.get_ticks_usec()
+	_acquisition_usec += acquired - started
+	_model_usec += modeled - acquired
 	if present and not frozen:
 		_present_now(now_usec)
 	_latest_sampling_usec = Time.get_ticks_usec() - started
@@ -353,6 +379,7 @@ func sample_now(now_usec: int = -1, present: bool = true, full_details: bool = t
 
 
 func _present_now(now_usec: int = -1) -> void:
+	_presentation_deferred = false
 	if model.latest.is_empty():
 		return
 	var started: int = Time.get_ticks_usec()
@@ -714,6 +741,11 @@ func diagnostic_snapshot() -> Dictionary:
 	result.processing_cpu_usec = _processing_usec
 	result.sampling_calls = _sampling_calls
 	result.sampling_cpu_usec = _sampling_usec
+	result.acquisition_wall_usec = _acquisition_usec
+	result.model_wall_usec = _model_usec
+	result.scheduled_phase_deferrals = _scheduled_phase_deferrals
+	result.scheduled_phase_fallbacks = _scheduled_phase_fallbacks
+	result.presentation_deferred = _presentation_deferred
 	result.presentation_calls = _presentation_calls
 	result.presentation_cpu_usec = _presentation_usec
 	result.draw_calls = _draw_calls

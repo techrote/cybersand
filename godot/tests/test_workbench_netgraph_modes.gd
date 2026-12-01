@@ -84,18 +84,30 @@ func scheduled_presentation_cases(overlay: Control, snapshot: RefCounted) -> voi
 		overlay._last_present_usec = detailed_now - 600000
 		var detailed_before: Dictionary = overlay.diagnostic_snapshot()
 		overlay._process(0.0)
+		var deferred: Dictionary = overlay.diagnostic_snapshot()
+		check(deferred.sampling_calls == detailed_before.sampling_calls + 1
+			and deferred.presentation_calls == detailed_before.presentation_calls
+			and deferred.scheduled_phase_deferrals == detailed_before.scheduled_phase_deferrals + 1
+			and deferred.presentation_deferred,
+			"coincident detailed acquisition defers presentation by one callback: " + mode)
+		# Even if the next callback is also sample-due after host preemption,
+		# presentation may not defer again.
+		overlay._process(0.0)
 		var detailed_after: Dictionary = overlay.diagnostic_snapshot()
-		check(detailed_after.sampling_calls == detailed_before.sampling_calls + 1
-			and detailed_after.presentation_calls == detailed_before.presentation_calls + 1,
-			"detailed scheduled presentation remains due after 500ms: " + mode)
+		check(detailed_after.sampling_calls >= detailed_before.sampling_calls + 1
+			and detailed_after.presentation_calls == detailed_before.presentation_calls + 1
+			and not detailed_after.presentation_deferred,
+			"detailed presentation completes on the next callback: " + mode)
 		check(detailed_after.latest.observation_profile == "full"
 			and detailed_after.latest.detail_status == "observed" and detailed_after.latest.exchange_ms >= 0.0
 			and detailed_after.latest.frame_statistics.available
 			and detailed_after.observation_ceiling_hz == 5 and detailed_after.presentation_ceiling_hz == 2
 			and detailed_after.lines[-1].contains("obs<=5Hz view<=2Hz"),
 			"detailed mode retains full metrics, percentiles and disclosed 2Hz presentation: " + mode)
-		cadence_receipts.append({"mode":mode, "scheduled_sample_delta":detailed_after.sampling_calls - detailed_before.sampling_calls,
+		cadence_receipts.append({"mode":mode, "scheduled_sample_delta":deferred.sampling_calls - detailed_before.sampling_calls,
 			"due_display_delta":detailed_after.presentation_calls - detailed_before.presentation_calls,
+			"phase_deferrals":detailed_after.scheduled_phase_deferrals - detailed_before.scheduled_phase_deferrals,
+			"phase_fallbacks":detailed_after.scheduled_phase_fallbacks - detailed_before.scheduled_phase_fallbacks,
 			"observation_profile":detailed_after.latest.observation_profile,
 			"footer":detailed_after.lines[-1], "observation_ceiling_hz":detailed_after.observation_ceiling_hz,
 			"presentation_ceiling_hz":detailed_after.presentation_ceiling_hz})
@@ -103,7 +115,45 @@ func scheduled_presentation_cases(overlay: Control, snapshot: RefCounted) -> voi
 	overlay.set_process(false)
 
 
+func chronological_history_cases() -> void:
+	# Independent scalar traversal of the original ring semantics. Cover empty,
+	# partial, full and repeatedly wrapped populations, with unavailable values.
+	var ring := Model.new()
+	var now: int = 1000000
+	ring.reset(now)
+	for index: int in range(2 * Model.CAPACITY + 7):
+		if index in [0, 1, Model.CAPACITY - 1, Model.CAPACITY, Model.CAPACITY + 1, 2 * Model.CAPACITY, 2 * Model.CAPACITY + 6]:
+			var expected_times := PackedInt64Array()
+			var expected_frames := PackedFloat64Array()
+			var expected_native := PackedFloat64Array()
+			var expected_publications := PackedFloat64Array()
+			for offset: int in range(ring._count):
+				var slot: int = posmod(ring._next - ring._count + offset, Model.CAPACITY)
+				expected_times.append(ring._times[slot])
+				expected_frames.append(ring._frame_peaks[slot])
+				expected_native.append(ring._native_rates[slot])
+				expected_publications.append(ring._publication_rates[slot])
+			var history: Dictionary = ring.history()
+			check(history.times_usec == expected_times and history.frame_peak_ms == expected_frames
+				and history.native_steps_per_second == expected_native
+				and history.material_publications_per_second == expected_publications,
+				"packed history matches scalar oracle at population " + str(index))
+			if not expected_times.is_empty():
+				var copy: PackedInt64Array = history.times_usec
+				copy[0] = -999
+				check(ring.history().times_usec == expected_times, "returned history cannot alter the live ring")
+		now += Model.REFRESH_USEC + index % 3
+		ring.observe_frame(now)
+		var values: Dictionary = observation(now, index, index)
+		if index % 7 == 0:
+			values.erase("material_serial")
+		ring.sample(now, values)
+	ring.reset(now)
+	check(ring.history().times_usec.is_empty(), "reset exposes no retired ring entries")
+
+
 func run() -> void:
+	chronological_history_cases()
 	var metric := Model.new()
 	var now: int = 1000000
 	metric.reset(now)
