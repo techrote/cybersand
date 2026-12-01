@@ -78,6 +78,14 @@ jobs:
         run: |
           python tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_win64_console.exe --output build/airframe-lab/godot-results
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Assemble and qualify the private portable Windows evaluator
+        run: |
+          & tools/pubpres_final/prepare_windows_dependencies.ps1 -Output build/airframe-lab/windows-dependencies
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/airframe_lab/package_windows.py build --stage build/airframe-lab/project --engine-dir build/airframe-lab/engine --dependencies build/airframe-lab/windows-dependencies --qualification build/airframe-lab/godot-results/results.json --output build/airframe-lab/portable-stage --archive build/airframe-lab/airframe-windows.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/airframe_lab/package_windows.py qualify --archive build/airframe-lab/airframe-windows.zip --receipt build/airframe-lab/airframe-windows.receipt.json --extraction "build/airframe-lab/Fresh Extraction With Spaces" --output build/airframe-lab/package-results
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Retain source-bound runtime evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -88,5 +96,7 @@ jobs:
             build/airframe-lab/engine/engine-receipt.json
             build/airframe-lab/*-results
             build/airframe-lab/project
+            build/airframe-lab/airframe-windows.zip
+            build/airframe-lab/airframe-windows.receipt.json
           if-no-files-found: error
           retention-days: 90

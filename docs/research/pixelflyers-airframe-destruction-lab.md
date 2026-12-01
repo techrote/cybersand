@@ -173,6 +173,8 @@ distributed mass changes are demonstrated by damage and payload release.
 
 ## Evaluator and reconstruction
 
+[Build and run commands](../../tools/airframe_lab/README.md) reproduce the isolated project.
+
 The isolated project loads only the research GDExtension and existing selected
 Rapier plugin. It does not replace the normal game scene or production native
 extension. It pins Godot 4.7.stable.official.5b4e0cb0f, godot-cpp
@@ -278,6 +280,60 @@ water assumptions.
 Across 2,901 crash-apparatus solve-and-flush samples, Linux p50/p95 was 31/68
 microseconds and Windows was 69/116 microseconds. These exclude graphical
 rendering and do not turn the failing complete-host checkpoint into a pass.
+
+## Qualified coherent host at ea41c24f
+
+[Run 46561782448](https://github.com/techrote/cybersand/actions/runs/46561782448)
+passed all four actual-engine suites on Linux and Windows at
+ea41c24f572ae6bab6e4527780820bc58f21c462: native bridge 194,057 assertions,
+codec 255, crash apparatus 656 and complete host 878.
+[Structured evidence](evidence/airframe-runtime-ea41c24f.json) retains both
+platforms, hashes, results and the separate Linux rendering failure.
+That workflow's graphical process reported an ALSA open error on the audio-less
+runner; successful physics does not reclassify the overall workflow as passed.
+
+The host now publishes its complete held force/torque budget and clears it every
+tick and before freeze. Per-call forces in the selected adapter had used
+last-delta impulses while gravity integrated within substeps. Held forces give
+them a shared integration boundary. All four intact fixtures now show exactly
+zero displacement and rotation over 120 reference ticks. Rapier binaries and
+architecture were unchanged.
+
+| Actual monoplane response after eight solver steps | Left lift | Right lift | Angular velocity |
+| --- | ---: | ---: | ---: |
+| Intact reference before damage | 1,848.104 | 1,848.104 | 0 |
+| Puncture | 1,811.435 | 1,848.104 | -0.018976 |
+| Leading-edge loss | 1,181.731 | 1,848.104 | -0.329447 |
+| Wingtip loss | 1,057.204 | 1,848.104 | -0.354631 |
+| Wing-root separation, one rigid wing | 0 | 1,848.104 | -0.712898 |
+
+Values are laboratory units. Control and linkage loss each remove left authority
+while retaining right authority; measured command response is about half the
+intact response. Puncture retains a damaged coherent aircraft; root failure
+separates a coherent section. These are solver responses to the neutral proxy.
+
+Eight malformed/physical-admission/derived-value refusals preserve native
+identity, generation, exported state and recursively enumerated scene bodies.
+A codec-valid physical-floor case and valid source spin/origin that would
+overflow derived motion are included. No provisional body survives refusal.
+
+A moved, rotated wing receives a second impact. Interior puncture emits one
+0.027-mass parcel, reduces survivor mass from 6.21 to 6.183 and preserves an
+exact collider hole. Internal sever emits all 6.21 in 119 parcels and retires
+the body. Both preserve seven older sealed parcels; new release-position and
+point-velocity errors are zero. Reconstruction and immediate physical impulse
+response are tested after either outcome.
+
+Across four root-separation cases, linear-momentum residual is at most
+0.00003412 in laboratory units. Angular residual after removed-cell spin
+accounting reaches 0.004386. Point parcels do not export each cell's intrinsic
+spin; its omitted contribution is reported separately. Material/mass
+conservation is not exact whole-solver mechanical-energy conservation.
+
+The complete host's 1,136 process/solve/flush samples give Linux p50/p95
+102/398 microseconds and Windows 148/401 microseconds. Maxima of 47.524 and
+70.884 milliseconds include mutation/host work. These tails are explicit;
+the medians are not isolated physics cost or a guaranteed frame budget.
 
 ## Selective integration disposition
 

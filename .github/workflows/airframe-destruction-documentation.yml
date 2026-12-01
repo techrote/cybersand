@@ -1,0 +1,211 @@
+name: Airframe destruction documentation research
+
+on:
+  push:
+    branches: [research/pixelflyers-airframe-destruction-lab-001]
+    paths:
+      - 'docs/systems/cellular-airframe-structure.md'
+      - 'docs/research/pixelflyers-airframe-destruction-lab.md'
+      - 'docs/README.md'
+      - 'docs/reference/retrieval-index.md'
+      - 'docs/reference/retrieval-corpus.json'
+      - 'docs/reference/retrieval-questions-airframe-destruction.json'
+      - '.github/workflows/airframe-destruction-documentation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: airframe-documentation-${{ github.event_name }}-${{ github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+jobs:
+  documentation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: workspace/source
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Check out pinned companion workspace documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+          lfs: false
+          persist-credentials: false
+
+      - name: Check out exact source and complete audited history
+        id: source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: workspace/source
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Bind scoped documentation evidence to source
+        id: prepare
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          out = Path("build/airframe-lab/documentation")
+          out.mkdir(parents=True, exist_ok=True)
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          companion = subprocess.check_output(["git", "-C", "..", "rev-parse", "HEAD"], text=True).strip()
+          expected_companion = "6a58311982941b75f46e22109a0829e5acb83c7e"
+          if source != os.environ["GITHUB_SHA"] or companion != expected_companion:
+              raise SystemExit("Documentation checkout identity does not match the requested source/companion")
+          paths = [
+              ".github/workflows/airframe-destruction-documentation.yml",
+              "docs/systems/cellular-airframe-structure.md",
+              "docs/research/pixelflyers-airframe-destruction-lab.md",
+              "docs/reference/retrieval-corpus.json",
+              "docs/reference/retrieval-questions.json",
+              "docs/reference/retrieval-questions-airframe-destruction.json",
+              "tools/docs/retrieval_eval.py",
+              "tools/docs/retrieval_policy.py",
+              "tools/ci/check_ci_provider_policy.py",
+              "tools/ci/check_docs.py",
+              "tools/ci/check_repository.py",
+              "tools/ci/check_m11_consistency.py",
+          ]
+          receipt = {
+              "schema": "cybersand-airframe-documentation-v1",
+              "source_commit": source,
+              "comparison_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+              "companion_commit": companion,
+              "event": os.environ["GITHUB_EVENT_NAME"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "runtime_materialization_required": False,
+              "source_hashes": {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths},
+          }
+          (out / "source.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          print("AIRFRAME_DOCUMENTATION_SOURCE=" + json.dumps({k: v for k, v in receipt.items() if k != "source_hashes"}))
+          PY
+
+      - name: Validate active CI provider policy
+        id: provider
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python3 tools/ci/check_ci_provider_policy.py | tee build/airframe-lab/documentation/provider-policy.json
+
+      - name: Validate current documentation
+        id: docs
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python3 tools/ci/check_docs.py --json build/airframe-lab/documentation/docs.json
+
+      - name: Validate repository identity without materialization requirement
+        id: repository
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python3 tools/ci/check_repository.py --json build/airframe-lab/documentation/repository.json
+
+      - name: Verify retained M11 records against audited history
+        id: m11
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python3 tools/ci/check_m11_consistency.py --json build/airframe-lab/documentation/m11.json
+
+      - name: Check whitespace across the complete research delta
+        id: whitespace
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: git diff --check 2e8d81dd9510657e537e52a6e9e493e9576bf89c..HEAD | tee build/airframe-lab/documentation/whitespace.log
+
+      - name: Evaluate the unchanged frozen retrieval questions
+        id: frozen
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python3 tools/docs/retrieval_eval.py --output build/airframe-lab/documentation/frozen.json > build/airframe-lab/documentation/frozen.log
+
+      - name: Evaluate additive airframe retrieval questions
+        id: focused
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-airframe-destruction.json --output build/airframe-lab/documentation/focused.json > build/airframe-lab/documentation/focused.log
+
+      - name: Summarize checks and print focused top-hit contexts
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        env:
+          AIRFRAME_PROVIDER_OUTCOME: ${{ steps.provider.outcome }}
+          AIRFRAME_DOCS_OUTCOME: ${{ steps.docs.outcome }}
+          AIRFRAME_REPOSITORY_OUTCOME: ${{ steps.repository.outcome }}
+          AIRFRAME_M11_OUTCOME: ${{ steps.m11.outcome }}
+          AIRFRAME_WHITESPACE_OUTCOME: ${{ steps.whitespace.outcome }}
+          AIRFRAME_FROZEN_OUTCOME: ${{ steps.frozen.outcome }}
+          AIRFRAME_FOCUSED_OUTCOME: ${{ steps.focused.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          out = Path("build/airframe-lab/documentation")
+          def read_report(name):
+              try:
+                  return json.loads((out / name).read_text(encoding="utf-8"))
+              except (OSError, ValueError) as error:
+                  return {"status": "failed", "errors": [str(error)]}
+
+          source = read_report("source.json")
+          checks = {key: read_report(name) for key, name in {
+              "provider": "provider-policy.json", "docs": "docs.json",
+              "repository": "repository.json", "m11": "m11.json",
+          }.items()}
+          retrieval = {key: read_report(key + ".json") for key in ("frozen", "focused")}
+          outcomes = {key: os.environ.get("AIRFRAME_" + key.upper() + "_OUTCOME", "missing")
+                      for key in ("provider", "docs", "repository", "m11", "whitespace", "frozen", "focused")}
+          source_unchanged = all(
+              Path(path).is_file() and hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
+              for path, digest in source.get("source_hashes", {}).items()
+          ) and source.get("source_commit") == subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          passed = source_unchanged and all(value == "success" for value in outcomes.values()) \
+              and all(value.get("status") == "passed" for value in checks.values()) \
+              and all(value.get("summary", {}).get("questions", 0) > 0 for value in retrieval.values())
+          summary = {
+              "schema": source.get("schema"), "status": "passed" if passed else "failed",
+              "source_commit": source.get("source_commit"), "comparison_base": source.get("comparison_base"),
+              "companion_commit": source.get("companion_commit"), "source_unchanged": source_unchanged,
+              "runtime_materialization_required": False, "step_outcomes": outcomes,
+              "checks": {key: {field: value[field] for field in
+                  ("status", "documents", "canonical_claims", "local_links", "heading_anchors",
+                   "questions", "records_checked", "source_hashes_checked", "errors") if field in value}
+                  for key, value in checks.items()},
+              "retrieval": {key: {"documents": value.get("document_count"), "chunks": value.get("chunk_count"),
+                  **value.get("summary", {})} for key, value in retrieval.items()},
+              "qualification": "Source/documentation identity and lexical retrieval evidence; no runtime or factual-answer acceptance.",
+          }
+          (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+          print("AIRFRAME_DOCUMENTATION_RESULT=" + json.dumps(summary, separators=(",", ":")))
+          for row in retrieval["focused"].get("results", []):
+              hits = row.get("hits", [])
+              print("::group::Airframe focused top hit " + row["id"])
+              print("AIRFRAME_FOCUSED_TOP_HIT=" + json.dumps({
+                  "id": row["id"], "query": row["query"], "canonical_rank": row.get("canonical_rank"),
+                  "expected_facts": row.get("facts", []),
+                  "top_path": hits[0]["path"] if hits else None,
+                  "top_heading": hits[0]["heading"] if hits else None,
+              }, ensure_ascii=False))
+              print(hits[0]["text"] if hits else "NO RETRIEVED CONTEXT")
+              print("::endgroup::")
+          raise SystemExit(0 if passed else 1)
+          PY
+
+      - name: Preserve scoped JSON and retrieval contexts including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: airframe-documentation-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            workspace/source/build/airframe-lab/documentation/*.json
+            workspace/source/build/airframe-lab/documentation/*.contexts.md
+            workspace/source/build/airframe-lab/documentation/*.log
+          if-no-files-found: error
+          retention-days: 90

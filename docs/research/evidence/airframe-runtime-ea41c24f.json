@@ -1,0 +1,4506 @@
+{
+  "schema": 1,
+  "source_commit": "ea41c24f572ae6bab6e4527780820bc58f21c462",
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46561782448",
+  "date": "2026-12-01",
+  "scope": "Actual cloud Godot/Rapier; Linux capture audio failure retained; not physical owner acceptance",
+  "physical_owner_acceptance": false,
+  "jobs": [
+    {
+      "job_id": 142350876283,
+      "results": [
+        {
+          "kind": "AIRFRAME_NATIVE_BRIDGE_RESULT",
+          "result": {
+            "actual_server": "RapierPhysicsServer2D",
+            "assertions": 194057,
+            "failures": [],
+            "passed": true,
+            "scenarios": [
+              {
+                "cells": 464,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 126,
+                "mass": 25.7495999999999,
+                "rectangles": 13,
+                "right_area": 126,
+                "scenario": "intact"
+              },
+              {
+                "cells": 463,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 125,
+                "mass": 25.7225999999999,
+                "rectangles": 16,
+                "right_area": 126,
+                "scenario": "puncture"
+              },
+              {
+                "cells": 446,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 108,
+                "mass": 25.0085999999999,
+                "rectangles": 14,
+                "right_area": 126,
+                "scenario": "leading_edge"
+              },
+              {
+                "cells": 446,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 108,
+                "mass": 25.0085999999999,
+                "rectangles": 14,
+                "right_area": 126,
+                "scenario": "trailing_edge"
+              },
+              {
+                "cells": 448,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 54,
+                "mass": 24.7565999999999,
+                "rectangles": 20,
+                "right_area": 126,
+                "scenario": "large_hole"
+              },
+              {
+                "cells": 422,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 82,
+                "mass": 23.4935999999999,
+                "rectangles": 13,
+                "right_area": 126,
+                "scenario": "wingtip"
+              },
+              {
+                "cells": 459,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 3,
+                "mass": 25.3595999999999,
+                "rectangles": 15,
+                "right_area": 126,
+                "scenario": "partial_sever"
+              },
+              {
+                "cells": 462,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 0,
+                "mass": 25.5935999999999,
+                "rectangles": 16,
+                "right_area": 126,
+                "scenario": "spar_failure"
+              },
+              {
+                "cells": 463,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 125,
+                "mass": 25.7345999999999,
+                "rectangles": 16,
+                "right_area": 126,
+                "scenario": "linkage_loss"
+              },
+              {
+                "cells": 448,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 110,
+                "mass": 25.1135999999999,
+                "rectangles": 14,
+                "right_area": 126,
+                "scenario": "control_loss"
+              },
+              {
+                "cells": 457,
+                "components": 2,
+                "fixture": 0,
+                "left_area": 0,
+                "mass": 25.4585999999999,
+                "rectangles": 14,
+                "right_area": 126,
+                "scenario": "wing_root"
+              },
+              {
+                "cells": 460,
+                "components": 2,
+                "fixture": 0,
+                "left_area": 126,
+                "mass": 25.5395999999999,
+                "rectangles": 13,
+                "right_area": 126,
+                "scenario": "tail_loss"
+              },
+              {
+                "cells": 456,
+                "components": 2,
+                "fixture": 0,
+                "left_area": 126,
+                "mass": 25.4315999999999,
+                "rectangles": 16,
+                "right_area": 126,
+                "scenario": "engine_loss"
+              },
+              {
+                "cells": 463,
+                "components": 2,
+                "fixture": 0,
+                "left_area": 126,
+                "mass": 25.6715999999999,
+                "rectangles": 12,
+                "right_area": 126,
+                "scenario": "payload_loss"
+              },
+              {
+                "cells": 354,
+                "components": 22,
+                "fixture": 0,
+                "left_area": 0,
+                "mass": 20.19,
+                "rectangles": 30,
+                "right_area": 10,
+                "scenario": "catastrophic"
+              },
+              {
+                "cells": 620,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 196,
+                "mass": 13.6508,
+                "rectangles": 13,
+                "right_area": 196,
+                "scenario": "intact"
+              },
+              {
+                "cells": 619,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 195,
+                "mass": 13.6436,
+                "rectangles": 16,
+                "right_area": 196,
+                "scenario": "puncture"
+              },
+              {
+                "cells": 592,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 168,
+                "mass": 13.3876,
+                "rectangles": 14,
+                "right_area": 196,
+                "scenario": "leading_edge"
+              },
+              {
+                "cells": 592,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 168,
+                "mass": 13.3876,
+                "rectangles": 14,
+                "right_area": 196,
+                "scenario": "trailing_edge"
+              },
+              {
+                "cells": 599,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 91,
+                "mass": 13.3852,
+                "rectangles": 20,
+                "right_area": 196,
+                "scenario": "large_hole"
+              },
+              {
+                "cells": 557,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 127,
+                "mass": 12.9068,
+                "rectangles": 13,
+                "right_area": 196,
+                "scenario": "wingtip"
+              },
+              {
+                "cells": 615,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 7,
+                "mass": 13.5972,
+                "rectangles": 15,
+                "right_area": 196,
+                "scenario": "partial_sever"
+              },
+              {
+                "cells": 618,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 2,
+                "mass": 13.6188,
+                "rectangles": 16,
+                "right_area": 196,
+                "scenario": "spar_failure"
+              },
+              {
+                "cells": 619,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 195,
+                "mass": 13.6358,
+                "rectangles": 16,
+                "right_area": 196,
+                "scenario": "linkage_loss"
+              },
+              {
+                "cells": 594,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 170,
+                "mass": 13.402,
+                "rectangles": 14,
+                "right_area": 196,
+                "scenario": "control_loss"
+              },
+              {
+                "cells": 613,
+                "components": 2,
+                "fixture": 1,
+                "left_area": 0,
+                "mass": 13.5828,
+                "rectangles": 14,
+                "right_area": 196,
+                "scenario": "wing_root"
+              },
+              {
+                "cells": 616,
+                "components": 2,
+                "fixture": 1,
+                "left_area": 196,
+                "mass": 13.4804,
+                "rectangles": 13,
+                "right_area": 196,
+                "scenario": "tail_loss"
+              },
+              {
+                "cells": 619,
+                "components": 2,
+                "fixture": 1,
+                "left_area": 196,
+                "mass": 13.6348,
+                "rectangles": 12,
+                "right_area": 196,
+                "scenario": "payload_loss"
+              },
+              {
+                "cells": 480,
+                "components": 25,
+                "fixture": 1,
+                "left_area": 5,
+                "mass": 11.2644,
+                "rectangles": 31,
+                "right_area": 5,
+                "scenario": "catastrophic"
+              },
+              {
+                "cells": 584,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 154,
+                "mass": 32.8656,
+                "rectangles": 15,
+                "right_area": 154,
+                "scenario": "intact"
+              },
+              {
+                "cells": 583,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 153,
+                "mass": 32.8386,
+                "rectangles": 18,
+                "right_area": 154,
+                "scenario": "puncture"
+              },
+              {
+                "cells": 562,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 130,
+                "mass": 31.8126,
+                "rectangles": 16,
+                "right_area": 154,
+                "scenario": "leading_edge"
+              },
+              {
+                "cells": 562,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 132,
+                "mass": 31.9655999999999,
+                "rectangles": 16,
+                "right_area": 154,
+                "scenario": "trailing_edge"
+              },
+              {
+                "cells": 568,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 79,
+                "mass": 31.8726,
+                "rectangles": 22,
+                "right_area": 154,
+                "scenario": "large_hole"
+              },
+              {
+                "cells": 535,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 105,
+                "mass": 30.3186,
+                "rectangles": 15,
+                "right_area": 154,
+                "scenario": "wingtip"
+              },
+              {
+                "cells": 579,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 3,
+                "mass": 32.4756,
+                "rectangles": 17,
+                "right_area": 154,
+                "scenario": "partial_sever"
+              },
+              {
+                "cells": 582,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 0,
+                "mass": 32.7096,
+                "rectangles": 18,
+                "right_area": 154,
+                "scenario": "spar_failure"
+              },
+              {
+                "cells": 583,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 153,
+                "mass": 32.8506,
+                "rectangles": 18,
+                "right_area": 154,
+                "scenario": "linkage_loss"
+              },
+              {
+                "cells": 564,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 134,
+                "mass": 32.0705999999999,
+                "rectangles": 16,
+                "right_area": 154,
+                "scenario": "control_loss"
+              },
+              {
+                "cells": 577,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 0,
+                "mass": 32.5746,
+                "rectangles": 16,
+                "right_area": 154,
+                "scenario": "wing_root"
+              },
+              {
+                "cells": 580,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 154,
+                "mass": 32.6556,
+                "rectangles": 15,
+                "right_area": 154,
+                "scenario": "tail_loss"
+              },
+              {
+                "cells": 578,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 140,
+                "mass": 32.5506,
+                "rectangles": 19,
+                "right_area": 154,
+                "scenario": "engine_loss"
+              },
+              {
+                "cells": 583,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 154,
+                "mass": 32.7876,
+                "rectangles": 14,
+                "right_area": 154,
+                "scenario": "payload_loss"
+              },
+              {
+                "cells": 413,
+                "components": 32,
+                "fixture": 2,
+                "left_area": 14,
+                "mass": 21.2609999999999,
+                "rectangles": 47,
+                "right_area": 0,
+                "scenario": "catastrophic"
+              },
+              {
+                "cells": 768,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 182,
+                "mass": 60.5725999999998,
+                "rectangles": 15,
+                "right_area": 182,
+                "scenario": "intact"
+              },
+              {
+                "cells": 767,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 181,
+                "mass": 60.4940999999998,
+                "rectangles": 18,
+                "right_area": 182,
+                "scenario": "puncture"
+              },
+              {
+                "cells": 742,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 152,
+                "mass": 58.5365999999998,
+                "rectangles": 16,
+                "right_area": 182,
+                "scenario": "leading_edge"
+              },
+              {
+                "cells": 742,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 156,
+                "mass": 58.5350999999998,
+                "rectangles": 16,
+                "right_area": 182,
+                "scenario": "trailing_edge"
+              },
+              {
+                "cells": 749,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 81,
+                "mass": 59.0870999999997,
+                "rectangles": 22,
+                "right_area": 182,
+                "scenario": "large_hole"
+              },
+              {
+                "cells": 712,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 126,
+                "mass": 56.1895999999997,
+                "rectangles": 15,
+                "right_area": 182,
+                "scenario": "wingtip"
+              },
+              {
+                "cells": 763,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 3,
+                "mass": 60.1825999999997,
+                "rectangles": 17,
+                "right_area": 182,
+                "scenario": "partial_sever"
+              },
+              {
+                "cells": 766,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 0,
+                "mass": 60.4165999999998,
+                "rectangles": 18,
+                "right_area": 182,
+                "scenario": "spar_failure"
+              },
+              {
+                "cells": 767,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 181,
+                "mass": 60.5575999999998,
+                "rectangles": 18,
+                "right_area": 182,
+                "scenario": "linkage_loss"
+              },
+              {
+                "cells": 744,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 158,
+                "mass": 58.6915999999998,
+                "rectangles": 16,
+                "right_area": 182,
+                "scenario": "control_loss"
+              },
+              {
+                "cells": 761,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 0,
+                "mass": 60.0240999999997,
+                "rectangles": 16,
+                "right_area": 182,
+                "scenario": "wing_root"
+              },
+              {
+                "cells": 762,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 182,
+                "mass": 60.1025999999998,
+                "rectangles": 15,
+                "right_area": 182,
+                "scenario": "tail_loss"
+              },
+              {
+                "cells": 762,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 171,
+                "mass": 60.1020999999997,
+                "rectangles": 19,
+                "right_area": 182,
+                "scenario": "engine_loss"
+              },
+              {
+                "cells": 767,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 182,
+                "mass": 60.4945999999998,
+                "rectangles": 14,
+                "right_area": 182,
+                "scenario": "payload_loss"
+              },
+              {
+                "cells": 606,
+                "components": 24,
+                "fixture": 3,
+                "left_area": 0,
+                "mass": 48.0175999999998,
+                "rectangles": 28,
+                "right_area": 0,
+                "scenario": "catastrophic"
+              }
+            ],
+            "scope": "native adapter, exact rectangle coverage, JSON reconstruction and reservation refusal"
+          }
+        },
+        {
+          "kind": "AIRFRAME_SESSION_CODEC_RESULT",
+          "result": {
+            "assertions": 255,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "passed": true,
+            "physical_flight_acceptance": false,
+            "refusals": [
+              {
+                "case": "missing_schema",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_native",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_parent_motion",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_fragment_motions",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_parcels",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_gear",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_pressure",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_control",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_trim_thrust",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_trim_torque",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_forces_enabled",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_water_enabled",
+                "reason": "session_fields"
+              },
+              {
+                "case": "opaque_extra_solver_field",
+                "reason": "session_fields"
+              },
+              {
+                "case": "unknown_schema",
+                "reason": "session_schema"
+              },
+              {
+                "case": "negative_pressure",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "pressure_capacity",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "nonfinite_pressure",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "control_capacity",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "nonfinite_trim_force",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "trim_capacity",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "boolean_not_numeric",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "boolean_not_string",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "missing_live_parent_motion",
+                "reason": "parent_motion_missing_or_invalid"
+              },
+              {
+                "case": "fragment_roster_type",
+                "reason": "session_roster_type_or_capacity"
+              },
+              {
+                "case": "parcel_roster_type",
+                "reason": "session_roster_type_or_capacity"
+              },
+              {
+                "case": "gear_type",
+                "reason": "session_roster_type_or_capacity"
+              },
+              {
+                "case": "non_value_inside_native_state",
+                "reason": "session_requires_bounded_plain_values"
+              },
+              {
+                "case": "native_authority_rejects_invalid_revision",
+                "reason": "native_restore_refused:save_revision"
+              },
+              {
+                "case": "unknown_native_solver_field",
+                "reason": "native_save_shape_or_capacity"
+              },
+              {
+                "case": "motion_numeric_string",
+                "reason": "parent_motion_missing_or_invalid"
+              },
+              {
+                "case": "parcel_roster_over_capacity",
+                "reason": "session_roster_type_or_capacity"
+              },
+              {
+                "case": "missing_fragment_motion",
+                "reason": "fragment_motion_roster_mismatch"
+              },
+              {
+                "case": "duplicate_fragment_motion",
+                "reason": "fragment_motion_roster_mismatch"
+              },
+              {
+                "case": "foreign_fragment_motion",
+                "reason": "unknown_or_duplicate_fragment_motion"
+              },
+              {
+                "case": "fractional_fragment_identity",
+                "reason": "fragment_motion_row"
+              },
+              {
+                "case": "nonfinite_fragment_omega",
+                "reason": "session_requires_bounded_plain_values"
+              },
+              {
+                "case": "missing_parcel_placement",
+                "reason": "parcel_placement_roster_mismatch"
+              },
+              {
+                "case": "duplicate_parcel_serial_at_equal_count",
+                "reason": "unknown_or_duplicate_parcel_placement"
+              },
+              {
+                "case": "foreign_parcel_serial",
+                "reason": "unknown_or_duplicate_parcel_placement"
+              },
+              {
+                "case": "nonfinite_parcel_velocity",
+                "reason": "session_requires_bounded_plain_values"
+              },
+              {
+                "case": "parcel_velocity_is_mandatory",
+                "reason": "parcel_placement_row"
+              },
+              {
+                "case": "parcel_custody_cannot_be_overridden_by_host",
+                "reason": "parcel_placement_row"
+              },
+              {
+                "case": "parent_motion_without_native_parent",
+                "reason": "parent_motion_without_parent_matter"
+              },
+              {
+                "case": "gear_cannot_attach_to_absent_parent",
+                "reason": "gear_requires_parent_body"
+              },
+              {
+                "case": "gear_extension_capacity",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_threshold_must_be_positive",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_threshold_finite",
+                "reason": "session_requires_bounded_plain_values"
+              },
+              {
+                "case": "gear_schema",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_exact_two_wheels",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_collapse_is_boolean",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_solver_handle_field_refused",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_nonfinite_wheel_velocity",
+                "reason": "session_requires_bounded_plain_values"
+              }
+            ],
+            "schema": "cybersand-airframe-session-codec-test-v1",
+            "scope": "native value reconstruction and exact motion/parcel rosters; no physics stepping or solver-state serialization",
+            "valid_cases": [
+              "six_value_motion_with_native_COM",
+              "fixture_0_JSON_roundtrip",
+              "fixture_1_JSON_roundtrip",
+              "fixture_2_JSON_roundtrip",
+              "fixture_3_JSON_roundtrip",
+              "damaged_parent_fragment_and_individual_parcels",
+              "JSON_safe_integer_fragment_and_parcel_identity",
+              "fragment_only_native_custody",
+              "demoted_fragment_parcels_without_live_source_body",
+              "asymmetric_gear_application_values"
+            ]
+          }
+        },
+        {
+          "kind": "AIRFRAME_CRASH_PHYSICS_RESULT",
+          "result": {
+            "actual_server": "RapierPhysicsServer2D",
+            "assertions": 656,
+            "ccd": [
+              {
+                "angular_velocity": 0,
+                "contact_steps": 13,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 240,
+                "requested_mode": 0,
+                "specimen": "thin_wall_airframe",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 13,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 240,
+                "requested_mode": 2,
+                "specimen": "thin_wall_airframe",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -0.0000381469581043348,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 2000.00006103516,
+                "requested_mode": 0,
+                "specimen": "thin_wall_airframe",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -0.0000381469581043348,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 2000.00006103516,
+                "requested_mode": 2,
+                "specimen": "thin_wall_airframe",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -0.000152587832417339,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 8000.00024414062,
+                "requested_mode": 0,
+                "specimen": "thin_wall_airframe",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -0.000152587832417339,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 8000.00024414062,
+                "requested_mode": 2,
+                "specimen": "thin_wall_airframe",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 0,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -6.93889390390723e-18,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 32000.0009765625,
+                "requested_mode": 0,
+                "specimen": "thin_wall_airframe",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -6.93889390390723e-18,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 32000.0009765625,
+                "requested_mode": 2,
+                "specimen": "thin_wall_airframe",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 12,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  0,
+                  77
+                ],
+                "final_velocity": [
+                  0,
+                  -9.09494701772928e-13
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77,
+                "peak_impulse": 240.00000845766,
+                "requested_mode": 0,
+                "specimen": "one_cell_terrain",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 12,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  0,
+                  77
+                ],
+                "final_velocity": [
+                  0,
+                  -9.09494701772928e-13
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77,
+                "peak_impulse": 240.00000845766,
+                "requested_mode": 2,
+                "specimen": "one_cell_terrain",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  0,
+                  77.5
+                ],
+                "final_velocity": [
+                  0,
+                  -0.000244140625
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5,
+                "peak_impulse": 2000.00006103516,
+                "requested_mode": 0,
+                "specimen": "one_cell_terrain",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  0,
+                  77.5
+                ],
+                "final_velocity": [
+                  0,
+                  -0.000244140625
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5,
+                "peak_impulse": 2000.00006103516,
+                "requested_mode": 2,
+                "specimen": "one_cell_terrain",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  0,
+                  77.5
+                ],
+                "final_velocity": [
+                  0,
+                  -0.000435272348113358
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5,
+                "peak_impulse": 7999.99975585938,
+                "requested_mode": 0,
+                "specimen": "one_cell_terrain",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  0,
+                  77.5
+                ],
+                "final_velocity": [
+                  0,
+                  -0.000435272348113358
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5,
+                "peak_impulse": 7999.99975585938,
+                "requested_mode": 2,
+                "specimen": "one_cell_terrain",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 0,
+                "final_position": [
+                  0,
+                  77.5000076293945
+                ],
+                "final_velocity": [
+                  0,
+                  -1.45519152283669e-11
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5000076293945,
+                "peak_impulse": 32000.0029296875,
+                "requested_mode": 0,
+                "specimen": "one_cell_terrain",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  0,
+                  77.5000076293945
+                ],
+                "final_velocity": [
+                  0,
+                  -1.45519152283669e-11
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5000076293945,
+                "peak_impulse": 32000.0029296875,
+                "requested_mode": 2,
+                "specimen": "one_cell_terrain",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 11,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  78.521858215332,
+                  0
+                ],
+                "final_velocity": [
+                  -4.76837158203125e-7,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 79,
+                "peak_impulse": 240,
+                "requested_mode": 0,
+                "specimen": "detached_fragment",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 11,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  78.521858215332,
+                  0
+                ],
+                "final_velocity": [
+                  -4.76837158203125e-7,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 79,
+                "peak_impulse": 240,
+                "requested_mode": 2,
+                "specimen": "detached_fragment",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  78.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 2000,
+                "requested_mode": 0,
+                "specimen": "detached_fragment",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  78.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 2000,
+                "requested_mode": 2,
+                "specimen": "detached_fragment",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  78.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 8000,
+                "requested_mode": 0,
+                "specimen": "detached_fragment",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  78.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 8000,
+                "requested_mode": 2,
+                "specimen": "detached_fragment",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 0,
+                "final_position": [
+                  78.4999847412109,
+                  0
+                ],
+                "final_velocity": [
+                  -0.000781250651925802,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 32000,
+                "requested_mode": 0,
+                "specimen": "detached_fragment",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  78.4999847412109,
+                  0
+                ],
+                "final_velocity": [
+                  -0.000781250651925802,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 32000,
+                "requested_mode": 2,
+                "specimen": "detached_fragment",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 8,
+                "contact_steps": 2,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  61.7533340454102,
+                  0
+                ],
+                "final_velocity": [
+                  5.79638671875,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 61.7533340454102,
+                "peak_impulse": 7994.20361328125,
+                "requested_mode": 2,
+                "specimen": "rotating_thin_section",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 60,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  71.668586730957,
+                  0
+                ],
+                "final_velocity": [
+                  -64.8802261352539,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 73.7002639770508,
+                "peak_impulse": 7486.33203125,
+                "requested_mode": 2,
+                "specimen": "rotating_thin_section",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 240,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  71.668586730957,
+                  0
+                ],
+                "final_velocity": [
+                  -64.8802261352539,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 73.7002639770508,
+                "peak_impulse": 7486.33203125,
+                "requested_mode": 2,
+                "specimen": "rotating_thin_section",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              }
+            ],
+            "configured_backend": "Rapier2D",
+            "ditching": [
+              {
+                "area": 320,
+                "case": "coherent_entry",
+                "entry_speed": 24.900016784668,
+                "expected_float": true,
+                "final_speed": 1.26389491558075,
+                "final_y": 59.9809875488281,
+                "finite": true,
+                "mass": 8,
+                "peak_submerged_fraction": 1,
+                "scope": "analytic water-plane force hook; no native cellular-water claim"
+              },
+              {
+                "area": 40,
+                "case": "light_fragment",
+                "entry_speed": 25.7166862487793,
+                "expected_float": true,
+                "final_speed": 0.456165015697479,
+                "final_y": 60.6962814331055,
+                "finite": true,
+                "mass": 1,
+                "peak_submerged_fraction": 1,
+                "scope": "analytic water-plane force hook; no native cellular-water claim"
+              },
+              {
+                "area": 40,
+                "case": "dense_fragment_negative",
+                "entry_speed": 25.7166862487793,
+                "expected_float": false,
+                "final_speed": 4.41041851043701,
+                "final_y": 94.4425888061523,
+                "finite": true,
+                "mass": 20,
+                "peak_submerged_fraction": 1,
+                "scope": "analytic water-plane force hook; no native cellular-water claim"
+              }
+            ],
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "gear": [
+              {
+                "case": "extension_collapse_reconstruction",
+                "detached_wheel_displacement": 2.47002410888672,
+                "lateral_error": 0,
+                "live_joints": 2,
+                "reconstruction_max_error": 0,
+                "stroke": 12,
+                "wheel_count": 2
+              },
+              {
+                "auxiliary_wheel_mass": 0.5,
+                "case": "gentle_landing",
+                "collapsed_count": 0,
+                "contact_steps": [
+                  180,
+                  180
+                ],
+                "finite": true,
+                "gravity": 9.8,
+                "initial_speed": 6,
+                "live_joints": 4,
+                "peak_impulses": [
+                  6.32320976257324,
+                  6.32284832000732
+                ]
+              },
+              {
+                "auxiliary_wheel_mass": 0.5,
+                "case": "hard_landing",
+                "collapsed_count": 2,
+                "contact_steps": [
+                  180,
+                  180
+                ],
+                "finite": true,
+                "gravity": 98,
+                "initial_speed": 350,
+                "live_joints": 0,
+                "peak_impulses": [
+                  2509.09509277344,
+                  2494.72302246094
+                ]
+              }
+            ],
+            "ground_impacts": [
+              {
+                "case": "belly_landing",
+                "contact_steps": 60,
+                "final_spin": 0,
+                "final_velocity": [
+                  35,
+                  -0.000030517578125
+                ],
+                "finite": true,
+                "initial_angle": 0,
+                "initial_spin": 0,
+                "initial_velocity": [
+                  35,
+                  150
+                ],
+                "maximum_y": 95.5,
+                "peak_impulse": 1200.00024414062
+              },
+              {
+                "case": "nose_impact",
+                "contact_steps": 73,
+                "final_spin": 4.76837158203125e-7,
+                "final_velocity": [
+                  10,
+                  -0.000030517578125
+                ],
+                "finite": true,
+                "initial_angle": 1.5707963267949,
+                "initial_spin": 0,
+                "initial_velocity": [
+                  10,
+                  220
+                ],
+                "maximum_y": 85.5,
+                "peak_impulse": 1760.00024414062
+              },
+              {
+                "case": "wingtip_strike",
+                "contact_steps": 68,
+                "final_spin": 5.82076054023162e-13,
+                "final_velocity": [
+                  45,
+                  -1.16415321826935e-10
+                ],
+                "finite": true,
+                "initial_angle": 0.65,
+                "initial_spin": 0,
+                "initial_velocity": [
+                  45,
+                  180
+                ],
+                "maximum_y": 95.5000305175781,
+                "peak_impulse": 752.285526275635
+              },
+              {
+                "case": "cartwheel",
+                "contact_steps": 66,
+                "final_spin": -7.8580342233181e-9,
+                "final_velocity": [
+                  65,
+                  -1.11758708953857e-7
+                ],
+                "finite": true,
+                "initial_angle": 1,
+                "initial_spin": 5,
+                "initial_velocity": [
+                  65,
+                  180
+                ],
+                "maximum_y": 95.5010223388672,
+                "peak_impulse": 1293.08312988281
+              },
+              {
+                "case": "high_speed_crash",
+                "contact_steps": 19,
+                "final_spin": 4.4703483581543e-8,
+                "final_velocity": [
+                  200,
+                  -0.0000019073486328125
+                ],
+                "finite": true,
+                "initial_angle": 0.4,
+                "initial_spin": 0,
+                "initial_velocity": [
+                  200,
+                  5000
+                ],
+                "maximum_y": 96.4823379516602,
+                "peak_impulse": 24833.8727884293
+              }
+            ],
+            "passed": true,
+            "physics_dt": 0.0166666666666667,
+            "promised_translational_ccd_speed": 8000,
+            "qualification": "cloud Rapier workloads; neutral water-plane proxy; no native-World ditching or owner flight-feel acceptance",
+            "schema": "cybersand-airframe-crash-physics-v1",
+            "solve_and_flush_cost": {
+              "max_us": 230,
+              "p50_us": 32,
+              "p95_us": 67,
+              "samples": 2901
+            },
+            "teardown_cycles": 64
+          }
+        },
+        {
+          "kind": "AIRFRAME_HOST_PHYSICS_RESULT",
+          "result": {
+            "actual_server": "RapierPhysicsServer2D",
+            "assertions": 878,
+            "damage_flight": [
+              {
+                "fragments": 0,
+                "initial_net_torque": -453.372570628012,
+                "left_lift_after": 1811.43542480469,
+                "left_lift_before": 1848.10412597656,
+                "observed_omega_after_eight_steps": -0.0189755205065012,
+                "position": [
+                  107.991241455078,
+                  57.011360168457
+                ],
+                "right_lift_after": 1848.10412597656,
+                "right_lift_before": 1848.10412597656,
+                "scenario": "puncture",
+                "stage": "damaged_coherent"
+              },
+              {
+                "fragments": 0,
+                "initial_net_torque": -7524.7334353398,
+                "left_lift_after": 1181.73059082031,
+                "left_lift_before": 1848.10412597656,
+                "observed_omega_after_eight_steps": -0.329446703195572,
+                "position": [
+                  107.806114196777,
+                  57.2034530639648
+                ],
+                "right_lift_after": 1848.10412597656,
+                "right_lift_before": 1848.10412597656,
+                "scenario": "leading_edge",
+                "stage": "damaged_coherent"
+              },
+              {
+                "fragments": 0,
+                "initial_net_torque": -6458.28160414706,
+                "left_lift_after": 1057.20361328125,
+                "left_lift_before": 1848.10412597656,
+                "observed_omega_after_eight_steps": -0.354630500078201,
+                "position": [
+                  107.915512084961,
+                  57.1904983520508
+                ],
+                "right_lift_after": 1848.10412597656,
+                "right_lift_before": 1848.10412597656,
+                "scenario": "wingtip",
+                "stage": "damaged_coherent"
+              },
+              {
+                "fragments": 1,
+                "initial_net_torque": -9796.0219010459,
+                "left_lift_after": 0,
+                "left_lift_before": 1848.10412597656,
+                "observed_omega_after_eight_steps": -0.712898313999176,
+                "position": [
+                  107.98664855957,
+                  57.5072746276855
+                ],
+                "right_lift_after": 1848.10412597656,
+                "right_lift_before": 1848.10412597656,
+                "scenario": "wing_root",
+                "stage": "rigid_fragments_and_debris"
+              },
+              {
+                "left_control_authority": 1,
+                "observed_control_slope": -0.0238994639366865,
+                "omega_minus_one": 0.0258897412568331,
+                "omega_plus_one": -0.02190918661654,
+                "right_control_authority": 1,
+                "scenario": "intact"
+              },
+              {
+                "left_control_authority": 0,
+                "observed_control_slope": -0.0116628427058458,
+                "omega_minus_one": -0.0101579874753952,
+                "omega_plus_one": -0.0334836728870869,
+                "right_control_authority": 1,
+                "scenario": "control_loss"
+              },
+              {
+                "left_control_authority": 0,
+                "observed_control_slope": -0.0119423000141978,
+                "omega_minus_one": 0.0116127636283636,
+                "omega_plus_one": -0.012271836400032,
+                "right_control_authority": 1,
+                "scenario": "linkage_loss"
+              }
+            ],
+            "dt": 0.0166666666666667,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "first_impulses": [
+              {
+                "body": "Airframe",
+                "central_delta_error": 0,
+                "com": [
+                  1.72464510739346e-17,
+                  -0.30431541800499
+                ],
+                "damaged": false,
+                "fixture": 0,
+                "inertia": 3191.32568359375,
+                "initial_velocity_error": 0,
+                "mass": 25.7495994567871,
+                "offset_angular_error": 3.8157420140239e-9,
+                "solver_inverse_inertia": 0.000313349417410791,
+                "solver_inverse_mass": 0.0388355553150177,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@86",
+                "central_delta_error": 0,
+                "com": [
+                  3.74855828285217,
+                  0.741794228553772
+                ],
+                "damaged": true,
+                "fixture": 0,
+                "inertia": 1832.14929199219,
+                "initial_velocity_error": 0,
+                "mass": 19.2486000061035,
+                "offset_angular_error": 2.06991354473329e-8,
+                "solver_inverse_inertia": 0.000545807066373527,
+                "solver_inverse_mass": 0.0519518293440342,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@88",
+                "central_delta_error": 0,
+                "com": [
+                  -11.501932144165,
+                  -3.40531396865845
+                ],
+                "damaged": true,
+                "fixture": 0,
+                "inertia": 181.051300048828,
+                "initial_velocity_error": 0,
+                "mass": 6.21000003814697,
+                "offset_angular_error": 4.6537663167534e-9,
+                "solver_inverse_inertia": 0.0055232965387404,
+                "solver_inverse_mass": 0.16103059053421,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@115",
+                "central_delta_error": 0,
+                "com": [
+                  -4.47316378909322e-17,
+                  0.114147156476974
+                ],
+                "damaged": false,
+                "fixture": 1,
+                "inertia": 2183.2275390625,
+                "initial_velocity_error": 0,
+                "mass": 13.6507997512817,
+                "offset_angular_error": 1.3797297172824e-8,
+                "solver_inverse_inertia": 0.000458037451608106,
+                "solver_inverse_mass": 0.0732557848095894,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "Airframe",
+                "central_delta_error": 0,
+                "com": [
+                  3.14713501930237,
+                  0.798451602458954
+                ],
+                "damaged": true,
+                "fixture": 1,
+                "inertia": 1301.58361816406,
+                "initial_velocity_error": 0,
+                "mass": 11.4309997558594,
+                "offset_angular_error": 6.76412300476548e-8,
+                "solver_inverse_inertia": 0.000768294848967344,
+                "solver_inverse_mass": 0.0874814093112946,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@158",
+                "central_delta_error": 0,
+                "com": [
+                  -16.6395111083984,
+                  -3.4109582901001
+                ],
+                "damaged": true,
+                "fixture": 1,
+                "inertia": 139.086685180664,
+                "initial_velocity_error": 0,
+                "mass": 2.15179991722107,
+                "offset_angular_error": 8.18782816547348e-9,
+                "solver_inverse_inertia": 0.00718976091593504,
+                "solver_inverse_mass": 0.464727222919464,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "Airframe",
+                "central_delta_error": 0,
+                "com": [
+                  -3.71587729132296e-17,
+                  -0.66415947675705
+                ],
+                "damaged": false,
+                "fixture": 2,
+                "inertia": 5998.4130859375,
+                "initial_velocity_error": 0,
+                "mass": 32.8656005859375,
+                "offset_angular_error": 2.7481187318823e-8,
+                "solver_inverse_inertia": 0.000166710757184774,
+                "solver_inverse_mass": 0.0304269511252642,
+                "torque_delta_error": 4.76837158092103e-8
+              },
+              {
+                "body": "@RigidBody2D@236",
+                "central_delta_error": 0,
+                "com": [
+                  5.02393198013306,
+                  0.6129549741745
+                ],
+                "damaged": true,
+                "fixture": 2,
+                "inertia": 3314.25390625,
+                "initial_velocity_error": 0,
+                "mass": 23.7546005249023,
+                "offset_angular_error": 9.82007789668282e-9,
+                "solver_inverse_inertia": 0.000301727035548538,
+                "solver_inverse_mass": 0.0420971103012562,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@239",
+                "central_delta_error": 0,
+                "com": [
+                  -13.448299407959,
+                  -4.01598644256592
+                ],
+                "damaged": true,
+                "fixture": 2,
+                "inertia": 346.879180908203,
+                "initial_velocity_error": 0,
+                "mass": 8.81999969482422,
+                "offset_angular_error": 2.71632213943995e-9,
+                "solver_inverse_inertia": 0.00288284802809358,
+                "solver_inverse_mass": 0.113378688693047,
+                "torque_delta_error": 1.7881393421515e-8
+              },
+              {
+                "body": "@RigidBody2D@270",
+                "central_delta_error": 0,
+                "com": [
+                  -2.38274391469134e-16,
+                  -0.347161918878555
+                ],
+                "damaged": false,
+                "fixture": 3,
+                "inertia": 16240.203125,
+                "initial_velocity_error": 0,
+                "mass": 60.5726013183594,
+                "offset_angular_error": 2.30591208974507e-8,
+                "solver_inverse_inertia": 0.0000615755852777511,
+                "solver_inverse_mass": 0.0165091138333082,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "Airframe",
+                "central_delta_error": 0,
+                "com": [
+                  5.32039928436279,
+                  0.806990385055542
+                ],
+                "damaged": true,
+                "fixture": 3,
+                "inertia": 9956.71484375,
+                "initial_velocity_error": 0,
+                "mass": 45.4580993652344,
+                "offset_angular_error": 1.40719837310455e-8,
+                "solver_inverse_inertia": 0.000100434735941235,
+                "solver_inverse_mass": 0.021998280659318,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@319",
+                "central_delta_error": 2.38418579101562e-7,
+                "com": [
+                  -16.472297668457,
+                  -3.83032393455505
+                ],
+                "damaged": true,
+                "fixture": 3,
+                "inertia": 792.694152832031,
+                "initial_velocity_error": 0,
+                "mass": 14.5659999847412,
+                "offset_angular_error": 6.91195600754924e-9,
+                "solver_inverse_inertia": 0.00126152054872364,
+                "solver_inverse_mass": 0.0686530247330666,
+                "torque_delta_error": 1.7881393421515e-8
+              }
+            ],
+            "fragment_momentum": [
+              {
+                "angular_error_after_cell_spin_accounting": 0.00149053872155491,
+                "cellular_intrinsic_spin_not_exported": 0.0354050009250641,
+                "collider_count": 14,
+                "debris_cells": 7,
+                "fixture": 0,
+                "fragment_count": 1,
+                "linear_momentum_error": 0.0000152587890625,
+                "mass_error": 6.3948846218409e-14,
+                "rigid_body_count": 2
+              },
+              {
+                "angular_error_after_cell_spin_accounting": 0.00223413155981689,
+                "cellular_intrinsic_spin_not_exported": 0.00827333354949951,
+                "collider_count": 14,
+                "debris_cells": 7,
+                "fixture": 1,
+                "fragment_count": 1,
+                "linear_momentum_error": 0.0000152587890625,
+                "mass_error": 1.77635683940025e-15,
+                "rigid_body_count": 2
+              },
+              {
+                "angular_error_after_cell_spin_accounting": 0.00236077504087007,
+                "cellular_intrinsic_spin_not_exported": 0.0354050009250641,
+                "collider_count": 16,
+                "debris_cells": 7,
+                "fixture": 2,
+                "fragment_count": 1,
+                "linear_momentum_error": 0.0000341196900990326,
+                "mass_error": 0,
+                "rigid_body_count": 2
+              },
+              {
+                "angular_error_after_cell_spin_accounting": 0.00438597336324165,
+                "cellular_intrinsic_spin_not_exported": 0.0667341684103012,
+                "collider_count": 16,
+                "debris_cells": 7,
+                "fixture": 3,
+                "fragment_count": 1,
+                "linear_momentum_error": 0.000030517578125,
+                "mass_error": 3.5527136788005e-14,
+                "rigid_body_count": 2
+              }
+            ],
+            "fragment_second_action": [
+              {
+                "case": "skin_puncture",
+                "emitted_mass": 0.027,
+                "first_impulse_error": 0,
+                "first_torque_impulse_error": 1.19209289661804e-8,
+                "fragment_id": 1,
+                "max_point_velocity_error": 0,
+                "max_release_position_error": 0,
+                "new_parcels": 1,
+                "old_parcels": 7,
+                "original_mass": 6.21,
+                "remaining_mass": 6.183,
+                "scene_body_count": 2,
+                "surviving_fragment": true
+              },
+              {
+                "case": "internal_sever",
+                "emitted_mass": 6.21000000000001,
+                "first_impulse_error": 0,
+                "first_torque_impulse_error": 0,
+                "fragment_id": 1,
+                "max_point_velocity_error": 0,
+                "max_release_position_error": 0,
+                "new_parcels": 119,
+                "old_parcels": 7,
+                "original_mass": 6.21,
+                "remaining_mass": 0,
+                "scene_body_count": 1,
+                "surviving_fragment": false
+              }
+            ],
+            "host_solve_flush_cost": {
+              "max_us": 47524,
+              "p50_us": 102,
+              "p95_us": 398,
+              "samples": 1136
+            },
+            "intact_trim": [
+              {
+                "finite": true,
+                "fixture": 0,
+                "fragment_count": 0,
+                "mass": 25.7495994567871,
+                "max_displacement": 0,
+                "max_rotation": 0,
+                "pressure": 18.3343668672782,
+                "steps": 120
+              },
+              {
+                "finite": true,
+                "fixture": 1,
+                "fragment_count": 0,
+                "mass": 13.6507997512817,
+                "max_displacement": 0,
+                "max_rotation": 0,
+                "pressure": 6.50726684396925,
+                "steps": 120
+              },
+              {
+                "finite": true,
+                "fixture": 2,
+                "fragment_count": 0,
+                "mass": 32.8656005859375,
+                "max_displacement": 0,
+                "max_rotation": 0,
+                "pressure": 19.4598947368421,
+                "steps": 120
+              },
+              {
+                "finite": true,
+                "fixture": 3,
+                "fragment_count": 0,
+                "mass": 60.5726013183594,
+                "max_displacement": 0,
+                "max_rotation": 0,
+                "pressure": 30.6955732694204,
+                "steps": 120
+              }
+            ],
+            "invalid_reconstruction": [
+              {
+                "accepted": false,
+                "case": "opaque_extra_field",
+                "reason": "session_fields",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "nonfinite_pressure",
+                "reason": "session_force_controls",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "missing_physical_fragment",
+                "reason": "fragment_motion_roster_mismatch",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "invalid_gear_pose",
+                "reason": "session_requires_bounded_plain_values",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "invalid_native_custody",
+                "reason": "native_restore_refused:save_current_value",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "valid_native_below_physical_admission",
+                "reason": "fragment_physical_capacity_or_inertia",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "valid_spin_derived_velocity_overflow",
+                "reason": "parent_physical_capacity_or_inertia",
+                "scene_body_count_after": 1,
+                "scene_body_count_before": 1,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "valid_origin_derived_position_overflow",
+                "reason": "derived_parcel_placement_outside_persistence_bounds",
+                "scene_body_count_after": 1,
+                "scene_body_count_before": 1,
+                "unchanged": true
+              }
+            ],
+            "passed": true,
+            "qualification": "cloud neutral-force host; application-state reconstruction; no solver-continuation or owner flight-feel acceptance",
+            "reset_cycles": 32,
+            "schema": "cybersand-airframe-host-physics-v1",
+            "world_replacement_cycles": 8
+          }
+        },
+        {
+          "kind": "AIRFRAME_RENDER_RESULT",
+          "result": {
+            "actual_server": "RapierPhysicsServer2D",
+            "fragments": 1,
+            "height": 900,
+            "material_error": 0,
+            "path": "/home/runner/work/cybersand/cybersand/build/airframe-lab/render-results/evaluator.png",
+            "physical_owner_acceptance": false,
+            "renderer": "gl_compatibility",
+            "status": "passed",
+            "width": 1440
+          }
+        }
+      ],
+      "campaigns": [
+        {
+          "status": "passed",
+          "source_commit": "ea41c24f572ae6bab6e4527780820bc58f21c462",
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+          "engine": "4.7.stable.official.5b4e0cb0f",
+          "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+          "native_sha256": "7b8ca62913de5d71b082d7f32edd3057c3d5280a50a5944760fea379397b2f20",
+          "stage_receipt_sha256": "d59e561a4a067e01e00340c95c230f99df090fd4977386ba810e586333464ec4",
+          "suites": [
+            {
+              "suite": "native_bridge",
+              "status": "passed",
+              "exit_code": 0,
+              "seconds": 4.086110951999984,
+              "errors": []
+            },
+            {
+              "suite": "session_codec",
+              "status": "passed",
+              "exit_code": 0,
+              "seconds": 1.095184147999987,
+              "errors": []
+            },
+            {
+              "suite": "crash_physics",
+              "status": "passed",
+              "exit_code": 0,
+              "seconds": 0.4431904259999726,
+              "errors": []
+            },
+            {
+              "suite": "host_physics",
+              "status": "passed",
+              "exit_code": 0,
+              "seconds": 6.678628207999992,
+              "errors": []
+            }
+          ]
+        },
+        {
+          "status": "failed",
+          "source_commit": "ea41c24f572ae6bab6e4527780820bc58f21c462",
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+          "engine": "4.7.stable.official.5b4e0cb0f",
+          "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+          "native_sha256": "7b8ca62913de5d71b082d7f32edd3057c3d5280a50a5944760fea379397b2f20",
+          "stage_receipt_sha256": "d59e561a4a067e01e00340c95c230f99df090fd4977386ba810e586333464ec4",
+          "suites": [
+            {
+              "suite": "capture",
+              "status": "failed",
+              "exit_code": 0,
+              "seconds": 2.5507639610000012,
+              "errors": [
+                "ERROR: Condition \"status < 0\" is true. Returning: ERR_CANT_OPEN"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": 142350876080,
+      "results": [
+        {
+          "kind": "AIRFRAME_NATIVE_BRIDGE_RESULT",
+          "result": {
+            "actual_server": "RapierPhysicsServer2D",
+            "assertions": 194057,
+            "failures": [],
+            "passed": true,
+            "scenarios": [
+              {
+                "cells": 464,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 126,
+                "mass": 25.7495999999999,
+                "rectangles": 13,
+                "right_area": 126,
+                "scenario": "intact"
+              },
+              {
+                "cells": 463,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 125,
+                "mass": 25.7225999999999,
+                "rectangles": 16,
+                "right_area": 126,
+                "scenario": "puncture"
+              },
+              {
+                "cells": 446,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 108,
+                "mass": 25.0085999999999,
+                "rectangles": 14,
+                "right_area": 126,
+                "scenario": "leading_edge"
+              },
+              {
+                "cells": 446,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 108,
+                "mass": 25.0085999999999,
+                "rectangles": 14,
+                "right_area": 126,
+                "scenario": "trailing_edge"
+              },
+              {
+                "cells": 448,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 54,
+                "mass": 24.7565999999999,
+                "rectangles": 20,
+                "right_area": 126,
+                "scenario": "large_hole"
+              },
+              {
+                "cells": 422,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 82,
+                "mass": 23.4935999999999,
+                "rectangles": 13,
+                "right_area": 126,
+                "scenario": "wingtip"
+              },
+              {
+                "cells": 459,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 3,
+                "mass": 25.3595999999999,
+                "rectangles": 15,
+                "right_area": 126,
+                "scenario": "partial_sever"
+              },
+              {
+                "cells": 462,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 0,
+                "mass": 25.5935999999999,
+                "rectangles": 16,
+                "right_area": 126,
+                "scenario": "spar_failure"
+              },
+              {
+                "cells": 463,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 125,
+                "mass": 25.7345999999999,
+                "rectangles": 16,
+                "right_area": 126,
+                "scenario": "linkage_loss"
+              },
+              {
+                "cells": 448,
+                "components": 1,
+                "fixture": 0,
+                "left_area": 110,
+                "mass": 25.1135999999999,
+                "rectangles": 14,
+                "right_area": 126,
+                "scenario": "control_loss"
+              },
+              {
+                "cells": 457,
+                "components": 2,
+                "fixture": 0,
+                "left_area": 0,
+                "mass": 25.4585999999999,
+                "rectangles": 14,
+                "right_area": 126,
+                "scenario": "wing_root"
+              },
+              {
+                "cells": 460,
+                "components": 2,
+                "fixture": 0,
+                "left_area": 126,
+                "mass": 25.5395999999999,
+                "rectangles": 13,
+                "right_area": 126,
+                "scenario": "tail_loss"
+              },
+              {
+                "cells": 456,
+                "components": 2,
+                "fixture": 0,
+                "left_area": 126,
+                "mass": 25.4315999999999,
+                "rectangles": 16,
+                "right_area": 126,
+                "scenario": "engine_loss"
+              },
+              {
+                "cells": 463,
+                "components": 2,
+                "fixture": 0,
+                "left_area": 126,
+                "mass": 25.6715999999999,
+                "rectangles": 12,
+                "right_area": 126,
+                "scenario": "payload_loss"
+              },
+              {
+                "cells": 354,
+                "components": 22,
+                "fixture": 0,
+                "left_area": 0,
+                "mass": 20.19,
+                "rectangles": 30,
+                "right_area": 10,
+                "scenario": "catastrophic"
+              },
+              {
+                "cells": 620,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 196,
+                "mass": 13.6508,
+                "rectangles": 13,
+                "right_area": 196,
+                "scenario": "intact"
+              },
+              {
+                "cells": 619,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 195,
+                "mass": 13.6436,
+                "rectangles": 16,
+                "right_area": 196,
+                "scenario": "puncture"
+              },
+              {
+                "cells": 592,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 168,
+                "mass": 13.3876,
+                "rectangles": 14,
+                "right_area": 196,
+                "scenario": "leading_edge"
+              },
+              {
+                "cells": 592,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 168,
+                "mass": 13.3876,
+                "rectangles": 14,
+                "right_area": 196,
+                "scenario": "trailing_edge"
+              },
+              {
+                "cells": 599,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 91,
+                "mass": 13.3852,
+                "rectangles": 20,
+                "right_area": 196,
+                "scenario": "large_hole"
+              },
+              {
+                "cells": 557,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 127,
+                "mass": 12.9068,
+                "rectangles": 13,
+                "right_area": 196,
+                "scenario": "wingtip"
+              },
+              {
+                "cells": 615,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 7,
+                "mass": 13.5972,
+                "rectangles": 15,
+                "right_area": 196,
+                "scenario": "partial_sever"
+              },
+              {
+                "cells": 618,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 2,
+                "mass": 13.6188,
+                "rectangles": 16,
+                "right_area": 196,
+                "scenario": "spar_failure"
+              },
+              {
+                "cells": 619,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 195,
+                "mass": 13.6358,
+                "rectangles": 16,
+                "right_area": 196,
+                "scenario": "linkage_loss"
+              },
+              {
+                "cells": 594,
+                "components": 1,
+                "fixture": 1,
+                "left_area": 170,
+                "mass": 13.402,
+                "rectangles": 14,
+                "right_area": 196,
+                "scenario": "control_loss"
+              },
+              {
+                "cells": 613,
+                "components": 2,
+                "fixture": 1,
+                "left_area": 0,
+                "mass": 13.5828,
+                "rectangles": 14,
+                "right_area": 196,
+                "scenario": "wing_root"
+              },
+              {
+                "cells": 616,
+                "components": 2,
+                "fixture": 1,
+                "left_area": 196,
+                "mass": 13.4804,
+                "rectangles": 13,
+                "right_area": 196,
+                "scenario": "tail_loss"
+              },
+              {
+                "cells": 619,
+                "components": 2,
+                "fixture": 1,
+                "left_area": 196,
+                "mass": 13.6348,
+                "rectangles": 12,
+                "right_area": 196,
+                "scenario": "payload_loss"
+              },
+              {
+                "cells": 480,
+                "components": 25,
+                "fixture": 1,
+                "left_area": 5,
+                "mass": 11.2644,
+                "rectangles": 31,
+                "right_area": 5,
+                "scenario": "catastrophic"
+              },
+              {
+                "cells": 584,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 154,
+                "mass": 32.8656,
+                "rectangles": 15,
+                "right_area": 154,
+                "scenario": "intact"
+              },
+              {
+                "cells": 583,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 153,
+                "mass": 32.8386,
+                "rectangles": 18,
+                "right_area": 154,
+                "scenario": "puncture"
+              },
+              {
+                "cells": 562,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 130,
+                "mass": 31.8126,
+                "rectangles": 16,
+                "right_area": 154,
+                "scenario": "leading_edge"
+              },
+              {
+                "cells": 562,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 132,
+                "mass": 31.9655999999999,
+                "rectangles": 16,
+                "right_area": 154,
+                "scenario": "trailing_edge"
+              },
+              {
+                "cells": 568,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 79,
+                "mass": 31.8726,
+                "rectangles": 22,
+                "right_area": 154,
+                "scenario": "large_hole"
+              },
+              {
+                "cells": 535,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 105,
+                "mass": 30.3186,
+                "rectangles": 15,
+                "right_area": 154,
+                "scenario": "wingtip"
+              },
+              {
+                "cells": 579,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 3,
+                "mass": 32.4756,
+                "rectangles": 17,
+                "right_area": 154,
+                "scenario": "partial_sever"
+              },
+              {
+                "cells": 582,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 0,
+                "mass": 32.7096,
+                "rectangles": 18,
+                "right_area": 154,
+                "scenario": "spar_failure"
+              },
+              {
+                "cells": 583,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 153,
+                "mass": 32.8506,
+                "rectangles": 18,
+                "right_area": 154,
+                "scenario": "linkage_loss"
+              },
+              {
+                "cells": 564,
+                "components": 1,
+                "fixture": 2,
+                "left_area": 134,
+                "mass": 32.0705999999999,
+                "rectangles": 16,
+                "right_area": 154,
+                "scenario": "control_loss"
+              },
+              {
+                "cells": 577,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 0,
+                "mass": 32.5746,
+                "rectangles": 16,
+                "right_area": 154,
+                "scenario": "wing_root"
+              },
+              {
+                "cells": 580,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 154,
+                "mass": 32.6556,
+                "rectangles": 15,
+                "right_area": 154,
+                "scenario": "tail_loss"
+              },
+              {
+                "cells": 578,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 140,
+                "mass": 32.5506,
+                "rectangles": 19,
+                "right_area": 154,
+                "scenario": "engine_loss"
+              },
+              {
+                "cells": 583,
+                "components": 2,
+                "fixture": 2,
+                "left_area": 154,
+                "mass": 32.7876,
+                "rectangles": 14,
+                "right_area": 154,
+                "scenario": "payload_loss"
+              },
+              {
+                "cells": 413,
+                "components": 32,
+                "fixture": 2,
+                "left_area": 14,
+                "mass": 21.2609999999999,
+                "rectangles": 47,
+                "right_area": 0,
+                "scenario": "catastrophic"
+              },
+              {
+                "cells": 768,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 182,
+                "mass": 60.5725999999998,
+                "rectangles": 15,
+                "right_area": 182,
+                "scenario": "intact"
+              },
+              {
+                "cells": 767,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 181,
+                "mass": 60.4940999999998,
+                "rectangles": 18,
+                "right_area": 182,
+                "scenario": "puncture"
+              },
+              {
+                "cells": 742,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 152,
+                "mass": 58.5365999999998,
+                "rectangles": 16,
+                "right_area": 182,
+                "scenario": "leading_edge"
+              },
+              {
+                "cells": 742,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 156,
+                "mass": 58.5350999999998,
+                "rectangles": 16,
+                "right_area": 182,
+                "scenario": "trailing_edge"
+              },
+              {
+                "cells": 749,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 81,
+                "mass": 59.0870999999997,
+                "rectangles": 22,
+                "right_area": 182,
+                "scenario": "large_hole"
+              },
+              {
+                "cells": 712,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 126,
+                "mass": 56.1895999999998,
+                "rectangles": 15,
+                "right_area": 182,
+                "scenario": "wingtip"
+              },
+              {
+                "cells": 763,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 3,
+                "mass": 60.1825999999997,
+                "rectangles": 17,
+                "right_area": 182,
+                "scenario": "partial_sever"
+              },
+              {
+                "cells": 766,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 0,
+                "mass": 60.4165999999998,
+                "rectangles": 18,
+                "right_area": 182,
+                "scenario": "spar_failure"
+              },
+              {
+                "cells": 767,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 181,
+                "mass": 60.5575999999998,
+                "rectangles": 18,
+                "right_area": 182,
+                "scenario": "linkage_loss"
+              },
+              {
+                "cells": 744,
+                "components": 1,
+                "fixture": 3,
+                "left_area": 158,
+                "mass": 58.6915999999998,
+                "rectangles": 16,
+                "right_area": 182,
+                "scenario": "control_loss"
+              },
+              {
+                "cells": 761,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 0,
+                "mass": 60.0240999999997,
+                "rectangles": 16,
+                "right_area": 182,
+                "scenario": "wing_root"
+              },
+              {
+                "cells": 762,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 182,
+                "mass": 60.1025999999998,
+                "rectangles": 15,
+                "right_area": 182,
+                "scenario": "tail_loss"
+              },
+              {
+                "cells": 762,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 171,
+                "mass": 60.1020999999997,
+                "rectangles": 19,
+                "right_area": 182,
+                "scenario": "engine_loss"
+              },
+              {
+                "cells": 767,
+                "components": 2,
+                "fixture": 3,
+                "left_area": 182,
+                "mass": 60.4945999999998,
+                "rectangles": 14,
+                "right_area": 182,
+                "scenario": "payload_loss"
+              },
+              {
+                "cells": 606,
+                "components": 24,
+                "fixture": 3,
+                "left_area": 0,
+                "mass": 48.0175999999998,
+                "rectangles": 28,
+                "right_area": 0,
+                "scenario": "catastrophic"
+              }
+            ],
+            "scope": "native adapter, exact rectangle coverage, JSON reconstruction and reservation refusal"
+          }
+        },
+        {
+          "kind": "AIRFRAME_SESSION_CODEC_RESULT",
+          "result": {
+            "assertions": 255,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "passed": true,
+            "physical_flight_acceptance": false,
+            "refusals": [
+              {
+                "case": "missing_schema",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_native",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_parent_motion",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_fragment_motions",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_parcels",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_gear",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_pressure",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_control",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_trim_thrust",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_trim_torque",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_forces_enabled",
+                "reason": "session_fields"
+              },
+              {
+                "case": "missing_water_enabled",
+                "reason": "session_fields"
+              },
+              {
+                "case": "opaque_extra_solver_field",
+                "reason": "session_fields"
+              },
+              {
+                "case": "unknown_schema",
+                "reason": "session_schema"
+              },
+              {
+                "case": "negative_pressure",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "pressure_capacity",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "nonfinite_pressure",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "control_capacity",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "nonfinite_trim_force",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "trim_capacity",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "boolean_not_numeric",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "boolean_not_string",
+                "reason": "session_force_controls"
+              },
+              {
+                "case": "missing_live_parent_motion",
+                "reason": "parent_motion_missing_or_invalid"
+              },
+              {
+                "case": "fragment_roster_type",
+                "reason": "session_roster_type_or_capacity"
+              },
+              {
+                "case": "parcel_roster_type",
+                "reason": "session_roster_type_or_capacity"
+              },
+              {
+                "case": "gear_type",
+                "reason": "session_roster_type_or_capacity"
+              },
+              {
+                "case": "non_value_inside_native_state",
+                "reason": "session_requires_bounded_plain_values"
+              },
+              {
+                "case": "native_authority_rejects_invalid_revision",
+                "reason": "native_restore_refused:save_revision"
+              },
+              {
+                "case": "unknown_native_solver_field",
+                "reason": "native_save_shape_or_capacity"
+              },
+              {
+                "case": "motion_numeric_string",
+                "reason": "parent_motion_missing_or_invalid"
+              },
+              {
+                "case": "parcel_roster_over_capacity",
+                "reason": "session_roster_type_or_capacity"
+              },
+              {
+                "case": "missing_fragment_motion",
+                "reason": "fragment_motion_roster_mismatch"
+              },
+              {
+                "case": "duplicate_fragment_motion",
+                "reason": "fragment_motion_roster_mismatch"
+              },
+              {
+                "case": "foreign_fragment_motion",
+                "reason": "unknown_or_duplicate_fragment_motion"
+              },
+              {
+                "case": "fractional_fragment_identity",
+                "reason": "fragment_motion_row"
+              },
+              {
+                "case": "nonfinite_fragment_omega",
+                "reason": "session_requires_bounded_plain_values"
+              },
+              {
+                "case": "missing_parcel_placement",
+                "reason": "parcel_placement_roster_mismatch"
+              },
+              {
+                "case": "duplicate_parcel_serial_at_equal_count",
+                "reason": "unknown_or_duplicate_parcel_placement"
+              },
+              {
+                "case": "foreign_parcel_serial",
+                "reason": "unknown_or_duplicate_parcel_placement"
+              },
+              {
+                "case": "nonfinite_parcel_velocity",
+                "reason": "session_requires_bounded_plain_values"
+              },
+              {
+                "case": "parcel_velocity_is_mandatory",
+                "reason": "parcel_placement_row"
+              },
+              {
+                "case": "parcel_custody_cannot_be_overridden_by_host",
+                "reason": "parcel_placement_row"
+              },
+              {
+                "case": "parent_motion_without_native_parent",
+                "reason": "parent_motion_without_parent_matter"
+              },
+              {
+                "case": "gear_cannot_attach_to_absent_parent",
+                "reason": "gear_requires_parent_body"
+              },
+              {
+                "case": "gear_extension_capacity",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_threshold_must_be_positive",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_threshold_finite",
+                "reason": "session_requires_bounded_plain_values"
+              },
+              {
+                "case": "gear_schema",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_exact_two_wheels",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_collapse_is_boolean",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_solver_handle_field_refused",
+                "reason": "invalid_gear_state"
+              },
+              {
+                "case": "gear_nonfinite_wheel_velocity",
+                "reason": "session_requires_bounded_plain_values"
+              }
+            ],
+            "schema": "cybersand-airframe-session-codec-test-v1",
+            "scope": "native value reconstruction and exact motion/parcel rosters; no physics stepping or solver-state serialization",
+            "valid_cases": [
+              "six_value_motion_with_native_COM",
+              "fixture_0_JSON_roundtrip",
+              "fixture_1_JSON_roundtrip",
+              "fixture_2_JSON_roundtrip",
+              "fixture_3_JSON_roundtrip",
+              "damaged_parent_fragment_and_individual_parcels",
+              "JSON_safe_integer_fragment_and_parcel_identity",
+              "fragment_only_native_custody",
+              "demoted_fragment_parcels_without_live_source_body",
+              "asymmetric_gear_application_values"
+            ]
+          }
+        },
+        {
+          "kind": "AIRFRAME_CRASH_PHYSICS_RESULT",
+          "result": {
+            "actual_server": "RapierPhysicsServer2D",
+            "assertions": 656,
+            "ccd": [
+              {
+                "angular_velocity": 0,
+                "contact_steps": 13,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 240,
+                "requested_mode": 0,
+                "specimen": "thin_wall_airframe",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 13,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 240,
+                "requested_mode": 2,
+                "specimen": "thin_wall_airframe",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -0.0000381469581043348,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 2000.00006103516,
+                "requested_mode": 0,
+                "specimen": "thin_wall_airframe",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -0.0000381469581043348,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 2000.00006103516,
+                "requested_mode": 2,
+                "specimen": "thin_wall_airframe",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -0.000152587832417339,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 8000.00024414063,
+                "requested_mode": 0,
+                "specimen": "thin_wall_airframe",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -0.000152587832417339,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 8000.00024414063,
+                "requested_mode": 2,
+                "specimen": "thin_wall_airframe",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 0,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -6.93889390390723e-18,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 32000.0009765625,
+                "requested_mode": 0,
+                "specimen": "thin_wall_airframe",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  75.5,
+                  0
+                ],
+                "final_velocity": [
+                  -6.93889390390723e-18,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 75.5,
+                "peak_impulse": 32000.0009765625,
+                "requested_mode": 2,
+                "specimen": "thin_wall_airframe",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 12,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  0,
+                  77
+                ],
+                "final_velocity": [
+                  0,
+                  -9.09494701772928e-13
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77,
+                "peak_impulse": 240.00000845766,
+                "requested_mode": 0,
+                "specimen": "one_cell_terrain",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 12,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  0,
+                  77
+                ],
+                "final_velocity": [
+                  0,
+                  -9.09494701772928e-13
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77,
+                "peak_impulse": 240.00000845766,
+                "requested_mode": 2,
+                "specimen": "one_cell_terrain",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  0,
+                  77.5
+                ],
+                "final_velocity": [
+                  0,
+                  -0.000244140625
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5,
+                "peak_impulse": 2000.00006103516,
+                "requested_mode": 0,
+                "specimen": "one_cell_terrain",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  0,
+                  77.5
+                ],
+                "final_velocity": [
+                  0,
+                  -0.000244140625
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5,
+                "peak_impulse": 2000.00006103516,
+                "requested_mode": 2,
+                "specimen": "one_cell_terrain",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  0,
+                  77.5
+                ],
+                "final_velocity": [
+                  0,
+                  -0.000435272348113358
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5,
+                "peak_impulse": 7999.99975585938,
+                "requested_mode": 0,
+                "specimen": "one_cell_terrain",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  0,
+                  77.5
+                ],
+                "final_velocity": [
+                  0,
+                  -0.000435272348113358
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5,
+                "peak_impulse": 7999.99975585938,
+                "requested_mode": 2,
+                "specimen": "one_cell_terrain",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 0,
+                "final_position": [
+                  0,
+                  77.5000076293945
+                ],
+                "final_velocity": [
+                  0,
+                  -1.45519152283669e-11
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5000076293945,
+                "peak_impulse": 32000.0029296875,
+                "requested_mode": 0,
+                "specimen": "one_cell_terrain",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  0,
+                  77.5000076293945
+                ],
+                "final_velocity": [
+                  0,
+                  -1.45519152283669e-11
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 77.5000076293945,
+                "peak_impulse": 32000.0029296875,
+                "requested_mode": 2,
+                "specimen": "one_cell_terrain",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 11,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  78.521858215332,
+                  0
+                ],
+                "final_velocity": [
+                  -4.76837158203125e-7,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 79,
+                "peak_impulse": 240,
+                "requested_mode": 0,
+                "specimen": "detached_fragment",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 11,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  78.521858215332,
+                  0
+                ],
+                "final_velocity": [
+                  -4.76837158203125e-7,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 79,
+                "peak_impulse": 240,
+                "requested_mode": 2,
+                "specimen": "detached_fragment",
+                "speed": 240,
+                "steps": 31,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  78.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 2000,
+                "requested_mode": 0,
+                "specimen": "detached_fragment",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 5,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  78.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 2000,
+                "requested_mode": 2,
+                "specimen": "detached_fragment",
+                "speed": 2000,
+                "steps": 7,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 0,
+                "final_position": [
+                  78.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 8000,
+                "requested_mode": 0,
+                "specimen": "detached_fragment",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "CANDIDATE_ENVELOPE",
+                "effective_mode": 1,
+                "final_position": [
+                  78.5,
+                  0
+                ],
+                "final_velocity": [
+                  0,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 8000,
+                "requested_mode": 2,
+                "specimen": "detached_fragment",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 0,
+                "final_position": [
+                  78.4999847412109,
+                  0
+                ],
+                "final_velocity": [
+                  -0.000781250651925802,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 32000,
+                "requested_mode": 0,
+                "specimen": "detached_fragment",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 0,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  78.4999847412109,
+                  0
+                ],
+                "final_velocity": [
+                  -0.000781250651925802,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 78.5,
+                "peak_impulse": 32000,
+                "requested_mode": 2,
+                "specimen": "detached_fragment",
+                "speed": 32000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 8,
+                "contact_steps": 2,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  61.7533340454102,
+                  0
+                ],
+                "final_velocity": [
+                  5.79638671875,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 61.7533340454102,
+                "peak_impulse": 7994.20361328125,
+                "requested_mode": 2,
+                "specimen": "rotating_thin_section",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 60,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  71.668586730957,
+                  0
+                ],
+                "final_velocity": [
+                  -64.8802261352539,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 73.7002639770508,
+                "peak_impulse": 7486.33203125,
+                "requested_mode": 2,
+                "specimen": "rotating_thin_section",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              },
+              {
+                "angular_velocity": 240,
+                "contact_steps": 3,
+                "disposition": "LAB_EXTREME",
+                "effective_mode": 1,
+                "final_position": [
+                  71.668586730957,
+                  0
+                ],
+                "final_velocity": [
+                  -64.8802261352539,
+                  0
+                ],
+                "finite": true,
+                "impact_observed": true,
+                "maximum_normal_position": 73.7002639770508,
+                "peak_impulse": 7486.33203125,
+                "requested_mode": 2,
+                "specimen": "rotating_thin_section",
+                "speed": 8000,
+                "steps": 4,
+                "tunnelled": false
+              }
+            ],
+            "configured_backend": "Rapier2D",
+            "ditching": [
+              {
+                "area": 320,
+                "case": "coherent_entry",
+                "entry_speed": 24.900016784668,
+                "expected_float": true,
+                "final_speed": 1.26389491558075,
+                "final_y": 59.9809875488281,
+                "finite": true,
+                "mass": 8,
+                "peak_submerged_fraction": 1,
+                "scope": "analytic water-plane force hook; no native cellular-water claim"
+              },
+              {
+                "area": 40,
+                "case": "light_fragment",
+                "entry_speed": 25.7166862487793,
+                "expected_float": true,
+                "final_speed": 0.456165015697479,
+                "final_y": 60.6962814331055,
+                "finite": true,
+                "mass": 1,
+                "peak_submerged_fraction": 1,
+                "scope": "analytic water-plane force hook; no native cellular-water claim"
+              },
+              {
+                "area": 40,
+                "case": "dense_fragment_negative",
+                "entry_speed": 25.7166862487793,
+                "expected_float": false,
+                "final_speed": 4.41041851043701,
+                "final_y": 94.4425888061523,
+                "finite": true,
+                "mass": 20,
+                "peak_submerged_fraction": 1,
+                "scope": "analytic water-plane force hook; no native cellular-water claim"
+              }
+            ],
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "gear": [
+              {
+                "case": "extension_collapse_reconstruction",
+                "detached_wheel_displacement": 2.47002410888672,
+                "lateral_error": 0,
+                "live_joints": 2,
+                "reconstruction_max_error": 0,
+                "stroke": 12,
+                "wheel_count": 2
+              },
+              {
+                "auxiliary_wheel_mass": 0.5,
+                "case": "gentle_landing",
+                "collapsed_count": 0,
+                "contact_steps": [
+                  180,
+                  180
+                ],
+                "finite": true,
+                "gravity": 9.8,
+                "initial_speed": 6,
+                "live_joints": 4,
+                "peak_impulses": [
+                  6.32320976257324,
+                  6.32284832000732
+                ]
+              },
+              {
+                "auxiliary_wheel_mass": 0.5,
+                "case": "hard_landing",
+                "collapsed_count": 2,
+                "contact_steps": [
+                  180,
+                  180
+                ],
+                "finite": true,
+                "gravity": 98,
+                "initial_speed": 350,
+                "live_joints": 0,
+                "peak_impulses": [
+                  2509.09509277344,
+                  2494.72302246094
+                ]
+              }
+            ],
+            "ground_impacts": [
+              {
+                "case": "belly_landing",
+                "contact_steps": 60,
+                "final_spin": 0,
+                "final_velocity": [
+                  35,
+                  -0.000030517578125
+                ],
+                "finite": true,
+                "initial_angle": 0,
+                "initial_spin": 0,
+                "initial_velocity": [
+                  35,
+                  150
+                ],
+                "maximum_y": 95.5,
+                "peak_impulse": 1200.00024414063
+              },
+              {
+                "case": "nose_impact",
+                "contact_steps": 73,
+                "final_spin": 4.76837158203125e-7,
+                "final_velocity": [
+                  10,
+                  -0.000030517578125
+                ],
+                "finite": true,
+                "initial_angle": 1.5707963267949,
+                "initial_spin": 0,
+                "initial_velocity": [
+                  10,
+                  220
+                ],
+                "maximum_y": 85.5,
+                "peak_impulse": 1760.00024414063
+              },
+              {
+                "case": "wingtip_strike",
+                "contact_steps": 68,
+                "final_spin": 5.82076054023162e-13,
+                "final_velocity": [
+                  45,
+                  -1.16415321826935e-10
+                ],
+                "finite": true,
+                "initial_angle": 0.65,
+                "initial_spin": 0,
+                "initial_velocity": [
+                  45,
+                  180
+                ],
+                "maximum_y": 95.5000305175781,
+                "peak_impulse": 752.285526275635
+              },
+              {
+                "case": "cartwheel",
+                "contact_steps": 66,
+                "final_spin": -7.8580342233181e-9,
+                "final_velocity": [
+                  65,
+                  -1.11758708953857e-7
+                ],
+                "finite": true,
+                "initial_angle": 1,
+                "initial_spin": 5,
+                "initial_velocity": [
+                  65,
+                  180
+                ],
+                "maximum_y": 95.5010223388672,
+                "peak_impulse": 1293.08312988281
+              },
+              {
+                "case": "high_speed_crash",
+                "contact_steps": 19,
+                "final_spin": 4.4703483581543e-8,
+                "final_velocity": [
+                  200,
+                  -0.0000019073486328125
+                ],
+                "finite": true,
+                "initial_angle": 0.4,
+                "initial_spin": 0,
+                "initial_velocity": [
+                  200,
+                  5000
+                ],
+                "maximum_y": 96.4823379516602,
+                "peak_impulse": 24833.8727884293
+              }
+            ],
+            "passed": true,
+            "physics_dt": 0.0166666666666667,
+            "promised_translational_ccd_speed": 8000,
+            "qualification": "cloud Rapier workloads; neutral water-plane proxy; no native-World ditching or owner flight-feel acceptance",
+            "schema": "cybersand-airframe-crash-physics-v1",
+            "solve_and_flush_cost": {
+              "max_us": 847,
+              "p50_us": 68,
+              "p95_us": 108,
+              "samples": 2901
+            },
+            "teardown_cycles": 64
+          }
+        },
+        {
+          "kind": "AIRFRAME_HOST_PHYSICS_RESULT",
+          "result": {
+            "actual_server": "RapierPhysicsServer2D",
+            "assertions": 878,
+            "damage_flight": [
+              {
+                "fragments": 0,
+                "initial_net_torque": -453.372570628012,
+                "left_lift_after": 1811.43542480469,
+                "left_lift_before": 1848.10412597656,
+                "observed_omega_after_eight_steps": -0.0189755205065012,
+                "position": [
+                  107.991241455078,
+                  57.011360168457
+                ],
+                "right_lift_after": 1848.10412597656,
+                "right_lift_before": 1848.10412597656,
+                "scenario": "puncture",
+                "stage": "damaged_coherent"
+              },
+              {
+                "fragments": 0,
+                "initial_net_torque": -7524.7334353398,
+                "left_lift_after": 1181.73059082031,
+                "left_lift_before": 1848.10412597656,
+                "observed_omega_after_eight_steps": -0.329446703195572,
+                "position": [
+                  107.806114196777,
+                  57.2034530639648
+                ],
+                "right_lift_after": 1848.10412597656,
+                "right_lift_before": 1848.10412597656,
+                "scenario": "leading_edge",
+                "stage": "damaged_coherent"
+              },
+              {
+                "fragments": 0,
+                "initial_net_torque": -6458.28160414706,
+                "left_lift_after": 1057.20361328125,
+                "left_lift_before": 1848.10412597656,
+                "observed_omega_after_eight_steps": -0.354630500078201,
+                "position": [
+                  107.915512084961,
+                  57.1904983520508
+                ],
+                "right_lift_after": 1848.10412597656,
+                "right_lift_before": 1848.10412597656,
+                "scenario": "wingtip",
+                "stage": "damaged_coherent"
+              },
+              {
+                "fragments": 1,
+                "initial_net_torque": -9796.0219010459,
+                "left_lift_after": 0,
+                "left_lift_before": 1848.10412597656,
+                "observed_omega_after_eight_steps": -0.712898313999176,
+                "position": [
+                  107.98664855957,
+                  57.5072746276855
+                ],
+                "right_lift_after": 1848.10412597656,
+                "right_lift_before": 1848.10412597656,
+                "scenario": "wing_root",
+                "stage": "rigid_fragments_and_debris"
+              },
+              {
+                "left_control_authority": 1,
+                "observed_control_slope": -0.0238994639366865,
+                "omega_minus_one": 0.0258897412568331,
+                "omega_plus_one": -0.02190918661654,
+                "right_control_authority": 1,
+                "scenario": "intact"
+              },
+              {
+                "left_control_authority": 0,
+                "observed_control_slope": -0.0116628427058458,
+                "omega_minus_one": -0.0101579874753952,
+                "omega_plus_one": -0.0334836728870869,
+                "right_control_authority": 1,
+                "scenario": "control_loss"
+              },
+              {
+                "left_control_authority": 0,
+                "observed_control_slope": -0.0119423000141978,
+                "omega_minus_one": 0.0116127636283636,
+                "omega_plus_one": -0.012271836400032,
+                "right_control_authority": 1,
+                "scenario": "linkage_loss"
+              }
+            ],
+            "dt": 0.0166666666666667,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "first_impulses": [
+              {
+                "body": "Airframe",
+                "central_delta_error": 0,
+                "com": [
+                  1.72464510739346e-17,
+                  -0.30431541800499
+                ],
+                "damaged": false,
+                "fixture": 0,
+                "inertia": 3191.32568359375,
+                "initial_velocity_error": 0,
+                "mass": 25.7495994567871,
+                "offset_angular_error": 3.8157420140239e-9,
+                "solver_inverse_inertia": 0.000313349417410791,
+                "solver_inverse_mass": 0.0388355553150177,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@86",
+                "central_delta_error": 0,
+                "com": [
+                  3.74855828285217,
+                  0.741794228553772
+                ],
+                "damaged": true,
+                "fixture": 0,
+                "inertia": 1832.14929199219,
+                "initial_velocity_error": 0,
+                "mass": 19.2486000061035,
+                "offset_angular_error": 2.06991354473329e-8,
+                "solver_inverse_inertia": 0.000545807066373527,
+                "solver_inverse_mass": 0.0519518293440342,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@88",
+                "central_delta_error": 0,
+                "com": [
+                  -11.501932144165,
+                  -3.40531396865845
+                ],
+                "damaged": true,
+                "fixture": 0,
+                "inertia": 181.051300048828,
+                "initial_velocity_error": 0,
+                "mass": 6.21000003814697,
+                "offset_angular_error": 4.6537663167534e-9,
+                "solver_inverse_inertia": 0.0055232965387404,
+                "solver_inverse_mass": 0.16103059053421,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@115",
+                "central_delta_error": 0,
+                "com": [
+                  -4.47316378909322e-17,
+                  0.114147156476974
+                ],
+                "damaged": false,
+                "fixture": 1,
+                "inertia": 2183.2275390625,
+                "initial_velocity_error": 0,
+                "mass": 13.6507997512817,
+                "offset_angular_error": 1.3797297172824e-8,
+                "solver_inverse_inertia": 0.000458037451608106,
+                "solver_inverse_mass": 0.0732557848095894,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "Airframe",
+                "central_delta_error": 0,
+                "com": [
+                  3.14713501930237,
+                  0.798451602458954
+                ],
+                "damaged": true,
+                "fixture": 1,
+                "inertia": 1301.58361816406,
+                "initial_velocity_error": 0,
+                "mass": 11.4309997558594,
+                "offset_angular_error": 6.76412300476548e-8,
+                "solver_inverse_inertia": 0.000768294848967344,
+                "solver_inverse_mass": 0.0874814093112946,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@158",
+                "central_delta_error": 0,
+                "com": [
+                  -16.6395111083984,
+                  -3.4109582901001
+                ],
+                "damaged": true,
+                "fixture": 1,
+                "inertia": 139.086685180664,
+                "initial_velocity_error": 0,
+                "mass": 2.15179991722107,
+                "offset_angular_error": 8.18782816547348e-9,
+                "solver_inverse_inertia": 0.00718976091593504,
+                "solver_inverse_mass": 0.464727222919464,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "Airframe",
+                "central_delta_error": 0,
+                "com": [
+                  -3.71587729132296e-17,
+                  -0.66415947675705
+                ],
+                "damaged": false,
+                "fixture": 2,
+                "inertia": 5998.4130859375,
+                "initial_velocity_error": 0,
+                "mass": 32.8656005859375,
+                "offset_angular_error": 2.7481187318823e-8,
+                "solver_inverse_inertia": 0.000166710757184774,
+                "solver_inverse_mass": 0.0304269511252642,
+                "torque_delta_error": 4.76837158092103e-8
+              },
+              {
+                "body": "@RigidBody2D@236",
+                "central_delta_error": 0,
+                "com": [
+                  5.02393198013306,
+                  0.6129549741745
+                ],
+                "damaged": true,
+                "fixture": 2,
+                "inertia": 3314.25390625,
+                "initial_velocity_error": 0,
+                "mass": 23.7546005249023,
+                "offset_angular_error": 9.82007789668282e-9,
+                "solver_inverse_inertia": 0.000301727035548538,
+                "solver_inverse_mass": 0.0420971103012562,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@239",
+                "central_delta_error": 0,
+                "com": [
+                  -13.448299407959,
+                  -4.01598644256592
+                ],
+                "damaged": true,
+                "fixture": 2,
+                "inertia": 346.879180908203,
+                "initial_velocity_error": 0,
+                "mass": 8.81999969482422,
+                "offset_angular_error": 2.71632213943995e-9,
+                "solver_inverse_inertia": 0.00288284802809358,
+                "solver_inverse_mass": 0.113378688693047,
+                "torque_delta_error": 1.7881393421515e-8
+              },
+              {
+                "body": "@RigidBody2D@270",
+                "central_delta_error": 0,
+                "com": [
+                  -2.38274391469134e-16,
+                  -0.347161918878555
+                ],
+                "damaged": false,
+                "fixture": 3,
+                "inertia": 16240.203125,
+                "initial_velocity_error": 0,
+                "mass": 60.5726013183594,
+                "offset_angular_error": 2.30591208974507e-8,
+                "solver_inverse_inertia": 0.0000615755852777511,
+                "solver_inverse_mass": 0.0165091138333082,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "Airframe",
+                "central_delta_error": 0,
+                "com": [
+                  5.32039928436279,
+                  0.806990385055542
+                ],
+                "damaged": true,
+                "fixture": 3,
+                "inertia": 9956.71484375,
+                "initial_velocity_error": 0,
+                "mass": 45.4580993652344,
+                "offset_angular_error": 1.40719837310455e-8,
+                "solver_inverse_inertia": 0.000100434735941235,
+                "solver_inverse_mass": 0.021998280659318,
+                "torque_delta_error": 1.19209289661804e-8
+              },
+              {
+                "body": "@RigidBody2D@319",
+                "central_delta_error": 2.38418579101563e-7,
+                "com": [
+                  -16.472297668457,
+                  -3.83032393455505
+                ],
+                "damaged": true,
+                "fixture": 3,
+                "inertia": 792.694152832031,
+                "initial_velocity_error": 0,
+                "mass": 14.5659999847412,
+                "offset_angular_error": 6.91195600754924e-9,
+                "solver_inverse_inertia": 0.00126152054872364,
+                "solver_inverse_mass": 0.0686530247330666,
+                "torque_delta_error": 1.7881393421515e-8
+              }
+            ],
+            "fragment_momentum": [
+              {
+                "angular_error_after_cell_spin_accounting": 0.00149053872155491,
+                "cellular_intrinsic_spin_not_exported": 0.0354050009250641,
+                "collider_count": 14,
+                "debris_cells": 7,
+                "fixture": 0,
+                "fragment_count": 1,
+                "linear_momentum_error": 0.0000152587890625,
+                "mass_error": 6.3948846218409e-14,
+                "rigid_body_count": 2
+              },
+              {
+                "angular_error_after_cell_spin_accounting": 0.00223413155981689,
+                "cellular_intrinsic_spin_not_exported": 0.00827333354949951,
+                "collider_count": 14,
+                "debris_cells": 7,
+                "fixture": 1,
+                "fragment_count": 1,
+                "linear_momentum_error": 0.0000152587890625,
+                "mass_error": 1.77635683940025e-15,
+                "rigid_body_count": 2
+              },
+              {
+                "angular_error_after_cell_spin_accounting": 0.00236077504087007,
+                "cellular_intrinsic_spin_not_exported": 0.0354050009250641,
+                "collider_count": 16,
+                "debris_cells": 7,
+                "fixture": 2,
+                "fragment_count": 1,
+                "linear_momentum_error": 0.0000341196900990326,
+                "mass_error": 0,
+                "rigid_body_count": 2
+              },
+              {
+                "angular_error_after_cell_spin_accounting": 0.00438597336324165,
+                "cellular_intrinsic_spin_not_exported": 0.0667341684103012,
+                "collider_count": 16,
+                "debris_cells": 7,
+                "fixture": 3,
+                "fragment_count": 1,
+                "linear_momentum_error": 0.000030517578125,
+                "mass_error": 3.5527136788005e-14,
+                "rigid_body_count": 2
+              }
+            ],
+            "fragment_second_action": [
+              {
+                "case": "skin_puncture",
+                "emitted_mass": 0.027,
+                "first_impulse_error": 0,
+                "first_torque_impulse_error": 1.19209289661804e-8,
+                "fragment_id": 1,
+                "max_point_velocity_error": 0,
+                "max_release_position_error": 0,
+                "new_parcels": 1,
+                "old_parcels": 7,
+                "original_mass": 6.21,
+                "remaining_mass": 6.183,
+                "scene_body_count": 2,
+                "surviving_fragment": true
+              },
+              {
+                "case": "internal_sever",
+                "emitted_mass": 6.21000000000001,
+                "first_impulse_error": 0,
+                "first_torque_impulse_error": 0,
+                "fragment_id": 1,
+                "max_point_velocity_error": 0,
+                "max_release_position_error": 0,
+                "new_parcels": 119,
+                "old_parcels": 7,
+                "original_mass": 6.21,
+                "remaining_mass": 0,
+                "scene_body_count": 1,
+                "surviving_fragment": false
+              }
+            ],
+            "host_solve_flush_cost": {
+              "max_us": 70884,
+              "p50_us": 148,
+              "p95_us": 401,
+              "samples": 1136
+            },
+            "intact_trim": [
+              {
+                "finite": true,
+                "fixture": 0,
+                "fragment_count": 0,
+                "mass": 25.7495994567871,
+                "max_displacement": 0,
+                "max_rotation": 0,
+                "pressure": 18.3343668672782,
+                "steps": 120
+              },
+              {
+                "finite": true,
+                "fixture": 1,
+                "fragment_count": 0,
+                "mass": 13.6507997512817,
+                "max_displacement": 0,
+                "max_rotation": 0,
+                "pressure": 6.50726684396925,
+                "steps": 120
+              },
+              {
+                "finite": true,
+                "fixture": 2,
+                "fragment_count": 0,
+                "mass": 32.8656005859375,
+                "max_displacement": 0,
+                "max_rotation": 0,
+                "pressure": 19.4598947368421,
+                "steps": 120
+              },
+              {
+                "finite": true,
+                "fixture": 3,
+                "fragment_count": 0,
+                "mass": 60.5726013183594,
+                "max_displacement": 0,
+                "max_rotation": 0,
+                "pressure": 30.6955732694204,
+                "steps": 120
+              }
+            ],
+            "invalid_reconstruction": [
+              {
+                "accepted": false,
+                "case": "opaque_extra_field",
+                "reason": "session_fields",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "nonfinite_pressure",
+                "reason": "session_force_controls",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "missing_physical_fragment",
+                "reason": "fragment_motion_roster_mismatch",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "invalid_gear_pose",
+                "reason": "session_requires_bounded_plain_values",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "invalid_native_custody",
+                "reason": "native_restore_refused:save_current_value",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "valid_native_below_physical_admission",
+                "reason": "fragment_physical_capacity_or_inertia",
+                "scene_body_count_after": 4,
+                "scene_body_count_before": 4,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "valid_spin_derived_velocity_overflow",
+                "reason": "parent_physical_capacity_or_inertia",
+                "scene_body_count_after": 1,
+                "scene_body_count_before": 1,
+                "unchanged": true
+              },
+              {
+                "accepted": false,
+                "case": "valid_origin_derived_position_overflow",
+                "reason": "derived_parcel_placement_outside_persistence_bounds",
+                "scene_body_count_after": 1,
+                "scene_body_count_before": 1,
+                "unchanged": true
+              }
+            ],
+            "passed": true,
+            "qualification": "cloud neutral-force host; application-state reconstruction; no solver-continuation or owner flight-feel acceptance",
+            "reset_cycles": 32,
+            "schema": "cybersand-airframe-host-physics-v1",
+            "world_replacement_cycles": 8
+          }
+        }
+      ],
+      "campaigns": [
+        {
+          "status": "passed",
+          "source_commit": "ea41c24f572ae6bab6e4527780820bc58f21c462",
+          "platform": "Windows-2022Server-10.0.20348-SP0",
+          "engine": "4.7.stable.official.5b4e0cb0f",
+          "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+          "native_sha256": "a568636620f4f8b651909d172d5352c30fc2c72529abc468ca7004aef22b33b5",
+          "stage_receipt_sha256": "fe409ee706cdfa83d86a6732e0b865d742f892f5a949cbf8f88a02b7de5f27c2",
+          "suites": [
+            {
+              "suite": "native_bridge",
+              "status": "passed",
+              "exit_code": 0,
+              "seconds": 6.860997899999973,
+              "errors": []
+            },
+            {
+              "suite": "session_codec",
+              "status": "passed",
+              "exit_code": 0,
+              "seconds": 1.7145450999999525,
+              "errors": []
+            },
+            {
+              "suite": "crash_physics",
+              "status": "passed",
+              "exit_code": 0,
+              "seconds": 0.670164399999976,
+              "errors": []
+            },
+            {
+              "suite": "host_physics",
+              "status": "passed",
+              "exit_code": 0,
+              "seconds": 9.776007600000014,
+              "errors": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

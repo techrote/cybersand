@@ -278,9 +278,23 @@ func _update_readouts() -> void:
 		for child: Node in body.get_children():
 			if child is CollisionShape2D:
 				colliders += 1
-	metrics.text = "Stage  %s\nCOM  (%+.2f, %+.2f)\nExact colliders  %d / 128\nMaterial: body %d · fragments %d\nPending debris %d · returned %d\nDamage %.0f µs · aero rebuild %.0f µs" % [
-		str(s.crash_stage).replace("_", " "), com.x, com.y, colliders, int(ledger.airframe_cells), int(ledger.fragment_cells),
-		int(ledger.debris_cells), int(ledger.returned_cells), float(host.damage_microseconds), float(host.aero.rebuild_microseconds)]
+	var native_colliders: int = s.rectangles.size()
+	for fragment: Dictionary in s.fragments:
+		native_colliders += fragment.rectangles.size()
+	var left_control := 0.0
+	var right_control := 0.0
+	for surface: Dictionary in host.aero.surfaces:
+		if int(surface.kind) == 3:
+			if int(surface.side) < 0:
+				left_control += float(surface.control_authority)
+			elif int(surface.side) > 0:
+				right_control += float(surface.control_authority)
+	var sample: Dictionary = host.native.forces(host.pressure, host.control)
+	metrics.text = "Stage  %s\nCOM  (%+.2f, %+.2f)\nNative colliders  %d / 128 · gear %d\nLift %.1f · drag %.1f\nAileron authority L/R  %.2f / %.2f\nMaterial: body %d · fragments %d\nPending debris %d · returned %d\nDamage %.0f µs · aero rebuild %.0f µs" % [
+		str(s.crash_stage).replace("_", " "), com.x, com.y, native_colliders, maxi(0, colliders - native_colliders),
+		Vector2(sample.lift).length(), Vector2(sample.drag).length(), left_control, right_control,
+		int(ledger.airframe_cells), int(ledger.fragment_cells), int(ledger.debris_cells), int(ledger.returned_cells),
+		float(host.damage_microseconds), float(host.aero.rebuild_microseconds)]
 	var reason := str(host.last_result.get("reason", "")).replace("_", " ")
 	status.text = "%s  ·  %s\nClick the airframe to puncture · R reset · Space pause · Q / E control" % [
 		"RUNNING" if host.running else "PAUSED", reason.left(110)]
@@ -332,9 +346,10 @@ func _capture(path: String) -> void:
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
 	var result := image.save_png(path)
-	print("AIRFRAME_RENDER_RESULT=" + JSON.stringify({"status": "passed" if result == OK else "failed",
+	var capture_ok := result == OK and PhysicsServer2D.get_class() == "RapierPhysicsServer2D" and int(host.structure.ledger.cell_error) == 0 and host.fragments.size() == 1
+	print("AIRFRAME_RENDER_RESULT=" + JSON.stringify({"status": "passed" if capture_ok else "failed",
 		"width": image.get_width(), "height": image.get_height(), "path": path,
 		"actual_server": PhysicsServer2D.get_class(), "renderer": RenderingServer.get_current_rendering_method(),
 		"material_error": host.structure.ledger.cell_error, "fragments": host.fragments.size(),
 		"physical_owner_acceptance": false}))
-	get_tree().quit(0 if result == OK else 1)
+	get_tree().quit(0 if capture_ok else 1)

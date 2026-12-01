@@ -34,7 +34,7 @@ def main():
     if args.capture: suites=["capture"]
     for suite in suites:
         if suite=="capture":
-            command=[str(engine),"--path",str(project),"--rendering-method","gl_compatibility","--","--capture="+str(out/"evaluator.png")]
+            command=[str(engine),"--path",str(project),"--rendering-method","gl_compatibility","--audio-driver","Dummy","--","--capture="+str(out/"evaluator.png")]
         else:
             command=[str(engine),"--headless","--path",str(project),"--script","res://tests/airframe_lab/test_"+suite+".gd"]
         start=time.perf_counter()
