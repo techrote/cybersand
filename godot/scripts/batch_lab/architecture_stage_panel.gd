@@ -654,12 +654,18 @@ func _describe_snap_candidate(index: int) -> void:
 %d declared clearance(s) checked by search. Proposal only; inspect the fresh native preview before approval." % [pose.transform,str(pose.origin),extent.x,extent.y,candidate.contact.cell_count,module.clearances.size()]
 	if is_instance_valid(snap_button): snap_button.disabled=authoring_busy()
 
-func inspect_snap_targets() -> void:
-	if _harvesting or _building_starters or _actions().busy(): _note("Wait for the current native action."); return
+func inspect_snap_targets() -> bool:
+	if _harvesting or _building_starters or _actions().busy(): _note("Wait for the current native action."); return false
 	var epoch:=_epoch
+	var selection_before: Dictionary=_match_review_inputs()
 	var captured: Dictionary=await session.inspect_region(_region())
-	if epoch!=_epoch: return
-	if not _result(captured): return
+	if epoch!=_epoch: return false
+	if _match_review_inputs()!=selection_before:
+		snap_status.text="Native inspection finished for earlier choices. Your newer workspace, target and placement controls have been kept; inspect again when ready."
+		_clear_next_parts(snap_status.text)
+		_note(snap_status.text)
+		return false
+	if not _result(captured): return false
 	var previous_target:=_snap_target_preference.duplicate()
 	_snap_inventory=session.connection_targets()
 	_clear_next_parts("Native targets refreshed. Choose a target and find compatible library parts.")
@@ -675,6 +681,7 @@ func inspect_snap_targets() -> void:
 	snap_status.text="%d contact descriptor(s) rechecked against the current native snapshot. This verifies contact material cells, not the whole part or physical support. %d omitted revision(s)." % [target_connector.item_count,_snap_inventory.get("omissions",[]).size()]
 	if target_connector.item_count>0: _describe_snap_target()
 	_refresh_result_views(true)
+	return true
 
 func find_snap_poses() -> void:
 	_invalidate_snap_poses()
@@ -879,8 +886,8 @@ func inspect_next_parts() -> void:
 	tabs.current_tab=0
 	_snap_toggle.button_pressed=true
 	var previous_target:=_snap_target_preference.duplicate()
-	await inspect_snap_targets()
-	if not _snap_inventory.get("ok",false): return
+	var inspected_ok: bool=await inspect_snap_targets()
+	if not inspected_ok or not _snap_inventory.get("ok",false): return
 	var preferred:=-1
 	for index: int in _snap_inventory.get("targets",[]).size():
 		var target: Dictionary=_snap_inventory.targets[index]
@@ -955,7 +962,12 @@ func _match_review_inputs() -> Dictionary:
 	if target_connector.selected>=0 and target_connector.selected<_snap_inventory.get("targets",[]).size():
 		var descriptor: Dictionary=_snap_inventory.targets[target_connector.selected]
 		target={"instance":descriptor.module_instance,"connector":descriptor.id}
-	return {"workspace_tab":tabs.current_tab,"module_sha256":_selected_content,"query":search.text,"filter":part_filter.selected,"source":source,"target":target,
+	var selected_candidates: Array=[]
+	for index: int in snap_list.get_selected_items():
+		var candidate: Dictionary={}
+		if index>=0 and index<_snap_candidates.size(): candidate=_snap_candidates[index].duplicate(true)
+		selected_candidates.append({"index":index,"candidate":candidate})
+	return {"workspace_tab":tabs.current_tab,"module_sha256":_selected_content,"query":search.text,"filter":part_filter.selected,"source":source,"target":target,"selected_candidates":selected_candidates,
 		"region":Compiler.rect_array(_region()),"origin":[origin_fields[0].value,origin_fields[1].value],"transform":transform.selected,
 		"palette":palette.text,"variation":[seed.value,keep.value],"repeat":[columns.value,rows.value,gap.value]}
 

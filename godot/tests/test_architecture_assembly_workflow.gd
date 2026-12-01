@@ -221,6 +221,47 @@ func verify_next_part_route() -> void:
 	panel.origin_fields[1].value=150
 	await panel.inspect_next_parts()
 	if not choose_gallery_match(): return
+	var inspection_before: Dictionary=await wb.capture_batch_source(region)
+	var inspection_plan: String=Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())
+	var inspection_done: Array=[false]
+	var original_inspection_target: int=panel.target_connector.selected
+	if not check(panel.target_connector.item_count>1,"native next-part inspection exposes distinct selectable targets"): return
+	var later_inspection_target: int=(original_inspection_target+1)%panel.target_connector.item_count
+	var interrupted_inspection:=func() -> void:
+		await panel.inspect_next_parts()
+		inspection_done[0]=true
+	interrupted_inspection.call()
+	panel.target_connector.select(later_inspection_target)
+	panel.target_connector.item_selected.emit(later_inspection_target)
+	panel.origin_fields[0].value=333
+	panel.tabs.current_tab=1
+	await until(func() -> bool: return inspection_done[0] and not panel.authoring_busy(),"changed target inspection retires")
+	check(panel.target_connector.selected==later_inspection_target and int(panel.origin_fields[0].value)==333 and panel.tabs.current_tab==1 and panel._next_part_result.is_empty(),"completed target inspection preserves newer target, destination and workspace choices")
+	check(Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())==inspection_plan and (await wb.capture_batch_source(region)).config.source_cells==inspection_before.config.source_cells,"interrupted target inspection preserves the admitted plan and every native cell")
+	panel.origin_fields[0].value=332
+	panel.target_connector.select(original_inspection_target)
+	panel.target_connector.item_selected.emit(original_inspection_target)
+	await panel.inspect_next_parts()
+	if not choose_gallery_match(): return
+	adversarial.append({"case":"target-inspection-choices-changed","native_writes":0,"recovery":"retain newer workspace, target and destination; explicitly inspect again"})
+	await panel.review_next_part_match()
+	if not check(not panel.snap_list.get_selected_items().is_empty(),"real match review provides a selected candidate pose for the inspection challenge"): return
+	var poses_before_inspection: Array=panel._snap_candidates.duplicate(true)
+	var pose_request_before_inspection: Dictionary=panel._snap_request.duplicate(true)
+	var candidate_inspection_done: Array=[false]
+	var candidate_inspection:=func() -> void:
+		await panel.inspect_next_parts()
+		candidate_inspection_done[0]=true
+	candidate_inspection.call()
+	panel.snap_list.deselect_all()
+	await until(func() -> bool: return candidate_inspection_done[0] and not panel.authoring_busy(),"changed candidate inspection retires")
+	check(panel.snap_list.get_selected_items().is_empty() and panel._snap_candidates==poses_before_inspection and panel._snap_request==pose_request_before_inspection and panel._next_part_result.is_empty(),"target inspection preserves the owner's later candidate deselection and existing pose controls")
+	check(Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())==inspection_plan and (await wb.capture_batch_source(region)).config.source_cells==inspection_before.config.source_cells,"candidate-selection recovery preserves the admitted plan and every native cell")
+	panel.search.text=""
+	panel._refresh_modules()
+	await panel.inspect_next_parts()
+	if not choose_gallery_match(): return
+	adversarial.append({"case":"candidate-selection-changed-during-inspection","native_writes":0,"recovery":"retain candidate controls and later selection; explicitly inspect again"})
 	check(panel._next_part_result.scan_cells<=262144 and panel._next_part_result.attempts<=32,"next-part matching stays within its finite scan envelope")
 	check(panel.next_parts_summary.text.contains("UNAPPROVED"),"library suggestions explicitly carry no native approval")
 	var before_review: Dictionary=await wb.capture_batch_source(region)

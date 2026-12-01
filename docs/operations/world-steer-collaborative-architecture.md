@@ -156,13 +156,16 @@ labels these **UNEXECUTED TEMPLATE** because their material geometry comes from
 the bounded code-authored recipes. This action performs no native World writes
 and does not pretend to harvest a completed construction.
 
-For native evidence from the packaged qualification, use **Import library…** and
-choose `architecture-evidence\collaborative\catalogue\curated-library-v2.json`
-inside the extracted evaluator. Imported content retains its
-exact module hashes and historical provenance. Its current-session observation
-flags start false. An exact identity placement and complete native readback can
-establish new observation for that content. A palette, mirror, overlap or changed
-empty space must not be mistaken for an exact replay of the original manifest.
+An optional import is available only when you separately obtained a full
+Architecture evidence bundle. Use **Import library…** with that bundle's
+`architecture-evidence\collaborative\catalogue\curated-library-v2.json` and consult
+its own qualified source and decision packet. This file is **not included** in
+the focused WORKFLOW-003 evaluator; **Add curated templates** is the included
+first-use route. Imported content retains its exact module hashes and historical
+provenance. Its current-session observation flags start false. An exact identity
+placement and complete native readback can establish new observation for that
+content. A palette, mirror, overlap or changed empty space must not be mistaken
+for an exact replay of the original manifest.
 
 **Build 8 starter parts** remains available and really constructs the original
 eight parts in private native Batch Worlds before harvesting their readbacks.
