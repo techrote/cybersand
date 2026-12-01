@@ -35,6 +35,10 @@ var _spring: HSlider
 var _damping: HSlider
 var _travel: HSlider
 var _wheel_count: OptionButton
+var _wheel_note: Label
+var _rest_label: Label
+var _zoom_slider: HSlider
+var _preferred_wheel_count: int = 4
 var _status: Label
 var _metrics: Dictionary = {}
 var _paused: bool = true
@@ -56,12 +60,20 @@ var _ui_clock: float = 0.0
 
 func _ready() -> void:
 	_parse_arguments()
+	if not _capture_path.is_empty() and DisplayServer.get_name() == "headless":
+		push_error("Track Lab capture requires a graphical display. Use Xvfb on Linux or a normal Windows desktop; headless physics runs cannot produce this screenshot.")
+		print("TRACK_LAB_CAPTURE " + JSON.stringify({"path":_capture_path,"error":ERR_UNAVAILABLE,"reason":"graphical_display_required","physical_owner_qualification":false}))
+		get_tree().quit(2)
+		return
 	_build_theme()
 	_build_ui()
 	_reset_fixture()
 	if not _capture_path.is_empty():
-		_paused = false
-		_update_pause()
+		if _fixture.initialized and str(_fixture.failure).is_empty():
+			_paused = false
+			_update_pause()
+		else:
+			_request_capture()
 
 func _parse_arguments() -> void:
 	for argument: String in OS.get_cmdline_user_args():
@@ -206,6 +218,7 @@ func _build_ui() -> void:
 	var zoom_label := _label("Zoom", 14, MUTED)
 	transport.add_child(zoom_label)
 	var zoom := HSlider.new()
+	_zoom_slider = zoom
 	zoom.min_value = 2.0
 	zoom.max_value = 7.0
 	zoom.step = 0.1
@@ -241,7 +254,16 @@ func _build_ui() -> void:
 	_spring = _slider(suspension, "Spring / station", 35.0, 240.0, 110.0, 1.0)
 	_damping = _slider(suspension, "Damping / station", 2.0, 40.0, 16.0, 0.5)
 	_travel = _slider(suspension, "Travel · cells", 5.0, 18.0, 10.0, 0.5)
-	_wheel_count = _selector(suspension, "ROAD WHEELS", ["2", "4", "6", "8"], "4")
+	_rest_label = _label("Unloaded extension: 7.0 cells", 13, MUTED)
+	suspension.add_child(_rest_label)
+	_travel.value_changed.connect(func(value: float) -> void: _rest_label.text = "Unloaded extension: %.1f cells" % minf(7.0,value*0.7))
+	_wheel_count = _selector(suspension, "ROAD WHEELS / SUPPORT STATIONS", ["2", "4", "6"], "4")
+	_wheel_count.item_selected.connect(func(_index: int) -> void:
+		if Fixture.ARCHITECTURES[_architecture] != "articulated": _preferred_wheel_count = int(_selected(_wheel_count))
+	)
+	_wheel_note = _label("Count applies to the selected support model.", 12, MUTED)
+	_wheel_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	suspension.add_child(_wheel_note)
 	suspension.add_child(_button("Apply tuning & reset", _schedule_reset))
 	suspension.add_child(_label("6 mass · 40 × 10 cells · 46 cells/s\n220 force · 8,000 power · gravity 156", 13, MUTED))
 	var damage := _card(sidebar, "BOUNDED DAMAGE & DISTURBANCE")
@@ -259,6 +281,7 @@ func _build_ui() -> void:
 	_status = _label("Preparing common fixture…", 14, CYAN)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sidebar.add_child(_status)
+	sidebar.move_child(_status,0)
 	var scope := _label("Static terrain coefficients are authored laboratory parameters. Normal loads may be model estimates. No deformable soil, weapon systems or vehicle integration is simulated here.", 13, MUTED)
 	scope.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sidebar.add_child(scope)
@@ -314,21 +337,24 @@ func _schedule_reset() -> void:
 
 func _reset_fixture() -> void:
 	_reset_pending = false
+	_sync_wheel_selector()
+	for value: Label in _metrics.values(): value.text = "—"
 	if is_instance_valid(_fixture):
 		_fixture.shutdown()
 		_fixture.free()
 	_fixture = Fixture.new()
 	add_child(_fixture)
-	var overrides: Dictionary = {"spring_rate":_spring.value, "damping":_damping.value, "travel":_travel.value, "wheel_count":int(_selected(_wheel_count))}
+	var overrides: Dictionary = {"spring_rate":_spring.value, "damping":_damping.value, "travel":_travel.value, "rest_length":minf(7.0,_travel.value*0.7), "wheel_count":int(_selected(_wheel_count))}
 	var result: Error = _fixture.configure(Fixture.ARCHITECTURES[_architecture], _selected(_course), _selected(_material), overrides)
 	if result != OK:
 		_paused = true
-		_status.text = "Fixture refused: %s. Selected Rapier and exact project runtime are required." % error_string(result)
+		_status.text = "Fixture refused: %s.\n%s" % [error_string(result),str(_fixture.failure) if not str(_fixture.failure).is_empty() else "Check the selected runtime and suspension parameters."]
 		_status.add_theme_color_override("font_color", Color("f58c87"))
 		_update_pause()
 		return
 	for _index: int in range(180):
-		_fixture.advance({"left":0.0, "right":0.0, "brake":0.0})
+		var settled_row: Dictionary = _fixture.advance({"left":0.0, "right":0.0, "brake":0.0})
+		if not str(settled_row.get("fault","")).is_empty(): break
 	_elapsed = 0
 	_accumulator = 0.0
 	_history.clear()
@@ -339,9 +365,21 @@ func _reset_fixture() -> void:
 		_arch_buttons[index].button_pressed = index == _architecture
 	_status.text = "180 settling ticks complete.\n%s · %s · %s\nChoose Run or press a manual drive key." % [TITLES[_architecture], _selected(_course).replace("_", " "), _selected(_material).replace("_", " ")]
 	_status.add_theme_color_override("font_color", CYAN)
+	if not str(_fixture.failure).is_empty():
+		_status.text = "Observed settling failure: " + str(_fixture.failure) + "\nReset or change the authored tuning to compare."
+		_status.add_theme_color_override("font_color",Color("f58c87"))
 	_update_pause()
 	_refresh_metrics()
 	_world.queue_redraw()
+	if not str(_fixture.failure).is_empty() and not _capture_path.is_empty(): _request_capture()
+
+func _sync_wheel_selector() -> void:
+	var fixed_reference: bool = Fixture.ARCHITECTURES[_architecture] == "articulated"
+	_wheel_count.disabled = fixed_reference
+	var desired: int = 4 if fixed_reference else _preferred_wheel_count
+	for index: int in range(_wheel_count.item_count):
+		if int(_wheel_count.get_item_metadata(index)) == desired: _wheel_count.select(index)
+	_wheel_note.text = "Articulated reference fixes four physical wheels and 32 links." if fixed_reference else "Count applies to the selected support model."
 
 func _select_architecture(index: int) -> void:
 	_architecture = index
@@ -385,12 +423,10 @@ func _process(delta: float) -> void:
 				_status.text = "Observed failure: " + str(row.fault) + "\nReset to reproduce from identical conditions."
 				_status.add_theme_color_override("font_color", Color("f58c87"))
 				_update_pause()
+				if not _capture_path.is_empty(): _request_capture()
 				break
 			if not _capture_path.is_empty() and _elapsed >= 240 and not _capture_queued:
-				_capture_queued = true
-				_paused = true
-				_update_pause()
-				call_deferred("_capture")
+				_request_capture()
 				break
 	_ui_clock += delta
 	if _ui_clock >= 0.10:
@@ -399,7 +435,7 @@ func _process(delta: float) -> void:
 	if _world != null: _world.queue_redraw()
 
 func _refresh_metrics() -> void:
-	if not is_instance_valid(_fixture) or _fixture.latest.is_empty(): return
+	if not is_instance_valid(_fixture) or not _fixture.latest.has("velocity"): return
 	var row: Dictionary = _fixture.latest
 	_metrics.time.text = "%5.2f s · %d ticks" % [_elapsed * Fixture.DT, _elapsed]
 	_metrics.speed.text = "%6.2f cells/s" % Vector2(row.velocity).x
@@ -447,8 +483,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _stage_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP: _zoom = minf(7.0, _zoom + 0.2)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: _zoom = maxf(2.0, _zoom - 0.2)
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP: _zoom_slider.value = minf(7.0, _zoom + 0.2)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: _zoom_slider.value = maxf(2.0, _zoom - 0.2)
 
 func draw_world(canvas: Node2D) -> void:
 	var size: Vector2 = Vector2(_view.size)
@@ -527,14 +563,22 @@ func _draw_chart(canvas: Node2D, size: Vector2, font: Font) -> void:
 	canvas.draw_polyline(speed_points,CYAN,1.6,true)
 	canvas.draw_polyline(slip_points,AMBER,1.2,true)
 
+func _request_capture() -> void:
+	if _capture_queued: return
+	_capture_queued = true
+	_paused = true
+	_update_pause()
+	call_deferred("_capture")
+
 func _capture() -> void:
 	_refresh_metrics()
 	_world.queue_redraw()
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var result: Error = get_viewport().get_texture().get_image().save_png(_capture_path)
-	print("TRACK_LAB_CAPTURE " + JSON.stringify({"path":_capture_path,"error":int(result),"architecture":Fixture.ARCHITECTURES[_architecture],"course":_selected(_course),"script_ticks":_elapsed,"settle_ticks":180,"physical_owner_qualification":false}))
-	if _quit_after_capture: get_tree().quit(0 if result == OK else 1)
+	var fault: String = str(_fixture.failure) if is_instance_valid(_fixture) else "missing_fixture"
+	print("TRACK_LAB_CAPTURE " + JSON.stringify({"path":_capture_path,"error":int(result),"architecture":Fixture.ARCHITECTURES[_architecture],"course":_selected(_course),"script_ticks":_elapsed,"settle_ticks":mini(180,int(_fixture.tick_count)),"fault":fault,"reached_requested_ticks":_elapsed>=240,"physical_owner_qualification":false}))
+	if _quit_after_capture: get_tree().quit(0 if result == OK and fault.is_empty() and _elapsed>=240 else 1)
 
 func _exit_tree() -> void:
 	if is_instance_valid(_fixture): _fixture.shutdown()

@@ -176,7 +176,7 @@ func step(dt: float, command: Dictionary) -> Array[Dictionary]:
 		if not apply_forces: row["traction_applied"] = 0.0
 		row.erase("support_body")
 		_rows.append(row)
-		applied_sum += absf(applied)
+		applied_sum += absf(float(row.traction_applied))
 	var force_residual: float = (force_sum + Vector2.DOWN * weight).length()
 	if not wants_motion and not pending.is_empty() and not _thrown and _transport_velocity.length() < 0.03 and absf(_transport_omega) < 0.003 and force_residual < weight * 0.03 and absf(torque_sum) < weight * 0.1:
 		_quiet_ticks += 1
@@ -237,9 +237,9 @@ func damage(kind: String) -> void:
 	_wake_pending = true
 	match kind:
 		"lost_wheel": _lost_bin = _samples - 2
-		"suspension": _spring_scale = 0.35
+		"suspension", "damaged_suspension": _spring_scale = 0.35
 		"thrown_track": _thrown = true
-		"traction": _traction_scale = 0.35
+		"traction", "reduced_traction": _traction_scale = 0.35
 		"repair":
 			_lost_bin = -1
 			_spring_scale = 1.0

@@ -11,6 +11,10 @@ static func cases(suite: String = "full") -> Array[Dictionary]:
 	var hill: Dictionary = _case("hill_hold_descent","gentle_slope","hold",900)
 	hill.overrides = {"spawn":Vector2(270,126)}
 	result.append(hill)
+	for ground: String in ["step","rubble","bumps","ditch","drop"]:
+		var trial: Dictionary = _case("beveled_"+ground,ground,"drive",900)
+		trial.overrides = {"nose_bevel":4.0}
+		result.append(trial)
 	for material: String in Terrain.MATERIALS:
 		if material == "rock": continue
 		var trial: Dictionary = _case("traction_"+material,"flat","drive",900)

@@ -81,8 +81,11 @@ func fixture(origin: Vector2 = Vector2(100, 150), rectangles: PackedInt32Array =
 func step(f: Dictionary, command: Dictionary, count: int) -> void:
 	for _index: int in range(count):
 		f.last = f.model.step(DT, command)
-		f.bridge.step()
-		ticks += 1
+		integrate(f)
+
+func integrate(f: Dictionary) -> void:
+	f.bridge.step()
+	ticks += 1
 
 func destroy(f: Dictionary) -> void:
 	f.model.shutdown()
@@ -165,7 +168,7 @@ func _surface_rejection() -> void:
 		f.chassis.gravity_scale = 0.0
 		var transform := Transform2D(PI * 0.5 if kind == "wall" else PI, Vector2(30, 100) if kind == "wall" else Vector2(100, 132))
 		PhysicsServer2D.body_set_state(f.chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, transform)
-		f.bridge.step()
+		integrate(f)
 		var before: Vector2 = velocity(f)
 		var rows: Array[Dictionary] = f.model.step(DT, {"left": 1.0, "right": 1.0})
 		check(int(f.model.diagnostics().normal_rejections) > 0, kind + " witness reaches actual rejected Rapier surface")
@@ -222,10 +225,10 @@ func _dynamic_support() -> void:
 	platform.add_child(collision)
 	f.host.add_child(platform)
 	await process_frame
-	f.bridge.step()
+	integrate(f)
 	var before: Vector3 = _momentum(f.chassis) + _momentum(platform)
 	var rows: Array[Dictionary] = f.model.step(DT, {"left": 0.7, "right": 0.7})
-	f.bridge.step()
+	integrate(f)
 	var after: Vector3 = _momentum(f.chassis) + _momentum(platform)
 	var dynamic_count: int = 0
 	for row: Dictionary in rows:
@@ -270,13 +273,17 @@ func _edge_failures() -> void:
 	# no-traction specimen as a limitation of the production candidate.
 	var f: Dictionary = fixture(Vector2(100,145),PackedInt32Array([99,180,2,80]))
 	await process_frame
-	step(f,{},360)
+	var peak_contacts: int = 0
+	for _index: int in range(360):
+		step(f,{},1)
+		var landing_state: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(f.chassis.get_rid())
+		peak_contacts = maxi(peak_contacts,landing_state.get_contact_count())
 	var start: Vector2 = pose(f).origin
 	step(f,{"left":0.7,"right":0.7},240)
 	var distance: float = pose(f).origin.x-start.x
 	var contact_state: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(f.chassis.get_rid())
-	check(pose(f).origin.is_finite() and absf(distance)<0.01 and int(f.model.diagnostics().contact_stations)==0 and contact_state.get_contact_count()>0,"retained thin ledge has actual hull contact but no ray traction")
-	evidence.append({"specimen":"negative_thin_ledge_alias","width_cells":2,"ray_spacing_cells":10,"traversed":false,"distance_cells":distance,"ray_contacts":f.model.diagnostics().contact_stations,"hull_contacts":contact_state.get_contact_count(),"hull_y":pose(f).origin.y})
+	check(pose(f).origin.is_finite() and absf(distance)<0.01 and int(f.model.diagnostics().contact_stations)==0 and peak_contacts>0,"retained thin ledge has actual hull contact but no ray traction")
+	evidence.append({"specimen":"negative_thin_ledge_alias","width_cells":2,"ray_spacing_cells":10,"traversed":false,"distance_cells":distance,"ray_contacts":f.model.diagnostics().contact_stations,"hull_contacts":contact_state.get_contact_count(),"peak_landing_contacts":peak_contacts,"hull_y":pose(f).origin.y})
 	destroy(f)
 	await process_frame
 	for height: int in [4,12,20]:

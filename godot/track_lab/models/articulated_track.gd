@@ -348,8 +348,8 @@ func damage(kind: String) -> void:
 				var joint: Joint2D = _joints[0]
 				_joints.remove_at(0)
 				joint.free()
-		"suspension": _spring_scale = 0.35
-		"traction": _traction_scale = 0.35
+		"suspension", "damaged_suspension": _spring_scale = 0.35
+		"traction", "reduced_traction": _traction_scale = 0.35
 		"thrown_track":
 			if not _thrown and not _pins.is_empty():
 				_thrown = true

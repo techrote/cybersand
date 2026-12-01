@@ -60,8 +60,17 @@ func configure(architecture_id: String, course_id: String, material_id: String =
 	material.friction = 0.15
 	material.bounce = 0.0
 	chassis.physics_material_override = material
-	var shape := RectangleShape2D.new()
-	shape.size = cfg.chassis_size
+	var shape: Shape2D
+	var bevel: float = clampf(float(cfg.get("nose_bevel",0.0)),0.0,float(cfg.chassis_size.y)*0.5)
+	if bevel > 0.0:
+		var polygon := ConvexPolygonShape2D.new()
+		var half: Vector2 = Vector2(cfg.chassis_size)*0.5
+		polygon.points = PackedVector2Array([Vector2(-half.x,-half.y),Vector2(half.x,-half.y),Vector2(half.x,half.y-bevel),Vector2(half.x-bevel,half.y),Vector2(-half.x+bevel,half.y),Vector2(-half.x,half.y-bevel)])
+		shape = polygon
+	else:
+		var rectangle := RectangleShape2D.new()
+		rectangle.size = cfg.chassis_size
+		shape = rectangle
 	var collider := CollisionShape2D.new()
 	collider.shape = shape
 	chassis.add_child(collider)
@@ -81,6 +90,10 @@ func configure(architecture_id: String, course_id: String, material_id: String =
 	initial_assembly = _assembly_identity()
 	if absf(float(initial_assembly.mass)-float(cfg.mass_total)) > 0.0001:
 		failure = "assembly_mass_mismatch"
+		return ERR_INVALID_DATA
+	var reference_inertia: float = float(cfg.mass_total)*(cfg.chassis_size.x**2+cfg.chassis_size.y**2)/12.0
+	if Vector2(initial_assembly.com_offset_from_spawn).length()>0.001 or absf(float(initial_assembly.explicit_assembly_inertia)-reference_inertia)>0.01:
+		failure = "assembly_com_or_inertia_mismatch"
 		return ERR_INVALID_DATA
 	bridge = Bridge.new()
 	var result: Error = bridge.initialize(get_world_2d().space,assembly,sizes)
@@ -108,15 +121,22 @@ func advance(command: Dictionary) -> Dictionary:
 	var max_speed: float = 0.0
 	var max_angular: float = 0.0
 	for body: RigidBody2D in assembly:
-		if not is_instance_valid(body): continue
+		if not is_instance_valid(body):
+			failure = "missing_assembly_body"
+			continue
 		var state: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
-		if state == null: continue
+		if state == null:
+			failure = "missing_direct_state"
+			continue
 		solver_contacts += state.get_contact_count()
 		sleeping += int(state.sleeping)
 		max_speed = maxf(max_speed,state.linear_velocity.length())
 		max_angular = maxf(max_angular,absf(state.angular_velocity))
 		if not state.transform.origin.is_finite() or not state.linear_velocity.is_finite() or not is_finite(state.angular_velocity): failure = "nonfinite_body"
 	var slip_sum: float = 0.0
+	var command_error_sum: float = 0.0
+	var command_target: float = 0.0 if bounded.brake > 0.0 else (bounded.left+bounded.right)*0.5*float(cfg.max_speed)
+	var command_active: bool = absf(command_target)>0.0001 or bounded.brake>0.0
 	var total_load: float = 0.0
 	var traction: float = 0.0
 	var count: int = 0
@@ -128,6 +148,13 @@ func advance(command: Dictionary) -> Dictionary:
 		count += 1
 		total_load += load_value
 		slip_sum += absf(float(row.get("slip",0.0)))
+		var relative_speed: float = float(row.get("relative_speed",0.0))
+		var command_error: float = (command_target-relative_speed)/maxf(1.0,maxf(absf(command_target),absf(relative_speed))) if command_active else 0.0
+		row["common_commanded_speed"] = command_target
+		row["command_speed_error"] = command_error
+		row["command_speed_error_active"] = command_active
+		row["observation_phase"] = "pre_step_contact; previous_solver_impulse_for_physical_contacts"
+		command_error_sum += absf(command_error)
 		traction += absf(float(row.get("traction_requested",0.0)))
 		var travel: float = float(row.get("suspension_fraction",row.get("compression_ratio",1.0-clampf(float(row.get("extension",row.get("suspension_extension",cfg.travel)))/float(cfg.travel),0.0,1.0))))
 		travel_sum += travel
@@ -137,7 +164,7 @@ func advance(command: Dictionary) -> Dictionary:
 	latest = {"tick":tick_count,"time":tick_count*DT,"position":transform.origin,
 		"velocity":velocity,"pitch":transform.get_rotation(),"angular_velocity":omega,
 		"left":bounded.left,"right":bounded.right,"brake":bounded.brake,
-		"slip_abs_mean":slip_sum/maxi(count,1),"footprint_contacts":count,
+		"slip_abs_mean":slip_sum/maxi(count,1),"command_speed_error_abs_mean":command_error_sum/maxi(count,1),"command_speed_error_active":command_active,"footprint_contacts":count,
 		"solver_contact_points":solver_contacts,"normal_load":total_load,
 		"traction_requested_abs":traction,"suspension_fraction_mean":travel_sum/maxi(count,1),
 		"suspension_saturated":saturated,"sleeping_bodies":sleeping,
@@ -145,7 +172,7 @@ func advance(command: Dictionary) -> Dictionary:
 		"mechanics_us":mechanics_us,"solver_us":bridge.last_step_time_ms()*1000.0,
 		"flush_us":bridge.last_flush_time_ms()*1000.0,"total_tick_us":Time.get_ticks_usec()-start,
 		"max_body_speed":max_speed,"max_body_angular_speed":max_angular,
-		"diagnostics":model.diagnostics(),"fault":failure}
+		"diagnostics":model.diagnostics(),"contact_phase":"pre_step","pose_phase":"post_step","slip_semantics":"command_relative_proxy" if architecture in ["raycast","continuous"] else "measured_belt_relative_proxy","fault":failure}
 	latest.total_tick_us = Time.get_ticks_usec()-start
 	if not str(latest.diagnostics.get("fault","")).is_empty():
 		failure = str(latest.diagnostics.fault)
