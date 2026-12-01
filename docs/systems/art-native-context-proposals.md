@@ -210,6 +210,23 @@ Capture mismatch diagnostics expose safe boolean differences for context,
 source, policy and missing capture. Session refusal audit events include reason
 codes and proposal identity, without private capture arrays or credentials.
 
+Individual-stage inspection uses the same completed preview. It retains at most
+nine copied material planes (the initial plane and up to eight ordered stages),
+bounded to **9 MiB** at the maximum admitted 262,144-cell region. These private
+diagnostic arrays are not serialized into model context, preview receipts or
+the proposal notebook. Returned stage differences are detached copies and reuse
+the existing overlay renderer; no separate rasterizer or construction engine is
+introduced.
+
+**Preview selected stage** compares that stage's predicted before/after planes,
+including the expected effects of its predecessors. It changes neither the
+execution cursor nor approval. **Whole-plan preview** restores the original
+projection; **Inspect next stage** returns the inspector to the applicable native
+stage. The owning session requires current source/policy and admission generation
+before showing a stage overlay. Historical revisions clear it, and stale captures
+cannot present a current-source lens. Predicted geometry stays explicitly
+distinct from native material readback.
+
 The preview checks actual emitted points, not only bounding rectangles.
 It refuses any requested cell outside scope, in a protected rectangle,
 outside the palette, on a source material other than 0/58, or requiring
@@ -279,7 +296,11 @@ dependency order, and projected before/after material hashes. The current native
 source, expected material plane, remaining index and two-minute execution bound
 also belong to the reviewed fingerprint.
 
-The first action prepares and displays that review; it submits no operation. The
+The first action prepares and displays that review; it submits no operation.
+The initial presentation shows stage titles, readable material names and IDs,
+cell counts, footprints, scope, protection and finite limits. An optional exact
+detail control exposes the same review's native source and hashes without
+altering its fingerprint. The
 second action authorizes that exact fingerprint once for the current session.
 The session then consumes one stage immediately before the existing guarded
 executor admission. After synchronous audit callbacks it checks source, policy,
@@ -337,7 +358,10 @@ The extension regression `test_art_workflow_extension.gd` exercises the mounted
 native Workbench, durable geometry reload, rejected authority fields/corrupt-file
 preservation, fresh identical-geometry admission, explicit bounded translation,
 palette refusal, one finite approval with three separate readbacks, Undo/Redo,
-pre-dispatch cancellation, acknowledged-prefix Stop, and post-audit plan mutation.
+pre-dispatch cancellation, genuine within-stage partial-prefix Stop, actual
+source drift, copied stage lenses, and post-audit plan/cursor mutation or grant-only
+revocation. Current workflow facts and displayed results both use the admission
+identity; prior receipts cannot supply verification for newly reused geometry.
 Runtime/platform results belong to the source-specific workflow qualification
 record; the test's presence alone is not a passing or owner-acceptance claim.
 

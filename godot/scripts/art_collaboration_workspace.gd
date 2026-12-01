@@ -22,6 +22,8 @@ signal notebook_delete_requested(entry_id: String)
 signal plan_review_requested
 signal plan_approval_requested(fingerprint: String)
 signal plan_review_cancelled
+signal stage_preview_requested(index: int, proposal_generation: int)
+signal stage_preview_cleared
 
 const PAGE_CHARACTERS := 4096
 const MAX_PROMPT_CHARACTERS := 4096
@@ -96,6 +98,11 @@ var review_button := Button.new()
 var context_cancel := Button.new()
 var approval_reason := Label.new()
 var stage_toggle := CheckButton.new()
+var stage_lens_actions := HFlowContainer.new()
+var stage_preview_button := Button.new()
+var whole_preview_button := Button.new()
+var next_stage_inspect := Button.new()
+var preview_caption := Label.new()
 var full_plan_toggle := CheckButton.new()
 var questions_label := Label.new()
 var resolve_button := Button.new()
@@ -118,9 +125,13 @@ var notebook_message := Label.new()
 var plan_review_button := Button.new()
 var plan_dialog := ConfirmationDialog.new()
 var plan_review_text := TextEdit.new()
+var plan_exact_details := CheckButton.new()
+var _plan_review_value: Dictionary = {}
+var _material_names: Dictionary = {}
 var _notebook_entries: Array = []
 var _notebook_ok := true
 var _plan_fingerprint := ""
+var _workflow_evidence_text := ""
 var _workflow_mode := Workflow.DEFAULT_MODE
 var _disclosure_ready := false
 var _proposal_generation := -1
@@ -254,6 +265,7 @@ func set_workflow_mode(value: String) -> void:
 	full_plan_toggle.visible = _workflow_mode == "rapid"
 	full_plan_toggle.set_pressed_no_signal(_workflow_mode != "rapid")
 	stages.visible = stage_toggle.button_pressed
+	stage_lens_actions.visible = stage_toggle.button_pressed
 	skip_button.visible = bool(profile.show_advanced)
 	authorize.visible = bool(profile.show_advanced)
 	mode.visible = _workflow_mode in ["structured","advanced"]
@@ -480,12 +492,42 @@ func _build_proposal() -> void:
 		if not _displayed_value.is_empty(): _show_proposal(_displayed_value))
 	body.add_child(full_plan_toggle)
 	stage_toggle.text = "Inspect individual stages"
-	stage_toggle.toggled.connect(func(enabled: bool) -> void: stages.visible = enabled)
+	stage_toggle.toggled.connect(func(enabled: bool) -> void:
+		stages.visible = enabled
+		stage_lens_actions.visible = enabled
+		if not enabled:
+			_selected_stage_id = ""
+			if not _displayed_value.is_empty(): _show_proposal(_displayed_value))
 	body.add_child(stage_toggle)
 	stages.custom_minimum_size.y = 40
 	stages.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	stages.item_selected.connect(_show_stage)
 	body.add_child(stages)
+	stage_preview_button.text = "Preview selected stage"
+	stage_preview_button.tooltip_text = "Show this stage's original prediction after its predecessors. Selection never changes native execution order."
+	stage_preview_button.pressed.connect(func() -> void:
+		var selected := stages.get_selected_items()
+		if not stage_preview_button.disabled and not selected.is_empty():
+			stage_preview_requested.emit(selected[0],int(_proposal.get("proposal_generation",-1))))
+	stage_lens_actions.add_child(stage_preview_button)
+	whole_preview_button.text = "Whole-plan preview"
+	whole_preview_button.pressed.connect(func() -> void:
+		if not whole_preview_button.disabled: stage_preview_requested.emit(-1,int(_proposal.get("proposal_generation",-1))))
+	stage_lens_actions.add_child(whole_preview_button)
+	next_stage_inspect.text = "Inspect next stage"
+	next_stage_inspect.pressed.connect(func() -> void:
+		var next := int(_proposal.get("current_stage",0))
+		if next_stage_inspect.disabled or next < 0 or next >= stages.item_count: return
+		stages.select(next)
+		_show_stage(next)
+		if not stage_preview_button.disabled:
+			stage_preview_requested.emit(next,int(_proposal.get("proposal_generation",-1))))
+	stage_lens_actions.add_child(next_stage_inspect)
+	body.add_child(stage_lens_actions)
+	preview_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	preview_caption.max_lines_visible = 2
+	preview_caption.text = "Prepare a proposal to inspect its zero-write prediction."
+	body.add_child(preview_caption)
 	recovery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	recovery_label.hide()
 	body.add_child(recovery_label)
@@ -695,6 +737,7 @@ func set_request_state(value: Variant, busy: bool = false) -> void:
 	correction_button.disabled = _busy or (_proposal_json.is_empty() and _recovery_text.is_empty()) or revision_history.selected > 0
 	undo_button.disabled = _busy
 	redo_button.disabled = _busy
+	_sync_stage_preview_controls()
 	if state.get("workflow") is Dictionary:
 		var workflow: Dictionary = state.workflow
 		var sent := int(state.get("model_request_count",0))
@@ -703,6 +746,7 @@ func set_request_state(value: Variant, busy: bool = false) -> void:
 		var evidence_text := str(workflow.get("evidence_text",""))
 		if sent>0 and not bool(workflow.get("evidence",{}).get("request_dispatched",false)):
 			evidence_text = evidence_text.replace("Request: not dispatched","Next request: not dispatched")
+		_workflow_evidence_text = evidence_text
 		_set_notice(evidence_text)
 
 func set_brief(value: Dictionary) -> void:
@@ -843,6 +887,7 @@ func set_proposal(value: Dictionary, lineage: Array = []) -> void:
 			retained_revision = revision_history.item_count-1
 	revision_history.select(retained_revision)
 	_show_proposal(value if retained_revision == 0 else _revision_values[retained_revision-1].get("snapshot",_revision_values[retained_revision-1]))
+	set_preview_inspection(str(value.get("preview_inspection","Prediction is available after complete preview.")) if retained_revision == 0 else "Earlier revision: read-only geometry; no current-source overlay or native approval.")
 	proposal_navigation.disabled = false
 	proposal_navigation.text = "View proposal"
 	proposal_navigation.tooltip_text = "%d admitted stages and zero-write preview; conversation alone is not construction." % value.get("stages",[]).size()
@@ -898,7 +943,7 @@ func _show_proposal(value: Dictionary) -> void:
 		if str(stage.get("id","")) == selected_id: retained_stage = stages.item_count-1
 	stages.get_v_scroll_bar().value = list_scroll
 	_proposal_text = str(actual.get("summary", "Review the proposed native changes."))
-	_proposal_text += "\n\n%d finite stage%s · %s" % [list.size(), "" if list.size() == 1 else "s", str(value.get("status", "awaiting review"))]
+	_proposal_text += "\n\n%d ordered native stage%s" % [list.size(), "" if list.size() == 1 else "s"]
 	_proposal_text += "\n\nHost-computed scope\n" + _readable(value.get("budget", {}))
 	if not value.get("diff", {}).is_empty():
 		_proposal_text += "\n\nChanges from the previous proposal\n" + _readable(value.get("diff", {}))
@@ -907,8 +952,8 @@ func _show_proposal(value: Dictionary) -> void:
 	if not str(value.get("error", "")).is_empty():
 		_proposal_text += "\n\nRefused\n" + str(value.error)
 	_proposal_text += "\n\nPreview legend: cyan additions · amber replacements · red removals. Estimates are not completed work. Native approval may cover one stage or an explicitly reviewed finite plan; every stage still needs verified native readback."
-	if value.has("preview"): _proposal_text += "\n\nNative preview\n" + _readable(value.preview)
-	if not value.get("native_results",[]).is_empty(): _proposal_text += "\n\nActual native results (not predictions)\n"+_readable(value.native_results)
+	if value.has("preview"): _proposal_text += "\n\nNative preview\n" + (_readable(value.preview) if _workflow_mode=="advanced" else _preview_overview(value))
+	if not value.get("native_results",[]).is_empty(): _proposal_text += "\n\nActual native results (not predictions)\n"+(_readable(value.native_results) if _workflow_mode=="advanced" else _native_overview(value.native_results))
 	if _workflow_mode == "rapid" and not full_plan_toggle.button_pressed and selected_id.is_empty():
 		var current := int(value.get("current_stage",0))
 		_proposal_text = str(actual.get("summary",""))+"\n\n%d stages · %d expanded operations · %d candidate cells\n" % [list.size(),int(value.get("budget",{}).get("operations",0)),int(value.get("budget",{}).get("candidate_cells",0))]
@@ -919,7 +964,7 @@ func _show_proposal(value: Dictionary) -> void:
 			if current < predictions.size(): _proposal_text += "Predicted: %d requested · %d changed cells.\n" % [int(predictions[current].get("requested",0)),int(predictions[current].get("predicted_changed",0))]
 		else: _proposal_text += "All stages completed; see native result and Undo/Redo.\n"
 		_proposal_text += "Approve each stage separately, or review and approve the finite remaining plan. Actual material readback verifies every stage before continuation.\nCyan additions · amber replacements · red removals.\nEnable complete proposal or Inspect stages for detail."
-	if not same_revision and bool(Workflow.profile(_workflow_mode).show_stage_details) and not list.is_empty():
+	if not same_revision and stage_toggle.button_pressed and not list.is_empty():
 		retained_stage = clampi(int(value.get("current_stage",0)),0,list.size()-1)
 	if retained_stage >= 0:
 		stages.select(retained_stage)
@@ -936,13 +981,19 @@ func _show_revision(index: int) -> void:
 		approve_button.disabled = _busy or not _can_approve
 		skip_button.disabled = _busy or not _can_skip
 		plan_review_button.disabled = _busy or not bool(_proposal.get("can_review_plan",false))
+		set_preview_inspection(str(_proposal.get("preview_inspection","Prediction hidden; choose a current-stage preview.")))
+		_sync_stage_preview_controls()
 		approval_reason.text = str(_proposal.get("approval_reason",""))
+		_set_notice(_workflow_evidence_text)
 		return
 	var item: Dictionary = _revision_values[index - 1]
 	_show_proposal(item.get("snapshot", item))
 	approve_button.disabled = true
 	skip_button.disabled = true
 	plan_review_button.disabled = true
+	stage_preview_cleared.emit()
+	set_preview_inspection("Earlier revision: read-only geometry; no current-source overlay or native approval.")
+	_sync_stage_preview_controls()
 	approval_reason.text = "Earlier revisions are read-only. Return to Current proposal for construction."
 	_set_notice("Viewing an earlier proposal. Historical revisions do not carry execution approval.")
 
@@ -953,23 +1004,28 @@ func _show_stage(index: int) -> void:
 	_proposal_text = str(stage.get("title", "Construction stage")) + "\n"
 	_proposal_text += "Stage " + str(stage.get("id", "")) + "\n"
 	_proposal_text += "State: "+str(_displayed_value.get("stage_status",{}).get(_selected_stage_id,"proposed"))+"\n"
-	_proposal_text += "Inspecting stage %d; native approval targets stage %d. Selection does not change execution order.\n" % [index+1,int(_displayed_value.get("current_stage",0))+1]
+	var next_stage := int(_displayed_value.get("current_stage",0))
+	_proposal_text += "Inspecting stage %d. " % [index+1]
+	_proposal_text += "All native stages are verified; this remains the original proposal.\n" if next_stage >= stages.item_count else "Native approval targets stage %d. Inspection does not change execution order.\n" % [next_stage+1]
 	if not stage.get("depends_on", []).is_empty():
 		_proposal_text += "After: " + _readable(stage.depends_on) + "\n"
 	_proposal_text += "\nHost budget\n" + _readable(stage.get("budget", {}))
 	for key: String in ["scope", "bounds", "materials", "protected_conflicts", "requested", "predicted_changed", "predicted_unchanged", "conflicts", "introduced", "removed"]:
-		if stage.has(key): _proposal_text += "\n\n" + key.replace("_", " ").capitalize() + "\n" + _readable(stage[key])
+		if stage.has(key):
+			var shown := _region_label(stage[key]) if key in ["scope","bounds"] else (_material_list(stage[key]) if key=="materials" else _readable(stage[key]))
+			_proposal_text += "\n\n" + key.replace("_", " ").capitalize() + "\n" + shown
 	var geometry: Array = stage.get("operations", [])
 	if not geometry.is_empty():
 		_proposal_text += "\n\n%d native geometry operation%s" % [geometry.size(), "" if geometry.size() == 1 else "s"]
 		for operation: Dictionary in geometry.slice(0, 16):
-			_proposal_text += "\n• " + str(operation.get("shape", "operation")).capitalize() + " · material " + str(operation.get("material", "?"))
+			_proposal_text += "\n• " + str(operation.get("shape", "operation")).capitalize() + " · " + _material_label(int(operation.get("material",-1)))
 		if geometry.size() > 16: _proposal_text += "\nAdditional operations remain in the complete copied proposal."
 	_proposal_text += "\n\nThese are proposed changes. Only the native owner can confirm completion."
 	if stage.has("native_result"):
 		_proposal_text += "\n\nActual native result / readback\n"+_readable(stage.native_result)
 	_proposal_page_index = 0
 	_render_page(_proposal_text, 0, proposal_summary, proposal_page, proposal_previous, proposal_next)
+	_sync_stage_preview_controls()
 
 func set_receipt(value: Dictionary) -> void:
 	_set_notice("Native result · %s · %s changed · %s" % [str(value.get("status", "unknown")),
@@ -1079,10 +1135,13 @@ func _set_notice(value: String) -> void:
 
 func set_material_options(values: Array) -> void:
 	palette_picker.clear()
+	_material_names.clear()
 	palette_picker.add_item("Choose a material…", -1)
 	for value: Dictionary in values:
 		var id := int(value.get("id", -1))
-		if id >= 0: palette_picker.add_item("%s (%d)" % [str(value.get("name", "Material")), id], id)
+		if id >= 0:
+			_material_names[id] = str(value.get("name","Material"))
+			palette_picker.add_item("%s (%d)" % [_material_names[id], id], id)
 	palette_picker.select(0)
 
 func _readable(value: Variant, depth: int = 0) -> String:
@@ -1206,8 +1265,11 @@ func _build_plan_dialog() -> void:
 	plan_dialog.min_size = Vector2i(420,340)
 	var box := VBoxContainer.new()
 	plan_dialog.add_child(box)
-	_label(box,"Review the exact remaining stages and bounds. Approval permits this finite sequence only, for at most two minutes. Every stage revalidates source and policy and verifies actual material readback before the next begins. Stop retires the remainder; acknowledged work stays in native history. This is incremental construction, with no automatic rollback, retry or model request.")
-	plan_review_text.custom_minimum_size = Vector2(380,220)
+	_label(box,"This approval covers only the stages below, for at most two minutes. Each stage checks the actual World and verifies native readback before continuing. Stop retains acknowledged work and retires the remainder. There is no automatic rollback, retry or model request.")
+	plan_exact_details.text = "Show exact source, hashes and stage identities"
+	plan_exact_details.toggled.connect(func(_enabled: bool) -> void: _render_plan_review())
+	box.add_child(plan_exact_details)
+	plan_review_text.custom_minimum_size = Vector2(380,260)
 	_reader(box,plan_review_text)
 	plan_dialog.confirmed.connect(func() -> void:
 		var fingerprint := _plan_fingerprint
@@ -1221,18 +1283,100 @@ func _build_plan_dialog() -> void:
 
 func show_plan_review(review: Dictionary) -> void:
 	_plan_fingerprint = str(review.get("fingerprint",""))
-	plan_review_text.text = str(review.get("title","Finite native plan"))+"\n\n"+str(review.get("summary",""))
-	plan_review_text.text += "\n\n%d remaining stages · %d operations · %d maximum candidates\nPredicted: %d requested / %d changed native cells\n" % [int(review.get("stage_count",0)),int(review.get("operations",0)),int(review.get("candidate_cells",0)),int(review.get("requested_cells",0)),int(review.get("predicted_changed",0))]
-	for key: String in ["scope","allowed_materials","protected_regions","allow_destructive"]:
-		plan_review_text.text += "\n"+key.replace("_"," ").capitalize()+": "+_readable(review.get(key,""))
-	for stage: Dictionary in review.get("stages",[]):
-		plan_review_text.text += "\n\nSTAGE %d · %s\n%s\n" % [int(stage.get("index",0))+1,str(stage.get("title",stage.get("id",""))),_readable(stage)]
-	plan_review_text.text += "\n\nReview identity: "+_plan_fingerprint+"\nNative source: "+_readable(review.get("source",{}))
+	_plan_review_value = review.duplicate(true)
+	plan_exact_details.set_pressed_no_signal(false)
+	_render_plan_review()
 	plan_review_text.scroll_vertical = 0.0
 	plan_dialog.ok_button_text = "Approve %d remaining stages" % int(review.get("stage_count",0))
 	plan_dialog.get_ok_button().disabled = _plan_fingerprint.is_empty()
-	plan_dialog.popup_centered_clamped(Vector2i(720,540),0.9)
+	plan_dialog.popup_centered_clamped(Vector2i(720,580),0.9)
+
+func _material_label(id: int) -> String:
+	return "%s (%d)" % [str(_material_names.get(id,"Material")),id]
+
+func _material_list(values: Array) -> String:
+	var labels: Array[String] = []
+	for value: Variant in values: labels.append(_material_label(int(value)))
+	return ", ".join(labels) if not labels.is_empty() else "None"
+
+func _region_label(value: Variant) -> String:
+	if value is Rect2i:
+		return "x %d, y %d · %d × %d native cells" % [value.position.x,value.position.y,value.size.x,value.size.y]
+	if value is Array and value.size()==4:
+		return "x %d, y %d · %d × %d native cells" % [int(value[0]),int(value[1]),int(value[2]),int(value[3])]
+	return _readable(value)
+
+func _render_plan_review() -> void:
+	var review := _plan_review_value
+	if review.is_empty(): return
+	var lines: Array[String] = [str(review.get("title","Finite native plan"))]
+	lines.append("%d remaining stages · starts at stage %d of %d" % [int(review.get("stage_count",0)),int(review.get("start_index",0))+1,int(review.get("total_stage_count",0))])
+	lines.append("\nPredicted across stages: %d cell changes from %d requests." % [int(review.get("predicted_changed",0)),int(review.get("requested_cells",0))])
+	lines.append("Execution bounds: %d native operations · at most %d raster candidates · 120 seconds." % [int(review.get("operations",0)),int(review.get("candidate_cells",0))])
+	lines.append("\nAllowed construction region: "+_region_label(review.get("scope",[])))
+	if review.get("capture_region",review.get("scope",[])) != review.get("scope",[]):
+		lines.append("Read-only observation: "+_region_label(review.capture_region))
+	lines.append("Permitted materials: "+_material_list(review.get("allowed_materials",[])))
+	lines.append("Destructive permission: "+("enabled, within the existing native source policy" if bool(review.get("allow_destructive",false)) else "disabled"))
+	var guards: Array = review.get("protected_regions",[])
+	lines.append("Protected regions: "+("none" if guards.is_empty() else str(guards.size())))
+	for guard: Variant in guards: lines.append("  • "+_region_label(guard))
+	lines.append("\nORDERED NATIVE STAGES")
+	for stage: Dictionary in review.get("stages",[]):
+		lines.append("\n%d. %s" % [int(stage.get("index",0))+1,str(stage.get("title",stage.get("id","")))])
+		lines.append("   %d operation%s · %d predicted changes / %d requested cells" % [int(stage.get("operations",0)),"" if int(stage.get("operations",0))==1 else "s",int(stage.get("predicted_changed",0)),int(stage.get("requested_cells",0))])
+		lines.append("   Footprint: "+_region_label(stage.get("bounds",[])))
+		if stage.get("scope",[]) != review.get("scope",[]): lines.append("   Allowed region: "+_region_label(stage.get("scope",[])))
+		var dependencies: Array = stage.get("depends_on",[])
+		if not dependencies.is_empty(): lines.append("   Requires verified: "+", ".join(PackedStringArray(dependencies)))
+	lines.append("\nThese are predictions. Actual receipts verify each stage before continuation. Construction is incremental; ordinary Undo/Redo remains available.")
+	if plan_exact_details.button_pressed:
+		lines.append("\nEXACT REVIEW IDENTITIES AND NATIVE BOUNDS\n"+_readable(review))
+	plan_review_text.text = "\n".join(lines)
 
 func retire_plan_review() -> void:
 	_plan_fingerprint = ""
 	plan_dialog.hide()
+
+
+func set_preview_inspection(message: String) -> void:
+	preview_caption.text = message.left(512)
+	preview_caption.tooltip_text = message
+
+func _sync_stage_preview_controls() -> void:
+	var allowed := not _busy and revision_history.selected == 0 and bool(_proposal.get("can_stage_preview",false))
+	stage_preview_button.disabled = not allowed or stages.get_selected_items().is_empty()
+	whole_preview_button.disabled = not allowed
+	next_stage_inspect.disabled = _busy or revision_history.selected > 0 or \
+		int(_proposal.get("current_stage",0)) >= stages.item_count or stages.item_count == 0
+	var reason := "Requires a complete geometry preview on the current native source; historical revisions and stale captures cannot supply it."
+	if not allowed:
+		stage_preview_button.tooltip_text = reason
+		whole_preview_button.tooltip_text = reason
+	else:
+		stage_preview_button.tooltip_text = "Inspect only the selected stage's predicted changes; this does not select an execution target."
+		whole_preview_button.tooltip_text = "Inspect the complete original prediction. Verified native results remain separate."
+
+
+
+func _preview_overview(value: Dictionary) -> String:
+	var prediction: Dictionary = value.get("preview",{})
+	if prediction.is_empty(): return "A complete zero-write preview is not ready."
+	var lines: Array[String] = ["%s · %d requested cells · %d predicted cell changes" % [str(prediction.get("status","not ready")),int(prediction.get("requested",0)),int(prediction.get("predicted_changed",0))]]
+	var names := {}
+	for stage: Dictionary in value.get("stages",[]): names[str(stage.get("id",""))] = str(stage.get("title",stage.get("id","")))
+	for stage: Dictionary in prediction.get("stages",[]):
+		var id := str(stage.get("id",""))
+		lines.append("• %s · %d requested / %d predicted changes" % [str(names.get(id,id)),int(stage.get("requested",0)),int(stage.get("predicted_changed",0))])
+	if not str(prediction.get("error","")).is_empty(): lines.append("Review required: "+str(prediction.error))
+	if int(prediction.get("conflict_count",0))>0:
+		lines.append("%d native conflicts. Correct the proposal; owner uncertainty acceptance cannot waive them." % int(prediction.conflict_count))
+	lines.append("These are predictions from copied native materials. Inspect individual stages for footprints and material names. Advanced retains exact source/hash detail.")
+	return "\n".join(lines)
+
+func _native_overview(results: Array) -> String:
+	var lines: Array[String] = []
+	for receipt: Dictionary in results:
+		lines.append("• %s · %s · %d actual changes · %d excluded / %d refused · %s" % [str(receipt.get("stage","stage")),str(receipt.get("status","unknown")),int(receipt.get("changed",0)),int(receipt.get("excluded",0)),int(receipt.get("refused",0)),"VERIFIED readback" if bool(receipt.get("verified",false)) else "NOT VERIFIED"])
+	lines.append("These receipts belong to this admitted proposal. Earlier constructions remain in native history and session traffic.")
+	return "\n".join(lines)

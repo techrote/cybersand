@@ -55,6 +55,26 @@ func run() -> void:
 	var initial_capture: String = session.proposal_context.digest
 	var initial_digest: String = session.compiled.proposal_digest
 	check(view.plan_review_button.visible and not view.plan_review_button.disabled,"Guided exposes finite plan review beside the current proposal")
+	view.stage_toggle.button_pressed = true
+	view.stages.select(1)
+	view.stages.item_selected.emit(1)
+	view.stage_preview_button.pressed.emit()
+	check(session.stage_index==0 and session.overlay.enabled and view.preview_caption.text.contains("Stage 2 prediction"),"selected-stage lens shows its prediction without changing native execution order")
+	check(source()==initial_source and dispatches==0,"selected-stage lens has zero native writes and no model request")
+	for stage: int in 3:
+		var difference: Dictionary = session.preview.stage_difference(stage)
+		check(difference.get("ok",false) and Context.hash_materials(difference.before)==session.preview_result.stages[stage].before_materials_sha256 and Context.hash_materials(difference.after)==session.preview_result.stages[stage].after_materials_sha256,"stage lens copied planes match exact ordered preview hashes")
+	var detached: Dictionary = session.preview.stage_difference(1)
+	detached.after[0] = 999
+	check(Context.hash_materials(session.preview.stage_difference(1).after)==session.preview_result.stages[1].after_materials_sha256,"returned stage planes are detached from retained preview evidence")
+	check(session.preview.visual_cache_bytes()<=9*Context.MAX_CAPTURE_CELLS*4,"stage visual cache remains within its explicit nine-plane native-region bound")
+	await frame("00-art-selected-stage-preview")
+	view.next_stage_inspect.pressed.emit()
+	check(view.stages.get_selected_items()==PackedInt32Array([0]) and session.stage_index==0,"Inspect next stage returns to the applicable native stage without approval")
+	view.whole_preview_button.pressed.emit()
+	check(view.preview_caption.text.begins_with("Whole-plan") and source()==initial_source,"whole-plan lens restores original prediction without native mutation")
+	view.stage_toggle.button_pressed = false
+	check(view._selected_stage_id.is_empty() and view._proposal_text.contains("ordered native stages"),"collapsing stage inspection returns to the readable complete proposal")
 	view.notebook_button.pressed.emit()
 	view.notebook_name.text = "Relay Nine reusable geometry"
 	view.notebook_save.pressed.emit()
@@ -85,6 +105,11 @@ func run() -> void:
 	check(not session.approve_reviewed_plan("unreviewed").ok and source()==initial_source,"finite plan cannot be approved without a matching explicit review")
 	view.plan_review_button.pressed.emit()
 	check(view.plan_dialog.visible and session.plan_sequence.snapshot().state=="reviewed","plan review is visible and not yet authorized")
+	var shown_fingerprint: String = session.plan_sequence.snapshot().fingerprint
+	check(view.plan_review_text.text.contains("Bearing foundation") and view.plan_review_text.text.contains("Footprint:") and not view.plan_review_text.text.contains(shown_fingerprint),"finite review defaults to readable stage titles, cell counts and bounds")
+	view.plan_exact_details.button_pressed = true
+	check(view.plan_review_text.text.contains(shown_fingerprint) and session.plan_sequence.snapshot().fingerprint==shown_fingerprint,"optional exact detail discloses immutable identities without changing approval")
+	view.plan_exact_details.button_pressed = false
 	check(session.running_batch<0 and source()==initial_source and not session.busy(),"reviewing the full plan has zero execution authority")
 	await frame("02-art-finite-plan-review")
 	view.plan_dialog.canceled.emit()
@@ -144,7 +169,15 @@ func run() -> void:
 	check(session.proposal_context.digest!=initial_capture and session.compiled.source==before_reuse,"notebook reuse binds a new actual source rather than restoring old capture identity")
 	check(session.stage_index==0 and session.preview_result.ok and session.preview_result.predicted_changed==0,"already-installed geometry is an unapproved zero-change proposal")
 	check(not session.plan_sequence.snapshot().active and view._proposal.native_results.is_empty(),"same-geometry reuse restores no grant and shows no prior admission's receipts as current proof")
+	check(view.notice.text.contains("Native changed: 0") and view.notice.text.contains("Readback: not verified"),"fresh reuse lifecycle facts do not promote historical native receipts into current evidence")
 	check(source()==before_reuse and dispatches==0,"fresh notebook admission and zero-write preview do not construct or call a model")
+	check(not session.show_stage_prediction(0,session.proposal_generation-1).ok,"earlier admission generation cannot request a current native stage lens")
+	view.revision_history.select(1)
+	view.revision_history.item_selected.emit(1)
+	check(view.stage_preview_button.disabled and view.whole_preview_button.disabled and not session.overlay.enabled,"historical revision inspection clears current overlay and disables stage lenses")
+	view.revision_history.select(0)
+	view.revision_history.item_selected.emit(0)
+	check(view.notice.text.contains("Readback: not verified"),"returning to Current clears obsolete historical-view notices and restores current evidence")
 	var retained: String = session.compiled.proposal_digest
 	var bad_palette: Dictionary = session.brief.duplicate(true)
 	bad_palette.palette = [0]
@@ -268,6 +301,29 @@ func run() -> void:
 	check(future_cells.materials.count(0)==64,"native source drift leaves the second planned stage entirely untouched")
 	var drift_cell := await observe(Rect2i(420,100,1,1))
 	check(drift_cell.materials[0]==58,"source-drift challenge used an actual acknowledged native edit")
+	check(not session.show_stage_prediction(1,session.proposal_generation).ok and not session.overlay.enabled,"a genuine source change prevents stale stage projections from being presented as current")
+	# Stop inside a multi-chunk stage, not merely between complete stages.
+	var partial_plan := packet([block(264,8,160,120)],"Finite interrupted large-stage control")
+	partial_plan.stages.append({"id":"after_partial","title":"Must remain untouched","depends_on":["structure"],"operations":[block(432,132,8,8)]})
+	if not await prepare_local(partial_plan): finish(); return
+	var predicted_first: int = session.preview_result.stages[0].predicted_changed
+	var occupied_before: int = session.proposal_context._capture.materials.count(58)
+	check(predicted_first>4096,"partial control contains genuine multi-chunk native work")
+	review = session.review_remaining_plan()
+	if not check(review.get("ok",false),"partial native stage receives a finite review"): finish(); return
+	var partial_receipts: int = session.receipts.size()
+	stop_after_receipt = true
+	panel.executor.native_receipt.connect(native_receipt)
+	check(session.approve_reviewed_plan(review.fingerprint).ok,"partial native stage receives explicit finite-plan approval")
+	await until(settled,"Stop inside large native stage retires pending geometry")
+	panel.executor.native_receipt.disconnect(native_receipt)
+	var prefix: Dictionary = session.receipts.back()
+	check(session.receipts.size()==partial_receipts+1 and int(prefix.changed)>0 and int(prefix.changed)<predicted_first,"finite plan retains one genuine partial acknowledged stage, not the full predicted result")
+	check(not prefix.verified and session.stage_index==0 and session.plan_sequence.snapshot().state=="revoked","partial execution never satisfies a dependency or retains remaining approval")
+	var partial_readback := await observe(Rect2i(256,0,192,160))
+	check(partial_readback.materials.count(58)-occupied_before==int(prefix.changed),"independent native readback matches the acknowledged partial cell count")
+	var untouched := await observe(Rect2i(432,132,8,8))
+	check(untouched.materials.count(0)==64,"interrupted first stage never begins the later finite stage")
 	view.set_workflow_mode("structured")
 	check(not view.plan_review_button.visible,"Structured retains deliberate per-stage presentation")
 	check(dispatches==0 and session.model_request_count==0 and not server.is_connection_available(),"all notebook and sequence recovery paths used zero model requests and zero HTTP")

@@ -66,6 +66,7 @@ var notebook := Notebook.new()
 var plan_sequence := PlanReview.new()
 var _sequence_pending := false
 var _pending_notebook: Dictionary = {}
+var _preview_inspection := "Prepare a proposal to inspect its zero-write prediction."
 
 func bind(owner: Window, workspace: Control) -> void:
 	panel = owner
@@ -91,6 +92,10 @@ func bind(owner: Window, workspace: Control) -> void:
 	view.plan_review_requested.connect(review_remaining_plan)
 	view.plan_approval_requested.connect(approve_reviewed_plan)
 	view.plan_review_cancelled.connect(cancel_plan_review)
+	view.stage_preview_requested.connect(show_stage_prediction)
+	view.stage_preview_cleared.connect(func() -> void:
+		_clear_prediction("Prediction hidden. Choose a current-stage or whole-plan preview to restore it.")
+		_publish())
 	view.set_brief(brief)
 	panel.provider.request_started.connect(_request_started)
 	panel.executor.native_receipt.connect(_native_receipt)
@@ -177,10 +182,15 @@ func _history(kind: String) -> void:
 func _publish() -> void:
 	if not is_instance_valid(view): return
 	var changed := 0
-	for receipt: Dictionary in receipts: changed += maxi(0,int(receipt.get("changed",0)))
+	var current_verified := false
+	for receipt: Dictionary in receipts:
+		if str(receipt.get("proposal_digest","")) == str(compiled.get("proposal_digest","")) \
+				and int(receipt.get("proposal_generation",-1)) == proposal_generation:
+			changed += maxi(0,int(receipt.get("changed",0)))
+			current_verified = bool(receipt.get("verified",false))
 	var facts := {"request_dispatched":request_dispatched,"proposal_admitted":not compiled.is_empty(),
 		"preview_ready":bool(preview_result.get("ok",false)),"native_changed":changed,
-		"native_verified":not receipts.is_empty() and bool(receipts.back().get("verified",false))}
+		"native_verified":current_verified}
 	view.set_request_state({"message":status,"busy":busy(),"can_stop":busy(),
 		"workflow":Workflow.presentation(workflow_state,facts),"model_request_count":model_request_count})
 	if compiled.is_empty(): return
@@ -207,6 +217,9 @@ func _publish() -> void:
 		and not bool(compiled.get("requires_resolution",true)) and stage_index < compiled.get("stages",[]).size()
 	display.can_review_plan = display.can_approve and compiled.get("stages",[]).size()-stage_index > 1 and workflow_mode in ["rapid","guided"]
 	display.sequence = plan_sequence.snapshot()
+	display.preview_inspection = _preview_inspection
+	display.can_stage_preview = not busy() and not stale and bool(preview_result.get("geometry_ok",false)) \
+		and preview.result.get("context_digest","") == compiled.get("context_digest","") and _construction_current()
 	display.can_skip = not busy() and not stale and stage_index < compiled.get("stages",[]).size()
 	view.set_proposal(display,lineage)
 
@@ -617,6 +630,7 @@ func admit_proposal(raw: Dictionary, origin: String = "owner-supplied fixture", 
 	stage_status = {}
 	stale = false
 	preview_result = {}
+	_clear_prediction("Preparing this proposal’s zero-write prediction.")
 	_recovery_text = ""
 	view.set_recovery("","")
 	var revision := proposal_generation
@@ -730,7 +744,7 @@ func approve_next(from_plan: bool = false) -> void:
 	if answer.get("status","") != "queued": _refuse("native_stage_admission",str(answer.get("reason","Native stage refused."))); return
 	running_batch = int(panel.executor.batch_sequence)
 	stage_status[stage.id] = "executing"
-	if overlay != null: overlay.clear()
+	_clear_prediction("Prediction hidden during native construction.")
 	_set_status("Executing approved stage %d/%d · %s" % [stage_index+1,compiled.stages.size(),stage.title],"execution")
 
 func _native_receipt(receipt: Dictionary) -> void:
@@ -831,7 +845,7 @@ func skip_next() -> void:
 	var revision := proposal_generation
 	panel.provider.log_event("collaboration_skip",{"proposal_digest":compiled.proposal_digest,"stage":stage.id,"reason":"Owner skipped. Dependent preview is retired; replan from current native World."})
 	if revision != proposal_generation: return
-	if overlay != null: overlay.clear()
+	_clear_prediction("Prediction retired with the skipped dependency.")
 	_set_status("Stage skipped. Develop a fresh proposal from the current World before continuing.","cancelled")
 
 func stop(reason: String) -> void:
@@ -855,7 +869,7 @@ func stop(reason: String) -> void:
 	if preview_in_flight: preview_result = preview.result.duplicate(true)
 	_consumed_disclosure = str(context.get("disclosure_digest",""))
 	view.cancel_disclosure()
-	if overlay != null: overlay.clear()
+	_clear_prediction("Prediction cleared by Stop. Retained geometry still requires a current, valid source.")
 	_stopping = false
 	panel.provider.log_event("collaboration_cancelled",{"reason":reason,"request_dispatched":request_dispatched,
 		"proposal_retained":not compiled.is_empty(),"proposal_stale":stale,"native_in_flight":native_in_flight})
@@ -879,6 +893,7 @@ func poll() -> void:
 			panel.provider.log_event("collaboration_preview",preview_result)
 			if preview_result.get("ok",false) or preview_result.get("geometry_ok",false):
 				if overlay != null: overlay.show_difference(proposal_context.region,proposal_context._capture.materials,preview.predicted_materials())
+				_preview_inspection = "Whole-plan prediction · cyan additions, amber replacements, red removals. No native material has been written by this preview."
 				_set_status("Preview ready: %d requested native cells across %d stages. " % [int(preview_result.requested),compiled.stages.size()]+("Review the remaining plan or approve one stage." if workflow_mode in ["rapid","guided"] else "Approve one stage at a time."),"construction_approval")
 				if not preview_result.get("ok",false):
 					_refuse("owner_questions",str(preview_result.get("error","Resolve owner questions before approval.")))
@@ -886,7 +901,7 @@ func poll() -> void:
 	if not busy() and not execution_context.is_empty() and _state().get("source",{}) != execution_context.get("source",{}):
 		if not stale:
 			stale = true
-			if overlay != null: overlay.clear()
+			_clear_prediction("Prediction retired because actual native source changed.")
 			_refuse("proposal_source_changed","Manual editing or simulation changed the World. Existing proposals are stale; inspect current context.")
 	if continue_plan and _sequence_pending and not _operation_busy():
 		_sequence_pending = false
@@ -1052,3 +1067,32 @@ func _admit_notebook_after_capture() -> void:
 	panel.provider.log_event("collaboration_notebook_reused",{"proposal_digest":compiled.proposal_digest,
 		"translation":reusable.get("translation",[0,0]),"fresh_capture":true,"native_approval_restored":false,
 		"model_request_dispatched":false})
+
+
+func _clear_prediction(reason: String) -> void:
+	if overlay != null: overlay.clear()
+	_preview_inspection = reason
+	if is_instance_valid(view): view.set_preview_inspection(reason)
+
+func show_stage_prediction(index: int, expected_generation: int) -> Dictionary:
+	if busy() or compiled.is_empty() or expected_generation != proposal_generation:
+		return {"ok":false,"error":"Finish active work and inspect the current admitted proposal.","zero_native_writes":true}
+	if stale or not _construction_current():
+		stale = true
+		_clear_prediction("Stage prediction is unavailable because native source or owner constraints changed.")
+		_refuse("stage_preview_stale","Inspect fresh context and revalidate the proposal before showing its native prediction.")
+		return {"ok":false,"error":status,"zero_native_writes":true}
+	if not preview_result.get("geometry_ok",false) or preview.result.get("context_digest","") != compiled.get("context_digest",""):
+		return {"ok":false,"error":"A complete conflict-free geometry preview is required.","zero_native_writes":true}
+	var next := "No native stage remains." if stage_index >= compiled.stages.size() else "Next native approval remains stage %d/%d." % [stage_index+1,compiled.stages.size()]
+	if index == -1:
+		if overlay != null: overlay.show_difference(proposal_context.region,proposal_context._capture.materials,preview.predicted_materials())
+		_preview_inspection = "Whole-plan original prediction; native receipts remain separate. "+next
+	else:
+		var difference: Dictionary = preview.stage_difference(index)
+		if not difference.get("ok",false): return difference
+		if overlay != null: overlay.show_difference(difference.region,difference.before,difference.after)
+		var id := str(difference.id)
+		_preview_inspection = "Stage %d prediction after its ordered predecessors · %s. Native state: %s. %s" % [index+1,str(compiled.stages[index].title),str(stage_status.get(id,"not executed")),next]
+	_publish()
+	return {"ok":true,"index":index,"proposal_generation":proposal_generation,"zero_native_writes":true,"execution_order_changed":false}

@@ -31,7 +31,12 @@ the admitted proposal and any acknowledged native prefix.
 
 A returned construction proposal opens **Proposal** and lights **View proposal**.
 Conversation prose alone is not an admitted proposal. Read the whole-plan summary
-and zero-write preview; **Inspect individual stages** opens optional detail.
+and zero-write preview; **Inspect individual stages** opens optional detail. Select a stage and choose
+**Preview selected stage** to see only its predicted changes after its ordered
+predecessors. **Inspect next stage** returns to the applicable execution stage;
+**Whole-plan preview** restores the original full projection. These controls do
+not move the execution cursor, approve work or turn predictions into native
+results.
 **Approve next stage** writes only that stage. Actual native material readback
 then offers the next approval automatically. In Rapid or Guided you may instead
 choose **Review remaining plan**, inspect its finite ordered stages and bounds,
@@ -91,7 +96,9 @@ geometry, not the active proposal or native World.
 In **Guided** or **Rapid**, start from a conflict-free proposal preview and choose
 **Review remaining plan**. The dialog lists the remaining stage order, requested
 and predicted changed cells, maximum raster work, scope, permitted materials,
-protected regions and destructive setting. Inspect those bounds before clicking
+protected regions and destructive setting, with material names and IDs. Exact
+source/hash detail remains available under **Show exact source, hashes and stage
+identities**; expanding it does not change the reviewed plan. Inspect the bounds before clicking
 the separate **Approve N remaining stages** action. Closing the review approves
 nothing.
 
