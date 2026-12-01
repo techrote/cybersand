@@ -72,11 +72,22 @@ try {
     [IO.File]::Copy($harness,$copiedHarness)
     $receipt.harness_sha256 = Get-FixtureSha256 $copiedHarness
     $phase = 'create owned standard account'
-    # Close stdin after confirming net.exe's legacy long-password question.
-    'Y' | & $net user $userName $plainPassword /add /passwordchg:no 2>&1 | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "Temporary account creation failed with exit code $LASTEXITCODE." }
-    $created = $true
-    $receipt.account_created = $true
+    # WinNT ADSI accepts a policy-compliant password before committing a local
+    # user, without net.exe's interactive legacy password-length confirmation.
+    $machine = [ADSI]('WinNT://' + $env:COMPUTERNAME + ',computer')
+    $newUser = $null
+    try {
+        $newUser = $machine.Children.Add($userName,'user')
+        [void]$newUser.Invoke('SetPassword',[object[]]@($plainPassword))
+        $newUser.CommitChanges()
+        $created = $true
+        $receipt.account_created = $true
+        [void]$newUser.Invoke('Put',[object[]]@('PasswordExpired',0))
+        $newUser.CommitChanges()
+    } finally {
+        if ($null -ne $newUser) { $newUser.Dispose() }
+        $machine.Dispose()
+    }
     $account = $env:COMPUTERNAME + '\' + $userName
     $sid = ([Security.Principal.NTAccount]::new($account)).Translate([Security.Principal.SecurityIdentifier]).Value
     $receipt.account_sid = $sid
