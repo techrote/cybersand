@@ -1,5 +1,6 @@
 extends Control
 const Runtime = preload("res://scripts/pixeltanks/pixeltanks_runtime.gd")
+const MachineryRuntime = preload("res://scripts/machinery_lab/machinery_runtime.gd")
 const Worlds = preload("res://scripts/pixeltanks/pixeltanks_worlds.gd")
 const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 const Persistence = preload("res://scripts/pixeltanks/pixeltanks_persistence.gd")
@@ -47,9 +48,16 @@ var _definition_status: Label
 var _definition_file: FileDialog
 
 func _ready() -> void:
-	runtime = Runtime.new()
+	var mechanogenesis: bool = "--pixeltanks-mechanogenesis" in OS.get_cmdline_user_args()
+	runtime = MachineryRuntime.new() if mechanogenesis else Runtime.new()
 	add_child(runtime)
 	_build_ui()
+	if mechanogenesis:
+		_architecture.add_item("Raycast virtual track · integrated specimen")
+		_architecture.select(Definitions.ARCHITECTURES.find("raycast_virtual"))
+		_vehicles.select(Definitions.ids().find("excavator"))
+		_worlds.select(Worlds.ENVIRONMENTS.find("mechanogenesis"))
+		_canvases.select(0)
 	_open()
 	if not runtime.active() or runtime.failed or not runtime.last_error.is_empty():
 		push_error("PixelTanks startup refused: "+runtime.last_error)
@@ -227,7 +235,7 @@ func _open(custom: bool = false) -> void:
 	_experiment_tick = -1
 	_rearm = true
 	var model: String = Definitions.ids()[_vehicles.selected]
-	var architecture: String = ["sampled","suspended_wheels","linked_tracks"][_architecture.selected]
+	var architecture: String = Definitions.ARCHITECTURES[_architecture.selected]
 	var definition: Dictionary = Definitions.entry(model,architecture)
 	if custom:
 		for key: String in _tuning: definition[key] = float(_tuning[key].value)
@@ -250,7 +258,7 @@ func _sync_definition_controls() -> void:
 	for key: String in _tuning: _tuning[key].value = float(definition[key])
 	var model_index: int = Definitions.ids().find(str(definition.id))
 	if model_index>=0: _vehicles.select(model_index)
-	_architecture.select(["sampled","suspended_wheels","linked_tracks"].find(str(definition.track_architecture)))
+	_architecture.select(Definitions.ARCHITECTURES.find(str(definition.track_architecture)))
 
 func _select_fleet(index: int) -> void:
 	if runtime == null or not runtime.active() or not runtime.select_vehicle(index): return
@@ -509,7 +517,7 @@ func _canvas_input(event: InputEvent) -> void:
 	if not _placing_vehicle.is_empty() and event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		if content.has_point(event.position):
 			var position: Vector2 = Vector2(runtime.view.position)+(event.position-content.position)/content.size*Vector2(runtime.view.size)
-			var architecture: String = ["sampled","suspended_wheels","linked_tracks"][_architecture.selected]
+			var architecture: String = Definitions.ARCHITECTURES[_architecture.selected]
 			if runtime.spawn_vehicle(Definitions.entry(_placing_vehicle,architecture),position):
 				_select_fleet(runtime.selected_vehicle)
 				_placing_vehicle = ""
@@ -589,7 +597,7 @@ func _notification(what: int) -> void:
 		_rearm = true
 
 func _run_experiment() -> void:
-	var architecture: String = ["sampled","suspended_wheels","linked_tracks"][_architecture.selected]
+	var architecture: String = Definitions.ARCHITECTURES[_architecture.selected]
 	var id: String = Experiments.IDS[_experiment.selected]
 	var preset: Dictionary = Experiments.preset(id,architecture)
 	var fallback: bool = preset.is_empty() and architecture=="linked_tracks"
@@ -600,7 +608,7 @@ func _run_experiment() -> void:
 		_message = "Experiment configuration is unavailable."
 		return
 	var settings: Dictionary = preset.settings
-	_architecture.select(["sampled","suspended_wheels","linked_tracks"].find(str(settings.architecture)))
+	_architecture.select(Definitions.ARCHITECTURES.find(str(settings.architecture)))
 	_worlds.select(Worlds.ENVIRONMENTS.find(str(settings.environment)))
 	_vehicles.select(Definitions.ids().find(str(settings.vehicle)))
 	_canvases.select(Worlds.CANVASES.find(settings.extent))

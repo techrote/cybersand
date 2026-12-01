@@ -72,6 +72,12 @@ func _finish_material_receipts() -> bool:
 func _advance_equipment(apparatus: Node2D, controls: Dictionary, delta: float) -> void:
 	apparatus.advance(controls, delta)
 
+# Deliberately bounded specimen, not a general travelling soil tile cache.
+func _terramechanics_region(layout: Dictionary, extent: Vector2i) -> Rect2i:
+	var spawn: Vector2i = Vector2i(layout.spawn)
+	return Rect2i(Vector2i(clampi(spawn.x-96,0,extent.x-256),
+		clampi(spawn.y-48,0,extent.y-128)),Vector2i(256,128))
+
 func configure(value: Dictionary) -> bool:
 	if not is_inside_tree(): return _refuse("Workshop needs a scene owner.")
 	var extent: Variant = value.get("extent",Vector2i(1024,512))
@@ -96,6 +102,12 @@ func configure(value: Dictionary) -> bool:
 	next_world.set_simulation_window_enabled(false)
 	next_world.set_cadence_lod_enabled(false)
 	if not Worlds.build(next_world,layout): return _refuse("Environment construction refused.")
+	if str(definition.track_architecture) == "raycast_virtual":
+		if not next_world.has_method("mechanical_terramechanics_configure"):
+			return _refuse("Raycast specimen requires the source-built Terramechanics runtime.")
+		var region: Rect2i = _terramechanics_region(layout,extent)
+		if not next_world.mechanical_terramechanics_configure(region.position,region.size):
+			return _refuse("Bounded native Terramechanics owner refused.")
 	var next_viewport := SubViewport.new()
 	next_viewport.name = "PixelTanksWorld"
 	next_viewport.world_2d = World2D.new()
@@ -260,6 +272,9 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		crawler.register_equipment_bodies(attached)
 		apparatus.exclude_assembly_bodies(crawler.assembly_bodies())
 		crawler.advance(controls,DT,Callable(terrain,"probe"))
+		if not str(crawler.fault).is_empty():
+			_fail(str(crawler.fault))
+			return observation()
 		_advance_equipment(apparatus,controls,DT)
 		attached = apparatus.bodies()
 		attached.append_array(apparatus.attached_payload_bodies())
@@ -289,10 +304,18 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	if not _finish_material_receipts():
 		_fail("Native material accounting refused before mechanical sampling.")
 		return observation()
-	var vehicle_before: Dictionary = vehicle.refresh_observation()
-	var contacts: Array = vehicle.wheel_contacts()
-	terrain.apply_track_contacts(contacts,float(input.get("drive",0.0)),
-		float(vehicle_before.get("effective_gravity_multiplier",1.0)))
+	if str(fleet[0].definition.track_architecture) == "raycast_virtual":
+		# The Track Lab impulse is already applied. Only conservative native
+		# deformation runs here, under the same preview occupancy and clock.
+		var receipt: Dictionary = terrain.apply_raycast_contacts(vehicle.raycast_contact_rows(),tick,requests.is_empty())
+		if not bool(receipt.get("ok",false)):
+			_fail("Native Terramechanics refused: "+str(receipt.get("reason","unknown")))
+			return observation()
+	else:
+		var vehicle_before: Dictionary = vehicle.refresh_observation()
+		var contacts: Array = vehicle.wheel_contacts()
+		terrain.apply_track_contacts(contacts,float(input.get("drive",0.0)),
+			float(vehicle_before.get("effective_gravity_multiplier",1.0)))
 	_last_material_usec = Time.get_ticks_usec()-material_start
 	# Cargo receipts change mass, inertia and velocity before final sampling.
 	var sample: Dictionary = bridge.pack_sample(drives)
@@ -552,6 +575,8 @@ func _empty_assembly_space(member: Dictionary) -> bool:
 func spawn_vehicle(definition: Dictionary, position: Vector2) -> bool:
 	if not active() or failed or fleet.size()>=FLEET_LIMIT:
 		return _refuse("Build a World with space for at most four machines.")
+	if str(fleet[0].definition.track_architecture) == "raycast_virtual" or str(definition.get("track_architecture","")) == "raycast_virtual":
+		return _refuse("The bounded raycast specimen admits one tracked assembly only.")
 	var member: Dictionary = _construct_member(definition,position,fleet.size()+1)
 	if member.is_empty(): return false
 	if not _empty_assembly_space(member):
@@ -607,7 +632,7 @@ func capture_state() -> Dictionary:
 		var member: Dictionary = fleet[index]
 		extra.append({"id":member.id,"definition":member.definition.duplicate(true),
 			"vehicle":member.vehicle.capture_state(),"equipment":member.equipment.export_state()})
-	return {"ok":true,"schema":1,"kind":"pixeltanks-continuation",
+	var state: Dictionary = {"ok":true,"schema":1,"kind":"pixeltanks-continuation",
 		"extent":config.extent,"environment":config.environment,
 		"definition":primary.definition.duplicate(true),"workers":int(world.get_worker_threads()),"native":native_bytes,
 		"cargo":world.mechanical_cargo_state(),"vehicle":primary.vehicle.capture_state(),
@@ -615,13 +640,19 @@ func capture_state() -> Dictionary:
 		"fleet_extra":extra,"selected_vehicle":selected_vehicle,
 		"constraints":"live recovery tethers released; articulated constraints reconstructed",
 		"replay":"native continuation and mechanical poses; Rapier solver caches are not serialized"}
+	if str(primary.definition.track_architecture) == "raycast_virtual":
+		var soil: PackedByteArray = world.mechanical_terramechanics_save()
+		if soil.is_empty(): return {"ok":false,"reason":"Native soil continuation refused."}
+		state["terramechanics"] = soil
+	return state
 
 func _restore_extra_members(value: Variant) -> bool:
 	if not value is Array or value.size()>FLEET_LIMIT-1: return false
+	if str(fleet[0].definition.track_architecture) == "raycast_virtual" and not value.is_empty(): return false
 	for record: Variant in value:
 		if not record is Dictionary or not record.get("definition") is Dictionary or not record.get("id") is int:
 			return false
-		if int(record.id)!=fleet.size()+1: return false
+		if int(record.id)!=fleet.size()+1 or str(record.definition.get("track_architecture","")) == "raycast_virtual": return false
 		var member: Dictionary = _construct_member(record.definition,environment.spawn,int(record.id))
 		if member.is_empty(): return false
 		fleet.append(member)
@@ -662,6 +693,12 @@ func restore_state(state: Dictionary) -> bool:
 		return _refuse("Malformed continuation fields; running workshop retained.")
 	var restored_view: Rect2i = state.get("view",Rect2i(0,0,512,288))
 	var definition: Dictionary = state.definition
+	var raycast: bool = str(definition.get("track_architecture","")) == "raycast_virtual"
+	if raycast:
+		if not state.get("terramechanics") is PackedByteArray or state.terramechanics.is_empty():
+			return _refuse("Missing native soil continuation; running workshop retained.")
+	elif state.has("terramechanics"):
+		return _refuse("Unexpected soil continuation; running workshop retained.")
 	var candidate: Node = _create_continuation_candidate()
 	add_child(candidate)
 	var settings := {"extent":state.extent,"environment":str(state.get("environment","suspension")),
@@ -682,6 +719,11 @@ func restore_state(state: Dictionary) -> bool:
 			and not bool(candidate.world.mechanical_terrain_snapshot(Vector2i(0,saved_extent.y),Vector2i.ONE).get("ok",false))
 	if admitted: admitted = candidate.world.mechanical_refresh_coupling()
 	if admitted: admitted = candidate.world.mechanical_restore_cargo(state.get("cargo",{}))
+	if admitted and raycast:
+		stage = "paired native soil continuation"
+		var region: Rect2i = _terramechanics_region(candidate.environment,state.extent)
+		admitted = candidate.world.mechanical_terramechanics_configure(region.position,region.size)
+		if admitted: admitted = candidate.world.mechanical_terramechanics_restore(state.terramechanics)
 	if admitted:
 		stage = "vehicle bodies and detached payload"
 		admitted = candidate.vehicle.restore_state(state.get("vehicle",{}))

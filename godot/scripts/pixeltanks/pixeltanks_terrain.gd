@@ -10,6 +10,8 @@ var _sequence := 0
 var _history: Array[Dictionary] = []
 var _totals := {"moved":0,"collected":0,"released":0,"blocked":0,"unsupported":0}
 var _rut_phase := 0
+var _terramechanics_receipt: Dictionary = {}
+var _track_relocated: int = 0
 # One monotonic local sequence for each bounded equipment custody owner.
 # A new facade/world resets these; attachment replacement needs a generation.
 var _equipment_sequences: Dictionary = {}
@@ -20,6 +22,8 @@ func configure(world: Object, world_extent: Vector2i) -> void:
 	_history.clear()
 	_totals = {"moved":0,"collected":0,"released":0,"blocked":0,"unsupported":0}
 	_rut_phase = 0
+	_terramechanics_receipt.clear()
+	_track_relocated = 0
 	_equipment_sequences.clear()
 	_sequence = 0
 	if is_instance_valid(native_world) and native_world.has_method("mechanical_cargo_state"):
@@ -105,6 +109,37 @@ func apply_track_contacts(contacts: Array, drive: float, effective_weight: float
 		if receipts.size() >= 4: break
 	return receipts
 
+# The packed value seam preserves signed belt and relative speed. Native
+# projection admits paired stations and owns the soil/history transaction.
+func apply_raycast_contacts(rows: Array[Dictionary], expected_tick: int, tools_idle: bool) -> Dictionary:
+	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_terramechanics_step"):
+		return {"ok":false,"reason":"native_terramechanics_api_unavailable"}
+	if rows.size() < 4 or rows.size() > 12 or rows.size() % 2 != 0:
+		return {"ok":false,"reason":"incomplete_raycast_station_rows"}
+	var values := PackedFloat64Array()
+	var unloaded: bool = tools_idle
+	for row: Dictionary in rows:
+		var native_support: bool = bool(row.get("native_support",false))
+		# A geometric contact, including a hull-bearing-suppressed witness,
+		# cannot prove that the soil is unloaded.
+		if bool(row.get("geometric_contact",false)): unloaded = false
+		var soil: bool = native_support and bool(row.get("displaceable",false))
+		var point: Vector2 = row.position
+		var tangent: Vector2 = row.tangent
+		var footprint: Vector2 = row.footprint
+		var load: float = float(row.normal_load)
+		var loaded: bool = bool(row.contact) and load >= 0.0625
+		values.append_array(PackedFloat64Array([float(row.station),
+			0.0 if str(row.track_side) == "left" else 1.0,
+			1.0 if loaded else 0.0,1.0 if soil else 0.0,
+			1.0 if bool(row.dynamic_support) else 0.0,
+			point.x,point.y,clampf(tangent.x,-1.0,1.0),footprint.x,footprint.y,
+			load,float(row.relative_speed),float(row.belt_speed)]))
+	_terramechanics_receipt = native_world.mechanical_terramechanics_step(values,expected_tick,unloaded)
+	if bool(_terramechanics_receipt.get("ok",false)):
+		_track_relocated += int(_terramechanics_receipt.get("removed_cells",0))
+	return _terramechanics_receipt.duplicate(true)
+
 func crop(origin: Vector2i, size: Vector2i) -> Dictionary:
 	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_terrain_snapshot"):
 		return {"ok":false}
@@ -119,7 +154,8 @@ func telemetry() -> Dictionary:
 	return {"totals":_totals.duplicate(),"last_request_id":_sequence,
 		"history_count":_history.size(),"cargo":cargo_state(),
 		"pressure_semantics":"simulation approximation; no SI pressure calibration",
-		"compaction":"not implemented; every transferred grain retains custody"}
+		"terramechanics":_terramechanics_receipt.duplicate(true),"track_relocated":_track_relocated,
+		"compaction":"bounded native model; incomplete metrics explicit" if not _terramechanics_receipt.is_empty() else "legacy bulk displacement; compaction not implemented"}
 
 func history() -> Array[Dictionary]:
 	return _history.duplicate(true)

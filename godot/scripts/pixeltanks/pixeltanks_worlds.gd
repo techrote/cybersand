@@ -7,9 +7,9 @@ const CANVASES: Array[Vector2i] = [Vector2i(512,512),Vector2i(1024,512),
 	Vector2i(2048,512),Vector2i(2048,1024),Vector2i(4096,1024),
 	Vector2i(8192,1024),Vector2i(4096,2048),Vector2i(8192,2048)]
 const ENVIRONMENTS: Array[String] = ["suspension","traction","granular","constraints",
-	"excavation","articulation","traverse","ascent","amphibious"]
+	"excavation","articulation","traverse","ascent","amphibious","mechanogenesis"]
 const NAMES: Array[String] = ["Suspension Laboratory","Traction Laboratory","Granular Laboratory",
-	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent","Amphibious Transition Laboratory"]
+	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent","Amphibious Transition Laboratory","Mechanogenesis Tracked Excavation"]
 const CONCRETE: int = 58 # Existing ReinforcedConcrete; native Wall is material 1.
 const SAND: int = 2
 const WATER: int = 3
@@ -87,6 +87,12 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 				_add(rows,extent,190,floor_y-44,20,44,CONCRETE)
 				_add(rows,extent,330,floor_y-72,16,72,CONCRETE)
 				_add(rows,extent,260,floor_y-6,40,6,SAND)
+			"mechanogenesis":
+				# Low sand bed under the four raycast stations and reachable
+				# cutting face ahead of the powered bucket. Firm base, no water.
+				_add(rows,extent,24,floor_y-12,232,12,SAND)
+				_add(rows,extent,126,floor_y-21,48,9,SAND)
+				landmarks.append({"name":"Bounded soil / powered bucket","position":Vector2(144,floor_y-21)})
 			"excavation":
 				_add(rows,extent,155,floor_y-42,170,42,SAND)
 				_add(rows,extent,350,floor_y-24,80,24,WATER)
