@@ -136,6 +136,95 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  gallery-costs:
+    name: Advisory costs and state parity for six authored gallery recipes
+    if: github.ref == 'refs/heads/integration/material-renaissance-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    # Independent advisory evidence. No threshold, publication eligibility or
+    # dependency is added to the unchanged registered performance job.
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build the exact-source advisory probe with GCC 13 and O2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/gallery-costs "$RUNNER_TEMP/mr002-gallery-toolchain"
+          git rev-parse HEAD > evidence/gallery-costs/candidate-source.txt
+          g++-13 --version > evidence/gallery-costs/compiler.txt
+          # The existing runner queries g++; bind that banner to the same compiler.
+          ln -s "$(command -v g++-13)" "$RUNNER_TEMP/mr002-gallery-toolchain/g++"
+          echo "$RUNNER_TEMP/mr002-gallery-toolchain" >> "$GITHUB_PATH"
+          g++-13 -std=c++20 -pthread -O2 -I native/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp tools/material_renaissance_002/gallery_cost_probe.cpp -o evidence/gallery-costs/gallery-cost-probe > evidence/gallery-costs/probe-build.log 2>&1
+          sha256sum evidence/gallery-costs/gallery-cost-probe tools/material_renaissance_002/gallery_cost_probe.cpp tools/material_renaissance_002/gallery_cost.py > evidence/gallery-costs/probe-inputs.sha256
+      - name: Retain every process in the complete advisory campaign
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          root = Path.cwd()
+          output = root / "evidence/gallery-costs"
+          available = sorted(os.sched_getaffinity(0))
+          selected = available[:4]
+          if not selected:
+              raise SystemExit("no allowed CPU affinity")
+          binary = output / "gallery-cost-probe"
+          command = [sys.executable, "tools/material_renaissance_002/gallery_cost.py",
+                     "--binary", str(binary), "--output", str(output / "campaign"),
+                     "--cpus", ",".join(map(str, selected))]
+          context = {
+              "schema_id": "cybersand.material-renaissance-002.hosted-gallery-costs.v1",
+              "classification": "advisory; no registered acceptance gate or frame-rate claim",
+              "source_commit": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "compiler": subprocess.check_output(["g++-13", "--version"], text=True).splitlines()[0],
+              "compile_options": "-std=c++20 -pthread -O2",
+              "binary_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
+              "available_cpu_affinity": available,
+              "selected_cpu_affinity": selected,
+              "requested_workers": [1, 4],
+              "planned_processes": 36,
+              "planned_advanced_semantic_ticks": 82944,
+              "planned_measured_semantic_ticks": 18432,
+              "command": command,
+              "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "host_note": "Separate GitHub-hosted job; no other intentional benchmark or compilation runs concurrently in this job. OS and host load are not controlled.",
+              "comparison_limit": "New corrected-source measurements. Retained earlier summaries are historical; different hosts/compiler versions are not a controlled speed comparison.",
+          }
+          path = output / "execution-context.json"
+          path.write_text(json.dumps(context, sort_keys=True, indent=2) + "\n")
+          with (output / "campaign.log").open("w") as log:
+              result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+          context["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          context["returncode"] = result.returncode
+          path.write_text(json.dumps(context, sort_keys=True, indent=2) + "\n")
+          print(json.dumps({"returncode": result.returncode, "selected_cpu_affinity": selected,
+                            "raw_output": "evidence/gallery-costs/campaign/runs.jsonl"}))
+          raise SystemExit(result.returncode)
+          PY
+      - name: Retain advisory distributions, all raw rows and the measured binary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-renaissance-002-gallery-costs-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/gallery-costs/
+          if-no-files-found: error
+          retention-days: 90
+
   linux:
     name: Native parity, sanitizers and Linux current-scene audition
     if: github.ref == 'refs/heads/integration/material-renaissance-002'

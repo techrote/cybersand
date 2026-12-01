@@ -3415,7 +3415,7 @@
       {
         "current_rule": true,
         "free_leveling_liquid": false,
-        "granular_support": true,
+        "granular_support": false,
         "hard_surface": true,
         "id": 162,
         "pair_participant": false,
@@ -3442,7 +3442,7 @@
       {
         "current_rule": true,
         "free_leveling_liquid": false,
-        "granular_support": true,
+        "granular_support": false,
         "hard_surface": true,
         "id": 165,
         "pair_participant": false,
@@ -3451,7 +3451,7 @@
       {
         "current_rule": true,
         "free_leveling_liquid": false,
-        "granular_support": true,
+        "granular_support": false,
         "hard_surface": true,
         "id": 166,
         "pair_participant": false,
@@ -9673,7 +9673,7 @@
       }
     ]
   },
-  "normalized_source_sha256": "ec1c0f6103cc613b76e7b14b9a36aa057f539558c8f3d66826c47c97e27373c0",
+  "normalized_source_sha256": "aa2aa55e2e7a57846d1c362c4c2e1e7559d051ec2822cb77824d75cfc28009ee",
   "production_consumer": null,
   "projection_contract": {
     "memory_mesh_165": "native projection: active state_a -> 255; otherwise state_b latch bit 128 -> 128; otherwise 0",

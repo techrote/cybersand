@@ -2496,7 +2496,7 @@ const NATIVE_FACTS: Dictionary = {
     {
       "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": true,
+      "granular_support": false,
       "hard_surface": true,
       "id": 162,
       "pair_participant": false,
@@ -2523,7 +2523,7 @@ const NATIVE_FACTS: Dictionary = {
     {
       "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": true,
+      "granular_support": false,
       "hard_surface": true,
       "id": 165,
       "pair_participant": false,
@@ -2532,7 +2532,7 @@ const NATIVE_FACTS: Dictionary = {
     {
       "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": true,
+      "granular_support": false,
       "hard_surface": true,
       "id": 166,
       "pair_participant": false,

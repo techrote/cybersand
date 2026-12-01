@@ -73,11 +73,11 @@
     ],
     "schema_id": "cybersand.material-lab.preset",
     "schema_version": 1,
-    "source_catalogue_sha256": "ec1c0f6103cc613b76e7b14b9a36aa057f539558c8f3d66826c47c97e27373c0",
+    "source_catalogue_sha256": "aa2aa55e2e7a57846d1c362c4c2e1e7559d051ec2822cb77824d75cfc28009ee",
     "target_id": 23,
     "template_id": 23
   },
-  "digest": "563c198f2ec3dcaeb578e8dd7dce4dfb0f4448c7172fdca7b2a7132ca11db123",
+  "digest": "f7ea2527633e4aca2541859854936c87d7d50f17bcb840fd62c959a715d1b5eb",
   "schema_id": "cybersand.material-lab.export",
   "schema_version": 1
 }
