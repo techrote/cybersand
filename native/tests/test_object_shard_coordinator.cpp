@@ -587,6 +587,96 @@ void one_mutation_discovers_every_disconnected_component() {
     CHECK(coordinator.registry().inventory_counts().structural == 3);
 }
 
+// OBJECTSHARD-M4-CHEMISTRY-001: one actual Acid kernel opportunity with
+// transport blocked and identical target material in the two ownership domains.
+// This is a deliberately red continuity assertion on the frozen native source;
+// it is not a Rapier contact claim and must not be inverted to accept the gap.
+void acid_wood_ownership_continuity() {
+    namespace chemistry = material_lifecycle;
+    constexpr std::int64_t x=31, y=31;
+    constexpr auto acid_index=static_cast<std::uint8_t>(Material::Acid);
+    constexpr auto wood_index=static_cast<std::uint8_t>(Material::Wood);
+    const Payload wood{Material::Wood,71,0,200};
+    const Payload wall{Material::Wall,0,0,200};
+    for (const bool active : {false,true}) for (const std::uint16_t strength : {24,48,255}) {
+        Coordinator c(small_config());
+        CHECK(c.edit(x,y,wood).outcome==Outcome::Accepted);
+        Handle h{};
+        if (active) {
+            const auto prepared=discover(c);
+            CHECK(prepared.outcome==Outcome::Accepted);
+            if (prepared.outcome!=Outcome::Accepted) return;
+            h=prepared.shard;
+            if (!activate(c,h)) return;
+            CHECK(c.world().transient_obstacle_at(x,y)!=0);
+            CHECK(c.inspect_world(x,y).material==Material::Empty);
+        }
+        // Same Wall pocket in both cases. The upper Wall grounds ordinary
+        // Wood without becoming an Acid neighbour; active Wood owns its body.
+        CHECK(c.edit(x,y-1,wall).outcome==Outcome::Accepted);
+        CHECK(c.edit(x-1,y+1,wall).outcome==Outcome::Accepted);
+        CHECK(c.edit(x+1,y+1,wall).outcome==Outcome::Accepted);
+        for (int dx=-1;dx<=1;++dx)
+            CHECK(c.edit(x+dx,y+2,wall).outcome==Outcome::Accepted);
+        auto selected=c.world().completed_tick_index()+1;
+        const auto deadline=selected+512;
+        for (;selected<deadline;++selected) {
+            if (!chemistry::lane_due(selected,x,y+1,2,191)) continue;
+            const auto offset=chemistry::kNeighbours[chemistry::random(selected,x,y+1,40)%8];
+            if (offset.x==0 && offset.y==-1) break;
+        }
+        CHECK(selected<deadline);
+        if (selected==deadline) return;
+        while (c.world().completed_tick_index()+1<selected) {
+            auto p=next_poses(c);
+            for (auto& pose:p) pose.sleeping=true;
+            if (c.step(p).outcome!=Outcome::Accepted) { CHECK(false); return; }
+        }
+        const Payload acid{Material::Acid,strength,0,200};
+        CHECK(c.edit(x,y+1,acid).outcome==Outcome::Accepted);
+        CHECK(c.inspect_world(x,y+1)==acid);
+        const auto before_wood=owned_population(c,Material::Wood);
+        const auto before_acid=owned_population(c,Material::Acid);
+        const auto before_wall=owned_population(c,Material::Wall);
+        const auto before_authored_wood=c.accounting().authored_destroyed[wood_index];
+        const auto before_authored_acid=c.accounting().authored_destroyed[acid_index];
+        CHECK(before_wood==1 && before_acid==1);
+        auto p=next_poses(c);
+        for (auto& pose:p) pose.sleeping=true;
+        CHECK(c.step(p).outcome==Outcome::Accepted);
+        CHECK(c.world().completed_tick_index()==selected);
+        const auto actual=c.inspect_world(x,y+1);
+        const auto after_wood=owned_population(c,Material::Wood);
+        const auto after_acid=owned_population(c,Material::Acid);
+        const auto expected_strength=static_cast<std::uint16_t>(strength>24 ? strength-24 : 0);
+        std::printf("ACID_OWNERSHIP mode=%s tick=%llu wood=%llu->%llu acid_cells=%llu->%llu strength=%u->%u material=%u expected_strength=%u\n",
+            active ? "detached_sleeping_value_pose" : "grounded",
+            static_cast<unsigned long long>(selected),static_cast<unsigned long long>(before_wood),
+            static_cast<unsigned long long>(after_wood),static_cast<unsigned long long>(before_acid),
+            static_cast<unsigned long long>(after_acid),static_cast<unsigned>(strength),
+            static_cast<unsigned>(actual.state_a),static_cast<unsigned>(actual.material),
+            static_cast<unsigned>(expected_strength));
+        std::fflush(stdout);
+        CHECK(after_wood==before_wood-1);
+        CHECK(actual.material==(expected_strength ? Material::Acid : Material::Empty));
+        CHECK(actual.state_a==expected_strength && actual.state_b==0);
+        CHECK(after_acid==(expected_strength ? 1U : 0U));
+        CHECK(owned_population(c,Material::Wall)==before_wall);
+        CHECK(c.accounting().authored_destroyed[wood_index]==before_authored_wood);
+        CHECK(c.accounting().authored_destroyed[acid_index]==before_authored_acid);
+        check_population_balance(c);
+        if (active && after_wood==0) {
+            // Empty structural geometry uses the existing receipt contract.
+            install_geometry(c);
+            CHECK(c.registry().inventory_counts().structural==0);
+        }
+        const auto tick=c.world().completed_tick_index();
+        CHECK(c.step(next_poses(c)).outcome==Outcome::Accepted);
+        CHECK(c.world().completed_tick_index()==tick+1);
+        check_population_balance(c);
+    }
+}
+
 void burning_world_capture_continues_while_sleeping_and_moving() {
     namespace chemistry = material_lifecycle;
     Coordinator coordinator(small_config());
@@ -3328,6 +3418,7 @@ void m4_matched_native_batch_performance() {
 }
 
 int main() {
+    acid_wood_ownership_continuity();
     m4_matched_native_batch_performance();
     m4_mainline_wave_pool_and_structural_edits_share_one_owner();
     m4_batch_world_generation_preflight_is_nonwrapping();
