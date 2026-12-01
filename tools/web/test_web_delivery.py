@@ -72,13 +72,22 @@ class WebDeliveryTests(unittest.TestCase):
         self.write_identities()
         self.seal()
 
+    def set_profile(self, profile):
+        """Configure this same sealed synthetic fixture for either native profile."""
+        if profile not in ('compat','threaded'):
+            raise ValueError('Unsupported synthetic fixture profile')
+        native = 'libcybersand_native.web.'+('nothreads' if profile=='compat' else 'threads')+'.wasm'
+        if native != self.native:
+            (self.export/self.native).rename(self.export/native)
+        self.native = native
+        self.identity['profile'] = self.application['profile'] = profile
+        self.identity['water_runtime'].update(profile=profile,artifact=native)
+        self.write_identities()
+        self.seal()
+
     def test_valid_exact_identity_in_each_profile(self):
         self.assertEqual(verify_export(self.export),self.identity)
-        threaded = 'libcybersand_native.web.threads.wasm'
-        (self.export/self.native).rename(self.export/threaded)
-        self.identity['profile'] = self.application['profile'] = 'threaded'
-        self.identity['water_runtime'].update(profile='threaded',artifact=threaded)
-        self.write_identities(); self.seal()
+        self.set_profile('threaded')
         self.assertEqual(verify_export(self.export),self.identity)
 
     def test_stale_pck_refused(self):

@@ -36,6 +36,33 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  preview-contracts-windows:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify both portable preview profiles without a Godot export
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $result = 0
+          foreach ($profile in @('compat','threaded')) {
+            python tools/web/test_windows_preview.py --synthetic-fixture --profile $profile --output "evidence/windows-preview-contracts-$profile.json"
+            if ($LASTEXITCODE -ne 0) { $result = $LASTEXITCODE }
+          }
+          exit $result
+      - name: Retain original synthetic preview receipts and refusal logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-preview-contracts-windows-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: error
+
   build:
     if: >-
       (github.event_name == 'pull_request' && github.event.pull_request.draft == false) ||
