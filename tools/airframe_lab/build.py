@@ -51,7 +51,7 @@ def main():
     includes = [ROOT / "native/include", cpp / "include", cpp / "gen/include", cpp / "gdextension"]
     if target == "windows":
         cmd = ["cl", "/nologo", "/std:c++20", "/Zc:__cplusplus", "/EHsc", "/MT", "/O" + args.opt_level if args.opt_level != "0" else "/Od",
-               "/DWIN32", "/DWINDOWS_ENABLED", "/DNOMINMAX", "/LD", "/W4"]
+               "/DWIN32", "/DWINDOWS_ENABLED", "/DNOMINMAX", "/DTYPED_METHOD_BIND", "/LD", "/W4"]
         cmd += ["/I" + str(p) for p in includes]
         cmd += [str(source), str(libs[0]), "/Fo" + str(out / "airframe_lab.obj"),
                 "/link", "/OUT:" + str(binary), "/IMPLIB:" + str(out / "airframe_lab.lib")]
