@@ -11,6 +11,12 @@ def fingerprints():
     files = [*sorted((ROOT/"native/include").rglob("*.hpp")), *sorted((ROOT/"native/src").rglob("*"))]
     files += list((ROOT/"native/tests/airframe_lab").glob("*.cpp")) + [Path(__file__)]
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in files if p.is_file()}
+def reported_pass(value):
+    if not isinstance(value,dict):
+        return False
+    has_status="status" in value
+    has_passed="passed" in value
+    return (has_status or has_passed) and (not has_status or value["status"] in ["pass","passed","PASS","ok"]) and (not has_passed or value["passed"] is True) and not value.get("failures",[])
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", type=Path, default=ROOT/"build/airframe-lab/native")
@@ -58,7 +64,7 @@ def main():
             if executed.returncode==0 and len(matches)==1:
                 try:
                     row["result"]=json.loads(matches[0],parse_constant=lambda v: (_ for _ in ()).throw(ValueError(v)))
-                    if row["result"].get("status","passed") not in ["pass","passed","PASS","ok"]:
+                    if not reported_pass(row["result"]):
                         raise ValueError("test reported non-passing status")
                     row["status"]="passed"
                 except (ValueError,AttributeError) as exc:

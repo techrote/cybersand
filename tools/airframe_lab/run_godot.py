@@ -4,6 +4,12 @@ import argparse, hashlib, json, os, platform, re, subprocess, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def reported_pass(value):
+    if not isinstance(value,dict):
+        return False
+    has_status="status" in value
+    has_passed="passed" in value
+    return (has_status or has_passed) and (not has_status or value["status"] in ["pass","passed","PASS","ok"]) and (not has_passed or value["passed"] is True) and not value.get("failures",[])
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--engine",type=Path,required=True)
@@ -41,7 +47,7 @@ def main():
         if result.returncode==0 and len(lines)==1 and not errors:
             try:
                 row["result"]=json.loads(lines[0],parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
-                if row["result"].get("status","passed") in ["pass","passed","PASS","ok"] and row["result"].get("passed",True) is True:
+                if reported_pass(row["result"]):
                     row["status"]="passed"
             except (ValueError,AttributeError) as exc: row["error"]=str(exc)
         if suite=="capture" and row["status"]=="passed":
