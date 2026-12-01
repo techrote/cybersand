@@ -4,16 +4,19 @@ status: Current
 document-kind: guide
 scope: Draft/HOLD keyless creative workflow evaluator and first-use owner route; genuine-model and physical acceptance pending
 canonical-for: [creative-workflow-003-owner-evaluation]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-12-01
 related-documents: [art-workbench-collaborative-evaluation.md, world-steer-collaborative-architecture.md, ../systems/creative-workflow-modes.md, ../systems/art-native-context-proposals.md]
 ---
 
 # Art and Architecture workflow 003 owner evaluation
 
-This candidate implements the owner-activated #789 over accepted main
-`ac17b84c269614e161a387eca255b3d8d199de12`. The #780 combined Art/Architecture
-integration and #784 accepted-main evaluator prerequisites are complete. This
-successor remains **Draft/HOLD** and needs owner approval before merge.
+This candidate implements owner-activated #789 and the owner's 1 December
+extension request. It includes accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c`; the #780 combined Art/Architecture
+integration and #784 evaluator prerequisites are complete. The single successor
+PR #798 remains **Draft/HOLD** and needs owner approval before merge. The PR
+records the exact qualified application and downloadable evaluator; an earlier
+package does not qualify later source changes.
 
 The ordinary Art and Architecture windows now keep the current outcome and next
 useful action visible. Request preparation, external disclosure approval,
@@ -39,11 +42,17 @@ paused for context capture and construction. The **Workflow** selector offers:
 | Structured collaborative | Exposes discussion/revision and individual-stage inspection |
 | Advanced | Also exposes specialist controls and metadata |
 
-Guided is the initial mode. Every mode requires explicit approval for each native
-stage in this version. Switching mode changes presentation, without sending a
-request, discarding the proposal or authorising construction. A later whole-plan
-approval would need its own immutable stage/bounds and between-stage validation
-contract; it is not enabled here.
+Guided is the initial mode. In Art, Rapid and Guided also offer **Review remaining
+plan…**: review the exact ordered stages and bounds, then explicitly approve that
+finite sequence. The ordinary one-stage action remains available. Structured and
+Advanced retain individual-stage approval. Architecture always requires a fresh
+preview and separate approval for each stage, because later native connector
+contacts depend on earlier installed parts.
+
+Mode selection sends no request and grants no construction authority. Switching
+away from an active Art finite-plan mode stops that sequence and retires its
+remaining approval. The existing native executor still admits and verifies every
+stage separately; a finite approval does not make construction atomic.
 
 ## Art first-use route
 
@@ -62,10 +71,17 @@ contract; it is not enabled here.
 5. An admitted proposal becomes conspicuous in **Proposal**. Read its complete
    composition, host-computed operation/cell bounds and the zero-write preview.
    The current execution stage is distinct from whichever stage you inspect.
-6. Choose **Approve next stage**. After actual native execution, the result
-   reports confirmed changes and readback. Approve each following stage only
-   after its predecessor is verified. **Undo / Redo** uses the ordinary native
-   history; Stop reports any acknowledged prefix without implying rollback.
+6. In Rapid or Guided, choose **Review remaining plan…** and inspect the ordered
+   remaining stages, region, allowed materials, protection and execution bounds.
+   **Approve N remaining stages** authorizes exactly that reviewed suffix for at
+   most 120 seconds. Each stage must match its predicted native result before
+   the next is admitted. A changed source, conflict, cancellation or expired
+   limit retires the unexecuted remainder. Alternatively use **Approve next
+   stage** for each stage; Structured and Advanced use this route.
+7. Inspect the verified native result. **Undo / Redo** uses the ordinary native
+   stage history even after one finite-plan approval. Stop reports the actual
+   acknowledged prefix; it does not promise rollback. A construction approval
+   never authorizes another model request.
 
 A short genuine-model brief is: “Create a three-level stepped research outpost
 inside the selected region using Hard Wall only, with open interior spaces and
@@ -106,54 +122,91 @@ Cancelling a request does not delete a reusable admitted proposal. Interrupted
 native construction retains its confirmed prefix; inspect its actual receipt
 before Undo or replanning.
 
+## Save and reuse local geometry
+
+Open **Saved proposals…**, name the displayed admitted proposal, then choose
+**Save displayed proposal**. The local notebook holds at most 24 proposals and
+2 MiB. It saves typed geometry and authored descriptions; it saves no native
+capture, material observation, receipt, image, model context or authorization.
+
+Select a saved entry and choose **Reuse with fresh preview**. By default it keeps
+its original coordinates. An explicit alignment option can translate its
+original region to the currently selected region origin; it cannot resize the
+geometry or enlarge the authorized region. Reuse captures current native
+material, recompiles against the current palette/protection/region, and produces
+a fresh zero-write preview before any construction approval.
+
+A corrupt notebook, invalid geometry or current native conflict preserves the
+existing file and earlier valid proposal. Read the refusal and correct the entry,
+palette or selected region deliberately. Saved geometry is reusable across
+sessions; previous native evidence and permissions are never reusable authority.
+
 ## Architecture first-use route
 
 The module library, allowed region, destination and construction action are on
 the routine Modules page. Metadata, harvesting, library administration and
-delegated detail jobs are available under advanced controls.
+delegated detail jobs remain under advanced controls.
 
-For the coordinates and counts below, start with **New blank** and keep the
-simulation paused. Existing material can change the preview or require a different
-placement.
+Start with a paused **New blank** 512 × 512 World. Existing material can change
+the preview or require a different placement.
 
-1. Open **Architecture**, choose **Add curated templates**, and search for
-   **stepped-foundation**. Set the allowed World region to
-   **X128, Y128, W256, H256** and destination to **X200, Y250**.
-2. Select **Propose placement**. Construction opens with a clear next action.
-   Select **Inspect + zero-write preview**, examine the projected material,
-   then **Approve this native stage**. The foundation's completed native receipt
-   should report **624 changed cells** in this blank test region.
-3. Select **Choose next part**, find **tapered-pier**, expand **Connect to an
-   installed part**, and select its **foot** source connector. Use a preferred position
-   of **X212, Y186**, inspect the native targets, choose the foundation's
-   **bearing**, and find bounded snap poses. Select the identity pose with the
-   complete **24-cell** contact span.
-4. Select **Propose selected snapped placement**, inspect its zero-write preview,
-   and approve it separately. The pier should report **928 changed cells**.
-   Declared connectors, inspected native contacts and completed geometry have
-   distinct descriptions throughout this route.
-5. Add **asymmetric-cable-gallery** at **X176, Y154**, inspect and approve its
-   bounded placement. Its material is adjacent to the installed pier. The corpus
-   does not declare a gallery connector compatible with `bearing-24`; this route
-   makes no connector-binding or physical-support claim for that contact.
-6. Inspect the verified native result. Use the visible **Undo / Redo** controls,
-   then **Choose next part** to continue. A mismatched connector or changed source
-   should produce a concrete refusal and no unapproved material changes.
+1. Open **Architecture** and choose **Add curated templates**. The source kit
+   contains the unchanged forty original parts plus a compatible bearing gallery
+   and twin-bearing span. Inspect the displayed allowed region; the initial
+   **X16, Y16, W128, H128** region can contain the smaller recipe.
+2. Open **Multipart recipes**, select **Pier and bearing gallery · 3 stages**,
+   and choose **Fit anchor inside selected region**. This adjusts only the
+   destination. The labelled declared arrangement shows the three parts,
+   ordered contacts and finite footprint without native inspection or writes.
+3. Choose **Propose assembly stages**. Construction offers **Inspect + zero-write
+   preview**. Inspect the actual source and projected foundation, then choose
+   **Approve this native stage**. Wait for **Native result verified**.
+4. Follow **Inspect next stage**, preview and separately approve the pier, then
+   the gallery. Their source geometry occupies 624, 928 and 934 cells respectively;
+   actual native receipts determine the changed counts. Both joins require
+   complete compatible 24-cell native bearing contacts.
+5. Inspect the result and use **Undo / Redo**. Each stage remains a separate
+   ordinary native history entry. **Choose next part** returns to the library;
+   **Continue from native part** inspects available contacts for bounded fitting
+   suggestions. Choosing a suggestion fills the existing source/target/pose
+   controls, then still requires proposal, native preview and approval.
 
-Coordinates refer to native World cells. Expand **Choose destination on an
-inspected canvas**, then select **Inspect placement region** for a local material
-view in which choosing a cell sets the destination. It neither
-writes cells nor expands the allowed construction rectangle. Imported connector
-declarations remain different from rechecked contacts on installed native parts.
+For a larger exercise, start another blank World and choose **Twin-pier crossing
+· 5 stages**. Its declared footprint is 144 × 120 cells. If the selected region
+is too small, review the dimensions and explicitly choose **Set region to W… × H…**
+or edit the allowed region yourself. This adjusts the displayed region and
+anchor; it does not authorize construction. The recipe places two foundations,
+two piers and a lattice span across both required bearings. Approve and verify each stage separately. A missing
+second pier cannot satisfy the span's second bearing.
+
+For the recorded manual coordinates, explicitly set the allowed region to
+X128/Y128/W256/H256. Search **stepped-foundation**, propose it at X200/Y250 and
+verify it. Select **tapered-pier**, expand **Connect to an installed part**, choose
+its **foot**, use preferred position X212/Y186, inspect native targets and choose
+the foundation's **bearing**. Find bounded snap poses, review the identity pose
+with a 24-cell contact, then propose, preview and approve it. The original
+**asymmetric-cable-gallery** still has no compatible underside bearing connector;
+its separate deck connectors retain their original semantics. Use the new
+**Pier-bearing cable gallery** for the recipe's bearing join.
+
+Coordinates are native World cells. **Choose destination on an inspected canvas**
+offers a local material view in which choosing a cell changes only the proposed
+destination. It neither writes cells nor expands the allowed region. Candidate
+poses and declared connectors remain proposals until the native owner admits
+and verifies installation.
 
 ## Evidence and remaining acceptance
 
 `tools/ci/run_creative_workflow_003.py` runs the scoped headless and displayed
 source campaign with isolated profiles, real native readback and loopback mock
-transport. The three-mode Architecture comparison records actual scripted control
+transport. The retained three-mode Architecture comparison records scripted control
 activations, field edits, phase transitions, approvals, recovery actions, request
-counts and final native material hashes. Scripted counts are not human task
-completion timings; identical approval counts are expected.
+counts and final native material hashes. The extension also compares the same
+three-stage Art objective through actual Rapid, Guided and Structured widget
+signals. It separates measured construction controls from common setup and
+native stage admissions: one finite user approval still requires three native
+admissions and three exact readbacks. Scripted activations are not measured
+human clicks, minimum-click claims or task completion timings.
 
 The Windows package requires the matching Windows source results and raw process
 logs, then a separate Windows job downloads the archive, checks its inventory,

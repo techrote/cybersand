@@ -10,11 +10,16 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
-## ART-WORKBENCH-WORKFLOW-003 — 2026-11-29
+## ART-WORKBENCH-WORKFLOW-003 — extended 2026-12-01
 
 The owner explicitly activated #789 after #780 integration and #784 verification.
-The dedicated `art/workflow-003-20261129` branch starts from accepted main
-`ac17b84c269614e161a387eca255b3d8d199de12`. Read the
+The dedicated `art/workflow-003-20261129` branch and Draft PR #798 continue under
+the owner's 1 December extension request, with accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c` reconciled. The extension adds a bounded
+local Art proposal notebook and ephemeral remaining-plan approval, plus compatible
+Architecture gallery/span recipes and source-bound next-part suggestions. Art
+finite execution remains incremental with native admission/readback at every
+stage; Architecture retains individual-stage approval. Read the
 [first-use guide](art-architecture-workflow-003-evaluation.md) and
 [presentation/approval contract](../systems/creative-workflow-modes.md).
 Keep one Draft/HOLD PR and independent Art, Architecture and workflow commits.

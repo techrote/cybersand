@@ -10,19 +10,30 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
-## Art and Architecture workflow 003 — 2026-11-29
+## Art and Architecture workflow 003 — extended 2026-12-01
 
-**Current implementation candidate / Draft/HOLD:** owner-activated #789 starts
-from accepted main `ac17b84c269614e161a387eca255b3d8d199de12`, after the #780
-Art/Architecture integration and #784 evaluator completion. The
+**Current implementation candidate / Draft/HOLD:** owner-activated #789 and its
+1 December extension continue on PR #798, including accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c`. The #780 integration and #784
+evaluator prerequisites are complete. The
 [owner route](../operations/art-architecture-workflow-003-evaluation.md) and
 [shared presentation contract](../systems/creative-workflow-modes.md) cover
-separate request/proposal captures, local proposal recovery, explicit disclosure,
-routine module/snap discovery and native result/next-action presentation.
-Rapid, Guided, Structured and Advanced preserve per-stage native approval.
-No live AutoArt, whole-plan grant, #790 wizard, generic camera/toolbar change or
-ObjectShard work is activated. Exact-source platform evidence belongs to the
-successor PR; genuine-model and physical-owner acceptance remain pending.
+proposal-bound capture identity, local recovery and a bounded reusable geometry
+notebook, explicit one-shot disclosure, and native next-action presentation.
+
+Rapid/Guided Art can review and explicitly approve an immutable finite remaining
+stage sequence. Each stage still uses fresh native admission and exact readback;
+drift, Stop, history changes or expiry retire the remainder. Structured/Advanced
+Art retain individual-stage approval. Architecture adds bearing-compatible
+gallery/span parts, three-/five-stage recipes and inspected next-part suggestions,
+while retaining a separate native preview and approval for every stage. The
+original forty-part catalogue remains unchanged.
+
+Exact-source platform and extracted Windows evidence belongs to the successor
+PR and its dated audit. Genuine-model, visual preference, physical input and
+merge remain owner-pending. #790's separate wizard programme and live AutoArt are
+deferred. Generic camera/toolbar, ObjectShard and the parallel performance work
+remain outside this mission.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

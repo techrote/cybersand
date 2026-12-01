@@ -10,10 +10,12 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
-**Creative workflow 003 — activated 29 November 2026, Draft/HOLD:** the
+**Creative workflow 003 — extended 1 December 2026, Draft/HOLD:** the
 [Art and Architecture first-use route](operations/art-architecture-workflow-003-evaluation.md)
 and [mode/approval contract](systems/creative-workflow-modes.md) describe proposal
-recovery, progressive disclosure and the new native construction presentation.
+recovery, progressive disclosure, reusable local proposals, finite Art stage
+approval and connected three-/five-part Architecture recipes. Architecture keeps
+individual-stage native preview and approval.
 The #780/#784 integration prerequisites are complete; this successor's actual
 source, Windows extraction and owner acceptance remain separately recorded.
 

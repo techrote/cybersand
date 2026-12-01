@@ -13,9 +13,11 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 ## Creative Art and Architecture workflow 003
 
 Use the [first-use and recovery route](../operations/art-architecture-workflow-003-evaluation.md)
-for Review context, Approve and send, local proposal correction, module placement,
-snap targets and native results. The [mode and approval contract](../systems/creative-workflow-modes.md)
-owns presentation settings, evidence states and mock-only AutoArt boundaries.
+for Review context, Approve and send, local correction, saved proposal reuse,
+connected assembly recipes, inspected next-part suggestions and native results.
+The [mode and approval contract](../systems/creative-workflow-modes.md) owns
+presentation, finite Art approval, individual-stage Architecture authority,
+evidence states and mock-only AutoArt boundaries.
 [Focused questions](retrieval-questions-creative-workflow.json) are additive to
 the unchanged general retrieval set. Draft/HOLD and physical acceptance remain
 distinct from native fixture execution.
