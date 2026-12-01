@@ -21,6 +21,7 @@ def main() -> int:
         ("workshop-parser", ["--headless", "--path", "godot", "--script", "res://scripts/pixeltanks/pixeltanks_workshop.gd", "--check-only"], "", 120),
         ("workshop-test-parser", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/test_workshop.gd", "--check-only"], "", 120),
         ("presentation-parser", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/test_presentation.gd", "--check-only"], "", 120),
+        ("workers-parser", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/test_workers.gd", "--check-only"], "", 120),
         ("longrun-parser", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/test_longrun.gd", "--check-only"], "", 120),
         ("tracks", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/test_tracks.gd"], "PIXELTANKS_TRACK_REPORT", 900),
         ("equipment", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/equipment_mechanics.gd"], "PIXELTANKS_EQUIPMENT_RESULT", 900),

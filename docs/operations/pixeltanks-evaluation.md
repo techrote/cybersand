@@ -128,7 +128,7 @@ are distinct from qualification of full-world traversal.
 
 ## Physics Lab
 
-Parameters marked **apply on rebuild** construct a new assembly. Telemetry
+Parameters marked **apply on rebuild** construct a new assembly. **Native workers** selects the existing cellular engine's worker budget (1–8); one remains the default. Changing it rebuilds the world, and continuations retain the chosen budget. Compare actual semantic throughput on your machine; more workers are not guaranteed to be faster. Telemetry
 distinguishes measured Rapier transforms/velocities, commanded actuator effort,
 and model estimates such as slip and support load. Unavailable solver reaction
 impulses are not invented. Render FPS and completed semantic steps per wall-clock

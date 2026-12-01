@@ -32,7 +32,7 @@ The transaction order is explicit:
 8. Reconcile changed hard-surface collider chunks.
 9. Advance Rapier once, refresh observations and append bounded telemetry.
 
-A native refusal, stale packet, non-finite pose or collider-capacity violation pauses the Workshop with an explicit reason. A partial transaction is not a successful semantic step. Physics objects and APIs remain main-thread owned.
+A native refusal, stale packet, non-finite pose or collider-capacity violation pauses the Workshop with an explicit reason. A partial transaction is not a successful semantic step. Physics objects and APIs remain main-thread owned. Native cellular work may use its inherited 1–8 worker budget inside the synchronous tick; one remains the default. The selected budget is persisted and a matched 1/4-worker witness compares actual physical state, mechanical pose and native/total timings.
 
 ## Configuration and composition
 

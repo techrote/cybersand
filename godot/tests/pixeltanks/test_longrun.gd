@@ -9,6 +9,8 @@ const Persistence = preload("res://scripts/pixeltanks/pixeltanks_persistence.gd"
 const EXTENT := Vector2i(1024,512)
 const RUN_TICKS: int = 18000
 const CHECKPOINT_PERIOD: int = 600
+const VEHICLE_ORDER: Array[int] = [3,0,1,2]
+const PAYLOAD_TICK: int = 1980
 var checks: int = 0
 var failures: Array[String] = []
 var semantic_ticks: int = 0
@@ -24,6 +26,7 @@ var previous_global_id: int = 0
 var native_cargo_scan_count: int = 0
 var completed_control_ticks: int = 0
 var last_step: Dictionary = {}
+var tool_fixtures: Array[Dictionary] = []
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -73,24 +76,38 @@ func ledger(runtime: Node) -> Dictionary:
 func seed_tool(runtime: Node, fleet_index: int) -> bool:
 	expect(runtime.select_vehicle(fleet_index),"select material-tool owner")
 	var parts: Array[RigidBody2D] = runtime.equipment.bodies()
-	var part_index: int = 0 if fleet_index==3 else 2
-	if parts.size()<=part_index:
-		expect(false,"real articulated tool body exists")
+	if parts.size()<=2:
+		expect(false,"real articulated bucket body exists")
 		return false
-	var pose: Transform2D = PhysicsServer2D.body_get_state(parts[part_index].get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
-	var mouth: Vector2 = pose*Vector2(3,7)
-	var bounds := Rect2(Vector2(8,8),Vector2(EXTENT)-Vector2(16,16))
+	var pose: Transform2D = PhysicsServer2D.body_get_state(parts[2].get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+	# Same external cutting point used by the real equipment request. The
+	# original unsupported grain cloud fell out of reach before selection.
+	var mouth: Vector2 = pose*Vector2(3,5)
+	var bounds := Rect2(Vector2(24,24),Vector2(EXTENT)-Vector2(48,48))
 	if not bounds.has_point(mouth):
 		expect(false,"tool witness remains inside authored canvas")
 		return false
-	var painted: bool = runtime.paint(Vector2i(mouth.floor()),2,5)
-	expect(painted,"seed actual material beside tool before fixed conservation baseline")
-	return painted
+	var center_x: int = int(floor(mouth.x))
+	var shelf_y: int = int(floor(mouth.y))+5
+	var shelf_origin := Vector2i(center_x-12,shelf_y)
+	var sand_origin := Vector2i(center_x-8,shelf_y-8)
+	# Authored laboratory shelf: below the bucket collider, clear of its
+	# front outrigger, with real Sand retained at cutting height. All
+	# authoring occurs before the fixed conservation baseline.
+	var supported: bool = runtime.world.diagnostic_fill_rect(shelf_origin,Vector2i(32,2),58)
+	var seeded: bool = runtime.world.diagnostic_fill_rect(sand_origin,Vector2i(16,8),2)
+	expect(supported and seeded,"author actual supported material bank before fixed conservation baseline")
+	expect(runtime._sync_terrain(),"authored shelf colliders synchronized before coupled operation")
+	tool_fixtures.append({"fleet_index":fleet_index,"cutting_mouth":[mouth.x,mouth.y],
+		"shelf_origin":[shelf_origin.x,shelf_origin.y],"shelf_size":[32,2],
+		"sand_origin":[sand_origin.x,sand_origin.y],"sand_size":[16,8],
+		"semantics":"native authored fixture before conservation baseline; no later reseeding"})
+	return supported and seeded and not runtime.failed
 
 func controls(index: int, offset: int, total_step: int) -> Dictionary:
 	var action := {"brake":true,"brace":true}
 	if index in [0,1]:
-		if offset>=60 and offset<90: action["tool"] = true
+		if offset<60: action["tool"] = true
 		if offset>=90 and offset<180: action["equipment_axis"] = Vector3(-0.25,0.15,-0.10)
 		if offset>=240 and offset<270: action["dump"] = true
 		if offset>=270 and offset<360: action["equipment_axis"] = Vector3(0.25,-0.15,0.10)
@@ -98,7 +115,7 @@ func controls(index: int, offset: int, total_step: int) -> Dictionary:
 		if offset>=420 and offset<480: action["unweight"] = true
 	else:
 		if index==2 and offset==0: action["ballast"] = true
-		if index==2 and total_step==1380: action["drop_weight"] = true
+		if index==2 and total_step==PAYLOAD_TICK: action["drop_weight"] = true
 		if offset>=30 and offset<150:
 			action["drive"] = 0.15
 			action["brake"] = false
@@ -114,7 +131,7 @@ func checkpoint(runtime: Node, control_ticks: int) -> bool:
 	var state: Dictionary = runtime.observation()
 	var count: Dictionary = ledger(runtime)
 	var refs: Array[RigidBody2D] = bodies(runtime)
-	var expected: int = initial_bodies+(1 if control_ticks>1380 else 0)
+	var expected: int = initial_bodies+(1 if control_ticks>PAYLOAD_TICK else 0)
 	var live: Dictionary = {}
 	var positions: Array = []
 	var finite: bool = true
@@ -147,6 +164,9 @@ func checkpoint(runtime: Node, control_ticks: int) -> bool:
 		"material_history_count":runtime.terrain.history().size(),"ledger":count,
 		"positions":positions,"material_totals":runtime.terrain.telemetry().totals,
 		"last_step_ms":state.step_ms,"native_ms":state.native_ms,"rapier_ms":state.physics_ms})
+	print("PIXELTANKS_LONGRUN_PROGRESS "+JSON.stringify({"control_ticks":control_ticks,
+		"native_tick":state.native_tick,"bodies":refs.size(),"sand":count.total_sand,
+		"transfers":runtime.terrain.telemetry().totals,"failures":failures.size()}))
 	return failures.is_empty()
 
 func _joint_count(runtime: Node) -> int:
@@ -227,7 +247,7 @@ func _run() -> void:
 	for spawn: Dictionary in [
 			{"id":"excavator","position":Vector2(500,240)},
 			{"id":"mammoth","position":Vector2(700,260)},
-			{"id":"terraformer","position":Vector2(900,260)}]:
+			{"id":"terraformer","position":Vector2(360,260)}]:
 		expect(runtime.spawn_vehicle(Definitions.entry(spawn.id,"sampled"),spawn.position),
 			"append actual "+str(spawn.id)+" to sustained fleet")
 	if runtime.fleet.size()!=4 or runtime.failed:
@@ -246,7 +266,7 @@ func _run() -> void:
 		runtime.free()
 		_finish(started)
 		return
-	for selected: int in [0,1,3]:
+	for selected: int in [0,1]:
 		if not seed_tool(runtime,selected):
 			runtime.free()
 			_finish(started)
@@ -263,7 +283,7 @@ func _run() -> void:
 		return
 
 	for step: int in range(RUN_TICKS):
-		var selected: int = int(step/CHECKPOINT_PERIOD)%4
+		var selected: int = VEHICLE_ORDER[int(step/CHECKPOINT_PERIOD)%VEHICLE_ORDER.size()]
 		var offset: int = step%CHECKPOINT_PERIOD
 		if offset==0:
 			expect(runtime.select_vehicle(selected),"periodic vehicle selection remains valid")
@@ -310,6 +330,8 @@ func _finish(started: int) -> void:
 		"world_and_all_bank_sand_baseline":baseline_sand,"transfer_events":transfer_totals,
 		"material_full_canvas_scans":native_cargo_scan_count,
 		"checkpoints":rows,"midpoint":midpoint,"step_time":distribution(step_ms),"memory":memory,
+		"authored_tool_fixtures":tool_fixtures,"vehicle_selection_order":VEHICLE_ORDER,
+		"deliberate_payload_release_control_tick":PAYLOAD_TICK,
 		"wall_seconds":float(Time.get_ticks_usec()-started)/1000000.0,
 		"scope":"actual production runtime; all machines remain physical while parked or offscreen; rendering excluded",
 		"render_fps":null,"owner_physically_qualified":false}))

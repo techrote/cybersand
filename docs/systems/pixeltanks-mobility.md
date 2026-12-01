@@ -101,9 +101,13 @@ to propel, jump, climb steps or repair orientation.
 
 This is a reduced-order tracked-contact model, not a rigid belt with every
 normal reaction solved by Rapier. Its virtual belt angular momentum is not
-represented as a separate physical flywheel. Native granular bearing owns
-actual hull penetration; sampled springs suppress their support when a contact
-lies within the hull, preventing a second support force in that regime.
+represented as a separate physical flywheel. An admitted native granular-bearing
+contact owns soft support inside the hull. Only that explicitly identified
+contact suppresses the sampled spring, preventing a second soft-support force
+in that regime. Hard Wall, Ice and immobile RawClay contacts remain Rapier
+supports: their springs can extend after a hard landing bottoms the hull.
+The terrain probe exposes `native_granular_bearing`; geometric penetration
+alone is not enough to suppress suspension.
 
 The physical-wheel tier has actual circle colliders on four GrooveJoint2D
 suspension rails. Equal and opposite spring-damper impulses act between each
@@ -545,5 +549,94 @@ observer divided by a newly added body's not-yet-initialized inverse inertia.
 That field is explicitly unqualified in the retained original report; actual
 body states remained finite. The observer repair uses explicit authored
 inertia, with initialized direct-state inertia for AUTO shapes, and adds a
-finite momentum gate. It must receive its own hosted result before that new
-measurement is accepted.
+finite momentum gate. At `438711b69b45aa8b4804aa516784145c00028301`,
+[job 142293297079](https://github.com/techrote/cybersand/actions/runs/46545005490/job/142293297079),
+the corrected 30-tick observation measured finite linear and angular momentum
+residuals of exactly zero. Hull overlap, displacement and kinetic energy also
+remained zero. The complete track suite passed 357 assertions over 29,917
+actual ticks.
+
+## Assembly membership and released payload contacts
+
+An ownership review found that equipment registration used every historically
+owned body when installing assembly collision exceptions. That incorrectly
+included independent released ballast whenever grapple membership changed.
+Registration now normalizes current membership first: retained bodies and the
+actually attached payload receive assembly filtering; free released objects
+retain physical contacts with working apparatus. Removal restores a borrowed
+body's original gravity and contacts without adopting or destroying it.
+
+At `58ddf25881a83028c0d53a8ee60085fb63cda7c9`,
+[job 142301032366](https://github.com/techrote/cybersand/actions/runs/46547218889/job/142301032366),
+the complete track suite passed 365 assertions over 29,917 physical ticks.
+Eight new ownership assertions inspect real Rapier filter membership through
+free payload, attachment, detachment and unrelated lifting states. All required
+contacts and original gravity were restored. Those eight checks themselves do
+not advance solver time; ordinary crane attachment is exercised separately by
+the equipment/runtime suite.
+
+## Hard landing and support ownership
+
+A native large-world witness at
+`3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403` exposed a recovery defect
+after a high MAMMOTH drop. Both the
+[Linux](https://github.com/techrote/cybersand/actions/runs/46539914702/job/142276860632)
+and [Windows](https://github.com/techrote/cybersand/actions/runs/46539914702/job/142287826837)
+jobs failed the original remote-support assertion. On THE TRAVERSE, the
+remote chassis remained at y=708.0025 over a hard floor at 716 after 2,640
+coupled ticks, consistent with its eight-cell half-height resting on the hull.
+The companion THE ASCENT body ended at y=126.3293 over floor 144.
+
+The controller had treated every native-cell contact inside hull depth as
+native granular bearing. That suppressed spring extension after hard bottoming
+even though hard-cell collision support belongs to Rapier. The repair uses the
+terrain adapter's explicit native-bearing admission flag. Actual admitted soft
+bearing still suppresses duplicate spring support; hard contacts do not.
+
+A source-matched bare comparison isolates impact and rebound. It uses the
+same mass-12 MAMMOTH on an actual Rapier hard floor at y=300, with 600 ticks
+per drop and no native terrain probe. At
+`438711b69b45aa8b4804aa516784145c00028301`,
+[job 142293297079](https://github.com/techrote/cybersand/actions/runs/46545005490/job/142293297079)
+measured:
+
+| Bare hard-floor measurement | 60-cell initial height | 120-cell initial height |
+| --- | ---: | ---: |
+| First sampled support | tick 42 | tick 68 |
+| First hull contact | none | tick 76 |
+| Ticks reporting actual hull contact | 0 | 13 |
+| Maximum suspension compression | 5.550 cells | 10.000 cells |
+| Supports at tick 180 | 4 | 4 |
+| Supported ticks in final 120-tick window | 120 / 120 | 120 / 120 |
+| Final chassis y | 282.3293 | 282.3293 |
+| Mean final-window modeled support load | 1,871.649 | 1,871.649 |
+
+The higher drop really bottoms the hull, then recovers through its springs.
+The reported post-step vertical velocity remains about 0.975 cells/s at the
+settled sampled pose; the full state is retained, rather than relabeling that
+velocity as zero. Bare recovery isolates the mechanical rebound but does not
+by itself establish the native-cell repair. The native follow-up retains the
+original spawn heights and requires at least 30 supported samples among the
+last 60 of 180 settling ticks.
+
+The source-matched native follow-up
+[Linux job 142293298008](https://github.com/techrote/cybersand/actions/runs/46545005500/job/142293298008)
+passed all 186 runtime assertions over 13,448 coupled ticks. Both remote
+MAMMOTHs had **60 of 60 supported samples** in that settling window. At tick
+180, THE TRAVERSE body was at (8096, 698.3300) with four supports and modeled
+load 1,874.87; THE ASCENT body was at (4000, 126.3300) with four supports and
+load 1,871.86. Their positions after 2,640 ticks were respectively y=698.3293
+and y=126.3293. The original THE TRAVERSE bottoming defect is therefore
+repaired without lowering its spawn height or assigning a recovery transform.
+
+All supported trace contacts identify actual native ReinforcedConcrete
+material 58, with `native_granular_bearing=false` and
+`native_bearing_suppressed=false`. Original failed observations, both bare
+drops, the corrected payload release, and all twelve native trace rows with
+individual wheel state are retained in
+[heavy-drop-recovery.json](../audits/2026-11-30-pixeltanks-genesis/heavy-drop-recovery.json).
+
+The containing Linux job still failed a separate long-running material-tool
+fixture whose effect assertions saw no transfers. That result is retained
+separately from the passed hard-support, track and amphibious cases; it does
+not establish a fully green programme build or physical owner qualification.

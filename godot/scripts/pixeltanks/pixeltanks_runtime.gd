@@ -588,7 +588,7 @@ func capture_state() -> Dictionary:
 			"vehicle":member.vehicle.capture_state(),"equipment":member.equipment.export_state()})
 	return {"ok":true,"schema":1,"kind":"pixeltanks-continuation",
 		"extent":config.extent,"environment":config.environment,
-		"definition":primary.definition.duplicate(true),"native":native_bytes,
+		"definition":primary.definition.duplicate(true),"workers":int(world.get_worker_threads()),"native":native_bytes,
 		"cargo":world.mechanical_cargo_state(),"vehicle":primary.vehicle.capture_state(),
 		"equipment":primary.equipment.export_state(),"objects":objects.capture_state(),"tick":tick,"view":view,
 		"fleet_extra":extra,"selected_vehicle":selected_vehicle,
@@ -633,6 +633,7 @@ func restore_state(state: Dictionary) -> bool:
 	# Validate every typed continuation argument before constructing a candidate.
 	# A valid checksum does not imply a well-formed semantic envelope.
 	if not state.get("tick") is int or int(state.tick)<0 \
+		or not state.get("workers",1) is int or int(state.get("workers",1))<1 or int(state.get("workers",1))>8 \
 		or not state.get("vehicle",{}) is Dictionary or not state.get("equipment",{}) is Dictionary \
 		or not state.get("cargo",{}) is Dictionary or not state.get("objects",{}) is Dictionary \
 		or not state.get("fleet_extra",[]) is Array or not state.get("selected_vehicle",0) is int \
@@ -644,7 +645,7 @@ func restore_state(state: Dictionary) -> bool:
 	add_child(candidate)
 	var settings := {"extent":state.extent,"environment":str(state.get("environment","suspension")),
 		"vehicle":str(definition.get("id","scout")),"architecture":str(definition.get("track_architecture","sampled")),
-		"definition":definition}
+		"definition":definition,"workers":int(state.get("workers",1))}
 	if not candidate.configure(settings):
 		last_error = candidate.last_error
 		candidate.free()

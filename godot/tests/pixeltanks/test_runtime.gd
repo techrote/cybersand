@@ -99,7 +99,7 @@ func _run() -> void:
 	if invalid.get("ok",false):
 		var retained_world: Object = runtime.world
 		var retained_chassis: RigidBody2D = runtime.vehicle.chassis_body()
-		for malformed_key: String in ["view","vehicle","equipment","cargo","objects","fleet_extra","selected_vehicle"]:
+		for malformed_key: String in ["view","vehicle","equipment","cargo","objects","fleet_extra","selected_vehicle","workers"]:
 			var malformed: Dictionary = invalid.duplicate(true)
 			malformed[malformed_key] = "invalid typed field"
 			expect(not runtime.restore_state(malformed),"malformed "+malformed_key+" refuses before adoption")

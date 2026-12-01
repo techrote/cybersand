@@ -36,6 +36,7 @@ var _experiment_name: String = ""
 var _message: String = ""
 var _closed: bool = false
 var _tuning: Dictionary = {}
+var _native_workers: SpinBox
 var _smoke_frames: int = 0
 var _smoke_persistence: String = ""
 var _trace: Control
@@ -199,6 +200,17 @@ func _build_ui() -> void:
 		spin.custom_minimum_size.x = 125
 		line.add_child(spin)
 		_tuning[str(item[0])] = spin
+	var worker_line := HBoxContainer.new()
+	side.add_child(worker_line)
+	var worker_label: Label = _label(worker_line,"Native workers",13)
+	worker_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_native_workers = SpinBox.new()
+	_native_workers.min_value = 1
+	_native_workers.max_value = 8
+	_native_workers.step = 1
+	_native_workers.value = 1
+	_native_workers.custom_minimum_size.x = 125
+	worker_line.add_child(_native_workers)
 	_button(side,"Rebuild with these parameters",func() -> void: _open(true))
 	_map = Control.new()
 	_map.custom_minimum_size.y = 40
@@ -221,7 +233,7 @@ func _open(custom: bool = false) -> void:
 		for key: String in _tuning: definition[key] = float(_tuning[key].value)
 	var settings := {"extent":Worlds.CANVASES[_canvases.selected],
 		"environment":Worlds.ENVIRONMENTS[_worlds.selected],"vehicle":model,
-		"architecture":architecture,"definition":definition}
+		"architecture":architecture,"definition":definition,"workers":int(_native_workers.value)}
 	if not runtime.configure(settings):
 		_message = runtime.last_error
 		return
@@ -234,6 +246,7 @@ func _open(custom: bool = false) -> void:
 func _sync_definition_controls() -> void:
 	if runtime == null or not runtime.active(): return
 	var definition: Dictionary = runtime.config.definition
+	_native_workers.value = int(runtime.world.get_worker_threads())
 	for key: String in _tuning: _tuning[key].value = float(definition[key])
 	var model_index: int = Definitions.ids().find(str(definition.id))
 	if model_index>=0: _vehicles.select(model_index)
@@ -407,13 +420,13 @@ func _process(delta: float) -> void:
 	for foot: Dictionary in feet:
 		if int(foot.get("contact_count",0))>0: contacting_feet += 1
 	var feet_label: String = "%d/%d%s" % [contacting_feet,feet.size()," deployed" if bool(e.get("outriggers_deployed",false)) else ""]
-	_telemetry.text = "[b]%s · %s[/b]\nstep %d | %.1f semantic/s\n%.1f rendered FPS\nposition %.1f, %.1f\nvelocity %.2f, %.2f\nmass %.2f | ballast %.2f\ngravity × %.2f | trim %.2f\nwheel contacts %d | slip %.2f\nfeet touching %s\nmotor %.1f | load model %.1f\nbodies %d | terrain shapes %d\nstep %.2f ms | native %.2f ms\nRapier %.2f ms | terrain %.2f ms\npushed %d | collected %d | released %d\n\n[font_size=12]Spring force, slip, pressure and traction are model estimates. Body poses and velocities come from Rapier. Cargo is native-owned.\n\nAim mouse + X anchor / C winch · Z/V cable\nO outriggers · P pause · . step\nMiddle drag free camera; strip map to inspect distant regions. Camera never sleeps the simulation.[/font_size]" % [
+	_telemetry.text = "[b]%s · %s[/b]\nstep %d | %.1f semantic/s\n%.1f rendered FPS\nposition %.1f, %.1f\nvelocity %.2f, %.2f\nmass %.2f | ballast %.2f\ngravity × %.2f | trim %.2f\nwheel contacts %d | slip %.2f\nfeet touching %s\nmotor %.1f | load model %.1f\nbodies %d | terrain shapes %d\nnative workers %d\nstep %.2f ms | native %.2f ms\nRapier %.2f ms | terrain %.2f ms\npushed %d | collected %d | released %d\n\n[font_size=12]Spring force, slip, pressure and traction are model estimates. Body poses and velocities come from Rapier. Cargo is native-owned.\n\nAim mouse + X anchor / C winch · Z/V cable\nO outriggers · P pause · . step\nMiddle drag free camera; strip map to inspect distant regions. Camera never sleeps the simulation.[/font_size]" % [
 		str(v.get("vehicle_id","")),str(v.get("architecture","")),state.tick,state.semantic_steps_per_second,
 		Engine.get_frames_per_second(),state.position.x,state.position.y,state.velocity.x,state.velocity.y,
 		float(v.get("mass",0.0)),float(v.get("ballast_mass",0.0)),float(v.get("effective_gravity_multiplier",1.0)),
 		float(v.get("trim",0.0)),int(v.get("contact_count",0)),float(v.get("slip_ratio",0.0)),feet_label,
 		float(v.get("motor_torque",0.0)),float(v.get("normal_load_estimate",0.0)),
-		state.body_count,state.collider_count,state.step_ms,state.native_ms,state.physics_ms,state.collider_ms,
+		state.body_count,state.collider_count,int(runtime.world.get_worker_threads()),state.step_ms,state.native_ms,state.physics_ms,state.collider_ms,
 		int(totals.get("moved",0)),int(totals.get("collected",0)),int(totals.get("released",0))]
 	var tether: Dictionary = e.get("tether",{})
 	_telemetry.text += "\n\n[b]Equipment / "+str(e.get("kind","none"))+"[/b]\njoints %d | bucket %d cells\nwinch %.1f / %.1f length\nterrain tools %.2f ms | crop %.2f ms\nGodot allocated %.1f MiB" % [int(v.get("joint_count",0))+int(e.get("joint_count",0)),int(e.get("bucket_cells",0)),float(tether.get("tension",0.0)),float(tether.get("length",0.0)),state.material_ms,state.crop_ms,state.memory_static_bytes/1048576.0]
@@ -668,7 +681,7 @@ func _apply_definition() -> void:
 	if definition.is_empty(): return
 	var settings := {"extent":Worlds.CANVASES[_canvases.selected],
 		"environment":Worlds.ENVIRONMENTS[_worlds.selected],"vehicle":str(definition.id),
-		"architecture":str(definition.track_architecture),"definition":definition}
+		"architecture":str(definition.track_architecture),"definition":definition,"workers":int(_native_workers.value)}
 	if not runtime.configure(settings):
 		_definition_status.text = runtime.last_error
 		return
