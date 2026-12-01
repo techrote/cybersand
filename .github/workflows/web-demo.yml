@@ -118,16 +118,18 @@ jobs:
         shell: bash
         run: |
           mkdir -p build/qualification
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_profile_archive.gd 2>&1 | tee build/qualification/web-profile-archive.log
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_generator_preview_budget.gd 2>&1 | tee build/qualification/web-generator-preview-budget.log
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_engine_lab_capture_clock.gd 2>&1 | tee build/qualification/engine-lab-capture-clock.log
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observation_clock.gd 2>&1 | tee build/qualification/web-observation-clock.log
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_synchronous_owner.gd 2>&1 | tee build/qualification/web-synchronous-owner.log
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_focus_input.gd 2>&1 | tee build/qualification/web-focus-input.log
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_capture_identity.gd 2>&1 | tee build/qualification/web-capture-identity.log
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_coordinates.gd 2>&1 | tee build/qualification/web-observer-coordinates.log
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_collection.gd 2>&1 | tee build/qualification/web-observer-collection.log
-          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_performance_profile.gd 2>&1 | tee build/qualification/web-performance-profile.log
+          web_contract_status=0
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_profile_archive.gd 2>&1 | tee build/qualification/web-profile-archive.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_generator_preview_budget.gd 2>&1 | tee build/qualification/web-generator-preview-budget.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_engine_lab_capture_clock.gd 2>&1 | tee build/qualification/engine-lab-capture-clock.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observation_clock.gd 2>&1 | tee build/qualification/web-observation-clock.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_synchronous_owner.gd 2>&1 | tee build/qualification/web-synchronous-owner.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_focus_input.gd 2>&1 | tee build/qualification/web-focus-input.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_capture_identity.gd 2>&1 | tee build/qualification/web-capture-identity.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_coordinates.gd 2>&1 | tee build/qualification/web-observer-coordinates.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_collection.gd 2>&1 | tee build/qualification/web-observer-collection.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_performance_profile.gd 2>&1 | tee build/qualification/web-performance-profile.log || web_contract_status=1
+          exit "$web_contract_status"
       - name: Package portable evaluator
         env:
           WEB_PROFILE: ${{ matrix.profile }}
