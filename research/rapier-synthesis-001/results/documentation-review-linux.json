@@ -1,0 +1,1581 @@
+{
+  "schema": "cybersand-rapier-synthesis-documentation-review/v1",
+  "created_utc": "2026-12-01T00:26:25.185637+00:00",
+  "source_commit": "deb53e5ed02b1ef84f311dc3ce89256fbe72519e",
+  "source_tree": "c842746b28cc496defa6a93ac9dfdc15ef4aba67",
+  "scope": "Local Linux documentation, lexical retrieval, current runtime identity and retained historical integrity. No engine execution or physical acceptance.",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "documentation_delta": {
+    "path": "docs/architecture/rapier-owned-physics-sessions.md",
+    "git_blob": "74f5cd8cab52c022ee7bc7619a0499ad982ae1c5",
+    "change": "document-kind: architecture -> contract; no architecture prose changed"
+  },
+  "source_sha256": {
+    "tools/ci/check_docs.py": "69cec3189b81770c26b368884f37c6351a5a2a150ac0c57aa06cfec9e5e55e5e",
+    "tools/ci/check_repository.py": "e4ebfd2e6faca4ea9a12785be8afb60a5c5479edcd555ddf436c3081a4302e03",
+    "tools/ci/check_m11_consistency.py": "8d1e3ce2f92c02b388b243082b08a8b27fac2e0e02d652935a7a7cb6b9885a7c",
+    "tools/ci/check_ci_provider_policy.py": "7b5ff825db5945b257cb57e4ebfebc8a46b94b7033f44df2dde6a5e5336092a6",
+    "tools/docs/retrieval_eval.py": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+    "tools/docs/retrieval_policy.py": "4ef09f096a61ba30f6c16b3465537e0baca27dc6d8637680dc4c877503848203",
+    "docs/reference/retrieval-corpus.json": "a3b3d942c49a38a14b220b75ab587f67c243584eb9039859602748d753ca3565",
+    "docs/reference/retrieval-questions.json": "1043d3660cce5ba7a5ddb648ec793030f8b7c31885b34548e8c5f7dfd3e7f8d3",
+    "docs/reference/retrieval-challenges.json": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+    "docs/architecture/rapier-owned-physics-sessions.md": "e288407963d3531644d96624ae64a0165f1dd716a09abc656206d5311072a748"
+  },
+  "documentation_corpus": [
+    {
+      "path": "docs/MATERIAL_LAB.md",
+      "sha256": "e0ce169ba2538df93df15fd5f589698bfcc19405af7628e10e6b44aa68d10a7f",
+      "bytes": 13377
+    },
+    {
+      "path": "docs/architecture/ballistic-water-v1.md",
+      "sha256": "246f130a0fa07d4ae5f8330e8e3929ad588d793f323900e90a9a6e557d9082f7",
+      "bytes": 16079
+    },
+    {
+      "path": "docs/architecture/chunk-tile-and-buffer-model.md",
+      "sha256": "2e1ed6542e984366519dd782687980f0c8445052ef11b8afef06877972730d81",
+      "bytes": 8752
+    },
+    {
+      "path": "docs/architecture/data-ownership-and-lifetimes.md",
+      "sha256": "e25f80d6eb9bd37fe36faa45b9a6e72eae9d64eb5efd0fed2bbeccc07987674f",
+      "bytes": 43250
+    },
+    {
+      "path": "docs/architecture/determinism-and-boundary-transfers.md",
+      "sha256": "4a85c1007a438d86f52d7b51a6c59b5aee0c85d6e900857e14fdfb07ec65aea8",
+      "bytes": 11309
+    },
+    {
+      "path": "docs/architecture/experimental-workbench-authoring-patch.md",
+      "sha256": "11307e70ebf5f99b372081e5a9f6a7f17c8a044845f48fdeddc68b002036ea15",
+      "bytes": 16417
+    },
+    {
+      "path": "docs/architecture/inertial-cellular-v1.md",
+      "sha256": "bc403bddd45e3abb14baf91b98cc3a03e007dce712314270d47d6e9e2bbd6082",
+      "bytes": 30392
+    },
+    {
+      "path": "docs/architecture/item-authored-material-programs.md",
+      "sha256": "facc6f3209743cafff997bd775ab1b77114f05439bead78c17624e62c32ecd72",
+      "bytes": 5204
+    },
+    {
+      "path": "docs/architecture/lcb-pressure-inertial-handoff.md",
+      "sha256": "35babd6fcd79d74fb4b895af5b7bf835403435f1ba6f65c96907dab7621da337",
+      "bytes": 22243
+    },
+    {
+      "path": "docs/architecture/liquid-prepared-setup-and-receipts.md",
+      "sha256": "9ff2560bb5e5c6f137ccc069b6dcde651b65cbc2175c6c1baa6260e04652e720",
+      "bytes": 85085
+    },
+    {
+      "path": "docs/architecture/liquid-solver-family-policy.md",
+      "sha256": "826b8454abdb75620120736c005a65a5b993c742846e0fe7985edf2c08f3005d",
+      "bytes": 66230
+    },
+    {
+      "path": "docs/architecture/liquid-state-transition-matrix.md",
+      "sha256": "d0b9f71b86dffdd2755703029209f5f5e2ce1ef93afe5b56f3d58f4553f83fd3",
+      "bytes": 26899
+    },
+    {
+      "path": "docs/architecture/material-authoring-catalogue-plan.md",
+      "sha256": "752a352b88ec125b1e8c3d319eeb35f0c8529eff3ecfda9969a4389ac4bd2977",
+      "bytes": 63265
+    },
+    {
+      "path": "docs/architecture/module-boundaries.md",
+      "sha256": "50d887de70b5cc49f7e2a0504ce3e08415c9900b4b437e036345a0181aebd3c6",
+      "bytes": 9775
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "sha256": "4fb7c0c48e043786ba0bab144d9fbb0cf1bee1facac60303357bac907dd1e730",
+      "bytes": 5948
+    },
+    {
+      "path": "docs/architecture/pressure-flow-v1.md",
+      "sha256": "cf0046c5ccce66ee0c1f0cc150f1a873d9a03ef50016770f28f5700f89476b57",
+      "bytes": 32330
+    },
+    {
+      "path": "docs/architecture/pressure-optimization.md",
+      "sha256": "ad0b728477160ba8b52737ca6204d55d36be70dfe04e9380bcd93f7b1a56adfc",
+      "bytes": 20378
+    },
+    {
+      "path": "docs/architecture/principles-and-non-goals.md",
+      "sha256": "8dd55cf5b315f460b844fa66307296f4f77eb8f5e29fc2ba5ad9d1f2df60c377",
+      "bytes": 6556
+    },
+    {
+      "path": "docs/architecture/rapier-owned-physics-sessions.md",
+      "sha256": "e288407963d3531644d96624ae64a0165f1dd716a09abc656206d5311072a748",
+      "bytes": 15578
+    },
+    {
+      "path": "docs/architecture/rendering-and-gameplay-bridges.md",
+      "sha256": "219a7567199241c240830369ace079f573414c981a6329097f151796fa56d0bb",
+      "bytes": 18221
+    },
+    {
+      "path": "docs/architecture/rigid-body-and-cellular-coupling.md",
+      "sha256": "eeb3bdee911991e0529f9f9b10f6d444a6e0a3f906680f8643a70e96e5a075a0",
+      "bytes": 15352
+    },
+    {
+      "path": "docs/architecture/shared-workbench-authoring-data.md",
+      "sha256": "30d1391f99dc27d9484abb5d3d7326d61206037fbdb8f082da7ad458a6ee9f92",
+      "bytes": 25963
+    },
+    {
+      "path": "docs/architecture/simulation-tick-and-threading.md",
+      "sha256": "120e8bd9341ffa1bb328547e7eae95e07cc86c55068494113a8f652cde56d4ec",
+      "bytes": 28056
+    },
+    {
+      "path": "docs/architecture/soliding-lifecycle.md",
+      "sha256": "10832029af506bd5b593cfc8cb4eadc39ce6097674c66eb220ea745cdb191f80",
+      "bytes": 19320
+    },
+    {
+      "path": "docs/architecture/wave-flow-v1.md",
+      "sha256": "8741832a96c83ce18ea993979729e817b3670f0cca6b88ad6fa87915d9ee7168",
+      "bytes": 49339
+    },
+    {
+      "path": "docs/decisions/2026-11-14-owner-authoring-intent.md",
+      "sha256": "0336a6d8a516e123ff2953f0e1e6cf3a9d7ae599e5547bd95f262bc8a4e63dc7",
+      "bytes": 8458
+    },
+    {
+      "path": "docs/decisions/ADR-001-native-simulation-core.md",
+      "sha256": "183256ad4f0bb86477ebb52917ef5f39dbb473befe42a2ca9c8af7a1388cd0bf",
+      "bytes": 3490
+    },
+    {
+      "path": "docs/decisions/ADR-002-double-buffered-tile-jobs.md",
+      "sha256": "b621c6eac703579ed9c737e07fe67516f04b8e02deb90bc10745aba759ce2991",
+      "bytes": 3876
+    },
+    {
+      "path": "docs/decisions/ADR-003-godot-bridge-and-immutable-snapshots.md",
+      "sha256": "e09311c12582f6e5faab232f515e0562ed9299bb25107d3b51d59b7bc1b443c6",
+      "bytes": 4425
+    },
+    {
+      "path": "docs/decisions/ADR-004-interest-region-and-reconfiguration.md",
+      "sha256": "9d445644a387b0ebcb75d2488409d52e1cf5739b8c79b4d063bb73be12689c3c",
+      "bytes": 5074
+    },
+    {
+      "path": "docs/decisions/ADR-005-water-model.md",
+      "sha256": "ca741af1d41237c2c6cc70c80e5f098bf10b4cca3098183168a1f386aa0ab9bc",
+      "bytes": 4594
+    },
+    {
+      "path": "docs/decisions/ADR-006-gpu-compute-deferral.md",
+      "sha256": "de55bb1adf6d8bdb3324c80558ccdbb71e422a4e494df09dccbfcb0bf909ca00",
+      "bytes": 3351
+    },
+    {
+      "path": "docs/decisions/ADR-007-rigid-body-cellular-coupling.md",
+      "sha256": "4176beaad08fca041922b87f8f8451a5a3b7b4831946d117119eeb21c7e466e9",
+      "bytes": 4438
+    },
+    {
+      "path": "docs/decisions/ADR-008-bounded-approximate-fidelity.md",
+      "sha256": "f57b275187490cdc12c28456f9417a6eb4a73d2daf4a97ba9e6950e07568efe5",
+      "bytes": 6062
+    },
+    {
+      "path": "docs/decisions/ADR-009-rapier-2d-rigid-body-backend.md",
+      "sha256": "5529508fb86e8c67fe0f2fcc2951c9fed47055c846613ef6295fe734e3bf2cb3",
+      "bytes": 6504
+    },
+    {
+      "path": "docs/decisions/ADR-010-failed-tick-quarantine.md",
+      "sha256": "7c3e320ab521c0dbfffc5f8831507f948c6614775dc294ca6f77aa5c742b7000",
+      "bytes": 2879
+    },
+    {
+      "path": "docs/decisions/ADR-011-granular-interaction-policy.md",
+      "sha256": "79b0d6bb92c5bc624f3d24b76b51837d2bf81ee22b277d88f8e5d0675b828c00",
+      "bytes": 4669
+    },
+    {
+      "path": "docs/decisions/ADR-013-canonical-semantic-generation.md",
+      "sha256": "208ba8ca556dda6d5d52f867986d379c9bb8a2a2dbcc5e0c1a515ee7b61fc07a",
+      "bytes": 4168
+    },
+    {
+      "path": "docs/decisions/ADR-014-semantic-plane-admission.md",
+      "sha256": "f43cf3261ead2dfe86e895c3b73c5df7a173c48997a2989f5a254502184857a4",
+      "bytes": 2636
+    },
+    {
+      "path": "docs/decisions/ADR-015-persistent-authored-areas.md",
+      "sha256": "f8cc8002bb94a9d03c29ea57bf22041906fae7019aa11570b81903e57cf8b19d",
+      "bytes": 4079
+    },
+    {
+      "path": "docs/decisions/ADR-016-persistent-area-native-residency.md",
+      "sha256": "3c561972f18034cd535d2a2b66e38290f5cde2c45573939524d7348a81c48c5a",
+      "bytes": 4239
+    },
+    {
+      "path": "docs/operations/ambient-living-workbench.md",
+      "sha256": "208c47130dcf1f429f8349950e2e251cdc22293cd9164141f1ddf1cc50d3c91e",
+      "bytes": 15023
+    },
+    {
+      "path": "docs/operations/ambient-workbench.md",
+      "sha256": "39c0e2587d1e752437f17aa47d3a0ebfd0a8a858b8bd25ea2ca4439a8e7da81d",
+      "bytes": 14426
+    },
+    {
+      "path": "docs/operations/architectural-generator-playtest.md",
+      "sha256": "22c82ce2edb6e615cf097a45d6a36b505cd7a057d782439c7949db0b1a0b3e41",
+      "bytes": 7714
+    },
+    {
+      "path": "docs/operations/architecture-programme-water-feel-addendum.md",
+      "sha256": "ace6c7f6d05d1fbc8087bbbfb9ed93481df88835f9bf974eaa6b0e0e10f6ea51",
+      "bytes": 8984
+    },
+    {
+      "path": "docs/operations/architecture-programme.md",
+      "sha256": "b5ddf2a279d68287130b4a3d96674336818cfe11da4c0c2c3230762b36f0c58d",
+      "bytes": 54792
+    },
+    {
+      "path": "docs/operations/art-workbench-collaborative-evaluation.md",
+      "sha256": "4dafcb3c6548be42f6da368d32c79c02e7c3ebba9e0f63336510fd942a410bda",
+      "bytes": 29205
+    },
+    {
+      "path": "docs/operations/art-workbench-final-evaluation.md",
+      "sha256": "3dca0e2831874402ab3e014427e21cca20060f90616a91d033987bf246c29576",
+      "bytes": 10643
+    },
+    {
+      "path": "docs/operations/atlas-agent-runner.md",
+      "sha256": "a1ed093f8e55ead40a267f0669ec7892e13a550389ad051ec3497c23432c8343",
+      "bytes": 19010
+    },
+    {
+      "path": "docs/operations/blacksite-nine-demo.md",
+      "sha256": "f94c5f0241a0ed0bfa022e448a0a973977681f4310238132c2982d18e5c76d97",
+      "bytes": 13714
+    },
+    {
+      "path": "docs/operations/cell-layout-experiment.md",
+      "sha256": "92d2ae798728bbd5203ed648b36dc16cf69c436880ac78a3f7af07e7ca3c6e58",
+      "bytes": 26101
+    },
+    {
+      "path": "docs/operations/ci-campaign-coordination.md",
+      "sha256": "e954b04b057a11eaa39a9e6d8523e4ceca05c17c12d19e2b0cab4c213ab837d4",
+      "bytes": 8381
+    },
+    {
+      "path": "docs/operations/ci-engineering-closure-001/FINAL-DECISION-PACKET.md",
+      "sha256": "e5647538ba093a2d5ad6591c1fc590d4311461587cf7a0a135082348725943c6",
+      "bytes": 23210
+    },
+    {
+      "path": "docs/operations/ci-execution-and-performance.md",
+      "sha256": "2156bb0e6995105ef51a49905b2f2c997f61beef5920c0c6dfb9709086f3cc0e",
+      "bytes": 20077
+    },
+    {
+      "path": "docs/operations/configuration-and-capacity-budgets.md",
+      "sha256": "080cf4598e32042f7bd0bebbae64f3ab32ba3e90f0e1f3eb96138bad1a3868e0",
+      "bytes": 14885
+    },
+    {
+      "path": "docs/operations/current-and-historical-validation.md",
+      "sha256": "37d75f33ea23ef837d0661df3ce81324ba07941181cd506ebd1d502e81317b0c",
+      "bytes": 7539
+    },
+    {
+      "path": "docs/operations/cybersand-codex-development-handover.md",
+      "sha256": "97e0029bc7b17cc271d0161c39ccce4476817159841ddaa6a145ad03f5647410",
+      "bytes": 142717
+    },
+    {
+      "path": "docs/operations/deepworks-exhibition.md",
+      "sha256": "5c13bc4973788c772c266b892739ed54c88a67761341f3704b3a8382c3536562",
+      "bytes": 18803
+    },
+    {
+      "path": "docs/operations/development-claims-remediation-programme.md",
+      "sha256": "91508be4c98b959775070251a3a2f7b8f7a2bda9d93876564b582294f4d47711",
+      "bytes": 14706
+    },
+    {
+      "path": "docs/operations/documentation-maintenance.md",
+      "sha256": "f3de7a4bab92bc23e8efbf1c8540c74ca124c3c56314c4ca793fd41ad2ef6068",
+      "bytes": 6809
+    },
+    {
+      "path": "docs/operations/experiment-tower.md",
+      "sha256": "71a70c087f71062db5d417562ae4e3cad3c50e26233c63dee264d0555c377865",
+      "bytes": 14079
+    },
+    {
+      "path": "docs/operations/explore001-desktop-playtest.md",
+      "sha256": "25924e5ef1d7ab96eab8255404d5cc0611c2ed492748fd7d78c43fea90fbeb56",
+      "bytes": 3762
+    },
+    {
+      "path": "docs/operations/gameplay-recording.md",
+      "sha256": "4af142f26f132ca52d7d28e56719f97827b2934f7601559df30140366872fa06",
+      "bytes": 12266
+    },
+    {
+      "path": "docs/operations/gen008-flatten-qualification.md",
+      "sha256": "f3083780031d5512435c07d4d454ef8f5bdb029ac33f2e1d7181e0b52fa1c862",
+      "bytes": 14140
+    },
+    {
+      "path": "docs/operations/gentek80-evaluation.md",
+      "sha256": "4389f0678dd0ba9ef999f314d22ddc7b4a4e85b592cb4c296ae91b87b4a8c6c8",
+      "bytes": 19749
+    },
+    {
+      "path": "docs/operations/github-development-and-release.md",
+      "sha256": "cf6a4e6581d354bce92672d8c5aa4601ebde1d1538b30bb53b99f70895bbf9c7",
+      "bytes": 18051
+    },
+    {
+      "path": "docs/operations/lcb-manual-comparison-ux.md",
+      "sha256": "e8e92b94b6484a504ccb885bf5952a06bff56e6c437d5081a52881d57dc0b9d4",
+      "bytes": 36321
+    },
+    {
+      "path": "docs/operations/lcb-scenario-catalogue.md",
+      "sha256": "aebe1afadaea2858edfbd9d88391eec77f4f992b83bc484170bab9820378ecbc",
+      "bytes": 25219
+    },
+    {
+      "path": "docs/operations/lcb-water-comparison-and-fixtures.md",
+      "sha256": "1cba76d2f57befebe84f1c8aa5fc3ed227f134b8144da0636c508f8ec8027259",
+      "bytes": 23019
+    },
+    {
+      "path": "docs/operations/liquid-characterization.md",
+      "sha256": "d18df9a9ed150165d6f51fff5469f77ce531374a4c7673a020955a194a826147",
+      "bytes": 4710
+    },
+    {
+      "path": "docs/operations/local-build-and-validation.md",
+      "sha256": "dcfd8dd02793bf0b3ed454053f1089674dc5f5df0649820a5e8b44f96503a110",
+      "bytes": 124320
+    },
+    {
+      "path": "docs/operations/material-catalogue-shadow.md",
+      "sha256": "0f8ed826d60d97f0d863556422559e720f6ac92f38157701b8015d43ea177a66",
+      "bytes": 19717
+    },
+    {
+      "path": "docs/operations/material-liveness-investigation.md",
+      "sha256": "58a260b2f86fa0fc3f47804bbffac83275e77b618bb79fb4cd372bea6b13c0a1",
+      "bytes": 13039
+    },
+    {
+      "path": "docs/operations/materials-lab-authoring.md",
+      "sha256": "44e8e4a4cb3a3d16f421ebb775373724d79390cadc3b6c5991faebfc3f382331",
+      "bytes": 43203
+    },
+    {
+      "path": "docs/operations/microscenario-reference-pack.md",
+      "sha256": "b366797634e5aaf632873395b78d53f582750a5226a335ea96c471c0d60df456",
+      "bytes": 17952
+    },
+    {
+      "path": "docs/operations/microscenarios-programme.md",
+      "sha256": "c8c713f43a8ccb4bcd7f5428456c70abcab9564bb221ed35563eb82dbda881ae",
+      "bytes": 29208
+    },
+    {
+      "path": "docs/operations/microscenarios.md",
+      "sha256": "37a3dc17233192b630252c72647194b07f429b018e49982bb285df0711d2459e",
+      "bytes": 20649
+    },
+    {
+      "path": "docs/operations/neon-reliquary-demo.md",
+      "sha256": "db57bf8976427464069e8dab42a05b78e5876a3be31feaa90a1ba9e1ba5e84ca",
+      "bytes": 14168
+    },
+    {
+      "path": "docs/operations/persistent-area-ramcache-evaluation.md",
+      "sha256": "f17746ef809c3c1740ed4bf0b4d97ad79986db76e5fdcb1b65b977aa34bc8591",
+      "bytes": 7813
+    },
+    {
+      "path": "docs/operations/persistent-areas-evaluation.md",
+      "sha256": "1586af0c4a4609799e2f6a83743066401e8bc7a90ee8cc2a0742db74698a955e",
+      "bytes": 7205
+    },
+    {
+      "path": "docs/operations/physical-actor-programme.md",
+      "sha256": "383b894b238bfd883e786f6f2f2cf10423e4c9c960e44fd64efbed4b348aab10",
+      "bytes": 15666
+    },
+    {
+      "path": "docs/operations/physics-characterisation-plan.md",
+      "sha256": "c306e1e0539835caefa668c72f5a118f2d34f0fb0235305ce7462aaca75d3a0d",
+      "bytes": 22957
+    },
+    {
+      "path": "docs/operations/physics-characterisation.md",
+      "sha256": "cec934e26ddc204d538ad2cfb79b9a670b9c62a0d3464b13695de0894ca634f3",
+      "bytes": 22281
+    },
+    {
+      "path": "docs/operations/play-desktop-manual-qualification.md",
+      "sha256": "67b59b8c82feb2ddf269a60fb418f36a92990f169f8856ce8ea72b4e7c09c784",
+      "bytes": 9578
+    },
+    {
+      "path": "docs/operations/procedural-qualification.md",
+      "sha256": "15cfd957d8f8763c06aa635533757e991b154d373b5b4e5a821ba01acb6dd414",
+      "bytes": 21341
+    },
+    {
+      "path": "docs/operations/profiling-observability-and-performance.md",
+      "sha256": "2f218b3b07dee019d2432eb8a677380c244ff027611754bb7ad8c126a1990588",
+      "bytes": 11287
+    },
+    {
+      "path": "docs/operations/publication-custody.md",
+      "sha256": "e8f364acdfe88364e88cca683c67053cf9bb7443490afb21557517af4820d07b",
+      "bytes": 17956
+    },
+    {
+      "path": "docs/operations/pubpres-completion-001.md",
+      "sha256": "f2f2cf724502f368dd3681974ac611e00566a29037af62be721c3faf7e752cb2",
+      "bytes": 23627
+    },
+    {
+      "path": "docs/operations/pubpres-integration-evaluation.md",
+      "sha256": "f05c04243c6ab5c28a7cb9c0baa36989d7c2dfc2bda4bcaad8fdba91a94a5e55",
+      "bytes": 28703
+    },
+    {
+      "path": "docs/operations/pubpres-mainline-convergence.md",
+      "sha256": "5c717a85411cda739408babbd3ed5c97686c5f14dd0e4cb3fd5d3f58fafb663d",
+      "bytes": 28225
+    },
+    {
+      "path": "docs/operations/pubpres-playability-evaluation.md",
+      "sha256": "6e2f6e182a0efeb4341525cf300e355d0916a5a12ffb0cefa25670d63d42c757",
+      "bytes": 27350
+    },
+    {
+      "path": "docs/operations/pubpres-playability-final-001.md",
+      "sha256": "969844d3cc0ff01a86314ef241b680c9529fa4390a3edc47b63959d51865faf2",
+      "bytes": 17745
+    },
+    {
+      "path": "docs/operations/ramcache-strata-integration.md",
+      "sha256": "8ec7f4cb5263849669aee25fc27051daeb8c43b39d3f6f61da948e561ce46e8c",
+      "bytes": 16914
+    },
+    {
+      "path": "docs/operations/rapier-2d-migration-runbook.md",
+      "sha256": "9ed786d3217f87a1ec6641b9744b8b196009da59cf8d56f673b6537a8efb98e7",
+      "bytes": 6574
+    },
+    {
+      "path": "docs/operations/semantic-depth-authoring.md",
+      "sha256": "be6b9a9f6c2d1a4893a1a136e18544ec38a57c21ef6938b9c1d5e96d76314dc6",
+      "bytes": 10897
+    },
+    {
+      "path": "docs/operations/soliding-macro-fracture-fixture.md",
+      "sha256": "a5f29551330843705a1360108965609a9973d0d167604755dd9ba5b9d8ffdd43",
+      "bytes": 8314
+    },
+    {
+      "path": "docs/operations/soliding-measurement.md",
+      "sha256": "029b9fc75960e23e00737fd4a8ef5de4d93a9b68b53173a31b144890246f7127",
+      "bytes": 16631
+    },
+    {
+      "path": "docs/operations/soliding-programme.md",
+      "sha256": "dc5630e2b4c41dd8f83ca3df9013a831a08f5cc8ee94250f546a3a408bb6a74b",
+      "bytes": 10536
+    },
+    {
+      "path": "docs/operations/soliding-stage3-freeze.md",
+      "sha256": "e9bb416fbc00534936f31ec823ff4200084b9839e29b104ca06c6e5842a8f855",
+      "bytes": 25036
+    },
+    {
+      "path": "docs/operations/soliding-stage3b-production-plan.md",
+      "sha256": "a2c8b0df12e69eaddb5e36200fdac89d978d43ce5190242022cf83a6bef43919",
+      "bytes": 22377
+    },
+    {
+      "path": "docs/operations/source-checkpoint-and-recovery.md",
+      "sha256": "9b140c00a949cd9d3a3753c0c5f079cf188d7f23c55018a87161c3650fc3b431",
+      "bytes": 27552
+    },
+    {
+      "path": "docs/operations/state-precision-experiment.md",
+      "sha256": "5ec8493d0aea4114c3049380cd6eae3be4d34a0dfc4ca8bfbebc67df3e800c0a",
+      "bytes": 10075
+    },
+    {
+      "path": "docs/operations/strata-optical-composition.md",
+      "sha256": "6aa2163f90be068dce494621330136b68d3683dbc638261ded81e11f8fdbc286",
+      "bytes": 24859
+    },
+    {
+      "path": "docs/operations/strata-optics-evaluation.md",
+      "sha256": "583e45203d9af3fc896440827ebeedfa4112f9dd7e65001fa6a072397d630633",
+      "bytes": 16414
+    },
+    {
+      "path": "docs/operations/strata-workbench-evaluation.md",
+      "sha256": "fcc4997bdea4d0612268998b82fe694c86b81bb172d07f1a02a4396132e8e203",
+      "bytes": 15619
+    },
+    {
+      "path": "docs/operations/swarm004-workbench-playtest.md",
+      "sha256": "12445d01914d636cc1639cafff61bb06f1e1f9e793c5e389eaa5eda9a591f12b",
+      "bytes": 15547
+    },
+    {
+      "path": "docs/operations/swarm005-workbench-playtest.md",
+      "sha256": "4cbeb0b58cbd2c340792c6a340e5e7fe7fbb8b7b80bf9fcaa469e0dcca1bf65d",
+      "bytes": 4357
+    },
+    {
+      "path": "docs/operations/swarm006-integration-finisher.md",
+      "sha256": "3e341128c42fc108fc5305a8d2f2c7afb7c915b4bb7806e8a8514d7f327128f4",
+      "bytes": 21376
+    },
+    {
+      "path": "docs/operations/swarm006-workbench-playtest.md",
+      "sha256": "879c93c39f2fa303ca52008c186aaf214126556b960413becba99f7eea4f84ed",
+      "bytes": 18076
+    },
+    {
+      "path": "docs/operations/swarm45-mainline-integration.md",
+      "sha256": "b62ae338211e6a72afb8b1270d6eae5a4a1590404a08f83a289a28b4cc255b2b",
+      "bytes": 15860
+    },
+    {
+      "path": "docs/operations/swarm456-owner-acceptance.md",
+      "sha256": "7100b0f559bdfc0c499ed20b619c0e65ccd3a46fad6f3aa45605a0f8153da429",
+      "bytes": 7641
+    },
+    {
+      "path": "docs/operations/swarm456-unified-mainline.md",
+      "sha256": "7eb767a7b6f8d3716123bc38f565465c89ffe36dc0d6116bc5af7842439d49e6",
+      "bytes": 29381
+    },
+    {
+      "path": "docs/operations/testing-validation-and-replay.md",
+      "sha256": "4ca126819d5ae73123dfe68bc410a2c69ae83f63c6085e3a3f279e7e717d4dab",
+      "bytes": 32428
+    },
+    {
+      "path": "docs/operations/troubleshooting.md",
+      "sha256": "eddf1c8591c8396dc22c2d257410e249caee20d189ff998601d472784f731b7d",
+      "bytes": 5027
+    },
+    {
+      "path": "docs/operations/water-feel-lab-experiment.md",
+      "sha256": "6591cef26939419b7421ad5ddd25c7164ce08869f76b181aef6a8223c3e6e3d9",
+      "bytes": 15503
+    },
+    {
+      "path": "docs/operations/water-hybrid-pressure-extension-programme.md",
+      "sha256": "d8f703b16bf61620571828f117dc7fcaee950b5dd0d051f6f7488b792970399d",
+      "bytes": 39009
+    },
+    {
+      "path": "docs/operations/wave-flow-evaluation.md",
+      "sha256": "06c835853789226ee90968c4b93adf7b4b3436ac342534d4a6a1279cc4466bb4",
+      "bytes": 17230
+    },
+    {
+      "path": "docs/operations/wb-art-paint-integrated-candidate.md",
+      "sha256": "de75e024d6b86b5a40cd7a0d148ea86295acc3dfd91565a3f917f16a13e37db8",
+      "bytes": 40397
+    },
+    {
+      "path": "docs/operations/web-threading.md",
+      "sha256": "47c5c6b5e10363f9d5a8bf18c643470e94bcbc70e92d15337310cfa341ec55c4",
+      "bytes": 6183
+    },
+    {
+      "path": "docs/operations/workbench-actor-composition.md",
+      "sha256": "b8df5941986e197c223f7b5f5fc011c2ab6028122a32800737bb48786eaca07b",
+      "bytes": 23937
+    },
+    {
+      "path": "docs/operations/workbench-water-lab.md",
+      "sha256": "726497a27ac4745af06a4941cf4b658983a2833e0aa9c0eef3aed4c28342b35b",
+      "bytes": 15344
+    },
+    {
+      "path": "docs/operations/world-steer-architecture.md",
+      "sha256": "73a8a6a4b3b34e00f6591d0186e141a882733f08bd304964f71da47ef775c4b1",
+      "bytes": 13978
+    },
+    {
+      "path": "docs/operations/world-steer-batch-lab.md",
+      "sha256": "0fa6df2c256afc53158313e6bfd026d110646f29bd615c42da3a563162bec9c2",
+      "bytes": 19895
+    },
+    {
+      "path": "docs/operations/world-steer-collaborative-architecture.md",
+      "sha256": "e12cb2255ac3c39c453211cbe2d0af2c177208e63b40d67ec0847a8df00515cf",
+      "bytes": 21471
+    },
+    {
+      "path": "docs/operations/world-steer-first-model-trial.md",
+      "sha256": "ce3f9972bfedb31915528a4297a215c3479ccf67981ff94262bf65e848fa0001",
+      "bytes": 11171
+    },
+    {
+      "path": "docs/reference/configuration-reference.md",
+      "sha256": "2b5c869fce633e08707f5e313b31e7defe95cb0646216d3f8a3fb227867dc5e7",
+      "bytes": 96096
+    },
+    {
+      "path": "docs/reference/glossary.md",
+      "sha256": "123cb43131703c15362ff8f85ef5e343844db526c3107d90937e7c8288debdde",
+      "bytes": 6071
+    },
+    {
+      "path": "docs/reference/interfaces-and-message-contracts.md",
+      "sha256": "7852864ce1b185bd8d0d26aeab2b964258b4017ace20165e75c1946126c5c06c",
+      "bytes": 102099
+    },
+    {
+      "path": "docs/reference/invariants.md",
+      "sha256": "766ce3697b41aab18c743ff6a40db05f3412add9402fa80c60b3646fdd2c7aa1",
+      "bytes": 48769
+    },
+    {
+      "path": "docs/reference/level-saves-and-replay.md",
+      "sha256": "520c07b6aef1a712aad3967eec4837893db0403b2440c54b41122ec38970cb33",
+      "bytes": 17082
+    },
+    {
+      "path": "docs/reference/material-effects-register.md",
+      "sha256": "21f4071dd5d558ad5e85f7b7f273dc56bc3f8a30d33141faed77faac0e0bc00b",
+      "bytes": 12618
+    },
+    {
+      "path": "docs/reference/procedural-spatial-operators.md",
+      "sha256": "2aa8a05ab1566fae6b5cf9a187954a3d16bb6b95b999aa15f89d24e1c31e1037",
+      "bytes": 11102
+    },
+    {
+      "path": "docs/reference/product-intent-and-priorities.md",
+      "sha256": "26bdf009e5a19bc03ed76573e0ff6d42d56bfe2bc7a4eb89eb87a3d56a3f2a42",
+      "bytes": 21752
+    },
+    {
+      "path": "docs/reference/status-and-roadmap.md",
+      "sha256": "8b351c34062dcd3ab7bbfc8f806e783ead7cdfb9a3426fd8967199859cbc479f",
+      "bytes": 181812
+    },
+    {
+      "path": "docs/reference/validation-evidence.md",
+      "sha256": "9df6df7fb51fe3227bd92f56b813e329f6da17df7e078a134fd0d892c9a47b58",
+      "bytes": 80195
+    },
+    {
+      "path": "docs/research/bounded-decompression-impulse-events.md",
+      "sha256": "f7e168691be4c3534894004f1c11c0e4c35e1016eda94825a74c884f3fe5e102",
+      "bytes": 16290
+    },
+    {
+      "path": "docs/research/lumped-gas-region-pressure-bookkeeping.md",
+      "sha256": "dfa36ee21cb19208fd7bc2bd30992381df0ff780f5c86c474e23e3f26473c550",
+      "bytes": 20849
+    },
+    {
+      "path": "docs/research/sandspiel-performance-and-material-port.md",
+      "sha256": "239d4fc9ca44d86a0971659305c61decec2dcd7c14b5a3d17a0f79844fa61791",
+      "bytes": 7166
+    },
+    {
+      "path": "docs/systems/activity-dirty-regions-and-waking.md",
+      "sha256": "7015ad1a820b6f5ab9153f816bed23e2c178d832a1f94f1464a6c897e555b44a",
+      "bytes": 12979
+    },
+    {
+      "path": "docs/systems/actor-control-prototypes.md",
+      "sha256": "8138d39e7323c4fdfa22b93eb8718a7dddaa3f1ac972f01c8deedde1b961495f",
+      "bytes": 18075
+    },
+    {
+      "path": "docs/systems/actor-rigs.md",
+      "sha256": "3d8894b3be355871c4b1086e91c9ca53445ca447354996587c7adac5b4945f6c",
+      "bytes": 25275
+    },
+    {
+      "path": "docs/systems/actor-usables.md",
+      "sha256": "5d8b808400fa16719ff978c5b661a439670080961043f0c45eced329186356cc",
+      "bytes": 16427
+    },
+    {
+      "path": "docs/systems/ambient-actors.md",
+      "sha256": "d0889c375e744a832eacb99737d12f178cc870343699d99cc5dae5383ae97742",
+      "bytes": 26222
+    },
+    {
+      "path": "docs/systems/ambient-living-inhabitants.md",
+      "sha256": "dc8322c75a513806140c8b2163b2261c04c2ae69a5921182674e75261596413b",
+      "bytes": 17947
+    },
+    {
+      "path": "docs/systems/architectural-generator.md",
+      "sha256": "b9a500aa2ad7545b53ce03fe40f12b9a09cfc7c7d16661a541dd82fcfa485072",
+      "bytes": 24845
+    },
+    {
+      "path": "docs/systems/architectural-knowledge-and-evaluation.md",
+      "sha256": "c1fa6355dbe804da4cf808d046248a542def0c07d30100c936cf0ee931a9c158",
+      "bytes": 10974
+    },
+    {
+      "path": "docs/systems/architecture-planning-and-composition.md",
+      "sha256": "1bcdb48508bc38d5c90032ef0b365e4de1b92dc558604fcdc976b751a2ed45f4",
+      "bytes": 15788
+    },
+    {
+      "path": "docs/systems/architecture-proposal-owner-seam.md",
+      "sha256": "2b6e47d96beabf3a9f4710eb26621207f1cc45903926a2971d77e2903f389f30",
+      "bytes": 10795
+    },
+    {
+      "path": "docs/systems/architecture-staged-construction.md",
+      "sha256": "711ddbabda170482f1040638a76341fa993fd60f480904ec295ece7e9565aaeb",
+      "bytes": 10035
+    },
+    {
+      "path": "docs/systems/art-native-context-proposals.md",
+      "sha256": "6e6e0022e2718c95a67a1f64a0f02b2b1c25d0affc039f4868692b910506b2ff",
+      "bytes": 14467
+    },
+    {
+      "path": "docs/systems/art-owned-proposal-transport.md",
+      "sha256": "6576ac32598817dcb1a456f11056a8a2eb072e02bf6d1eb65294b4510d892797",
+      "bytes": 13364
+    },
+    {
+      "path": "docs/systems/building-material-catalogue.md",
+      "sha256": "d6c8ade8fdc3783919ac92f4b3b2a310adeba3f1ed903c00b86ea25b67b10afd",
+      "bytes": 13193
+    },
+    {
+      "path": "docs/systems/depth-layers-and-parallax.md",
+      "sha256": "f7a93ae1b3ff41ca76e65ddec483c8004d8977e63e1c0a299adadd36fc3823ba",
+      "bytes": 12876
+    },
+    {
+      "path": "docs/systems/explore001-generated-playable-maps.md",
+      "sha256": "f017e09591b12e75de8d9144263a3367b39604b9595bb70872958e6efa4a8111",
+      "bytes": 13442
+    },
+    {
+      "path": "docs/systems/flow-transport-and-profiles.md",
+      "sha256": "fd452353ab27a31c73cbffa72afeecf447af16d05cd7b211dcc2db03761d2e4c",
+      "bytes": 7881
+    },
+    {
+      "path": "docs/systems/generation-workbench-2.md",
+      "sha256": "4600d90476a96137ddec0da2b0d279488f87ade7d71cad6a6d9cff485a6acf46",
+      "bytes": 21861
+    },
+    {
+      "path": "docs/systems/gentek-negotiated-recovery.md",
+      "sha256": "fc5aadb55369056146ed09be889f88686fa4a3f4b8e8499ad4754dc73a779c7c",
+      "bytes": 9864
+    },
+    {
+      "path": "docs/systems/gentek-reciprocal-assembly.md",
+      "sha256": "77fe0f9489fa3d0d61de01b9b586749c5742711d38852e688e1c26f9e57d241e",
+      "bytes": 10830
+    },
+    {
+      "path": "docs/systems/granular-interaction-policy.md",
+      "sha256": "d3c64b172e1b701471cf4a4823cc1919f9a1dcf9cb49be5dad5805c387644688",
+      "bytes": 12363
+    },
+    {
+      "path": "docs/systems/intermaterial-interactions.md",
+      "sha256": "7438daa1478dd70b7ed1d7769ffdc36c750acc4521c42c81037bb8d86bcfcfad",
+      "bytes": 11701
+    },
+    {
+      "path": "docs/systems/material-appearance-and-rendering.md",
+      "sha256": "6e1f9612e46f72fdc97080132ff789c50d9570e56ca49c76f389ba691e834e6f",
+      "bytes": 18581
+    },
+    {
+      "path": "docs/systems/material-audition-consumers.md",
+      "sha256": "ce3763cbf6c0c890ac5af8c6ebe03fbc9f5d96287b62a0bbb9e20f8943904408",
+      "bytes": 20213
+    },
+    {
+      "path": "docs/systems/material-audition.md",
+      "sha256": "04cd2c9ac87b3afdc80c1d76e6c726fd54ca41f9d672cc0143ab119e4135ac23",
+      "bytes": 13957
+    },
+    {
+      "path": "docs/systems/material-visual-pattern-library.md",
+      "sha256": "ec9f21593de8f92af9499ba217993330378782abddf1e3481f1a8e9943206b8a",
+      "bytes": 23049
+    },
+    {
+      "path": "docs/systems/materials-and-rule-kernels.md",
+      "sha256": "2140d649728829bf1b5163eb0686ab8eadd6493be7512ad5e25e21359a5c2e24",
+      "bytes": 14476
+    },
+    {
+      "path": "docs/systems/native-architectural-modules.md",
+      "sha256": "5888dc6bc15cc7ed1ae0643561f8f3b201660e74118bc28dd3d1954a414ddd88",
+      "bytes": 12765
+    },
+    {
+      "path": "docs/systems/native-curated-parts.md",
+      "sha256": "992283a3af3406fbbdebc1b724e2f3c81b8e1317a892bbb2f098042d025ab8d8",
+      "bytes": 7704
+    },
+    {
+      "path": "docs/systems/native-detail-jobs.md",
+      "sha256": "d4ba2d52295afb8c3b132952c70355a75b69f45d2cb4b2de51b0036e53743044",
+      "bytes": 9747
+    },
+    {
+      "path": "docs/systems/native-module-connections-v2.md",
+      "sha256": "df3e7f6133971d518017dad77d2acee5aa73c8b405971da237d2a6e0aecab591",
+      "bytes": 9047
+    },
+    {
+      "path": "docs/systems/paint-editor-bounded-shapes.md",
+      "sha256": "9c247c85de387815063f76b42919b97b0133878e982db8fccc802e9a6637dc8e",
+      "bytes": 24140
+    },
+    {
+      "path": "docs/systems/persistent-area-residency.md",
+      "sha256": "d639ff2b324bc2230622608134e028388bce945f00220f9bee51b4b315378f30",
+      "bytes": 15335
+    },
+    {
+      "path": "docs/systems/persistent-authored-areas.md",
+      "sha256": "666fbc790cf578afcd0e475d4869d8341c1f2e1eb9a4602b5bd847ed698261a3",
+      "bytes": 15076
+    },
+    {
+      "path": "docs/systems/physical-actor-rigs.md",
+      "sha256": "a225a6eb34244544f1d1d9448bf6d737ce8c3ce7f403a2b0df04ff488be33963",
+      "bytes": 21869
+    },
+    {
+      "path": "docs/systems/physical-flight-lab.md",
+      "sha256": "aef00ef8bef9327a46491c20b00ce093273ac16305adce440655ac019f4b9874",
+      "bytes": 17283
+    },
+    {
+      "path": "docs/systems/physical-free-flight.md",
+      "sha256": "da8dc262e3bba975e04f9fc2706ce0cf82aeb4afb17a899a04570146eb2c33b3",
+      "bytes": 21218
+    },
+    {
+      "path": "docs/systems/player-control-playground.md",
+      "sha256": "2d2c0eea6d986ee6d78222fc66088047242613d9cb30943dc0e3b688872b210f",
+      "bytes": 62162
+    },
+    {
+      "path": "docs/systems/player-environment-profiles-and-traversal.md",
+      "sha256": "d2d3b683c30868f4f9161ad9a8b7b9b26146e99049be950443f3557554f38042",
+      "bytes": 6898
+    },
+    {
+      "path": "docs/systems/procedural-generation-fields-and-modifiers.md",
+      "sha256": "9b0d490b8d0e1f94e600d355f3574782f520edb6e0f64a2cb99d8cd044cbf6ba",
+      "bytes": 22273
+    },
+    {
+      "path": "docs/systems/procedural-hierarchical-generation.md",
+      "sha256": "c5a17691ee02b1eeb3c132093f71596b0f7fe2011e39b41b55f758ecd4ba0897",
+      "bytes": 20322
+    },
+    {
+      "path": "docs/systems/procedural-semantic-planes.md",
+      "sha256": "5f5877cf5deb48f29a18f7aecc48dcddb84a441162166416074fb912c7a98fa1",
+      "bytes": 12923
+    },
+    {
+      "path": "docs/systems/procedural-typed-spatial-fields.md",
+      "sha256": "5062c1899617444cc02a2d9d0a743ab5507bda4f776e2583f200eec275f373eb",
+      "bytes": 23376
+    },
+    {
+      "path": "docs/systems/procedural-world-generation.md",
+      "sha256": "0edcd936c2a82cc7e0e8c0e5b586a84fa9841e87bb7b5edd74c60c96dd82afc3",
+      "bytes": 28537
+    },
+    {
+      "path": "docs/systems/settled-region-discovery.md",
+      "sha256": "1bb29704ecd99425abadfbd2dd58d753bb12bbbdb00679f70562e8821778c1ba",
+      "bytes": 22753
+    },
+    {
+      "path": "docs/systems/smoke-heat-pressure-roadmap.md",
+      "sha256": "a147e13269dac95dd5b4d57c329686c2761acec4c64209c6a49c2e2d8ba2019c",
+      "bytes": 6117
+    },
+    {
+      "path": "docs/systems/strata-authoring.md",
+      "sha256": "49e1c2becf60234019463cf25dfef0f8409a806ac4bfb9b6f846f8122f993afd",
+      "bytes": 13830
+    },
+    {
+      "path": "docs/systems/strata-environments.md",
+      "sha256": "4f1488029e55742e8a7d2eead36ad51a573efc7ce758b3f188d124055bbc84d1",
+      "bytes": 14260
+    },
+    {
+      "path": "docs/systems/strata-optics.md",
+      "sha256": "a3aab259c0a19c6de46859d4bf62cc9f651d3596d9848606f74c28cb58993635",
+      "bytes": 22617
+    },
+    {
+      "path": "docs/systems/strata-workbench.md",
+      "sha256": "74108fdfe51ed5f05413e601695d68afe927ff36ca2efe10897857fc5f555648",
+      "bytes": 20721
+    },
+    {
+      "path": "docs/systems/themed-construction-materials.md",
+      "sha256": "8b9f5995299aef16d2d94939ea904b8445c6b738495d8a6653763f9a02a63170",
+      "bytes": 9963
+    },
+    {
+      "path": "docs/systems/thunderbowl-control-reference.md",
+      "sha256": "71c2487a64b566b0a708a79278e47ce2303778c014a3e94a7fe922b24a0f9107",
+      "bytes": 41184
+    },
+    {
+      "path": "docs/systems/water-design.md",
+      "sha256": "a4407b765d29a36a0b26be7cec74a065076cd299792172b96ffc11fcf12e8b9b",
+      "bytes": 20422
+    },
+    {
+      "path": "docs/systems/workbench-actor-composition.md",
+      "sha256": "26157894e444443a25f69c0117227176c4fe19dd7d5b391dbc69bd184a43187b",
+      "bytes": 30702
+    },
+    {
+      "path": "docs/systems/workbench-art-providers.md",
+      "sha256": "1726906c0ba75881da1fb32ba18597f84f8e9d406dea9396fac119254ece0e0d",
+      "bytes": 38871
+    },
+    {
+      "path": "docs/systems/workbench-direct-art-batches.md",
+      "sha256": "41c649ab3b0a8ffeb48a3ac875556ca6649884aa2a3796b6000d4dc2c8c6a8c5",
+      "bytes": 14491
+    },
+    {
+      "path": "docs/systems/workbench-liquid-equipment.md",
+      "sha256": "21d0d16074f0d1e3203addc8c5707bcaa70d85b6d7f0eec6e3ca12e3db96890c",
+      "bytes": 11007
+    },
+    {
+      "path": "docs/systems/world-storage-and-interest-region.md",
+      "sha256": "de44534954f0d38639f220cab5a56135fec0a0589777be21460543400885953b",
+      "bytes": 12516
+    },
+    {
+      "path": "docs/tools/art-pipeline-unification.md",
+      "sha256": "d24aa9fe1631a5506044ace6653cc035e2f469d0add9bc5f037943b6c483f281",
+      "bytes": 11786
+    },
+    {
+      "path": "docs/tools/world-art-capture.md",
+      "sha256": "4aa4f20c295f3dd92fc4854d4c02e5571c3acb49a3cf90c1e0538909ceaae72a",
+      "bytes": 16243
+    },
+    {
+      "path": "docs/tools/world-art-evaluation.md",
+      "sha256": "8f9527023a1636b8cb3e411eb9ada4f5436bb3f2afa5f5f27721e4f1ed87d33f",
+      "bytes": 12488
+    },
+    {
+      "path": "docs/tools/world-art-preview.md",
+      "sha256": "99ce3e3d637d456d18d93fbf1e22f1fcf713df1753a24dd2928b4702bce34b44",
+      "bytes": 8616
+    }
+  ],
+  "companion_sources": {
+    "companion_commit": "6a58311982941b75f46e22109a0829e5acb83c7e",
+    "restored": [
+      {
+        "path": "/workspace/scratch/7ebb740c3cb2/SOURCE-PROVENANCE.json",
+        "sha256": "49b86e67fa7b753f7e0904923a66192aed0348c280a46ef6750c0392e193f30d",
+        "bytes": 74804
+      },
+      {
+        "path": "/workspace/scratch/7ebb740c3cb2/docs/WEB_THREADING.md",
+        "sha256": "85b13f5d943ad6017fa4fa264bf8f9a54c9d49f80e40697a770d0524a3b9cd34",
+        "bytes": 540
+      },
+      {
+        "path": "/workspace/scratch/7ebb740c3cb2/tools/dev.py",
+        "sha256": "e9aaee35d135012f24b030acccb25d76f0e38893c58ff019138880f73f50f8ea",
+        "bytes": 10390
+      },
+      {
+        "path": "/workspace/scratch/7ebb740c3cb2/docs/LOCAL_DEVELOPMENT.md",
+        "sha256": "fafc00052588507c63380fbe312b875345699a5a145a4135ea81de461d0ab95d",
+        "bytes": 6224
+      },
+      {
+        "path": "/workspace/scratch/7ebb740c3cb2/validation/browser-results.json",
+        "sha256": "de154dd896b78384069be360c0f9424efa2ade182e6729eca6a242fcf9839839",
+        "bytes": 5978
+      }
+    ]
+  },
+  "initial_failures": {
+    "documentation": {
+      "status": "failed",
+      "documents": 200,
+      "navigation_link_documents": 8,
+      "canonical_claims": 356,
+      "local_links": 4681,
+      "heading_anchors": 826,
+      "questions": 36,
+      "errors": [
+        "architecture/rapier-owned-physics-sessions.md: unsupported document-kind 'architecture'",
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    },
+    "repository": {
+      "status": "failed",
+      "scope": "current source/documentation and artifact identity",
+      "documentation": {
+        "status": "failed",
+        "documents": 200,
+        "navigation_link_documents": 8,
+        "canonical_claims": 356,
+        "local_links": 4681,
+        "heading_anchors": 826,
+        "questions": 36,
+        "errors": [
+          "architecture/rapier-owned-physics-sessions.md: unsupported document-kind 'architecture'",
+          "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+          "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+          "Q28: missing expected-fact source ../../tools/dev.py",
+          "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+          "Q29: missing expected-fact source ../../tools/dev.py",
+          "Q30: missing expected-fact source ../../validation/browser-results.json"
+        ],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      },
+      "materialized_runtime_files": [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+      ],
+      "unmaterialized_runtime_files": [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "godot/tools/gentek_reciprocal",
+        "godot/tools/gentek_reciprocal.exe"
+      ],
+      "errors": [
+        "architecture/rapier-owned-physics-sessions.md: unsupported document-kind 'architecture'",
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "limitations": [
+        "Identity is not execution evidence; read the dated runtime acceptance report",
+        "Retained vendor binaries and platform execution have separate dated provenance",
+        "Historical M11 integrity is checked separately by check_m11_consistency.py"
+      ]
+    },
+    "historical": {
+      "status": "failed",
+      "scope": "historical M11 integrity; no current runtime acceptance",
+      "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+      "records_checked": 18,
+      "source_hashes_checked": 0,
+      "compare_working_tree": false,
+      "working_tree_differences": [],
+      "errors": [
+        "cannot verify historical evidence: Command '['git', '-C', '/workspace/scratch/7ebb740c3cb2/cybersand', 'show', '05ea45fda7bdd7b0150eb86c4922c202e89e08f4:native/include/cybersand/material.hpp']' returned non-zero exit status 128.; fetch full source history if Git objects are missing"
+      ]
+    },
+    "interpretation": "One unsupported document-kind fixed; absent exact companion sources and missing historical Git objects restored without changing their bytes. Original diagnostics retained."
+  },
+  "final_checks": [
+    {
+      "command": "python3 tools/ci/check_docs.py --json build/rapier-synthesis/doc-review/docs-fixed.json",
+      "exit_code": 0,
+      "result": {
+        "status": "passed",
+        "documents": 200,
+        "navigation_link_documents": 8,
+        "canonical_claims": 356,
+        "local_links": 4681,
+        "heading_anchors": 826,
+        "questions": 36,
+        "errors": [],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      }
+    },
+    {
+      "command": "python3 tools/ci/check_repository.py --json build/rapier-synthesis/doc-review/repository-fixed.json",
+      "exit_code": 0,
+      "result": {
+        "status": "passed",
+        "scope": "current source/documentation and artifact identity",
+        "documentation": {
+          "status": "passed",
+          "documents": 200,
+          "navigation_link_documents": 8,
+          "canonical_claims": 356,
+          "local_links": 4681,
+          "heading_anchors": 826,
+          "questions": 36,
+          "errors": [],
+          "warnings": [],
+          "limitations": [
+            "Does not verify source semantics or runtime claims",
+            "Does not fetch external URLs",
+            "Does not rewrite or reattest historical audits",
+            "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+          ]
+        },
+        "materialized_runtime_files": [
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+        ],
+        "unmaterialized_runtime_files": [
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+          "godot/tools/gentek_reciprocal",
+          "godot/tools/gentek_reciprocal.exe"
+        ],
+        "errors": [],
+        "limitations": [
+          "Identity is not execution evidence; read the dated runtime acceptance report",
+          "Retained vendor binaries and platform execution have separate dated provenance",
+          "Historical M11 integrity is checked separately by check_m11_consistency.py"
+        ]
+      }
+    },
+    {
+      "command": "python3 tools/ci/check_m11_consistency.py --json build/rapier-synthesis/doc-review/m11-restored.json",
+      "exit_code": 0,
+      "result": {
+        "status": "passed",
+        "scope": "historical M11 integrity; no current runtime acceptance",
+        "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+        "records_checked": 18,
+        "source_hashes_checked": 28,
+        "compare_working_tree": false,
+        "working_tree_differences": [],
+        "errors": []
+      }
+    },
+    {
+      "command": "python3 tools/ci/check_ci_provider_policy.py",
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "command": "git diff --check HEAD",
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "retrieval": {
+    "frozen": {
+      "command": "python3 tools/docs/retrieval_eval.py --output build/rapier-synthesis/doc-review/retrieval-frozen-fixed.json",
+      "exit_code": 0,
+      "summary": {
+        "questions": 36,
+        "canonical_hit_at_1": 21,
+        "canonical_hit_at_k": 34,
+        "mrr_at_k": 0.7315,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "fixture_sha256": "1043d3660cce5ba7a5ddb648ec793030f8b7c31885b34548e8c5f7dfd3e7f8d3",
+      "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "corpus_manifest_sha256": "a3b3d942c49a38a14b220b75ab587f67c243584eb9039859602748d753ca3565",
+      "misses": [
+        "Q19",
+        "Q32"
+      ]
+    },
+    "challenges": {
+      "command": "python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output build/rapier-synthesis/doc-review/retrieval-challenges-fixed.json",
+      "exit_code": 0,
+      "summary": {
+        "questions": 165,
+        "canonical_hit_at_1": 127,
+        "canonical_hit_at_k": 163,
+        "mrr_at_k": 0.8642,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "fixture_sha256": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+      "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "corpus_manifest_sha256": "a3b3d942c49a38a14b220b75ab587f67c243584eb9039859602748d753ca3565",
+      "misses": [
+        "USABLE02",
+        "LCB03"
+      ]
+    },
+    "new_questions": [
+      {
+        "id": "RAPIER-SYNTHESIS-01",
+        "canonical_rank": 1,
+        "expected_facts": [
+          "Draft/HOLD candidate retains the selected repaired 0.35.2 backend and main-thread owner with separate native and Rapier pools.",
+          "Target-specific claim plus finite non-scheduling BVH kernel has bounded evidence; structured joins and nested scheduling retain phase-verified deadlock negatives. No shared production executor is installed."
+        ],
+        "hits": [
+          {
+            "rank": 1,
+            "path": "architecture/rapier-owned-physics-sessions.md",
+            "heading": "Rapier owned physics sessions > Evidence and alternatives"
+          },
+          {
+            "rank": 2,
+            "path": "decisions/ADR-009-rapier-2d-rigid-body-backend.md",
+            "heading": "ADR-009: Rapier2D rigid-body backend > RAPIER-RENAISSANCE-SYNTHESIS-001 candidate"
+          },
+          {
+            "rank": 3,
+            "path": "reference/status-and-roadmap.md",
+            "heading": "Status and foundational roadmap > Rapier synthesis: selected architecture, Draft/HOLD prototype"
+          },
+          {
+            "rank": 4,
+            "path": "architecture/rapier-owned-physics-sessions.md",
+            "heading": "Rapier owned physics sessions"
+          },
+          {
+            "rank": 5,
+            "path": "architecture/rapier-owned-physics-sessions.md",
+            "heading": "Rapier owned physics sessions > Platforms and promotion gates"
+          }
+        ]
+      },
+      {
+        "id": "RAPIER-SYNTHESIS-02",
+        "canonical_rank": 1,
+        "expected_facts": [
+          "One owner lease per space and process-local generations fence replaced Worlds; value commands require exact generation, strict next sequence and exact next step.",
+          "Whole-batch validation precedes mutation, incomplete terrain refuses before queued commands apply, and query-flush retirement is deferred until the backend returns."
+        ],
+        "hits": [
+          {
+            "rank": 1,
+            "path": "architecture/rapier-owned-physics-sessions.md",
+            "heading": "Rapier owned physics sessions > Ownership and reusable interface"
+          },
+          {
+            "rank": 2,
+            "path": "operations/cybersand-codex-development-handover.md",
+            "heading": "Development handover > 4LY single-chassis flight contract \u2014 2026-10-22"
+          },
+          {
+            "rank": 3,
+            "path": "systems/architectural-generator.md",
+            "heading": "Architectural Generator \u2014 Phase A and bounded Phase B > Transactional preview and persistence"
+          },
+          {
+            "rank": 4,
+            "path": "architecture/data-ownership-and-lifetimes.md",
+            "heading": "Data ownership and lifetimes > MicroScenario owner-local values"
+          },
+          {
+            "rank": 5,
+            "path": "architecture/rapier-owned-physics-sessions.md",
+            "heading": "Rapier owned physics sessions > Platforms and promotion gates"
+          }
+        ]
+      },
+      {
+        "id": "RAPIER-SYNTHESIS-03",
+        "canonical_rank": 2,
+        "expected_facts": [
+          "No save schema migration is introduced by the owner prototype. CYPS exact native checkpoint admission differs from reconstructive CYSD1 and authored Workbench saves.",
+          "Broadphase/contact caches are derived, unsupported or incompatible inputs refuse, and reconstruction alone does not promise exact future contact trajectories.",
+          "A captured native response is preserved until the normal owner turn with lifetime and tick fences rather than applied early during save."
+        ],
+        "hits": [
+          {
+            "rank": 1,
+            "path": "decisions/ADR-009-rapier-2d-rigid-body-backend.md",
+            "heading": "ADR-009: Rapier2D rigid-body backend > What remains incomplete?"
+          },
+          {
+            "rank": 2,
+            "path": "architecture/rapier-owned-physics-sessions.md",
+            "heading": "Rapier owned physics sessions > Persistence and capture boundary"
+          },
+          {
+            "rank": 3,
+            "path": "architecture/rapier-owned-physics-sessions.md",
+            "heading": "Rapier owned physics sessions > Evidence and alternatives"
+          },
+          {
+            "rank": 4,
+            "path": "architecture/rapier-owned-physics-sessions.md",
+            "heading": "Rapier owned physics sessions > Architectural decision"
+          },
+          {
+            "rank": 5,
+            "path": "architecture/rigid-body-and-cellular-coupling.md",
+            "heading": "Rigid-body and cellular coupling > What does the fixture prove, and what remains open?"
+          }
+        ]
+      }
+    ]
+  },
+  "independent_review": {
+    "scheduler_claims": "Canonical decision correctly restricts success to two locked BVH graphs and bounded claim/kernel cases; explicitly preserves four expected deadlock controls and distinguishes target result readiness from detached wrapper quiescence.",
+    "new_question_fact_review": "All expected facts for RAPIER-SYNTHESIS-01/02/03 are present in their returned top-five chunks. Query 03 needs rank 2 for full migration/capture qualifiers; rank 1 ADR alone is insufficient.",
+    "limits": [
+      "Lexical canonical hits are not a deployed retrieval model or general answer-correctness claim.",
+      "Broad corpus misses Q19/Q32 and USABLE02/LCB03 remain and are not relabeled success.",
+      "Current repository identity accepts exact unmaterialized platform LFS pointers; this run did not use --require-materialized.",
+      "Historical M11 integrity does not qualify current runtime execution.",
+      "Concurrent application and runner edits are outside these documentation claims.",
+      "Owner physical Windows and actual browser qualification remain outstanding."
+    ]
+  },
+  "ok": true,
+  "workflow_source_sha256": {
+    ".github/workflows/actor-final-focused-pilot.yml": "eb9227e1581cd8ef48665332dcc14494cc7639f732531cf131ac98f0cb097ad3",
+    ".github/workflows/actor-pilot-input-759.yml": "76dcc1e659ea167217f3c71b165285f0ca35ad59eda1f2d810077a053fc4fc29",
+    ".github/workflows/ambient-001-qualification.yml": "c1789d8422aa43ecf5ef8a610295dc50fc11bf6792c7511aabe26f6581a56b5c",
+    ".github/workflows/ambient-002-observation.yml": "c201c836302ff9b4ed6195cb7d16249d8238f4ab20268ffba6a45c821f25357f",
+    ".github/workflows/ambient-002-qualification.yml": "2a6c8e7d9ceea6fe576d73c795e21592b68ba6e349bf231d61fc2eeed3d57a03",
+    ".github/workflows/ambient-002-smoke.yml": "cad11efcf4ecd3d1660429077362d61ef79219fe68a5bfad31665fc13c1d0645",
+    ".github/workflows/architectural-generator-qualification.yml": "46eb8323406964288fba45f7da0813e8b3b5eff03094ebaf16dedc816d6fa36f",
+    ".github/workflows/art-session-logging.yml": "a5b747387371854d8deedfe306a1f1fe8982990d97cc8cc4e5311aa590c9424d",
+    ".github/workflows/atlas-agent-ci.yml": "7df6eb7fef4d4cfe54e8ae651994be4a3e8da6b616f3994b45ea401e1549d165",
+    ".github/workflows/atlas-agent-runner.yml": "96ac520136e87971f0edf80e58043736b0de905283e794b057f4c3a0ac19f35f",
+    ".github/workflows/copy292-runtime-publication.yml": "fdffe9af3a225d79e41266ebb8aa48e3d9b5fad9364ffb617f868c59d3d2c04b",
+    ".github/workflows/documentation.yml": "025a6ed7e5ecaf5b4c8bfaf7de7aa553501841db1994879820dd46542de9d82f",
+    ".github/workflows/explore001-qualification.yml": "d43ce3cee93fdddda2fef39818628759322b7ebb82c2ff3b86eb7b542c4a7f81",
+    ".github/workflows/explore001-runtime-publication.yml": "2c14c5da7bd32b03c7ec23c8e10da242b7869ba327781378fa2a3cb110afaade",
+    ".github/workflows/explore001-windows.yml": "aaac9b2860ebc7c9bd419c9e512f163107ce8e4468feeccbcd637dd2fbab165d",
+    ".github/workflows/gdextension.yml": "9f7ba549f6eb6a784844d358f806246577cf9720a976d5f911714a315784d9dc",
+    ".github/workflows/gen006-persistent-areas-qualification.yml": "08200edbdafa0be79be41628661e73e6494e68fa083323e567bc74ba5d900fe2",
+    ".github/workflows/gen006-ramcache-process-retirement.yml": "9a27726bbdd0fc253656f2ce6cde30868110abf15364081d07f94e6e49ca45cc",
+    ".github/workflows/gen006-ramcache-qualification.yml": "e4f114a6a7cad80ca4e163ce7b995d6a7d5c215be5b7ee5a35130e35e580ddcc",
+    ".github/workflows/gen008-flatten-qualification.yml": "4f4b69d74aa79f6d7a7f69eab530d2c7a6fb59e1de0cf775e1eca14469ed49df",
+    ".github/workflows/gentek-cathedral-showcase.yml": "bcdde75fcb3954b163da0e75c6c091f75978d6c43856ca4f8a25e5b02ee4a6d7",
+    ".github/workflows/gentek-classic-draft-gallery.yml": "5e2b6a3f81b29513659414da147d62ac849486ba5cb2345f72a09abc1637fd36",
+    ".github/workflows/gentek-interlaced-draft.yml": "7fce3f15ba21c9795d26c7ca535328bd6646bc9a889c577ee702a546e9f11b6c",
+    ".github/workflows/gentek-interlock-draft.yml": "ccef7cf00113613643674024144ef2e3bd9b3b68d3b2433b993b649e1ae883f9",
+    ".github/workflows/gentek-megablock-draft-gallery.yml": "9dc65c8e0ed3c33c843e2e3ee59ef64a7f8c8041216d474b21e1c01ab3efadda",
+    ".github/workflows/gentek-megatruss-draft.yml": "b24a00a9ae606f63b6aa7532520d92249f9d11cdf08b8746620a6b42c1d1caba",
+    ".github/workflows/gentek-metabolist-draft.yml": "e5f2628fd09ccbc6dc2acba8a344dda51b22960fa0ee29b256401d3510b1fe57",
+    ".github/workflows/gentek-rosework-draft.yml": "f43cb78baf976d469f6ea2b0edd2782b4a539594a5360cecec38ef27ad27f02c",
+    ".github/workflows/gentek-showcase-integration-001.yml": "bd8d8524402f3a1a2da6262e7898fbba9f7ca52f2a47ce4f7aa0a3f5fe521541",
+    ".github/workflows/gentek-suspended-draft.yml": "72387f69b9c0a4fb3ffa56be67b00d43d7893773df7956fbb894a980531a60a6",
+    ".github/workflows/gentek-swarm-006-native.yml": "09cb9999ac2fc6c837d36cfac49053d7055e3872673c6f81e8f8e2fb756f55a8",
+    ".github/workflows/gentek-windows-final-owner-kit.yml": "e470ff887d570004b006d049f67abbf8ad1289ce993f6aeebda04157c4a77315",
+    ".github/workflows/gentek-windows-final-source.yml": "9b7f9a9bb5c773182edce1d19c3661ed019ba9ca1f16e3689e4afa29dee96caa",
+    ".github/workflows/gentek2048-qualification.yml": "11d7248c38f5bb2a71689732a7b48b80b53afe51d1e3e615068caa3797100911",
+    ".github/workflows/gentek691-art-history-repro.yml": "31412eac12140cb116dee575b29da5acb57ec834cfcd8b16310c42e802a6e42a",
+    ".github/workflows/gentek80-qualification.yml": "78a47e2f06111fd8ba24d9414b67b65fb2fc3d9b54a60088c2d39d33cd7a19fc",
+    ".github/workflows/gentek80-water-merged-requalification.yml": "c274698bd84fb7c112f16286bf556f6b6377f47ad6ac2744dd0972b871e6e721",
+    ".github/workflows/gip014-goblin-002-historical.yml": "679b69fba1020256bbc3f5305ded2b0b53f21ed2627f7b269fed3bcb3a023c90",
+    ".github/workflows/gip014-goblin-002-passive-seal.yml": "77c49b2f523b0066f27e7ffd48324c02c14513055ceb6f08f4ae60dabbb9d987",
+    ".github/workflows/gip014-goblin-002-passive.yml": "150d08971785cd1ac80e60c2d710e35748d3798c8f1856c2124ce8d841c7e2f2",
+    ".github/workflows/gip014-goblin-002-retained-clock.yml": "63274705111b20888843d089684e3ff5a9d9b07f220cc0dc8f2481c58da9fa9c",
+    ".github/workflows/gip014-goblin-002.yml": "8cc65d78f857ff6fbf35d83ffd54ea70dd88b536b07c4cb18cc99faab59f917b",
+    ".github/workflows/gip014-goblin.yml": "cf2a35ad1ecc7ee27f7e2bec67890e7f25f68a50c876b854d25bd8adbfcb1505",
+    ".github/workflows/goblin001-storage-qualification.yml": "bb5ce7b865804c62c5dd4e0643fcc92bf8c1b2b6f0d6b8510f4cd82fbdbb0fdf",
+    ".github/workflows/in-tools-361-a01-independent-qualification.yml": "e8eb25bdd6acf193106a4ef18ae9caa6cad57f505fdd3da7a6445e6983b32e23",
+    ".github/workflows/in-tools-361-windows-gate.yml": "bfd6971f4a418d418ff21b71d48d0530538dc1851b55c2d502e3f41d1fa806e2",
+    ".github/workflows/issue49-water-apparatus.yml": "3a2bb2c90e636f4778a8929606e0d99882241c5067b4bfdadd1099295a798926",
+    ".github/workflows/lcb001-shared-contract-runtime-publication.yml": "e51793f067297405069e5588bf360e584518f4087dbe3aa90ed60fdcce743934",
+    ".github/workflows/lcb002-pressure-variants-runtime-publication.yml": "da01748be95db80c098dd114c73359b1f788db8f589d043aac8770ffb6b6709d",
+    ".github/workflows/lcb003-application-host-runtime-publication.yml": "ffe07100ac2a4610ef417112656350b772948cf7b0f94b39cd2e8c51ee0e1f83",
+    ".github/workflows/lcb005-inertial-runtime-publication.yml": "0119c6ecd49cc81880a5598a717ed6ad9ad5653fd72647333439953ea0dbb487",
+    ".github/workflows/lcb005-water-inertial-runtime-publication.yml": "d6dfc37f833f58cdf5812e7eeb0b42b5280739b4eaddd77bb466cdbf6b17262a",
+    ".github/workflows/lcb201-current-main-camera-abba.yml": "62e054871c74abd700a9ca32fc3ffa0bdc06ac6520b6b8c515d18c503b7c0db1",
+    ".github/workflows/lcb201-mc-runtime-publication.yml": "a37c5b3acc1e55665e8e75f325268ac592e471c932d48ad74981eda3eb507dab",
+    ".github/workflows/lcb201-p1-runtime-publication.yml": "e3e84958153e29e92944eaffe60e4ae8af09d92e764c64cdd14e60462a4b053c",
+    ".github/workflows/mat-workbench-runtime-publication.yml": "857dcc8dd00703f3aa85a0b43f9c32023e791c3877745c7b679d512abe55c8b6",
+    ".github/workflows/mat003-c128-timing.yml": "fea5ae2ea4423d3828e468b816d229a52f6445cf897a9baf36793f57beff5200",
+    ".github/workflows/mat003-s2a.yml": "bc85203123200d4ee60718f1b182e430368c21f011703acc5234789355c8fd14",
+    ".github/workflows/mat003-s2p-timing.yml": "eecbb081d8ce7d404b28e072f7ce54c84799617da1f857864c0de7df23c27706",
+    ".github/workflows/mat003-wclear-timing.yml": "92b953d00c12e1e8d45144ad35263623d7b507d8421b90565ca5d521acfe968f",
+    ".github/workflows/material-audition.yml": "c55b96b083b110a426ce19087b36c50759bfab790491c373199de8b883e826de",
+    ".github/workflows/material-liveness-phase-a.yml": "1c06226e4767002e897a46a76930933f3f472b5a7d30381a22d4fe4d4c7efe61",
+    ".github/workflows/materials-lab-runtime-publication.yml": "151755841b42d23cae68097b32c87cf67ef3a3e0c6fdc5ecdf1a2d9cbaeb507e",
+    ".github/workflows/mergedown-art-windows.yml": "83f241b5719a22885d87d067927b47c0e6ef4924b89be05ffe391f41ff8b82f3",
+    ".github/workflows/native-copy-extreme-292.yml": "42f2aa07bdba5c3a8968696126276c6cfe352be1e351b0b43f9cc21e32af2512",
+    ".github/workflows/native-scope-advisory.yml": "f5a34961a64dc160277a787897fc57414fffad3d04e34f2ba8a8ab273e034777",
+    ".github/workflows/native.yml": "a73ad24005f0a1d4ed899475bd6cc01466dab3f3aad8fc9a4e5375f6618b5919",
+    ".github/workflows/paint001-native-suite.yml": "72c7158b6d77ce315f7c6a23655d8b8c0dcc009f719a0d89f7664f796dd7cb7f",
+    ".github/workflows/paint001-qualification.yml": "bf82b8b9eee927291384d6cf559293dac9ddbcd984fd2658dea6015bf7a9f39e",
+    ".github/workflows/paint001-windows.yml": "419ee78a9785970ebf3faf8a0519dc836254d8277babb4af8d05f0959bea2faf",
+    ".github/workflows/palette-shader-qualification.yml": "15f48d97148bbd877fa479fb5d11c3baa4570b1ddb9bfaf4db880fbd250a3dc0",
+    ".github/workflows/pf-c2048-native-qualification.yml": "5387a00a70b7ad5425a22883b0f6f0f4fed521fa6b12032d10f5340234135737",
+    ".github/workflows/pf-c2048-prepared-host.yml": "45e2cbf8c00c21214320344c1d5cf8f09d75fcec8f280239a09449f5ae03040c",
+    ".github/workflows/pf-c2048-real-native-matrix.yml": "5ac15150dda8d3c1826bd94f76f5cec5dbb4609a9420980d76b3f8c4ba010b31",
+    ".github/workflows/pf-c2048-runtime-publication.yml": "84e93bf4c70963af3fb561bde5e1d621b63d4e82cb6406f8b1c4a46e467a4043",
+    ".github/workflows/pf-c2048-windows-source-execution.yml": "6b18534093d7dc3c5a69ea0502ba6a087cc11586502011e6da3f5b1150b7e685",
+    ".github/workflows/pf-gas-exact-paired-native.yml": "996b481100a8c2234244432c9c648f11d29687cc8fe64a0d47c0b0024afb0da4",
+    ".github/workflows/pf-gas-exact-windows-native.yml": "a75700485d554947fc56d492d600676eec64c8f7c4ddaf500e93577fa4ffd8b3",
+    ".github/workflows/pf-gas-hotpath-runtime-publication.yml": "f542bd2eaf314bfac7ece432eed8a054f3e8021f3a83e059302a58c2258ce30e",
+    ".github/workflows/pf504-after405-identical-input-replay.yml": "00b1a027f4d8526b34f364700dce2fc1bdad4cd20157f35727f073174b2771c2",
+    ".github/workflows/pf504-after405-real-workbench.yml": "31604bd7dd45e2994554c7350a2137bb3f5d16b5331bb53731110153559d7f44",
+    ".github/workflows/pf504-post405-runtime-publication.yml": "4f443390452a3b43c4d9efbb4053a968b5031b26f5d784a0ffc9ce88b1e04635",
+    ".github/workflows/pf522-msvc-deadline-attribution.yml": "9d8d6badb5392ebf3f094e1025e3eca435f96ef21bdf99d7de2190a4fcc85c14",
+    ".github/workflows/physical-actor-stress.yml": "18a7ebc5775bcc1d8f50db3eae64d36d7c3460d91cfe28cd8c1591342529bf45",
+    ".github/workflows/physical-timeout-stress.yml": "b795cb8ba25a35cde3f3d3865c6a191cc6423f925d0e059f4ff7ba609f3f3b38",
+    ".github/workflows/play-busy001a-pool.yml": "49922cd9dd4bd4d0c4e20b550fb8ed37b7678ff30f0291f0caac57b6f9880d64",
+    ".github/workflows/play-busy001b-host.yml": "26448424805e89f19239b90913418dac98318d79bfcf230fe995483f10c4489d",
+    ".github/workflows/play-desktop-packet.yml": "624f6c4fd98a5bd4a83c001fba68b570cabc922db3b339e00baa415c198fc9d3",
+    ".github/workflows/play-life009.yml": "6fcbcdd20c694ec4f276d9cd3e70cc326ff34f2064647b0411343d82ceeb9630",
+    ".github/workflows/play-pace004.yml": "2f243f2452fe6d3fc1f5e9fec7fd6acc71086ba71723e541d9ebf58786157869",
+    ".github/workflows/pubpres-closure.yml": "2a7f09c6cc52b937429881be103ff8ae775e8c44c01bc7ba6857a29718320b4d",
+    ".github/workflows/pubpres-completion.yml": "6aa2ab004f8dbb94de443c01aea30bf4d4af91c30c1d33fc246c5a75894fa49e",
+    ".github/workflows/pubpres-extracted-recovery.yml": "b609eef15da8341b6a3ce1d107e919cda511fef2480fb113ccebc530153ac831",
+    ".github/workflows/pubpres-font-requalification.yml": "0cbc18a3ea77802074c4f5fbb3aa77d247d597b0215a0a2561aaca42dd5c0cdd",
+    ".github/workflows/pubpres-frame-budget-build.yml": "f4bc100b2161954c4dcde600eddd0446c2abe83c321e8fd264ede0a8a82f1605",
+    ".github/workflows/pubpres-full-storage.yml": "1a76bf8f6c241adf7c6dda694100487ff140d87df64f69bed78746e4ac112498",
+    ".github/workflows/pubpres-integration-windows.yml": "c882c9a9f9c95d7c20ac145784e59a2ce460dad4838bcbcbe3bee99b9ad651ff",
+    ".github/workflows/pubpres-mainline-inspect.yml": "a166615d87d0a540c0d9f37088860bea683e28e6ed2f2da6044ab99d8e0cb659",
+    ".github/workflows/pubpres-mainline.yml": "f67798702123631db13b8dae8efee8982d5b34aad2cdc04fc253956372ff8ab7",
+    ".github/workflows/pubpres-measurement.yml": "ec413be2c0c92581486cddf5f9618fcb2bed52c182933ed87aa6d2ead763df14",
+    ".github/workflows/pubpres-playability-final.yml": "c0d6660dbf9e9170814d87615741b0feb2a13bc8671e613234b4bc4815b90933",
+    ".github/workflows/pubpres-playability.yml": "50f13c4182f82bf96e9e4ae88e0038561f3d4b6dff84950ad0287f63ef0cf198",
+    ".github/workflows/pubpres-portable-authoring-witness.yml": "0f5d4d3dfc5bf79000b2428e5bab63c6a90ab90c6f58697ab7e0e3ee9973cf58",
+    ".github/workflows/pubpres-recovery-engine-build.yml": "6353666becdae9814f3e53ff1a6b03341f304042f7ba9070ef135e07b84aa91b",
+    ".github/workflows/pubpres-recovery-runtimes.yml": "32f8194aacd1a534853453d8fc437842b65c12bc3bfbd402020318807bf186aa",
+    ".github/workflows/pubpres-recovery.yml": "65efe67f916802333578fea10b1e342e524b19894662f6bb9978fd9bd82a033c",
+    ".github/workflows/pubpres-warp-transition.yml": "440799c48356a3fc075bdacfe0a84e1777cce9ac5f6cfeff524697ac738aebb7",
+    ".github/workflows/ramcache-strata-integration.yml": "0dd3dcce1ab6059f032e28d5a8a1bcba0dfd9ccba55df66ee12df473c4bf2c91",
+    ".github/workflows/rapier-bvh-build.yml": "4a0e145c473f2cdef64263ee1e5b64d0c974e68c15d505944ee22364776d831d",
+    ".github/workflows/rapier-synthesis-001.yml": "a66b786aa6fd6090733613c28c5f7cac39c49dd718d87726a02e933f66bb6e60",
+    ".github/workflows/release-hashes.yml": "eed63cf18a6e44dda1c44469c5974fd448331b120c984174ff800b79ef16cfd0",
+    ".github/workflows/render-copy-runtime-publication.yml": "0389500bf23b722052d36dba3242908b4688efadd8cd03d433a1547b7efbc0c3",
+    ".github/workflows/script-hotpath-godot.yml": "8f96eef6ea3786f7c432e5c530f15131edc481add3caa618078f8bf8e8cc80b9",
+    ".github/workflows/script-hotpath-native.yml": "9fb49971445ad0bfd9530d7ae3a7a6edd1043d7538c10f2a0490ee394c670d6c",
+    ".github/workflows/script-hotpath-production.yml": "fb16775fb0bb4946bea815d2de7a6963d9ea29ef781d53e95dfd88d5d5f07cf2",
+    ".github/workflows/script-hotpath-windows.yml": "1352a52b34729954f7231322c84fe20832769c56f9ed007bc24982309773ef29",
+    ".github/workflows/strata-theatre-002.yml": "eef4a0ad43ecb26fd88eeda7594c86aa21c35c1511704d11d9b88c49015adf2b",
+    ".github/workflows/strata-theatre-003-cold-launch.yml": "9538919d61d5712a80c926b0392f6d2f993fe595b79dcd5696c9a43222f712da",
+    ".github/workflows/strata-theatre-003-cost-probe.yml": "3a3b3fbbdfd9893dafaeb4e7ed386e2ac03b88845630db8a05697edb2520ebf5",
+    ".github/workflows/strata-theatre-003-sustained.yml": "ff4e7846000adb17d8cf94653fa6bcdfa69037e594106e00144bb11de59d40ec",
+    ".github/workflows/strata-theatre-003.yml": "a86a2e84bdd312a571180765ef75961d75ff4048194ad7690989a281da5780d5",
+    ".github/workflows/strata-theatre-workbench.yml": "538b778f6406d2b0ac7d60fd07013d778e39b10766dd3ce5e26a3b0169f2637d",
+    ".github/workflows/strata2-artifact-inspection.yml": "cc3ca833e200a71a8eb4d5622e47b804047eac718edd36c55a51dc3af851ce6c",
+    ".github/workflows/swarm004-workbench-windows.yml": "187996ea13c7bf7409a5293c4b1a9a9d35428c0c323e793e209d192c26466fc0",
+    ".github/workflows/swarm005-workbench-windows.yml": "f4f5ee18865adf9a76977d668a47df6b3eb7d3cd383d76a5905fc474ff4fbb82",
+    ".github/workflows/swarm006-finisher-qualification.yml": "058ebcc68b0da2c573de41703b6d35dd6213db2e9fc40b2c1d3486d61969ffcc",
+    ".github/workflows/swarm006-owner-exact-crop.yml": "f7751a4fffb7dbb2cba4137f88651e2e9df810a79d72b7bf6ae85feddbf48b91",
+    ".github/workflows/swarm006-workbench-windows.yml": "5d8ff559176ed43d7f76156ecb953f3e608daa7bdb337dd591506e7b66839ce9",
+    ".github/workflows/swarm45-mainline-qualification.yml": "e50ee30b353fb214237df9355ff07f4485ecb92892619ba75c7e0c79366c7ed9",
+    ".github/workflows/swarm45-runtime-publication.yml": "f23273d24b1d457b96e08f0b35adfe104a6c962e781cd23923130c27570673da",
+    ".github/workflows/swarm456-broad-validation.yml": "b945f9fefd03f4b1dd3e6f6ae32e8d118dd6ad23a9fd0d4e324985d3e9b16e7e",
+    ".github/workflows/swarm456-qualification.yml": "6abb0cbceb313ddb45bce39d42fb5143b7e61e16126379b65ffd88db475dd4db",
+    ".github/workflows/swarm456-runtime-publication.yml": "22770d06634e07349efab848dbae24a709b6a9b88b7f2c387e655f40762f1eae",
+    ".github/workflows/waterlab-661-ui-qualification.yml": "2d2a0793b43473c920d0a53026510584cbce58bae92282249aa8941b4d887dd9",
+    ".github/workflows/wave-flow.yml": "2f6094dbaa71cd631883d0cbd56577d563321f824d5bcade5b117a3f77aca7aa",
+    ".github/workflows/wave-mt-runtime-publication.yml": "a7ced6a395986cba6051e9778e6752fc8661bebde71bcfac1a565786a3fd738f",
+    ".github/workflows/wave-oil-buoyancy-runtime-publication.yml": "922a528d8ebc0e738c8fbacfd533c7133bf5e35845de43aa85fa0346630ccac5",
+    ".github/workflows/wave-water-face-004-runtime-publication.yml": "3cdf9fd4e99a72b67bf99c28cd1ddf93d4ada9a416d6b12b9c1cc489e45f48d7",
+    ".github/workflows/wave-water-ramp-003-runtime-publication.yml": "584576cfdac979e7cb4aa428b7cbeec5f478f918c35d68d935dbbca663f2c1f4",
+    ".github/workflows/wave-waterwall-002-runtime-publication.yml": "b50583203f1694ece4a8b1e5264e21d132182e29e94b23c808215219de6365d5",
+    ".github/workflows/wave-waterwall-runtime-publication.yml": "3af0034b3f094ea663244e98701f4c549d490ae13be8f131b9354fb55decb1d6",
+    ".github/workflows/wb-art-paint-qualification.yml": "8c95343e7e28bb2832b3c94d88e53e10bf39782dfa0e21959e35930b29cfaa02",
+    ".github/workflows/wb-art-traffic-lifetime.yml": "e1b536df1db4d0ed8858e97233664adc4d6f9205877d3117218afb981fa3a07a",
+    ".github/workflows/wbh406-runtime-publication.yml": "7780751d7b6a458af8533ced65e913106892e90b00b1de5a78929d63e555e5e6",
+    ".github/workflows/web-demo.yml": "3d6a53d75a8f7b8c9dc071964c2b9246acc0059ed63aadf569a96c097e57be69",
+    ".github/workflows/web-toolchain.yml": "c0828d70714615e60f8c95d1ed04d9b468fc142dcb0dcd245cfa4bd9979357da",
+    ".github/workflows/workbench-actor-composition.yml": "2a9005d74d3fefd2490636b1ac11e53107c43bbc40b78a02d86af1771c69e689",
+    ".github/workflows/workbench-actor-sandbox.yml": "edaac832a90a06bdb71a9e444516402c1fb9f15c0973ebf6d09dc5e7d83cdf05",
+    ".github/workflows/workbench-host-claims.yml": "05345e1cc2ca4b215a67267303733fd57bf82601d6c7868b21ec58bf7a89dd1d",
+    ".github/workflows/world-art-capture.yml": "77090b9a6322876295b1f6ed954aa2187a10237020a56dc5689f6dca8c0daae3",
+    ".github/workflows/world-art-physical-nvidia-acceptance.yml": "4da2a57d328483aea768fd4e04699da4de5d88bc07c56b3f4181266f1fb3d194",
+    ".github/workflows/world-art-preview.yml": "710eee70318da7731c929f982b3ad8d9c6760cea764dbc76f2fc0e87e2d48a5f",
+    ".github/workflows/world-steer-batch-qualification.yml": "5cca42081b68e0d60619754935aa62e1387347f58c2ed0f989bc5360f60d2c59"
+  }
+}

@@ -1,7 +1,7 @@
 ---
 title: Rapier owned physics sessions
 status: Current
-document-kind: architecture
+document-kind: contract
 canonical-for: [rapier-synthesis-owner-candidate]
 scope: Draft/HOLD synthesis decision, opt-in physics owner interface and qualification boundaries
 keywords: [Rapier, physics, generation, concurrency, reconstruction, ObjectShard, vehicles]
@@ -45,7 +45,7 @@ All five branches supplied evidence; none was merged as a production implementat
 
 The main thread owns spaces, body membership, stepping, solver access, terrain installation and release. Native workers call no Godot APIs. The selected backend may use its own workers internally; application consumers do not concurrently step multiple spaces into a shared backend pool.
 
-`initialize_owned(space, bodies, sizes, logical_ids)` validates live membership, space, unique positive exact-integer IDs and finite state. A session acquires one scalar lease per space and a monotonically increasing process-local generation. A replacement receives a new generation even if logical IDs recur. RIDs are never persistent identities. Membership is a nonempty fixed cohort up to existing coupling capacity; topology changes currently require owner-controlled rebuilding. Zero-body Worlds remain valid native/space workloads without claiming an initialized bodyless session.
+`initialize_owned(space, bodies, sizes, logical_ids)` validates live membership, space, unique positive exact-integer IDs and finite state. A session acquires one scalar lease per space and a monotonically increasing process-local generation. The lease covers owned-session participants; callers must not attach a legacy adapter to the same space. A replacement receives a new generation even if logical IDs recur. RIDs are never persistent identities. Membership is a nonempty fixed cohort up to existing coupling capacity; topology changes currently require owner-controlled rebuilding. Zero-body Worlds remain valid native/space workloads without claiming an initialized bodyless session.
 
 `submit_commands({generation, sequence, target_step, commands})` admits the strict next sequence for the exact next fixed step. Impulse, velocity and sleep records have exact schemas, logical IDs and finite bounded components. The whole batch is validated and copied before changing authority. Malformed values/fields, stale generations, wrong steps, repeated/out-of-order sequences and a full queue refuse with reasons. One bounded batch of at most 4,096 records is queued; admission does not mutate bodies. This is a main-thread API, not an implicit cross-thread queue.
 
@@ -94,6 +94,10 @@ A capture-only control exposed an existing defect: native level copying cleared 
 **ObjectShard next step:** migrate one bounded coherent fragment cohort to `initialize_owned`, using stable fragment IDs and fresh generation per World/rebuild. Stage shape, mass, inertia and center-of-mass changes at the owner boundary; submit impulses and consume detached observations. Qualify stale commands, support removal, repeated fracture/rebuild, capacity release and cellular demotion accounting against existing M4 fixtures. Preserve current motion/material custody and capacity-recovery leases. The existing main-owned bridge remains valid; capacity/accounting/observer/packaging defects are not automatically fixed by a backend upgrade. This is not permission to merge #797 or finish M4 wholesale.
 
 **Vehicle next step:** boats, tanks and flyers consume one shared identity/admission/observation/retirement interface. Extend its versioned contract for topology, joints, mass/inertia/center-of-mass changes and continuous bounded forces after mechanical qualification. Boats keep water/buoyancy material response native and coherent hull/cargo dynamics rigid. Tanks use wheel/suspension/turret constraints plus native terrain and explicit debris transfer; hundreds of track links are not assumed free. Flyers use coherent bodies with explicit changing mass, landing gear, impacts and breakup; aerodynamic laws remain application-owned. The proxies test architecture; they do not implement those programmes.
+
+## Owner evaluation scene
+
+Launch `godot/rapier_synthesis.tscn` with the pinned Godot 4.7 compatibility renderer, or use the prepared Windows candidate launcher. It combines a real native World, native sand/terrain and 1/8/32/64/256 rigid bodies. Controls admit impulses, pause/single-step, remove support and replace the World. F2 uses the existing launcher transition. Its bounded `--rapier-synthesis-smoke` mode executes 240 coupled steps, replacement and stale-command refusal, then verifies actual launcher navigation, old-scene release and retired space-lease release. It does not add a main-menu default or import an active programme branch. The full-cell visual projection is deliberately a simple evaluator, not a rendering performance optimization.
 
 ## Platforms and promotion gates
 

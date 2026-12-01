@@ -51,7 +51,8 @@ def native_sources():
 def source_custody(require_clean=False):
     """Bind application and apparatus bytes, independently of documentation edits."""
     roots = ["godot", "native", "tools/rapier_synthesis", "research/rapier-synthesis-001",
-             "tools/ci", "third_party", ".github/workflows/rapier-synthesis-001.yml",
+             "tools/ci", "tools/package_explore001_candidate.py", "tools/package_wave_flow_candidate.py",
+             "tools/pubpres_final/prepare_windows_dependencies.ps1", "third_party", ".github/workflows/rapier-synthesis-001.yml",
              ".github/workflows/rapier-bvh-build.yml"]
     def names(*args):
         data = subprocess.check_output(["git", *args, "--", *roots], cwd=ROOT)
@@ -90,6 +91,33 @@ def selected_rapier():
             "desktop_override_inputs_verified": True}
 
 
+def terminal_report(text, marker):
+    prefix = marker.strip() + " "
+    rows = [line[len(prefix):] for line in text.splitlines() if line.startswith(prefix)]
+    if len(rows) != 1: raise ValueError("Expected exactly one terminal JSON record for " + marker)
+    report = json.loads(rows[0])
+    if not isinstance(report, dict) or report.get("ok") is not True:
+        raise ValueError("Terminal report did not affirm success: " + marker)
+    return report
+
+
+def compare_traces(summaries):
+    def traces(summary):
+        result = {}
+        for row in sorted(summary["runs"], key=lambda row: row["attempt"]):
+            result.setdefault(row["config"]["id"], []).append(row.get("trace_sha256"))
+        return result
+    selected = {name: traces(summary) for name, summary in summaries.items()}
+    comparisons = {"scope": "Selected sampled body states on this platform; not complete native state"}
+    comparisons["cross_worker_exact"] = selected["owned-w1"] == selected["owned-w4"]
+    comparisons["legacy_owned_exact"] = (set(selected["legacy-w1"]) == {"bodies_32", "bodies_256"}
+        and all(trace == selected["owned-w1"].get(name) for name, trace in selected["legacy-w1"].items()))
+    comparisons["repeated_exact"] = all(row["attempts"] >= 2 and row["exact_sample_repeat"]
+        for summary in summaries.values() for row in summary["repeats"].values())
+    comparisons["ok"] = all(comparisons[key] for key in ["cross_worker_exact", "legacy_owned_exact", "repeated_exact"])
+    return comparisons
+
+
 def execute(label, command, out, timeout, marker=None):
     row = {"label": label, "command": command, "timeout_seconds": timeout, "status": "running"}
     receipt = out / (label + ".process.json")
@@ -114,6 +142,9 @@ def execute(label, command, out, timeout, marker=None):
     row["diagnostics"] = [line for line in text.splitlines() if re.match(r"\s*(SCRIPT ERROR:|ERROR:|FATAL:)", line)]
     row.update(seconds=time.monotonic() - start, log_sha256=workloads.sha(log), joined=process.poll() is not None,
                marker_present=marker is None or marker in text)
+    if marker and marker.strip() in {"WEB_RAPIER_TEST", "RAPIER_OWNED_SESSION_TEST", "RAPIER_SYNTHESIS_WORKSHOP_SMOKE", "RAPIER_SYNTHESIS_WORKSHOP_CAPTURE"}:
+        try: row["terminal_report"] = terminal_report(text, marker)
+        except ValueError as error: row.update(marker_present=False, terminal_error=str(error))
     row["status"] = "pass" if row["returncode"] == 0 and not row.get("timed_out") and not row["diagnostics"] and row["marker_present"] else "fail"
     workloads.write(receipt, row)
     print(label, row["status"], flush=True)
@@ -149,6 +180,11 @@ def main():
         report.update(source=workloads.identities(ROOT, binary, False), engine_acquisition=engine_id,
                       native=native_sources(), rapier=selected_rapier(), custody=source_custody(bool(args.expected_source)))
         workloads.write(path, report)
+        guards = bounded("qualification-guards", [sys.executable, "-m", "unittest", "discover", "-s",
+            str(ROOT / "tools/rapier_synthesis"), "-p", "test_qualification_guards.py"], 60, "OK")
+        report["rows"].append(guards)
+        workloads.write(path, report)
+        if guards["status"] != "pass": raise RuntimeError("Qualification guard controls failed")
         base = [str(binary), "--headless", "--audio-driver", "Dummy", "--path", str(ROOT / "godot")]
         imported = bounded("import", base + ["--editor", "--quit"], 600)
         report["rows"].append(imported)
@@ -161,6 +197,9 @@ def main():
         for label, script, marker in tests:
             report["rows"].append(bounded(label, base + ["--script", "res://tests/" + script], 600, marker))
             workloads.write(path, report)
+        report["rows"].append(bounded("workshop-scene", base + ["res://rapier_synthesis.tscn", "--", "--rapier-synthesis-smoke"], 180,
+                                     "RAPIER_SYNTHESIS_WORKSHOP_SMOKE"))
+        workloads.write(path, report)
         script = ROOT / "tools/rapier_synthesis/run_reconstruction.py"
         report["rows"].append(bounded("reconstruction", [sys.executable, str(script), "--godot", str(binary), "--out", str(out / "reconstruction")], 1800))
         workloads.write(path, report)
@@ -171,6 +210,10 @@ def main():
             if cases: command.extend(["--cases", *cases])
             report["rows"].append(bounded(label, command, 1800))
             workloads.write(path, report)
+        summaries = {name: json.loads((out / name / "summary.json").read_text())
+                     for name in ["owned-w1", "owned-w4", "legacy-w1"]}
+        comparisons = compare_traces(summaries)
+        report["trace_comparisons"] = comparisons
         report["source_after"] = workloads.identities(ROOT, binary, False)
         report["custody_after"] = source_custody(bool(args.expected_source))
         report["source_unchanged"] = report["custody"]["sha256"] == report["custody_after"]["sha256"]
@@ -179,7 +222,7 @@ def main():
         report["native_after"] = native_sources()
         report["rapier_after"] = selected_rapier()
         report["complete"] = True
-        report["ok"] = (report["source_unchanged"] and report["runtime_unchanged"]
+        report["ok"] = (report["source_unchanged"] and report["runtime_unchanged"] and comparisons["ok"]
                         and (report["head_unchanged"] or not args.expected_source)
                         and all(row["status"] == "pass" for row in report["rows"]))
     except (Exception, SystemExit) as error:

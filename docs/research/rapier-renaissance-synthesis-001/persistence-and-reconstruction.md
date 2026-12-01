@@ -228,10 +228,53 @@ silently promoted to full final-source platform qualification.
 
 The final runner retains all original 32 arms and adds two repeated-capture rest
 arms, for **34 processes**. Capture-only comparisons now gate body-bit and sleep
-identity and native hash equality after the next mask rebuild. The final local
-orchestrated run was interrupted by another executor failure. The corresponding
-committed-source Linux/Windows hosted result remains a separate qualification
-gate. Actual browser execution and physical owner evaluation remain separate.
+identity and native hash equality after the next mask rebuild. The first final
+local orchestrated attempt was interrupted by another executor failure; that
+failure remains in the historical focused receipt.
+
+### Final Linux capture-repair qualification
+
+After restoring the pinned Godot 4.7 executable and the same selected Linux
+runtime objects, the complete fixed-host matrix passed **34/34 processes**.
+The [final source-bound record](evidence/persistence-linux-final-capture-fixed.json)
+starts at published checkpoint `deb53e5ed02b1ef84f311dc3ce89256fbe72519e` and binds
+the unchanged production host, fixture, codec, legacy bridge and actual runtime
+bytes. Its only reconstruction-runner change strengthens failure detection for
+ordinary engine `ERROR:` and `FATAL:` diagnostics. That runner is Git blob
+`f1d240c7228243dcd29a8906f3dfb0e7656e79ee`, SHA-256
+`29864ef4d93b016eb4dbddae00ae1f575b4eeb555c664d325e8b1e3210d1a1c4`.
+This is source-file-bound local Linux execution, not an assertion that the
+complete evolving branch was already a clean hosted qualification.
+
+Every process exited zero, with no script, parse, ordinary engine or fatal
+diagnostics. All eight capture-transparency checks passed: moving, rest/contact,
+repeated rest capture and changed terrain at native workers 1 and 4. Body bits and
+sleeping flags remain identical to uninterrupted controls across the 120-step
+horizon. Native physical hashes differ immediately after capture because export
+removes masks, then match at every recorded step after the ordinary mask rebuild.
+All 16 nonempty trajectory pairs also match between the two worker counts.
+Each adversarial process completes 51 checks, including three report-write checks;
+the serialized report contains the preceding 48 checks. The rest fixture begins
+with sleeping flags `[true, false, false]`.
+
+The stricter runner was independently challenged with successful-looking fake
+processes that emitted script, parse, ordinary engine and fatal diagnostics. All
+four were rejected, and a clean success was admitted. The
+[five-control record](evidence/reconstruction-runner-diagnostic-gate.json) retains
+those results. No fixture requires an exception for intentional engine errors.
+
+The full matrix consumed 124.99 cumulative process seconds on this shared host.
+Advisory medians were 47.17 ms for capture, 64.25 ms for reconstruction and
+22.86 ms for scene teardown. Reconstructed trajectories still show the recorded
+differences from uninterrupted execution; capture transparency does not turn
+CYSD1 into an exact solver checkpoint. Raw reports, saves, logs and their hashes
+are retained under `build/rapier-synthesis/reconstruction-final-local03`,
+together with acquisition receipts and the diagnostic controls. The committed
+evidence retains the summary, input identities and raw-file hash manifest;
+archives and logs are not committed. Hosted campaign artifacts provide their
+separately identified raw execution evidence with 90-day retention.
+Committed-source hosted qualification, Windows execution, actual browser
+execution and the owner's physical evaluation remain distinct gates.
 
 ### Owner prototype was falsified and repaired
 

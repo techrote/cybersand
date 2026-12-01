@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import signal
 import subprocess
 import sys
@@ -82,7 +83,8 @@ def run_case(args: argparse.Namespace, output: Path, case: str, mode: str,
     data = json.loads(report.read_text()) if report.exists() else {}
     marker = [line for line in text.splitlines() if line.startswith(PREFIX)]
     fatal_markers = [line for line in text.splitlines()
-                     if "SCRIPT ERROR:" in line or "Parse Error:" in line]
+                     if re.match(r"\s*(SCRIPT ERROR:|ERROR:|FATAL:)", line)
+                     or "Parse Error:" in line]
     ok = code == 0 and not timed_out and data.get("ok") is True and bool(marker) and not fatal_markers
     return {"name": name, "case": case, "mode": mode, "workers": workers,
             "command": command, "returncode": code, "timeout": timed_out,

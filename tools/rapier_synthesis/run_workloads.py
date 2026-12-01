@@ -92,7 +92,7 @@ def main():
     p.add_argument("--backend",choices=["owned","legacy"],default="owned")
     p.add_argument("--timeout",type=float,default=180); p.add_argument("--allow-engine-mismatch",action="store_true")
     args=p.parse_args()
-    if not 1<=args.repetitions<=10: p.error("repetitions must be 1..10")
+    if not 2<=args.repetitions<=10: p.error("qualification repetitions must be 2..10")
     root=args.repo.resolve(); engine=Path(shutil.which(args.godot) or args.godot).resolve()
     source=identities(root,engine,args.allow_engine_mismatch)
     manifest=json.loads((root/"tools/rapier_synthesis/workloads.json").read_text())
@@ -116,7 +116,8 @@ def main():
         repeats[case["id"]]={"attempts":len(selected),"all_pass":all(r["status"]=="pass" for r in selected),
             "exact_sample_repeat":len({r.get("trace_sha256") for r in selected})==1 and all(bool(r.get("trace_sha256")) for r in selected)}
     summary={"schema":"cybersand-rapier-synthesis-workload-campaign/v1","source":source,"runs":records,
-        "repeats":repeats,"ok":all(r["status"]=="pass" for r in records),
+        "repeats":repeats,"ok":all(r["status"]=="pass" for r in records) and
+            all(r["attempts"]>=2 and r["exact_sample_repeat"] for r in repeats.values()),
         "scope":"Headless real-World prototype; no ordinary Workbench frame-rate or owner hardware claim"}
     write(directory/"summary.json",summary); return 0 if summary["ok"] else 1
 
