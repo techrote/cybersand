@@ -1,8 +1,8 @@
-name: Workbench ergonomics, netgraph and portable evaluator
+name: Netgraph observer cost correction and portable evaluator
 
 on:
   push:
-    branches: [feat/wb-ergonomics-netgraph-001]
+    branches: [performance/netgraph-observer-cost-001]
     paths: ['.github/wb-ergonomics-netgraph-run.json']
 
 permissions:

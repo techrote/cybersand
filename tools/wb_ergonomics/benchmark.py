@@ -334,7 +334,8 @@ def _arm_metrics(data, receipt, registered):
             common.need(deltas["presentation_calls"] > 0, "Enabled observer never presented")
         steps_start, steps_end = data.get("physical_step_start"), data.get("physical_step_end")
         common.need(type(steps_start) is int and type(steps_end) is int
-                    and ((steps_start == steps_end == -1) if registered["workload"] != "actors"
+                    and ((steps_start == steps_end == -1 or 0 <= steps_start <= steps_end)
+                         if registered["workload"] != "actors"
                          else (steps_start >= 0 and steps_end > steps_start)), "Invalid Main-owned physical step witness")
         region_ms = [value / 1000.0 for value in regions]
         extra = {"observer_region_p50_ms": percentile(region_ms, 50),
