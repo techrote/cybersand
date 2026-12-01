@@ -1,0 +1,947 @@
+{
+  "schema": "rapier-addon-cross-host-json-precision-review/v1",
+  "reviewed_utc": "2026-12-01T03:50:48.447084+00:00",
+  "review_script_sha256": "e3c3f3dbb452b3013472aea13e35beaf4a06bebeec0843863ec4cafb388e1b76",
+  "original_review_sha256": "e4c190e1a40c1ca3af6c7ebe979660f838088e227e52b6d6d18bf512056a29ba",
+  "original_exact_review_unchanged": true,
+  "source_commit": "14f1d1be74152903da54227e3878d75230a4af43",
+  "run_ids": {
+    "linux": 46558576195,
+    "windows": 46568458334
+  },
+  "campaign_sha256": {
+    "stock": {
+      "linux": "3047fc0ac7b7cb6873a6e58e5c2d746a21c53e321877ae02150fe0ada2ad4c47",
+      "windows": "de0d835c1291d0027338ac04efdc2803bc3c5086e6f787b884e6332898e3b7b9"
+    },
+    "anchor-lifetime": {
+      "linux": "d90a274810dab9e11c5ac549238823559051ce6d2431302be71f255adf36739c",
+      "windows": "e76a65c7d8e82ccefdbf9539ffb493877c28ba9231c789659dce4774535647f6"
+    },
+    "anchor-and-placement": {
+      "linux": "0f8777d386fefd9e616053bb6204d351524c15af6c8f3f977c7fdcebd07655ae",
+      "windows": "e06bdd4ee491cc3f9f0bec2007dca0a7acd620cd35679c06c4ec8f5cdd7ec2f7"
+    },
+    "anchor-placement-refresh": {
+      "linux": "80295a63a24a7a9b1aaba0f88dfbcd87aadae9c7c496832e0f1672851bb40663",
+      "windows": "447bb2df6bddc3c106f5afca1272dad7732bdc5668ca31a7784ecaeae36c480d"
+    }
+  },
+  "compilers": {
+    "linux": {
+      "binary": "rustc",
+      "commit-hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date": "2026-11-25",
+      "host": "x86_64-unknown-linux-gnu",
+      "release": "1.100.1",
+      "LLVM version": "23.1.5"
+    },
+    "windows": {
+      "binary": "rustc",
+      "commit-hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date": "2026-11-25",
+      "host": "x86_64-pc-windows-msvc",
+      "release": "1.100.1",
+      "LLVM version": "23.1.5"
+    }
+  },
+  "compiler_commit_release_llvm_equal": true,
+  "excluded_observation_fields": [
+    "godot",
+    "thread_environment",
+    "thread_name_counts"
+  ],
+  "variants": {
+    "stock": {
+      "rows": 90,
+      "exact_equal_rows": 84,
+      "differing_rows": 6,
+      "differing_scalar_occurrences": 48
+    },
+    "anchor-lifetime": {
+      "rows": 90,
+      "exact_equal_rows": 78,
+      "differing_rows": 12,
+      "differing_scalar_occurrences": 96
+    },
+    "anchor-and-placement": {
+      "rows": 90,
+      "exact_equal_rows": 78,
+      "differing_rows": 12,
+      "differing_scalar_occurrences": 96
+    },
+    "anchor-placement-refresh": {
+      "rows": 90,
+      "exact_equal_rows": 78,
+      "differing_rows": 12,
+      "differing_scalar_occurrences": 96
+    }
+  },
+  "differing_rows": 42,
+  "differing_scalar_occurrences": 336,
+  "max_absolute_parsed_json_delta": 1.000444171950221e-11,
+  "all_differences_are_declared_vector_components_with_identical_f32_rounding": true,
+  "unique_value_pairs": [
+    {
+      "linux": 751.332641601562,
+      "windows": 751.332641601563,
+      "exact_f32_value": 751.3326416015625,
+      "f32_bits_hex": "443bd54a",
+      "occurrences": 42
+    },
+    {
+      "linux": 2056.91040039062,
+      "windows": 2056.91040039063,
+      "exact_f32_value": 2056.910400390625,
+      "f32_bits_hex": "45008e91",
+      "occurrences": 42
+    },
+    {
+      "linux": 2221.33813476562,
+      "windows": 2221.33813476563,
+      "exact_f32_value": 2221.338134765625,
+      "f32_bits_hex": "450ad569",
+      "occurrences": 42
+    },
+    {
+      "linux": 2466.33325195312,
+      "windows": 2466.33325195313,
+      "exact_f32_value": 2466.333251953125,
+      "f32_bits_hex": "451a2555",
+      "occurrences": 42
+    },
+    {
+      "linux": 2711.32836914062,
+      "windows": 2711.32836914063,
+      "exact_f32_value": 2711.328369140625,
+      "f32_bits_hex": "45297541",
+      "occurrences": 42
+    },
+    {
+      "linux": 2939.99047851562,
+      "windows": 2939.99047851563,
+      "exact_f32_value": 2939.990478515625,
+      "f32_bits_hex": "4537bfd9",
+      "occurrences": 84
+    },
+    {
+      "linux": 3816.31860351562,
+      "windows": 3816.31860351563,
+      "exact_f32_value": 3816.318603515625,
+      "f32_bits_hex": "456e8519",
+      "occurrences": 42
+    }
+  ],
+  "unique_difference_sites": [
+    {
+      "absolute_delta": 9.094947017729282e-13,
+      "declared_vector_component": true,
+      "exact_f32_value": 751.3326416015625,
+      "kind": "parsed-float-bits",
+      "linux": 751.332641601562,
+      "linux_f32_bits_hex": "443bd54a",
+      "path": "$.checkpoints[3].right[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 751.332641601563,
+      "windows_f32_bits_hex": "443bd54a"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2056.910400390625,
+      "kind": "parsed-float-bits",
+      "linux": 2056.91040039062,
+      "linux_f32_bits_hex": "45008e91",
+      "path": "$.checkpoints[8].right[1]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2056.91040039063,
+      "windows_f32_bits_hex": "45008e91"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2221.338134765625,
+      "kind": "parsed-float-bits",
+      "linux": 2221.33813476562,
+      "linux_f32_bits_hex": "450ad569",
+      "path": "$.checkpoints[9].right[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2221.33813476563,
+      "windows_f32_bits_hex": "450ad569"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2466.333251953125,
+      "kind": "parsed-float-bits",
+      "linux": 2466.33325195312,
+      "linux_f32_bits_hex": "451a2555",
+      "path": "$.checkpoints[10].right[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2466.33325195313,
+      "windows_f32_bits_hex": "451a2555"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 3816.318603515625,
+      "kind": "parsed-float-bits",
+      "linux": 3816.31860351562,
+      "linux_f32_bits_hex": "456e8519",
+      "path": "$.checkpoints[11].right[1]",
+      "same_when_rounded_to_f32": true,
+      "windows": 3816.31860351563,
+      "windows_f32_bits_hex": "456e8519"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2711.328369140625,
+      "kind": "parsed-float-bits",
+      "linux": 2711.32836914062,
+      "linux_f32_bits_hex": "45297541",
+      "path": "$.checkpoints[11].right[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2711.32836914063,
+      "windows_f32_bits_hex": "45297541"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2939.990478515625,
+      "kind": "parsed-float-bits",
+      "linux": 2939.99047851562,
+      "linux_f32_bits_hex": "4537bfd9",
+      "path": "$.checkpoints[12].right[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2939.99047851563,
+      "windows_f32_bits_hex": "4537bfd9"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2939.990478515625,
+      "kind": "parsed-float-bits",
+      "linux": 2939.99047851562,
+      "linux_f32_bits_hex": "4537bfd9",
+      "path": "$.right_final[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2939.99047851563,
+      "windows_f32_bits_hex": "4537bfd9"
+    },
+    {
+      "absolute_delta": 9.094947017729282e-13,
+      "declared_vector_component": true,
+      "exact_f32_value": 751.3326416015625,
+      "kind": "parsed-float-bits",
+      "linux": 751.332641601562,
+      "linux_f32_bits_hex": "443bd54a",
+      "path": "$.checkpoints[3].left[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 751.332641601563,
+      "windows_f32_bits_hex": "443bd54a"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2056.910400390625,
+      "kind": "parsed-float-bits",
+      "linux": 2056.91040039062,
+      "linux_f32_bits_hex": "45008e91",
+      "path": "$.checkpoints[8].left[1]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2056.91040039063,
+      "windows_f32_bits_hex": "45008e91"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2221.338134765625,
+      "kind": "parsed-float-bits",
+      "linux": 2221.33813476562,
+      "linux_f32_bits_hex": "450ad569",
+      "path": "$.checkpoints[9].left[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2221.33813476563,
+      "windows_f32_bits_hex": "450ad569"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2466.333251953125,
+      "kind": "parsed-float-bits",
+      "linux": 2466.33325195312,
+      "linux_f32_bits_hex": "451a2555",
+      "path": "$.checkpoints[10].left[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2466.33325195313,
+      "windows_f32_bits_hex": "451a2555"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 3816.318603515625,
+      "kind": "parsed-float-bits",
+      "linux": 3816.31860351562,
+      "linux_f32_bits_hex": "456e8519",
+      "path": "$.checkpoints[11].left[1]",
+      "same_when_rounded_to_f32": true,
+      "windows": 3816.31860351563,
+      "windows_f32_bits_hex": "456e8519"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2711.328369140625,
+      "kind": "parsed-float-bits",
+      "linux": 2711.32836914062,
+      "linux_f32_bits_hex": "45297541",
+      "path": "$.checkpoints[11].left[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2711.32836914063,
+      "windows_f32_bits_hex": "45297541"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2939.990478515625,
+      "kind": "parsed-float-bits",
+      "linux": 2939.99047851562,
+      "linux_f32_bits_hex": "4537bfd9",
+      "path": "$.checkpoints[12].left[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2939.99047851563,
+      "windows_f32_bits_hex": "4537bfd9"
+    },
+    {
+      "absolute_delta": 1.000444171950221e-11,
+      "declared_vector_component": true,
+      "exact_f32_value": 2939.990478515625,
+      "kind": "parsed-float-bits",
+      "linux": 2939.99047851562,
+      "linux_f32_bits_hex": "4537bfd9",
+      "path": "$.left_final[4]",
+      "same_when_rounded_to_f32": true,
+      "windows": 2939.99047851563,
+      "windows_f32_bits_hex": "4537bfd9"
+    }
+  ],
+  "affected_rows": [
+    {
+      "variant": "stock",
+      "row": "contact-nonanchor-t1-r0",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "stock",
+      "row": "contact-nonanchor-t1-r1",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "stock",
+      "row": "contact-nonanchor-t1-r2",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "stock",
+      "row": "contact-nonanchor-t4-r0",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "stock",
+      "row": "contact-nonanchor-t4-r1",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "stock",
+      "row": "contact-nonanchor-t4-r2",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-anchor-t1-r0",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-anchor-t1-r1",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-anchor-t1-r2",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-anchor-t4-r0",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-anchor-t4-r1",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-anchor-t4-r2",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-nonanchor-t1-r0",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-nonanchor-t1-r1",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-nonanchor-t1-r2",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-nonanchor-t4-r0",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-nonanchor-t4-r1",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-lifetime",
+      "row": "contact-nonanchor-t4-r2",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-anchor-t1-r0",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-anchor-t1-r1",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-anchor-t1-r2",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-anchor-t4-r0",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-anchor-t4-r1",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-anchor-t4-r2",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-nonanchor-t1-r0",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-nonanchor-t1-r1",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-nonanchor-t1-r2",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-nonanchor-t4-r0",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-nonanchor-t4-r1",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-and-placement",
+      "row": "contact-nonanchor-t4-r2",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-anchor-t1-r0",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-anchor-t1-r1",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-anchor-t1-r2",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-anchor-t4-r0",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-anchor-t4-r1",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-anchor-t4-r2",
+      "difference_site_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-nonanchor-t1-r0",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-nonanchor-t1-r1",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-nonanchor-t1-r2",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-nonanchor-t4-r0",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-nonanchor-t4-r1",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "row": "contact-nonanchor-t4-r2",
+      "difference_site_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "source_evidence": {
+    "fixture": {
+      "path": "addon-removal/probe.gd",
+      "sha256": "aff702fac5f227ead9bc5a614dcb439498d1b9d9a757cc9be82df70a11f5ad6a",
+      "state_of": "Position and linear velocity are Vector2 components; observation uses JSON.stringify(result) with its defaults."
+    },
+    "godot_commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "json": {
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/io/json.cpp",
+      "finding": "JSON.stringify defaults full_precision=false. The float branch computes precision from magnitude and calls String::num; full_precision uses String::num_scientific. Both branches serialize either sign of exactly zero as 0.0."
+    },
+    "number_format": {
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/string/ustring.cpp",
+      "finding": "String::num formats through snprintf. MINGW_ENABLED or _MSC_VER aliases snprintf to _snprintf_s. String::num_scientific uses grisu2::to_chars."
+    },
+    "vector_type": {
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/math/vector2.h",
+      "finding": "Vector2 components are real_t, which defaults to float unless REAL_T_IS_DOUBLE is selected."
+    }
+  },
+  "verdict": "EXACT_JSON_DIFFERS_BUT_OBSERVED_VECTOR_VALUES_ARE_F32_EQUIVALENT",
+  "interpretation": "The observed differences are consistent with default JSON formatting of the same f32 values. This is a source-backed interpretation, not a direct capture of original engine bits.",
+  "limits": [
+    "Original 318/360 exact parsed observation equality remains unchanged; no tolerance is substituted in that gate.",
+    "Mapping a parsed JSON number to f32 is an analysis step, not a new physics execution or retained original bit capture.",
+    "JSON formatting collapses signed zero and loses precision; these observations alone cannot prove equality of all engine state.",
+    "These isolated addon controls do not diagnose the synthesis owner's earlier coupled-platform differences."
+  ]
+}

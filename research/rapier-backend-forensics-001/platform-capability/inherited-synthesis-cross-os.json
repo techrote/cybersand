@@ -1,0 +1,144 @@
+{
+  "schema": "cybersand-rapier-platform-inherited-synthesis-review/v1",
+  "inspected_head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+  "source_url": "https://github.com/techrote/cybersand/blob/98e8bd06eca11b4ef47d6bad99cc9492c37f1d15/docs/research/rapier-renaissance-synthesis-001/evidence/persistence-hosted-deb53-cross-platform.json",
+  "reviewed_source": "deb53e5ed02b1ef84f311dc3ce89256fbe72519e",
+  "source_schema": "rapier-synthesis-hosted-reconstruction-cross-platform-review-v1",
+  "counts": {
+    "compared_traces": 32,
+    "body_bit_equal": 26,
+    "body_bit_different": 6
+  },
+  "differing": [
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 0.0000010728836059570312,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 0.0000010728836059570312,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w1-control",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 0.0000010728836059570312,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 0.0000010728836059570312,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w1-capture",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 0.0000010728836059570312,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 0.0000010728836059570312,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w1-capture_twice",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 0.0000010728836059570312,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 0.0000010728836059570312,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w4-control",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 0.0000010728836059570312,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 0.0000010728836059570312,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w4-capture",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    },
+    {
+      "body_bits_equal": false,
+      "first_body_difference": 39,
+      "first_native_difference": 97,
+      "max_body_component_delta": {
+        "basis_xx": 0.0000010728836059570312,
+        "basis_xy": 0.0026171368081122637,
+        "basis_yx": 0.0026171368081122637,
+        "basis_yy": 0.0000010728836059570312,
+        "omega": 0.11278343573212624,
+        "vx": 0.9154477119445801,
+        "vy": 0.4245917538636981,
+        "x": 0.0205230712890625,
+        "y": 0.005615234375
+      },
+      "name": "rest-w4-capture_twice",
+      "native_hash_equal": false,
+      "sleep_equal": true
+    }
+  ],
+  "script_inputs_identical": true,
+  "refusal_checks_identical": true,
+  "interpretation": "Each platform independently preserves capture neutrality and reconstruction/refusal semantics. Cross-platform body/native bit identity is observed only where listed and is not a general coupled-physics lockstep contract. Native worker-count parity is checked separately. No new runtime was executed.",
+  "limits": [
+    "Inherited coupled-simulation observations; not new execution by the platform forensics lane.",
+    "First-difference numbers are retained comparison indices; this review does not reinterpret them as physical tick numbers.",
+    "Differences do not isolate Rapier, host math, coupling inputs or build-profile differences as their cause.",
+    "Fresh raw-core agreement would not replace or falsify these retained coupled-simulation differences."
+  ],
+  "source_limits": [
+    "This reviews first published source deb53e5, not the later workshop checkpoint.",
+    "The older runner only gated script/parse diagnostics; this review independently rejects ordinary ERROR/FATAL diagnostics in all68 retained child logs and finds none.",
+    "No cross-platform bitwise coupled-physics guarantee follows: six rest/control/capture trajectories differ.",
+    "Windows Server2022 hosted execution is not owner Windows11 physical evaluation; actual browser execution is absent.",
+    "Inactive-platform library paths in source hashes identify pointer files, not executed binaries."
+  ]
+}

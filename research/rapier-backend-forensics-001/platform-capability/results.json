@@ -1,0 +1,915 @@
+{
+  "schema": "cybersand-rapier-backend-platform-probe/v1",
+  "started_utc": "2026-12-01T00:47:05.634956+00:00",
+  "scope": "Raw Rapier kernel; no Godot integration or Windows runtime qualification",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "ticks": 768,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "RAYON_NUM_THREADS": "4"
+  },
+  "commands": [
+    {
+      "label": "rustc_version",
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.067,
+      "raw_output_sha256": "1cc804f59a66c6eef9a52b8c2087c72b71cec4311715bd381a5aca13897bb14d",
+      "raw_output_bytes": 214
+    },
+    {
+      "label": "cargo_version",
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.034,
+      "raw_output_sha256": "b07c2087b504569631f483d59648be9da240e2e1ad38a0174e2b5d6613a12b79",
+      "raw_output_bytes": 53
+    },
+    {
+      "label": "node_version",
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.012,
+      "raw_output_sha256": "be9119a836e3b6b99af1572059af08d13229bbaf07dbc9000dfe70bc9fcdaece",
+      "raw_output_bytes": 25
+    },
+    {
+      "label": "linux_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 600,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.167,
+      "raw_output_sha256": "ea96cb6e34239d719855d99cb1ed8ae9a110bae84c22fe03c708fb47a54bbd90",
+      "raw_output_bytes": 78
+    },
+    {
+      "label": "linux_deterministic_threads0_repeat0",
+      "argv": [
+        "/workspace/scratch/9e7796c55fb3/platform-matrix/artifacts/linux_deterministic",
+        "768",
+        "0"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.14,
+      "raw_output_sha256": "aab0d7d03fbf95b111b480b3ffce3d894bda616575fc4104b6dba81a3dc77bf3",
+      "raw_output_bytes": 414
+    },
+    {
+      "label": "linux_deterministic_threads0_repeat1",
+      "argv": [
+        "/workspace/scratch/9e7796c55fb3/platform-matrix/artifacts/linux_deterministic",
+        "768",
+        "0"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.133,
+      "raw_output_sha256": "aab0d7d03fbf95b111b480b3ffce3d894bda616575fc4104b6dba81a3dc77bf3",
+      "raw_output_bytes": 414
+    },
+    {
+      "label": "linux_parallel_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--features",
+        "parallel"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 600,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 156.584,
+      "raw_output_sha256": "763298f5cb31a2398f7722245aaf3bfb916dadee8084ccded3f67ee1a6bc2c8c",
+      "raw_output_bytes": 451
+    },
+    {
+      "label": "linux_parallel_deterministic_threads1_repeat0",
+      "argv": [
+        "/workspace/scratch/9e7796c55fb3/platform-matrix/artifacts/linux_parallel_deterministic",
+        "768",
+        "1"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.807,
+      "raw_output_sha256": "468ef2e65701b4fb7b0cbb8f7a0e508abb3e8a8e8eb63e14bc46a83e1b909566",
+      "raw_output_bytes": 417
+    },
+    {
+      "label": "linux_parallel_deterministic_threads1_repeat1",
+      "argv": [
+        "/workspace/scratch/9e7796c55fb3/platform-matrix/artifacts/linux_parallel_deterministic",
+        "768",
+        "1"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.149,
+      "raw_output_sha256": "2f38f3d00507b228f0862cf846c788d2490171b507c46c64c299b60455c8d4e0",
+      "raw_output_bytes": 418
+    },
+    {
+      "label": "linux_parallel_deterministic_threads2_repeat0",
+      "argv": [
+        "/workspace/scratch/9e7796c55fb3/platform-matrix/artifacts/linux_parallel_deterministic",
+        "768",
+        "2"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.16,
+      "raw_output_sha256": "47194a087bec796c2f33f45d61d3ee35754bd7e23b159222d96b5a304888a931",
+      "raw_output_bytes": 419
+    },
+    {
+      "label": "linux_parallel_deterministic_threads2_repeat1",
+      "argv": [
+        "/workspace/scratch/9e7796c55fb3/platform-matrix/artifacts/linux_parallel_deterministic",
+        "768",
+        "2"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.357,
+      "raw_output_sha256": "6295ec1715a6b6d67483eaa9e0222e59ab2f8d3080750dd4c5b9cdf3b6c084ae",
+      "raw_output_bytes": 419
+    },
+    {
+      "label": "linux_parallel_deterministic_threads4_repeat0",
+      "argv": [
+        "/workspace/scratch/9e7796c55fb3/platform-matrix/artifacts/linux_parallel_deterministic",
+        "768",
+        "4"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.195,
+      "raw_output_sha256": "576485137b5de94311f233933e208af36633bbdc9092b98dc114c5c7a5845578",
+      "raw_output_bytes": 419
+    },
+    {
+      "label": "linux_parallel_deterministic_threads4_repeat1",
+      "argv": [
+        "/workspace/scratch/9e7796c55fb3/platform-matrix/artifacts/linux_parallel_deterministic",
+        "768",
+        "4"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.119,
+      "raw_output_sha256": "e7f0c015947d8a6479c3736cf13c813a345791f648edef589d628234a2358ad8",
+      "raw_output_bytes": 419
+    },
+    {
+      "label": "wasm_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--lib"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 92.839,
+      "raw_output_sha256": "7067a9b660eb02304bc2c03dfe0cf5befd691543c5b5c8017b0fc9c17fa6cdd3",
+      "raw_output_bytes": 10093,
+      "diagnostic_tail": "form-matrix/target/release/build/rapier2d/5a2b6ee207441088/out --extern approx=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/approx/1127406bfaadf31d/out/libapprox-1127406bfaadf31d.rmeta --extern arrayvec=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/arrayvec/9f2b164d53226b12/out/libarrayvec-9f2b164d53226b12.rmeta --extern bitflags=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/bitflags/feb9d87b934cb0a0/out/libbitflags-feb9d87b934cb0a0.rmeta --extern glamx=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/glamx/b40af5ab52476649/out/libglamx-b40af5ab52476649.rmeta --extern log=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/log/3aabb2251f29c386/out/liblog-3aabb2251f29c386.rmeta --extern nalgebra=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/nalgebra/eb8937805d893a7f/out/libnalgebra-eb8937805d893a7f.rmeta --extern num_traits=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/num-traits/893c00a007485588/out/libnum_traits-893c00a007485588.rmeta --extern parry2d=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/parry2d/87fa3e02bece81ef/out/libparry2d-87fa3e02bece81ef.rmeta --extern profiling=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/profiling/e132782c1d0e75e4/out/libprofiling-e132782c1d0e75e4.rmeta --extern simba=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/simba/2ed851863113d528/out/libsimba-2ed851863113d528.rmeta --extern static_assertions=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/static_assertions/cebdbc32b810ddad/out/libstatic_assertions-cebdbc32b810ddad.rmeta --extern thiserror=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/thiserror/061a5e5fc1b40be4/out/libthiserror-061a5e5fc1b40be4.rmeta --extern wide=/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/wide/69e7bc20f16140f1/out/libwide-69e7bc20f16140f1.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (exit status: 101)\n"
+    },
+    {
+      "label": "wasm_simd128_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--lib"
+      ],
+      "rustflags": "-C target-feature=+simd128",
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 0.953,
+      "raw_output_sha256": "f4224f90d9dfb05fe8577fc5cb3e9ef5ae60cbcfd9ac687b9318634a299f8475",
+      "raw_output_bytes": 713,
+      "diagnostic_tail": "   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n   Compiling bytemuck v1.25.2\nerror: failed to write to `/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/bytemuck/639b6f1c001071d5/out/rmetasYGwqH/full.rmeta`: No space left on device (os error 28)\n\nerror: could not compile `bytemuck` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: failed to write to `/workspace/scratch/9e7796c55fb3/platform-matrix/target/wasm32-unknown-unknown/release/build/libm/12821f335f68efee/out/rmetaILj55q/full.rmeta`: No space left on device (os error 28)\n\nerror: could not compile `libm` (lib) due to 1 previous error\n"
+    },
+    {
+      "label": "rustc_version",
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.328,
+      "raw_output_sha256": "1cc804f59a66c6eef9a52b8c2087c72b71cec4311715bd381a5aca13897bb14d",
+      "raw_output_bytes": 214
+    },
+    {
+      "label": "cargo_version",
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.146,
+      "raw_output_sha256": "b07c2087b504569631f483d59648be9da240e2e1ad38a0174e2b5d6613a12b79",
+      "raw_output_bytes": 53
+    },
+    {
+      "label": "node_version",
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.012,
+      "raw_output_sha256": "be9119a836e3b6b99af1572059af08d13229bbaf07dbc9000dfe70bc9fcdaece",
+      "raw_output_bytes": 25
+    },
+    {
+      "label": "wasm_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--lib"
+      ],
+      "rustflags": "",
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 9.067,
+      "raw_output_sha256": "d2548907932cfcef7e7104b9478c3e18e2900b1821afeabb87730bc81801b21a",
+      "raw_output_bytes": 8446,
+      "diagnostic_tail": "rget/wasm32-unknown-unknown/release/build/wide/69e7bc20f16140f1/out -L dependency=/tmp/rapier-backend-forensics-platform/target/release/build/rapier2d/5a2b6ee207441088/out --extern approx=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/approx/1127406bfaadf31d/out/libapprox-1127406bfaadf31d.rmeta --extern arrayvec=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/arrayvec/9f2b164d53226b12/out/libarrayvec-9f2b164d53226b12.rmeta --extern bitflags=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/bitflags/feb9d87b934cb0a0/out/libbitflags-feb9d87b934cb0a0.rmeta --extern glamx=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/glamx/b40af5ab52476649/out/libglamx-b40af5ab52476649.rmeta --extern log=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/log/3aabb2251f29c386/out/liblog-3aabb2251f29c386.rmeta --extern nalgebra=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/nalgebra/eb8937805d893a7f/out/libnalgebra-eb8937805d893a7f.rmeta --extern num_traits=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/num-traits/893c00a007485588/out/libnum_traits-893c00a007485588.rmeta --extern parry2d=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/parry2d/87fa3e02bece81ef/out/libparry2d-87fa3e02bece81ef.rmeta --extern profiling=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/profiling/e132782c1d0e75e4/out/libprofiling-e132782c1d0e75e4.rmeta --extern simba=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/simba/2ed851863113d528/out/libsimba-2ed851863113d528.rmeta --extern static_assertions=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/static_assertions/cebdbc32b810ddad/out/libstatic_assertions-cebdbc32b810ddad.rmeta --extern thiserror=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/thiserror/061a5e5fc1b40be4/out/libthiserror-061a5e5fc1b40be4.rmeta --extern wide=/tmp/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/wide/69e7bc20f16140f1/out/libwide-69e7bc20f16140f1.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "rustc_version",
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.032,
+      "raw_output_sha256": "1cc804f59a66c6eef9a52b8c2087c72b71cec4311715bd381a5aca13897bb14d",
+      "raw_output_bytes": 214
+    },
+    {
+      "label": "cargo_version",
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.018,
+      "raw_output_sha256": "b07c2087b504569631f483d59648be9da240e2e1ad38a0174e2b5d6613a12b79",
+      "raw_output_bytes": 53
+    },
+    {
+      "label": "node_version",
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.015,
+      "raw_output_sha256": "be9119a836e3b6b99af1572059af08d13229bbaf07dbc9000dfe70bc9fcdaece",
+      "raw_output_bytes": 25
+    },
+    {
+      "label": "rustc_version",
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.22,
+      "raw_output_sha256": "1cc804f59a66c6eef9a52b8c2087c72b71cec4311715bd381a5aca13897bb14d",
+      "raw_output_bytes": 214
+    },
+    {
+      "label": "cargo_version",
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.066,
+      "raw_output_sha256": "b07c2087b504569631f483d59648be9da240e2e1ad38a0174e2b5d6613a12b79",
+      "raw_output_bytes": 53
+    },
+    {
+      "label": "node_version",
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.008,
+      "raw_output_sha256": "be9119a836e3b6b99af1572059af08d13229bbaf07dbc9000dfe70bc9fcdaece",
+      "raw_output_bytes": 25
+    },
+    {
+      "label": "wasm_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--lib"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 57.87,
+      "raw_output_sha256": "58f82cc0865b4699a8eaba40e11241d5cc051248ac99a02543e90c7d539cfd15",
+      "raw_output_bytes": 9329,
+      "diagnostic_head": "   Compiling wide v1.7.1\n   Compiling matrixmultiply v0.3.11\n   Compiling syn v3.0.10\n   Compiling num-complex v0.4.6\n   Compiling num-integer v0.1.47\n   Compiling equivalent v1.0.3\n   Compiling serde_core v1.0.229\n   Compiling rawpointer v0.2.1\n   Compiling num-rational v0.4.2\n   Compiling simba v0.10.2\n   Compiling glam v0.33.12\n   Compiling nalgebra-macros v0.3.0\n   Compiling allocator-api2 v0.2.22\n   Compiling typenum v1.20.1\n   Compiling thiserror v2.0.21\n   Compiling nalgebra v0.35.0\n   Compiling hashbrown v0.16.1\n   Compiling thiserror-impl v2.0.21\n   Compiling hashbrown v0.17.2\n   Compiling smallvec v1.16.6\n   Compiling robust v1.2.0\n   Compiling log v0.4.35\n   Compiling ena v0.14.4\n   Compiling spade v2.15.1\n   Compiling indexmap v2.14.2\n   Compiling glamx v0.3.1\n   Compiling num-derive v0.5.1\n   Compiling profiling-procmacros v1.0.18\n   Compiling ordered-float v5.5.1\n   Compiling arrayvec v0.7.9\n   Compiling either v1.19.0\n   Compiling slab v0.4.12\n   Compiling bitflags v2.13.2\n   Compiling downcast-rs v2.0.2\n   Compiling parry2d v0.31.1\nerror: could not compile `parry2d` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name parry2d --edition=2021 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry2d-0.31.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C panic=abort -C codegen-units=1 --cfg 'feature=\"alloc\"' --cfg 'feature=\"dim2\"' --cfg 'feature=\"downcast-rs\"' --cfg 'feature=\"ena\"' --cfg 'feature=\"enhanced-determinism\"' --cfg 'feature=\"f32\"' --cfg 'feature=\"hashbrown\"' --cfg 'feature=\"ind",
+      "diagnostic_tail": "sics-platform/target/wasm32-unknown-unknown/release/build/ena/6ec6b07e897f7e72/out/libena-6ec6b07e897f7e72.rmeta --extern foldhash=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/foldhash/98161170e86dd6e7/out/libfoldhash-98161170e86dd6e7.rmeta --extern glamx=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/glamx/b40af5ab52476649/out/libglamx-b40af5ab52476649.rmeta --extern hashbrown=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/hashbrown/26c0e723bc6ed450/out/libhashbrown-26c0e723bc6ed450.rmeta --extern indexmap=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/indexmap/4b9c721bfd5c5f12/out/libindexmap-4b9c721bfd5c5f12.rmeta --extern log=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/log/3aabb2251f29c386/out/liblog-3aabb2251f29c386.rmeta --extern num_derive=/home/agent/rapier-backend-forensics-platform/target/release/build/num-derive/d1ab2a3112d74dee/out/libnum_derive-d1ab2a3112d74dee.so --extern num_traits=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/num-traits/893c00a007485588/out/libnum_traits-893c00a007485588.rmeta --extern ordered_float=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/ordered-float/32327998e19f9cc4/out/libordered_float-32327998e19f9cc4.rmeta --extern simba=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/simba/2ed851863113d528/out/libsimba-2ed851863113d528.rmeta --extern slab=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/slab/bebe43d88179e6bd/out/libslab-bebe43d88179e6bd.rmeta --extern smallvec=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/smallvec/71ff6ec6f99294e7/out/libsmallvec-71ff6ec6f99294e7.rmeta --extern spade=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/spade/9c771607420dc0f0/out/libspade-9c771607420dc0f0.rmeta --extern thiserror=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/thiserror/061a5e5fc1b40be4/out/libthiserror-061a5e5fc1b40be4.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "wasm_simd128_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--lib"
+      ],
+      "rustflags": "-C target-feature=+simd128",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 15.551,
+      "raw_output_sha256": "872471d3001c54d57487cee6f209b1f03472f580e3d8a95acdfd7de88369aef0",
+      "raw_output_bytes": 1453,
+      "diagnostic_head": "   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n   Compiling approx v0.5.1\n   Compiling bytemuck v1.25.2\n   Compiling foldhash v0.2.0\n   Compiling wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C panic=abort -C codegen-units=1 --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=26d582ec08524ffc -C extra-filename=-f55df2cb66143002 --out-dir /home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/wide/f55df2cb66143002/out --target wasm32-unknown-unknown -C strip=debuginfo -L dependency=/home/agent/rapier-backend-forensics-platform/target/release/build/wide/f55df2cb66143002/out --extern bytemuck=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/bytemuck/639b6f1c001071d5/out/libbytemuck-639b6f1c001071d5.rmeta --cap-lints allow -C target-feature=+simd128 --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n",
+      "diagnostic_tail": "   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n   Compiling approx v0.5.1\n   Compiling bytemuck v1.25.2\n   Compiling foldhash v0.2.0\n   Compiling wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C panic=abort -C codegen-units=1 --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=26d582ec08524ffc -C extra-filename=-f55df2cb66143002 --out-dir /home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/wide/f55df2cb66143002/out --target wasm32-unknown-unknown -C strip=debuginfo -L dependency=/home/agent/rapier-backend-forensics-platform/target/release/build/wide/f55df2cb66143002/out --extern bytemuck=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/bytemuck/639b6f1c001071d5/out/libbytemuck-639b6f1c001071d5.rmeta --cap-lints allow -C target-feature=+simd128 --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "wasm_parallel_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--lib",
+        "--features",
+        "parallel"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 17.483,
+      "raw_output_sha256": "863c1c71f94bbcd9891880bd226c6bd5cddab3459d59127a2be8832cbceb6904",
+      "raw_output_bytes": 9369,
+      "diagnostic_head": "   Compiling crossbeam-utils v0.8.23\n   Compiling crossbeam-epoch v0.9.21\n   Compiling crossbeam-deque v0.8.8\n   Compiling rayon-core v1.13.0\n   Compiling rayon v1.12.0\n   Compiling parry2d v0.31.1\nerror: could not compile `parry2d` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name parry2d --edition=2021 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry2d-0.31.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C panic=abort -C codegen-units=1 --cfg 'feature=\"alloc\"' --cfg 'feature=\"dim2\"' --cfg 'feature=\"downcast-rs\"' --cfg 'feature=\"ena\"' --cfg 'feature=\"enhanced-determinism\"' --cfg 'feature=\"f32\"' --cfg 'feature=\"hashbrown\"' --cfg 'feature=\"indexmap\"' --cfg 'feature=\"parallel\"' --cfg 'feature=\"rayon\"' --cfg 'feature=\"required-features\"' --cfg 'feature=\"slab\"' --cfg 'feature=\"smallvec\"' --cfg 'feature=\"spade\"' --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"alloc\", \"bytemuck\", \"bytemuck-serialize\", \"default\", \"dim2\", \"downcast-rs\", \"ena\", \"encase\", \"enhanced-determinism\", \"f32\", \"hashbrown\", \"improved_fixed_point_support\", \"indexmap\", \"parallel\", \"rayon\", \"required-features\", \"rkyv\", \"serde\", \"serde-serialize\", \"serde_arrays\", \"simd8\", \"slab\", \"smallvec\", \"spade\", \"std\"))' -C metadata=834ec18d5b70c0d5 -C extra-filename=-f23f945ec2d2e80e --out-dir /home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/parry2d/f23f945ec2d2e80e/out --target wasm32-unknown-unknown -C strip=debuginfo -L dependency=/home/agent/rapier-backend-fo",
+      "diagnostic_tail": "ics-platform/target/wasm32-unknown-unknown/release/build/foldhash/98161170e86dd6e7/out/libfoldhash-98161170e86dd6e7.rmeta --extern glamx=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/glamx/b40af5ab52476649/out/libglamx-b40af5ab52476649.rmeta --extern hashbrown=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/hashbrown/26c0e723bc6ed450/out/libhashbrown-26c0e723bc6ed450.rmeta --extern indexmap=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/indexmap/4b9c721bfd5c5f12/out/libindexmap-4b9c721bfd5c5f12.rmeta --extern log=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/log/3aabb2251f29c386/out/liblog-3aabb2251f29c386.rmeta --extern num_derive=/home/agent/rapier-backend-forensics-platform/target/release/build/num-derive/d1ab2a3112d74dee/out/libnum_derive-d1ab2a3112d74dee.so --extern num_traits=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/num-traits/893c00a007485588/out/libnum_traits-893c00a007485588.rmeta --extern ordered_float=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/ordered-float/32327998e19f9cc4/out/libordered_float-32327998e19f9cc4.rmeta --extern rayon=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/rayon/c1cb2fb7d800ec63/out/librayon-c1cb2fb7d800ec63.rmeta --extern simba=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/simba/2ed851863113d528/out/libsimba-2ed851863113d528.rmeta --extern slab=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/slab/bebe43d88179e6bd/out/libslab-bebe43d88179e6bd.rmeta --extern smallvec=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/smallvec/71ff6ec6f99294e7/out/libsmallvec-71ff6ec6f99294e7.rmeta --extern spade=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/spade/9c771607420dc0f0/out/libspade-9c771607420dc0f0.rmeta --extern thiserror=/home/agent/rapier-backend-forensics-platform/target/wasm32-unknown-unknown/release/build/thiserror/061a5e5fc1b40be4/out/libthiserror-061a5e5fc1b40be4.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "windows_msvc_typecheck",
+      "argv": [
+        "cargo",
+        "check",
+        "--locked",
+        "--target",
+        "x86_64-pc-windows-msvc",
+        "--features",
+        "parallel",
+        "--lib"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 23.282,
+      "raw_output_sha256": "97dacf1f13105007d6b071cfcf3b9c1106f98816c69daa58c4acc3e888c77f17",
+      "raw_output_bytes": 3429,
+      "diagnostic_head": "   Compiling autocfg v1.5.1\n   Compiling proc-macro2 v1.0.107\n   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling crossbeam-utils v0.8.23\n   Compiling syn v2.0.119\n   Compiling crossbeam-epoch v0.9.21\n    Checking bytemuck v1.25.2\n    Checking safe_arch v1.2.0\n    Checking approx v0.5.1\n   Compiling matrixmultiply v0.3.11\n   Compiling crossbeam-deque v0.8.8\n    Checking foldhash v0.2.0\n    Checking wide v1.7.1\n   Compiling syn v3.0.10\n    Checking num-complex v0.4.6\n    Checking num-integer v0.1.47\n    Checking rawpointer v0.2.1\n    Checking equivalent v1.0.3\n   Compiling serde_core v1.0.229\n   Compiling rayon-core v1.13.0\n    Checking num-rational v0.4.2\n    Checking simba v0.10.2\nerror: could not compile `simba` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name simba --edition=2018 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/simba-0.10.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no -C debuginfo=2 --cfg 'feature=\"libm\"' --cfg 'feature=\"libm_force\"' --cfg 'feature=\"std\"' --cfg 'feature=\"wide\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"cordic\", \"decimal\", \"default\", \"fixed\", \"libm\", \"libm_force\", \"partial_fixed_point_support\", \"portable_simd\", \"rand\", \"rkyv\", \"rkyv-serialize\", \"serde\", \"serde_serialize\", \"std\", \"wide\"))' -C metadata=aedc2099f15d7263 -C extra-filename=-ae90d171c0eb5907 --out-dir /home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/simba/ae90",
+      "diagnostic_tail": "5fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/simba-0.10.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no -C debuginfo=2 --cfg 'feature=\"libm\"' --cfg 'feature=\"libm_force\"' --cfg 'feature=\"std\"' --cfg 'feature=\"wide\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"cordic\", \"decimal\", \"default\", \"fixed\", \"libm\", \"libm_force\", \"partial_fixed_point_support\", \"portable_simd\", \"rand\", \"rkyv\", \"rkyv-serialize\", \"serde\", \"serde_serialize\", \"std\", \"wide\"))' -C metadata=aedc2099f15d7263 -C extra-filename=-ae90d171c0eb5907 --out-dir /home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/simba/ae90d171c0eb5907/out --target x86_64-pc-windows-msvc -L dependency=/home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/bytemuck/58efa03767821fc0/out -L dependency=/home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/libm/80480b03f04bdd35/out -L dependency=/home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/num-traits/da492a20fb90b5ad/out -L dependency=/home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/safe_arch/65605684a980791d/out -L dependency=/home/agent/rapier-backend-forensics-platform/target/debug/build/simba/ae90d171c0eb5907/out --extern approx=/home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/approx/22970d01bda2f0d3/out/libapprox-22970d01bda2f0d3.rmeta --extern libm_force=/home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/libm/80480b03f04bdd35/out/liblibm-80480b03f04bdd35.rmeta --extern num_complex=/home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/num-complex/9ceb80009ddde42f/out/libnum_complex-9ceb80009ddde42f.rmeta --extern num_traits=/home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/num-traits/da492a20fb90b5ad/out/libnum_traits-da492a20fb90b5ad.rmeta --extern wide=/home/agent/rapier-backend-forensics-platform/target/x86_64-pc-windows-msvc/debug/build/wide/bb51a94bb98f390a/out/libwide-bb51a94bb98f390a.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "reject_determinism_simd8",
+      "argv": [
+        "cargo",
+        "check",
+        "--locked",
+        "--features",
+        "simd8",
+        "--lib"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 15.53,
+      "raw_output_sha256": "80668c0ca5673f8c702c0a371b21e81460fdb989316d747560bf590062d6de5c",
+      "raw_output_bytes": 1675,
+      "diagnostic_head": "   Compiling autocfg v1.5.1\n   Compiling libm v0.2.16\n   Compiling proc-macro2 v1.0.107\n   Compiling num-traits v0.2.19\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling syn v2.0.119\n    Checking bytemuck v1.25.2\n    Checking safe_arch v1.2.0\n    Checking approx v0.5.1\n   Compiling matrixmultiply v0.3.11\n    Checking foldhash v0.2.0\n    Checking wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no -C debuginfo=2 --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=2b2bf750d92a3880 -C extra-filename=-65c80300569984b5 --out-dir /home/agent/rapier-backend-forensics-platform/target/debug/build/wide/65c80300569984b5/out -L dependency=/home/agent/rapier-backend-forensics-platform/target/debug/build/bytemuck/78796a0ec8abb078/out --extern bytemuck=/home/agent/rapier-backend-forensics-platform/target/debug/build/bytemuck/78796a0ec8abb078/out/libbytemuck-78796a0ec8abb078.rmeta --extern safe_arch=/home/agent/rapier-backend-forensics-platform/target/debug/build/safe_arch/9cdd6f84bf2fc13b/out/libsafe_arch-9cdd6f84bf2fc13b.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n",
+      "diagnostic_tail": "   Compiling autocfg v1.5.1\n   Compiling libm v0.2.16\n   Compiling proc-macro2 v1.0.107\n   Compiling num-traits v0.2.19\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling syn v2.0.119\n    Checking bytemuck v1.25.2\n    Checking safe_arch v1.2.0\n    Checking approx v0.5.1\n   Compiling matrixmultiply v0.3.11\n    Checking foldhash v0.2.0\n    Checking wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no -C debuginfo=2 --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=2b2bf750d92a3880 -C extra-filename=-65c80300569984b5 --out-dir /home/agent/rapier-backend-forensics-platform/target/debug/build/wide/65c80300569984b5/out -L dependency=/home/agent/rapier-backend-forensics-platform/target/debug/build/bytemuck/78796a0ec8abb078/out --extern bytemuck=/home/agent/rapier-backend-forensics-platform/target/debug/build/bytemuck/78796a0ec8abb078/out/libbytemuck-78796a0ec8abb078.rmeta --extern safe_arch=/home/agent/rapier-backend-forensics-platform/target/debug/build/safe_arch/9cdd6f84bf2fc13b/out/libsafe_arch-9cdd6f84bf2fc13b.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "rustc_version",
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {
+        "CARGO_PROFILE_RELEASE_OPT_LEVEL": "1",
+        "CARGO_PROFILE_RELEASE_LTO": "false",
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_DEV_DEBUG": "0"
+      },
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.124,
+      "raw_output_sha256": "1cc804f59a66c6eef9a52b8c2087c72b71cec4311715bd381a5aca13897bb14d",
+      "raw_output_bytes": 214
+    },
+    {
+      "label": "cargo_version",
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {
+        "CARGO_PROFILE_RELEASE_OPT_LEVEL": "1",
+        "CARGO_PROFILE_RELEASE_LTO": "false",
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_DEV_DEBUG": "0"
+      },
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.021,
+      "raw_output_sha256": "b07c2087b504569631f483d59648be9da240e2e1ad38a0174e2b5d6613a12b79",
+      "raw_output_bytes": 53
+    },
+    {
+      "label": "node_version",
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {
+        "CARGO_PROFILE_RELEASE_OPT_LEVEL": "1",
+        "CARGO_PROFILE_RELEASE_LTO": "false",
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_DEV_DEBUG": "0"
+      },
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.009,
+      "raw_output_sha256": "be9119a836e3b6b99af1572059af08d13229bbaf07dbc9000dfe70bc9fcdaece",
+      "raw_output_bytes": 25
+    },
+    {
+      "label": "wasm_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--lib"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {
+        "CARGO_PROFILE_RELEASE_OPT_LEVEL": "1",
+        "CARGO_PROFILE_RELEASE_LTO": "false",
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_DEV_DEBUG": "0"
+      },
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 15.196,
+      "raw_output_sha256": "f07ad42106a852c53cfe6d3b7c183843d53be339c2dea8f99c202ed82499e87c",
+      "raw_output_bytes": 1669,
+      "diagnostic_head": "   Compiling autocfg v1.5.1\n   Compiling libm v0.2.16\n   Compiling proc-macro2 v1.0.107\n   Compiling num-traits v0.2.19\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling syn v2.0.119\n   Compiling approx v0.5.1\n   Compiling matrixmultiply v0.3.11\n   Compiling bytemuck v1.25.2\n   Compiling foldhash v0.2.0\n   Compiling wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-level=1 -C panic=abort -C embed-bitcode=no -C codegen-units=16 --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=856707b7919891a9 -C extra-filename=-d1006d2c4bf6a1e9 --out-dir /workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/wide/d1006d2c4bf6a1e9/out --target wasm32-unknown-unknown -C strip=debuginfo -L dependency=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/release/build/wide/d1006d2c4bf6a1e9/out --extern bytemuck=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/bytemuck/114766c0d3d695d0/out/libbytemuck-114766c0d3d695d0.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n",
+      "diagnostic_tail": "   Compiling autocfg v1.5.1\n   Compiling libm v0.2.16\n   Compiling proc-macro2 v1.0.107\n   Compiling num-traits v0.2.19\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling syn v2.0.119\n   Compiling approx v0.5.1\n   Compiling matrixmultiply v0.3.11\n   Compiling bytemuck v1.25.2\n   Compiling foldhash v0.2.0\n   Compiling wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-level=1 -C panic=abort -C embed-bitcode=no -C codegen-units=16 --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=856707b7919891a9 -C extra-filename=-d1006d2c4bf6a1e9 --out-dir /workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/wide/d1006d2c4bf6a1e9/out --target wasm32-unknown-unknown -C strip=debuginfo -L dependency=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/release/build/wide/d1006d2c4bf6a1e9/out --extern bytemuck=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/bytemuck/114766c0d3d695d0/out/libbytemuck-114766c0d3d695d0.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "wasm_simd128_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--lib"
+      ],
+      "rustflags": "-C target-feature=+simd128",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {
+        "CARGO_PROFILE_RELEASE_OPT_LEVEL": "1",
+        "CARGO_PROFILE_RELEASE_LTO": "false",
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_DEV_DEBUG": "0"
+      },
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 76.061,
+      "raw_output_sha256": "19db8428e6531b21e69d766fc31e12033a8643af8a7b85523fbc96cb6c762fbe",
+      "raw_output_bytes": 10778,
+      "diagnostic_head": "   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n   Compiling approx v0.5.1\n   Compiling bytemuck v1.25.2\n   Compiling foldhash v0.2.0\n   Compiling wide v1.7.1\n   Compiling matrixmultiply v0.3.11\n   Compiling syn v3.0.10\n   Compiling num-integer v0.1.47\n   Compiling num-complex v0.4.6\n   Compiling equivalent v1.0.3\n   Compiling rawpointer v0.2.1\n   Compiling serde_core v1.0.229\n   Compiling simba v0.10.2\n   Compiling num-rational v0.4.2\n   Compiling glam v0.33.12\n   Compiling nalgebra-macros v0.3.0\n   Compiling allocator-api2 v0.2.22\n   Compiling thiserror v2.0.21\n   Compiling typenum v1.20.1\n   Compiling nalgebra v0.35.0\n   Compiling hashbrown v0.16.1\n   Compiling thiserror-impl v2.0.21\n   Compiling hashbrown v0.17.2\n   Compiling log v0.4.35\n   Compiling robust v1.2.0\n   Compiling smallvec v1.16.6\n   Compiling spade v2.15.1\n   Compiling ena v0.14.4\n   Compiling indexmap v2.14.2\n   Compiling glamx v0.3.1\n   Compiling num-derive v0.5.1\n   Compiling profiling-procmacros v1.0.18\n   Compiling ordered-float v5.5.1\n   Compiling slab v0.4.12\n   Compiling downcast-rs v2.0.2\n   Compiling arrayvec v0.7.9\n   Compiling either v1.19.0\n   Compiling bitflags v2.13.2\n   Compiling parry2d v0.31.1\n   Compiling profiling v1.0.18\n   Compiling static_assertions v1.1.0\n   Compiling rapier2d v0.36.1\nerror: could not compile `rapier2d` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name rapier2d --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier2d-0.36.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-lev",
+      "diagnostic_tail": "n/release/build/approx/4f8b3b20edf55592/out/libapprox-4f8b3b20edf55592.rmeta --extern arrayvec=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/arrayvec/a0a15a96fe273467/out/libarrayvec-a0a15a96fe273467.rmeta --extern bitflags=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/bitflags/42de741d5e2af07b/out/libbitflags-42de741d5e2af07b.rmeta --extern glamx=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/glamx/77c24fdeabb869e1/out/libglamx-77c24fdeabb869e1.rmeta --extern log=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/log/98e2bee0052b93a7/out/liblog-98e2bee0052b93a7.rmeta --extern nalgebra=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/nalgebra/b80b9a125f5873d3/out/libnalgebra-b80b9a125f5873d3.rmeta --extern num_traits=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/num-traits/d8376189ee0aa118/out/libnum_traits-d8376189ee0aa118.rmeta --extern parry2d=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/parry2d/78fdec4d38af8e23/out/libparry2d-78fdec4d38af8e23.rmeta --extern profiling=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/profiling/90d2f21ed9bd1c6f/out/libprofiling-90d2f21ed9bd1c6f.rmeta --extern simba=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/simba/0353f029b1cc8c12/out/libsimba-0353f029b1cc8c12.rmeta --extern static_assertions=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/static_assertions/ed81fc7115310eeb/out/libstatic_assertions-ed81fc7115310eeb.rmeta --extern thiserror=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/thiserror/5eaba91b813ca9b2/out/libthiserror-5eaba91b813ca9b2.rmeta --extern wide=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/wide/dcfe4e30edb46018/out/libwide-dcfe4e30edb46018.rmeta --cap-lints allow -C target-feature=+simd128 --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "wasm_parallel_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "--lib",
+        "--features",
+        "parallel"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {
+        "CARGO_PROFILE_RELEASE_OPT_LEVEL": "1",
+        "CARGO_PROFILE_RELEASE_LTO": "false",
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_DEV_DEBUG": "0"
+      },
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 12.83,
+      "raw_output_sha256": "4ce22fa1ee0e1319b5bfc356e2cdb4d784276288fc9a73863bd5f3201d4e4b99",
+      "raw_output_bytes": 1449,
+      "diagnostic_head": "   Compiling crossbeam-utils v0.8.23\n   Compiling crossbeam-epoch v0.9.21\n   Compiling crossbeam-deque v0.8.8\n   Compiling wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-level=1 -C panic=abort -C embed-bitcode=no -C codegen-units=16 --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=856707b7919891a9 -C extra-filename=-d1006d2c4bf6a1e9 --out-dir /workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/wide/d1006d2c4bf6a1e9/out --target wasm32-unknown-unknown -C strip=debuginfo -L dependency=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/release/build/wide/d1006d2c4bf6a1e9/out --extern bytemuck=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/bytemuck/114766c0d3d695d0/out/libbytemuck-114766c0d3d695d0.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n",
+      "diagnostic_tail": "   Compiling crossbeam-utils v0.8.23\n   Compiling crossbeam-epoch v0.9.21\n   Compiling crossbeam-deque v0.8.8\n   Compiling wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C opt-level=1 -C panic=abort -C embed-bitcode=no -C codegen-units=16 --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=856707b7919891a9 -C extra-filename=-d1006d2c4bf6a1e9 --out-dir /workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/wide/d1006d2c4bf6a1e9/out --target wasm32-unknown-unknown -C strip=debuginfo -L dependency=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/release/build/wide/d1006d2c4bf6a1e9/out --extern bytemuck=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/wasm32-unknown-unknown/release/build/bytemuck/114766c0d3d695d0/out/libbytemuck-114766c0d3d695d0.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "windows_msvc_typecheck",
+      "argv": [
+        "cargo",
+        "check",
+        "--locked",
+        "--target",
+        "x86_64-pc-windows-msvc",
+        "--features",
+        "parallel",
+        "--lib"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {
+        "CARGO_PROFILE_RELEASE_OPT_LEVEL": "1",
+        "CARGO_PROFILE_RELEASE_LTO": "false",
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_DEV_DEBUG": "0"
+      },
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 17.432,
+      "raw_output_sha256": "2c96a1844f8dc9419fe52671b8e17a63693f2d888e60f94ac28094916c75d145",
+      "raw_output_bytes": 2078,
+      "diagnostic_head": "   Compiling autocfg v1.5.1\n   Compiling proc-macro2 v1.0.107\n   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling crossbeam-utils v0.8.23\n   Compiling syn v2.0.119\n   Compiling crossbeam-epoch v0.9.21\n    Checking bytemuck v1.25.2\n    Checking safe_arch v1.2.0\n    Checking approx v0.5.1\n   Compiling matrixmultiply v0.3.11\n   Compiling crossbeam-deque v0.8.8\n    Checking foldhash v0.2.0\n    Checking wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=0468f78291177575 -C extra-filename=-1d2bd5a21bc6f762 --out-dir /workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/x86_64-pc-windows-msvc/debug/build/wide/1d2bd5a21bc6f762/out --target x86_64-pc-windows-msvc -C strip=debuginfo -L dependency=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/x86_64-pc-windows-msvc/debug/build/bytemuck/c0737fe8368e76bc/out -L dependency=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/debug/build/wide/1d2bd5a21bc6f762/out --extern bytemuck=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/x86_64-pc-windows-msvc/debug/build/bytemuck/c0737fe8368e76bc/out/libbytemuck-c0737fe8368e76bc.rmeta --extern ",
+      "diagnostic_tail": "   Compiling autocfg v1.5.1\n   Compiling proc-macro2 v1.0.107\n   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling crossbeam-utils v0.8.23\n   Compiling syn v2.0.119\n   Compiling crossbeam-epoch v0.9.21\n    Checking bytemuck v1.25.2\n    Checking safe_arch v1.2.0\n    Checking approx v0.5.1\n   Compiling matrixmultiply v0.3.11\n   Compiling crossbeam-deque v0.8.8\n    Checking foldhash v0.2.0\n    Checking wide v1.7.1\nerror: could not compile `wide` (lib)\n\nCaused by:\n  process didn't exit successfully: `/workspace/scratch/9e7796c55fb3/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name wide --edition=2024 /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wide-1.7.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"serde\", \"std\"))' -C metadata=0468f78291177575 -C extra-filename=-1d2bd5a21bc6f762 --out-dir /workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/x86_64-pc-windows-msvc/debug/build/wide/1d2bd5a21bc6f762/out --target x86_64-pc-windows-msvc -C strip=debuginfo -L dependency=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/x86_64-pc-windows-msvc/debug/build/bytemuck/c0737fe8368e76bc/out -L dependency=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/debug/build/wide/1d2bd5a21bc6f762/out --extern bytemuck=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/x86_64-pc-windows-msvc/debug/build/bytemuck/c0737fe8368e76bc/out/libbytemuck-c0737fe8368e76bc.rmeta --extern safe_arch=/workspace/scratch/9e7796c55fb3/platform-matrix-recovered/target/x86_64-pc-windows-msvc/debug/build/safe_arch/18c79dde3909eb2e/out/libsafe_arch-18c79dde3909eb2e.rmeta --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)\n"
+    },
+    {
+      "label": "reject_determinism_simd8",
+      "argv": [
+        "cargo",
+        "check",
+        "--locked",
+        "--features",
+        "simd8",
+        "--lib"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {
+        "CARGO_PROFILE_RELEASE_OPT_LEVEL": "1",
+        "CARGO_PROFILE_RELEASE_LTO": "false",
+        "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "16",
+        "CARGO_PROFILE_DEV_DEBUG": "0"
+      },
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 33.11,
+      "raw_output_sha256": "4ed907c1b713ae531852475dd0597b0b55ea4a4c0c003eb8e0fd9e0049c5463e",
+      "raw_output_bytes": 1780,
+      "diagnostic_head": "   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n    Checking bytemuck v1.25.2\n    Checking safe_arch v1.2.0\n    Checking approx v0.5.1\n    Checking foldhash v0.2.0\n   Compiling matrixmultiply v0.3.11\n    Checking wide v1.7.1\n   Compiling syn v3.0.10\n    Checking num-complex v0.4.6\n    Checking num-integer v0.1.47\n    Checking rawpointer v0.2.1\n   Compiling serde_core v1.0.229\n    Checking equivalent v1.0.3\n    Checking num-rational v0.4.2\n    Checking simba v0.10.2\n    Checking glam v0.33.12\n   Compiling nalgebra-macros v0.3.0\n    Checking allocator-api2 v0.2.22\n   Compiling thiserror v2.0.21\n    Checking typenum v1.20.1\n    Checking nalgebra v0.35.0\n    Checking hashbrown v0.16.1\n   Compiling thiserror-impl v2.0.21\n    Checking hashbrown v0.17.2\n    Checking log v0.4.35\n    Checking smallvec v1.16.6\n    Checking robust v1.2.0\n    Checking spade v2.15.1\n    Checking ena v0.14.4\n    Checking indexmap v2.14.2\n    Checking glamx v0.3.1\n   Compiling num-derive v0.5.1\n   Compiling profiling-procmacros v1.0.18\n    Checking ordered-float v5.5.1\n    Checking slab v0.4.12\n    Checking bitflags v2.13.2\n    Checking downcast-rs v2.0.2\n    Checking arrayvec v0.7.9\n    Checking either v1.19.0\n    Checking parry2d v0.31.1\nerror: 8-lanes SIMD cannot be enabled when the `enhanced-determinism` feature is also enabled because it breaks cross-platform determinism.\n  --> /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry2d-0.31.1/src/lib.rs:27:1\n   |\n27 | / core::compile_error!(\n28 | |     \"8-lanes SIMD cannot be enabled when the `enhanced-determinism` feature is also enabled because it breaks cross-platform deter...\n29 | | );\n   | |_^\n\nerror: could not compile `parry2d` (lib) due to 1 previous error\n",
+      "diagnostic_tail": "   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n    Checking bytemuck v1.25.2\n    Checking safe_arch v1.2.0\n    Checking approx v0.5.1\n    Checking foldhash v0.2.0\n   Compiling matrixmultiply v0.3.11\n    Checking wide v1.7.1\n   Compiling syn v3.0.10\n    Checking num-complex v0.4.6\n    Checking num-integer v0.1.47\n    Checking rawpointer v0.2.1\n   Compiling serde_core v1.0.229\n    Checking equivalent v1.0.3\n    Checking num-rational v0.4.2\n    Checking simba v0.10.2\n    Checking glam v0.33.12\n   Compiling nalgebra-macros v0.3.0\n    Checking allocator-api2 v0.2.22\n   Compiling thiserror v2.0.21\n    Checking typenum v1.20.1\n    Checking nalgebra v0.35.0\n    Checking hashbrown v0.16.1\n   Compiling thiserror-impl v2.0.21\n    Checking hashbrown v0.17.2\n    Checking log v0.4.35\n    Checking smallvec v1.16.6\n    Checking robust v1.2.0\n    Checking spade v2.15.1\n    Checking ena v0.14.4\n    Checking indexmap v2.14.2\n    Checking glamx v0.3.1\n   Compiling num-derive v0.5.1\n   Compiling profiling-procmacros v1.0.18\n    Checking ordered-float v5.5.1\n    Checking slab v0.4.12\n    Checking bitflags v2.13.2\n    Checking downcast-rs v2.0.2\n    Checking arrayvec v0.7.9\n    Checking either v1.19.0\n    Checking parry2d v0.31.1\nerror: 8-lanes SIMD cannot be enabled when the `enhanced-determinism` feature is also enabled because it breaks cross-platform determinism.\n  --> /workspace/scratch/9e7796c55fb3/rust-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry2d-0.31.1/src/lib.rs:27:1\n   |\n27 | / core::compile_error!(\n28 | |     \"8-lanes SIMD cannot be enabled when the `enhanced-determinism` feature is also enabled because it breaks cross-platform deter...\n29 | | );\n   | |_^\n\nerror: could not compile `parry2d` (lib) due to 1 previous error\n"
+    }
+  ],
+  "artifacts": {
+    "linux_deterministic": {
+      "bytes": 2314800,
+      "gzip9_bytes": 1006582,
+      "sha256": "3b8e55f1ec16d0a83118a1cce6832993929cc38de67400a288353cc2e984a993"
+    },
+    "linux_parallel_deterministic": {
+      "bytes": 2898344,
+      "gzip9_bytes": 1172198,
+      "sha256": "1b12c0bdaf1b49d0eae28d9233520c6ad341fcb5e0b039bcda40a12619a29f4e"
+    }
+  },
+  "runs": {
+    "linux_deterministic_threads0_repeat0": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 2972,
+      "reallocations": 609,
+      "peak_live_bytes": 779958,
+      "live_bytes_after_drop": 725,
+      "first_64_tick_allocations": 693,
+      "last_64_tick_allocations": 257,
+      "configured_threads": 0,
+      "parallel_compiled": 0,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 0,
+      "explicit_pool_status": 0
+    },
+    "linux_deterministic_threads0_repeat1": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 2972,
+      "reallocations": 609,
+      "peak_live_bytes": 779958,
+      "live_bytes_after_drop": 725,
+      "first_64_tick_allocations": 693,
+      "last_64_tick_allocations": 257,
+      "configured_threads": 0,
+      "parallel_compiled": 0,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 0,
+      "explicit_pool_status": 0
+    },
+    "linux_parallel_deterministic_threads1_repeat0": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 9442,
+      "reallocations": 5702,
+      "peak_live_bytes": 792187,
+      "live_bytes_after_drop": 7822,
+      "first_64_tick_allocations": 1223,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 1,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1
+    },
+    "linux_parallel_deterministic_threads1_repeat1": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 9441,
+      "reallocations": 5702,
+      "peak_live_bytes": 792187,
+      "live_bytes_after_drop": 12805,
+      "first_64_tick_allocations": 1218,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 1,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1
+    },
+    "linux_parallel_deterministic_threads2_repeat0": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 10415,
+      "reallocations": 5194,
+      "peak_live_bytes": 805882,
+      "live_bytes_after_drop": 19924,
+      "first_64_tick_allocations": 1394,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 2,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1
+    },
+    "linux_parallel_deterministic_threads2_repeat1": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 10409,
+      "reallocations": 5194,
+      "peak_live_bytes": 805930,
+      "live_bytes_after_drop": 19972,
+      "first_64_tick_allocations": 1393,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 2,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1
+    },
+    "linux_parallel_deterministic_threads4_repeat0": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 10846,
+      "reallocations": 5196,
+      "peak_live_bytes": 820136,
+      "live_bytes_after_drop": 34114,
+      "first_64_tick_allocations": 1399,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 4,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1
+    },
+    "linux_parallel_deterministic_threads4_repeat1": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 10850,
+      "reallocations": 5197,
+      "peak_live_bytes": 820088,
+      "live_bytes_after_drop": 34066,
+      "first_64_tick_allocations": 1406,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 4,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1
+    }
+  },
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "node_version": "v24.22.3",
+  "resumptions_utc": [
+    "2026-12-01T00:52:39.445395+00:00",
+    "2026-12-01T00:57:17.222919+00:00",
+    "2026-12-01T01:00:07.810344+00:00",
+    "2026-12-01T01:03:35.862866+00:00"
+  ],
+  "source_sha256": {
+    "Cargo.toml": "582d9f7befa2e816856380bf2ce91f4a6b27b05c0ca92e5b46089ec51553f401",
+    "Cargo.lock": "1f0bbace832cba6b89f4a4e4a4006d02a035b224bf8b7ef244d877d65dc84693",
+    "src/lib.rs": "e473992416735d782dd950f07a32e4ec4b6d673833024e78878ba590d1083803",
+    "src/main.rs": "b44a1efdc69bc16d035c862acb89a740018e2d6aa74daa2130324877d65ac8e3",
+    "run-wasm.mjs": "32d7adce736c970f7d8fdf8f57ff006828d16f5ebf6230db163e9609cc18415e",
+    "run_matrix.py": "d42f5201ebd23fdd58256a9820aeb135d4444e59658afc98b9740c34541cb190"
+  },
+  "completed_utc": "2026-12-01T01:06:10.656130+00:00",
+  "checks": {
+    "eight_native_runs_match": true,
+    "wasm_deterministic_matches_native": false,
+    "wasm_deterministic_no_imports_or_shared_memory": false,
+    "wasm_simd128_deterministic_matches_native": false,
+    "wasm_simd128_deterministic_no_imports_or_shared_memory": false,
+    "wasm_parallel_deterministic_matches_native": false,
+    "wasm_parallel_deterministic_no_imports_or_shared_memory": false,
+    "wasm_parallel_is_single_thread_fallback": false,
+    "windows_msvc_typecheck": false,
+    "simd8_determinism_rejected_for_intended_reason": true
+  },
+  "verdict": "OBSERVED_FAILURE"
+}

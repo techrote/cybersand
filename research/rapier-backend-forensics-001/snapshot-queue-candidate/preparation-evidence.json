@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "date_utc": "2026-12-01T02:40:21.112616+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "state": "prepared_only",
+  "candidate_manifest_sha256": "3647bf3b8e17ef69e3ebc4fa86a8f1e530c19387abb9b9f2abc8dfca7b98d72b",
+  "runner_sha256": "4c847bbdf3f37bb6b9c73486c5cbea7a670959c6d200241814fafc3d04aedd97",
+  "fixture_source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+  "fixture_source_sha256": {
+    "Cargo.toml": "408aebeac03c1c593cc8617cacf0f35560052e6d2124e94ecb622595900b36bd",
+    "Cargo.lock": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+    "versions/v035/Cargo.toml": "f81fc63e8f70aec4395d1d33d4d568c42d64f437a55ab7e7b1decc5b0298c45a",
+    "versions/v036/Cargo.toml": "aeb01f119a5c29e1ff9e0d772f73b96f720cb21db5bc33bc451dcdf5bdc937c5",
+    "src/main.rs": "bc848cc6a8a4f0bcd4d965097c5ad35decf5081d4afdce7ba689aeacab9e2972",
+    "src/dispatcher.rs": "d35e6561d2e13720e0f57b256f4d8416bdfefdc8c7225a0082a0e461f49ff785",
+    "run.py": "28d97c522a62d2411f1f5451c9573fffe9bccb6bce1a630c8879ca2a355fbedc"
+  },
+  "supplementary_source_sha256": {
+    "src/zero_dt_crossing.rs": "8e8057de68c7632e111b460b6aaf1c03cab3866cbdc7d15521ed4b75e96bf571"
+  },
+  "profile": {
+    "features": "f32,dim2,std,block-solver,serde-serialize,enhanced-determinism; no parallel",
+    "all_packages_opt_level": 0,
+    "all_packages_codegen_units": 256,
+    "cargo_jobs": 1,
+    "RUSTFLAGS": null
+  },
+  "scope": "Paired causal source experiment. Candidate changes the opaque snapshot wire layout. No production patch, compatibility or performance claim.",
+  "source_audits": {
+    "0.35.1": {
+      "archive_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+      "archive_bytes": 464854,
+      "archive_source": "verified-local-cache",
+      "published_vcs_metadata": {
+        "git": {
+          "sha1": "3e12c2679cb1940a876bde93af9cec0cf2f57944",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier2d"
+      },
+      "all_archive_files_compared": 186,
+      "source_files_compared": 146,
+      "changed_files": [
+        {
+          "path": "src/dynamics/joint/impulse_joint/impulse_joint_set.rs",
+          "fields": [
+            "island_events"
+          ],
+          "removed_skip_attributes": 1,
+          "stock_sha256": "2aec79b52895cefbb3d640194a40c577833d98ac26722d5905b43bb9c544d5c5",
+          "candidate_sha256": "f3952eda6bcce86748bd68a76c2208321aed8872ba9d509e21bd6572dcb7df5e"
+        },
+        {
+          "path": "src/dynamics/joint/multibody_joint/multibody_joint_set.rs",
+          "fields": [
+            "island_chain_events"
+          ],
+          "removed_skip_attributes": 1,
+          "stock_sha256": "36bf2379c36ddf43a9df1b2ef88dd2fa8aa79a4de10facbb69594fca5d798948",
+          "candidate_sha256": "c678107bfb6c732b14dc18f7a97f04718782baaf6c3e9fd8ee38523b56537bc4"
+        }
+      ],
+      "only_expected_files_changed": true,
+      "patch_sha256": "6bc6738f012f6a554c7a40e14cad677e393d0a7808116f4740619b076e0c554f",
+      "wire_layout_changed": true
+    },
+    "0.36.1": {
+      "archive_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+      "archive_bytes": 796697,
+      "archive_source": "verified-local-cache",
+      "published_vcs_metadata": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier2d"
+      },
+      "all_archive_files_compared": 288,
+      "source_files_compared": 239,
+      "changed_files": [
+        {
+          "path": "src/dynamics/joint/impulse_joint/impulse_joint_set.rs",
+          "fields": [
+            "island_events",
+            "modified_joints",
+            "all_joints_modified"
+          ],
+          "removed_skip_attributes": 3,
+          "stock_sha256": "b71bf56dcb99d076be39187ab7fb51563303369470d01822157b0f8e41cb66c6",
+          "candidate_sha256": "f6a7c089cfab33dc13fe4cbad7e541d1a9b2c76c082736639c14d682acd884e5"
+        },
+        {
+          "path": "src/dynamics/joint/multibody_joint/multibody_joint_set.rs",
+          "fields": [
+            "island_chain_events"
+          ],
+          "removed_skip_attributes": 1,
+          "stock_sha256": "81dcd3c58e8e8267fdeae01330a3d492b17e04ed07ac2cbb11d9912c144c59e2",
+          "candidate_sha256": "932e8ab0a315688479d72788cce4f9e561d096a03007ce36507e8f8fa0bdf8a6"
+        }
+      ],
+      "only_expected_files_changed": true,
+      "patch_sha256": "056fc724f9ecb2b3681faf0523d397e4cefe7954d0a5e787d57a9e19154d9b0a",
+      "wire_layout_changed": true
+    }
+  },
+  "processes": {
+    "apply-patch-0.35.1": {
+      "command": [
+        "patch",
+        "--batch",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/workspace/scratch/9e7796c55fb3/cybersand/research/rapier-backend-forensics-001/snapshot-queue-candidate/patches/rapier-0.35.1-preserve-pending-queues.patch"
+      ],
+      "cwd": "/tmp/rapier-snapshot-queue-prepare/candidate-0.35.1",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "elapsed_seconds": 0.002237,
+      "stdout_sha256": "710202d837afa16caa2ac704bd814883ab2362a3c70a4f8baf862f85d58a2a20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apply-patch-0.36.1": {
+      "command": [
+        "patch",
+        "--batch",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/workspace/scratch/9e7796c55fb3/cybersand/research/rapier-backend-forensics-001/snapshot-queue-candidate/patches/rapier-0.36.1-preserve-pending-queues.patch"
+      ],
+      "cwd": "/tmp/rapier-snapshot-queue-prepare/candidate-0.36.1",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "elapsed_seconds": 0.001673,
+      "stdout_sha256": "710202d837afa16caa2ac704bd814883ab2362a3c70a4f8baf862f85d58a2a20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "variants": {},
+  "paired_cases": [],
+  "prepared_workspaces": {
+    "stock": {
+      "Cargo.lock": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+      "Cargo.toml": "408aebeac03c1c593cc8617cacf0f35560052e6d2124e94ecb622595900b36bd",
+      "run.py": "28d97c522a62d2411f1f5451c9573fffe9bccb6bce1a630c8879ca2a355fbedc",
+      "src/dispatcher.rs": "d35e6561d2e13720e0f57b256f4d8416bdfefdc8c7225a0082a0e461f49ff785",
+      "src/main.rs": "bc848cc6a8a4f0bcd4d965097c5ad35decf5081d4afdce7ba689aeacab9e2972",
+      "src/zero_dt_crossing.rs": "8e8057de68c7632e111b460b6aaf1c03cab3866cbdc7d15521ed4b75e96bf571",
+      "versions/v035/Cargo.toml": "75f310f3acec8b0bab32d6c2d27819444c66fd483d335d7a4c0c331b98e7f906",
+      "versions/v036/Cargo.toml": "15eac794b833ac2b115aac2a4acd6e47e3fa6a8cfaa7d91c5029ddcf9a19345c"
+    },
+    "candidate": {
+      "Cargo.lock": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+      "Cargo.toml": "ec52686b58eae8216f13c78714c456e1c161928cff65a02638cef914d8a4d6fe",
+      "run.py": "28d97c522a62d2411f1f5451c9573fffe9bccb6bce1a630c8879ca2a355fbedc",
+      "src/dispatcher.rs": "d35e6561d2e13720e0f57b256f4d8416bdfefdc8c7225a0082a0e461f49ff785",
+      "src/main.rs": "bc848cc6a8a4f0bcd4d965097c5ad35decf5081d4afdce7ba689aeacab9e2972",
+      "src/zero_dt_crossing.rs": "8e8057de68c7632e111b460b6aaf1c03cab3866cbdc7d15521ed4b75e96bf571",
+      "versions/v035/Cargo.toml": "75f310f3acec8b0bab32d6c2d27819444c66fd483d335d7a4c0c331b98e7f906",
+      "versions/v036/Cargo.toml": "15eac794b833ac2b115aac2a4acd6e47e3fa6a8cfaa7d91c5029ddcf9a19345c"
+    }
+  },
+  "source_receipt_sha256": "428449720d9d0181aecbfb327c91cbb8908b56c0ba9e31efe767fdc69a147638",
+  "python": "3.12.14",
+  "executed_command": [
+    "python3",
+    "research/rapier-backend-forensics-001/snapshot-queue-candidate/run.py",
+    "--prepare-only",
+    "--work-dir",
+    "/tmp/rapier-snapshot-queue-prepare",
+    "--output",
+    "/tmp/rapier-snapshot-queue-prepare-results",
+    "--crate-cache",
+    "/workspace/scratch/9e7796c55fb3/rust-cargo/registry/cache"
+  ]
+}

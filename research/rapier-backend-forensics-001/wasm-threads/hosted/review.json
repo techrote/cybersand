@@ -1,0 +1,259 @@
+{
+  "archive_sha256": "bc3bcc64efa12af0cee369a601b211dbc2623973339c7df09af18e2e1ea64a3f",
+  "artifact_bytes": 1320357,
+  "artifact_id": 15448655250,
+  "asset_checks": {
+    "coordinator.mjs": true,
+    "index.html": true,
+    "pkg/rapier_threads.d.ts": true,
+    "pkg/rapier_threads.js": true,
+    "pkg/rapier_threads_bg.wasm": true,
+    "pkg/rapier_threads_bg.wasm.d.ts": true,
+    "pkg/snippets/rapier-wasm-threads-probe-a6f55bc5ec546a73/inline0.js": true,
+    "pkg/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.no-bundler.js": true
+  },
+  "browser": {
+    "engine": "Chromium",
+    "executable": {
+      "bytes": 463227992,
+      "path": "/home/runner/.cache/ms-playwright/chromium-1194/chrome-linux/chrome",
+      "sha256": "85918a9937192b78da8edb51c38a7af4920ac6bd9ba19939ecb0bb724d5a1a95"
+    },
+    "version": "141.0.7390.37"
+  },
+  "cases": [
+    {
+      "actual_narrowphase_worker_indices": [
+        0
+      ],
+      "case": "isolated-1-0",
+      "contact_filter_calls": [
+        20480,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "control_trace_sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "diagnostic_digest": "38a4fdb25de8f5f4",
+      "hardware_concurrency": 4,
+      "isolated": true,
+      "owner_contact_filter_calls": 0,
+      "requested_workers": 1,
+      "status": "completed"
+    },
+    {
+      "actual_narrowphase_worker_indices": [
+        0
+      ],
+      "case": "isolated-1-1",
+      "contact_filter_calls": [
+        20480,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "control_trace_sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "diagnostic_digest": "38a4fdb25de8f5f4",
+      "hardware_concurrency": 4,
+      "isolated": true,
+      "owner_contact_filter_calls": 0,
+      "requested_workers": 1,
+      "status": "completed"
+    },
+    {
+      "actual_narrowphase_worker_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "case": "isolated-4-0",
+      "contact_filter_calls": [
+        4032,
+        5312,
+        4608,
+        6528,
+        0,
+        0,
+        0,
+        0
+      ],
+      "control_trace_sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "diagnostic_digest": "38a4fdb25de8f5f4",
+      "hardware_concurrency": 4,
+      "isolated": true,
+      "owner_contact_filter_calls": 0,
+      "requested_workers": 4,
+      "status": "completed"
+    },
+    {
+      "actual_narrowphase_worker_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "case": "isolated-4-1",
+      "contact_filter_calls": [
+        6656,
+        3712,
+        4480,
+        5632,
+        0,
+        0,
+        0,
+        0
+      ],
+      "control_trace_sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "diagnostic_digest": "38a4fdb25de8f5f4",
+      "hardware_concurrency": 4,
+      "isolated": true,
+      "owner_contact_filter_calls": 0,
+      "requested_workers": 4,
+      "status": "completed"
+    },
+    {
+      "case": "plain-4-0",
+      "error_message": "Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated.",
+      "error_name": "DataCloneError",
+      "isolated": false,
+      "refusal_phase": "init_thread_pool",
+      "requested_workers": 4,
+      "status": "refused"
+    }
+  ],
+  "checks": {
+    "archive_digest": true,
+    "eight_large_world_traces_equal": true,
+    "five_cases": true,
+    "four_control_traces_equal_native": true,
+    "four_fresh_contexts": true,
+    "isolated-1-0/actual_contact_work": true,
+    "isolated-1-0/actual_isolation_shared_memory": true,
+    "isolated-1-0/control_oracles": true,
+    "isolated-1-0/distinct_actual_workers": true,
+    "isolated-1-0/hook_neutrality": true,
+    "isolated-1-0/raw_identity": true,
+    "isolated-1-0/summary_matches_raw": true,
+    "isolated-1-0/trace_equals_native_and_raw": true,
+    "isolated-1-0/trace_receipt": true,
+    "isolated-1-1/actual_contact_work": true,
+    "isolated-1-1/actual_isolation_shared_memory": true,
+    "isolated-1-1/control_oracles": true,
+    "isolated-1-1/distinct_actual_workers": true,
+    "isolated-1-1/hook_neutrality": true,
+    "isolated-1-1/raw_identity": true,
+    "isolated-1-1/summary_matches_raw": true,
+    "isolated-1-1/trace_equals_native_and_raw": true,
+    "isolated-1-1/trace_receipt": true,
+    "isolated-4-0/actual_contact_work": true,
+    "isolated-4-0/actual_isolation_shared_memory": true,
+    "isolated-4-0/control_oracles": true,
+    "isolated-4-0/distinct_actual_workers": true,
+    "isolated-4-0/hook_neutrality": true,
+    "isolated-4-0/raw_identity": true,
+    "isolated-4-0/summary_matches_raw": true,
+    "isolated-4-0/trace_equals_native_and_raw": true,
+    "isolated-4-0/trace_receipt": true,
+    "isolated-4-1/actual_contact_work": true,
+    "isolated-4-1/actual_isolation_shared_memory": true,
+    "isolated-4-1/control_oracles": true,
+    "isolated-4-1/distinct_actual_workers": true,
+    "isolated-4-1/hook_neutrality": true,
+    "isolated-4-1/raw_identity": true,
+    "isolated-4-1/summary_matches_raw": true,
+    "isolated-4-1/trace_equals_native_and_raw": true,
+    "isolated-4-1/trace_receipt": true,
+    "native_reference_identity": true,
+    "plain-4-0/explicit_refusal": true,
+    "plain-4-0/headers_absent": true,
+    "plain-4-0/instantiation_before_refusal": true,
+    "plain-4-0/raw_identity": true,
+    "plain-4-0/summary_matches_raw": true,
+    "published_source_blobs": true,
+    "retained_generated_assets": true,
+    "source_commit_and_tree": true,
+    "synchronized_hooks_graph": true
+  },
+  "expires_at": "2027-03-01T03:05:01Z",
+  "job_id": 142364596537,
+  "limits": [
+    "Narrowphase callback participation, not solver worker count or proof of simultaneous execution; no speedup claim.",
+    "Plain-case shared_memory=false is an inconclusive instanceof check because the constructor is unavailable; the wrapper requests shared:true and DataCloneError proves transfer refusal after instantiation.",
+    "Four fresh-context pool lifetimes and three successive worlds per isolated case; no long-lived production pool teardown/reinitialization qualification.",
+    "Raw wasm-bindgen worker adapter, distinct compiler/profile and extended graph; not Godot Emscripten or a selected CyberSand Web recipe."
+  ],
+  "profile": {
+    "codegen_units": 16,
+    "lto": false,
+    "opt_level": 2,
+    "panic": "abort",
+    "strip": "debuginfo"
+  },
+  "provenance_sha256": "a8d5c8247efa3dc5b3d722422f9991af434ce87bdbb6ab922fde2fdbb5b699fa",
+  "result_sha256": "b9000e67a830d8ac3f6c3bb664d139f8fad53c21775e8c35db5ef7b4e3a2a884",
+  "review_script_sha256": "d2b21d74ed92f00611129ae04fd4a1d44be109827fb525ffc262f7b5234bced5",
+  "reviewed_utc": "2026-12-01T03:15:21.614156+00:00",
+  "run_id": 46565889638,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46565889638",
+  "rustc": "rustc 1.102.0-nightly (739adecd4 2026-11-24)\nbinary: rustc\ncommit-hash: 739adecd444342128b4ef32cbbd8352856cb1651\ncommit-date: 2026-11-24\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.6\n",
+  "schema": "rapier-wasm-threads-artifact-review/v1",
+  "source_checks": {
+    "research/rapier-backend-forensics-001/platform-capability/Cargo.toml": {
+      "bytes": 544,
+      "matches": true,
+      "sha256": "582d9f7befa2e816856380bf2ce91f4a6b27b05c0ca92e5b46089ec51553f401"
+    },
+    "research/rapier-backend-forensics-001/platform-capability/src/lib.rs": {
+      "bytes": 10072,
+      "matches": true,
+      "sha256": "46275798a13de9b0e8062caa5fc499b83d1c93b9c60f011708d776239b977a29"
+    },
+    "research/rapier-backend-forensics-001/wasm-threads/Cargo.lock": {
+      "bytes": 19127,
+      "matches": true,
+      "sha256": "446903edd48e0b9b6f6a3e0ec54711fb3d7be583703cf4d6912f9972c14a140d"
+    },
+    "research/rapier-backend-forensics-001/wasm-threads/Cargo.toml": {
+      "bytes": 682,
+      "matches": true,
+      "sha256": "2a47b4557d5785042cb5d2e5b843cb14cd10156571dca0a38a417a7d1abc5e09"
+    },
+    "research/rapier-backend-forensics-001/wasm-threads/run_threads.py": {
+      "bytes": 14235,
+      "matches": true,
+      "sha256": "5aabc06ac8f37508cb67c45dd9d2a77abb29ac678cbd3282bb7b6066394a19ec"
+    },
+    "research/rapier-backend-forensics-001/wasm-threads/rust-toolchain.toml": {
+      "bytes": 126,
+      "matches": true,
+      "sha256": "a6a840d264ddaa1fbe454c0069f8ac8894a98e4241a86b8aa55a4f7f6d069978"
+    },
+    "research/rapier-backend-forensics-001/wasm-threads/src/lib.rs": {
+      "bytes": 5985,
+      "matches": true,
+      "sha256": "d1690ee4c639139950e7489d7e82240e9500d83fd318f2ad794a29c6e90e67b5"
+    },
+    "research/rapier-backend-forensics-001/wasm-threads/web/coordinator.mjs": {
+      "bytes": 1296,
+      "matches": true,
+      "sha256": "eb00cbf7d44abccf83879545798e35911101535d7c191a3a395a14773cb39b54"
+    },
+    "research/rapier-backend-forensics-001/wasm-threads/web/index.html": {
+      "bytes": 1254,
+      "matches": true,
+      "sha256": "099ebf2c27379411b47c632f852cf79aa127b3ec25ce779963f1541e2e073216"
+    }
+  },
+  "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+  "source_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+  "verdict": "PASS"
+}

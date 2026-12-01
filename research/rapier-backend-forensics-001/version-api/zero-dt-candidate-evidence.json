@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "date_utc": "2026-12-01T01:11:58.351292+00:00",
+  "scope": "Raw-core Linux sequential functional candidate. Candidate core package uses opt-level0/codegen256; stock uses opt-level2/codegen8. This is not a performance comparison or production patch acceptance.",
+  "candidate_diff": "../kernel-parallelism/patches/rapier-0.36.1-zero-dt-join.patch",
+  "candidate_diff_sha256": "f119ae54c68441c06356cdda788d9b78266d113f63de7af72d040c288c4ecfe8",
+  "source_file_differences": {
+    "src/pipeline/physics_pipeline/substep.rs": {
+      "stock_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+      "candidate_sha256": "1f7bf1b6e2371af579eb371f90a49144b72381506af69e402e1adbd7585fda77"
+    }
+  },
+  "source_file_count": 239,
+  "fixture_source_sha256": "8b5f1f3a79e1b4186e4293d063816ec329b20ab73239a440afa83e8e2db31390",
+  "stock_lock_sha256": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+  "candidate_lock_sha256": "eb4dc3f03357cacc483333dd53fd8279ed3600f36c7aef100b509e7d0f3185ef",
+  "lock_package_differences": [
+    {
+      "name": "rapier2d",
+      "version": "0.36.1",
+      "stock": {
+        "name": "rapier2d",
+        "version": "0.36.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+        "dependencies": [
+          "approx",
+          "arrayvec",
+          "bitflags",
+          "glamx",
+          "log",
+          "nalgebra",
+          "num-traits",
+          "parry2d 0.31.1",
+          "profiling",
+          "serde",
+          "simba",
+          "static_assertions",
+          "thiserror",
+          "wide"
+        ]
+      },
+      "candidate": {
+        "name": "rapier2d",
+        "version": "0.36.1",
+        "dependencies": [
+          "approx",
+          "arrayvec",
+          "bitflags",
+          "glamx",
+          "log",
+          "nalgebra",
+          "num-traits",
+          "parry2d 0.31.1",
+          "profiling",
+          "serde",
+          "simba",
+          "static_assertions",
+          "thiserror",
+          "wide"
+        ]
+      }
+    }
+  ],
+  "stock_zero_dt_result": {
+    "colliders": 128,
+    "queries_hit_after_zero_dt": 0,
+    "queries_hit_original_after_positive_step": 128,
+    "queries_hit_restored_after_positive_step": 0,
+    "queries_hit_restored_before_step": 0,
+    "snapshot_bytes": 57092
+  },
+  "processes": {
+    "build": {
+      "command": [
+        "cargo",
+        "--config",
+        "patch.crates-io.rapier2d.path=\"/home/agent/rapier-backend-forensics-kernel-runs/rapier2d-0.36.1-zero-dt-join\"",
+        "--config",
+        "profile.release.package.rapier2d.opt-level=0",
+        "--config",
+        "profile.release.package.rapier2d.codegen-units=256",
+        "build",
+        "--manifest-path",
+        "/home/agent/rapier-version-candidate/Cargo.toml",
+        "--release",
+        "--locked",
+        "-p",
+        "forensics-version-036"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 62.767199,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e1c1cad4eabbb987447a560d3f9d644f19233a73e2090cc5a34c361a8f2a2723"
+    },
+    "self": {
+      "command": [
+        "/workspace/scratch/9e7796c55fb3/version-api-target/release/forensics-version-036",
+        "self",
+        "/home/agent/rapier-version-results/candidate-opt0-self"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "elapsed_seconds": 0.255103,
+      "stdout_sha256": "95dac26febde086df4bbaf3ab611dcd01b651a35328e471872d1ce7fb2b568d5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "result": {
+    "rapier": "0.36.1",
+    "parry": "0.31.1",
+    "profile": "f32,dim2,std,block-solver,serde-serialize,enhanced-determinism; no parallel",
+    "zero_dt_snapshot_boundary": {
+      "colliders": 128,
+      "queries_hit_after_zero_dt": 128,
+      "queries_hit_original_after_positive_step": 128,
+      "queries_hit_restored_after_positive_step": 128,
+      "queries_hit_restored_before_step": 128,
+      "snapshot_bytes": 65356
+    },
+    "dispatcher_rebind": {
+      "compiled": true,
+      "serialized_narrow_phase_unchanged": true
+    },
+    "json_text_roundtrip_full_snapshot_equal": true,
+    "full_snapshot_continuation": {
+      "first_body_difference_step": null,
+      "first_full_snapshot_difference_step": null,
+      "initial_observations_equal": true,
+      "steps": 240
+    }
+  },
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "binary_sha256": "b2753ab9aaf1a26a75ceba6ea9d34e2717931f898521d7bf97a7387542b2819e",
+  "self_report_sha256": "fb42400a1210e87706e5dcbd3dbc833a29edb3fad7b99a16033bdaa2d92284e6"
+}

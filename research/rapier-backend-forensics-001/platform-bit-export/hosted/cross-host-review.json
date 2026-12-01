@@ -1,0 +1,357 @@
+{
+  "schema": "rapier-addon-bit-export-cross-host-review/v1",
+  "reviewed_utc": "2026-12-01T04:05:24.170873+00:00",
+  "source_commit": "799e896b0a30fb4b0c36b60d5cecb97c7b2a2a2f",
+  "source_sha256": {
+    "run.py": "ffb81429bba9ab4a514414b7406cd9974c35cccb5d7eb16bd6e283bf00e114b1",
+    "local-preflight.json": "6ed04f5cfa05258f9b420a9c0fa6221afc16cf7d1969ee3a84d99c5fb35ef0bf",
+    "README.md": "1fb7fbcaaf59f132bb62f947f4988ca3edfa5eaacbf0dbf95998af320f2c979b",
+    "numeric_bits.gd.inc": "1995cdc041b528a381d7cc75d7993a9c976e8e3c4f1bb8caad4e51d600a3aab3",
+    "peer-review.json": "aa6bd6d0115b83ccfcd6ab0565f702c6d988e7489ecb52656e318b63ea2634f9"
+  },
+  "review_script_sha256": "d63be3e448e3d92140392175f954991e8fd6f3980dd0e7390f2f3f78a6408fd9",
+  "hosts": {
+    "Linux": {
+      "results_sha256": "51d6dea9238255d25a2308e19b653aaa249cdd5232144b80c1aac04780d2e5b0",
+      "process_observations": 16,
+      "verified_runtime_streams": 32,
+      "numeric_fields": 4048,
+      "source_tree": "7d8885f627a9782e0ae7186e32a26589511d48b4",
+      "original_artifact": {
+        "run_id": 46558576195,
+        "artifact_id": 15444494276,
+        "sha256": "5ae5d693d9f3edba2f326f87052c00b3e2a2d8a410b870fa58213cf5a6a40a0b",
+        "bytes": 16099145,
+        "root": "rapier-addon/output"
+      },
+      "original_fields_all_match": true
+    },
+    "Windows": {
+      "results_sha256": "4117d7f78184c2773fdea977cc5e219bfdc578f38ebc06669b095f368b0ba029",
+      "process_observations": 16,
+      "verified_runtime_streams": 32,
+      "numeric_fields": 4048,
+      "source_tree": "7d8885f627a9782e0ae7186e32a26589511d48b4",
+      "original_artifact": {
+        "run_id": 46568458334,
+        "artifact_id": 15450087005,
+        "sha256": "a54967d603ab6609a6b7a021f9ac1d33770f7604d8f5faf2efc1dd7e9a3c8fd2",
+        "bytes": 15753231,
+        "root": "output/campaign"
+      },
+      "original_fields_all_match": true
+    }
+  },
+  "checks": 25124,
+  "errors": [],
+  "excluded_original_fields": [
+    "godot",
+    "thread_environment",
+    "thread_name_counts"
+  ],
+  "compared_process_pairs": 16,
+  "numeric_field_pairs": 4048,
+  "exact_original_json_equal_pairs": 2,
+  "f32_projection_equal_pairs": 16,
+  "direct_variant_f64_equal_pairs": 16,
+  "comparisons": [
+    {
+      "variant": "anchor-and-placement",
+      "case": "contact-anchor",
+      "workers": 1,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-and-placement",
+      "case": "contact-anchor",
+      "workers": 4,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-and-placement",
+      "case": "contact-nonanchor",
+      "workers": 1,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-and-placement",
+      "case": "contact-nonanchor",
+      "workers": 4,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-lifetime",
+      "case": "contact-anchor",
+      "workers": 1,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-lifetime",
+      "case": "contact-anchor",
+      "workers": 4,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-lifetime",
+      "case": "contact-nonanchor",
+      "workers": 1,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-lifetime",
+      "case": "contact-nonanchor",
+      "workers": 4,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "case": "contact-anchor",
+      "workers": 1,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "case": "contact-anchor",
+      "workers": 4,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "case": "contact-nonanchor",
+      "workers": 1,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "case": "contact-nonanchor",
+      "workers": 4,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "stock",
+      "case": "contact-anchor",
+      "workers": 1,
+      "numeric_fields": 253,
+      "exact_original_json_equal": true,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "stock",
+      "case": "contact-anchor",
+      "workers": 4,
+      "numeric_fields": 253,
+      "exact_original_json_equal": true,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "stock",
+      "case": "contact-nonanchor",
+      "workers": 1,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    },
+    {
+      "variant": "stock",
+      "case": "contact-nonanchor",
+      "workers": 4,
+      "numeric_fields": 253,
+      "exact_original_json_equal": false,
+      "f32_projection_equal": true,
+      "direct_variant_f64_equal": true,
+      "differences": {
+        "f32_le_hex": [],
+        "f64_le_hex": []
+      }
+    }
+  ],
+  "known_constant_comparison": [
+    {
+      "input_u32": 1144771914,
+      "f32_bytes_equal": true,
+      "f64_bytes_equal": true,
+      "linux_default_json": "751.332641601562",
+      "windows_default_json": "751.332641601563",
+      "full_precision_equal": true,
+      "full_precision_json": "751.3326416015625"
+    },
+    {
+      "input_u32": 1157664401,
+      "f32_bytes_equal": true,
+      "f64_bytes_equal": true,
+      "linux_default_json": "2056.91040039062",
+      "windows_default_json": "2056.91040039063",
+      "full_precision_equal": true,
+      "full_precision_json": "2056.910400390625"
+    },
+    {
+      "input_u32": 1158337897,
+      "f32_bytes_equal": true,
+      "f64_bytes_equal": true,
+      "linux_default_json": "2221.33813476562",
+      "windows_default_json": "2221.33813476563",
+      "full_precision_equal": true,
+      "full_precision_json": "2221.338134765625"
+    },
+    {
+      "input_u32": 1159341397,
+      "f32_bytes_equal": true,
+      "f64_bytes_equal": true,
+      "linux_default_json": "2466.33325195312",
+      "windows_default_json": "2466.33325195313",
+      "full_precision_equal": true,
+      "full_precision_json": "2466.333251953125"
+    },
+    {
+      "input_u32": 1160344897,
+      "f32_bytes_equal": true,
+      "f64_bytes_equal": true,
+      "linux_default_json": "2711.32836914062",
+      "windows_default_json": "2711.32836914063",
+      "full_precision_equal": true,
+      "full_precision_json": "2711.328369140625"
+    },
+    {
+      "input_u32": 1161281497,
+      "f32_bytes_equal": true,
+      "f64_bytes_equal": true,
+      "linux_default_json": "2939.99047851562",
+      "windows_default_json": "2939.99047851563",
+      "full_precision_equal": true,
+      "full_precision_json": "2939.990478515625"
+    },
+    {
+      "input_u32": 1164870937,
+      "f32_bytes_equal": true,
+      "f64_bytes_equal": true,
+      "linux_default_json": "3816.31860351562",
+      "windows_default_json": "3816.31860351563",
+      "full_precision_equal": true,
+      "full_precision_json": "3816.318603515625"
+    },
+    {
+      "input_u32": 0,
+      "f32_bytes_equal": true,
+      "f64_bytes_equal": true,
+      "linux_default_json": "0.0",
+      "windows_default_json": "0.0",
+      "full_precision_equal": true,
+      "full_precision_json": "0.0"
+    },
+    {
+      "input_u32": 2147483648,
+      "f32_bytes_equal": true,
+      "f64_bytes_equal": true,
+      "linux_default_json": "0.0",
+      "windows_default_json": "0.0",
+      "full_precision_equal": true,
+      "full_precision_json": "0.0"
+    }
+  ],
+  "verdict": "DIRECT_OBSERVED_BITS_EQUAL",
+  "limits": [
+    "Only retained numeric API observations were captured, not all internal engine state or every physics tick.",
+    "f64 records retained Variant doubles directly; f32 is a projection for general fields.",
+    "Original decimal-JSON inequality is preserved and independently compared.",
+    "This does not diagnose the earlier synthesis coupled-platform campaign."
+  ]
+}

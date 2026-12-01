@@ -4,11 +4,22 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-01
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Rapier upstream behavior and migration research
+
+| Question | Research route |
+| --- | --- |
+| Which Rapier version is selected, what does 0.36.1 change, and which snapshot state survives? | [Version/API and state boundaries](../research/rapier-backend-forensics-001/version-api.md) |
+| Which real kernels schedule Rayon work, and which public operations can run sequentially? | [Scheduling and query boundaries](../research/rapier-backend-forensics-001/kernel-parallelism.md) |
+| What actually differs across native, raw WASM and threaded Godot Web? | [Platform capability](../research/rapier-backend-forensics-001/platform-capability.md) |
+| Why is an unconditional newer-addon upgrade held? | [Actual compound-lifetime controls](../research/rapier-backend-forensics-001/addon-lifecycle.md) |
+
+The [principal handoff](../research/rapier-backend-forensics-001/README.md) supplies evidence to RAPIER-RENAISSANCE-SYNTHESIS-001. These are source-bound Research/Draft-HOLD findings, not a second production architecture. [Additive retrieval questions](retrieval-questions-rapier-backend-forensics.json) preserve the frozen general evaluation set.
 
 ## PUBPRES mainline convergence and ordinary Workbench
 

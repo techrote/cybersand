@@ -1,0 +1,274 @@
+{
+  "schema": "rapier-forensics-collision-hosted-custody-v1",
+  "reviewed_utc": "2026-12-01T03:14:47.064082+00:00",
+  "run_id": 46565889673,
+  "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+  "source_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+  "platform": "linux",
+  "artifact": {
+    "artifact_id": 15448980490,
+    "job_id": 142364597414,
+    "bytes": 71414,
+    "sha256": "dfb06903e2c5f41e4a91556428c7857b77b832adea6f830ed1835c76eb3fe63b"
+  },
+  "results_sha256": "e671933d7b524143121907bb8e9818aefad70cc3dd1267f85e4a49c8552a5cc7",
+  "provenance_sha256": "dae27adf2edf71b7b399a6919c0ece7d5b2d629f9e61172b58cb17e3d08aab86",
+  "all_expected_case_names_present_exactly_once": true,
+  "archive_digest_matches_github": true,
+  "source_checks": [
+    {
+      "path": "research/rapier-backend-forensics-001/collision-semantics/src/main.rs",
+      "sha256": "16732f46d932bc7c8b927ee9d533c6b9bdd37f19bc4dc014c0f58ee57b3415c3",
+      "canonical_git_bytes_match": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/collision-semantics/run.py",
+      "sha256": "fe24b03d19b5480044d891aed8920b427de3f2fe8b2cc2f5aab6ace448dc2cd8",
+      "canonical_git_bytes_match": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/kernel-parallelism/Cargo.toml",
+      "sha256": "318ace369deffa0c42b80bdb3ddf5c5ff894d837c22432e4ea46c1a9b91dee37",
+      "canonical_git_bytes_match": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/kernel-parallelism/Cargo.lock",
+      "sha256": "ab271169e5d8f379821c771dbfd643925eb2f451a5d2391744475a1b659af938",
+      "canonical_git_bytes_match": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/kernel-parallelism/run_matrix.py",
+      "sha256": "e70e2399cf298e896e226e06b29dadaf1d7bff55337ecfd9d7e7ff6e844dbc24",
+      "canonical_git_bytes_match": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/kernel-parallelism/case_oracles.py",
+      "sha256": "050eeadb95f3bbc7ce299817c8cfc7c7b1605677d83f8d9e44e70abfd2d36e1b",
+      "canonical_git_bytes_match": true
+    }
+  ],
+  "aggregate_observations": {
+    "collision-only": {
+      "cases": 8,
+      "next_full_snapshot_matches": 0,
+      "recorded_motion_bits_match": 8,
+      "narrowphase_bytes_unchanged_by_refresh": 0
+    },
+    "full-step": {
+      "cases": 8,
+      "next_full_snapshot_matches": 8,
+      "recorded_motion_bits_match": 8,
+      "narrowphase_bytes_unchanged_by_refresh": 0
+    },
+    "query-overlay": {
+      "cases": 8,
+      "next_full_snapshot_matches": 8,
+      "recorded_motion_bits_match": 8,
+      "narrowphase_bytes_unchanged_by_refresh": 8
+    }
+  },
+  "case_checks": [
+    {
+      "name": "sequential-t1-impulse-contactsfalse-collision-only",
+      "stdout_sha256": "c3ab06898ef8ef0c16b403930710d25314b8fa7d10005dc6ac09a4d8378bc5d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": true
+    },
+    {
+      "name": "sequential-t1-impulse-contactsfalse-full-step",
+      "stdout_sha256": "793dd10e14eb908128b432e7b7685bc592e9815104acf100d05fde3b2d6e8ec5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "sequential-t1-impulse-contactsfalse-query-overlay",
+      "stdout_sha256": "d1d30af7772b642d6af9eefc0e829c77475dc213e42bb5651114d922a7af2195",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "sequential-t1-impulse-contactstrue-collision-only",
+      "stdout_sha256": "fb911fd4ce0646cdf289d62007cf2ed6cc5431e47c7d5f87afe764dbff25173c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "sequential-t1-impulse-contactstrue-full-step",
+      "stdout_sha256": "ed996e875580eb5e0aa3547fd8dc6700bff3829a706e792ceaf29e6b645b0f5a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "sequential-t1-impulse-contactstrue-query-overlay",
+      "stdout_sha256": "18ead890457a661d44720608fc2a8f71e7b5b7dbe30eb889053d23e342a6cdb1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "sequential-t1-multibody-contactsfalse-collision-only",
+      "stdout_sha256": "729f80f7618842caf259b25a5c1f08b5885aa1ec3d7121d3c837e057fd89d256",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": true
+    },
+    {
+      "name": "sequential-t1-multibody-contactsfalse-full-step",
+      "stdout_sha256": "b20b9995c95df664342dae108db8aefbf38d7f389de85c0734c508ebfb2a2b91",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "sequential-t1-multibody-contactsfalse-query-overlay",
+      "stdout_sha256": "b4dedd8ad92838b87d9c91bf4f18195d5d35d393a97f34ac21d32b6f7c9ecd15",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "sequential-t1-multibody-contactstrue-collision-only",
+      "stdout_sha256": "f8e58471c696be2986b2795bf23c961c8a33bcdfaa290d0b50b6274ec54ffa1c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "sequential-t1-multibody-contactstrue-full-step",
+      "stdout_sha256": "56686c60f095cb2dc7efb954482c3d467bfea009cd7c5746524d435c174c1295",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "sequential-t1-multibody-contactstrue-query-overlay",
+      "stdout_sha256": "ce82414a0e8b4a85641607ef236007d437b896eacfde43fab5cd7e94cce9c2bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-impulse-contactsfalse-collision-only",
+      "stdout_sha256": "9f34fccad04031361008da1a8418306b906596b19b6b715fff19f24d24d9bd49",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": true
+    },
+    {
+      "name": "parallel-t2-impulse-contactsfalse-full-step",
+      "stdout_sha256": "b62cc919754650bebdc1145ff0aa15cde3ad3f00576b4aea4191dd3b9a4ab4b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-impulse-contactsfalse-query-overlay",
+      "stdout_sha256": "d905c6b7ec92e9f7dfe56f68af7a7c5d3e31f103190c3c52538c25abc0d853fd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-impulse-contactstrue-collision-only",
+      "stdout_sha256": "f1af8f7f50db75e69d9582a833b37140b530f6ce00ccd4d11af985f0174777f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-impulse-contactstrue-full-step",
+      "stdout_sha256": "2b2afae9e0f96068178d86fe7c43964c01b9c6122c7beaf59b5297509b12130c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-impulse-contactstrue-query-overlay",
+      "stdout_sha256": "65e9c2c26069fbfc94752f2337ac1e5a1a24bca1e3e34f74d376621fabef2bd6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-multibody-contactsfalse-collision-only",
+      "stdout_sha256": "6137b8454c98c6cc68f70b65f7ef62e289c1816eff7c7c206efb71699322b7a5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": true
+    },
+    {
+      "name": "parallel-t2-multibody-contactsfalse-full-step",
+      "stdout_sha256": "e26cec01197a0bfe7c0c564053649efbec13301c4d7d81658981e68c65e9a37b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-multibody-contactsfalse-query-overlay",
+      "stdout_sha256": "0becdfd259abe74d75a4f2db8d6c330dee2ee6c3cbce863e9a27320e413a00e5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-multibody-contactstrue-collision-only",
+      "stdout_sha256": "2c43a87def349fe279202d446243b96e587034dce71faa01124c71b77cb1dae7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-multibody-contactstrue-full-step",
+      "stdout_sha256": "89b86c46502dd490ad7b632103e423d9e8e70baf3d13a5e9575a75eab3c773cf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    },
+    {
+      "name": "parallel-t2-multibody-contactstrue-query-overlay",
+      "stdout_sha256": "4f49804748715b085d8e7fb0960f683a906869575ab70c1a188a5e1918c4bb3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_observation_matches_stdout": true,
+      "oracle_rechecked": true,
+      "expected_policy_mismatch": false
+    }
+  ],
+  "limits": [
+    "Configured two-worker build is not a measurement of adaptive solver worker participation.",
+    "Full snapshot byte equality is evaluated within each process; complete snapshot byte streams are not exported for a cross-host comparison.",
+    "The collision-only Started/Stopped pairs are expected negative controls, not accepted joint semantics.",
+    "Five recorded motion fields do not establish equality of every body or internal state field.",
+    "Hosted artifacts exclude compiled binaries; each case records its binary hash."
+  ],
+  "provenance_sha256_scope": "Original provenance.json entry bytes in the verified ZIP artifact.",
+  "retained_provenance_sha256": "dae27adf2edf71b7b399a6919c0ece7d5b2d629f9e61172b58cb17e3d08aab86",
+  "retained_provenance_note": "Repository text policy normalizes CRLF to LF; all JSON values match the original artifact."
+}

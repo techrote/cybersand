@@ -1,0 +1,1315 @@
+{
+  "schema": "rapier-windows-addon-independent-review/v1",
+  "reviewed_utc": "2026-12-01T03:48:01.440579+00:00",
+  "source_commit": "14f1d1be74152903da54227e3878d75230a4af43",
+  "source_tree": "3b541801901de9caaa5b36f33583c6973df8e2fc",
+  "run_id": 46568458334,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46568458334",
+  "artifact_id": 15450087005,
+  "archive_sha256": "a54967d603ab6609a6b7a021f9ac1d33770f7604d8f5faf2efc1dd7e9a3c8fd2",
+  "archive_bytes": 15753231,
+  "review_script_sha256": "d9dc512a3396b4f1a099263493d49ae83150d563962de5df5c618216344b33c4",
+  "source_checksums": {
+    "addon-windows/portability.json": "a97735db48226cf40e35db6cc69c35cc1abff5fbd882ca66cf778864c1d1e7bc",
+    "addon-removal/candidate-hypotheses.json": "467aad9f11ad02d1a7b19ac82ce92ae902dacfe8697c45f8845ada8884e5da01",
+    "addon-removal/run.py": "f5459958653b67516f792644aa97185188110d666526d478d59ffc7c5507e073",
+    "addon-windows/run.py": "a112df5a2ff7054824d0f315bf177d677d42222dd696f60e5cfa466d1c88d9bc",
+    "addon-removal/build_and_run.py": "c7f369413d9a43e2baf0e0dc7dd7fd7992526086168fa986c7657345be5bc9b4",
+    "addon-removal/probe.gd": "aff702fac5f227ead9bc5a614dcb439498d1b9d9a757cc9be82df70a11f5ad6a",
+    "addon-removal/project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+    "addon-removal/backend.gdextension": "cc1973748a6048dd871cf079de5dfe551c9826df0eb7eb4b7cc59bfa40fc280f",
+    "addon-removal/anchor-lifetime.patch": "b1fc58172ef49ff98512008a0b676a6aceaca1d7d97ec0c55fa44619ddacec3d",
+    "addon-removal/anchor-and-placement.patch": "639575e94383a10c6cacb7c5ac2135a543d1ef390fae3952e370b17f973acd62",
+    "addon-removal/anchor-placement-refresh.patch": "1c58d46eb0c943d0120fcada67088ab715ada90b836481641d77a6a89f36ab0c",
+    "addon-removal/evaluate_candidates.py": "e88d244e864a31ce98564743871681c74b9ad37505bf21f4cef77925e1574e67"
+  },
+  "windows_build_receipt_sha256": "b3648f3df67022c23f0940f5dcfd8e513ba2b2593f29677238608d36a319619a",
+  "linux_build_receipt_sha256": "dde4e14219d0169cb9355590399c827553a3476c42fa6fe56dd37d9bf572b0b3",
+  "preparation_sha256": "f4e905b062596aadc92fdefe4594e78d2f2bf3f82f4367ca382e6188b11e0e20",
+  "excluded_observation_fields": [
+    "godot",
+    "thread_environment",
+    "thread_name_counts"
+  ],
+  "rid_normalization": "Only subject_rid/body_rid and shape_rid identifiers, consistently by first appearance within each row in separate body/shape namespaces; preserves aliases and all physical numbers/child indices.",
+  "counters": {
+    "checks": 5730,
+    "build_stage_streams": 28,
+    "runtime_streams": 720,
+    "runtime_rows": 360
+  },
+  "variants": {
+    "stock": {
+      "rows": 90,
+      "topology_correct_rows": 24,
+      "linux_topology_correct_rows": 24,
+      "library_sha256": "7890913b28d0ec40d60dabbb0318970c65731f77b00a108b541f989dfacb58c0",
+      "library_bytes": 11533824,
+      "pe": {
+        "valid": true,
+        "machine": 34404,
+        "optional_header_magic": 523
+      },
+      "windows_campaign_sha256": "de0d835c1291d0027338ac04efdc2803bc3c5086e6f787b884e6332898e3b7b9",
+      "linux_campaign_sha256": "3047fc0ac7b7cb6873a6e58e5c2d746a21c53e321877ae02150fe0ada2ad4c47",
+      "exact_cross_host_equal_rows": 84,
+      "cross_host_equal_rows_after_rid_renaming": 84,
+      "exact_differences": [
+        {
+          "row": "contact-nonanchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        }
+      ],
+      "differences_after_rid_renaming": [
+        {
+          "row": "contact-nonanchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        }
+      ],
+      "cases": {
+        "anchor-two": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "nonanchor-two": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "anchor-three": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "middle-three": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "shared-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "disabled-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "single-zero": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "clear-four": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "remove-all-first": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "anchor-with-excluded": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-remove": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-resize": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-replace": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "contact-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "contact-nonanchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        }
+      }
+    },
+    "anchor-lifetime": {
+      "rows": 90,
+      "topology_correct_rows": 66,
+      "linux_topology_correct_rows": 66,
+      "library_sha256": "6088cc9953be50b712a3d44680952ef1f3b935ad112d9a87153409366e9a20b1",
+      "library_bytes": 11533312,
+      "pe": {
+        "valid": true,
+        "machine": 34404,
+        "optional_header_magic": 523
+      },
+      "windows_campaign_sha256": "e76a65c7d8e82ccefdbf9539ffb493877c28ba9231c789659dce4774535647f6",
+      "linux_campaign_sha256": "d90a274810dab9e11c5ac549238823559051ce6d2431302be71f255adf36739c",
+      "exact_cross_host_equal_rows": 78,
+      "cross_host_equal_rows_after_rid_renaming": 78,
+      "exact_differences": [
+        {
+          "row": "contact-anchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        }
+      ],
+      "differences_after_rid_renaming": [
+        {
+          "row": "contact-anchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        }
+      ],
+      "cases": {
+        "anchor-two": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "nonanchor-two": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "anchor-three": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "middle-three": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "shared-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "disabled-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "single-zero": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "clear-four": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "remove-all-first": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "anchor-with-excluded": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-remove": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-resize": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-replace": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "contact-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "contact-nonanchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        }
+      }
+    },
+    "anchor-and-placement": {
+      "rows": 90,
+      "topology_correct_rows": 78,
+      "linux_topology_correct_rows": 78,
+      "library_sha256": "67e2a3cdc4c56167fbe5551bad0af292cce5d669cd806e32bed70efd8354d614",
+      "library_bytes": 11533312,
+      "pe": {
+        "valid": true,
+        "machine": 34404,
+        "optional_header_magic": 523
+      },
+      "windows_campaign_sha256": "e06bdd4ee491cc3f9f0bec2007dca0a7acd620cd35679c06c4ec8f5cdd7ec2f7",
+      "linux_campaign_sha256": "0f8777d386fefd9e616053bb6204d351524c15af6c8f3f977c7fdcebd07655ae",
+      "exact_cross_host_equal_rows": 78,
+      "cross_host_equal_rows_after_rid_renaming": 78,
+      "exact_differences": [
+        {
+          "row": "contact-anchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        }
+      ],
+      "differences_after_rid_renaming": [
+        {
+          "row": "contact-anchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        }
+      ],
+      "cases": {
+        "anchor-two": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "nonanchor-two": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "anchor-three": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "middle-three": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "shared-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "disabled-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "single-zero": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "clear-four": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "remove-all-first": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "anchor-with-excluded": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-remove": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-resize": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-replace": {
+          "rows": 6,
+          "topology_correct_rows": 0,
+          "expected_correct": false,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "contact-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "contact-nonanchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        }
+      }
+    },
+    "anchor-placement-refresh": {
+      "rows": 90,
+      "topology_correct_rows": 90,
+      "linux_topology_correct_rows": 90,
+      "library_sha256": "1b21828f4b1f449f3f5fe14e83149f671bb8df0efd57d50f8847f2c4328e8746",
+      "library_bytes": 11533824,
+      "pe": {
+        "valid": true,
+        "machine": 34404,
+        "optional_header_magic": 523
+      },
+      "windows_campaign_sha256": "447bb2df6bddc3c106f5afca1272dad7732bdc5668ca31a7784ecaeae36c480d",
+      "linux_campaign_sha256": "80295a63a24a7a9b1aaba0f88dfbcd87aadae9c7c496832e0f1672851bb40663",
+      "exact_cross_host_equal_rows": 78,
+      "cross_host_equal_rows_after_rid_renaming": 78,
+      "exact_differences": [
+        {
+          "row": "contact-anchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        }
+      ],
+      "differences_after_rid_renaming": [
+        {
+          "row": "contact-anchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t1-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-anchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].left[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r0",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r1",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        },
+        {
+          "row": "contact-nonanchor-t4-r2",
+          "first_difference": {
+            "path": "$.checkpoints[3].right[4]",
+            "linux": 751.332641601562,
+            "windows": 751.332641601563,
+            "kind": "parsed-float-bits"
+          }
+        }
+      ],
+      "cases": {
+        "anchor-two": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "nonanchor-two": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "anchor-three": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "middle-three": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "shared-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "disabled-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "single-zero": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "clear-four": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "remove-all-first": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "anchor-with-excluded": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-remove": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-resize": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "excluded-replace": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "contact-anchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        },
+        "contact-nonanchor": {
+          "rows": 6,
+          "topology_correct_rows": 6,
+          "expected_correct": true,
+          "distinct_exact_physics_observations": 1,
+          "distinct_observations_after_rid_renaming": 1
+        }
+      }
+    }
+  },
+  "errors": [],
+  "verdict": "CAUSAL_TOPOLOGY_CONFIRMED",
+  "limits": [
+    "Finite source-built Windows addon controls; no production promotion or owner physical acceptance.",
+    "Requested pool profiles do not measure solver worker participation.",
+    "Exact observation equality and RID-renamed equality are separate from topology qualification.",
+    "This isolated fixture cannot erase the synthesis owner's previously observed coupled-platform differences."
+  ]
+}

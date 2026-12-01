@@ -1,0 +1,1043 @@
+{
+  "schema": "cybersand-rapier-forensics-campaign-index/v1",
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "reviewed_utc": "2026-12-01T04:11:51.454423+00:00",
+  "disposition": "Research / Draft-HOLD",
+  "repository": "https://github.com/techrote/cybersand",
+  "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "architecture_owner": "RAPIER-RENAISSANCE-SYNTHESIS-001",
+  "inspected_synthesis_head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+  "interpretation": {
+    "no_global_pass_total": true,
+    "count_policy": "Counts belong to their declared units and campaigns. Processes, controls, continuation rows, trace documents, JSON comparisons and build records are not interchangeable. Shared artifacts do not imply shared case counts.",
+    "negative_policy": "An oracle matching a known defect retains the negative backend result. Expected hosting refusal and apparatus representation failure are separately named.",
+    "source_policy": "Repository source commits/trees identify the executed fixture or runner. Upstream component identities and actual dependency graphs are retained separately. Local pre-publication executions without a recorded commit use null plus their available source hashes.",
+    "artifact_policy": "archive_sha256 identifies original ZIP bytes verified by each lane. Committed Windows JSON may be LF-normalized; consult acquisition/custody receipts for original member hashes.",
+    "pending_policy": "Pending review entries claim no executed counts or runtime outcome until source, artifact and oracles are reviewed.",
+    "production_scope": "No entry changes the selected repaired addon, main-thread owner/separate-pool decision, production save format or physical-owner acceptance."
+  },
+  "upstream_component_identities": {
+    "rapier-0.35.1": {
+      "commit": "3e12c2679cb1940a876bde93af9cec0cf2f57944",
+      "role": "Raw core baseline. Selected Windows/Linux addon binaries apply the separately recorded cooperative-join repair; raw-core probes use unpatched published source unless stated."
+    },
+    "rapier-0.36.1": {
+      "commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+      "role": "Raw migration candidate; individual experiments name any isolated patch."
+    },
+    "parry-0.31.1": {
+      "commit": "3383f51cbbe9af70565427e7a66c605e1557c1fc"
+    },
+    "addon-0.35.2-selected-base": {
+      "commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+      "repair_manifest": "third_party/rapier-bvh-build.lock.json"
+    },
+    "addon-0.36.1": {
+      "commit": "7bd25b62de20078419f059e6a157df5ded350902"
+    }
+  },
+  "artifact_catalog": {
+    "version-linux": {
+      "run_id": 46558576031,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46558576031",
+      "artifact_id": 15445815268,
+      "archive_sha256": "b91f40d45d4737e6a58a07d876780b1aca01c417bdc54a4ffc802ff07f4522f9",
+      "archive_bytes": 331470,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/version-api/hosted-comparison.json"
+    },
+    "version-windows": {
+      "run_id": 46558576031,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46558576031",
+      "artifact_id": 15444891789,
+      "archive_sha256": "d9b2741e17d44ef663230c09df6c5048652add5b2f0da5d3c78c57e892e62cdd",
+      "archive_bytes": 331566,
+      "digest_verified": true,
+      "platform": "windows",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/version-api/hosted-comparison.json"
+    },
+    "kernel-linux": {
+      "run_id": 46558576033,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46558576033",
+      "artifact_id": 15444965929,
+      "archive_sha256": "ae42158250a26d5ef5976f2a182c34af1a42bfd53349466b9e52f0776ed22450",
+      "archive_bytes": 1177656,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/kernel-evidence/custody-linux-46558576033.json",
+      "job_id": 142339838405
+    },
+    "platform-original-linux": {
+      "run_id": 46558576271,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46558576271",
+      "artifact_id": 15445821378,
+      "archive_sha256": "47abdfb7e0d57bc236276866cf1e292196949190233355fef713bccea2935eb1",
+      "archive_bytes": 5199497,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/platform-capability/hosted/acquisitions.json"
+    },
+    "collision-linux": {
+      "run_id": 46565889673,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46565889673",
+      "artifact_id": 15448980490,
+      "archive_sha256": "dfb06903e2c5f41e4a91556428c7857b77b832adea6f830ed1835c76eb3fe63b",
+      "archive_bytes": 71414,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/collision-evidence/custody-linux-46565889673.json",
+      "job_id": 142364597414
+    },
+    "kernel-windows": {
+      "run_id": 46558576033,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46558576033",
+      "artifact_id": 15444577863,
+      "archive_sha256": "b3efa9daf0d5593813ed2460b391259c2d680dca88f435187ca8a3d59f1e25cd",
+      "archive_bytes": 1178114,
+      "digest_verified": true,
+      "platform": "windows",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/kernel-evidence/custody-windows-46558576033.json",
+      "job_id": 142339838118
+    },
+    "platform-original-windows": {
+      "run_id": 46558576271,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46558576271",
+      "artifact_id": 15445071018,
+      "archive_sha256": "081c9390ef025e796ecdc6eca1e313604c7c696aead4aa43622d7f39457795fa",
+      "archive_bytes": 2470778,
+      "digest_verified": true,
+      "platform": "windows",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/platform-capability/hosted/acquisitions.json"
+    },
+    "collision-windows": {
+      "run_id": 46565889673,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46565889673",
+      "artifact_id": 15447912753,
+      "archive_sha256": "10bba7f28de1301596ac67fe731f8d331c2642180ebe885b89d1b9f56f27b031",
+      "archive_bytes": 71654,
+      "digest_verified": true,
+      "platform": "windows",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/collision-evidence/custody-windows-46565889673.json",
+      "job_id": 142364597128
+    },
+    "addon-source-linux": {
+      "run_id": 46558576195,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46558576195",
+      "artifact_id": 15444494276,
+      "archive_sha256": "5ae5d693d9f3edba2f326f87052c00b3e2a2d8a410b870fa58213cf5a6a40a0b",
+      "archive_bytes": 16099145,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/addon-removal/hosted/custody.json",
+      "job_id": 142339838649
+    },
+    "queue-and-ccd-linux": {
+      "run_id": 46565889653,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46565889653",
+      "artifact_id": 15447762966,
+      "archive_sha256": "1745ae457c6eed456e25ce8621a3c0e5064c951db61afb3e6bbccad08cc1e08c",
+      "archive_bytes": 283194,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/snapshot-queue-candidate/evidence-hosted-linux.json",
+      "job_id": 142364596856
+    },
+    "wasm-original-module-replay": {
+      "run_id": 46565889683,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46565889683",
+      "artifact_id": 15448150883,
+      "archive_sha256": "11c68cd9bcafc7fc14668924775f38bd9f301df69d08976c52b6d540d76aba69",
+      "archive_bytes": 503125,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay-hosted-review.json",
+      "job_id": 142364596846
+    },
+    "wasm-browser-workers": {
+      "run_id": 46565889638,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46565889638",
+      "artifact_id": 15448655250,
+      "archive_sha256": "bc3bcc64efa12af0cee369a601b211dbc2623973339c7df09af18e2e1ea64a3f",
+      "archive_bytes": 1320357,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/wasm-threads/hosted/review.json",
+      "job_id": 142364596537
+    },
+    "snapshot-feature-crossing-linux": {
+      "run_id": 46569375383,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46569375383",
+      "job_id": 142376371779,
+      "artifact_id": 15450295285,
+      "archive_sha256": "781d6c1d17b8ca6151d755e46a27f01fefd14aa0e0c058fb9297d11ee7023191",
+      "archive_bytes": 463689,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "45579f4322a2b24ad8c888f02be0940b1176e9e5",
+        "repository_tree": "cb9e970b3de934b5cae1cec57b6acede4597d851"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/snapshot-feature-crossing/evidence-hosted-linux.json"
+    },
+    "addon-source-windows": {
+      "run_id": 46568458334,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46568458334",
+      "artifact_id": 15450087005,
+      "archive_sha256": "a54967d603ab6609a6b7a021f9ac1d33770f7604d8f5faf2efc1dd7e9a3c8fd2",
+      "archive_bytes": 15753231,
+      "digest_verified": true,
+      "platform": "windows",
+      "executed_source": {
+        "repository_commit": "14f1d1be74152903da54227e3878d75230a4af43",
+        "repository_tree": "3b541801901de9caaa5b36f33583c6973df8e2fc"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-acquisition.json",
+      "job_id": 142373271715
+    },
+    "addon-bit-export-linux": {
+      "run_id": 46572986099,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46572986099",
+      "artifact_id": 15450869027,
+      "archive_sha256": "a040ea1bd466e69c532bcba0b6b4902c03c59aa883bd2464f7a4d149b0e08b38",
+      "archive_bytes": 125713,
+      "digest_verified": true,
+      "platform": "linux",
+      "executed_source": {
+        "repository_commit": "799e896b0a30fb4b0c36b60d5cecb97c7b2a2a2f",
+        "repository_tree": "7d8885f627a9782e0ae7186e32a26589511d48b4"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/platform-bit-export/hosted/acquisitions.json",
+      "job_id": 142388410733
+    },
+    "addon-bit-export-windows": {
+      "run_id": 46572986099,
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46572986099",
+      "artifact_id": 15451680119,
+      "archive_sha256": "8313b293f6bf631fae91151784b731d908f158a09a1da6a22cc0ff2fb970a477",
+      "archive_bytes": 125896,
+      "digest_verified": true,
+      "platform": "windows",
+      "executed_source": {
+        "repository_commit": "799e896b0a30fb4b0c36b60d5cecb97c7b2a2a2f",
+        "repository_tree": "7d8885f627a9782e0ae7186e32a26589511d48b4"
+      },
+      "custody_evidence": "research/rapier-backend-forensics-001/platform-bit-export/hosted/acquisitions.json",
+      "job_id": 142388410355
+    }
+  },
+  "campaigns": [
+    {
+      "id": "version-api-baseline",
+      "review_status": "REVIEWED_WITH_NEGATIVE_RESULTS",
+      "layer": "raw native core",
+      "question": "Same-version continuation, semantic reconstruction, opaque version crossing, sleep and CCD controls",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b",
+        "upstream_inputs": [
+          "rapier-0.35.1",
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "version-linux",
+        "version-windows"
+      ],
+      "counts": {
+        "hosts": 2,
+        "probe_processes_per_host": 4,
+        "self_probes_per_host": 2,
+        "cross_version_transfer_probes_per_host": 2,
+        "snapshot_continuation_steps_per_probe": 240,
+        "warmup_steps": 96,
+        "fixture_bodies": 7,
+        "fixture_joints": 1
+      },
+      "observed_result": "Both versions reproduce same-version body and full-world bytes for 240 continuation steps; independently rebuilt worlds repeat, but reconstruction diverges from the original at step 1; semantic transfer works in both directions.",
+      "negative_interpretation": "Both bounded opaque cross-version decodes reject. Reconstruction divergence is a different continuation contract, not failure to recreate initial authored state. Sleep and CCD controls retain their individually specified expected outcomes.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/version-api/hosted-comparison.json",
+        "research/rapier-backend-forensics-001/version-api/evidence.json",
+        "research/rapier-backend-forensics-001/version-api/cross-version-endpoints.json",
+        "research/rapier-backend-forensics-001/version-api/source-audit.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/version-api.md",
+      "limits": "The 118 cross-OS exported JSON comparisons cover this and the pending-state campaign; they are not 118 additional experiments or complete cross-OS trajectories."
+    },
+    {
+      "id": "pending-state-and-dispatcher",
+      "review_status": "REVIEWED_WITH_NEGATIVE_RESULTS",
+      "layer": "raw native core",
+      "question": "Pending edit versus completed-step capture and dispatcher restoration",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b",
+        "upstream_inputs": [
+          "rapier-0.35.1",
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "version-linux",
+        "version-windows"
+      ],
+      "counts": {
+        "hosts": 2,
+        "case_processes_per_host": 108,
+        "edits": 27,
+        "capture_boundaries": 2,
+        "core_versions": 2,
+        "dispatcher_and_api_processes_per_host": 4,
+        "case_enumeration_processes_per_host": 2,
+        "continuation_steps_per_case": 120,
+        "pending_case_rows_per_host": 54,
+        "completed_step_case_rows_per_host": 54,
+        "pending_serialized_divergences_per_host": 15,
+        "completed_step_serialized_divergences_per_host": 0
+      },
+      "observed_result": "All required preconditions and processes complete; all tested completed-step captures match. Pending joint lifecycle captures can diverge; default dispatcher restoration changes observations at step 3, while the 0.36.1 rebind control matches for 8 steps.",
+      "negative_interpretation": "A completed apparatus process is not a snapshot-equivalence pass. Fifteen pending serialized divergences per host remain negative evidence; old original-world joint enable/disable island errors are separate from restore divergence.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-linux.json",
+        "research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-windows.json",
+        "research/rapier-backend-forensics-001/version-api/hosted-comparison.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/version-api.md",
+      "limits": "Two-core f32/2D sequential fixtures; completed-step equality in this set does not cover the later stale-CCD counterexample."
+    },
+    {
+      "id": "kernel-query-and-bvh",
+      "review_status": "REVIEWED_WITH_EXPECTED_NEGATIVES",
+      "layer": "raw native core and public Parry kernels",
+      "question": "Query completion, one-line zero-dt candidate, serial/parallel BVH equivalence and bounded unrelated-work witness",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b",
+        "upstream_inputs": [
+          "rapier-0.36.1",
+          "parry-0.31.1"
+        ]
+      },
+      "artifact_refs": [
+        "kernel-linux",
+        "kernel-windows"
+      ],
+      "counts": {
+        "hosts": 2,
+        "case_processes_per_host": 146,
+        "oracle_matches_per_host": 146,
+        "expected_zero_dt_negatives_per_host": 24,
+        "timeouts": 0,
+        "case_classes_per_host": {
+          "released_zero_dt": 24,
+          "query_controls": 72,
+          "candidate_zero_dt": 24,
+          "bvh_serial_self": 6,
+          "bvh_actual_serial_parallel": 18,
+          "serial_queued_marker": 2
+        },
+        "bvh_churn_cycles_per_case": 6
+      },
+      "observed_result": "The complete matrix matches all registered oracles; all 146 corresponding observation objects agree across OS. The candidate restores the zero-dt query boundary; serial BVH kernels leave the unrelated marker queued until explicit Rayon yield.",
+      "negative_interpretation": "The 48 released zero-dt negatives across both hosts are query-contract failures, even though their defect-detection oracles match.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/kernel-evidence/hosted-linux-46558576033.json",
+        "research/rapier-backend-forensics-001/kernel-evidence/hosted-windows-46558576033.json",
+        "research/rapier-backend-forensics-001/kernel-evidence/comparison-46558576033.json",
+        "research/rapier-backend-forensics-001/kernel-evidence/custody-linux-46558576033.json",
+        "research/rapier-backend-forensics-001/kernel-evidence/custody-windows-46558576033.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/kernel-parallelism.md",
+      "limits": "BVH bytes/pair vectors compare within processes, not across hosts. No arbitrary liveness, performance or adaptive solver-worker-count claim."
+    },
+    {
+      "id": "platform-native-and-original-wasm",
+      "review_status": "REVIEWED_APPARATUS_FAILURE_RETAINED",
+      "layer": "raw native core and Node-hosted WASM",
+      "question": "Feature/pool traces, target compatibility and late-step allocation behavior",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b",
+        "upstream_inputs": [
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "platform-original-linux",
+        "platform-original-windows"
+      ],
+      "counts": {
+        "native_processes": 16,
+        "native_processes_per_host": 8,
+        "native_profiles_per_host": 4,
+        "repeats_per_native_profile": 2,
+        "bodies": 128,
+        "ticks_per_trace": 768,
+        "original_wasm_modules": 3,
+        "original_wasm_node_processes": 3,
+        "physics_loops_per_wasm_process": 2,
+        "original_wasm_trace_documents": 6,
+        "failed_profile_level_trace_schema_gates": 3
+      },
+      "observed_result": "Sixteen native traces match, and all original WASM aggregate digests match the native digest 21f0cccee30b7cfe. Windows original campaign passes; Linux original receipt remains INCOMPLETE_OR_FAILED because signed i32 output violated the intended unsigned trace schema.",
+      "negative_interpretation": "Three profile-level schema gates fail across six trace documents. This is an apparatus representation failure, not an established physics divergence; later replay does not rewrite the original failed verdict.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/platform-capability/hosted/linux-results.json",
+        "research/rapier-backend-forensics-001/platform-capability/hosted/windows-results.json",
+        "research/rapier-backend-forensics-001/platform-capability/hosted/acquisitions.json",
+        "research/rapier-backend-forensics-001/platform-capability/hosted/cross-host-comparison.json",
+        "research/rapier-backend-forensics-001/platform-capability/wasm-i32-abi-evidence.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/platform-capability.md",
+      "limits": "Parallel plain WASM uses a single-thread fallback. Configured pools are distinct from actual solver participation; the trace/allocator fixture is finite, not an allocation-free or universal determinism guarantee."
+    },
+    {
+      "id": "addon-binary-comparison-linux-local",
+      "review_status": "REVIEWED_WITH_NEGATIVE_RESULTS",
+      "layer": "Godot addon binary execution",
+      "question": "Selected repaired addon versus official newer addon topology/contact behavior",
+      "executed_source": {
+        "repository_commit": null,
+        "repository_tree": null,
+        "identity_note": "Executed locally before fixture publication; source and binary hashes, rather than an executed Git commit/tree, are retained.",
+        "fixture_source_sha256": {
+          "probe.gd": "aff702fac5f227ead9bc5a614dcb439498d1b9d9a757cc9be82df70a11f5ad6a",
+          "run.py": "f5459958653b67516f792644aa97185188110d666526d478d59ffc7c5507e073",
+          "project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+          "backend.gdextension": "cc1973748a6048dd871cf079de5dfe551c9826df0eb7eb4b7cc59bfa40fc280f"
+        },
+        "upstream_inputs": [
+          "addon-0.35.2-selected-base",
+          "addon-0.36.1"
+        ]
+      },
+      "artifact_refs": [],
+      "counts": {
+        "processes": 180,
+        "processes_per_binary": 90,
+        "fixture_cases": 15,
+        "repeats_per_case_and_binary": 6,
+        "selected_correct_observations": 90,
+        "official_new_correct_observations": 24,
+        "official_new_incorrect_observations": 66
+      },
+      "observed_result": "Both binary campaigns complete; all selected-runtime observations meet their declared checks, while the official newer runtime exposes removal/placement/contact failures.",
+      "negative_interpretation": "The 66 incorrect newer-runtime observations are repeated outcomes, not 66 distinct bugs. Initial excluded-child placement failures do not independently prove every later mutation defect.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/addon-removal/results.json",
+        "research/rapier-backend-forensics-001/addon-removal/observations.jsonl",
+        "research/rapier-backend-forensics-001/addon-removal/source-origin.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/addon-lifecycle.md",
+      "limits": "Local Linux Godot fixture. Requested old-runtime thread labels are repetitions, not measured pool configurations; no source-patch runtime inference from this comparison."
+    },
+    {
+      "id": "addon-source-variants-linux",
+      "review_status": "REVIEWED_WITH_EXPECTED_NEGATIVES",
+      "layer": "Godot addon source variants",
+      "question": "Separate compound lifetime, placement and geometry-refresh causes",
+      "executed_source": {
+        "repository_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "repository_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b",
+        "upstream_inputs": [
+          "addon-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "addon-source-linux"
+      ],
+      "counts": {
+        "source_variants": 4,
+        "processes": 360,
+        "per_variant": {
+          "stock": {
+            "processes": 90,
+            "correct_observations": 24,
+            "incorrect_observations": 66
+          },
+          "anchor-lifetime": {
+            "processes": 90,
+            "correct_observations": 66,
+            "incorrect_observations": 24
+          },
+          "anchor-and-placement": {
+            "processes": 90,
+            "correct_observations": 78,
+            "incorrect_observations": 12
+          },
+          "anchor-placement-refresh": {
+            "processes": 90,
+            "correct_observations": 90,
+            "incorrect_observations": 0
+          }
+        }
+      },
+      "observed_result": "All four full-release-profile builds and all runtime processes complete; the cumulative candidate progression matches the declared hypotheses, ending at 90/90 correct observations.",
+      "negative_interpretation": "Stock and partial repairs deliberately retain failing product observations (66, 24 and 12); successful harness completion does not convert them to passing physics.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/addon-removal/hosted/build-receipt.json",
+        "research/rapier-backend-forensics-001/addon-removal/hosted/adjudication.json",
+        "research/rapier-backend-forensics-001/addon-removal/hosted/custody.json",
+        "research/rapier-backend-forensics-001/addon-removal/candidate-hypotheses.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/addon-lifecycle.md",
+      "limits": "Finite Linux Godot controls with the upstream release profile held constant; no production migration acceptance."
+    },
+    {
+      "id": "snapshot-queue-candidate",
+      "review_status": "REVIEWED_WITH_EXPECTED_NEGATIVES",
+      "layer": "raw native core with isolated serde candidates",
+      "question": "Do skipped pending lifecycle queues cause snapshot divergence?",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+        "frozen_fixture_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "upstream_inputs": [
+          "rapier-0.35.1",
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "queue-and-ccd-linux"
+      ],
+      "counts": {
+        "case_processes": 80,
+        "edits": 10,
+        "boundaries": 2,
+        "core_versions": 2,
+        "variants": 2,
+        "candidate_cases": 40,
+        "continuation_steps_per_case": 120,
+        "stock_pending_serialized_divergences": {
+          "0.35.1": 6,
+          "0.36.1": 9
+        },
+        "candidate_serialized_divergences": 0
+      },
+      "observed_result": "Preserving the selected skipped queues removes all tested restore divergences; paired original-world pre-edit observations and final endpoints remain unchanged in all 40 stock/candidate pairs.",
+      "negative_interpretation": "The stock negatives remain failures to retain those pending updates. Exact continuation of the old original does not repair its separate enabled-joint behavior. The candidate deliberately changes snapshot wire layout.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/snapshot-queue-candidate/evidence-hosted-linux.json",
+        "research/rapier-backend-forensics-001/snapshot-queue-candidate/hosted-source-audit.json",
+        "research/rapier-backend-forensics-001/snapshot-queue-candidate/candidate-manifest.json",
+        "research/rapier-backend-forensics-001/snapshot-queue-candidate/original-version-comparison.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/version-api.md",
+      "limits": "Hosted Linux only for the source candidate; no production codec or general capture-boundary guarantee. The two zero-dt processes in the same artifact are indexed separately."
+    },
+    {
+      "id": "zero-dt-version-crossing",
+      "review_status": "REVIEWED_WITH_EXPECTED_NEGATIVE",
+      "layer": "raw native core",
+      "question": "Was the fixed-body zero-dt query/snapshot defect inherited from 0.35.1?",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+        "upstream_inputs": [
+          "rapier-0.35.1",
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "queue-and-ccd-linux"
+      ],
+      "counts": {
+        "processes": 2,
+        "core_versions": 2,
+        "fixed_colliders_per_world": 128
+      },
+      "observed_result": "0.35.1 retains 128 hits after zero time, restore and the next positive step. 0.36.1 has zero hits after zero time/restore; only its uninterrupted original recovers on the next positive step.",
+      "negative_interpretation": "The new-core lost-tree observation is an expected negative control. Source history attributes the early return to commit 79fd711a in the 0.36 line.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/snapshot-queue-candidate/evidence-hosted-linux.json",
+        "research/rapier-backend-forensics-001/snapshot-queue-candidate/hosted-source-audit.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/kernel-parallelism.md",
+      "limits": "Fixed-body query/snapshot behavior only; no dynamic zero-time safety claim. Shares an artifact, but not case counts, with queue candidates."
+    },
+    {
+      "id": "ccd-cache-crossing",
+      "review_status": "REVIEWED_WITH_EXPECTED_NEGATIVE",
+      "layer": "raw native core",
+      "question": "Can omitted stale CCD cache state change continuation after a completed positive step?",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+        "upstream_inputs": [
+          "rapier-0.35.1",
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "queue-and-ccd-linux"
+      ],
+      "counts": {
+        "processes": 2,
+        "controls_per_process": 3,
+        "controls": 6,
+        "continuation_steps_per_control": 6,
+        "recorded_continuation_rows": 36,
+        "branches_per_control": 3
+      },
+      "observed_result": "Old core original tunnels through a wall edited during a max_ccd_substeps=0 step, while restore clamps; restoring the original live CCD solver reproduces the original. Both positive controls and all new-core controls match.",
+      "negative_interpretation": "One old-core control exposes stale-cache invalidation. Restore reconstructs a valid cache and changes continuation of the defective original; this is not failure to preserve body definitions.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/ccd-cache-crossing/evidence-hosted-linux.json",
+        "research/rapier-backend-forensics-001/ccd-cache-crossing/README.md",
+        "research/rapier-backend-forensics-001/snapshot-queue-candidate/hosted-source-audit.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/version-api.md",
+      "limits": "Executed setting sequence is raw-core 1 → 0 → 1; selected addon caches max_ccd_substeps at server construction. No constant-setting or Godot-addon reproduction is claimed."
+    },
+    {
+      "id": "collision-policy-refresh",
+      "review_status": "REVIEWED_WITH_EXPECTED_NEGATIVES",
+      "layer": "raw native core",
+      "question": "Does collision-only refresh preserve joint contact policy and event history?",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+        "upstream_inputs": [
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "collision-linux",
+        "collision-windows"
+      ],
+      "counts": {
+        "hosts": 2,
+        "case_processes_per_host": 24,
+        "oracle_matches_per_host": 24,
+        "expected_joint_policy_negatives_per_host": 4,
+        "timeouts": 0,
+        "refresh_modes": 3,
+        "joint_kinds": 2,
+        "contact_policies": 2,
+        "build_pool_profiles": 2
+      },
+      "observed_result": "Collision-only refresh temporarily creates contacts/Started events despite disabled joint contacts; the next full step removes them/Stopped. Full-step and query-overlay controls preserve policy. All 24 paired observation objects agree across OS.",
+      "negative_interpretation": "Eight negative controls across both hosts remain joint-policy violations. All 16 collision-only next-world snapshots differ from their controls even though five recorded motion fields match; all 32 full-step/overlay snapshots match.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/collision-evidence/hosted-linux-46565889673.json",
+        "research/rapier-backend-forensics-001/collision-evidence/hosted-windows-46565889673.json",
+        "research/rapier-backend-forensics-001/collision-evidence/comparison-46565889673.json",
+        "research/rapier-backend-forensics-001/collision-evidence/custody-linux-46565889673.json",
+        "research/rapier-backend-forensics-001/collision-evidence/custody-windows-46565889673.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/kernel-parallelism.md",
+      "limits": "Two-body specimens qualify feature/pool profiles, not solver worker participation. Complete snapshot equality is checked within each process, not cross-host byte exchange."
+    },
+    {
+      "id": "wasm-original-module-replay",
+      "review_status": "REVIEWED",
+      "layer": "Node-hosted raw WASM",
+      "question": "Does correcting signed-to-unsigned trace representation preserve the original module physics?",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+        "binary_source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "upstream_inputs": [
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "wasm-original-module-replay"
+      ],
+      "counts": {
+        "original_modules_reused": 3,
+        "node_processes": 3,
+        "physics_loops_per_process": 2,
+        "trace_documents": 6,
+        "ticks_per_trace": 768
+      },
+      "observed_result": "All six corrected-wrapper traces equal the original native trace for every recorded tick; original WASM module bytes are unchanged.",
+      "negative_interpretation": "This separate successful replay does not erase the original three failed schema gates. It is six executions of three existing modules, not six new feature profiles.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay-hosted-review.json",
+        "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay-hosted-results.json",
+        "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay-hosted-provenance.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/platform-capability.md",
+      "limits": "No Rust rebuild in this replay; no browser Worker, Godot Emscripten or native/WASM snapshot interchange claim.",
+      "input_artifact_refs": [
+        "platform-original-linux"
+      ]
+    },
+    {
+      "id": "wasm-browser-workers",
+      "review_status": "REVIEWED_WITH_EXPECTED_HOSTING_NEGATIVE",
+      "layer": "browser raw WASM worker adapter",
+      "question": "Actual worker participation, unchanged finite physics and non-isolated hosting control",
+      "executed_source": {
+        "repository_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+        "repository_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+        "upstream_inputs": [
+          "rapier-0.36.1"
+        ],
+        "adapter_graph_evidence": "research/rapier-backend-forensics-001/wasm-threads/graph-delta.json"
+      },
+      "artifact_refs": [
+        "wasm-browser-workers"
+      ],
+      "counts": {
+        "browser_cases": 5,
+        "positive_fresh_contexts": 4,
+        "worker_configurations": [
+          1,
+          4
+        ],
+        "positive_repeats_per_configuration": 2,
+        "nonisolated_refusal_controls": 1,
+        "original_fixture_control_traces": 4,
+        "control_ticks_per_trace": 768,
+        "diagnostic_hooked_and_unhooked_traces": 8,
+        "diagnostic_ticks_per_trace": 10,
+        "contact_hook_calls_per_positive_case": 20480
+      },
+      "observed_result": "Four positive contexts complete and their original 128-body control traces equal the native/Node references. All eight larger paired diagnostic traces agree; actual contact callbacks run on all four workers in both four-worker cases. Non-isolated transfer explicitly refuses after module instantiation.",
+      "negative_interpretation": "The non-isolated refusal is an expected hosting/transfer limitation, not a successful threaded physics run. Its shared_memory=false instanceof observation is inconclusive because the constructor is unavailable.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/wasm-threads/hosted/review.json",
+        "research/rapier-backend-forensics-001/wasm-threads/hosted/results.json",
+        "research/rapier-backend-forensics-001/wasm-threads/hosted/provenance.json",
+        "research/rapier-backend-forensics-001/wasm-threads/graph-delta.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/platform-capability.md",
+      "limits": "Contact callback participation is not solver worker count, proof of simultaneous execution or speedup. Extended adapter graph/nightly compiler; not a Godot Web recipe or production pool lifecycle qualification.",
+      "input_artifact_refs": [
+        "platform-original-linux"
+      ]
+    },
+    {
+      "id": "zero-dt-snapshot-candidate-local",
+      "review_status": "REVIEWED",
+      "layer": "raw native core with isolated one-line patch",
+      "question": "Does joining before the zero-time return restore the missing snapshot boundary?",
+      "executed_source": {
+        "repository_commit": null,
+        "repository_tree": null,
+        "identity_note": "Local execution preceding fixture publication; exact source, patch, lock and binary hashes are retained.",
+        "fixture_source_sha256": "8b5f1f3a79e1b4186e4293d063816ec329b20ab73239a440afa83e8e2db31390",
+        "candidate_patch_sha256": "f119ae54c68441c06356cdda788d9b78266d113f63de7af72d040c288c4ecfe8",
+        "upstream_inputs": [
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [],
+      "counts": {
+        "fixed_colliders": 128,
+        "modified_upstream_source_files": 1,
+        "audited_upstream_source_files": 239,
+        "ordinary_snapshot_continuation_steps": 240
+      },
+      "observed_result": "The one-line join candidate retains all 128 queries before/after snapshot restore and preserves the separate ordinary 240-step continuation.",
+      "negative_interpretation": "The stock zero-dt loss remains the negative comparator; the candidate does not repair the blocking parallel receive.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/version-api/zero-dt-candidate-evidence.json",
+        "research/rapier-backend-forensics-001/version-api/execution-provenance.json",
+        "research/rapier-backend-forensics-001/kernel-parallelism/patches/rapier-0.36.1-zero-dt-join.patch"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/kernel-parallelism.md",
+      "limits": "Sequential Linux functional evidence; candidate and stock optimization profiles differ. Parallel query-boundary qualification is in the separate kernel matrix."
+    },
+    {
+      "id": "addon-source-variants-windows",
+      "review_status": "REVIEWED_WITH_EXPECTED_NEGATIVES",
+      "layer": "Godot addon source variants",
+      "question": "Windows qualification of the four cumulative source variants",
+      "executed_source": {
+        "repository_commit": "14f1d1be74152903da54227e3878d75230a4af43",
+        "repository_tree": "3b541801901de9caaa5b36f33583c6973df8e2fc",
+        "upstream_inputs": [
+          "addon-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "addon-source-windows"
+      ],
+      "counts": {
+        "source_variants": 4,
+        "processes": 360,
+        "fixture_cases": 15,
+        "configured_worker_requests": [
+          1,
+          4
+        ],
+        "repeats_per_case_and_worker_request": 3,
+        "review_assertions": 5730,
+        "runtime_streams": 720,
+        "build_stage_streams": 28,
+        "per_variant": {
+          "stock": {
+            "processes": 90,
+            "correct_observations": 24,
+            "incorrect_observations": 66
+          },
+          "anchor-lifetime": {
+            "processes": 90,
+            "correct_observations": 66,
+            "incorrect_observations": 24
+          },
+          "anchor-and-placement": {
+            "processes": 90,
+            "correct_observations": 78,
+            "incorrect_observations": 12
+          },
+          "anchor-placement-refresh": {
+            "processes": 90,
+            "correct_observations": 90,
+            "incorrect_observations": 0
+          }
+        }
+      },
+      "observed_result": "All 360 Windows processes complete and reproduce the Linux topology-correct counts of 24, 66, 78 and 90 per 90-process variant. Exact comparable observation equality is 318/360 across hosts; the 42 unequal contact observations contain 336 decimal scalar differences that round to identical f32 values.",
+      "negative_interpretation": "Stock and partial repairs retain 66, 24 and 12 failing product observations. Successful harness review does not convert those failures into passing physics. The 42 exact cross-host observation inequalities remain negative for the exact comparison; f32 rounding analysis is reported separately.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/addon-windows/README.md",
+        "research/rapier-backend-forensics-001/addon-windows/apparatus-preparation.json",
+        "research/rapier-backend-forensics-001/addon-windows/portability.json",
+        "research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-acquisition.json",
+        "research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-review.json",
+        "research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-precision-review.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/addon-lifecycle.md",
+      "limits": "Finite isolated Windows/Linux addon controls with existing upstream release profiles. Configured pool requests do not measure solver-worker participation. Decimal-to-f32 analysis is not a direct engine-bit capture or equality proof for all state. These controls do not resolve the synthesis owner's separate coupled-platform observations or promote a production migration. The later observed-value bit-export witness is indexed separately under addon-observed-value-bit-export and does not replace this exact comparison.",
+      "input_artifact_refs": [
+        "addon-source-linux"
+      ],
+      "cross_platform_comparison": {
+        "unit": "Paired parsed observation objects after excluding the declared platform metadata fields; not raw JSON byte equality.",
+        "pairs": 360,
+        "exact_equal_observations": 318,
+        "exact_unequal_observations": 42,
+        "excluded_observation_fields": [
+          "godot",
+          "thread_environment",
+          "thread_name_counts"
+        ],
+        "rid_only_renaming_changes_result": false,
+        "exact_equal_per_variant": {
+          "stock": 84,
+          "anchor-lifetime": 78,
+          "anchor-and-placement": 78,
+          "anchor-placement-refresh": 78
+        },
+        "decimal_difference_analysis": {
+          "differing_rows": 42,
+          "differing_scalar_occurrences": 336,
+          "max_absolute_parsed_json_delta": 1.000444171950221e-11,
+          "all_declared_vector_component_differences_round_to_identical_f32": true,
+          "measurement_scope": "Analysis of the retained decimal JSON numbers; original engine bits were not directly captured in this campaign.",
+          "exact_inequality_preserved": true
+        }
+      }
+    },
+    {
+      "id": "snapshot-feature-crossing",
+      "review_status": "REVIEWED",
+      "layer": "raw native core",
+      "question": "Same-version opaque snapshots across sequential and parallel1/4 feature profiles",
+      "executed_source": {
+        "repository_commit": "45579f4322a2b24ad8c888f02be0940b1176e9e5",
+        "repository_tree": "cb9e970b3de934b5cae1cec57b6acede4597d851",
+        "frozen_fixture_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+        "upstream_inputs": [
+          "rapier-0.35.1",
+          "rapier-0.36.1"
+        ]
+      },
+      "artifact_refs": [
+        "snapshot-feature-crossing-linux"
+      ],
+      "counts": {
+        "captures": 6,
+        "replays": 18,
+        "same_profile_controls": 6,
+        "cross_profile_replays": 12,
+        "continuation_frames_per_replay": 240,
+        "producer_consumer_profiles_per_core": 3,
+        "core_versions": 2
+      },
+      "observed_result": "All six captures and eighteen same-version replays complete. All replays match immediate reserialization, initial body observations, and all 240 subsequent body/full-world frames. The three producers within each core also generate identical snapshots and recorded reference traces.",
+      "negative_interpretation": "No negative replay is observed in this finite completed-step matrix; that does not remove pending-edit or stale-cache counterexamples in other campaigns.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/snapshot-feature-crossing/evidence-hosted-linux.json",
+        "research/rapier-backend-forensics-001/snapshot-feature-crossing/hosted-source-audit.json",
+        "research/rapier-backend-forensics-001/snapshot-feature-crossing/fixture-manifest.json",
+        "research/rapier-backend-forensics-001/snapshot-feature-crossing/README.md"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/version-api.md",
+      "limits": "These results compare the six captured worlds and all recorded 240-step reference frames. Worker counts identify configured global capacity, not utilized solver workers. No pending-edit, stale-cache, arbitrary-scene, cross-version opaque format, or actual native/WASM byte-interchange guarantee is inferred."
+    },
+    {
+      "id": "addon-observed-value-bit-export",
+      "review_status": "REVIEWED_WITH_EXPECTED_NEGATIVES",
+      "layer": "Runtime-only Godot retained API observation export with exact earlier addon libraries",
+      "question": "Do the contact-control decimal JSON differences persist in directly encoded retained numeric values?",
+      "executed_source": {
+        "repository_commit": "799e896b0a30fb4b0c36b60d5cecb97c7b2a2a2f",
+        "repository_tree": "7d8885f627a9782e0ae7186e32a26589511d48b4",
+        "upstream_inputs": [
+          "addon-0.36.1"
+        ],
+        "binary_source": "Reuses the exact Linux and Windows libraries from the input artifacts; the observed-value fixture adds only post-observation output and does not compile an addon."
+      },
+      "artifact_refs": [
+        "addon-bit-export-linux",
+        "addon-bit-export-windows"
+      ],
+      "input_artifact_refs": [
+        "addon-source-linux",
+        "addon-source-windows"
+      ],
+      "counts": {
+        "hosted_processes": 32,
+        "processes_per_host": 16,
+        "contact_cases": 2,
+        "source_variants": 4,
+        "configured_worker_requests": [
+          1,
+          4
+        ],
+        "repeats_per_case_variant_and_worker_request": 1,
+        "cross_host_process_pairs": 16,
+        "numeric_field_pairs": 4048,
+        "numeric_fields_per_process": 253,
+        "same_host_historical_observations_matched": 32,
+        "direct_retained_variant_f64_equal_process_pairs": 16,
+        "f32_projection_equal_process_pairs": 16,
+        "exact_original_json_equal_pairs": 2,
+        "exact_original_json_unequal_pairs": 14,
+        "verified_runtime_streams": 64,
+        "review_assertions": 25124,
+        "unique_known_constant_controls": {
+          "nonzero_f32_values": 7,
+          "signed_zero_values": 2,
+          "unit": "Values checked within each existing process; no additional physics processes or worlds."
+        }
+      },
+      "observed_result": "All 4,048 matched numeric fields have identical directly encoded retained-Variant f64 bytes and identical f32 projections across 16 host pairs. Every new comparable original observation matches its same-host historical baseline. Default decimal JSON still differs in 14/16 pairs. Seven known nonzero f32 constants independently reproduce the default formatter differences while full-precision strings and encoded bytes agree; positive and negative zero retain distinct bytes but both JSON modes collapse their signs.",
+      "negative_interpretation": "The 14 default-JSON inequalities remain exact-comparison negatives. The earlier 42 unequal observations in the 360-pair addon comparison, and the stock/partial-repair physics failures, are unchanged. The byte-export result addresses the retained values in this separate finite replay.",
+      "measurement_scope": {
+        "captured_values": "Numeric fields already retained in the completed result; the added output runs after the original observation and cleanup and performs no physics-server call.",
+        "f64": "Direct encoding of each retained GDScript FLOAT Variant double.",
+        "f32": "Projection for general float fields. Standard-precision Vector2 position/velocity components are exactly widened into the retained double.",
+        "excluded_original_observation_fields": [
+          "godot",
+          "thread_environment",
+          "thread_name_counts"
+        ],
+        "original_comparison_scope": "Exact parsed comparable observation equality, not whole raw-JSON byte equality.",
+        "all_internal_state_or_every_tick_captured": false
+      },
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/platform-bit-export/hosted/acquisitions.json",
+        "research/rapier-backend-forensics-001/platform-bit-export/hosted/cross-host-review.json",
+        "research/rapier-backend-forensics-001/platform-bit-export/hosted/compact-results.json",
+        "research/rapier-backend-forensics-001/platform-bit-export/hosted/linux-provenance.json",
+        "research/rapier-backend-forensics-001/platform-bit-export/hosted/windows-provenance.json",
+        "research/rapier-backend-forensics-001/platform-bit-export/peer-review.json"
+      ],
+      "report": "docs/research/rapier-backend-forensics-001/platform-capability.md",
+      "limits": "Only the retained numeric API observations from two contact cases are captured. This is not a universal determinism guarantee, an internal-state comparison, a measure of solver-worker participation, or a diagnosis of the synthesis owner's separate coupled-platform fixture. The separate 16-process local Linux preflight is apparatus validation and is excluded from the 32 hosted processes."
+    }
+  ],
+  "historical_supporting_receipts": [
+    {
+      "status": "HISTORICAL_PARTIAL",
+      "scope": "30 locally retained sequential kernel cases; includes 6 expected zero-dt negatives. This is not an earlier complete parallel matrix.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/kernel-parallelism/results-linux-x86_64.json",
+        "research/rapier-backend-forensics-001/kernel-parallelism/initial-query-observations.json",
+        "research/rapier-backend-forensics-001/kernel-parallelism/standalone-preparation.json"
+      ]
+    },
+    {
+      "status": "HISTORICAL_COMPLETE_LOCAL_CONTROL",
+      "scope": "12 local sequential collision-policy cases with 2 expected policy negatives; separately superseded in scope by the 48 hosted cases, not merged into their counts.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/collision-semantics/local-smoke.json"
+      ]
+    },
+    {
+      "status": "HISTORICAL_PLATFORM_EVIDENCE",
+      "scope": "Earlier 8 native Linux observations and local corrected replay remain separately retained. They are not extra hosted profiles or part of the fresh 16 native headline. Inherited synthesis evidence is not a fresh mission execution.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/platform-capability/results.json",
+        "research/rapier-backend-forensics-001/platform-capability/historical-review.json",
+        "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay.json",
+        "research/rapier-backend-forensics-001/platform-capability/inherited-synthesis-cross-os.json"
+      ]
+    },
+    {
+      "status": "HISTORICAL_VERSION_EVIDENCE",
+      "scope": "Original local version/pending-state executions and interrupted build history are retained under their own provenance; no hosted count is increased by these records.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/version-api/evidence.json",
+        "research/rapier-backend-forensics-001/version-api/execution-provenance.json",
+        "research/rapier-backend-forensics-001/version-api/pending-state/evidence-local-linux.json",
+        "research/rapier-backend-forensics-001/version-api/pending-state/apparatus-history.json"
+      ]
+    },
+    {
+      "status": "LOCAL_APPARATUS_VALIDATION",
+      "scope": "The post-observation bit-export preflight ran 16 Linux processes before hosted publication. It validates the apparatus and is not added to the separate 32-process hosted cross-platform campaign.",
+      "local_evidence": [
+        "research/rapier-backend-forensics-001/platform-bit-export/local-preflight.json",
+        "research/rapier-backend-forensics-001/platform-bit-export/peer-review.json"
+      ]
+    }
+  ],
+  "documentation_gates": "The principal preserves documentation/provenance gate receipts separately; they are not physics experiments.",
+  "primary_handoff": "docs/research/rapier-backend-forensics-001/README.md"
+}

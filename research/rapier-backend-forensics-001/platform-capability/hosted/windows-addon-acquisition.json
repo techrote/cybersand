@@ -1,0 +1,22 @@
+{
+  "schema": "rapier-windows-addon-independent-acquisition/v1",
+  "acquired_utc": "2026-12-01T03:52:00.049564+00:00",
+  "run_id": 46568458334,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46568458334",
+  "job_id": 142373271715,
+  "job_conclusion": "success",
+  "source_commit": "14f1d1be74152903da54227e3878d75230a4af43",
+  "source_tree": "3b541801901de9caaa5b36f33583c6973df8e2fc",
+  "artifact_id": 15450087005,
+  "artifact_name": "rapier-forensics-addon-windows-46568458334-1",
+  "archive_bytes": 15753231,
+  "github_archive_sha256": "a54967d603ab6609a6b7a021f9ac1d33770f7604d8f5faf2efc1dd7e9a3c8fd2",
+  "downloaded_archive_sha256": "a54967d603ab6609a6b7a021f9ac1d33770f7604d8f5faf2efc1dd7e9a3c8fd2",
+  "artifact_created_at": "2026-12-01T03:44:12Z",
+  "artifact_expires_at": "2027-03-01T03:25:50Z",
+  "safe_extraction": "Verified no absolute paths, parent traversal or symlinks before extraction",
+  "reviews": {
+    "windows-addon-review.json": "e4c190e1a40c1ca3af6c7ebe979660f838088e227e52b6d6d18bf512056a29ba",
+    "windows-addon-precision-review.json": "9572b3a335772311ff3d08069d92c13cf1da0b770d3bc325e2735e0676ea4a41"
+  }
+}

@@ -1,0 +1,876 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "date_utc": "2026-12-01T01:00:49.866688+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "source_sha256": {
+    "Cargo.toml": "64b9d8df87de0c2467bc7b3238ee94570bcb8d71691f28e3a6bdae0db11d7e86",
+    "Cargo.lock": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+    "src/main.rs": "8b5f1f3a79e1b4186e4293d063816ec329b20ab73239a440afa83e8e2db31390",
+    "versions/v035/Cargo.toml": "ad280fdfa80aa6f317e2e6df780e722fdf3738f99389355b834104ae827f3fe8",
+    "versions/v036/Cargo.toml": "a9327e220e678529309f0241b1d423e20671df87dc0a10b31e9280d019f626f7",
+    "run.py": "593bd4e1f18c214b74ba9cdcc45e1c3974e1dacaca780b804f8aafd4af2674c7"
+  },
+  "processes": {
+    "self-035": {
+      "command": [
+        "/home/agent/rapier-forensics-version-api-target/release/forensics-version-035",
+        "self",
+        "/home/agent/rapier-version-results/qualified/self-035"
+      ],
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "returncode": 0,
+      "elapsed_seconds": 0.032258,
+      "stdout_sha256": "153e723f39d6c404dd400447e37aed8bfe916cd7d42ee5ab4b0241fca75f3388",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "self-036": {
+      "command": [
+        "/home/agent/rapier-forensics-version-api-target/release/forensics-version-036",
+        "self",
+        "/home/agent/rapier-version-results/qualified/self-036"
+      ],
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "returncode": 0,
+      "elapsed_seconds": 0.031919,
+      "stdout_sha256": "623f0876825de12187d0332583c5bfecff058fd1aab745782c4b7334fb4bcd39",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cross-035-to-036": {
+      "command": [
+        "/home/agent/rapier-forensics-version-api-target/release/forensics-version-036",
+        "cross",
+        "/home/agent/rapier-version-results/qualified/self-035",
+        "/home/agent/rapier-version-results/qualified/cross-035-to-036"
+      ],
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "returncode": 0,
+      "elapsed_seconds": 0.015807,
+      "stdout_sha256": "9ad8dd6c1db714245c4b07961c769ea174dddfcbcddb5118685b3e76a7896f3e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cross-036-to-035": {
+      "command": [
+        "/home/agent/rapier-forensics-version-api-target/release/forensics-version-035",
+        "cross",
+        "/home/agent/rapier-version-results/qualified/self-036",
+        "/home/agent/rapier-version-results/qualified/cross-036-to-035"
+      ],
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "returncode": 0,
+      "elapsed_seconds": 0.007717,
+      "stdout_sha256": "3d732e98199b9f66676e237f95ae5a0eb97dc7b4baed151eb17e5aace5515e5d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "self": {
+    "035": {
+      "rapier": "0.35.1",
+      "parry": "0.30.2",
+      "profile": "f32,dim2,std,block-solver,serde-serialize,enhanced-determinism; no parallel",
+      "warmup_steps": 96,
+      "snapshot_bytes": 7668,
+      "serialized_top_level_keys": [
+        "bodies",
+        "broad_phase",
+        "colliders",
+        "gravity",
+        "impulse_joints",
+        "integration_parameters",
+        "islands",
+        "multibody_joints",
+        "narrow_phase"
+      ],
+      "raw_api_sentinel": "compiled",
+      "json_value_error": "number out of range",
+      "json_text_roundtrip_full_snapshot_equal": true,
+      "semantic_initial_observations_equal": true,
+      "semantic_handle_values_differ": true,
+      "zero_dt_snapshot_boundary": null,
+      "dispatcher_rebind": null,
+      "ccd_controls": [
+        {
+          "ccd_enabled": false,
+          "crossed_wall": true,
+          "kinematic_wall": false,
+          "max_ccd_substeps": 0,
+          "vx_by_step": [
+            300.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "x_by_step": [
+            4.000000476837158,
+            9.000000953674316,
+            14.000000953674316,
+            19.000001907348633
+          ]
+        },
+        {
+          "ccd_enabled": false,
+          "crossed_wall": false,
+          "kinematic_wall": false,
+          "max_ccd_substeps": 1,
+          "vx_by_step": [
+            300.0,
+            -1.9669532775878906e-05,
+            -1.9669532775878906e-05,
+            -1.9669532775878906e-05
+          ],
+          "x_by_step": [
+            -0.06500005722045898,
+            -0.03751654177904129,
+            -0.04577720910310745,
+            -0.05193715542554855
+          ]
+        },
+        {
+          "ccd_enabled": true,
+          "crossed_wall": false,
+          "kinematic_wall": false,
+          "max_ccd_substeps": 1,
+          "vx_by_step": [
+            300.0,
+            -1.9669532775878906e-05,
+            -1.9669532775878906e-05,
+            -1.9669532775878906e-05
+          ],
+          "x_by_step": [
+            -0.06500005722045898,
+            -0.03751654177904129,
+            -0.04577720910310745,
+            -0.05193715542554855
+          ]
+        },
+        {
+          "ccd_enabled": false,
+          "crossed_wall": true,
+          "kinematic_wall": true,
+          "max_ccd_substeps": 0,
+          "vx_by_step": [
+            300.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "x_by_step": [
+            4.000000476837158,
+            9.000000953674316,
+            14.000000953674316,
+            19.000001907348633
+          ]
+        },
+        {
+          "ccd_enabled": false,
+          "crossed_wall": true,
+          "kinematic_wall": true,
+          "max_ccd_substeps": 1,
+          "vx_by_step": [
+            300.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "x_by_step": [
+            4.000000476837158,
+            9.000000953674316,
+            14.000000953674316,
+            19.000001907348633
+          ]
+        },
+        {
+          "ccd_enabled": true,
+          "crossed_wall": false,
+          "kinematic_wall": true,
+          "max_ccd_substeps": 1,
+          "vx_by_step": [
+            300.0,
+            -2.0265579223632812e-05,
+            -2.0265579223632812e-05,
+            -2.0265579223632812e-05
+          ],
+          "x_by_step": [
+            -0.06500005722045898,
+            -0.027500001713633537,
+            -0.033237211406230927,
+            -0.03819993883371353
+          ]
+        }
+      ],
+      "full_snapshot_continuation": {
+        "first_body_difference_step": null,
+        "first_full_snapshot_difference_step": null,
+        "initial_observations_equal": true,
+        "steps": 240
+      },
+      "semantic_continuation": {
+        "first_body_difference_step": 1,
+        "first_full_snapshot_difference_step": 1,
+        "initial_observations_equal": true,
+        "steps": 240
+      },
+      "reconstructed_repeat": {
+        "first_body_difference_step": null,
+        "first_full_snapshot_difference_step": null,
+        "initial_observations_equal": true,
+        "steps": 240
+      },
+      "sleep_and_force_controls": [
+        {
+          "action": "sleep_after_move",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              1073741824,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              1073741824,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          }
+        },
+        {
+          "action": "impulse_no_wake",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              1067645315,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          }
+        },
+        {
+          "action": "impulse_wake",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              1067645315,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              1018025715,
+              0,
+              1065353216,
+              0,
+              1067645315,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        },
+        {
+          "action": "force_no_wake",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          }
+        },
+        {
+          "action": "force_wake",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              963103044,
+              0,
+              1065353216,
+              0,
+              1018025715,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        }
+      ]
+    },
+    "036": {
+      "rapier": "0.36.1",
+      "parry": "0.31.1",
+      "profile": "f32,dim2,std,block-solver,serde-serialize,enhanced-determinism; no parallel",
+      "warmup_steps": 96,
+      "snapshot_bytes": 7980,
+      "serialized_top_level_keys": [
+        "bodies",
+        "broad_phase",
+        "colliders",
+        "gravity",
+        "impulse_joints",
+        "integration_parameters",
+        "islands",
+        "multibody_joints",
+        "narrow_phase",
+        "soft_bodies"
+      ],
+      "raw_api_sentinel": "compiled",
+      "json_value_error": "number out of range",
+      "json_text_roundtrip_full_snapshot_equal": true,
+      "semantic_initial_observations_equal": true,
+      "semantic_handle_values_differ": true,
+      "zero_dt_snapshot_boundary": {
+        "colliders": 128,
+        "queries_hit_after_zero_dt": 0,
+        "queries_hit_original_after_positive_step": 128,
+        "queries_hit_restored_after_positive_step": 0,
+        "queries_hit_restored_before_step": 0,
+        "snapshot_bytes": 57092
+      },
+      "dispatcher_rebind": {
+        "compiled": true,
+        "serialized_narrow_phase_unchanged": true
+      },
+      "ccd_controls": [
+        {
+          "ccd_enabled": false,
+          "crossed_wall": true,
+          "kinematic_wall": false,
+          "max_ccd_substeps": 0,
+          "vx_by_step": [
+            300.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "x_by_step": [
+            4.000000476837158,
+            9.000000953674316,
+            14.000000953674316,
+            19.000001907348633
+          ]
+        },
+        {
+          "ccd_enabled": false,
+          "crossed_wall": false,
+          "kinematic_wall": false,
+          "max_ccd_substeps": 1,
+          "vx_by_step": [
+            300.0,
+            -1.9669532775878906e-05,
+            -1.9669532775878906e-05,
+            -1.9669532775878906e-05
+          ],
+          "x_by_step": [
+            -0.06500005722045898,
+            -0.03751654177904129,
+            -0.04577720910310745,
+            -0.05193715542554855
+          ]
+        },
+        {
+          "ccd_enabled": true,
+          "crossed_wall": false,
+          "kinematic_wall": false,
+          "max_ccd_substeps": 1,
+          "vx_by_step": [
+            300.0,
+            -1.9669532775878906e-05,
+            -1.9669532775878906e-05,
+            -1.9669532775878906e-05
+          ],
+          "x_by_step": [
+            -0.06500005722045898,
+            -0.03751654177904129,
+            -0.04577720910310745,
+            -0.05193715542554855
+          ]
+        },
+        {
+          "ccd_enabled": false,
+          "crossed_wall": true,
+          "kinematic_wall": true,
+          "max_ccd_substeps": 0,
+          "vx_by_step": [
+            300.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "x_by_step": [
+            4.000000476837158,
+            9.000000953674316,
+            14.000000953674316,
+            19.000001907348633
+          ]
+        },
+        {
+          "ccd_enabled": false,
+          "crossed_wall": true,
+          "kinematic_wall": true,
+          "max_ccd_substeps": 1,
+          "vx_by_step": [
+            300.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "x_by_step": [
+            4.000000476837158,
+            9.000000953674316,
+            14.000000953674316,
+            19.000001907348633
+          ]
+        },
+        {
+          "ccd_enabled": true,
+          "crossed_wall": false,
+          "kinematic_wall": true,
+          "max_ccd_substeps": 1,
+          "vx_by_step": [
+            300.0,
+            -2.0265579223632812e-05,
+            -2.0265579223632812e-05,
+            -2.0265579223632812e-05
+          ],
+          "x_by_step": [
+            -0.06500005722045898,
+            -0.027500001713633537,
+            -0.033237211406230927,
+            -0.03819993883371353
+          ]
+        }
+      ],
+      "full_snapshot_continuation": {
+        "first_body_difference_step": null,
+        "first_full_snapshot_difference_step": null,
+        "initial_observations_equal": true,
+        "steps": 240
+      },
+      "semantic_continuation": {
+        "first_body_difference_step": 1,
+        "first_full_snapshot_difference_step": 1,
+        "initial_observations_equal": true,
+        "steps": 240
+      },
+      "reconstructed_repeat": {
+        "first_body_difference_step": null,
+        "first_full_snapshot_difference_step": null,
+        "initial_observations_equal": true,
+        "steps": 240
+      },
+      "sleep_and_force_controls": [
+        {
+          "action": "sleep_after_move",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              1073741824,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              1073741824,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          }
+        },
+        {
+          "action": "impulse_no_wake",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              1067645315,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          }
+        },
+        {
+          "action": "impulse_wake",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              1067645315,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              1018025715,
+              0,
+              1065353216,
+              0,
+              1067645315,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        },
+        {
+          "action": "force_no_wake",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          }
+        },
+        {
+          "action": "force_wake",
+          "before_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              0,
+              0,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          "after_step": {
+            "ccd": false,
+            "collider_count": 1,
+            "dynamic": true,
+            "id": 1,
+            "mass_bits": 1061752795,
+            "pose_velocity_bits": [
+              963103044,
+              0,
+              1065353216,
+              0,
+              1018025715,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        }
+      ]
+    }
+  },
+  "cross": {
+    "cross-035-to-036": {
+      "destination_rapier": "0.36.1",
+      "opaque_snapshot_decode": {
+        "accepted": false,
+        "error": "invalid u8 while decoding bool, expected 0 or 1, found 10"
+      },
+      "repeat": {
+        "first_body_difference_step": null,
+        "first_full_snapshot_difference_step": null,
+        "initial_observations_equal": true,
+        "steps": 240
+      },
+      "semantic_input_pose_velocity_sleep_preserved": true,
+      "source_rapier": "0.35.1"
+    },
+    "cross-036-to-035": {
+      "destination_rapier": "0.35.1",
+      "opaque_snapshot_decode": {
+        "accepted": false,
+        "error": "tag for enum is not valid, found 200"
+      },
+      "repeat": {
+        "first_body_difference_step": null,
+        "first_full_snapshot_difference_step": null,
+        "initial_observations_equal": true,
+        "steps": 240
+      },
+      "semantic_input_pose_velocity_sleep_preserved": true,
+      "source_rapier": "0.36.1"
+    }
+  },
+  "scope": "Raw-core Linux fixture evidence. No Godot adapter, Web, Windows, physical or production acceptance.",
+  "packages": [
+    {
+      "name": "bincode",
+      "version": "1.3.3",
+      "checksum": "b1f45e9417d87227c7a56d22e471c6206462cba514c7590c09aff4cf6d1ddcad"
+    },
+    {
+      "name": "glam",
+      "version": "0.30.10",
+      "checksum": "19fc433e8437a212d1b6f1e68c7824af3aed907da60afa994e7f542d18d12aa9"
+    },
+    {
+      "name": "glam",
+      "version": "0.31.1",
+      "checksum": "556f6b2ea90b8d15a74e0e7bb41671c9bdf38cd9f78c284d750b9ce58a2b5be7"
+    },
+    {
+      "name": "glam",
+      "version": "0.32.1",
+      "checksum": "f70749695b063ecbf6b62949ccccde2e733ec3ecbbd71d467dca4e5c6c97cca0"
+    },
+    {
+      "name": "glam",
+      "version": "0.33.12",
+      "checksum": "37bfe73dc8ec21f54d181e5a60554327ec3f1c600c455a75ccbfc65d2106a6c4"
+    },
+    {
+      "name": "glamx",
+      "version": "0.3.1",
+      "checksum": "28d74079318e3a077bd3d15faa90fde24fa37bb9f157f92f853e6019a15fd413"
+    },
+    {
+      "name": "nalgebra",
+      "version": "0.35.0",
+      "checksum": "adc43a60c217b0c6ff46e47f26911015ad8d2e5a8be1af668c67e370d99a4346"
+    },
+    {
+      "name": "parry2d",
+      "version": "0.30.2",
+      "checksum": "b7637d1087885e0bd9421938e79b66b4eb2e08afcb0c717a312ed917daefa528"
+    },
+    {
+      "name": "parry2d",
+      "version": "0.31.1",
+      "checksum": "fe1ba500175e957aaa27ddc92290ec8ff503d73331365443660816d6302e2a31"
+    },
+    {
+      "name": "rapier2d",
+      "version": "0.35.1",
+      "checksum": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065"
+    },
+    {
+      "name": "rapier2d",
+      "version": "0.36.1",
+      "checksum": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d"
+    },
+    {
+      "name": "serde",
+      "version": "1.0.229",
+      "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.154",
+      "checksum": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+    },
+    {
+      "name": "simba",
+      "version": "0.10.2",
+      "checksum": "f1a7200d82ff1c7b4235efd12f11e2537a402c91cf83a5cb97ce80eef787fde7"
+    },
+    {
+      "name": "wide",
+      "version": "1.7.1",
+      "checksum": "d920ac99c3c8edce110cb8d07dbb324d6d026011dce85b1e9355b70f0adacc4f"
+    }
+  ],
+  "all_processes_completed": true,
+  "interpretation": "Process completion is not a claim that every equivalence passed. Null first-difference fields mean no difference in the bounded trace; non-null fields preserve negative evidence."
+}

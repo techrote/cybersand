@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Raw Rapier worker capability probe</title>
+<script type="module">
+const options = new URLSearchParams(location.search);
+const threads = Number(options.get('threads') ?? 4);
+const state = {
+  cross_origin_isolated: crossOriginIsolated,
+  shared_array_buffer_available: typeof SharedArrayBuffer !== 'undefined',
+  secure_context: isSecureContext, hardware_concurrency: navigator.hardwareConcurrency,
+  threads_requested: threads,
+};
+window.probeResult = null;
+window.probeEvents = [];
+const worker = new Worker('./coordinator.mjs', {type: 'module', name: 'rapier_probe_coordinator'});
+const timer = setTimeout(() => {
+  window.probeResult = {...state, status: 'timeout', events: window.probeEvents};
+  worker.terminate();
+}, 60000);
+worker.onmessage = ({data}) => {
+  window.probeEvents.push(data);
+  if (data.type === 'result' || data.type === 'error') {
+    clearTimeout(timer);
+    window.probeResult = {...state, ...data, events: window.probeEvents};
+    worker.terminate();
+  }
+};
+worker.onerror = event => {
+  clearTimeout(timer);
+  window.probeResult = {...state, status: 'worker_error', error: event.message, events: window.probeEvents};
+  worker.terminate();
+};
+worker.postMessage({threads});
+</script>

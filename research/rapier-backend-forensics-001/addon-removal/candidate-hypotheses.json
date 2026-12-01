@@ -1,0 +1,105 @@
+{
+  "schema": "rapier-addon-candidate-hypotheses/v1",
+  "registered_before_hosted_execution": true,
+  "status": "HYPOTHESES_NOT_RESULTS",
+  "upstream_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+  "predecessor_commit": "5e3c44ee47e9a183af25dd4af3a872ed5661bfa2",
+  "source_preflight": {
+    "status": "passed",
+    "source_files": 99,
+    "source_fingerprint_sha256": "d1544712c1e09a99b1694bb428d53ceaf1f9f01e6707f7bfd71d1ace75b0d358",
+    "variants": [
+      {
+        "variant": "stock",
+        "source_sha256": "aabb5b730fc20fa58286f811da5eec8b41a60f0d8afa55822023601f4edd33c8",
+        "patch_sha256": null
+      },
+      {
+        "variant": "anchor-lifetime",
+        "source_sha256": "39ca425ba1cae8f6ffe499a9c773804cc1475530019c45b901cd7da530fdf44d",
+        "patch_sha256": "b1fc58172ef49ff98512008a0b676a6aceaca1d7d97ec0c55fa44619ddacec3d"
+      },
+      {
+        "variant": "anchor-and-placement",
+        "source_sha256": "696eb5c5e475ccb9db1bc3da8362804778f683ac96663c32b31855eac9e04f19",
+        "patch_sha256": "639575e94383a10c6cacb7c5ac2135a543d1ef390fae3952e370b17f973acd62"
+      },
+      {
+        "variant": "anchor-placement-refresh",
+        "source_sha256": "9e561f23bbb8aa3f75841dc2a70621e1396cb476d58dc3dd058b960ee3ec4187",
+        "patch_sha256": "1c58d46eb0c943d0120fcada67088ab715ada90b836481641d77a6a89f36ab0c"
+      }
+    ]
+  },
+  "expected_topology_correct_by_case": {
+    "stock": {
+      "anchor-two": false,
+      "nonanchor-two": true,
+      "anchor-three": false,
+      "middle-three": true,
+      "shared-anchor": false,
+      "disabled-anchor": false,
+      "single-zero": true,
+      "clear-four": false,
+      "remove-all-first": false,
+      "anchor-with-excluded": false,
+      "excluded-remove": false,
+      "excluded-resize": false,
+      "excluded-replace": false,
+      "contact-anchor": false,
+      "contact-nonanchor": true
+    },
+    "anchor-lifetime": {
+      "anchor-two": true,
+      "nonanchor-two": true,
+      "anchor-three": true,
+      "middle-three": true,
+      "shared-anchor": true,
+      "disabled-anchor": true,
+      "single-zero": true,
+      "clear-four": true,
+      "remove-all-first": true,
+      "anchor-with-excluded": false,
+      "excluded-remove": false,
+      "excluded-resize": false,
+      "excluded-replace": false,
+      "contact-anchor": true,
+      "contact-nonanchor": true
+    },
+    "anchor-and-placement": {
+      "anchor-two": true,
+      "nonanchor-two": true,
+      "anchor-three": true,
+      "middle-three": true,
+      "shared-anchor": true,
+      "disabled-anchor": true,
+      "single-zero": true,
+      "clear-four": true,
+      "remove-all-first": true,
+      "anchor-with-excluded": true,
+      "excluded-remove": true,
+      "excluded-resize": false,
+      "excluded-replace": false,
+      "contact-anchor": true,
+      "contact-nonanchor": true
+    },
+    "anchor-placement-refresh": {
+      "anchor-two": true,
+      "nonanchor-two": true,
+      "anchor-three": true,
+      "middle-three": true,
+      "shared-anchor": true,
+      "disabled-anchor": true,
+      "single-zero": true,
+      "clear-four": true,
+      "remove-all-first": true,
+      "anchor-with-excluded": true,
+      "excluded-remove": true,
+      "excluded-resize": true,
+      "excluded-replace": true,
+      "contact-anchor": true,
+      "contact-nonanchor": true
+    }
+  },
+  "interpretation": "The original runtime observations motivate the stock predictions. Source analysis motivates the cumulative candidate predictions. Hosted measurements may falsify either; no topology pass is claimed by registering a prediction."
+}

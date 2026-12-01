@@ -1,0 +1,145 @@
+{
+  "schema": "rapier-bit-export-local-apparatus-preflight/v1",
+  "recorded_utc": "2026-12-01T04:01:10.295472+00:00",
+  "actual_results_sha256": "ec15d5d3a18eeea23ff9781beab22df2398ee366da8da4b3e112f1038dec358f",
+  "actual_source_sha256": {
+    "run.py": "e98a847978ff42f4d360b53b4e3c83e528a22ecf4784a1f2c754afb58b03bb49",
+    "numeric_bits.gd.inc": "1995cdc041b528a381d7cc75d7993a9c976e8e3c4f1bb8caad4e51d600a3aab3"
+  },
+  "git_head_at_execution": "45579f4322a2b24ad8c888f02be0940b1176e9e5",
+  "new_fixture_was_uncommitted_at_execution": true,
+  "verdict": "REPLAY_AND_BIT_CAPTURE_PASS",
+  "processes": 16,
+  "numeric_fields": 4048,
+  "original_fields_all_match": true,
+  "errors": [],
+  "original_artifact": {
+    "run_id": 46558576195,
+    "artifact_id": 15444494276,
+    "sha256": "5ae5d693d9f3edba2f326f87052c00b3e2a2d8a410b870fa58213cf5a6a40a0b",
+    "bytes": 16099145,
+    "root": "rapier-addon/output"
+  },
+  "godot_executable_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "started_utc": "2026-12-01T03:58:32.894203+00:00",
+  "finished_utc": "2026-12-01T03:58:40.427707+00:00",
+  "runtime_streams": [
+    {
+      "variant": "stock",
+      "id": "contact-anchor-t1-r0",
+      "stdout_sha256": "5aef6f5e3bff4d80ce38798cb1a094828b6c9a9da509efe37b5a82283a23b3ae",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "4c63e5ff6dcb23a50eea6a5361651d0b03930a5297a0c5a9ece1feaf895240c7"
+    },
+    {
+      "variant": "stock",
+      "id": "contact-anchor-t4-r0",
+      "stdout_sha256": "39a6821e3856300160cc05114ceea0680b75633a2c7c8b7630a46b3d36a85d52",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "4c63e5ff6dcb23a50eea6a5361651d0b03930a5297a0c5a9ece1feaf895240c7"
+    },
+    {
+      "variant": "stock",
+      "id": "contact-nonanchor-t1-r0",
+      "stdout_sha256": "1d6893ef0d738f2e12a575be2856e0dcaae84be78cfbc0c9b11d5e8506b30685",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "4c63e5ff6dcb23a50eea6a5361651d0b03930a5297a0c5a9ece1feaf895240c7"
+    },
+    {
+      "variant": "stock",
+      "id": "contact-nonanchor-t4-r0",
+      "stdout_sha256": "0bfe79db37d2522fa9a396e76051955a3ab5c257e0e9771b926ac334d4a483a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "4c63e5ff6dcb23a50eea6a5361651d0b03930a5297a0c5a9ece1feaf895240c7"
+    },
+    {
+      "variant": "anchor-lifetime",
+      "id": "contact-anchor-t1-r0",
+      "stdout_sha256": "ec4798664864d72328c5827a4f705591cf26b829ad37b160ff5cf87ccd2dbfb9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "a0ae3f53b3328e6549ec0d4b8518371fdafba38ac017e8da2f5225b1b38ab6b8"
+    },
+    {
+      "variant": "anchor-lifetime",
+      "id": "contact-anchor-t4-r0",
+      "stdout_sha256": "aa9e67e64cc5e6a3b9e5c7d97893fadb10ab8af2821fcdcdeb0f9b52d839af37",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "a0ae3f53b3328e6549ec0d4b8518371fdafba38ac017e8da2f5225b1b38ab6b8"
+    },
+    {
+      "variant": "anchor-lifetime",
+      "id": "contact-nonanchor-t1-r0",
+      "stdout_sha256": "1d6893ef0d738f2e12a575be2856e0dcaae84be78cfbc0c9b11d5e8506b30685",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "a0ae3f53b3328e6549ec0d4b8518371fdafba38ac017e8da2f5225b1b38ab6b8"
+    },
+    {
+      "variant": "anchor-lifetime",
+      "id": "contact-nonanchor-t4-r0",
+      "stdout_sha256": "0bfe79db37d2522fa9a396e76051955a3ab5c257e0e9771b926ac334d4a483a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "a0ae3f53b3328e6549ec0d4b8518371fdafba38ac017e8da2f5225b1b38ab6b8"
+    },
+    {
+      "variant": "anchor-and-placement",
+      "id": "contact-anchor-t1-r0",
+      "stdout_sha256": "ec4798664864d72328c5827a4f705591cf26b829ad37b160ff5cf87ccd2dbfb9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "ed53857ee183418991cc051599a268fb4ff18738848693d14594f832542ca38f"
+    },
+    {
+      "variant": "anchor-and-placement",
+      "id": "contact-anchor-t4-r0",
+      "stdout_sha256": "aa9e67e64cc5e6a3b9e5c7d97893fadb10ab8af2821fcdcdeb0f9b52d839af37",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "ed53857ee183418991cc051599a268fb4ff18738848693d14594f832542ca38f"
+    },
+    {
+      "variant": "anchor-and-placement",
+      "id": "contact-nonanchor-t1-r0",
+      "stdout_sha256": "1d6893ef0d738f2e12a575be2856e0dcaae84be78cfbc0c9b11d5e8506b30685",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "ed53857ee183418991cc051599a268fb4ff18738848693d14594f832542ca38f"
+    },
+    {
+      "variant": "anchor-and-placement",
+      "id": "contact-nonanchor-t4-r0",
+      "stdout_sha256": "0bfe79db37d2522fa9a396e76051955a3ab5c257e0e9771b926ac334d4a483a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "ed53857ee183418991cc051599a268fb4ff18738848693d14594f832542ca38f"
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "id": "contact-anchor-t1-r0",
+      "stdout_sha256": "ec4798664864d72328c5827a4f705591cf26b829ad37b160ff5cf87ccd2dbfb9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "ae3bdebbee493caad7a02f2a06085c5fad47e78e54c12e5fda9ae206d53d7239"
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "id": "contact-anchor-t4-r0",
+      "stdout_sha256": "aa9e67e64cc5e6a3b9e5c7d97893fadb10ab8af2821fcdcdeb0f9b52d839af37",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "ae3bdebbee493caad7a02f2a06085c5fad47e78e54c12e5fda9ae206d53d7239"
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "id": "contact-nonanchor-t1-r0",
+      "stdout_sha256": "1d6893ef0d738f2e12a575be2856e0dcaae84be78cfbc0c9b11d5e8506b30685",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "ae3bdebbee493caad7a02f2a06085c5fad47e78e54c12e5fda9ae206d53d7239"
+    },
+    {
+      "variant": "anchor-placement-refresh",
+      "id": "contact-nonanchor-t4-r0",
+      "stdout_sha256": "0bfe79db37d2522fa9a396e76051955a3ab5c257e0e9771b926ac334d4a483a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "library_sha256": "ae3bdebbee493caad7a02f2a06085c5fad47e78e54c12e5fda9ae206d53d7239"
+    }
+  ],
+  "limits": [
+    "Local Linux apparatus preflight, not hosted cross-OS evidence.",
+    "Final runner additionally removes GH_TOKEN/GITHUB_TOKEN from child environments; this security-only edit followed the recorded execution.",
+    "Raw streams remain outside the repository; hosted follow-on will provide durable artifact custody."
+  ]
+}

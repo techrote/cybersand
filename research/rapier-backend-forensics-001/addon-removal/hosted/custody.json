@@ -1,0 +1,36 @@
+{
+  "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+  "run_id": 46558576195,
+  "job_id": 142339838649,
+  "artifact_id": 15444494276,
+  "artifact_sha256": "5ae5d693d9f3edba2f326f87052c00b3e2a2d8a410b870fa58213cf5a6a40a0b",
+  "artifact_bytes": 16099145,
+  "runtime_rows_rehashed": 360,
+  "raw_streams_rehashed": 720,
+  "build_stage_streams_rehashed": 28,
+  "libraries": {
+    "stock": {
+      "sha256": "4c63e5ff6dcb23a50eea6a5361651d0b03930a5297a0c5a9ece1feaf895240c7",
+      "bytes": 12318232
+    },
+    "anchor-lifetime": {
+      "sha256": "a0ae3f53b3328e6549ec0d4b8518371fdafba38ac017e8da2f5225b1b38ab6b8",
+      "bytes": 12318216
+    },
+    "anchor-and-placement": {
+      "sha256": "ed53857ee183418991cc051599a268fb4ff18738848693d14594f832542ca38f",
+      "bytes": 12318240
+    },
+    "anchor-placement-refresh": {
+      "sha256": "ae3bdebbee493caad7a02f2a06085c5fad47e78e54c12e5fda9ae206d53d7239",
+      "bytes": 12318976
+    }
+  },
+  "source_profile": {
+    "opt_level": 3,
+    "lto": "fat",
+    "codegen_units": 1,
+    "strip": "debuginfo"
+  },
+  "scope": "Exact full upstream release profile, isolated Linux source variants; finite controls only."
+}

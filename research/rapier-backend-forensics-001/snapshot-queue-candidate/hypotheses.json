@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "status": "PREDICTIONS_NOT_RUNTIME_RESULTS",
+  "registered_utc": "2026-12-01T02:49:50Z",
+  "basis": "The c19fe8b stock pending-state measurements and inspected queue serialization/consumption source. Candidate runtime has not been observed when this file is written.",
+  "stock_expected": {
+    "cases": 40,
+    "pending_capture_serialized_divergences": {"0.35.1": 6, "0.36.1": 9},
+    "pending_capture_body_divergences": {"0.35.1": 5, "0.36.1": 8},
+    "completed_step_capture_serialized_divergences": {"0.35.1": 0, "0.36.1": 0}
+  },
+  "queue_candidate_hypothesis": {
+    "cases": 40,
+    "raw_restore_serialized_divergences": 0,
+    "stock_candidate_before_edit_and_final_original_observations_equal": true,
+    "old_core_enabled_joint_original_connectivity_limitations_remain": true,
+    "opaque_snapshot_layout_changes": true
+  },
+  "fixed_body_zero_time_predictions": {
+    "0.35.1": {
+      "initial_positive_hits": 128,
+      "after_zero_hits": 128,
+      "restored_before_positive_hits": 128,
+      "original_after_positive_hits": 128,
+      "restored_after_positive_hits": 128
+    },
+    "0.36.1": {
+      "initial_positive_hits": 128,
+      "after_zero_hits": 0,
+      "restored_before_positive_hits": 0,
+      "original_after_positive_hits": 128,
+      "restored_after_positive_hits": 0
+    }
+  },
+  "interpretation": "A candidate mismatch is a retained result requiring source analysis. Matching the old core's existing enabled-joint limitation is not a connectivity repair. Fixed-body zero-time predictions do not concern dynamic zero-time safety, scheduling liveness or the queue candidate's changes. No production patch or save format is selected."
+}

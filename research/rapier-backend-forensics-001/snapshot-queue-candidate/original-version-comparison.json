@@ -1,0 +1,2931 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "date_utc": "2026-12-01T02:53:11.851689+00:00",
+  "analysis_source_sha256": "7bc138bbe365b861518a9de128d71c6f7fa8408dfa036f1f34b1c41eea7939ab",
+  "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+  "artifact_custody": [
+    {
+      "id": 15445815268,
+      "name": "rapier-forensics-version-linux-46558576031-1",
+      "expected_sha256": "b91f40d45d4737e6a58a07d876780b1aca01c417bdc54a4ffc802ff07f4522f9",
+      "local_sha256": "b91f40d45d4737e6a58a07d876780b1aca01c417bdc54a4ffc802ff07f4522f9",
+      "bytes": 331470,
+      "files": 370
+    },
+    {
+      "id": 15444891789,
+      "name": "rapier-forensics-version-windows-46558576031-1",
+      "expected_sha256": "d9b2741e17d44ef663230c09df6c5048652add5b2f0da5d3c78c57e892e62cdd",
+      "local_sha256": "d9b2741e17d44ef663230c09df6c5048652add5b2f0da5d3c78c57e892e62cdd",
+      "bytes": 331566,
+      "files": 370
+    }
+  ],
+  "scope": "Post hoc comparison of uninterrupted ORIGINAL worlds from the completed sequential Opt2 hosted matrix. No new execution and no restored-world value is substituted for an original-world endpoint. Full exported checkpoints match between Linux and Windows; this comparison does not export every intermediate cross-version frame or isolate one upstream commit by itself.",
+  "pose_velocity_columns": [
+    "x",
+    "y",
+    "rotation_re",
+    "rotation_im",
+    "vx",
+    "vy",
+    "angular_velocity"
+  ],
+  "columns": [
+    "case",
+    "capture_boundary",
+    "before_edit_observations_equal",
+    "final_original_observations_equal",
+    "full_reports_match_windows",
+    "changed_keys",
+    "old_linux_sha256",
+    "new_linux_sha256",
+    "old_windows_sha256",
+    "new_windows_sha256"
+  ],
+  "rows": [
+    [
+      "body_disable",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "44bb3c7083f0bc339bcedc829f3adc74e04f138cd9a318009d0afe65552ff2e5",
+      "93ddb4f98fefbbb0b1425c3f19b53efdd4d0f0b2cf5dd24488857693950393aa",
+      "44bb3c7083f0bc339bcedc829f3adc74e04f138cd9a318009d0afe65552ff2e5",
+      "93ddb4f98fefbbb0b1425c3f19b53efdd4d0f0b2cf5dd24488857693950393aa"
+    ],
+    [
+      "body_disable",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "a9190509ca2000e01fd6531c12078c04e9dacdb84766816123b32b271f58a2b5",
+      "d4b823c3c117d83fe4644e75ec109a8854512da57504780269c3fdfc8a27af4c",
+      "a9190509ca2000e01fd6531c12078c04e9dacdb84766816123b32b271f58a2b5",
+      "d4b823c3c117d83fe4644e75ec109a8854512da57504780269c3fdfc8a27af4c"
+    ],
+    [
+      "body_enable",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "e95d02c097d3a363a9c5fa329a3c8edc2f4dd95c91fb47dfc1c641ee1c373fd3",
+      "39448facfcad6338156eb0243c540341eab7a303fa919de018f27ba945b838d8",
+      "e95d02c097d3a363a9c5fa329a3c8edc2f4dd95c91fb47dfc1c641ee1c373fd3",
+      "39448facfcad6338156eb0243c540341eab7a303fa919de018f27ba945b838d8"
+    ],
+    [
+      "body_enable",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "3c77e15628067fbec9b09d11dc9c91aab1b2094e43a1ab5f0fcad01de95a9db7",
+      "83c6bc5707678d78a4242774350cfe0bab2825df934c9dd16a76d71ce1fb10c1",
+      "3c77e15628067fbec9b09d11dc9c91aab1b2094e43a1ab5f0fcad01de95a9db7",
+      "83c6bc5707678d78a4242774350cfe0bab2825df934c9dd16a76d71ce1fb10c1"
+    ],
+    [
+      "body_insert",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "a2efaa61e0f4a39c9dcd528712135e9d52c1662f124613fa674f324eec7e6228",
+      "fecfa86e1aad5dcf7cde0b935049ff5ddae1f84341747faa7d794642b4720613",
+      "a2efaa61e0f4a39c9dcd528712135e9d52c1662f124613fa674f324eec7e6228",
+      "fecfa86e1aad5dcf7cde0b935049ff5ddae1f84341747faa7d794642b4720613"
+    ],
+    [
+      "body_insert",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "9ca963008cd31e3717fb2171f1973d107e029df3869ac9c2e9813a89546c0af7",
+      "564fcbab93c85d947b2f25874dfde918ccad99bdffdfdac59c1d347eb98cd215",
+      "9ca963008cd31e3717fb2171f1973d107e029df3869ac9c2e9813a89546c0af7",
+      "564fcbab93c85d947b2f25874dfde918ccad99bdffdfdac59c1d347eb98cd215"
+    ],
+    [
+      "body_remove",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "65a0f7e5994cea65e902f2721a92258c64f82156c47d087ca1bea6395643ad56",
+      "af55c492969c80919e654ff54068c51ffd863843d776ed7bfa42b58f3f28b103",
+      "65a0f7e5994cea65e902f2721a92258c64f82156c47d087ca1bea6395643ad56",
+      "af55c492969c80919e654ff54068c51ffd863843d776ed7bfa42b58f3f28b103"
+    ],
+    [
+      "body_remove",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "3f57a67524182320b071250a0adb266f4a9874947f3d94f92dc7e7454fa79772",
+      "a585178ac0f9805305193659ff5f5d3dd583071830e662bb365395eba5cdfa3d",
+      "3f57a67524182320b071250a0adb266f4a9874947f3d94f92dc7e7454fa79772",
+      "a585178ac0f9805305193659ff5f5d3dd583071830e662bb365395eba5cdfa3d"
+    ],
+    [
+      "body_translate",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "ed8ffcbdb4a4558f9ca5edd3218de0b139967416de6f9607ffd6953667e3a39e",
+      "2e6ea9bb36d189f19aa7624990a0abe5380e4732c3080acacf940a53db6ef269",
+      "ed8ffcbdb4a4558f9ca5edd3218de0b139967416de6f9607ffd6953667e3a39e",
+      "2e6ea9bb36d189f19aa7624990a0abe5380e4732c3080acacf940a53db6ef269"
+    ],
+    [
+      "body_translate",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "beec4c92065168511943ce878714091003b963999706973466f4d22205902b22",
+      "795d6fd85583c8a432ac3c62e338ceb79cc3be453757ef1b648364d3f7ab1a4b",
+      "beec4c92065168511943ce878714091003b963999706973466f4d22205902b22",
+      "795d6fd85583c8a432ac3c62e338ceb79cc3be453757ef1b648364d3f7ab1a4b"
+    ],
+    [
+      "collider_disable",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "910fabf2e7b8d2378ab8c28fe1b377eb25fadb71ac821f46b5a453b2c61dbc5d",
+      "6ee459b37c230c91e02ce527b2824d67561627c5572212f77b72a7e7083a4b10",
+      "910fabf2e7b8d2378ab8c28fe1b377eb25fadb71ac821f46b5a453b2c61dbc5d",
+      "6ee459b37c230c91e02ce527b2824d67561627c5572212f77b72a7e7083a4b10"
+    ],
+    [
+      "collider_disable",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "94228b33d40c09661100d30df7f87f5b6aa5ea3ddb37daf571d34cbeb0d36649",
+      "a78189a566b8fd41d3806f33260240510f18dcad974e44344a8bf52c895c5660",
+      "94228b33d40c09661100d30df7f87f5b6aa5ea3ddb37daf571d34cbeb0d36649",
+      "a78189a566b8fd41d3806f33260240510f18dcad974e44344a8bf52c895c5660"
+    ],
+    [
+      "collider_enable",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "bfd2f5b62bc8067c0563a613f906fba411638d4517f90057a48de6af089741b3",
+      "4a0acc340f913354d9089d4a1d63bf3e90fcea5e29527b17b3767a08097416fa",
+      "bfd2f5b62bc8067c0563a613f906fba411638d4517f90057a48de6af089741b3",
+      "4a0acc340f913354d9089d4a1d63bf3e90fcea5e29527b17b3767a08097416fa"
+    ],
+    [
+      "collider_enable",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "0c67f0dc69d793b8deb6427242a9fb3b0ca920a5655029b72893757aafa4d45a",
+      "407256e887c642234c00aecc58bdc138909420e18bebbfe23f8013451bac2a77",
+      "0c67f0dc69d793b8deb6427242a9fb3b0ca920a5655029b72893757aafa4d45a",
+      "407256e887c642234c00aecc58bdc138909420e18bebbfe23f8013451bac2a77"
+    ],
+    [
+      "collider_insert",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "ef406f73042e991daf18159efd5cee3533bbe02fc220566a9b8e40853e0a055e",
+      "3f5bda2e3bf2d40f9dca5df834a9ff93a612a75f8b6a5fdfb912380f78584f35",
+      "ef406f73042e991daf18159efd5cee3533bbe02fc220566a9b8e40853e0a055e",
+      "3f5bda2e3bf2d40f9dca5df834a9ff93a612a75f8b6a5fdfb912380f78584f35"
+    ],
+    [
+      "collider_insert",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "07251732731da7932a1e7f703731756278ead4f8efcdc962646cdacb8d25679b",
+      "b4127e80c9605dc2a5933fe325bfed517ceef0891cb34371c32cdf945663bfca",
+      "07251732731da7932a1e7f703731756278ead4f8efcdc962646cdacb8d25679b",
+      "b4127e80c9605dc2a5933fe325bfed517ceef0891cb34371c32cdf945663bfca"
+    ],
+    [
+      "collider_remove",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "8a5564319a32e7cd9be1ca0cf3910720abcd206e59390ccebe5bc584887103b0",
+      "2dbcd6f450b9cfe10429dc62adf315660612c465f9e5c3ebc0578644a66ae723",
+      "8a5564319a32e7cd9be1ca0cf3910720abcd206e59390ccebe5bc584887103b0",
+      "2dbcd6f450b9cfe10429dc62adf315660612c465f9e5c3ebc0578644a66ae723"
+    ],
+    [
+      "collider_remove",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "05c7640f995edcc9c3ab9e5e95c1704d8e9f7082d5f9bdf7abeb8f2157f711ce",
+      "18ab03996beb57884c04aef05e23ae25dca3a17525f11bf253a096c462236fc0",
+      "05c7640f995edcc9c3ab9e5e95c1704d8e9f7082d5f9bdf7abeb8f2157f711ce",
+      "18ab03996beb57884c04aef05e23ae25dca3a17525f11bf253a096c462236fc0"
+    ],
+    [
+      "collider_reparent",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "85f1641bd68f9644fcc32fd57cc19b804d9d7b02755b2582a44379cc0483be34",
+      "7487c17e4c1302b49198501896a7c0b22f5284af3fda6872e381b7b2607136b7",
+      "85f1641bd68f9644fcc32fd57cc19b804d9d7b02755b2582a44379cc0483be34",
+      "7487c17e4c1302b49198501896a7c0b22f5284af3fda6872e381b7b2607136b7"
+    ],
+    [
+      "collider_reparent",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "3640ce5f00f17228b2039ff2576f0f12429bd00bfcd13155fc4d9e0a5d5368be",
+      "3d7b105d4869e588578c1be00024b5450db3891d03acbbd5da44f5a76f689f31",
+      "3640ce5f00f17228b2039ff2576f0f12429bd00bfcd13155fc4d9e0a5d5368be",
+      "3d7b105d4869e588578c1be00024b5450db3891d03acbbd5da44f5a76f689f31"
+    ],
+    [
+      "collider_shape",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "e12a4cbbb580060099b48dec2d0c2a47930856b99a240d827bc31148504291a7",
+      "5c4237cab0d43285c1fd3ffac1fa15838376fda077249968f1d42dfd071e4548",
+      "e12a4cbbb580060099b48dec2d0c2a47930856b99a240d827bc31148504291a7",
+      "5c4237cab0d43285c1fd3ffac1fa15838376fda077249968f1d42dfd071e4548"
+    ],
+    [
+      "collider_shape",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "a5473288760b4bd57e7c65286fd1718adbeaca0b891a50d62169b496506c6dc6",
+      "88e41e2464fdd8bcf44c6d1da699a5a9b324e30eac51c9ae13a3eef2d7abce2c",
+      "a5473288760b4bd57e7c65286fd1718adbeaca0b891a50d62169b496506c6dc6",
+      "88e41e2464fdd8bcf44c6d1da699a5a9b324e30eac51c9ae13a3eef2d7abce2c"
+    ],
+    [
+      "completed_control",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "395f408c5246307a9d7259c1a7ecdc0f6fce0aa9fa3083060fb1013340b3f0f7",
+      "5790065702886bfa6ae3c74ecf4f9ebe454c0b7ea47fd93d656a965ad66377c4",
+      "395f408c5246307a9d7259c1a7ecdc0f6fce0aa9fa3083060fb1013340b3f0f7",
+      "5790065702886bfa6ae3c74ecf4f9ebe454c0b7ea47fd93d656a965ad66377c4"
+    ],
+    [
+      "completed_control",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "816994f87c15a6f2cbe8746191e3fae7bc2baf23cec87a62e1a4cbf1519f0b48",
+      "6b3958bab0c97fc9b0a00e8029670a4f0646c2159e411599e3295f3fb616ff00",
+      "816994f87c15a6f2cbe8746191e3fae7bc2baf23cec87a62e1a4cbf1519f0b48",
+      "6b3958bab0c97fc9b0a00e8029670a4f0646c2159e411599e3295f3fb616ff00"
+    ],
+    [
+      "force_no_wake",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "623adfae1e9f72a004eb33280c0db28dde1161fa6fea079b588297540bc39bef",
+      "191d8ad94f617828564488330f6cefaf7f81a286bec3fdcc9ce4e2f1d51a295c",
+      "623adfae1e9f72a004eb33280c0db28dde1161fa6fea079b588297540bc39bef",
+      "191d8ad94f617828564488330f6cefaf7f81a286bec3fdcc9ce4e2f1d51a295c"
+    ],
+    [
+      "force_no_wake",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "bb7fe64bd9720d3c2c67fa8e8ee2e5c5507fce4f6d0f4f568383185f9aa2ba9e",
+      "f44f638809e3ea305ce5cd91ccc17009392fd204d536c3640f0c211972fbe7d1",
+      "bb7fe64bd9720d3c2c67fa8e8ee2e5c5507fce4f6d0f4f568383185f9aa2ba9e",
+      "f44f638809e3ea305ce5cd91ccc17009392fd204d536c3640f0c211972fbe7d1"
+    ],
+    [
+      "force_wake",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "f918784df28069a03872d679a49d11f6b78717901d750e21181571551a7fadd3",
+      "1093f069122636505891f3de14050eaf68f23fb7c06d7042beff220cbe713865",
+      "f918784df28069a03872d679a49d11f6b78717901d750e21181571551a7fadd3",
+      "1093f069122636505891f3de14050eaf68f23fb7c06d7042beff220cbe713865"
+    ],
+    [
+      "force_wake",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "ea98a64193b7ad4a00cf07eb0dedd6e097759b1395a33219c77ecaf30e373848",
+      "a26179a6993027ed1505203713099422c95297125f62795d490f14e7a7d17a38",
+      "ea98a64193b7ad4a00cf07eb0dedd6e097759b1395a33219c77ecaf30e373848",
+      "a26179a6993027ed1505203713099422c95297125f62795d490f14e7a7d17a38"
+    ],
+    [
+      "impulse_no_wake",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "833496f35352609dde0bbc4dce407c110074e1e67806bb6aad05168de09394f9",
+      "49425d93253134aabcdf96d825ac350e0471abd4b6087d041ff6b022ec9d8ea7",
+      "833496f35352609dde0bbc4dce407c110074e1e67806bb6aad05168de09394f9",
+      "49425d93253134aabcdf96d825ac350e0471abd4b6087d041ff6b022ec9d8ea7"
+    ],
+    [
+      "impulse_no_wake",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "ae1f858977a687c8375f20e8fad8c66973122ea6961ef70f8069a9ea3eef08ad",
+      "312f61302af78e02c23afa234a1dac00f733483a28af6c22ae2107994d55af2e",
+      "ae1f858977a687c8375f20e8fad8c66973122ea6961ef70f8069a9ea3eef08ad",
+      "312f61302af78e02c23afa234a1dac00f733483a28af6c22ae2107994d55af2e"
+    ],
+    [
+      "impulse_wake",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "a72c59a66c792ad2c55cb114beaeb80bff5fd4a1ad11f601036d6c01aae9c946",
+      "f499e3ace48c4f830b83cdf306dd0e536c1929efdc78802af85104c4f0872b63",
+      "a72c59a66c792ad2c55cb114beaeb80bff5fd4a1ad11f601036d6c01aae9c946",
+      "f499e3ace48c4f830b83cdf306dd0e536c1929efdc78802af85104c4f0872b63"
+    ],
+    [
+      "impulse_wake",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "2271faa2bf2a1fc1e60184f042d618ca629c6870e1a4ceda067568e4a9006992",
+      "6ee97097fd22a945ec0d6afecf0d724ef967b3dad4b26d9cabb7f35df5370587",
+      "2271faa2bf2a1fc1e60184f042d618ca629c6870e1a4ceda067568e4a9006992",
+      "6ee97097fd22a945ec0d6afecf0d724ef967b3dad4b26d9cabb7f35df5370587"
+    ],
+    [
+      "joint_anchor",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "394ae7846f95fab9910fcc99de0ed276b9b13c4d4bba6794d21cb3b6d9430be0",
+      "ec1895329bdf1b4c9e37bd3d9177362dcc4427dac0c890b89931fee11b2bf370",
+      "394ae7846f95fab9910fcc99de0ed276b9b13c4d4bba6794d21cb3b6d9430be0",
+      "ec1895329bdf1b4c9e37bd3d9177362dcc4427dac0c890b89931fee11b2bf370"
+    ],
+    [
+      "joint_anchor",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "bea31bc541080c60184401fd57a6e3e096aa1528d22e5f68270c977643a7e8b3",
+      "ae62eba65bd8b1449f85a97b3225f2ee65f627aeac913b04c4e34b95eebbeb8c",
+      "bea31bc541080c60184401fd57a6e3e096aa1528d22e5f68270c977643a7e8b3",
+      "ae62eba65bd8b1449f85a97b3225f2ee65f627aeac913b04c4e34b95eebbeb8c"
+    ],
+    [
+      "joint_disable_get_mut",
+      "completed_step",
+      true,
+      false,
+      true,
+      [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions"
+      ],
+      "5f6406f726e2fb33b90600de0840af837b43e8c8c73dbc06d72ff10f2dd8795d",
+      "ce38326d6a5aa140c61ceff624a6d322fbe283438564d3d76d28c4f0ab36c0bd",
+      "5f6406f726e2fb33b90600de0840af837b43e8c8c73dbc06d72ff10f2dd8795d",
+      "ce38326d6a5aa140c61ceff624a6d322fbe283438564d3d76d28c4f0ab36c0bd"
+    ],
+    [
+      "joint_disable_get_mut",
+      "pending_edit",
+      true,
+      false,
+      true,
+      [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions"
+      ],
+      "7b6bd83282c4c19b7a03e0714b6b310389c8caa0361335f541b4e5137fa32ef9",
+      "8714c27a8b42fb94710a104c54d7e353b7183a4d94f12f5c9a0b2501391dc24d",
+      "7b6bd83282c4c19b7a03e0714b6b310389c8caa0361335f541b4e5137fa32ef9",
+      "8714c27a8b42fb94710a104c54d7e353b7183a4d94f12f5c9a0b2501391dc24d"
+    ],
+    [
+      "joint_disable_iter_mut",
+      "completed_step",
+      true,
+      false,
+      true,
+      [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions"
+      ],
+      "2706a10fd3a7bd62135e13f1fd87d220d1d5d1c066b531897ba648318a334006",
+      "1a7333e09fc3dfb62c9b1863c9f0dab79fa94e4dbd59befc830daa28c69333a8",
+      "2706a10fd3a7bd62135e13f1fd87d220d1d5d1c066b531897ba648318a334006",
+      "1a7333e09fc3dfb62c9b1863c9f0dab79fa94e4dbd59befc830daa28c69333a8"
+    ],
+    [
+      "joint_disable_iter_mut",
+      "pending_edit",
+      true,
+      false,
+      true,
+      [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions"
+      ],
+      "bb4f8faddd743a290fda903961ff0e39d3883ceed525ef176ff6b30f1d58913b",
+      "295bc3888e8f7a0850b166f51b1b0522692139d6be8eb98e487102cce00d5835",
+      "bb4f8faddd743a290fda903961ff0e39d3883ceed525ef176ff6b30f1d58913b",
+      "295bc3888e8f7a0850b166f51b1b0522692139d6be8eb98e487102cce00d5835"
+    ],
+    [
+      "joint_enable_get_mut",
+      "completed_step",
+      true,
+      false,
+      true,
+      [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions",
+        "query_hits"
+      ],
+      "f1dfef40820478168b7c11ffa18746a012492e0c4b680432c7bbf50777debc1d",
+      "76560660b85291788c3cc9ee445ebbee6795ec82ee0ed452f1c39809e548762b",
+      "f1dfef40820478168b7c11ffa18746a012492e0c4b680432c7bbf50777debc1d",
+      "76560660b85291788c3cc9ee445ebbee6795ec82ee0ed452f1c39809e548762b"
+    ],
+    [
+      "joint_enable_get_mut",
+      "pending_edit",
+      true,
+      false,
+      true,
+      [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions",
+        "query_hits"
+      ],
+      "f908bdbec1bc2c20f302e7c4c63691a8295c04b5f77a27fd4c9fff666761d746",
+      "8fc82f0255b013f98c4cc94eb4c1d7f44815e97dcae86e8044fbb31144791e65",
+      "f908bdbec1bc2c20f302e7c4c63691a8295c04b5f77a27fd4c9fff666761d746",
+      "8fc82f0255b013f98c4cc94eb4c1d7f44815e97dcae86e8044fbb31144791e65"
+    ],
+    [
+      "joint_insert",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "067b54ed3b6eee42d1da31c300388a9646a5e9053e02a7cc7dd0e4a6d0d6b09e",
+      "f0e0e3377d42cea8974345f9937c54493329e5d6ae23120a946f9a4c70de4763",
+      "067b54ed3b6eee42d1da31c300388a9646a5e9053e02a7cc7dd0e4a6d0d6b09e",
+      "f0e0e3377d42cea8974345f9937c54493329e5d6ae23120a946f9a4c70de4763"
+    ],
+    [
+      "joint_insert",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "0faaf3a8c3d5778db28593002faa752affa225d52d12099fbbb2a98ca40a6086",
+      "aacdf79622e0de9eb894da0e4cf68bb35e4deed7fdd7fe317aa3dbae62420753",
+      "0faaf3a8c3d5778db28593002faa752affa225d52d12099fbbb2a98ca40a6086",
+      "aacdf79622e0de9eb894da0e4cf68bb35e4deed7fdd7fe317aa3dbae62420753"
+    ],
+    [
+      "joint_remove",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "12e4311a79b7710e303f0eb22f1440a12cfe481ef18e9c781345a76eda7a86df",
+      "b07d144537155b53ceca02100bd9d5230d89354a79d5dca65eab2cc7a366ce70",
+      "12e4311a79b7710e303f0eb22f1440a12cfe481ef18e9c781345a76eda7a86df",
+      "b07d144537155b53ceca02100bd9d5230d89354a79d5dca65eab2cc7a366ce70"
+    ],
+    [
+      "joint_remove",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "6670dbc47791208cb6a80a57277b8c2e58d48c7fc3a73d16772605b8a9a289be",
+      "eec3fbaa6716e01ed6e9a7db817b6d65f8ef12793b393e7a7c10badd1e0239f4",
+      "6670dbc47791208cb6a80a57277b8c2e58d48c7fc3a73d16772605b8a9a289be",
+      "eec3fbaa6716e01ed6e9a7db817b6d65f8ef12793b393e7a7c10badd1e0239f4"
+    ],
+    [
+      "joint_rewire",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "99fce43c5cf221732ba8b7766811e57d11bfa169537b986dbbad4bd897d0326a",
+      "fe6f6700b4cb4b2ee65b3468610936af30d4ec8fdf3da29f32a262a30f093ffb",
+      "99fce43c5cf221732ba8b7766811e57d11bfa169537b986dbbad4bd897d0326a",
+      "fe6f6700b4cb4b2ee65b3468610936af30d4ec8fdf3da29f32a262a30f093ffb"
+    ],
+    [
+      "joint_rewire",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "416644608e0092da717890dbab81c83c3a72194d9d782aa4128df8fe0b7d1777",
+      "51f71cf0a12780b46b783c20595e81a4f3589937423b77743b5a9d28341e6051",
+      "416644608e0092da717890dbab81c83c3a72194d9d782aa4128df8fe0b7d1777",
+      "51f71cf0a12780b46b783c20595e81a4f3589937423b77743b5a9d28341e6051"
+    ],
+    [
+      "multibody_insert",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "303e3daf1b785ac16f567ea6f82111692ce6771a78df4297eae72e7e72417589",
+      "e62fa0729e25c0ef00440d27ef38392a54bb8808db2ac1ca6b9a7a5bcef0554a",
+      "303e3daf1b785ac16f567ea6f82111692ce6771a78df4297eae72e7e72417589",
+      "e62fa0729e25c0ef00440d27ef38392a54bb8808db2ac1ca6b9a7a5bcef0554a"
+    ],
+    [
+      "multibody_insert",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "0616aa27972b2b6dfb2b783456930a5c0f58f0382026c7fee16255666195dc9a",
+      "80fd032839a7de74d7a97cdf1d78fcef30bb147e7c523098da1f9056c1bb10f3",
+      "0616aa27972b2b6dfb2b783456930a5c0f58f0382026c7fee16255666195dc9a",
+      "80fd032839a7de74d7a97cdf1d78fcef30bb147e7c523098da1f9056c1bb10f3"
+    ],
+    [
+      "multibody_remove",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "f227b88276cb2aa49ea42c59d817d4bc90a743425831dfb287031dceab09fee3",
+      "e779c94bc8d11de67d0a082d81f17744641ea562855145e49e0fefb64b651ad3",
+      "f227b88276cb2aa49ea42c59d817d4bc90a743425831dfb287031dceab09fee3",
+      "e779c94bc8d11de67d0a082d81f17744641ea562855145e49e0fefb64b651ad3"
+    ],
+    [
+      "multibody_remove",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "39eb2793b3c7c0220d0a63a0ac9c8eca35bb9a5480e4006ec143ddfd3847ae3f",
+      "4ff77a82c0d4edb79149b50d37e1b4f3c29807d203d12053b13c23005510bb63",
+      "39eb2793b3c7c0220d0a63a0ac9c8eca35bb9a5480e4006ec143ddfd3847ae3f",
+      "4ff77a82c0d4edb79149b50d37e1b4f3c29807d203d12053b13c23005510bb63"
+    ],
+    [
+      "sleep_after_move",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "7f73853e6ae5f20b52c53a58f85425bf479da4176210202d648dbf8d5916eddd",
+      "8fd78b713ff73bc88f656d47531fec993e6c07e566603d06c308eb42dc558f87",
+      "7f73853e6ae5f20b52c53a58f85425bf479da4176210202d648dbf8d5916eddd",
+      "8fd78b713ff73bc88f656d47531fec993e6c07e566603d06c308eb42dc558f87"
+    ],
+    [
+      "sleep_after_move",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "580b81c6e5fce0e6d3055d824c4645d10be783ba6a1f682c48b654a9a366af16",
+      "865b76c57743a2651cbff12fe06ce3e4370638835dc29a1a5f10c55489c7b6d1",
+      "580b81c6e5fce0e6d3055d824c4645d10be783ba6a1f682c48b654a9a366af16",
+      "865b76c57743a2651cbff12fe06ce3e4370638835dc29a1a5f10c55489c7b6d1"
+    ],
+    [
+      "wake",
+      "completed_step",
+      true,
+      true,
+      true,
+      [],
+      "e31e283c0c8db23e4a6f26a1cbd63bd097d5f745657cafe27c2838fbcc728f3a",
+      "be0231ffd2348b1f79810dab7d06b855bf65f851d9778af034a4c6da3b60e443",
+      "e31e283c0c8db23e4a6f26a1cbd63bd097d5f745657cafe27c2838fbcc728f3a",
+      "be0231ffd2348b1f79810dab7d06b855bf65f851d9778af034a4c6da3b60e443"
+    ],
+    [
+      "wake",
+      "pending_edit",
+      true,
+      true,
+      true,
+      [],
+      "48af42950fbbedc1979ebae76c7e17a1732937d3e7103d1034e4edcd68a90b3b",
+      "71108d1a3d9c97ba7b74ca1467d368498060b8692f1a89b0e8a06d9db0633e8f",
+      "48af42950fbbedc1979ebae76c7e17a1732937d3e7103d1034e4edcd68a90b3b",
+      "71108d1a3d9c97ba7b74ca1467d368498060b8692f1a89b0e8a06d9db0633e8f"
+    ]
+  ],
+  "pairs_compared": 54,
+  "different_original_endpoints": 6,
+  "all_before_edit_observations_equal": true,
+  "all_full_reports_match_windows": true,
+  "differences": [
+    {
+      "case": "joint_disable_get_mut",
+      "capture_boundary": "completed_step",
+      "delayed_stimulus": "At continuation step61, impulse(0.05,0) wakes logical body1 if it remains present.",
+      "changed_observation_keys": [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions"
+      ],
+      "old_original": {
+        "a_b_same_island": true,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": false
+          }
+        ],
+        "island_partitions": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "new_original": {
+        "a_b_same_island": false,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": false
+          }
+        ],
+        "island_partitions": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "readable_old_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": false,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "readable_new_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": true,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "joint_disable_get_mut",
+      "capture_boundary": "pending_edit",
+      "delayed_stimulus": "At continuation step61, impulse(0.05,0) wakes logical body1 if it remains present.",
+      "changed_observation_keys": [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions"
+      ],
+      "old_original": {
+        "a_b_same_island": true,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": false
+          }
+        ],
+        "island_partitions": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "new_original": {
+        "a_b_same_island": false,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": false
+          }
+        ],
+        "island_partitions": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "readable_old_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": false,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "readable_new_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": true,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "joint_disable_iter_mut",
+      "capture_boundary": "completed_step",
+      "delayed_stimulus": "At continuation step61, impulse(0.05,0) wakes logical body1 if it remains present.",
+      "changed_observation_keys": [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions"
+      ],
+      "old_original": {
+        "a_b_same_island": true,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": false
+          }
+        ],
+        "island_partitions": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "new_original": {
+        "a_b_same_island": false,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": false
+          }
+        ],
+        "island_partitions": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "readable_old_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": false,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "readable_new_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": true,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "joint_disable_iter_mut",
+      "capture_boundary": "pending_edit",
+      "delayed_stimulus": "At continuation step61, impulse(0.05,0) wakes logical body1 if it remains present.",
+      "changed_observation_keys": [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions"
+      ],
+      "old_original": {
+        "a_b_same_island": true,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": false
+          }
+        ],
+        "island_partitions": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "new_original": {
+        "a_b_same_island": false,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": false
+          }
+        ],
+        "island_partitions": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "readable_old_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": false,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "readable_new_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": true,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "joint_enable_get_mut",
+      "capture_boundary": "completed_step",
+      "delayed_stimulus": "At continuation step61, impulse(0.05,0) wakes logical body1 if it remains present.",
+      "changed_observation_keys": [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions",
+        "query_hits"
+      ],
+      "old_original": {
+        "a_b_same_island": false,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": true
+          }
+        ],
+        "island_partitions": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "new_original": {
+        "a_b_same_island": true,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3210700704,
+              1073741824,
+              1065353216,
+              0,
+              1040343350,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1066421296,
+              1073741824,
+              1065353216,
+              0,
+              1040343350,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": true
+          }
+        ],
+        "island_partitions": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [
+            101
+          ],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "readable_old_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": true,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "readable_new_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.8726749420166016,
+            2.0,
+            1.0,
+            0.0,
+            0.1273239552974701,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": false,
+          "pose_velocity": [
+            1.1273250579833984,
+            2.0,
+            1.0,
+            0.0,
+            0.1273239552974701,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "joint_enable_get_mut",
+      "capture_boundary": "pending_edit",
+      "delayed_stimulus": "At continuation step61, impulse(0.05,0) wakes logical body1 if it remains present.",
+      "changed_observation_keys": [
+        "a_b_same_island",
+        "bodies",
+        "island_partitions",
+        "query_hits"
+      ],
+      "old_original": {
+        "a_b_same_island": false,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3208564624,
+              1073741824,
+              1065353216,
+              0,
+              1048731958,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1065353216,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": true
+          }
+        ],
+        "island_partitions": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "new_original": {
+        "a_b_same_island": true,
+        "a_c_same_island": false,
+        "bodies": [
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 1,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              3210700704,
+              1073741824,
+              1065353216,
+              0,
+              1040343350,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 2,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1066421296,
+              1073741824,
+              1065353216,
+              0,
+              1040343350,
+              0,
+              0
+            ],
+            "sleeping": false
+          },
+          {
+            "colliders": 1,
+            "dynamic": true,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 3,
+            "mass_bits": 1044975579,
+            "pose_velocity_bits": [
+              1084227584,
+              1073741824,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": true
+          },
+          {
+            "colliders": 1,
+            "dynamic": false,
+            "enabled": true,
+            "force_bits": [
+              0,
+              0,
+              0
+            ],
+            "id": 4,
+            "mass_bits": 1090519040,
+            "pose_velocity_bits": [
+              0,
+              3212836864,
+              1065353216,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sleeping": false
+          }
+        ],
+        "impulse_joints": [
+          {
+            "body1": 1,
+            "body2": 2,
+            "enabled": true
+          }
+        ],
+        "island_partitions": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "query_hits": [
+          [
+            101
+          ],
+          [
+            102
+          ],
+          [
+            103
+          ],
+          [
+            104
+          ],
+          []
+        ]
+      },
+      "readable_old_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.7453546524047852,
+            2.0,
+            1.0,
+            0.0,
+            0.2546479105949402,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": true,
+          "pose_velocity": [
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "readable_new_bodies": [
+        {
+          "id": 1,
+          "sleeping": false,
+          "pose_velocity": [
+            -0.8726749420166016,
+            2.0,
+            1.0,
+            0.0,
+            0.1273239552974701,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 2,
+          "sleeping": false,
+          "pose_velocity": [
+            1.1273250579833984,
+            2.0,
+            1.0,
+            0.0,
+            0.1273239552974701,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 3,
+          "sleeping": true,
+          "pose_velocity": [
+            5.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": 4,
+          "sleeping": false,
+          "pose_velocity": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

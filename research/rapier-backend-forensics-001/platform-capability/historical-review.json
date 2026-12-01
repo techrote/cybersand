@@ -1,0 +1,49 @@
+{
+  "schema": "cybersand-rapier-platform-historical-review/v1",
+  "reviewed_utc": "2026-12-01T01:53:05.773639+00:00",
+  "source_result": "results.json",
+  "source_result_sha256": "4e2a18df9cf2a686bcd362937eb318474dcf11abba2cd7ce497e6da2f81c1723",
+  "historical_verdict_preserved": "OBSERVED_FAILURE",
+  "reviewed_classification": "RESOURCE_BLOCKED",
+  "native_runs_retained": 8,
+  "native_digests": [
+    "21f0cccee30b7cfe"
+  ],
+  "latest_uncompleted_commands": [
+    {
+      "command": "wasm_deterministic_build",
+      "exit_code": 101,
+      "resource_diagnostic": "SIGKILL",
+      "raw_output_sha256": "f07ad42106a852c53cfe6d3b7c183843d53be339c2dea8f99c202ed82499e87c"
+    },
+    {
+      "command": "wasm_simd128_deterministic_build",
+      "exit_code": 101,
+      "resource_diagnostic": "SIGKILL",
+      "raw_output_sha256": "19db8428e6531b21e69d766fc31e12033a8643af8a7b85523fbc96cb6c762fbe"
+    },
+    {
+      "command": "wasm_parallel_deterministic_build",
+      "exit_code": 101,
+      "resource_diagnostic": "SIGKILL",
+      "raw_output_sha256": "4ce22fa1ee0e1319b5bfc356e2cdb4d784276288fc9a73863bd5f3201d4e4b99"
+    },
+    {
+      "command": "windows_msvc_typecheck",
+      "exit_code": 101,
+      "resource_diagnostic": "SIGKILL",
+      "raw_output_sha256": "2c96a1844f8dc9419fe52671b8e17a63693f2d888e60f94ac28094916c75d145"
+    }
+  ],
+  "intended_feature_guard": {
+    "exit_code": 101,
+    "diagnostic_observed": true,
+    "raw_output_sha256": "4ed907c1b713ae531852475dd0597b0b55ea4a4c0c003eb8e0fd9e0049c5463e"
+  },
+  "limits": [
+    "No fresh raw-WASM execution or successful MSVC typecheck in this historical result.",
+    "Rapier-only opt0/codegen256 recovery command was prepared but never launched before interruption.",
+    "Native raw logs and original native executables were lost on the first executor restart; structured observations and size/hash receipts survived.",
+    "No historical command outcome or historical result file was rewritten by this review."
+  ]
+}

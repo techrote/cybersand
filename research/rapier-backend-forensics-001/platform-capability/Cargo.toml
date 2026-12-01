@@ -1,0 +1,30 @@
+[package]
+name = "rapier-platform-probe"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "native-probe"
+path = "src/main.rs"
+
+[features]
+default = ["deterministic"]
+deterministic = ["rapier2d/enhanced-determinism"]
+parallel = ["rapier2d/parallel"]
+simd8 = ["rapier2d/simd8"]
+serialize = ["rapier2d/serde-serialize"]
+profiler = ["rapier2d/profiler"]
+
+[dependencies]
+rapier2d = "=0.36.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

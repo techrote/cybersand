@@ -1,0 +1,980 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "date_utc": "2026-12-01T03:33:51.283383+00:00",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "source_sha256": {
+    "Cargo.toml": "0c06a6c5c17d3420bc9c434aa095cd92e8c1fb1fd6813c3ea080d7a31bdbe58c",
+    "Cargo.lock": "09123bf0513b66ea4349850bf8bb4f954c8606badf542c9a0f234da8f3326603",
+    "versions/v035/Cargo.toml": "a935eb8b74b6dc9997193edbe1f2acf9629780812a424c53447d3dc1069ea575",
+    "versions/v036/Cargo.toml": "cd3ca9e40b61a226ee2d6f570c45763a137a63638e46dd49da23d6077b6524c2",
+    "src/main.rs": "c6eeec25a0e0a5011a130e3a34f33566194ee414e2eca2609630ffad9e49762a",
+    "src/fixture_exports.rs": "4e7195c60aaa50b55295694c420e8711e9906f3fa8290eb9d7f16de650e86899",
+    "fixture-manifest.json": "e7f298a4e5270b43d6368f4ac6ec96c934e994e56f75f765b23a8a9accd0632d",
+    "run.py": "d7aa1c7579080c7f293bd3055616cd1776f0d03c838f6c1a35bbee9f8f4eb78f"
+  },
+  "frozen_fixture": {
+    "schema": 1,
+    "frozen_source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+    "frozen_source_path": "research/rapier-backend-forensics-001/version-api/src/main.rs",
+    "frozen_source_sha256": "8b5f1f3a79e1b4186e4293d063816ec329b20ab73239a440afa83e8e2db31390",
+    "baseline_lock_sha256": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+    "expected_added_registry_packages": [
+      {
+        "name": "crossbeam-deque",
+        "version": "0.8.8",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a"
+      },
+      {
+        "name": "crossbeam-epoch",
+        "version": "0.9.21",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d"
+      },
+      {
+        "name": "crossbeam-utils",
+        "version": "0.8.23",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
+      },
+      {
+        "name": "rayon",
+        "version": "1.12.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d"
+      },
+      {
+        "name": "rayon-core",
+        "version": "1.13.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
+      }
+    ],
+    "scope": "Same-version sequential/parallel feature interchange; no core patch or production codec."
+  },
+  "generated_fixture_module_sha256": "05a6803c344bba5425de819d399e25c728ba659fc9e5dae8f863d2fc740bb461",
+  "graph_audit": {
+    "all_existing_versions_sources_checksums_preserved": true,
+    "added_registry_packages": [
+      {
+        "name": "crossbeam-deque",
+        "version": "0.8.8",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a"
+      },
+      {
+        "name": "crossbeam-epoch",
+        "version": "0.9.21",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d"
+      },
+      {
+        "name": "crossbeam-utils",
+        "version": "0.8.23",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
+      },
+      {
+        "name": "rayon",
+        "version": "1.12.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d"
+      },
+      {
+        "name": "rayon-core",
+        "version": "1.13.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
+      }
+    ],
+    "existing_package_edge_changes": [
+      {
+        "name": "forensics-version-035",
+        "version": "0.35.1",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "forensics-version-036",
+        "version": "0.36.1",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "parry2d",
+        "version": "0.30.2",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "parry2d",
+        "version": "0.31.1",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.35.1",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.36.1",
+        "added_dependency": "rayon"
+      }
+    ]
+  },
+  "profile": {
+    "opt_level": 0,
+    "codegen_units": 256,
+    "cargo_jobs": 1,
+    "common": "f32,dim2,default block solver,serde-serialize,enhanced-determinism",
+    "variable": "parallel feature absent/present; global Rayon capacity 1/4 when present",
+    "RUSTFLAGS": null
+  },
+  "scope": "Finite same-version feature-profile snapshot interchange on the recorded host. No four-worker utilization claim, cross-version opaque codec, native/WASM byte exchange or production save guarantee.",
+  "binaries": {
+    "035-sequential": {
+      "sha256": "38c8c9752d7f63344e8078c100ec425377a910e92f8cc01d4e574c8f262bc32e",
+      "bytes": 12989568
+    },
+    "036-sequential": {
+      "sha256": "6f5cb27e764b8942f947d9279b442297de12d7f9f78a3d08090873a4ca9e6c7f",
+      "bytes": 18048064
+    },
+    "035-parallel": {
+      "sha256": "644d0261f0dd103c3bd44672c1c9ac620377dcc7a503d7e75e1433b7ea3e29b3",
+      "bytes": 16641032
+    },
+    "036-parallel": {
+      "sha256": "819f6e8380d97ea7e91bb7595cc231f7fb000f064b1457baa0206544ba1d8ca7",
+      "bytes": 23440488
+    }
+  },
+  "all_processes_completed": true,
+  "all_specimens_completed": true,
+  "all_replays_exact": true,
+  "receipt_sha256": "6cdbe9d1833357ad43a7baf63f4f70c4e3a8aa31c996bd20b99daec169bed13b",
+  "compactor_sha256": "0925485052e68f8e9a1a90c7a1bf05bda9ab37f3b5da2aa2ff7ae0b6d6705680",
+  "process_count": 28,
+  "failed_processes": {},
+  "build_processes": {
+    "build-sequential": {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--workspace"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 1200,
+      "elapsed_seconds": 62.073450566,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "beab5d628f8f618c74e89f8c02c99d288e6a82bc9e221a278c065a031d423774"
+    },
+    "build-parallel": {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--workspace",
+        "--features",
+        "forensics-version-035/parallel,forensics-version-036/parallel"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 1200,
+      "elapsed_seconds": 32.394830138,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "80fe857fe424a9d1f9dca298fe1d37ce6f009905cf9c83dc0fe2cc2ae45e44c2"
+    }
+  },
+  "artifact_custody": {
+    "run_id": 46569375383,
+    "job_id": 142376371779,
+    "attempt": 1,
+    "source_commit": "45579f4322a2b24ad8c888f02be0940b1176e9e5",
+    "source_tree": "cb9e970b3de934b5cae1cec57b6acede4597d851",
+    "artifact": {
+      "id": 15450295285,
+      "name": "rapier-forensics-feature-crossing-46569375383-1",
+      "size_in_bytes": 463689,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15450295285",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15450295285/zip",
+      "expired": false,
+      "created_at": "2026-12-01T03:35:32Z",
+      "expires_at": "2027-03-01T03:33:17Z",
+      "updated_at": "2026-12-01T03:35:32Z",
+      "digest": "sha256:781d6c1d17b8ca6151d755e46a27f01fefd14aa0e0c058fb9297d11ee7023191",
+      "workflow_run": {
+        "id": 46569375383,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "research/rapier-backend-forensics-001",
+        "head_sha": "45579f4322a2b24ad8c888f02be0940b1176e9e5"
+      }
+    },
+    "download_sha256_verified": "781d6c1d17b8ca6151d755e46a27f01fefd14aa0e0c058fb9297d11ee7023191",
+    "download_bytes_verified": 463689
+  },
+  "hosted_provenance": {
+    "schema": "rapier-backend-forensics-hosted-provenance/v1",
+    "created_utc": "2026-12-01T03:33:51.205355+00:00",
+    "lane": "version-api",
+    "source_commit": "45579f4322a2b24ad8c888f02be0940b1176e9e5",
+    "source_tree": "cb9e970b3de934b5cae1cec57b6acede4597d851",
+    "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.10 (main, Apr  8 2025, 22:38:13) [GCC 13.3.0]",
+    "logical_cpus": 4,
+    "environment": {
+      "GITHUB_REPOSITORY": "techrote/cybersand",
+      "GITHUB_RUN_ID": "46569375383",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_WORKFLOW": "Rapier forensics snapshot feature crossing",
+      "GITHUB_WORKFLOW_REF": "techrote/cybersand/.github/workflows/rapier-forensics-feature-crossing.yml@refs/heads/research/rapier-backend-forensics-001",
+      "GITHUB_WORKFLOW_SHA": "45579f4322a2b24ad8c888f02be0940b1176e9e5",
+      "RUNNER_OS": "Linux",
+      "RUNNER_ARCH": "X64",
+      "ImageOS": "ubuntu24",
+      "ImageVersion": "20261122.23.1",
+      "RUSTUP_TOOLCHAIN": "1.100.1"
+    },
+    "source_sha256": {
+      "research/rapier-backend-forensics-001/ci_receipt.py": "9a639897f4b73304363d66cd6007b743cd24007b7aceb0fbb1f155a8041d7c66",
+      "research/rapier-backend-forensics-001/version-api/Cargo.lock": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+      "research/rapier-backend-forensics-001/version-api/Cargo.toml": "64b9d8df87de0c2467bc7b3238ee94570bcb8d71691f28e3a6bdae0db11d7e86",
+      "research/rapier-backend-forensics-001/version-api/README.md": "edb4a26586643868758ad2c671d1774c3888f74b8c122ba72399e4334167c591",
+      "research/rapier-backend-forensics-001/version-api/analyze_hosted.py": "7790c2c3bf804a97aaec0152aff02c4d2449290f644e406a9fd337a9967e4499",
+      "research/rapier-backend-forensics-001/version-api/audit_sources.py": "ecba7960d852a044b94b49ffba8143728fc5b51f1bd5e1398e418dd21419a31c",
+      "research/rapier-backend-forensics-001/version-api/cross-version-endpoints.json": "faf7a5b4add523ff686ea51177ae6e0bfcc3b3428aef4e641ddc34de3f70c775",
+      "research/rapier-backend-forensics-001/version-api/evidence.json": "957221c3004d42df93918176e3f673c81681a6a4d25008b5d5d6d29737b14d69",
+      "research/rapier-backend-forensics-001/version-api/execution-provenance.json": "8cb4ae0aa62d271b7b1961ede77d09926456778a395ab694851effdc4ed41fc1",
+      "research/rapier-backend-forensics-001/version-api/hosted-comparison.json": "5e0c623a910bac9a7c52512a922a01e707d3e54d84c4bb4dc7f362c7896ccb6c",
+      "research/rapier-backend-forensics-001/version-api/native-binary-preservation.json": "8211ed272961263fb7036899b641b3966b6bc86193c6c161efa099476abd2ddb",
+      "research/rapier-backend-forensics-001/version-api/pending-state/Cargo.lock": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+      "research/rapier-backend-forensics-001/version-api/pending-state/Cargo.toml": "408aebeac03c1c593cc8617cacf0f35560052e6d2124e94ecb622595900b36bd",
+      "research/rapier-backend-forensics-001/version-api/pending-state/README.md": "a9e0c3e48dbca549e58a78cefeb1be72060c3c2456c977482caccb3620ce3993",
+      "research/rapier-backend-forensics-001/version-api/pending-state/apparatus-history.json": "7cf99d39addd01c32ef75c59722bebfad34cb5595b83c21b739cda96b875fc0d",
+      "research/rapier-backend-forensics-001/version-api/pending-state/apparatus-initial-to-qualified.patch": "00ee6d351653e190b19fd4c981abba6fec6d4a72edfd7622e250d58cb49bd768",
+      "research/rapier-backend-forensics-001/version-api/pending-state/compact.py": "6af7f03389d6d85e68ab0023099f029ba58b1189af9be4e27afe2bff4b2c6997",
+      "research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-linux.json": "23dd17b232fc6c9c1258357fb8e4344a3a66f76cb5e57e1b2e916ca2c3deef04",
+      "research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-windows.json": "40e3c86fc0d19970263b22a2857be9f9519792c28d8b40cd00ea0aa6a22291a0",
+      "research/rapier-backend-forensics-001/version-api/pending-state/evidence-local-linux.json": "2b49549ffca0cfd5e5bc63fc46f4885d73a781293e85cd82b39391c304661444",
+      "research/rapier-backend-forensics-001/version-api/pending-state/run.py": "28d97c522a62d2411f1f5451c9573fffe9bccb6bce1a630c8879ca2a355fbedc",
+      "research/rapier-backend-forensics-001/version-api/pending-state/src/dispatcher.rs": "d35e6561d2e13720e0f57b256f4d8416bdfefdc8c7225a0082a0e461f49ff785",
+      "research/rapier-backend-forensics-001/version-api/pending-state/src/main.rs": "bc848cc6a8a4f0bcd4d965097c5ad35decf5081d4afdce7ba689aeacab9e2972",
+      "research/rapier-backend-forensics-001/version-api/pending-state/versions/v035/Cargo.toml": "f81fc63e8f70aec4395d1d33d4d568c42d64f437a55ab7e7b1decc5b0298c45a",
+      "research/rapier-backend-forensics-001/version-api/pending-state/versions/v036/Cargo.toml": "aeb01f119a5c29e1ff9e0d772f73b96f720cb21db5bc33bc451dcdf5bdc937c5",
+      "research/rapier-backend-forensics-001/version-api/run.py": "e9fc6b996a06e85debe6a047cbf3c378243e10f5a4947faddd9a7ab0571a1567",
+      "research/rapier-backend-forensics-001/version-api/source-audit.json": "4b723609d77541e786a06bb9b3e954bd3381c908bc258f9f64a0237dd2244ed0",
+      "research/rapier-backend-forensics-001/version-api/src/main.rs": "8b5f1f3a79e1b4186e4293d063816ec329b20ab73239a440afa83e8e2db31390",
+      "research/rapier-backend-forensics-001/version-api/versions/v035/Cargo.toml": "ad280fdfa80aa6f317e2e6df780e722fdf3738f99389355b834104ae827f3fe8",
+      "research/rapier-backend-forensics-001/version-api/versions/v036/Cargo.toml": "a9327e220e678529309f0241b1d423e20671df87dc0a10b31e9280d019f626f7",
+      "research/rapier-backend-forensics-001/version-api/zero-dt-candidate-evidence.json": "6b36744681a52611f16a546fd0bbb3cb6c6fd1932d9e13d5de35fe9e2981799b"
+    },
+    "scope": "Hosted raw-core or isolated addon research; no production or physical-owner acceptance"
+  },
+  "activated_core_features": {
+    "sequential": [
+      {
+        "name": "parry2d",
+        "version": "0.30.2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": [
+          "alloc",
+          "dim2",
+          "downcast-rs",
+          "ena",
+          "enhanced-determinism",
+          "f32",
+          "hashbrown",
+          "indexmap",
+          "required-features",
+          "serde",
+          "serde-serialize",
+          "serde_arrays",
+          "slab",
+          "smallvec",
+          "std"
+        ]
+      },
+      {
+        "name": "parry2d",
+        "version": "0.31.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": [
+          "alloc",
+          "dim2",
+          "downcast-rs",
+          "ena",
+          "enhanced-determinism",
+          "f32",
+          "hashbrown",
+          "indexmap",
+          "required-features",
+          "serde",
+          "serde-serialize",
+          "serde_arrays",
+          "slab",
+          "smallvec",
+          "spade",
+          "std"
+        ]
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.35.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": [
+          "alloc",
+          "block-solver",
+          "default",
+          "dim2",
+          "enhanced-determinism",
+          "f32",
+          "serde-serialize",
+          "std"
+        ]
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.36.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": [
+          "alloc",
+          "block-solver",
+          "default",
+          "dim2",
+          "enhanced-determinism",
+          "f32",
+          "serde-serialize",
+          "std"
+        ]
+      }
+    ],
+    "parallel": [
+      {
+        "name": "parry2d",
+        "version": "0.30.2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": [
+          "alloc",
+          "dim2",
+          "downcast-rs",
+          "ena",
+          "enhanced-determinism",
+          "f32",
+          "hashbrown",
+          "indexmap",
+          "parallel",
+          "rayon",
+          "required-features",
+          "serde",
+          "serde-serialize",
+          "serde_arrays",
+          "slab",
+          "smallvec",
+          "std"
+        ]
+      },
+      {
+        "name": "parry2d",
+        "version": "0.31.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": [
+          "alloc",
+          "dim2",
+          "downcast-rs",
+          "ena",
+          "enhanced-determinism",
+          "f32",
+          "hashbrown",
+          "indexmap",
+          "parallel",
+          "rayon",
+          "required-features",
+          "serde",
+          "serde-serialize",
+          "serde_arrays",
+          "slab",
+          "smallvec",
+          "spade",
+          "std"
+        ]
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.35.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": [
+          "alloc",
+          "block-solver",
+          "default",
+          "dim2",
+          "enhanced-determinism",
+          "f32",
+          "parallel",
+          "serde-serialize",
+          "std"
+        ]
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.36.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": [
+          "alloc",
+          "block-solver",
+          "default",
+          "dim2",
+          "enhanced-determinism",
+          "f32",
+          "parallel",
+          "serde-serialize",
+          "std"
+        ]
+      },
+      {
+        "name": "rayon",
+        "version": "1.12.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": []
+      },
+      {
+        "name": "rayon-core",
+        "version": "1.13.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "features": []
+      }
+    ]
+  },
+  "captures": [
+    {
+      "version": "035",
+      "profile": "sequential",
+      "ownership": {
+        "caller_rayon_worker_index": null,
+        "dedicated_pipeline_pool": false,
+        "global_worker_capacity": null,
+        "parallel_feature": false,
+        "profile": "sequential"
+      },
+      "warmup_steps": 96,
+      "continuation_steps": 240,
+      "snapshot_bytes": 7668,
+      "files": {
+        "world-trace.bin": {
+          "sha256": "2be72ce4c96232503e8f721bb394dd30b7e75713962ea764480be31b3cf79e7a",
+          "bytes": 1838871
+        },
+        "body-trace.json": {
+          "sha256": "d7c2bba6d67149957d58dda62acd8ec3dc6b21623e623538e6f436b2a080ab9f",
+          "bytes": 281987
+        },
+        "world.bin": {
+          "sha256": "57309c678df1a9d39a2631802fdad404a6fba8dc5ca6d9b7545b7bb04d70d02a",
+          "bytes": 7668
+        },
+        "capture.json": {
+          "sha256": "e407b8ec02286aeb69db761c3bf518ca9dc15c0f72eeef06cf9b7fb488209156",
+          "bytes": 4794
+        }
+      },
+      "all_capture_file_identities_verified": true
+    },
+    {
+      "version": "036",
+      "profile": "sequential",
+      "ownership": {
+        "caller_rayon_worker_index": null,
+        "dedicated_pipeline_pool": false,
+        "global_worker_capacity": null,
+        "parallel_feature": false,
+        "profile": "sequential"
+      },
+      "warmup_steps": 96,
+      "continuation_steps": 240,
+      "snapshot_bytes": 7980,
+      "files": {
+        "world-trace.bin": {
+          "sha256": "780e2f9ae0aa9ce035a2bf26a7c2fa4f1057d126ded3d055ee6b869d976c9948",
+          "bytes": 1913751
+        },
+        "body-trace.json": {
+          "sha256": "d7c2bba6d67149957d58dda62acd8ec3dc6b21623e623538e6f436b2a080ab9f",
+          "bytes": 281987
+        },
+        "world.bin": {
+          "sha256": "3e3788e8e7e4c80a68a0b9b2c1120193fa8be3d72949ab4b54d9732c61881e6a",
+          "bytes": 7980
+        },
+        "capture.json": {
+          "sha256": "294192454dd2ca72cbcb083cbf5f314a37e3aeeef2a6e75ee9425d84e5fd7316",
+          "bytes": 4794
+        }
+      },
+      "all_capture_file_identities_verified": true
+    },
+    {
+      "version": "035",
+      "profile": "parallel-1",
+      "ownership": {
+        "caller_rayon_worker_index": null,
+        "dedicated_pipeline_pool": false,
+        "global_worker_capacity": 1,
+        "parallel_feature": true,
+        "profile": "parallel-1"
+      },
+      "warmup_steps": 96,
+      "continuation_steps": 240,
+      "snapshot_bytes": 7668,
+      "files": {
+        "world-trace.bin": {
+          "sha256": "2be72ce4c96232503e8f721bb394dd30b7e75713962ea764480be31b3cf79e7a",
+          "bytes": 1838871
+        },
+        "body-trace.json": {
+          "sha256": "d7c2bba6d67149957d58dda62acd8ec3dc6b21623e623538e6f436b2a080ab9f",
+          "bytes": 281987
+        },
+        "world.bin": {
+          "sha256": "57309c678df1a9d39a2631802fdad404a6fba8dc5ca6d9b7545b7bb04d70d02a",
+          "bytes": 7668
+        },
+        "capture.json": {
+          "sha256": "88898350292151da3bd52a3b169ad55d4ff322221d313394576eb89554cd6c43",
+          "bytes": 4790
+        }
+      },
+      "all_capture_file_identities_verified": true
+    },
+    {
+      "version": "035",
+      "profile": "parallel-4",
+      "ownership": {
+        "caller_rayon_worker_index": null,
+        "dedicated_pipeline_pool": false,
+        "global_worker_capacity": 4,
+        "parallel_feature": true,
+        "profile": "parallel-4"
+      },
+      "warmup_steps": 96,
+      "continuation_steps": 240,
+      "snapshot_bytes": 7668,
+      "files": {
+        "world-trace.bin": {
+          "sha256": "2be72ce4c96232503e8f721bb394dd30b7e75713962ea764480be31b3cf79e7a",
+          "bytes": 1838871
+        },
+        "body-trace.json": {
+          "sha256": "d7c2bba6d67149957d58dda62acd8ec3dc6b21623e623538e6f436b2a080ab9f",
+          "bytes": 281987
+        },
+        "world.bin": {
+          "sha256": "57309c678df1a9d39a2631802fdad404a6fba8dc5ca6d9b7545b7bb04d70d02a",
+          "bytes": 7668
+        },
+        "capture.json": {
+          "sha256": "53bce30760e2be2d2b950bcf19a957db695f86f6e6f017f7223553e32e62d17b",
+          "bytes": 4790
+        }
+      },
+      "all_capture_file_identities_verified": true
+    },
+    {
+      "version": "036",
+      "profile": "parallel-1",
+      "ownership": {
+        "caller_rayon_worker_index": null,
+        "dedicated_pipeline_pool": false,
+        "global_worker_capacity": 1,
+        "parallel_feature": true,
+        "profile": "parallel-1"
+      },
+      "warmup_steps": 96,
+      "continuation_steps": 240,
+      "snapshot_bytes": 7980,
+      "files": {
+        "world-trace.bin": {
+          "sha256": "780e2f9ae0aa9ce035a2bf26a7c2fa4f1057d126ded3d055ee6b869d976c9948",
+          "bytes": 1913751
+        },
+        "body-trace.json": {
+          "sha256": "d7c2bba6d67149957d58dda62acd8ec3dc6b21623e623538e6f436b2a080ab9f",
+          "bytes": 281987
+        },
+        "world.bin": {
+          "sha256": "3e3788e8e7e4c80a68a0b9b2c1120193fa8be3d72949ab4b54d9732c61881e6a",
+          "bytes": 7980
+        },
+        "capture.json": {
+          "sha256": "add2c682368ef374f770fdc85baff54466655f6fc68baa71fcc7143be782924e",
+          "bytes": 4790
+        }
+      },
+      "all_capture_file_identities_verified": true
+    },
+    {
+      "version": "036",
+      "profile": "parallel-4",
+      "ownership": {
+        "caller_rayon_worker_index": null,
+        "dedicated_pipeline_pool": false,
+        "global_worker_capacity": 4,
+        "parallel_feature": true,
+        "profile": "parallel-4"
+      },
+      "warmup_steps": 96,
+      "continuation_steps": 240,
+      "snapshot_bytes": 7980,
+      "files": {
+        "world-trace.bin": {
+          "sha256": "780e2f9ae0aa9ce035a2bf26a7c2fa4f1057d126ded3d055ee6b869d976c9948",
+          "bytes": 1913751
+        },
+        "body-trace.json": {
+          "sha256": "d7c2bba6d67149957d58dda62acd8ec3dc6b21623e623538e6f436b2a080ab9f",
+          "bytes": 281987
+        },
+        "world.bin": {
+          "sha256": "3e3788e8e7e4c80a68a0b9b2c1120193fa8be3d72949ab4b54d9732c61881e6a",
+          "bytes": 7980
+        },
+        "capture.json": {
+          "sha256": "e6ea61c432ec1d6cb33c5fc93326dd763c253061688a2378ea410eb189b70498",
+          "bytes": 4790
+        }
+      },
+      "all_capture_file_identities_verified": true
+    }
+  ],
+  "producer_equivalence": {
+    "035": {
+      "world.bin": true,
+      "world-trace.bin": true,
+      "body-trace.json": true
+    },
+    "036": {
+      "world.bin": true,
+      "world-trace.bin": true,
+      "body-trace.json": true
+    }
+  },
+  "replay_columns": [
+    "version",
+    "producer",
+    "consumer",
+    "same_profile_control",
+    "decode_ok",
+    "immediate_serialized_bytes_equal",
+    "initial_body_observations_equal",
+    "steps",
+    "first_body_difference_step",
+    "first_serialized_difference_step",
+    "consumer_global_worker_capacity",
+    "consumer_caller_rayon_worker_index",
+    "consumer_dedicated_pipeline_pool",
+    "report_sha256"
+  ],
+  "replay_rows": [
+    [
+      "035",
+      "sequential",
+      "sequential",
+      true,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      null,
+      null,
+      false,
+      "3e91af117a5ca43a6f77486f2dd4a37bd591d24e47bc0d9fbaf3ef0644acf779"
+    ],
+    [
+      "035",
+      "sequential",
+      "parallel-1",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      1,
+      null,
+      false,
+      "8725dae3cec8cb539361fffdd76ed7202cdda590c947fed0fb446862cffa8a23"
+    ],
+    [
+      "035",
+      "sequential",
+      "parallel-4",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      4,
+      null,
+      false,
+      "8f8df484ce034628fc861e0d893b8c5eb41302b149de4ed3681edc16140339c5"
+    ],
+    [
+      "035",
+      "parallel-1",
+      "sequential",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      null,
+      null,
+      false,
+      "abe7cb0683f1c656aaa8ee12d79f0ab6f474b089407492708f76d55378f90e20"
+    ],
+    [
+      "035",
+      "parallel-1",
+      "parallel-1",
+      true,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      1,
+      null,
+      false,
+      "c39c9a3d374e87a9506dfd783599ac34c42c1fa99e8381d161a831f9b7cd2d22"
+    ],
+    [
+      "035",
+      "parallel-1",
+      "parallel-4",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      4,
+      null,
+      false,
+      "8fcb60daa61b4e81bf5c58b7f01e9af8ffb5221a9e439d6f811ece587819e6d2"
+    ],
+    [
+      "035",
+      "parallel-4",
+      "sequential",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      null,
+      null,
+      false,
+      "a941f9e5c6835b439679e16be54483c30c9acab69e0c6681c20aca46a17cb4f9"
+    ],
+    [
+      "035",
+      "parallel-4",
+      "parallel-1",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      1,
+      null,
+      false,
+      "f4214f0945ee4c968a0ea8ae9f2453ba4117c3da5aaa96ee6de6a791a3de8cd9"
+    ],
+    [
+      "035",
+      "parallel-4",
+      "parallel-4",
+      true,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      4,
+      null,
+      false,
+      "3862a1a18b8e60a01e971f6aaf1c3aab8e9c3de3366ddb67e7552ef95d90a00a"
+    ],
+    [
+      "036",
+      "sequential",
+      "sequential",
+      true,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      null,
+      null,
+      false,
+      "a0225823f6ec6709e9638187673cc75930305837a455a3c09a3088ba0e620b54"
+    ],
+    [
+      "036",
+      "sequential",
+      "parallel-1",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      1,
+      null,
+      false,
+      "cdf42551bd950d6af90b27648a2262e2ddc7d2adec92415925af0d60cc7d5e41"
+    ],
+    [
+      "036",
+      "sequential",
+      "parallel-4",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      4,
+      null,
+      false,
+      "ab2489277a6ecac55c5bf71da047ac3e76f048cb132c9d57ae78d4c27d6c181b"
+    ],
+    [
+      "036",
+      "parallel-1",
+      "sequential",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      null,
+      null,
+      false,
+      "ad569d4228e39e3bf14264612eaa824348705b3f06abe40aa0ac72925aebcdd8"
+    ],
+    [
+      "036",
+      "parallel-1",
+      "parallel-1",
+      true,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      1,
+      null,
+      false,
+      "190da4625422443cc5fee89359b974a4e08dcc60ce0b23debea600c280b9f2e8"
+    ],
+    [
+      "036",
+      "parallel-1",
+      "parallel-4",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      4,
+      null,
+      false,
+      "3fab9fcf6d5350c3bb2987387f86e097a1412ad456554bd86881ea611ae7e74a"
+    ],
+    [
+      "036",
+      "parallel-4",
+      "sequential",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      null,
+      null,
+      false,
+      "08ea7e6f2305a6128f83de3ffb81d85c4d98c902321292a128f92c57939b9147"
+    ],
+    [
+      "036",
+      "parallel-4",
+      "parallel-1",
+      false,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      1,
+      null,
+      false,
+      "10f87d0c0ea5eab7222ce05f0ef6b5edc32bc8c1fe75136d3682ddbf259c1f1e"
+    ],
+    [
+      "036",
+      "parallel-4",
+      "parallel-4",
+      true,
+      true,
+      true,
+      true,
+      240,
+      null,
+      null,
+      4,
+      null,
+      false,
+      "d2e97cfcdc7a2d805cb55f97ef538b02d7216ebfe56d99911e59af2cc825e6e5"
+    ]
+  ],
+  "negative_details": [],
+  "counts": {
+    "captures": 6,
+    "replays": 18,
+    "same_profile_controls": 6,
+    "cross_profile_replays": 12
+  },
+  "all_replay_report_identities_verified": true,
+  "interpretation": "These results compare the six captured worlds and all recorded 240-step reference frames. Worker counts identify configured global capacity, not utilized solver workers. No pending-edit, stale-cache, arbitrary-scene, cross-version opaque format, or actual native/WASM byte-interchange guarantee is inferred."
+}

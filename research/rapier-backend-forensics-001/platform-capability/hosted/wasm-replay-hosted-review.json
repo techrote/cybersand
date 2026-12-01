@@ -1,0 +1,64 @@
+{
+  "schema": "rapier-platform-hosted-replay-review/v1",
+  "reviewed_utc": "2026-12-01T03:08:16.754479+00:00",
+  "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+  "run_id": 46565889683,
+  "job_id": 142364596846,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46565889683",
+  "artifact_id": 15448150883,
+  "artifact_bytes": 503125,
+  "archive_sha256": "11c68cd9bcafc7fc14668924775f38bd9f301df69d08976c52b6d540d76aba69",
+  "archive_digest_verified": true,
+  "expires_at": "2027-03-01T03:05:01Z",
+  "result_sha256": "752932aad23e81e26858d86bf39e3f68c6b00f9661db381c087ece17e0708658",
+  "provenance_sha256": "57de2cf08f5b2ce2e4293a85cdc9607674261811e931f7e917dcb64d0b4d0b8b",
+  "original_run_id": 46558576271,
+  "original_artifact_id": 15445821378,
+  "replay_verdict": "REPLAY_PASS",
+  "verified_traces": [
+    {
+      "file": "wasm_deterministic_repeat0.trace.json",
+      "bytes": 117873,
+      "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "rows": 768,
+      "equal_to_original_native_trace": true
+    },
+    {
+      "file": "wasm_deterministic_repeat1.trace.json",
+      "bytes": 117873,
+      "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "rows": 768,
+      "equal_to_original_native_trace": true
+    },
+    {
+      "file": "wasm_parallel_deterministic_repeat0.trace.json",
+      "bytes": 117873,
+      "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "rows": 768,
+      "equal_to_original_native_trace": true
+    },
+    {
+      "file": "wasm_parallel_deterministic_repeat1.trace.json",
+      "bytes": 117873,
+      "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "rows": 768,
+      "equal_to_original_native_trace": true
+    },
+    {
+      "file": "wasm_simd128_deterministic_repeat0.trace.json",
+      "bytes": 117873,
+      "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "rows": 768,
+      "equal_to_original_native_trace": true
+    },
+    {
+      "file": "wasm_simd128_deterministic_repeat1.trace.json",
+      "bytes": 117873,
+      "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+      "rows": 768,
+      "equal_to_original_native_trace": true
+    }
+  ],
+  "verdict": "SIX_HOSTED_REPLAY_TRACES_EQUAL_ORIGINAL_NATIVE",
+  "scope": "Six additional executions of the same three original Wasm modules, not six new profiles or rewritten original observations."
+}

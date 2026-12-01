@@ -1,0 +1,20 @@
+--- a/src/dynamics/joint/impulse_joint/impulse_joint_set.rs
++++ b/src/dynamics/joint/impulse_joint/impulse_joint_set.rs
+@@ -53,7 +53,6 @@
+     pub(crate) to_join: HashSet<(RigidBodyHandle, RigidBodyHandle)>,
+     /// Persistent-island connectivity events (joint created/removed/rewired),
+     /// drained at the start of the next timestep, in order.
+-    #[cfg_attr(feature = "serde-serialize", serde(skip))]
+     pub(crate) island_events: Vec<crate::dynamics::ImpulseJointIslandEvent>,
+     /// Bumped by every mutation that can affect the solver's joint constraint assembly (joint
+     /// insertion/removal, mutable joint access, user-changes to a rigid-body with attached joints).
+--- a/src/dynamics/joint/multibody_joint/multibody_joint_set.rs
++++ b/src/dynamics/joint/multibody_joint/multibody_joint_set.rs
+@@ -66,7 +66,6 @@
+     /// the persistent islands refresh each one's internal connectivity chain
+     /// at the start of the next timestep, in order. Ids of *removed*
+     /// multibodies are pushed too (the refresh then only unlinks).
+-    #[cfg_attr(feature = "serde-serialize", serde(skip))]
+     pub(crate) island_chain_events: Vec<MultibodyIndex>,
+     /// Epoch bumped whenever a rigid-body's multibody membership can change
+     /// (multibody joint insertion/removal). Lets the narrow-phase's persistent

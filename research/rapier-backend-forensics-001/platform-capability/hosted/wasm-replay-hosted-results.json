@@ -1,0 +1,424 @@
+{
+  "schema": "cybersand-rapier-wasm-representation-replay/v1",
+  "started_utc": "2026-12-01T03:06:10.910789+00:00",
+  "original_run_id": 46558576271,
+  "original_source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+  "original_result_sha256": "0dc1470fe53a7746e9ca0a71b5df5da0020eef15d43a3363dadf5531d05439c5",
+  "original_verdict": "INCOMPLETE_OR_FAILED",
+  "original_wrapper_sha256": "937f5760406b060d4da2d5ecaf4152669ff088b05c8aee803105add0767727d5",
+  "replay_source_sha256": {
+    "Cargo.toml": "582d9f7befa2e816856380bf2ce91f4a6b27b05c0ca92e5b46089ec51553f401",
+    "Cargo.lock": "1f0bbace832cba6b89f4a4e4a4006d02a035b224bf8b7ef244d877d65dc84693",
+    "src/lib.rs": "46275798a13de9b0e8062caa5fc499b83d1c93b9c60f011708d776239b977a29",
+    "src/main.rs": "f609934ba851a54f6a44a5dd4a3bdf9e2a7a40b819ce7456920ef1b8040c4c6e",
+    "run-wasm.mjs": "aa57e7dee8c4f8635650a4a13c7c4b0cb30ddbdff0d2fe695a6baa5bf8539e6f"
+  },
+  "replay_runner_sha256": "401c778b5651b3c0291b6a680387928c4e45edd230a281fc4a92636474e688a3",
+  "node_executable": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+  "node_executable_sha256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01",
+  "physics_source_and_lock_unchanged": true,
+  "ticks": 768,
+  "commands": [
+    {
+      "label": "node_identity",
+      "argv": [
+        "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+        "-p",
+        "JSON.stringify(process.versions)"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 15,
+      "wall_seconds": 0.025,
+      "raw_output_sha256": "5bfa5890c2ecd4a5f12586e7bf217651c2d943f6ddf2475201c7661cb61ec753",
+      "raw_output_bytes": 511,
+      "node_options_cleared": true
+    },
+    {
+      "label": "wasm_deterministic",
+      "argv": [
+        "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/platform-capability/run-wasm.mjs",
+        "/home/runner/work/_temp/platform-original/work/artifacts/wasm_deterministic.wasm",
+        "768",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 45,
+      "wall_seconds": 0.287,
+      "raw_output_sha256": "c876fc5f27517f6c194941a81b8a7d5614c09b2478ad14af331d16a97b3ef1c7",
+      "raw_output_bytes": 535414,
+      "node_options_cleared": true
+    },
+    {
+      "label": "wasm_simd128_deterministic",
+      "argv": [
+        "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/platform-capability/run-wasm.mjs",
+        "/home/runner/work/_temp/platform-original/work/artifacts/wasm_simd128_deterministic.wasm",
+        "768",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 45,
+      "wall_seconds": 0.253,
+      "raw_output_sha256": "1149f5bce02d2b50cbc1a74b73083be039bf7f543a30c0b2122e0bf3214963a6",
+      "raw_output_bytes": 535430,
+      "node_options_cleared": true
+    },
+    {
+      "label": "wasm_parallel_deterministic",
+      "argv": [
+        "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/platform-capability/run-wasm.mjs",
+        "/home/runner/work/_temp/platform-original/work/artifacts/wasm_parallel_deterministic.wasm",
+        "768",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 45,
+      "wall_seconds": 0.298,
+      "raw_output_sha256": "764b5206c13398771bfc685affb083a99f92a604f00bc4b847bb78168ba255e4",
+      "raw_output_bytes": 535424,
+      "node_options_cleared": true
+    }
+  ],
+  "modules": {
+    "wasm_deterministic": {
+      "sha256": "fdafa9a8bec061aa43c177b9d5fe177f8b8d07f8415380d6f3f615ac081e2eb6",
+      "bytes": 1667012,
+      "original_artifact_receipt": {
+        "bytes": 1667012,
+        "gzip9_bytes": 575927,
+        "sha256": "fdafa9a8bec061aa43c177b9d5fe177f8b8d07f8415380d6f3f615ac081e2eb6"
+      },
+      "runtime_result": {
+        "runtime": "v24.22.3",
+        "module_bytes": 1667012,
+        "imports": [],
+        "target_features": [
+          "+bulk-memory",
+          "+bulk-memory-opt",
+          "+call-indirect-overlong",
+          "+multivalue",
+          "+mutable-globals",
+          "+nontrapping-fptoint",
+          "+reference-types",
+          "+sign-ext"
+        ],
+        "shared_memory": false,
+        "records": [
+          {
+            "repeat": 0,
+            "digest": "21f0cccee30b7cfe",
+            "dynamic_bodies": 128,
+            "ticks": 768,
+            "sleeping_at_end": 125,
+            "query_hits": 768,
+            "finite_values": 1,
+            "allocations": 2972,
+            "reallocations": 609,
+            "peak_live_bytes": 730025,
+            "live_bytes_after_drop": 0,
+            "first_64_tick_allocations": 693,
+            "last_64_tick_allocations": 257,
+            "configured_threads": 0,
+            "parallel_compiled": 0,
+            "deterministic_compiled": 1,
+            "memory_pages_before": 21,
+            "memory_pages_after": 33,
+            "trace_receipt": {
+              "file": "wasm_deterministic_repeat0.trace.json",
+              "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+              "bytes": 117873,
+              "ticks": 768,
+              "valid_and_matches_final_digest": true
+            },
+            "original_trace_sha256_verified": true,
+            "signed_words_in_original_trace": 4927,
+            "matches_original_after_u32_normalization": true,
+            "original_trace_sha256": "65605afec83a4c14d191805c268eeb337106b2ab27be91180c26ffd938e9ca4c"
+          },
+          {
+            "repeat": 1,
+            "digest": "21f0cccee30b7cfe",
+            "dynamic_bodies": 128,
+            "ticks": 768,
+            "sleeping_at_end": 125,
+            "query_hits": 768,
+            "finite_values": 1,
+            "allocations": 2972,
+            "reallocations": 609,
+            "peak_live_bytes": 730025,
+            "live_bytes_after_drop": 0,
+            "first_64_tick_allocations": 693,
+            "last_64_tick_allocations": 257,
+            "configured_threads": 0,
+            "parallel_compiled": 0,
+            "deterministic_compiled": 1,
+            "memory_pages_before": 33,
+            "memory_pages_after": 33,
+            "trace_receipt": {
+              "file": "wasm_deterministic_repeat1.trace.json",
+              "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+              "bytes": 117873,
+              "ticks": 768,
+              "valid_and_matches_final_digest": true
+            },
+            "original_trace_sha256_verified": true,
+            "signed_words_in_original_trace": 4927,
+            "matches_original_after_u32_normalization": true,
+            "original_trace_sha256": "65605afec83a4c14d191805c268eeb337106b2ab27be91180c26ffd938e9ca4c"
+          }
+        ],
+        "current_rayon_threads": 0,
+        "explicit_pool_status": 0
+      }
+    },
+    "wasm_simd128_deterministic": {
+      "sha256": "c7b33d69a8a66ca191998428ad7a959734646ff35bcb483ff64f4347cbfcd81d",
+      "bytes": 1646491,
+      "original_artifact_receipt": {
+        "bytes": 1646491,
+        "gzip9_bytes": 566666,
+        "sha256": "c7b33d69a8a66ca191998428ad7a959734646ff35bcb483ff64f4347cbfcd81d"
+      },
+      "runtime_result": {
+        "runtime": "v24.22.3",
+        "module_bytes": 1646491,
+        "imports": [],
+        "target_features": [
+          "+bulk-memory",
+          "+bulk-memory-opt",
+          "+call-indirect-overlong",
+          "+multivalue",
+          "+mutable-globals",
+          "+nontrapping-fptoint",
+          "+reference-types",
+          "+sign-ext",
+          "+simd128"
+        ],
+        "shared_memory": false,
+        "records": [
+          {
+            "repeat": 0,
+            "digest": "21f0cccee30b7cfe",
+            "dynamic_bodies": 128,
+            "ticks": 768,
+            "sleeping_at_end": 125,
+            "query_hits": 768,
+            "finite_values": 1,
+            "allocations": 2972,
+            "reallocations": 609,
+            "peak_live_bytes": 730025,
+            "live_bytes_after_drop": 0,
+            "first_64_tick_allocations": 693,
+            "last_64_tick_allocations": 257,
+            "configured_threads": 0,
+            "parallel_compiled": 0,
+            "deterministic_compiled": 1,
+            "memory_pages_before": 21,
+            "memory_pages_after": 33,
+            "trace_receipt": {
+              "file": "wasm_simd128_deterministic_repeat0.trace.json",
+              "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+              "bytes": 117873,
+              "ticks": 768,
+              "valid_and_matches_final_digest": true
+            },
+            "original_trace_sha256_verified": true,
+            "signed_words_in_original_trace": 4927,
+            "matches_original_after_u32_normalization": true,
+            "original_trace_sha256": "65605afec83a4c14d191805c268eeb337106b2ab27be91180c26ffd938e9ca4c"
+          },
+          {
+            "repeat": 1,
+            "digest": "21f0cccee30b7cfe",
+            "dynamic_bodies": 128,
+            "ticks": 768,
+            "sleeping_at_end": 125,
+            "query_hits": 768,
+            "finite_values": 1,
+            "allocations": 2972,
+            "reallocations": 609,
+            "peak_live_bytes": 730025,
+            "live_bytes_after_drop": 0,
+            "first_64_tick_allocations": 693,
+            "last_64_tick_allocations": 257,
+            "configured_threads": 0,
+            "parallel_compiled": 0,
+            "deterministic_compiled": 1,
+            "memory_pages_before": 33,
+            "memory_pages_after": 33,
+            "trace_receipt": {
+              "file": "wasm_simd128_deterministic_repeat1.trace.json",
+              "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+              "bytes": 117873,
+              "ticks": 768,
+              "valid_and_matches_final_digest": true
+            },
+            "original_trace_sha256_verified": true,
+            "signed_words_in_original_trace": 4927,
+            "matches_original_after_u32_normalization": true,
+            "original_trace_sha256": "65605afec83a4c14d191805c268eeb337106b2ab27be91180c26ffd938e9ca4c"
+          }
+        ],
+        "current_rayon_threads": 0,
+        "explicit_pool_status": 0
+      }
+    },
+    "wasm_parallel_deterministic": {
+      "sha256": "653d95dc384aea421a8f3630629c6795e1743d0107d212851062b8ededbec370",
+      "bytes": 2160079,
+      "original_artifact_receipt": {
+        "bytes": 2160079,
+        "gzip9_bytes": 675865,
+        "sha256": "653d95dc384aea421a8f3630629c6795e1743d0107d212851062b8ededbec370"
+      },
+      "runtime_result": {
+        "runtime": "v24.22.3",
+        "module_bytes": 2160079,
+        "imports": [],
+        "target_features": [
+          "+bulk-memory",
+          "+bulk-memory-opt",
+          "+call-indirect-overlong",
+          "+multivalue",
+          "+mutable-globals",
+          "+nontrapping-fptoint",
+          "+reference-types",
+          "+sign-ext"
+        ],
+        "shared_memory": false,
+        "records": [
+          {
+            "repeat": 0,
+            "digest": "21f0cccee30b7cfe",
+            "dynamic_bodies": 128,
+            "ticks": 768,
+            "sleeping_at_end": 125,
+            "query_hits": 768,
+            "finite_values": 1,
+            "allocations": 9440,
+            "reallocations": 5701,
+            "peak_live_bytes": 735814,
+            "live_bytes_after_drop": 6120,
+            "first_64_tick_allocations": 1253,
+            "last_64_tick_allocations": 613,
+            "configured_threads": 0,
+            "parallel_compiled": 1,
+            "deterministic_compiled": 1,
+            "memory_pages_before": 22,
+            "memory_pages_after": 34,
+            "trace_receipt": {
+              "file": "wasm_parallel_deterministic_repeat0.trace.json",
+              "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+              "bytes": 117873,
+              "ticks": 768,
+              "valid_and_matches_final_digest": true
+            },
+            "original_trace_sha256_verified": true,
+            "signed_words_in_original_trace": 4927,
+            "matches_original_after_u32_normalization": true,
+            "original_trace_sha256": "65605afec83a4c14d191805c268eeb337106b2ab27be91180c26ffd938e9ca4c"
+          },
+          {
+            "repeat": 1,
+            "digest": "21f0cccee30b7cfe",
+            "dynamic_bodies": 128,
+            "ticks": 768,
+            "sleeping_at_end": 125,
+            "query_hits": 768,
+            "finite_values": 1,
+            "allocations": 9404,
+            "reallocations": 5701,
+            "peak_live_bytes": 735814,
+            "live_bytes_after_drop": 6120,
+            "first_64_tick_allocations": 1217,
+            "last_64_tick_allocations": 613,
+            "configured_threads": 0,
+            "parallel_compiled": 1,
+            "deterministic_compiled": 1,
+            "memory_pages_before": 34,
+            "memory_pages_after": 34,
+            "trace_receipt": {
+              "file": "wasm_parallel_deterministic_repeat1.trace.json",
+              "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+              "bytes": 117873,
+              "ticks": 768,
+              "valid_and_matches_final_digest": true
+            },
+            "original_trace_sha256_verified": true,
+            "signed_words_in_original_trace": 4927,
+            "matches_original_after_u32_normalization": true,
+            "original_trace_sha256": "65605afec83a4c14d191805c268eeb337106b2ab27be91180c26ffd938e9ca4c"
+          }
+        ],
+        "current_rayon_threads": 1,
+        "explicit_pool_status": 2
+      }
+    }
+  },
+  "checks": {
+    "same_node_version": true,
+    "wasm_deterministic_module_identity": true,
+    "wasm_deterministic_two_equal_finite_replays": true,
+    "wasm_deterministic_no_imports_or_shared_memory": true,
+    "wasm_deterministic_binary_unchanged_after_replay": true,
+    "wasm_simd128_deterministic_module_identity": true,
+    "wasm_simd128_deterministic_two_equal_finite_replays": true,
+    "wasm_simd128_deterministic_no_imports_or_shared_memory": true,
+    "wasm_simd128_deterministic_binary_unchanged_after_replay": true,
+    "simd128_declared_by_module": true,
+    "wasm_parallel_deterministic_module_identity": true,
+    "wasm_parallel_deterministic_two_equal_finite_replays": true,
+    "wasm_parallel_deterministic_no_imports_or_shared_memory": true,
+    "wasm_parallel_deterministic_binary_unchanged_after_replay": true,
+    "parallel_is_one_thread_fallback": true,
+    "node_executable_unchanged": true,
+    "wrapper_unchanged": true
+  },
+  "limits": [
+    "Replays the original Wasm binaries; no Rust or native compilation occurs.",
+    "The corrected JS wrapper normalizes returned i32 words with >>> 0.",
+    "Original signed traces and first-campaign verdict are preserved unchanged.",
+    "Raw Node Wasm execution does not qualify a Godot side-module or browser deployment."
+  ],
+  "node_versions": {
+    "node": "24.22.3",
+    "acorn": "8.18.0",
+    "ada": "4.0.0",
+    "amaro": "1.1.11",
+    "ares": "1.34.9",
+    "brotli": "1.2.1",
+    "cldr": "48.0",
+    "icu": "78.3",
+    "llhttp": "9.4.4",
+    "merve": "1.2.2",
+    "modules": "137",
+    "napi": "10",
+    "nbytes": "0.1.4",
+    "ncrypto": "0.0.1",
+    "nghttp2": "1.70.0",
+    "nghttp3": "",
+    "ngtcp2": "",
+    "openssl": "3.5.9",
+    "simdjson": "4.6.11",
+    "simdutf": "6.4.0",
+    "sqlite": "3.54.1",
+    "tz": "2026e",
+    "undici": "7.30.2",
+    "unicode": "17.0",
+    "uv": "1.52.1",
+    "uvwasi": "0.0.23",
+    "v8": "13.6.233.17-node.63",
+    "zlib": "1.3.2.1-motley-285e94b",
+    "zstd": "1.5.7"
+  },
+  "native_reference_digest": "21f0cccee30b7cfe",
+  "verdict": "REPLAY_PASS",
+  "completed_utc": "2026-12-01T03:06:14.304272+00:00"
+}

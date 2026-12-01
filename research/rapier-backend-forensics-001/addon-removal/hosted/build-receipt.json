@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "upstream_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+  "source_repository": "https://github.com/appsinacup/godot-rapier-physics",
+  "profile": "upstream-release",
+  "profile_overrides": {},
+  "features": "serde-serialize,parallel,single-dim2,api-4-7,register-docs",
+  "source_sha256": {
+    "Cargo.lock": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+    "Cargo.toml": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb",
+    "src/bodies/rapier_collision_object_impl.rs": "aabb5b730fc20fa58286f811da5eec8b41a60f0d8afa55822023601f4edd33c8"
+  },
+  "source_fingerprint_files": 99,
+  "source_fingerprint_sha256": "d1544712c1e09a99b1694bb428d53ceaf1f9f01e6707f7bfd71d1ace75b0d358",
+  "patch_sha256": {
+    "anchor-lifetime": "b1fc58172ef49ff98512008a0b676a6aceaca1d7d97ec0c55fa44619ddacec3d",
+    "anchor-and-placement": "639575e94383a10c6cacb7c5ac2135a543d1ef390fae3952e370b17f973acd62",
+    "anchor-placement-refresh": "1c58d46eb0c943d0120fcada67088ab715ada90b836481641d77a6a89f36ab0c"
+  },
+  "variants": [
+    "stock",
+    "anchor-lifetime",
+    "anchor-and-placement",
+    "anchor-placement-refresh"
+  ],
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "started_utc": "2026-12-01T02:11:19.191228+00:00",
+  "stages": [
+    {
+      "name": "stock-build",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "serde-serialize,parallel,single-dim2,api-4-7,register-docs"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 340.657911584,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c87b2af8ffcc143bcf925052f19d2f363a9caf052d4d2601390416d256028263"
+    },
+    {
+      "name": "stock-measure",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.10/x64/bin/python3",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/run.py",
+        "--godot",
+        "/home/runner/work/_temp/rapier-godot/Godot_v4.7-stable_linux.x86_64",
+        "--library",
+        "/home/runner/work/_temp/rapier-addon/output/libgodot_rapier-stock.so",
+        "--output",
+        "/home/runner/work/_temp/rapier-addon/output/stock",
+        "--label",
+        "stock",
+        "--library-origin",
+        "source-build",
+        "--repeat",
+        "3",
+        "--workers",
+        "1,4"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 23.315309832000025,
+      "stdout_sha256": "345eaffd005b6736f1b724c8ace3dc1f6d81dbd274f46a4a599819140eba7499",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "anchor-lifetime-patch-check",
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/anchor-lifetime.patch"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 0.003860059999965415,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "anchor-lifetime-patch-apply",
+      "command": [
+        "git",
+        "apply",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/anchor-lifetime.patch"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 0.0037506770000277356,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "anchor-lifetime-build",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "serde-serialize,parallel,single-dim2,api-4-7,register-docs"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 81.28249937500004,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4b12026b8265e5dc844c374ca8114842f92f93052169df0b078224a4961cd939"
+    },
+    {
+      "name": "anchor-lifetime-measure",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.10/x64/bin/python3",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/run.py",
+        "--godot",
+        "/home/runner/work/_temp/rapier-godot/Godot_v4.7-stable_linux.x86_64",
+        "--library",
+        "/home/runner/work/_temp/rapier-addon/output/libgodot_rapier-anchor-lifetime.so",
+        "--output",
+        "/home/runner/work/_temp/rapier-addon/output/anchor-lifetime",
+        "--label",
+        "anchor-lifetime",
+        "--library-origin",
+        "source-build",
+        "--repeat",
+        "3",
+        "--workers",
+        "1,4"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 24.016487471000005,
+      "stdout_sha256": "06642c4756f5623aeaef8252aeae4c542807c41f92ff8828210f9b34cac0b28b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "anchor-and-placement-patch-check",
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/anchor-and-placement.patch"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 0.003807447999975011,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "anchor-and-placement-patch-apply",
+      "command": [
+        "git",
+        "apply",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/anchor-and-placement.patch"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 0.003693286000043372,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "anchor-and-placement-build",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "serde-serialize,parallel,single-dim2,api-4-7,register-docs"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 81.133249363,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4b12026b8265e5dc844c374ca8114842f92f93052169df0b078224a4961cd939"
+    },
+    {
+      "name": "anchor-and-placement-measure",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.10/x64/bin/python3",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/run.py",
+        "--godot",
+        "/home/runner/work/_temp/rapier-godot/Godot_v4.7-stable_linux.x86_64",
+        "--library",
+        "/home/runner/work/_temp/rapier-addon/output/libgodot_rapier-anchor-and-placement.so",
+        "--output",
+        "/home/runner/work/_temp/rapier-addon/output/anchor-and-placement",
+        "--label",
+        "anchor-and-placement",
+        "--library-origin",
+        "source-build",
+        "--repeat",
+        "3",
+        "--workers",
+        "1,4"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 23.96700035299989,
+      "stdout_sha256": "6851eb052c0eaa3c9cf9572360f7d51bc3421e6dd5a14c7bc74c903287cbbc56",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "anchor-placement-refresh-patch-check",
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/anchor-placement-refresh.patch"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 0.003875338000057127,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "anchor-placement-refresh-patch-apply",
+      "command": [
+        "git",
+        "apply",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/anchor-placement-refresh.patch"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 0.0037226140000257146,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "anchor-placement-refresh-build",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "serde-serialize,parallel,single-dim2,api-4-7,register-docs"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 81.38502620700001,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4b12026b8265e5dc844c374ca8114842f92f93052169df0b078224a4961cd939"
+    },
+    {
+      "name": "anchor-placement-refresh-measure",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.10/x64/bin/python3",
+        "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/addon-removal/run.py",
+        "--godot",
+        "/home/runner/work/_temp/rapier-godot/Godot_v4.7-stable_linux.x86_64",
+        "--library",
+        "/home/runner/work/_temp/rapier-addon/output/libgodot_rapier-anchor-placement-refresh.so",
+        "--output",
+        "/home/runner/work/_temp/rapier-addon/output/anchor-placement-refresh",
+        "--label",
+        "anchor-placement-refresh",
+        "--library-origin",
+        "source-build",
+        "--repeat",
+        "3",
+        "--workers",
+        "1,4"
+      ],
+      "timeout_seconds": 1800,
+      "returncode": 0,
+      "elapsed_seconds": 22.312423743999943,
+      "stdout_sha256": "f8edaec7b66a3eb99663d560e12e1a485a28e148aa47a61c407dd55228a24a82",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "controlled source variants; no production runtime or upstream publication",
+  "stock": {
+    "library_sha256": "4c63e5ff6dcb23a50eea6a5361651d0b03930a5297a0c5a9ece1feaf895240c7",
+    "library_bytes": 12318232,
+    "changed_source_sha256": "aabb5b730fc20fa58286f811da5eec8b41a60f0d8afa55822023601f4edd33c8",
+    "source_fingerprint_sha256": "d1544712c1e09a99b1694bb428d53ceaf1f9f01e6707f7bfd71d1ace75b0d358",
+    "observation_summary": {
+      "apparatus_ok": true,
+      "row_count": 90,
+      "topology_correct_rows": 24,
+      "removal_cases_correct": false,
+      "campaign_sha256": "3047fc0ac7b7cb6873a6e58e5c2d746a21c53e321877ae02150fe0ada2ad4c47"
+    }
+  },
+  "anchor-lifetime": {
+    "library_sha256": "a0ae3f53b3328e6549ec0d4b8518371fdafba38ac017e8da2f5225b1b38ab6b8",
+    "library_bytes": 12318216,
+    "changed_source_sha256": "39ca425ba1cae8f6ffe499a9c773804cc1475530019c45b901cd7da530fdf44d",
+    "source_fingerprint_sha256": "b56352adcd440b297b219776d0138d868511858e0e34a35887217b328cb2d3ac",
+    "observation_summary": {
+      "apparatus_ok": true,
+      "row_count": 90,
+      "topology_correct_rows": 66,
+      "removal_cases_correct": false,
+      "campaign_sha256": "d90a274810dab9e11c5ac549238823559051ce6d2431302be71f255adf36739c"
+    }
+  },
+  "anchor-and-placement": {
+    "library_sha256": "ed53857ee183418991cc051599a268fb4ff18738848693d14594f832542ca38f",
+    "library_bytes": 12318240,
+    "changed_source_sha256": "696eb5c5e475ccb9db1bc3da8362804778f683ac96663c32b31855eac9e04f19",
+    "source_fingerprint_sha256": "58a8ca8cf213a24de703745c82bd9f008fb54bbe4be75a48cd7cbe2971799cd1",
+    "observation_summary": {
+      "apparatus_ok": true,
+      "row_count": 90,
+      "topology_correct_rows": 78,
+      "removal_cases_correct": true,
+      "campaign_sha256": "0f8777d386fefd9e616053bb6204d351524c15af6c8f3f977c7fdcebd07655ae"
+    }
+  },
+  "anchor-placement-refresh": {
+    "library_sha256": "ae3bdebbee493caad7a02f2a06085c5fad47e78e54c12e5fda9ae206d53d7239",
+    "library_bytes": 12318976,
+    "changed_source_sha256": "9e561f23bbb8aa3f75841dc2a70621e1396cb476d58dc3dd058b960ee3ec4187",
+    "source_fingerprint_sha256": "ed79f3b4d786885743dda6b28931617069cc73b63a5313cb2f0eee6af5eea27e",
+    "observation_summary": {
+      "apparatus_ok": true,
+      "row_count": 90,
+      "topology_correct_rows": 90,
+      "removal_cases_correct": true,
+      "campaign_sha256": "80295a63a24a7a9b1aaba0f88dfbcd87aadae9c7c496832e0f1672851bb40663"
+    }
+  },
+  "finished_utc": "2026-12-01T02:22:37.447829+00:00",
+  "apparatus_completed": true,
+  "interpretation": "Process success gates measurement completion. Each source variant's topology observations remain independent, including expected negative controls."
+}

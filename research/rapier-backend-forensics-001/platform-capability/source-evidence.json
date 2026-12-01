@@ -1,0 +1,219 @@
+{
+  "schema": "cybersand-rapier-backend-platform-sources/v1",
+  "checked_date": "2026-12-01",
+  "selected_cybersand_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "architecture_owner": {
+    "pr": 825,
+    "read_head": "2266f547aa4e299e34c94ff17c723428b4b3c691",
+    "selected_backend": "repaired Godot Rapier 0.35.2; no migration by this research"
+  },
+  "source_pins": {
+    "rapier_tag": {
+      "version": "0.36.1",
+      "commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+      "url": "https://github.com/dimforge/rapier/tree/3406750a38286a0d3c7d0f4be2f9d53153e81d90"
+    },
+    "parry_tag": {
+      "version": "0.31.1",
+      "commit": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+      "url": "https://github.com/dimforge/parry/tree/3383f51cbbe9af70565427e7a66c605e1557c1fc"
+    },
+    "addon_candidate": {
+      "version": "0.36.1",
+      "commit": "7bd25b62de20078419f059e6a157df5ded350902",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/tree/7bd25b62de20078419f059e6a157df5ded350902"
+    },
+    "addon_accepted_upstream": {
+      "version": "0.35.2",
+      "commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/tree/172c66f5a88bf1164c2b8cf2d775ed889edefd75"
+    }
+  },
+  "registry_identity": {
+    "rapier2d": {
+      "version": "0.36.1",
+      "checksum": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+      "vcs_commit": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "vcs_dirty": true,
+      "source_tree_audit": "Version/API lane compared all 239 published src files against v0.36.1 tag: 0 different, 0 missing; see sibling version evidence."
+    },
+    "parry2d": {
+      "version": "0.31.1",
+      "checksum": "fe1ba500175e957aaa27ddc92290ec8ff503d73331365443660816d6302e2a31",
+      "vcs_commit": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+      "vcs_dirty": true
+    },
+    "rayon_core": {
+      "version": "1.13.0",
+      "checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+      "vcs_commit": "7af20d7692d5decbcb4adcaa079cd607e3e50814"
+    },
+    "wide": {
+      "version": "1.7.1",
+      "checksum": "d920ac99c3c8edce110cb8d07dbb324d6d026011dce85b1e9355b70f0adacc4f",
+      "vcs_commit": "a0519073776eb89579b8e12c6c7689df13f93c53"
+    }
+  },
+  "inherited_r03": {
+    "pr": 810,
+    "report_head": "ac8cd18ce40d0a55d238e76f3324a5166b0066e5",
+    "capability_matrix_url": "https://github.com/techrote/cybersand/blob/ac8cd18ce40d0a55d238e76f3324a5166b0066e5/docs/research/rapier-renaissance-r03/capability-matrix.json",
+    "report_read": true,
+    "run_status_checked": true,
+    "artifacts_rerun_this_mission": false,
+    "runs": [
+      {
+        "run": 46443518791,
+        "head_sha": "49468a9aca75faacc287ed03c81ccba327d37555",
+        "status": "completed",
+        "conclusion": "success",
+        "run_started_at": "2026-11-30T14:50:54Z",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46443518791",
+        "path": ".github/workflows/rapier-r03-platform-probe.yml"
+      },
+      {
+        "run": 46443146217,
+        "head_sha": "2dbb0388b6e7c627ee9105268e5a4b9c5c0292a8",
+        "status": "completed",
+        "conclusion": "success",
+        "run_started_at": "2026-11-30T14:48:53Z",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46443146217",
+        "path": ".github/workflows/rapier-r03-web-runtime-probe.yml"
+      },
+      {
+        "run": 46441341895,
+        "head_sha": "3b1ecc88f5a46e12abb2aba84555bfff078a6139",
+        "status": "completed",
+        "conclusion": "success",
+        "run_started_at": "2026-11-30T14:39:09Z",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46441341895",
+        "path": ".github/workflows/rapier-r03-native-build-probe.yml"
+      },
+      {
+        "run": 46442184863,
+        "head_sha": "cf20205395c1c49d58b4b7ce5b94983a1e77eae4",
+        "status": "completed",
+        "conclusion": "success",
+        "run_started_at": "2026-11-30T14:43:43Z",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46442184863",
+        "path": ".github/workflows/rapier-r03-native-probe.yml"
+      }
+    ]
+  },
+  "limits": [
+    "Raw wasm32-unknown-unknown execution is not Godot Emscripten side-module qualification.",
+    "Windows MSVC cargo check is not linking or Windows runtime execution.",
+    "No physical owner evaluation is available.",
+    "Compiler and resolved dependency graph are research fixture identities, not production library selection."
+  ],
+  "addon_transform_helpers": {
+    "path": "src/types.rs",
+    "accepted_upstream_commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+    "candidate_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "identical_git_blob": "28f520c1d78f5c7cdd9066218db9665ad1496786",
+    "bytes": 17926,
+    "observation": "Both versions already use deterministic rotation conversion/update helpers; this is not newly acquired by migration."
+  },
+  "fresh_hosted": {
+    "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+    "run_id": 46558576271,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46558576271",
+    "linux_job_id": 142339839260,
+    "linux_conclusion": "failure: original unsigned trace representation gate",
+    "windows_job_id": 142339838980,
+    "windows_conclusion": "success",
+    "receipts": "hosted/acquisitions.json; hosted/cross-host-comparison.json; hosted/wasm-replay.json",
+    "native_processes": 16,
+    "raw_wasm_original_observations": 6,
+    "corrected_original_module_replays": 6,
+    "native_and_corrected_wasm_trace_sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+    "original_failures_preserved": true,
+    "scope": "finite isolated raw-kernel specimen; not full Godot/CyberSand or universal determinism"
+  },
+  "fresh_hosted_replay": {
+    "run_id": 46565889683,
+    "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+    "artifact_id": 15448150883,
+    "archive_sha256": "11c68cd9bcafc7fc14668924775f38bd9f301df69d08976c52b6d540d76aba69",
+    "verdict": "REPLAY_PASS",
+    "receipt": "hosted/wasm-replay-hosted-review.json",
+    "original_modules_recompiled": false
+  },
+  "worker_adapter": {
+    "rev": "4eea1fa55a965ad516ef9f9e9449704c7eac91c5",
+    "repo": "https://github.com/RReverser/wasm-bindgen-rayon",
+    "nightly": "nightly-2026-11-25",
+    "wasm_bindgen": "0.2.130",
+    "source": "../wasm-threads",
+    "runtime_status": "completed: five browser cases; independent artifact review passed",
+    "run_id": 46565889638,
+    "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+    "artifact_id": 15448655250,
+    "archive_sha256": "bc3bcc64efa12af0cee369a601b211dbc2623973339c7df09af18e2e1ea64a3f",
+    "browser": "Chromium 141.0.7390.37",
+    "actual_rustc_commit": "739adecd444342128b4ef32cbbd8352856cb1651",
+    "actual_rustc_release": "1.102.0-nightly",
+    "receipt": "../wasm-threads/hosted/review.json",
+    "observed_four_worker_narrowphase_participation": true,
+    "solver_worker_count_measured": false
+  },
+  "fresh_windows_addon": {
+    "run_id": 46568458334,
+    "source_commit": "14f1d1be74152903da54227e3878d75230a4af43",
+    "artifact_id": 15450087005,
+    "archive_sha256": "a54967d603ab6609a6b7a021f9ac1d33770f7604d8f5faf2efc1dd7e9a3c8fd2",
+    "status": "completed / success; independent causal topology review passed",
+    "process_observations": 360,
+    "source_variants": 4,
+    "cases_per_variant": 15,
+    "requested_pool_sizes": [
+      1,
+      4
+    ],
+    "repeats": 3,
+    "topology_correct_counts": [
+      24,
+      66,
+      78,
+      90
+    ],
+    "same_as_linux_causal_controls": true,
+    "exact_cross_host_equal_rows": 318,
+    "rows_equal_after_rid_renaming": 318,
+    "differing_rows": 42,
+    "differing_scalar_occurrences": 336,
+    "differing_values_all_round_to_same_f32": true,
+    "original_engine_bits_exported": false,
+    "receipts": [
+      "hosted/windows-addon-acquisition.json",
+      "hosted/windows-addon-review.json",
+      "hosted/windows-addon-precision-review.json"
+    ],
+    "scope": "Actual isolated Windows Godot addon runtime qualification; original exact JSON inequality remains distinct from f32-equivalence analysis; no production promotion."
+  },
+  "fresh_observed_value_bytes": {
+    "run_id": 46572986099,
+    "source_commit": "799e896b0a30fb4b0c36b60d5cecb97c7b2a2a2f",
+    "source_tree": "7d8885f627a9782e0ae7186e32a26589511d48b4",
+    "linux_artifact_id": 15450869027,
+    "windows_artifact_id": 15451680119,
+    "status": "both hosted jobs success; independent artifact review passed",
+    "processes": 32,
+    "cross_host_pairs": 16,
+    "numeric_field_pairs": 4048,
+    "same_host_original_observations_match": 32,
+    "direct_retained_variant_f64_equal_pairs": 16,
+    "f32_projection_equal_pairs": 16,
+    "exact_decimal_json_equal_pairs": 2,
+    "exact_decimal_json_differing_pairs": 14,
+    "known_constant_default_format_differences": 7,
+    "known_constant_full_precision_strings_equal": true,
+    "signed_zero_bytes_preserved": true,
+    "hidden_engine_state_captured": false,
+    "addon_rebuilt": false,
+    "original_decimal_inequality_preserved": true,
+    "receipt": "../platform-bit-export/hosted/cross-host-review.json",
+    "custody": "../platform-bit-export/hosted/acquisitions.json",
+    "scope": "Only retained numeric API observations in unchanged isolated contact controls; no diagnosis of the earlier coupled-platform traces."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "date": "2026-12-01",
+  "predecessor": {
+    "repository": "https://github.com/techrote/cybersand",
+    "commit": "5e3c44ee47e9a183af25dd4af3a872ed5661bfa2",
+    "apparatus_path": "tools/rapier_renaissance/experiments/godot/lab.gd",
+    "apparatus_git_blob": "48bdafa1529dd8eb3e10e284bdfa54b088e2b116",
+    "patch_path": "tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removed-collider-lifetime.patch",
+    "patch_git_blob": "c267652da017b31e8a618d12adb5e8ab361c899f",
+    "adaptation": "Focused query_transition, ghost_collision and query_one_way_child apparatus; added disabled/oneway/clear/remove-all controls, bounded process runner and exact binary/source custody."
+  },
+  "upstream_source": {
+    "repository": "https://github.com/appsinacup/godot-rapier-physics",
+    "tag": "v0.36.1",
+    "commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "source_fingerprint_files": 99,
+    "source_fingerprint_sha256": "d1544712c1e09a99b1694bb428d53ceaf1f9f01e6707f7bfd71d1ace75b0d358",
+    "fingerprint_rule": "Sorted relative paths for all src files plus existing Cargo.toml,Cargo.lock,build.rs,.cargo/config.toml; SHA256(path UTF8,NUL,raw SHA256(file)) concatenation."
+  },
+  "candidate_patch_sha256": "b1fc58172ef49ff98512008a0b676a6aceaca1d7d97ec0c55fa44619ddacec3d",
+  "candidate_runtime_status": "Not compiled/run. Source-build control failed from disk exhaustion; no source patch equivalence is claimed.",
+  "binary_acquisition": {
+    "official": {
+      "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-2d-single.zip",
+      "release_asset_id": 771055161,
+      "archive_bytes": 111471098,
+      "archive_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+      "member": "godot-rapier-2d-single/addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "library_bytes": 9941680,
+      "library_sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+      "retention": "Exact Linux editor library retained outside repository; archive removed after verified extraction."
+    },
+    "selected": {
+      "url": "https://media.githubusercontent.com/media/techrote/cybersand/2e8d81dd9510657e537e52a6e9e493e9576bf89c/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "bytes": 117275416,
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "seconds": 23.64252203499973
+    }
+  },
+  "source_build_attempt": {
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "--no-default-features",
+      "--features",
+      "serde-serialize,parallel,single-dim2,api-4-7,register-docs"
+    ],
+    "jobs": 2,
+    "profile": "upstream release; no relaxed optimization override",
+    "outcome": "ENOSPC compiling rapier2d and godot-ffi; no usable binary",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "346f1a53b7198b1d1079b4c0449b9f4a94a29a90b9a139f774084ca800e34d54"
+  },
+  "preserved_files_sha256": {
+    "anchor-lifetime.patch": "b1fc58172ef49ff98512008a0b676a6aceaca1d7d97ec0c55fa44619ddacec3d",
+    "probe.gd": "aff702fac5f227ead9bc5a614dcb439498d1b9d9a757cc9be82df70a11f5ad6a",
+    "run.py": "f5459958653b67516f792644aa97185188110d666526d478d59ffc7c5507e073",
+    "project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+    "backend.gdextension": "cc1973748a6048dd871cf079de5dfe551c9826df0eb7eb4b7cc59bfa40fc280f"
+  }
+}

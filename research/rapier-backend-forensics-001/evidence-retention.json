@@ -1,0 +1,22 @@
+{
+  "schema": "rapier-forensics-evidence-retention/v1",
+  "disposition": "Research/Draft-HOLD",
+  "saved_utc": "2026-12-01",
+  "bundle_filename": "CyberSand-Rapier-Forensics-Original-Evidence.zip",
+  "original_archive_retention": "Original Actions artifacts retain their producer expiry; unchanged ZIP bytes are additionally preserved in the privately delivered evidence bundle.",
+  "bundle_contents": [
+    "README.md",
+    "campaign-index.json",
+    "archive-inventory.json",
+    "16 unchanged original Actions ZIP archives"
+  ],
+  "campaign_index_sha256": "a7dd00ce3e880f5dac9966c013f40e25418371780fd8e7217e991c3c95d87451",
+  "archives": 16,
+  "original_zip_bytes": 45506499,
+  "member_hashes": 4187,
+  "inventory_sha256": "4886c279344dc477da39f1ed4cd0dc361c8beaba9a56d3a1a4326e662866364c",
+  "bundle_bytes": 45642110,
+  "bundle_sha256": "96af689d451fc9e234ab3db79c91b6d62e4c9a858cbe540a8114125c1cb13ee3",
+  "scope": "Original hosted artifacts only. Initial local reports remain in Git; this bundle does not claim retention of every earlier local build output.",
+  "reproduction": "archive_evidence.py --index campaign-index.json --archives ORIGINAL_ARCHIVE_DIRECTORY --output NEW_BUNDLE_PATH --expected-artifacts 16"
+}

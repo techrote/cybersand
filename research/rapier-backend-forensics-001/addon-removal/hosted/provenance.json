@@ -1,0 +1,41 @@
+{
+  "schema": "rapier-backend-forensics-hosted-provenance/v1",
+  "created_utc": "2026-12-01T02:11:17.545791+00:00",
+  "lane": "addon-removal",
+  "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+  "source_tree": "f8f80da3eb100da8c758b9f597d6f541bccd626b",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.12.10 (main, Apr  8 2025, 22:38:13) [GCC 13.3.0]",
+  "logical_cpus": 4,
+  "environment": {
+    "GITHUB_REPOSITORY": "techrote/cybersand",
+    "GITHUB_RUN_ID": "46558576195",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_WORKFLOW": "Rapier forensics addon lifecycle",
+    "GITHUB_WORKFLOW_REF": "techrote/cybersand/.github/workflows/rapier-forensics-addon.yml@refs/heads/research/rapier-backend-forensics-001",
+    "GITHUB_WORKFLOW_SHA": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+    "RUNNER_OS": "Linux",
+    "RUNNER_ARCH": "X64",
+    "ImageOS": "ubuntu24",
+    "ImageVersion": "20261122.23.1",
+    "RUSTUP_TOOLCHAIN": "1.100.1"
+  },
+  "source_sha256": {
+    "research/rapier-backend-forensics-001/addon-removal/acquire_godot.py": "a3c64172b5ea5a9b840bc0ea8be56192a6d60d6c5adeba06918c55eebc8022c1",
+    "research/rapier-backend-forensics-001/addon-removal/anchor-and-placement.patch": "639575e94383a10c6cacb7c5ac2135a543d1ef390fae3952e370b17f973acd62",
+    "research/rapier-backend-forensics-001/addon-removal/anchor-lifetime.patch": "b1fc58172ef49ff98512008a0b676a6aceaca1d7d97ec0c55fa44619ddacec3d",
+    "research/rapier-backend-forensics-001/addon-removal/anchor-placement-refresh.patch": "1c58d46eb0c943d0120fcada67088ab715ada90b836481641d77a6a89f36ab0c",
+    "research/rapier-backend-forensics-001/addon-removal/backend.gdextension": "cc1973748a6048dd871cf079de5dfe551c9826df0eb7eb4b7cc59bfa40fc280f",
+    "research/rapier-backend-forensics-001/addon-removal/build_and_run.py": "c7f369413d9a43e2baf0e0dc7dd7fd7992526086168fa986c7657345be5bc9b4",
+    "research/rapier-backend-forensics-001/addon-removal/candidate-hypotheses.json": "467aad9f11ad02d1a7b19ac82ce92ae902dacfe8697c45f8845ada8884e5da01",
+    "research/rapier-backend-forensics-001/addon-removal/observations.jsonl": "d849a952ef0a66a7066fa41bb90dcf575d886f7de49f850e16c402b204aef462",
+    "research/rapier-backend-forensics-001/addon-removal/probe.gd": "aff702fac5f227ead9bc5a614dcb439498d1b9d9a757cc9be82df70a11f5ad6a",
+    "research/rapier-backend-forensics-001/addon-removal/project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+    "research/rapier-backend-forensics-001/addon-removal/results.json": "9fe098f762d070cd38e440cee0a3fe45788c91246ce170d2204feed710f63094",
+    "research/rapier-backend-forensics-001/addon-removal/run.py": "f5459958653b67516f792644aa97185188110d666526d478d59ffc7c5507e073",
+    "research/rapier-backend-forensics-001/addon-removal/source-origin.json": "554ed433f1d5f62c37cc656e174f058e34ff486b62510d1eb09c7074b6dd5634",
+    "research/rapier-backend-forensics-001/ci_receipt.py": "9a639897f4b73304363d66cd6007b743cd24007b7aceb0fbb1f155a8041d7c66"
+  },
+  "scope": "Hosted raw-core or isolated addon research; no production or physical-owner acceptance"
+}

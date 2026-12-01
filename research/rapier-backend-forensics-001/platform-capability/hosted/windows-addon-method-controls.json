@@ -1,0 +1,14 @@
+{
+  "schema": "rapier-windows-addon-review-method-controls/v1",
+  "checked_utc": "2026-12-01T03:41:35.945308+00:00",
+  "reviewer_sha256": "d9dc512a3396b4f1a099263493d49ae83150d563962de5df5c618216344b33c4",
+  "checks": {
+    "raw_rename_is_difference": true,
+    "renaming_only_normalizes_equal": true,
+    "alias_change_remains_difference": true,
+    "physical_coordinate_change_remains_difference": true,
+    "logical_child_change_remains_difference": true,
+    "signed_zero_change_remains_difference": true
+  },
+  "scope": "Analysis-method controls before Windows artifact intake, not physics observations."
+}

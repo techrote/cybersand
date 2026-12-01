@@ -1,0 +1,39 @@
+--- a/build_and_run.py
++++ b/build_and_run.py
+@@ -5 +5 @@
+-Rust/Cargo on PATH and pinned Godot 4.7 Linux. No runtime is installed into CyberSand.
++Rust/Cargo on PATH and pinned Godot 4.7 Windows. No runtime is installed into CyberSand.
+@@ -27 +27 @@
+-GODOT_SHA = "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
++GODOT_SHA = "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+@@ -71,2 +71,2 @@
+-    if platform.system() != "Linux":
+-        p.error("This isolated paired addon build currently supports Linux x86_64 only")
++    if platform.system() != "Windows":
++        p.error("This isolated paired addon build requires Windows x64")
+@@ -82 +82 @@
+-        p.error("Expected the exact recorded Godot 4.7 Linux binary")
++        p.error("Expected the exact recorded Godot 4.7 Windows console binary")
+@@ -148,2 +148,2 @@
+-        lib = a.output / ("libgodot_rapier-" + variant + ".so")
+-        shutil.copyfile(a.work_dir / "target/release/libgodot_rapier.so", lib)
++        lib = a.output / ("godot_rapier-" + variant + ".dll")
++        shutil.copyfile(a.work_dir / "target/release/godot_rapier.dll", lib)
+--- a/run.py
++++ b/run.py
+@@ -101 +101 @@
+-              "scope": "Linux addon controls with separately recorded binary origin; no production selection"}
++              "scope": "Windows addon controls with separately recorded binary origin; no production selection"}
+@@ -109 +109 @@
+-        shutil.copyfile(a.library, project / "libgodot_rapier.so")
++        shutil.copyfile(a.library, project / "godot_rapier.dll")
+@@ -118 +118 @@
+-                    command = [str(a.godot), "--headless", "--path", str(project),
++                    command = [str(a.godot), "--headless", "--audio-driver", "Dummy", "--path", str(project),
+--- a/backend.gdextension
++++ b/backend.gdextension
+@@ -6,2 +6,2 @@
+-linux.debug.x86_64 = "res://libgodot_rapier.so"
+-linux.release.x86_64 = "res://libgodot_rapier.so"
++windows.debug.x86_64 = "res://godot_rapier.dll"
++windows.release.x86_64 = "res://godot_rapier.dll"

@@ -1,0 +1,69 @@
+name: Rapier forensics addon lifecycle
+
+on:
+  push:
+    branches: [research/rapier-backend-forensics-001]
+    paths:
+      - 'research/rapier-backend-forensics-001/ci_receipt.py'
+      - 'research/rapier-backend-forensics-001/addon-removal/run.py'
+      - 'research/rapier-backend-forensics-001/addon-removal/build_and_run.py'
+      - 'research/rapier-backend-forensics-001/addon-removal/acquire_godot.py'
+      - 'research/rapier-backend-forensics-001/addon-removal/**/*.gd'
+      - 'research/rapier-backend-forensics-001/addon-removal/**/*.godot'
+      - 'research/rapier-backend-forensics-001/addon-removal/**/*.gdextension'
+      - 'research/rapier-backend-forensics-001/addon-removal/**/*.patch'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapier-forensics-addon-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  RUSTUP_TOOLCHAIN: '1.100.1'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - name: Check out exact upstream addon source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: appsinacup/godot-rapier-physics
+          ref: 7bd25b62de20078419f059e6a157df5ded350902
+          path: upstream-addon
+          persist-credentials: false
+      - name: Install exact Rust toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Record source and runner identity
+        run: python3 research/rapier-backend-forensics-001/ci_receipt.py --lane addon-removal --output "$RUNNER_TEMP/rapier-addon/provenance.json"
+      - name: Acquire original pinned Godot executable
+        timeout-minutes: 18
+        run: python3 research/rapier-backend-forensics-001/addon-removal/acquire_godot.py --output "$RUNNER_TEMP/rapier-godot"
+      - name: Build and measure stock plus cumulative source candidates
+        run: |
+          python3 research/rapier-backend-forensics-001/addon-removal/build_and_run.py \
+            --source "$GITHUB_WORKSPACE/upstream-addon" \
+            --godot "$RUNNER_TEMP/rapier-godot/Godot_v4.7-stable_linux.x86_64" \
+            --work-dir "$RUNNER_TEMP/rapier-addon-work" \
+            --output "$RUNNER_TEMP/rapier-addon/output" \
+            --profile upstream-release --repeat 3 --workers 1,4
+      - name: Preserve libraries, observations and failed build diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-forensics-addon-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/rapier-addon/
+            ${{ runner.temp }}/rapier-godot/acquisition.json
+          if-no-files-found: error
+          retention-days: 90

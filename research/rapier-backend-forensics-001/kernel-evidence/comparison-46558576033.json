@@ -1,0 +1,299 @@
+{
+  "schema": "rapier-backend-kernel-hosted-comparison-v1",
+  "run_id": 46558576033,
+  "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+  "processes": 292,
+  "oracle_matches": 292,
+  "retained_expected_negative_controls": 48,
+  "timeouts": 0,
+  "matching_observation_objects_across_hosts": 146,
+  "compared_case_names": [
+    "released-parallel-t1-bvh-n1",
+    "released-parallel-t1-bvh-n2048",
+    "released-parallel-t1-bvh-n2049",
+    "released-parallel-t1-bvh-n512",
+    "released-parallel-t1-bvh-n513",
+    "released-parallel-t1-bvh-n8192",
+    "released-parallel-t1-collision-only-n2-dynamic",
+    "released-parallel-t1-collision-only-n2-fixed",
+    "released-parallel-t1-collision-only-n2-kinematic",
+    "released-parallel-t1-collision-only-n640-dynamic",
+    "released-parallel-t1-collision-only-n640-fixed",
+    "released-parallel-t1-collision-only-n640-kinematic",
+    "released-parallel-t1-positive-dt-n2-dynamic",
+    "released-parallel-t1-positive-dt-n2-fixed",
+    "released-parallel-t1-positive-dt-n2-kinematic",
+    "released-parallel-t1-positive-dt-n640-dynamic",
+    "released-parallel-t1-positive-dt-n640-fixed",
+    "released-parallel-t1-positive-dt-n640-kinematic",
+    "released-parallel-t1-query-overlay-n2-dynamic",
+    "released-parallel-t1-query-overlay-n2-fixed",
+    "released-parallel-t1-query-overlay-n2-kinematic",
+    "released-parallel-t1-query-overlay-n640-dynamic",
+    "released-parallel-t1-query-overlay-n640-fixed",
+    "released-parallel-t1-query-overlay-n640-kinematic",
+    "released-parallel-t1-zero-dt-n2-dynamic",
+    "released-parallel-t1-zero-dt-n2-fixed",
+    "released-parallel-t1-zero-dt-n2-kinematic",
+    "released-parallel-t1-zero-dt-n640-dynamic",
+    "released-parallel-t1-zero-dt-n640-fixed",
+    "released-parallel-t1-zero-dt-n640-kinematic",
+    "released-parallel-t2-bvh-n1",
+    "released-parallel-t2-bvh-n2048",
+    "released-parallel-t2-bvh-n2049",
+    "released-parallel-t2-bvh-n512",
+    "released-parallel-t2-bvh-n513",
+    "released-parallel-t2-bvh-n8192",
+    "released-parallel-t2-collision-only-n2-dynamic",
+    "released-parallel-t2-collision-only-n2-fixed",
+    "released-parallel-t2-collision-only-n2-kinematic",
+    "released-parallel-t2-collision-only-n640-dynamic",
+    "released-parallel-t2-collision-only-n640-fixed",
+    "released-parallel-t2-collision-only-n640-kinematic",
+    "released-parallel-t2-positive-dt-n2-dynamic",
+    "released-parallel-t2-positive-dt-n2-fixed",
+    "released-parallel-t2-positive-dt-n2-kinematic",
+    "released-parallel-t2-positive-dt-n640-dynamic",
+    "released-parallel-t2-positive-dt-n640-fixed",
+    "released-parallel-t2-positive-dt-n640-kinematic",
+    "released-parallel-t2-query-overlay-n2-dynamic",
+    "released-parallel-t2-query-overlay-n2-fixed",
+    "released-parallel-t2-query-overlay-n2-kinematic",
+    "released-parallel-t2-query-overlay-n640-dynamic",
+    "released-parallel-t2-query-overlay-n640-fixed",
+    "released-parallel-t2-query-overlay-n640-kinematic",
+    "released-parallel-t2-zero-dt-n2-dynamic",
+    "released-parallel-t2-zero-dt-n2-fixed",
+    "released-parallel-t2-zero-dt-n2-kinematic",
+    "released-parallel-t2-zero-dt-n640-dynamic",
+    "released-parallel-t2-zero-dt-n640-fixed",
+    "released-parallel-t2-zero-dt-n640-kinematic",
+    "released-parallel-t4-bvh-n1",
+    "released-parallel-t4-bvh-n2048",
+    "released-parallel-t4-bvh-n2049",
+    "released-parallel-t4-bvh-n512",
+    "released-parallel-t4-bvh-n513",
+    "released-parallel-t4-bvh-n8192",
+    "released-parallel-t4-collision-only-n2-dynamic",
+    "released-parallel-t4-collision-only-n2-fixed",
+    "released-parallel-t4-collision-only-n2-kinematic",
+    "released-parallel-t4-collision-only-n640-dynamic",
+    "released-parallel-t4-collision-only-n640-fixed",
+    "released-parallel-t4-collision-only-n640-kinematic",
+    "released-parallel-t4-positive-dt-n2-dynamic",
+    "released-parallel-t4-positive-dt-n2-fixed",
+    "released-parallel-t4-positive-dt-n2-kinematic",
+    "released-parallel-t4-positive-dt-n640-dynamic",
+    "released-parallel-t4-positive-dt-n640-fixed",
+    "released-parallel-t4-positive-dt-n640-kinematic",
+    "released-parallel-t4-query-overlay-n2-dynamic",
+    "released-parallel-t4-query-overlay-n2-fixed",
+    "released-parallel-t4-query-overlay-n2-kinematic",
+    "released-parallel-t4-query-overlay-n640-dynamic",
+    "released-parallel-t4-query-overlay-n640-fixed",
+    "released-parallel-t4-query-overlay-n640-kinematic",
+    "released-parallel-t4-zero-dt-n2-dynamic",
+    "released-parallel-t4-zero-dt-n2-fixed",
+    "released-parallel-t4-zero-dt-n2-kinematic",
+    "released-parallel-t4-zero-dt-n640-dynamic",
+    "released-parallel-t4-zero-dt-n640-fixed",
+    "released-parallel-t4-zero-dt-n640-kinematic",
+    "released-sequential-t1-bvh-n1",
+    "released-sequential-t1-bvh-n2048",
+    "released-sequential-t1-bvh-n2049",
+    "released-sequential-t1-bvh-n512",
+    "released-sequential-t1-bvh-n513",
+    "released-sequential-t1-bvh-n8192",
+    "released-sequential-t1-collision-only-n2-dynamic",
+    "released-sequential-t1-collision-only-n2-fixed",
+    "released-sequential-t1-collision-only-n2-kinematic",
+    "released-sequential-t1-collision-only-n640-dynamic",
+    "released-sequential-t1-collision-only-n640-fixed",
+    "released-sequential-t1-collision-only-n640-kinematic",
+    "released-sequential-t1-positive-dt-n2-dynamic",
+    "released-sequential-t1-positive-dt-n2-fixed",
+    "released-sequential-t1-positive-dt-n2-kinematic",
+    "released-sequential-t1-positive-dt-n640-dynamic",
+    "released-sequential-t1-positive-dt-n640-fixed",
+    "released-sequential-t1-positive-dt-n640-kinematic",
+    "released-sequential-t1-query-overlay-n2-dynamic",
+    "released-sequential-t1-query-overlay-n2-fixed",
+    "released-sequential-t1-query-overlay-n2-kinematic",
+    "released-sequential-t1-query-overlay-n640-dynamic",
+    "released-sequential-t1-query-overlay-n640-fixed",
+    "released-sequential-t1-query-overlay-n640-kinematic",
+    "released-sequential-t1-zero-dt-n2-dynamic",
+    "released-sequential-t1-zero-dt-n2-fixed",
+    "released-sequential-t1-zero-dt-n2-kinematic",
+    "released-sequential-t1-zero-dt-n640-dynamic",
+    "released-sequential-t1-zero-dt-n640-fixed",
+    "released-sequential-t1-zero-dt-n640-kinematic",
+    "serial-queue-witness-n2048",
+    "serial-queue-witness-n8192",
+    "zero-dt-join-parallel-t1-zero-dt-n2-dynamic",
+    "zero-dt-join-parallel-t1-zero-dt-n2-fixed",
+    "zero-dt-join-parallel-t1-zero-dt-n2-kinematic",
+    "zero-dt-join-parallel-t1-zero-dt-n640-dynamic",
+    "zero-dt-join-parallel-t1-zero-dt-n640-fixed",
+    "zero-dt-join-parallel-t1-zero-dt-n640-kinematic",
+    "zero-dt-join-parallel-t2-zero-dt-n2-dynamic",
+    "zero-dt-join-parallel-t2-zero-dt-n2-fixed",
+    "zero-dt-join-parallel-t2-zero-dt-n2-kinematic",
+    "zero-dt-join-parallel-t2-zero-dt-n640-dynamic",
+    "zero-dt-join-parallel-t2-zero-dt-n640-fixed",
+    "zero-dt-join-parallel-t2-zero-dt-n640-kinematic",
+    "zero-dt-join-parallel-t4-zero-dt-n2-dynamic",
+    "zero-dt-join-parallel-t4-zero-dt-n2-fixed",
+    "zero-dt-join-parallel-t4-zero-dt-n2-kinematic",
+    "zero-dt-join-parallel-t4-zero-dt-n640-dynamic",
+    "zero-dt-join-parallel-t4-zero-dt-n640-fixed",
+    "zero-dt-join-parallel-t4-zero-dt-n640-kinematic",
+    "zero-dt-join-sequential-t1-zero-dt-n2-dynamic",
+    "zero-dt-join-sequential-t1-zero-dt-n2-fixed",
+    "zero-dt-join-sequential-t1-zero-dt-n2-kinematic",
+    "zero-dt-join-sequential-t1-zero-dt-n640-dynamic",
+    "zero-dt-join-sequential-t1-zero-dt-n640-fixed",
+    "zero-dt-join-sequential-t1-zero-dt-n640-kinematic"
+  ],
+  "identical_fixture_source_hashes": false,
+  "identical_baseline_lock": false,
+  "identical_candidate_lock": true,
+  "identical_candidate_source_bytes": true,
+  "within_host_bvh_comparisons": {
+    "serial_self_control_processes": 12,
+    "serial_vs_parallel_processes": 36,
+    "cycles_per_process": 6,
+    "serial_queued_marker_processes": 4
+  },
+  "limits": [
+    "Cross-host comparison covers emitted observation objects; raw serialized BVH bytes and pair vectors were compared within each process, not exported for cross-host byte comparison.",
+    "Configured pool size is not a claim about constraint-solver worker participation.",
+    "Expected released zero-dt query failures remain failures of the query contract.",
+    "The one-line candidate does not change the blocking deferred receive or prove arbitrary scheduler liveness.",
+    "Windows checkout converts text to CRLF. Raw fixture/lock byte hashes differ; each hash was matched to LF or CRLF conversion of its exact canonical Git blob. The actual patched upstream source is identical LF bytes on both hosts."
+  ],
+  "artifacts": [
+    {
+      "schema": "rapier-backend-kernel-hosted-artifact-v1",
+      "run_id": 46558576033,
+      "job_id": 142339838405,
+      "attempt": 1,
+      "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+      "artifact_id": 15444965929,
+      "artifact_name": "rapier-forensics-kernel-linux-46558576033-1",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46558576033/artifacts/15444965929",
+      "archive_sha256": "ae42158250a26d5ef5976f2a182c34af1a42bfd53349466b9e52f0776ed22450",
+      "archive_size": 1177656,
+      "results_sha256": "f48f20af663cb88de6cbb507fb18fd2844bae54a4f0167c95e79490dc3256841",
+      "provenance_sha256": "1b2e009033481b13078b1ecc7a0e40dc4935581f1c925c4395de31c3500a2b01",
+      "raw_output_pairs_verified": 146,
+      "candidate_is_exact_one_line_change": true,
+      "raw_archive_location": "external scratch and the linked GitHub Actions artifact; generated logs are not committed",
+      "binary_custody": "binary SHA-256 recorded per case; target binaries are excluded from artifact upload"
+    },
+    {
+      "schema": "rapier-backend-kernel-hosted-artifact-v1",
+      "run_id": 46558576033,
+      "job_id": 142339838118,
+      "attempt": 1,
+      "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+      "artifact_id": 15444577863,
+      "artifact_name": "rapier-forensics-kernel-windows-46558576033-1",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46558576033/artifacts/15444577863",
+      "archive_sha256": "b3efa9daf0d5593813ed2460b391259c2d680dca88f435187ca8a3d59f1e25cd",
+      "archive_size": 1178114,
+      "results_sha256": "ca1416d0e582133b111f195c24ca7d1d477a37a98e230ad6fcf6db441f47821a",
+      "provenance_sha256": "42e75390934cddc174807ce277354a6a821539d7ae853f647c81aa3ab26a6658",
+      "raw_output_pairs_verified": 146,
+      "candidate_is_exact_one_line_change": true,
+      "raw_archive_location": "external scratch and the linked GitHub Actions artifact; generated logs are not committed",
+      "binary_custody": "binary SHA-256 recorded per case; target binaries are excluded from artifact upload"
+    }
+  ],
+  "source_path_separator_note": "run_matrix source_hashes uses native path separators; keys normalized to forward slashes for this comparison.",
+  "identical_fixture_source_hashes_after_path_normalization": false,
+  "fixture_content_matches_same_canonical_commit_after_line_endings": true,
+  "baseline_lock_graph_same_after_line_endings": true,
+  "line_ending_proof": {
+    "Cargo.lock": {
+      "linux_sha256": "ab271169e5d8f379821c771dbfd643925eb2f451a5d2391744475a1b659af938",
+      "windows_sha256": "27a7fbeac88492676a1ec0eb1874b479cdedbe7ef1c0088df27a54969b6d88b6",
+      "linux_matches": [
+        "canonical-LF"
+      ],
+      "windows_matches": [
+        "canonical-CRLF"
+      ]
+    },
+    "Cargo.toml": {
+      "linux_sha256": "318ace369deffa0c42b80bdb3ddf5c5ff894d837c22432e4ea46c1a9b91dee37",
+      "windows_sha256": "486518a4715c43da80dd2708d5b80220cdd251836086395baa21a9f2d8973f56",
+      "linux_matches": [
+        "canonical-LF"
+      ],
+      "windows_matches": [
+        "canonical-CRLF"
+      ]
+    },
+    "case_oracles.py": {
+      "linux_sha256": "050eeadb95f3bbc7ce299817c8cfc7c7b1605677d83f8d9e44e70abfd2d36e1b",
+      "windows_sha256": "050eeadb95f3bbc7ce299817c8cfc7c7b1605677d83f8d9e44e70abfd2d36e1b",
+      "linux_matches": [
+        "canonical-LF"
+      ],
+      "windows_matches": [
+        "canonical-LF"
+      ]
+    },
+    "observe_profile.py": {
+      "linux_sha256": "f3c4ab9071102411aaaab20073c348d1548ceba10b8b9a512a495dd8cbd82d4c",
+      "windows_sha256": "f3c4ab9071102411aaaab20073c348d1548ceba10b8b9a512a495dd8cbd82d4c",
+      "linux_matches": [
+        "canonical-LF"
+      ],
+      "windows_matches": [
+        "canonical-LF"
+      ]
+    },
+    "patches/rapier-0.36.1-zero-dt-join.patch": {
+      "linux_sha256": "f119ae54c68441c06356cdda788d9b78266d113f63de7af72d040c288c4ecfe8",
+      "windows_sha256": "f119ae54c68441c06356cdda788d9b78266d113f63de7af72d040c288c4ecfe8",
+      "linux_matches": [
+        "canonical-LF"
+      ],
+      "windows_matches": [
+        "canonical-LF"
+      ]
+    },
+    "run_matrix.py": {
+      "linux_sha256": "e70e2399cf298e896e226e06b29dadaf1d7bff55337ecfd9d7e7ff6e844dbc24",
+      "windows_sha256": "e70e2399cf298e896e226e06b29dadaf1d7bff55337ecfd9d7e7ff6e844dbc24",
+      "linux_matches": [
+        "canonical-LF"
+      ],
+      "windows_matches": [
+        "canonical-LF"
+      ]
+    },
+    "src/bvh_kernels.rs": {
+      "linux_sha256": "c0a0014dc9836b8f559d4cb1fa360250ab953a9bbbc745bdf7aa5b8605c7882c",
+      "windows_sha256": "57594fbe327af2041f1a42fad2800005476d605efc24f32136a0a9edbceb4c62",
+      "linux_matches": [
+        "canonical-LF"
+      ],
+      "windows_matches": [
+        "canonical-CRLF"
+      ]
+    },
+    "src/query_boundaries.rs": {
+      "linux_sha256": "361dc43a3a8c31e46422c01dee5eedc621f75feb0ad441cce57fc629e7a0cd79",
+      "windows_sha256": "ec87fd290348fec07d896b9a2a1930c1c9b171517ffab730b7baa3b82ac5eaa5",
+      "linux_matches": [
+        "canonical-LF"
+      ],
+      "windows_matches": [
+        "canonical-CRLF"
+      ]
+    }
+  }
+}
