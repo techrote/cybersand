@@ -3,7 +3,7 @@ name: GDExtension build and current Godot regression
 on:
   push:
     # Owner-authorized complete qualification while the integration stays Draft.
-    branches: [main, codex/wb-art-paint-integrated-20261111]
+    branches: [main, codex/wb-art-paint-integrated-20261111, maintenance/save-integrity-closure-001]
     paths-ignore:
       - '.github/workflows/**'
       - 'docs/**'
@@ -531,6 +531,15 @@ jobs:
           set -euo pipefail
           python tools/ci/test_physical_internal_watchdog.py --godot "$RUNNER_TEMP/godot-windows/Godot_v4.7-stable_win64_console.exe"
 
+      - name: Qualify verified authored saves and profiles under real Windows file faults
+        if: matrix.shard == 0
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$RUNNER_TEMP/godot-windows/Godot_v4.7-stable_win64_console.exe"
+          python tools/ci/run_workbench_save_qualification.py --godot "$GODOT_BIN" --project godot --evidence "build/godot-regressions/windows-${{ matrix.shard }}/save-integrity"
+          python tools/ci/run_profile_save_qualification.py --godot "$GODOT_BIN" --project godot --evidence "build/godot-regressions/windows-${{ matrix.shard }}/profile-integrity"
+
       - name: Retain actual Windows execution evidence
         timeout-minutes: 5
         if: always()
@@ -747,6 +756,14 @@ jobs:
           timeout "${{ needs.execution-plan.outputs.linux_execution_seconds }}" xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 tools/ci/run_godot_regressions.py --godot "$GODOT_BIN" --output "build/godot-regressions/shard-${{ matrix.shard }}" --shard-count ${{ needs.execution-plan.outputs.linux_shard_count }} --shard-index "${{ matrix.shard }}" --keep-going
           python3 tools/ci/readback_4ly003_development.py --regression-output "build/godot-regressions/shard-${{ matrix.shard }}" --expect-source-sha "$(git rev-parse HEAD)"
           git diff --exit-code -- .             ':!godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'             ':!godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
+
+      - name: Qualify verified authored saves and profiles under real Linux file faults
+        if: matrix.shard == 0
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          python3 tools/ci/run_workbench_save_qualification.py --godot "$GODOT_BIN" --project godot --evidence "build/godot-regressions/shard-${{ matrix.shard }}/save-integrity"
+          python3 tools/ci/run_profile_save_qualification.py --godot "$GODOT_BIN" --project godot --evidence "build/godot-regressions/shard-${{ matrix.shard }}/profile-integrity"
 
       - name: Retain shard evidence
         timeout-minutes: 10

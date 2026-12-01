@@ -95,9 +95,28 @@ class Runner:
         completed = subprocess.run(self.command, env=self.environment(kind, phase, **extra),
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                    encoding="utf-8", errors="replace", timeout=90, preexec_fn=preexec)
-        (self.evidence / f"{label}.log").write_text(completed.stdout, encoding="utf-8")
+        log = self.evidence / f"{label}.log"
+        log.write_text(completed.stdout, encoding="utf-8")
         require(completed.returncode == 0, f"Child {label} exited {completed.returncode}")
-        return self.decode(completed.stdout)
+        record = self.decode(completed.stdout)
+        target = Path(record["path"])
+        require(target.resolve().is_relative_to(self.userdata.resolve()),
+                "Test fixture did not use the isolated disposable profile")
+        inventory = []
+        for entry in sorted(target.parent.iterdir()):
+            item = {"name": entry.name}
+            if entry.is_symlink():
+                item["kind"] = "symlink"
+            elif entry.is_file():
+                item.update(kind="file", size=entry.stat().st_size, sha256=sha(entry))
+            elif entry.is_dir():
+                item["kind"] = "directory"
+            else:
+                item["kind"] = "other"
+            inventory.append(item)
+        record.update(exit_code=completed.returncode, log=log.name,
+                      log_sha256=sha(log), sibling_inventory=inventory)
+        return record
 
     def gate(self, value="new"):
         self.sequence += 1
