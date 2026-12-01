@@ -60,7 +60,7 @@ func fixture(narrow := false, polyline := false) -> Dictionary:
 	var preview: Dictionary = projection.result.duplicate(true)
 	var review := Review.art_review(compiled,preview,context,0,Context.policy_digest(policy))
 	return {"ok":review.get("ok",false),"error":review.get("error",""),"compiled":compiled,
-		"preview":preview,"context":context,"after":after,"review":review,"policy":policy}
+		"preview":preview,"context":context,"after":after,"review":review,"policy":policy,"preview_owner":projection}
 
 func live(f: Dictionary, index: int) -> Dictionary:
 	var observed: Dictionary = f.context if index == 0 else f.after[index-1]
@@ -221,6 +221,62 @@ func test_native_accounting(f: Dictionary) -> void:
 	sequence.take_stage(live(f,0),OWNER,101)
 	check(not sequence.verify_stage(receipt(f,0),wrong_context,OWNER,102).ok,"Malformed readback refuses without a script error")
 
+func test_executable_projection_binding(f: Dictionary) -> void:
+	var executable_id := Review.executable_fingerprint(f.compiled)
+	check(not executable_id.is_empty() and f.preview.get("executable_fingerprint","") == executable_id,
+		"The complete zero-write projection records its actual executable input")
+	check(f.preview_owner.matches_compiled(f.compiled),"The private preview owner recognizes its exact admitted command copy")
+	var diagnostic: Dictionary = f.compiled.duplicate(true)
+	diagnostic["next_request_disclosure"] = {"image":true,"inspected":true}
+	diagnostic["diagnostic_elapsed_usec"] = 999
+	check(Review.executable_fingerprint(diagnostic) == executable_id,
+		"Unrelated later disclosure and diagnostic metadata cannot retire valid construction geometry")
+	var changed: Dictionary = f.compiled.duplicate(true)
+	changed.stages[0].operations[0].x1 -= 1
+	check(changed.proposal_digest == f.compiled.proposal_digest and changed.context_digest == f.compiled.context_digest,
+		"Mutation control retains the old public proposal and capture identities")
+	check(Review.executable_fingerprint(changed) != executable_id and not f.preview_owner.matches_compiled(changed),
+		"Actual executable geometry cannot borrow an older projection despite identical public IDs")
+	var stale_review := Review.art_review(changed,f.preview,f.context,0,Context.policy_digest(f.policy))
+	check(not stale_review.ok and stale_review.get("reason_code","") == "preview_commands_changed",
+		"Preparing a new review refuses edited commands paired with an old material projection")
+	var sequence := grant(f)
+	check(not sequence.take_stage(stale_review,OWNER,101).ok and sequence.snapshot().state == "revoked",
+		"Changed executable input retires the active finite remainder")
+	check(not sequence.prepare(stale_review,OWNER).ok and not sequence.snapshot().active,
+		"Re-preparing the retired review cannot revive old projection authority")
+	check(not Review.new().prepare(stale_review,OWNER).ok,
+		"A fresh grant cannot bless edited commands with the old preview either")
+	var absent: Dictionary = f.preview.duplicate(true)
+	absent.erase("executable_fingerprint")
+	check(not Review.art_review(f.compiled,absent,f.context,0).ok,
+		"A projection without its executable input binding cannot authorize a finite plan")
+	# Recovery uses the actual normal compiler and preview. No fingerprint or
+	# material result is synthesized to make the edited command appear valid.
+	var revised_raw: Dictionary = f.compiled.proposal.duplicate(true)
+	revised_raw.stages[0].operations[0].x1 -= 1
+	var rebuilt := Proposal.compile(revised_raw,f.context,f.policy)
+	check(rebuilt.get("ok",false),"Explicit local typed correction recompiles against the original current native capture")
+	if not rebuilt.get("ok",false): return
+	var projection := Preview.new()
+	check(projection.configure(rebuilt,f.context),"Corrected commands require their own zero-write projection")
+	var iterations := 0
+	while projection.active and iterations < 64:
+		projection.poll()
+		iterations += 1
+	var recovered := Review.art_review(rebuilt,projection.result,f.context,0,Context.policy_digest(f.policy))
+	check(recovered.get("ok",false) and projection.matches_compiled(rebuilt),
+		"Only actual fresh compilation and projection recover the corrected geometry")
+	if not recovered.get("ok",false): return
+	check(recovered.executable_fingerprint != executable_id and recovered.fingerprint != f.review.fingerprint,
+		"Corrected geometry has new executable and displayed review identities")
+	check(sequence.prepare(recovered,OWNER).ok and not sequence.snapshot().active,
+		"Corrected review carries no restored native approval")
+	check(not sequence.authorize(f.review.fingerprint,recovered,OWNER,102).ok,
+		"An old confirmation cannot authorize the newly compiled geometry")
+	check(sequence.prepare(recovered,OWNER).ok and sequence.authorize(recovered.fingerprint,recovered,OWNER,103).ok,
+		"Corrected geometry requires its own fresh explicit review confirmation")
+
 func test_limits_and_completion(f: Dictionary) -> void:
 	var sequence := grant(f)
 	check(not sequence.check_deadline(OWNER,99).ok and not sequence.snapshot().active,"Backward monotonic time revokes grant")
@@ -263,6 +319,7 @@ func _run() -> void:
 		test_authority(f)
 		test_mutations(f)
 		test_native_accounting(f)
+		test_executable_projection_binding(f)
 		test_limits_and_completion(f)
 	else: failures.append(str(f.get("error","fixture failed")))
 	print("CREATIVE_PLAN_REVIEW_RESULT "+JSON.stringify({"checks":checks,"failures":failures,

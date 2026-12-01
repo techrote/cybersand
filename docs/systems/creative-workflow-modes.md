@@ -120,6 +120,21 @@ The deadline does not extend after each stage. An expired grant retires the
 remainder and asks the owning session to Stop any active native work. Actual
 acknowledged material remains governed by the existing executor and history.
 
+Before a finite review can exist, the complete zero-write preview must match a
+fingerprint of its actual compiled executable input. The existing preview owner
+retains that fingerprint from its private command copy. The session also pins
+its compiler-produced admission identity before observable admission events.
+Refreshing a preview cannot mint a replacement identity over edited compiled
+commands or host bounds; correction re-enters the ordinary proposal compiler.
+The fingerprint covers
+the ordered stages and geometry, bounds, guards, palette, budgets, destructive
+permission, proposal identity and original capture/policy data. It excludes
+subsequent request disclosure and incidental timing metadata. Editing a command
+dictionary without changing its public proposal ID cannot reuse that old
+projection, acquire a new review, show it as a current stage lens or pass native
+stage admission. Recovery requires normal revalidation and a new matching
+zero-write preview, followed by fresh explicit approval.
+
 The review has two identities. The stable plan fingerprint binds every ordered
 compiled stage, its operations, scope, guards, palette, dependencies and budgets,
 the proposal and original capture identities, and the complete preview's ordered
@@ -179,6 +194,17 @@ proposal correction creates newly validated content; any old approval is invalid
 Historical revisions remain inspection-only until separately admitted against
 current native context.
 
+Art can inspect the complete original prediction or one selected stage's predicted
+change after its ordered predecessors. The selected lens does not select a native
+execution target or grant approval. A valid current capture, owning proposal
+generation and matching executable input are required. Earlier revisions and
+changed native source cannot supply a current overlay. The stage-lens cache holds at most
+nine copied region planes (9 MiB at the maximum capture size), returns detached
+before/after arrays and excludes those planes from provider disclosure, preview
+result dictionaries, receipts and saved proposals. Stop clears the visible overlay;
+a refused or cancelled projection retires its stage-lens cache. These views reuse the existing
+overlay and exact projection; they are not a second rasterizer or native result.
+
 The local Art proposal notebook stores bounded typed geometry and descriptive
 metadata, with at most 24 entries and 2 MiB through the existing atomic file
 transaction boundary. It excludes captures, credentials, current native receipts,
@@ -206,7 +232,9 @@ projection over synthetic copied material captures to challenge immutable stage
 order, bounds, palette, protection, policy and capture identities; foreign or
 persisted authority; duplicate admission and receipts; exact native accounting;
 source-only drift; clock reversal and deadline expiry; partial/failed readback;
-and finite completion. Narrowed scopes and native-expanded polylines are positive
+and finite completion. It also refuses fresh review preparation after an executable
+mutation while the public IDs and old projection remain unchanged, then exercises
+recovery through the actual compiler and a fresh zero-write projection. Narrowed scopes and native-expanded polylines are positive
 controls. These pure receipt inputs are not evidence of native execution.
 The Art session's separate native sequence/notebook regression supplies actual
 World execution, frame-driven cancellation, readback and history evidence.

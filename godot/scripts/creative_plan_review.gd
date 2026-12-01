@@ -71,6 +71,19 @@ static func _digest(value: Variant) -> String:
 	if text.to_utf8_buffer().size() > MAX_REVIEW_BYTES: return ""
 	return text.sha256_text()
 
+static func executable_fingerprint(compiled: Dictionary) -> String:
+	# Bind the executable input retained by the existing zero-write preview.
+	# Identifiers alone cannot attest to an in-place edited command dictionary.
+	if not compiled.get("ok",false) or not compiled.get("stages") is Array \
+			or not compiled.get("proposal") is Dictionary or not compiled.get("budget") is Dictionary:
+		return ""
+	return _digest({"schema":"cybersand-art-executable-input-v1",
+		"proposal":compiled.proposal,"proposal_digest":compiled.get("proposal_digest",""),
+		"policy_digest":compiled.get("policy_digest",""),"capture_digest":compiled.get("context_digest",""),
+		"source":compiled.get("source",{}),"allow_destructive":compiled.get("allow_destructive"),
+		"requires_resolution":compiled.get("requires_resolution"),"stages":compiled.stages,
+		"budget":compiled.budget,"bounds":compiled.get("bounds",[])})
+
 static func _unsigned(review: Dictionary) -> Dictionary:
 	var result: Dictionary = review.duplicate(true)
 	result.erase("fingerprint")
@@ -96,6 +109,7 @@ static func _review_valid(value: Dictionary) -> bool:
 	return value.get("ok",false) == true and value.get("schema","") == SCHEMA \
 		and value.get("workspace","") == "art" and value.get("sequence_supported",false) == true \
 		and _sha(value.get("fingerprint")) and _sha(value.get("plan_fingerprint")) \
+		and _sha(value.get("executable_fingerprint")) \
 		and value.fingerprint == _digest(_unsigned(value)) \
 		and value.get("duration_msec",-1) == DURATION_MSEC \
 		and value.get("stages") is Array and not value.stages.is_empty() \
@@ -129,6 +143,9 @@ static func art_review(compiled: Dictionary, preview: Dictionary, execution_cont
 			or preview.get("policy_digest","") != policy_id or preview.get("proposal_digest","") != proposal_id \
 			or preview.get("context_digest","") != capture_id or preview.get("source",{}) != compiled.get("source",{}):
 		return _error("review_identity","The proposal, captured policy and complete preview must describe the same immutable plan.")
+	var executable_id := executable_fingerprint(compiled)
+	if not _sha(executable_id) or preview.get("executable_fingerprint","") != executable_id:
+		return _error("preview_commands_changed","The executable commands changed after this preview. Revalidate the proposal and prepare its exact zero-write projection again.")
 	var all_stages: Variant = compiled.get("stages",[])
 	var predictions: Variant = preview.get("stages",[])
 	if not all_stages is Array or all_stages.is_empty() or all_stages.size() > MAX_STAGES \
@@ -240,7 +257,7 @@ static func art_review(compiled: Dictionary, preview: Dictionary, execution_cont
 		return _error("review_budget","The complete plan budget disagrees with its ordered stages.")
 	if preview.get("predicted_materials_sha256","") != previous_after:
 		return _error("review_material_chain","The final projected material plane does not match the ordered stage chain.")
-	var binding := {"proposal":compiled.get("proposal",{}),"proposal_digest":proposal_id,
+	var binding := {"executable_fingerprint":executable_id,"proposal":compiled.get("proposal",{}),"proposal_digest":proposal_id,
 		"policy_digest":policy_id,"capture_digest":capture_id,"capture_source":compiled.get("source",{}),
 		"allow_destructive":compiled.get("allow_destructive",false),"stages":all_stages,
 		"budget":compiled.get("budget",{}),"bounds":compiled.get("bounds",[]),
@@ -249,7 +266,7 @@ static func art_review(compiled: Dictionary, preview: Dictionary, execution_cont
 	if plan_fingerprint.is_empty(): return _error("review_size","The complete review exceeds the supported copied data bound.")
 	var first: Dictionary = stage_rows[0]
 	var result := {"ok":true,"schema":SCHEMA,"workspace":"art","sequence_supported":true,
-		"plan_fingerprint":plan_fingerprint,"proposal_digest":proposal_id,"policy_digest":policy_id,
+		"plan_fingerprint":plan_fingerprint,"executable_fingerprint":executable_id,"proposal_digest":proposal_id,"policy_digest":policy_id,
 		"capture_digest":capture_id,"source":source.duplicate(true),"before_materials_sha256":material_id,
 		"start_index":start_index,"stage_count":stage_rows.size(),"total_stage_count":all_stages.size(),
 		"title":str(compiled.get("proposal",{}).get("title","Reviewed construction")),
