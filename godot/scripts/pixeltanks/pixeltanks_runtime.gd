@@ -164,12 +164,10 @@ func _rebuild_body_map() -> bool:
 		parts.append_array(apparatus.bodies())
 		var sizes_value: PackedVector2Array = crawler.body_sizes()
 		sizes_value.append_array(apparatus.body_sizes())
-		var own_bodies: Array[RigidBody2D] = crawler.assembly_bodies()
-		own_bodies.append_array(apparatus.bodies())
-		apparatus.exclude_assembly_bodies(own_bodies)
 		var attached: Array[RigidBody2D] = apparatus.bodies()
 		attached.append_array(apparatus.attached_payload_bodies())
 		crawler.register_equipment_bodies(attached)
+		apparatus.exclude_assembly_bodies(crawler.assembly_bodies())
 		for i: int in range(parts.size()):
 			var part := PartOwner.new()
 			part.body = parts[i]
@@ -246,11 +244,13 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		var attached: Array[RigidBody2D] = apparatus.bodies()
 		attached.append_array(apparatus.attached_payload_bodies())
 		crawler.register_equipment_bodies(attached)
+		apparatus.exclude_assembly_bodies(crawler.assembly_bodies())
 		crawler.advance(controls,DT,Callable(terrain,"probe"))
 		apparatus.advance(controls,DT)
 		attached = apparatus.bodies()
 		attached.append_array(apparatus.attached_payload_bodies())
 		crawler.register_equipment_bodies(attached)
+		apparatus.exclude_assembly_bodies(crawler.assembly_bodies())
 	if _topology_dirty and not _rebuild_body_map(): return observation()
 	var drives: Array[bool] = []
 	var driving: bool = absf(float(input.get("drive",0.0)))>0.001 or bool(input.get("tool",false))

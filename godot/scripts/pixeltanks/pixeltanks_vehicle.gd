@@ -189,21 +189,28 @@ func collision_rects(part_index: int = 0) -> Array[Dictionary]:
 func register_equipment_bodies(parts: Array[RigidBody2D]) -> void:
 	# Stable assembly registration is common twice per semantic tick.
 	if parts == _equipment_bodies: return
+	var replacement: Array[RigidBody2D] = []
+	for body: RigidBody2D in parts:
+		if not is_instance_valid(body) or body == _chassis or body in _wheels or body in replacement: continue
+		replacement.append(body)
 	var retained_gravity: Dictionary = {}
 	for previous: RigidBody2D in _equipment_bodies:
-		if is_instance_valid(previous) and previous not in parts:
+		if is_instance_valid(previous) and previous not in replacement:
 			previous.gravity_scale = float(_equipment_gravity.get(previous.get_instance_id(), 1.0))
 			for owned: RigidBody2D in _bodies:
 				if is_instance_valid(owned) and owned != previous:
 					owned.remove_collision_exception_with(previous)
 					previous.remove_collision_exception_with(owned)
-	var replacement: Array[RigidBody2D] = []
-	for body: RigidBody2D in parts:
-		if not is_instance_valid(body) or body == _chassis or body in _wheels or body in replacement: continue
-		replacement.append(body)
+	for body: RigidBody2D in replacement:
 		retained_gravity[body.get_instance_id()] = float(_equipment_gravity.get(body.get_instance_id(), body.gravity_scale))
 		for owned: RigidBody2D in _bodies:
-			if owned != body:
+			if owned == body: continue
+			if owned in _released and owned not in replacement:
+				# Historical ownership is not current assembly membership.
+				# A free payload must still collide with working apparatus.
+				owned.remove_collision_exception_with(body)
+				body.remove_collision_exception_with(owned)
+			else:
 				owned.add_collision_exception_with(body)
 				body.add_collision_exception_with(owned)
 	_equipment_bodies = replacement

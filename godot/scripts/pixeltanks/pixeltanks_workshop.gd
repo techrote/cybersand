@@ -402,11 +402,16 @@ func _process(delta: float) -> void:
 	var v: Dictionary = state.vehicle
 	var e: Dictionary = state.equipment
 	var totals: Dictionary = state.material.get("totals",{})
-	_telemetry.text = "[b]%s · %s[/b]\nstep %d | %.1f semantic/s\n%.1f rendered FPS\nposition %.1f, %.1f\nvelocity %.2f, %.2f\nmass %.2f | ballast %.2f\ngravity × %.2f | trim %.2f\ncontacts %d | slip %.2f\nmotor %.1f | load model %.1f\nbodies %d | terrain shapes %d\nstep %.2f ms | native %.2f ms\nRapier %.2f ms | terrain %.2f ms\npushed %d | collected %d | released %d\n\n[font_size=12]Spring force, slip, pressure and traction are model estimates. Body poses and velocities come from Rapier. Cargo is native-owned.\n\nAim mouse + X anchor / C winch · Z/V cable\nO outriggers · P pause · . step\nMiddle drag free camera; strip map to inspect distant regions. Camera never sleeps the simulation.[/font_size]" % [
+	var feet: Array = e.get("outriggers",[])
+	var contacting_feet: int = 0
+	for foot: Dictionary in feet:
+		if int(foot.get("contact_count",0))>0: contacting_feet += 1
+	var feet_label: String = "%d/%d%s" % [contacting_feet,feet.size()," deployed" if bool(e.get("outriggers_deployed",false)) else ""]
+	_telemetry.text = "[b]%s · %s[/b]\nstep %d | %.1f semantic/s\n%.1f rendered FPS\nposition %.1f, %.1f\nvelocity %.2f, %.2f\nmass %.2f | ballast %.2f\ngravity × %.2f | trim %.2f\nwheel contacts %d | slip %.2f\nfeet touching %s\nmotor %.1f | load model %.1f\nbodies %d | terrain shapes %d\nstep %.2f ms | native %.2f ms\nRapier %.2f ms | terrain %.2f ms\npushed %d | collected %d | released %d\n\n[font_size=12]Spring force, slip, pressure and traction are model estimates. Body poses and velocities come from Rapier. Cargo is native-owned.\n\nAim mouse + X anchor / C winch · Z/V cable\nO outriggers · P pause · . step\nMiddle drag free camera; strip map to inspect distant regions. Camera never sleeps the simulation.[/font_size]" % [
 		str(v.get("vehicle_id","")),str(v.get("architecture","")),state.tick,state.semantic_steps_per_second,
 		Engine.get_frames_per_second(),state.position.x,state.position.y,state.velocity.x,state.velocity.y,
 		float(v.get("mass",0.0)),float(v.get("ballast_mass",0.0)),float(v.get("effective_gravity_multiplier",1.0)),
-		float(v.get("trim",0.0)),int(v.get("contact_count",0)),float(v.get("slip_ratio",0.0)),
+		float(v.get("trim",0.0)),int(v.get("contact_count",0)),float(v.get("slip_ratio",0.0)),feet_label,
 		float(v.get("motor_torque",0.0)),float(v.get("normal_load_estimate",0.0)),
 		state.body_count,state.collider_count,state.step_ms,state.native_ms,state.physics_ms,state.collider_ms,
 		int(totals.get("moved",0)),int(totals.get("collected",0)),int(totals.get("released",0))]

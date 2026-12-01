@@ -247,6 +247,7 @@ func _mass_and_lifecycle() -> void:
 	var no_equipment: Array[RigidBody2D] = []
 	vehicle.register_equipment_bodies(no_equipment)
 	check(is_equal_approx(released.gravity_scale, ordinary_gravity), "detaching during Pump restores payload gravity")
+	_equipment_filter_ownership(vehicle, fixture.fixture, released)
 	var saved: Dictionary = vehicle.capture_state()
 	check(not saved.has("pump") and not saved.has("unweight"), "save excludes transient held controls")
 	var roundtrip: Variant = JSON.parse_string(JSON.stringify(saved))
@@ -819,3 +820,47 @@ func _heavy_drop(drop_height: float) -> void:
 		"trace": trace, "qualification_role": "impact and recovery characterization"})
 	_destroy(fixture)
 	await process_frame
+
+func _equipment_filter_ownership(vehicle: Node2D, owner: Node2D, released: RigidBody2D) -> void:
+	# Actual Rapier filter state across changing assembly membership.
+	var borrowed: Array[RigidBody2D] = []
+	for index: int in range(2):
+		var part := RigidBody2D.new()
+		part.position = Vector2(300 + index * 12, 40)
+		part.gravity_scale = 0.5 + float(index) * 0.25
+		var collider := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = Vector2(4, 4)
+		collider.shape = shape
+		part.add_child(collider)
+		owner.add_child(part)
+		borrowed.append(part)
+	var apparatus: RigidBody2D = borrowed[0]
+	var external: RigidBody2D = borrowed[1]
+	var chassis: RigidBody2D = vehicle.chassis_body()
+	var only_apparatus: Array[RigidBody2D] = [apparatus]
+	vehicle.register_equipment_bodies(only_apparatus)
+	var free_before: bool = released not in apparatus.get_collision_exceptions() and apparatus not in released.get_collision_exceptions()
+	check(free_before, "new apparatus still collides with already released independent ballast")
+	check(chassis in apparatus.get_collision_exceptions(), "apparatus excludes retained chassis")
+	var with_released: Array[RigidBody2D] = [apparatus, released]
+	vehicle.register_equipment_bodies(with_released)
+	var attached_filtered: bool = released in apparatus.get_collision_exceptions() and apparatus in released.get_collision_exceptions()
+	check(attached_filtered and chassis in released.get_collision_exceptions(), "actually attached ballast receives assembly collision filtering")
+	vehicle.register_equipment_bodies(only_apparatus)
+	var free_after: bool = released not in apparatus.get_collision_exceptions() and apparatus not in released.get_collision_exceptions() and chassis not in released.get_collision_exceptions()
+	check(free_after, "detached ballast regains apparatus and chassis contacts")
+	var with_external: Array[RigidBody2D] = [apparatus, external]
+	vehicle.register_equipment_bodies(with_external)
+	var free_during_other_lift: bool = released not in apparatus.get_collision_exceptions() and released not in external.get_collision_exceptions()
+	check(free_during_other_lift, "lifting another object does not suppress independent payload collisions")
+	vehicle.register_equipment_bodies(only_apparatus)
+	check(is_equal_approx(external.gravity_scale, 0.75) and chassis not in external.get_collision_exceptions(), "borrowed external body regains original gravity and contacts")
+	var none: Array[RigidBody2D] = []
+	vehicle.register_equipment_bodies(none)
+	check(is_equal_approx(apparatus.gravity_scale, 0.5) and chassis not in apparatus.get_collision_exceptions(), "apparatus detachment restores borrowed gravity and contacts")
+	check(vehicle.bodies().size() == 2 and is_instance_valid(external), "borrowed collision-filter lifecycle does not adopt or destroy external objects")
+	rows.append({"fixture": "equipment_collision_ownership", "scope": "actual Rapier exception membership; no solver ticks",
+		"free_before": free_before, "attached_filtered": attached_filtered,
+		"free_after": free_after, "free_during_other_lift": free_during_other_lift})
+	for part: RigidBody2D in borrowed: part.free()

@@ -168,6 +168,7 @@ independent payload ownership before continuing in the new process.
 
 ## Diagnostics and acceptance
 
+Use the included **OWNER-ACCEPTANCE.md** to record physical tests A–K and hardware observations.
 Retain the ZIP, its JSON receipt and candidate-manifest.json. For failures record
 vehicle, canvas, architecture, environment, controls and simulation tick. Export
 the session log where possible. Retain the launcher's complete Logs folder, a

@@ -40,6 +40,9 @@ def build(args) -> None:
             'if not "%RC%"=="0" (echo Launch failed; retain this message and logs. & if "%CI%"=="" pause)\n'
             'exit /b %RC%\n',
             encoding="utf-8",newline="\r\n")
+    # Replace the shared packager's historical programme checklist with this mission's committed owner guide.
+    (args.output / "OWNER-ACCEPTANCE.md").write_bytes(subprocess.check_output(
+        ["git","show","HEAD:docs/operations/pixeltanks-owner-checklist.md"],cwd=ROOT))
     # Mutable editor import descriptors are regenerated in the execution copy.
     for descriptor in (args.output / "godot").rglob("*.import"):
         descriptor.unlink()

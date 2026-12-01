@@ -92,7 +92,7 @@ The missions below retain work remaining after GENESIS. Existing systems are inp
 
 **Existing/context:** `pixeltanks_equipment.gd` and `pixeltanks_articulated_vehicle.gd` provide limited joints, bounded motor effort, load-aware machinery and CENTIPEDE.
 
-**Remaining objective/value:** Derive reusable attachment/actuator composition from those concrete systems; extend chassis sections and prismatic mechanis ms. Expose true solver reactions if the pinned backend offers a stable API.
+**Remaining objective/value:** Derive reusable attachment/actuator composition from those concrete systems; extend chassis sections and prismatic mechanisms. Expose true solver reactions if the pinned backend offers a stable API.
 
 **Dependencies/qualification:** Rapier capability and ownership contracts; combined gravity/load changes, joint-limit reach, payloads, support failure and exact body/joint retirement. Current applied-effort telemetry is not a solver reaction measurement.
 

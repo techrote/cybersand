@@ -207,7 +207,8 @@
     "systems/pixeltanks-terrain.md",
     "systems/pixeltanks-equipment.md",
     "operations/pixeltanks-evaluation.md",
-    "systems/pixeltanks-mobility.md"
+    "systems/pixeltanks-mobility.md",
+    "operations/pixeltanks-owner-checklist.md"
   ],
   "navigation": [
     "README.md",
