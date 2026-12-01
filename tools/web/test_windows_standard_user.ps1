@@ -91,33 +91,81 @@ try {
     $account = $env:COMPUTERNAME + '\' + $userName
     $sid = ([Security.Principal.NTAccount]::new($account)).Translate([Security.Principal.SecurityIdentifier]).Value
     $receipt.account_sid = $sid
+    $groupReadbackSource = @'
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Security.Principal;
+namespace CyberSandPreviewFixture {
+    public static class LocalGroups {
+        [DllImport("Netapi32.dll", CharSet=CharSet.Unicode, ExactSpelling=true)]
+        static extern uint NetLocalGroupGetMembers(string server, string group, uint level,
+            out IntPtr buffer, uint preferredBytes, out uint read, out uint total, ref UIntPtr resume);
+        [DllImport("Netapi32.dll")]
+        static extern uint NetApiBufferFree(IntPtr buffer);
+        public static string[] MemberSids(string group) {
+            var members = new List<string>();
+            UIntPtr resume = UIntPtr.Zero;
+            for (int page=0; page<16; page++) {
+                IntPtr buffer = IntPtr.Zero;
+                uint read, total;
+                uint status = NetLocalGroupGetMembers(null,group,0,out buffer,65536,out read,out total,ref resume);
+                try {
+                    if (status != 0 && status != 234) throw new Win32Exception((int)status);
+                    if (read>8192 || total>16384 || (read>0 && buffer==IntPtr.Zero))
+                        throw new InvalidOperationException("Local-group fixture response exceeded its bound.");
+                    for (uint index=0; index<read; index++) {
+                        IntPtr sid = Marshal.ReadIntPtr(buffer,checked((int)index * IntPtr.Size));
+                        if (sid==IntPtr.Zero) throw new InvalidOperationException("Local-group member SID is absent.");
+                        members.Add(new SecurityIdentifier(sid).Value);
+                        if (members.Count>16384) throw new InvalidOperationException("Too many local-group fixture members.");
+                    }
+                } finally { if (buffer!=IntPtr.Zero) NetApiBufferFree(buffer); }
+                if (status==0) return members.ToArray();
+                if (read==0) throw new InvalidOperationException("Local-group enumeration made no progress.");
+            }
+            throw new InvalidOperationException("Local-group enumeration exceeded its page bound.");
+        }
+    }
+}
+'@
+    Add-Type -TypeDefinition $groupReadbackSource -Language CSharp -ReferencedAssemblies @('System.dll')
     $phase = 'verify owned standard-account membership'
     $usersGroup = ([Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')).Translate([Security.Principal.NTAccount]).Value.Split('\')[-1]
-    $usersEntry = [ADSI]('WinNT://' + $env:COMPUTERNAME + '/' + $usersGroup + ',group')
-    $memberPath = 'WinNT://' + $env:COMPUTERNAME + '/' + $userName
-    try {
-        $receipt.account_users_member_before = [bool]$usersEntry.psbase.Invoke('IsMember',[object[]]@($memberPath))
-        if (-not $receipt.account_users_member_before) {
-            [void]$usersEntry.psbase.Invoke('Add',[object[]]@($memberPath))
-        }
-        $receipt.account_users_member = [bool]$usersEntry.psbase.Invoke('IsMember',[object[]]@($memberPath))
-        if (-not $receipt.account_users_member) { throw 'Owned account was not added to builtin Users.' }
-    } finally { $usersEntry.Dispose() }
-    $entry = [ADSI]('WinNT://' + $env:COMPUTERNAME + '/' + $userName + ',user')
-    $groups = @($entry.psbase.Invoke('Groups') | ForEach-Object {
-        $_.GetType().InvokeMember('Name',[Reflection.BindingFlags]::GetProperty,$null,$_,$null)
-    })
-    $entry.Dispose()
     $adminGroup = ([Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')).Translate([Security.Principal.NTAccount]).Value.Split('\')[-1]
-    $usersGroup = ([Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')).Translate([Security.Principal.NTAccount]).Value.Split('\')[-1]
-    $receipt.account_group_names = @($groups)
     $receipt.expected_users_group = $usersGroup
     $receipt.expected_administrators_group = $adminGroup
-    if ($groups -contains $adminGroup -or $groups -notcontains $usersGroup) {
-        throw 'Temporary account is not an ordinary Users member outside Administrators.'
+    $receipt.group_readback_method = 'NetLocalGroupGetMembers level 0, local machine, exact SID'
+    $beforeUsers = [CyberSandPreviewFixture.LocalGroups]::MemberSids($usersGroup)
+    $receipt.users_member_sids_before = @($beforeUsers)
+    $beforeAdmins = [CyberSandPreviewFixture.LocalGroups]::MemberSids($adminGroup)
+    $receipt.administrators_member_sids_before = @($beforeAdmins)
+    $receipt.account_users_member_before = $beforeUsers -contains $sid
+    if ($beforeAdmins -contains $sid) { throw 'Owned temporary account unexpectedly belongs to Administrators.' }
+    if (-not $receipt.account_users_member_before) {
+        $usersEntry = [ADSI]('WinNT://' + $env:COMPUTERNAME + '/' + $usersGroup + ',group')
+        try {
+            [void]$usersEntry.psbase.Invoke('Add',[object[]]@('WinNT://' + $env:COMPUTERNAME + '/' + $userName))
+        } finally { $usersEntry.Dispose() }
     }
-    $receipt.account_administrators_member = $false
-    $receipt.account_users_member = $true
+    $users = [CyberSandPreviewFixture.LocalGroups]::MemberSids($usersGroup)
+    $receipt.users_member_sids_after = @($users)
+    $admins = [CyberSandPreviewFixture.LocalGroups]::MemberSids($adminGroup)
+    $receipt.administrators_member_sids_after = @($admins)
+    $receipt.account_users_member = $users -contains $sid
+    $receipt.account_administrators_member = $admins -contains $sid
+    # Retain the provider view diagnostically; actual SID readback owns the gate.
+    $entry = [ADSI]('WinNT://' + $env:COMPUTERNAME + '/' + $userName + ',user')
+    try {
+        $receipt.account_group_names = @($entry.psbase.Invoke('Groups') | ForEach-Object {
+            $_.GetType().InvokeMember('Name',[Reflection.BindingFlags]::GetProperty,$null,$_,$null)
+        })
+    } catch { $receipt.provider_group_read_error = $_.Exception.GetBaseException().Message }
+    finally { $entry.Dispose() }
+    if (-not $receipt.account_users_member -or $receipt.account_administrators_member) {
+        throw 'Owned account SID must belong to builtin Users and remain outside Administrators.'
+    }
     $phase = 'grant only the owned fixture directory'
     $icacls = Join-Path $env:WINDIR 'System32\icacls.exe'
     & $icacls $work /grant ('*' + $sid + ':(OI)(CI)M') /T /Q 2>&1 | Out-Null
