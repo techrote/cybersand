@@ -123,7 +123,7 @@ def main():
     shutil.copyfile(args.qualification, output / "hosted-qualification.json")
     (output / "READ-ME.md").write_text("""# CyberSand physics workshop
 
-**Draft/HOLD — owner evaluation required.** Extract the entire ZIP into a new directory, then double-click **Open Physics Workshop.cmd**. The launcher verifies the manifest and shipped file hashes, imports this packaged project, and opens the workshop at 1920×1080 with the compatibility renderer. No checkout, developer console or installed Godot is needed. Keep both manifest files with the package; an integrity refusal identifies the missing or changed file before starting Godot.
+**Draft/HOLD — owner evaluation required.** Extract the entire ZIP into a new directory, then double-click **Open Physics Workshop.cmd**. The launcher verifies the manifest and shipped file hashes, imports this packaged project, and opens the workshop at 1920×1080 with the compatibility renderer. This physics evaluator is silent. No checkout, developer console or installed Godot is needed. Keep both manifest files with the package; an integrity refusal identifies the missing or changed file before starting Godot.
 
 The physical target is Windows 11, Ryzen 5 5600X and TITAN RTX. Hosted qualification does not establish owner GPU acceptance. The source identity is **""" + source + """**.
 

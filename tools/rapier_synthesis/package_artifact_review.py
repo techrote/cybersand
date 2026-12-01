@@ -101,7 +101,7 @@ try {
             & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') '__SCENE__' -- --rapier-synthesis-smoke
         }
     } else {
-        & $engine --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 '__SCENE__'
+        & $engine --audio-driver Dummy --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 '__SCENE__'
     }
     exit $LASTEXITCODE
 } catch {
