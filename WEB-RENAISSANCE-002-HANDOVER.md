@@ -18,20 +18,26 @@ remain separate. Later documentation never relabels evaluator bytes.
 
 ## Candidate checkpoint
 
-The latest exported application is **`deb9c71c5fba2ea11f7296bbfb04b09192296dd4`**,
-tree `2460daa5ea3f08f10c21b9e806228aa2fefec90e`.
-[Its full run](https://github.com/techrote/cybersand/actions/runs/46546298549)
-is retained with failures. It is **not the final owner evaluator**.
+The latest exported application is **`afe40daea3a6029da633f1416aff1db3d905b0e6`**,
+tree `f4c478855af94fa916bfad77f124c4196a9d7cff`.
+[Its full run](https://github.com/techrote/cybersand/actions/runs/46554831244)
+finished with **28 jobs: 27 successful, one failed Chromium large-world route**.
+All original predecessor failing routes now pass in their full compositions;
+the remaining envelope failure and its exact artifact remain preserved below.
+This checkpoint is **held**, not the final owner evaluator.
 
-Three causal corrections have landed independently: the portable Windows launcher
-uses .NET streaming SHA256 (`83f68cca90dc3b221eed54a39c63d74be24ebdf4`);
-the compatibility performance probe constructs a typed request array
-(`edfa85480e983cbecb71a15ea39e0497eab62d07`); and held-input retirement
-distinguishes genuine DOM blur from embedded Godot popup focus
-(`f42a38f81c549f9e785ff5ecdf02aecff42d15e1`).
-A new complete source-bound export and qualification must establish their
-integrated result before owner delivery. Later documentation cannot relabel
-earlier exported bytes.
+The source-bound results include all four browser/profile core combinations,
+native-authority parity, 564 assertions in ten pinned native fixtures, both
+combined tools/advanced/capture routes, both browser-shell routes and all four
+dedicated performance routes. Documentation checks also passed at this source.
+
+The ordinary keyboard traversal correction at
+`0dab3a6006766b21525fb703cdf5027b9abfad0b` removes redundant material-menu
+navigation without changing assertions, native work or the 1,200-second route
+budget. A real 131-item OptionButton control accompanies it. A new complete
+source-bound export must qualify this correction and the standard-user Windows
+preview correction before final delivery. Earlier Windows CI ran as administrator
+and did not establish a normal non-elevated owner's launch.
 
 ## Intake and preserved predecessor
 
@@ -97,7 +103,9 @@ bridge or unrelated held programme was introduced.
 | First successor `e3b76fd4`, [46540432743](https://github.com/techrote/cybersand/actions/runs/46540432743) | **23/23 jobs successful**, including all combined routes and native-authority parity |
 | Intermediate `93510724`, [46540729421](https://github.com/techrote/cybersand/actions/runs/46540729421) | **23/23 jobs successful**; distinct source and evidence |
 | Expanded candidate `87fb4849`, [46545553709](https://github.com/techrote/cybersand/actions/runs/46545553709) | Threaded build passed; compatibility build failed the new observer fixture's inferred-WeakRef warning; dependent browser jobs skipped |
-| Corrected fixture `deb9c71c`, [46546298549](https://github.com/techrote/cybersand/actions/runs/46546298549) | Both builds passed, including 217 observer checks; newly exposed Windows-launcher, compatibility-probe and popup-focus failures retained; remaining routes still completing |
+| Corrected fixture `deb9c71c`, [46546298549](https://github.com/techrote/cybersand/actions/runs/46546298549) | 27 jobs: 12 successful, 14 failed, one skipped; Windows launcher, compatibility probe, popup focus and paused Lab focus failures retained |
+| Expanded Lab fixture `4ce4532e`, [46552050180](https://github.com/techrote/cybersand/actions/runs/46552050180) | Ten materialized jobs: two successful, compatibility fixture failed, seven dependent groups skipped; fixture pointer coordinates double-applied project stretch |
+| Corrected viewport input `afe40dae`, [46554831244](https://github.com/techrote/cybersand/actions/runs/46554831244) | **28 jobs: 27 successful, one Chromium envelope budget failure**; all original failing routes, four core combinations and native parity passed |
 
 The first successor's Chromium combined tools passed **34/34**, advanced tools
 **40/40** and Engine Lab capture **18/18**. These results belong only to that
@@ -129,7 +137,7 @@ and [Firefox artifact 15438705595](https://github.com/techrote/cybersand/actions
 Pinned Godot's process timer accumulated capped process delta; native/Rapier
 fixed quanta were not changed to repair the diagnostic duration.
 
-The expanded compatibility build passed these fresh pinned Godot 4.7 controls:
+The historical `deb9c71c` compatibility build passed these pinned Godot 4.7 controls:
 
 | Control | Result |
 |---|---:|
@@ -173,11 +181,94 @@ checks browser DOM focus ownership before retiring held input and adds a real
 embedded PopupMenu regression. The same advanced-tools run retained independent
 offline Art phase durations of 7.893 s for context/preview, 7.965 s for refresh
 and 7.985 s for approved staging/readback; its total was 367.177 s.
-These remain failed route results until the corrected composition passes.
+Those `deb9c71c` results remain failed historical routes; the corrected composition passes separately at `afe40dae`.
+
+## Expanded qualification at afe40dae
+
+The [complete source-bound run](https://github.com/techrote/cybersand/actions/runs/46554831244)
+retains every original report and screenshot. This application incorporates the
+typed compatibility helper, actual DOM-focus guard, paused Engine Lab focus
+repair and correctly transformed fixture input. The paused Lab repair calls
+`grab_focus()` when opening the real window; the harness pairs its click and
+download promises so an earlier click failure is not hidden by an unhandled
+download timeout.
+
+| Integrated route | Windows Firefox compatibility | Linux Chromium threaded |
+|---|---:|---:|
+| Generation, Strata and Material Audition composition | 34/34 | 34/34 |
+| Architecture, actors, ambient controllers and offline Art | 40/40 | 40/40 |
+| Engine Lab benchmark, paused original pose, F2 and reload | 28/28 | 28/28 |
+| Actual browser shell, embedded popup, held input, fullscreen and reload | 36/36 | 36/36 |
+| Ordinary 1024 then 2048 world envelopes | 19/19 | 14 positive checks, then route budget exhausted |
+
+All four core browser/profile combinations passed, including exact native
+authority, persistence and fresh-session restoration. Backup/import, two-tab
+and interrupted-write controls, launcher/gameplay and Wave routes passed in
+both primary combinations. Compatibility plain hosting passed; threaded
+plain hosting correctly refused missing isolation. The dedicated performance
+routes passed 27/27 for each compatibility profile and 35/35 for each threaded
+profile, with unchanged global worker settings and terminal fixture hashes.
+
+The ten pinned native fixtures passed **564 assertions**: archive 61, generator
+65, capture 61, observation clock 21, synchronous owner 67, focus 21,
+capture identity 27, observer coordinates 18, collector 217 and profile policy
+6. At a real 2 FPS the diagnostic capture took **10.498486 wall seconds**,
+accumulated only **0.356930 process seconds**, and finished on the first
+available frame. The original process timer still had **9.643070 seconds**
+remaining. This is a diagnostic clock correction; native/Rapier fixed quanta
+remain unchanged.
+
+| Actual browser capture | Benchmark wall / process seconds | Paused pose wall seconds | Original pose rows |
+|---|---:|---:|---:|
+| Firefox compatibility | 10.014140 / 2.696789 | 10.006560 | 137, none dropped |
+| Chromium threaded | 10.126805 / 1.036316 | 10.298079 | 32, none dropped |
+
+Paused native ticks remained stable, source/native identity matched the original
+pose header, and both captures completed on the first eligible callback.
+Navigating away during a new capture and waiting beyond its abandoned deadline
+did not modify the new scene. The original pose SHA256 values are
+`566f73187359cea3da0b84a98a3b47fdc93d7a69475d3e31105b8b0cd936f053`
+(Firefox) and
+`6765c20fe8e3690f5c1d1e43fcc326bdd9c991efa05d2525437b81b4e40e12dc`
+(Chromium), retained in
+[15445190291](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15445190291)
+and [15444044939](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15444044939).
+
+The current Chromium advanced composition completed in **1,076.450 seconds**
+under the unchanged 1,200-second limit. Offline Art initial context/preview,
+refresh and approved stage/readback took 22.466, 33.691 and 27.419 seconds.
+Its original [artifact 15445800484](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15445800484)
+has ZIP SHA256
+`c723179a96a88606dad5186ad35d7b5c785bccd54e070bd908c25b0962f287e9`.
+The varied hosted duration remains visible; no whole-route budget was enlarged.
+
+### Retained Chromium envelope failure
+
+[Job 142329391070](https://github.com/techrote/cybersand/actions/runs/46554831244/job/142329391070)
+completed 1024 generation, installation, painting and progression, followed by
+2048 generation, installation and painting. A screenshot began with only
+8.638 seconds of total budget remaining and exhausted it. The 2048 progression
+assertion and final navigation/reload were not reached. There were no engine
+console errors or native startup failure.
+
+Selecting the last of 131 material options twice through 131 serial ArrowDown
+presses consumed 139.362 and 148.407 seconds after installation. Native owner
+work in those phases was only 0.708 and 0.896 seconds. The bounded correction
+uses ordinary ArrowUp from the mouse-opened menu's unfocused state, selecting
+the same final material with one keypress and the same exact-index
+acknowledgement. The new fixture covers both edges, the middle and reopening;
+a new composed browser replay is still required.
+
+The failed [artifact 15444662724](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15444662724)
+is preserved at ZIP SHA256
+`178d919b7cf770aa040e51f01714e9a365225f2fb97c00212e64f66a459e7661`;
+its original report SHA256 is
+`86d97b49596e437ed11673d8f1440a3c54434bdfa239adef66c5e1d5f853171e`.
+This harness correction is not a simulation-throughput claim.
 
 ## Performance scope
 
-The [first source-bound cost record](docs/audits/2026-12-01-web-renaissance-002-performance.md)
+The [source-bound cost record](docs/audits/2026-12-01-web-renaissance-002-performance.md)
 retains exact artifact/report hashes and workload details. Ordinary painted
 512-world samples measured Chromium compatibility/threaded at **7.129/4.782
 native ticks/s** and Firefox compatibility/threaded at **25.493/26.160**.
@@ -193,14 +284,46 @@ separate rendered pacing windows from identical authored starts. Both profiles
 run sequentially per hosted machine. Task claimants are not simultaneous worker
 occupancy; terminal level hashes are bounded parity, not full-state replay.
 
-Dense 2048 remains a stress envelope. Allocated WASM capacity is neither live
-allocation nor a leak measurement. Sparse/dense workloads and generation,
-adoption, steady simulation and presentation must stay separate.
+The current paired collector fixture measured 11.99% lower mean collection cost
+(2,490.979 to 2,192.229 microseconds), independently repeating the earlier 9.21%
+result. These are controlled observer-collection measurements, not browser FPS.
+
+On equal 960 native work at `afe40dae`, Firefox threaded four-worker mean native
+cost was 224.754 ms versus 449.253 ms at one worker. Chromium measured
+42.888 versus 56.693 ms, but its wall throughput did not improve. Requested six
+and Auto both selected four on the hosted four-logical-processor machines.
+Actual task participation is established; simultaneous occupancy is not.
+No worker default was changed from this fixed-order sweep.
+
+Dense 2048 remains a stress envelope. In the current successful Firefox route,
+the paused brush-to-paused progression interval took 98.179 seconds for 52
+native ticks, including ordinary Play/Pause acknowledgement; native owner work
+occupied 94.56% of that interval. The retained last native turn took 1.655
+seconds, and 2048 installation reached a 20.525-second owner maximum.
+These are not steady-state rate measurements. Allocated WASM capacity was
+861,995,008 bytes, neither live allocation nor a leak measurement.
+Sparse/dense workloads and generation, adoption, simulation and presentation
+must stay separate.
 
 ## Owner delivery
 
-The final evaluator must identify its application and archive hashes here before
-being described as successor delivery. Initial-source packages omit later work.
+The held `afe40dae` checkpoint was freshly extracted outside the repository.
+All 31 sealed files per profile, declared clean application/native identities
+and the copied standalone Python verifier passed. Its original inner ZIP
+receipts are preserved below; these are not relabeled by later commits.
+
+| Held profile | Original artifact | Inner ZIP SHA256 |
+|---|---|---|
+| Compatibility | [15442153166](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15442153166) | `3517bb8fe664a1e02623240c4dc211e43436cca137a1953318f06ae08dfc0614` |
+| Threaded | [15442172858](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15442172858) | `6008f3aaefcec9b32235a620ff4c631cd3b3131ec504298c5bb59c78ae3afe2e` |
+
+The existing Windows preview uses HTTP.sys through HttpListener. Its
+administrator-run CI transport checks do not establish non-elevated operation on
+a fresh owner machine without a namespace reservation. A bounded loopback
+transport correction and actual standard-user proof are in progress.
+A small shell offset also addresses the observed collapsed Browser controls
+overlap with the existing Launcher button. Final delivery requires freshly
+sealed bytes and source-bound qualification of these corrections.
 
 The package's [20-minute owner guide](tools/web/OWNER-TESTING.txt) targets Windows
 11, Firefox, Ryzen 5 5600X, TITAN RTX and 1920×1080. It covers launch, painting,
