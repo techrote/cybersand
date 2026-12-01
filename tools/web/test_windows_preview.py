@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the bundled Windows launcher as a real owned child process."""
+"""Exercise the Windows launcher with actual or explicitly synthetic sealed files."""
 from __future__ import annotations
 
 import argparse
@@ -11,10 +11,12 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.error
 import urllib.request
+import zipfile
 
 
 def reserve_port() -> int:
@@ -118,20 +120,38 @@ def qualify_package_refusals(directory: Path, output: Path, checks: list[dict]) 
             'local.change|dirty|identity')
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--directory', type=Path, required=True)
-    parser.add_argument('--output', type=Path, required=True)
-    args = parser.parse_args()
-    if os.name != 'nt':
-        parser.error('This qualification requires actual Windows PowerShell')
-    directory, output = args.directory.resolve(), args.output.resolve()
-    output.parent.mkdir(parents=True, exist_ok=True)
+def create_synthetic_evaluator(destination: Path, profile: str) -> Path:
+    """Package the maintained delivery fixture; do not define another manifest format."""
+    source = str(Path(__file__).resolve().parent)
+    if source not in sys.path: sys.path.insert(0,source)
+    from test_web_delivery import WebDeliveryTests, package
+
+    fixture = WebDeliveryTests()
+    fixture.setUp()
+    try:
+        fixture.set_profile(profile)
+        fixture.add_shell()
+        destination.mkdir(parents=True,exist_ok=True)
+        archive = destination/'synthetic-evaluator.zip'
+        package(fixture.export,archive)
+        with zipfile.ZipFile(archive) as source_zip:
+            source_zip.extractall(destination)
+        return destination/('CyberSand-Web-'+profile)
+    finally:
+        fixture.tearDown()
+
+
+def run_preview(directory: Path, output: Path, synthetic: bool = False) -> int:
     port = reserve_port()
     command = [shutil.which('powershell.exe') or 'powershell.exe', '-NoProfile',
                '-ExecutionPolicy', 'Bypass', '-File', str(directory/'Start-WebPreview.ps1'),
                '-Port', str(port), '-NoOpen']
-    report = {'schema':'cybersand-windows-preview-v1', 'status':'running', 'checks':[], 'command':command}
+    scope = ('Synthetic sealed transport/identity fixture through actual Windows PowerShell HTTP/refusal checks. '
+             'No Godot, WASM execution, native World, browser gameplay or owner acceptance.'
+             if synthetic else
+             'Actual extracted evaluator payload through Windows PowerShell HTTP/refusal checks; browser execution is separate.')
+    report = {'schema':'cybersand-windows-preview-v1', 'status':'running',
+              'synthetic_fixture':synthetic, 'scope':scope, 'checks':[], 'command':command}
     child = None
     outside = None
     try:
@@ -216,6 +236,28 @@ def main() -> int:
         output.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(report, indent=2))
     return 0 if report['status'] == 'passed' else 1
+
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--directory', type=Path)
+    source.add_argument('--synthetic-fixture', action='store_true',
+        help='Run real PowerShell transport checks using sealed synthetic files; no Godot execution')
+    parser.add_argument('--profile', choices=('compat','threaded'), default='compat',
+        help='Profile for --synthetic-fixture only')
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if os.name != 'nt':
+        parser.error('This qualification requires actual Windows PowerShell')
+    output = args.output.resolve()
+    output.parent.mkdir(parents=True,exist_ok=True)
+    if args.synthetic_fixture:
+        with tempfile.TemporaryDirectory(prefix='web-preview-synthetic-',dir=output.parent) as temporary:
+            directory = create_synthetic_evaluator(Path(temporary),args.profile)
+            return run_preview(directory,output,synthetic=True)
+    return run_preview(args.directory.resolve(),output)
 
 
 if __name__ == '__main__':

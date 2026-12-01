@@ -1,16 +1,16 @@
 ---
-title: WEB-RENAISSANCE-002 first source-bound browser cost measurements
+title: WEB-RENAISSANCE-002 source-bound browser performance and qualification
 status: Current
 document-kind: evidence
-scope: Preliminary hosted browser measurements at e3b76fd4a500c9671946823a6c67f74bd314b685; no owner-hardware acceptance or controlled speedup claim
+scope: Hosted browser costs at e3b76fd; observer and threaded reference/pacing qualification at deb9c71c; no owner-hardware acceptance
 canonical-for: []
 last-reviewed: 2026-12-01
 related-documents: [../operations/documentation-maintenance.md, 2026-11-30-web-renaissance/runtime-delivery-dd352.json]
 ---
 
-# WEB-RENAISSANCE-002 first source-bound browser cost measurements
+# WEB-RENAISSANCE-002 source-bound browser performance and qualification
 
-This historical evidence record characterizes the first successor runtime. It does
+This historical evidence record characterizes successive, explicitly identified runtimes. It does
 not promote a browser profile, change native simulation laws, or replace the
 predecessor's original failures. The candidate remains **Draft/HOLD**.
 
@@ -132,16 +132,17 @@ completed work: 480/960 sides, ten warmup and 120 measured native ticks, explici
 worker requests 1/2/4/6/Auto for threaded and one for compatibility. It retains raw
 native samples, original terminal hashes, actual task claimants and separate
 export/hash cost, without changing the player's World or global worker preference.
-Until source-matched results arrive, the default pool remains unchanged.
+At this first checkpoint, the apparatus had no source-matched results. The later
+threaded results appear below; the default pool remains unchanged.
 
 A bounded candidate for reducing the measured diagnostic overhead is to reuse
 root/viewport transforms and per-control paths within one control-tree traversal.
 The existing collector repeatedly recomputes transforms and ancestor clipping,
 including once for every ItemList item. Any optimization must preserve exact
-embedded-window, clipping, scroll, cap and input-routing behavior; it is **not
-qualified or admitted by this record**. The existing actual-input coordinate test
-and a comparison against the old collector are required before such a change
-can support a performance claim.
+embedded-window, clipping, scroll, cap and input-routing behavior. At this first
+source checkpoint it was not yet qualified. The later source-specific **217-check
+qualification** and paired measurements are recorded below; they do not relabel
+the earlier runtime.
 
 No native material laws, native/Rapier fixed quanta, world ownership, persistence
 identity or source/runtime compatibility policy were changed for these
@@ -173,3 +174,300 @@ ZIP `0f06e6b5b46a42281562041801e3107b4aae05574135e1289682f4e6dabb7047`,
 original report `edc011bc3f9ff93ad80c090c1faeddac44c1a005419788e474360ff40896dbdd`.
 The first-source application and native identities inside the original build and
 source manifests remain authoritative for those runtime bytes.
+
+
+## Qualified observer optimization at the next application checkpoint
+
+Application source
+[`deb9c71c5fba2ea11f7296bbfb04b09192296dd4`](https://github.com/techrote/cybersand/commit/deb9c71c5fba2ea11f7296bbfb04b09192296dd4)
+includes a bounded observer optimization. A collection pass reuses copied root,
+viewport and control transforms; ItemList scroll offsets and item/tab paths are
+computed once per control. The next pass constructs new geometry, so movement,
+resize and scroll remain live. Scene property names are cached against a weak
+scene reference and invalidated by actual property-list or script-change signals;
+observed property values are still read fresh.
+
+The [pinned hosted build gate](https://github.com/techrote/cybersand/actions/runs/46546298549/job/142297811551)
+passed **217 checks**. Its fixture compares exact ordered output against the
+unchanged original collector from blob
+`c0263257f6e2f5011e22ef8b69ab54f14606a2fc`,
+including compensated embedded windows, resize/movement, scrolling, hidden
+windows, disabled/selected items and global/per-list caps. Actual engine ItemList
+and TabBar input reaches the reported target. Separate controls prove dynamic
+property invalidation, real script replacement and teardown. Existing actual-input
+coordinate (18), focus (16), observation-clock (21), synchronous-owner (67) and
+capture-identity (27) gates also passed at this source.
+
+The fixture measured 48 alternating pairs after warmup on one unchanged
+359-entry control tree in hosted Linux Godot 4.7. It also compared the actual
+Main script's 419 property names. No native World tick or browser renderer was
+measured:
+
+| Timed operation | Original mean / p50 / p95 | Optimized mean / p50 / p95 |
+|---|---:|---:|
+| Collect 359 control entries | 1377.396 / 1379 / 1412 µs | 1250.542 / 1249 / 1270 µs |
+| Obtain Main property names | 587.250 / 589 / 608 µs | 0.458 / 0 / 1 µs |
+
+The collector mean is **9.21% lower** and median **9.43% lower** in this paired
+fixture. Repeated reflection is removed after the initial schema read. The zero
+cached median is timer quantization at microsecond resolution, not a claim of
+zero work or an infinite speedup. Timing was recorded without a pass/fail speed
+threshold; semantic equivalence and real input were the hard assertions.
+
+This qualifies reduced cost in the tested traversal/reflection sections. It does
+not establish a browser FPS improvement or owner-hardware latency result. New
+previous-observation phase receipts separate inspection, test-only control
+collection, serialization and JavaScript publication so the browser effect can
+be assessed independently.
+
+The first attempted gate at source
+`87fb48497af0bf17b70a6a698027c4f50a57880f`
+failed on a warning-as-error in the new fixture: an inferred `weakref`
+value needed an explicit `WeakRef` annotation. The one-line fixture
+correction changes no production observer code. That original failure remains at
+[run 46545553709, job 142295218934](https://github.com/techrote/cybersand/actions/runs/46545553709/job/142295218934);
+its compatibility evidence artifact is
+[15438208104](https://github.com/techrote/cybersand/actions/runs/46545553709/artifacts/15438208104),
+API-recorded SHA256
+`e4116299c20dc1c2af807820fe2292474687333266f22bdb791bd0c49854be7c`.
+
+The successful original receipt and all 48 timing samples are retained in
+[artifact 15437574351](https://github.com/techrote/cybersand/actions/runs/46546298549/artifacts/15437574351),
+`cybersand/cybersand/build/qualification/web-observer-collection.log`,
+verified ZIP SHA256
+`c8e2bc9a39663e30fc20b7c92815041131daa5e3ef37987ef6a18882da524984`.
+The original 2,100-byte log has SHA256
+`052037dc18a2f4203318371cdd797483ee3992791a65651b4933585f5d916063`.
+Both the failed and successful ZIP bytes were independently downloaded and matched
+the API digests. The retained original failed 611-byte fixture log has SHA256
+`0e329a027095faefa2ea9139ed4e6899b85b7303d92160ea021476259bb0c16b`.
+The numerical values above agree between the original artifact log and the decoded
+job log.
+
+
+## Dedicated reference and pacing qualification at deb9c71c
+
+[Run 46546298549](https://github.com/techrote/cybersand/actions/runs/46546298549)
+also ran each browser's compatibility and threaded packages sequentially on the
+same hosted VM. Both **threaded routes passed** all ten private reference rows,
+terminal-state comparisons, global-setting checks, three rendered pacing
+conditions, normal navigation, warm source identity and their existing strict
+console assertions. The aggregate performance jobs failed because **both
+compatibility routes failed before producing a reference row**. The threaded
+successes are not an all-profile performance pass.
+
+The source is `deb9c71c5fba2ea11f7296bbfb04b09192296dd4`; both threaded reports
+declare application-input SHA256
+`86e046f5a35ccbddaf150528433b827ddba7ab885863ccf64ce6a6e2f93e639f`
+and packaged native module SHA256
+`f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4`.
+These are the source/package identities retained in the served build manifest,
+not a new claim that JavaScript rehashed executing native code. Runtime versions
+were pinned Godot 4.7, Chromium 141.0.7390.37 on Linux and Firefox 142.0.1 on Windows.
+Both report four logical processors and use hosted software rendering.
+
+### Compatibility probe failure remains recorded
+
+Compatibility reports retain `{sequence:0,status:"starting"}`, no partial rows,
+and the unchanged 180,000 ms progress timeout in `collectReferencePerformance`.
+Their original consoles contain startup messages but no explanatory script error;
+neither browser reported a page exception. This is no measurement of native
+throughput or a slow reference turn.
+
+The new probe selected its requests through a typed-array assignment whose false
+branch was an untyped `[1]` literal. A standalone control using that exact
+conditional on available Godot 4.7.2 reproduced an Array-to-Array[int] runtime
+error for false and successfully evaluated true. This control is a different
+engine patch release, not the pinned Web qualification. Commit
+[`edfa85480e983cbecb71a15ea39e0497eab62d07`](https://github.com/techrote/cybersand/commit/edfa85480e983cbecb71a15ea39e0497eab62d07)
+replaces the conditional with typed branches and adds a six-check pinned-engine
+fixture that calls both profile selections and verifies independent returned
+storage. The original compatibility failures still require a source-matched
+browser replay; no wait, route budget or assertion was relaxed.
+
+### Equal-work native reference
+
+Each row constructs a fresh, private native reference World, rebuilds the same
+Sand/Water fixture, runs ten warmup ticks and 120 measured ticks, and performs the
+same deterministic replenishment. It neither mutates the player's World nor
+changes the global worker preference. Native timing excludes copied per-tick
+statistics and terminal export/hash; completed wall rate includes those readbacks,
+one process-frame yield per tick, browser scheduling and launcher rendering.
+Terminal export/hash is separately recorded: approximately 99–125 ms per Chromium
+row and 483–509 ms per Firefox row.
+
+The requested sequence is 1, 2, 4, 6 and Auto, with both sizes at each request.
+Six is clamped to four on these hosts; Auto also resolves to four. Thus this is a
+three-capacity experiment, with extra four-capacity observations, not a test of six
+simultaneously executing native workers. It is one fixed-order sweep per browser,
+not randomized repetitions or an owner-hardware comparison.
+
+| Hosted threaded route | Requested → configured workers | 480 native mean / p50 / p95 | 480 completed ticks/s | 960 native mean / p50 / p95 | 960 completed ticks/s |
+|---|---:|---:|---:|---:|---:|
+| Chromium / Linux | 1 → 1 | 28.088 / 27.420 / 37.690 ms | 9.339 | 99.069 / 94.930 / 121.380 ms | 7.253 |
+| Chromium / Linux | 2 → 2 | 26.962 / 25.290 / 39.555 ms | 8.733 | 77.975 / 76.750 / 95.655 ms | 6.858 |
+| Chromium / Linux | 4 → 4 | 25.368 / 23.500 / 39.235 ms | 8.764 | 64.053 / 63.850 / 73.890 ms | 7.156 |
+| Chromium / Linux | 6 → 4 | 27.130 / 25.640 / 40.515 ms | 8.739 | 66.112 / 65.200 / 80.470 ms | 7.118 |
+| Chromium / Linux | Auto → 4 | 27.022 / 26.280 / 36.750 ms | 8.675 | 65.639 / 64.540 / 78.435 ms | 7.124 |
+| Firefox / Windows | 1 → 1 | 112.720 / 112.220 / 126.880 ms | 7.700 | 443.409 / 441.440 / 472.060 ms | 2.144 |
+| Firefox / Windows | 2 → 2 | 83.181 / 81.720 / 97.660 ms | 10.291 | 297.214 / 294.280 / 328.120 ms | 3.122 |
+| Firefox / Windows | 4 → 4 | 66.812 / 65.960 / 81.060 ms | 12.284 | 223.982 / 223.500 / 243.780 ms | 4.092 |
+| Firefox / Windows | 6 → 4 | 66.933 / 65.920 / 81.420 ms | 12.283 | 223.332 / 222.620 / 242.040 ms | 4.100 |
+| Firefox / Windows | Auto → 4 | 67.012 / 67.520 / 81.140 ms | 12.261 | 223.056 / 222.360 / 243.600 ms | 4.102 |
+
+All 120 measured ticks in every multiworker row report actual task participation
+by more than one pool worker, with maximum distinct claimants matching configured
+capacity two or four. Each such tick has four parallel phases. The native scheduler
+reports 64 jobs per 480 tick and 225 per 960 tick. A claimant count is neither
+simultaneous occupancy nor utilization; no per-thread busy-time distribution was
+collected.
+
+The [retained native pool](https://github.com/techrote/cybersand/blob/deb9c71c5fba2ea11f7296bbfb04b09192296dd4/native/src/persistent_worker_pool.hpp) owns
+persistent threads and uses explicit dispatch completion before retiring borrowed
+task context. Its all-worker barrier and wake-up/dispatch work remain potential
+costs. This experiment measures their net contribution inside native time, not
+individual barrier or idle intervals, and does not justify changing that lifetime
+contract.
+
+**Measured consequence:** explicit four versus one reduces mean native time by
+35.35% at Chromium 960 (1.55× native throughput) and 49.49% at Firefox 960
+(1.98×). At 480, the reductions are 9.68% and 40.73%. Chromium's 960 completed wall
+rate remains approximately 7.25 versus 7.16 ticks/s, while Firefox's rises from
+2.14 to 4.09 ticks/s. The native improvement therefore does not imply an equal
+browser-presentation improvement. The Chromium residual includes the deliberate
+frame yield and non-native browser work; it is not labeled GPU time.
+
+These results provide no evidence that a smaller default pool improves the tested
+native reference. Four is the fastest measured native configuration at 480 and
+960 apart from small variation among the three requests resolving to four.
+The default remains unchanged. The eight running and twenty-four spare pthread
+records in earlier observations remain separate from these actual native
+task-claimant measurements.
+
+Terminal level hashes match across every requested count **and both browser
+engines** for each size:
+
+- 480: `806a1656d139cbebdf89b6a5a6279d6fe135a6b18b358388512535f54eeff945`;
+  6,897,197 accumulated moves in every measured row.
+- 960: `34edc53243d4edb2e01699c568053dcf4608edfb67f05b3ae4ff969323435750`;
+  29,801,477 accumulated moves in every measured row.
+
+That is bounded terminal-level parity after equal completed work, not proof of a
+complete dynamic replay or every possible material state. Global worker setting
+stays zero/Auto before and after all rows.
+
+### Rendered pacing separates callback cadence from game-time progression
+
+The application comparison imports the same 475-byte authored start before each
+condition through the ordinary browser file chooser. Both browsers retain the
+identical original download, SHA256
+`f456d08154e8a0886e7dfc6aae357ae8ff6d46d7e8b2f5da287a9765028098c0`.
+It is a **blank 512×512 start with no authored edits, sources or actors**. This
+measures the ordinary application and scheduling floor; it is not a dense-world,
+painting, Rapier-actor or 1024/2048 performance acceptance.
+
+The visible choices are Responsive (maximum two physics steps/callback), One step
+(one) and Maximum ticks (eight). The nominal measurement window is eight wall
+seconds; it ends on an available observation. Physics remains 60 Hz and every
+native/Rapier quantum is unchanged. Different conditions complete different
+semantic work over their wall windows.
+
+| Hosted threaded route | Visible callback limit | Measured wall window | Native ticks/s | Process callbacks/s | Native-step seconds / wall second at 60 Hz |
+|---|---:|---:|---:|---:|---:|
+| Chromium / Linux | 2 | 9.440 s | 3.813 | 1.907 | 0.064 |
+| Chromium / Linux | 1 | 8.714 s | 1.951 | 1.951 | 0.033 |
+| Chromium / Linux | 8 | 9.932 s | 15.304 | 1.913 | 0.255 |
+| Firefox / Windows | 2 | 8.077 s | 27.980 | 13.990 | 0.466 |
+| Firefox / Windows | 1 | 8.462 s | 15.008 | 15.008 | 0.250 |
+| Firefox / Windows | 8 | 8.085 s | 59.742 | 11.627 | 0.996 |
+
+On this blank Firefox scene, Maximum ticks approaches 60 native ticks/s while
+process callbacks fall from 13.99 to 11.63/s. One step gives 15.01 callbacks/s but
+only 15.01 native ticks/s. In Chromium, process cadence remains about 1.9/s across
+the three choices, while native progression scales with the admitted steps per
+callback. These are visible scheduling tradeoffs, not a new faster simulation or
+an unchanged realtime claim. Native-step seconds use ticks/60 only to expose
+wall-clock progression; they do not imply equal state at equal wall time.
+Process callback rate is not measured GPU presentation or display scanout.
+
+Observed play/pause acknowledgment upper bounds range from approximately
+5.0–6.6 seconds in Chromium and 1.1–1.7 seconds in Firefox. They include ordinary
+control delivery, helper scheduling and observation, and are not physical
+input-to-pixel latency. They remain useful qualification observations rather than
+a reason to claim the UI reacts at those exact delays.
+
+### Current observer and owner costs
+
+The new phase receipts show where an observed sample spends its elapsed time.
+The following means use subsampled previous-completed observations in the
+Responsive condition; every sample contains the same 67 control entries and the
+scene-property cache build count stays at two:
+
+| Hosted threaded route, Responsive limit 2 | Inspection | Test control collection | Serialization | Bridge publication | Sampled observations |
+|---|---:|---:|---:|---:|---:|
+| Chromium / Linux | 10.435 ms | 2.876 ms | 3.231 ms | 0.900 ms | 7 |
+| Firefox / Windows | 35.401 ms | 13.985 ms | 12.433 ms | 1.082 ms | 16 |
+
+For the matched first/last retained sample window in Chromium Responsive
+(8.931 seconds, shorter than the route's 9.440-second endpoint window), complete
+owner sections total 303.950 ms across 34 turns: 3.40% of that wall window.
+Main process totals 15.499 ms across 17 callbacks. Completed observer sections
+total 309.526 ms across 16 observations: 3.47%.
+
+For Firefox Responsive, the retained endpoints match the 8.077-second route
+window. Owner sections total 3,441.726 ms across 226 turns (42.61%);
+Main process totals 197.022 ms across 113 callbacks; observer sections total
+924.577 ms across 15 observations (11.45%). These are elapsed-section fractions,
+not CPU utilization, and the observer still includes test-only control collection.
+Rapier-step samples are zero in this no-actor workload; they do not establish
+Rapier's cost under gameplay. Last material upload values describe the most recent
+world installation and must not be assigned to every running frame.
+
+The test collector has a measured 9.21% paired reduction in its separately
+qualified native fixture. These browser samples quantify its remaining cost but
+do not supply a before/after browser A/B comparison: scene workload, observation
+payload and hosted conditions differ from the first-source core runs. No browser
+FPS speedup is claimed. Inspection and serialization remain visible future
+profiling targets; no additional production change is admitted from these
+subsampled values alone.
+
+The 480/960 private fixtures and blank 512 pacing route do not replace large-world
+qualification. In particular, the predecessor's dense-2048 approximately
+1.595-second native turn and approximately 860 MB allocated WASM capacity remain
+explicit limitations. Capacity is not live allocation or a leak. These reference
+runs do not establish owner-GPU startup, large-world responsiveness, worker
+occupancy or physical paint latency.
+
+### Dedicated-run receipts
+
+Both complete ZIPs were downloaded and independently SHA256-verified against
+GitHub artifact metadata before report analysis. The failed compatibility reports
+and successful threaded reports share each original artifact.
+
+| Browser job | Original artifact | ZIP bytes | ZIP SHA256 |
+|---|---|---:|---|
+| Chromium [142299548580](https://github.com/techrote/cybersand/actions/runs/46546298549/job/142299548580) | [15440460551](https://github.com/techrote/cybersand/actions/runs/46546298549/artifacts/15440460551) | 8,621,352 | `f3922db1c7869d8b1759baac210b76e6e1c0b90b4fdfd19f3ed1b9eb804a2df6` |
+| Firefox [142299548498](https://github.com/techrote/cybersand/actions/runs/46546298549/job/142299548498) | [15438883967](https://github.com/techrote/cybersand/actions/runs/46546298549/artifacts/15438883967) | 13,900,378 | `83c7bc4920c89bb0125c2aa511ee26370f12fb07daa31275e41fa42f5a699e19` |
+
+Original inner report SHA256:
+
+| Path within the corresponding artifact | SHA256 |
+|---|---|
+| `performance-chromium-compat/report.json` | `d16f322da5b8da960bbeee0d2752e8d652c8b2a67c0a56eaa15c49e7497a3851` |
+| `performance-chromium-threaded/report.json` | `7126eaa7d7994f9a269470047fffb1239dec02e4f7a4d135f55a9ed4fa30cd61` |
+| `performance-firefox-compat/report.json` | `b7a375e9c1a937b97de18619f5a7258e9a4509b36d8ea75f5157a8c341e48a45` |
+| `performance-firefox-threaded/report.json` | `c8e4b1b7229b3b5ffdd223f7ebf821a4206c59484d8d5008be2cd9b7ec70702e` |
+
+Within the successful `performance-*-threaded/` directories, the unmodified
+`reference-performance.json` files retain all 120 per-tick timing and
+participation samples per row. Their SHA256 values are
+`1d9e126e25aa099f96752e71af374b26519c1842150ac2e4252b39e54391d2a1`
+(Chromium, 99,255 bytes) and
+`84d0e44d6a7674fe0527854052e0393e1cd8789ac97ea871e726a887fc2f72c3`
+(Firefox, 98,829 bytes).
+The original `application-performance.json` files retain every subsampled
+application observation: SHA256
+`ba83ecb957b81e33bae7ebc68e22190fb8058d19d5b0a49dc830e7e7e0f643d6`
+(Chromium, 1,690,197 bytes) and
+`05eba3c0fca53ffccc9a825fc8be8c982e738a5dba2774cce75645daa329d563`
+(Firefox, 4,093,984 bytes).

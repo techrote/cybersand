@@ -147,6 +147,18 @@ WEB-RENAISSANCE-002.
 
 ## Shared application and explicit browser capabilities
 
+| Capability | Browser disposition | Contract |
+|---|---|---|
+| World, material IDs/laws, fixed native/Rapier steps and supported exact Water accounting | Supported | The native engine remains authoritative; Web presentation does not replace it. |
+| Workbench, accepted generation, Material Audition, Architecture, Strata and physical specimens | Supported within their existing bounds | Shared validation, protected boundaries, native adoption and explicit size refusals remain. |
+| Fullscreen, interpolation, pacing and storage status | Adapted | Browser controls expose presentation and scheduling choices; slower wall-clock progression is not a different simulation law. |
+| Durable profiles and native checkpoint continuation | Adapted | Exclusive Web Lock ownership, atomic IndexedDB acknowledgement, generation checks and exact native identity remain required. |
+| Authored starts, profiles, Art documents, captures and checkpoint files | Adapted | Browser downloads/imports replace unrestricted paths. A transient virtual file is not a durable save. |
+| Offline Art examples | Supported | Local examples and explicit approved staging do not require a private model service. |
+| External executables, unrestricted filesystem paths, private local services/credentials and desktop recording | Explicitly unavailable | The browser explains the limitation; controls do not promise a native service bridge. |
+| Touch editing and installable offline caching | Limited / unavailable | Mouse and keyboard are qualified. No service worker or silent cached-runtime mixture is introduced. |
+| Unaccepted portions of concurrent engine/product programmes | Held | This successor admits no unrelated Draft/HOLD branch. Features already accepted on main retain their existing capability contract. |
+
 The initial Web Workbench is 512 × 512. Existing 1024/2048 choices remain
 available; this does not alter the desktop default or the native material laws.
 Painting, generation, material selection, physical actors and Strata use shared
@@ -251,14 +263,16 @@ profiles, packages each independently and runs actual Linux Chromium and headed
 Windows Firefox against the extracted evaluators. Draft PRs remain Draft; the
 predecessor integration branch push remains an explicit qualification trigger.
 Successor pushes request the full matrix only when the head commit contains
-`[web-qualify]`; ordinary incremental commits stay lightweight. Manual dispatch
+`[web-qualify]`; ordinary incremental commits run a small actual-Windows preview
+contract gate with explicitly synthetic transport fixtures. That fast gate does
+not replace actual extracted Godot evaluator checks. Manual dispatch
 and a non-draft pull request retain the existing full qualification path. The separate
 [toolchain workflow](../../.github/workflows/web-toolchain.yml) prewarms a
 verified cache rather than publishing an expiring compiler artifact dependency.
 
 Four core browser/profile jobs are complemented by eighteen independent feature
 jobs: Windows Firefox compatibility and Linux Chromium threaded each run
-`tools`, `advanced-tools`, `envelopes`, `launcher-features`, `persistent-backup`
+`tools`, `advanced-tools`, `envelopes`, `launcher-features`, `persistent-backup`,
 `persistence-adversarial`, `engine-capture`, `wave-visual` and `browser-shell`. Each job retains original outcomes, screenshots,
 harness sources and export seals even on failure. The authoring and focused capture/visual
 routes explicitly omit duplicated core interaction; the separate core jobs

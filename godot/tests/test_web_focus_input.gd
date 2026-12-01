@@ -1,7 +1,14 @@
 extends SceneTree
 ## Pinned-engine pressed-state regression. The browser shell route separately
 ## drives real DOM focus; this fixture uses the same Window event/signal ordering.
-const Platform = preload("res://scripts/web_platform.gd")
+# Native tests supply the DOM predicate; all Window and Input operations below
+# use the real pinned engine. The browser routes supply actual DOM focus.
+class FocusPlatform:
+	extends "res://scripts/web_platform.gd"
+	var canvas_has_browser_focus := false
+	func _browser_owns_canvas_focus() -> bool:
+		return canvas_has_browser_focus
+
 const TEST_ACTION := &"cybersand_test_focus_hold"
 
 class FocusHost:
@@ -60,7 +67,7 @@ func _mouse(button: MouseButton = MOUSE_BUTTON_LEFT) -> InputEventMouseButton:
 
 
 func _run() -> void:
-	var platform := Platform.new()
+	var platform := FocusPlatform.new()
 	root.add_child(platform)
 	platform._install_focus_input_tracking(root)
 	var host := FocusHost.new()
@@ -134,6 +141,42 @@ func _run() -> void:
 	root.focus_exited.emit()
 	_check(platform._focus_released_keys == 2 and platform._held_keys.is_empty(),
 		"An ordinary observed keyup retires its press without a later synthetic release")
+	# Embedded menus transfer Godot Window focus without leaving the DOM canvas.
+	# Opening one while the pointer is held must not fabricate its closing
+	# release reentrantly inside Viewport::_sub_window_grab_focus().
+	platform.canvas_has_browser_focus = true
+	var previous_embedding: bool = root.gui_embed_subwindows
+	root.gui_embed_subwindows = true
+	Input.parse_input_event(_key())
+	Input.parse_input_event(_mouse())
+	Input.flush_buffered_events()
+	var popup := PopupMenu.new()
+	popup.add_item("Keep open while pointer is held")
+	host.add_child(popup)
+	var focus_events: Array[bool] = []
+	var observe_focus := func() -> void: focus_events.append(true)
+	root.focus_exited.connect(observe_focus)
+	var releases_before: int = platform._focus_release_count
+	popup.popup(Rect2i(16,16,240,80))
+	_check(not focus_events.is_empty(),
+		"Real embedded PopupMenu delivers root Window focus_exited")
+	_check(popup.is_embedded() and popup.visible and popup.has_focus(),
+		"Embedded popup remains registered and focused after its opening callback")
+	_check(platform._focus_release_count == releases_before,
+		"Godot-only focus transfer performs no browser-blur release pass")
+	_check(Input.is_physical_key_pressed(KEY_W) and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		and platform._held_keys.size() == 1 and platform._held_mouse_buttons.size() == 1,
+		"Embedded menu preserves actual held key and opening pointer ownership")
+	popup.hide()
+	popup.free()
+	root.focus_exited.disconnect(observe_focus)
+	root.gui_embed_subwindows = previous_embedding
+	# A subsequent genuine canvas blur still retires the same held inputs.
+	platform.canvas_has_browser_focus = false
+	root.focus_exited.emit()
+	_check(not Input.is_physical_key_pressed(KEY_W) and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		and platform._held_keys.is_empty() and platform._held_mouse_buttons.is_empty(),
+		"Real browser focus loss after a menu still clears outstanding input")
 	platform._disconnect_focus_input_tracking()
 	_check(not root.window_input.is_connected(platform._observe_window_input)
 		and not root.focus_exited.is_connected(platform._on_window_focus_exited),

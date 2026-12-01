@@ -8,11 +8,11 @@ const scenarioSha256 = createHash('sha256').update(readFileSync(new URL(import.m
  * source/package and warm-reload gates from the integrated browser harness.
  */
 export async function runBrowserShellScenario({page, report, output, deadline,
-  setPaused, snapshot, capture, check, setPhase}) {
+  clickControl, setPaused, snapshot, capture, check, setPhase}) {
   const limit = maximum => ({timeout: Math.min(deadline(), maximum)});
   setPhase?.('browser-shell');
   report.browser_shell_scenario = {schema: 'cybersand-browser-shell-ui-v1', sha256: scenarioSha256,
-    input_scope: 'Ordinary browser controls, fullscreen gesture, viewport resize, download and keyboard focus. No privileged World mutations.'};
+    input_scope: 'Ordinary browser controls, embedded pacing popup, fullscreen gesture, viewport resize, download and keyboard focus. No privileged World mutations.'};
   await page.waitForFunction(() => window.CyberSandBrowser?.schema === 'cybersand-web-browser-tools-v1', null, limit(30000));
   await setPaused(true);
   const before = await snapshot('browser-shell-before');
@@ -21,6 +21,12 @@ export async function runBrowserShellScenario({page, report, output, deadline,
   const initialSize = await page.locator('canvas').evaluate(canvas => [canvas.width, canvas.height]);
   const originalFilter = await page.locator('#cybersand-browser-filter').inputValue();
   const summary = page.locator('#cybersand-browser-tools > summary');
+  const pacing = before.controls?.find(item => item.path?.endsWith('/BrowserPhysicsBudget') && !item.disabled);
+  const initialEmbedded = before.input_focus?.embedded_window_count;
+  check('browser-shell-observes-pacing-control-and-popup-owner',
+    !!pacing?.options?.length && pacing.text.startsWith('Pacing · ') &&
+    Number.isInteger(initialEmbedded) && initialEmbedded >= 0,
+    {pacing, input_focus: before.input_focus});
 
   // Pinned Godot keyboard listeners belong to the canvas. Releasing W while
   // focus is on the DOM summary must not leave a held gameplay key behind.
@@ -28,7 +34,22 @@ export async function runBrowserShellScenario({page, report, output, deadline,
   await page.keyboard.down('w');
   await page.waitForFunction(() => window.cybersand.input_focus?.physical_wasd_pressed === true,
     null, limit(30000));
-  const heldFrame = await page.evaluate(() => window.cybersand.process_frames);
+  setPhase?.('browser-shell-popup-focus');
+  const beforePopupFrame = await page.evaluate(() => window.cybersand.process_frames);
+  await clickControl(/^Pacing · /);
+  await page.waitForFunction(({frame, count}) => window.cybersand.process_frames > frame &&
+    window.cybersand.input_focus?.embedded_window_count > count &&
+    window.cybersand.input_focus?.physical_wasd_pressed === true &&
+    window.cybersand.input_focus?.browser_canvas_focused === true &&
+    document.activeElement === document.querySelector('canvas'),
+    {frame: beforePopupFrame, count: initialEmbedded}, limit(30000));
+  const popup = await snapshot('browser-shell-popup-with-held-key');
+  check('browser-shell-embedded-popup-keeps-canvas-and-held-key',
+    popup.input_focus.embedded_window_count > initialEmbedded &&
+    popup.input_focus.browser_canvas_focused === true &&
+    popup.input_focus.physical_wasd_pressed === true, {input_focus: popup.input_focus});
+  await capture('browser-shell-popup-with-held-key');
+  const heldFrame = popup.process_frames;
   await summary.click(limit(30000));
   await page.keyboard.up('w');
   await page.waitForFunction(frame => window.cybersand.process_frames > frame &&
@@ -37,6 +58,7 @@ export async function runBrowserShellScenario({page, report, output, deadline,
     window.cybersand.input_focus?.left_pressed === false &&
     window.cybersand.input_focus?.right_pressed === false));
   check('browser-shell-ordinary-open', await page.locator('#cybersand-browser-panel').isVisible());
+  setPhase?.('browser-shell');
   const identity = await page.evaluate(() => window.CyberSandBrowser.snapshot().identity);
   check('browser-shell-exact-application-native-identity',
     identity.source_commit === report.build_info.source_commit &&
@@ -85,9 +107,10 @@ export async function runBrowserShellScenario({page, report, output, deadline,
     await page.setViewportSize(originalViewport);
   }
 
-  const downloadPending = page.waitForEvent('download', limit(30000));
-  await page.locator('#cybersand-browser-download').click(limit(30000));
-  const download = await downloadPending;
+  const [download] = await Promise.all([
+    page.waitForEvent('download', limit(30000)),
+    page.locator('#cybersand-browser-download').click(limit(30000)),
+  ]);
   const filename = 'browser-details-original.json';
   await download.saveAs(output + '/' + filename);
   const bytes = readFileSync(output + '/' + filename);
@@ -100,10 +123,25 @@ export async function runBrowserShellScenario({page, report, output, deadline,
     details.browser.pixel_filter === 'crisp' && !Object.hasOwn(details, 'persistent_areas'),
     report.browser_details_download);
   await page.locator('#cybersand-browser-filter').selectOption(originalFilter, limit(30000));
+  const returnFrame = await page.evaluate(() => window.cybersand.process_frames);
   await page.locator('#cybersand-browser-resume').click(limit(30000));
+  await page.waitForFunction(frame => window.cybersand.process_frames > frame &&
+    window.cybersand.input_focus?.browser_canvas_focused === true, returnFrame, limit(30000));
   check('browser-shell-return-focus-keeps-paused-state',
     await page.evaluate(() => document.activeElement === document.querySelector('canvas') &&
       !document.getElementById('cybersand-browser-tools').open && window.cybersand.main_paused === true));
+  // Browser blur need not dismiss a Godot popup. Restore ordinary root input
+  // through its existing Escape path after a fresh canvas-focus observation.
+  if (await page.evaluate(count => window.cybersand.input_focus.embedded_window_count > count, initialEmbedded)) {
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(count => window.cybersand.input_focus.embedded_window_count === count,
+      initialEmbedded, limit(30000));
+  }
+  check('browser-shell-popup-dismissal-keeps-pacing-selection',
+    await page.evaluate(({path, selected, count}) =>
+      window.cybersand.input_focus.embedded_window_count === count &&
+      window.cybersand.controls.some(item => item.path === path && item.selected === selected),
+      {path: pacing.path, selected: pacing.selected, count: initialEmbedded}));
   await page.keyboard.down('w');
   await page.waitForFunction(() => window.cybersand.input_focus?.physical_wasd_pressed === true,
     null, limit(30000));

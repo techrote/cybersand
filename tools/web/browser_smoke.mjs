@@ -578,7 +578,7 @@ try {
     await capture('05-imported-start');
     }
     if(scenario==='browser-shell')await runBrowserShellScenario({page,report,output,deadline,
-      setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
+      clickControl,setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='browser-ux')await runBrowserUXScenario({page,report,output,deadline,
       clickControl,setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='performance')await runPerformanceScenario({page,report,output,deadline,

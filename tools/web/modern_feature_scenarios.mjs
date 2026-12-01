@@ -484,9 +484,12 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
     row.text==='Download latest capture'&&!row.disabled));
   const readyElapsedMs=performance.now()-activationStarted;
   await capture('engine-lab-capture-ready');
-  const pending=page.waitForEvent('download',limit(30000));
-  await clickControl(/^Download latest capture$/);
-  const event=await pending,path=join(output,'engine-lab-original-capture.json');
+  // Attach both rejection handlers immediately. If ordinary UI activation
+  // fails, a later browser close must not mask that error with an unhandled
+  // pending download rejection.
+  const [event]=await Promise.all([
+    page.waitForEvent('download',limit(30000)),clickControl(/^Download latest capture$/)]);
+  const path=join(output,'engine-lab-original-capture.json');
   await event.saveAs(path);
   const bytes=readFileSync(path),value=JSON.parse(bytes.toString('utf8'));
   const artifact={file:'engine-lab-original-capture.json',suggested_filename:event.suggestedFilename(),
@@ -563,9 +566,22 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
     {paused_tick:posePaused.native.tick,completed_tick:poseDone.native.tick,
       clock:poseDone.engine_capture});
   await capture('engine-lab-paused-pose-ready');
-  const posePending=page.waitForEvent('download',limit(30000));
-  await clickControl(/^Download latest capture$/);
-  const poseDownload=await posePending,posePath=join(output,'engine-lab-original-pose.jsonl');
+  // The real Pause button moved focus to the root Window. Reopen the Lab
+  // through its ordinary toolbar action before attempting to scroll it.
+  await clickControl(/^Engine Lab/);
+  const poseRefocused=await snapshot('engine-pose-lab-reactivated-after-root-pause');
+  check('engine-pose-lab-reactivation-retains-paused-completed-capture',
+    poseRefocused.main_paused&&poseRefocused.native.paused&&
+    poseRefocused.native.tick===poseDone.native.tick&&
+    poseRefocused.native.generation===poseDone.native.generation&&
+    poseRefocused.engine_capture.started_usec===poseDone.engine_capture.started_usec&&
+    poseRefocused.engine_capture.completed_usec===poseDone.engine_capture.completed_usec&&
+    poseRefocused.engine_capture.completion_reason==='deadline'&&
+    poseRefocused.engine_capture.active===false,
+    {clock:poseRefocused.engine_capture,native_tick:poseRefocused.native.tick});
+  const [poseDownload]=await Promise.all([
+    page.waitForEvent('download',limit(30000)),clickControl(/^Download latest capture$/)]);
+  const posePath=join(output,'engine-lab-original-pose.jsonl');
   await poseDownload.saveAs(posePath);
   const poseBytes=readFileSync(posePath),rows=poseBytes.toString('utf8').trim().split(/\r?\n/).map(line=>JSON.parse(line));
   const header=rows[0],summary=rows.at(-1),frames=rows.filter(row=>row.type==='frame');
@@ -607,6 +623,7 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
   // late callback cannot quietly act on a replacement scene before reload.
   setPhase?.('engine-lab-navigation-interrupts-active-capture');
   await setPaused(false);
+  await clickControl(/^Engine Lab/);
   await clickControl(/^Measure while I fly$/);
   await waitState(()=>window.cybersand.engine_capture?.kind==='benchmark'&&
     window.cybersand.engine_capture.active===true);

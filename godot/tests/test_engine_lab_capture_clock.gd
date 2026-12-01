@@ -9,6 +9,7 @@ var checks := 0
 var failures: Array[String] = []
 var files: Array[String] = []
 var real_clock_observation: Dictionary = {}
+var embedded_input_observation: Dictionary = {}
 
 class WorkbenchStub extends Control:
 	var applied := {"fixture":"capture_clock"}
@@ -60,6 +61,12 @@ class ClockLab extends Lab:
 
 	func _write_benchmark(report: Dictionary) -> void:
 		reports.append(report.duplicate(true))
+
+class EmbeddedClockLab extends ClockLab:
+	func _refresh() -> void:
+		# The fixture owns minimal scroll content, while open/focus/input use
+		# the production Lab and its real embedded-window policy.
+		pass
 
 class LiveClockLab extends ClockLab:
 	func _monotonic_usec() -> int:
@@ -185,6 +192,91 @@ func _owner_change_cases(host: HostStub, workbench: WorkbenchStub) -> void:
 		"partial pose completion stays visible and releases the scripted pilot")
 	lab.free()
 
+
+func _root_mouse_button(at: Vector2, button: MouseButton, pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.position = at
+	event.global_position = at
+	event.button_index = button
+	event.pressed = pressed
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed and button == MOUSE_BUTTON_LEFT else 0
+	# Targets below are already in the embedding viewport's coordinate space.
+	# The default treats them as screen pixels and reapplies the project's
+	# canvas_items/letterbox conversion, missing the actual root Pause button.
+	root.push_input(event,true)
+
+func _embedded_window_refocus(host: HostStub, workbench: WorkbenchStub) -> void:
+	var previous_size: Vector2i = root.size
+	var previous_embedding: bool = root.gui_embed_subwindows
+	root.size = Vector2i(1280,800)
+	root.gui_embed_subwindows = true
+	var pause_button := Button.new()
+	pause_button.text = "Fixture root Pause"
+	pause_button.position = Vector2(10,5)
+	pause_button.size = Vector2(200,40)
+	pause_button.pressed.connect(func() -> void: host.paused = true)
+	root.add_child(pause_button)
+	var lab := EmbeddedClockLab.new()
+	lab.hide()
+	workbench.add_child(lab)
+	lab.host = host
+	lab.workbench = workbench
+	lab._status = Label.new()
+	lab._status.hide()
+	lab.add_child(lab._status)
+	Lab.WindowPolicy.configure(lab,root,Vector2i(900,730),Vector2i(740,520))
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(20,20)
+	scroll.size = Vector2(400,200)
+	lab.add_child(scroll)
+	var contents := VBoxContainer.new()
+	contents.custom_minimum_size = Vector2(360,1200)
+	scroll.add_child(contents)
+	for index: int in range(30):
+		var label := Label.new()
+		label.text = "Ordinary scroll row "+str(index)
+		contents.add_child(label)
+	lab.open()
+	await process_frame
+	await process_frame
+	check(lab.visible and lab.has_focus(),"ordinary Lab open owns embedded window focus")
+	host.paused = false
+	lab.start_benchmark(false)
+	var started: Dictionary = lab.capture_clock_status()
+	var pause_point: Vector2 = pause_button.get_global_transform_with_canvas()*(pause_button.size*0.5)
+	_root_mouse_button(pause_point,MOUSE_BUTTON_LEFT,true)
+	_root_mouse_button(pause_point,MOUSE_BUTTON_LEFT,false)
+	await process_frame
+	check(host.paused and not lab.has_focus(),"ordinary root Pause click transfers embedded focus")
+	var wheel_point := Vector2(lab.position)+Vector2(100,100)
+	embedded_input_observation = {"coordinate_space":"root viewport local",
+		"root_visible_rect":str(root.get_visible_rect()),"root_final_transform":str(root.get_final_transform()),
+		"pause_point":[pause_point.x,pause_point.y],"pause_rect":str(pause_button.get_global_rect()),
+		"wheel_point":[wheel_point.x,wheel_point.y],"pause_delivered":host.paused,
+		"lab_focused_after_root_pause":lab.has_focus()}
+	var scroll_before: int = scroll.scroll_vertical
+	_root_mouse_button(wheel_point,MOUSE_BUTTON_WHEEL_DOWN,true)
+	_root_mouse_button(wheel_point,MOUSE_BUTTON_WHEEL_DOWN,false)
+	await process_frame
+	check(scroll.scroll_vertical == scroll_before,
+		"wheel alone does not implicitly focus an unfocused embedded Lab")
+	lab.open()
+	await process_frame
+	check(lab.has_focus(),"reopening the visible Lab restores its embedded focus")
+	var reactivated: Dictionary = lab.capture_clock_status()
+	check(host.paused and reactivated.active and reactivated.started_usec == started.started_usec \
+		and reactivated.deadline_usec == started.deadline_usec,
+		"Lab reactivation preserves explicit pause and the original capture deadline")
+	_root_mouse_button(wheel_point,MOUSE_BUTTON_WHEEL_DOWN,true)
+	_root_mouse_button(wheel_point,MOUSE_BUTTON_WHEEL_DOWN,false)
+	await process_frame
+	check(scroll.scroll_vertical > scroll_before,"ordinary wheel scrolls the reactivated Lab")
+	lab.free()
+	pause_button.free()
+	root.gui_embed_subwindows = previous_embedding
+	root.size = previous_size
+	host.paused = false
+
 func _run() -> void:
 	var host := HostStub.new()
 	var workbench := WorkbenchStub.new()
@@ -282,10 +374,12 @@ func _run() -> void:
 		"original retired pose trace discloses early termination")
 	lab.free()
 	_owner_change_cases(host,workbench)
+	await _embedded_window_refocus(host,workbench)
 	await _real_slow_clock(host,workbench)
 	host.free()
 	for path: String in files: DirAccess.remove_absolute(path)
 	print("ENGINE_LAB_CAPTURE_CLOCK_RESULT ",JSON.stringify({"checks":checks,"failures":failures,
 		"real_clock_observation":real_clock_observation,
+		"embedded_input_observation":embedded_input_observation,
 		"scope":"actual Lab, pose writer and slow Godot loop; copied World counters; no browser or native-throughput claim"}))
 	quit(int(not failures.is_empty()))
