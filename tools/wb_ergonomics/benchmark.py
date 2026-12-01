@@ -312,7 +312,44 @@ def _arm_metrics(data, receipt, registered):
     else:
         common.need(data.get("single_injected_stall_ms") == 0, "A performance arm contained an injected stall")
     observer_ms = (deltas["processing_cpu_usec"] + deltas["draw_submission_cpu_usec"]) / 1000.0 / len(frames)
-    return {"frame_count": len(frames), "engine_process_callbacks_per_second": len(frames) / seconds,
+    extra = {}
+    # Historical v2 receipts are immutable and did not have per-callback
+    # observer witnesses. The successor registration requires them explicitly.
+    if "observer_callback_regions_usec" in data:
+        regions = data["observer_callback_regions_usec"]
+        common.need(isinstance(regions, list) and len(regions) == len(frames)
+                    and all(type(value) is int and value >= 0 for value in regions),
+                    "Invalid observer callback-region population")
+        common.need(sum(regions) == deltas["processing_cpu_usec"] + deltas["draw_submission_cpu_usec"],
+                    "Per-callback observer elapsed regions do not reconcile to totals")
+        for key in ("presentation_calls", "acquisition_wall_usec", "model_wall_usec",
+                    "scheduled_phase_deferrals", "scheduled_phase_fallbacks"):
+            deltas[key] = finite(observer_end.get(key), key) - finite(observer_start.get(key), key)
+            common.need(deltas[key] >= 0, "Observer subregion/count moved backwards")
+        common.need(registered["overlay"] or all(value == 0 for value in deltas.values()),
+                    "Off performed new scheduled observer work")
+        common.need(deltas["acquisition_wall_usec"] + deltas["model_wall_usec"] <= deltas["sampling_cpu_usec"],
+                    "Acquisition/model subtotals exceed sampling region")
+        if registered["overlay"]:
+            common.need(deltas["presentation_calls"] > 0, "Enabled observer never presented")
+        steps_start, steps_end = data.get("physical_step_start"), data.get("physical_step_end")
+        common.need(type(steps_start) is int and type(steps_end) is int
+                    and ((steps_start == steps_end == -1) if registered["workload"] != "actors"
+                         else (steps_start >= 0 and steps_end > steps_start)), "Invalid Main-owned physical step witness")
+        region_ms = [value / 1000.0 for value in regions]
+        extra = {"observer_region_p50_ms": percentile(region_ms, 50),
+                 "observer_region_p95_ms": percentile(region_ms, 95),
+                 "observer_region_p99_ms": percentile(region_ms, 99),
+                 "observer_region_max_ms": max(region_ms),
+                 "rapier_steps_per_second": (steps_end - steps_start) / seconds if steps_start >= 0 else None,
+                 "initial_frame_history_size": observer_start["frame_history_size"],
+                 "final_frame_history_size": observer_end["frame_history_size"],
+                 "initial_owner_history_size": observer_start["history_size"],
+                 "final_owner_history_size": observer_end["history_size"],
+                 "sampling_calls_per_second": deltas["sampling_calls"] / seconds,
+                 "presentation_calls_per_second": deltas["presentation_calls"] / seconds,
+                 "observer_region_scope": data["observer_callback_region_scope"]}
+    return {**extra,"frame_count": len(frames), "engine_process_callbacks_per_second": len(frames) / seconds,
             "frame_p50_ms": percentile(frames, 50), "frame_p95_ms": percentile(frames, 95), "frame_p99_ms": percentile(frames, 99),
             "frame_max_ms": max(frames), "stalls_over_50ms": sum(value > 50.0 for value in frames), "native_steps_per_second": ticks / seconds,
             "material_publications_per_second": publications / seconds,
@@ -393,6 +430,8 @@ def verify(directory):
             common.need(data.get("source_commit") == registration["source"]["source_commit"], "Measured source commit differs")
             common.need(data.get("settings", {}).get("requested_measurement_seconds") == registration["measurement_seconds"],
                         "Actual duration differs from registration")
+            if registration.get("observer_callback_witness") is True:
+                common.need("observer_callback_regions_usec" in data, "Registered observer callback witness absent")
             record["metrics"] = _arm_metrics(data, receipt, arm)
             record["matching_identity"] = {key: data[key] for key in ("setup_sha256", "extent", "camera_origin", "camera_size",
                 "viewport", "actors", "bodies", "settings", "engine", "platform", "renderer", "adapter")}
@@ -545,6 +584,7 @@ def run(args):
     source_identity = common.identity(source)
     registration = {"schema": SCHEMA, "mission": common.MISSION, "registered_unix_seconds": time.time(),
         "development_smoke": args.smoke, "blueprint_pilot": args.blueprint_pilot, "presentation_mode": args.mode, "breadth_survey": args.survey, "source": source_identity, "source_inputs": inputs,
+        "observer_callback_witness": True,
         "runtime": common.runtime(source), "engine": {"version": version, "sha256": common.digest(engine), "bytes": engine.stat().st_size},
         "host": {"platform": common.platform(), "os": host_platform.platform(), "machine": host_platform.machine(),
                  "logical_cpus": os.cpu_count()}, "schedule": schedule(args.smoke, args.blueprint_pilot, args.mode, args.survey),
@@ -580,7 +620,9 @@ def run(args):
         if process["exit_code"] != 0 or process["timed_out"] or "measurement.json" not in files:
             break
         try:
-            _arm_metrics(read_json(folder / "measurement.json"), receipt, arm)
+            data = read_json(folder / "measurement.json")
+            common.need("observer_callback_regions_usec" in data, "Registered observer callback witness absent")
+            _arm_metrics(data, receipt, arm)
         except (ValueError, KeyError, TypeError) as exc:
             print(json.dumps({"verification_failed": arm["id"], "error": str(exc)}), flush=True)
             break

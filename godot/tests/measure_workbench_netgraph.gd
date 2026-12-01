@@ -169,6 +169,11 @@ func _run() -> void:
 	var serial_start: int = host.latest_snapshot.render_snapshot_serial
 	var generation_start: int = host.latest_snapshot.physics_world_generation
 	var frames := PackedFloat64Array()
+	# Read the existing cumulative counters once per measured callback in both
+	# arms. No new timers or history snapshots in the production observer.
+	var observer_regions_usec := PackedInt64Array()
+	var previous_observer_usec: int = int(observer_start.processing_cpu_usec) + int(observer_start.draw_submission_cpu_usec)
+	var physics_start: int = host.physical_actor_session.tick if host.physical_actor_session != null else -1
 	var observations: Array = []
 	var last_observation: int = first
 	var injected: bool = false
@@ -178,6 +183,9 @@ func _run() -> void:
 		service_registered_source()
 		frames.append(float(now - previous) / 1000.0)
 		previous = now
+		var observer_usec: int = ui.netgraph._processing_usec + ui.netgraph._draw_usec
+		observer_regions_usec.append(observer_usec - previous_observer_usec)
+		previous_observer_usec = observer_usec
 		if now - last_observation >= 200000:
 			observations.append({"elapsed_ms":float(now - first) / 1000.0, "tick":host.latest_snapshot.tick_index,
 				"material_serial":host.latest_snapshot.render_snapshot_serial,
@@ -194,6 +202,7 @@ func _run() -> void:
 	var ended_unix: float = Time.get_unix_time_from_system()
 	var tick_end: int = host.latest_snapshot.tick_index
 	var serial_end: int = host.latest_snapshot.render_snapshot_serial
+	var physics_end: int = host.physical_actor_session.tick if host.physical_actor_session != null else -1
 	var observer_end: Dictionary = ui.netgraph.diagnostic_snapshot()
 	var history_end: PackedInt64Array = ui.netgraph.model.history().times_usec
 	var body_count: int = host.physical_actor_session.bridge._bodies.size() if host.physical_actor_session != null else 0
@@ -224,6 +233,9 @@ func _run() -> void:
 		"warmup_elapsed_seconds":float(first - warmup_started) / 1000000.0,
 		"observer_history_start_usec":Array(history_start),"observer_history_end_usec":Array(history_end),
 		"elapsed_seconds":float(ended - first) / 1000000.0, "frame_intervals_ms":Array(frames),
+		"observer_callback_regions_usec":Array(observer_regions_usec),
+		"observer_callback_region_scope":"delta of scheduled processing plus draw submission elapsed-wall counters between process_frame signals; includes zeros; not CPU utilisation or GPU timing",
+		"physical_step_start":physics_start, "physical_step_end":physics_end,
 		"world_generation_start":generation_start,"world_generation_end":host.latest_snapshot.physics_world_generation,
 		"native_tick_start":tick_start, "native_tick_end":tick_end,
 		"material_serial_start":serial_start, "material_serial_end":serial_end,
@@ -232,6 +244,9 @@ func _run() -> void:
 		"godot_static_bytes":OS.get_static_memory_usage(), "observer_start":observer_start, "observer_end":observer_end,
 		"observations":observations, "single_injected_stall_ms":80 if injected else 0,
 		"scope":"Main callback wall intervals and observed completed native ticks; software hosted graphics, not physical display cadence"}
+	check(observer_regions_usec.size() == frames.size()
+		and previous_observer_usec == int(observer_end.processing_cpu_usec) + int(observer_end.draw_submission_cpu_usec),
+		"per-callback elapsed-region witness covers exactly the registered observer counters")
 	check(not host.simulation_worker.has_failed(), "native owner remains healthy")
 	check(first - warmup_started >= int(WARMUP_SECONDS * 1000000.0), "both arms receive the registered complete warmup")
 	check(generation_start == host.latest_snapshot.physics_world_generation, "measured window retains one native World generation")
