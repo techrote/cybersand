@@ -117,8 +117,12 @@ Snapshots and screenshots are outside the measured scheduling windows.
 chooser, then uses Water Lab's **Wave Flow · default** and **Apply solver /
 tuning** controls. Native acknowledgement must establish the new generation,
 healthy Wave configuration and exactly 64,266 Water cells before ticks begin.
-The reservoir rectangles match the common native corpus geometry; solver
-settings, host work and dynamic state remain separately recorded. Each running
+The reservoir rectangles match the common native corpus geometry. Browser
+boundaries and the obstacle use authorable ReinforcedConcrete (material 58);
+the native corpus uses legacy Wall (material 1), which Workbench authoring
+excludes. These are related workloads with different material identities,
+not equal initial native state. Solver settings, host work and dynamic state
+remain separately recorded. Each running
 window retains actual Wave rounds and upload-serial changes. If the world
 settles, the receipt records that state and does not force it awake or present a
 stale upload duration as a new upload. `--fixture` and a named workload are

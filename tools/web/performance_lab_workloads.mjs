@@ -11,7 +11,8 @@ export function buildWave512Start(original) {
   const document = buildActorStarts(original)[0].document;
   // Match the native corpus's reservoir geometry. The real Workbench solver
   // selection is separately acknowledged below; geometry alone does not prove
-  // identical host scheduling, every solver knob, or dynamic state.
+  // identical host scheduling, every solver knob, material identities or state.
+  // Workbench uses authorable ReinforcedConcrete58; native corpus Wall is1.
   document.edits = [[0, 0, 512, 1, 58], [0, 511, 512, 1, 58],
     [0, 0, 1, 512, 58], [511, 0, 1, 512, 58],
     [1, 256, 170, 255, 3], [171, 448, 340, 63, 3], [256, 384, 8, 127, 58]];
@@ -36,7 +37,9 @@ export async function prepareWave512Workload({page, report, output, remaining, c
     fixture: {file: 'wave512-start.cybersand', sha256: sha256(fixtureBytes), bytes: fixtureBytes.length,
       document: fixture, expected_water_cells_before_ticks: 64266},
     geometry_source: 'tools/bench/web_performance_native.cpp reservoir recipe',
-    scope: 'Ordinary 512 Workbench with two unequal Water reservoirs and a hard obstacle, imported through the file chooser, then explicitly acknowledged Wave Flow through Water Lab. Shared geometry is not an assertion of identical native-only versus rendered-host execution.'}; save();
+    boundary_and_obstacle_material: {browser: {id: 58, name: 'ReinforcedConcrete'},
+      native_corpus: {id: 1, name: 'Wall'}, material_identities_equal: false},
+    scope: 'Ordinary 512 Workbench with two unequal Water reservoirs and a hard obstacle, imported through the file chooser, then explicitly acknowledged Wave Flow through Water Lab. Shared geometry uses different boundary material identities and is not equal initial native state or identical native-only versus rendered-host execution.'}; save();
 
   setPhase('wave512-import-authored-water');
   const before = await state(), adoptionStarted = performance.now();
@@ -61,6 +64,8 @@ export async function prepareWave512Workload({page, report, output, remaining, c
   if (item.selected !== index) {
     const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     await clickControl(new RegExp('^' + escape(item.text) + '$'), item.path);
+    // Mouse-opened Godot PopupMenu begins with no focused row, as in the
+    // existing ordinary feature scenarios; the first ArrowDown selects row0.
     for (let row = 0; row <= index; row++) await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.waitForFunction(({path, selected}) => window.cybersand.controls.some(row =>
