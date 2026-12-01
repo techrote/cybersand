@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Collaborative Architecture native controls, WORKFLOW-003 progressive disclosure and physical owner review
 canonical-for: [collaborative-architecture-owner-workflow]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-12-01
 related-documents: [world-steer-architecture.md, ../systems/native-curated-parts.md, ../systems/native-detail-jobs.md]
 ---
 
@@ -133,10 +133,12 @@ actual native edits. Architecture Stop cancels its proposal; ordinary Art Hide
 continues to hide the panel without cancelling an active request. Physical,
 creative and complete Windows evaluation remain outstanding for this candidate.
 
-## Obtain the forty-part kit
+## Obtain the original kit and connected additions
 
-In Modules choose **Add curated templates**. This adds forty distinct part
-templates, preserving existing modules with the same identifiers. The inspector
+In Modules choose **Add curated templates**. This adds the forty original source
+parts plus **Pier-bearing cable gallery** and **Twin-bearing lattice span**,
+preserving existing modules with the same identifiers. The original forty
+recipes and the original asymmetric gallery remain unchanged. The inspector
 labels these **UNEXECUTED TEMPLATE** because their material geometry comes from
 the bounded code-authored recipes. This action performs no native World writes
 and does not pretend to harvest a completed construction.
@@ -230,10 +232,10 @@ admits the complete connection and actual readback verifies its installation.
 5. Choose **Propose selected snapped placement**, inspect its fresh native
    zero-write preview and explicitly approve. Inspect the final native result.
 
-The keyless WORKFLOW-003 specimen then places **Asymmetric cable gallery** at
-X176/Y154 above the pier. Its lower deck and the pier head share 24 pairs of
-face-adjacent native Hard wall cells. The corpus does not declare a `bearing-24`
-gallery connector: a `deck-4` to `bearing-24` snap is correctly refused. The
+The retained 29-November WORKFLOW-003 specimen places **Asymmetric cable gallery**
+at X176/Y154 above the pier. Its lower deck and the pier head share 24 pairs of
+face-adjacent native Hard wall cells. That original gallery still has no
+`bearing-24` connector: a `deck-4` to `bearing-24` snap is correctly refused. The
 ordinary adjacent placement is explicitly a material connection, not an invented
 connector binding or a structural-support certificate. Preview and approval are
 still separate. Undo restores the foundation/pier plane; Redo restores the exact
@@ -257,6 +259,77 @@ Ordinary placement still supports permitted mirrors and quarter turns, finite
 rows/columns and compatible palettes. Empty module cells are transparent during
 placement; a clearance is a separate constraint. An unsupported overwrite or
 out-of-region operation refuses before approval.
+
+## Build a connected multipart recipe
+
+**Multipart recipes**, beside the library actions, opens an optional section in
+the existing Modules workspace. It is not a separate wizard or a construction
+engine. Start with a paused **New blank** 512 × 512 World and **Add curated
+templates**. Set **Allowed World region** to X128/Y128/W256/H256 and **Destination**
+to X200/Y250. For recipes, Destination is the western foundation's top-left
+anchor; the normal single-part transform, palette and repetition controls do not
+alter the reviewed recipe.
+
+Choose **Pier and bearing gallery · 3 stages**. The declared arrangement shows
+the complete composition and its finite stage/cell bounds. It combines the
+original foundation and tapered pier with the new gallery's visible underside
+bearing pad. This image checks the parts' declared contacts and internal
+clearances on an empty drawing plane. It is **not** an inspection of your World,
+a native execution preview, or a construction grant.
+
+Choose **Propose assembly stages**. In Construction, inspect and approve the
+foundation, then follow **Inspect next stage** and separately preview/approve the
+pier and gallery. On an unchanged blank region, the source geometry contains
+624, 928 and 934 occupied cells respectively. Native receipts determine the actual
+changed counts. The pier's foot and the gallery's underside each require a
+complete 24-cell native bearing contact; this route needs no ordinary adjacent
+placement fallback. It still establishes static material/contact geometry, not
+physical stability or actor access.
+
+**Twin-pier crossing · 5 stages** uses the same anchor and allowed region.
+It places two foundations 96 cells apart, then two tapered piers, and finally
+the lattice span. Both separate underside bearings are required. A single pier
+cannot satisfy the second bearing. The ordered stages pin each module's exact
+content hash, explicit instance/connector bindings and the earlier stage
+dependencies. Their source occupancies are 624, 624, 928, 928 and 1,877 cells.
+The complete declared footprint is 144 × 120 cells.
+
+Every stage still reads the actual source, verifies completed dependencies,
+presents its own zero-write preview, and requires explicit native approval.
+Changed or undone predecessor material refuses continuation. **Stop / cancel**
+retains any already completed stages and acknowledged native prefix; it never
+promises whole-assembly rollback. **Undo native edit** undoes the latest ordinary
+native edit. **Redo native edit** restores that edit. Save the authored World
+through ordinary **Save start**, separately from recipe/session history.
+
+## Find a compatible next part
+
+After native construction, **Continue from native part** inspects the selected
+allowed region and opens the connector section. It proposes a recent available
+upward-facing contact when one exists, otherwise another available contact.
+Choose a different inspected native target when you want to extend another face.
+
+**Find compatible library parts** runs the existing finite snap solver against
+that copied native material. The list shows the source part and connector,
+target, pose and exact proposed contact length. These are **unapproved fitting
+suggestions**. A maximum of 64 modules, 32 connector searches, eight matches and
+262,144 decoded scan cells bounds each search. A reported limit is not evidence
+that no other solution exists. Actual native permissions and protected regions
+remain checked by the subsequent native stage preview and approval.
+
+**Review selected library match** fills the ordinary source/target/pose controls;
+it neither admits a new construction plan nor writes cells. Review those
+details, choose **Propose selected snapped placement**, then inspect the native
+zero-write preview and explicitly approve it. A changed World, inspection
+region, module manifest or target requires fresh inspection/search. The earlier
+construction proposal remains available if a stale suggestion is refused.
+
+For an additional connected gallery after the five-stage crossing, explicitly
+select region X64/Y64/W384/H384, use preferred Destination X332/Y150, and inspect
+the span's eastern `deck-4` face. The original **Asymmetric cable gallery** can
+join through its western deck connector at that position. This is a separate
+four-cell deck binding, not a claim that its original underside gained a
+`bearing-24` connector. The allowed region is never enlarged automatically.
 
 ## Shape bounded detail deliberately
 
