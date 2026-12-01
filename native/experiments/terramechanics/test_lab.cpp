@@ -1,0 +1,820 @@
+#include "lab.hpp"
+
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <string_view>
+#include <tuple>
+#include <vector>
+
+namespace terrain = cybersand::terramechanics;
+using cybersand::Material;
+using cybersand::RectI64;
+using cybersand::World;
+using cybersand::WorldConfig;
+
+namespace {
+void require(bool condition, std::string_view message) {
+    if (!condition) throw std::runtime_error(std::string(message));
+}
+
+WorldConfig world_config() {
+    WorldConfig config;
+    config.chunk_size = 64;
+    config.activity_block_size = 16;
+    config.scheduling_core_size = 32;
+    config.initial_chunk_reserve = 16;
+    config.maximum_chunk_count = 4096;
+    config.active_chunk_capacity = 4096;
+    config.active_core_capacity = 16'384;
+    config.worker_threads = 1;
+    return config;
+}
+
+bool inside(RectI64 region, std::int64_t x, std::int64_t y) {
+    return x >= region.x && y >= region.y &&
+           x < region.x + region.width && y < region.y + region.height;
+}
+
+void seed_bed(World& world, const terrain::LabConfig& config,
+              Material material = Material::Sand, bool diverse = false) {
+    const auto& region = config.prepared_region;
+    const auto top = region.y + 64;
+    for (std::int64_t y = top; y < region.y + region.height; ++y) {
+        for (std::int64_t x = region.x; x < region.x + region.width; ++x) {
+            if (diverse) {
+                auto selected = material;
+                if (material == Material::Sand) {
+                    switch ((x / 4) % 4) {
+                    case 1: selected = Material::Paste; break;
+                    case 2: selected = Material::RawClay; break;
+                    case 3: selected = Material::PackedSnow; break;
+                    default: break;
+                    }
+                }
+                const auto a = static_cast<std::uint16_t>((x * 11 + y * 7) & 255);
+                const auto b = static_cast<std::uint8_t>((x * 3 + y * 13) & 255);
+                require(world.set_cell_state(x, y, selected, a, b), "seed complete soil tuple");
+                world.set_temperature(x, y, static_cast<std::int16_t>(-100 + (x + y) % 700));
+            } else {
+                world.set(x, y, material);
+            }
+        }
+    }
+}
+
+using Payload = std::tuple<std::uint8_t, std::uint16_t, std::uint8_t, std::int16_t>;
+struct Inventory {
+    std::array<std::uint64_t, 256> populations{};
+    std::map<Payload, std::uint64_t> payloads;
+    std::uint64_t water_quantity = 0;
+    friend bool operator==(const Inventory&, const Inventory&) = default;
+};
+
+Inventory census(const World& world, RectI64 bounds) {
+    Inventory result;
+    for (auto y = bounds.y; y < bounds.y + bounds.height; ++y) {
+        for (auto x = bounds.x; x < bounds.x + bounds.width; ++x) {
+            const auto material = world.stored_material(x, y);
+            if (material == Material::Empty) continue;
+            ++result.populations[static_cast<std::uint8_t>(material)];
+            ++result.payloads[{static_cast<std::uint8_t>(material),
+                world.stored_state_a(x, y), world.stored_state_b(x, y),
+                world.stored_temperature(x, y)}];
+            if (material == Material::Water) result.water_quantity += world.stored_state_a(x, y);
+        }
+    }
+    return result;
+}
+
+std::vector<Payload> positions(const World& world, RectI64 bounds) {
+    std::vector<Payload> result;
+    result.reserve(static_cast<std::size_t>(bounds.width * bounds.height));
+    for (auto y = bounds.y; y < bounds.y + bounds.height; ++y)
+        for (auto x = bounds.x; x < bounds.x + bounds.width; ++x)
+            result.emplace_back(static_cast<std::uint8_t>(world.stored_material(x, y)),
+                world.stored_state_a(x, y), world.stored_state_b(x, y),
+                world.stored_temperature(x, y));
+    return result;
+}
+
+void check_receipt(const terrain::Response& result, const terrain::LabConfig& config) {
+    require(result.examined_cells <= config.examination_budget, "shared contact examination bound");
+    require(result.move_count <= config.move_budget && result.move_count <= result.moves.size(),
+            "shared contact movement bound");
+    require(result.removed_cells == result.deposited_cells &&
+            result.removed_cells == result.move_count,
+            "receipt counts only committed conservative moves");
+    require(result.lost_cells == 0 && result.transformed_cells == 0,
+            "contact cannot silently destroy or transform material");
+    require(result.pressure_moves + result.shear_moves == result.move_count,
+            "pressure and shear partition actual displacement");
+    for (std::uint32_t i = 0; i < result.move_count; ++i) {
+        const auto& move = result.moves[i];
+        require(inside(config.prepared_region, move.sx, move.sy) &&
+                inside(config.prepared_region, move.dx, move.dy),
+                "all mutation endpoints are in pre-reserved region");
+        require(move.sx != move.dx || move.sy != move.dy, "each credited move changes location");
+        require(move.material != Material::Empty && move.material != Material::Water,
+                "soil work never moves Empty or consumes native Water");
+    }
+}
+
+std::uint32_t maximum_depth(const World& world, const terrain::Contact& contact,
+                            std::int64_t unloaded_y = 64) {
+    std::uint32_t deepest = 0;
+    for (auto x = contact.left; x < contact.left + contact.width; ++x) {
+        auto y = unloaded_y;
+        while (y < unloaded_y + 64 && world.stored_material(x, y) == Material::Empty) ++y;
+        deepest = std::max(deepest, static_cast<std::uint32_t>(y - unloaded_y));
+    }
+    return deepest;
+}
+
+void complete_payload_conservation() {
+    terrain::LabConfig config;
+    World world(world_config());
+    seed_bed(world, config, Material::Sand, true);
+    for (std::int64_t y = 60; y < 70; ++y)
+        for (std::int64_t x = 52; x < 58; ++x) {
+            require(world.set_cell_state(x, y, Material::Water,
+                static_cast<std::uint16_t>(31 + (x + y) % 180), 0), "seed partial Water");
+            world.set_temperature(x, y, -37);
+        }
+    terrain::TerrainLab lab(world, config);
+    const auto before = census(world, config.prepared_region);
+    const auto before_positions = positions(world, config.prepared_region);
+    const auto ledger = world.quantity_ledger();
+    const auto chunks = world.chunk_count();
+    terrain::Contact contact;
+    contact.left = 80;
+    contact.width = 24;
+    contact.normal_load = 8192;
+    contact.slip_q8 = 1536;
+    std::uint64_t moves = 0;
+    for (int step = 0; step < 16; ++step) {
+        contact.velocity_q8 = (step & 1) == 0 ? 256 : -256;
+        contact.slip_q8 = (step & 1) == 0 ? 1536 : -1536;
+        contact.pivot = step % 3 == 0;
+        const auto result = lab.apply(contact);
+        require(result.outcome == terrain::ContactOutcome::Applied, "mixed material contact admitted");
+        check_receipt(result, config);
+        moves += result.move_count;
+    }
+    require(moves > 0 && positions(world, config.prepared_region) != before_positions,
+            "neutral fixture changes authoritative cell locations");
+    require(census(world, config.prepared_region) == before,
+            "all nonempty material/state/temperature tuples conserved");
+    const auto after_ledger = world.quantity_ledger();
+    require(after_ledger.material_cells == ledger.material_cells &&
+            after_ledger.water_visible == ledger.water_visible &&
+            after_ledger.water_overfill == ledger.water_overfill,
+            "native material and Water quantity ledgers stay balanced");
+    require(world.water_quantity(config.prepared_region) == before.water_quantity,
+            "partial Water quantity remains unchanged");
+    require(world.chunk_count() == chunks, "hot contact path never allocates new chunks");
+}
+
+void masks_and_barriers_preserve_authority() {
+    terrain::LabConfig config;
+    World world(world_config());
+    seed_bed(world, config);
+    terrain::TerrainLab lab(world, config);
+    world.configure_transient_obstacles(config.prepared_region);
+    terrain::Contact contact;
+    contact.width = 12;
+    contact.normal_load = 8192;
+    contact.slip_q8 = 2048;
+    for (std::int64_t x = contact.left; x < contact.left + contact.width; ++x)
+        for (std::int64_t y = 32; y <= 112; ++y)
+            require(world.set_transient_obstacle(x, y, 1), "mask entire contact search column");
+    const auto before = positions(world, config.prepared_region);
+    const auto result = lab.apply(contact);
+    require(result.move_count == 0 && positions(world, config.prepared_region) == before,
+            "source masks block all soil mutation");
+    check_receipt(result, config);
+    world.clear_transient_obstacles();
+    for (std::int64_t x = contact.left - config.berm_margin;
+         x < contact.left + contact.width + config.berm_margin; ++x) {
+        if (x >= contact.left && x < contact.left + contact.width) continue;
+        for (std::int64_t y = 0; y < 128; ++y)
+            require(world.set_transient_obstacle(x, y, 2), "mask destination columns");
+    }
+    const auto blocked = positions(world, config.prepared_region);
+    const auto no_berth = lab.apply(contact);
+    require(no_berth.move_count == 0 && positions(world, config.prepared_region) == blocked,
+            "blocked destinations leave source material intact");
+    check_receipt(no_berth, config);
+}
+
+void narrow_wide_and_repeated_passes() {
+    terrain::LabConfig config;
+    World narrow_world(world_config());
+    World wide_world(world_config());
+    seed_bed(narrow_world, config);
+    seed_bed(wide_world, config);
+    terrain::TerrainLab narrow(narrow_world, config), wide(wide_world, config);
+    terrain::Contact wheel;
+    wheel.left = 80;
+    wheel.width = 4;
+    wheel.normal_load = 1024;
+    wheel.velocity_q8 = 0;
+    terrain::Contact track = wheel;
+    track.width = 32;
+    const auto first_wheel = narrow.apply(wheel);
+    const auto first_track = wide.apply(track);
+    require(first_wheel.outcome == terrain::ContactOutcome::Applied &&
+            first_track.outcome == terrain::ContactOutcome::Applied, "footprint contacts admitted");
+    require(first_wheel.pressure_q8 > first_track.pressure_q8,
+            "same load on narrower footprint creates greater pressure");
+    auto last_wheel = first_wheel;
+    auto last_track = first_track;
+    for (int pass = 1; pass < 20; ++pass) {
+        wheel.velocity_q8 = (pass & 1) == 0 ? 256 : -256;
+        track.velocity_q8 = wheel.velocity_q8;
+        last_wheel = narrow.apply(wheel);
+        last_track = wide.apply(track);
+        check_receipt(last_wheel, config);
+        check_receipt(last_track, config);
+    }
+    require(maximum_depth(narrow_world, wheel) > maximum_depth(wide_world, track),
+            "footprint difference is measured in actual native rut geometry");
+    require(last_track.mean_compaction_q8 > first_track.mean_compaction_q8,
+            "repeated forward/reverse passes retain compaction");
+    require(last_track.support_q8 >= first_track.support_q8,
+            "retained dry compaction does not reduce subsequent support");
+    require(narrow.history_count() >= wheel.width && wide.history_count() >= track.width,
+            "column history persists after load moves");
+}
+
+void stationary_load_settles_and_spin_stays_local() {
+    terrain::LabConfig config;
+    World pressure_world(world_config());
+    World slip_world(world_config());
+    seed_bed(pressure_world, config);
+    seed_bed(slip_world, config);
+    terrain::TerrainLab pressure(pressure_world, config), slip(slip_world, config);
+    const auto before = census(slip_world, config.prepared_region);
+    terrain::Contact plate;
+    plate.width = 16;
+    plate.normal_load = 8192;
+    plate.velocity_q8 = 0;
+    terrain::Contact spinning = plate;
+    spinning.slip_q8 = 2048;
+    std::uint64_t pressure_total = 0, late_pressure = 0, shear_total = 0;
+    for (int tick = 0; tick < 1000; ++tick) {
+        const auto a = pressure.apply(plate);
+        spinning.slip_q8 = (tick & 1) == 0 ? 2048 : -2048;
+        spinning.pivot = tick % 7 == 0;
+        const auto b = slip.apply(spinning);
+        require(a.outcome == terrain::ContactOutcome::Applied &&
+                b.outcome == terrain::ContactOutcome::Applied,
+                "stationary long-run calls retain local owner");
+        check_receipt(a, config);
+        check_receipt(b, config);
+        pressure_total += a.move_count;
+        shear_total += b.shear_moves;
+        if (tick >= 900) late_pressure += a.move_count;
+    }
+    require(pressure_total > 0 && late_pressure == 0,
+            "stationary normal load reaches finite deformation instead of mining forever");
+    require(shear_total > 0, "stationary relative slip actually excavates");
+    require(maximum_depth(pressure_world, plate) <= 32 &&
+            maximum_depth(slip_world, spinning) <= 32,
+            "pressure and unlimited spinning retain explicit depth bound");
+    require(census(slip_world, config.prepared_region) == before,
+            "long pivot/reversal sequence conserves complete native payloads");
+}
+
+void slip_causally_changes_native_geometry() {
+    terrain::LabConfig config;
+    World still_world(world_config()), spin_world(world_config());
+    seed_bed(still_world, config);
+    seed_bed(spin_world, config);
+    terrain::TerrainLab still(still_world, config), spin(spin_world, config);
+    terrain::Contact control;
+    control.width = 16;
+    // Pressure 16 is below loose Sand's bearing threshold. A matched slip
+    // intervention must cause real displacement independently of pressure.
+    control.normal_load = 256;
+    control.velocity_q8 = 0;
+    terrain::Contact intervention = control;
+    intervention.slip_q8 = 512;
+    const auto native_start = positions(still_world, config.prepared_region);
+    std::uint64_t control_moves = 0, intervention_moves = 0;
+    for (int step = 0; step < 12; ++step) {
+        const auto a = still.apply(control);
+        const auto b = spin.apply(intervention);
+        check_receipt(a, config);
+        check_receipt(b, config);
+        control_moves += a.move_count;
+        intervention_moves += b.move_count;
+    }
+    require(control_moves == 0 && positions(still_world, config.prepared_region) == native_start,
+            "matched below-bearing zero-slip control leaves native geometry unchanged");
+    require(intervention_moves > 0 && maximum_depth(spin_world, intervention) > 0 &&
+            positions(spin_world, config.prepared_region) != native_start,
+            "slip intervention excavates native cells rather than only relabeling pressure credit");
+    require(census(still_world, config.prepared_region) == census(spin_world, config.prepared_region),
+            "causal slip excavation retains every original material tuple");
+}
+
+void invalid_zero_tiny_and_extreme_contacts() {
+    terrain::LabConfig config;
+    World world(world_config());
+    seed_bed(world, config);
+    terrain::TerrainLab lab(world, config);
+    const auto unchanged = positions(world, config.prepared_region);
+    const auto expect_no_change = [&](terrain::Contact contact, bool must_refuse) {
+        const auto result = lab.apply(contact);
+        require(!must_refuse || result.outcome != terrain::ContactOutcome::Applied,
+                "invalid contact is explicitly refused");
+        require(result.move_count == 0 && positions(world, config.prepared_region) == unchanged,
+                "refused or zero-duration/load input leaves exact native state unchanged");
+        check_receipt(result, config);
+    };
+    terrain::Contact contact;
+    contact.normal_load = 0;
+    contact.slip_q8 = 4096;
+    expect_no_change(contact, false);
+    contact.normal_load = 8192;
+    contact.duration_q8 = 0;
+    expect_no_change(contact, false);
+    contact.duration_q8 = 256;
+    contact.width = 0;
+    expect_no_change(contact, true);
+    contact.width = 16;
+    contact.out_of_plane_width = 0;
+    expect_no_change(contact, true);
+    contact.out_of_plane_width = 1;
+    contact.normal_load = std::numeric_limits<std::uint32_t>::max();
+    expect_no_change(contact, true);
+    contact.normal_load = 1024;
+    contact.velocity_q8 = std::numeric_limits<std::int32_t>::min();
+    expect_no_change(contact, true);
+    contact.velocity_q8 = 16'385;
+    expect_no_change(contact, true);
+    contact.velocity_q8 = 0;
+    contact.slip_q8 = std::numeric_limits<std::int32_t>::max();
+    expect_no_change(contact, true);
+    contact.slip_q8 = 0;
+    contact.left = std::numeric_limits<std::int64_t>::max();
+    expect_no_change(contact, true);
+    contact.left = 80;
+    contact.surface_y = std::numeric_limits<std::int64_t>::min();
+    expect_no_change(contact, true);
+    contact.surface_y = 64;
+    contact.width = 1;
+    contact.normal_load = 1;
+    const auto tiny = lab.apply(contact);
+    require(tiny.outcome == terrain::ContactOutcome::Applied && tiny.supported_columns == 1,
+            "valid one-cell footprint is supported without division failure");
+    check_receipt(tiny, config);
+    contact.width = 16;
+    contact.normal_load = 8192;
+    contact.velocity_q8 = 16'384;
+    contact.slip_q8 = -16'384;
+    const auto fast = lab.apply(contact);
+    require(fast.outcome == terrain::ContactOutcome::Applied, "maximum admitted speed accepted");
+    check_receipt(fast, config);
+}
+
+void constructor_and_world_lifetime_refusals() {
+    for (int variant = 0; variant < 4; ++variant) {
+        World world(world_config());
+        terrain::LabConfig config;
+        if (variant == 0) config.world_bounds.width = 0;
+        if (variant == 1) config.prepared_region.x = 1000;
+        if (variant == 2) config.move_budget = 129;
+        if (variant == 3) config.prepared_region.x = std::numeric_limits<std::int64_t>::max();
+        bool refused = false;
+        try { terrain::TerrainLab invalid(world, config); }
+        catch (const std::invalid_argument&) { refused = true; }
+        require(refused && world.chunk_count() == 0, "invalid lab config refused before reservation");
+    }
+    terrain::LabConfig config;
+    World world(world_config());
+    seed_bed(world, config);
+    terrain::TerrainLab lab(world, config);
+    const auto result = lab.apply(terrain::Contact{});
+    require(result.outcome == terrain::ContactOutcome::Applied, "initial owner admitted");
+    world.clear();
+    require(lab.apply(terrain::Contact{}).outcome == terrain::ContactOutcome::WorldUnavailable &&
+            world.chunk_count() == 0, "cleared World cannot reuse old soil owner/history");
+    World failed(world_config());
+    seed_bed(failed, config);
+    terrain::TerrainLab failed_lab(failed, config);
+    failed.quarantine_external_coupling();
+    require(failed_lab.apply(terrain::Contact{}).outcome == terrain::ContactOutcome::WorldUnavailable,
+            "failed native World refuses terrain coupling");
+}
+
+void world_size_does_not_expand_contact_work() {
+    terrain::LabConfig small;
+    terrain::LabConfig large = small;
+    large.world_bounds = {0, 0, 8192, 1024};
+    World small_world(world_config()), large_world(world_config());
+    seed_bed(small_world, small);
+    seed_bed(large_world, large);
+    terrain::TerrainLab a(small_world, small), b(large_world, large);
+    const auto small_chunks = small_world.chunk_count();
+    const auto large_chunks = large_world.chunk_count();
+    terrain::Contact contact;
+    contact.width = 24;
+    contact.normal_load = 4096;
+    contact.slip_q8 = 1024;
+    for (int pass = 0; pass < 20; ++pass) {
+        contact.left = 64 + (pass % 4) * 16;
+        const auto ra = a.apply(contact);
+        const auto rb = b.apply(contact);
+        check_receipt(ra, small);
+        check_receipt(rb, large);
+        require(ra.examined_cells == rb.examined_cells && ra.history_probes == rb.history_probes &&
+                ra.move_count == rb.move_count && ra.mean_compaction_q8 == rb.mean_compaction_q8,
+                "8192x1024 dimensions do not change identical local contact work");
+    }
+    require(positions(small_world, small.prepared_region) ==
+            positions(large_world, large.prepared_region), "large-world local result matches");
+    require(small_world.chunk_count() == small_chunks && large_world.chunk_count() == large_chunks,
+            "both domains use construction-time residency only");
+    const auto before = positions(large_world, large.prepared_region);
+    contact.left = 8000;
+    const auto outside = b.apply(contact);
+    require(outside.outcome == terrain::ContactOutcome::OutsidePreparedRegion &&
+            large_world.chunk_count() == large_chunks &&
+            positions(large_world, large.prepared_region) == before,
+            "out-of-prepared contact cannot trigger hidden chunk expansion");
+}
+
+void low_budget_and_rock_control() {
+    terrain::LabConfig config;
+    config.examination_budget = 32;
+    config.move_budget = 1;
+    World world(world_config());
+    seed_bed(world, config);
+    terrain::TerrainLab lab(world, config);
+    const auto before = census(world, config.prepared_region);
+    terrain::Contact contact;
+    contact.normal_load = 8192;
+    contact.slip_q8 = 2048;
+    const auto result = lab.apply(contact);
+    check_receipt(result, config);
+    require(result.work_limited && census(world, config.prepared_region) == before,
+            "read-budget exhaustion is visible and conservative");
+    config = {};
+    World rock(world_config());
+    seed_bed(rock, config, Material::GraniteBlock);
+    terrain::TerrainLab rock_lab(rock, config);
+    const auto rock_before = positions(rock, config.prepared_region);
+    contact.normal_load = 1'000'000;
+    contact.slip_q8 = 16'384;
+    for (int step = 0; step < 10; ++step) {
+        const auto rigid = rock_lab.apply(contact);
+        check_receipt(rigid, config);
+        require(rigid.outcome == terrain::ContactOutcome::Applied &&
+                rigid.move_count == 0 && rigid.support_q8 == 256,
+                "rock control retains rigid bearing without excavation");
+    }
+    require(positions(rock, config.prepared_region) == rock_before,
+            "maximum load/slip cannot relocate authoritative rock");
+}
+
+void exact_checkpoint_continuation_and_refusal() {
+    terrain::LabConfig config;
+    const auto execution = world_config();
+    World world(execution);
+    seed_bed(world, config);
+    terrain::TerrainLab original(world, config);
+    terrain::Contact contact;
+    contact.width = 12;
+    contact.normal_load = 512;
+    contact.slip_q8 = 37;
+    contact.duration_q8 = 101;
+    for (int step = 0; step < 7; ++step) {
+        contact.left = 72 + (step % 3) * 8;
+        check_receipt(original.apply(contact), config);
+    }
+    const auto physical = world.save_physical_state();
+    const auto metadata = original.save_state();
+    require(!physical.empty() && !metadata.empty(), "native and soil state both saved");
+    auto restored_world = World::restore_physical_state(execution, physical);
+    terrain::TerrainLab restored(*restored_world, config);
+    std::string error;
+    require(restored.restore_state(metadata, error), "matching soil/native checkpoint admitted");
+    require(original.state_hash() == restored.state_hash() &&
+            world.physical_state_hash() == restored_world->physical_state_hash(),
+            "restored checkpoint reproduces both exact state hashes");
+    for (int step = 0; step < 32; ++step) {
+        contact.left = 72 + (step % 3) * 8;
+        contact.slip_q8 = (step & 1) == 0 ? 73 : -91;
+        contact.velocity_q8 = (step & 1) == 0 ? 128 : -128;
+        contact.pivot = step % 5 == 0;
+        const auto first = original.apply(contact);
+        const auto second = restored.apply(contact);
+        require(first.move_count == second.move_count &&
+                first.examined_cells == second.examined_cells &&
+                first.mean_compaction_q8 == second.mean_compaction_q8 &&
+                first.support_q8 == second.support_q8,
+                "fractional/reversal continuation produces same receipts");
+        if (step % 4 == 0) {
+            const auto ra = original.recover(9, 7);
+            const auto rb = restored.recover(9, 7);
+            require(ra.moved_cells == rb.moved_cells && ra.examined_cells == rb.examined_cells,
+                    "recovery cursor and phase continue identically");
+        }
+        require(original.state_hash() == restored.state_hash() &&
+                world.physical_state_hash() == restored_world->physical_state_hash(),
+                "all future state remains exact after fresh-owner restore");
+    }
+
+    const auto saved_now = original.save_state();
+    const auto prior_hash = original.state_hash();
+    const auto physical_hash = world.physical_state_hash();
+    auto corrupt = saved_now;
+    corrupt[corrupt.size() / 2] ^= 0x80U;
+    require(!original.restore_state(corrupt, error) && !error.empty() &&
+            original.state_hash() == prior_hash && world.physical_state_hash() == physical_hash,
+            "corrupt soil state refused atomically with explanation");
+    corrupt.assign(saved_now.begin(), saved_now.begin() + static_cast<std::ptrdiff_t>(saved_now.size() / 2));
+    require(!original.restore_state(corrupt, error) && original.state_hash() == prior_hash,
+            "truncated soil state refused atomically");
+    auto foreign_world = World::restore_physical_state(execution, physical);
+    foreign_world->set(10, 10, Material::Metal);
+    terrain::TerrainLab foreign(*foreign_world, config);
+    const auto foreign_hash = foreign.state_hash();
+    require(!foreign.restore_state(metadata, error) && !error.empty() &&
+            foreign.state_hash() == foreign_hash, "wrong native companion cannot adopt soil history");
+    auto different_world = World::restore_physical_state(execution, physical);
+    auto different_config = config;
+    different_config.examination_budget /= 2;
+    terrain::TerrainLab different(*different_world, different_config);
+    require(!different.restore_state(metadata, error) && !error.empty(),
+            "checkpoint cannot silently change local work policy");
+}
+
+void recovery_conservation_and_history_invalidation() {
+    terrain::LabConfig config;
+    World world(world_config());
+    seed_bed(world, config);
+    terrain::TerrainLab lab(world, config);
+    terrain::Contact contact;
+    contact.normal_load = 8192;
+    contact.slip_q8 = 2048;
+    for (int step = 0; step < 12; ++step) (void)lab.apply(contact);
+    const auto before = census(world, config.prepared_region);
+    const auto chunks = world.chunk_count();
+    for (int step = 0; step < 64; ++step) {
+        const auto report = lab.recover(64, 8);
+        require(report.columns_visited <= 8 && report.examined_cells <= config.examination_budget,
+                "recovery visits only bounded active columns");
+        require(report.removed_cells == report.deposited_cells &&
+                report.removed_cells == report.moved_cells && report.lost_cells == 0,
+                "recovery accounts conservative moves");
+    }
+    const auto deferred = lab.recover(std::numeric_limits<std::uint32_t>::max(), 8);
+    require(deferred.columns_visited > 1 &&
+            static_cast<std::uint64_t>(deferred.deferred_ticks) >
+                std::numeric_limits<std::uint32_t>::max(),
+            "multi-column deferred recovery time is reported without 32-bit wraparound");
+    require(census(world, config.prepared_region) == before && world.chunk_count() == chunks,
+            "local recovery preserves payloads and reservation");
+    for (auto y = std::int64_t{32}; y < 112; ++y)
+        for (auto x = contact.left; x < contact.left + contact.width; ++x)
+            world.set(x, y, y >= 64 ? Material::Sand : Material::Empty);
+    lab.invalidate_history({contact.left, 32, contact.width, 80});
+    contact.normal_load = 1;
+    contact.slip_q8 = 0;
+    const auto fresh = lab.apply(contact);
+    require(fresh.outcome == terrain::ContactOutcome::Applied &&
+            fresh.mean_compaction_q8 < 256 && fresh.max_sinkage_q8 == 0,
+            "explicit same-material edit invalidation removes stale traffic memory");
+}
+
+void wet_sediment_and_vegetation_boundary() {
+    terrain::LabConfig config;
+    World dry_world(world_config()), wet_world(world_config());
+    seed_bed(dry_world, config);
+    seed_bed(wet_world, config);
+    require(wet_world.set_cell_state(79, 64, Material::Water, 137, 0),
+            "wet sediment uses real partial native Water beside Sand");
+    terrain::TerrainLab dry(dry_world, config), wet(wet_world, config);
+    const auto wet_inventory = census(wet_world, config.prepared_region);
+    terrain::Contact contact;
+    contact.left = 80;
+    contact.width = 1;
+    contact.normal_load = 64;
+    const auto dry_response = dry.apply(contact);
+    const auto wet_response = wet.apply(contact);
+    require(dry_response.outcome == terrain::ContactOutcome::Applied &&
+            wet_response.outcome == terrain::ContactOutcome::Applied &&
+            wet_response.support_q8 < dry_response.support_q8,
+            "native Water adjacency causally weakens Sand support");
+    check_receipt(wet_response, config);
+    require(census(wet_world, config.prepared_region) == wet_inventory &&
+            wet_world.stored_state_a(79, 64) == 137,
+            "wet response neither consumes Water nor invents a new soil identity");
+
+    World covered_world(world_config());
+    seed_bed(covered_world, config);
+    contact.width = 16;
+    contact.normal_load = 8192;
+    contact.slip_q8 = 512;
+    for (auto x = contact.left; x < contact.left + contact.width; ++x)
+        require(covered_world.set_cell_state(x, 64, Material::Plant, 96, 24),
+                "seed existing native ground cover");
+    terrain::TerrainLab covered(covered_world, config);
+    const auto cover_inventory = census(covered_world, config.prepared_region);
+    std::uint32_t crushed = 0;
+    for (int step = 0; step < 4; ++step) {
+        const auto result = covered.apply(contact);
+        check_receipt(result, config);
+        crushed += result.cover_crushed;
+    }
+    bool exposed = false;
+    for (auto x = contact.left; x < contact.left + contact.width; ++x)
+        exposed = exposed || covered_world.stored_material(x, 64) != Material::Plant;
+    require(crushed > 0 && exposed,
+            "existing vegetation is physically displaced with an explicit cover-damage hook");
+    (void)covered.recover(64, 64);
+    require(census(covered_world, config.prepared_region) == cover_inventory,
+            "ground-cover handling preserves biomass and leaves regrowth to flora owner");
+}
+
+void granular_stone_cannot_excavate_braced_stone() {
+    terrain::LabConfig config;
+    World world(world_config());
+    seed_bed(world, config, Material::Stone);
+    terrain::Contact contact;
+    contact.width = 16;
+    contact.normal_load = 8192;
+    contact.slip_q8 = 4096;
+    for (auto x = contact.left; x < contact.left + contact.width; ++x)
+        require(world.set_cell_state(x, 64, Material::Stone, 0, 1),
+                "granular Stone layer over brace-aware Stone");
+    terrain::TerrainLab lab(world, config);
+    const auto before = census(world, config.prepared_region);
+    std::uint32_t moved = 0;
+    for (int step = 0; step < 12; ++step) {
+        const auto result = lab.apply(contact);
+        check_receipt(result, config);
+        moved += result.move_count;
+        for (auto x = contact.left; x < contact.left + contact.width; ++x)
+            require(world.stored_material(x, 65) == Material::Stone &&
+                    world.stored_state_b(x, 65) == 0,
+                    "subsurface braced Stone is never treated as granular by Material ID alone");
+    }
+    require(moved > 0 && moved <= contact.width && census(world, config.prepared_region) == before,
+            "only the existing granular Stone layer may be displaced");
+}
+
+void native_ticks_between_contacts() {
+    terrain::LabConfig config;
+    const std::array<Material, 6> beds{{Material::Sand, Material::Paste, Material::RawClay,
+        Material::PackedSnow, Material::Plant, Material::Sand}};
+    for (std::size_t fixture = 0; fixture < beds.size(); ++fixture) {
+        World world(world_config());
+        seed_bed(world, config, beds[fixture] == Material::Plant ? Material::Sand : beds[fixture]);
+        if (beds[fixture] == Material::Plant) {
+            for (std::int64_t x = 64; x < 128; ++x)
+                require(world.set_cell_state(x, 64, Material::Plant, 96, 24), "native flora cover");
+        }
+        if (fixture == beds.size() - 1)
+            require(world.set_cell_state(79, 64, Material::Water, 137, 0), "native wet interface");
+        for (std::int64_t x = 0; x < 256; ++x) world.set(x, 159, Material::Wall);
+        for (std::int64_t y = 0; y < 160; ++y) {
+            world.set(0, y, Material::Wall);
+            world.set(255, y, Material::Wall);
+        }
+        terrain::TerrainLab lab(world, config);
+        if (fixture == 0) {
+            for (int quiet = 0; quiet < 24; ++quiet) (void)world.tick();
+            require(world.active_chunk_count() == 0, "bounded flat Sand control actually sleeps");
+        }
+        terrain::Contact contact;
+        contact.normal_load = 2048;
+        contact.slip_q8 = 512;
+        for (int step = 0; step < 8; ++step) {
+            contact.left = 80 + (step % 3) * 8;
+            const auto before_contact = census(world, config.prepared_region);
+            const auto chunks = world.chunk_count();
+            const auto result = lab.apply(contact);
+            check_receipt(result, config);
+            require(result.outcome == terrain::ContactOutcome::Applied &&
+                    census(world, config.prepared_region) == before_contact &&
+                    world.chunk_count() == chunks,
+                    "interleaved native evolution cannot weaken per-contact conservation");
+            if (result.move_count != 0)
+                require(world.active_chunk_count() > 0, "real relocation wakes native cellular terrain");
+            // Native gravity/chemistry own this interval; compare inventories
+            // only within the next contact, never deny legitimate native change.
+            const auto before_tick = world.completed_tick_index();
+            (void)world.tick();
+            require(!world.has_failed() && world.completed_tick_index() == before_tick + 1,
+                    "ordinary native tick completes between neutral contacts");
+        }
+    }
+}
+
+void history_capacity_has_explicit_incomplete_metrics() {
+    terrain::LabConfig config;
+    config.world_bounds = {0, 0, 8192, 128};
+    config.prepared_region = config.world_bounds;
+    World world(world_config());
+    for (std::int64_t x = 0; x < 8192; ++x) world.set(x, 64, Material::Sand);
+    terrain::TerrainLab lab(world, config);
+    terrain::Contact contact;
+    contact.width = 128;
+    contact.normal_load = 1;
+    contact.velocity_q8 = 0;
+    bool refused_history = false;
+    for (std::int64_t x = 0; x < 8192; x += 128) {
+        contact.left = x;
+        const auto result = lab.apply(contact);
+        check_receipt(result, config);
+        require(result.move_count == 0 && lab.history_count() <= terrain::TerrainLab::kHistoryCapacity,
+                "sparse history never grows beyond its fixed capacity");
+        if (result.history_limited) {
+            refused_history = true;
+            require(!result.metrics_complete, "missing history cannot masquerade as complete zero-valued metrics");
+        }
+    }
+    require(refused_history && lab.history_count() == terrain::TerrainLab::kHistoryCapacity,
+            "large-world route explicitly reaches finite history admission limit");
+}
+
+void lower_edge_recovery_checkpoint() {
+    terrain::LabConfig config;
+    const auto execution = world_config();
+    World world(execution);
+    world.set(80, 158, Material::Sand);
+    world.set(80, 159, Material::Wall);
+    terrain::TerrainLab lab(world, config);
+    terrain::Contact contact;
+    contact.width = 1;
+    contact.surface_y = 158;
+    contact.normal_load = 1;
+    contact.velocity_q8 = 0;
+    require(lab.apply(contact).outcome == terrain::ContactOutcome::Applied,
+            "lower-edge soil history registers without excavation");
+    const auto recovery = lab.recover(4, 1);
+    require(recovery.moved_cells == 1 &&
+            (world.stored_material(79, 159) == Material::Sand ||
+             world.stored_material(81, 159) == Material::Sand),
+            "actual local slump reaches final prepared row");
+    const auto physical = world.save_physical_state();
+    const auto metadata = lab.save_state();
+    auto restored_world = World::restore_physical_state(execution, physical);
+    terrain::TerrainLab restored(*restored_world, config);
+    std::string error;
+    require(restored.restore_state(metadata, error) && lab.state_hash() == restored.state_hash(),
+            "every valid lower-edge recovery remains exactly checkpoint-restorable");
+}
+
+std::uint32_t failed_groups = 0;
+template <class Function>
+void group(std::string_view name, Function function) {
+    try {
+        function();
+        std::cout << "PASS " << name << '\n';
+    } catch (const std::exception& error) {
+        ++failed_groups;
+        std::cerr << "FAIL " << name << ": " << error.what() << '\n';
+    }
+}
+}  // namespace
+
+int main() {
+    try {
+        group("complete native payload and Water conservation", complete_payload_conservation);
+        group("body masks and blocked destinations", masks_and_barriers_preserve_authority);
+        group("footprint and repeated-pass memory", narrow_wide_and_repeated_passes);
+        group("stationary load and 1000-step spinning bound", stationary_load_settles_and_spin_stays_local);
+        group("matched native slip causality control", slip_causally_changes_native_geometry);
+        group("invalid zero tiny and extreme contacts", invalid_zero_tiny_and_extreme_contacts);
+        group("configuration and World lifetime refusal", constructor_and_world_lifetime_refusals);
+        group("8192x1024 local-work equivalence", world_size_does_not_expand_contact_work);
+        group("budget exhaustion and rigid rock control", low_budget_and_rock_control);
+        group("paired exact checkpoint continuation", exact_checkpoint_continuation_and_refusal);
+        group("recovery conservation and edit invalidation", recovery_conservation_and_history_invalidation);
+        group("native wet sediment and vegetation boundary", wet_sediment_and_vegetation_boundary);
+        group("granular and braced Stone semantic boundary", granular_stone_cannot_excavate_braced_stone);
+        group("ordinary native ticks between contacts", native_ticks_between_contacts);
+        group("finite sparse history capacity", history_capacity_has_explicit_incomplete_metrics);
+        group("lower-edge recovery checkpoint", lower_edge_recovery_checkpoint);
+        if (failed_groups != 0) {
+            std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
+            return 1;
+        }
+        std::cout << "terramechanics native lab: 16 integration groups passed\n";
+        return 0;
+    } catch (const std::exception& error) {
+        std::cerr << "terramechanics native lab failure: " << error.what() << '\n';
+        return 1;
+    }
+}
