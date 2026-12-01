@@ -464,6 +464,10 @@ public:
     // Copied retained right-face flux, in 1/4096 mass units per substep.
     // Includes frozen/excluded faces; zero when the solver/chunk is absent.
     [[nodiscard]] std::int32_t wave_flow_flux(std::int64_t x, std::int64_t y) const noexcept;
+    // Exclusive owner, between ticks. Rect cells name their right-hand faces.
+    // Only resident, selected, unmasked Water-to-Water faces accept an impulse;
+    // skipped faces remain unchanged and are counted. No allocation or mass edit.
+    [[nodiscard]] WaveFlowImpulseResult impart_wave_flow(RectI64 faces, std::int32_t delta_flux);
     // Opt-in W-CY owns only Water motion/quantity; material identity and hooks
     // remain Water. No sidecar is needed for its indivisible full-cell state.
     [[nodiscard]] bool water_cellular_yield_enabled() const noexcept { return water_cellular_yield_; }
@@ -541,7 +545,8 @@ public:
     static constexpr std::uint32_t kPhysicalStateFormatVersion = 2;
     [[nodiscard]] std::uint32_t physical_state_format_version() const noexcept {
         // Zero explicitly means that exact physical continuation is unsupported.
-        return material_audition_changes_behavior() || config_.wave_flow.enabled ? 0U
+        return material_audition_changes_behavior() ? 0U
+             : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
              : inertial_enabled_ ? 3U : 2U;

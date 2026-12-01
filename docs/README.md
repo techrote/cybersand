@@ -10,6 +10,11 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## Pixelboats and generic hydromechanics
+
+The **PIXELBOATS-RENAISSANCE-001 Draft/HOLD candidate** extends ordinary Workbench with selectable canvases through 1024 × 8192, differentiated vessels, effective-weight controls, physical equipment, actual cellular flooding and Physics Lab. Start with the [boating guide](operations/pixelboats-evaluation.md), [shared-host and mass/force contract](systems/pixelboats.md), [conservative compartments and laboratory](systems/pixelboats-flooding-lab.md), and [large-world contract](systems/pixelboats-large-worlds.md). [Generic hydromechanics](systems/rigid-body-hydromechanics.md) remains reusable. The [predecessor evidence](audits/2026-11-30-pixelboats-001/record.md) retains its original source scope; it does not qualify the successor. Exact-source runtime, principal-world traversal, fresh-process persistence, extracted evaluator and physical owner acceptance remain distinct gates.
+
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Persistent authored areas · GEN-006

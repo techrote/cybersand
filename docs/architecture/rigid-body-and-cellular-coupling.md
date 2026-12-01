@@ -228,6 +228,12 @@ owner.
 
 ## Development workbench physical ownership
 
+The PIXELBOATS-001 candidate adds [opt-in distributed hydromechanics](../systems/rigid-body-hydromechanics.md)
+through this same Workbench owner and response transaction. Its bounded
+displaced-volume buoyancy, wet-surface resistance and stern-propelled solid hull
+remain separate from generic production defaults, exact fluid conservation
+claims and unimplemented internal flooding.
+
 The Draft #391 host stages one bounded multi-body roster at a time. Each
 instance has one session/epoch, generation, actual mass/inertia/centre of mass,
 gravity, drive sample and response budget. Collision rectangles contribute to

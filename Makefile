@@ -102,6 +102,14 @@ $(BUILD_DIR)/wave_mt_matrix: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/
 
 wave-mt-matrix: $(BUILD_DIR)/wave_mt_matrix
 
+# PIXELBOATS pure-native inlet calibration. Excludes Rapier, presentation and
+# publication; it must not be reported as completed gameplay throughput.
+.PHONY: pixelboats-water-bench
+$(BUILD_DIR)/pixelboats_water: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/pixelboats_water.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(SIMULATION_SOURCES) native/bench/pixelboats_water.cpp -o $@
+
+pixelboats-water-bench: $(BUILD_DIR)/pixelboats_water
+
 wave-flow-test: $(BUILD_DIR)/test_wave_flow
 	./$(BUILD_DIR)/test_wave_flow
 
@@ -643,3 +651,45 @@ $(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp n
 .PHONY: script-hotpath-native-test
 script-hotpath-native-test: $(BUILD_DIR)/test_paint_fill_planner
 	./$(BUILD_DIR)/test_paint_fill_planner
+
+.PHONY: workbench-canvas-test
+$(BUILD_DIR)/test_workbench_canvas: native/tests/test_workbench_canvas.cpp native/include/cybersand/workbench_canvas.hpp native/include/cybersand/material_baseline.hpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 native/tests/test_workbench_canvas.cpp -o $@
+
+workbench-canvas-test: $(BUILD_DIR)/test_workbench_canvas
+	./$(BUILD_DIR)/test_workbench_canvas
+
+.PHONY: pixelboats-canvas-admission-test
+$(BUILD_DIR)/test_pixelboats_canvas_admission: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_pixelboats_canvas_admission.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_pixelboats_canvas_admission.cpp -o $@
+
+pixelboats-canvas-admission-test: $(BUILD_DIR)/test_pixelboats_canvas_admission
+	./$(BUILD_DIR)/test_pixelboats_canvas_admission
+
+# Exclusive prepared-owner input must retain canonical identity and refusals.
+.PHONY: prepared-move-test prepared-move-sanitize
+$(BUILD_DIR)/test_prepared_move: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_prepared_move.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_prepared_move.cpp -o $@
+
+$(BUILD_DIR)/test_prepared_move_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_prepared_move.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/tests/test_prepared_move.cpp -o $@
+
+prepared-move-test: $(BUILD_DIR)/test_prepared_move
+	./$(BUILD_DIR)/test_prepared_move
+
+prepared-move-sanitize: $(BUILD_DIR)/test_prepared_move_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_prepared_move_sanitized
+
+# CYPS6 preserves Wave continuation, sparse scheduling and exact Water.
+.PHONY: wave-checkpoint-test wave-checkpoint-sanitize
+$(BUILD_DIR)/test_wave_checkpoint: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_wave_checkpoint.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_wave_checkpoint.cpp -o $@
+
+$(BUILD_DIR)/test_wave_checkpoint_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_wave_checkpoint.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/tests/test_wave_checkpoint.cpp -o $@
+
+wave-checkpoint-test: $(BUILD_DIR)/test_wave_checkpoint
+	./$(BUILD_DIR)/test_wave_checkpoint
+
+wave-checkpoint-sanitize: $(BUILD_DIR)/test_wave_checkpoint_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_wave_checkpoint_sanitized

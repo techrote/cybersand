@@ -183,8 +183,10 @@ var _world_change_inflight := false
 # GEN-008-FLAT-001: a single owned immutable material readback, retained until
 # the main authoring owner adopts or cancels it. Simulation continues normally;
 # only construction/edit admission is fenced. Never expose the mutable World.
-const MATERIAL_CAPTURE_MAX_BYTES := 2048*2048*2
+const MATERIAL_CAPTURE_MAX_BYTES := 8388608*2
 const MATERIAL_CAPTURE_TIMEOUT_USEC := 15000000
+const PIXELBOATS_CHECKPOINT_MAX_BYTES := 512*1024*1024
+const PIXELBOATS_CHECKPOINT_TIMEOUT_USEC := 60000000
 var _material_capture_sequence := 0
 var _material_capture_request: Dictionary = {}
 var _material_capture_result: Dictionary = {}
@@ -507,6 +509,11 @@ var _workbench_equipment := preload("res://scripts/workbench_liquid_equipment.gd
 # exclusive owner at the next tick boundary; the native receipt is published.
 var _water_spray_requests: Array = []
 var _water_spray_receipt: Dictionary = {}
+# PIXELBOATS: copied, generation-bound Water forcing commands. Admission is
+# distinct from native application; the published request ID acknowledges it.
+var _water_driver_requests: Array[Dictionary] = []
+var _water_driver_receipt: Dictionary = {}
+var _water_driver_request_serial: int = 0
 var _workbench_step_serial: int = 0
 var _workbench_completed_sample: int = -1
 var _workbench_result: Dictionary = {}
@@ -749,6 +756,8 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 		# commands queued for the previous World are discarded here.
 		_workbench_equipment_commands.clear()
 		_workbench_equipment.reset()
+		_water_driver_requests.clear()
+		_water_driver_receipt = {}
 		_published_physics_snapshot = null
 		_workbench_result = {}
 		_workbench_consumed_sample = {}
@@ -1731,7 +1740,8 @@ func _workbench_owner_work_pending(pause_request: bool, settings_revision: int,
 			or not _pending_emissions.is_empty() or not _pending_cell_emissions.is_empty()
 			or not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty()
 			or not _workbench_source_commands.is_empty() or not _workbench_equipment_commands.is_empty()
-			or not _water_spray_requests.is_empty() or not _paint_pending.is_empty() or not _art_pending.is_empty()
+			or not _water_spray_requests.is_empty() or not _water_driver_requests.is_empty() \
+			or not _paint_pending.is_empty() or not _art_pending.is_empty()
 			or (not _material_capture_request.is_empty() and _material_capture_result.is_empty())
 			or _render_full_refresh_requested or not _engine_lab_sample_wake
 			or _engine_lab_pixel_interval_usec != pixel_interval_usec
@@ -1893,6 +1903,34 @@ func queue_water_spray(settings: Dictionary) -> bool:
 	_mutex.unlock()
 	return ok
 
+func queue_water_driver(settings: Dictionary, expected_generation: int = -1) -> int:
+	# Only scalar/native-value settings cross the mailbox: no scene objects or
+	# unbounded nested payloads. Native validates ranges and the actual Water law.
+	if settings.size() > 7: return 0
+	for key: Variant in settings:
+		if not key is String or key not in ["enabled","region","period_ticks","amplitude","current","restart"]:
+			return 0
+		var value: Variant = settings[key]
+		if key in ["enabled","restart"] and not value is bool: return 0
+		if key == "region" and not value is Rect2i: return 0
+		if key == "period_ticks" and not value is int: return 0
+		if key in ["amplitude","current"] and (not (value is int or value is float) or not is_finite(float(value))):
+			return 0
+	_mutex.lock()
+	var admitted := _running and not _simulation_failed and not _persistent_lease \
+		and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
+		and _prepared_physical_publication.is_empty() and _lab_request.is_empty() \
+		and _water_driver_requests.size() < 8 \
+		and (expected_generation < 0 or expected_generation == _world_generation)
+	var request_id := 0
+	if admitted:
+		_water_driver_request_serial += 1
+		request_id = _water_driver_request_serial
+		_water_driver_requests.append({"request_id":request_id,"world_generation":_world_generation,
+			"settings":settings.duplicate()})
+	_mutex.unlock()
+	return request_id
+
 func queue_workbench_source(origin: Vector2i, material: int, command: String) -> bool:
 	_mutex.lock()
 	var ok := not _persistent_lease and _workbench_extent != Vector2i.ZERO and _prepared_physical_publication.is_empty() and _lab_request.is_empty() and _workbench_source_commands.size() < 8
@@ -1967,6 +2005,12 @@ func _capture_workbench_result() -> void:
 
 func _interstitial_workbench_response(sample: int) -> bool:
 	if not _workbench_result.get("valid",false) or _workbench_display.is_empty(): return false
+	# An accepted moving hull can change retained Water flux without changing
+	# material occupancy. Transport that reaction in a real semantic tick before
+	# offering another Rapier-only completion against the older water state.
+	if _world.has_method(&"get_water_driver") \
+			and int(_world.get_water_driver().get("wake",{}).get("last_changed_faces",0)) > 0:
+		return false
 	var rows: Array = _workbench_result.get("rows",[])
 	if rows.is_empty(): return false
 	for row: Dictionary in rows:
@@ -1979,7 +2023,8 @@ func _interstitial_workbench_response(sample: int) -> bool:
 			return false
 	_mutex.lock()
 	var clear: bool = _workbench_emitters.is_empty() and _workbench_source_commands.is_empty() \
-		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty()
+		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty() \
+		and _water_driver_requests.is_empty()
 	_mutex.unlock()
 	return clear
 
@@ -1999,10 +2044,21 @@ func _consume_workbench_emissions(paused: bool, sample: Dictionary) -> void:
 		for request: Dictionary in _water_spray_requests:
 			_water_spray_receipt = _world.set_water_spray(request)
 		_water_spray_requests.clear()
+	for request: Dictionary in _water_driver_requests:
+		var receipt := {"accepted":false,"refusal":"Water forcing is unavailable on this backend."}
+		if int(request.world_generation) != _world_generation:
+			receipt.refusal = "The Water forcing request belongs to a retired World."
+		elif _world.has_method(&"set_water_driver"):
+			receipt = _world.set_water_driver(request.settings)
+		receipt["request_id"] = int(request.request_id)
+		receipt["world_generation"] = int(request.world_generation)
+		_water_driver_receipt = receipt.duplicate(true)
+	_water_driver_requests.clear()
 	if not paused:
 		_workbench_source.before_tick(_world,sample)
 		_workbench_equipment.before_tick(_world)
 		if _world.has_method(&"water_spray_before_tick"): _world.water_spray_before_tick()
+		if _world.has_method(&"water_driver_before_tick"): _world.water_driver_before_tick()
 		if not _paused and not _workbench_emitters.is_empty():
 			var serial := int(sample.states[10]) if not sample.states.is_empty() else -1
 			var matched: Array = []
@@ -2576,6 +2632,7 @@ func persistent_request(request: Dictionary) -> Dictionary:
 		elif not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty() \
 				or not _workbench_emitters.is_empty() or not _workbench_source_commands.is_empty() \
 				or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
+				or not _water_driver_requests.is_empty() \
 				or not _pending_player_environment_profile.is_empty():
 			reason = "Wait for admitted host commands to reach their native boundary."
 			retryable = true
@@ -2646,10 +2703,13 @@ func _persistent_capture_refusal() -> String:
 			_actor_session.active(),_sampled_character_enabled,_rigid_body_states.size(),_workbench_sample.get("bodies",[]).size()]
 	if bool(_workbench_source.receipt().get("armed",false)) or _workbench_equipment.configured:
 		return "Host emitters and liquid equipment pin this area; their continuation is unsupported."
+	if _world.has_method(&"get_water_driver") and bool(_world.get_water_driver().get("settings",{}).get("enabled",false)):
+		return "The active wave/current driver pins this area; turn it off before persistent travel."
 	_mutex.lock()
 	var queued := not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty() \
 		or not _workbench_emitters.is_empty() or not _workbench_source_commands.is_empty() \
 		or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
+		or not _water_driver_requests.is_empty() \
 		or not _pending_player_environment_profile.is_empty() or _legacy_edits_pending_locked() \
 		or _paint_holds_slot_locked() or _art_holds_slot_locked() or _material_capture_holds_slot_locked()
 	_mutex.unlock()
@@ -2921,9 +2981,23 @@ func _material_capture_error_locked(request: Dictionary) -> String:
 	if _world_change_inflight or _reset_requested or not _lab_request.is_empty() or not _prepared_physical_publication.is_empty():
 		return "The native canvas is changing."
 	if _workbench_extent != request.extent: return "The native canvas extent changed."
+	if bool(request.get("checkpoint",false)) and (not _paused or not _frame_command_paused):
+		return "Pixelboats checkpoint requires the simulation to remain paused."
 	return ""
 
 func material_capture_request(expected_generation: int, capacity_bytes: int = MATERIAL_CAPTURE_MAX_BYTES) -> Dictionary:
+	return _request_material_capture(expected_generation,capacity_bytes,false)
+
+func pixelboats_checkpoint_request(expected_generation: int) -> Dictionary:
+	return _request_material_capture(expected_generation,PIXELBOATS_CHECKPOINT_MAX_BYTES,true)
+
+func pixelboats_checkpoint_poll(token: int) -> Dictionary:
+	return material_capture_poll(token)
+
+func pixelboats_checkpoint_finish(token: int) -> Dictionary:
+	return material_capture_finish(token,false)
+
+func _request_material_capture(expected_generation: int, capacity_bytes: int, checkpoint: bool) -> Dictionary:
 	_mutex.lock()
 	var reason := ""
 	if _persistent_lease: reason = "The area continuation owner is frozen."
@@ -2936,13 +3010,16 @@ func material_capture_request(expected_generation: int, capacity_bytes: int = MA
 	elif _world_change_inflight or _reset_requested or not _lab_request.is_empty() or not _prepared_physical_publication.is_empty():
 		reason = "Wait for the native canvas transaction."
 	elif not _workbench_refusal.is_empty(): reason = _workbench_refusal
-	elif capacity_bytes < _workbench_extent.x*_workbench_extent.y*2 or capacity_bytes > MATERIAL_CAPTURE_MAX_BYTES:
-		reason = "Insufficient or unsupported material staging capacity (maximum 8 MiB)."
+	elif checkpoint and (not _paused or not _frame_command_paused):
+		reason = "Pause and freeze the vessel before saving a Pixelboats checkpoint."
+	elif not checkpoint and (capacity_bytes < _workbench_extent.x*_workbench_extent.y*2 or capacity_bytes > MATERIAL_CAPTURE_MAX_BYTES):
+		reason = "Insufficient or unsupported material staging capacity (maximum 16 MiB)."
 	if reason.is_empty():
 		_material_capture_sequence += 1
 		_material_capture_request = {"token":_material_capture_sequence,"generation":_world_generation,
 			"owner_revision":_lab_request_revision,"authoring_generation":_authoring_generation,
-			"extent":_workbench_extent,"deadline":Time.get_ticks_usec()+MATERIAL_CAPTURE_TIMEOUT_USEC}
+			"extent":_workbench_extent,"checkpoint":checkpoint,
+			"deadline":Time.get_ticks_usec()+(PIXELBOATS_CHECKPOINT_TIMEOUT_USEC if checkpoint else MATERIAL_CAPTURE_TIMEOUT_USEC)}
 	var token := _material_capture_sequence
 	_mutex.unlock()
 	return {"ok":true,"token":token} if reason.is_empty() else {"ok":false,"reason":reason}
@@ -2985,27 +3062,36 @@ func material_capture_finish(token: int, commit: bool = false) -> Dictionary:
 func material_capture_cancel(token: int) -> void:
 	material_capture_finish(token,false)
 
-func _consume_material_capture() -> void:
+func _consume_material_capture(local_paused: bool, native_ticked_this_turn: bool) -> void:
 	_mutex.lock()
 	if _material_capture_request.is_empty() or not _material_capture_result.is_empty():
 		_mutex.unlock()
 		return
 	var request := _material_capture_request.duplicate(false)
+	if bool(request.get("checkpoint",false)) and (not local_paused or native_ticked_this_turn):
+		_mutex.unlock()
+		return
 	_material_capture_inflight = true
 	var error := _material_capture_error_locked(request)
 	_mutex.unlock()
 	var result := {"ok":false,"error":error}
 	if error.is_empty():
-		var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge") if ClassDB.class_exists(&"CyberDemoBridge") else null
-		if bridge == null or not bridge.has_method(&"capture_material_baseline"):
-			result.error = "Native runtime lacks material baseline capture; rebuild the source-matched extension."
+		var boundary_usec := Time.get_ticks_usec()
+		if bool(request.get("checkpoint",false)):
+			if not _world.has_method(&"capture_pixelboats_checkpoint"):
+				result.error = "Native runtime lacks exact Pixelboats capture; rebuild the source-matched extension."
+			else:
+				result = _world.capture_pixelboats_checkpoint()
 		else:
-			var boundary_usec := Time.get_ticks_usec()
-			result = bridge.capture_material_baseline(_world)
-			result.native_boundary_usec = Time.get_ticks_usec()-boundary_usec
-			result.request_token = int(request.token)
-			result.generation = int(request.generation)
-			result.authoring_generation = int(request.authoring_generation)
+			var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge") if ClassDB.class_exists(&"CyberDemoBridge") else null
+			if bridge == null or not bridge.has_method(&"capture_material_baseline"):
+				result.error = "Native runtime lacks material baseline capture; rebuild the source-matched extension."
+			else:
+				result = bridge.capture_material_baseline(_world)
+		result.native_boundary_usec = Time.get_ticks_usec()-boundary_usec
+		result.request_token = int(request.token)
+		result.generation = int(request.generation)
+		result.authoring_generation = int(request.authoring_generation)
 	_mutex.lock()
 	_material_capture_inflight = false
 	# A timeout/cancel/replacement may arrive while the bounded copy runs. Its
@@ -4100,7 +4186,7 @@ func _worker_loop() -> void:
 		if _material_audition.enabled:
 			_material_audition.consume(_world,_world_generation,_material_audition_error_locked())
 		_mutex.unlock()
-		_consume_material_capture()
+		_consume_material_capture(local_paused,native_ticked_this_turn)
 		# A paused snapshot can arise from a stale body sample even during Play.
 		# Acknowledge the UI pause only after this worker turn actually consumed
 		# the corresponding command and did not execute a Step/native tick.
@@ -4696,6 +4782,11 @@ func _publish_snapshot(
 			var spray: Dictionary = _world.get_water_spray()
 			spray["receipt"] = _water_spray_receipt.duplicate(true)
 			snapshot.lab_context["water_spray"] = spray
+		if _world.has_method(&"get_water_driver"):
+			var driver: Dictionary = _world.get_water_driver()
+			driver["receipt"] = _water_driver_receipt.duplicate(true)
+			driver["world_generation"] = _world_generation
+			snapshot.lab_context["water_driver"] = driver
 		if _world.has_method(&"get_wave_flow_status"):
 			snapshot.lab_context["wave_flow"] = _world.get_wave_flow_status()
 	# Finish all native observations before either mailbox exposes a healthy
@@ -4903,12 +4994,18 @@ func _append_native_render_packet(packet: Dictionary) -> void:
 		var data_offset_base: int = _pending_render_patch_cells.size()
 		var dirty_budget: int = maxi(CyberCellWorld.WORLD_WIDTH * CyberCellWorld.WORLD_HEIGHT, extent.x * extent.y) * 2
 		var baseline_metadata: int = RENDER_PATCH_METADATA_STRIDE if _pending_render_baseline_bytes > 0 else 0
+		# The large finite canvas can dirty more than 256 independent regions.
+		# Bound metadata by a conservative 64-pixel tile grid plus halo; the
+		# existing one-canvas dirty-byte budget remains independent and exact.
+		var patch_budget := MAX_PENDING_RENDER_PATCHES
+		if _workbench_extent != Vector2i.ZERO:
+			patch_budget = maxi(patch_budget,(extent.x/64+2)*(extent.y/64+2))
 		if packet_channels not in [1, 2] \
 				or (data_offset_base > 0 and packet_channels != _pending_render_channels) \
 				or packet_rectangles.size() % RENDER_PATCH_METADATA_STRIDE != 0 \
 				or data_offset_base - _pending_render_baseline_bytes + packet_cells.size() > dirty_budget \
 				or _pending_render_patch_rectangles.size() - baseline_metadata + packet_rectangles.size() \
-					> MAX_PENDING_RENDER_PATCHES * RENDER_PATCH_METADATA_STRIDE:
+					> patch_budget * RENDER_PATCH_METADATA_STRIDE:
 			_pending_render_recovery_required = true
 			return
 		if baseline_metadata > 0 and data_offset_base == _pending_render_baseline_bytes:

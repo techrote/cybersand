@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "qualified locally; integration authorized after existing frozen-vector pass",
+  "base_commit": "894abf01ebb4202e78f91071690319914884c922",
+  "recovery_note": "Reconstructed from retained original tool output after the second executor loss. Source hashes are verified byte-for-byte against the executed files. The original executable hash was present in the local JSON but was not returned in visible output and is unavailable here; no binary identity is invented.",
+  "original_local_file_sha256": "2d72e5faa1165454d452ba0b6febbeb7f3b54dae7e1debc19e17fb232bdd7045",
+  "scope": "isolated native construction tuple ownership, not full-world peak RSS or rendering",
+  "compiler": "GCC14.2 O2 diagnostic",
+  "changes": [
+    "Existing const-reference setup and World preparation overloads delegate to a shared template without changing validation order, canonical tuple sorting, quantity rules or identity codecs.",
+    "New rvalue overload transfers only the disposable tuple vector after preallocation admission. Metadata remains intact throughout construction.",
+    "Godot prepared owner explicitly transfers its private input; later source identity fields are taken from the prepared descriptor."
+  ],
+  "source_sha256": {
+    "native/include/cybersand/water_normalization.hpp": "b27348ef1d5c6f755c21434be2eacaae23eb29bc3351c0a93d75cfe64984810e",
+    "native/include/cybersand/prepared_world.hpp": "2ee091ea23de3d3916e222c3e10359bdf96fea76741a3c445c5dae342e9c2d5f",
+    "godot/native_extension/cyber_prepared_liquid_world.hpp": "8b2e06252b867aacb75448341ea476f98758f89f25c5953376448040d12169cb",
+    "native/tests/test_prepared_move.cpp": "a897f5ba5057b0042eb560a600f76c3214cd14b579d7d33a90c1b639051c6760"
+  },
+  "qualification": {
+    "move_equivalence_checks": 168,
+    "paired_actual_native_tick_calls": 32,
+    "existing_normalization_assertions": 3840,
+    "existing_normalization_frozen_vectors": "PASS",
+    "covered_refusals": [
+      "precision",
+      "declared domain",
+      "tuple count",
+      "duplicate coordinate",
+      "outside coordinate",
+      "unknown material",
+      "zero Water",
+      "fractional overflow",
+      "coherence",
+      "non-Water byte capacity",
+      "Empty lanes",
+      "unknown quantity regime",
+      "unknown opt-in",
+      "required explicit normalization",
+      "World config/input mismatch"
+    ],
+    "scope_limit": "No new diagnostic extension or full-app peak-memory measurement. Native continuation links unchanged source-matched World objects from the FCC build; only inline preparation changes are exercised."
+  },
+  "memory_experiment": {
+    "construction_cells": 3525000,
+    "tuple_bytes": 24,
+    "repetitions_per_arm": 3,
+    "arms": {
+      "copy": {
+        "peak_rss_bytes": [
+          171089920,
+          171118592,
+          171163648
+        ],
+        "peak_rss_median_bytes": 171118592,
+        "elapsed_usec": [
+          1455568,
+          1494148,
+          1118796
+        ],
+        "elapsed_median_usec": 1455568
+      },
+      "move": {
+        "peak_rss_bytes": [
+          86450176,
+          86601728,
+          86409216
+        ],
+        "peak_rss_median_bytes": 86450176,
+        "elapsed_usec": [
+          1061476,
+          1015596,
+          1022746
+        ],
+        "elapsed_median_usec": 1022746
+      }
+    },
+    "peak_rss_median_saved_bytes": 84668416,
+    "identity": "bde7ac038dd9e45ba573399703cf4fade9f65340d7434f33353571611d0c5012",
+    "identity_equal_in_every_arm": true
+  },
+  "remaining_allocations": [
+    "Native receipt readback still materializes its independent authoritative tuple capture.",
+    "Old and pending World remain simultaneously resident until transactional commit.",
+    "Final prepared payload remains retained through construction receipt publication."
+  ]
+}

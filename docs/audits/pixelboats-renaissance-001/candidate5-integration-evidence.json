@@ -1,0 +1,35 @@
+{
+  "schema": "cybersand-pixelboats-candidate5-integration-v1",
+  "recorded_utc": "2026-12-01T01:42:20Z",
+  "parent_commit": "563142590f82148544493495420bd9a4d4e27981",
+  "disposition": "Draft/HOLD; new runtime qualification required",
+  "reason": "Exact compact and principal native state changed before resuming after fresh voyage restore. Three woken/dry-reset bytes changed on both hosted platforms; Water inventory equality alone did not satisfy the preserved exact-state gate.",
+  "repair_evidence": "paused-checkpoint-wake-fix.json",
+  "local_checks": {
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "voyage_diagnostic_parse": "clean exit0",
+    "evaluator_contract_tests": 32,
+    "evaluator_contract_failures": 0,
+    "negative_control": "checkpoint-negative-record.json",
+    "negative_original": "checkpoint-negative-original.log",
+    "negative_control_conclusion": "Corrected501-check regression ran against previous pinned C3 native6efd8a25;34 expected paused-state failures and no other assertion failures. This proves reproduction, not the new native repair."
+  },
+  "qualification_rules": {
+    "exact_checkpoint_identity": "unchanged",
+    "new_checkpoint_receipt": "Requires33 unchanged paused body publications,3 physical-state counterexamples and actual resumed material contact/displacement.",
+    "complete_source_matrix": "unchanged: every focused case plus all inherited regressions",
+    "extracted_application_matrix": "unchanged: every application witness and inherited regression; repeated all-canvas native campaign and full route already required on identical source before sealing",
+    "new_native_runtime_build_required": true,
+    "owner_physical_windows_required": true,
+    "automatic_merge": false
+  },
+  "owner_control_clarification": "Ctrl+S preserves Workbench Save start and sends neutral boat input; reverse with Pump uses Ctrl+Down.",
+  "evidence_maps": [
+    "baseline-graphical-ci.json",
+    "candidate2-native-canvas-ci.json",
+    "candidate2-native-canvas-windows-ci.json",
+    "mechanical-qualification-map-candidate3.json",
+    "flooding-lab-qualification-map-candidate4.md"
+  ],
+  "status_at_publication": "Candidate4 native regressions/sanitizers, both pinned runtimes and documentation passed; complete application gates running. Candidate5 native repair not yet built or positively executed."
+}

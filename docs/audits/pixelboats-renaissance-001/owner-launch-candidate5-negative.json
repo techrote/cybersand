@@ -1,0 +1,44 @@
+{
+  "schema": "pixelboats.owner-entry.negative.v1",
+  "date_utc": "2026-12-01",
+  "source_commit": "c01e5b57193c87608dea96ecaa57b60e2fc2cd4f",
+  "workflow_run": 46555591909,
+  "job_id": 142355449157,
+  "artifact_id": 15445769700,
+  "artifact_bytes": 1201,
+  "archive_sha256": "9aedf636e84409b691a758cc6c3bc7863d64e9350efab3b2236641e854497fe3",
+  "custody": "Original artifact downloaded through the authorized GitHub connector; ZIP digest and all three raw member SHA-256 values independently computed.",
+  "logs": [
+    {
+      "path": "extraction.log",
+      "bytes": 217,
+      "sha256": "5e201fd1852dfdc30b747f1461d5ec23711514009a57e52b5f478f88a04bcd0e"
+    },
+    {
+      "path": "launcher-verification.log",
+      "bytes": 217,
+      "sha256": "08705116c9a3ccdd42d9813658b3bdd23b1051069f80b6542ce9681f347f2777"
+    },
+    {
+      "path": "owner-launch-1.log",
+      "bytes": 726,
+      "sha256": "e171e7add4917a31a6e4881255885af0a9f8310be9f0578c0199540290e46049"
+    }
+  ],
+  "sealed_archive_sha256": "dca0a7e43876ca32dd523f103370ee232052274c717469bdcd194a79aba547e5",
+  "manifest_sha256": "2b56eecb48471f6b7b830b861317f6f9b809220dafe07de3a6b9186912ff6f03",
+  "native_sha256": "d447c20674db8a1b2cbc4906d661e9c8d0da4fe7dd0dc9d973332dfe635664f4",
+  "observed": {
+    "independent_archive_extraction": "passed",
+    "powershell_verify_only": "passed",
+    "actual_owner_launch_1": "failed before runtime copy/import",
+    "failure_command": "Get-FileHash",
+    "failure_class": "CommandNotFoundException",
+    "location": "tools/pixelboats/launch.ps1, manifestHash calculation after VerifyPayload",
+    "actual_game_launched": false,
+    "packaged_application_qualified": false
+  },
+  "diagnosis": "The Windows PowerShell process resolved the payload verifier, then could not resolve Get-FileHash. The existing acceptance verifier already uses bounded .NET stream SHA256 with a comment identifying hosted Windows module-autoload differences.",
+  "required_followup": "Replace the launcher hashing dependency without changing its digest semantics, then rerun actual owner entry and the complete extracted-application campaign against the final sealed candidate.",
+  "raw_logs_committed": false
+}

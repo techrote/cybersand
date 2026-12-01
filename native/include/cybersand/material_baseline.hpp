@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/world.hpp"
+#include "cybersand/workbench_canvas.hpp"
 
 #include <cstddef>
 #include <cstdint>
@@ -14,15 +15,14 @@ namespace cybersand::material_baseline {
 // stored ID. Material's current catalogue remains unchanged (including holes).
 inline constexpr std::int32_t kSchema = 1;
 inline constexpr std::int32_t kMinimumSide = 512;
-inline constexpr std::int32_t kMaximumSide = 2048;
+inline constexpr std::int32_t kMaximumSide = static_cast<std::int32_t>(workbench_canvas::kMaximumSide);
 inline constexpr std::size_t kCellBytes = 2;
-inline constexpr std::size_t kMaximumBytes = std::size_t{kMaximumSide} * kMaximumSide * kCellBytes;
+inline constexpr std::size_t kMaximumBytes = workbench_canvas::kMaximumCells * kCellBytes;
 
 [[nodiscard]] inline std::size_t byte_count(std::int32_t width, std::int32_t height,
                                            std::size_t maximum_bytes = kMaximumBytes) {
-    if (width < kMinimumSide || height < kMinimumSide || width > kMaximumSide ||
-        height > kMaximumSide || width % 64 != 0 || height % 64 != 0)
-        throw std::invalid_argument("Material baseline extent must be a multiple of 64 in 512..2048");
+    if (!workbench_canvas::valid(width,height))
+        throw std::invalid_argument("Material baseline extent must be aligned in 512..8192, at most 8388608 cells");
     const auto bytes = static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * kCellBytes;
     if (bytes > maximum_bytes)
         throw std::length_error("Material baseline staging capacity exceeded");

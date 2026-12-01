@@ -3,6 +3,7 @@
 // This binds the declared definition and canonical payload; matching a caller's
 // definition digest never proves that the payload was compiled from it.
 #include "cybersand/sha256.hpp"
+#include "cybersand/workbench_canvas.hpp"
 #include <cstdint>
 #include <limits>
 #include <optional>
@@ -60,10 +61,12 @@ struct Writer {
     }
 };
 } // namespace encoding
-inline constexpr std::uint32_t kMaximumFiniteSetupSide = 2048;
+inline constexpr std::uint32_t kMaximumFiniteSetupSide = static_cast<std::uint32_t>(workbench_canvas::kMaximumSide);
+inline constexpr std::size_t kMaximumFiniteSetupCells = workbench_canvas::kMaximumCells;
 inline void validate_setup_descriptor(const SetupDescriptor& value) {
     const auto& d = value.domain;
     if (d.width == 0 || d.width > kMaximumFiniteSetupSide || d.height == 0 || d.height > kMaximumFiniteSetupSide ||
+        static_cast<std::uint64_t>(d.width)*d.height > kMaximumFiniteSetupCells ||
         d.x > std::numeric_limits<std::int64_t>::max() - (d.width - 1U) ||
         d.y > std::numeric_limits<std::int64_t>::max() - (d.height - 1U))
         throw std::invalid_argument("invalid finite setup domain");

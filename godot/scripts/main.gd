@@ -1,5 +1,8 @@
 extends Control
 
+const PixelboatsInput = preload("res://scripts/pixelboats_input.gd")
+const PixelboatsProfile = preload("res://scripts/pixelboat_profile.gd")
+
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
@@ -888,7 +891,8 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		policy: PackedInt32Array, normalize_water: bool, radius: int, response: String,
 		preserve_cells: bool = false, convert_liquid_inventory: bool = false, resume_play: bool = false,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
-		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {}) -> bool:
+		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {},
+		pixelboat_checkpoint: Dictionary = {}) -> bool:
 	if shared_workbench == null: return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
@@ -938,6 +942,11 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		"maximum_rule_radius":radius,"workbench_response":response,"workbench_retain_cells":preserve_cells,
 		"workbench_sample":{"session":_microscenario_request_serial+1,"epoch":_physical_epoch+1,
 			"states":PackedFloat64Array(),"geometry":PackedFloat64Array(),"bodies":[],"emitters":[]}}
+	if not pixelboat_checkpoint.is_empty():
+		if preserve_cells or convert_liquid_inventory or not persistent_options.is_empty():
+			microscenario_error = "Pixelboats checkpoint requires a fresh paused owner."
+			return false
+		settings["workbench_checkpoint"] = pixelboat_checkpoint
 	if not persistent_options.is_empty():
 		settings["persistent_operation_id"] = str(persistent_options.get("operation_id",""))
 		settings["persistent_stage"] = bool(persistent_options.get("stage",false))
@@ -957,6 +966,21 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# the accepted setup is recorded after native preparation and commit succeed.
 	var water_options: Dictionary = (workbench_water_options if apply_staged_water or shared_workbench.applied.is_empty()
 		else microscenario_liquid_setup)
+	if not pixelboat_checkpoint.is_empty():
+		if not pixelboat_checkpoint.get("restore_water_options",{}) is Dictionary:
+			microscenario_error = "Voyage Water settings must be a dictionary."
+			return false
+		water_options = pixelboat_checkpoint.get("restore_water_options",water_options).duplicate(true)
+	# An explicitly authored boating start restores its selected Water law and
+	# spray substrate. This is scenario-local; ordinary World defaults and live
+	# advanced-law comparisons retain their existing ownership and staging.
+	if not preserve_cells and pixelboat_checkpoint.is_empty() and candidate.get("pixelboats") is Dictionary:
+		water_options = water_options.duplicate(true)
+		water_options["workbench_wave_flow"] = str(candidate.pixelboats.solver) == "wave"
+		water_options["workbench_ballistic"] = true
+		water_options["workbench_face_release"] = false
+		water_options["workbench_inertial_signed"] = false
+		if bool(water_options.workbench_wave_flow): water_options["workbench_wave_substeps"] = 2
 	# Preserve present values until native validation. Silently dropping a wrong
 	# type would falsely report that a different/default configuration applied.
 	for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow"]:
@@ -2973,8 +2997,22 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 
+func _workbench_boat_piloted() -> bool:
+	if shared_workbench == null: return false
+	var actor: Dictionary = shared_workbench.actor(shared_workbench.applied,shared_workbench.pilot_id())
+	return str(actor.get("model","")) in PixelboatsProfile.IDS
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
+		if event is InputEventKey and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit and not get_viewport().gui_get_focus_owner() is TextEdit:
+			if event.keycode == KEY_F9 and event.pressed:
+				shared_workbench.pixelboats.open_lab()
+				get_viewport().set_input_as_handled()
+				return
+			if _workbench_boat_piloted() and event.keycode in PixelboatsInput.KEYS and not event.meta_pressed:
+				_publish_workbench_keyboard()
+				get_viewport().set_input_as_handled()
+				return
 		if event is InputEventKey and event.pressed and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit:
 			match event.keycode:
 				KEY_P,KEY_ESCAPE: shared_workbench.toggle_pause()
@@ -7028,6 +7066,12 @@ func _publish_workbench_keyboard() -> void:
 		physical_actor_session.submit_workbench_action(
 			shared_workbench.pilot_id(),action,ports,false)
 		return
+	if _workbench_boat_piloted():
+		var laboratory_action: Dictionary = shared_workbench.pixelboats.experimental_action()
+		if not laboratory_action.is_empty():
+			physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),laboratory_action,
+				{"q":false,"e":false,"s":false,"boost":false},false)
+			return
 	var gesture: bool = shared_workbench.actor_interaction != null \
 		and shared_workbench.actor_interaction.actively_manipulating()
 	if paused or simulation_worker.has_failed() or not pending_microscenario_apply.is_empty() or not _actor_window_has_focus() \
@@ -7048,7 +7092,9 @@ func _publish_workbench_keyboard() -> void:
 	var observed: Dictionary = physical_actor_session._view(slot,false)
 	var model: String = str(observed.get("model",""))
 	var is_fleet: bool = shared_workbench.Fleet.index_for_id(model) >= 0
+	var is_boat: bool = model in PixelboatsProfile.IDS
 	var action := CyberPlayerPlaygroundInput.sample(true,true)
+	if is_boat: action = PixelboatsInput.sample(action)
 	var ports := {"q":_workbench_key(KEY_Q),"e":_workbench_key(KEY_E),
 		"s":_workbench_key(KEY_S) or _workbench_key(KEY_DOWN),"boost":_workbench_key(KEY_SHIFT)}
 	if is_fleet: action.secondary = _workbench_key(KEY_CTRL)
@@ -7062,7 +7108,7 @@ func _publish_workbench_keyboard() -> void:
 			aim = (world_position_from_local_point(pointer,true)-pose.origin).normalized()
 	if aim.length_squared() < 0.0001: aim = Vector2.RIGHT
 	action.aim = aim
-	action.reel = float(_workbench_key(KEY_X))-float(_workbench_key(KEY_Z))
+	action.reel = 0.0 if is_boat else float(_workbench_key(KEY_X))-float(_workbench_key(KEY_Z))
 	var tool := _workbench_key(KEY_M)
 	var alternate := _workbench_key(KEY_ALT)
 	var drop := _workbench_key(KEY_N)
@@ -7079,7 +7125,7 @@ func _publish_workbench_keyboard() -> void:
 	if model == "kestrel":
 		action.move.y = -1.0 if _workbench_key(KEY_W) or _workbench_key(KEY_UP) else minf(0.0,action.move.y)
 	if _actor_input_rearm:
-		if CyberPlayerPlaygroundInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
+		if PixelboatsInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
 		_actor_input_rearm = false
 	if not physical_actor_session.is_flight_actor(slot) and observed.get("equipment",{}).get("preparation","mounted") != "none":
 		action["equipment"] = {"usable_index":int(observed.get("equipment",{}).get("usable_index",-1)),
@@ -7178,7 +7224,7 @@ func update_camera(delta: float) -> void:
 	if shared_workbench != null:
 		# Resolve follow before the parent publishes terrain, overlays and picking
 		# for this frame. The child process used to move it after publication.
-		shared_workbench.update_camera(workbench_presentation_frame)
+		shared_workbench.update_camera(workbench_presentation_frame,delta)
 		return
 	if water_controlled_run_active(): return
 	if _blacksite_keyboard_blocked(): return

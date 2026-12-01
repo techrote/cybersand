@@ -127,6 +127,12 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::get_water_experiment_policy);
     ClassDB::bind_method(D_METHOD("get_wave_flow_status"), &CyberNativeCellWorld::get_wave_flow_status);
     ClassDB::bind_method(D_METHOD("inspect_wave_flow_cell", "point"), &CyberNativeCellWorld::inspect_wave_flow_cell);
+    ClassDB::bind_method(D_METHOD("set_water_driver", "settings"), &CyberNativeCellWorld::set_water_driver);
+    ClassDB::bind_method(D_METHOD("get_water_driver"), &CyberNativeCellWorld::get_water_driver);
+    ClassDB::bind_method(D_METHOD("capture_pixelboats_checkpoint"), &CyberNativeCellWorld::capture_pixelboats_checkpoint);
+    ClassDB::bind_method(D_METHOD("water_driver_before_tick"), &CyberNativeCellWorld::water_driver_before_tick);
+    ClassDB::bind_method(D_METHOD("get_pixelboat_flooding_state"), &CyberNativeCellWorld::get_pixelboat_flooding_state);
+    ClassDB::bind_method(D_METHOD("restore_pixelboat_flooding_state", "saved"), &CyberNativeCellWorld::restore_pixelboat_flooding_state);
     ClassDB::bind_method(D_METHOD("get_liquid_solver_policy"),
                          &CyberNativeCellWorld::get_liquid_solver_policy);
     ClassDB::bind_method(D_METHOD("get_liquid_policy_session_generation"),
@@ -522,6 +528,7 @@ bool CyberNativeCellWorld::simulation_tick() {
     const auto start = std::chrono::steady_clock::now();
     bool succeeded = false;
     try {
+        pixelboat_flooding_before_tick();
         last_stats_ = world_->tick();
         if (last_stats_.moved_cells != 0U || last_stats_.deferred_events != 0U) ++revision_;
         succeeded = true;
@@ -622,6 +629,43 @@ void CyberNativeCellWorld::prepare_rigid_body_coupling(const PackedFloat32Array&
 }
 
 void CyberNativeCellWorld::prepare_body_coupling(bool resolve_overlaps) {
+    // A paused publication adopts a new sample serial, not a new physical
+    // boundary. Reinstalling an identical mask would spuriously set Wave's
+    // woken/dry-reset flags and change an exactly restored CYPS checkpoint.
+    // This is deliberately NOT a running-step optimization: material edits,
+    // pressure/contact observations and wake transfer still use the complete
+    // coupling path whenever resolve_overlaps is true.
+    const bool unchanged_paused_workbench = !resolve_overlaps && workbench_ &&
+        std::equal(current_bodies_.begin(), current_bodies_.end(), previous_bodies_.begin(),
+            [](const BodyState& next, const BodyState& previous) {
+                if (next.valid != previous.valid) return false;
+                if (!next.valid) return true;
+                // Include subpixel transforms and velocity, not only integer
+                // coverage. A physical change must retain the normal wake path.
+                return next.id == previous.id && next.center == previous.center &&
+                    next.rotation == previous.rotation && next.half_size == previous.half_size &&
+                    next.velocity == previous.velocity && next.angular_velocity == previous.angular_velocity &&
+                    next.mass == previous.mass && next.inertia == previous.inertia &&
+                    next.com == previous.com && next.friction == previous.friction &&
+                    next.dt == previous.dt;
+            });
+    if (unchanged_paused_workbench) {
+        // Contact counters are per-publication observations, not CYPS state.
+        world_->clear_transient_contact_observations();
+        clear_observations();
+        spray_tick_ = {};
+        spray_budget_used_.fill(0);
+        // Private preparation installs the initial mask before adoption; exact
+        // checkpoint adoption restores it. Rebuild only this adapter's scratch,
+        // including after commit cleared it, without writing World authority.
+        raster_indices_.clear();
+        for (const auto& body : current_bodies_) if (body.valid)
+            rasterize_transform_in(*world_, extent_, &raster_indices_, body.id,
+                body.center, body.rotation, body.half_size, true);
+        previous_bodies_ = current_bodies_;
+        coupling_failure_context_ = {};
+        return;
+    }
     coupling_failure_context_ = {"clear swept mask"};
     world_->clear_transient_obstacles();
     clear_observations();
@@ -652,7 +696,11 @@ void CyberNativeCellWorld::prepare_body_coupling(bool resolve_overlaps) {
         coupling_failure_context_ = {"boundary pressure"};
         accumulate_boundary_pressure();
         coupling_failure_context_ = {"contact sampling"};
-        if (workbench_) accumulate_workbench_contacts();
+        if (workbench_) {
+            accumulate_workbench_contacts();
+            coupling_failure_context_ = {"Water surface momentum transfer"};
+            impart_workbench_water_wake();
+        }
         else accumulate_granular_bearing();
     }
     previous_bodies_ = current_bodies_;
@@ -758,7 +806,7 @@ void CyberNativeCellWorld::rasterize_transform(std::uint16_t body_id, Vector2 ce
 
 void CyberNativeCellWorld::rasterize_transform_in(cybersand::World& world, Vector2i canvas,
     std::vector<std::int32_t>* indices, std::uint16_t body_id, Vector2 center,
-    double rotation, Vector2 half_size) {
+    double rotation, Vector2 half_size, bool read_only) {
     const auto cosine = std::cos(rotation);
     const auto sine = std::sin(rotation);
     const Vector2 extent{
@@ -782,7 +830,12 @@ void CyberNativeCellWorld::rasterize_transform_in(cybersand::World& world, Vecto
             const Vector2 local{cosine * delta.x + sine * delta.y,
                                 -sine * delta.x + cosine * delta.y};
             if (std::abs(local.x) > half_size.x || std::abs(local.y) > half_size.y) continue;
-            if (world.set_transient_obstacle(x, y, body_id)) {
+            if (read_only) {
+                // The first rasterized body owns overlapping cells. Reading the
+                // retained ID keeps each index unique without changing that law.
+                if (indices && world.transient_obstacle_at(x, y) == body_id)
+                    indices->push_back(y * canvas.x + x);
+            } else if (world.set_transient_obstacle(x, y, body_id)) {
                 if (indices) indices->push_back(y * canvas.x + x);
             }
         }
@@ -975,6 +1028,8 @@ void CyberNativeCellWorld::accumulate_boundary_pressure() {
             }
             ++observations_[body_id].contacts;
             if (workbench_ && cybersand::MaterialRules::supports_granular_load(material)) continue;
+            if (workbench_ && material==cybersand::Material::Water &&
+                workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.enabled) continue;
             const Vector2 normal{-static_cast<double>(direction.x),
                                  -static_cast<double>(direction.y)};
             const auto impulse = normal * boundary_gain_ * density_scale(material, 0.01) *
@@ -2779,7 +2834,12 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
         stages["storage_bytes"] = static_cast<std::int64_t>(wave.storage_bytes);
         out["column_probe"] = stages;
     }
-    out["physical_save_supported"] = !world_->wave_flow_enabled();
+    // Native CYPS6 and the older application-owner save have separate contracts.
+    out["physical_save_supported"] = world_->physical_state_format_version()!=0U &&
+        !config.settled_discovery_enabled;
+    out["legacy_owner_save_supported"] = !world_->wave_flow_enabled();
+    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && world_->wave_flow_enabled() &&
+        world_->physical_state_format_version()==6U && !world_->has_failed();
     out["extent"] = extent_;
     return out;
 } catch (const std::exception& error) {
@@ -3040,7 +3100,11 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "pressure_optimization_inspection.inc"
 
 #include "workbench_granular_coupling.inc"
+#include "pixelboat_flooding.inc"
+#include "workbench_hydromechanics.inc"
 #include "water_spray_coupling.inc"
+#include "water_driver_coupling.inc"
+#include "pixelboats_checkpoint.inc"
 #include "material_audition_adapter.inc"
 
 }  // namespace godot

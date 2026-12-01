@@ -1,0 +1,6 @@
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.020s
+
+OK
+{"status": "verified", "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "archive_sha256": "f652c71075975c346bbc314f70566ce2d09a54e5bd7993bb7982a68614bd64e6", "path": "/tmp/tmphxy5gny7/extracted"}

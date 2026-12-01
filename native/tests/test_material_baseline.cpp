@@ -70,7 +70,7 @@ void invalid_inputs_never_write_or_change_world() {
     const auto before = world.physical_state_hash();
     std::vector<std::uint8_t> bytes(material_baseline::byte_count(512, 512), 0);
     for (const auto dimensions : std::array<std::array<std::int32_t,2>,7>{{
-        {{0,512}}, {{512,0}}, {{-1,512}}, {{255,512}}, {{512,257}}, {{2112,512}}, {{512,2147483647}}}})
+        {{0,512}}, {{512,0}}, {{-1,512}}, {{255,512}}, {{512,257}}, {{8256,512}}, {{512,2147483647}}}})
         refuses([&]{ (void)material_baseline::byte_count(dimensions[0], dimensions[1]); }, "invalid dimension accepted");
     refuses([&]{ (void)material_baseline::byte_count(2048, 2048, 8388607); }, "staging capacity must refuse before allocation");
     for (const auto bad : {10U,132U,256U,65535U}) {

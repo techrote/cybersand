@@ -585,7 +585,47 @@
         "../.github/workflows/native.yml"
       ],
       "revision_sensitive": true
+    },
+    {
+      "id": "Q34",
+      "query": "How do I pilot the Pixelboats motorboat in ordinary Shared Workbench and change waves or reset it?",
+      "canonical": [
+        "operations/pixelboats-evaluation.md",
+        "systems/pixelboats.md"
+      ],
+      "facts": [
+        "The Inlet Runner is an ordinary Workbench physical actor with launcher and --pixelboats entry.",
+        "Forward, reverse, coasting, gentle throttle, propulsor trim, reset and live environmental editing reuse the shared host.",
+        "Boating sea settings are authored values; actual owner physical acceptance remains pending."
+      ],
+      "sources": [
+        "../godot/scripts/pixelboats_panel.gd",
+        "../godot/scripts/pixelboat_controller.gd",
+        "../godot/scripts/shared_workbench.gd"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "Q35",
+      "query": "Which buoyancy, drag, slamming, wake and flooding mechanisms does Pixelboats really implement?",
+      "canonical": [
+        "systems/rigid-body-hydromechanics.md",
+        "systems/pixelboats.md",
+        "architecture/wave-flow-v1.md"
+      ],
+      "facts": [
+        "Opt-in distributed displaced-volume lift, relative-flow wet-surface resistance and entry resistance drive real Rapier forces.",
+        "A bounded native retained-flux driver and wake transfer act on actual Wave Flow Water without a material source or sink.",
+        "Waterline reconstruction and momentum exchange are approximations; exact conservation, hollow-hull flooding, trapped-air pressure and structural destruction are not claimed."
+      ],
+      "sources": [
+        "../godot/native_extension/workbench_hydromechanics.inc",
+        "../godot/native_extension/water_driver_coupling.inc",
+        "../native/include/cybersand/hydromechanics.hpp"
+      ],
+      "revision_sensitive": true
     }
   ],
-  "expectations_reviewed": "2026-09-08: original query wording retained; Q31 expected facts updated for explicit current/M11 gate separation. Metrics are not frozen-answer improvement claims. 2026-10-18 ACT-004: Q10 expected capacity corrected from 16 to 64 for current source. The 32 frozen query IDs and query wording are unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-10-19 MAT-002: Q30 expected facts now distinguish separately recorded current Linux execution from what historical sanitizer and Windows results prove. Query IDs and wording remain unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-11-24 CI-ENGINEERING-CLOSURE-001: one new, explicitly revision-sensitive CI-CLOSURE-001 question is appended; all previous 32 question IDs, wording and facts are unchanged by this mission. Added-question retrieval is reported separately and is not a frozen-suite improvement claim."
+  "expectations_reviewed": "2026-09-08: original query wording retained; Q31 expected facts updated for explicit current/M11 gate separation. Metrics are not frozen-answer improvement claims. 2026-10-18 ACT-004: Q10 expected capacity corrected from 16 to 64 for current source. The 32 frozen query IDs and query wording are unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-10-19 MAT-002: Q30 expected facts now distinguish separately recorded current Linux execution from what historical sanitizer and Windows results prove. Query IDs and wording remain unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-11-24 CI-ENGINEERING-CLOSURE-001: one new, explicitly revision-sensitive CI-CLOSURE-001 question is appended; all previous 32 question IDs, wording and facts are unchanged by this mission. Added-question retrieval is reported separately and is not a frozen-suite improvement claim.",
+  "pixelboats_addendum": "2026-11-30; Q34\u2013Q35 extend the original development set, not held-out validation."
 }

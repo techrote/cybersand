@@ -1,0 +1,32 @@
+name: Pixelboats Renaissance recovery diagnostics
+on:
+  push:
+    branches: [integration/pixelboats-renaissance-001]
+    paths: ['.github/workflows/pixelboats-renaissance-diagnostics.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  previous-packaged-results:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Retrieve original failed evaluator evidence without rerunning it
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: techrote/cybersand
+          run-id: 46555591909
+          name: pixelboats-windows-extracted-c01e5b57193c87608dea96ecaa57b60e2fc2cd4f-46555591909-1
+          path: previous
+      - name: Show bounded original diagnostic tails
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for path in sorted(Path("previous").rglob("*.log")):
+              print(f"::group::{path}")
+              lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+              print("\n".join(line[:2000] for line in lines[-160:]))
+              print("::endgroup::")
+          PY

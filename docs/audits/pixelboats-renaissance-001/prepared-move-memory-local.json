@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "recovery_note": "Reconstructed from retained original tool output after the second executor loss. Source hashes are verified byte-for-byte against the executed files. The original executable hash was present in the local JSON but was not returned in visible output and is unavailable here; no binary identity is invented.",
+  "original_local_file_sha256": "14d5407feca13192c9423900017a04b80356385bf947f8e0f7dd747b814914b4",
+  "base_commit": "894abf01ebb4202e78f91071690319914884c922",
+  "scope": "isolated native construction tuple ownership, not full-world peak RSS or rendering",
+  "compiler": "GCC14.2 O2 diagnostic",
+  "executable_sha256": null,
+  "source_sha256": {
+    "native/include/cybersand/water_normalization.hpp": "b27348ef1d5c6f755c21434be2eacaae23eb29bc3351c0a93d75cfe64984810e",
+    "native/include/cybersand/prepared_world.hpp": "2ee091ea23de3d3916e222c3e10359bdf96fea76741a3c445c5dae342e9c2d5f",
+    "godot/native_extension/cyber_prepared_liquid_world.hpp": "8b2e06252b867aacb75448341ea476f98758f89f25c5953376448040d12169cb",
+    "native/tests/test_prepared_move.cpp": "a897f5ba5057b0042eb560a600f76c3214cd14b579d7d33a90c1b639051c6760"
+  },
+  "equivalence": "PREPARED_MOVE PASS checks=168 actual_native_ticks=32\n",
+  "existing_normalization": "EXISTING_NORMALIZATION PASS assertions=3840\n",
+  "measurements": [
+    {
+      "repeat": 0,
+      "mode": "copy",
+      "exit_code": 0,
+      "wall_seconds": 1.4921581969974795,
+      "stdout": "PREPARED_MOVE_MEMORY mode=retain cells=3525000 tuple_bytes=24 input_cells_after=3525000 peak_rss_kib=167080 elapsed_usec=1455568 setup_sha256=bde7ac038dd9e45ba573399703cf4fade9f65340d7434f33353571611d0c5012\n",
+      "stderr": ""
+    },
+    {
+      "repeat": 0,
+      "mode": "move",
+      "exit_code": 0,
+      "wall_seconds": 1.0936182130099041,
+      "stdout": "PREPARED_MOVE_MEMORY mode=consume cells=3525000 tuple_bytes=24 input_cells_after=0 peak_rss_kib=84424 elapsed_usec=1061476 setup_sha256=bde7ac038dd9e45ba573399703cf4fade9f65340d7434f33353571611d0c5012\n",
+      "stderr": ""
+    },
+    {
+      "repeat": 1,
+      "mode": "copy",
+      "exit_code": 0,
+      "wall_seconds": 1.5480775549949612,
+      "stdout": "PREPARED_MOVE_MEMORY mode=retain cells=3525000 tuple_bytes=24 input_cells_after=3525000 peak_rss_kib=167108 elapsed_usec=1494148 setup_sha256=bde7ac038dd9e45ba573399703cf4fade9f65340d7434f33353571611d0c5012\n",
+      "stderr": ""
+    },
+    {
+      "repeat": 1,
+      "mode": "move",
+      "exit_code": 0,
+      "wall_seconds": 1.0471605569910025,
+      "stdout": "PREPARED_MOVE_MEMORY mode=consume cells=3525000 tuple_bytes=24 input_cells_after=0 peak_rss_kib=84572 elapsed_usec=1015596 setup_sha256=bde7ac038dd9e45ba573399703cf4fade9f65340d7434f33353571611d0c5012\n",
+      "stderr": ""
+    },
+    {
+      "repeat": 2,
+      "mode": "copy",
+      "exit_code": 0,
+      "wall_seconds": 1.152670981013216,
+      "stdout": "PREPARED_MOVE_MEMORY mode=retain cells=3525000 tuple_bytes=24 input_cells_after=3525000 peak_rss_kib=167152 elapsed_usec=1118796 setup_sha256=bde7ac038dd9e45ba573399703cf4fade9f65340d7434f33353571611d0c5012\n",
+      "stderr": ""
+    },
+    {
+      "repeat": 2,
+      "mode": "move",
+      "exit_code": 0,
+      "wall_seconds": 1.057251485006418,
+      "stdout": "PREPARED_MOVE_MEMORY mode=consume cells=3525000 tuple_bytes=24 input_cells_after=0 peak_rss_kib=84384 elapsed_usec=1022746 setup_sha256=bde7ac038dd9e45ba573399703cf4fade9f65340d7434f33353571611d0c5012\n",
+      "stderr": ""
+    }
+  ]
+}

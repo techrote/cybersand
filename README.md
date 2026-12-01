@@ -1,6 +1,11 @@
 
 # CyberSand
 
+## PIXELBOATS candidate
+
+**Renaissance candidate / Draft/HOLD:** choose Pixelboats in the launcher, or use `--pixelboats`, for boating and Physics Lab in ordinary Shared Workbench. The [owner guide](docs/operations/pixelboats-evaluation.md) covers selectable canvases through 1024 high × 8192 wide, vessel selection, advanced controls, cellular flooding, live voyages and environmental editing. [Generic hydromechanics](docs/systems/rigid-body-hydromechanics.md), the [integration contract](docs/systems/pixelboats.md), and [conservative compartments](docs/systems/pixelboats-flooding-lab.md) distinguish implemented mechanisms, bounded approximations, source-specific qualification and pending physical owner acceptance.
+
+
 The owner-accepted RAMCACHE and Strata Theatre integration is documented in the [combined Workbench guide](docs/operations/ramcache-strata-integration.md). RAMCACHE remains an opt-in persistent-area mode; Strata starts in Classic and enhanced optical profiles remain optional.
 
 <img width="1196" height="2644" alt="cybersand_material_tiles_preview" src="https://github.com/user-attachments/assets/f49ebc85-d2bc-4404-96f2-a4eac07b6deb" />

@@ -135,6 +135,11 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 					return false
 				options.workbench_continuation = controlled_setup.workbench_continuation
 				options.workbench_continuation_identity = controlled_setup.get("workbench_continuation_identity",{})
+			if controlled_setup.has("workbench_checkpoint"):
+				if not candidate.events.is_empty() or not candidate.observations.is_empty() or not candidate.conditions.is_empty():
+					last_error = "Pixelboats checkpoint cannot reconstruct unrelated scenario event cursors."
+					return false
+				options.workbench_checkpoint = controlled_setup.workbench_checkpoint
 			if controlled_setup.has("workbench_authoring_patch"):
 				options.workbench_authoring_patch = controlled_setup.workbench_authoring_patch
 			if controlled_setup.has("workbench_generated"):
@@ -267,7 +272,11 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 	_timings.clear()
 	_timing_total_ms = 0.0
 	_timing_count = 0
-	_last_completed_tick = int(_world.get_tick_index()) if controlled_setup.has("workbench_continuation") else 0
+	# Both owner-preserving arrivals continue an existing native clock. Starting
+	# a checkpoint host at zero would trip the strict skipped-boundary guard on
+	# its first resumed tick, even though the World advanced exactly once.
+	_last_completed_tick = int(_world.get_tick_index()) if (controlled_setup.has("workbench_continuation") \
+		or controlled_setup.has("workbench_checkpoint")) else 0
 	# Controlled preparation already installed these exact final selections
 	# before native receipt capture. Ordinary constructors retain their old tail.
 	if controlled_setup.is_empty(): apply_interest()
@@ -345,6 +354,11 @@ func _prepare_liquid_host_observation(bridge: Variant, world: Variant, token: in
 	if captured.get("lifecycle","") != "prepared" or captured.get("token",0) != token:
 		return {"ok":false,"error":"Prepared host observation token was retired"}
 	var receipt: Dictionary = captured.native_run_encoding
+	var checkpoint := options.has("workbench_checkpoint")
+	if checkpoint and (not bool(receipt.get("checkpoint_restored",false)) \
+			or receipt.get("checkpoint_sha256","") != options.workbench_checkpoint.get("sha256","") \
+			or receipt.get("source_completed_tick",-1) != options.workbench_checkpoint.get("completed_tick",-2)):
+		return {"ok":false,"error":"Prepared Pixelboats checkpoint source or completed tick binding disagrees"}
 	var continuing := options.has("workbench_continuation")
 	if continuing and (str(receipt.get("authored_source_sha256","")) != str(checked.hash) \
 			or receipt.get("continuation_identity",{}) != options.get("workbench_continuation_identity",{}) \
@@ -364,6 +378,10 @@ func _prepare_liquid_host_observation(bridge: Variant, world: Variant, token: in
 			"sha256":receipt.initial_body_state_sha256,"body_count":receipt.initial_body_count}}
 	if claim.has("projection"):
 		owner_inputs["definition_projection"] = claim.projection
+	if checkpoint:
+		owner_inputs["pixelboats_checkpoint"] = {"sha256":receipt.checkpoint_sha256,
+			"completed_tick":receipt.source_completed_tick,"scope":receipt.checkpoint_scope,
+			"source_setup":"authored settings are separate from the restored native state"}
 	if continuing:
 		owner_inputs["continuation_projection"] = {"schema_version":1,
 			"status":"unverified_host_claim_projection","omitted_field":"checkpoint_bytes",

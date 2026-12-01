@@ -1,6 +1,8 @@
 class_name CyberActorRigEffects
 extends RefCounted
 
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+
 # Owner-local gameplay tools, deliberately separate from native explosion
 # events/pressure or Rapier impulses. Each changed pixel uses the existing
 # adapter write, preserving native waking/revision/material authority.
@@ -42,7 +44,7 @@ func apply(world, requested_kind: int, target: Vector2, requested_radius: int, p
 		return
 	# Sampled callers retain the 1024-square contract. The physical exclusive
 	# owner may supply its already accepted finite Workbench extent.
-	if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048:
+	if extent.x < 1 or extent.y < 1 or extent.x > CanvasLimits.MAX_SIDE or extent.y > CanvasLimits.MAX_SIDE or extent.x*extent.y > CanvasLimits.MAX_CELLS:
 		return
 	# Guard the floating-point coordinates before narrowing to Vector2i: very
 	# large finite values can otherwise wrap into apparently valid grid cells.

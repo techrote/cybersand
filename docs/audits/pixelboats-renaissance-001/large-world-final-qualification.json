@@ -1,0 +1,958 @@
+{
+  "schema": "pixelboats-large-world-final-qualification/v1",
+  "source": {
+    "commit": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+    "tree": "f3c710a1eed86dc94f79612f0054f96cfd6acb7b",
+    "run_id": 46567484613,
+    "native_sha256": {
+      "linux": "911644a787cb5c0f90989cb0859ca99d56cd11d8da3ad04712eea562c00c8a98",
+      "windows": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14"
+    },
+    "engine": {
+      "version": "4.7-stable",
+      "source_commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88"
+    },
+    "files": {
+      "godot/scripts/workbench_canvas_limits.gd": "68c1c6560769bb93f03b83c6fb099f6d51f9a538",
+      "godot/scripts/pixelboats_canvas.gd": "b8ca80237aacb2a871f7583b976b3fe295f3b12c",
+      "godot/scripts/workbench_setup.gd": "0a79a87828a6e39ad3d92dde0633ad8318981477",
+      "godot/scripts/physical_actor_session.gd": "670e34d8aafc2cbd7a13b96640c280d918b0639f",
+      "godot/scripts/actor_rig_effects.gd": "2d5e442e5e85349310429ce04793f5861be0b95e",
+      "godot/scripts/simulation_worker.gd": "a34b60b86096e1a3290f728944bce5af4e0f892d",
+      "godot/scripts/main.gd": "a31fbf3219f0c19c55130e65a9ad2908eacaaa00",
+      "godot/scripts/pixelboats_panel.gd": "6b52832ee6af2f1ead57f6b0808a3d561d9a2a16",
+      "godot/scripts/pixelboats_persistence.gd": "60ef9ceee7f8bd0837ac57aa9f442d7bf54f7b58",
+      "godot/scripts/pixelboats_legacy_import.gd": "2bcec4869c82c8855926c451e92a1d42efd91c47",
+      "godot/scripts/feature_launcher.gd": "5d0ddf63d76a99da1c39a2d4c3b003ad35e4a18f",
+      "native/include/cybersand/workbench_canvas.hpp": "9572edab494e83da0696c3ad9a236a79a3f17c06",
+      "native/include/cybersand/prepared_world.hpp": "b04d9be48c3164ae54e5b662e158802194e91083",
+      "native/src/world.cpp": "bfb31bea0bc5262a8e77ccbcddd4d2fd3a91047c",
+      "native/src/world_pressure.inc": "28cdc02a6f96635773eb7dbf62528e66ba896f3b",
+      "godot/native_extension/cyber_prepared_liquid_world.hpp": "fc9150b3d220dc6b6c869828143c670e8a28b668",
+      "godot/native_extension/cyber_native_cell_world.hpp": "17fad64383e9ff4fe442617c0c0a113544cfa2ef",
+      "godot/native_extension/cyber_native_cell_world.cpp": "24ffbdc6d113b2ebdce7bc6a8cd81eb4d8f462ce",
+      "godot/native_extension/pixelboats_checkpoint.inc": "7b52d273031497d161725b8285c621d6c3c4ccea",
+      "godot/tests/test_pixelboats_canvas_contract.gd": "96943951d4f8f33b376a8a2bca3baa2d5cfa430b",
+      "godot/tests/test_pixelboats_actor_canvas.gd": "b332925acf37c66b6fa63069d20ca6404c454d08",
+      "godot/tests/test_pixelboats_rectangle_sweep.gd": "86f6279be27bc8b2d266998af5b92a5b7e3153b5",
+      "godot/tests/test_pixelboats_large_world_native.gd": "09a6d6114e5e61a3c8cee06673bf4a278ccbadd3",
+      "godot/tests/test_pixelboats_large_world.gd": "b1a89607b5654cddd3d444fe3db04e30da7708f2",
+      "godot/tests/test_pixelboats_large_world_display.gd": "dcebc474264583820d29f5ea7a9143dc5f74337e",
+      "godot/tests/test_pixelboats_checkpoint.gd": "f38c2b7a78646fdad46284427efe2bdf79361985",
+      "godot/tests/test_pixelboats_voyage.gd": "9e2edad92b3ec996e434d75c28496705535152aa",
+      "godot/tests/test_pixelboats_legacy_import.gd": "a6625f0ecabe6af1a35beb366ae9e0d8b11d1294",
+      "native/tests/test_prepared_move.cpp": "841329eca90c1176417969e19090905ef381b8fd",
+      "godot/scripts/blit_material_publisher.gd": "3faa848ec546da4f2e137507e8607463169911b0",
+      "godot/scripts/rapier_physics_bridge.gd": "c92d89ae454879565e5ab42ece704cd336e6aa9c"
+    }
+  },
+  "contracts": {
+    "dimensions": {
+      "notation": "height x width; Vector2i and native arrays retain width first",
+      "minimum_authored_side": 512,
+      "native_historical_fixture_minimum_side": 256,
+      "maximum_side": 8192,
+      "alignment": 64,
+      "maximum_cells": 8388608,
+      "presets_height_width": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          768
+        ],
+        [
+          512,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          2048
+        ],
+        [
+          1024,
+          4096
+        ],
+        [
+          1024,
+          8192
+        ]
+      ]
+    },
+    "selection": {
+      "world_picker_uses_general_workbench_admission": true,
+      "opening_picker_constructs_selected_world": false,
+      "construct_action": "Create selected world",
+      "launcher_default": "compact legacy inlet",
+      "preferences_loaded_without_large_world_construction": true
+    },
+    "activity": {
+      "offscreen_physical_activity_retained": true,
+      "cellular_resolution_reduced": false,
+      "processing": "Existing physically active native regions and Wave sleep, dirty material packets, regional hard-surface invalidation.",
+      "explicit_full_domain_operations": [
+        "initial finite-world construction",
+        "requested full render refresh",
+        "exact checkpoint capture/restore",
+        "structural replacement where required"
+      ],
+      "collider_updates": "Native local-edit witnesses retain full-mask count and bounded tile invalidation; the Rapier bridge retains unchanged chunk geometry and replaces only differing chunk shapes."
+    },
+    "construction": {
+      "authored_box_sweep": "Exact canonical equivalence to retained raster oracle; bounded interval-operation fallback and brush path preserved.",
+      "disposable_tuple_move": "Consumes the validated disposable vector while lvalue callers retain original ownership; validation, receipt and hash behavior preserved."
+    },
+    "checkpoint": {
+      "native_format": "CYPS6",
+      "capsule_schema": 1,
+      "native_payload_cap_bytes": 536870912,
+      "outer_value_payload_cap_bytes": 603979776,
+      "outer_envelope_bytes": 40,
+      "capture": "Asynchronous bounded request/poll at an exclusive paused native boundary; pending authoring/replacement fenced.",
+      "restore": "Transactional private construction with exact cell/Wave state, compartment ownership, driver phase and saved native tick/hash; old world stays installed on refusal.",
+      "held_inputs_after_restore": "neutral",
+      "native_exact_paused_equality": true,
+      "rapier_bit_exact_snapshot": false,
+      "rapier_limit": "Bodies and equipment reconstructed; contacts and solver caches are not serialized as an exact Rapier engine image.",
+      "water_ownership": "World-preserving replacement refused by native owner while any internal compartment retains Water; full reset/load replaces both authorities. Ordinary existing-world painting remains available.",
+      "paused_publication": "Only unchanged physical BodyState at resolve_overlaps=false takes a read-only mask-preserving path. Changed pose/velocity/COM/mass/inertia/material-contact running steps retain reconciliation and wake behavior."
+    },
+    "legacy_import": {
+      "mode": "explicit authored-start import only",
+      "known_predecessor_identity": true,
+      "unknown_hash_refused": true,
+      "live_physics_snapshot_migration": false,
+      "source_file_preserved": true,
+      "current_validation_retained": true
+    },
+    "rendering": {
+      "cpu_plane_format": "RG8",
+      "cpu_plane_bytes": 16777216,
+      "gpu_plane_format": "RGBA8",
+      "gpu_plane_bytes": 33554432,
+      "regional_gpu_upload": true,
+      "residual_cost": "On the ordinary patch path, retained previous Image shares packed data; first partial write triggers full-vector copy-on-write detachment. This has not been isolated as the cause of hosted frame rates.",
+      "reference": "rendering-locality-audit.json",
+      "old_previous_image_contract_preserved": true,
+      "full_extent_targets_retained": true,
+      "required_principal_target_extent_width_height": [
+        8192,
+        1024
+      ],
+      "target_virtualization": false
+    }
+  },
+  "qualification": {
+    "linux": {
+      "source_job_id": 142377275303,
+      "source_job_conclusion": "success",
+      "artifact": {
+        "id": 15452146418,
+        "bytes": 17073775,
+        "sha256": "a18f29b50ff10b4b79529eb2b6aa4214cd6b2270db9012ebc792f8f3713d09ff",
+        "digest_source": "Original successful upload log and GitHub artifact API; no A local archive extraction."
+      },
+      "evidence_file": "candidate8-large-world-linux-ci.json",
+      "full_route": {
+        "native_ticks": 16997,
+        "physical_ticks": 16997,
+        "wall_seconds": 1417.841434,
+        "semantic_steps_per_second": 11.9879413821673,
+        "first_x": 168.000549316406,
+        "furthest_x": 7984.1220703125,
+        "destination_x": 7984,
+        "initial_sample_records": 1,
+        "actual_internal_chunk_transitions": 122,
+        "all_internal_transitions_forward_and_contiguous": true,
+        "initial_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "final_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "initial_memory": {
+          "godot_static_bytes": 183340667
+        },
+        "final_memory": {
+          "godot_static_bytes": 215853965
+        },
+        "rendered_fps": null
+      },
+      "graphical_display": {
+        "checks": 504,
+        "actual_render_fps": 2.94959752332128,
+        "play_frames": 180,
+        "play_seconds": 61.025275,
+        "total_native_ticks": 193,
+        "total_physical_ticks": 192,
+        "distinct_views": 10,
+        "offscreen_native_ticks": 11,
+        "offscreen_physical_ticks": 12,
+        "owners_retired": true,
+        "initial_memory": {
+          "godot_static_bytes": 265005234
+        },
+        "final_memory": {
+          "godot_static_bytes": 286088868
+        },
+        "motion_samples": [
+          {
+            "native_ms": 0,
+            "frame_ms": 143.316666666667,
+            "upload_ms": 24.317,
+            "image_patch_usec": 1654,
+            "updated_tiles": 1,
+            "history_copy": true
+          },
+          {
+            "native_ms": 189.762832,
+            "frame_ms": 134.647666666667,
+            "upload_ms": 4.691,
+            "image_patch_usec": 1880,
+            "updated_tiles": 7,
+            "history_copy": false
+          },
+          {
+            "native_ms": 174.692866,
+            "frame_ms": 135.819666666667,
+            "upload_ms": 7.598,
+            "image_patch_usec": 2984,
+            "updated_tiles": 8,
+            "history_copy": false
+          },
+          {
+            "native_ms": 216.003427,
+            "frame_ms": 141.558999999998,
+            "upload_ms": 4.383,
+            "image_patch_usec": 1821,
+            "updated_tiles": 9,
+            "history_copy": false
+          },
+          {
+            "native_ms": 28.445648,
+            "frame_ms": 133.333333333333,
+            "upload_ms": 4.509,
+            "image_patch_usec": 1795,
+            "updated_tiles": 9,
+            "history_copy": false
+          },
+          {
+            "native_ms": 33.844196,
+            "frame_ms": 130,
+            "upload_ms": 4.236,
+            "image_patch_usec": 1529,
+            "updated_tiles": 10,
+            "history_copy": false
+          }
+        ]
+      },
+      "exact_checkpoint_footer": "PIXELBOATS_CHECKPOINT PASS checks=501 captured_tick=96 resumed_ticks=96 bytes=10049202 exact_native_state=true driver_phase_retained=true paused_body_publications=33 body_counterexamples=3 resumed_material_interaction=true",
+      "native_campaign_footer": "PIXELBOATS_LARGE_WORLD_NATIVE PASS checks=4074 canvases=7 warmup_per_canvas=64 measured_per_canvas=128 no_gpu_fps_claim=true",
+      "focused_contract_footers": {
+        "PIXELBOATS_CANVAS": "PIXELBOATS_CANVAS PASS assertions=53",
+        "PIXELBOATS_ACTOR_CANVAS": "PIXELBOATS_ACTOR_CANVAS PASS checks=163 actual_physics_ticks=288 ordinary_canvas_presets=7 principal_vessel_types=5",
+        "PIXELBOATS_RECTANGLES": "PIXELBOATS_RECTANGLES PASS checks=253",
+        "PIXELBOATS_LEGACY_IMPORT": "PIXELBOATS_LEGACY_IMPORT PASS checks=34 actual_physics_ticks=12 source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1"
+      },
+      "integrated_voyages": [
+        {
+          "principal_world": false,
+          "creation_only": true,
+          "fresh_process": false,
+          "headless": true,
+          "checks": 30,
+          "passed": true,
+          "failures": [],
+          "elapsed_usec": 9844685,
+          "source_revision": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+          "native_sha256": "911644a787cb5c0f90989cb0859ca99d56cd11d8da3ad04712eea562c00c8a98",
+          "saved_extent": [
+            512,
+            512
+          ],
+          "saved_native_tick": 333,
+          "saved_physical_tick": 332,
+          "native_tick": -1,
+          "physical_tick": -1,
+          "far_edge_paint_acknowledged": false,
+          "restored_far_edge_confirmed": false,
+          "checkpoint_comparison": {},
+          "voyage_sha256": "e6f8b038e555ef86ee16abfd8cdeb97a77e00ceb1df05f063c3c59afeb63874f",
+          "witness_sha256": "7b2e791e7377992dbd96730b8a5f866efc45c371767436752616e2533c4b1ed2",
+          "resumed_native_tick": -1,
+          "resumed_physical_tick": -1
+        },
+        {
+          "principal_world": false,
+          "creation_only": false,
+          "fresh_process": true,
+          "headless": true,
+          "checks": 76,
+          "passed": true,
+          "failures": [],
+          "elapsed_usec": 6396002,
+          "source_revision": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+          "native_sha256": "911644a787cb5c0f90989cb0859ca99d56cd11d8da3ad04712eea562c00c8a98",
+          "saved_extent": [
+            512,
+            512
+          ],
+          "saved_native_tick": 333,
+          "saved_physical_tick": 332,
+          "native_tick": 452,
+          "physical_tick": 120,
+          "far_edge_paint_acknowledged": false,
+          "restored_far_edge_confirmed": false,
+          "checkpoint_comparison": {
+            "bytes_equal": true,
+            "physical_state_equal": true,
+            "restored_bytes": 10062017,
+            "restored_native_tick": 333,
+            "restored_physical_hash": "6bd53cc923cad038",
+            "restored_sha256": "8d617c343c91e91853b069cb0512f52d41dc5d61a8c51e546efe380129ccb535",
+            "saved_bytes": 10062017,
+            "saved_native_tick": 333,
+            "saved_physical_hash": "6bd53cc923cad038",
+            "saved_sha256": "8d617c343c91e91853b069cb0512f52d41dc5d61a8c51e546efe380129ccb535"
+          },
+          "voyage_sha256": "e6f8b038e555ef86ee16abfd8cdeb97a77e00ceb1df05f063c3c59afeb63874f",
+          "witness_sha256": "7b2e791e7377992dbd96730b8a5f866efc45c371767436752616e2533c4b1ed2",
+          "resumed_native_tick": 452,
+          "resumed_physical_tick": 120
+        },
+        {
+          "principal_world": true,
+          "creation_only": true,
+          "fresh_process": false,
+          "headless": true,
+          "checks": 33,
+          "passed": true,
+          "failures": [],
+          "elapsed_usec": 38277197,
+          "source_revision": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+          "native_sha256": "911644a787cb5c0f90989cb0859ca99d56cd11d8da3ad04712eea562c00c8a98",
+          "saved_extent": [
+            8192,
+            1024
+          ],
+          "saved_native_tick": 333,
+          "saved_physical_tick": 332,
+          "native_tick": -1,
+          "physical_tick": -1,
+          "far_edge_paint_acknowledged": true,
+          "restored_far_edge_confirmed": false,
+          "checkpoint_comparison": {},
+          "voyage_sha256": "4792d3578ee9c4405430d82fb9edcab311ca8e099526b7a8eee4cd3287b0238a",
+          "witness_sha256": "5d6cd6080d309a6752ee9dcac23b1d0a88d7299b0c4163f5fae382bb04a6ae30",
+          "resumed_native_tick": -1,
+          "resumed_physical_tick": -1
+        },
+        {
+          "principal_world": true,
+          "creation_only": false,
+          "fresh_process": true,
+          "headless": true,
+          "checks": 79,
+          "passed": true,
+          "failures": [],
+          "elapsed_usec": 27662989,
+          "source_revision": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+          "native_sha256": "911644a787cb5c0f90989cb0859ca99d56cd11d8da3ad04712eea562c00c8a98",
+          "saved_extent": [
+            8192,
+            1024
+          ],
+          "saved_native_tick": 333,
+          "saved_physical_tick": 332,
+          "native_tick": 452,
+          "physical_tick": 120,
+          "far_edge_paint_acknowledged": true,
+          "restored_far_edge_confirmed": true,
+          "checkpoint_comparison": {
+            "bytes_equal": true,
+            "physical_state_equal": true,
+            "restored_bytes": 184104998,
+            "restored_native_tick": 333,
+            "restored_physical_hash": "bdfea507e6096254",
+            "restored_sha256": "8cc9aa521faa6b27fc944947b80618ae75271db749ea624d08c8a93a91a8f5a5",
+            "saved_bytes": 184104998,
+            "saved_native_tick": 333,
+            "saved_physical_hash": "bdfea507e6096254",
+            "saved_sha256": "8cc9aa521faa6b27fc944947b80618ae75271db749ea624d08c8a93a91a8f5a5"
+          },
+          "voyage_sha256": "4792d3578ee9c4405430d82fb9edcab311ca8e099526b7a8eee4cd3287b0238a",
+          "witness_sha256": "5d6cd6080d309a6752ee9dcac23b1d0a88d7299b0c4163f5fae382bb04a6ae30",
+          "resumed_native_tick": 452,
+          "resumed_physical_tick": 120
+        }
+      ],
+      "save_operations": [
+        {
+          "actors": 1,
+          "bytes": 10075896,
+          "elapsed_usec": 463243,
+          "native_tick": 333,
+          "path": "/home/runner/work/cybersand/cybersand/evidence/linux/test_pixelboats_voyage_create-data/wet-voyage.cyboat",
+          "physical_tick": 332,
+          "status": "saved"
+        },
+        {
+          "actors": 1,
+          "bytes": 10075896,
+          "elapsed_usec": 199417,
+          "native_tick": 333,
+          "path": "/home/runner/work/cybersand/cybersand/evidence/linux/test_pixelboats_voyage_create-data/wet-voyage.cyboat.reopened.cyboat",
+          "physical_tick": 0,
+          "status": "saved"
+        },
+        {
+          "actors": 1,
+          "bytes": 184138168,
+          "elapsed_usec": 4320991,
+          "native_tick": 333,
+          "path": "/home/runner/work/cybersand/cybersand/evidence/linux/test_pixelboats_voyage_principal_create-data/wet-voyage.cyboat",
+          "physical_tick": 332,
+          "status": "saved"
+        },
+        {
+          "actors": 1,
+          "bytes": 184138176,
+          "elapsed_usec": 4222624,
+          "native_tick": 333,
+          "path": "/home/runner/work/cybersand/cybersand/evidence/linux/test_pixelboats_voyage_principal_create-data/wet-voyage.cyboat.reopened.cyboat",
+          "physical_tick": 0,
+          "status": "saved"
+        }
+      ]
+    },
+    "windows": {
+      "source_job_id": 142377275328,
+      "source_job_conclusion": "success",
+      "artifact": {
+        "id": 15451148900,
+        "bytes": 20313423,
+        "sha256": "22fec993b2d03b676304572fd36fb5eb7eab4757f31016a1e821947bada59b9c",
+        "digest_source": "Original successful upload log and GitHub artifact API; A independently SHA-256 verified the same complete ZIP before selective PNG extraction."
+      },
+      "evidence_file": "candidate8-large-world-windows-ci.json",
+      "full_route": {
+        "native_ticks": 16964,
+        "physical_ticks": 16964,
+        "wall_seconds": 1150.65699,
+        "semantic_steps_per_second": 14.7428818035512,
+        "first_x": 168.000549316406,
+        "furthest_x": 7984.41650390625,
+        "destination_x": 7984,
+        "initial_sample_records": 1,
+        "actual_internal_chunk_transitions": 122,
+        "all_internal_transitions_forward_and_contiguous": true,
+        "initial_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "final_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "initial_memory": {
+          "godot_static_bytes": 186265452
+        },
+        "final_memory": {
+          "godot_static_bytes": 218757196
+        },
+        "rendered_fps": null
+      },
+      "graphical_display": {
+        "checks": 308,
+        "actual_render_fps": 1.92409704276245,
+        "play_frames": 85,
+        "play_seconds": 44.176566,
+        "total_native_ticks": 199,
+        "total_physical_ticks": 197,
+        "distinct_views": 10,
+        "offscreen_native_ticks": 15,
+        "offscreen_physical_ticks": 15,
+        "owners_retired": true,
+        "initial_memory": {
+          "godot_static_bytes": 269087930
+        },
+        "final_memory": {
+          "godot_static_bytes": 290592933
+        },
+        "motion_samples": [
+          {
+            "native_ms": 0,
+            "frame_ms": 131.058,
+            "upload_ms": 5.462,
+            "image_patch_usec": 2242,
+            "updated_tiles": 1,
+            "history_copy": true
+          },
+          {
+            "native_ms": 197.0718,
+            "frame_ms": 133.333333333333,
+            "upload_ms": 6.47,
+            "image_patch_usec": 3119,
+            "updated_tiles": 7,
+            "history_copy": false
+          },
+          {
+            "native_ms": 106.6271,
+            "frame_ms": 143.445000000001,
+            "upload_ms": 7.086,
+            "image_patch_usec": 3518,
+            "updated_tiles": 8,
+            "history_copy": false
+          },
+          {
+            "native_ms": 20.8583,
+            "frame_ms": 139.886666666667,
+            "upload_ms": 7.127,
+            "image_patch_usec": 3605,
+            "updated_tiles": 10,
+            "history_copy": false
+          }
+        ]
+      },
+      "exact_checkpoint_footer": "PIXELBOATS_CHECKPOINT PASS checks=501 captured_tick=96 resumed_ticks=96 bytes=10049202 exact_native_state=true driver_phase_retained=true paused_body_publications=33 body_counterexamples=3 resumed_material_interaction=true",
+      "native_campaign_footer": "PIXELBOATS_LARGE_WORLD_NATIVE PASS checks=4074 canvases=7 warmup_per_canvas=64 measured_per_canvas=128 no_gpu_fps_claim=true",
+      "focused_contract_footers": {
+        "PIXELBOATS_CANVAS": "PIXELBOATS_CANVAS PASS assertions=53",
+        "PIXELBOATS_ACTOR_CANVAS": "PIXELBOATS_ACTOR_CANVAS PASS checks=163 actual_physics_ticks=288 ordinary_canvas_presets=7 principal_vessel_types=5",
+        "PIXELBOATS_RECTANGLES": "PIXELBOATS_RECTANGLES PASS checks=253",
+        "PIXELBOATS_LEGACY_IMPORT": "PIXELBOATS_LEGACY_IMPORT PASS checks=34 actual_physics_ticks=12 source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1"
+      },
+      "integrated_voyages": [
+        {
+          "principal_world": false,
+          "creation_only": true,
+          "fresh_process": false,
+          "headless": true,
+          "checks": 30,
+          "passed": true,
+          "failures": [],
+          "elapsed_usec": 9691184,
+          "source_revision": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+          "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+          "saved_extent": [
+            512,
+            512
+          ],
+          "saved_native_tick": 332,
+          "saved_physical_tick": 332,
+          "native_tick": -1,
+          "physical_tick": -1,
+          "far_edge_paint_acknowledged": false,
+          "restored_far_edge_confirmed": false,
+          "checkpoint_comparison": {},
+          "voyage_sha256": "582163647328ed28499ee776814175d84bff79c923ea1834758c0f571c524e72",
+          "witness_sha256": "06729c69a9fe2d7422e5788896d5d516011c0a380eb6dd957cc41ed87e3cf70b",
+          "resumed_native_tick": -1,
+          "resumed_physical_tick": -1
+        },
+        {
+          "principal_world": false,
+          "creation_only": false,
+          "fresh_process": true,
+          "headless": true,
+          "checks": 76,
+          "passed": true,
+          "failures": [],
+          "elapsed_usec": 6431754,
+          "source_revision": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+          "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+          "saved_extent": [
+            512,
+            512
+          ],
+          "saved_native_tick": 332,
+          "saved_physical_tick": 332,
+          "native_tick": 451,
+          "physical_tick": 120,
+          "far_edge_paint_acknowledged": false,
+          "restored_far_edge_confirmed": false,
+          "checkpoint_comparison": {
+            "bytes_equal": true,
+            "physical_state_equal": true,
+            "restored_bytes": 10061990,
+            "restored_native_tick": 332,
+            "restored_physical_hash": "b61faeba46614374",
+            "restored_sha256": "999be5ba05f67b16dcdf5d21d9586d52b5fd5ca8ae15439ebd28622cb37852d3",
+            "saved_bytes": 10061990,
+            "saved_native_tick": 332,
+            "saved_physical_hash": "b61faeba46614374",
+            "saved_sha256": "999be5ba05f67b16dcdf5d21d9586d52b5fd5ca8ae15439ebd28622cb37852d3"
+          },
+          "voyage_sha256": "582163647328ed28499ee776814175d84bff79c923ea1834758c0f571c524e72",
+          "witness_sha256": "06729c69a9fe2d7422e5788896d5d516011c0a380eb6dd957cc41ed87e3cf70b",
+          "resumed_native_tick": 451,
+          "resumed_physical_tick": 120
+        },
+        {
+          "principal_world": true,
+          "creation_only": true,
+          "fresh_process": false,
+          "headless": true,
+          "checks": 33,
+          "passed": true,
+          "failures": [],
+          "elapsed_usec": 31243296,
+          "source_revision": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+          "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+          "saved_extent": [
+            8192,
+            1024
+          ],
+          "saved_native_tick": 333,
+          "saved_physical_tick": 332,
+          "native_tick": -1,
+          "physical_tick": -1,
+          "far_edge_paint_acknowledged": true,
+          "restored_far_edge_confirmed": false,
+          "checkpoint_comparison": {},
+          "voyage_sha256": "df4b462f13b506bc627db3c77d8a28818ea2e8db3f673b71d02344e6864d0dbe",
+          "witness_sha256": "0ed4fc0cb31d0338963a308a53424faec305adbffe9e7bb0d7890d34c254f59b",
+          "resumed_native_tick": -1,
+          "resumed_physical_tick": -1
+        },
+        {
+          "principal_world": true,
+          "creation_only": false,
+          "fresh_process": true,
+          "headless": true,
+          "checks": 79,
+          "passed": true,
+          "failures": [],
+          "elapsed_usec": 22909834,
+          "source_revision": "4a86ff073231651fb3a0a6db94e360dbc68f5d6f",
+          "native_sha256": "75370a089a1bbc66ac9296fb6e3d654197e3fe3e521d4b1f1a843c551fa33b14",
+          "saved_extent": [
+            8192,
+            1024
+          ],
+          "saved_native_tick": 333,
+          "saved_physical_tick": 332,
+          "native_tick": 453,
+          "physical_tick": 120,
+          "far_edge_paint_acknowledged": true,
+          "restored_far_edge_confirmed": true,
+          "checkpoint_comparison": {
+            "bytes_equal": true,
+            "physical_state_equal": true,
+            "restored_bytes": 184104238,
+            "restored_native_tick": 333,
+            "restored_physical_hash": "dc2720a6ca375b55",
+            "restored_sha256": "6a1bb787628ce137ce185cd5a10d53e0a3a6ff1525e33c3036eeafe3f08a4743",
+            "saved_bytes": 184104238,
+            "saved_native_tick": 333,
+            "saved_physical_hash": "dc2720a6ca375b55",
+            "saved_sha256": "6a1bb787628ce137ce185cd5a10d53e0a3a6ff1525e33c3036eeafe3f08a4743"
+          },
+          "voyage_sha256": "df4b462f13b506bc627db3c77d8a28818ea2e8db3f673b71d02344e6864d0dbe",
+          "witness_sha256": "0ed4fc0cb31d0338963a308a53424faec305adbffe9e7bb0d7890d34c254f59b",
+          "resumed_native_tick": 453,
+          "resumed_physical_tick": 120
+        }
+      ],
+      "save_operations": [
+        {
+          "actors": 1,
+          "bytes": 10075868,
+          "elapsed_usec": 271601,
+          "native_tick": 332,
+          "path": "D:\\a\\cybersand\\cybersand\\evidence\\windows\\test_pixelboats_voyage_create-data\\wet-voyage.cyboat",
+          "physical_tick": 332,
+          "status": "saved"
+        },
+        {
+          "actors": 1,
+          "bytes": 10075868,
+          "elapsed_usec": 255207,
+          "native_tick": 332,
+          "path": "D:\\a\\cybersand\\cybersand\\evidence\\windows\\test_pixelboats_voyage_create-data\\wet-voyage.cyboat.reopened.cyboat",
+          "physical_tick": 0,
+          "status": "saved"
+        },
+        {
+          "actors": 1,
+          "bytes": 184137408,
+          "elapsed_usec": 3483366,
+          "native_tick": 333,
+          "path": "D:\\a\\cybersand\\cybersand\\evidence\\windows\\test_pixelboats_voyage_principal_create-data\\wet-voyage.cyboat",
+          "physical_tick": 332,
+          "status": "saved"
+        },
+        {
+          "actors": 1,
+          "bytes": 184137416,
+          "elapsed_usec": 3438516,
+          "native_tick": 333,
+          "path": "D:\\a\\cybersand\\cybersand\\evidence\\windows\\test_pixelboats_voyage_principal_create-data\\wet-voyage.cyboat.reopened.cyboat",
+          "physical_tick": 0,
+          "status": "saved"
+        }
+      ]
+    },
+    "package": "Independent release qualification owns actual owner entry, payload seal and extracted application matrix; this large-world source audit does not replace that gate."
+  },
+  "measurement_limits": [
+    "Native seven-canvas rates include no Rapier or GPU and use 64 warm-up plus 128 measured semantic ticks.",
+    "Full physical routes use actual Main/native/Rapier owners headlessly; their engine render_fps monitor is not presentation FPS.",
+    "Separate graphical witnesses use real owners and ten post-draw landmark views, but do not claim a complete graphical coast journey.",
+    "Crossings exclude the initial from=-1 sample; 123 records are 122 actual forward internal transitions.",
+    "Native resident-cell/Wave component bytes and Godot static accounting are not process RSS or complete driver memory.",
+    "Integrated save has an elapsed measurement; restore-only elapsed is unavailable. Whole reopener fixture includes startup, reconstruction, assertions, re-save and continued ticks.",
+    "Exact equality is native checkpoint bytes/hash at the paused restore boundary, not outer file bytes or a bit-exact Rapier solver snapshot.",
+    "Hosted Linux llvmpipe and Windows Microsoft Basic Render Driver are not the owner NVIDIA TITAN RTX.",
+    "Approximately 17,000 physical steps are about 283 simulated seconds, not an hour-scale soak.",
+    "All source and package evidence remains distinct from owner physical Windows acceptance.",
+    "The seven-preset render witness validates native CPU packets. Independent integrated GPU/display cases cover compact 512x512, legacy 512x768 and principal 1024x8192; intermediate GPU sizes do not have separate long graphical journeys.",
+    "The full principal route keeps one actor with five equipment/hull bodies and eight joints. It is not a principal-world multi-vessel scaling campaign.",
+    "Isolated constraint, dynamic-mass, buoyancy-sampling and compartment update duration distributions were not separately archived; measured compound phases include their real costs without isolating them.",
+    "Regional staging still writes full-extent current/previous GPU targets; principal rendering requires 8192-wide-capable targets. The actual tested backends succeed; no universal backend texture-limit claim is made.",
+    "Journey body/joint counts are the physical_actor_session's owned rigs/bodies/joints; they are not an independent global inventory of every terrain collider in the physics server."
+  ],
+  "historical_evidence": {
+    "baseline": "baseline-graphical-ci.json",
+    "candidate2": [
+      "candidate2-native-canvas-ci.json",
+      "candidate2-native-canvas-windows-ci.json"
+    ],
+    "candidate4": [
+      "candidate4-large-world-linux-ci.json",
+      "candidate4-large-world-windows-ci.json"
+    ],
+    "candidate5": [
+      "candidate5-large-world-linux-ci.json",
+      "candidate5-large-world-windows-ci.json"
+    ],
+    "candidate6": [
+      "candidate6-large-world-linux-ci.json",
+      "candidate6-large-world-windows-ci.json"
+    ],
+    "focused": [
+      "paused-checkpoint-wake-fix.json",
+      "large-world-initialization-local.json",
+      "prepared-move-local.json",
+      "prepared-move-memory-local.json",
+      "principal-voyage-attempts-local.json"
+    ]
+  },
+  "disposition": {
+    "branch": "integration/pixelboats-renaissance-001",
+    "pr": 816,
+    "merge_requested": false,
+    "owner_physical_windows_evaluation": "required before acceptance"
+  },
+  "qualification_scope_by_preset": [
+    {
+      "extent_height_width": [
+        512,
+        512
+      ],
+      "native_long_coast_creation_and_semantic_ticks": true,
+      "native_cpu_render_packets_and_local_terrain_edits": true,
+      "real_rapier_far_end_admission_and_teardown": true,
+      "independent_integrated_graphical_case": true,
+      "complete_physical_route": false,
+      "fresh_process_wet_voyage": true
+    },
+    {
+      "extent_height_width": [
+        512,
+        768
+      ],
+      "native_long_coast_creation_and_semantic_ticks": true,
+      "native_cpu_render_packets_and_local_terrain_edits": true,
+      "real_rapier_far_end_admission_and_teardown": true,
+      "independent_integrated_graphical_case": true,
+      "complete_physical_route": false,
+      "fresh_process_wet_voyage": false
+    },
+    {
+      "extent_height_width": [
+        512,
+        2048
+      ],
+      "native_long_coast_creation_and_semantic_ticks": true,
+      "native_cpu_render_packets_and_local_terrain_edits": true,
+      "real_rapier_far_end_admission_and_teardown": true,
+      "independent_integrated_graphical_case": false,
+      "complete_physical_route": false,
+      "fresh_process_wet_voyage": false
+    },
+    {
+      "extent_height_width": [
+        1024,
+        1024
+      ],
+      "native_long_coast_creation_and_semantic_ticks": true,
+      "native_cpu_render_packets_and_local_terrain_edits": true,
+      "real_rapier_far_end_admission_and_teardown": true,
+      "independent_integrated_graphical_case": false,
+      "complete_physical_route": false,
+      "fresh_process_wet_voyage": false
+    },
+    {
+      "extent_height_width": [
+        1024,
+        2048
+      ],
+      "native_long_coast_creation_and_semantic_ticks": true,
+      "native_cpu_render_packets_and_local_terrain_edits": true,
+      "real_rapier_far_end_admission_and_teardown": true,
+      "independent_integrated_graphical_case": false,
+      "complete_physical_route": false,
+      "fresh_process_wet_voyage": false
+    },
+    {
+      "extent_height_width": [
+        1024,
+        4096
+      ],
+      "native_long_coast_creation_and_semantic_ticks": true,
+      "native_cpu_render_packets_and_local_terrain_edits": true,
+      "real_rapier_far_end_admission_and_teardown": true,
+      "independent_integrated_graphical_case": false,
+      "complete_physical_route": false,
+      "fresh_process_wet_voyage": false
+    },
+    {
+      "extent_height_width": [
+        1024,
+        8192
+      ],
+      "native_long_coast_creation_and_semantic_ticks": true,
+      "native_cpu_render_packets_and_local_terrain_edits": true,
+      "real_rapier_far_end_admission_and_teardown": true,
+      "independent_integrated_graphical_case": true,
+      "complete_physical_route": true,
+      "fresh_process_wet_voyage": true
+    }
+  ],
+  "native_regression_gate": {
+    "job_id": 142369996092,
+    "job_conclusion": "success",
+    "job_url": "https://github.com/techrote/cybersand/actions/runs/46567484613/job/142369996092",
+    "artifact": {
+      "id": 15450436662,
+      "bytes": 14069,
+      "sha256": "bd8019a657e75dc9ea76b59587e83756cd16ee4953de3a8fbe9c8c56b9d33cdd",
+      "digest_source": "Original successful upload log"
+    },
+    "normal_core_tests": 192,
+    "focused_normal_targets": [
+      "wave-flow-test",
+      "wave-spill-test",
+      "wave-body-boundary-test",
+      "workbench-canvas-test",
+      "pixelboats-canvas-admission-test",
+      "prepared-move-test",
+      "wave-checkpoint-test",
+      "pixelboat_compartments",
+      "hydromechanics"
+    ],
+    "targeted_address_undefined_sanitizers": [
+      "wave-flow-sanitize",
+      "wave-body-boundary-sanitize",
+      "prepared-move-sanitize",
+      "wave-checkpoint-sanitize",
+      "hydromechanics",
+      "pixelboat_compartments"
+    ],
+    "thread_sanitizer_claim": false,
+    "prepared_move": {
+      "checks": 168,
+      "actual_native_ticks": 32
+    },
+    "canvas_admission": {
+      "checks": 23,
+      "presets": 7,
+      "principal_native_ticks": 1,
+      "qualification_scope": "construction and initial schedule, not voyage"
+    },
+    "boundary_worker_matrix": [
+      1,
+      2,
+      4,
+      6
+    ]
+  },
+  "canonical_documentation": {
+    "capacity_contracts": [
+      {
+        "path": "docs/architecture/shared-workbench-authoring-data.md",
+        "corrected_blob": "e4d3a76a8fc0d713eac32e101055ff3a4b5856cd",
+        "scope": "Shared 8192-side/8388608-cell admission,16 MiB material plane,17 MiB+52-byte material-only container."
+      },
+      {
+        "path": "docs/architecture/experimental-workbench-authoring-patch.md",
+        "corrected_blob": "f263961d6c117d836a774acf3c7d6b1c703708ac",
+        "scope": "Shared native 256..8192-side/8388608-cell admission;262144-cell patch/protected budgets retained."
+      }
+    ],
+    "reverse_reference_review": "Both canonical contracts were already indexed in the current corpus and linked by the current retrieval index. Existing relevant retrieval questions contain no old numeric side/plane caps. Separately enforced Strata2048-side/8MiB payload limits and historical source-bound records were preserved.",
+    "runtime_source_changed": false
+  },
+  "route_clock_semantics": {
+    "footer_semantic_ticks": "native_tick() - start_native captured by traverse()",
+    "footer_physical_ticks": "physical_tick() - start_physical captured by traverse()",
+    "footer_rates": "Published semantic_steps_per_second uses the published tick delta and measured interval; retained without recomputation.",
+    "crossing_counters": "Crossing rows store absolute native_tick()/physical tick. Do not subtract their initial counter again from the published deltas.",
+    "crossing_count": "123 original records comprise one from=-1 initial sample and 122 real forward contiguous 64-cell transitions."
+  },
+  "visual_review": {
+    "artifact_sha256": "22fec993b2d03b676304572fd36fb5eb7eab4757f31016a1e821947bada59b9c",
+    "method": "Independent complete ZIP SHA-256, then extraction/view of four original viewport PNGs; no image modification.",
+    "images": [
+      {
+        "entry": "windows/test_pixelboats_large_world_display-data/principal-view-00.png",
+        "bytes": 884347,
+        "sha256": "421bee3a0974c91066d68dc3e131ad9424254c0038b93b3c5218b38918660e7a",
+        "observation": "Starting harbour, dock, vessel and water/terrain layers are visible and coherent."
+      },
+      {
+        "entry": "windows/test_pixelboats_large_world_display-data/principal-view-03.png",
+        "bytes": 870407,
+        "sha256": "e61a57c27c1d8579d768da3b459775c1d8fe67b24385e812aeb5de94e84569d8",
+        "observation": "Shallow terrain and submerged obstruction are visible; no missing texture strip observed."
+      },
+      {
+        "entry": "windows/test_pixelboats_large_world_display-data/principal-view-06.png",
+        "bytes": 880978,
+        "sha256": "118afb2ccdfe9f54cb98eecbbc4e135fd78f56308324b3cb2229c77774042a84",
+        "observation": "Deep basin, bounding slopes and submerged obstacle render coherently."
+      },
+      {
+        "entry": "windows/test_pixelboats_large_world_display-data/principal-view-09.png",
+        "bytes": 878875,
+        "sha256": "ce93dddf7f9cd1b801217e41e35e0af54be88c74c12c42f16cae74391564da2e",
+        "observation": "Distant harbour and deliberate far-edge authored block are visible; no missing tiles observed."
+      }
+    ],
+    "limits": [
+      "These are four visually inspected static viewport crops from ten automatically qualified views.",
+      "The crops omit the UI and do not establish temporal camera feel, shimmer, a full graphical journey or owner-GPU quality."
+    ]
+  },
+  "interpretation": {
+    "source_large_world_gates": "passed on both original C8 source application campaigns",
+    "owner_performance": "not physically qualified",
+    "sixty_fps_claim": false,
+    "causal_speedup_claim": false,
+    "full_graphical_journey_claim": false,
+    "long_duration_memory_soak_claim": false
+  }
+}

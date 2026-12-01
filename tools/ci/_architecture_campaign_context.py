@@ -95,6 +95,7 @@ GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",
     "test_architecture_hierarchy_render",
     "test_batch_lab_ui",
+    "test_pixelboats_large_world_display",
 })
 
 

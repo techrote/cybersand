@@ -1,6 +1,8 @@
 class_name CyberPhysicalActorSession
 extends Node2D
 
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+
 signal input_cancelled(actor_id: int, actor_epoch: int)
 
 # ACT-004 main-thread owner. Only copied commands/observations/effects cross its
@@ -28,7 +30,9 @@ const VERSION: int = 2
 const MAX_BUTTON_EDGES: int = 24
 const BUTTON_KEYS: Array[String] = ["primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable"]
 const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
-const ACTION_KEYS: Array[String] = ["move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
+const Boats = preload("res://scripts/pixelboat_profile.gd")
+const BoatInput = preload("res://scripts/pixelboats_input.gd")
+const ACTION_KEYS: Array[String] = ["boat", "move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
 const COMMAND_KEYS: Array[String] = ["version", "kind", "run_id", "actor_id", "epoch", "sequence", "observed_tick", "observation_id", "lease_ticks", "action"]
 
 var bridge: CyberRapierPhysicsBridge = CyberRapierPhysicsBridge.new()
@@ -159,6 +163,7 @@ static func valid_definitions(definitions: Array) -> bool:
 		if workbench != value.has("workbench_options"): return false
 		if workbench and value.get("workbench_capacity", Capacity.defaults()) != limits: return false
 		if not workbench and value.has("workbench_capacity"): return false
+		if value.has("pixelboat_state") and (not workbench or model not in Boats.IDS or not value.pixelboat_state is Dictionary): return false
 		if not value.get("position") is Vector2 or not value.position.is_finite(): return false
 		var prepared: Dictionary
 		if workbench:
@@ -172,7 +177,7 @@ static func valid_definitions(definitions: Array) -> bool:
 			if not value.get("canvas_extent") is Vector2i: return false
 			if extent != Vector2i.ZERO and extent != value.canvas_extent: return false
 			extent = value.canvas_extent
-			if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048: return false
+			if extent.x < 1 or extent.y < 1 or extent.x > CanvasLimits.MAX_SIDE or extent.y > CanvasLimits.MAX_SIDE or extent.x*extent.y > CanvasLimits.MAX_CELLS: return false
 			if value.has("workbench_control"):
 				if not WorkbenchCatalog.control_error(str(model), value.workbench_control).is_empty(): return false
 				if value.workbench_control.policy == "ambient": ambient_slots += 1
@@ -271,6 +276,10 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 				var body: RigidBody2D = rig_bodies[part]
 				body.global_transform = Transform2D(float(motion.rotation), motion.position)
 				PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, body.global_transform)
+		if definition.has("pixelboat_state") and not rig.restore_pixelboat_state(definition.pixelboat_state):
+			last_error = "Saved Pixelboats apparatus or mass properties were refused."
+			close()
+			return false
 		if definition.has("retained_motion") or definition.has("retained_parts"):
 			rig.refresh_observation()
 		var item = Equipment.new()
@@ -809,7 +818,7 @@ func pack_workbench_sample() -> Dictionary:
 		var driven: bool = not rig._action.is_empty() and (rig._last_impulse != Vector2.ZERO or rig._last_torque_impulse != 0.0)
 		for part: int in range(rig.bodies().size()):
 			var grabbed: bool = slot == _manipulated_actor and _manipulator != null and _manipulator.grabs_part(slot, part)
-			drives.append(grabbed or (driven and not rig._detached.has(part)))
+			drives.append(grabbed or rig.pixelboat_external_drive(part) or (driven and not rig._detached.has(part)))
 	var packet: Dictionary = bridge.pack_sample(drives)
 	if packet.is_empty(): return packet
 	packet["emitters"] = []
@@ -916,7 +925,7 @@ static func _integer(value: Variant, minimum: int, maximum: int) -> bool:
 		and float(value) == floorf(float(value)) and float(value) >= minimum and float(value) <= maximum
 
 
-static func normalized_action(value: Variant) -> Dictionary:
+static func normalized_action(value: Variant, boat_axes: bool = false) -> Dictionary:
 	if not value is Dictionary or value.is_empty():
 		return {}
 	var result: Dictionary = {"move": Vector2.ZERO, "aim": Vector2.ZERO, "effort": 0.7,
@@ -929,7 +938,11 @@ static func normalized_action(value: Variant) -> Dictionary:
 		if name not in ACTION_KEYS:
 			return {}
 		var item: Variant = value[key]
-		if name == "equipment":
+		if name == "boat":
+			var boat_action: Dictionary = BoatInput.normalized(item)
+			if boat_action.is_empty(): return {}
+			result[name] = boat_action
+		elif name == "equipment":
 			var equipment_action: Dictionary = Equipment.normalized_action(item)
 			if equipment_action.is_empty():
 				return {}
@@ -941,7 +954,7 @@ static func normalized_action(value: Variant) -> Dictionary:
 				item = Vector2(float(item[0]), float(item[1]))
 			if not item is Vector2 or not item.is_finite():
 				return {}
-			result[name] = item.limit_length(1.0)
+			result[name] = Vector2(clampf(item.x,-1.0,1.0),clampf(item.y,-1.0,1.0)) if name == "move" and boat_axes else item.limit_length(1.0)
 		elif name in ["effort", "trim", "reel"]:
 			if not (item is int or item is float) or not is_finite(float(item)):
 				return {}
@@ -1005,9 +1018,12 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		or command.get("observation_id") != _observation_id(actor_id, observed):
 		return _reject("observation_not_issued", actor_id)
 	var flight: bool = is_flight_actor(actor_id)
-	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"))
+	var boat_axes: bool = StringName(str(_definitions[actor_id].model)) in Boats.IDS
+	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"),boat_axes)
 	if action.is_empty():
 		return _reject("action", actor_id)
+	if action.has("boat") and str(_definitions[actor_id].model) not in Boats.IDS:
+		return _reject("boat_action_requires_vessel", actor_id)
 	var equipment_action: Dictionary = action.get("equipment", {})
 	if not equipment_action.is_empty():
 		if not _equipment[actor_id].matches(action.equipment):
@@ -1026,6 +1042,11 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		var key: String = "equipment_" + button
 		if bool(equipment_action.get(button, false)) != bool(_accepted_buttons[actor_id].get(key, false)):
 			edges.append({"button": key, "pressed": bool(equipment_action.get(button, false))})
+	for button: String in BoatInput.EDGES:
+		var key: String = "boat_" + button
+		var pressed := bool(action.get("boat",{}).get(button,false))
+		if pressed != bool(_accepted_buttons[actor_id].get(key,false)):
+			edges.append({"button":key,"pressed":pressed})
 	if _button_edges[actor_id].size() + edges.size() > MAX_BUTTON_EDGES:
 		return _reject("button_edge_capacity", actor_id)
 	_button_edges[actor_id].append_array(edges)
@@ -1033,6 +1054,8 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		_accepted_buttons[actor_id][button] = action.get(button, false)
 	for button: String in Equipment.BUTTON_KEYS:
 		_accepted_buttons[actor_id]["equipment_" + button] = bool(equipment_action.get(button, false))
+	for button: String in BoatInput.EDGES:
+		_accepted_buttons[actor_id]["boat_" + button] = bool(action.get("boat",{}).get(button,false))
 	_sequences[actor_id] = int(command.sequence)
 	_deadlines[actor_id] = observed + int(command.lease_ticks)
 	_commands[actor_id] = action
@@ -1137,10 +1160,11 @@ func advance(delta: float) -> void:
 			return
 	if not is_finite(delta) or delta <= 0.0:
 		for index: int in range(_rigs.size()):
-			if is_flight_actor(index):
+			var boat := StringName(str(_definitions[index].model)) in Boats.IDS
+			if is_flight_actor(index) or boat:
 				cancel_input(index, epoch, StringName(str(_definitions[index].producer)))
 				_fallback_reasons[index] = "invalid_cadence"
-				last_error = "flight_requires_fixed_60_hz"
+				last_error = "boat_invalid_cadence" if boat else "flight_requires_fixed_60_hz"
 		return
 	if _has_flight:
 		_flight_prepared = true
@@ -1203,6 +1227,9 @@ func advance(delta: float) -> void:
 				changed[edge.button] = true
 			for button: String in BUTTON_KEYS:
 				command[button] = bool(_applied_buttons[index].get(button, false))
+			if command.has("boat"):
+				for button: String in BoatInput.EDGES:
+					command.boat[button] = bool(_applied_buttons[index].get("boat_" + button,false))
 			if not command.equipment.is_empty():
 				for button: String in Equipment.BUTTON_KEYS:
 					command.equipment[button] = bool(_applied_buttons[index].get("equipment_" + button, false))

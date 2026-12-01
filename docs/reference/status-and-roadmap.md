@@ -10,6 +10,11 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## PIXELBOATS-RENAISSANCE-001 candidate — 2026-11-30
+
+**Implemented candidate / Draft/HOLD:** [Pixelboats Renaissance](../systems/pixelboats.md) extends predecessor `99a28299703b94bb4403b27c2cfcd88852e134f1` over accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. It adds [shared canvas admission through 1024 × 8192](../systems/pixelboats-large-worlds.md), differentiated physical vessels, momentary weight controls, ballast/trim, anchor/drogue/payload equipment, [conservative cellular flooding and Physics Lab](../systems/pixelboats-flooding-lab.md), and a Wave live-voyage continuation path. Distributed lift, relative-flow resistance, entry response and bounded wake feedback remain generic mechanisms. Internal water uses a finite hydrostatic approximation; trapped-air pressure, structural damage and resolved slosh momentum remain unimplemented. The [owner guide](../operations/pixelboats-evaluation.md) owns the physical evaluation sequence. [Predecessor evidence](../audits/2026-11-30-pixelboats-001/record.md) does not qualify reconstructed or repaired successor bytes. Exact-source runtime, sustained principal-world traversal, fresh-process persistence and actual Windows package qualification remain separate gates. Unmerged ObjectShard and unrelated research remain excluded; no automatic merge or physical owner acceptance is implied.
+
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.

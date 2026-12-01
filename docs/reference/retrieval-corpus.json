@@ -1,8 +1,13 @@
 {
   "version": 1,
-  "reviewed": "2026-11-28",
+  "reviewed": "2026-11-30",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/pixelboats-evaluation.md",
+    "systems/rigid-body-hydromechanics.md",
+    "systems/pixelboats.md",
+    "systems/pixelboats-large-worlds.md",
+    "systems/pixelboats-flooding-lab.md",
     "operations/ramcache-strata-integration.md",
     "architecture/experimental-workbench-authoring-patch.md",
     "operations/swarm004-workbench-playtest.md",
@@ -916,3 +921,4 @@
     "external-caches": "Rebuild with policy and authority metadata; the repository evaluator reads no persistent cache."
   }
 }
+

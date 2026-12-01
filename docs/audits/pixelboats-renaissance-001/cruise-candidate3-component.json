@@ -1,0 +1,132 @@
+{
+  "budget_interpretation": "19.5 cells per simulated second is only a necessary calm-water speed for 7,800 cells in 400 simulated seconds. This witness does not substitute for actual complete Long Coast traversal.",
+  "checks": 37,
+  "command": [
+    "/workspace/scratch/pixelboats-toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/workspace/library-files/cybersand-pixelboats-final/godot",
+    "--script",
+    "res://tests/test_pixelboats_cruise.gd"
+  ],
+  "date_utc": "2026-12-01",
+  "engine_path": "/workspace/scratch/pixelboats-toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "exit_code": 0,
+  "failures": 0,
+  "maximum_rss_kib": 273580,
+  "native_sha256": "6efd8a25a8bb0a65d2681bbe31439ad146a3d8a7793916c4710c0291cfe55e6e",
+  "original_log_artifact_path": "cruise-c3-component/original.log",
+  "original_log_sha256": "73f35bad50cd67fd51ad24d2b0ddf5e30e17366c3424417e5652319e719366ff",
+  "passed": true,
+  "pilot_400s_calm_budget_supported": true,
+  "pilot_budget_required": false,
+  "platform": "Linux x86_64; headless",
+  "process_receipt_artifact_path": "cruise-c3-component/process.json",
+  "process_receipt_sha256": "fec15e1f7d145e72c5206550ab5fa769b6055a6bf684aca1b5be998c08938b02",
+  "qualification_scope": "Candidate3 mechanical/input component in a calm native Water basin, 256 high by 1024 wide. Twelve mechanical source files matched the committed candidate at launch and remained unchanged. Repository also contains the separately recorded legacy/import and principal traversal fixture repairs. This does not qualify the complete source matrix, principal-world traversal, rendering, Windows, or owner-perceived quality.",
+  "runtime_diagnostics": [],
+  "schema": "cybersand-pixelboats-cruise-component-v1",
+  "semantic_delta": 0.0166666666666667,
+  "semantic_steps": 5040,
+  "settling_steps_per_trial": 180,
+  "simulated_seconds": 84,
+  "source_commit": "fb608a49e20fed1cc51f382b7a360f9c97a534c5",
+  "source_sha256": {
+    "godot/scripts/physical_actor_rig.gd": "66f13cd4675bbb3aef76adda8bc13be20d3f495d44f7e18354b6a9ceb430d301",
+    "godot/scripts/physical_actor_session.gd": "dc0c7afe1755911499d13dea592503b508082b13dbc4e57a4dfe7693b741f0d0",
+    "godot/scripts/pixelboat_controller.gd": "58acc29cb9226eec6ff9d18a8eccbdbf5ff316867beeb628047a4dc98737a814",
+    "godot/scripts/pixelboat_equipment.gd": "9de041529097c16f17620db8968a59d56e82cc0c835efacfe1aa2bfaeea5a9bc",
+    "godot/scripts/pixelboat_mass.gd": "15db663cc9e080a60fdc7bde4247cc30f1fb833a2b9860c2f96c3cb4b2faad6e",
+    "godot/scripts/pixelboat_profile.gd": "e773349b26baa248a58a3459158979e00e35bde4680103574a27f37f0cbe86c7",
+    "godot/scripts/pixelboat_runtime.gd": "9466c9b1cf49cca8b1bf7764310638f10864f4762a3d17f2cf808f464b3b785c",
+    "godot/scripts/pixelboats_input.gd": "66f9d13328b0baffcc195f70b2b4a96c817b3702b2d1cbe29666cd3002392c44",
+    "godot/scripts/workbench_physics_bridge.gd": "51813f673e28ff80f2ba4c4ca0d0de6f90570f14096065c57c343faab6071401",
+    "godot/tests/test_pixelboats_cruise.gd": "78fef28e2198ae6351a66c895e3b00b65545d79efac98d1f6c469125642e3401",
+    "godot/tests/test_pixelboats_hydromechanics.gd": "212f89a7b90e98a1a7962715ba5ca6bed7788271f18614cc92025465fb825a38",
+    "godot/tests/test_pixelboats_renaissance_mechanics.gd": "4019b396994bfc98974393ea92fc1c2fe6a5dfcdc82a0c77293da96859961ff4"
+  },
+  "source_unchanged_during_run": true,
+  "timed_out": false,
+  "trials": [
+    {
+      "cadence_ticks": 1,
+      "calm_400s_budget_supported": true,
+      "elapsed_simulated_seconds": 25,
+      "end": [
+        676.381042480469,
+        94.6170425415039
+      ],
+      "mean_progress_speed": 22.8231838989258,
+      "physical_steps": 1500,
+      "start": [
+        105.801445007324,
+        93.4897384643555
+      ],
+      "steady_mean_propulsor_wetness": 0.941675018155409,
+      "steady_progress_speed": 23.4752754211426,
+      "steady_seconds": 20,
+      "steady_vx_p10": 21.8392105102539,
+      "steady_vx_p50": 23.9694175720215,
+      "steady_vx_p90": 25.0534858703613,
+      "steps": 1500,
+      "trial": "normal_W"
+    },
+    {
+      "cadence_ticks": 1,
+      "calm_400s_budget_supported": true,
+      "elapsed_simulated_seconds": 25,
+      "end": [
+        746.747924804688,
+        96.4795227050781
+      ],
+      "mean_progress_speed": 25.6378591918945,
+      "physical_steps": 1500,
+      "start": [
+        105.801445007324,
+        93.4897384643555
+      ],
+      "steady_mean_propulsor_wetness": 0.963675744371823,
+      "steady_progress_speed": 26.3971374511719,
+      "steady_seconds": 20,
+      "steady_vx_p10": 24.4203758239746,
+      "steady_vx_p50": 26.3408145904541,
+      "steady_vx_p90": 29.1956233978271,
+      "steps": 1500,
+      "trial": "principal_pilot_60Hz"
+    },
+    {
+      "cadence_ticks": 4,
+      "calm_400s_budget_supported": true,
+      "elapsed_simulated_seconds": 25,
+      "end": [
+        747.486145019531,
+        95.455322265625
+      ],
+      "mean_progress_speed": 25.6673880004883,
+      "physical_steps": 1500,
+      "start": [
+        105.801445007324,
+        93.4897384643555
+      ],
+      "steady_mean_propulsor_wetness": 0.967697530864198,
+      "steady_progress_speed": 26.293189239502,
+      "steady_seconds": 20,
+      "steady_vx_p10": 24.047384262085,
+      "steady_vx_p50": 26.1726722717285,
+      "steady_vx_p90": 29.58323097229,
+      "steps": 1500,
+      "trial": "principal_pilot_15Hz"
+    }
+  ],
+  "wall_seconds": 58.20718613500003,
+  "working_tree_paths": [
+    "godot/.godot/global_script_class_cache.cfg",
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "godot/scripts/pixelboats_legacy_import.gd",
+    "godot/tests/test_pixelboats_large_world.gd",
+    "godot/tests/test_pixelboats_legacy_import.gd"
+  ],
+  "world_height": 256,
+  "world_width": 1024
+}

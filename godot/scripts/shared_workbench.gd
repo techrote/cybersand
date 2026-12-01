@@ -1,6 +1,7 @@
 extends VBoxContainer
 
 const Setup = preload("res://scripts/workbench_setup.gd")
+const LegacyPixelboats = preload("res://scripts/pixelboats_legacy_import.gd")
 const WaterComparisonScenes = preload("res://scripts/workbench_water_comparison_scenes.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
@@ -105,6 +106,7 @@ var _processor_label := ""
 # WCX/BW-001 experimental Water spray controls (separate owner script).
 var water_lab := preload("res://scripts/workbench_water_lab.gd").new()
 var water_spray := preload("res://scripts/workbench_water_spray_panel.gd").new()
+var pixelboats := preload("res://scripts/pixelboats_panel.gd").new()
 var paint_editor: Control
 var reciprocal_panel: Control
 # Created only by the explicit Strata action or a layered document load. The
@@ -279,6 +281,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Materials Lab…",open_materials_lab)
 	_button(row,"Strata Theatre…",open_strata)
 	_button(row,"Water Lab…",water_lab.open)
+	_button(row,"Boating…",pixelboats.open)
 	engine_lab = preload("res://scripts/workbench_engine_lab.gd").new()
 	engine_lab.name = "EngineLab"
 	# Window nodes default visible. Keep it hidden *before* entering
@@ -364,7 +367,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Reload JSON + reset",reload_definitions)
 	row = _row(_details)
 	for axis: String in ["New width","height"]:
-		_extent.append(_spin(row,axis,SpinBox.new(),512,2048,64,2048))
+		_extent.append(_spin(row,axis,SpinBox.new(),Setup.CanvasLimits.MIN_SIDE,Setup.CanvasLimits.MAX_SIDE,64,2048))
 	_name.text = "my-canvas"
 	_name.custom_minimum_size.x = 150
 	_name.focus_entered.connect(_cancel)
@@ -388,6 +391,8 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_name.tooltip_text = "Name of the authored starting map; Save does not capture evolved simulation."
 	save_start_button.reparent(paint_editor)
 	load_start_button.reparent(paint_editor)
+	var import_boat_button := _button(paint_editor,"Import Pixelboats v1 start",import_pixelboats_predecessor)
+	import_boat_button.tooltip_text = "Explicitly import an exact PR #814 authored start under a new name. Preserves the original file; rechecks current five-body geometry and capacity. Does not import live physics snapshots."
 	_flatten_button = _button(paint_editor,"Flatten / Bake History…",_flatten_pressed)
 	_flatten_button.tooltip_text = "Make the current stored materials the new baseline and discard earlier construction/Undo history. The live World keeps running. Save remains separate."
 	_flatten_confirmation.title = "Flatten / Bake History"
@@ -413,13 +418,18 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
+	pixelboats.mount(self)
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
 	var binary_hash := FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
-	if recovery.is_empty(): new_canvas.call_deferred()
+	if recovery.is_empty() and get_tree().has_meta("cybersand_pixelboats_start"):
+		var boating_scene := str(get_tree().get_meta("cybersand_pixelboats_start","inlet"))
+		get_tree().remove_meta("cybersand_pixelboats_start")
+		pixelboats.load_scene.call_deferred(boating_scene)
+	elif recovery.is_empty(): new_canvas.call_deferred()
 	else: apply.call_deferred(recovery)
 
 
@@ -602,6 +612,7 @@ func _compact_model_ids() -> Array[String]:
 	# contains all families; placed non-flyers remain directly available here.
 	var result: Array[String] = []
 	for index: int in Fleet.count(): result.append(Fleet.stable_id(index))
+	for model: StringName in ActorCatalog.Boats.IDS: result.append(str(model))
 	result.append(Setup.BARREL)
 	for a: Dictionary in applied.get("actors",[]):
 		if str(a.model) not in result: result.append(str(a.model))
@@ -725,6 +736,7 @@ func _fill_roster() -> void:
 	_roster.add_item("Observer / no human pilot",0)
 	var available := []
 	for index: int in Fleet.count(): available.append(Fleet.stable_id(index))
+	for model: StringName in ActorCatalog.Boats.IDS: available.append(str(model))
 	for a: Dictionary in applied.get("actors",[]):
 		if a.model not in available: available.append(a.model)
 	for model_id: String in available:
@@ -893,7 +905,8 @@ func busy() -> bool:
 	return (host.has_method(&"persistent_operation_allowed") and not str(host.call(&"persistent_operation_allowed","authoring",{})).is_empty()) \
 		or not host.pending_microscenario_apply.is_empty() or step_pending or host.simulation_worker.has_failed() \
 		or is_flatten_pending() or (paint_editor != null and paint_editor.busy()) \
-		or (reciprocal_panel != null and reciprocal_panel.busy())
+		or (reciprocal_panel != null and reciprocal_panel.busy()) \
+		or (pixelboats != null and pixelboats.persistence.busy())
 
 func persistent_stage_authoring(authoring: Dictionary) -> void:
 	_pending_generated = authoring.get("generated_packet",{}).duplicate(true)
@@ -909,7 +922,7 @@ func persistent_restore_camera(camera: Dictionary) -> void:
 	if not is_finite(float(origin[0])) or not is_finite(float(origin[1])): return
 	_zoom = clampi(int(camera.get("zoom",1)),0,ZOOMS.size()-1)
 	_camera.select(clampi(int(camera.get("mode",0)),0,2))
-	host.current_view_size = Vector2i(clampi(int(size[0]),1,2048),clampi(int(size[1]),1,2048))
+	host.current_view_size = Vector2i(clampi(int(size[0]),1,Setup.CanvasLimits.MAX_SIDE),clampi(int(size[1]),1,Setup.CanvasLimits.MAX_SIDE))
 	host.camera_origin = Vector2(origin[0],origin[1])
 
 func _editable() -> bool:
@@ -939,7 +952,7 @@ func _refuse_flatten(reason: String) -> Dictionary:
 	_flatten_status = {"status":"failed","reason":reason}
 	return {"ok":false,"reason":reason}
 
-func request_flatten(capacity_bytes: int = 2048*2048*2) -> Dictionary:
+func request_flatten(capacity_bytes: int = Setup.CanvasLimits.MATERIAL_BYTES) -> Dictionary:
 	if actor_interaction != null: actor_interaction.cancel("flatten")
 	var layer_guard := strata_play_edit_reason()
 	if not layer_guard.is_empty(): return _refuse_flatten("Flatten changes Play material history. " + layer_guard)
@@ -1033,6 +1046,7 @@ func _poll_flatten() -> void:
 		str(_material_baseline.extent),_material_baseline.cells.size()]
 
 func _exit_tree() -> void:
+	pixelboats.shutdown()
 	if actor_interaction != null: actor_interaction.cancel("closed")
 	cancel_flatten("Flatten cancelled during shutdown; no baseline was adopted.")
 	if reciprocal_panel != null: reciprocal_panel.cancel("Workbench exited; experimental generation cancelled.")
@@ -1044,7 +1058,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		convert_liquid_inventory: bool = false, resume_play: bool = false,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
-		retain_layers: bool = false) -> bool:
+		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {}) -> bool:
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
 	if busy(): return refuse("Wait for the current owner transaction.")
 	var observed: bool = host._owner_gameplay != null
@@ -1055,6 +1069,10 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		return refuse("Construction history must match the current validated experimental proposal.")
 	if preserve and paint_editor != null and paint_editor.recovery_required():
 		return refuse("Undo the partial paint edit or Restore start before retaining the live World.")
+	if preserve and host.physical_actor_session != null:
+		for rig: Variant in host.physical_actor_session._rigs:
+			if rig != null and rig.has_method("pixelboat_owns_water") and bool(rig.call("pixelboat_owns_water")):
+				return refuse("Bilge all vessel compartments before rebuilding actors while retaining this world. Restore start explicitly resets both the world and its compartments.")
 	if preserve:
 		if applied.is_empty(): return refuse("No installed session to retain.")
 		# A retained request can change ownership/settings, never substitute a
@@ -1105,6 +1123,16 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	# its rectangle limit apply only when constructing an authored start.
 	var definitions_started_usec: int = Time.get_ticks_usec() if observed else 0
 	var definitions := Setup.physical_definitions(candidate)
+	if not checkpoint.is_empty():
+		if preserve or not host.paused: return refuse("Pause before restoring a live voyage into a fresh owner.")
+		if saved_bodies.size() != definitions.size(): return refuse("Voyage actor roster differs from its saved setup.")
+		for definition: Dictionary in definitions:
+			var saved: Dictionary = saved_bodies.get(int(definition.instance_id),{})
+			if str(saved.get("model","")) != str(definition.model) or not saved.get("parts") is Array or saved.parts.is_empty():
+				return refuse("Voyage physical actor identity is incomplete.")
+			definition.position = saved.parts[0].get("position",Vector2.INF)
+			definition.retained_parts = saved.parts.duplicate(true)
+			if saved.has("boat"): definition.pixelboat_state = saved.boat.duplicate(true)
 	if preserve:
 		for a: Dictionary in definitions:
 			if int(a.instance_id) == reset_id: continue
@@ -1146,7 +1174,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			{"retained_cells":preserve,"authored_runs":runs.size()/5},request_serial,host)
 	var ok: bool = host.workbench_apply(candidate,definitions,runs,Setup.extent_of(candidate),
 		PackedInt32Array(candidate.liquid_policy),candidate.normalize,int(candidate.rule_radius),
-		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch)
+		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch,{},checkpoint)
 	if not ok: return refuse(host.microscenario_error)
 	_pending_staged_liquid_selection = retained_selection
 	_pending_generated = generated_packet.duplicate(true)
@@ -1372,6 +1400,7 @@ func installed(candidate: Dictionary) -> void:
 		message = "Ambient scene ready. Play, paint Oil or Water nearby, inspect decisions, and edit Behaviour profile. Save stores the authored profile; runtime timers restart on reopen."
 	if is_instance_valid(_actor_panel): _actor_panel.refresh(true)
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
+	pixelboats.installed()
 	if not OS.get_environment("MAT_AUDITION_LAUNCHER_RECEIPT").is_empty():
 		preload("res://tests/support/material_audition_launcher_witness.gd").attach(self)
 	_report_launch_admission()
@@ -1675,6 +1704,7 @@ func _save_block_reason() -> String:
 		return "No acknowledged authored start is available to save."
 	if not host.pending_microscenario_apply.is_empty() or step_pending or is_flatten_pending():
 		return "Wait for the current owner transaction before saving."
+	if pixelboats.pending(): return "Wait for the native sea-condition acknowledgement before saving."
 	# Admission is not completion. Ordinary brush commands and both editors
 	# retain the shared owner boundary until native work/receipts are settled.
 	var edits: Dictionary = host.simulation_worker.paint_state()
@@ -1724,6 +1754,16 @@ func save_setup() -> bool:
 		var material_state: Dictionary = material_audition.material_audition_state()
 		if material_state.get("changes_behavior",false):
 			message += ". Material audition profile is separate: save it in Materials Lab and reapply after loading."
+	return true
+
+func import_pixelboats_predecessor() -> bool:
+	if not host.simulation_worker.has_failed() and not _editable(): return false
+	var result := LegacyPixelboats.read_named(_name.text)
+	if result.has("error"): return refuse(result.error)
+	var accepted: bool = host.workbench_restart(result.setup) if host.simulation_worker.has_failed() else apply(result.setup)
+	if not accepted: return false
+	_name.text = str(result.suggested_name)
+	message = "Imported %d predecessor boat definition(s). Original file preserved; Save start writes %s. Current five-body vessels begin from the authored start." % [int(result.converted_actors),_name.text]
 	return true
 
 func load_setup() -> bool:
@@ -1993,6 +2033,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	if event.keycode == KEY_F:
+		if host._workbench_boat_piloted(): return
 		var mode := (_camera.selected+1) % _camera.item_count
 		_camera.select(mode)
 		set_camera(mode)
@@ -2103,7 +2144,8 @@ func _world_input(event: InputEvent) -> void:
 			move_selected()
 		4: place_source(pos)
 
-func update_camera(presentation: Dictionary = {}) -> void:
+func update_camera(presentation: Dictionary = {}, delta: float = 0.0) -> void:
+	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and pixelboats.follow_camera(presentation,delta): return
 	if not applied.is_empty() and (_camera.selected == 1 or _focus_pending): focus_selected(presentation)
 
 func _process(_delta: float) -> void:
@@ -2178,6 +2220,7 @@ func _process(_delta: float) -> void:
 	_status.tooltip_text = _status.text
 	water_spray.refresh(context)
 	equipment.refresh(context)
+	pixelboats.refresh(context)
 	if _details.visible:
 		var selected := body_state(selected_id())
 		var policy: Dictionary = context.get("liquid_solver_policy",{})

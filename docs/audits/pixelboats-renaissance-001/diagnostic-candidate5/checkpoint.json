@@ -1,0 +1,11 @@
+{
+  "qualification": "diagnostic component only; exact C5 native/script source, GCC14/O0 native build",
+  "native_sha256": "31c42a239bd1354fcdbc985c3bd25e7c78778815d9cca0b78934d71b25e172d5",
+  "returncode": 0,
+  "wall_seconds": 44.883710668000276,
+  "log_sha256": "dce9120e6f9d34cfd4493103d58dc8ebbceb614e18783aa57cd6cd041dcacd3b",
+  "errors": [],
+  "completion": [
+    "PIXELBOATS_CHECKPOINT PASS checks=501 captured_tick=96 resumed_ticks=96 bytes=10049202 exact_native_state=true driver_phase_retained=true paused_body_publications=33 body_counterexamples=3 resumed_material_interaction=true"
+  ]
+}

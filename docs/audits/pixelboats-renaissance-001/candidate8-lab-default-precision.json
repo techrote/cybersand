@@ -1,0 +1,84 @@
+{
+  "schema": "pixelboats-candidate8-lab-default-precision-v1",
+  "recorded_utc": "2026-12-01T03:17:51.972Z",
+  "parent": "39c844be80c6bc9c34f5113eec8a7ddee2197d98",
+  "disposition": "Draft/HOLD. Source reviewed and parsed; fresh full execution required. No source or extracted candidate-eight pass claimed.",
+  "finding": {
+    "observed_source": "15ca37b234f6894b8150962ce9d9e65ff1b90306",
+    "description": "Actual Lab image after Apply showed weight ramp 10.1. SpinBox quantization is anchored to the minimum; two configured increments could not exactly represent their runtime defaults.",
+    "fields": [
+      {
+        "key": "gravity_ramp",
+        "minimum": 0.1,
+        "maximum": 30,
+        "runtime_default": 10,
+        "old_step": 0.5,
+        "old_displayed_default": 10.1,
+        "new_step": 0.1
+      },
+      {
+        "key": "tether_stiffness",
+        "minimum": 1,
+        "maximum": 1200,
+        "runtime_default": 180,
+        "old_step": 5,
+        "old_displayed_default": 181,
+        "new_step": 1
+      }
+    ],
+    "all_other_declared_numeric_defaults_audited": true,
+    "default_audit_scope": "All 25 numeric Lab fields plus five vessel steering defaults. Bounds and runtime defaults are unchanged.",
+    "original_linux_artifact": 15448305181,
+    "linux_artifact_zip_sha256": "8f5dcfcb006d700579cb402cc0336f0aaa73f30dda90b9caae918041f60b4894",
+    "original_linux_lab_png_sha256": "9b0f6387920b36b0f5ac4ead8c951dfce406acecd4519274e0e14775a00ac523",
+    "original_windows_artifact": 15448630926,
+    "windows_artifact_zip_sha256": "0a1f6c2d03a58e4a0dc120af4c6b1c2be15607c3e79375214cf7d7f723f3e51b",
+    "original_windows_lab_png_sha256": "919557ab0b0b081d33f535628ba6959841cdb09fc28779e665ee29cc6c5f10df"
+  },
+  "implementation": {
+    "panel_blob": "8ef0ea559f75af8fb9e2851714d30cb74a4c69f3",
+    "test_blob": "fcc2fa85a90e6ff02c4a0a62264406c946cea1dc",
+    "runtime_change": "Only the two UI increments. No force tuning, physical default, constraint, mass, Water or native source change.",
+    "test": "Capture actual rig parameters and flooding settings before opening. Check every displayed numeric default, actual Apply acceptance and unchanged complete settings afterward, using relative-tolerant numeric comparisons.",
+    "assertions_removed": false
+  },
+  "review": {
+    "author": "Subagent C flooding/lab",
+    "independent_reviewers": [
+      "Subagent B hydromechanics",
+      "Principal commander"
+    ],
+    "local_pinned_parse": {
+      "engine": "Godot 4.7 stable official 5b4e0cb0f",
+      "target": "res://tests/test_pixelboats_workbench.gd",
+      "exit_code": 0,
+      "errors": []
+    },
+    "runtime_execution": "Pending fresh candidate-eight source and extracted campaigns."
+  },
+  "predecessor_results": {
+    "candidate6_linux_source": "PASS",
+    "candidate6_windows_source": "PASS",
+    "candidate6_workbench_checks_each": 262,
+    "candidate6_checkpoint_checks_each": 501,
+    "candidate6_compact_creator_reopener_checks": [
+      30,
+      76
+    ],
+    "candidate6_principal_creator_reopener_checks": [
+      33,
+      79
+    ],
+    "candidate6_extracted_launch": "FAILED at inherited Get-FileHash lookup; candidate seven replaces it with established .NET stream hashing.",
+    "candidate7": "Fresh source and package qualification running; no final package acceptance claimed."
+  },
+  "acceptance_policy": {
+    "complete_source_matrix_unchanged": true,
+    "fresh_pinned_native_builds": true,
+    "source_before_sealing": true,
+    "actual_owner_launches": 2,
+    "independent_extracted_application_matrix_required": true,
+    "owner_physical_windows_required": true,
+    "automatic_merge": false
+  }
+}

@@ -1,5 +1,7 @@
 extends RefCounted
 
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+
 # PAINT-001 authored-start preflight. These are copied recipes, not native
 # receipts. The host installs a returned setup only after actual worker ACK.
 # No World capture or Flatten is performed here; a previously adopted standalone
@@ -20,9 +22,8 @@ static func _refuse(reason: String) -> Dictionary:
 static func stamps(cells: PackedInt32Array, extent: Vector2i) -> Dictionary:
 	if cells.is_empty() or cells.size() % 3 != 0 or cells.size() / 3 > MAX_CELLS:
 		return _refuse("Paint needs 1–262144 complete cell/material triplets.")
-	if extent.x < 512 or extent.y < 512 or extent.x > 2048 or extent.y > 2048 \
-			or extent.x % 64 != 0 or extent.y % 64 != 0:
-		return _refuse("Paint needs an admitted 512–2048 canvas extent.")
+	if not CanvasLimits.valid(extent):
+		return _refuse(CanvasLimits.error(extent))
 	var previous := -1
 	var admitted := {}
 	for index: int in range(0,cells.size(),3):

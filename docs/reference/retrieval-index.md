@@ -4,11 +4,21 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-21
+last-reviewed: 2026-11-30
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Pixelboats Renaissance
+
+| Question | Canonical route |
+| --- | --- |
+| Which controls change vessel weight, actual mass, torque or equipment? | [Pixelboats forces, mass and controls](../systems/pixelboats.md) |
+| Is flooding real Water, how is quantity conserved, and what does the internal approximation omit? | [Compartment ownership and transfer](../systems/pixelboats-flooding-lab.md) |
+| Which canvases and environments exist, and what evidence qualifies the principal world? | [Large-world implementation](../systems/pixelboats-large-worlds.md), [scenes and qualification boundaries](../systems/pixelboats.md#canvases-environments-and-navigation) |
+| Does Physics Lab exercise normal runtime physics, and how is its history bounded? | [Experiments and instrumentation](../systems/pixelboats-flooding-lab.md#experiments-and-instrumentation) |
+| What does a live voyage preserve, and has the Windows evaluator been physically accepted? | [Persistence and qualification](../systems/pixelboats.md#persistence-and-editing), [owner evaluation](../operations/pixelboats-evaluation.md) |
 
 ## PUBPRES mainline convergence and ordinary Workbench
 

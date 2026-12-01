@@ -1,0 +1,7 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+PIXELBOATS_WATER_WAKE observations: {"applied_flux":518064,"capacity_hits":0,"changed_faces":32,"last_changed_faces":32,"last_sample_points":32,"samples":1,"schema":"wet-surface-horizontal-transfer-v1","skipped_faces":0}
+PIXELBOATS_WATER_DRIVER observations: {"applied_flux":241837408,"available":true,"changed_faces":12275,"last":{"applied_flux":-1248410,"blocked_faces":0,"changed_faces":127,"dry_faces":1,"nonresident_faces":0,"outcome":"applied","paused_faces":0,"requested_faces":128,"saturated_faces":0},"last_delta_flux":-9830,"phase_ticks":96,"quantity_source":false,"saturated_faces":0,"schema":"bounded-water-driver-v1","session_generation":2,"settings":{"amplitude":8.0,"current":4.0,"enabled":true,"period_ticks":120,"region":"[P: (144, 48), S: (8, 16)]"},"skipped_faces":13,"ticks":97,"wake":{"applied_flux":0,"capacity_hits":0,"changed_faces":0,"last_changed_faces":0,"last_sample_points":0,"samples":0,"schema":"wet-surface-horizontal-transfer-v1","skipped_faces":0}}
+PIXELBOATS_WATER_DRIVER: PASS (269 checks, 0 failures)

@@ -61,6 +61,20 @@ public:
     static Result prepare(const WorldConfig& requested_config, const normalization::FinalSetupInput& input,
                           normalization::NormalizationOptIn opt_in,
                           normalization::PreparationLimits limits = {}) {
+        return prepare_impl(requested_config, input, opt_in, limits);
+    }
+    // Callers that own a disposable construction payload avoid retaining a
+    // duplicate tuple vector while the private candidate is populated/read back.
+    static Result prepare(const WorldConfig& requested_config, normalization::FinalSetupInput&& input,
+                          normalization::NormalizationOptIn opt_in,
+                          normalization::PreparationLimits limits = {}) {
+        return prepare_impl(requested_config, std::move(input), opt_in, limits);
+    }
+private:
+    template<class Input>
+    static Result prepare_impl(const WorldConfig& requested_config, Input&& input,
+                               normalization::NormalizationOptIn opt_in,
+                               normalization::PreparationLimits limits) {
         const auto refused = [&](LiquidPolicyRefusalCode code, std::string detail) {
             return ConstructionRefusal::for_setup(requested_config.liquid_solver_policy,
                 {code, std::uint16_t{3}, std::move(detail)});
@@ -93,7 +107,7 @@ public:
             const auto quantity_regime = config.wave_flow.enabled
                 ? normalization::WaterQuantityRegime::WaveStored16
                 : whole ? normalization::WaterQuantityRegime::WholeCell : normalization::WaterQuantityRegime::Fractional;
-            auto value = normalization::PreparedSetup::prepare(input,
+            auto value = normalization::PreparedSetup::prepare(std::forward<Input>(input),
                 quantity_regime, opt_in, limits);
             if (const auto* rejected = std::get_if<normalization::Refusal>(&value)) {
                 auto code = LiquidPolicyRefusalCode::MalformedPolicy;

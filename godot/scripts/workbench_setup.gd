@@ -1,10 +1,14 @@
 extends RefCounted
 
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+
 # A starting construction recipe. Native runtime state and command leases are never serialized.
 const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const AmbientAuthoring = preload("res://scripts/ambient/ambient_authoring.gd")
+const Pixelboats = preload("res://scripts/pixelboats_config.gd")
+const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
 const BARREL := "reference_barrel"
 const RESPONSES := ["LA-SELECTIVE", "LA", "LA-EVENT-OFF", "RFT"]
 # The first nine are the powders a 4 x 24 source may emit; later entries are
@@ -504,8 +508,17 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
 		return "Saved actor orientation must be finite and between -180 and 180 degrees."
 	if not spawn_inside(model,point(a.spawn),deg_to_rad(float(a.get("spawn_rotation_degrees",0.0))),size):
 		return "Place the whole body inside the canvas."
-	if not _keys(a.options,DEFAULT_OPTIONS.keys()):
+	if not a.options is Dictionary or not _keys(a.options,DEFAULT_OPTIONS.keys() \
+			+ (["boat"] if a.options.has("boat") else []) \
+			+ (["hydromechanics"] if a.options.has("hydromechanics") else [])):
 		return "Missing or unknown body settings."
+	if a.options.has("boat"):
+		if StringName(model) not in BoatProfile.IDS: return "Boat propulsion tuning requires a motorboat."
+		var boat_error := BoatProfile.validate_boat(a.options.boat)
+		if not boat_error.is_empty(): return boat_error
+	if a.options.has("hydromechanics"):
+		var hydro_error := BoatProfile.validate_hydro(a.options.hydromechanics)
+		if not hydro_error.is_empty(): return hydro_error
 	for key: String in DEFAULT_OPTIONS:
 		var low := 5.0 if key == "budget" else (1.0 if key == "boost_multiplier" else (0.01 if key in ["mass_multiplier","inertia_multiplier"] else 0.0))
 		var high := 80.0 if key == "budget" else (8.0 if key == "boost_multiplier" else 64.0)
@@ -570,15 +583,17 @@ static func _stamp_material(value: Variant) -> bool:
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
 	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
+			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else [])) \
 			or not _integer(value.version,2,2):
 		return "Unsupported starting setup format."
 	if not value.extent is Array or value.extent.size() != 2:
 		return "Invalid canvas extent."
 	for side: Variant in value.extent:
-		if not _integer(side,512,2048) or int(side) % 64 != 0:
-			return "Each canvas side must be 512–2048 cells in multiples of 64."
+		if not _integer(side,CanvasLimits.MIN_SIDE,CanvasLimits.MAX_SIDE):
+			return "Each canvas side must be 512–8192 cells."
 	var size := extent_of(value)
+	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
 	if value.response not in RESPONSES or not value.normalize is bool or not value.fire is bool:
 		return "Invalid response, normalization or fire setting."
 	if not _integer(value.rule_radius,2,3) or not _integer(value.brush,2,24) or not _material(value.material):
@@ -614,6 +629,9 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if value.has("ambient_authoring"):
 		var library_error: String = AmbientAuthoring.validate(value.ambient_authoring)
 		if not library_error.is_empty(): return "Ambient profile library: " + library_error
+	if value.has(Pixelboats.KEY):
+		var boating_error := Pixelboats.validate(value[Pixelboats.KEY])
+		if not boating_error.is_empty(): return boating_error
 	if value.has(EQUIPMENT_KEY):
 		var equipment_error := Equipment.validate(value[EQUIPMENT_KEY],size)
 		if not equipment_error.is_empty(): return "Liquid equipment: " + equipment_error
@@ -635,7 +653,85 @@ static func physical_definitions(setup: Dictionary) -> Array:
 # Discs use the same integer circle and clipped extent as native paint_disc.
 # Coalesce each affected row; repeated edits over the same area do not consume
 # a rectangle for every historical stamp. Empty spans vanish from a blank recipe.
+# Box-only environment recipes can be compiled by row bands and intervals.
+# The output is the same canonical nonoverlapping run list as the cell oracle.
+# Bound unfavorable overlap work and fall back to the existing dense algorithm.
+static func _rectangles_boxes(setup: Dictionary) -> Dictionary:
+	var edges := {}
+	for stamp: Array in setup.edits:
+		if stamp.size() != 5: return {}
+		edges[int(stamp[1])] = true
+		edges[int(stamp[1])+int(stamp[3])] = true
+	if edges.is_empty(): return {"runs":[]}
+	var boundaries: Array = edges.keys()
+	boundaries.sort()
+	var runs: Array = []
+	var open := {}
+	var work := 0
+	for band: int in range(boundaries.size()-1):
+		var top := int(boundaries[band])
+		var bottom := int(boundaries[band+1])
+		var row: Array[Vector3i] = []
+		work += setup.edits.size()
+		if work > 4000000: return {}
+		for stamp: Array in setup.edits:
+			if int(stamp[1]) > top or int(stamp[1])+int(stamp[3]) <= top: continue
+			var left := int(stamp[0])
+			var right := left+int(stamp[2])
+			var material := int(stamp[4])
+			if row.is_empty() or left >= row[-1].y:
+				if material != 0:
+					if not row.is_empty() and left == row[-1].y and material == row[-1].z:
+						var tail := row[-1]
+						tail.y = right
+						row[-1] = tail
+					else:
+						row.append(Vector3i(left,right,material))
+				continue
+			work += row.size()
+			if work > 4000000: return {}
+			var changed: Array[Vector3i] = []
+			var inserted := false
+			for span: Vector3i in row:
+				if span.y <= left:
+					changed.append(span)
+				elif span.x >= right:
+					if not inserted:
+						if material != 0: changed.append(Vector3i(left,right,material))
+						inserted = true
+					changed.append(span)
+				else:
+					if span.x < left: changed.append(Vector3i(span.x,left,span.z))
+					if not inserted:
+						if material != 0: changed.append(Vector3i(left,right,material))
+						inserted = true
+					if span.y > right: changed.append(Vector3i(right,span.y,span.z))
+			if not inserted and material != 0: changed.append(Vector3i(left,right,material))
+			row = changed
+		var joined: Array[Vector3i] = []
+		for span: Vector3i in row:
+			if not joined.is_empty() and joined[-1].y == span.x and joined[-1].z == span.z:
+				var tail := joined[-1]
+				tail.y = span.y
+				joined[-1] = tail
+			else:
+				joined.append(span)
+		for span: Vector3i in joined:
+			var key := Vector3i(span.x,span.y-span.x,span.z)
+			var previous: int = open.get(key,-1)
+			if previous >= 0 and int(runs[previous+1])+int(runs[previous+3]) == top:
+				runs[previous+3] = int(runs[previous+3])+bottom-top
+				continue
+			if runs.size() >= MAX_RUNS*5:
+				return {"error":"Starting terrain exceeds the %d-rectangle construction budget." % MAX_RUNS}
+			open[key] = runs.size()
+			runs.append_array([span.x,top,span.y-span.x,bottom-top,span.z])
+	return {"runs":runs}
+
+
 static func rectangles(setup: Dictionary) -> Dictionary:
+	var boxes := _rectangles_boxes(setup)
+	if not boxes.is_empty(): return boxes
 	var size := extent_of(setup)
 	var rows := {}
 	for stamp: Array in setup.edits:
@@ -776,4 +872,6 @@ static func read_named(label: String) -> Dictionary:
 		setup_data[EQUIPMENT_KEY] = Equipment.canonical(setup_data[EQUIPMENT_KEY])
 	if setup_data.has("ambient_authoring"):
 		setup_data["ambient_authoring"] = AmbientAuthoring.canonicalize(setup_data.ambient_authoring)
+	if setup_data.has(Pixelboats.KEY): setup_data[Pixelboats.KEY] = Pixelboats.canonicalize(setup_data[Pixelboats.KEY])
 	return {"setup":setup_data}
+

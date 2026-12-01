@@ -10,6 +10,45 @@
 // The law and its evidence are described in docs/architecture/wave-flow-v1.md.
 namespace cybersand {
 
+// Serialized, external forcing of the existing retained Water flux. This is
+// an input actuator, not another liquid law: it never creates, removes or
+// relocates Water. The next ordinary Wave round admits the actual transfer
+// through its unchanged donor/capacity/boundary limits.
+struct WaveFlowImpulseLimits {
+    static constexpr std::int64_t kMaximumFaces = 4096;
+    static constexpr std::int32_t kMaximumDelta = 64 * 4096;
+    static constexpr std::int32_t kMaximumExternalFlux = 128 * 4096;
+};
+
+enum class WaveFlowImpulseOutcome : std::uint8_t {
+    Applied, Disabled, WorldFailed, TickInProgress, InvalidRequest
+};
+
+struct WaveFlowImpulseResult {
+    WaveFlowImpulseOutcome outcome = WaveFlowImpulseOutcome::InvalidRequest;
+    std::uint32_t requested_faces = 0;
+    std::uint32_t changed_faces = 0;
+    std::uint32_t dry_faces = 0;
+    std::uint32_t blocked_faces = 0;
+    std::uint32_t nonresident_faces = 0;
+    std::uint32_t paused_faces = 0;
+    std::uint32_t saturated_faces = 0;
+    std::int64_t applied_flux = 0; // signed sum, 1/4096 mass units per substep
+};
+
+// Integer triangle driver: zero -> positive -> zero -> negative -> zero.
+// Inputs are already validated owner values. Phase is a completed semantic
+// tick count, never display time. Exact integer arithmetic makes repeated
+// executions and different worker counts receive the same external input.
+[[nodiscard]] constexpr std::int32_t wave_driver_triangle(
+    std::uint64_t phase, std::uint32_t period, std::int32_t amplitude) noexcept {
+    if (period == 0U || amplitude == 0) return 0;
+    const auto p = static_cast<std::int64_t>(phase % period) * 4;
+    const auto n = static_cast<std::int64_t>(period);
+    const auto triangle = p <= n ? p : (p <= 3 * n ? 2 * n - p : p - 4 * n);
+    return static_cast<std::int32_t>(triangle * amplitude / n);
+}
+
 struct WaveFlowParameters {
     // 2: low-discrepancy transfer rounding, the rest rule and direct film
     // levelling. Version 1 Water never came to rest once disturbed.
