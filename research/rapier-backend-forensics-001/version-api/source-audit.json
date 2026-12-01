@@ -1,0 +1,43 @@
+{
+  "scope": "Published src trees and original crate manifests against checked-out tags; generated manifests and ancillary packaging may differ.",
+  "packages": [
+    {
+      "crate": "rapier2d",
+      "version": "0.36.1",
+      "crate_archive_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+      "published_vcs_metadata": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier2d"
+      },
+      "checkout_head": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+      "compared_files": 239,
+      "missing_from_tag": [],
+      "different_from_tag": [],
+      "source_inventory_sha256": "609ec5304c6be9ed7c4e575a8011c25e40191a2e63f04fab5a118bed8f2193ef",
+      "cargo_toml_orig_matches_tag": false,
+      "cargo_toml_orig_matches_after_packaging_lib_path_normalization": true
+    },
+    {
+      "crate": "parry2d",
+      "version": "0.31.1",
+      "crate_archive_sha256": "fe1ba500175e957aaa27ddc92290ec8ff503d73331365443660816d6302e2a31",
+      "published_vcs_metadata": {
+        "git": {
+          "sha1": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/parry2d"
+      },
+      "checkout_head": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+      "compared_files": 344,
+      "missing_from_tag": [],
+      "different_from_tag": [],
+      "source_inventory_sha256": "8e90a557ea730e1b75b30b5437e35d25d1b218c57fbcd63e9b0045e805f8c7b8",
+      "cargo_toml_orig_matches_tag": false,
+      "cargo_toml_orig_matches_after_packaging_lib_path_normalization": true
+    }
+  ]
+}

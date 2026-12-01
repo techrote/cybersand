@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "date_utc": "2026-12-01T01:15:01.254063+00:00",
+  "scope": "Postprocessing of completed stock runs. Compares body-observation endpoint at step240 across versions after identical fixture reconstruction. Does not compare every intermediate cross-version step or full internal state.",
+  "rows": [
+    {
+      "source_rapier": "0.35.1",
+      "destination_rapier": "0.36.1",
+      "continuation_steps": 240,
+      "body_count": 7,
+      "final_body_observations_equal": true,
+      "source_report_sha256": "852aa7dcc19038075e6565fa3e24b76d67fa2cbac2f060aad4e3c4a3a4423585",
+      "destination_report_sha256": "9cf4883a000b07d7d102d90d70a25c22a48ce94aa3a5614ec7bef222bbafd2d3",
+      "transfer_sha256": "7115ad9b1b9c7d3c991ec594da2515a4277bfe5b78555913ab7b51e20ba4089f"
+    },
+    {
+      "source_rapier": "0.36.1",
+      "destination_rapier": "0.35.1",
+      "continuation_steps": 240,
+      "body_count": 7,
+      "final_body_observations_equal": true,
+      "source_report_sha256": "2d736457db7a48c87591804455827db06c7229aba29280b745e44dcf7edf262d",
+      "destination_report_sha256": "f4a25cead4037dd6f3fa26a3cb36d4cb44d7c0b89e7fd6324927644c8bc43ff8",
+      "transfer_sha256": "fa6fc7e83048c639fb41ad2107f5036714c889eee4076675ea0aae03687bc85a"
+    }
+  ]
+}

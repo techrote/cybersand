@@ -4,11 +4,15 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-01
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+## Rapier backend forensics — 2026-12-01
+
+Read the [upstream evidence handoff](../research/rapier-backend-forensics-001/README.md) and its version, kernel, platform and addon-lifecycle lanes before making migration assumptions. Isolated fixtures live under `research/rapier-backend-forensics-001/`; results distinguish raw-core execution, official/selected addon binaries, source-patch candidates and inherited browser evidence. Architecture remains owned by RAPIER-RENAISSANCE-SYNTHESIS-001. Keep Research/Draft-HOLD and exact source/lock/patch identities; no production selection or merge follows from this dossier.
 
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 

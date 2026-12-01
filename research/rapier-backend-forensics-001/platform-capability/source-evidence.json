@@ -1,0 +1,109 @@
+{
+  "schema": "cybersand-rapier-backend-platform-sources/v1",
+  "checked_date": "2026-12-01",
+  "selected_cybersand_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "architecture_owner": {
+    "pr": 825,
+    "read_head": "2266f547aa4e299e34c94ff17c723428b4b3c691",
+    "selected_backend": "repaired Godot Rapier 0.35.2; no migration by this research"
+  },
+  "source_pins": {
+    "rapier_tag": {
+      "version": "0.36.1",
+      "commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+      "url": "https://github.com/dimforge/rapier/tree/3406750a38286a0d3c7d0f4be2f9d53153e81d90"
+    },
+    "parry_tag": {
+      "version": "0.31.1",
+      "commit": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+      "url": "https://github.com/dimforge/parry/tree/3383f51cbbe9af70565427e7a66c605e1557c1fc"
+    },
+    "addon_candidate": {
+      "version": "0.36.1",
+      "commit": "7bd25b62de20078419f059e6a157df5ded350902",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/tree/7bd25b62de20078419f059e6a157df5ded350902"
+    },
+    "addon_accepted_upstream": {
+      "version": "0.35.2",
+      "commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/tree/172c66f5a88bf1164c2b8cf2d775ed889edefd75"
+    }
+  },
+  "registry_identity": {
+    "rapier2d": {
+      "version": "0.36.1",
+      "checksum": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+      "vcs_commit": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "vcs_dirty": true,
+      "source_tree_audit": "Version/API lane compared all 239 published src files against v0.36.1 tag: 0 different, 0 missing; see sibling version evidence."
+    },
+    "parry2d": {
+      "version": "0.31.1",
+      "checksum": "fe1ba500175e957aaa27ddc92290ec8ff503d73331365443660816d6302e2a31",
+      "vcs_commit": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+      "vcs_dirty": true
+    },
+    "rayon_core": {
+      "version": "1.13.0",
+      "checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+      "vcs_commit": "7af20d7692d5decbcb4adcaa079cd607e3e50814"
+    },
+    "wide": {
+      "version": "1.7.1",
+      "checksum": "d920ac99c3c8edce110cb8d07dbb324d6d026011dce85b1e9355b70f0adacc4f",
+      "vcs_commit": "a0519073776eb89579b8e12c6c7689df13f93c53"
+    }
+  },
+  "inherited_r03": {
+    "pr": 810,
+    "report_head": "ac8cd18ce40d0a55d238e76f3324a5166b0066e5",
+    "capability_matrix_url": "https://github.com/techrote/cybersand/blob/ac8cd18ce40d0a55d238e76f3324a5166b0066e5/docs/research/rapier-renaissance-r03/capability-matrix.json",
+    "report_read": true,
+    "run_status_checked": true,
+    "artifacts_rerun_this_mission": false,
+    "runs": [
+      {
+        "run": 46443518791,
+        "head_sha": "49468a9aca75faacc287ed03c81ccba327d37555",
+        "status": "completed",
+        "conclusion": "success",
+        "run_started_at": "2026-11-30T14:50:54Z",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46443518791",
+        "path": ".github/workflows/rapier-r03-platform-probe.yml"
+      },
+      {
+        "run": 46443146217,
+        "head_sha": "2dbb0388b6e7c627ee9105268e5a4b9c5c0292a8",
+        "status": "completed",
+        "conclusion": "success",
+        "run_started_at": "2026-11-30T14:48:53Z",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46443146217",
+        "path": ".github/workflows/rapier-r03-web-runtime-probe.yml"
+      },
+      {
+        "run": 46441341895,
+        "head_sha": "3b1ecc88f5a46e12abb2aba84555bfff078a6139",
+        "status": "completed",
+        "conclusion": "success",
+        "run_started_at": "2026-11-30T14:39:09Z",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46441341895",
+        "path": ".github/workflows/rapier-r03-native-build-probe.yml"
+      },
+      {
+        "run": 46442184863,
+        "head_sha": "cf20205395c1c49d58b4b7ce5b94983a1e77eae4",
+        "status": "completed",
+        "conclusion": "success",
+        "run_started_at": "2026-11-30T14:43:43Z",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/46442184863",
+        "path": ".github/workflows/rapier-r03-native-probe.yml"
+      }
+    ]
+  },
+  "limits": [
+    "Raw wasm32-unknown-unknown execution is not Godot Emscripten side-module qualification.",
+    "Windows MSVC cargo check is not linking or Windows runtime execution.",
+    "No physical owner evaluation is available.",
+    "Compiler and resolved dependency graph are research fixture identities, not production library selection."
+  ]
+}

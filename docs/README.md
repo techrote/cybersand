@@ -4,11 +4,13 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-01
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
+
+**Rapier backend forensics — Research/Draft-HOLD:** [upstream evidence handoff](research/rapier-backend-forensics-001/README.md) covers version migration, actual scheduler/state boundaries, sequential kernels, platform profiles and reproducible controls. Architecture remains owned by RAPIER-RENAISSANCE-SYNTHESIS-001; selected runtimes and production defaults remain unchanged.
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 

@@ -1,0 +1,279 @@
+---
+title: Rapier backend forensics - scheduling and query boundaries
+status: Current
+document-kind: research
+scope: Source archaeology and isolated Rapier 0.36.1 and Parry 0.31.1 native experiments; research evidence only, with production ownership retained by RAPIER-RENAISSANCE-SYNTHESIS-001
+canonical-for: []
+last-reviewed: 2026-12-01
+related-documents: [../../architecture/simulation-tick-and-threading.md, ../../architecture/data-ownership-and-lifetimes.md]
+---
+
+# Scheduling and query boundaries
+
+**Disposition: Research / Draft / HOLD.** This lane supplies kernel facts and
+small reproducible fixtures to the synthesis owner. It introduces no second
+CyberSand bridge, scheduler, production dependency change or upstream contribution.
+
+## Findings the synthesis team can use
+
+1. **Rapier has a complete sequential execution path.** In both relevant core
+   versions, the same staged solver runs inline with one worker when `parallel`
+   is absent. Parallel BVH refitting is an execution choice: Parry also exposes
+   explicit serial refit and traversal methods in parallel-enabled builds.
+   The serial methods are the narrow useful operations that can avoid recursively
+   entering Rayon. A one-worker Rayon build still contains Rayon entry points;
+   it is a different contract from compiling without that feature. [R1], [R2], [P1]
+2. **The released solver does not expose independent persistent-island jobs to
+   an application executor.** Rapier solves the awake set with one internal
+   staged solver; persistent islands principally establish connected sleep/wake
+   units and solve-group membership. The staged solver and its graph types are
+   crate-private. Replacing its scheduler is an upstream implementation change,
+   not selection of a public execution-policy argument. [R2], [R3]
+3. **The detached BVH operation is not intrinsically a non-scheduling job.**
+   In a parallel build it calls `refit_without_resolve_parallel`, whose Parry
+   implementation enters nested `rayon::join` above 2,048 leaves. The explicitly
+   serial `refit_without_resolve` avoids this entry. [R4], [P1]
+4. **Upstream 0.36.1 retains the blocking deferred-BVH receive.** Its guard checks
+   configured worker count, not available worker capacity. CyberSand's existing
+   cooperative repair remains a separate liveness intervention. Completing the
+   query-boundary patch below does not replace that repair. [R1], [R2], [C1]
+5. **A zero-length step is a defective query boundary in released 0.36.1.**
+   After qualifying leaf changes, the broadphase tree can still be owned by
+   nonserialized pipeline scratch when `step()` returns. Native execution
+   reproduced a completely empty query BVH, including misses for untouched
+   colliders. The adjacent version lane additionally reproduced permanent loss
+   of that tree after a snapshot taken at this boundary. [R5], [E1], [E2]
+6. **Query refresh, collision-only stepping and full physics stepping have
+   distinct state effects.** The released core has `PhysicsWorld::detect_collisions`,
+   not `PhysicsWorld::update_query_pipeline`. The Godot addon supplies
+   `update_queries`, an AABB/pose overlay whose saved broadphase is restored
+   before the next simulation step. These are different APIs and should remain
+   distinct in the migration contract. [R6], [R7], [G1]
+
+## Inspected identities and evidence classes
+
+| Component | Exact inspected source | Role |
+| --- | --- | --- |
+| Rapier 0.35.1 | `3e12c2679cb1940a876bde93af9cec0cf2f57944` | Core bundled with CyberSand's selected Godot addon line; original join/solver topology |
+| Rapier 0.36.1 | `3406750a38286a0d3c7d0f4be2f9d53153e81d90` | Released candidate core; query and kernel experiments |
+| Parry 0.31.1 | `3383f51cbbe9af70565427e7a66c605e1557c1fc` | Actual BVH algorithms beneath the 0.36.1 experiment |
+| Godot Rapier 0.36.1 | `7bd25b62de20078419f059e6a157df5ded350902` | Wrapper query overlay, shared-pool and main-thread integration contracts |
+| R01 review | `36676c8747808c64746dc234f3754534adb296fd` | Prior independently qualified scheduler counterexamples; not rerun here |
+| Synthesis decision inspected | PR #825 at `2266f547aa4e299e34c94ff17c723428b4b3c691` | One main-thread owner, explicit value commands/observations, separate pools |
+
+The crates.io Rapier package reports VCS `475caa3ff4646fd9a796b67d14116256f4962bc7`
+and `dirty=true`; its source files are not identified solely by that metadata.
+The version lane compared all 239 packaged Rapier source files and all 344
+Parry source files with the tag checkouts and found them identical. The kernel
+runner independently checks the exact SHA-256 of the modified upstream file
+before preparing its one-line candidate. Cargo.lock and result receipts identify
+the actual dependency graph. [E1], [E2]
+
+`Source` below means inspected implementation. `Observed` means an actually
+completed process in the current receipt. `Prior evidence` is explicitly linked
+to R01 or synthesis; it is not added to this lane's case count. A receipt whose
+status is `IN_PROGRESS` is an interrupted partial campaign, not a complete pass.
+
+## Actual scheduling topology
+
+| Stage or operation | Released 0.36.1 implementation | Scheduling consequence |
+| --- | --- | --- |
+| Whole step | An optional configured `ThreadPool::install`; otherwise direct `step_inner` | A caller may already be on another pool, or outside any pool. No native/CyberSand executor interface is accepted. [R1] |
+| Broadphase update | Parallel AABB batches, parallel BVTT traversal, parallel read-only filtering, ordered sequential mutation | Enabling `parallel` affects more than solving constraints. The full update is not a non-scheduling kernel. [R8] |
+| Deferred BVH maintenance | `rayon::spawn` when current pool size exceeds one; inline task otherwise | Payload is extracted from the broadphase; every later tree consumer must meet the join boundary. [R2], [R4] |
+| Rigid contact update | Blocks of 64; `rayon::broadcast` for more than 64 candidates; sorted mutation reduction | The call targets all workers in the current registry. It cannot promise target-only helping in a pool shared with arbitrary dependencies. [R9] |
+| Sensor intersection update | Parallel candidate mapping, ordered result collection/event application | Parallel detection and deterministic publication are separate mechanisms. [R10] |
+| Body energy/force update | `par_chunks(256)` with ordered reduction | Per-body work is independent; island sleep decisions follow the reduction. [R2] |
+| Island maintenance | Persistent connected components, pending removal/split reconciliation, whole-island sleep logic | There is no public "submit this sleep island to my executor" API. [R2], [R3] |
+| Constraint solve | One scoped staged solver; worker count clamped by approximate work, workers 1..N spawned, worker zero inline | `in_place_scope` provides a completion/lifetime boundary, not protection against arbitrary eligible Rayon work. [R11], [C2] |
+| Stage synchronization | Work-unit completion advances a stage; static slices can be stolen; spin then OS yield | This is not an all-workers-arrive barrier. A preempted worker's unclaimed work can be stolen, but a claimed unfinished batch still prevents advancement. The wait does not itself call Rayon yield. [R12] |
+| CCD | Public CCD methods, with parallel per-body mapping for sufficiently large sets | Public accessibility does not imply absence of nested scheduling. Cache invalidation is the caller's responsibility when bypassing the pipeline. [R13] |
+| Scene query | Borrowed BVH plus live collider/body tables and query dispatcher/filter | Default query traversal is serial and requires a valid restored tree. User callbacks/custom dispatchers carry their own contracts. [R14] |
+
+The broadphase has two relevant Parry thresholds. Parallel BVTT traversal falls
+back to sequential traversal at 512 leaves; parallel refit falls back at 2,048
+leaves. Both cap recursive split depth at six. These values are implementation
+details of the inspected release, not application scheduling guarantees. [P1], [P2]
+
+The deferred maintenance task deliberately runs **after** the pair traversal
+that requested it. Moving it earlier changes the tree seen by that traversal
+and can change candidate ordering. A sequential alternative must preserve the
+original join point, not merely execute the same arithmetic somewhere in the
+frame. [R4]
+
+## Which operations are actually available without an internal fork?
+
+| Operation | Public API? | Can avoid Rayon within the default implementation? | Boundary to preserve |
+| --- | --- | --- | --- |
+| Full `PhysicsPipeline::step` | Yes | Compile without `parallel`; one-worker parallel mode retains scheduler APIs | Exclusive mutable access to every passed state set; callbacks follow feature contract |
+| `CollisionPipeline::step` / `PhysicsWorld::detect_collisions` | Yes | Compile without `parallel` | Consumes modification/removal queues and updates contact/intersection state; not a read-only refresh |
+| `BroadPhaseBvh::update` | Yes | Compile without `parallel` | Caller supplies consistent modified/removed handles and consumes pair events; pending optimization runs on a later update if the physics pipeline does not extract it |
+| `BroadPhaseBvh::set_aabb` | Yes | Yes | Changes one query leaf and pending broadphase bookkeeping; does not reconcile contacts or propagate body transforms |
+| Default `QueryPipeline` point/ray/shape traversal | Yes | Yes | Borrowed current BVH and current shapes; no concurrent mutation |
+| Parry `optimize_incremental` + `refit_without_resolve` | Yes | Yes | Preserve change flags and logical optimization boundary; use an owned tree/workspace |
+| Parry `refit_without_resolve_parallel` | Yes, feature-gated | Only the small-tree fallback; larger trees schedule nested joins | Same input tree; independent mutable ranges and completion before publication |
+| `CCDSolver::update_ccd_active_flags` | Yes | Yes | Correct active-body set and pre/post-solve motion convention |
+| `CCDSolver::find_first_impact` / `solve_continuous` | Yes | Compile without `parallel`; small inputs may use a serial branch | Restored broadphase, valid cache, correct phase and body motion |
+| Narrowphase contact computation / staged solver / extracted deferred task | No complete external kernel API | Internally available | Key methods/types are `pub(crate)` or `pub(super)`; external scheduling requires a maintained source change |
+
+The visibility claim follows actual module exports, not a `pub fn` text search:
+`StagedIslandSolver` is re-exported only as `pub(crate)`; the solver module is
+crate-private; contact and intersection computation are also crate-private.
+Parry's explicit serial refit and traversal methods are public and remain
+callable when its parallel feature is enabled. [R3], [R9], [R10], [P1], [P2]
+
+There is no need to fork Rapier to run a complete sequential backend, to call
+serial Parry BVH operations, or to perform a bounded query overlay. Extracting
+the production deferred task for a custom executor would cross a private
+boundary. This lane does not propose doing that. [R1], [R4], [G1]
+
+## The zero-dt tree-ownership defect
+
+The relevant ownership sequence is source-explicit:
+
+1. Broadphase update requests quality maintenance.
+2. `take_deferred_optimize` replaces the broadphase's tree with an empty `Bvh`
+   and moves tree/workspace into `DeferredBvhOptimize`.
+3. Normal stepping performs narrowphase/solver work while that task is detached
+   or waiting inline.
+4. A later join returns the tree before CCD, soft-body synchronization or final
+   collider-AABB work uses it.
+5. Released 0.36.1's `dt <= 0` branch returns before this restoration. [R4], [R5]
+
+This is independent of the blocking-channel liveness defect. It occurs without
+the parallel feature, when the task simply remains in `deferred_bvh_inline`.
+The first directly observed fixture used 64 fixed balls, moved 32 by 1.25 units,
+then performed a zero-length step: leaf count and all live-position hit counts
+were zero. An untouched sentinel also missed. Collision-only and ordinary
+positive-step controls retained all 64 hits at each of three refreshes. [E0]
+
+The preserved candidate adds only
+`self.join_deferred_bvh_optimize(broad_phase);` inside that early-return branch.
+It restores the missing boundary, while preserving the released task body,
+optimizer, solver and other join locations. It does **not** change the blocking
+receive in a parallel build. Its fixture and result must be assessed separately
+from CyberSand's cooperative-join repair. The same query issue was already
+reported upstream in open PR #1067; this mission independently checks its
+relevance to the exact released 2D core. [E1], [U1]
+
+The adjacent version/snapshot lane reproduces the stronger state consequence:
+128 moved fixed bodies, zero-dt step, immediate serialize/deserialize, then a
+positive step. The original instance recovers all 128 hits; the deserialized
+instance retains zero because the pending tree was skipped with the pipeline
+workspace. Consult its receipt for the candidate's snapshot result. [E2]
+
+## Query overlay and collision-only semantics
+
+Godot Rapier's released `update_queries` visits enabled modified colliders in
+handle order, derives their current world pose from body and local pose, writes
+query AABBs with prediction/contact margins, and saves one broadphase clone
+before changing the first leaf. The next actual wrapper step restores that
+clone before Rapier processes the still-pending changes. Kinematic targets
+remain targets until stepped; an immediate pose setter is different. This is
+wrapper logic, not a new core query-pipeline type. [G1]
+
+The local public-core-API analogue applies this overlay to a known changed set,
+performs queries, restores the original broadphase and then executes a normal
+step. Its directly observed dynamic 64-body case retained all queries and
+produced a byte-identical serialized PhysicsWorld after that next step compared
+with a no-query control. The matrix extends this to the declared fixed,
+kinematic and dynamic fixtures. This is evidence about those bounded operations;
+it is not execution of Godot FFI or proof of the complete wrapper. [E0], [E1]
+
+`CollisionPipeline::step` has a broader effect: it drains modification/removal
+queues, handles user changes, refreshes broadphase and narrowphase, emits events
+and clears changes. Its contact calculation uses empty joint sets and it does
+not maintain sleeping islands as a full simulation step does. Passing the query
+visibility control does not qualify it as an interchangeable refresh during an
+existing jointed/sleeping simulation. [R7]
+
+## Relationship to the Renaissance dependency-stall findings
+
+R01 already established that Rayon scopes and joins improve completion and
+lifetime reasoning without restricting execution to the target task. Its
+counterexamples retain dependent younger jobs, target-claimed-but-running
+owners, outside-pool callers, failure and disconnect behavior. This lane does
+not rerun or aggregate those synthetic scheduler counts. [C2]
+
+The source facts explain the remaining obligation for a target-specific claim:
+the actual deferred BVH task can invoke Parry's nested joins. A known running
+owner is not proof that it can finish independently. Pairing target ownership
+with **explicitly serial** `optimize_incremental` and
+`refit_without_resolve` narrows that obligation. The local BVH fixture compares
+actual serialized tree bytes and both ordinary and change-filtered pair
+sequences across the 512/2,048 boundaries, and separately checks that the serial
+operations do not execute a queued unrelated marker while the other worker is
+occupied. Finite positive results do not establish arbitrary executor liveness.
+[P1], [P2], [E1]
+
+These findings fit the inspected synthesis choice: one main-thread physics
+owner, detached value commands/observations, and separate native/Rapier worker
+pools. They supply evidence for that owner; they do not select a replacement
+architecture. Calling a default serial Parry kernel from an exclusive worker is
+a much narrower capability than turning that worker pool into a general Rayon
+registry. [C3]
+
+## Reproduction and result custody
+
+The fixture source is under
+`research/rapier-backend-forensics-001/kernel-parallelism/`:
+
+- `src/query_boundaries.rs`: original zero-dt negative control, collision-only,
+  positive-dt and saved-broadphase query-overlay controls.
+- `src/bvh_kernels.rs`: real Parry optimize/refit/traversal comparison and the
+  restricted non-scheduling serial-kernel witness.
+- `patches/rapier-0.36.1-zero-dt-join.patch`: isolated one-line upstream experiment.
+- `run_matrix.py`: pinned source checks, separate patched source copy, 20-second
+  outer child deadlines, raw-output hashes and incremental structured receipts.
+- `Cargo.lock`: recovered actual resolved dependency graph, retained unchanged.
+- `results-linux-x86_64.json`: actual completed/partial status and per-case data.
+
+Run with Rust/Cargo available and a writable scratch work directory outside
+the source tree:
+
+```bash
+python research/rapier-backend-forensics-001/kernel-parallelism/run_matrix.py \
+  --work-dir /path/to/scratch/kernel-runs \
+  --target-dir /path/to/scratch/kernel-target \
+  --output /path/to/results.json
+```
+
+Use `CARGO_BUILD_JOBS=1` on a resource-constrained shared host. The runner is
+portable to native Windows (including the `.exe` suffix); this lane's observed
+execution is Linux x86_64. It does not create a Godot runtime, test a browser,
+or measure owner hardware. Original expected query failures remain marked as
+query failures even when the negative-control oracle matches. Source build
+completion is not a substitute for an executed fixture result. [E1]
+
+The local environment encountered storage exhaustion and a transient executor
+outage before the complete matrix. These failed preparations do not count as
+runtime passes. Source and lockfiles survived; the runner records subsequent
+completed observations incrementally. Elapsed times are process receipts, not
+benchmarks. [E1]
+
+## Sources
+
+[R1]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/physics_pipeline/mod.rs
+[R2]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/physics_pipeline/solve.rs
+[R3]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/mod.rs
+[R4]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/geometry/broad_phase_bvh/mod.rs
+[R5]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/physics_pipeline/substep.rs
+[R6]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/physics_world.rs
+[R7]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/collision_pipeline.rs
+[R8]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/geometry/broad_phase_bvh/update.rs
+[R9]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/geometry/narrow_phase/contacts.rs
+[R10]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/geometry/narrow_phase/intersections.rs
+[R11]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/solver/staged_island_solver/init.rs
+[R12]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/solver/staged_island_solver/sync.rs
+[R13]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/ccd/ccd_solver.rs
+[R14]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/query_pipeline.rs
+[P1]: https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_refit.rs
+[P2]: https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_traverse_bvtt.rs
+[G1]: https://github.com/appsinacup/godot-rapier-physics/blob/7bd25b62de20078419f059e6a157df5ded350902/src/rapier_wrapper/physics_world.rs
+[C1]: https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch
+[C2]: https://github.com/techrote/cybersand/blob/36676c8747808c64746dc234f3754534adb296fd/research/rapier-renaissance-r01/OWNERSHIP-AND-SHARED-POOL-REVIEW.md
+[C3]: https://github.com/techrote/cybersand/pull/825
+[U1]: https://github.com/dimforge/rapier/pull/1067
+[E0]: ../../../research/rapier-backend-forensics-001/kernel-parallelism/initial-query-observations.json
+[E1]: ../../../research/rapier-backend-forensics-001/kernel-parallelism/results-linux-x86_64.json
+[E2]: ../../../research/rapier-backend-forensics-001/version-api/evidence.json

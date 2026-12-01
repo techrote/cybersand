@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "scope": "Compiler-output and instrumentation history; raw logs retained outside the repository. An interrupted build is not successful runtime evidence.",
+  "attempts": [
+    {
+      "log_name": "build.stderr.txt",
+      "classification": "fixture_compile_error",
+      "bytes": 3632,
+      "sha256": "9da068397e41a76fb77a9bcda664248932c1c5080f5be8e5b574bffee0ba4b35",
+      "finished_line": null
+    },
+    {
+      "log_name": "build2.stderr.txt",
+      "classification": "completed_compiler_log",
+      "bytes": 365,
+      "sha256": "b0e540287520985012c0dadf67cd29ced38519ceacf4e2b975b0faa3c64da0a1",
+      "finished_line": "Finished `release` profile [optimized] target(s) in 50.69s"
+    },
+    {
+      "log_name": "build3.stderr.txt",
+      "classification": "compiler_sigkill",
+      "bytes": 13572,
+      "sha256": "a35f0f7cb9f68cbb3bc36869bb946f89a39f436e87c050f56d1713d8861686f9",
+      "finished_line": null
+    },
+    {
+      "log_name": "build4.stderr.txt",
+      "classification": "disk_space_failure",
+      "bytes": 4096,
+      "sha256": "7cccd74d66e32fa989299f1487253d4933ed682175405ca57262d5c26fc6a1dd",
+      "finished_line": null
+    },
+    {
+      "log_name": "build5.stderr.txt",
+      "classification": "disk_space_failure",
+      "bytes": 7070,
+      "sha256": "9fb72f8d966a2dbca48a5472a380b692ae2e447fc14d342f318324a5605a8c38",
+      "finished_line": null
+    },
+    {
+      "log_name": "build6.stderr.txt",
+      "classification": "completed_compiler_log",
+      "bytes": 365,
+      "sha256": "ccc5aa111165ecff939cc1169016900eca9f044b4d28985937d0d7b3ad55b342",
+      "finished_line": "Finished `release` profile [optimized] target(s) in 1m 36s"
+    },
+    {
+      "log_name": "candidate-build.stderr.txt",
+      "classification": "compiler_sigkill",
+      "bytes": 8442,
+      "sha256": "4942c0fd11f67039bbc9745bf56931250e4c66581f23f26464c7185e360906bf",
+      "finished_line": null
+    },
+    {
+      "log_name": "candidate-low-memory.stderr.txt",
+      "classification": "compiler_sigkill",
+      "bytes": 8281,
+      "sha256": "6e2ef49068dd3fd2ddca3b9ab5047bbb3196706840d69182b1c04fcd68bdc36d",
+      "finished_line": null
+    },
+    {
+      "log_name": "candidate-opt0-build.stderr.txt",
+      "classification": "completed_compiler_log",
+      "bytes": 269,
+      "sha256": "e1c1cad4eabbb987447a560d3f9d644f19233a73e2090cc5a34c361a8f2a2723",
+      "finished_line": "Finished `release` profile [optimized] target(s) in 1m 02s"
+    }
+  ],
+  "initial_instrumentation_failure": {
+    "file_name": "initial-instrumentation-failure.json",
+    "sha256": "ff9d646d1c76b5d78ebba2b9aed62b70587e248db0445636f839dbecce9ebb37",
+    "description": "First runtime attempt used serde_json::to_value for u128 solver masks; corrected fixture uses direct typed JSON text and retains the Value conversion error as evidence."
+  },
+  "stock_binary_036_sha256": "b87dae50f60fbe316ccf887ccd9b81453a0dcd2c7a73ef64b83285b0f7651192"
+}

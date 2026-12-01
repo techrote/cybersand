@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-01",
+  "scope": "Additive development questions for the source-bound Rapier forensics dossier. Authored with this research; not held-out evidence. Frozen general questions and production architecture remain unchanged.",
+  "questions": [
+    {
+      "id": "RAPIERFORENSICS-01",
+      "query": "Which Rapier addon and core does CyberSand select, and which stable version should its next migration investigation consider?",
+      "canonical": ["research/rapier-backend-forensics-001/version-api.md"],
+      "facts": [
+        "Selected addon0.35.2 contains core0.35.1 with a separately identified cooperative desktop BVH repair.",
+        "Observed upstream candidate addon/core0.36.1 uses Parry0.31.1; addon0.35.3 and0.35.4 retain core0.35.1 under their original locks.",
+        "Synthesis retains the selected repaired backend; research does not select a new production architecture."
+      ],
+      "sources": ["research/rapier-backend-forensics-001/version-api.md", "../godot/third_party/rapier2d.lock.json", "../third_party/rapier-bvh-build.lock.json"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-02",
+      "query": "What concrete API changes must a raw Rapier0.35.1 caller handle when compiling against0.36.1?",
+      "canonical": ["research/rapier-backend-forensics-001/version-api.md"],
+      "facts": [
+        "Step, remove and direct CCD signatures gain soft-body state, even for an empty rigid-only world.",
+        "Contact variants, rigid contact hooks, solver flags, event handlers and body type matches change.",
+        "Parry queries gain sub-shape identity; joint and contact-force behavior also require requalification."
+      ],
+      "sources": ["research/rapier-backend-forensics-001/version-api.md", "../research/rapier-backend-forensics-001/version-api/src/main.rs"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-03",
+      "query": "Does serializing a Rapier world guarantee exact continuation after a zero-duration step, and what happens after deserializing that snapshot?",
+      "canonical": ["research/rapier-backend-forensics-001/version-api.md", "research/rapier-backend-forensics-001/kernel-parallelism.md"],
+      "facts": [
+        "Core0.36.1 can leave the BVH in skipped pipeline state at its zero-dt early return.",
+        "The stock128collider fixture restored with zero query hits even after a positive step; the original unsaved world recovered128.",
+        "A separately audited one-line candidate restores128hits at all measured boundaries; it does not repair parallel blocking-receive liveness."
+      ],
+      "sources": ["research/rapier-backend-forensics-001/version-api.md", "../research/rapier-backend-forensics-001/version-api/zero-dt-candidate-evidence.json"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-04",
+      "query": "Can CyberSand reconstruct bodies and joints into another Rapier version while preserving the exact original solver trajectory?",
+      "canonical": ["research/rapier-backend-forensics-001/version-api.md"],
+      "facts": [
+        "Supported semantic state transferred in both tested version directions, with newly allocated handles.",
+        "Initial observable state matched but continuation diverged at step1; two reconstructed worlds repeated exactly for240steps.",
+        "Full same-version snapshots at an ordinary completed-step boundary matched240steps in the bounded fixture; opaque cross-version snapshots rejected both directions."
+      ],
+      "sources": ["research/rapier-backend-forensics-001/version-api.md", "../research/rapier-backend-forensics-001/version-api/evidence.json"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-05",
+      "query": "Which Rapier or Parry operations can avoid recursively scheduling unrelated Rayon work, and are persistent islands public independent solver jobs?",
+      "canonical": ["research/rapier-backend-forensics-001/kernel-parallelism.md"],
+      "facts": [
+        "A whole nonparallel build has a sequential step; public serial Parry optimize/refit/traversal methods also exist in parallel-enabled builds.",
+        "The actual deferred BVH task can enter nested parallel refit joins above2048leaves; claiming a producer is not sufficient to prove independent completion.",
+        "The staged solver and contact kernels are private and use the awake set; persistent sleep islands are not an exposed application job API."
+      ],
+      "sources": ["research/rapier-backend-forensics-001/kernel-parallelism.md", "../research/rapier-backend-forensics-001/kernel-parallelism/src/bvh_kernels.rs"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-06",
+      "query": "Does a threaded Godot Web export run Rapier's parallel solver, and must physics semantics differ from native Windows and Linux?",
+      "canonical": ["research/rapier-backend-forensics-001/platform-capability.md"],
+      "facts": [
+        "Both inspected upstream Godot Web profiles omit Rapierparallel, including the pthread-enabled host profile.",
+        "Worker progress, shared memory/hosting, SIMD target flags and ABI differ; the common rigid kernel does not inherently require different physics laws.",
+        "A raw wasm32-unknown-unknown module is not a Godot Emscripten side module or a browser/application qualification."
+      ],
+      "sources": ["research/rapier-backend-forensics-001/platform-capability.md", "../research/rapier-backend-forensics-001/platform-capability/source-evidence.json"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-07",
+      "query": "What do the Rapier platform experiments prove about determinism, SIMD width and allocation-free warm stepping?",
+      "canonical": ["research/rapier-backend-forensics-001/platform-capability.md"],
+      "facts": [
+        "Eight finite native sequential/configured-pool runs match the specified768step bit digest; this is not universal deterministic replay or proof all configured workers solved constraints.",
+        "Enhanced determinism already exists in the selected addon and composes with ordinary four-lane SIMD and parallelism; simd8 is explicitly rejected with enhanced determinism.",
+        "The warm fixture still allocated257times sequentially and614times per parallel profile in its final64ticks, so retained buffers do not guarantee allocation-free stepping."
+      ],
+      "sources": ["research/rapier-backend-forensics-001/platform-capability.md", "../research/rapier-backend-forensics-001/platform-capability/results.json"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-08",
+      "query": "Why is the newer Godot Rapier addon upgrade held, and is the compound-removal symptom only a stale query display?",
+      "canonical": ["research/rapier-backend-forensics-001/addon-lifecycle.md"],
+      "facts": [
+        "Fresh official0.36.1 anchor-removal controls leave real collision geometry and support a falling body on the removed floor; selected0.35.2 removes it correctly.",
+        "All180processes completed; selected90/90 specified checks passed while official24/90 passed and66failed, representing repeated finite fixtures rather than66distinctbugs.",
+        "One-way-child placement is already wrong before mutation and must be isolated separately; the source lifetime-patch candidate has not been compiled/run here."
+      ],
+      "sources": ["research/rapier-backend-forensics-001/addon-lifecycle.md", "../research/rapier-backend-forensics-001/addon-removal/results.json"],
+      "revision_sensitive": true
+    }
+  ]
+}

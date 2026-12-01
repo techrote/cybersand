@@ -1,0 +1,182 @@
+{
+  "schema": "rapier-backend-initial-query-readback-v1",
+  "evidence_kind": "parsed readback from completed exec tool outputs before temporary-target loss",
+  "observed_date": "2026-12-01",
+  "host": "Linux x86_64",
+  "status": "COMPLETE_BOUNDED_MANUAL_CASES",
+  "build": "release opt-level 3; rapier2d 0.36.1, enhanced-determinism, serde-serialize, no parallel",
+  "binary_sha256": null,
+  "source_note": "Early local query fixture iterations. The fourth case used the added saved-broadphase overlay/control. Exact original source/binary hashes were not captured before target loss; do not substitute these observations for the final source-hashed matrix.",
+  "cases": [
+    {
+      "body_kind": "fixed",
+      "colliders": 64,
+      "initial_bvh_leaves": 64,
+      "initial_position_hits": 64,
+      "mode": "zero-dt",
+      "moved": 32,
+      "parallel_feature": false,
+      "rapier": "0.36.1",
+      "rows": [
+        {
+          "bvh_leaves": 0,
+          "live_position_hits": 0,
+          "moved_hit": false,
+          "old_hit": false,
+          "query_contract_pass": false,
+          "refresh_index": 0,
+          "untouched_hit": false
+        },
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 1,
+          "untouched_hit": true
+        },
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 2,
+          "untouched_hit": true
+        }
+      ],
+      "schema": "rapier-backend-query-boundary-v1",
+      "threads": 1
+    },
+    {
+      "body_kind": "fixed",
+      "colliders": 64,
+      "initial_bvh_leaves": 64,
+      "initial_position_hits": 64,
+      "mode": "collision-only",
+      "moved": 32,
+      "parallel_feature": false,
+      "rapier": "0.36.1",
+      "rows": [
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 0,
+          "untouched_hit": true
+        },
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 1,
+          "untouched_hit": true
+        },
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 2,
+          "untouched_hit": true
+        }
+      ],
+      "schema": "rapier-backend-query-boundary-v1",
+      "threads": 1
+    },
+    {
+      "body_kind": "fixed",
+      "colliders": 64,
+      "initial_bvh_leaves": 64,
+      "initial_position_hits": 64,
+      "mode": "positive-dt",
+      "moved": 32,
+      "parallel_feature": false,
+      "rapier": "0.36.1",
+      "rows": [
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 0,
+          "untouched_hit": true
+        },
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 1,
+          "untouched_hit": true
+        },
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 2,
+          "untouched_hit": true
+        }
+      ],
+      "schema": "rapier-backend-query-boundary-v1",
+      "threads": 1
+    },
+    {
+      "body_kind": "dynamic",
+      "colliders": 64,
+      "initial_bvh_leaves": 64,
+      "initial_position_hits": 64,
+      "mode": "query-overlay",
+      "moved": 32,
+      "overlay_next_step_snapshot_equal_to_no_query_control": true,
+      "parallel_feature": false,
+      "rapier": "0.36.1",
+      "rows": [
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 0,
+          "untouched_hit": true
+        },
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 1,
+          "untouched_hit": true
+        },
+        {
+          "bvh_leaves": 64,
+          "live_position_hits": 64,
+          "moved_hit": true,
+          "old_hit": false,
+          "query_contract_pass": true,
+          "refresh_index": 2,
+          "untouched_hit": true
+        }
+      ],
+      "schema": "rapier-backend-query-boundary-v1",
+      "threads": 1
+    }
+  ],
+  "limits": [
+    "No Windows, Godot FFI or browser execution.",
+    "These four completed commands are not the unexecuted full matrix.",
+    "Retained first zero-dt query remains a failure, even though it matches the expected negative-control oracle."
+  ]
+}

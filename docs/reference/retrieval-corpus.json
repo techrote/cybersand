@@ -1,8 +1,13 @@
 {
   "version": 1,
-  "reviewed": "2026-11-28",
+  "reviewed": "2026-12-01",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "research/rapier-backend-forensics-001/README.md",
+    "research/rapier-backend-forensics-001/version-api.md",
+    "research/rapier-backend-forensics-001/kernel-parallelism.md",
+    "research/rapier-backend-forensics-001/platform-capability.md",
+    "research/rapier-backend-forensics-001/addon-lifecycle.md",
     "operations/ramcache-strata-integration.md",
     "architecture/experimental-workbench-authoring-patch.md",
     "operations/swarm004-workbench-playtest.md",

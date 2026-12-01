@@ -4,11 +4,15 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-01
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## Rapier upstream forensics — 2026-12-01
+
+**Research/Draft-HOLD:** [RAPIER-BACKEND-FORENSICS-001](../research/rapier-backend-forensics-001/README.md) supplies source archaeology, locked core experiments, state/serialization boundaries, target profiles and exact addon lifecycle controls to RAPIER-RENAISSANCE-SYNTHESIS-001. The architecture owner's inspected decision retains the repaired addon 0.35.2 and separate native/Rapier pools. Core/addon 0.36.1 is a migration research target; the zero-dt snapshot repair prototype, remaining lifecycle regressions and platform qualification are explicitly scoped. No production runtime, bridge, save schema or default changes here.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

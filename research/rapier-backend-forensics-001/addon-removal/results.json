@@ -1,0 +1,730 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "collected_utc": "2026-12-01T01:24:00.929905+00:00",
+  "scope": "Actual isolated Godot Linux binary comparison. Thread labels are environment requests, not a claim about old-runtime pool size. No source-patch runtime qualification.",
+  "campaigns": {
+    "official": {
+      "schema": 1,
+      "mission": "RAPIER-BACKEND-FORENSICS-001",
+      "started_utc": "2026-12-01T01:15:47.221881+00:00",
+      "label": "official-0.36.1",
+      "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "library_origin": "official-release",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "library_sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+      "source_sha256": {
+        "probe.gd": "aff702fac5f227ead9bc5a614dcb439498d1b9d9a757cc9be82df70a11f5ad6a",
+        "run.py": "f5459958653b67516f792644aa97185188110d666526d478d59ffc7c5507e073",
+        "project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+        "backend.gdextension": "cc1973748a6048dd871cf079de5dfe551c9826df0eb7eb4b7cc59bfa40fc280f"
+      },
+      "watchdog_seconds": 45,
+      "scope": "Linux addon controls with separately recorded binary origin; no production selection",
+      "finished_utc": "2026-12-01T01:16:16.131803+00:00",
+      "apparatus_ok": true,
+      "removal_cases_correct": false,
+      "row_count": 90,
+      "campaign_sha256": "d784a550b68a62edf87cf9592553df9ff6e94fa0fb89b3cf5a97eb1e1fa0a078",
+      "topology_or_contact_checks_correct": 24,
+      "topology_or_contact_checks_incorrect": 66,
+      "cases": [
+        {
+          "case": "anchor-two",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            1,
+            1
+          ],
+          "after_query_counts": [
+            1,
+            2
+          ],
+          "after_free_query_counts": [
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "nonanchor-two",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1
+          ],
+          "after_query_counts": [
+            1,
+            0
+          ],
+          "after_free_query_counts": [
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "anchor-three",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            2,
+            2
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "middle-three",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            1,
+            0,
+            1
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "shared-anchor",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            2,
+            2
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "disabled-anchor",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            0,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            1,
+            2
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "single-zero",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1
+          ],
+          "after_query_counts": [
+            0
+          ],
+          "after_free_query_counts": [
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "clear-four",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "remove-all-first",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "anchor-with-excluded",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            2,
+            1,
+            0
+          ],
+          "after_query_counts": [
+            1,
+            2,
+            1
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "excluded-remove",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "after_query_counts": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "excluded-resize",
+          "scope": "adjacent-update",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "after_query_counts": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "excluded-replace",
+          "scope": "adjacent-update",
+          "runs": 6,
+          "correct": 0,
+          "before_query_counts": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "after_query_counts": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "contact-anchor",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 0,
+          "left_final": [
+            0.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "right_final": [
+            40.0,
+            93.0033950805664,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "contact_impulse_peaks": [
+            16.3333339691162,
+            16.3333358764648
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "contact-nonanchor",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "left_final": [
+            0.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "right_final": [
+            40.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "contact_impulse_peaks": [
+            16.3333339691162,
+            0.0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        }
+      ]
+    },
+    "selected": {
+      "schema": 1,
+      "mission": "RAPIER-BACKEND-FORENSICS-001",
+      "started_utc": "2026-12-01T01:19:00.851640+00:00",
+      "label": "selected-0.35.2-repaired",
+      "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "library_origin": "selected-runtime",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "library_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "source_sha256": {
+        "probe.gd": "aff702fac5f227ead9bc5a614dcb439498d1b9d9a757cc9be82df70a11f5ad6a",
+        "run.py": "f5459958653b67516f792644aa97185188110d666526d478d59ffc7c5507e073",
+        "project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+        "backend.gdextension": "cc1973748a6048dd871cf079de5dfe551c9826df0eb7eb4b7cc59bfa40fc280f"
+      },
+      "watchdog_seconds": 45,
+      "scope": "Linux addon controls with separately recorded binary origin; no production selection",
+      "finished_utc": "2026-12-01T01:19:27.820348+00:00",
+      "apparatus_ok": true,
+      "removal_cases_correct": true,
+      "row_count": 90,
+      "campaign_sha256": "5a2221722a1c19f16c523ba3d2a48119fac79668f09e3631bd07a49a9cecda1a",
+      "topology_or_contact_checks_correct": 90,
+      "topology_or_contact_checks_incorrect": 0,
+      "cases": [
+        {
+          "case": "anchor-two",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            1
+          ],
+          "after_free_query_counts": [
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "nonanchor-two",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1
+          ],
+          "after_query_counts": [
+            1,
+            0
+          ],
+          "after_free_query_counts": [
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "anchor-three",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            1,
+            1
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "middle-three",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            1,
+            0,
+            1
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "shared-anchor",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            1,
+            1
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "disabled-anchor",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            0,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            0,
+            1
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "single-zero",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1
+          ],
+          "after_query_counts": [
+            0
+          ],
+          "after_free_query_counts": [
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "clear-four",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "remove-all-first",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "anchor-with-excluded",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1
+          ],
+          "after_query_counts": [
+            0,
+            1,
+            1
+          ],
+          "after_free_query_counts": [
+            0,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "excluded-remove",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after_query_counts": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "excluded-resize",
+          "scope": "adjacent-update",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after_query_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "excluded-replace",
+          "scope": "adjacent-update",
+          "runs": 6,
+          "correct": 6,
+          "before_query_counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after_query_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "contact-anchor",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "left_final": [
+            0.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "right_final": [
+            40.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "contact_impulse_peaks": [
+            0.0,
+            20.4166679382324
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        },
+        {
+          "case": "contact-nonanchor",
+          "scope": "removal",
+          "runs": 6,
+          "correct": 6,
+          "left_final": [
+            0.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "right_final": [
+            40.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "contact_impulse_peaks": [
+            20.4166679382324,
+            0.0
+          ],
+          "recorded_physics_and_query_fields_equal_across_six_processes": true
+        }
+      ]
+    }
+  },
+  "total_processes": 180,
+  "records_file": "observations.jsonl",
+  "observations_sha256": "d849a952ef0a66a7066fa41bb90dcf575d886f7de49f850e16c402b204aef462",
+  "interpretation": [
+    "All180 process receipts completed without harness diagnostics.",
+    "All90 selected-runtime observations met the specified checks;24/90 official0.36.1 met them and66/90 did not. These are repeated fixture outcomes, not66distinct bugs.",
+    "The one-way excluded-child cases fail initial placement in the official runtime; their resize/replace rows do not isolate a second mutation defect.",
+    "The selected0.35.2 addon does not implement GODOT_RAPIER_NUM_THREADS; its two requested thread labels are process repeats. Official0.36.1 named worker inventory matches requests1/4.",
+    "The successful primary oracle is finite topology/contact behavior, not broad production qualification."
+  ]
+}
