@@ -1,0 +1,70 @@
+name: PixelTanks sealed evaluator follow-up
+on:
+  push:
+    branches: [integration/pixeltanks-genesis-001]
+    paths: ['.github/workflows/pixeltanks-package-followup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    name: Original sealed evaluator diagnostics and owner entry
+    runs-on: windows-2022
+    timeout-minutes: 25
+    env:
+      SOURCE_CANDIDATE: 0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: 0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixeltanks-windows-extracted-0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8-46553340580-1
+          run-id: 46553340580
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: prior-evidence
+      - name: Read retained actual owner-launch failure
+        shell: pwsh
+        run: |
+          Get-ChildItem prior-evidence -Recurse -File | Select-Object FullName,Length
+          Get-ChildItem prior-evidence -Recurse -File | Where-Object { $_.Name -like 'owner-launch-*.log' -or $_.DirectoryName -like '*owner-process-logs*' } | ForEach-Object {
+            Write-Output ('Original diagnostic: ' + $_.FullName)
+            Get-Content -LiteralPath $_.FullName -Tail 160
+          }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixeltanks-windows-runtime-0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8-46553340580-1
+          run-id: 46553340580
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/candidate-windows
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixeltanks-windows-evaluator-0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8-46553340580-1
+          run-id: 46553340580
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/sealed
+      - name: Repeat exact sealed owner entry with visible diagnostics
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $package = Join-Path $env:RUNNER_TEMP 'PixelTanks Diagnostic'
+          python tools/pixeltanks/package.py extract --candidate build/candidate-windows --archive build/sealed/CyberSand-PixelTanks-Windows.zip --receipt build/sealed/CyberSand-PixelTanks-Windows.json --output $package --expected-source $env:SOURCE_CANDIDATE
+          if ($LASTEXITCODE -ne 0) { throw 'Original sealed extraction refused' }
+          $pin = (Get-Content build/sealed/CyberSand-PixelTanks-Windows.json -Raw | ConvertFrom-Json).manifest_sha256
+          foreach ($probe in @('Create','Reopen')) {
+            & (Join-Path $package 'Open PixelTanks.cmd') -ExpectedManifestSha256 $pin -SmokeTest -PersistenceProbe $probe 2>&1 | Tee-Object -FilePath ('evidence/owner-'+$probe+'.log')
+            if ($LASTEXITCODE -ne 0) { throw ('Actual sealed owner entry failed: '+$probe) }
+          }
+      - name: Retain diagnostic execution
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixeltanks-package-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            prior-evidence/
+          if-no-files-found: warn
+          retention-days: 90
