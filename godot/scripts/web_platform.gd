@@ -74,6 +74,12 @@ const BRIDGE_SCRIPT := """
   if (window.CyberSandPlatform) return;
   const api = { pending: null, sequence: 0, storage: {available: false, persisted: false, usage: null, quota: null} };
   api.bind = (imported, failed, storage) => { api.imported = imported; api.failed = failed; api.storageChanged = storage; };
+  // An embedded Godot popup changes Window focus while the same DOM canvas
+  // keeps browser focus. Only real canvas/window blur may retire held input.
+  api.canvasOwnsFocus = () => {
+    const canvas = document.getElementById('canvas');
+    return !!canvas && document.hasFocus() && document.activeElement === canvas;
+  };
   api.capabilities = () => JSON.stringify({
     web: true, secure_context: !!window.isSecureContext,
     cross_origin_isolated: !!window.crossOriginIsolated,
@@ -272,7 +278,15 @@ func _observe_window_input(event: InputEvent) -> void:
 			_held_mouse_buttons.erase(button.button_index)
 
 
+func _browser_owns_canvas_focus() -> bool:
+	return _bridge != null and bool(_bridge.canvasOwnsFocus())
+
+
 func _on_window_focus_exited() -> void:
+	# Root Window.focus_exited also fires during embedded-popup registration.
+	# Releasing its opening pointer here can remove that popup reentrantly.
+	# The browser owns the focus truth; a Godot-only transfer keeps input.
+	if _browser_owns_canvas_focus(): return
 	# Web canvas blur does not run Godot's internal window-blur Input clear.
 	# Input.release_pressed_events is not a script API. Recreate releases only
 	# for actual observed presses through the supported public event API.
