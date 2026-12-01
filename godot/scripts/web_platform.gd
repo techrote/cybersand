@@ -468,6 +468,8 @@ func _publish_snapshot() -> void:
 			state["launcher_feature"] = scene.call("web_feature_observation")
 		if _test_mode:
 			state["input_focus"] = {"window_focused":scene.get_window().has_focus(),
+				"browser_canvas_focused":_browser_owns_canvas_focus(),
+				"embedded_window_count":get_tree().root.get_embedded_subwindows().size(),
 				"left_pressed":Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT),
 				"right_pressed":Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT),
 				"physical_wasd_pressed":Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_A) \
