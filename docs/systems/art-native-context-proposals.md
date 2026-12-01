@@ -365,6 +365,15 @@ admission retains the earlier admitted proposal. Geometry that passes compilatio
 but conflicts with actual materials/protection remains an inspectable refused
 preview and never gains native authority.
 
+Before computing its content identity, the notebook canonicalizes every validated
+integer geometry field (including width, radius and seed) and continuous airbrush
+parameter. Full-precision JSON and a semantic reload check preserve the same
+typed values across a durable save. The ordinary primitive validator checks
+shapes and expanded operation limits without rasterization or World access;
+only canonical proposal fields are persisted. This value validation does not
+replace fresh native admission on reuse. Invalid, nonintegral, nonfinite or
+out-of-range primitive values are refused rather than truncated or clamped.
+
 Saving, inspecting, translating and previewing a notebook entry cause zero HTTP
 and zero native writes. Reuse does not undo existing construction, restore
 previous execution receipts, satisfy dependencies or carry approval across

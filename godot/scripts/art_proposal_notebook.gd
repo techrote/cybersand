@@ -8,6 +8,7 @@ const SCHEMA := "cybersand-art-proposal-notebook-v1"
 const DEFAULT_PATH := "user://art-proposal-notebook.json"
 const MAX_ENTRIES := 24
 const MAX_BYTES := 2097152
+const MAX_COORDINATE := 65536
 var path := DEFAULT_PATH
 
 static func _failure(message: String) -> Dictionary:
@@ -26,7 +27,7 @@ static func payload(raw: Variant) -> Dictionary:
 	var region := Proposal._rectangle(raw.get("region"))
 	if not region.has_area() or region.size.x*region.size.y > Context.MAX_CAPTURE_CELLS \
 			or region.position.x < 0 or region.position.y < 0 \
-			or region.end.x > 65536 or region.end.y > 65536:
+			or region.end.x > MAX_COORDINATE or region.end.y > MAX_COORDINATE:
 		return _failure("Saved geometry needs its original bounded, nonnegative native region.")
 	var stages: Variant = raw.get("stages")
 	if not stages is Array or stages.is_empty() or stages.size() > Proposal.MAX_STAGES:
@@ -34,6 +35,7 @@ static func payload(raw: Variant) -> Dictionary:
 	var normalized: Array = []
 	var seen := {}
 	var operations_count := 0
+	var native_operations_count := 0
 	for stage: Variant in stages:
 		if not stage is Dictionary or Proposal._unknown(stage,["id","title","depends_on","operations"]) \
 				or not Proposal._id(stage.get("id")) or seen.has(stage.id) \
@@ -55,11 +57,29 @@ static func payload(raw: Variant) -> Dictionary:
 			var expanded := Proposal._expand(operation)
 			if not expanded.get("ok",false): return _failure(str(expanded.error))
 			for item: Dictionary in expanded.operations:
-				# Integer coordinates remain canonical through JSON save/reload.
-				expanded_operations.append(Proposal._translate(item,Vector2i.ZERO))
+				# _expand validates integral fields before any cast. JSON reloads
+				# numbers as floats, so identity must canonicalize all scalars.
+				var canonical := Proposal._translate(item,Vector2i.ZERO)
+				for parameter: String in ["radius","width","seed"]:
+					if canonical.has(parameter): canonical[parameter] = int(canonical[parameter])
+				for parameter: String in ["density","hardness"]:
+					if canonical.has(parameter):
+						var scalar: Variant = canonical[parameter]
+						if not (scalar is int or scalar is float) or not is_finite(float(scalar)) or scalar < 0 or scalar > 1:
+							return _failure("Saved airbrush "+parameter+" must be a finite number between 0 and 1.")
+						canonical[parameter] = float(scalar)
+				expanded_operations.append(canonical)
 			operations_count += expanded.operations.size()
 			if operations_count > Proposal.MAX_OPERATIONS:
 				return _failure("Saved geometry exceeds 64 expanded operations.")
+		# Reuse the ordinary primitive validator without rasterization or World
+		# access. The notebook envelope is not the future native authorization region.
+		var native_plan: RefCounted = Proposal.Plan.new()
+		if not native_plan.configure(expanded_operations,Rect2i(0,0,MAX_COORDINATE,MAX_COORDINATE)):
+			return _failure("Saved native primitive is invalid: "+str(native_plan.error))
+		native_operations_count += int(native_plan.operations.size())
+		if native_operations_count > Proposal.MAX_OPERATIONS:
+			return _failure("Saved geometry exceeds 64 expanded native operations.")
 		normalized.append({"id":str(stage.id),"title":str(stage.get("title","")),
 			"depends_on":dependencies.duplicate(),"operations":expanded_operations})
 		seen[stage.id] = true
@@ -67,10 +87,10 @@ static func payload(raw: Variant) -> Dictionary:
 		"region":[region.position.x,region.position.y,region.size.x,region.size.y],
 		"assumptions":raw.get("assumptions",[]).duplicate(),"unresolved":raw.get("unresolved",[]).duplicate(),
 		"stages":normalized}
-	var encoded := JSON.stringify(value)
+	var encoded := JSON.stringify(value,"",true,true)
 	if encoded.to_utf8_buffer().size() > Proposal.MAX_TEXT_BYTES:
 		return _failure("Saved proposal exceeds the typed geometry byte budget.")
-	return {"ok":true,"proposal":value,"id":encoded.sha256_text(),"operations":operations_count}
+	return {"ok":true,"proposal":value,"id":encoded.sha256_text(),"operations":native_operations_count}
 
 func read() -> Dictionary:
 	if not FileAccess.file_exists(path): return {"ok":true,"entries":[],"error":""}
@@ -106,7 +126,7 @@ func read() -> Dictionary:
 	return {"ok":true,"entries":entries,"error":""}
 
 func _write(entries: Array) -> Dictionary:
-	var encoded := JSON.stringify({"schema":SCHEMA,"entries":entries},"\t")
+	var encoded := JSON.stringify({"schema":SCHEMA,"entries":entries},"\t",true,true)
 	if encoded.to_utf8_buffer().size() > MAX_BYTES:
 		return _failure("Notebook capacity is 2 MiB. Remove an unneeded saved proposal before saving.")
 	return Transaction.write_text(path,encoded,MAX_BYTES)
@@ -128,7 +148,15 @@ func save_proposal(raw: Variant, label: String) -> Dictionary:
 	if replacement < 0: entries.push_front(entry)
 	else: entries[replacement] = entry
 	var saved := _write(entries)
-	if saved.ok: saved["id"] = checked.id
+	if saved.ok:
+		var reloaded := read()
+		if not reloaded.ok:
+			return _failure("Notebook bytes were written but could not be verified on reload: "+str(reloaded.error))
+		var retained := false
+		for recorded: Dictionary in reloaded.entries:
+			if recorded.id == checked.id and recorded.label == label: retained = true
+		if not retained: return _failure("Notebook bytes were written, but the saved entry changed before reload verification. Inspect the current file before retrying.")
+		saved["id"] = checked.id
 	return saved
 
 func remove(id: String) -> Dictionary:

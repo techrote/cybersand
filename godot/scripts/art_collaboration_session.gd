@@ -489,7 +489,9 @@ func _is_loopback() -> bool:
 func request(mode: String, prompt: String, current_brief: Dictionary, options: Dictionary) -> void:
 	if mode not in ["discuss","propose","develop","review"] or busy() or _direct_pending() or panel.provider.active or panel.executor.active:
 		_set_status("Finish or Stop current work before sending another collaborative request."); return
+	var preparation_ticket := generation
 	_revoke_sequence("Preparing a model request retires the previous finite-plan review.")
+	if preparation_ticket != generation: return
 	if prompt.strip_edges().is_empty() or prompt.length() > 4096: _refuse("request_text_bound","Use a request of one to 4096 characters."); return
 	if current_brief != brief and not apply_brief(current_brief): return
 	var live_policy := _policy_snapshot()
@@ -1075,7 +1077,9 @@ func cancel_plan_review() -> void:
 		_set_status("Finite-plan review cancelled. No native work was approved; separate stage approval remains available.","cancelled")
 
 func _refresh_notebook(message: String = "") -> void:
-	if is_instance_valid(view): view.set_notebook(notebook.read(),message)
+	if is_instance_valid(view):
+		var loaded: Dictionary = notebook.read()
+		view.set_notebook(loaded,message if loaded.get("ok",false) else str(loaded.get("error","Notebook could not be verified.")))
 
 func save_proposal_to_notebook(digest: String, label: String) -> Dictionary:
 	if busy(): return {"ok":false,"error":"Finish or Stop active work before saving a proposal."}

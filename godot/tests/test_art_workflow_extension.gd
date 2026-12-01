@@ -104,6 +104,64 @@ func run() -> void:
 	var independent := Notebook.new()
 	independent.path = session.notebook.path
 	check(independent.find(entry_id).ok,"fresh notebook instance reads saved geometry without session state")
+	# Every native scalar keeps its value and content identity through JSON.
+	# Rectangles alone cannot expose width/radius/seed Variant-type drift.
+	var scalar_proposal := packet([
+		{"shape":"line","x0":8,"y0":8,"x1":24,"y1":16,"width":3,"material":58},
+		{"shape":"disc","x":48,"y":16,"radius":5,"material":58},
+		{"shape":"polyline","points":[[64,8],[72,16],[80,8]],"width":2,"material":58},
+		{"shape":"airbrush","x":104,"y":16,"radius":4,"density":1,"hardness":0,"seed":19,"material":58}
+	],"Notebook native scalar roundtrip")
+	scalar_proposal.region = [0,0,192,160]
+	var scalar_payload: Dictionary = Notebook.payload(scalar_proposal)
+	if not check(scalar_payload.ok,"line, disc, polyline and seeded airbrush are accepted typed notebook values"): finish(); return
+	var scalar_wire: Variant = JSON.parse_string(JSON.stringify(scalar_payload.proposal,"",true,true))
+	check(scalar_wire.stages[0].operations[0].width is float,"roundtrip control exercises Godot JSON's floating numeric representation")
+	var scalar_roundtrip: Dictionary = Notebook.payload(scalar_wire)
+	check(scalar_roundtrip.ok and scalar_roundtrip.id==scalar_payload.id,"all integer and continuous primitive scalars retain exact notebook identity after JSON parse")
+	check(scalar_roundtrip.proposal.stages[0].operations[0].width is int and scalar_roundtrip.proposal.stages[0].operations[1].radius is int and scalar_roundtrip.proposal.stages[0].operations[3].seed is int,"width, radius and seed are restored as validated integer values without truncation")
+	check(scalar_roundtrip.proposal.stages[0].operations[3].density is float and scalar_roundtrip.proposal.stages[0].operations[3].hardness is float,"integer airbrush endpoints retain their continuous native semantics after reload")
+	var scalar_book := Notebook.new()
+	scalar_book.path = "user://art-workflow-extension-numeric.json"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(scalar_book.path))
+	var scalar_saved: Dictionary = scalar_book.save_proposal(scalar_proposal,"Native scalar values")
+	var scalar_loaded: Dictionary = scalar_book.read()
+	check(scalar_saved.ok and scalar_loaded.ok and scalar_loaded.entries.size()==1 and scalar_loaded.entries[0].id==scalar_payload.id,"closed notebook bytes durably reload the same width, radius and procedural seed identity")
+	var scalar_reused: Dictionary = scalar_book.for_region(str(scalar_payload.id),Rect2i(0,0,192,160),false)
+	check(scalar_reused.ok and Notebook.payload(scalar_reused.proposal).id==scalar_payload.id,"fresh notebook reuse preserves the exact normalized primitive values without native authority")
+	var precise_proposal: Dictionary = scalar_proposal.duplicate(true)
+	precise_proposal.stages[0].operations[3].density = 0.37500000000000006
+	var precise_payload: Dictionary = Notebook.payload(precise_proposal)
+	var precise_saved: Dictionary = scalar_book.save_proposal(precise_proposal,"Full-precision airbrush parameter")
+	var precise_read: Dictionary = scalar_book.find(str(precise_payload.get("id","")))
+	check(precise_payload.ok and precise_saved.ok and precise_read.ok,"full-precision continuous values survive a separate durable notebook entry")
+	check(precise_read.ok and precise_read.entry.proposal.stages[0].operations[3].density==precise_proposal.stages[0].operations[3].density,"saved scalar precision does not silently change seeded procedural geometry")
+	var bad_scalar: Dictionary = scalar_proposal.duplicate(true)
+	bad_scalar.stages[0].operations[0].width = 1.25
+	check(not Notebook.payload(bad_scalar).ok,"fractional width refuses before integer canonicalization")
+	bad_scalar = scalar_proposal.duplicate(true)
+	bad_scalar.stages[0].operations[1].radius = INF
+	check(not Notebook.payload(bad_scalar).ok,"nonfinite radius refuses before integer canonicalization")
+	bad_scalar = scalar_proposal.duplicate(true)
+	bad_scalar.stages[0].operations[3].seed = 2147483648
+	check(not Notebook.payload(bad_scalar).ok,"seed outside the native integer bound refuses rather than changing procedural geometry")
+	bad_scalar = scalar_proposal.duplicate(true)
+	bad_scalar.stages[0].operations[3].density = 1.25
+	check(not Notebook.payload(bad_scalar).ok,"out-of-range continuous parameters retain the native primitive refusal")
+	bad_scalar = scalar_proposal.duplicate(true)
+	bad_scalar.stages[0].operations[3].hardness = true
+	check(not Notebook.payload(bad_scalar).ok,"boolean continuous parameters are not silently coerced into native scalars")
+	bad_scalar = scalar_proposal.duplicate(true)
+	bad_scalar.stages[0].operations[0].width = 0
+	check(not Notebook.payload(bad_scalar).ok,"zero line width uses the existing native primitive refusal")
+	bad_scalar = scalar_proposal.duplicate(true)
+	bad_scalar.stages[0].operations[1].radius = -1
+	check(not Notebook.payload(bad_scalar).ok,"negative circle radius uses the existing native primitive refusal")
+	bad_scalar = scalar_proposal.duplicate(true)
+	var excessive_points: Array = []
+	for index: int in 70: excessive_points.append([index,8])
+	bad_scalar.stages[0].operations[2].points = excessive_points
+	check(not Notebook.payload(bad_scalar).ok,"notebook keeps the ordinary expanded native-operation budget for polylines")
 	var raw_saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(session.notebook.path))
 	check(raw_saved.keys().size()==2 and raw_saved.entries[0].keys().size()==4,"persisted notebook envelope has no capture, receipt or permission fields")
 	check(not raw_saved.entries[0].proposal.has("source") and not raw_saved.entries[0].proposal.has("policy_digest") and not raw_saved.entries[0].proposal.has("approval"),"saved payload cannot restore native or external authority")
@@ -137,6 +195,24 @@ func run() -> void:
 	check(not retire_armed.value and not session.busy() and panel.executor.batch_sequence==manual_batch and source()==initial_source,"Stop during plan-retirement audit prevents a separate stage from resuming after cancellation")
 	review = session.review_remaining_plan()
 	if not check(review.get("ok",false),"separate-stage cancellation retains a reusable finite plan"): finish(); return
+	# Switching from a reviewed native plan to a model request retires that
+	# review first. Stop in that audit must not restart context capture afterward.
+	var request_retire_count := FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_plan_retired"')
+	var request_retire_armed := {"value":true}
+	var stop_request_retirement := func() -> void:
+		if request_retire_armed.value and FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_plan_retired"') > request_retire_count:
+			request_retire_armed.value = false
+			session.stop("Owner cancelled while retiring a plan for model-request preparation")
+	panel.provider.traffic_changed.connect(stop_request_retirement)
+	var request_native_before: int = panel.executor.batch_sequence
+	session.request("discuss","This cancelled preflight must not restart observation.",session.brief,view.context_options())
+	panel.provider.traffic_changed.disconnect(stop_request_retirement)
+	for tick: int in 3: await process_frame
+	check(not request_retire_armed.value and session.workflow_state=="cancelled" and session.capture_id<0 and not session.busy(),"Stop during request preflight remains Cancelled without restarting native context capture")
+	check(panel.executor.batch_sequence==request_native_before and source()==initial_source and dispatches==0 and not server.is_connection_available(),"cancelled request retirement grants no provider or native work")
+	check(session.compiled.proposal_digest==initial_digest and not session.stale,"cancelled request preflight retains reusable prior geometry")
+	review = session.review_remaining_plan()
+	if not check(review.get("ok",false),"finite review recovers after cancelled model-request preflight"): finish(); return
 	var count_before := FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_plan_authorized"')
 	var cancel_armed := {"value":true}
 	var cancel_audit := func() -> void:
@@ -427,6 +503,7 @@ func run() -> void:
 	check(not view.plan_review_button.visible,"Structured retains deliberate per-stage presentation")
 	# Owner first-use route through the real Offline examples control, not
 	# manual fixture admission: example -> save -> review -> approve -> verify.
+	check(view.workflow_picker.is_visible_in_tree() and not view.workflow_picker.disabled,"owner-menu workflow selector is actually visible and enabled")
 	view.workflow_picker.select(1)
 	view.workflow_picker.item_selected.emit(1)
 	var menu_region := Rect2i(512,0,192,160)
@@ -437,6 +514,7 @@ func run() -> void:
 	for index: int in view.examples.item_count:
 		if str(view.examples.get_item_metadata(index))=="revised_arcology": menu_index = index
 	if not check(menu_index>0 and view.examples.get_item_text(menu_index)=="Terraced arcology study","owner-menu route discovers the shipped Terraced arcology example"): finish(); return
+	check(view.examples.is_visible_in_tree() and not view.examples.disabled,"Offline examples selector is visible and enabled for the owner")
 	var menu_source := source()
 	var menu_generation: int = session.proposal_generation
 	view.examples.select(menu_index)
@@ -447,18 +525,27 @@ func run() -> void:
 	check(source()==menu_source and dispatches==0 and not server.is_connection_available(),"example discovery, capture and preview create zero native writes and zero model traffic")
 	view.notebook_button.pressed.emit()
 	view.notebook_name.text = "Terraced arcology owner-route geometry"
+	check(view.notebook_save.is_visible_in_tree() and not view.notebook_save.disabled,"owner-menu notebook Save control is visible and enabled")
 	view.notebook_save.pressed.emit()
 	var menu_saved: Dictionary = session.notebook.read()
 	var menu_entry := ""
 	for entry: Dictionary in menu_saved.get("entries",[]):
 		if str(entry.label)=="Terraced arcology owner-route geometry": menu_entry = str(entry.id)
+	if not menu_saved.ok or menu_entry.is_empty():
+		var failed_labels: Array[String] = []
+		for entry: Dictionary in menu_saved.get("entries",[]): failed_labels.append(str(entry.label))
+		print("ART_NOTEBOOK_SAVE_STATE ",JSON.stringify({"read_error":menu_saved.get("error",""),"message":view.notebook_message.text,
+			"save_disabled":view.notebook_save.disabled,"displayed_digest":view._displayed_digest,"current_digest":session.compiled.proposal_digest,
+			"entry_labels":failed_labels}))
 	check(menu_saved.ok and not menu_entry.is_empty() and source()==menu_source,"actual Save displayed proposal control stores reusable arcology geometry before construction")
 	view.notebook_dialog.get_ok_button().pressed.emit()
+	check(view.plan_review_button.is_visible_in_tree() and not view.plan_review_button.disabled,"owner-menu finite review control is visible and enabled")
 	view.plan_review_button.pressed.emit()
 	check(view.plan_dialog.visible and session.plan_sequence.snapshot().state=="reviewed" and source()==menu_source,"actual remaining-plan review presents the example without native authority")
 	check(view.plan_review_text.text.contains("Build three receding terraces") and view.plan_review_text.text.contains("Connect terraces with visible supports") and view.plan_review_text.text.contains("Give the upper tier a distinct profile"),"first-use finite review shows all three meaningful arcology stage titles")
 	await frame("05-art-menu-arcology-review")
 	var menu_receipts: int = session.receipts.size()
+	check(view.plan_dialog.get_ok_button().is_visible_in_tree() and not view.plan_dialog.get_ok_button().disabled,"owner-menu finite approval is a visible enabled confirmation control")
 	view.plan_dialog.get_ok_button().pressed.emit()
 	check(session.plan_sequence.snapshot().active and session.running_batch<0,"actual finite-dialog confirmation grants only its bounded remaining arcology plan")
 	await until(settled,"actual-menu arcology completes three guarded stages and native readbacks")
@@ -481,11 +568,15 @@ func run() -> void:
 		"stage_ids":menu_stage_ids.duplicate(),"verified_receipts":session.receipts.size()-menu_receipts,"material_sha256":menu_hash,
 		"changed_by_stage":menu_changes,"total_acknowledged_changed":menu_total_changed,"model_requests":dispatches,
 		"evidence_kind":"actual shipped control signals, native capture, native admissions and per-stage readback; no model inference"}
+	var checked_passages := 0
 	for guard: Rect2i in session.proposal_policy.protected:
 		var inside := menu_region.intersection(guard)
 		if inside.has_area():
+			checked_passages += 1
 			var passage := await observe(inside)
 			check(passage.materials.count(0)==passage.materials.size(),"actual menu construction leaves its declared protected passage empty")
+	check(checked_passages>0,"actual owner-menu proposal supplies at least one in-region protected passage for readback")
+	owner_menu_result.protected_regions_checked = checked_passages
 	await frame("06-art-menu-arcology-verified")
 	view.undo_button.pressed.emit()
 	await until(settled,"owner-menu final-stage Undo retires")
@@ -504,6 +595,7 @@ func run() -> void:
 	view.notebook_list.item_selected.emit(saved_index)
 	view.notebook_alignment.select(0)
 	var menu_reuse_source := source()
+	check(view.notebook_reuse.is_visible_in_tree() and not view.notebook_reuse.disabled,"owner-menu notebook Reuse control is visible and enabled")
 	view.notebook_reuse.pressed.emit()
 	await until(func() -> bool: return not session.busy(),"actual notebook Reuse control observes and previews the installed arcology")
 	check(session.stage_index==0 and session.preview_result.ok and session.preview_result.predicted_changed==0 and source()==menu_reuse_source,"owner-menu saved reuse is a fresh zero-change proposal with no native write")
