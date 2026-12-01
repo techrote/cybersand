@@ -620,7 +620,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 mass[base + ly] = material == Material::Water ? static_cast<std::int32_t>(cell.state_a_value())
                                   : material == Material::Empty ? 0 : material == Material::Oil ? oil_lid : -1;
 #if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
-                has_water_mass |= mass[base + ly] > 0;
+                has_water_mass = has_water_mass || mass[base + ly] > 0;
 #endif
                 flags[base + ly] = meta[static_cast<std::size_t>(ly) * static_cast<std::size_t>(size)] & WaveChunk::kFull;
             }
