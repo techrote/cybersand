@@ -1,0 +1,1455 @@
+{
+  "schema_version": 1,
+  "mission": "MACHINERY-LAB-001",
+  "captured_utc": "2026-12-01T02:21:04.997448+00:00",
+  "disposition": "RESEARCH_DRAFT_HOLD",
+  "physical_owner_acceptance": false,
+  "purpose": "Scoped mechanical comparisons for principal review; no global speed ranking.",
+  "units": {
+    "length": "cell",
+    "mass": "authored model mass, not calibrated SI",
+    "timings": "millisecond",
+    "missing": null
+  },
+  "timing_scopes": {
+    "native_command": "Native transfer only; no Rapier; sanitizer/O2 build and host recorded separately.",
+    "rapier_space_step": "Internal timer around space_step only; excludes transform gathering, query flush and state refresh.",
+    "bridge_step": "Whole bridge.step including space_step, transform gathering, query flush and state refresh; excludes control/native material.",
+    "control_plus_bridge": "Component advance, optional boom advance and whole bridge.step; excludes percentile summaries/native material/rendering.",
+    "coupled_step": "Runtime transaction through native material, occupancy/coupling, terrain sync, Rapier and completion; excludes outer telemetry/rendering/history publication after internal timer."
+  },
+  "comparison_rules": [
+    "No cross-scope, cross-host, cross-revision or sanitizer/release ranking. Local cloud host identity was not recorded across executor restarts.",
+    "Matched cable run has common geometry/excitation but segmented cable adds 0.16 mass and different compliance. No randomized repeated timing benchmark exists.",
+    "Recovery/runtime use nearest-rank quantiles; C uses sorted[min(n-1,floor(n*q))], refreshed every 60 ticks. Short final summaries may lag up to 59 ticks.",
+    "Do not subtract percentiles to infer phase cost or pool independent quantiles. Contacts remain null when unmeasured.",
+    "Registered bodies may include a frozen reaction frame; static terrain and sampled wheels are outside these counts."
+  ],
+  "evidence": {
+    "recovery": {
+      "path": "docs/research/machinery-lab-001/evidence/recovery/recovery-final.json",
+      "sha256": "3e50c839890b355525962d07713284f80e4d91daaa58d12709e958018dd45793",
+      "qualification": "Independent lane source/runtime-bound pass; checkpoint 789f9e27; not full final-repository qualification",
+      "blob": "0d3f087d8d50066eea40502192560941fc5a013b"
+    },
+    "scenarios": {
+      "path": "docs/research/machinery-lab-001/evidence/recovery/recovery-scenarios-final.json",
+      "sha256": "85e0eac6c7c2153c4095ced389038b3e3976eaf6d47bc4ca46c0fa510d59dc26",
+      "qualification": "Same frozen lane binding"
+    },
+    "supports": {
+      "path": "docs/research/machinery-lab-001/evidence/recovery/recovery-supports-final.json",
+      "sha256": "888bb23f3a677e549ee2ee2b67775dfdd9500dbaaf2ad67afb646033079595d9",
+      "qualification": "Inherited physical support witness; lane source/runtime binding"
+    },
+    "binding": {
+      "path": "docs/research/machinery-lab-001/evidence/recovery/receipt.json",
+      "sha256": "1399ff6db1ab50203e6494256b8ded6479ade04bfd6077c9b3ddab9b230946d5",
+      "qualification": "Exact lane file/runtime/artifact hash receipt"
+    },
+    "cranes": {
+      "path": "docs/research/machinery-lab-001/evidence/cranes/crane-recovered.json",
+      "sha256": "15751debc3e89691b72918cd0d27290c4103d9f9cc94a573fd7ae8be6ad5f90c",
+      "qualification": "Prior-source development evidence; fixture persistence changed later; no per-run native binary hash receipt",
+      "blob": "f8e96632a374103244e7c11857f358831d2c3000"
+    },
+    "ballast": {
+      "path": "docs/research/machinery-lab-001/evidence/cranes/ballast-soak-final.json",
+      "sha256": "53bc813c0fb349cc7ff283c5afc2dc821e0862c646cd8d32aebfb12e4b01a3f7",
+      "qualification": "Prior-source development evidence; no per-run native binary hash receipt",
+      "blob": "14e8647a7d098d343560e7d9906b8109742a3d7b",
+      "reported_run_source_sha256": {
+        "godot/scripts/machinery_lab/crane_fixture.gd": "fa77074adf9a4c2497ae8c20fee39a1230bd796b9162cc4599092392cdc385e5",
+        "godot/tests/machinery_lab/ballast_stability_soak.gd": "61d747beabaf080c7ac5a8e351bd678ab249e79eb9df0c58b540acc70443bdf8"
+      }
+    },
+    "soak": {
+      "path": "docs/research/machinery-lab-001/evidence/integration/coupled-soak-second.json",
+      "sha256": "e9f9a08168ba60b425b62a00d8dca388d8d5f194397843dc7823a77de8a51604",
+      "terminal_prefix": "MACHINERY_SOAK",
+      "qualification": "Completed local development log; full executed source snapshot not bound by this log",
+      "raw_log_basename": "coupled-soak-second.log",
+      "raw_log_sha256": "d9fe0de6bfb86d406b1ab1331ac4b6b7b2ce232e122891a042fdf875b0de4786",
+      "receipt": "docs/research/machinery-lab-001/evidence/integration/development-receipt.json"
+    },
+    "ui_negative": {
+      "path": "docs/research/machinery-lab-001/evidence/integration/ui-work-first.json",
+      "sha256": "878b520361324a65c89d4562306daa1df5c090993b43b39aa7564da9ec207f8d",
+      "terminal_prefix": "MACHINERY_UI_SMOKE",
+      "qualification": "Failed headless work witness; not graphical acceptance",
+      "raw_log_basename": "ui-work-first.log",
+      "raw_log_sha256": "5759c2b6f833216cd7615c8fa7c521315d6ad17aacf2a644bbefb1daafb28569",
+      "receipt": "docs/research/machinery-lab-001/evidence/integration/development-receipt.json"
+    },
+    "native_o2": {
+      "path": "docs/research/machinery-lab-001/evidence/hosted-components/native-o2-qualification.json",
+      "sha256": "a18e7778544296e630e5964eb756d82cb907820bd8d4e785d3ef1295eda0bbf4",
+      "qualification": "Exact-checkout hosted native-only campaign",
+      "source_commit": "1cf8d060187bb120eb15c3d0c1abf02b0a605233",
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      },
+      "build_variant": "o2",
+      "binary_sha256": "f23266bb9fab5f9191aec37b0d06f29aae701a47536a36fbb987543e8569984e",
+      "workflow_run": "46555571829",
+      "workflow_artifact_id": 15443263612,
+      "artifact_zip_sha256": "20f1b59266bf72de4f7fc30f331df0c92dabea33958e6bd305b3bd9c0b2e4e5f",
+      "receipt": "docs/research/machinery-lab-001/evidence/hosted-components/receipt.json"
+    },
+    "native_sanitize": {
+      "path": "docs/research/machinery-lab-001/evidence/hosted-components/native-sanitize-qualification.json",
+      "sha256": "57bd92eff9b51f446d014ddb2b8f1da021656d66f4c7c9bc5041c5e946199d5c",
+      "qualification": "Exact-checkout hosted native-only campaign",
+      "source_commit": "1cf8d060187bb120eb15c3d0c1abf02b0a605233",
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      },
+      "build_variant": "sanitize",
+      "binary_sha256": "92c173b70045291cdba23b36ef08b4ad80566247e48d929e18285785e2f39f2d",
+      "workflow_run": "46555571829",
+      "workflow_artifact_id": 15443133402,
+      "artifact_zip_sha256": "f4925a1009db4af3bcd36d703981f0d05445c4ef8dbd46282bba1b0be9202cad",
+      "receipt": "docs/research/machinery-lab-001/evidence/hosted-components/receipt.json"
+    },
+    "ui_positive": {
+      "path": "docs/research/machinery-lab-001/evidence/integration/ui-work-fourth.json",
+      "sha256": "5e91ca322282db0b8d0fdb2757dc88e380991968444f53448708f8a1d459b070",
+      "qualification": "Completed headless development work/reconstruction witness; no rendered captures or final-source/runtime receipt",
+      "terminal_prefix": "MACHINERY_UI_SMOKE",
+      "raw_log_basename": "ui-work-fourth.log",
+      "raw_log_sha256": "419904b08fde69d8b5dc98f95ebe72b6a425856bf128860337d20412dd6fce72",
+      "receipt": "docs/research/machinery-lab-001/evidence/integration/development-receipt.json"
+    },
+    "blade_probe": {
+      "path": "docs/research/machinery-lab-001/evidence/integration/blade-probe-samples.json",
+      "sha256": "d170d19341855c225a6078b17eba6a983f5793afbf1b18de8e1e41da54bfdcf3",
+      "qualification": "Diagnostic sampled blade/body poses and proposed native commands; not full-source qualification",
+      "raw_log_basename": "blade-probe.log",
+      "raw_log_sha256": "592e087e2065dad85a6669dde64d7fa74fbe4e05739a2743fdbf8847a6f13e95",
+      "receipt": "docs/research/machinery-lab-001/evidence/integration/development-receipt.json"
+    },
+    "blade_probe_raised": {
+      "path": "docs/research/machinery-lab-001/evidence/integration/blade-probe-raised-samples.json",
+      "sha256": "9f13676933652053ad4344cdb54bea8b6ba561114524570c7f692472ab9f4526",
+      "qualification": "Separate diagnostic after raised-blade preparation; its protocol is not the final UI schedule",
+      "raw_log_basename": "blade-probe-raised.log",
+      "raw_log_sha256": "276d640af7924ed2b7d8775c7cf765dd5cd73fa70d8a50caf3f2425cc058930b",
+      "receipt": "docs/research/machinery-lab-001/evidence/integration/development-receipt.json"
+    }
+  },
+  "tables": {
+    "native_commands": {
+      "columns": [
+        "variant",
+        "commands",
+        "transfers",
+        "p95_ms",
+        "p99_ms",
+        "checks",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "o2",
+          2122,
+          10960,
+          0.0010220000000000001,
+          0.004907,
+          10683,
+          "native_o2#/results/0/completion"
+        ],
+        [
+          "sanitize",
+          2122,
+          10960,
+          0.019409,
+          0.076173,
+          10683,
+          "native_sanitize#/results/0/completion"
+        ]
+      ],
+      "timing_scope": "native_command",
+      "registered_bodies": 0,
+      "joints": 0,
+      "contacts": null
+    },
+    "passive_cables": {
+      "columns": [
+        "case",
+        "bodies",
+        "joints",
+        "peak_cable_contacts",
+        "samples",
+        "bridge_p95_ms",
+        "bridge_p99_ms",
+        "max_pin_gap_cells",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "direct",
+          1,
+          0,
+          null,
+          600,
+          0.081,
+          0.182,
+          null,
+          "recovery#/rows/6"
+        ],
+        [
+          "line",
+          1,
+          0,
+          null,
+          600,
+          0.068,
+          0.086,
+          null,
+          "recovery#/rows/7"
+        ],
+        [
+          "segmented_4",
+          5,
+          5,
+          0,
+          600,
+          0.082,
+          0.107,
+          0.64321905374527,
+          "recovery#/rows/8"
+        ],
+        [
+          "segmented_8",
+          9,
+          9,
+          0,
+          600,
+          0.142,
+          0.324,
+          0.665406942367554,
+          "recovery#/rows/9"
+        ],
+        [
+          "segmented_12",
+          13,
+          13,
+          0,
+          600,
+          0.138,
+          0.303,
+          0.673713803291321,
+          "recovery#/rows/10"
+        ]
+      ],
+      "timing_scope": "bridge_step",
+      "notes": "600 matched-excitation ticks. Contacts describe segmented links only; direct contact peaks unmeasured."
+    },
+    "dynamic_cables": {
+      "columns": [
+        "case",
+        "bodies",
+        "joints",
+        "samples",
+        "bridge_p95_ms",
+        "bridge_p99_ms",
+        "control_bridge_p95_ms",
+        "control_bridge_p99_ms",
+        "final_separation_cells",
+        "momentum_residual",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "dynamic_direct",
+          2,
+          0,
+          240,
+          0.097,
+          0.193,
+          0.139,
+          0.234,
+          16.0539932250977,
+          0.0,
+          "recovery#/rows/0"
+        ],
+        [
+          "dynamic_line",
+          2,
+          0,
+          240,
+          0.086,
+          0.136,
+          0.129,
+          0.189,
+          16.0539932250977,
+          0.0,
+          "recovery#/rows/1"
+        ]
+      ],
+      "timing_scope": [
+        "bridge_step",
+        "control_plus_bridge"
+      ]
+    },
+    "supports": {
+      "columns": [
+        "case",
+        "bodies",
+        "joints",
+        "final_foot_contacts",
+        "steady_contact_ticks",
+        "steady_window_ticks",
+        "mean_abs_tilt_rad",
+        "max_abs_tilt_rad",
+        "positive_foot_actuator_load",
+        "wheel_support_estimate",
+        "p95_ms",
+        "p99_ms",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "retracted",
+          7,
+          8,
+          2,
+          120,
+          120,
+          0.36812361056606,
+          0.397851884365082,
+          1344.15159741262,
+          2201.32230631113,
+          null,
+          null,
+          "supports#/rows/0"
+        ],
+        [
+          "deployed",
+          7,
+          8,
+          4,
+          120,
+          120,
+          0.0345235606965919,
+          0.0357848107814789,
+          3314.39713747051,
+          202.431077690919,
+          null,
+          null,
+          "supports#/rows/1"
+        ],
+        [
+          "front_support_removed",
+          7,
+          8,
+          0,
+          0,
+          120,
+          0.982624420523644,
+          1.03948187828064,
+          0.0,
+          6.50860768333077,
+          null,
+          null,
+          "supports#/rows/2"
+        ]
+      ],
+      "timing_scope": null,
+      "notes": "No percentile timings recorded. Actual foot contacts; wheel support is a model estimate. Six-mass payload;300 settle+720 loaded ticks per case."
+    },
+    "isolated_components": {
+      "columns": [
+        "case",
+        "bodies",
+        "joints",
+        "final_component_contacts",
+        "samples",
+        "control_bridge_p95_ms",
+        "control_bridge_p99_ms",
+        "max_limit_error",
+        "max_axis_error_cells",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "telescope",
+          2,
+          2,
+          0,
+          720,
+          0.099,
+          0.215,
+          0.0,
+          0.0003204345703125,
+          "cranes#/rows/0"
+        ],
+        [
+          "ballast",
+          2,
+          2,
+          0,
+          720,
+          0.091,
+          0.207,
+          0.0,
+          0.0001373291015625,
+          "cranes#/rows/1"
+        ],
+        [
+          "turret_azimuth",
+          2,
+          1,
+          0,
+          720,
+          0.102,
+          0.216,
+          2.21729278560012e-06,
+          0.000102359066659119,
+          "cranes#/rows/2"
+        ],
+        [
+          "turret_elevation",
+          2,
+          1,
+          0,
+          720,
+          0.097,
+          0.129,
+          0.0,
+          0.000110032691736706,
+          "cranes#/rows/3"
+        ]
+      ],
+      "timing_scope": "control_plus_bridge",
+      "notes": "Frozen frame included; final published summary 720 samples."
+    },
+    "crane_payloads": {
+      "columns": [
+        "mass",
+        "size_cells",
+        "com_x",
+        "bodies",
+        "attached_joints",
+        "released_joints",
+        "contacts",
+        "samples",
+        "control_bridge_p95_ms",
+        "control_bridge_p99_ms",
+        "lift_cells",
+        "hook_gap_cells",
+        "hold_error_rad",
+        "saturated_ticks",
+        "hook_lt2",
+        "hold_lt0_15",
+        "evidence"
+      ],
+      "rows": [
+        [
+          0.5,
+          [
+            4.0,
+            4.0
+          ],
+          0.0,
+          5,
+          4,
+          3,
+          null,
+          660,
+          0.149,
+          0.164,
+          13.5821838378906,
+          0.00175336701795459,
+          0.0114459171063358,
+          0,
+          true,
+          true,
+          "cranes#/rows/6"
+        ],
+        [
+          1.0,
+          [
+            6.0,
+            4.19999980926514
+          ],
+          1.5,
+          5,
+          4,
+          3,
+          null,
+          660,
+          0.172,
+          0.357,
+          13.0302886962891,
+          0.0010803610784933,
+          0.024854187832936,
+          0,
+          true,
+          true,
+          "cranes#/rows/7"
+        ],
+        [
+          4.0,
+          [
+            12.0,
+            8.39999961853027
+          ],
+          -4.0,
+          5,
+          4,
+          3,
+          null,
+          660,
+          0.188,
+          0.364,
+          10.0349884033203,
+          0.0163786169141531,
+          0.0726401733544987,
+          0,
+          true,
+          true,
+          "cranes#/rows/8"
+        ],
+        [
+          12.0,
+          [
+            20.0,
+            14.0
+          ],
+          7.0,
+          5,
+          4,
+          3,
+          null,
+          660,
+          0.124,
+          0.202,
+          10.8222808837891,
+          0.913437068462372,
+          0.971339923564615,
+          391,
+          true,
+          false,
+          "cranes#/rows/9"
+        ],
+        [
+          40.0,
+          [
+            28.0,
+            19.6000003814697
+          ],
+          -10.0,
+          5,
+          4,
+          3,
+          null,
+          660,
+          0.161,
+          0.216,
+          0.750946044921875,
+          2.43237805366516,
+          0.641876245538393,
+          600,
+          false,
+          false,
+          "cranes#/rows/10"
+        ]
+      ],
+      "timing_scope": "control_plus_bridge",
+      "notes": "Frozen frame included.600 attached+90 released ticks; published 660 sample summary includes 600 attached+60 released. Attached joints=3 arm+1 payload pin; final 3 joint count measured. Mass, dimensions and COM vary together."
+    },
+    "ballast_stability": {
+      "columns": [
+        "protocol",
+        "bodies",
+        "joints",
+        "pedestal_contact_ticks",
+        "loaded_ticks",
+        "samples",
+        "control_bridge_p95_ms",
+        "control_bridge_p99_ms",
+        "peak_tilt_rad",
+        "late_mean_tilt_rad",
+        "peak_lt0_15",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "prepared_inward",
+          4,
+          5,
+          720,
+          720,
+          1020,
+          0.113,
+          0.177,
+          0.00774288317188621,
+          0.00010857361927871,
+          true,
+          "ballast#/rows/0"
+        ],
+        [
+          "prepared_outward",
+          4,
+          5,
+          93,
+          720,
+          1020,
+          0.148,
+          0.223,
+          3.14121985435486,
+          3.14011638760567,
+          false,
+          "ballast#/rows/1"
+        ],
+        [
+          "cold_loaded_inward",
+          4,
+          5,
+          720,
+          720,
+          720,
+          0.119,
+          0.23,
+          0.214483514428139,
+          0.000108329549645229,
+          false,
+          "ballast#/rows/2"
+        ]
+      ],
+      "timing_scope": "control_plus_bridge",
+      "notes": "Prepared matched pair changes only counterweight direction. Cold-loaded protocol is a separate negative case."
+    },
+    "loaded_components": {
+      "columns": [
+        "case",
+        "bodies",
+        "joints",
+        "maximum_component_contacts",
+        "ticks",
+        "timing_samples",
+        "control_bridge_p95_ms",
+        "control_bridge_p99_ms",
+        "max_hook_gap_cells",
+        "max_limit_error",
+        "max_effort",
+        "attachment_retained",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "telescope",
+          3,
+          3,
+          0,
+          30000,
+          3600,
+          0.126,
+          0.301,
+          0.125854596495628,
+          0.04217529296875,
+          171.104232788086,
+          true,
+          "ballast#/rows/4"
+        ],
+        [
+          "turret_elevation",
+          3,
+          2,
+          0,
+          30000,
+          3600,
+          0.099,
+          0.17,
+          0.139231294393539,
+          0.00283653736114498,
+          7736.57632524159,
+          true,
+          "ballast#/rows/5"
+        ]
+      ],
+      "timing_scope": "control_plus_bridge",
+      "notes": "Two-mass independent payload; last 3600 of 30000 steps; fixed frame."
+    },
+    "recovery_objectives": {
+      "columns": [
+        "case",
+        "bodies",
+        "joints",
+        "chassis_contact_steps",
+        "operation_ticks",
+        "samples",
+        "bridge_p95_ms",
+        "bridge_p99_ms",
+        "powered_displacement_cells",
+        "control_displacement_cells",
+        "powered_angle_rad",
+        "max_tension",
+        "objective_passed",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "ditch",
+          1,
+          0,
+          838,
+          900,
+          900,
+          0.081,
+          0.165,
+          [
+            123.713562011719,
+            -95.2577819824219
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          -0.562448561191559,
+          2792.41837715949,
+          true,
+          "scenarios#/rows/0"
+        ],
+        [
+          "steep_slope",
+          1,
+          0,
+          900,
+          900,
+          900,
+          0.095,
+          0.335,
+          [
+            103.588180541992,
+            -120.391883850098
+          ],
+          [
+            -71.7760162353516,
+            78.6907653808594
+          ],
+          -0.573082804679871,
+          2227.16757045763,
+          true,
+          "scenarios#/rows/1"
+        ],
+        [
+          "stuck_proxy",
+          1,
+          0,
+          900,
+          900,
+          900,
+          0.097,
+          0.24,
+          [
+            115.382125854492,
+            -4.30708312988281
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          -0.394525706768036,
+          2052.09280303233,
+          true,
+          "scenarios#/rows/2"
+        ],
+        [
+          "partial_rollover",
+          1,
+          0,
+          838,
+          900,
+          900,
+          0.07,
+          0.095,
+          [
+            106.950637817383,
+            -81.7510375976562
+          ],
+          [
+            -2.36975860595703,
+            0.87249755859375
+          ],
+          -1.56979405879974,
+          2206.38099330593,
+          false,
+          "scenarios#/rows/3"
+        ],
+        [
+          "mud_like_resistance_proxy",
+          1,
+          0,
+          771,
+          900,
+          900,
+          0.07,
+          0.117,
+          [
+            115.666687011719,
+            -5.65890502929688
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          -0.546888053417206,
+          4039.17413226278,
+          true,
+          "scenarios#/rows/4"
+        ]
+      ],
+      "timing_scope": "bridge_step",
+      "notes": "Matched settled start; dt 1/60; opposing-force proxies are not soil laws."
+    },
+    "coupled_lifetimes_and_fleet": {
+      "columns": [
+        "model_or_case",
+        "lifetime",
+        "ticks",
+        "max_bodies",
+        "max_joints",
+        "max_reported_contacts",
+        "samples",
+        "rapier_p95_ms",
+        "rapier_p99_ms",
+        "coupled_p95_ms",
+        "coupled_p99_ms",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "excavator",
+          0,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.156,
+          0.342,
+          1.778,
+          3.009,
+          "soak#/rows/0"
+        ],
+        [
+          "terraformer",
+          1,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          0.143,
+          0.422,
+          1.432,
+          2.352,
+          "soak#/rows/1"
+        ],
+        [
+          "atlas",
+          2,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.202,
+          1.041,
+          2.475,
+          5.244,
+          "soak#/rows/2"
+        ],
+        [
+          "proteus",
+          3,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          0.153,
+          1.555,
+          1.408,
+          3.497,
+          "soak#/rows/3"
+        ],
+        [
+          "excavator",
+          4,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.172,
+          0.622,
+          2.083,
+          3.817,
+          "soak#/rows/4"
+        ],
+        [
+          "terraformer",
+          5,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          0.171,
+          0.581,
+          1.761,
+          3.335,
+          "soak#/rows/5"
+        ],
+        [
+          "atlas",
+          6,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.179,
+          0.422,
+          2.096,
+          4.001,
+          "soak#/rows/6"
+        ],
+        [
+          "proteus",
+          7,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          0.135,
+          0.347,
+          1.329,
+          2.976,
+          "soak#/rows/7"
+        ],
+        [
+          "excavator",
+          8,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.159,
+          0.496,
+          1.956,
+          3.466,
+          "soak#/rows/8"
+        ],
+        [
+          "terraformer",
+          9,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          0.143,
+          0.434,
+          1.461,
+          2.736,
+          "soak#/rows/9"
+        ],
+        [
+          "atlas",
+          10,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.197,
+          1.258,
+          2.512,
+          3.853,
+          "soak#/rows/10"
+        ],
+        [
+          "proteus",
+          11,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          0.138,
+          0.388,
+          1.381,
+          2.331,
+          "soak#/rows/11"
+        ],
+        [
+          "excavator",
+          12,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.182,
+          0.379,
+          2.184,
+          3.596,
+          "soak#/rows/12"
+        ],
+        [
+          "terraformer",
+          13,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          0.15,
+          0.337,
+          1.663,
+          3.194,
+          "soak#/rows/13"
+        ],
+        [
+          "atlas",
+          14,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.197,
+          1.001,
+          2.572,
+          4.531,
+          "soak#/rows/14"
+        ],
+        [
+          "proteus",
+          15,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          0.137,
+          0.342,
+          1.249,
+          2.772,
+          "soak#/rows/15"
+        ],
+        [
+          "excavator",
+          16,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.169,
+          0.682,
+          1.925,
+          3.579,
+          "soak#/rows/16"
+        ],
+        [
+          "terraformer",
+          17,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          0.15,
+          0.591,
+          1.543,
+          3.401,
+          "soak#/rows/17"
+        ],
+        [
+          "atlas",
+          18,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.253,
+          2.319,
+          2.62,
+          5.476,
+          "soak#/rows/18"
+        ],
+        [
+          "proteus",
+          19,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          0.145,
+          0.768,
+          1.387,
+          3.739,
+          "soak#/rows/19"
+        ],
+        [
+          "four_cranes_sixteen_payloads",
+          null,
+          2400,
+          40,
+          28,
+          141,
+          2400,
+          0.704,
+          3.517,
+          13.483,
+          24.809,
+          "soak#/rows/20"
+        ]
+      ],
+      "timing_scope": [
+        "rapier_space_step",
+        "coupled_step"
+      ],
+      "notes": "Last 4096 of 6000 samples per lifetime; all 2400 fleet samples."
+    },
+    "headless_ui_work": {
+      "columns": [
+        "case",
+        "bodies",
+        "joints",
+        "peak_reported_contacts",
+        "peak_cargo_cells",
+        "deposited_cells",
+        "pushed_cells",
+        "peak_tension",
+        "tether_frames",
+        "hook_frames",
+        "payload_lift_cells",
+        "actuator_span",
+        "saved",
+        "reconstructed",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "excavator",
+          6,
+          7,
+          4,
+          29,
+          29,
+          0,
+          0.0,
+          0,
+          0,
+          null,
+          null,
+          true,
+          true,
+          "ui_positive#/rows/0"
+        ],
+        [
+          "bulldozer",
+          2,
+          1,
+          2,
+          0,
+          0,
+          50,
+          0.0,
+          0,
+          0,
+          null,
+          null,
+          true,
+          true,
+          "ui_positive#/rows/1"
+        ],
+        [
+          "recovery",
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1113.86737063364,
+          780,
+          0,
+          null,
+          null,
+          true,
+          true,
+          "ui_positive#/rows/2"
+        ],
+        [
+          "crane",
+          7,
+          8,
+          10,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          420,
+          15.159301757813012,
+          null,
+          true,
+          true,
+          "ui_positive#/rows/3"
+        ],
+        [
+          "engineering",
+          3,
+          2,
+          2,
+          0,
+          0,
+          105,
+          0.0,
+          0,
+          0,
+          null,
+          null,
+          true,
+          true,
+          "ui_positive#/rows/4"
+        ],
+        [
+          "telescope",
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          null,
+          34.0,
+          true,
+          true,
+          "ui_positive#/rows/5"
+        ],
+        [
+          "ballast",
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          null,
+          36.0001678466797,
+          true,
+          true,
+          "ui_positive#/rows/6"
+        ],
+        [
+          "turret_azimuth",
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          null,
+          2.041679501533504,
+          true,
+          true,
+          "ui_positive#/rows/7"
+        ],
+        [
+          "turret_elevation",
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0,
+          null,
+          2.050578534603117,
+          true,
+          true,
+          "ui_positive#/rows/8"
+        ]
+      ],
+      "timing_scope": null,
+      "notes": "Positive mechanical work and restoration witness, not a timing comparison. Different specimens use different workloads and sample counts. Headless: no rendered capture or owner-feel qualification."
+    }
+  },
+  "acceptance": [
+    {
+      "mechanism": "endpoint tension",
+      "positive": "Finite endpoints; force<=installed cap, positive motor power<=cap; isolated momentum residual<0.01; stale owner/support refuses before force.",
+      "negative": "Weak cable applies<=1000 and releases on third overload step. Empty-space/cross-space setup refuses.",
+      "decision": "PRODUCTION_CANDIDATE_WITHIN_ENVELOPE",
+      "evidence": [
+        "recovery#/rows/4",
+        "recovery#/rows/11",
+        "binding"
+      ]
+    },
+    {
+      "mechanism": "segmented cable",
+      "positive": "Finite 600 step reference; pin gap<3 cells; invalid support/World retires all owned topology.",
+      "negative": "No rated force/reel oracle or routing advantage established.",
+      "decision": "REFERENCE",
+      "evidence": [
+        "recovery#/rows/8",
+        "recovery#/rows/9",
+        "recovery#/rows/10"
+      ]
+    },
+    {
+      "mechanism": "supports",
+      "positive": "Deployed mean|tilt|<retracted and positive foot load increases>50.",
+      "negative": "Support removal increases max|tilt|>0.03 and loses front contact.",
+      "decision": "PRODUCTION_CANDIDATE_RIGID_FOOTING",
+      "evidence": [
+        "supports#/rows/0",
+        "supports#/rows/1",
+        "supports#/rows/2"
+      ]
+    },
+    {
+      "mechanism": "crane loads",
+      "positive": "Tested 0.5/1/4 mass combinations: hook<2 cells, mean hold error<0.15 rad, lift>2 cells, torque<=60000.001.",
+      "negative": "12 mass fails holding;40 mass fails holding and hook despite finite states.",
+      "decision": "CANDIDATE_TESTED_SMALL_LOADS_REJECT_OVERLOADS",
+      "evidence": [
+        "cranes#/rows/6",
+        "cranes#/rows/7",
+        "cranes#/rows/8",
+        "cranes#/rows/9",
+        "cranes#/rows/10"
+      ]
+    },
+    {
+      "mechanism": "trim",
+      "positive": "Prepared inward peak<0.15 rad and<45%of outward; real pedestal contact.",
+      "negative": "Outward tips>0.35 rad; cold-loaded inward peak>0.15 rad despite late mean<0.02 rad.",
+      "decision": "EXPERIMENTAL_PREPARATION_REQUIRED",
+      "evidence": [
+        "ballast#/rows/0",
+        "ballast#/rows/1",
+        "ballast#/rows/2"
+      ]
+    },
+    {
+      "mechanism": "loaded telescope/elevation",
+      "positive": "30000 steps each, finite/attached; effort<=per-step cap+0.001; hook<2 cells; limit<1 cell telescope or<0.12 rad elevation;3600 sample cap.",
+      "negative": "Fixed-frame results do not establish mobile-crane stability or discrete-energy power bounds.",
+      "decision": "PRODUCTION_CANDIDATE_COMPONENT_ENVELOPE",
+      "evidence": [
+        "ballast#/rows/4",
+        "ballast#/rows/5"
+      ]
+    },
+    {
+      "mechanism": "rollover",
+      "positive": "Objective: final|angle|<=0.7 rad and>=0.35 rad improvement vs unpowered.",
+      "negative": "Measured 1.569794 rad fails upright requirement despite haul/lift.",
+      "decision": "REJECT_THIS_AUTOMATIC_SELF_RIGHTING_STRATEGY",
+      "evidence": [
+        "scenarios#/rows/3"
+      ]
+    },
+    {
+      "mechanism": "coupled capacity",
+      "positive": "20 lifetimes,120000 ticks,60 reconstructions,2400 fleet ticks; exact 40 body roster and no invalid samples.",
+      "negative": "Fleet coupled p99=24.809 ms exceeds illustrative 16.667 ms 60Hz whole-step budget; no target-hardware claim.",
+      "decision": "EXPERIMENTAL_CAPACITY_REFERENCE",
+      "evidence": [
+        "soak#/rows/20"
+      ]
+    },
+    {
+      "mechanism": "UI blade work",
+      "positive": "Actual moved native cells>0.",
+      "negative": "First run records 0 pushed cells and fails; requests or finite motion cannot replace material work.",
+      "decision": "RETAIN_FAILED_ATTEMPT_WITH_SEPARATE_SUCCESSFUL_HEADLESS_DEVELOPMENT_REPEAT",
+      "evidence": [
+        "ui_negative#/rows/1",
+        "ui_positive#/rows/1",
+        "ui_positive#/rows/4"
+      ]
+    }
+  ],
+  "root_log_review": {
+    "ui": {
+      "status": "FAILED_ATTEMPT_RETAINED",
+      "checks": 27,
+      "failures": [
+        "bulldozer: physical blade actually moves native material",
+        "all nine graphical specimens operated and reconstructed"
+      ],
+      "finding": "The unprepared probe recorded chassis x109.6741 and blade tip (138.0589,356.5769) at tick360, no grade proposals and zero moved cells. The old profile began at x148; the initial 345-level and later 351-level runs were unreachable in the unprepared state. The later actual actuator preparation and reachable grade corrected the work failure.",
+      "diagnostic_evidence": [
+        "blade_probe",
+        "blade_probe_raised"
+      ]
+    },
+    "soak": {
+      "status": "COMPLETED_DEVELOPMENT",
+      "checks": 605,
+      "ticks": 120000,
+      "reconstructions": 60,
+      "additional_fleet_ticks": 2400,
+      "peak_godot_static_bytes": 59165662,
+      "memory_scope": "Godot tracked static allocations; not process RSS or a complete native leak proof",
+      "retired_body_count_scope": "75 final-lifetime bodies; replacement identity assertions are additional checks."
+    },
+    "ui_positive": {
+      "status": "COMPLETED_HEADLESS_DEVELOPMENT",
+      "checks": 179,
+      "rows": 9,
+      "failures": [],
+      "headless": true,
+      "captures": 0,
+      "owner_physically_qualified": false,
+      "source_scope": "Original log records engine/backend and work results but does not bind an exact executed full source snapshot or native binary. Source inspection and diagnostic logs are separate evidence.",
+      "correction": "Actual blade target input -0.35 for first90 ticks, brake through tick119, then drive/tool and return; profile spans x110..420 at y351. No teleport or relaxed positive-work predicate.",
+      "reconstruction": "Every specimen refuses a malformed schema without replacing its current owner, then reconstructs a valid saved state and advances.",
+      "evidence": "ui_positive"
+    }
+  }
+}

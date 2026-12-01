@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-11-28",
+  "reviewed": "2026-12-01",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
     "operations/ramcache-strata-integration.md",
@@ -208,7 +208,14 @@
     "systems/pixeltanks-equipment.md",
     "operations/pixeltanks-evaluation.md",
     "systems/pixeltanks-mobility.md",
-    "operations/pixeltanks-owner-checklist.md"
+    "operations/pixeltanks-owner-checklist.md",
+    "systems/machinery-lab.md",
+    "operations/machinery-lab.md",
+    "research/machinery-lab-001/README.md",
+    "research/machinery-lab-001/excavation.md",
+    "research/machinery-lab-001/recovery.md",
+    "research/machinery-lab-001/cranes-and-articulated-tools.md",
+    "research/machinery-lab-001/comparative-evaluator.md"
   ],
   "navigation": [
     "README.md",
