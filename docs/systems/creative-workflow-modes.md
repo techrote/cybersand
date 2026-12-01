@@ -199,8 +199,9 @@ change after its ordered predecessors. The selected lens does not select a nativ
 execution target or grant approval. A valid current capture, owning proposal
 generation and matching executable input are required. Earlier revisions and
 changed native source cannot supply a current overlay. The stage-lens cache holds at most
-nine copied region planes (9 MiB at the maximum capture size), returns detached
-before/after arrays and excludes those planes from provider disclosure, preview
+nine copied region planes (9 MiB at the maximum capture size). This is additional
+cache storage, not total Art working memory; the existing capture, projection and
+overlay copies have separate bounds. The cache returns detached before/after arrays and excludes those planes from provider disclosure, preview
 result dictionaries, receipts and saved proposals. Stop clears the visible overlay;
 a refused or cancelled projection retires its stage-lens cache. These views reuse the existing
 overlay and exact projection; they are not a second rasterizer or native result.
@@ -309,8 +310,53 @@ would remain advisory. A positive score cannot grant source ownership, alter
 protected regions, approve material changes or claim verification. A revised
 proposal would require new native validation and fresh construction approval.
 
-Mock-only experiments can exercise finite role turns, cancellation, stale evidence,
-duplicate replies, hostile judge recommendations and budget exhaustion without
-credentials or external requests. Genuine artistic judgement, safe live spending
-and autonomous refinement are unqualified and inactive. No automatic live cycle
-is implied by the Rapid prototype name.
+The first experiment must bind an explicitly injected mock transport with no
+fallback to a configured live provider or credential lookup. Missing mock
+responses, an unknown role, or an unexpected endpoint fail closed. Mock successes
+remain labelled simulated model output; they never establish native execution,
+billing, human preference or genuine artistic judgement.
+
+The creator/judge handoff needs a host-owned envelope containing session and role,
+request and attempt IDs, proposal revision, capture and policy identities, and the
+exact preview or image identity supplied to that turn. These identities come from
+the request owner, not from identifiers echoed in model text. A duplicate, late,
+cross-session or wrong-role reply may be retained for inspection but cannot replace
+the active proposal, reopen a cancelled operation or judge a newer revision using
+older evidence. Findings from another World state are historical observations.
+
+A role configuration, session budget or positive judge score is not disclosure
+permission. Every external turn would still require its own reviewed, one-shot
+owner authorization for that exact destination and content under the existing
+request owner. Neither model may authorize the other model's request. A future
+proposal to authorize a broader external cycle would need a separately activated
+contract and qualification; this mission supplies no such permission. Reserve the
+bounded request attempt and maximum allowed usage before dispatch. Cancellation,
+timeout or unknown final usage cannot imply a refund, a free retry or available
+spending capacity; retain that uncertainty and stop the cycle.
+
+A suggested revision remains a draft until the existing proposal owner admits it.
+It cannot edit the commands, capture, bounds or projection of an approved sequence
+in place, overwrite a newer owner correction, or insert work between its stages.
+Accepting a revision requires ending any active operation through its ordinary
+Stop/acknowledgement boundary, then fresh compilation, complete preview and new
+construction approval. Judge findings distinguish aesthetic advice, an owner
+decision and a hard native conflict. None can certify protected access, physical
+stability or actor traversal.
+
+For the later #790 wizard, persist only descriptive intent and reusable typed
+drafts. On reopening, derive current capabilities and next actions from the owning
+session and actual source; never reload a pending request permit, native grant,
+verified-state label or automatic continuation. Preserve the separate Review
+context/Approve and send and construction-review boundaries even when the wizard
+reduces navigation. Architecture's per-stage capability remains explicit. A wizard
+must not silently expand a selected region, change protection or replace a refusal
+with automatic repair.
+
+Mock-only qualification should cover wrong-role and stale-revision replies,
+duplicate attempts, cancellation followed by a late response, mismatched image or
+capture provenance, hostile judge recommendations, missing mocks without live
+fallback, exhausted or uncertain usage, and owner edits while a judge is pending.
+The existing native proposal/compiler/executor tests remain separate evidence.
+These are handoff requirements, not implemented creator/judge behavior. Genuine
+artistic judgement, safe live spending and autonomous refinement remain unqualified
+and inactive; the Rapid prototype mode does not activate a live cycle.
