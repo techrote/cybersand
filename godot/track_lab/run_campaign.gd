@@ -69,7 +69,8 @@ func _experiment(architecture: String, scenario: Dictionary) -> Dictionary:
 	for tick: int in range(int(scenario.ticks)):
 		if not str(last.get("fault","")).is_empty(): break
 		if tick == int(scenario.damage_tick): fixture.model.damage(str(scenario.damage))
-		if scenario.profile == "disturb" and tick == 300: fixture.disturb(Vector2(0,180),300.0)
+		var scripted_event: Dictionary = Scenarios.event(str(scenario.profile),tick)
+		if not scripted_event.is_empty(): fixture.disturb(scripted_event.impulse,float(scripted_event.spin))
 		last = fixture.advance(Scenarios.command(str(scenario.profile),tick))
 		completed += 1
 		var position: Vector2 = last.position
@@ -113,7 +114,7 @@ func _experiment(architecture: String, scenario: Dictionary) -> Dictionary:
 	for id: int in body_ids: survivors += int(is_instance_id_valid(id))
 	if survivors != 0: failures.append(architecture+"/"+str(scenario.id)+": leaked body nodes")
 	for key: String in ["slip_abs_mean","command_speed_error_abs_mean","contact_continuity","suspension_saturation_fraction","solver_contacts_mean"]: aggregate[key] /= maxi(completed,1)
-	aggregate.merge({"case":scenario.id,"scenario":Portable.value(scenario),"input_schedule":Scenarios.schedule(str(scenario.profile),int(scenario.ticks)),"terrain_geometry":terrain_geometry,"config":config,"initial_assembly":initial,"outcome":"fault" if not fault.is_empty() else ("cleared" if clear_tick >= 0 else "incomplete"),"fault":fault,"completed_ticks":completed,"construction_us":construction_us,"destruction_us":destruction_us,"body_nodes_surviving":survivors,"distance":final_position.x-origin.x,"average_speed":aggregate.travel_distance/maxf(completed*Fixture.DT,Fixture.DT),"traversal_seconds":null if clear_tick < 0 else clear_tick*Fixture.DT,"final":Portable.value(last),"mechanics_us":_stats(mechanics),"solver_us":_stats(solver),"total_tick_us":_stats(totals),"checkpoints":checkpoints,"final_diagnostics":final_diagnostics,"footprint_sample":sample_rows,"trace_stride_ticks":6,"trace":trace,"trace_sha256":JSON.stringify(trace).sha256_text()})
+	aggregate.merge({"case":scenario.id,"scenario":Portable.value(scenario),"input_schedule":Scenarios.schedule(str(scenario.profile),int(scenario.ticks)),"scripted_events":Portable.value(Scenarios.events(str(scenario.profile))),"terrain_geometry":terrain_geometry,"config":config,"initial_assembly":initial,"outcome":"fault" if not fault.is_empty() else ("cleared" if clear_tick >= 0 else "incomplete"),"fault":fault,"completed_ticks":completed,"construction_us":construction_us,"destruction_us":destruction_us,"body_nodes_surviving":survivors,"distance":final_position.x-origin.x,"average_speed":aggregate.travel_distance/maxf(completed*Fixture.DT,Fixture.DT),"traversal_seconds":null if clear_tick < 0 else clear_tick*Fixture.DT,"final":Portable.value(last),"mechanics_us":_stats(mechanics),"solver_us":_stats(solver),"total_tick_us":_stats(totals),"checkpoints":checkpoints,"final_diagnostics":final_diagnostics,"footprint_sample":sample_rows,"trace_stride_ticks":6,"trace":trace,"trace_sha256":JSON.stringify(trace).sha256_text()})
 	return aggregate
 
 func _stats(values: PackedFloat64Array) -> Dictionary:

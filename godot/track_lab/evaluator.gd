@@ -276,7 +276,7 @@ func _build_ui() -> void:
 		var button: Button = _button(str(item[0]), _apply_damage.bind(str(item[1])))
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		damage_grid.add_child(button)
-	damage.add_child(_button("Upward disturbance", _disturb))
+	damage.add_child(_button("Campaign disturbance", _disturb))
 	damage.add_child(_button("Repair by fresh reset", _schedule_reset))
 	_status = _label("Preparing common fixture…", 14, CYAN)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -410,8 +410,9 @@ func _process(delta: float) -> void:
 		var count: int = 0
 		while _accumulator >= Fixture.DT and count < 8:
 			_last_command = _manual_command() if _manual.button_pressed else Scenarios.command(_selected(_profile), _elapsed)
-			if not _manual.button_pressed and _selected(_profile) == "disturb" and _elapsed == 300:
-				_fixture.disturb(Vector2(0, -120), 220)
+			var scripted_event: Dictionary = {} if _manual.button_pressed else Scenarios.event(_selected(_profile),_elapsed)
+			if not scripted_event.is_empty():
+				_fixture.disturb(scripted_event.impulse,float(scripted_event.spin))
 			var row: Dictionary = _fixture.advance(_last_command)
 			_elapsed += 1
 			_accumulator -= Fixture.DT
@@ -459,10 +460,11 @@ func _apply_damage(kind: String) -> void:
 
 func _disturb() -> void:
 	if not is_instance_valid(_fixture) or not _fixture.initialized: return
-	_fixture.disturb(Vector2(0, -120), 220)
+	var disturbance: Dictionary = Scenarios.event("disturb",300)
+	_fixture.disturb(disturbance.impulse,float(disturbance.spin))
 	_paused = false
 	_update_pause()
-	_status.text = "Applied bounded upward impulse and pitch impulse.\nObserve contact recovery and suspension saturation."
+	_status.text = "Applied campaign impulse: downward 180, pitch 300.\nObserve contact recovery and suspension saturation."
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return

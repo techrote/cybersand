@@ -58,5 +58,20 @@ static func schedule(profile: String, ticks: int) -> Array[Dictionary]:
 			previous = current
 	return result
 
+## Non-control inputs share one source between the campaign and graphical scene.
+## Positive Y is downward in the side-profile fixture.
+static func event(profile: String, tick: int) -> Dictionary:
+	if profile == "disturb" and tick == 300:
+		return {"impulse":Vector2(0,180),"spin":300.0}
+	return {}
+
+static func events(profile: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if profile == "disturb":
+		var disturbance: Dictionary = event(profile,300)
+		disturbance["at_tick"] = 300
+		result.append(disturbance)
+	return result
+
 static func _case(id: String, course: String, profile: String, ticks: int) -> Dictionary:
 	return {"id":id,"course":course,"profile":profile,"ticks":ticks,"settle_ticks":180,"material":"rock","overrides":{},"damage":"","damage_tick":-1}
