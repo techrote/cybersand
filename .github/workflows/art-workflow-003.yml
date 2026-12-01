@@ -6,6 +6,7 @@ on:
       - 'godot/**'
       - 'tools/ci/run_creative_workflow_003.py'
       - 'tools/ci/test_creative_workflow_003.py'
+      - 'tools/ci/report_creative_workflow_003.py'
       - 'tools/package_creative_workflow_003.py'
       - 'docs/operations/art-architecture-workflow-003-evaluation.md'
       - 'docs/systems/creative-workflow-modes.md'
@@ -30,6 +31,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Resolve the selected application tree
+        id: source_identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -84,6 +92,15 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical
+      - name: Recheck original logs and bounded workflow frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            extra=(--include-logs --frame-limit 8 --frame-case test_art_workflow_extension --frame-case test_art_workflow_mode_comparison --frame-case test_architecture_assembly_workflow)
+          fi
+          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}"
       - name: Checkout pristine packaging source
         if: runner.os == 'Windows'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -140,6 +157,8 @@ jobs:
 
   windows-source:
     name: Windows keyless source
+    outputs:
+      application_tree: ${{ steps.source_identity.outputs.tree }}
     runs-on: windows-2022
     timeout-minutes: 360
     steps:
@@ -149,6 +168,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Resolve the selected application tree
+        id: source_identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -203,6 +229,15 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: python tools/ci/run_creative_workflow_003.py --godot "$GODOT_EXE" --output evidence/workflow-displayed --graphical
+      - name: Recheck original logs and bounded workflow frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            extra=(--include-logs --frame-limit 8 --frame-case test_art_workflow_extension --frame-case test_art_workflow_mode_comparison --frame-case test_architecture_assembly_workflow)
+          fi
+          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}"
       - name: Checkout pristine packaging source
         if: runner.os == 'Windows'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -299,6 +334,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Extracted displayed campaign failed' }
           python tools/package_creative_workflow_003.py verify --output .
           if ($LASTEXITCODE -ne 0) { throw 'Immutable payload changed during qualification' }
+      - name: Recheck independent original evidence and frames
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/headless/summary.json" --summary "$env:EVIDENCE/displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --include-logs --frame-limit 8 --frame-case test_art_workflow_extension --frame-case test_art_workflow_mode_comparison --frame-case test_architecture_assembly_workflow
+          if ($LASTEXITCODE -ne 0) { throw 'Independent original evidence replay failed' }
       - name: Retain independent original receipts and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

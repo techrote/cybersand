@@ -21,6 +21,7 @@ GUIDE = "docs/operations/art-architecture-workflow-003-evaluation.md"
 EXTRA = (
     GUIDE, "docs/systems/creative-workflow-modes.md",
     "tools/package_creative_workflow_003.py", "tools/ci/run_creative_workflow_003.py",
+    "tools/ci/report_creative_workflow_003.py",
     # Retained verifier imports must resolve from the extracted installation,
     # including the build-time validators imported by its shared package code.
     "tools/ci/native_candidate_identity.py", "tools/ci/check_docs.py",
@@ -87,7 +88,11 @@ def build(args: argparse.Namespace) -> dict:
     identity.update({"programme": PROGRAMME, "workflow_guide": GUIDE,
                      "qualification_scope": "Targeted Art/Architecture keyless source campaign; independent extracted execution is a subsequent gate",
                      "owner_acceptance": "pending: genuine models, visual preference and physical Windows input",
-                     "whole_plan_authorization": False})
+                     "workflow_extension": "2026-12-01",
+                     "whole_plan_authorization": {"art": True, "architecture": False,
+                         "scope": "Explicit session-bound immutable remaining stages",
+                         "execution": "Incremental; fresh native admission and exact readback between stages",
+                         "provider_authority": False}})
     identity["files_sha256"] = {p.relative_to(output).as_posix(): retained.sha(p)
         for p in sorted(output.rglob("*")) if p.is_file() and p != output / retained.MANIFEST}
     (output / retained.MANIFEST).write_text(json.dumps(identity, indent=2, sort_keys=True) + "\n", encoding="utf-8")

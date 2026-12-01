@@ -26,14 +26,20 @@ WINDOWS_RUNTIME_PATHS = frozenset((
     "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
     "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
 ))
+LINUX_RUNTIME_PATHS = frozenset((
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+))
 HEADLESS = (
-    "test_creative_workflow_policy", "test_art_authoring_proposal",
+    "test_creative_workflow_policy", "test_creative_plan_review",
+    "test_art_authoring_proposal",
     "test_art_creative_cohort",
     "test_art_owned_transport", "test_art_collaboration_authority",
     "test_art_collaboration_session", "test_art_collaboration_workspace",
     "test_art_panel_ui",
     "test_art_architecture_workbench", "test_art_workflow_recovery",
-    "test_art_workflow_reentrancy",
+    "test_art_workflow_reentrancy", "test_art_workflow_extension",
+    "test_art_workflow_mode_comparison",
     "test_architecture_controls",
     "test_architecture_workflow_controls", "test_architecture_stage_plan",
     "test_architecture_stage_modules", "test_architecture_connections",
@@ -42,6 +48,7 @@ HEADLESS = (
     "test_art_undo", "test_architecture_workflow_003",
     "test_art_request_admission", "test_art_session_log",
     "test_art_history_receipt_identity", "test_art_provider_failure_lifecycle",
+    "test_architecture_assembly_recipes", "test_architecture_assembly_workflow",
 )
 DISPLAYED = (
     "test_art_collaboration_workspace", "test_art_collaboration_session",
@@ -49,6 +56,8 @@ DISPLAYED = (
     "test_art_workflow_recovery",
     "test_architecture_controls",
     "test_architecture_workflow_003", "test_art_architecture_workbench",
+    "test_art_workflow_extension", "test_art_workflow_mode_comparison",
+    "test_architecture_assembly_workflow",
 )
 ERRORS = re.compile(r"SCRIPT ERROR:|Parse Error:|Failed to load script|Failed loading resource:|Error loading resource:")
 
@@ -193,7 +202,9 @@ def main() -> int:
         profile.mkdir()
         env = dict(os.environ, APPDATA=str(profile), LOCALAPPDATA=str(profile / "local"),
                    XDG_DATA_HOME=str(profile), CYBERSAND_SOURCE_REVISION=source["commit"],
-                   CYBERSAND_TEST_ARTIFACT_DIR=str(case_dir), WB_ART_COLLAB_UI_EVIDENCE=str(case_dir),
+                   CYBERSAND_TEST_ARTIFACT_DIR=str(case_dir),
+                   WB_ART_WORKFLOW_EXTENSION_EVIDENCE=str(case_dir),
+                   ARCHITECTURE_ASSEMBLY_WORKFLOW_DIR=str(case_dir), WB_ART_COLLAB_UI_EVIDENCE=str(case_dir),
                    WB_ART_WORKFLOW_EVIDENCE=str(case_dir), ARCHITECTURE_WORKFLOW_003_DIR=str(case_dir),
                    ARCHITECTURE_WORKFLOW_MODES="rapid,guided,structured")
         command = [str(engine), "--path", str(ROOT / "godot"), "--audio-driver", "Dummy"]
@@ -205,7 +216,9 @@ def main() -> int:
             command.append("--headless")
         command += ["--script", "res://tests/" + name + ".gd"]
         # Retain generous per-process watchdogs; these are not performance gates.
-        timeout = 1200 if name in ("test_art_undo", "test_architecture_workflow_003") else 600
+        timeout = 1200 if name in ("test_art_undo", "test_architecture_workflow_003",
+                                   "test_art_workflow_extension", "test_art_workflow_mode_comparison",
+                                   "test_architecture_assembly_workflow") else 600
         record = {"name": name, "command": command, "watchdog_seconds": timeout,
                   "status": "running", "exit_code": None, "timed_out": False}
         began = time.monotonic()
@@ -237,6 +250,12 @@ def main() -> int:
         value["cases"].append(record)
         save()
         print(record["status"].upper(), name, record.get("error", ""), flush=True)
+        if record["status"] == "failed":
+            # Expose an original bounded tail while retaining the complete log.
+            with log.open("rb") as original_log:
+                original_log.seek(max(0, log.stat().st_size - 32768))
+                tail = original_log.read(32768).decode("utf-8", errors="replace")
+            print("WORKFLOW_FAILURE_LOG " + json.dumps({"case": name, "tail": tail}), flush=True)
     if args.package:
         package_identity(ROOT)
     else:

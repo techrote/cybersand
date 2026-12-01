@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools/ci"))
 import run_creative_workflow_003 as runner
 import package_creative_workflow_003 as package
+import report_creative_workflow_003 as evidence_report
 
 SOURCE = "a" * 40
 TREE = "b" * 40
@@ -302,6 +303,145 @@ class PackageInventoryTests(unittest.TestCase):
                 self.assertEqual(set(opened.namelist()), expected)
                 self.assertNotIn(b"PRIVATE UNIT TEST SENTINEL", b"".join(opened.read(name) for name in opened.namelist()))
             self.assertEqual(archive.with_suffix(".zip.sha256").read_text().split()[0], digest(archive.read_bytes()))
+
+
+
+class OriginalEvidenceReplayTests(unittest.TestCase):
+    """Adverse tooling controls; these fixtures do not execute a native World."""
+
+    def write_evidence(self, root: Path, graphical: bool = False) -> Path:
+        value = proof(graphical)
+        for case in value["cases"]:
+            directory = root / case["name"]
+            directory.mkdir()
+            (directory / "process.log").write_bytes(PROCESS.encode())
+            case["artifacts_sha256"] = {"process.log": digest(PROCESS.encode())}
+        path = root / "summary.json"
+        path.write_text(json.dumps(value), encoding="utf-8")
+        return path
+
+    def test_replays_complete_originals_and_source(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = self.write_evidence(Path(temp))
+            report, logs = evidence_report.read_summary(path, SOURCE, TREE)
+            self.assertEqual(report["case_count"], len(runner.HEADLESS))
+            self.assertEqual(report["checks"], len(runner.HEADLESS))
+            self.assertEqual(report["artifact_count"], len(runner.HEADLESS))
+            self.assertEqual(len(logs), len(runner.HEADLESS))
+            self.assertEqual(report["summary_sha256"], digest(path.read_bytes()))
+            self.assertEqual(logs[0]["utf8"], PROCESS)
+            with self.assertRaisesRegex(ValueError, "source"):
+                evidence_report.read_summary(path, "f" * 40, TREE)
+
+    def test_external_tree_and_complete_platform_runtime_are_required(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = self.write_evidence(Path(temp))
+            original = json.loads(path.read_text())
+            for platform_name in ("windows", "linux"):
+                value = deepcopy(original)
+                value["platform"] = platform_name
+                paths = (runner.WINDOWS_RUNTIME_PATHS if platform_name == "windows"
+                         else runner.LINUX_RUNTIME_PATHS)
+                value["runtime"]["payloads"] = {name: "d" * 64 for name in paths}
+                path.write_text(json.dumps(value), encoding="utf-8")
+                evidence_report.read_summary(path, SOURCE, TREE)
+                with self.assertRaisesRegex(ValueError, "tree"):
+                    evidence_report.read_summary(path, SOURCE, "f" * 40)
+                for field, replacement in (("payloads", {}), ("engine_sha256", "missing")):
+                    changed = deepcopy(value)
+                    changed["runtime"][field] = replacement
+                    path.write_text(json.dumps(changed), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        evidence_report.read_summary(path, SOURCE, TREE)
+
+    def test_export_bounds_refuse_before_reading_large_file(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "oversized"
+            path.write_bytes(b"12345")
+            with patch.object(Path, "open", side_effect=AssertionError("Must refuse from stat")):
+                with self.assertRaisesRegex(ValueError, "bounded"):
+                    evidence_report.bounded_read(path, 4)
+            self.assertEqual(evidence_report.bounded_read(path, 5), b"12345")
+
+    def test_original_log_and_reported_counts_cannot_diverge(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = self.write_evidence(root)
+            log = root / runner.HEADLESS[0] / "process.log"
+            log.write_bytes(PROCESS.replace("1 checks", "2 checks").encode())
+            with self.assertRaisesRegex(ValueError, "log changed"):
+                evidence_report.read_summary(path, SOURCE, TREE)
+            value = json.loads(path.read_text())
+            value["cases"][0]["log_sha256"] = digest(log.read_bytes())
+            value["cases"][0]["artifacts_sha256"]["process.log"] = digest(log.read_bytes())
+            path.write_text(json.dumps(value), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "assertions disagree"):
+                evidence_report.read_summary(path, SOURCE, TREE)
+
+    def test_missing_duplicate_partial_and_interrupted_cases_refuse(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = self.write_evidence(Path(temp))
+            original = json.loads(path.read_text())
+            changed = []
+            for rows in [original["cases"][:-1], original["cases"] + [original["cases"][0]]]:
+                item = deepcopy(original)
+                item["cases"] = rows
+                changed.append(item)
+            item = deepcopy(original)
+            item["status"] = "running"
+            changed.append(item)
+            item = deepcopy(original)
+            item["cases"][0]["timed_out"] = True
+            changed.append(item)
+            for value in changed:
+                path.write_text(json.dumps(value), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    evidence_report.read_summary(path, SOURCE, TREE)
+
+    def test_artifact_corruption_and_escape_refuse(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = self.write_evidence(root)
+            original = json.loads(path.read_text())
+            for name in ["../outside", "/outside", "C:/outside", "sub\\outside"]:
+                value = deepcopy(original)
+                value["cases"][0]["artifacts_sha256"][name] = "e" * 64
+                path.write_text(json.dumps(value), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    evidence_report.read_summary(path, SOURCE, TREE)
+            value = deepcopy(original)
+            value["cases"][0]["artifacts_sha256"]["process.log"] = "e" * 64
+            path.write_text(json.dumps(value), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "artifact changed"):
+                evidence_report.read_summary(path, SOURCE, TREE)
+
+    def test_original_frame_bytes_identity_and_bounds(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = self.write_evidence(root, True)
+            # A tiny static tooling fixture, not an application capture.
+            png = evidence_report.base64.b64decode(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVVcAAAAASUVORK5CYII=")
+            case_name = runner.DISPLAYED[0]
+            frame = root / case_name / "unit-fixture.png"
+            frame.write_bytes(png)
+            value = json.loads(path.read_text())
+            value["cases"][0]["artifacts_sha256"][frame.name] = digest(png)
+            path.write_text(json.dumps(value), encoding="utf-8")
+            report, _ = evidence_report.read_summary(path, SOURCE, TREE)
+            frames = evidence_report.frame_records(path, report, [case_name], 1)
+            self.assertEqual(len(frames), 1)
+            self.assertEqual(evidence_report.base64.b64decode(frames[0]["base64"]), png)
+            self.assertEqual(frames[0]["sha256"], digest(png))
+            self.assertEqual((frames[0]["width"], frames[0]["height"]), (1, 1))
+            self.assertEqual(evidence_report.frame_records(path, report, [case_name], 0), [])
+            with self.assertRaisesRegex(ValueError, "did not execute"):
+                evidence_report.frame_records(path, report, ["not-executed"], 1)
+            with self.assertRaises(ValueError):
+                evidence_report.frame_records(path, report, [case_name], 9)
+            frame.write_bytes(png + b"changed")
+            with self.assertRaisesRegex(ValueError, "Frame changed"):
+                evidence_report.frame_records(path, report, [case_name], 1)
 
 
 if __name__ == "__main__":
