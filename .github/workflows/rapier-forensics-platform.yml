@@ -4,11 +4,9 @@ on:
   push:
     branches: [research/rapier-backend-forensics-001]
     paths:
-      - '.github/workflows/rapier-forensics-platform.yml'
       - 'research/rapier-backend-forensics-001/ci_receipt.py'
       - 'research/rapier-backend-forensics-001/platform-capability/**/*.rs'
-      - 'research/rapier-backend-forensics-001/platform-capability/**/*.py'
-      - 'research/rapier-backend-forensics-001/platform-capability/**/*.mjs'
+      - 'research/rapier-backend-forensics-001/platform-capability/run_matrix.py'
       - 'research/rapier-backend-forensics-001/platform-capability/**/*.patch'
       - 'research/rapier-backend-forensics-001/platform-capability/**/Cargo.toml'
       - 'research/rapier-backend-forensics-001/platform-capability/**/Cargo.lock'
@@ -34,7 +32,9 @@ jobs:
         shell: pwsh
     steps:
       - name: Preserve source line endings
-        run: git config --global core.autocrlf false
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
@@ -71,7 +71,9 @@ jobs:
         shell: pwsh
     steps:
       - name: Preserve source line endings
-        run: git config --global core.autocrlf false
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false

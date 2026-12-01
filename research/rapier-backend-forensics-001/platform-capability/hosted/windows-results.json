@@ -1,0 +1,523 @@
+{
+  "schema": "cybersand-rapier-backend-platform-probe/v1",
+  "fixture_revision": "bounded-step-trace-v2",
+  "started_utc": "2026-12-01T02:08:19.984403+00:00",
+  "scope": "Raw Rapier kernel; no Godot integration or owner physical qualification",
+  "host": "Windows-2022Server-10.0.20348-SP0",
+  "ticks": 768,
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "RAYON_NUM_THREADS": "4"
+  },
+  "commands": [
+    {
+      "label": "rustc_version",
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.563,
+      "raw_output_sha256": "364fb62f89561f94b6c18f843eac781a4e38b3a2d368f81c5b0ee4b4a6e62bf4",
+      "raw_output_bytes": 212
+    },
+    {
+      "label": "cargo_version",
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.687,
+      "raw_output_sha256": "b07c2087b504569631f483d59648be9da240e2e1ad38a0174e2b5d6613a12b79",
+      "raw_output_bytes": 53
+    },
+    {
+      "label": "node_version",
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.016,
+      "raw_output_sha256": "ac5154df4d5f5b87834493e80bb5940cb66b5c14b59a7c4fc0910a112412b061",
+      "raw_output_bytes": 26
+    },
+    {
+      "label": "windows_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 600,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 149.156,
+      "raw_output_sha256": "2afa5fa92ea0cbdba12dcd0b3e3c5a16de6b027cbdd69e73cad82827165fcaef",
+      "raw_output_bytes": 3406
+    },
+    {
+      "label": "windows_deterministic_threads0_repeat0",
+      "argv": [
+        "D:\\a\\_temp\\rapier-platform\\work\\artifacts\\windows_deterministic.exe",
+        "768",
+        "0"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.063,
+      "raw_output_sha256": "0bbfa881cf9c599302b3c41afaa31ee34327a3f6a2a4f5dc26e6ed24f99be8c3",
+      "raw_output_bytes": 118193
+    },
+    {
+      "label": "windows_deterministic_threads0_repeat1",
+      "argv": [
+        "D:\\a\\_temp\\rapier-platform\\work\\artifacts\\windows_deterministic.exe",
+        "768",
+        "0"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.062,
+      "raw_output_sha256": "0bbfa881cf9c599302b3c41afaa31ee34327a3f6a2a4f5dc26e6ed24f99be8c3",
+      "raw_output_bytes": 118193
+    },
+    {
+      "label": "windows_parallel_deterministic_build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--features",
+        "parallel"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 600,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 107.203,
+      "raw_output_sha256": "c984a1a126bf467e8fdf671019cdf038a653e43d42a089a31c02683f3c12a63e",
+      "raw_output_bytes": 627
+    },
+    {
+      "label": "windows_parallel_deterministic_threads1_repeat0",
+      "argv": [
+        "D:\\a\\_temp\\rapier-platform\\work\\artifacts\\windows_parallel_deterministic.exe",
+        "768",
+        "1"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.093,
+      "raw_output_sha256": "83b22e90f431839674aa1ff98adf91ae82bb7ff7e6246f3734d9114d4a3f5b22",
+      "raw_output_bytes": 118196
+    },
+    {
+      "label": "windows_parallel_deterministic_threads1_repeat1",
+      "argv": [
+        "D:\\a\\_temp\\rapier-platform\\work\\artifacts\\windows_parallel_deterministic.exe",
+        "768",
+        "1"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.094,
+      "raw_output_sha256": "83b22e90f431839674aa1ff98adf91ae82bb7ff7e6246f3734d9114d4a3f5b22",
+      "raw_output_bytes": 118196
+    },
+    {
+      "label": "windows_parallel_deterministic_threads2_repeat0",
+      "argv": [
+        "D:\\a\\_temp\\rapier-platform\\work\\artifacts\\windows_parallel_deterministic.exe",
+        "768",
+        "2"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.11,
+      "raw_output_sha256": "f9e682694e9a4d63a529fccc0316b81d04867b95bf577d60d762269223c6da66",
+      "raw_output_bytes": 118198
+    },
+    {
+      "label": "windows_parallel_deterministic_threads2_repeat1",
+      "argv": [
+        "D:\\a\\_temp\\rapier-platform\\work\\artifacts\\windows_parallel_deterministic.exe",
+        "768",
+        "2"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.109,
+      "raw_output_sha256": "3e9cd314e0a81e352b2cea1423129ab1938d92910cdb65b46ada1410585dc122",
+      "raw_output_bytes": 118198
+    },
+    {
+      "label": "windows_parallel_deterministic_threads4_repeat0",
+      "argv": [
+        "D:\\a\\_temp\\rapier-platform\\work\\artifacts\\windows_parallel_deterministic.exe",
+        "768",
+        "4"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.156,
+      "raw_output_sha256": "47271bb41a54de86f5d66e0c16542cd2058123089be02dfd61cedfd0da35f3ea",
+      "raw_output_bytes": 118198
+    },
+    {
+      "label": "windows_parallel_deterministic_threads4_repeat1",
+      "argv": [
+        "D:\\a\\_temp\\rapier-platform\\work\\artifacts\\windows_parallel_deterministic.exe",
+        "768",
+        "4"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 0.156,
+      "raw_output_sha256": "0e555bbdec65f4d10b59c53731fe5b86dff2be15dd4f5ffc6b1dbf1882ae31e9",
+      "raw_output_bytes": 118198
+    },
+    {
+      "label": "reject_determinism_simd8",
+      "argv": [
+        "cargo",
+        "check",
+        "--locked",
+        "--features",
+        "simd8",
+        "--lib"
+      ],
+      "rustflags": "",
+      "cargo_build_jobs": 1,
+      "profile_overrides": {},
+      "timeout_seconds": 600,
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_seconds": 36.766,
+      "raw_output_sha256": "dc73afc981537d991bcb5b857776487f4dc612a9938a4094a113fd399eb94471",
+      "raw_output_bytes": 1915,
+      "diagnostic_head": "   Compiling autocfg v1.5.1\n   Compiling proc-macro2 v1.0.107\n   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling syn v2.0.119\n    Checking bytemuck v1.25.2\n    Checking safe_arch v1.2.0\n    Checking approx v0.5.1\n   Compiling matrixmultiply v0.3.11\n    Checking foldhash v0.2.0\n    Checking wide v1.7.1\n   Compiling syn v3.0.10\n    Checking num-integer v0.1.47\n    Checking num-complex v0.4.6\n    Checking rawpointer v0.2.1\n   Compiling serde_core v1.0.229\n    Checking equivalent v1.0.3\n    Checking simba v0.10.2\n    Checking num-rational v0.4.2\n    Checking glam v0.33.12\n   Compiling nalgebra-macros v0.3.0\n   Compiling thiserror v2.0.21\n    Checking allocator-api2 v0.2.22\n    Checking typenum v1.20.1\n    Checking nalgebra v0.35.0\n    Checking hashbrown v0.16.1\n   Compiling thiserror-impl v2.0.21\n    Checking hashbrown v0.17.2\n    Checking log v0.4.35\n    Checking robust v1.2.0\n    Checking smallvec v1.16.6\n    Checking spade v2.15.1\n    Checking ena v0.14.4\n    Checking indexmap v2.14.2\n    Checking glamx v0.3.1\n   Compiling num-derive v0.5.1\n   Compiling profiling-procmacros v1.0.18\n    Checking ordered-float v5.5.1\n    Checking bitflags v2.13.2\n    Checking downcast-rs v2.0.2\n    Checking arrayvec v0.7.9\n    Checking either v1.19.0\n    Checking slab v0.4.12\n    Checking parry2d v0.31.1\nerror: 8-lanes SIMD cannot be enabled when the `enhanced-determinism` feature is also enabled because it breaks cross-platform determinism.\n  --> C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\parry2d-0.31.1\\src\\lib.rs:27:1\n   |\n27 | / core::compile_error!(\n28 | |     \"8-lanes SIMD cannot be enabled when the `enhanced-determinism` feature is also enabled because it breaks cross-plat",
+      "diagnostic_tail": "   Compiling autocfg v1.5.1\n   Compiling proc-macro2 v1.0.107\n   Compiling libm v0.2.16\n   Compiling num-traits v0.2.19\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling syn v2.0.119\n    Checking bytemuck v1.25.2\n    Checking safe_arch v1.2.0\n    Checking approx v0.5.1\n   Compiling matrixmultiply v0.3.11\n    Checking foldhash v0.2.0\n    Checking wide v1.7.1\n   Compiling syn v3.0.10\n    Checking num-integer v0.1.47\n    Checking num-complex v0.4.6\n    Checking rawpointer v0.2.1\n   Compiling serde_core v1.0.229\n    Checking equivalent v1.0.3\n    Checking simba v0.10.2\n    Checking num-rational v0.4.2\n    Checking glam v0.33.12\n   Compiling nalgebra-macros v0.3.0\n   Compiling thiserror v2.0.21\n    Checking allocator-api2 v0.2.22\n    Checking typenum v1.20.1\n    Checking nalgebra v0.35.0\n    Checking hashbrown v0.16.1\n   Compiling thiserror-impl v2.0.21\n    Checking hashbrown v0.17.2\n    Checking log v0.4.35\n    Checking robust v1.2.0\n    Checking smallvec v1.16.6\n    Checking spade v2.15.1\n    Checking ena v0.14.4\n    Checking indexmap v2.14.2\n    Checking glamx v0.3.1\n   Compiling num-derive v0.5.1\n   Compiling profiling-procmacros v1.0.18\n    Checking ordered-float v5.5.1\n    Checking bitflags v2.13.2\n    Checking downcast-rs v2.0.2\n    Checking arrayvec v0.7.9\n    Checking either v1.19.0\n    Checking slab v0.4.12\n    Checking parry2d v0.31.1\nerror: 8-lanes SIMD cannot be enabled when the `enhanced-determinism` feature is also enabled because it breaks cross-platform determinism.\n  --> C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\parry2d-0.31.1\\src\\lib.rs:27:1\n   |\n27 | / core::compile_error!(\n28 | |     \"8-lanes SIMD cannot be enabled when the `enhanced-determinism` feature is also enabled because it breaks cross-platform deter...\n29 | | );\n   | |_^\n\nerror: could not compile `parry2d` (lib) due to 1 previous error\n"
+    }
+  ],
+  "artifacts": {
+    "windows_deterministic": {
+      "bytes": 1672192,
+      "gzip9_bytes": 836185,
+      "sha256": "e3be49c62a7841f69fd713233574f38f6f3f949b10ddd8a5f4bf53213e0bb0e2"
+    },
+    "windows_parallel_deterministic": {
+      "bytes": 2014720,
+      "gzip9_bytes": 961621,
+      "sha256": "778221574ecfc2693674a56c2176716c96d6f8fd9a47da29bce6ecfbfbcd6179"
+    }
+  },
+  "runs": {
+    "windows_deterministic_threads0_repeat0": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 2972,
+      "reallocations": 609,
+      "peak_live_bytes": 779400,
+      "live_bytes_after_drop": 167,
+      "first_64_tick_allocations": 693,
+      "last_64_tick_allocations": 257,
+      "configured_threads": 0,
+      "parallel_compiled": 0,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 0,
+      "explicit_pool_status": 0,
+      "trace_receipt": {
+        "file": "windows_deterministic_threads0_repeat0.trace.json",
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+        "bytes": 117873,
+        "ticks": 768,
+        "valid_and_matches_final_digest": true
+      }
+    },
+    "windows_deterministic_threads0_repeat1": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 2972,
+      "reallocations": 609,
+      "peak_live_bytes": 779400,
+      "live_bytes_after_drop": 167,
+      "first_64_tick_allocations": 693,
+      "last_64_tick_allocations": 257,
+      "configured_threads": 0,
+      "parallel_compiled": 0,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 0,
+      "explicit_pool_status": 0,
+      "trace_receipt": {
+        "file": "windows_deterministic_threads0_repeat1.trace.json",
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+        "bytes": 117873,
+        "ticks": 768,
+        "valid_and_matches_final_digest": true
+      }
+    },
+    "windows_parallel_deterministic_threads1_repeat0": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 9443,
+      "reallocations": 5702,
+      "peak_live_bytes": 791606,
+      "live_bytes_after_drop": 7264,
+      "first_64_tick_allocations": 1218,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 1,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1,
+      "trace_receipt": {
+        "file": "windows_parallel_deterministic_threads1_repeat0.trace.json",
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+        "bytes": 117873,
+        "ticks": 768,
+        "valid_and_matches_final_digest": true
+      }
+    },
+    "windows_parallel_deterministic_threads1_repeat1": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 9443,
+      "reallocations": 5702,
+      "peak_live_bytes": 791606,
+      "live_bytes_after_drop": 7264,
+      "first_64_tick_allocations": 1218,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 1,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1,
+      "trace_receipt": {
+        "file": "windows_parallel_deterministic_threads1_repeat1.trace.json",
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+        "bytes": 117873,
+        "ticks": 768,
+        "valid_and_matches_final_digest": true
+      }
+    },
+    "windows_parallel_deterministic_threads2_repeat0": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 10516,
+      "reallocations": 5255,
+      "peak_live_bytes": 805278,
+      "live_bytes_after_drop": 11640,
+      "first_64_tick_allocations": 1369,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 2,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1,
+      "trace_receipt": {
+        "file": "windows_parallel_deterministic_threads2_repeat0.trace.json",
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+        "bytes": 117873,
+        "ticks": 768,
+        "valid_and_matches_final_digest": true
+      }
+    },
+    "windows_parallel_deterministic_threads2_repeat1": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 10513,
+      "reallocations": 5250,
+      "peak_live_bytes": 805278,
+      "live_bytes_after_drop": 11640,
+      "first_64_tick_allocations": 1370,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 2,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1,
+      "trace_receipt": {
+        "file": "windows_parallel_deterministic_threads2_repeat1.trace.json",
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+        "bytes": 117873,
+        "ticks": 768,
+        "valid_and_matches_final_digest": true
+      }
+    },
+    "windows_parallel_deterministic_threads4_repeat0": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 11025,
+      "reallocations": 5260,
+      "peak_live_bytes": 819438,
+      "live_bytes_after_drop": 20392,
+      "first_64_tick_allocations": 1373,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 4,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1,
+      "trace_receipt": {
+        "file": "windows_parallel_deterministic_threads4_repeat0.trace.json",
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+        "bytes": 117873,
+        "ticks": 768,
+        "valid_and_matches_final_digest": true
+      }
+    },
+    "windows_parallel_deterministic_threads4_repeat1": {
+      "digest": "21f0cccee30b7cfe",
+      "dynamic_bodies": 128,
+      "ticks": 768,
+      "sleeping_at_end": 125,
+      "query_hits": 768,
+      "finite_values": 1,
+      "allocations": 11048,
+      "reallocations": 5263,
+      "peak_live_bytes": 819438,
+      "live_bytes_after_drop": 20392,
+      "first_64_tick_allocations": 1373,
+      "last_64_tick_allocations": 614,
+      "configured_threads": 4,
+      "parallel_compiled": 1,
+      "deterministic_compiled": 1,
+      "current_rayon_threads": 4,
+      "explicit_pool_status": 1,
+      "trace_receipt": {
+        "file": "windows_parallel_deterministic_threads4_repeat1.trace.json",
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+        "bytes": 117873,
+        "ticks": 768,
+        "valid_and_matches_final_digest": true
+      }
+    }
+  },
+  "source_sha256": {
+    "Cargo.toml": "d7d7606be125fcfc20a15aa78fb6d691b63305218f36aae0a8b9758e2633b342",
+    "Cargo.lock": "d79f665aa14eb0db78faa3e635c21c316b120f69b45c1c3a464e2049842eae3d",
+    "src\\lib.rs": "51db3c786188b3a9f0900dceaddcedd9897312eda3297657c99c39bc3c384abc",
+    "src\\main.rs": "f91238501993beface8778c1eb63be9d3f0717086fd3455423cee5c6031a6bad",
+    "run-wasm.mjs": "cf7c534d327bac1adeef1c80ef02b8ba9bf360ab28e3e0b49cd8364fe5f9411a",
+    "run_matrix.py": "490ba87932d827a6f1d3685b1802fe170fa0efa33ccf546f711c6e85aee1a4b4"
+  },
+  "invocations": [
+    {
+      "utc": "2026-12-01T02:08:20.031278+00:00",
+      "only": "all",
+      "native_only": true,
+      "low_memory": false,
+      "profile_overrides": {},
+      "cargo_prefix": [
+        "cargo"
+      ],
+      "source_sha256": {
+        "Cargo.toml": "d7d7606be125fcfc20a15aa78fb6d691b63305218f36aae0a8b9758e2633b342",
+        "Cargo.lock": "d79f665aa14eb0db78faa3e635c21c316b120f69b45c1c3a464e2049842eae3d",
+        "src\\lib.rs": "51db3c786188b3a9f0900dceaddcedd9897312eda3297657c99c39bc3c384abc",
+        "src\\main.rs": "f91238501993beface8778c1eb63be9d3f0717086fd3455423cee5c6031a6bad",
+        "run-wasm.mjs": "cf7c534d327bac1adeef1c80ef02b8ba9bf360ab28e3e0b49cd8364fe5f9411a",
+        "run_matrix.py": "490ba87932d827a6f1d3685b1802fe170fa0efa33ccf546f711c6e85aee1a4b4"
+      },
+      "compiler_environment": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "D:\\a\\_temp\\rapier-platform\\work\\target"
+      }
+    }
+  ],
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "node_version": "v24.22.3",
+  "checks": {
+    "eight_native_runs_match": true,
+    "eight_native_trace_exports_consistent": true,
+    "simd8_determinism_rejected_for_intended_reason": true
+  },
+  "incomplete_resource_commands": [],
+  "verdict": "PASS",
+  "completed_utc": "2026-12-01T02:13:15.827695+00:00"
+}

@@ -1,0 +1,2624 @@
+{
+  "schema": "rapier-addon-candidate-adjudication/v1",
+  "build_receipt_sha256": "dde4e14219d0169cb9355590399c827553a3476c42fa6fe56dd37d9bf572b0b3",
+  "hypotheses_sha256": "467aad9f11ad02d1a7b19ac82ce92ae902dacfe8697c45f8845ada8884e5da01",
+  "historical_official_observations_sha256": "d849a952ef0a66a7066fa41bb90dcf575d886f7de49f850e16c402b204aef462",
+  "variants": {
+    "stock": {
+      "campaign_sha256": "3047fc0ac7b7cb6873a6e58e5c2d746a21c53e321877ae02150fe0ada2ad4c47",
+      "rows": 90,
+      "topology_correct_rows": 24,
+      "library_sha256": "4c63e5ff6dcb23a50eea6a5361651d0b03930a5297a0c5a9ece1feaf895240c7"
+    },
+    "anchor-lifetime": {
+      "campaign_sha256": "d90a274810dab9e11c5ac549238823559051ce6d2431302be71f255adf36739c",
+      "rows": 90,
+      "topology_correct_rows": 66,
+      "library_sha256": "a0ae3f53b3328e6549ec0d4b8518371fdafba38ac017e8da2f5225b1b38ab6b8"
+    },
+    "anchor-and-placement": {
+      "campaign_sha256": "0f8777d386fefd9e616053bb6204d351524c15af6c8f3f977c7fdcebd07655ae",
+      "rows": 90,
+      "topology_correct_rows": 78,
+      "library_sha256": "ed53857ee183418991cc051599a268fb4ff18738848693d14594f832542ca38f"
+    },
+    "anchor-placement-refresh": {
+      "campaign_sha256": "80295a63a24a7a9b1aaba0f88dfbcd87aadae9c7c496832e0f1672851bb40663",
+      "rows": 90,
+      "topology_correct_rows": 90,
+      "library_sha256": "ae3bdebbee493caad7a02f2a06085c5fad47e78e54c12e5fda9ae206d53d7239"
+    }
+  },
+  "cases": {
+    "anchor-two": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            2
+          ],
+          "after_body_free": [
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ]
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ]
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "nonanchor-two": {
+      "stock": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            []
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            []
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            []
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            []
+          ]
+        }
+      }
+    },
+    "anchor-three": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            2,
+            2
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "middle-three": {
+      "stock": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            [],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            [],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            [],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            [],
+            [
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "shared-anchor": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            2,
+            2
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "disabled-anchor": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            2
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [],
+            [
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "single-zero": {
+      "stock": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1
+          ],
+          "after": [
+            0
+          ],
+          "after_body_free": [
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ]
+          ],
+          "after": [
+            []
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1
+          ],
+          "after": [
+            0
+          ],
+          "after_body_free": [
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ]
+          ],
+          "after": [
+            []
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1
+          ],
+          "after": [
+            0
+          ],
+          "after_body_free": [
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ]
+          ],
+          "after": [
+            []
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1
+          ],
+          "after": [
+            0
+          ],
+          "after_body_free": [
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ]
+          ],
+          "after": [
+            []
+          ]
+        }
+      }
+    },
+    "clear-four": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    "remove-all-first": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    "anchor-with-excluded": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            2,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            2,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            []
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            2,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            []
+          ],
+          "after": [
+            [],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1
+          ],
+          "after_body_free": [
+            0,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "after": [
+            [],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "excluded-remove": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ],
+          "after": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    "excluded-resize": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ],
+          "after": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ],
+          "after": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "excluded-replace": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ],
+          "after": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            0,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ],
+          "after": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [],
+            []
+          ]
+        }
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": false,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ]
+        }
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "query_identity": {
+          "matches_declared_child_indices_and_body": true,
+          "before": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "after": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "contact-anchor": {
+      "stock": {
+        "observed_correct_rows": 0,
+        "registered_expected_correct": false,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "left_final": [
+            0.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "right_final": [
+            40.0,
+            93.0033950805664,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "contact_impulse_peaks": [
+            16.3333339691162,
+            16.3333358764648
+          ],
+          "removed_footprint_supports_body": true,
+          "retained_footprint_supports_body": true
+        },
+        "query_identity": null
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "left_final": [
+            0.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "right_final": [
+            40.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "contact_impulse_peaks": [
+            0.0,
+            16.3333339691162
+          ],
+          "removed_footprint_supports_body": false,
+          "retained_footprint_supports_body": true
+        },
+        "query_identity": null
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "left_final": [
+            0.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "right_final": [
+            40.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "contact_impulse_peaks": [
+            0.0,
+            16.3333339691162
+          ],
+          "removed_footprint_supports_body": false,
+          "retained_footprint_supports_body": true
+        },
+        "query_identity": null
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "left_final": [
+            0.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "right_final": [
+            40.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "contact_impulse_peaks": [
+            0.0,
+            16.3333339691162
+          ],
+          "removed_footprint_supports_body": false,
+          "retained_footprint_supports_body": true
+        },
+        "query_identity": null
+      }
+    },
+    "contact-nonanchor": {
+      "stock": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "left_final": [
+            0.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "right_final": [
+            40.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "contact_impulse_peaks": [
+            16.3333339691162,
+            0.0
+          ],
+          "removed_footprint_supports_body": false,
+          "retained_footprint_supports_body": true
+        },
+        "query_identity": null
+      },
+      "anchor-lifetime": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "left_final": [
+            0.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "right_final": [
+            40.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "contact_impulse_peaks": [
+            16.3333339691162,
+            0.0
+          ],
+          "removed_footprint_supports_body": false,
+          "retained_footprint_supports_body": true
+        },
+        "query_identity": null
+      },
+      "anchor-and-placement": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "left_final": [
+            0.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "right_final": [
+            40.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "contact_impulse_peaks": [
+            16.3333339691162,
+            0.0
+          ],
+          "removed_footprint_supports_body": false,
+          "retained_footprint_supports_body": true
+        },
+        "query_identity": null
+      },
+      "anchor-placement-refresh": {
+        "observed_correct_rows": 6,
+        "registered_expected_correct": true,
+        "hypothesis_matched": true,
+        "six_physics_observations_equal": true,
+        "measurements": {
+          "left_final": [
+            0.0,
+            93.0068435668945,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "right_final": [
+            40.0,
+            4476.115234375,
+            0.0,
+            0.0,
+            2939.99047851562,
+            0.0,
+            false
+          ],
+          "contact_impulse_peaks": [
+            16.3333339691162,
+            0.0
+          ],
+          "removed_footprint_supports_body": false,
+          "retained_footprint_supports_body": true
+        },
+        "query_identity": null
+      }
+    }
+  },
+  "errors": [],
+  "scope": "Finite isolated Linux addon controls; no production migration acceptance",
+  "stock_matches_prior_official_physics": true,
+  "verdict": "HYPOTHESES_MATCHED"
+}

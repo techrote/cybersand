@@ -4,9 +4,10 @@ on:
   push:
     branches: [research/rapier-backend-forensics-001]
     paths:
-      - '.github/workflows/rapier-forensics-addon.yml'
       - 'research/rapier-backend-forensics-001/ci_receipt.py'
-      - 'research/rapier-backend-forensics-001/addon-removal/**/*.py'
+      - 'research/rapier-backend-forensics-001/addon-removal/run.py'
+      - 'research/rapier-backend-forensics-001/addon-removal/build_and_run.py'
+      - 'research/rapier-backend-forensics-001/addon-removal/acquire_godot.py'
       - 'research/rapier-backend-forensics-001/addon-removal/**/*.gd'
       - 'research/rapier-backend-forensics-001/addon-removal/**/*.godot'
       - 'research/rapier-backend-forensics-001/addon-removal/**/*.gdextension'

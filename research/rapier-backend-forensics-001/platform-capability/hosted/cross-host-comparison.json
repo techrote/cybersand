@@ -1,0 +1,454 @@
+{
+  "schema": "cybersand-rapier-platform-cross-host-comparison/v1",
+  "reviewed_utc": "2026-12-01T02:25:58.989917+00:00",
+  "command": [
+    "research/rapier-backend-forensics-001/platform-capability/compare_platform_results.py",
+    "/home/agent/rapier-platform-hosted-46558576271/linux/results.json",
+    "/home/agent/rapier-platform-hosted-46558576271/windows/results.json",
+    "--artifact-dirs",
+    "/home/agent/rapier-platform-hosted-46558576271/linux/work/artifacts",
+    "/home/agent/rapier-platform-hosted-46558576271/windows/work/artifacts",
+    "--canonical-source",
+    "/home/agent/rapier-platform-hosted-46558576271/canonical-source",
+    "--canonical-commit",
+    "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+    "--wasm-replay",
+    "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay.json",
+    "--replay-artifacts",
+    "/home/agent/rapier-platform-hosted-46558576271/wasm-replay/artifacts",
+    "--output",
+    "research/rapier-backend-forensics-001/platform-capability/hosted/cross-host-comparison.json"
+  ],
+  "comparison_source_sha256": "5e0a737ed4b86b0bc13913610853faa0faed8a5e8cd68141d9ffec4f505ad6b1",
+  "inputs": [
+    {
+      "path": "/home/agent/rapier-platform-hosted-46558576271/linux/results.json",
+      "sha256": "0dc1470fe53a7746e9ca0a71b5df5da0020eef15d43a3363dadf5531d05439c5",
+      "schema": "cybersand-rapier-backend-platform-probe/v1",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "campaign_verdict": "INCOMPLETE_OR_FAILED",
+      "ticks": 768,
+      "native_prefix": "linux",
+      "compiler": {
+        "release": "1.100.1",
+        "commit-hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+        "LLVM version": "23.1.5"
+      },
+      "physics_inputs": {
+        "Cargo.toml": "582d9f7befa2e816856380bf2ce91f4a6b27b05c0ca92e5b46089ec51553f401",
+        "Cargo.lock": "1f0bbace832cba6b89f4a4e4a4006d02a035b224bf8b7ef244d877d65dc84693",
+        "src/lib.rs": "46275798a13de9b0e8062caa5fc499b83d1c93b9c60f011708d776239b977a29",
+        "src/main.rs": "f609934ba851a54f6a44a5dd4a3bdf9e2a7a40b819ce7456920ef1b8040c4c6e"
+      },
+      "native_build_profiles": {
+        "deterministic": {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked"
+          ],
+          "rustflags": "",
+          "profile_overrides": {}
+        },
+        "parallel_deterministic": {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--features",
+            "parallel"
+          ],
+          "rustflags": "",
+          "profile_overrides": {}
+        }
+      }
+    },
+    {
+      "path": "/home/agent/rapier-platform-hosted-46558576271/windows/results.json",
+      "sha256": "043a77a38890984375e96b5db0a4baf43582ce14eb4f167abe75c0a669b62dc6",
+      "schema": "cybersand-rapier-backend-platform-probe/v1",
+      "host": "Windows-2022Server-10.0.20348-SP0",
+      "campaign_verdict": "PASS",
+      "ticks": 768,
+      "native_prefix": "windows",
+      "compiler": {
+        "release": "1.100.1",
+        "commit-hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+        "LLVM version": "23.1.5"
+      },
+      "physics_inputs": {
+        "Cargo.toml": "d7d7606be125fcfc20a15aa78fb6d691b63305218f36aae0a8b9758e2633b342",
+        "Cargo.lock": "d79f665aa14eb0db78faa3e635c21c316b120f69b45c1c3a464e2049842eae3d",
+        "src/lib.rs": "51db3c786188b3a9f0900dceaddcedd9897312eda3297657c99c39bc3c384abc",
+        "src/main.rs": "f91238501993beface8778c1eb63be9d3f0717086fd3455423cee5c6031a6bad"
+      },
+      "native_build_profiles": {
+        "deterministic": {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked"
+          ],
+          "rustflags": "",
+          "profile_overrides": {}
+        },
+        "parallel_deterministic": {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--features",
+            "parallel"
+          ],
+          "rustflags": "",
+          "profile_overrides": {}
+        }
+      }
+    }
+  ],
+  "identity_checks": {
+    "expected_schema": true,
+    "different_native_hosts_present": true,
+    "complete_physics_source_identity": true,
+    "complete_identical_compiler": true,
+    "complete_identical_native_profiles": true,
+    "same_tick_count": true,
+    "eight_valid_native_records_per_host": true,
+    "all_native_trace_artifacts_verified": true
+  },
+  "source_identity": {
+    "identical_checkout_bytes": false,
+    "verified_published_lf_crlf_equivalence": true,
+    "canonical_reference": {
+      "commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+      "directory": "/home/agent/rapier-platform-hosted-46558576271/canonical-source",
+      "files": {
+        "Cargo.toml": {
+          "downloaded_bytes_sha256": "582d9f7befa2e816856380bf2ce91f4a6b27b05c0ca92e5b46089ec51553f401",
+          "lf_sha256": "582d9f7befa2e816856380bf2ce91f4a6b27b05c0ca92e5b46089ec51553f401",
+          "crlf_sha256": "d7d7606be125fcfc20a15aa78fb6d691b63305218f36aae0a8b9758e2633b342"
+        },
+        "Cargo.lock": {
+          "downloaded_bytes_sha256": "1f0bbace832cba6b89f4a4e4a4006d02a035b224bf8b7ef244d877d65dc84693",
+          "lf_sha256": "1f0bbace832cba6b89f4a4e4a4006d02a035b224bf8b7ef244d877d65dc84693",
+          "crlf_sha256": "d79f665aa14eb0db78faa3e635c21c316b120f69b45c1c3a464e2049842eae3d"
+        },
+        "src/lib.rs": {
+          "downloaded_bytes_sha256": "46275798a13de9b0e8062caa5fc499b83d1c93b9c60f011708d776239b977a29",
+          "lf_sha256": "46275798a13de9b0e8062caa5fc499b83d1c93b9c60f011708d776239b977a29",
+          "crlf_sha256": "51db3c786188b3a9f0900dceaddcedd9897312eda3297657c99c39bc3c384abc"
+        },
+        "src/main.rs": {
+          "downloaded_bytes_sha256": "f609934ba851a54f6a44a5dd4a3bdf9e2a7a40b819ce7456920ef1b8040c4c6e",
+          "lf_sha256": "f609934ba851a54f6a44a5dd4a3bdf9e2a7a40b819ce7456920ef1b8040c4c6e",
+          "crlf_sha256": "f91238501993beface8778c1eb63be9d3f0717086fd3455423cee5c6031a6bad"
+        }
+      }
+    },
+    "source_key_path_separators_normalized": true
+  },
+  "native_comparisons": [
+    {
+      "profile": "deterministic_threads0_repeat0",
+      "digests_in_input_order": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "all_present_and_equal": true
+    },
+    {
+      "profile": "deterministic_threads0_repeat1",
+      "digests_in_input_order": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "all_present_and_equal": true
+    },
+    {
+      "profile": "parallel_deterministic_threads1_repeat0",
+      "digests_in_input_order": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "all_present_and_equal": true
+    },
+    {
+      "profile": "parallel_deterministic_threads1_repeat1",
+      "digests_in_input_order": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "all_present_and_equal": true
+    },
+    {
+      "profile": "parallel_deterministic_threads2_repeat0",
+      "digests_in_input_order": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "all_present_and_equal": true
+    },
+    {
+      "profile": "parallel_deterministic_threads2_repeat1",
+      "digests_in_input_order": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "all_present_and_equal": true
+    },
+    {
+      "profile": "parallel_deterministic_threads4_repeat0",
+      "digests_in_input_order": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "all_present_and_equal": true
+    },
+    {
+      "profile": "parallel_deterministic_threads4_repeat1",
+      "digests_in_input_order": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "all_present_and_equal": true
+    }
+  ],
+  "distinct_native_trace_digests": [
+    "21f0cccee30b7cfe"
+  ],
+  "wasm_comparisons": [
+    {
+      "input_index": 0,
+      "profile": "wasm_deterministic",
+      "digests": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "two_valid_records_match_native": true,
+      "imports": [],
+      "shared_memory": false,
+      "current_rayon_threads": 0,
+      "explicit_pool_status": 0
+    },
+    {
+      "input_index": 0,
+      "profile": "wasm_simd128_deterministic",
+      "digests": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "two_valid_records_match_native": true,
+      "imports": [],
+      "shared_memory": false,
+      "current_rayon_threads": 0,
+      "explicit_pool_status": 0
+    },
+    {
+      "input_index": 0,
+      "profile": "wasm_parallel_deterministic",
+      "digests": [
+        "21f0cccee30b7cfe",
+        "21f0cccee30b7cfe"
+      ],
+      "two_valid_records_match_native": true,
+      "imports": [],
+      "shared_memory": false,
+      "current_rayon_threads": 1,
+      "explicit_pool_status": 2
+    }
+  ],
+  "per_step_trace_comparisons": [
+    {
+      "input_index": 0,
+      "profile": "deterministic_threads0_repeat0",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 0,
+      "profile": "deterministic_threads0_repeat1",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 0,
+      "profile": "parallel_deterministic_threads1_repeat0",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 0,
+      "profile": "parallel_deterministic_threads1_repeat1",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 0,
+      "profile": "parallel_deterministic_threads2_repeat0",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 0,
+      "profile": "parallel_deterministic_threads2_repeat1",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 0,
+      "profile": "parallel_deterministic_threads4_repeat0",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 0,
+      "profile": "parallel_deterministic_threads4_repeat1",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 1,
+      "profile": "deterministic_threads0_repeat0",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 1,
+      "profile": "deterministic_threads0_repeat1",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 1,
+      "profile": "parallel_deterministic_threads1_repeat0",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 1,
+      "profile": "parallel_deterministic_threads1_repeat1",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 1,
+      "profile": "parallel_deterministic_threads2_repeat0",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 1,
+      "profile": "parallel_deterministic_threads2_repeat1",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 1,
+      "profile": "parallel_deterministic_threads4_repeat0",
+      "equal": true,
+      "ticks_compared": 768
+    },
+    {
+      "input_index": 1,
+      "profile": "parallel_deterministic_threads4_repeat1",
+      "equal": true,
+      "ticks_compared": 768
+    }
+  ],
+  "trace_artifact_errors": [
+    {
+      "input_index": 0,
+      "profile": "wasm_deterministic_repeat0",
+      "error": "Trace shape does not match declared schema/tick count"
+    },
+    {
+      "input_index": 0,
+      "profile": "wasm_deterministic_repeat1",
+      "error": "Trace shape does not match declared schema/tick count"
+    },
+    {
+      "input_index": 0,
+      "profile": "wasm_simd128_deterministic_repeat0",
+      "error": "Trace shape does not match declared schema/tick count"
+    },
+    {
+      "input_index": 0,
+      "profile": "wasm_simd128_deterministic_repeat1",
+      "error": "Trace shape does not match declared schema/tick count"
+    },
+    {
+      "input_index": 0,
+      "profile": "wasm_parallel_deterministic_repeat0",
+      "error": "Trace shape does not match declared schema/tick count"
+    },
+    {
+      "input_index": 0,
+      "profile": "wasm_parallel_deterministic_repeat1",
+      "error": "Trace shape does not match declared schema/tick count"
+    }
+  ],
+  "separate_wasm_replay_review": {
+    "receipt_sha256": "e4c4a49b22c12709e90dd4cf343147d54478e8d00ccad7bc74128e54bf34d06a",
+    "original_verdict": "INCOMPLETE_OR_FAILED",
+    "replay_verdict": "REPLAY_PASS",
+    "original_result_identity_verified": true,
+    "comparisons": [
+      {
+        "profile": "wasm_deterministic",
+        "repeat": 0,
+        "binary_sha256": "fdafa9a8bec061aa43c177b9d5fe177f8b8d07f8415380d6f3f615ac081e2eb6",
+        "equal": true,
+        "ticks_compared": 768
+      },
+      {
+        "profile": "wasm_deterministic",
+        "repeat": 1,
+        "binary_sha256": "fdafa9a8bec061aa43c177b9d5fe177f8b8d07f8415380d6f3f615ac081e2eb6",
+        "equal": true,
+        "ticks_compared": 768
+      },
+      {
+        "profile": "wasm_simd128_deterministic",
+        "repeat": 0,
+        "binary_sha256": "c7b33d69a8a66ca191998428ad7a959734646ff35bcb483ff64f4347cbfcd81d",
+        "equal": true,
+        "ticks_compared": 768
+      },
+      {
+        "profile": "wasm_simd128_deterministic",
+        "repeat": 1,
+        "binary_sha256": "c7b33d69a8a66ca191998428ad7a959734646ff35bcb483ff64f4347cbfcd81d",
+        "equal": true,
+        "ticks_compared": 768
+      },
+      {
+        "profile": "wasm_parallel_deterministic",
+        "repeat": 0,
+        "binary_sha256": "653d95dc384aea421a8f3630629c6795e1743d0107d212851062b8ededbec370",
+        "equal": true,
+        "ticks_compared": 768
+      },
+      {
+        "profile": "wasm_parallel_deterministic",
+        "repeat": 1,
+        "binary_sha256": "653d95dc384aea421a8f3630629c6795e1743d0107d212851062b8ededbec370",
+        "equal": true,
+        "ticks_compared": 768
+      }
+    ],
+    "errors": [],
+    "six_corrected_wasm_traces_equal_native": true
+  },
+  "all_input_campaigns_pass": false,
+  "verdict": "NATIVE_EQUAL_WITH_NEWLINE_EQUIVALENT_SOURCE_AND_PROFILE",
+  "limits": [
+    "A digest is a finite witness over specified fields, not an injective state encoding.",
+    "Native equality does not imply completion of missing WASM or feature-check arms.",
+    "Configured pool sizes and ambient Rayon counts do not measure active solver participation.",
+    "No Godot, browser, coupled-simulation, physical-owner or universal determinism qualification."
+  ]
+}

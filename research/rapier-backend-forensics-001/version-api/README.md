@@ -45,8 +45,10 @@ python3 research/rapier-backend-forensics-001/version-api/run.py \
 
 The equivalent command works in a Windows Python environment with `cargo` and
 `rustc` on `PATH`; set `CARGO_TARGET_DIR` using that shell's environment syntax.
-The runner accounts for `.exe`. **The recorded version comparison is Linux
-execution; this portable command is not evidence of Windows execution.**
+The runner accounts for `.exe`. The initial version comparison is Linux
+execution. The later [hosted comparison](hosted-comparison.json) records actual
+Linux and Windows runs, including the exact source representation, compiler and
+artifact identities.
 
 The runner builds with `cargo build --release --locked --workspace`, defaults to
 one Cargo job, and bounds build/probe processes to 900/60 seconds. `--skip-build`

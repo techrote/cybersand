@@ -105,5 +105,37 @@
     "Windows MSVC cargo check is not linking or Windows runtime execution.",
     "No physical owner evaluation is available.",
     "Compiler and resolved dependency graph are research fixture identities, not production library selection."
-  ]
+  ],
+  "addon_transform_helpers": {
+    "path": "src/types.rs",
+    "accepted_upstream_commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+    "candidate_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "identical_git_blob": "28f520c1d78f5c7cdd9066218db9665ad1496786",
+    "bytes": 17926,
+    "observation": "Both versions already use deterministic rotation conversion/update helpers; this is not newly acquired by migration."
+  },
+  "fresh_hosted": {
+    "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+    "run_id": 46558576271,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46558576271",
+    "linux_job_id": 142339839260,
+    "linux_conclusion": "failure: original unsigned trace representation gate",
+    "windows_job_id": 142339838980,
+    "windows_conclusion": "success",
+    "receipts": "hosted/acquisitions.json; hosted/cross-host-comparison.json; hosted/wasm-replay.json",
+    "native_processes": 16,
+    "raw_wasm_original_observations": 6,
+    "corrected_original_module_replays": 6,
+    "native_and_corrected_wasm_trace_sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+    "original_failures_preserved": true,
+    "scope": "finite isolated raw-kernel specimen; not full Godot/CyberSand or universal determinism"
+  },
+  "worker_adapter_prepared": {
+    "rev": "4eea1fa55a965ad516ef9f9e9449704c7eac91c5",
+    "repo": "https://github.com/RReverser/wasm-bindgen-rayon",
+    "nightly": "nightly-2026-11-25",
+    "wasm_bindgen": "0.2.130",
+    "source": "../wasm-threads",
+    "runtime_status": "not yet observed"
+  }
 }

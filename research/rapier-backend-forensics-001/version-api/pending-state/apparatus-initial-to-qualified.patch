@@ -1,0 +1,57 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -5,4 +5,3 @@
+ [profile.release]
+ opt-level = 2
+ codegen-units = 8
+-
+--- a/src/dispatcher.rs
++++ b/src/dispatcher.rs
+@@ -2,10 +2,12 @@
+ //! This tests dispatcher loss/rebinding separately from custom-shape serialization.
+ use rapier2d::geometry::{ContactData, ContactManifoldData};
+ use rapier2d::math::Pose;
+-use rapier2d::parry::query::{self, ClosestPoints, Contact, ContactManifold,
++use rapier2d::parry::query::{ClosestPoints, Contact, ContactManifold,
+     ContactManifoldsWorkspace, DefaultQueryDispatcher, NonlinearRigidMotion,
+     PersistentQueryDispatcher, QueryDispatcher, ShapeCastHit, ShapeCastOptions, Unsupported};
+ use rapier2d::parry::query::details::NormalConstraints;
++#[cfg(feature="new-api")]
++use rapier2d::parry::query;
+ use rapier2d::parry::shape::Shape;
+ use rapier2d::prelude::*;
+ use serde_json::{Value, json};
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -59,7 +59,7 @@
+         if case == "multibody_remove" {
+             multibody = Some(world.insert_multibody_joint(a, b, fixed_joint()).unwrap());
+         }
+-    } else if case != "joint_insert" {
++    } else if case != "joint_insert" && case != "body_enable" {
+         let mut data = fixed_joint();
+         if case == "joint_enable_get_mut" { data.set_enabled(false); }
+         joint = Some(world.impulse_joints.insert(a, b, data, true));
+@@ -264,7 +264,7 @@
+     let final_refreshed = observations(&refreshed);
+     json!({"schema": 1, "rapier": VERSION, "case": case, "capture_boundary": boundary,
+         "profile": "f32,dim2,std,block-solver,serde-serialize,enhanced-determinism; no parallel",
+-        "warmup_steps": WARMUP, "preconditions": preconditions,
++        "warmup_steps": WARMUP, "preconditions": preconditions, "before_edit": before_edit,
+         "snapshot_bytes": bytes.len(), "initial_observations_equal": captured == initial_raw,
+         "initial_serialized_bytes_equal": initial_binary_equal,
+         "raw_restore": raw_result, "restore_then_mark_existing_joints": refresh_result,
+--- a/versions/v035/Cargo.toml
++++ b/versions/v035/Cargo.toml
+@@ -17,4 +17,3 @@
+ bincode = "=1.3.3"
+ serde = { version = "1", features = ["derive"] }
+ serde_json = { version = "1", features = ["float_roundtrip"] }
+-
+--- a/versions/v036/Cargo.toml
++++ b/versions/v036/Cargo.toml
+@@ -18,4 +18,3 @@
+ bincode = "=1.3.3"
+ serde = { version = "1", features = ["derive"] }
+ serde_json = { version = "1", features = ["float_roundtrip"] }
+-

@@ -1,0 +1,60 @@
+name: Rapier forensics snapshot queue candidate
+
+on:
+  push:
+    branches: [research/rapier-backend-forensics-001]
+    paths:
+      - '.github/workflows/rapier-forensics-snapshot-queues.yml'
+      - 'research/rapier-backend-forensics-001/snapshot-queue-candidate/run.py'
+      - 'research/rapier-backend-forensics-001/snapshot-queue-candidate/candidate-manifest.json'
+      - 'research/rapier-backend-forensics-001/snapshot-queue-candidate/patches/**'
+      - 'research/rapier-backend-forensics-001/ccd-cache-crossing/run.py'
+      - 'research/rapier-backend-forensics-001/ccd-cache-crossing/src/**'
+      - 'research/rapier-backend-forensics-001/snapshot-queue-candidate/src/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapier-forensics-snapshot-queues-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  RUSTUP_TOOLCHAIN: '1.100.1'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - name: Install exact Rust toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Record source and runner identity
+        run: python3 research/rapier-backend-forensics-001/ci_receipt.py --lane version-api --output "$RUNNER_TEMP/rapier-queue-results/provenance.json"
+      - name: Compare stock and queue-preserving source variants
+        run: |
+          python3 research/rapier-backend-forensics-001/snapshot-queue-candidate/run.py \
+            --work-dir "$RUNNER_TEMP/rapier-queue-work" \
+            --output "$RUNNER_TEMP/rapier-queue-results"
+      - name: Probe CCD cache state across completed-step captures
+        run: |
+          python3 research/rapier-backend-forensics-001/ccd-cache-crossing/run.py \
+            --queue-work "$RUNNER_TEMP/rapier-queue-work" \
+            --queue-results "$RUNNER_TEMP/rapier-queue-results" \
+            --work-dir "$RUNNER_TEMP/rapier-ccd-work" \
+            --output "$RUNNER_TEMP/rapier-queue-results/ccd-cache"
+      - name: Preserve source audits, snapshots, observations and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-forensics-snapshot-queues-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rapier-queue-results/
+          if-no-files-found: error
+          retention-days: 90

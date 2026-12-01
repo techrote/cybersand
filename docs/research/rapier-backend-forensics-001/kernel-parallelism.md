@@ -59,7 +59,7 @@ CyberSand bridge, scheduler, production dependency change or upstream contributi
 | Parry 0.31.1 | `3383f51cbbe9af70565427e7a66c605e1557c1fc` | Actual BVH algorithms beneath the 0.36.1 experiment |
 | Godot Rapier 0.36.1 | `7bd25b62de20078419f059e6a157df5ded350902` | Wrapper query overlay, shared-pool and main-thread integration contracts |
 | R01 review | `36676c8747808c64746dc234f3754534adb296fd` | Prior independently qualified scheduler counterexamples; not rerun here |
-| Synthesis decision inspected | PR #825 at `2266f547aa4e299e34c94ff17c723428b4b3c691` | One main-thread owner, explicit value commands/observations, separate pools |
+| Synthesis decision inspected | PR #825 at `98e8bd06eca11b4ef47d6bad99cc9492c37f1d15` | Architecture selection closed; one main-thread owner, explicit value commands/observations, separate pools; PR remains open Draft/HOLD |
 
 The crates.io Rapier package reports VCS `475caa3ff4646fd9a796b67d14116256f4962bc7`
 and `dirty=true`; its source files are not identified solely by that metadata.
@@ -140,6 +140,14 @@ The relevant ownership sequence is source-explicit:
    collider-AABB work uses it.
 5. Released 0.36.1's `dt <= 0` branch returns before this restoration. [R4], [R5]
 
+This early return was introduced by commit
+`79fd711a97fe42e7bd4a17ef48ef2e4e5e967cf6` (upstream PR #1012), present in both
+0.36.0 and 0.36.1. Its stated purpose is to skip dynamics for a zero-length step.
+The 0.35.1 source has no such early return and reaches the final AABB refresh,
+which joins deferred optimization. Thus the missing-return-boundary defect is
+introduced in the 0.36 source line; these statements do not substitute for an
+executed 0.35.1 zero-dt fixture. [R16], [R17]
+
 This is independent of the blocking-channel liveness defect. It occurs without
 the parallel feature, when the task simply remains in `deferred_bvh_inline`.
 The first directly observed fixture used 64 fixed balls, moved 32 by 1.25 units,
@@ -154,17 +162,21 @@ optimizer, solver and other join locations. It does **not** change the blocking
 receive in a parallel build. Its fixture and result must be assessed separately
 from CyberSand's cooperative-join repair. The same query issue was already
 reported upstream in open PR #1067; this mission independently checks its
-relevance to the exact released 2D core. [E1], [U1]
+relevance to the exact released 2D core. [E3], [E4], [E5], [U1]
 
 The adjacent version/snapshot lane reproduces the stronger state consequence:
 128 moved fixed bodies, zero-dt step, immediate serialize/deserialize, then a
 positive step. The original instance recovers all 128 hits; the deserialized
 instance retains zero because the pending tree was skipped with the pipeline
-workspace. Consult its receipt for the candidate's snapshot result. [E2]
+workspace. A separately compiled sequential candidate with the one-line join
+retained all 128 queries before and after serialization. That candidate used an
+unoptimized core profile after the shared host exhausted compiler resources; it
+is functional evidence. The later hosted kernel matrix executes the candidate
+in both sequential and parallel profiles on Linux and Windows. [E2], [E3], [E4], [E5]
 
 ## Query overlay and collision-only semantics
 
-Godot Rapier's released `update_queries` visits enabled modified colliders in
+Godot Rapier 0.36.1's `update_queries` visits enabled modified colliders in
 handle order, derives their current world pose from body and local pose, writes
 query AABBs with prediction/contact margins, and saves one broadphase clone
 before changing the first leaf. The next actual wrapper step restores that
@@ -176,9 +188,10 @@ The local public-core-API analogue applies this overlay to a known changed set,
 performs queries, restores the original broadphase and then executes a normal
 step. Its directly observed dynamic 64-body case retained all queries and
 produced a byte-identical serialized PhysicsWorld after that next step compared
-with a no-query control. The matrix extends this to the declared fixed,
-kinematic and dynamic fixtures. This is evidence about those bounded operations;
-it is not execution of Godot FFI or proof of the complete wrapper. [E0], [E1]
+with a no-query control. The hosted matrix additionally passed all 24 overlay
+cases per host across fixed, kinematic and dynamic bodies at two population
+sizes and four build/pool profiles. These are bounded public-core-API analogues;
+Godot FFI and the complete wrapper have separate qualification. [E0], [E4], [E5]
 
 `CollisionPipeline::step` has a broader effect: it drains modification/removal
 queues, handles user changes, refreshes broadphase and narrowphase, emits events
@@ -186,6 +199,40 @@ and clears changes. Its contact calculation uses empty joint sets and it does
 not maintain sleeping islands as a full simulation step does. Passing the query
 visibility control does not qualify it as an interchangeable refresh during an
 existing jointed/sleeping simulation. [R7]
+
+A concrete difference is **joint contact filtering**. Normal narrowphase
+computation rejects pairs whose impulse joints disable contacts; it also checks
+multibody self-contact and joint-contact policies. Collision-only stepping
+supplies newly empty joint sets to that computation. [R7], [R15]
+The same empty-set arguments already exist in 0.35.1's collision pipeline;
+that source limitation predates the migration. The runtime specimens below
+qualify 0.36.1 specifically. [R18]
+
+The separate collision-semantics fixture has completed 12 local sequential
+specimens using overlapping dynamic balls and generic joints with no constrained
+axes. Both impulse and multibody variants reproduce the same contact-policy
+boundary when their joint disables contacts:
+
+| Refresh operation | Immediately after refresh | After the next full physics step |
+| --- | --- | --- |
+| Collision-only | Active contact and a `Started` collision event | Contact removed and a `Stopped` event |
+| Full physics step | No active contact or collision event | No active contact or collision event |
+| Saved-broadphase query overlay | No active contact or collision event | No active contact or collision event |
+
+Enabled-contact controls retain real contacts. All observations retain query
+visibility. Overlay/full-step specimens match complete snapshots after matched
+numbers of full steps. The four collision-only specimens produce different
+whole-world snapshot bytes after the next step while the five recorded body
+motion fields (x, y, vx, vy and angular velocity) still match the no-refresh
+controls bit for bit. This identifies a state/history
+boundary; it does not identify every differing internal field. The local
+receipt identifies its reused version-lane graph and fixture-only compilation.
+A separate hosted runner declares 24 specimens across no-parallel and configured
+two-worker profiles; preparation alone does not count as their execution. [E7]
+
+This result is a reason to keep query refresh and collision-only stepping
+separate in the migration contract. It does not replace the synthesis owner's
+selected integration.
 
 ## Relationship to the Renaissance dependency-stall findings
 
@@ -203,8 +250,11 @@ with **explicitly serial** `optimize_incremental` and
 actual serialized tree bytes and both ordinary and change-filtered pair
 sequences across the 512/2,048 boundaries, and separately checks that the serial
 operations do not execute a queued unrelated marker while the other worker is
-occupied. Finite positive results do not establish arbitrary executor liveness.
-[P1], [P2], [E1]
+occupied. An explicit Rayon yield immediately after the serial operations is
+the positive control: it executes that same eligible marker while the reserved
+worker remains occupied. Both sizes passed on both hosted operating systems.
+These finite observations do not establish arbitrary executor liveness.
+[P1], [P2], [E4], [E5]
 
 These findings fit the inspected synthesis choice: one main-thread physics
 owner, detached value commands/observations, and separate native/Rapier worker
@@ -212,6 +262,46 @@ pools. They supply evidence for that owner; they do not select a replacement
 architecture. Calling a default serial Parry kernel from an exclusive worker is
 a much narrower capability than turning that worker pool into a general Rayon
 registry. [C3]
+
+## Hosted kernel evidence
+
+The source-bound campaign at CyberSand commit
+`c19fe8bccb1c69bca792464f5d2d26bcf95c8414` completed on both GitHub-hosted Linux
+x86_64 and Windows x64/MSVC with Rust 1.100.1. Each host executed 146 child
+processes: **146 oracle matches, 24 retained expected query failures and zero
+timeouts**. The following counts are per host. [E4], [E5], [E6]
+
+| Experiment class | Processes per host | Observed result |
+| --- | ---: | --- |
+| Released zero-dt defect | 24 | First refresh has an empty query BVH and zero hits; the next two refreshes recover the declared colliders |
+| Collision-only, positive-dt and query-overlay controls | 72 | All three query refreshes satisfy the declared visibility contract; all 24 overlays preserve the next matched full snapshot |
+| One-line candidate zero-dt | 24 | All three refreshes retain the declared colliders |
+| BVH serial self-controls | 6 | Full serialized tree bytes and ordinary/change-filtered ordered pairs match through six churn cycles |
+| BVH serial-versus-parallel APIs | 18 | The same exact byte and pair-order comparisons match through six cycles, including sizes on both sides of the 512/2,048 thresholds |
+| Serial queued-marker witness | 2 | The 2,048/8,192-leaf serial operations leave the marker queued; explicit Rayon yield then executes it |
+| **Total** | **146** | **24 expected negative controls remain query-contract failures** |
+
+The build/pool profiles are no `parallel` feature and parallel-enabled configured
+pools of 1, 2 and 4 workers. Queries use two and 640 colliders with fixed,
+kinematic and dynamic bodies. BVH inputs are 1, 512, 513, 2,048, 2,049 and 8,192
+leaves, with partial updates, removal and reinsertion. The marker witness uses
+a two-worker pool with one worker explicitly occupied. These are functional
+checks with unoptimized release code; elapsed process times are not benchmarks.
+
+Across the two hosts, all 146 emitted observation objects match. The BVH byte
+and pair-vector equality checks themselves run within each process: those raw
+vectors were not exported for a cross-host byte comparison. This evidence also
+does not measure adaptive constraint-solver worker participation. [E6]
+
+Both original ZIP archives were downloaded and checked against GitHub's artifact
+digests. Every one of the 292 stdout/stderr pairs was rehashed and its JSON
+matched to the retained receipt. The actual candidate source bytes are the same
+single-line LF change on both platforms. Windows checkout uses CRLF for the
+Rust and Cargo files, so some raw source/lock hashes differ: each was matched to
+an LF or CRLF transformation of its exact canonical Git blob. Python/patch bytes
+remain LF, and the patched Cargo lock content is identical. This normalization
+proof is retained without replacing the original hashes. Target binaries are
+excluded from the archives; their SHA-256 values are recorded per case. [E6]
 
 ## Reproduction and result custody
 
@@ -222,11 +312,19 @@ The fixture source is under
   positive-dt and saved-broadphase query-overlay controls.
 - `src/bvh_kernels.rs`: real Parry optimize/refit/traversal comparison and the
   restricted non-scheduling serial-kernel witness.
+- `case_oracles.py`: shared schema, input, observation-count and outcome checks;
+  missing observations cannot pass through an empty `all(...)` reduction.
 - `patches/rapier-0.36.1-zero-dt-join.patch`: isolated one-line upstream experiment.
 - `run_matrix.py`: pinned source checks, separate patched source copy, 20-second
   outer child deadlines, raw-output hashes and incremental structured receipts.
 - `Cargo.lock`: recovered actual resolved dependency graph, retained unchanged.
-- `results-linux-x86_64.json`: actual completed/partial status and per-case data.
+- `results-linux-x86_64.json`: historical local partial receipt, retained unchanged.
+
+The historical local receipt contains 30 sequential processes: 24 query controls
+and six serial-self-control BVH sizes. It does not establish parallel execution.
+The completed hosted receipts, original provenance and artifact/hash checks live
+in the sibling `kernel-evidence/` directory. The separate joint-filter source,
+runner and local receipt live in `collision-semantics/`. [E1], [E4], [E5], [E6], [E7]
 
 Run with Rust/Cargo available and a writable scratch work directory outside
 the source tree:
@@ -235,21 +333,32 @@ the source tree:
 python research/rapier-backend-forensics-001/kernel-parallelism/run_matrix.py \
   --work-dir /path/to/scratch/kernel-runs \
   --target-dir /path/to/scratch/kernel-target \
+  --build-timeout 600 --case-timeout 20 \
   --output /path/to/results.json
 ```
 
 Use `CARGO_BUILD_JOBS=1` on a resource-constrained shared host. The runner is
-portable to native Windows (including the `.exe` suffix); this lane's observed
-execution is Linux x86_64. It does not create a Godot runtime, test a browser,
+portable to native Windows (including the `.exe` suffix); completed hosted
+execution is recorded for both Linux x86_64 and Windows x64/MSVC. It does not create a Godot runtime, test a browser,
 or measure owner hardware. Original expected query failures remain marked as
 query failures even when the negative-control oracle matches. Source build
 completion is not a substitute for an executed fixture result. [E1]
 
-The local environment encountered storage exhaustion and a transient executor
-outage before the complete matrix. These failed preparations do not count as
-runtime passes. Source and lockfiles survived; the runner records subsequent
-completed observations incrementally. Elapsed times are process receipts, not
-benchmarks. [E1]
+The local environment encountered storage exhaustion and executor outages
+before the complete matrix. Those failed preparations remain separate from the
+subsequent hosted campaign. The runner records completed observations
+incrementally. Elapsed times are process receipts, not benchmarks. [E1], [E6]
+
+The separate contact-filter campaign reuses the frozen sibling manifest and lock
+in a scratch package:
+
+```bash
+python research/rapier-backend-forensics-001/collision-semantics/run.py \
+  --work-dir /path/to/scratch/collision-work \
+  --target-dir /path/to/scratch/collision-target \
+  --build-timeout 600 --case-timeout 20 \
+  --output /path/to/collision-results.json
+```
 
 ## Sources
 
@@ -267,13 +376,22 @@ benchmarks. [E1]
 [R12]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/solver/staged_island_solver/sync.rs
 [R13]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/ccd/ccd_solver.rs
 [R14]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/query_pipeline.rs
+[R15]: https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/geometry/narrow_phase/pair_update.rs
+[R16]: https://github.com/dimforge/rapier/commit/79fd711a97fe42e7bd4a17ef48ef2e4e5e967cf6
+[R17]: https://github.com/dimforge/rapier/blob/3e12c2679cb1940a876bde93af9cec0cf2f57944/src/pipeline/physics_pipeline/substep.rs
+[R18]: https://github.com/dimforge/rapier/blob/3e12c2679cb1940a876bde93af9cec0cf2f57944/src/pipeline/collision_pipeline.rs
 [P1]: https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_refit.rs
 [P2]: https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_traverse_bvtt.rs
 [G1]: https://github.com/appsinacup/godot-rapier-physics/blob/7bd25b62de20078419f059e6a157df5ded350902/src/rapier_wrapper/physics_world.rs
 [C1]: https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch
 [C2]: https://github.com/techrote/cybersand/blob/36676c8747808c64746dc234f3754534adb296fd/research/rapier-renaissance-r01/OWNERSHIP-AND-SHARED-POOL-REVIEW.md
-[C3]: https://github.com/techrote/cybersand/pull/825
+[C3]: https://github.com/techrote/cybersand/blob/98e8bd06eca11b4ef47d6bad99cc9492c37f1d15/docs/architecture/rapier-owned-physics-sessions.md
 [U1]: https://github.com/dimforge/rapier/pull/1067
 [E0]: ../../../research/rapier-backend-forensics-001/kernel-parallelism/initial-query-observations.json
 [E1]: ../../../research/rapier-backend-forensics-001/kernel-parallelism/results-linux-x86_64.json
 [E2]: ../../../research/rapier-backend-forensics-001/version-api/evidence.json
+[E3]: ../../../research/rapier-backend-forensics-001/version-api/zero-dt-candidate-evidence.json
+[E4]: ../../../research/rapier-backend-forensics-001/kernel-evidence/hosted-linux-46558576033.json
+[E5]: ../../../research/rapier-backend-forensics-001/kernel-evidence/hosted-windows-46558576033.json
+[E6]: ../../../research/rapier-backend-forensics-001/kernel-evidence/comparison-46558576033.json
+[E7]: ../../../research/rapier-backend-forensics-001/collision-semantics/local-smoke.json

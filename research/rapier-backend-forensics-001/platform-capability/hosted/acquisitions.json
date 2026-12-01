@@ -1,0 +1,32 @@
+{
+  "schema": "cybersand-rapier-platform-hosted-acquisitions/v1",
+  "run_id": 46558576271,
+  "run_attempt": 1,
+  "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46558576271",
+  "artifacts": {
+    "windows": {
+      "artifact_id": 15445071018,
+      "name": "rapier-forensics-platform-windows-46558576271-1",
+      "github_digest": "sha256:081c9390ef025e796ecdc6eca1e313604c7c696aead4aa43622d7f39457795fa",
+      "verified_archive_sha256": "081c9390ef025e796ecdc6eca1e313604c7c696aead4aa43622d7f39457795fa",
+      "archive_bytes": 2470778,
+      "expires_at": "2027-03-01T02:06:51Z",
+      "results_sha256": "043a77a38890984375e96b5db0a4baf43582ce14eb4f167abe75c0a669b62dc6",
+      "provenance_sha256": "1043249f51ec607882e49a09e9f4e8e88d459f7929ce5f4f8bc559550ec17ebd",
+      "acquired_utc": "2026-12-01T02:21:35.407509+00:00"
+    },
+    "linux": {
+      "artifact_id": 15445821378,
+      "name": "rapier-forensics-platform-linux-46558576271-1",
+      "github_digest": "sha256:47abdfb7e0d57bc236276866cf1e292196949190233355fef713bccea2935eb1",
+      "verified_archive_sha256": "47abdfb7e0d57bc236276866cf1e292196949190233355fef713bccea2935eb1",
+      "archive_bytes": 5199497,
+      "expires_at": "2027-03-01T02:06:51Z",
+      "results_sha256": "0dc1470fe53a7746e9ca0a71b5df5da0020eef15d43a3363dadf5531d05439c5",
+      "provenance_sha256": "702c370c5dfbee4cc1c953e744ede84bcc808d01b551084704aa3cc0937daadd",
+      "acquired_utc": "2026-12-01T02:32:40.575687+00:00"
+    }
+  },
+  "raw_files": "GitHub workflow artifact archives; binaries, command outputs and per-step traces remain outside the source tree."
+}

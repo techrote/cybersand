@@ -13,6 +13,7 @@ import json
 import math
 from pathlib import Path
 import struct
+import sys
 
 
 PHYSICS_INPUTS = ("Cargo.toml", "Cargo.lock", "src/lib.rs", "src/main.rs")
@@ -78,7 +79,9 @@ def read_trace(directory: Path, record: dict) -> tuple[dict | None, str | None]:
         fields, rows = value.get("fields", []), value.get("rows", [])
         if (value.get("schema") != "rapier-platform-step-trace/v1"
                 or len(fields) != 16 or len(rows) != record.get("ticks")
-                or not all(isinstance(row, list) and len(row) == len(fields) for row in rows)):
+                or not all(isinstance(row, list) and len(row) == len(fields)
+                           and all(isinstance(word, int) and 0 <= word <= 0xffffffff for word in row)
+                           for row in rows)):
             return None, "Trace shape does not match declared schema/tick count"
         return value, None
     except (OSError, ValueError, TypeError) as error:
@@ -110,34 +113,64 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--artifact-dirs", nargs="+", type=Path,
                         help="Matching artifact directories, in the same order as result files")
+    parser.add_argument("--canonical-source", type=Path,
+                        help="Pinned published fixture files for explicit LF/CRLF identity verification")
+    parser.add_argument("--canonical-commit", help="Commit from which canonical source files were obtained")
+    parser.add_argument("--wasm-replay", type=Path, help="Separate hash-bound corrected-wrapper replay receipt")
+    parser.add_argument("--replay-artifacts", type=Path, help="Trace artifacts from that replay")
     args = parser.parse_args()
     if len(args.results) < 2:
         raise SystemExit("At least two independently produced result files are required")
     if args.artifact_dirs and len(args.artifact_dirs) != len(args.results):
         raise SystemExit("Provide one artifact directory for each result file")
+    if bool(args.canonical_source) != bool(args.canonical_commit):
+        raise SystemExit("Canonical source directory and commit must be supplied together")
+    if bool(args.wasm_replay) != bool(args.replay_artifacts) or (args.wasm_replay and not args.artifact_dirs):
+        raise SystemExit("Replay receipt/artifacts must be paired and require native artifact directories")
     reports = [json.loads(path.read_text(encoding="utf-8")) for path in args.results]
     inputs = []
     for path, report in zip(args.results, reports):
         prefix = native_prefix(report)
+        source_hashes = {name.replace("\\", "/"): value
+                         for name, value in report.get("source_sha256", {}).items()}
         inputs.append({
             "path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "schema": report.get("schema"), "host": report.get("host"),
             "campaign_verdict": report.get("verdict"), "ticks": report.get("ticks"),
             "native_prefix": prefix, "compiler": compiler_identity(report),
-            "physics_inputs": {name: report.get("source_sha256", {}).get(name)
-                               for name in PHYSICS_INPUTS},
+            "physics_inputs": {name: source_hashes.get(name) for name in PHYSICS_INPUTS},
             "native_build_profiles": {name: build_identity(report, prefix, name)
                                       for name in PROFILE_NAMES},
         })
     reference = inputs[0]
+    identical_source_bytes = all(all(item["physics_inputs"].values())
+                                 and item["physics_inputs"] == reference["physics_inputs"]
+                                 for item in inputs)
+    canonical_source = None
+    newline_equivalent = False
+    if args.canonical_source:
+        canonical_source = {"commit": args.canonical_commit, "directory": str(args.canonical_source), "files": {}}
+        for name in PHYSICS_INPUTS:
+            raw = (args.canonical_source / name).read_bytes()
+            lf = raw.replace(b"\r\n", b"\n")
+            if b"\r" in lf:
+                raise SystemExit("Canonical source has unsupported bare CR: " + name)
+            canonical_source["files"][name] = {
+                "downloaded_bytes_sha256": hashlib.sha256(raw).hexdigest(),
+                "lf_sha256": hashlib.sha256(lf).hexdigest(),
+                "crlf_sha256": hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest(),
+            }
+        newline_equivalent = all(
+            item["physics_inputs"][name] in (
+                canonical_source["files"][name]["lf_sha256"],
+                canonical_source["files"][name]["crlf_sha256"])
+            for item in inputs for name in PHYSICS_INPUTS)
     identity_checks = {
         "expected_schema": all(item["schema"] == "cybersand-rapier-backend-platform-probe/v1"
                                for item in inputs),
         "different_native_hosts_present": {item["native_prefix"] for item in inputs}
                                           == {"linux", "windows"},
-        "complete_identical_physics_inputs": all(
-            all(item["physics_inputs"].values())
-            and item["physics_inputs"] == reference["physics_inputs"] for item in inputs),
+        "complete_physics_source_identity": identical_source_bytes or newline_equivalent,
         "complete_identical_compiler": all(
             all(item["compiler"].values()) and item["compiler"] == reference["compiler"]
             for item in inputs),
@@ -189,6 +222,7 @@ def main() -> None:
             })
     trace_reviews = []
     trace_errors = []
+    replay_review = None
     if args.artifact_dirs:
         reference_record = all_records[0].get("deterministic_threads0_repeat0") or {}
         reference_trace, error = read_trace(args.artifact_dirs[0], reference_record)
@@ -207,22 +241,60 @@ def main() -> None:
                 elif reference_trace:
                     trace_reviews.append({"input_index": index, "profile": name,
                                           **compare_trace(reference_trace, trace)})
-        identity_checks["all_available_trace_artifacts_verified"] = not trace_errors
+        identity_checks["all_native_trace_artifacts_verified"] = not any(
+            not item["profile"].startswith("wasm_") for item in trace_errors)
         comparable = all(identity_checks.values())
         equal = equal and all(item["equal"] for item in trace_reviews
                               if not item["profile"].startswith("wasm_"))
+        if args.wasm_replay:
+            replay_bytes = args.wasm_replay.read_bytes()
+            replay = json.loads(replay_bytes)
+            matches = [index for index, item in enumerate(inputs)
+                       if item["sha256"] == replay.get("original_result_sha256")]
+            replay_review = {"receipt_sha256": hashlib.sha256(replay_bytes).hexdigest(),
+                             "original_verdict": replay.get("original_verdict"),
+                             "replay_verdict": replay.get("verdict"),
+                             "original_result_identity_verified": len(matches) == 1,
+                             "comparisons": [], "errors": []}
+            if len(matches) == 1 and reference_trace:
+                original_report = reports[matches[0]]
+                for label in ("wasm_deterministic", "wasm_simd128_deterministic", "wasm_parallel_deterministic"):
+                    module = replay.get("modules", {}).get(label, {})
+                    binary_equal = module.get("sha256") == original_report.get("artifacts", {}).get(label, {}).get("sha256")
+                    records = module.get("runtime_result", {}).get("records", [])
+                    if not binary_equal or len(records) != 2:
+                        replay_review["errors"].append({"profile": label, "error": "Missing or changed original binary/records"})
+                        continue
+                    for repeat, record in enumerate(records):
+                        trace, error = read_trace(args.replay_artifacts, record)
+                        if error:
+                            replay_review["errors"].append({"profile": label, "repeat": repeat, "error": error})
+                        else:
+                            replay_review["comparisons"].append({"profile": label, "repeat": repeat,
+                                "binary_sha256": module["sha256"], **compare_trace(reference_trace, trace)})
+            replay_review["six_corrected_wasm_traces_equal_native"] = bool(
+                replay.get("verdict") == "REPLAY_PASS" and len(matches) == 1
+                and not replay_review["errors"] and len(replay_review["comparisons"]) == 6
+                and all(item["equal"] for item in replay_review["comparisons"]))
     result = {
         "schema": "cybersand-rapier-platform-cross-host-comparison/v1",
         "reviewed_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "command": sys.argv, "comparison_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "inputs": inputs, "identity_checks": identity_checks,
+        "source_identity": {"identical_checkout_bytes": identical_source_bytes,
+                            "verified_published_lf_crlf_equivalence": newline_equivalent,
+                            "canonical_reference": canonical_source,
+                            "source_key_path_separators_normalized": True},
         "native_comparisons": comparisons,
         "distinct_native_trace_digests": within_and_cross_digest_set,
         "wasm_comparisons": wasm,
         "per_step_trace_comparisons": trace_reviews, "trace_artifact_errors": trace_errors,
+        "separate_wasm_replay_review": replay_review,
         "all_input_campaigns_pass": all(report.get("verdict") == "PASS" for report in reports),
         "verdict": "NOT_COMPARABLE" if not comparable else
-                   "NATIVE_EQUAL_WITH_IDENTICAL_SOURCE_AND_PROFILE" if equal else
-                   "NATIVE_TRACE_DIFFERENCES_WITH_IDENTICAL_SOURCE_AND_PROFILE",
+                   (("NATIVE_EQUAL_WITH_" if equal else "NATIVE_TRACE_DIFFERENCES_WITH_")
+                    + ("IDENTICAL" if identical_source_bytes else "NEWLINE_EQUIVALENT")
+                    + "_SOURCE_AND_PROFILE"),
         "limits": [
             "A digest is a finite witness over specified fields, not an injective state encoding.",
             "Native equality does not imply completion of missing WASM or feature-check arms.",

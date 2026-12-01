@@ -1,0 +1,19 @@
+{
+  "schema": "cybersand-rapier-platform-abi-check/v1",
+  "recorded_utc": "2026-12-01T02:17:03.168891+00:00",
+  "command": [
+    "node",
+    "wasm_i32_abi_probe.mjs"
+  ],
+  "exit_code": 0,
+  "source_sha256": "dcd06b2c1737e329bd660313729d3167dc51ca9cdf593be079ba2a4360166d07",
+  "stdout_sha256": "6bab841044ba7c7a0cfb65ffd190a2a4db067b65205fcfe0d9ddec719df320e5",
+  "observation": {
+    "schema": "wasm-i32-js-representation-witness/v1",
+    "node": "v24.22.3",
+    "module_sha256": "dfad502f02f6b08a32dde746964397ee264a57e9b9318aa7b813d2acc5f34032",
+    "wasm_i32_all_ones_as_js_number": -1,
+    "normalized_u32": 4294967295,
+    "interpretation": "The same 32 bits require unsigned normalization at the JS boundary."
+  }
+}

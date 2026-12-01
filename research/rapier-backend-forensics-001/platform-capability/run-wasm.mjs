@@ -39,7 +39,7 @@ for (let repeat = 0; repeat < Number(repeatArg); ++repeat) {
   const digest = BigInt.asUintN(64, e.probe_run(Number(tickArg))).toString(16).padStart(16, '0');
   const stats = Object.fromEntries(names.map((name, index) => [name, e.probe_stat(index)]));
   const trace = Array.from({length: e.probe_trace_len()}, (_, tick) =>
-    traceFields.map((_, field) => e.probe_trace(tick, field)));
+    traceFields.map((_, field) => e.probe_trace(tick, field) >>> 0));
   records.push({repeat, digest, ...stats, memory_pages_before: pagesBefore,
     memory_pages_after: e.memory.buffer.byteLength / 65536, trace_fields: traceFields, trace});
 }

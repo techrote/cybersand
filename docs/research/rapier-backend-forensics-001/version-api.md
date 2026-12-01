@@ -72,7 +72,7 @@ The core's independently versioned tags are:
 | 0.35.1 | `3e12c2679cb1940a876bde93af9cec0cf2f57944` | Selected addon's core baseline |
 | 0.35.2 | `f644d9848b458a3af5885c04acd72d0ef6ce6148` | Contact-force impulse accounting; multibody compliance, Jacobian-row and near-singular mass fixes |
 | 0.35.3 | `b82079ac41310a8af438af95b49b8fa551ce650f` | Multibody dry-friction / MJCF friction-loss implementation |
-| 0.36.0 | `b716d375efc0201003f0cd9ef7168eee0b62c177` | Soft-body integration/API changes; CCD cache and zero-time fixes; Parry 0.31 migration |
+| 0.36.0 | `b716d375efc0201003f0cd9ef7168eee0b62c177` | Soft-body integration/API changes; CCD cache changes and zero-time early return; Parry 0.31 migration |
 | 0.36.1 | `3406750a38286a0d3c7d0f4be2f9d53153e81d90` | Public narrow-phase dispatcher setter and further Python multibody exposure |
 
 There are 19 core commits between 0.35.1 and 0.36.1. The source
@@ -204,7 +204,7 @@ codec. No new production save format is introduced.
 
 ## Executable evidence
 
-The fixture uses Linux x86_64, Rust 1.100.1, f32/2D, default block solver,
+The original local fixture uses Linux x86_64, Rust 1.100.1, f32/2D, default block solver,
 `serde-serialize` and `enhanced-determinism`, with `parallel` disabled. It pins core
 0.35.1/0.36.1 and Parry 0.30.2/0.31.1 exactly. The committed
 [lockfile](../../../research/rapier-backend-forensics-001/version-api/Cargo.lock)
@@ -227,7 +227,7 @@ Godot addon's original dependency lock or repaired desktop artifact.
 | Zero-time snapshot, core 0.36.1 | 128 moved fixed colliders produced 0/128 query hits after the zero-time step. Original world recovered 128/128 at the next positive step; deserialized world stayed at 0/128 | Concrete lost-BVH boundary; retained as negative upstream evidence |
 | Isolated one-line zero-time candidate | Joining deferred BVH work before the early return produced 128/128 hits after zero time, immediately after restore and after the next positive step | Sequential functional witness; candidate Rapier package compiled at opt-level 0 / codegen-units 256 under resource pressure |
 
-All four stock probe processes completed. The
+All four original stock probe processes completed. The
 [machine-readable evidence](../../../research/rapier-backend-forensics-001/version-api/evidence.json)
 contains source and lock hashes, process command/timeout/return code, exact bit
 observations, decoder errors and raw output hashes. Null first-difference fields
@@ -263,6 +263,138 @@ the sleeping body stationary; the corresponding `true` calls woke and moved it.
 These controls do not measure sleep performance, large-island propagation or
 all wake triggers.
 
+### Pending edits are a separate capture boundary
+
+The follow-on [pending-state fixture](../../../research/rapier-backend-forensics-001/version-api/pending-state/README.md)
+tests 27 edits on each core at two capture points: immediately after the edit and
+after the next completed positive-time step. The qualified local Linux run
+completed 108 case processes and four dispatcher/API probes; all case
+preconditions passed. The source and dependency graph match published research
+commit `c19fe8bccb1c69bca792464f5d2d26bcf95c8414`. Its
+[compact complete matrix](../../../research/rapier-backend-forensics-001/version-api/pending-state/evidence-local-linux.json)
+preserves each row and the full receipt's hash.
+
+**An owner having exclusive access to the world is not sufficient to make every
+pending-edit snapshot an exact continuation.** Both cores serialize the joint
+graph but skip its queued persistent-island edits. The tested bodies initially
+looked identical after restore; missing connectivity became visible in the island
+partition before it became visible in body motion or sleeping state.
+
+| Edit before capture | Core 0.35.1 raw restore | Core 0.36.1 raw restore | Visiting existing impulse joints after restore |
+|---|---|---|---|
+| Impulse-joint insert | Missing link; partition differs at step 1, body observations at step 61 | Same | Repairs this tested case on 0.36.1 only |
+| Impulse-joint remove | Stale link; partition differs at step 1, body observations at step 61 | Same | Cannot recreate the absent joint's unlink event |
+| Impulse-joint rewire | Old link remains and the new link is absent | Same | Does not reconstruct the ordered unlink/link change |
+| Multibody insert/remove | Connectivity differs at step 1; body observations at step 61 | Same | Does not restore multibody-chain events |
+| Joint enable/disable through `get_mut` | Original world already retains the stale island relation; restore matches that existing behavior | Missing pending refresh; partition differs at step 1, body observations at step 61 | Restores exact continuation for these 0.36.1 cases |
+| Joint disable through `iter_mut` | Same original-world limitation | Serialized islands differ at step 1; body/partition difference observed at step 91 | Restores exact continuation on 0.36.1 |
+| Body removal | Island bytes differ at step 1; no body/partition divergence observed in 120 steps | Same | Does not recover the omitted event |
+| Other tested body, collider, sleep/force edits and joint-anchor edit | Exact within the recorded trace | Same | No broader reconstruction guarantee |
+
+All **54 completed-step capture counterparts** matched full serialized bytes for
+120 subsequent steps. That result establishes a bounded completed-step contract;
+it does not establish that a zero-time step or collision-only refresh is an
+equivalent boundary. The old core's original enabled-joint behavior is checked
+independently: matching an original-world limitation is not evidence that the
+intended graph relation took effect.
+
+The same records also provide a direct behavior-change witness independent of
+restoring a snapshot. A [post hoc comparison of the uninterrupted original
+worlds](../../../research/rapier-backend-forensics-001/snapshot-queue-candidate/original-version-comparison.json)
+found matching pre-edit observations in all 54 old/new pairs, but six different
+final endpoints: the three joint enable/disable cases at both capture timings.
+Disabling the joint leaves the untouched second body awake in 0.35.1's stale
+island; 0.36.1 separates it and leaves it asleep. Enabling the initially disabled
+joint in 0.35.1 leaves the second body asleep at x=1 while the stimulated body
+moves alone at vx≈0.254648. In 0.36.1 both bodies move together at vx≈0.127324;
+their final x values are approximately -0.872675 and 1.127325. The exact body
+bits, normalized partitions, query observations and artifact hashes are retained.
+Windows independently produced the same full records. This measures the net
+version behavior in this fixture; it does not claim that every intermediate
+cross-version frame was compared or that a single upstream commit was isolated.
+
+The source explains these distinctions. `ImpulseJointSet::island_events` is
+skipped in both versions. The newer core also skips `modified_joints` and
+`all_joints_modified`; `get_mut` and `iter_mut` populate that tracking, and
+`flush_modified_joints` turns it into links/unlinks at the next step. A rewire
+queues an unlink followed by a link. Merely revisiting the surviving joint does
+not recover the old endpoint edit. `MultibodyJointSet::island_chain_events` is
+also skipped. The serialized `to_join` set does not replace these queues:
+`interaction_changed` coordinates activation, while the separate events update
+the persistent graph.
+([0.35.1 impulse-joint fields](https://github.com/dimforge/rapier/blob/3e12c2679cb1940a876bde93af9cec0cf2f57944/src/dynamics/joint/impulse_joint/impulse_joint_set.rs),
+[0.36.1 impulse-joint fields and mutation handling](https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/joint/impulse_joint/impulse_joint_set.rs),
+[multibody events](https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/joint/multibody_joint/multibody_joint_set.rs),
+[activation versus connectivity](https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/island_manager/manager.rs),
+[event consumption](https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/physics_pipeline/substep.rs))
+
+The dispatcher probe supplies a stronger witness than the earlier default-setter
+compile test. It installs a deliberate contact policy for standard balls,
+captures a completed step, and restores the world. Ordinary restore loses that
+policy on both cores; body behavior first differs at step 3. Rebinding it with
+the 0.36.1 public setter restores exact body and serialized continuation for all
+eight recorded steps. This isolates callback behavior from custom-shape codec
+support, which remains a separate obligation.
+
+The follow-on source also compiles the version-specific raw removal calls, event
+handler, dispatcher trait, solver flag and query-result accesses. Both API probes
+reported intersection and zero distance for overlapping balls. The initial
+body-enable apparatus qualification failure and its correction are retained in a
+[separate history record](../../../research/rapier-backend-forensics-001/version-api/pending-state/apparatus-history.json).
+
+A separate [queue-serialization causal candidate](../../../research/rapier-backend-forensics-001/snapshot-queue-candidate/README.md)
+removes only the skip attributes on the identified queues/tracking fields in two
+isolated files per core. Source preparation and the full-file diff audit passed;
+runtime results remain pending at this checkpoint. The planned paired run uses
+the unchanged capture fixture, completed-step controls and the same lower
+optimization profile for stock/candidate. It changes the opaque snapshot wire
+layout and is not a production save-format proposal. A separate fixed-body
+zero-time control in the same job tests the version crossing: source commit
+[`79fd711a`](https://github.com/dimforge/rapier/commit/79fd711a97fe42e7bd4a17ef48ef2e4e5e967cf6)
+introduced the early return present in 0.36.0/0.36.1; the 0.35.1 source still
+reaches its final BVH refresh and join. That source distinction does not establish
+dynamic zero-time safety.
+
+### Hosted Linux and Windows comparison
+
+[Hosted run 46558576031](https://github.com/techrote/cybersand/actions/runs/46558576031)
+completed successfully on Ubuntu x86_64 and Windows Server 2022 x64 at research
+commit `c19fe8bccb1c69bca792464f5d2d26bcf95c8414`. Both jobs executed the original
+two-core campaign and the complete pending-state matrix. The downloaded artifact
+IDs are **15445815268** (Linux) and **15444891789** (Windows); their ZIP bytes were
+verified against GitHub's SHA-256 digests. The
+[hosted comparison record](../../../research/rapier-backend-forensics-001/version-api/hosted-comparison.json)
+preserves artifact identities, source audit, compiler details and raw report
+hashes. Separate compact matrices retain the
+[Linux](../../../research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-linux.json)
+and [Windows](../../../research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-windows.json)
+capture results.
+
+Both used Rust 1.100.1, compiler commit
+`20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`, LLVM 23.1.5 and the same dependency
+graph. Their compilation targets were `x86_64-unknown-linux-gnu` and
+`x86_64-pc-windows-msvc`. Raw source hashes differ for 11 files because the Windows
+checkout converted LF to CRLF. Every difference was verified against the exact
+Git blob: the Windows hash equals that blob's LF-to-CRLF form. Raw hashes remain
+recorded; this is normalized source-content equivalence, not byte-identical
+checkouts.
+
+| Within-version cross-OS observation | Core 0.35.1 | Core 0.36.1 |
+|---|---|---|
+| Serialized world after 96 warm-up steps | Identical 7,668 bytes | Identical 7,980 bytes |
+| Exported baseline body endpoints and comparison results | Identical parsed values | Identical parsed values |
+| Pending-edit matrix, dispatcher witness and API witness | Identical parsed values | Identical parsed values |
+
+All **118 exported JSON files** agreed, including baseline reports, fixture
+transfer inputs and pending-state records. The baseline semantic results also
+matched the original local evidence. Thus Windows independently reproduced both
+the bounded positive continuation cases and the negative pending-edit cases.
+The baseline does not export each intermediate cross-OS frame, so these results
+establish the stated snapshot, endpoint and recorded-comparison equivalences,
+not a complete cross-OS trajectory proof. They also do not establish Godot addon
+equivalence or parallel replay determinism. The current core version already
+demonstrates this bounded native capability under the tested profile.
+
 ## Provenance and reproduction
 
 Run the same source on Linux or Windows with a Rust toolchain and Python 3.11+:
@@ -275,8 +407,10 @@ The runner builds with `--locked`, defaults to one Cargo build job, runs both
 versions and both transfer directions with 60-second process timeouts, and writes
 raw files outside the repository. `CARGO_TARGET_DIR` must also be outside the
 repository. The summary includes exact source digests and package checksums.
-The old/current package experiment is raw-core sequential; it does not reproduce
-or certify the selected parallel-BVH repair, Windows execution or browser use.
+The old/current package experiment is raw-core sequential. The original local
+record and the hosted Linux/Windows records have separate identities; the
+selected parallel-BVH repair and browser behavior require their corresponding
+evidence lanes.
 
 The published 0.36.1 Rapier archive's VCS metadata says
 `475caa3ff4646fd9a796b67d14116256f4962bc7`, `dirty=true`, rather than the release

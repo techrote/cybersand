@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "scope": "Initial apparatus qualification failure retained separately from the corrected matrix. No physics result from a failed precondition is promoted.",
+  "initial_receipt_sha256": "436eba36d34a06328ff8779e74ef7c991000dc6df799462ea7ddfef757c40835",
+  "initial_receipt_bytes": 534182,
+  "initial_source_sha256": {
+    "Cargo.toml": "64b9d8df87de0c2467bc7b3238ee94570bcb8d71691f28e3a6bdae0db11d7e86",
+    "Cargo.lock": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+    "versions/v035/Cargo.toml": "d22b4b4f2cff6287ff15d6ac70e1b98c1638d5e1692e50662dadcf7ce8ffa92d",
+    "versions/v036/Cargo.toml": "c5737b4fcebd5887ed167a5a296869e2350debc5ac585f902db9cf73f45bfb43",
+    "src/main.rs": "51cb84968a2872eeb7a7f13d824fa47eefad20dec215c8766172656957cecaf2",
+    "src/dispatcher.rs": "0aad64e24cb433efa3e6e2379ccd78a871bbb0366f6fd9cc5eb608ddeb0f6d8e",
+    "run.py": "28d97c522a62d2411f1f5451c9573fffe9bccb6bce1a630c8879ca2a355fbedc"
+  },
+  "failed_preconditions": [
+    {
+      "rapier": "0.35.1",
+      "case": "body_enable",
+      "boundary": "pending_edit",
+      "preconditions": {
+        "a_point_has_expected_collider_ids": true,
+        "a_sleeping_before_edit": false,
+        "b_point_has_expected_collider_ids": false,
+        "c_point_has_expected_collider_ids": true,
+        "four_bodies": true
+      }
+    },
+    {
+      "rapier": "0.35.1",
+      "case": "body_enable",
+      "boundary": "completed_step",
+      "preconditions": {
+        "a_point_has_expected_collider_ids": true,
+        "a_sleeping_before_edit": false,
+        "b_point_has_expected_collider_ids": false,
+        "c_point_has_expected_collider_ids": true,
+        "four_bodies": true
+      }
+    },
+    {
+      "rapier": "0.36.1",
+      "case": "body_enable",
+      "boundary": "pending_edit",
+      "preconditions": {
+        "a_point_has_expected_collider_ids": true,
+        "a_sleeping_before_edit": false,
+        "b_point_has_expected_collider_ids": false,
+        "c_point_has_expected_collider_ids": true,
+        "four_bodies": true
+      }
+    },
+    {
+      "rapier": "0.36.1",
+      "case": "body_enable",
+      "boundary": "completed_step",
+      "preconditions": {
+        "a_point_has_expected_collider_ids": true,
+        "a_sleeping_before_edit": false,
+        "b_point_has_expected_collider_ids": false,
+        "c_point_has_expected_collider_ids": true,
+        "four_bodies": true
+      }
+    }
+  ],
+  "qualification_change": "The body-enable control now starts without an unrelated impulse joint; pre-edit observations are preserved. Manifest trailing blanklines and an unused import were also corrected.",
+  "apparatus_delta_sha256": "00ee6d351653e190b19fd4c981abba6fec6d4a72edfd7622e250d58cb49bd768",
+  "initial_archive_sha256": "afcda3cad9e9aa6f9e434274e97f8417712fa2154cbc689dfdf788577b74b130",
+  "initial_archive_bytes": 305359,
+  "qualified_receipt_sha256": "207fc48eff3d790ada771544e8321fde6d582d2f48bd966c937dd71e2a13eaee",
+  "qualified_source_commit_verified": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+  "cached_build_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cached_build_stderr_sha256": "87ba1f0326aa19130e61838d929dc2c024153e69c302cddb71ed2fb28ff736ad"
+}

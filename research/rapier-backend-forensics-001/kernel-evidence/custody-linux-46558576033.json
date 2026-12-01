@@ -1,0 +1,18 @@
+{
+  "schema": "rapier-backend-kernel-hosted-artifact-v1",
+  "run_id": 46558576033,
+  "job_id": 142339838405,
+  "attempt": 1,
+  "source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+  "artifact_id": 15444965929,
+  "artifact_name": "rapier-forensics-kernel-linux-46558576033-1",
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46558576033/artifacts/15444965929",
+  "archive_sha256": "ae42158250a26d5ef5976f2a182c34af1a42bfd53349466b9e52f0776ed22450",
+  "archive_size": 1177656,
+  "results_sha256": "f48f20af663cb88de6cbb507fb18fd2844bae54a4f0167c95e79490dc3256841",
+  "provenance_sha256": "1b2e009033481b13078b1ecc7a0e40dc4935581f1c925c4395de31c3500a2b01",
+  "raw_output_pairs_verified": 146,
+  "candidate_is_exact_one_line_change": true,
+  "raw_archive_location": "external scratch and the linked GitHub Actions artifact; generated logs are not committed",
+  "binary_custody": "binary SHA-256 recorded per case; target binaries are excluded from artifact upload"
+}

@@ -1,0 +1,65 @@
+name: Rapier forensics unsigned Wasm replay
+on:
+  push:
+    branches: [research/rapier-backend-forensics-001]
+    paths:
+      - '.github/workflows/rapier-forensics-wasm-replay.yml'
+      - 'research/rapier-backend-forensics-001/platform-capability/run-wasm.mjs'
+      - 'research/rapier-backend-forensics-001/platform-capability/replay_wasm_artifacts.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rapier-forensics-wasm-replay-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - name: Download exact original Linux artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 2 --max-time 180 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --output "$RUNNER_TEMP/platform-original.zip" \
+            https://api.github.com/repos/techrote/cybersand/actions/artifacts/15445821378/zip
+      - name: Verify and extract original modules
+        run: |
+          python3 - <<'VERIFY'
+          import hashlib, os, pathlib, zipfile
+          root = pathlib.Path(os.environ['RUNNER_TEMP'])
+          archive = root / 'platform-original.zip'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == '47abdfb7e0d57bc236276866cf1e292196949190233355fef713bccea2935eb1'
+          with zipfile.ZipFile(archive) as package:
+              assert all(not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts for n in package.namelist())
+              package.extractall(root / 'platform-original')
+          VERIFY
+      - name: Replay corrected wrapper without rebuilding modules
+        run: |
+          python3 research/rapier-backend-forensics-001/ci_receipt.py --lane platform-capability --output "$RUNNER_TEMP/rapier-replay/provenance.json"
+          python3 research/rapier-backend-forensics-001/platform-capability/replay_wasm_artifacts.py \
+            --original-results "$RUNNER_TEMP/platform-original/results.json" \
+            --original-artifacts "$RUNNER_TEMP/platform-original/work/artifacts" \
+            --source-commit c19fe8bccb1c69bca792464f5d2d26bcf95c8414 --run-id 46558576271 \
+            --work-dir "$RUNNER_TEMP/rapier-replay/work" --output "$RUNNER_TEMP/rapier-replay/results.json"
+      - name: Preserve corrected raw traces and original module receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-forensics-wasm-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rapier-replay/
+          if-no-files-found: error
+          retention-days: 90

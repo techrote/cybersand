@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-01T02:25:55.609193+00:00",
+  "scope": "Preserved executed native binaries before removing only the rebuildable target cache. Names alone do not identify upstream variants; use recorded binary hashes and source receipts.",
+  "binaries": [
+    {
+      "original_name": "bvh-kernels",
+      "original_path": "/workspace/scratch/9e7796c55fb3/version-api-target-storage/release/bvh-kernels",
+      "preserved_path": "/home/agent/rapier-forensics-preserved-native/bvh-kernels-c098696616e67c61",
+      "sha256": "c098696616e67c61f5ecc1f1a2c3781faeeeb20c90a33e9231c90f5013f617d8",
+      "bytes": 615768
+    },
+    {
+      "original_name": "collision-semantics",
+      "original_path": "/workspace/scratch/9e7796c55fb3/version-api-target-storage/release/collision-semantics",
+      "preserved_path": "/home/agent/rapier-forensics-preserved-native/collision-semantics-ff2148bb202bd6dd",
+      "sha256": "ff2148bb202bd6dda3c04cac84d4327d5229235e1a122c32a282f02b7c02cfd8",
+      "bytes": 6939016
+    },
+    {
+      "original_name": "forensics-version-035",
+      "original_path": "/workspace/scratch/9e7796c55fb3/version-api-target-storage/release/forensics-version-035",
+      "preserved_path": "/home/agent/rapier-forensics-preserved-native/forensics-version-035-245ae44ed6880862",
+      "sha256": "245ae44ed6880862f94cf06a7962b7ee2cc45f054141599388b9d8bdb7b5f6e2",
+      "bytes": 5115808
+    },
+    {
+      "original_name": "forensics-version-036",
+      "original_path": "/workspace/scratch/9e7796c55fb3/version-api-target-storage/release/forensics-version-036",
+      "preserved_path": "/home/agent/rapier-forensics-preserved-native/forensics-version-036-b2753ab9aaf1a26a",
+      "sha256": "b2753ab9aaf1a26a75ceba6ea9d34e2717931f898521d7bf97a7387542b2819e",
+      "bytes": 12856928
+    },
+    {
+      "original_name": "pending-state-035",
+      "original_path": "/workspace/scratch/9e7796c55fb3/version-api-target-storage/release/pending-state-035",
+      "preserved_path": "/home/agent/rapier-forensics-preserved-native/pending-state-035-cb22239fe8a834d1",
+      "sha256": "cb22239fe8a834d16781591d47e5259a5aee0b30dc362d60c262acd39d98e697",
+      "bytes": 3311648
+    },
+    {
+      "original_name": "pending-state-036",
+      "original_path": "/workspace/scratch/9e7796c55fb3/version-api-target-storage/release/pending-state-036",
+      "preserved_path": "/home/agent/rapier-forensics-preserved-native/pending-state-036-54c060503caf3f93",
+      "sha256": "54c060503caf3f93ed18a766da49d5793ad65d114e5eef77ef6a8dae81221021",
+      "bytes": 4415264
+    },
+    {
+      "original_name": "query-boundaries",
+      "original_path": "/workspace/scratch/9e7796c55fb3/version-api-target-storage/release/query-boundaries",
+      "preserved_path": "/home/agent/rapier-forensics-preserved-native/query-boundaries-37295c5ce7fd3c7e",
+      "sha256": "37295c5ce7fd3c7e95308abe4d2d15151ed8770eac6fe9159c8873d0cca02e2a",
+      "bytes": 3395400
+    }
+  ],
+  "subsequent_availability_check": {
+    "date_utc": "2026-12-01T02:42:40.291547+00:00",
+    "preserved_paths_present": {
+      "bvh-kernels": false,
+      "collision-semantics": false,
+      "forensics-version-035": false,
+      "forensics-version-036": false,
+      "pending-state-035": false,
+      "pending-state-036": false,
+      "query-boundaries": false
+    },
+    "interpretation": "The copies were observed and hashed at the original receipt time. Their transient paths are absent on this later executor; the receipt retains historical identities and is not a claim of current binary availability."
+  }
+}

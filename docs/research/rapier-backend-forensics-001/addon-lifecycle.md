@@ -2,7 +2,7 @@
 title: Rapier backend forensics — addon compound lifetime controls
 status: Current
 document-kind: research
-scope: Source-bound Linux Godot addon comparison and preserved lifetime-patch prototype; Research/Draft-HOLD, not production migration or upstream contribution approval
+scope: Source-bound Linux Godot addon comparisons and controlled cumulative source-patch qualification; Research/Draft-HOLD, not production migration or upstream contribution approval
 canonical-for: [rapier-backend-forensics-addon-lifecycle]
 last-reviewed: 2026-12-01
 related-documents: [README.md, version-api.md, kernel-parallelism.md]
@@ -129,15 +129,72 @@ is stale. The predecessor's
 preserves additional placement/refresh candidate diffs. This mission does not
 claim those candidates qualified from our unmodified official-binary tests.
 
+## Controlled source variants: completed hosted qualification
+
+[Run 46558576195](https://github.com/techrote/cybersand/actions/runs/46558576195)
+at research source `c19fe8bccb1c69bca792464f5d2d26bcf95c8414` built stock addon
+0.36.1 and three cumulative candidates from the identical pinned source/lock.
+It used exact Rust 1.100.1, exact Godot 4.7 and the upstream release profile:
+opt-level 3, fat LTO, one codegen unit, stripped debug information. All four
+variants compiled. Each ran 15 cases with requested pools 1 and 4, three fresh
+processes per case/profile: 90 observations per build, 360 total. Every apparatus
+process completed without diagnostics or timeout.
+
+| Source variant | Correct count/contact observations | Remaining negatives |
+| --- | ---: | --- |
+| Stock 0.36.1 | 24/90 | Original lifetime and excluded-child defects |
+| Lifetime preservation | 66/90 | Four mixed/excluded-child cases have incorrect initial placement |
+| Lifetime plus placement | 78/90 | Excluded-child resize and replacement fail |
+| Lifetime, placement and refresh | 90/90 | All 15 finite case contracts match |
+
+These outcomes exactly match the [hypotheses registered before execution](../../../research/rapier-backend-forensics-001/addon-removal/candidate-hypotheses.json).
+Source-built stock reproduces the prior official binary's retained physics/query
+observations after excluding Godot/thread metadata. Within each case/variant,
+all six physics observations are identical across repetitions and worker counts.
+An additional review verifies the correct body and logical child-shape identity
+in all 13 query cases for the combined candidate. Contact cases separately retain
+motion, velocity, sleep and impulse observations.
+
+The [adjudication](../../../research/rapier-backend-forensics-001/addon-removal/hosted/adjudication.json),
+[build receipt](../../../research/rapier-backend-forensics-001/addon-removal/hosted/build-receipt.json)
+and [custody record](../../../research/rapier-backend-forensics-001/addon-removal/hosted/custody.json)
+retain source fingerprints, compiler/profile, patch and library hashes, exact
+run/job/artifact identities and per-case measurements. All 720 runtime output
+streams and 28 build-stage streams were rehashed against their producer receipts.
+Artifact `15444494276` has SHA-256
+`5ae5d693d9f3edba2f326f87052c00b3e2a2d8a410b870fa58213cf5a6a40a0b`.
+
+The additional [placement patch](../../../research/rapier-backend-forensics-001/addon-removal/anchor-and-placement.patch)
+and [refresh patch](../../../research/rapier-backend-forensics-001/addon-removal/anchor-placement-refresh.patch)
+are byte-identical predecessor copies, Git blobs `64f1518692229a706d435354b9dfbb8327c62cde`
+and `0f8a15385e516ab3955c52ecfe0b07a6248adb53`. All three cumulative patches change
+one addon file. Placement reads the newly stored excluded-child handle before
+setting its transform. Refresh also rebuilds standalone children when the compound
+remains current. The controlled pattern distinguishes those defects from lifetime loss.
+
+The [adjudicator](../../../research/rapier-backend-forensics-001/addon-removal/evaluate_candidates.py)
+accepts `--campaign-root` and `--output`. Count/contact outcomes, query identities
+and apparatus completion remain distinct fields. The contact support boolean
+uses final height; the recorded velocity, sleep and impulse data strengthen the
+observed support interpretation. Every configured `refresh_queries` value is
+false, and query gates use the final positive-step state. Immediate pre-step
+visibility and `space_update_queries` are outside this campaign's scope.
+
+These finite Linux results do not qualify arbitrary shape mutations, custom
+shapes, Windows addon loading, Godot Web behavior, physical owner acceptance or
+the separate deferred-BVH liveness problem. The combined candidate remains
+Research/Draft-HOLD under the synthesis owner's retained-backend decision.
+
 ## Preserved candidate and reproduction
 
 The isolated
 [anchor lifetime diff](../../../research/rapier-backend-forensics-001/addon-removal/anchor-lifetime.patch)
 is copied from the pinned predecessor, with its Git blob and SHA recorded.
 It destroys the removed record's collider before losing the handle. It is nine
-added lines in the addon, not a Rapier core fork. A paired build was attempted
-but failed with ENOSPC while compiling Rapier and Godot FFI; **neither a patched
-addon build nor a patched-addon runtime pass is claimed**.
+added lines in the addon, not a Rapier core fork. The first paired build failed
+with ENOSPC while compiling Rapier and Godot FFI. That failed preparation remains
+in the original receipt. The completed hosted campaign below supersedes this
+build limitation and qualifies three cumulative candidates in the finite fixture.
 
 The [paired build runner](../../../research/rapier-backend-forensics-001/addon-removal/build_and_run.py)
 validates 99 source/build inputs with an aggregate fingerprint, copies source
@@ -150,7 +207,7 @@ python3 research/rapier-backend-forensics-001/addon-removal/build_and_run.py \
   --source /path/to/pinned-addon-source \
   --godot /path/to/Godot_v4.7-stable_linux.x86_64 \
   --work-dir /path/to/new-build-work \
-  --output /path/to/results
+  --output /path/to/results --profile upstream-release
 ```
 
 For a binary-only comparison, the
