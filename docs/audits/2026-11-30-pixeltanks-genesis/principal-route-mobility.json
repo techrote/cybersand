@@ -1267,7 +1267,7 @@
     }
   ],
   "analytical_context": {
-    "classification": "Analytical estimate from configuration and authored geometry; not a measured attribution of the stall.",
+    "classification": "Analytical comparison of explicitly different idealized steady force orientations; no measured attribution of the plateau.",
     "upper_ascent_rise": 1648,
     "upper_ascent_run": 2936,
     "upper_ascent_grade": 0.5613079019073569,
@@ -1275,14 +1275,20 @@
     "gravity": 156,
     "motor_torque_limit": 1100,
     "virtual_belt_radius": 4.5,
-    "ideal_horizontal_motor_force_limit": 244.44444444444446,
-    "ideal_steady_rise_force_requirement": 262.69209809264305,
     "omitted_effects": [
-      "step-face and hull-clearance contacts",
+      "local contact-force/work histories across discrete step faces",
+      "hull clearance and contact geometry",
       "suspension and attitude transients",
+      "stored virtual-belt rotational energy",
       "dissipation",
       "input-specific torque below the configured ceiling"
-    ]
+    ],
+    "upper_ascent_angle_degrees": 29.305841771260553,
+    "configured_steady_motor_force_scale": 244.44444444444446,
+    "ideal_smooth_surface_tangential_force_requirement": 229.0725982435591,
+    "ideal_all_horizontal_traction_force_requirement": 262.69209809264305,
+    "actual_force_direction": "Vehicle traction acts along the tangent of each measured contact normal; discrete faces can supply different tangent directions.",
+    "interpretation": "Neither simple steady model diagnoses the actual plateau. Full route completion and assisted recovery at the two observed stops remain unqualified."
   },
   "final_source_recheck": {
     "source": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",

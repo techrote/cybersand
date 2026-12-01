@@ -700,13 +700,18 @@ Both remain finite and supported. Pump, Unweight, ride adjustment and recovery
 equipment were not applied to these two stopping points, so their local
 recovery effectiveness remains unqualified by this run.
 
-The upper Ascent grade also exposes a plausible drivetrain limit. Its authored
-rise/run is 1648/2936, about 0.561. A simple steady-rise force budget for the
-mass-3 SCOUT is 3 × 156 × 0.561, about 263 model force units. The configured
-1,100 torque through a 4.5-cell radius provides at most about 244 before losses.
-This is an analytical model comparison, not a measured decomposition of the
-stall: individual step faces, contact geometry and chassis clearance also
-matter. It motivates a distinct operator-assisted climbing qualification.
+The upper Ascent rise/run is 1648/2936, about 0.561 or 29.31 degrees.
+A deliberately simplified smooth-incline model with surface-parallel traction
+requires mass × gravity × sin(angle), about 229 force units for the mass-3
+SCOUT. Its configured torque/radius gives a steady motor-force scale of about
+244 before losses. Assuming entirely horizontal drive forces instead gives
+mass × gravity × rise/run, about 263, per unit of horizontal travel.
+The actual controller directs traction along each contact's local tangent
+across discrete step faces. These different idealized force budgets therefore
+illustrate the assumptions needed for a gradeability estimate. Attribution of
+the measured plateau requires contact-force/work and motor histories, chassis
+clearance, suspension transients and losses. Assisted climbing at that point
+remains a separate qualification task.
 
 [principal-route-mobility.json](../audits/2026-11-30-pixeltanks-genesis/principal-route-mobility.json)
 retains both hosts' exact route measurements, later-step timings, remote

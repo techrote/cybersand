@@ -2,7 +2,7 @@
 title: PixelTanks equipment qualification on Linux and Windows
 status: Current
 document-kind: reference
-scope: Exact-source GENESIS equipment evidence; hosted execution, not owner physical acceptance
+scope: Exact-source GENESIS equipment evidence at candidates 7 and 8 and the independently executed launcher revision; not owner physical acceptance
 canonical-for: [pixeltanks-equipment-qualification]
 last-reviewed: 2026-12-01
 related-documents: [../../systems/pixeltanks-equipment.md]
@@ -70,5 +70,101 @@ An earlier candidate-5 long run failed both nonzero-material-effect gates: its u
 - Ground anchor/winch behavior is a tension-only spring-damper approximation. Crane attachment is a real pin to an independently owned body; an opposed-jaw contact grapple, flexible multi-link crane cable, dedicated trencher and articulated bridge layer remain absent.
 - Save/reopen reconstructs owned bodies, targets, feet and admitted native cargo. External hook pins, ground anchors and winch attachments intentionally release; transient held controls are cleared.
 - The loaded-actuator fixture uses a fixed reaction frame. The separate free ATLAS crane and outrigger witnesses provide the stated stability evidence; arbitrary load/terrain combinations are not qualified.
-- Candidate 7's aggregate workflow failed only two worker-continuation test assertions that incorrectly compared a hash containing intentionally reconstructed transient rigid occupancy. Candidate 8 replaced those assertions with exact serialized native bytes, cargo, worker getter and physical pose checks while retaining live 1/4-worker equality. This record does not grant candidate 8 a result before execution completes.
+- Candidate 7's aggregate workflow failed only two worker-continuation test assertions that incorrectly compared a hash containing intentionally reconstructed transient rigid occupancy. Candidate 8 replaced those assertions with exact serialized native bytes, cargo, worker getter and physical pose checks while retaining live 1/4-worker equality. The historical candidate-7 aggregate result remains failed; candidate 8's independent execution is recorded below.
 - Portable archive sealing, independent extraction, cold owner-launch continuation and physical Windows 11 evaluation have separate acceptance evidence. These equipment results do not substitute for them.
+
+## Candidate 8 source execution and packaged-entry diagnosis
+
+A fresh full campaign at application source
+`0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8`, tree
+`bb0602b929c822899c419b13124d0cac15f177f6`, completed successfully in
+[Linux job 142324160507](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142324160507)
+and [Windows job 142336135941](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142336135941).
+All seven equipment suites again passed their respective **126, 53, 50, 71, 47, 14 and 19 checks**.
+The shared Lab passed 81, sustained fleet passed 400, and corrected worker
+continuation passed **29** checks on each platform. Original process logs
+contain no failed assertion or runtime diagnostic.
+
+The repeated native crane and excavation effects agreed with the source-7
+values above, including actual release/reacquisition after a roster rebuild
+and complete 15-cell unloading. The new 18,240-tick long runs again reported
+196 collected/released with 5,187 relocations on Linux, and 200 collected/released
+with 3,884 relocations on Windows. Both preserved the complete material ledger,
+exact midpoint native bytes/cargo and expected 16-body ownership.
+
+The Windows source job sealed a 97,144,809-byte evaluator ZIP. Its original
+archive SHA-256 was
+`13fea1d785eba3c111b9697e45b96d92d9ee31d6260cfd969caf9bc5f66bb5f1`;
+manifest SHA-256 was
+`32cce4284c8fb02f450ca4db448bd9b4e61d53d0531c59871d2000f35446ed63`;
+native DLL SHA-256 was
+`44e80261df9f19260308cb53ed0ccdb064ddf75927fa59d7f7b9400af002e2db`.
+These identify the original archive, not a later launcher revision.
+
+[Independent extraction job 142341781340](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142341781340)
+verified the archive and complete payload, then **failed the first ordinary
+owner entry before creating the runtime profile or starting Godot**.
+[Diagnostic job 142344940397](https://github.com/techrote/cybersand/actions/runs/46560061656/job/142344940397)
+read the original launcher log and reproduced the same failure: Windows
+PowerShell could not resolve `Get-FileHash` after payload verification.
+The source-process passes therefore did not establish a working owner launcher.
+
+The bounded repair replaces that one manifest-hash call with streaming .NET
+SHA-256, matching the inherited verifier's existing approach to module-autoload
+differences. It changes no Godot, native, simulation, save or control code and
+retains every payload verification check. The
+[mission closeout](../../audits/2026-12-01-pixeltanks-genesis.md) owns the separately
+identified packaging-source revision, changed-file inventory, resealed archive
+and subsequent independent cold-launch/application/module/tamper results.
+This source-execution record does not convert the failed original entry into
+a pass or grant owner physical acceptance.
+
+## Revised archive independently executed
+
+The [launcher revision campaign 46561020220](https://github.com/techrote/cybersand/actions/runs/46561020220)
+completed successfully on 2026-12-01. Packaging source
+`1ed1368d6423bff1a1f5d0aeee7d26766a871707` applied the committed launcher repair to
+the exact original source-8 archive. The revision operation asserted complete
+payload membership and every original hash before changing only
+`tools/pixeltanks/launch.ps1`; the remaining **1,631 payload files** stayed
+byte-identical. Godot, Rapier, the native DLL and all application/test scripts
+remain source 8. This is an explicitly recorded packaging revision, not a
+native rebuild or a rebinding of the application source identity.
+
+The revised [owner evaluator artifact 15446150531](https://github.com/techrote/cybersand/actions/runs/46561020220/artifacts/15446150531)
+contains the 97,145,469-byte evaluator ZIP with archive SHA-256
+`c921ab35703795b2207592ef1089ded58ffa5c35e0cdde2bbc23e1b1b3bcdcd9`
+and manifest SHA-256
+`9f564585f886f7deb9dede626d57a4a886029d084371a643b502e1785b55c9de`.
+The original archive and revision delta remain in its provenance receipt.
+The native DLL hash is unchanged from the source-8 value above.
+
+A separate fresh Windows runner in
+[independent extracted job 142349789932](https://github.com/techrote/cybersand/actions/runs/46561020220/job/142349789932)
+completed every gate successfully:
+
+- Verified and extracted the revised archive, including its complete manifest.
+- Invoked the distributed `Open PixelTanks.cmd` for a genuine create/save/exit
+  process and a separate fresh reopen process; both ordinary owner-entry
+  invocations completed successfully.
+- Passed all **25 source-bound cases** from the extracted application: import,
+  20 PixelTanks cases and four inherited Workbench regressions. Equipment
+  mechanics, native transfer, loaded actuators, recovery, outriggers, complete
+  excavation and crane lifecycle repeated their **126, 53, 50, 71, 47, 14 and
+  19** checks with empty failure lists. Shared Lab 81, four-machine long run
+  400 and worker continuation 29 also passed.
+- Proved that running Windows module paths and hashes belonged to the copied
+  package, then refused deliberate application-source tampering and verified
+  the restored original bytes.
+
+The [independent execution evidence artifact 15447065855](https://github.com/techrote/cybersand/actions/runs/46561020220/artifacts/15447065855)
+retains the source-bound result, actual owner process logs, module inventory
+and tamper/restoration evidence. Its uploaded evidence ZIP was 5,779,653 bytes
+with SHA-256
+`211c8e5c47f1acb524ae3792aa7f3861ca7cab2e5dbb103e4145a266a959abba`;
+this evidence-archive hash is distinct from the owner evaluator hash.
+
+This establishes execution of the actual distributed evaluator on hosted
+Windows. The first archive's launcher failure remains part of the record.
+The owner's Windows 11 hardware, interactive mechanical judgement and final
+physical acceptance remain **Draft/HOLD**.

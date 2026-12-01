@@ -24,7 +24,7 @@ Establish PixelTanks as a CyberSand programme for mechanically expressive tracke
 
 ## Integrated GENESIS scope
 
-GENESIS has an integrated mechanical runtime, native environmental manipulation, articulated equipment and shared laboratories. Application candidate `0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8` passes native, Linux and Windows source qualification. The original portable archive fails before Godot because its launcher requires an unavailable Windows PowerShell Get-FileHash command. Committed launcher revision `1ed1368d6423bff1a1f5d0aeee7d26766a871707` replaces that dependency with the existing verifier's streaming .NET hashing pattern. Its new sealed archive must pass independent extraction, cold continuation, full application and dependency checks before acceptance.
+GENESIS has an integrated mechanical runtime, native environmental manipulation, articulated equipment and shared laboratories. Application candidate `0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8` passes native, Linux and Windows source qualification. The original portable archive fails before Godot because its launcher requires an unavailable Windows PowerShell Get-FileHash command. Committed launcher revision `1ed1368d6423bff1a1f5d0aeee7d26766a871707` replaces that dependency with the existing verifier's streaming .NET hashing pattern. Its new sealed archive passes independent extraction, actual command launch, cold continuation, all twenty focused cases plus four Workbench regressions/import, dependency resolution and deliberate tamper refusal/restoration. [Download the qualified evaluator](https://github.com/techrote/cybersand/actions/runs/46561020220/artifacts/15446150531).
 
 The [integrated qualification audit](../audits/2026-12-01-pixeltanks-genesis.md) records exact source identities, measured results, route limits and the separate owner gate.
 
@@ -47,13 +47,13 @@ The [integrated qualification audit](../audits/2026-12-01-pixeltanks-genesis.md)
 ## Established evidence
 
 - [Final source campaign](https://github.com/techrote/cybersand/actions/runs/46553340580): native core 192; mechanical terrain 4,328 assertions each release/sanitizer; hydro 117. Both source platforms pass twenty focused application cases, four retained Workbench regressions and import.
-- Runtime 190 checks / 23,048 actual ticks, tracks 365 / 29,917, laboratory schedules 81 / 16,080, active four-machine endurance 400 / 18,240 and worker equivalence/continuation 29 / 1,380 pass on both platforms.
+- Runtime 190 checks / 23,048 coupled ticks, tracks 365 / 29,917 bare-Rapier ticks, laboratory schedules 81 / 16,080, active four-machine endurance 400 / 18,240 and worker equivalence/continuation 29 / 1,380 pass on both platforms.
 - [Final terrain/conservation evidence](../../evidence/pixeltanks/genesis-terrain-final-0d33fd5.json), [mobility](../systems/pixeltanks-mobility.md), [equipment qualification](../research/pixeltanks-genesis-001/equipment-qualification.md) and [complete audit](../audits/2026-12-01-pixeltanks-genesis.md) state original observations and limits.
-- Endurance conserves the complete initial Sand inventory on each host: Linux 7,058 grains with 196 collected/released and 5,187 relocations; Windows 7,051 with 200 collected/released and 3,884 relocations. Midpoint retirement/reconstruction preserves exact CYPS bytes and cargo.
-- Each principal world completes 7,440 actual ticks and complete save/reopen. Unassisted driving stalls near x=1,480 Traverse and x=977 Ascent. These are retained route limits, not full-route passes.
+- Endurance conserves the complete initial Sand inventory on each host: Linux 7,058 grains with 196 collection/release cell transfers and 5,187 relocations; Windows 7,051 with 200 collection/release cell transfers and 3,884 relocations. Midpoint retirement/reconstruction preserves exact CYPS bytes and cargo; scheduled dumps leave the endurance checkpoint's cargo empty, while separate loaded fleet and excavator witnesses cover loaded continuation.
+- Each principal world completes 7,440 actual ticks and complete save/reopen. Sampled SCOUT driving at 0.8 with Brace held stalls near x=1,480 Traverse and x=977 Ascent. These are retained route limits, not full-route passes.
 - Actual normal rendered callbacks at 1920×1080: Linux compact/Traverse/Ascent 19.09/5.32/18.29 FPS with 60.03/41.98/59.97 semantic steps/s; Windows software ANGLE 31.13/19.41/30.88 FPS with 60.01/59.86/59.90 steps/s. Hosted software values do not predict owner GPU performance.
 - Paired one/four-worker native medians change 13.668→8.539 ms on Linux and 7.992→4.852 ms on Windows, with matching live state/pose and exact 50,455,172-byte CYPS/cargo reopening. One remains the default.
-- [Launcher revision qualification](https://github.com/techrote/cybersand/actions/runs/46561020220) preserves runtime build identity and records the committed launcher byte delta. Its extracted-package result remains pending in this checkpoint.
+- [Launcher revision qualification](https://github.com/techrote/cybersand/actions/runs/46561020220) preserves runtime build identity and records the committed launcher byte delta. The freshly extracted package passes every listed gate; exact digests and the separate result are retained in the integrated audit.
 
 ## Engineering lanes and execution
 
@@ -148,5 +148,7 @@ The missions below retain work remaining after GENESIS. Existing systems are inp
 **Dependencies/qualification:** Actual sealed-candidate owner assessment; target-hardware semantic/render throughput, packaged execution, sustained fleet sessions and regressions. Hosted execution cannot substitute for owner physical acceptance.
 
 ## Disposition
+
+**Recommendation: GENESIS ACCEPTABLE WITH LIMITATIONS.** The integrated runtime and independently extracted Windows evaluator are suitable for owner evaluation. Principal route completion, alternative-track obstacle handling, calibrated terramechanics, full energy/momentum coupling and owner hardware performance remain explicit limitations.
 
 Principal Draft PR: [#818](https://github.com/techrote/cybersand/pull/818). No automatic merge is authorized. Closeout must distinguish implemented, automatically qualified, physically qualified, experimental, partial and absent capabilities. Owner Windows evaluation remains required even if all hosted checks pass.

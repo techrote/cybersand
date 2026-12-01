@@ -19,17 +19,21 @@ Workbench remains a separate scene; its open world is not transferred.
 
 ## Open the evaluator
 
-Extract the complete Windows ZIP, then double-click **Open PixelTanks.cmd**.
+[Download the qualified evaluator](https://github.com/techrote/cybersand/actions/runs/46561020220/artifacts/15446150531). Extract the Actions download, then extract its complete **CyberSand-PixelTanks-Windows.zip** and double-click **Open PixelTanks.cmd**.
 Keep its included files together. The launcher verifies the sealed files, creates
 a temporary runnable copy, imports with the bundled pinned Godot and opens the
 compatibility renderer. No Python or manual dependency installation is needed.
 
-The candidate manifest records the exact source commit, tree and native runtime
+Application/native source is `0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8`; the launcher-only revision is `1ed1368d6423bff1a1f5d0aeee7d26766a871707`. The candidate manifest preserves both identities, tree and native runtime
 digest. The adjacent archive receipt records the ZIP digest. Automated
 qualification belongs to that candidate and does not constitute owner acceptance.
 
 Target hardware: Windows 11, Ryzen 5 5600X, TITAN RTX, 1920×1080.
 Hosted CI timing does not predict performance on that hardware.
+
+Inner ZIP SHA256: `c921ab35703795b2207592ef1089ded58ffa5c35e0cdde2bbc23e1b1b3bcdcd9`.
+Manifest SHA256: `9f564585f886f7deb9dede626d57a4a886029d084371a643b502e1785b55c9de`.
+The [integrated audit](../audits/2026-12-01-pixeltanks-genesis.md) records independent extracted execution, retained failures and the exact component provenance.
 
 ## First drive
 
