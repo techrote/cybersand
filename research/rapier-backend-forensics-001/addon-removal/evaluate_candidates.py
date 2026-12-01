@@ -75,7 +75,8 @@ def main():
     historical = {(r["case"], r["workers"], r["attempt"]): r
                   for r in map(json.loads, historical_path.read_text().splitlines())
                   if r["variant"] == "official"}
-    result = {"schema": "rapier-addon-candidate-adjudication/v1",
+    result = {"schema": "rapier-addon-candidate-adjudication/v2",
+              "evaluator_sha256": sha(Path(__file__)),
               "build_receipt_sha256": sha(receipt_path),
               "hypotheses_sha256": sha(hypotheses_path),
               "historical_official_observations_sha256": sha(historical_path),
@@ -109,12 +110,16 @@ def main():
                 errors.append(f"{variant}/{case}: registered source hypothesis was falsified")
             if not repeat_equal:
                 errors.append(f"{variant}/{case}: finite repeats or pool profiles differ")
+            identity = query_identity(values[0]) if values else None
+            if expected_correct and identity is not None and not identity["matches_declared_child_indices_and_body"]:
+                errors.append(f"{variant}/{case}: positive case has incorrect body or child identity")
             result["cases"].setdefault(case, {})[variant] = {
                 "observed_correct_rows": sum(bool(r.get("topology_correct")) for r in values),
                 "registered_expected_correct": expected_correct, "hypothesis_matched": outcome,
                 "six_physics_observations_equal": repeat_equal,
                 "measurements": measurements(values[0]) if values else None,
-                "query_identity": query_identity(values[0]) if values else None,
+                "query_identity": identity,
+                "query_identity_required_for_positive_case": expected_correct and identity is not None,
             }
         result["variants"][variant] = {"campaign_sha256": sha(path), "rows": len(rows),
             "topology_correct_rows": sum(bool(r.get("topology_correct")) for r in rows),
@@ -124,6 +129,8 @@ def main():
                 (r["case"], r["workers"], r["attempt"]) in historical and
                 physics(r["result"]) == physics(historical[(r["case"], r["workers"], r["attempt"])]["result"])
                 for r in rows) and len(rows) == 90
+    if not result.get("stock_matches_prior_official_physics"):
+        errors.append("Source-built stock differs from the retained official physics observations")
     result["verdict"] = "HYPOTHESES_MATCHED" if not errors else "REVIEW_OBSERVATIONS"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")

@@ -80,3 +80,33 @@ The work directory holds the downloaded original archive and binaries. A
 Windows execution. Byte equality is an observation of this finite replay, not a
 universal determinism guarantee or a diagnosis of the owner's different coupled
 fixture. The initial exact decimal inequality is never reclassified as equal.
+
+## Executed result
+
+[Hosted run 46572986099](https://github.com/techrote/cybersand/actions/runs/46572986099)
+completed both jobs at source `799e896b0a30fb4b0c36b60d5cecb97c7b2a2a2f`, tree
+`7d8885f627a9782e0ae7186e32a26589511d48b4`. Both used the exact archived libraries
+and pinned Godot executables; no addon compilation occurred. The
+[independent review](hosted/cross-host-review.json) passed 25,124 checks with no
+errors. The [custody receipt](hosted/acquisitions.json) records both acquired ZIP
+digests and their Actions artifact identities; [compact results](hosted/compact-results.json)
+preserve source identities, baseline joins and per-row numeric-export hashes.
+
+| Observation | Actual result |
+| --- | --- |
+| Godot processes | 16 Linux + 16 Windows |
+| Original same-platform observations retained | 32/32 |
+| Matched cross-platform process pairs | 16 |
+| Numeric field pairs | 4,048; 253 per process |
+| Direct retained-Variant f64 bytes | Equal in all 16 pairs |
+| General f32 projections | Equal in all 16 pairs |
+| Original decimal JSON | Equal in 2/16 pairs; unequal in 14 |
+| Seven known nonzero f32 values | Same bytes and full-precision text, differing default JSON on both hosts |
+| Positive and negative zero | Different byte encodings preserved; both JSON modes output `0.0` |
+
+The observations establish the formatter boundary for this finite fixture.
+They do not claim equality of unobserved state or diagnose the synthesis owner's
+earlier coupled-platform differences. The historical 318/360 exact parsed-JSON
+comparison stays unchanged. The separate [local preflight](local-preflight.json)
+ran 16 Linux processes before hosted publication; it is apparatus validation,
+not an additional cross-platform campaign.

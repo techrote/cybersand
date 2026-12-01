@@ -19,11 +19,23 @@ specific boundary: a 0.36.1 zero-time step can leave the BVH outside serialized
 world state, so snapshotting at that point loses the query tree on restore.
 
 Full snapshots after an ordinary positive-time step did reproduce 240 subsequent
-steps exactly in the two bounded fixtures. Rebuilding the same visible bodies and
+steps exactly in both tested core versions. Rebuilding the same visible bodies and
 joint preserved the initial body values, but diverged from the original on the
-first subsequent step. These are different persistence contracts. This dossier
+first subsequent step. A separate 0.35.1 counterexample now qualifies the capture
+boundary: moving a fixed wall during a CCD-disabled positive step leaves a stale
+live CCD cache. Restoring the snapshot reconstructs that cache and corrects the
+next sweep, so it differs from the uninterrupted original despite identical
+serialized capture bytes. These are different persistence contracts. This dossier
 supplies evidence to RAPIER-RENAISSANCE-SYNTHESIS-001; it does not add a CyberSand
 bridge or select a competing ownership model.
+
+A separate feature-profile campaign exchanged completed snapshots between
+sequential and parallel builds configured with one or four workers. All eighteen
+same-version replays matched the initial state and every one of 240 subsequent
+body and serialized-world frames. That bounded interchange was observed in both
+the selected core 0.35.1 and candidate core 0.36.1; it does not require a version
+upgrade. The experiment ran natively on Linux and does not establish actual
+native/WASM snapshot exchange.
 
 ## Contents
 
@@ -94,7 +106,7 @@ and package checksum identify the inspected inputs.
 | Solver flags | `COMPUTE_IMPULSES` becomes `COMPUTE_RIGID_IMPULSES` | Update filters; broad searches for the old symbol catch otherwise easy omissions. |
 | Events | `EventHandler` gains `handle_soft_body_tear_event`; the channel collector accepts another sender | Rigid-only event handlers still need an explicit no-op implementation or another deliberate treatment. |
 | Body classification | `RigidBodyType::SoftFrame` is added and `is_dynamic()` includes it | Exhaustive matches and "dynamic means directly editable rigid body" assumptions require review. Empty soft-body use avoids creating proxies; it does not remove the enum/API change. |
-| CCD | Fixed-target cache invalidation is moved to scene-change handling; direct users gain `invalidate_fixed_targets_cache`; fast-body force prediction includes mass properties | The full pipeline handles invalidation. A hand-driven CCD caller must preserve that obligation. Moving/removing fixed colliders during a no-CCD step is a relevant migration regression. |
+| CCD | Fixed-target cache invalidation is moved to scene-change handling; direct users gain `invalidate_fixed_targets_cache`; fast-body force prediction includes mass properties | The newer full pipeline handles invalidation even when CCD does not run. The hosted moved-wall control exposes a stale 0.35.1 cache and a corrected 0.36.1 continuation. A hand-driven CCD caller must preserve that invalidation obligation. |
 | Islands/joints | Mutably accessed impulse joints are tracked and flushed into persistent-island link/unlink events | Enabled-state changes now affect islands. Capture points before queued changes are applied need separate persistence scrutiny. |
 | Solver controls | Per-body `additional_pgs_iterations` is added; multibody motor/limit compliance is honored; contact impulse reporting is corrected in 0.35.2 | Retest vehicle/joint tuning and any thresholds based on reported contact force. Do not assume identical reported impulses across versions. |
 | Query results | Parry 0.31 adds sub-shape identity; `intersection_test` returns a `ShapeIntersection` with `intersecting`; composite queries separate the parent part index from result sub-shape data | Update custom dispatchers and shape-index mapping. Preserve the distinction between collider handle, compound part and nested hit sub-shape. |
@@ -177,7 +189,7 @@ top-level keys were inspected at runtime:
 | Soft bodies | Absent | Included | New wire layout even when the set is empty |
 | Physics pipeline, pool and deferred execution state | Skipped | Skipped | Reconstructed workspace; requires a legitimate capture boundary |
 | Collision-only pipeline workspace | Absent | Skipped | Added convenience workspace is not continuation data |
-| CCD solver workspace/cache | Skipped by world | Skipped by world | Recreated from scene state; direct callers must honor cache invalidation |
+| CCD solver workspace/cache | Skipped by world | Skipped by world | Recreated from scene state; an old stale cache can make that reconstruction change continuation, as the completed-step control below demonstrates |
 | Query dispatcher, hooks and event handler objects | Dispatcher skipped; callbacks supplied separately | Same, with public dispatcher rebind | Application extension behavior must be reattached deliberately |
 
 Source: the
@@ -186,6 +198,17 @@ Source: the
 [broad-phase fields](https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/geometry/broad_phase_bvh/mod.rs),
 and [narrow-phase fields](https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/geometry/narrow_phase/mod.rs).
 
+This table is about the **raw core `PhysicsWorld`**. The selected addon's
+[`SpaceExport`](https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/spaces/rapier_space.rs)
+instead contains `RapierSpaceState` and `PhysicsObjects`. Default gravity and
+damping live on the outer `RapierSpace`, outside the exported state. Cached
+server integration settings, including `max_ccd_substeps`, are also outside that
+payload, while the timestep is supplied by the caller. The raw world's included
+gravity/integration parameters therefore must not be generalized to the Godot
+export. This identifies an existing integration boundary, without defining a
+new save format. See the kernel lane's
+[selected-addon state and settings analysis](kernel-parallelism.md#selected-addon-ccd-lifetime-and-settings).
+
 "Workspace" does not mean that every omitted field is harmless at every instant.
 For example, joint island events and modified-joint tracking are skipped, while
 body/collider modified sets are retained. More sharply, the deferred BVH owns the
@@ -193,6 +216,16 @@ tree temporarily inside the nonserialized physics pipeline. A completed ordinary
 positive-time step joined that work in this fixture; the zero-time early return
 did not. The resulting failure is observed below, not merely inferred from an
 annotation.
+
+Conversely, some internal optimization data is deliberately persistent. Parry
+0.31.1 serializes the BVH's incremental rebuild indices and freed wide-node slot
+order. The source explicitly requires them for deterministic future topology;
+the reusable `BvhWorkspace` buffers are disposable scratch. Thus a reconstruction
+that preserves the same leaves can still discard continuation-relevant tree
+history. This source distinction does not isolate the cause of the semantic
+rebuild experiment's divergence, which also changes other hidden state.
+([BVH state and workspace](https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_tree.rs),
+[incremental rebuild indices](https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_optimize.rs))
 
 CyberSand can reconstruct application identities, body definitions, supported
 geometry, transforms/velocities, material properties and joint descriptions into
@@ -344,16 +377,87 @@ body-enable apparatus qualification failure and its correction are retained in a
 
 A separate [queue-serialization causal candidate](../../../research/rapier-backend-forensics-001/snapshot-queue-candidate/README.md)
 removes only the skip attributes on the identified queues/tracking fields in two
-isolated files per core. Source preparation and the full-file diff audit passed;
-runtime results remain pending at this checkpoint. The planned paired run uses
-the unchanged capture fixture, completed-step controls and the same lower
-optimization profile for stock/candidate. It changes the opaque snapshot wire
-layout and is not a production save-format proposal. A separate fixed-body
-zero-time control in the same job tests the version crossing: source commit
+isolated files per core. Hosted [run 46565889653](https://github.com/techrote/cybersand/actions/runs/46565889653)
+completed 80 case records, comprising 40 stock/candidate pairs, at commit
+`1dc8c449fdd8842bbc40a5545bae8a57db5e02f1`, using the same Opt0/codegen256
+profile for both variants and the unchanged pending-state Rust fixture. All
+preconditions passed. The stock run reproduced 6/9 pending serialized divergences
+for old/new core; **all 40 candidate captures matched full serialized continuation
+for all 120 steps**, including the completed-step controls. Stock/candidate
+uninterrupted original-world observations also agreed before the edit and at the
+final endpoint in every pair. The old enabled-joint connectivity limitation
+remained. The [complete compact matrix](../../../research/rapier-backend-forensics-001/snapshot-queue-candidate/evidence-hosted-linux.json)
+and [exact-tree source audit](../../../research/rapier-backend-forensics-001/snapshot-queue-candidate/hosted-source-audit.json)
+preserve the causal evidence. This changes the opaque snapshot wire layout and
+does not propose a production save format.
+
+The same job ran the separate stock fixed-body zero-time version crossing.
+**0.35.1 retained 128/128 query hits at every tested boundary**: initial positive
+step, zero-time update, immediate deserialize, and the next positive step in
+both worlds. **0.36.1 reproduced the lost tree**: zero hits after zero time and
+deserialize, 128 in the uninterrupted original after a positive step, and zero
+in its restored counterpart. Source commit
 [`79fd711a`](https://github.com/dimforge/rapier/commit/79fd711a97fe42e7bd4a17ef48ef2e4e5e967cf6)
-introduced the early return present in 0.36.0/0.36.1; the 0.35.1 source still
-reaches its final BVH refresh and join. That source distinction does not establish
-dynamic zero-time safety.
+introduced the early return present in 0.36.0/0.36.1; the old source reaches its
+final refresh and join. The crossing is therefore now measured as well as read
+in source. Its fixed-body scope does not establish dynamic zero-time safety.
+
+### A completed step can still carry a stale old CCD cache
+
+The [CCD cache follow-on](../../../research/rapier-backend-forensics-001/ccd-cache-crossing/README.md)
+in that hosted run uses unpatched published cores and the same stock dependency
+graph. A fast non-bullet ball first populates the fixed-target cache while a wall
+is far away. The wall then moves to x=2.5 during a completed positive-time step
+with CCD disabled. At capture, the ball is at approximately x=0 and the query
+pipeline already sees the moved wall. The uninterrupted original, an ordinary
+same-version restore, and a restore with the original live `CCDSolver.clone()`
+assigned back all have identical serialized bytes and visible state.
+
+| Control | Core 0.35.1 | Core 0.36.1 |
+|---|---|---|
+| Wall moved during CCD-disabled positive step; CCD then enabled | Original passes the wall; ordinary restore clamps. Body and full serialized state differ at the first next step | All three branches clamp and match over six steps |
+| Same edit with CCD enabled throughout | All branches match over six steps | Same |
+| Wall unchanged throughout | All branches match over six steps | Same |
+| Restore with original live CCD solver cloned back | Exactly reproduces the original in all three controls, including its incorrect passage through the moved wall | Exactly reproduces the original |
+
+In the disputed old-core case, the next original x is 5.0000004768 while ordinary
+restore clamps to 2.4349999428. After six steps the original is near x=30 and the
+ordinary restore remains near x=2.440044 with near-zero velocity. The
+[retained 36 continuation rows](../../../research/rapier-backend-forensics-001/ccd-cache-crossing/evidence-hosted-linux.json)
+include the exact position/velocity bits and full serialized-state comparisons.
+The clone control isolates the live CCD cache from the other workspace restored
+by Serde; the unchanged/mutation-with-CCD controls limit the result to the disputed
+invalidation sequence.
+
+In 0.35.1 the scene-change flag is passed to `solve_continuous` only when that
+pass runs. In 0.36.1 the cache is invalidated while handling scene changes,
+independently of whether CCD runs that step.
+([old scene-change handling](https://github.com/dimforge/rapier/blob/3e12c2679cb1940a876bde93af9cec0cf2f57944/src/pipeline/physics_pipeline/substep.rs),
+[old cache validity check](https://github.com/dimforge/rapier/blob/3e12c2679cb1940a876bde93af9cec0cf2f57944/src/dynamics/ccd/ccd_solver.rs),
+[new invalidation](https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/physics_pipeline/substep.rs))
+
+Reconstruction here corrects a stale cache and changes exact continuation of the
+defective old original. Completing a step settles the tested joint queues, but
+does not establish that every omitted cache is equivalent to a fresh one in
+every version. This is raw-core evidence; the selected Godot adapter's reachability
+of the same sequence has not been measured by this fixture.
+
+The selected adapter retains a live CCD solver across frames, but caches its
+maximum CCD substep setting when the server is constructed. The executed
+`1 -> 0 -> 1` setting sequence is therefore not established through ordinary
+runtime ProjectSettings changes. A fresh public velocity or impulse mutation
+also queues a body change and can restore the old cache's invalidation signal.
+The kernel lane preserves these
+[source-level reachability qualifications](kernel-parallelism.md#selected-addon-ccd-lifetime-and-settings);
+no constant-setting addon reproduction is claimed here.
+
+Both follow-ons share artifact **15447762966**, 283,194 ZIP bytes with verified
+SHA-256 `1745ae457c6eed456e25ce8621a3c0e5064c951db61afb3e6bbccad08cc1e08c`.
+Their 14 executed source inputs match published tree
+`8e7578aca730c68453057a2c76fc94861e4c0805`, both upstream source copies remain
+unchanged after execution, and the CCD follow-on retains the unpatched stock
+lock. These identities are separate from the original Opt2 and one-line BVH
+candidate receipts.
 
 ### Hosted Linux and Windows comparison
 
@@ -394,6 +498,54 @@ establish the stated snapshot, endpoint and recorded-comparison equivalences,
 not a complete cross-OS trajectory proof. They also do not establish Godot addon
 equivalence or parallel replay determinism. The current core version already
 demonstrates this bounded native capability under the tested profile.
+
+### Same-version snapshots across sequential and parallel builds
+
+The [feature-profile fixture](../../../research/rapier-backend-forensics-001/snapshot-feature-crossing/README.md)
+reuses the exact seven-body, one-revolute-joint constructor and observation
+function from the original campaign. It builds unpatched published cores with
+`parallel` absent and present, while preserving f32, 2D, the default block solver,
+`serde-serialize`, `enhanced-determinism` and every existing dependency version,
+source and checksum. The parallel graph adds only the audited Rayon/Crossbeam
+packages and parallel dependency edges. Both builds use Rust 1.100.1 and
+Opt0/codegen256; these are functional comparisons, not timing measurements.
+
+Each core has three execution profiles: sequential, parallel with one global
+worker, and parallel with four global workers. Each profile produces a snapshot
+after 96 positive steps plus 240 reference continuation frames. Every snapshot
+is then consumed by all three profiles of the same core version.
+
+| Observation | Core 0.35.1 | Core 0.36.1 |
+|---|---|---|
+| Captures and same-version replays | 3 captures, 9 replays | 3 captures, 9 replays |
+| Within-version producer snapshots | All three identical; 7,668 bytes | All three identical; 7,980 bytes |
+| Within-version producer body and serialized-world traces | All three byte-identical | All three byte-identical |
+| Decode, immediate reserialization and initial observations | Exact for all 9 replays | Exact for all 9 replays |
+| Every one of 240 body and full serialized-world continuation frames | Exact for all 9 replays | Exact for all 9 replays |
+
+The eighteen replays include six same-profile controls and twelve cross-profile
+exchanges. Parallel specimens recorded the actual global worker capacity,
+asserted that the caller was outside the Rayon pool, and used no dedicated
+pipeline pool. The main thread invoked `world.step()` directly. Four configured
+workers do not establish that four solver workers participated in this small
+scene, nor that arbitrary nested scheduler arrangements are live.
+
+[Hosted run 46569375383](https://github.com/techrote/cybersand/actions/runs/46569375383)
+executed source commit `45579f4322a2b24ad8c888f02be0940b1176e9e5`, tree
+`cb9e970b3de934b5cae1cec57b6acede4597d851`, on Linux x86_64. Artifact
+**15450295285** is 463,689 ZIP bytes, independently verified with SHA-256
+`781d6c1d17b8ca6151d755e46a27f01fefd14aa0e0c058fb9297d11ee7023191`.
+The [compact record](../../../research/rapier-backend-forensics-001/snapshot-feature-crossing/evidence-hosted-linux.json)
+retains every replay outcome and capture identity; the
+[source audit](../../../research/rapier-backend-forensics-001/snapshot-feature-crossing/hosted-source-audit.json)
+verifies ten executed inputs, the generated frozen module and the unchanged
+execution lock. Raw snapshots and all reference frames remain in that artifact.
+
+The result establishes bounded same-version feature-profile interchange for
+these completed captures. It does not erase the pending-joint, zero-time or
+stale-CCD-cache boundaries above. The snapshots were not exchanged between core
+versions or with an actual WASM binary, and this campaign does not establish
+arbitrary-scene determinism or a production save contract.
 
 ## Provenance and reproduction
 

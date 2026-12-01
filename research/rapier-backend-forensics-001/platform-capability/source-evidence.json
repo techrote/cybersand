@@ -130,12 +130,90 @@
     "original_failures_preserved": true,
     "scope": "finite isolated raw-kernel specimen; not full Godot/CyberSand or universal determinism"
   },
-  "worker_adapter_prepared": {
+  "fresh_hosted_replay": {
+    "run_id": 46565889683,
+    "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+    "artifact_id": 15448150883,
+    "archive_sha256": "11c68cd9bcafc7fc14668924775f38bd9f301df69d08976c52b6d540d76aba69",
+    "verdict": "REPLAY_PASS",
+    "receipt": "hosted/wasm-replay-hosted-review.json",
+    "original_modules_recompiled": false
+  },
+  "worker_adapter": {
     "rev": "4eea1fa55a965ad516ef9f9e9449704c7eac91c5",
     "repo": "https://github.com/RReverser/wasm-bindgen-rayon",
     "nightly": "nightly-2026-11-25",
     "wasm_bindgen": "0.2.130",
     "source": "../wasm-threads",
-    "runtime_status": "not yet observed"
+    "runtime_status": "completed: five browser cases; independent artifact review passed",
+    "run_id": 46565889638,
+    "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+    "artifact_id": 15448655250,
+    "archive_sha256": "bc3bcc64efa12af0cee369a601b211dbc2623973339c7df09af18e2e1ea64a3f",
+    "browser": "Chromium 141.0.7390.37",
+    "actual_rustc_commit": "739adecd444342128b4ef32cbbd8352856cb1651",
+    "actual_rustc_release": "1.102.0-nightly",
+    "receipt": "../wasm-threads/hosted/review.json",
+    "observed_four_worker_narrowphase_participation": true,
+    "solver_worker_count_measured": false
+  },
+  "fresh_windows_addon": {
+    "run_id": 46568458334,
+    "source_commit": "14f1d1be74152903da54227e3878d75230a4af43",
+    "artifact_id": 15450087005,
+    "archive_sha256": "a54967d603ab6609a6b7a021f9ac1d33770f7604d8f5faf2efc1dd7e9a3c8fd2",
+    "status": "completed / success; independent causal topology review passed",
+    "process_observations": 360,
+    "source_variants": 4,
+    "cases_per_variant": 15,
+    "requested_pool_sizes": [
+      1,
+      4
+    ],
+    "repeats": 3,
+    "topology_correct_counts": [
+      24,
+      66,
+      78,
+      90
+    ],
+    "same_as_linux_causal_controls": true,
+    "exact_cross_host_equal_rows": 318,
+    "rows_equal_after_rid_renaming": 318,
+    "differing_rows": 42,
+    "differing_scalar_occurrences": 336,
+    "differing_values_all_round_to_same_f32": true,
+    "original_engine_bits_exported": false,
+    "receipts": [
+      "hosted/windows-addon-acquisition.json",
+      "hosted/windows-addon-review.json",
+      "hosted/windows-addon-precision-review.json"
+    ],
+    "scope": "Actual isolated Windows Godot addon runtime qualification; original exact JSON inequality remains distinct from f32-equivalence analysis; no production promotion."
+  },
+  "fresh_observed_value_bytes": {
+    "run_id": 46572986099,
+    "source_commit": "799e896b0a30fb4b0c36b60d5cecb97c7b2a2a2f",
+    "source_tree": "7d8885f627a9782e0ae7186e32a26589511d48b4",
+    "linux_artifact_id": 15450869027,
+    "windows_artifact_id": 15451680119,
+    "status": "both hosted jobs success; independent artifact review passed",
+    "processes": 32,
+    "cross_host_pairs": 16,
+    "numeric_field_pairs": 4048,
+    "same_host_original_observations_match": 32,
+    "direct_retained_variant_f64_equal_pairs": 16,
+    "f32_projection_equal_pairs": 16,
+    "exact_decimal_json_equal_pairs": 2,
+    "exact_decimal_json_differing_pairs": 14,
+    "known_constant_default_format_differences": 7,
+    "known_constant_full_precision_strings_equal": true,
+    "signed_zero_bytes_preserved": true,
+    "hidden_engine_state_captured": false,
+    "addon_rebuilt": false,
+    "original_decimal_inequality_preserved": true,
+    "receipt": "../platform-bit-export/hosted/cross-host-review.json",
+    "custody": "../platform-bit-export/hosted/acquisitions.json",
+    "scope": "Only retained numeric API observations in unchanged isolated contact controls; no diagnosis of the earlier coupled-platform traces."
   }
 }

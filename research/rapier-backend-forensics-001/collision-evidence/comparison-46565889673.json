@@ -1,0 +1,63 @@
+{
+  "schema": "rapier-forensics-collision-cross-host-comparison-v1",
+  "run_id": 46565889673,
+  "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+  "source_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+  "total_cases": 48,
+  "oracle_matches": 48,
+  "timeouts": 0,
+  "expected_joint_policy_negative_controls": 8,
+  "matching_cross_host_observation_objects": 24,
+  "full_observation_objects_match": true,
+  "same_dependency_inventory": true,
+  "same_raw_fixture_source_hashes": true,
+  "same_raw_compiled_lock_hash": true,
+  "per_host": {
+    "linux": {
+      "collision-only": {
+        "cases": 8,
+        "next_full_snapshot_matches": 0,
+        "recorded_motion_bits_match": 8,
+        "narrowphase_bytes_unchanged_by_refresh": 0
+      },
+      "full-step": {
+        "cases": 8,
+        "next_full_snapshot_matches": 8,
+        "recorded_motion_bits_match": 8,
+        "narrowphase_bytes_unchanged_by_refresh": 0
+      },
+      "query-overlay": {
+        "cases": 8,
+        "next_full_snapshot_matches": 8,
+        "recorded_motion_bits_match": 8,
+        "narrowphase_bytes_unchanged_by_refresh": 8
+      }
+    },
+    "windows": {
+      "collision-only": {
+        "cases": 8,
+        "next_full_snapshot_matches": 0,
+        "recorded_motion_bits_match": 8,
+        "narrowphase_bytes_unchanged_by_refresh": 0
+      },
+      "full-step": {
+        "cases": 8,
+        "next_full_snapshot_matches": 8,
+        "recorded_motion_bits_match": 8,
+        "narrowphase_bytes_unchanged_by_refresh": 0
+      },
+      "query-overlay": {
+        "cases": 8,
+        "next_full_snapshot_matches": 8,
+        "recorded_motion_bits_match": 8,
+        "narrowphase_bytes_unchanged_by_refresh": 8
+      }
+    }
+  },
+  "limits": [
+    "Exact emitted motion bits and declared observations match across these two hosts only.",
+    "Snapshot equality booleans compare complete bytes within each process, not across hosts.",
+    "Collision-only negative controls show temporary joint-filter bypass and Started/Stopped history; they do not measure arbitrary scene impacts.",
+    "Results qualify direct Rapier 0.36.1 core APIs, not Godot FFI or the selected CyberSand owner implementation."
+  ]
+}

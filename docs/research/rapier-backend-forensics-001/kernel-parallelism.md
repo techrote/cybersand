@@ -127,6 +127,28 @@ serial Parry BVH operations, or to perform a bounded query overlay. Extracting
 the production deferred task for a custom executor would cross a private
 boundary. This lane does not propose doing that. [R1], [R4], [G1]
 
+### State contracts of an owned serial tree
+
+The two refit variants are semantically different. Ordinary `Bvh::refit`
+resolves pending change flags and clears flags that were already resolved;
+`refit_without_resolve` preserves those flags. Rapier's deferred quality
+maintenance deliberately uses the latter because the pair-traversal phase has
+already resolved the current changes. A replacement execution policy must keep
+this precise variant and its original completion boundary. Matching final AABB
+geometry alone would not establish matching change-filtered pair traversal.
+This follows the flag transition code, independently of the serial/parallel
+byte-and-pair comparisons. [P1], [P2], [P3], [R4]
+
+`BvhWorkspace` contains temporary buffers and can be recreated between completed
+operations. The tree carries additional continuation state: its incremental
+optimizer's frame/start cursors and the ordered free-node slots used by future
+insertions are serialized. The source explicitly keeps both in `Bvh` because
+they affect future topology and deterministic continuation. Identical leaf
+geometry reconstructed into a new tree is therefore a weaker state contract
+than preserving the tree. Rapier adds serialized previous-updated leaf and
+pending `set_aabb` bookkeeping around it. This does not make the temporary
+`DeferredBvhOptimize` payload disposable while it owns the live tree. [P3], [P4], [R4]
+
 ## The zero-dt tree-ownership defect
 
 The relevant ownership sequence is source-explicit:
@@ -145,8 +167,12 @@ This early return was introduced by commit
 0.36.0 and 0.36.1. Its stated purpose is to skip dynamics for a zero-length step.
 The 0.35.1 source has no such early return and reaches the final AABB refresh,
 which joins deferred optimization. Thus the missing-return-boundary defect is
-introduced in the 0.36 source line; these statements do not substitute for an
-executed 0.35.1 zero-dt fixture. [R16], [R17]
+introduced in the 0.36 source line. The version lane then executed the same
+128-fixed-body control on both releases in hosted Linux: 0.35.1 retains all
+128 hits after zero time, after restore, and after the next positive step;
+0.36.1 has zero hits after zero time and restore, with only the original instance
+recovering on the next positive step. This qualifies fixed-body query/snapshot
+behavior and makes no dynamic zero-time safety claim. [R16], [R17], [E11]
 
 This is independent of the blocking-channel liveness defect. It occurs without
 the parallel feature, when the task simply remains in `deferred_bvh_inline`.
@@ -184,6 +210,13 @@ clone before Rapier processes the still-pending changes. Kinematic targets
 remain targets until stepped; an immediate pose setter is different. This is
 wrapper logic, not a new core query-pipeline type. [G1]
 
+The saved `broad_phase_before_queries_update` is part of the wrapper's
+`PhysicsObjects`: it is cloned and serialized, with `serde(default)` for absent
+values rather than `serde(skip)`. An in-progress overlay therefore carries two
+relevant trees in that wrapper state. This is distinct from the raw core's
+skipped pipeline workspace; the source does not support treating the saved
+pre-query tree as disposable scratch during an overlay capture. [G1]
+
 The local public-core-API analogue applies this overlay to a known changed set,
 performs queries, restores the original broadphase and then executes a normal
 step. Its directly observed dynamic 64-body case retained all queries and
@@ -208,10 +241,15 @@ The same empty-set arguments already exist in 0.35.1's collision pipeline;
 that source limitation predates the migration. The runtime specimens below
 qualify 0.36.1 specifically. [R18]
 
-The separate collision-semantics fixture has completed 12 local sequential
-specimens using overlapping dynamic balls and generic joints with no constrained
-axes. Both impulse and multibody variants reproduce the same contact-policy
-boundary when their joint disables contacts:
+The separate collision-semantics fixture uses overlapping dynamic balls and
+generic joints with no constrained axes. Its hosted campaign at source commit
+`1dc8c449fdd8842bbc40a5545bae8a57db5e02f1` completed **24 cases per host** on
+Linux and Windows, across a build without `parallel` and a parallel-enabled
+configured two-worker pool: **48 oracle matches, eight expected joint-policy
+negative controls and zero timeouts**. Both impulse and multibody variants
+reproduce the same contact-policy boundary when their joint disables contacts.
+The two-body specimen qualifies the build/pool profiles; it does not establish
+how many solver workers execute. [E8], [E9], [E10]
 
 | Refresh operation | Immediately after refresh | After the next full physics step |
 | --- | --- | --- |
@@ -220,19 +258,84 @@ boundary when their joint disables contacts:
 | Saved-broadphase query overlay | No active contact or collision event | No active contact or collision event |
 
 Enabled-contact controls retain real contacts. All observations retain query
-visibility. Overlay/full-step specimens match complete snapshots after matched
-numbers of full steps. The four collision-only specimens produce different
-whole-world snapshot bytes after the next step while the five recorded body
-motion fields (x, y, vx, vy and angular velocity) still match the no-refresh
-controls bit for bit. This identifies a state/history
-boundary; it does not identify every differing internal field. The local
-receipt identifies its reused version-lane graph and fixture-only compilation.
-A separate hosted runner declares 24 specimens across no-parallel and configured
-two-worker profiles; preparation alone does not count as their execution. [E7]
+visibility. All 32 overlay/full-step specimens across the hosts match complete
+snapshots after matched numbers of full steps. All 16 collision-only specimens
+produce different whole-world snapshot bytes after the next step while the five
+recorded body motion fields (x, y, vx, vy and angular velocity) still match the
+no-refresh controls bit for bit. This identifies a state/history boundary; it
+does not identify every differing internal field. [E8], [E9], [E10]
+
+All 24 emitted observation objects match between Linux and Windows. Complete
+snapshot bytes are compared within each process and are not exported for a
+cross-host byte comparison. Both ZIP digests, all 48 stdout/stderr pairs, the
+exact case-name sets, and fixture/runner/lock bytes were verified against the
+receipts and canonical source commit. The earlier 12-case local sequential
+receipt remains separately preserved with its reused version-lane dependency
+graph and guarded fixture-only compilation. [E7], [E10]
 
 This result is a reason to keep query refresh and collision-only stepping
 separate in the migration contract. It does not replace the synthesis owner's
 selected integration.
+
+## Selected addon: CCD lifetime and settings
+
+The raw-core CCD-cache result in the version lane does not by itself reproduce
+a Godot addon defect. The exact selected addon source is
+`172c66f5a88bf1164c2b8cf2d775ed889edefd75` (addon 0.35.2, core 0.35.1). Its
+`PhysicsObjects` retains one `CCDSolver`, and both sequential and parallel
+ordinary-step branches pass that same mutable solver to Rapier. The selected
+cooperative repair changes deferred-BVH waiting, not CCD cache handling.
+These are inspected source facts, separate from the executed raw-core result.
+[G2], [C1], [C4], [E12]
+
+| Selected-addon operation | Effective CCD solver lifetime |
+| --- | --- |
+| New world | `CCDSolver::new()` creates a fresh solver |
+| Ordinary step | The existing `PhysicsObjects.ccd_solver` is reused |
+| `PhysicsObjects::clone` | The solver, including its live cache, is cloned |
+| Reset of an empty world | New world objects replace the old objects, including the solver |
+| World import | A new wrapper is constructed, then its objects are replaced by the supplied `PhysicsObjects`; the effective solver comes from those objects. For serde-deserialized input, the core's skipped fixed-target cache is absent |
+
+The import distinction matters: constructing a new wrapper does not mean that
+an arbitrarily supplied cloned `PhysicsObjects` has a fresh cache. In core
+0.35.1, cloning retains the cache and serde omits it. [G2], [R19]
+
+There is also a settings boundary. `RapierPhysicsServerImpl::default` reads
+`max_ccd_substeps` once into a private field, and every later `space_step`
+copies that field into `SimulationSettings`. The selected source has no later
+setter for it. Thus the executed raw fixture's `1 -> 0 -> 1` substep-setting
+sequence is not established through ordinary runtime ProjectSettings edits.
+The timestep and default space gravity are supplied on each step; they are
+different integration inputs from this cached setting. [G3], [G4]
+
+The serialized container differs from the raw core's convenience `PhysicsWorld`.
+The selected addon's `SpaceExport` contains `RapierSpaceState` and
+`PhysicsObjects`, rather than a core world. Those two exported types do not
+contain the server's cached integration parameters. The space's default gravity
+direction/value are fields on `RapierSpace`, outside `RapierSpaceState`, and the
+next timestep arrives from the caller. Restoring those execution inputs is an
+outer integration concern; the raw-core result that its own world serializes
+gravity/integration parameters must not be generalized to this addon export.
+This identifies an existing container boundary, not a proposed save format.
+[G2], [G3], [G4], [G8], [R6]
+
+The old core also skips `solve_continuous` when no body is CCD-active; its
+scene-change invalidation signal is consumed only when that pass runs. The
+wrapper adds no unconditional per-frame CCD reset. With no fluid work, area
+updates or queued velocity edits, ordinary active-body synchronization reads
+Rapier poses back into wrapper state rather than mutating every Rapier body.
+Those source paths do not provide an independent invalidation barrier. This is
+a conditional reachability observation, not an executed constant-setting addon
+reproduction. [R17], [R19], [G4], [G6], [G7]
+
+A fresh public velocity or impulse command is a different condition: the
+selected wrapper obtains the body with `RigidBodySet::get_mut`, and that public
+accessor enqueues it in `modified_bodies`. If the ensuing step runs CCD, it
+receives that scene-change signal and re-evaluates the cache. A proposed sequence
+that edits a wall while CCD is inactive and then explicitly launches the body
+with such a command must not be assumed to reproduce the stale-cache result.
+No additional executable control for that sequence was run in this lane.
+[G5], [R20], [R17], [R19]
 
 ## Relationship to the Renaissance dependency-stall findings
 
@@ -324,7 +427,9 @@ The historical local receipt contains 30 sequential processes: 24 query controls
 and six serial-self-control BVH sizes. It does not establish parallel execution.
 The completed hosted receipts, original provenance and artifact/hash checks live
 in the sibling `kernel-evidence/` directory. The separate joint-filter source,
-runner and local receipt live in `collision-semantics/`. [E1], [E4], [E5], [E6], [E7]
+runner and local receipt live in `collision-semantics/`; its complete hosted
+receipts and custody records live in `collision-evidence/`.
+[E1], [E4], [E5], [E6], [E7], [E8], [E9], [E10]
 
 Run with Rust/Cargo available and a writable scratch work directory outside
 the source tree:
@@ -382,6 +487,8 @@ python research/rapier-backend-forensics-001/collision-semantics/run.py \
 [R18]: https://github.com/dimforge/rapier/blob/3e12c2679cb1940a876bde93af9cec0cf2f57944/src/pipeline/collision_pipeline.rs
 [P1]: https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_refit.rs
 [P2]: https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_traverse_bvtt.rs
+[P3]: https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_tree.rs
+[P4]: https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/partitioning/bvh/bvh_optimize.rs
 [G1]: https://github.com/appsinacup/godot-rapier-physics/blob/7bd25b62de20078419f059e6a157df5ded350902/src/rapier_wrapper/physics_world.rs
 [C1]: https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch
 [C2]: https://github.com/techrote/cybersand/blob/36676c8747808c64746dc234f3754534adb296fd/research/rapier-renaissance-r01/OWNERSHIP-AND-SHARED-POOL-REVIEW.md
@@ -395,3 +502,18 @@ python research/rapier-backend-forensics-001/collision-semantics/run.py \
 [E5]: ../../../research/rapier-backend-forensics-001/kernel-evidence/hosted-windows-46558576033.json
 [E6]: ../../../research/rapier-backend-forensics-001/kernel-evidence/comparison-46558576033.json
 [E7]: ../../../research/rapier-backend-forensics-001/collision-semantics/local-smoke.json
+[E8]: ../../../research/rapier-backend-forensics-001/collision-evidence/hosted-linux-46565889673.json
+[E9]: ../../../research/rapier-backend-forensics-001/collision-evidence/hosted-windows-46565889673.json
+[E10]: ../../../research/rapier-backend-forensics-001/collision-evidence/comparison-46565889673.json
+[E11]: ../../../research/rapier-backend-forensics-001/snapshot-queue-candidate/evidence-hosted-linux.json
+[R19]: https://github.com/dimforge/rapier/blob/3e12c2679cb1940a876bde93af9cec0cf2f57944/src/dynamics/ccd/ccd_solver.rs
+[R20]: https://github.com/dimforge/rapier/blob/3e12c2679cb1940a876bde93af9cec0cf2f57944/src/dynamics/rigid_body_set.rs
+[G2]: https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/rapier_wrapper/physics_world.rs
+[G3]: https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/servers/rapier_physics_server_impl.rs
+[G4]: https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/spaces/rapier_space.rs
+[G5]: https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/rapier_wrapper/body.rs
+[G6]: https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/bodies/rapier_body.rs
+[G7]: https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/bodies/rapier_collision_object_base.rs
+[C4]: https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/third_party/rapier-bvh-build.lock.json
+[E12]: ../../../research/rapier-backend-forensics-001/ccd-cache-crossing/evidence-hosted-linux.json
+[G8]: https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/spaces/rapier_space_state.rs

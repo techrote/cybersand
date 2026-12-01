@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "run_id": 46565889653,
+  "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+  "source_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+  "scope": "Each executed queue/CCD input is compared to the exact published tree. Linux raw bytes match; this check does not substitute for upstream archive/diff audits already carried in the receipts.",
+  "inputs": [
+    {
+      "path": "research/rapier-backend-forensics-001/ccd-cache-crossing/run.py",
+      "recorded_sha256": "651477e502d5aac7eb0955b87bf05eb8204700a0e55648ce1963d13385debf6c",
+      "git_blob_sha256": "651477e502d5aac7eb0955b87bf05eb8204700a0e55648ce1963d13385debf6c",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/ccd-cache-crossing/src/main.rs",
+      "recorded_sha256": "87774753933013a23978c11331fe4ae7bfcc0c6dc978340d75ccca12058b5bc2",
+      "git_blob_sha256": "87774753933013a23978c11331fe4ae7bfcc0c6dc978340d75ccca12058b5bc2",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/candidate-manifest.json",
+      "recorded_sha256": "3647bf3b8e17ef69e3ebc4fa86a8f1e530c19387abb9b9f2abc8dfca7b98d72b",
+      "git_blob_sha256": "3647bf3b8e17ef69e3ebc4fa86a8f1e530c19387abb9b9f2abc8dfca7b98d72b",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/patches/rapier-0.35.1-preserve-pending-queues.patch",
+      "recorded_sha256": "6bc6738f012f6a554c7a40e14cad677e393d0a7808116f4740619b076e0c554f",
+      "git_blob_sha256": "6bc6738f012f6a554c7a40e14cad677e393d0a7808116f4740619b076e0c554f",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/patches/rapier-0.36.1-preserve-pending-queues.patch",
+      "recorded_sha256": "056fc724f9ecb2b3681faf0523d397e4cefe7954d0a5e787d57a9e19154d9b0a",
+      "git_blob_sha256": "056fc724f9ecb2b3681faf0523d397e4cefe7954d0a5e787d57a9e19154d9b0a",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/run.py",
+      "recorded_sha256": "4c847bbdf3f37bb6b9c73486c5cbea7a670959c6d200241814fafc3d04aedd97",
+      "git_blob_sha256": "4c847bbdf3f37bb6b9c73486c5cbea7a670959c6d200241814fafc3d04aedd97",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/src/zero_dt_crossing.rs",
+      "recorded_sha256": "8e8057de68c7632e111b460b6aaf1c03cab3866cbdc7d15521ed4b75e96bf571",
+      "git_blob_sha256": "8e8057de68c7632e111b460b6aaf1c03cab3866cbdc7d15521ed4b75e96bf571",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/version-api/pending-state/Cargo.lock",
+      "recorded_sha256": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+      "git_blob_sha256": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/version-api/pending-state/Cargo.toml",
+      "recorded_sha256": "408aebeac03c1c593cc8617cacf0f35560052e6d2124e94ecb622595900b36bd",
+      "git_blob_sha256": "408aebeac03c1c593cc8617cacf0f35560052e6d2124e94ecb622595900b36bd",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/version-api/pending-state/run.py",
+      "recorded_sha256": "28d97c522a62d2411f1f5451c9573fffe9bccb6bce1a630c8879ca2a355fbedc",
+      "git_blob_sha256": "28d97c522a62d2411f1f5451c9573fffe9bccb6bce1a630c8879ca2a355fbedc",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/version-api/pending-state/src/dispatcher.rs",
+      "recorded_sha256": "d35e6561d2e13720e0f57b256f4d8416bdfefdc8c7225a0082a0e461f49ff785",
+      "git_blob_sha256": "d35e6561d2e13720e0f57b256f4d8416bdfefdc8c7225a0082a0e461f49ff785",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/version-api/pending-state/src/main.rs",
+      "recorded_sha256": "bc848cc6a8a4f0bcd4d965097c5ad35decf5081d4afdce7ba689aeacab9e2972",
+      "git_blob_sha256": "bc848cc6a8a4f0bcd4d965097c5ad35decf5081d4afdce7ba689aeacab9e2972",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/version-api/pending-state/versions/v035/Cargo.toml",
+      "recorded_sha256": "f81fc63e8f70aec4395d1d33d4d568c42d64f437a55ab7e7b1decc5b0298c45a",
+      "git_blob_sha256": "f81fc63e8f70aec4395d1d33d4d568c42d64f437a55ab7e7b1decc5b0298c45a",
+      "equal": true
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/version-api/pending-state/versions/v036/Cargo.toml",
+      "recorded_sha256": "aeb01f119a5c29e1ff9e0d772f73b96f720cb21db5bc33bc451dcdf5bdc937c5",
+      "git_blob_sha256": "aeb01f119a5c29e1ff9e0d772f73b96f720cb21db5bc33bc451dcdf5bdc937c5",
+      "equal": true
+    }
+  ],
+  "all_match": true,
+  "queue_receipt_sha256": "79b198166d3ad42e555df059ed1b2e16a28b47c7576d43bc01cf307cc20813ba",
+  "ccd_receipt_sha256": "924b65e03c8734d2a245d568864e84e4998e0893cf116e4b6d6206328d48f850",
+  "ccd_stock_lock_matches_queue_stock": true,
+  "upstream_source_copies_unchanged_after_execution": true
+}

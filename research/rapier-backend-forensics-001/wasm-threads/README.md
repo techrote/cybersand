@@ -92,3 +92,33 @@ The adapter recommends a fixed nightly and records an older tested nightly in it
 README. This experiment pins a newer nightly compatible with Rapier's current
 minimum Rust version; successful build and runtime must be observed, not inferred
 from that older adapter test claim.
+
+## Observed hosted result
+
+[Run 46565889638](https://github.com/techrote/cybersand/actions/runs/46565889638),
+source `1dc8c449fdd8842bbc40a5545bae8a57db5e02f1`, passed all five cases.
+The [artifact review](hosted/review.json) independently passed 51 checks.
+Chromium 141.0.7390.37 ran a Rust 1.102.0-nightly build, compiler
+`739adecd444342128b4ef32cbbd8352856cb1651`, LLVM 23.1.6.
+
+Both four-worker runs observed actual narrowphase callbacks on all four indices,
+with distributions `[4032,5312,4608,6528]` and `[6656,3712,4480,5632]`;
+each sums to 20,480. The one-worker runs each observed 20,480 callbacks on index 0.
+No callback ran on the coordinator. All hooked/unhooked large diagnostic traces
+matched across pool sizes and repeats, final digest `38a4fdb25de8f5f4`.
+All four original control traces matched the native/Node witness.
+
+Without isolation, module instantiation succeeded and pool initialization failed
+at Worker.postMessage with an explicit DataCloneError requiring
+self.crossOriginIsolated for SharedArrayBuffer transfer. The original reporter's
+plain-case shared_memory=false field is inconclusive because it depends on an
+unavailable SharedArrayBuffer constructor; it must not be read as unshared memory.
+The generated wrapper requests shared:true.
+
+The detailed result and provenance remain in [hosted/](hosted/). Artifact
+15448655250 has archive SHA-256
+`bc3bcc64efa12af0cee369a601b211dbc2623973339c7df09af18e2e1ea64a3f`.
+The [review script](review_artifact.py) verifies published Git source, retained
+generated assets, raw browser observations, trace receipts and the native control.
+This establishes narrowphase participation, not solver-worker count, speedup,
+long-lived pool lifecycle, browser snapshot correctness or Godot integration.

@@ -24,7 +24,7 @@ copies again after execution. See [candidate-manifest.json](candidate-manifest.j
 for all exact identities and the recoverable diffs in `patches/`.
 The [separate predictions](hypotheses.json) distinguish the expected stock
 negatives, the queue-preservation hypothesis and the old/new zero-time controls
-from observations that must still be obtained.
+from the observations reported below.
 
 **The candidate changes the opaque snapshot wire layout.** Additional fields are
 now part of the serialized struct. Existing stock bincode snapshots are not a
@@ -110,4 +110,41 @@ python3 research/rapier-backend-forensics-001/snapshot-queue-candidate/run.py \
 `--prepare-only` verifies and applies the exact diffs and copies the pinned
 fixtures. It does not compile or execute either physics core. The retained
 [preparation-evidence.json](preparation-evidence.json) records that source audit;
-runtime conclusions require a completed hosted receipt.
+runtime conclusions use the separate completed hosted receipt.
+
+## Observed hosted result
+
+[Run 46565889653](https://github.com/techrote/cybersand/actions/runs/46565889653)
+completed on Linux at commit `1dc8c449fdd8842bbc40a5545bae8a57db5e02f1`, tree
+`8e7578aca730c68453057a2c76fc94861e4c0805`. Artifact **15447762966** contains
+283,194 ZIP bytes with verified SHA-256
+`1745ae457c6eed456e25ce8621a3c0e5064c951db61afb3e6bbccad08cc1e08c`.
+The [compact complete evidence](evidence-hosted-linux.json) retains every case
+and every causal pair; the [source audit](hosted-source-audit.json) compares all
+14 executed source inputs to that published tree. Both upstream copies also
+remained unchanged after execution.
+
+All 80 case preconditions passed. All 40 candidate captures matched the original
+world's complete serialized state over 120 continuation steps. The matched stock
+run retained the earlier 6/9 pending serialized divergences (5/8 body divergences)
+for cores 0.35.1/0.36.1. Completed-step controls remained exact. Stock/candidate
+uninterrupted original-world observations agreed before the edit and at the final
+endpoint in all 40 pairs. The old core's original enabled-joint connectivity
+limitations remained; queue preservation did not repair that separate behavior.
+
+The fixed-body zero-time version crossing also matched its separate prediction:
+
+| Boundary, query hits out of 128 | Core 0.35.1 | Core 0.36.1 |
+| --- | --- | --- |
+| Initial positive step | 128 | 128 |
+| After moving bodies and stepping at zero time | 128 | 0 |
+| Deserialized, before another step | 128 | 0 |
+| Original after the next positive step | 128 | 128 |
+| Deserialized after the next positive step | 128 | 0 |
+
+These results establish the cause of the tested missing queue continuation and
+the fixed-body version crossing under this profile. They do not turn the changed
+candidate wire layout into a production snapshot contract. The distinct
+[CCD cache follow-on](../ccd-cache-crossing/README.md) demonstrates why even a
+completed positive step is not a universal exact-continuation guarantee in the
+old core.

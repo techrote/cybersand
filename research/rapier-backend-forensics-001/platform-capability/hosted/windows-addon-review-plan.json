@@ -1,0 +1,40 @@
+{
+  "schema": "rapier-windows-addon-review-plan/v1",
+  "registered_utc": "2026-12-01T03:29:48.018973+00:00",
+  "target_run_id": 46568458334,
+  "target_source_commit": "14f1d1be74152903da54227e3878d75230a4af43",
+  "observations_available_at_registration": false,
+  "primary_checks": [
+    "Verify GitHub archive digest and retained source/DLL/Godot identity receipts.",
+    "Verify 15 cases x 2 requested pool sizes x 3 repeats x 4 variants =360 unique process rows.",
+    "Recompute product_oracle from frozen source; retain expected negative outcomes.",
+    "Verify raw stdout/stderr hashes, one JSON marker, process exit codes, timeouts and diagnostics.",
+    "Compare Windows causal topology outcomes with existing Linux hypotheses/adjudication."
+  ],
+  "cross_host_comparisons": [
+    {
+      "name": "exact_finite_observations",
+      "exclusions": [
+        "godot",
+        "thread_environment",
+        "thread_name_counts"
+      ],
+      "notes": "Include all physical numbers, queries and raw RIDs. Record first differing path/value if unequal."
+    },
+    {
+      "name": "rid_renaming_only_check",
+      "exclusions": [
+        "godot",
+        "thread_environment",
+        "thread_name_counts"
+      ],
+      "normalization": "Canonicalize only subject_rid/body_rid values in one body namespace and shape_rid values in a shape namespace, by first appearance across sorted dictionary keys and ordered arrays within each row. Preserve alias relationships and every physical value/query index.",
+      "notes": "Separate from exact equality; cannot erase numerical or topology differences."
+    }
+  ],
+  "limits": [
+    "Finite fixture only, not universal determinism.",
+    "No production promotion or owner physical acceptance.",
+    "Requested pool sizes do not measure solver participation."
+  ]
+}

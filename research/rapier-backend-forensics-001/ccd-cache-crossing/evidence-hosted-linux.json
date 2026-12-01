@@ -1,0 +1,2736 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "date_utc": "2026-12-01T03:07:59.174895+00:00",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "source_sha256": {
+    "src/main.rs": "87774753933013a23978c11331fe4ae7bfcc0c6dc978340d75ccca12058b5bc2",
+    "run.py": "651477e502d5aac7eb0955b87bf05eb8204700a0e55648ce1963d13385debf6c"
+  },
+  "base_manifest_sha256": "3647bf3b8e17ef69e3ebc4fa86a8f1e530c19387abb9b9f2abc8dfca7b98d72b",
+  "queue_receipt_sha256": "79b198166d3ad42e555df059ed1b2e16a28b47c7576d43bc01cf307cc20813ba",
+  "stock_dependency_lock_sha256": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "profile": {
+    "features": "f32,dim2,std,block-solver,serde-serialize,enhanced-determinism; no parallel",
+    "all_packages_opt_level": 0,
+    "all_packages_codegen_units": 256,
+    "cargo_jobs": 1,
+    "RUSTFLAGS": null
+  },
+  "scope": "Unpatched published cores; uses the preceding stock build's dependency target directory. Snapshot restore versus an explicitly cloned live CCDSolver isolates omitted cache state in the measured controls.",
+  "processes": {
+    "build": {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--workspace",
+        "--bin",
+        "ccd-cache-035",
+        "--bin",
+        "ccd-cache-036"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "elapsed_seconds": 3.2201639759999807,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d5776915ece3ca34d5016930dfe9516d8ff944fd88d2b725bc3d4b83ae04b09d"
+    },
+    "probe-035": {
+      "command": [
+        "/home/runner/work/_temp/rapier-queue-work/target/release/ccd-cache-035",
+        "/home/runner/work/_temp/rapier-queue-results/ccd-cache/035.json"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "elapsed_seconds": 0.03194021300001282,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "probe-036": {
+      "command": [
+        "/home/runner/work/_temp/rapier-queue-work/target/release/ccd-cache-036",
+        "/home/runner/work/_temp/rapier-queue-results/ccd-cache/036.json"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "elapsed_seconds": 0.031950292000004765,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "binaries": {
+    "035": {
+      "sha256": "43c34e531330e43cf3538d0c4bdfc0f02d16f4d988cd6b8246324c582e6b1779",
+      "bytes": 12379904
+    },
+    "036": {
+      "sha256": "021db0baade91abea9cf384f5c99061231d6d366e380cfbe3c2bc9cf8ec63109",
+      "bytes": 17444672
+    }
+  },
+  "all_processes_completed": true,
+  "comparison": [
+    {
+      "version": "035",
+      "mode": "moved_with_ccd_disabled",
+      "first_restore_observation_difference": 1,
+      "first_restore_serialized_difference": 1,
+      "live_ccd_clone_observations_always_match": true,
+      "live_ccd_clone_serialized_always_match": true
+    },
+    {
+      "version": "035",
+      "mode": "moved_with_ccd_enabled",
+      "first_restore_observation_difference": null,
+      "first_restore_serialized_difference": null,
+      "live_ccd_clone_observations_always_match": true,
+      "live_ccd_clone_serialized_always_match": true
+    },
+    {
+      "version": "035",
+      "mode": "unchanged_wall",
+      "first_restore_observation_difference": null,
+      "first_restore_serialized_difference": null,
+      "live_ccd_clone_observations_always_match": true,
+      "live_ccd_clone_serialized_always_match": true
+    },
+    {
+      "version": "036",
+      "mode": "moved_with_ccd_disabled",
+      "first_restore_observation_difference": null,
+      "first_restore_serialized_difference": null,
+      "live_ccd_clone_observations_always_match": true,
+      "live_ccd_clone_serialized_always_match": true
+    },
+    {
+      "version": "036",
+      "mode": "moved_with_ccd_enabled",
+      "first_restore_observation_difference": null,
+      "first_restore_serialized_difference": null,
+      "live_ccd_clone_observations_always_match": true,
+      "live_ccd_clone_serialized_always_match": true
+    },
+    {
+      "version": "036",
+      "mode": "unchanged_wall",
+      "first_restore_observation_difference": null,
+      "first_restore_serialized_difference": null,
+      "live_ccd_clone_observations_always_match": true,
+      "live_ccd_clone_serialized_always_match": true
+    }
+  ],
+  "receipt_sha256": "924b65e03c8734d2a245d568864e84e4998e0893cf116e4b6d6206328d48f850",
+  "compactor_sha256": "a309c2996170af6c8a7a4bff8c1dc048678fd7d876816cc60c8dbee660272b3f",
+  "queue_candidate_patches_used": false,
+  "stock_published_core_origins": {
+    "0.35.1": {
+      "archive_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+      "archive_bytes": 464854,
+      "published_vcs_metadata": {
+        "git": {
+          "sha1": "3e12c2679cb1940a876bde93af9cec0cf2f57944",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier2d"
+      },
+      "source_files_compared": 146
+    },
+    "0.36.1": {
+      "archive_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+      "archive_bytes": 796697,
+      "published_vcs_metadata": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier2d"
+      },
+      "source_files_compared": 239
+    }
+  },
+  "artifact_custody": {
+    "run_id": 46565889653,
+    "job_id": 142364596856,
+    "attempt": 1,
+    "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+    "source_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+    "artifact": {
+      "id": 15447762966,
+      "name": "rapier-forensics-snapshot-queues-linux-46565889653-1",
+      "size_in_bytes": 283194,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15447762966",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15447762966/zip",
+      "expired": false,
+      "created_at": "2026-12-01T03:08:03Z",
+      "expires_at": "2027-03-01T03:05:01Z",
+      "updated_at": "2026-12-01T03:08:03Z",
+      "digest": "sha256:1745ae457c6eed456e25ce8621a3c0e5064c951db61afb3e6bbccad08cc1e08c",
+      "workflow_run": {
+        "id": 46565889653,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "research/rapier-backend-forensics-001",
+        "head_sha": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1"
+      }
+    },
+    "download_sha256_verified": "1745ae457c6eed456e25ce8621a3c0e5064c951db61afb3e6bbccad08cc1e08c",
+    "download_bytes_verified": 283194
+  },
+  "hosted_provenance": {
+    "schema": "rapier-backend-forensics-hosted-provenance/v1",
+    "created_utc": "2026-12-01T03:06:22.214342+00:00",
+    "lane": "version-api",
+    "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+    "source_tree": "8e7578aca730c68453057a2c76fc94861e4c0805",
+    "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.10 (main, Apr  8 2025, 22:38:13) [GCC 13.3.0]",
+    "logical_cpus": 4,
+    "environment": {
+      "GITHUB_REPOSITORY": "techrote/cybersand",
+      "GITHUB_RUN_ID": "46565889653",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_WORKFLOW": "Rapier forensics snapshot queue candidate",
+      "GITHUB_WORKFLOW_REF": "techrote/cybersand/.github/workflows/rapier-forensics-snapshot-queues.yml@refs/heads/research/rapier-backend-forensics-001",
+      "GITHUB_WORKFLOW_SHA": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+      "RUNNER_OS": "Linux",
+      "RUNNER_ARCH": "X64",
+      "ImageOS": "ubuntu24",
+      "ImageVersion": "20261122.23.1",
+      "RUSTUP_TOOLCHAIN": "1.100.1"
+    },
+    "source_sha256": {
+      "research/rapier-backend-forensics-001/ci_receipt.py": "9a639897f4b73304363d66cd6007b743cd24007b7aceb0fbb1f155a8041d7c66",
+      "research/rapier-backend-forensics-001/version-api/Cargo.lock": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+      "research/rapier-backend-forensics-001/version-api/Cargo.toml": "64b9d8df87de0c2467bc7b3238ee94570bcb8d71691f28e3a6bdae0db11d7e86",
+      "research/rapier-backend-forensics-001/version-api/README.md": "edb4a26586643868758ad2c671d1774c3888f74b8c122ba72399e4334167c591",
+      "research/rapier-backend-forensics-001/version-api/analyze_hosted.py": "7790c2c3bf804a97aaec0152aff02c4d2449290f644e406a9fd337a9967e4499",
+      "research/rapier-backend-forensics-001/version-api/audit_sources.py": "ecba7960d852a044b94b49ffba8143728fc5b51f1bd5e1398e418dd21419a31c",
+      "research/rapier-backend-forensics-001/version-api/cross-version-endpoints.json": "faf7a5b4add523ff686ea51177ae6e0bfcc3b3428aef4e641ddc34de3f70c775",
+      "research/rapier-backend-forensics-001/version-api/evidence.json": "957221c3004d42df93918176e3f673c81681a6a4d25008b5d5d6d29737b14d69",
+      "research/rapier-backend-forensics-001/version-api/execution-provenance.json": "8cb4ae0aa62d271b7b1961ede77d09926456778a395ab694851effdc4ed41fc1",
+      "research/rapier-backend-forensics-001/version-api/hosted-comparison.json": "5e0c623a910bac9a7c52512a922a01e707d3e54d84c4bb4dc7f362c7896ccb6c",
+      "research/rapier-backend-forensics-001/version-api/native-binary-preservation.json": "8211ed272961263fb7036899b641b3966b6bc86193c6c161efa099476abd2ddb",
+      "research/rapier-backend-forensics-001/version-api/pending-state/Cargo.lock": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+      "research/rapier-backend-forensics-001/version-api/pending-state/Cargo.toml": "408aebeac03c1c593cc8617cacf0f35560052e6d2124e94ecb622595900b36bd",
+      "research/rapier-backend-forensics-001/version-api/pending-state/README.md": "a9e0c3e48dbca549e58a78cefeb1be72060c3c2456c977482caccb3620ce3993",
+      "research/rapier-backend-forensics-001/version-api/pending-state/apparatus-history.json": "7cf99d39addd01c32ef75c59722bebfad34cb5595b83c21b739cda96b875fc0d",
+      "research/rapier-backend-forensics-001/version-api/pending-state/apparatus-initial-to-qualified.patch": "00ee6d351653e190b19fd4c981abba6fec6d4a72edfd7622e250d58cb49bd768",
+      "research/rapier-backend-forensics-001/version-api/pending-state/compact.py": "6af7f03389d6d85e68ab0023099f029ba58b1189af9be4e27afe2bff4b2c6997",
+      "research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-linux.json": "23dd17b232fc6c9c1258357fb8e4344a3a66f76cb5e57e1b2e916ca2c3deef04",
+      "research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-windows.json": "40e3c86fc0d19970263b22a2857be9f9519792c28d8b40cd00ea0aa6a22291a0",
+      "research/rapier-backend-forensics-001/version-api/pending-state/evidence-local-linux.json": "2b49549ffca0cfd5e5bc63fc46f4885d73a781293e85cd82b39391c304661444",
+      "research/rapier-backend-forensics-001/version-api/pending-state/run.py": "28d97c522a62d2411f1f5451c9573fffe9bccb6bce1a630c8879ca2a355fbedc",
+      "research/rapier-backend-forensics-001/version-api/pending-state/src/dispatcher.rs": "d35e6561d2e13720e0f57b256f4d8416bdfefdc8c7225a0082a0e461f49ff785",
+      "research/rapier-backend-forensics-001/version-api/pending-state/src/main.rs": "bc848cc6a8a4f0bcd4d965097c5ad35decf5081d4afdce7ba689aeacab9e2972",
+      "research/rapier-backend-forensics-001/version-api/pending-state/versions/v035/Cargo.toml": "f81fc63e8f70aec4395d1d33d4d568c42d64f437a55ab7e7b1decc5b0298c45a",
+      "research/rapier-backend-forensics-001/version-api/pending-state/versions/v036/Cargo.toml": "aeb01f119a5c29e1ff9e0d772f73b96f720cb21db5bc33bc451dcdf5bdc937c5",
+      "research/rapier-backend-forensics-001/version-api/run.py": "e9fc6b996a06e85debe6a047cbf3c378243e10f5a4947faddd9a7ab0571a1567",
+      "research/rapier-backend-forensics-001/version-api/source-audit.json": "4b723609d77541e786a06bb9b3e954bd3381c908bc258f9f64a0237dd2244ed0",
+      "research/rapier-backend-forensics-001/version-api/src/main.rs": "8b5f1f3a79e1b4186e4293d063816ec329b20ab73239a440afa83e8e2db31390",
+      "research/rapier-backend-forensics-001/version-api/versions/v035/Cargo.toml": "ad280fdfa80aa6f317e2e6df780e722fdf3738f99389355b834104ae827f3fe8",
+      "research/rapier-backend-forensics-001/version-api/versions/v036/Cargo.toml": "a9327e220e678529309f0241b1d423e20671df87dc0a10b31e9280d019f626f7",
+      "research/rapier-backend-forensics-001/version-api/zero-dt-candidate-evidence.json": "6b36744681a52611f16a546fd0bbb3cb6c6fd1932d9e13d5de35fe9e2981799b"
+    },
+    "scope": "Hosted raw-core or isolated addon research; no production or physical-owner acceptance"
+  },
+  "controls": [
+    {
+      "core": "0.35.1",
+      "mode": "moved_with_ccd_disabled",
+      "report_sha256": "69568ff8023609a1d65115341a712bc54d4163ac5b48022c91374c4d9df2f751",
+      "after_cache_warmup": {
+        "ball_position": [
+          -5.0,
+          0.0
+        ],
+        "ball_position_bits": [
+          3231711232,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          100.0,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "capture_observation": {
+        "ball_position": [
+          2.384185791015625e-07,
+          0.0
+        ],
+        "ball_position_bits": [
+          880803840,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          2.5,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "initial_observations_equal": true,
+      "initial_serialized_equal": true,
+      "snapshot_bytes": 2678,
+      "first_step": {
+        "original": {
+          "ball_position": [
+            5.000000476837158,
+            0.0
+          ],
+          "ball_position_bits": [
+            1084227585,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": false,
+        "original_matches_restore_serialized": false,
+        "restored": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            5.000000476837158,
+            0.0
+          ],
+          "ball_position_bits": [
+            1084227585,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 1
+      },
+      "final_step": {
+        "original": {
+          "ball_position": [
+            30.000001907348633,
+            0.0
+          ],
+          "ball_position_bits": [
+            1106247681,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": false,
+        "original_matches_restore_serialized": false,
+        "restored": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            30.000001907348633,
+            0.0
+          ],
+          "ball_position_bits": [
+            1106247681,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 6
+      }
+    },
+    {
+      "core": "0.35.1",
+      "mode": "moved_with_ccd_enabled",
+      "report_sha256": "69568ff8023609a1d65115341a712bc54d4163ac5b48022c91374c4d9df2f751",
+      "after_cache_warmup": {
+        "ball_position": [
+          -5.0,
+          0.0
+        ],
+        "ball_position_bits": [
+          3231711232,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          100.0,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "capture_observation": {
+        "ball_position": [
+          2.384185791015625e-07,
+          0.0
+        ],
+        "ball_position_bits": [
+          880803840,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          2.5,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "initial_observations_equal": true,
+      "initial_serialized_equal": true,
+      "snapshot_bytes": 2678,
+      "first_step": {
+        "original": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 1
+      },
+      "final_step": {
+        "original": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 6
+      }
+    },
+    {
+      "core": "0.35.1",
+      "mode": "unchanged_wall",
+      "report_sha256": "69568ff8023609a1d65115341a712bc54d4163ac5b48022c91374c4d9df2f751",
+      "after_cache_warmup": {
+        "ball_position": [
+          -5.0,
+          0.0
+        ],
+        "ball_position_bits": [
+          3231711232,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          2.5,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "capture_observation": {
+        "ball_position": [
+          2.384185791015625e-07,
+          0.0
+        ],
+        "ball_position_bits": [
+          880803840,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          2.5,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "initial_observations_equal": true,
+      "initial_serialized_equal": true,
+      "snapshot_bytes": 2674,
+      "first_step": {
+        "original": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 1
+      },
+      "final_step": {
+        "original": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 6
+      }
+    },
+    {
+      "core": "0.36.1",
+      "mode": "moved_with_ccd_disabled",
+      "report_sha256": "df3f6e7806316a5d0d3ab645be35d94d803ac8bfb55779016404dde59f66454b",
+      "after_cache_warmup": {
+        "ball_position": [
+          -5.0,
+          0.0
+        ],
+        "ball_position_bits": [
+          3231711232,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          100.0,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "capture_observation": {
+        "ball_position": [
+          2.384185791015625e-07,
+          0.0
+        ],
+        "ball_position_bits": [
+          880803840,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          2.5,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "initial_observations_equal": true,
+      "initial_serialized_equal": true,
+      "snapshot_bytes": 2849,
+      "first_step": {
+        "original": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 1
+      },
+      "final_step": {
+        "original": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 6
+      }
+    },
+    {
+      "core": "0.36.1",
+      "mode": "moved_with_ccd_enabled",
+      "report_sha256": "df3f6e7806316a5d0d3ab645be35d94d803ac8bfb55779016404dde59f66454b",
+      "after_cache_warmup": {
+        "ball_position": [
+          -5.0,
+          0.0
+        ],
+        "ball_position_bits": [
+          3231711232,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          100.0,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "capture_observation": {
+        "ball_position": [
+          2.384185791015625e-07,
+          0.0
+        ],
+        "ball_position_bits": [
+          880803840,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          2.5,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "initial_observations_equal": true,
+      "initial_serialized_equal": true,
+      "snapshot_bytes": 2849,
+      "first_step": {
+        "original": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 1
+      },
+      "final_step": {
+        "original": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 6
+      }
+    },
+    {
+      "core": "0.36.1",
+      "mode": "unchanged_wall",
+      "report_sha256": "df3f6e7806316a5d0d3ab645be35d94d803ac8bfb55779016404dde59f66454b",
+      "after_cache_warmup": {
+        "ball_position": [
+          -5.0,
+          0.0
+        ],
+        "ball_position_bits": [
+          3231711232,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          2.5,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "capture_observation": {
+        "ball_position": [
+          2.384185791015625e-07,
+          0.0
+        ],
+        "ball_position_bits": [
+          880803840,
+          0
+        ],
+        "ball_velocity": [
+          300.0,
+          0.0
+        ],
+        "ball_velocity_bits": [
+          1133903872,
+          0
+        ],
+        "sleeping": false,
+        "wall_position": [
+          2.5,
+          0.0
+        ],
+        "wall_query_hits": 1
+      },
+      "initial_observations_equal": true,
+      "initial_serialized_equal": true,
+      "snapshot_bytes": 2845,
+      "first_step": {
+        "original": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.434999942779541,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075566346,
+            0
+          ],
+          "ball_velocity": [
+            300.0,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            1133903872,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 1
+      },
+      "final_step": {
+        "original": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "original_matches_live_ccd_restore_observations": true,
+        "original_matches_live_ccd_restore_serialized": true,
+        "original_matches_restore_observations": true,
+        "original_matches_restore_serialized": true,
+        "restored": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "restored_with_live_ccd": {
+          "ball_position": [
+            2.4400439262390137,
+            0.0
+          ],
+          "ball_position_bits": [
+            1075587502,
+            0
+          ],
+          "ball_velocity": [
+            -1.9669532775878906e-05,
+            0.0
+          ],
+          "ball_velocity_bits": [
+            3081043968,
+            0
+          ],
+          "sleeping": false,
+          "wall_position": [
+            2.5,
+            0.0
+          ],
+          "wall_query_hits": 1
+        },
+        "step": 6
+      }
+    }
+  ],
+  "row_columns": [
+    "core",
+    "mode",
+    "step",
+    "original_position_bits",
+    "original_velocity_bits",
+    "restored_position_bits",
+    "restored_velocity_bits",
+    "live_cache_clone_position_bits",
+    "live_cache_clone_velocity_bits",
+    "restore_observations_equal",
+    "restore_serialized_equal",
+    "live_cache_clone_observations_equal",
+    "live_cache_clone_serialized_equal"
+  ],
+  "rows": [
+    [
+      "0.35.1",
+      "moved_with_ccd_disabled",
+      1,
+      [
+        1084227585,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1084227585,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_disabled",
+      2,
+      [
+        1092616193,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1092616193,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_disabled",
+      3,
+      [
+        1097859073,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1097859073,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_disabled",
+      4,
+      [
+        1101004801,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1101004801,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_disabled",
+      5,
+      [
+        1103626241,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1103626241,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_disabled",
+      6,
+      [
+        1106247681,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1106247681,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_enabled",
+      1,
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_enabled",
+      2,
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_enabled",
+      3,
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_enabled",
+      4,
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_enabled",
+      5,
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "moved_with_ccd_enabled",
+      6,
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "unchanged_wall",
+      1,
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "unchanged_wall",
+      2,
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "unchanged_wall",
+      3,
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "unchanged_wall",
+      4,
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "unchanged_wall",
+      5,
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.35.1",
+      "unchanged_wall",
+      6,
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_disabled",
+      1,
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_disabled",
+      2,
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_disabled",
+      3,
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_disabled",
+      4,
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_disabled",
+      5,
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_disabled",
+      6,
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_enabled",
+      1,
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_enabled",
+      2,
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_enabled",
+      3,
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_enabled",
+      4,
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_enabled",
+      5,
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "moved_with_ccd_enabled",
+      6,
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "unchanged_wall",
+      1,
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      [
+        1075566346,
+        0
+      ],
+      [
+        1133903872,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "unchanged_wall",
+      2,
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075681619,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "unchanged_wall",
+      3,
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075646972,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "unchanged_wall",
+      4,
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075621135,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "unchanged_wall",
+      5,
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075601869,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "0.36.1",
+      "unchanged_wall",
+      6,
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      [
+        1075587502,
+        0
+      ],
+      [
+        3081043968,
+        0
+      ],
+      true,
+      true,
+      true,
+      true
+    ]
+  ],
+  "hypothesis_matches_recorded_comparisons": true,
+  "interpretation": "The comparison concerns these two-body scenes and six continuation steps. An original/restore difference can reflect reconstructing a stale old cache into a valid fresh cache; it must not be called a failure to preserve authoritative body definitions. The live-CCDSolver clone control isolates this workspace from other state reconstructed by serde. No production capture guarantee, save format, scheduler fix or performance result is inferred."
+}

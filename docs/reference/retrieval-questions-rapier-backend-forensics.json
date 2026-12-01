@@ -6,97 +6,254 @@
     {
       "id": "RAPIERFORENSICS-01",
       "query": "Which Rapier addon and core does CyberSand select, and which stable version should its next migration investigation consider?",
-      "canonical": ["research/rapier-backend-forensics-001/version-api.md"],
+      "canonical": [
+        "research/rapier-backend-forensics-001/version-api.md"
+      ],
       "facts": [
         "Selected addon0.35.2 contains core0.35.1 with a separately identified cooperative desktop BVH repair.",
         "Observed upstream candidate addon/core0.36.1 uses Parry0.31.1; addon0.35.3 and0.35.4 retain core0.35.1 under their original locks.",
         "Synthesis retains the selected repaired backend; research does not select a new production architecture."
       ],
-      "sources": ["research/rapier-backend-forensics-001/version-api.md", "../godot/third_party/rapier2d.lock.json", "../third_party/rapier-bvh-build.lock.json"],
+      "sources": [
+        "research/rapier-backend-forensics-001/version-api.md",
+        "../godot/third_party/rapier2d.lock.json",
+        "../third_party/rapier-bvh-build.lock.json"
+      ],
       "revision_sensitive": true
     },
     {
       "id": "RAPIERFORENSICS-02",
       "query": "What concrete API changes must a raw Rapier0.35.1 caller handle when compiling against0.36.1?",
-      "canonical": ["research/rapier-backend-forensics-001/version-api.md"],
+      "canonical": [
+        "research/rapier-backend-forensics-001/version-api.md"
+      ],
       "facts": [
         "Step, remove and direct CCD signatures gain soft-body state, even for an empty rigid-only world.",
         "Contact variants, rigid contact hooks, solver flags, event handlers and body type matches change.",
         "Parry queries gain sub-shape identity; joint and contact-force behavior also require requalification."
       ],
-      "sources": ["research/rapier-backend-forensics-001/version-api.md", "../research/rapier-backend-forensics-001/version-api/src/main.rs"],
+      "sources": [
+        "research/rapier-backend-forensics-001/version-api.md",
+        "../research/rapier-backend-forensics-001/version-api/src/main.rs"
+      ],
       "revision_sensitive": true
     },
     {
       "id": "RAPIERFORENSICS-03",
       "query": "Does serializing a Rapier world guarantee exact continuation after a zero-duration step, and what happens after deserializing that snapshot?",
-      "canonical": ["research/rapier-backend-forensics-001/version-api.md", "research/rapier-backend-forensics-001/kernel-parallelism.md"],
+      "canonical": [
+        "research/rapier-backend-forensics-001/version-api.md",
+        "research/rapier-backend-forensics-001/kernel-parallelism.md"
+      ],
       "facts": [
         "Core0.36.1 can leave the BVH in skipped pipeline state at its zero-dt early return.",
         "The stock128collider fixture restored with zero query hits even after a positive step; the original unsaved world recovered128.",
         "A separately audited one-line candidate restores128hits at all measured boundaries; it does not repair parallel blocking-receive liveness."
       ],
-      "sources": ["research/rapier-backend-forensics-001/version-api.md", "../research/rapier-backend-forensics-001/version-api/zero-dt-candidate-evidence.json"],
+      "sources": [
+        "research/rapier-backend-forensics-001/version-api.md",
+        "../research/rapier-backend-forensics-001/version-api/zero-dt-candidate-evidence.json"
+      ],
       "revision_sensitive": true
     },
     {
       "id": "RAPIERFORENSICS-04",
       "query": "Can CyberSand reconstruct bodies and joints into another Rapier version while preserving the exact original solver trajectory?",
-      "canonical": ["research/rapier-backend-forensics-001/version-api.md"],
+      "canonical": [
+        "research/rapier-backend-forensics-001/version-api.md"
+      ],
       "facts": [
         "Supported semantic state transferred in both tested version directions, with newly allocated handles.",
         "Initial observable state matched but continuation diverged at step1; two reconstructed worlds repeated exactly for240steps.",
         "Full same-version snapshots at an ordinary completed-step boundary matched240steps in the bounded fixture; opaque cross-version snapshots rejected both directions."
       ],
-      "sources": ["research/rapier-backend-forensics-001/version-api.md", "../research/rapier-backend-forensics-001/version-api/evidence.json"],
+      "sources": [
+        "research/rapier-backend-forensics-001/version-api.md",
+        "../research/rapier-backend-forensics-001/version-api/evidence.json"
+      ],
       "revision_sensitive": true
     },
     {
       "id": "RAPIERFORENSICS-05",
       "query": "Which Rapier or Parry operations can avoid recursively scheduling unrelated Rayon work, and are persistent islands public independent solver jobs?",
-      "canonical": ["research/rapier-backend-forensics-001/kernel-parallelism.md"],
+      "canonical": [
+        "research/rapier-backend-forensics-001/kernel-parallelism.md"
+      ],
       "facts": [
         "A whole nonparallel build has a sequential step; public serial Parry optimize/refit/traversal methods also exist in parallel-enabled builds.",
         "The actual deferred BVH task can enter nested parallel refit joins above2048leaves; claiming a producer is not sufficient to prove independent completion.",
         "The staged solver and contact kernels are private and use the awake set; persistent sleep islands are not an exposed application job API."
       ],
-      "sources": ["research/rapier-backend-forensics-001/kernel-parallelism.md", "../research/rapier-backend-forensics-001/kernel-parallelism/src/bvh_kernels.rs"],
+      "sources": [
+        "research/rapier-backend-forensics-001/kernel-parallelism.md",
+        "../research/rapier-backend-forensics-001/kernel-parallelism/src/bvh_kernels.rs"
+      ],
       "revision_sensitive": true
     },
     {
       "id": "RAPIERFORENSICS-06",
       "query": "Does a threaded Godot Web export run Rapier's parallel solver, and must physics semantics differ from native Windows and Linux?",
-      "canonical": ["research/rapier-backend-forensics-001/platform-capability.md"],
+      "canonical": [
+        "research/rapier-backend-forensics-001/platform-capability.md"
+      ],
       "facts": [
         "Both inspected upstream Godot Web profiles omit Rapierparallel, including the pthread-enabled host profile.",
         "Worker progress, shared memory/hosting, SIMD target flags and ABI differ; the common rigid kernel does not inherently require different physics laws.",
         "A raw wasm32-unknown-unknown module is not a Godot Emscripten side module or a browser/application qualification."
       ],
-      "sources": ["research/rapier-backend-forensics-001/platform-capability.md", "../research/rapier-backend-forensics-001/platform-capability/source-evidence.json"],
+      "sources": [
+        "research/rapier-backend-forensics-001/platform-capability.md",
+        "../research/rapier-backend-forensics-001/platform-capability/source-evidence.json"
+      ],
       "revision_sensitive": true
     },
     {
       "id": "RAPIERFORENSICS-07",
       "query": "What do the Rapier platform experiments prove about determinism, SIMD width and allocation-free warm stepping?",
-      "canonical": ["research/rapier-backend-forensics-001/platform-capability.md"],
-      "facts": [
-        "Eight finite native sequential/configured-pool runs match the specified768step bit digest; this is not universal deterministic replay or proof all configured workers solved constraints.",
-        "Enhanced determinism already exists in the selected addon and composes with ordinary four-lane SIMD and parallelism; simd8 is explicitly rejected with enhanced determinism.",
-        "The warm fixture still allocated257times sequentially and614times per parallel profile in its final64ticks, so retained buffers do not guarantee allocation-free stepping."
+      "canonical": [
+        "research/rapier-backend-forensics-001/platform-capability.md"
       ],
-      "sources": ["research/rapier-backend-forensics-001/platform-capability.md", "../research/rapier-backend-forensics-001/platform-capability/results.json"],
+      "facts": [
+        "Sixteen native Linux/Windows processes and six raw-WASM replays match every recorded tick in the 768-step fixture; this does not establish universal replay, coupled application lockstep or solver participation by all configured workers.",
+        "Enhanced determinism already exists in the selected addon and composes with ordinary four-lane SIMD and parallelism; simd8 is explicitly rejected with enhanced determinism.",
+        "The final 64 ticks allocate 257 times sequentially, 614 in native parallel profiles and 613 in the raw-WASM parallel-feature fallback; reused buffers do not imply allocation-free stepping."
+      ],
+      "sources": [
+        "research/rapier-backend-forensics-001/platform-capability.md",
+        "../research/rapier-backend-forensics-001/platform-capability/hosted/cross-host-comparison.json"
+      ],
       "revision_sensitive": true
     },
     {
       "id": "RAPIERFORENSICS-08",
       "query": "Why is the newer Godot Rapier addon upgrade held, and is the compound-removal symptom only a stale query display?",
-      "canonical": ["research/rapier-backend-forensics-001/addon-lifecycle.md"],
+      "canonical": [
+        "research/rapier-backend-forensics-001/addon-lifecycle.md"
+      ],
       "facts": [
         "Fresh official0.36.1 anchor-removal controls leave real collision geometry and support a falling body on the removed floor; selected0.35.2 removes it correctly.",
         "All180processes completed; selected90/90 specified checks passed while official24/90 passed and66failed, representing repeated finite fixtures rather than66distinctbugs.",
-        "One-way-child placement is already wrong before mutation and must be isolated separately; the source lifetime-patch candidate has not been compiled/run here."
+        "Four source builds per OS at the identical upstream release profile produced 24/90, 66/90, 78/90 and 90/90 correct observations on both Windows and Linux: 720 source-variant processes, separate from the initial 180 binary-comparison processes."
       ],
-      "sources": ["research/rapier-backend-forensics-001/addon-lifecycle.md", "../research/rapier-backend-forensics-001/addon-removal/results.json"],
+      "sources": [
+        "research/rapier-backend-forensics-001/addon-lifecycle.md",
+        "../research/rapier-backend-forensics-001/addon-removal/results.json",
+        "../research/rapier-backend-forensics-001/addon-removal/hosted/adjudication.json"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-09",
+      "query": "Can a Rapier snapshot taken immediately after joint insertion, removal, rewiring or enable changes reproduce island connectivity after a later wake?",
+      "canonical": [
+        "research/rapier-backend-forensics-001/version-api.md"
+      ],
+      "facts": [
+        "Both tested versions skip pending joint-connectivity queues; pending captures can diverge in partition at step 1 and physical body observations at step 61.",
+        "All 54 completed-step counterparts per OS continued exactly for 120 steps in the pending-state fixture; that finite result is not an arbitrary-cache guarantee.",
+        "Public joint re-marking repairs only a subset of the 0.36.1 pending cases."
+      ],
+      "sources": [
+        "research/rapier-backend-forensics-001/version-api.md",
+        "../research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-linux.json"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-10",
+      "query": "Does Rapier 0.36 change existing enabled or disabled joint behavior even without taking a snapshot?",
+      "canonical": [
+        "research/rapier-backend-forensics-001/version-api.md"
+      ],
+      "facts": [
+        "The original-world comparison found six differing old/new endpoints among 54 comparisons, after matching all pre-edit observations.",
+        "The selected old core can retain stale island membership after joint enable or disable; 0.36.1 corrects the tested wake and constraint relationships.",
+        "Snapshot fidelity to an old buggy original is distinct from the intended joint semantics."
+      ],
+      "sources": [
+        "research/rapier-backend-forensics-001/version-api.md",
+        "../research/rapier-backend-forensics-001/snapshot-queue-candidate/original-version-comparison.json"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-11",
+      "query": "Can a collision-only Rapier refresh preserve joint contact filtering and the next complete snapshot?",
+      "canonical": [
+        "research/rapier-backend-forensics-001/kernel-parallelism.md"
+      ],
+      "facts": [
+        "Collision-only processing supplies empty joint sets and can create disabled joint contacts with Started events, followed by Stopped at the next full step.",
+        "All 48 hosted controls match their oracles, including eight policy-negative controls.",
+        "Full-step and saved-broadphase overlay controls preserve next-step snapshots; collision-only snapshots differ despite matching measured motion."
+      ],
+      "sources": [
+        "research/rapier-backend-forensics-001/kernel-parallelism.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-12",
+      "query": "Can actual browser workers execute Rapier contact work in parallel, and what fails without cross-origin isolation?",
+      "canonical": [
+        "research/rapier-backend-forensics-001/platform-capability.md"
+      ],
+      "facts": [
+        "Both four-worker repeats record 20,480 actual Rapier contact-filter calls across all four worker indices.",
+        "The original control and the instrumented/uninstrumented diagnostic traces match under the tested profiles.",
+        "Nonisolated hosting instantiates the module but refuses shared-memory transfer; a raw module does not qualify a Godot Emscripten export."
+      ],
+      "sources": [
+        "research/rapier-backend-forensics-001/platform-capability.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-13",
+      "query": "Can a completed positive-step Rapier snapshot change subsequent collision behavior by reconstructing a CCD cache?",
+      "canonical": [
+        "research/rapier-backend-forensics-001/version-api.md"
+      ],
+      "facts": [
+        "The old-core control moves a fixed wall during a step with max_ccd_substeps=0, then restores positive substeps.",
+        "Deserialization rebuilds the stale cache; copying the original live CCDSolver into the restored world recovers the original trajectory.",
+        "The selected addon caches its setting at startup; no constant-setting addon failure was executed."
+      ],
+      "sources": [
+        "research/rapier-backend-forensics-001/version-api.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-14",
+      "query": "Does the selected Godot Rapier SpaceExport include the same gravity and integration inputs as raw PhysicsWorld serialization?",
+      "canonical": [
+        "research/rapier-backend-forensics-001/kernel-parallelism.md"
+      ],
+      "facts": [
+        "Raw core PhysicsWorld includes gravity and integration parameters.",
+        "Selected addon SpaceExport omits server-cached integration settings and per-space default gravity fields.",
+        "The next timestep comes from the caller; these external inputs remain distinct from serialized objects."
+      ],
+      "sources": [
+        "research/rapier-backend-forensics-001/kernel-parallelism.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RAPIERFORENSICS-15",
+      "query": "Can same-version Rapier snapshots move between sequential and parallel builds without changing the tested continuation?",
+      "canonical": [
+        "research/rapier-backend-forensics-001/version-api.md"
+      ],
+      "facts": [
+        "All six captures and eighteen replays match in the pinned seven-body Linux-native fixture.",
+        "Six same-profile controls and twelve cross-profile transfers preserve immediate reserialization and all 240 body/full-world frames.",
+        "This does not establish actual native/WASM byte transfer, arbitrary-world continuation or four-worker solver participation."
+      ],
+      "sources": [
+        "research/rapier-backend-forensics-001/version-api.md"
+      ],
       "revision_sensitive": true
     }
   ]

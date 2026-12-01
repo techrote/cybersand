@@ -1,0 +1,3305 @@
+{
+  "schema": "rapier-backend-collision-refresh-matrix-v1",
+  "status": "COMPLETE",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.10",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5"
+  },
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "RUSTFLAGS": null,
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": "0",
+    "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "256"
+  },
+  "source_hashes": {
+    "src/main.rs": "16732f46d932bc7c8b927ee9d533c6b9bdd37f19bc4dc014c0f58ee57b3415c3",
+    "run.py": "fe24b03d19b5480044d891aed8920b427de3f2fe8b2cc2f5aab6ace448dc2cd8",
+    "../kernel-parallelism/Cargo.toml": "318ace369deffa0c42b80bdb3ddf5c5ff894d837c22432e4ea46c1a9b91dee37",
+    "../kernel-parallelism/Cargo.lock": "ab271169e5d8f379821c771dbfd643925eb2f451a5d2391744475a1b659af938",
+    "../kernel-parallelism/run_matrix.py": "e70e2399cf298e896e226e06b29dadaf1d7bff55337ecfd9d7e7ff6e844dbc24",
+    "../kernel-parallelism/case_oracles.py": "050eeadb95f3bbc7ce299817c8cfc7c7b1605677d83f8d9e44e70abfd2d36e1b"
+  },
+  "builds": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--manifest-path",
+        "/home/runner/work/_temp/rapier-collision/work/fixture/Cargo.toml",
+        "--target-dir",
+        "/home/runner/work/_temp/rapier-collision-target",
+        "--bin",
+        "collision-semantics"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 22.088046,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0b772a66e8bda405d8c9611f030a9124e06a65a28fa8f52f04bb13c3102b8d2a"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--manifest-path",
+        "/home/runner/work/_temp/rapier-collision/work/fixture/Cargo.toml",
+        "--target-dir",
+        "/home/runner/work/_temp/rapier-collision-target",
+        "--bin",
+        "collision-semantics",
+        "--features",
+        "parallel"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 11.46806,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2cf8d97b2f82603e68350cd782675e62a5daf36faaee828beb4ce2d7cb77e018"
+    }
+  ],
+  "cases": [
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "collision-only",
+        "impulse",
+        "false",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002437,
+      "stdout_sha256": "c3ab06898ef8ef0c16b403930710d25314b8fa7d10005dc6ac09a4d8378bc5d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-impulse-contactsfalse-collision-only",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "collision-only",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": false,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Stopped"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": true,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "full-step",
+        "impulse",
+        "false",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002028,
+      "stdout_sha256": "793dd10e14eb908128b432e7b7685bc592e9815104acf100d05fde3b2d6e8ec5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-impulse-contactsfalse-full-step",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 2,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "full-step",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "query-overlay",
+        "impulse",
+        "false",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002053,
+      "stdout_sha256": "d1d30af7772b642d6af9eefc0e829c77475dc213e42bb5651114d922a7af2195",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-impulse-contactsfalse-query-overlay",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "query-overlay",
+        "narrowphase_unchanged_by_refresh": true,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "collision-only",
+        "impulse",
+        "true",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002262,
+      "stdout_sha256": "fb911fd4ce0646cdf289d62007cf2ed6cc5431e47c7d5f87afe764dbff25173c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-impulse-contactstrue-collision-only",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "collision-only",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": false,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067252758,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071842282,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1072039894,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "full-step",
+        "impulse",
+        "true",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002209,
+      "stdout_sha256": "ed996e875580eb5e0aa3547fd8dc6700bff3829a706e792ceaf29e6b645b0f5a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-impulse-contactstrue-full-step",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 2,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "full-step",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1072039894,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1066857534,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1072237506,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "query-overlay",
+        "impulse",
+        "true",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002074,
+      "stdout_sha256": "18ead890457a661d44720608fc2a8f71e7b5b7dbe30eb889053d23e342a6cdb1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-impulse-contactstrue-query-overlay",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "query-overlay",
+        "narrowphase_unchanged_by_refresh": true,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067252758,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071842282,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1072039894,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "collision-only",
+        "multibody",
+        "false",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.003903,
+      "stdout_sha256": "729f80f7618842caf259b25a5c1f08b5885aa1ec3d7121d3c837e057fd89d256",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-multibody-contactsfalse-collision-only",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "collision-only",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": false,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Stopped"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": true,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "full-step",
+        "multibody",
+        "false",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.00463,
+      "stdout_sha256": "b20b9995c95df664342dae108db8aefbf38d7f389de85c0734c508ebfb2a2b91",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-multibody-contactsfalse-full-step",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 2,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "full-step",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "query-overlay",
+        "multibody",
+        "false",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.003762,
+      "stdout_sha256": "b4dedd8ad92838b87d9c91bf4f18195d5d35d393a97f34ac21d32b6f7c9ecd15",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-multibody-contactsfalse-query-overlay",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "query-overlay",
+        "narrowphase_unchanged_by_refresh": true,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "collision-only",
+        "multibody",
+        "true",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.004168,
+      "stdout_sha256": "f8e58471c696be2986b2795bf23c961c8a33bcdfaa290d0b50b6274ec54ffa1c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-multibody-contactstrue-collision-only",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "collision-only",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": false,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067252758,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1071842282,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1072039891,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "full-step",
+        "multibody",
+        "true",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.005279,
+      "stdout_sha256": "56686c60f095cb2dc7efb954482c3d467bfea009cd7c5746524d435c174c1295",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-multibody-contactstrue-full-step",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 2,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "full-step",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1072039891,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1066857534,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1072237500,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "query-overlay",
+        "multibody",
+        "true",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.004168,
+      "stdout_sha256": "ce82414a0e8b4a85641607ef236007d437b896eacfde43fab5cd7e94cce9c2bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sequential-t1-multibody-contactstrue-query-overlay",
+      "binary_sha256": "a0138dfdf7088ba7081af312fe0269a01b97a7852622351ae792ac6a787e8058",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "query-overlay",
+        "narrowphase_unchanged_by_refresh": true,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": false,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067252758,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1071842282,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1072039891,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 1
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "collision-only",
+        "impulse",
+        "false",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.003116,
+      "stdout_sha256": "9f34fccad04031361008da1a8418306b906596b19b6b715fff19f24d24d9bd49",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-impulse-contactsfalse-collision-only",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "collision-only",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": false,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Stopped"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": true,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "full-step",
+        "impulse",
+        "false",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002901,
+      "stdout_sha256": "b62cc919754650bebdc1145ff0aa15cde3ad3f00576b4aea4191dd3b9a4ab4b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-impulse-contactsfalse-full-step",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 2,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "full-step",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "query-overlay",
+        "impulse",
+        "false",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002455,
+      "stdout_sha256": "d905c6b7ec92e9f7dfe56f68af7a7c5d3e31f103190c3c52538c25abc0d853fd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-impulse-contactsfalse-query-overlay",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "query-overlay",
+        "narrowphase_unchanged_by_refresh": true,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "collision-only",
+        "impulse",
+        "true",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002702,
+      "stdout_sha256": "f1af8f7f50db75e69d9582a833b37140b530f6ce00ccd4d11af985f0174777f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-impulse-contactstrue-collision-only",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "collision-only",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": false,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067252758,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071842282,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1072039894,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "full-step",
+        "impulse",
+        "true",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002915,
+      "stdout_sha256": "2b2afae9e0f96068178d86fe7c43964c01b9c6122c7beaf59b5297509b12130c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-impulse-contactstrue-full-step",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 2,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "full-step",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1072039894,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1066857534,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1072237506,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "query-overlay",
+        "impulse",
+        "true",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.002668,
+      "stdout_sha256": "65e9c2c26069fbfc94752f2337ac1e5a1a24bca1e3e34f74d376621fabef2bd6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-impulse-contactstrue-query-overlay",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "impulse",
+        "locked_joint_axes": 0,
+        "mode": "query-overlay",
+        "narrowphase_unchanged_by_refresh": true,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067252758,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071842282,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1072039894,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "collision-only",
+        "multibody",
+        "false",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.004586,
+      "stdout_sha256": "6137b8454c98c6cc68f70b65f7ef62e289c1816eff7c7c206efb71699322b7a5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-multibody-contactsfalse-collision-only",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "collision-only",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": false,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Stopped"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": true,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "full-step",
+        "multibody",
+        "false",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.005415,
+      "stdout_sha256": "e26cec01197a0bfe7c0c564053649efbec13301c4d7d81658981e68c65e9a37b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-multibody-contactsfalse-full-step",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 2,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "full-step",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "query-overlay",
+        "multibody",
+        "false",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.004337,
+      "stdout_sha256": "0becdfd259abe74d75a4f2db8d6c330dee2ee6c3cbce863e9a27320e413a00e5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-multibody-contactsfalse-query-overlay",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": false,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "query-overlay",
+        "narrowphase_unchanged_by_refresh": true,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1056964608,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "initial"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": false,
+            "body_bits": [
+              [
+                1067450368,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1071644672,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 0,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 0,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "collision-only",
+        "multibody",
+        "true",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.004821,
+      "stdout_sha256": "2c43a87def349fe279202d446243b96e587034dce71faa01124c71b77cb1dae7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-multibody-contactstrue-collision-only",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "collision-only",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": false,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067252758,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1071842282,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1072039891,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "full-step",
+        "multibody",
+        "true",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.005951,
+      "stdout_sha256": "89b86c46502dd490ad7b632103e423d9e8e70baf3d13a5e9575a75eab3c773cf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-multibody-contactstrue-full-step",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 2,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "full-step",
+        "narrowphase_unchanged_by_refresh": false,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1072039891,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1066857534,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1072237500,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-collision-target/release/collision-semantics",
+        "query-overlay",
+        "multibody",
+        "true",
+        "2"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 20,
+      "elapsed_seconds": 0.004806,
+      "stdout_sha256": "4f49804748715b085d8e7fb0960f683a906869575ab70c1a188a5e1918c4bb3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "parallel-t2-multibody-contactstrue-query-overlay",
+      "binary_sha256": "1c9f3d2751e61e814e0c74911275e1035471cbceaa41bbe2fb074852b48e0403",
+      "observed": {
+        "authoritative_steps_after_edit": 1,
+        "initial_snapshot_equal_to_control": true,
+        "joint_contacts_enabled": true,
+        "joint_kind": "multibody",
+        "locked_joint_axes": 0,
+        "mode": "query-overlay",
+        "narrowphase_unchanged_by_refresh": true,
+        "next_step_body_bits_equal_to_no_refresh_control": true,
+        "next_step_snapshot_equal_to_no_refresh_control": true,
+        "parallel_feature": true,
+        "rapier": "0.36.1",
+        "schema": "rapier-backend-collision-refresh-v1",
+        "states": [
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                3166763668,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1057359828,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [
+              {
+                "expected_pair": true,
+                "flags": 0,
+                "kind": "Started"
+              }
+            ],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "initial"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067252758,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1071842282,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-refresh"
+          },
+          {
+            "active_contact": true,
+            "body_bits": [
+              [
+                1067055146,
+                0,
+                3216304874,
+                0,
+                0
+              ],
+              [
+                1072039891,
+                0,
+                1068821226,
+                0,
+                0
+              ]
+            ],
+            "bvh_leaves": 2,
+            "collision_events": [],
+            "live_position_hits": 2,
+            "manifolds": 1,
+            "narrowphase_pair_present": true,
+            "solver_contacts": 1,
+            "stage": "after-authoritative-step"
+          }
+        ],
+        "threads": 2
+      },
+      "oracle_pass": true,
+      "expected_policy_mismatch": false,
+      "oracle_errors": []
+    }
+  ],
+  "limits": [
+    "Raw native core fixture; no Godot or browser FFI execution.",
+    "Two dynamic bodies and a zero-constraint joint isolate contact-filter policy.",
+    "Configured pool size is not a measurement of constraint-solver participation.",
+    "The collision-only policy mismatch is an expected negative control, not a physics pass."
+  ],
+  "observed_utc": "2026-12-01T03:09:39.060794+00:00",
+  "summary": {
+    "cases": 24,
+    "oracle_matches": 24,
+    "timeouts": 0,
+    "expected_policy_mismatch_controls": 4
+  },
+  "dependency_versions": [
+    {
+      "name": "allocator-api2",
+      "version": "0.2.22",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "approx",
+      "version": "0.5.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "arrayvec",
+      "version": "0.7.9",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "autocfg",
+      "version": "1.5.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "bincode",
+      "version": "1.3.3",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "crossbeam-deque",
+      "version": "0.8.8",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "crossbeam-epoch",
+      "version": "0.9.21",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "crossbeam-utils",
+      "version": "0.8.23",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "downcast-rs",
+      "version": "2.0.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "either",
+      "version": "1.19.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "ena",
+      "version": "0.14.4",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "equivalent",
+      "version": "1.0.3",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "foldhash",
+      "version": "0.2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "glam",
+      "version": "0.30.10",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "glam",
+      "version": "0.31.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "glam",
+      "version": "0.32.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "glam",
+      "version": "0.33.12",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "glamx",
+      "version": "0.3.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.16.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.17.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "indexmap",
+      "version": "2.14.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.19",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "log",
+      "version": "0.4.35",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "matrixmultiply",
+      "version": "0.3.11",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "memchr",
+      "version": "2.8.3",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "nalgebra",
+      "version": "0.35.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "nalgebra-macros",
+      "version": "0.3.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "num-bigint",
+      "version": "0.4.8",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "num-complex",
+      "version": "0.4.6",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "num-derive",
+      "version": "0.5.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "num-integer",
+      "version": "0.1.47",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "num-rational",
+      "version": "0.4.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "num-traits",
+      "version": "0.2.19",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "ordered-float",
+      "version": "5.5.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "parry2d",
+      "version": "0.31.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "profiling",
+      "version": "1.0.18",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "profiling-procmacros",
+      "version": "1.0.18",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "rapier-backend-kernel-probe",
+      "version": "0.1.0",
+      "source": null
+    },
+    {
+      "name": "rapier2d",
+      "version": "0.36.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "rawpointer",
+      "version": "0.2.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "rayon",
+      "version": "1.12.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "rayon-core",
+      "version": "1.13.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "robust",
+      "version": "1.2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "ryu",
+      "version": "1.0.23",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "safe_arch",
+      "version": "1.2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "serde",
+      "version": "1.0.229",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "serde_arrays",
+      "version": "0.2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.229",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.229",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.145",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "simba",
+      "version": "0.10.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "slab",
+      "version": "0.4.12",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "spade",
+      "version": "2.15.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "static_assertions",
+      "version": "1.1.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "syn",
+      "version": "2.0.119",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "syn",
+      "version": "3.0.10",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "thiserror",
+      "version": "2.0.21",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "thiserror-impl",
+      "version": "2.0.21",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "typenum",
+      "version": "1.20.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "wide",
+      "version": "1.7.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    }
+  ],
+  "upstream_file_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+  "baseline_lock_sha256": "ab271169e5d8f379821c771dbfd643925eb2f451a5d2391744475a1b659af938",
+  "compiled_lock_sha256": "ab271169e5d8f379821c771dbfd643925eb2f451a5d2391744475a1b659af938",
+  "lock_line_ending_note": "Scratch lock is normalized to LF; logical content is verified against the frozen sibling lock."
+}

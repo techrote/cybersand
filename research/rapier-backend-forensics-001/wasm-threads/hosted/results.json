@@ -1,0 +1,1229 @@
+{
+  "browser": {
+    "engine": "Chromium",
+    "executable": {
+      "bytes": 463227992,
+      "path": "/home/runner/.cache/ms-playwright/chromium-1194/chrome-linux/chrome",
+      "sha256": "85918a9937192b78da8edb51c38a7af4920ac6bd9ba19939ecb0bb724d5a1a95"
+    },
+    "version": "141.0.7390.37"
+  },
+  "cargo": "cargo 1.102.0-nightly (ae8f06eb4 2026-11-21)\n",
+  "cases": [
+    {
+      "actual_narrowphase_workers": 1,
+      "console": [],
+      "control_trace": {
+        "bytes": 117873,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/artifacts/isolated-1-0.trace.json",
+        "rows": 768,
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6"
+      },
+      "elapsed_seconds": 0.39827754200001664,
+      "errors": [],
+      "id": "isolated-1-0",
+      "isolated": true,
+      "page_errors": [],
+      "raw_result": {
+        "bytes": 540775,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/artifacts/isolated-1-0.json",
+        "sha256": "3ebbc79a6c77e510db9560b861cef3d20ee69fa4c916c53f58ca42e5fa5945d8"
+      },
+      "repeat": 0,
+      "response_headers": {
+        "cache-control": "no-store",
+        "content-length": "1254",
+        "content-type": "text/html",
+        "cross-origin-embedder-policy": "require-corp",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "date": "Tue, 01 Dec 2026 03:07:38 GMT",
+        "last-modified": "Tue, 01 Dec 2026 03:05:37 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.10"
+      },
+      "result": {
+        "cross_origin_isolated": true,
+        "events": [
+          {
+            "phase": "instantiate",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "shared_array_buffer_available": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "init_thread_pool",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "rapier_probe",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "rapier_probe",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "elapsed_probe_ms": 236.0800000000163,
+              "final_memory_bytes": 11796480,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "status": "completed",
+            "type": "result"
+          }
+        ],
+        "hardware_concurrency": 4,
+        "phase": "rapier_probe",
+        "probe": {
+          "control_digest": "21f0cccee30b7cfe",
+          "control_stats": {
+            "allocations": 9404,
+            "configured_threads": 0,
+            "deterministic_compiled": 1,
+            "dynamic_bodies": 128,
+            "finite_values": 1,
+            "first_64_tick_allocations": 1217,
+            "last_64_tick_allocations": 613,
+            "live_bytes_after_drop": 2105553,
+            "parallel_compiled": 1,
+            "peak_live_bytes": 2835247,
+            "query_hits": 768,
+            "reallocations": 5701,
+            "sleeping_at_end": 125,
+            "ticks": 768
+          },
+          "control_trace_fields": [
+            "digest_lo",
+            "digest_hi",
+            "pose_digest_lo",
+            "pose_digest_hi",
+            "velocity_digest_lo",
+            "velocity_digest_hi",
+            "sleep_digest_lo",
+            "sleep_digest_hi",
+            "query_collider_index",
+            "query_toi_bits",
+            "sleeping_count",
+            "body0_x_bits",
+            "body0_y_bits",
+            "body0_angle_bits",
+            "body0_vx_bits",
+            "body0_vy_bits"
+          ],
+          "coordinator_is_worker": true,
+          "coordinator_realm": "d9456f14-a399-4a6b-8901-58c418ebead9",
+          "diagnostic_with_hook": {
+            "colliders": 4096,
+            "digest": "38a4fdb25de8f5f4",
+            "dynamic_bodies": 2048,
+            "finite": true,
+            "observation_scope": "narrowphase contact-filter callbacks, not solver worker count",
+            "owner_contact_filter_calls": 0,
+            "per_tick_digest": [
+              "47d5de30c954fa71",
+              "89d7a0e1cf2a1e30",
+              "5c2eab21de212b8e",
+              "8b8b5c6c903e0ba5",
+              "2eeaef185b42eb45",
+              "7ef4b29e59d11a54",
+              "1e3275408b8990d6",
+              "ce4c78f0b8240d99",
+              "fd3fbe2c93c5a109",
+              "38a4fdb25de8f5f4"
+            ],
+            "ticks": 10,
+            "worker_contact_filter_calls": [
+              20480,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "diagnostic_without_hook": {
+            "colliders": 4096,
+            "digest": "38a4fdb25de8f5f4",
+            "dynamic_bodies": 2048,
+            "finite": true,
+            "observation_scope": "narrowphase contact-filter callbacks, not solver worker count",
+            "owner_contact_filter_calls": 0,
+            "per_tick_digest": [
+              "47d5de30c954fa71",
+              "89d7a0e1cf2a1e30",
+              "5c2eab21de212b8e",
+              "8b8b5c6c903e0ba5",
+              "2eeaef185b42eb45",
+              "7ef4b29e59d11a54",
+              "1e3275408b8990d6",
+              "ce4c78f0b8240d99",
+              "fd3fbe2c93c5a109",
+              "38a4fdb25de8f5f4"
+            ],
+            "ticks": 10,
+            "worker_contact_filter_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hook_neutral": true,
+          "pool_bootstrap": [
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 0,
+              "rayon_index": 0,
+              "realm_id": "1efc705c-6690-40be-9b1e-bbeafa9436da",
+              "worker_name": "wasm_bindgen_worker"
+            }
+          ],
+          "rayon_threads": 1,
+          "schema": "rapier-wasm-threads-v1"
+        },
+        "runtime": {
+          "cross_origin_isolated": true,
+          "elapsed_probe_ms": 236.0800000000163,
+          "final_memory_bytes": 11796480,
+          "initial_memory_bytes": 1572864,
+          "shared_array_buffer_available": true,
+          "shared_memory": true
+        },
+        "secure_context": true,
+        "shared_array_buffer_available": true,
+        "status": "completed",
+        "threads_requested": 1,
+        "type": "result"
+      },
+      "threads": 1,
+      "verdict": "PASS"
+    },
+    {
+      "actual_narrowphase_workers": 1,
+      "console": [],
+      "control_trace": {
+        "bytes": 117873,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/artifacts/isolated-1-1.trace.json",
+        "rows": 768,
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6"
+      },
+      "elapsed_seconds": 0.3758835610000233,
+      "errors": [],
+      "id": "isolated-1-1",
+      "isolated": true,
+      "page_errors": [],
+      "raw_result": {
+        "bytes": 540777,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/artifacts/isolated-1-1.json",
+        "sha256": "e849f40319d02160da396d957bd39a19c9530a7bec9352312c6c9217592153b0"
+      },
+      "repeat": 1,
+      "response_headers": {
+        "cache-control": "no-store",
+        "content-length": "1254",
+        "content-type": "text/html",
+        "cross-origin-embedder-policy": "require-corp",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "date": "Tue, 01 Dec 2026 03:07:38 GMT",
+        "last-modified": "Tue, 01 Dec 2026 03:05:37 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.10"
+      },
+      "result": {
+        "cross_origin_isolated": true,
+        "events": [
+          {
+            "phase": "instantiate",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "shared_array_buffer_available": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "init_thread_pool",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "rapier_probe",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "rapier_probe",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "elapsed_probe_ms": 216.79999999998836,
+              "final_memory_bytes": 11796480,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "status": "completed",
+            "type": "result"
+          }
+        ],
+        "hardware_concurrency": 4,
+        "phase": "rapier_probe",
+        "probe": {
+          "control_digest": "21f0cccee30b7cfe",
+          "control_stats": {
+            "allocations": 9404,
+            "configured_threads": 0,
+            "deterministic_compiled": 1,
+            "dynamic_bodies": 128,
+            "finite_values": 1,
+            "first_64_tick_allocations": 1217,
+            "last_64_tick_allocations": 613,
+            "live_bytes_after_drop": 2105553,
+            "parallel_compiled": 1,
+            "peak_live_bytes": 2835247,
+            "query_hits": 768,
+            "reallocations": 5701,
+            "sleeping_at_end": 125,
+            "ticks": 768
+          },
+          "control_trace_fields": [
+            "digest_lo",
+            "digest_hi",
+            "pose_digest_lo",
+            "pose_digest_hi",
+            "velocity_digest_lo",
+            "velocity_digest_hi",
+            "sleep_digest_lo",
+            "sleep_digest_hi",
+            "query_collider_index",
+            "query_toi_bits",
+            "sleeping_count",
+            "body0_x_bits",
+            "body0_y_bits",
+            "body0_angle_bits",
+            "body0_vx_bits",
+            "body0_vy_bits"
+          ],
+          "coordinator_is_worker": true,
+          "coordinator_realm": "b36dc434-8cee-4554-8aa2-8d2c81ff63b4",
+          "diagnostic_with_hook": {
+            "colliders": 4096,
+            "digest": "38a4fdb25de8f5f4",
+            "dynamic_bodies": 2048,
+            "finite": true,
+            "observation_scope": "narrowphase contact-filter callbacks, not solver worker count",
+            "owner_contact_filter_calls": 0,
+            "per_tick_digest": [
+              "47d5de30c954fa71",
+              "89d7a0e1cf2a1e30",
+              "5c2eab21de212b8e",
+              "8b8b5c6c903e0ba5",
+              "2eeaef185b42eb45",
+              "7ef4b29e59d11a54",
+              "1e3275408b8990d6",
+              "ce4c78f0b8240d99",
+              "fd3fbe2c93c5a109",
+              "38a4fdb25de8f5f4"
+            ],
+            "ticks": 10,
+            "worker_contact_filter_calls": [
+              20480,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "diagnostic_without_hook": {
+            "colliders": 4096,
+            "digest": "38a4fdb25de8f5f4",
+            "dynamic_bodies": 2048,
+            "finite": true,
+            "observation_scope": "narrowphase contact-filter callbacks, not solver worker count",
+            "owner_contact_filter_calls": 0,
+            "per_tick_digest": [
+              "47d5de30c954fa71",
+              "89d7a0e1cf2a1e30",
+              "5c2eab21de212b8e",
+              "8b8b5c6c903e0ba5",
+              "2eeaef185b42eb45",
+              "7ef4b29e59d11a54",
+              "1e3275408b8990d6",
+              "ce4c78f0b8240d99",
+              "fd3fbe2c93c5a109",
+              "38a4fdb25de8f5f4"
+            ],
+            "ticks": 10,
+            "worker_contact_filter_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hook_neutral": true,
+          "pool_bootstrap": [
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 0,
+              "rayon_index": 0,
+              "realm_id": "4ed612f7-37de-4cb9-9c82-6624f85157d1",
+              "worker_name": "wasm_bindgen_worker"
+            }
+          ],
+          "rayon_threads": 1,
+          "schema": "rapier-wasm-threads-v1"
+        },
+        "runtime": {
+          "cross_origin_isolated": true,
+          "elapsed_probe_ms": 216.79999999998836,
+          "final_memory_bytes": 11796480,
+          "initial_memory_bytes": 1572864,
+          "shared_array_buffer_available": true,
+          "shared_memory": true
+        },
+        "secure_context": true,
+        "shared_array_buffer_available": true,
+        "status": "completed",
+        "threads_requested": 1,
+        "type": "result"
+      },
+      "threads": 1,
+      "verdict": "PASS"
+    },
+    {
+      "actual_narrowphase_workers": 4,
+      "console": [],
+      "control_trace": {
+        "bytes": 117873,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/artifacts/isolated-4-0.trace.json",
+        "rows": 768,
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6"
+      },
+      "elapsed_seconds": 0.4271902429999841,
+      "errors": [],
+      "id": "isolated-4-0",
+      "isolated": true,
+      "page_errors": [],
+      "raw_result": {
+        "bytes": 542157,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/artifacts/isolated-4-0.json",
+        "sha256": "14397a883fe4ac9f84e14757ea7f7f0def856a683c0c562ba190c70f3a419859"
+      },
+      "repeat": 0,
+      "response_headers": {
+        "cache-control": "no-store",
+        "content-length": "1254",
+        "content-type": "text/html",
+        "cross-origin-embedder-policy": "require-corp",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "date": "Tue, 01 Dec 2026 03:07:39 GMT",
+        "last-modified": "Tue, 01 Dec 2026 03:05:37 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.10"
+      },
+      "result": {
+        "cross_origin_isolated": true,
+        "events": [
+          {
+            "phase": "instantiate",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "shared_array_buffer_available": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "init_thread_pool",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "rapier_probe",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "rapier_probe",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "elapsed_probe_ms": 266.54999999998836,
+              "final_memory_bytes": 18546688,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "status": "completed",
+            "type": "result"
+          }
+        ],
+        "hardware_concurrency": 4,
+        "phase": "rapier_probe",
+        "probe": {
+          "control_digest": "21f0cccee30b7cfe",
+          "control_stats": {
+            "allocations": 10948,
+            "configured_threads": 0,
+            "deterministic_compiled": 1,
+            "dynamic_bodies": 128,
+            "finite_values": 1,
+            "first_64_tick_allocations": 1373,
+            "last_64_tick_allocations": 613,
+            "live_bytes_after_drop": 8411412,
+            "parallel_compiled": 1,
+            "peak_live_bytes": 9143770,
+            "query_hits": 768,
+            "reallocations": 5246,
+            "sleeping_at_end": 125,
+            "ticks": 768
+          },
+          "control_trace_fields": [
+            "digest_lo",
+            "digest_hi",
+            "pose_digest_lo",
+            "pose_digest_hi",
+            "velocity_digest_lo",
+            "velocity_digest_hi",
+            "sleep_digest_lo",
+            "sleep_digest_hi",
+            "query_collider_index",
+            "query_toi_bits",
+            "sleeping_count",
+            "body0_x_bits",
+            "body0_y_bits",
+            "body0_angle_bits",
+            "body0_vx_bits",
+            "body0_vy_bits"
+          ],
+          "coordinator_is_worker": true,
+          "coordinator_realm": "2af716ad-fa9e-4b50-973d-21ae2b8ff0f0",
+          "diagnostic_with_hook": {
+            "colliders": 4096,
+            "digest": "38a4fdb25de8f5f4",
+            "dynamic_bodies": 2048,
+            "finite": true,
+            "observation_scope": "narrowphase contact-filter callbacks, not solver worker count",
+            "owner_contact_filter_calls": 0,
+            "per_tick_digest": [
+              "47d5de30c954fa71",
+              "89d7a0e1cf2a1e30",
+              "5c2eab21de212b8e",
+              "8b8b5c6c903e0ba5",
+              "2eeaef185b42eb45",
+              "7ef4b29e59d11a54",
+              "1e3275408b8990d6",
+              "ce4c78f0b8240d99",
+              "fd3fbe2c93c5a109",
+              "38a4fdb25de8f5f4"
+            ],
+            "ticks": 10,
+            "worker_contact_filter_calls": [
+              4032,
+              5312,
+              4608,
+              6528,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "diagnostic_without_hook": {
+            "colliders": 4096,
+            "digest": "38a4fdb25de8f5f4",
+            "dynamic_bodies": 2048,
+            "finite": true,
+            "observation_scope": "narrowphase contact-filter callbacks, not solver worker count",
+            "owner_contact_filter_calls": 0,
+            "per_tick_digest": [
+              "47d5de30c954fa71",
+              "89d7a0e1cf2a1e30",
+              "5c2eab21de212b8e",
+              "8b8b5c6c903e0ba5",
+              "2eeaef185b42eb45",
+              "7ef4b29e59d11a54",
+              "1e3275408b8990d6",
+              "ce4c78f0b8240d99",
+              "fd3fbe2c93c5a109",
+              "38a4fdb25de8f5f4"
+            ],
+            "ticks": 10,
+            "worker_contact_filter_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hook_neutral": true,
+          "pool_bootstrap": [
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 0,
+              "rayon_index": 0,
+              "realm_id": "22510b96-95d9-4a1c-b1ff-175c11c8a26b",
+              "worker_name": "wasm_bindgen_worker"
+            },
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 1,
+              "rayon_index": 1,
+              "realm_id": "563d37ad-6682-4a9c-8e71-e6f132b85425",
+              "worker_name": "wasm_bindgen_worker"
+            },
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 2,
+              "rayon_index": 2,
+              "realm_id": "43ab86bf-0588-4feb-b2bc-7b5c7c8af67a",
+              "worker_name": "wasm_bindgen_worker"
+            },
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 3,
+              "rayon_index": 3,
+              "realm_id": "cc86afe4-1eee-4daf-8a31-d53dcc620a73",
+              "worker_name": "wasm_bindgen_worker"
+            }
+          ],
+          "rayon_threads": 4,
+          "schema": "rapier-wasm-threads-v1"
+        },
+        "runtime": {
+          "cross_origin_isolated": true,
+          "elapsed_probe_ms": 266.54999999998836,
+          "final_memory_bytes": 18546688,
+          "initial_memory_bytes": 1572864,
+          "shared_array_buffer_available": true,
+          "shared_memory": true
+        },
+        "secure_context": true,
+        "shared_array_buffer_available": true,
+        "status": "completed",
+        "threads_requested": 4,
+        "type": "result"
+      },
+      "threads": 4,
+      "verdict": "PASS"
+    },
+    {
+      "actual_narrowphase_workers": 4,
+      "console": [],
+      "control_trace": {
+        "bytes": 117873,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/artifacts/isolated-4-1.trace.json",
+        "rows": 768,
+        "sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6"
+      },
+      "elapsed_seconds": 0.42611277399998926,
+      "errors": [],
+      "id": "isolated-4-1",
+      "isolated": true,
+      "page_errors": [],
+      "raw_result": {
+        "bytes": 542155,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/artifacts/isolated-4-1.json",
+        "sha256": "04fb75f3860136c3dbf7207f12a0f2821437d084a841cf39c31044f19cfc4351"
+      },
+      "repeat": 1,
+      "response_headers": {
+        "cache-control": "no-store",
+        "content-length": "1254",
+        "content-type": "text/html",
+        "cross-origin-embedder-policy": "require-corp",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "date": "Tue, 01 Dec 2026 03:07:39 GMT",
+        "last-modified": "Tue, 01 Dec 2026 03:05:37 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.10"
+      },
+      "result": {
+        "cross_origin_isolated": true,
+        "events": [
+          {
+            "phase": "instantiate",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "shared_array_buffer_available": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "init_thread_pool",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "rapier_probe",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "rapier_probe",
+            "runtime": {
+              "cross_origin_isolated": true,
+              "elapsed_probe_ms": 265.9899999999907,
+              "final_memory_bytes": 18546688,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": true,
+              "shared_memory": true
+            },
+            "status": "completed",
+            "type": "result"
+          }
+        ],
+        "hardware_concurrency": 4,
+        "phase": "rapier_probe",
+        "probe": {
+          "control_digest": "21f0cccee30b7cfe",
+          "control_stats": {
+            "allocations": 10920,
+            "configured_threads": 0,
+            "deterministic_compiled": 1,
+            "dynamic_bodies": 128,
+            "finite_values": 1,
+            "first_64_tick_allocations": 1374,
+            "last_64_tick_allocations": 613,
+            "live_bytes_after_drop": 8411380,
+            "parallel_compiled": 1,
+            "peak_live_bytes": 9143738,
+            "query_hits": 768,
+            "reallocations": 5228,
+            "sleeping_at_end": 125,
+            "ticks": 768
+          },
+          "control_trace_fields": [
+            "digest_lo",
+            "digest_hi",
+            "pose_digest_lo",
+            "pose_digest_hi",
+            "velocity_digest_lo",
+            "velocity_digest_hi",
+            "sleep_digest_lo",
+            "sleep_digest_hi",
+            "query_collider_index",
+            "query_toi_bits",
+            "sleeping_count",
+            "body0_x_bits",
+            "body0_y_bits",
+            "body0_angle_bits",
+            "body0_vx_bits",
+            "body0_vy_bits"
+          ],
+          "coordinator_is_worker": true,
+          "coordinator_realm": "81a39e6d-40fc-4a5d-b142-bcd755aaa752",
+          "diagnostic_with_hook": {
+            "colliders": 4096,
+            "digest": "38a4fdb25de8f5f4",
+            "dynamic_bodies": 2048,
+            "finite": true,
+            "observation_scope": "narrowphase contact-filter callbacks, not solver worker count",
+            "owner_contact_filter_calls": 0,
+            "per_tick_digest": [
+              "47d5de30c954fa71",
+              "89d7a0e1cf2a1e30",
+              "5c2eab21de212b8e",
+              "8b8b5c6c903e0ba5",
+              "2eeaef185b42eb45",
+              "7ef4b29e59d11a54",
+              "1e3275408b8990d6",
+              "ce4c78f0b8240d99",
+              "fd3fbe2c93c5a109",
+              "38a4fdb25de8f5f4"
+            ],
+            "ticks": 10,
+            "worker_contact_filter_calls": [
+              6656,
+              3712,
+              4480,
+              5632,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "diagnostic_without_hook": {
+            "colliders": 4096,
+            "digest": "38a4fdb25de8f5f4",
+            "dynamic_bodies": 2048,
+            "finite": true,
+            "observation_scope": "narrowphase contact-filter callbacks, not solver worker count",
+            "owner_contact_filter_calls": 0,
+            "per_tick_digest": [
+              "47d5de30c954fa71",
+              "89d7a0e1cf2a1e30",
+              "5c2eab21de212b8e",
+              "8b8b5c6c903e0ba5",
+              "2eeaef185b42eb45",
+              "7ef4b29e59d11a54",
+              "1e3275408b8990d6",
+              "ce4c78f0b8240d99",
+              "fd3fbe2c93c5a109",
+              "38a4fdb25de8f5f4"
+            ],
+            "ticks": 10,
+            "worker_contact_filter_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "hook_neutral": true,
+          "pool_bootstrap": [
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 0,
+              "rayon_index": 0,
+              "realm_id": "6c48c628-cffd-435d-a101-e398f0e03111",
+              "worker_name": "wasm_bindgen_worker"
+            },
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 1,
+              "rayon_index": 1,
+              "realm_id": "151eadc4-ae46-404d-9767-681c6459b436",
+              "worker_name": "wasm_bindgen_worker"
+            },
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 2,
+              "rayon_index": 2,
+              "realm_id": "3d9292a8-05ab-45fc-bd70-7f0204e220a4",
+              "worker_name": "wasm_bindgen_worker"
+            },
+            {
+              "is_web_worker": true,
+              "rayon_current_index": 3,
+              "rayon_index": 3,
+              "realm_id": "6a199604-73a8-4da4-9f07-2a63edfd8265",
+              "worker_name": "wasm_bindgen_worker"
+            }
+          ],
+          "rayon_threads": 4,
+          "schema": "rapier-wasm-threads-v1"
+        },
+        "runtime": {
+          "cross_origin_isolated": true,
+          "elapsed_probe_ms": 265.9899999999907,
+          "final_memory_bytes": 18546688,
+          "initial_memory_bytes": 1572864,
+          "shared_array_buffer_available": true,
+          "shared_memory": true
+        },
+        "secure_context": true,
+        "shared_array_buffer_available": true,
+        "status": "completed",
+        "threads_requested": 4,
+        "type": "result"
+      },
+      "threads": 4,
+      "verdict": "PASS"
+    },
+    {
+      "console": [],
+      "elapsed_seconds": 0.04876894300002732,
+      "errors": [],
+      "id": "plain-4-0",
+      "isolated": false,
+      "page_errors": [],
+      "raw_result": {
+        "bytes": 2520,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/artifacts/plain-4-0.json",
+        "sha256": "cc9fa6995215ed3c4b210ecbe955197d80e0659ba623d28dbc8f20eb97d290a0"
+      },
+      "repeat": 0,
+      "response_headers": {
+        "cache-control": "no-store",
+        "content-length": "1254",
+        "content-type": "text/html",
+        "date": "Tue, 01 Dec 2026 03:07:40 GMT",
+        "last-modified": "Tue, 01 Dec 2026 03:05:37 GMT",
+        "server": "SimpleHTTP/0.6 Python/3.12.10"
+      },
+      "result": {
+        "cross_origin_isolated": false,
+        "error": {
+          "message": "Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated.",
+          "name": "DataCloneError",
+          "stack": "DataCloneError: Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated.\n    at http://127.0.0.1:38901/pkg/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.no-bundler.js:59:14\n    at async Promise.all (index 0)\n    at async startWorkers (http://127.0.0.1:38901/pkg/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.no-bundler.js:47:3)\n    at async self.onmessage (http://127.0.0.1:38901/coordinator.mjs:14:5)"
+        },
+        "events": [
+          {
+            "phase": "instantiate",
+            "runtime": {
+              "cross_origin_isolated": false,
+              "shared_array_buffer_available": false
+            },
+            "type": "progress"
+          },
+          {
+            "phase": "init_thread_pool",
+            "runtime": {
+              "cross_origin_isolated": false,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": false,
+              "shared_memory": false
+            },
+            "type": "progress"
+          },
+          {
+            "error": {
+              "message": "Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated.",
+              "name": "DataCloneError",
+              "stack": "DataCloneError: Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated.\n    at http://127.0.0.1:38901/pkg/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.no-bundler.js:59:14\n    at async Promise.all (index 0)\n    at async startWorkers (http://127.0.0.1:38901/pkg/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.no-bundler.js:47:3)\n    at async self.onmessage (http://127.0.0.1:38901/coordinator.mjs:14:5)"
+            },
+            "phase": "init_thread_pool",
+            "runtime": {
+              "cross_origin_isolated": false,
+              "initial_memory_bytes": 1572864,
+              "shared_array_buffer_available": false,
+              "shared_memory": false
+            },
+            "status": "refused",
+            "type": "error"
+          }
+        ],
+        "hardware_concurrency": 4,
+        "phase": "init_thread_pool",
+        "runtime": {
+          "cross_origin_isolated": false,
+          "initial_memory_bytes": 1572864,
+          "shared_array_buffer_available": false,
+          "shared_memory": false
+        },
+        "secure_context": true,
+        "shared_array_buffer_available": false,
+        "status": "refused",
+        "threads_requested": 4,
+        "type": "error"
+      },
+      "threads": 4,
+      "verdict": "PASS"
+    }
+  ],
+  "cli_archive": {
+    "bytes": 11860397,
+    "expected_sha256": "9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f",
+    "path": "/home/runner/work/_temp/rapier-wasm-threads/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f",
+    "url": "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz"
+  },
+  "cli_binary": {
+    "bytes": 8170784,
+    "path": "/home/runner/work/_temp/rapier-wasm-threads/cli/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl/wasm-bindgen",
+    "sha256": "ca4df773020dae87d92b9eadb2b85412bea7a9cf6318ab9999dd119fd9f46931"
+  },
+  "commands": [
+    {
+      "command": [
+        "rustup",
+        "run",
+        "nightly-2026-11-25",
+        "rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads",
+      "elapsed_seconds": 0.008845685000039794,
+      "output": {
+        "bytes": 214,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/commands/00.log",
+        "sha256": "117b8f7fda03539d8248709ef7d2b06cb4505795a88d3d4bf18157e24c0fe6c5"
+      },
+      "returncode": 0,
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "rustup",
+        "run",
+        "nightly-2026-11-25",
+        "cargo",
+        "-V"
+      ],
+      "cwd": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads",
+      "elapsed_seconds": 0.0065038030000437175,
+      "output": {
+        "bytes": 45,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/commands/01.log",
+        "sha256": "5bb5f48f2f646855773c28f403024ca99019abb93ff787fc9b4a3fd20130fc00"
+      },
+      "returncode": 0,
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "cargo",
+        "+nightly-2026-11-25",
+        "tree",
+        "--locked",
+        "--target",
+        "wasm32-unknown-unknown",
+        "-e",
+        "features"
+      ],
+      "cwd": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads",
+      "elapsed_seconds": 1.797948166000026,
+      "output": {
+        "bytes": 37012,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/commands/02.log",
+        "sha256": "458545de3c9e719212e0c07ded2d464000b9b73d4759c7470e6cfc5aedc7340e"
+      },
+      "returncode": 0,
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-wasm-threads/cli/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl/wasm-bindgen",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads",
+      "elapsed_seconds": 0.0011220490000027894,
+      "output": {
+        "bytes": 21,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/commands/03.log",
+        "sha256": "fd69e3062d74b1da5a4f88cbc40bdd8cc9bfc885aa74d58cc481641f1169c73c"
+      },
+      "returncode": 0,
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "cargo",
+        "+nightly-2026-11-25",
+        "build",
+        "--locked",
+        "--lib",
+        "--release",
+        "--target",
+        "wasm32-unknown-unknown",
+        "-Z",
+        "build-std=panic_abort,std"
+      ],
+      "cwd": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads",
+      "elapsed_seconds": 59.801148771999976,
+      "output": {
+        "bytes": 5197,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/commands/04.log",
+        "sha256": "25902a25b5768d0ea52750610ca74503d493108db52bad5936df2fa7777b6cf3"
+      },
+      "returncode": 0,
+      "timeout_seconds": 1200
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/rapier-wasm-threads/cli/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl/wasm-bindgen",
+        "--target",
+        "web",
+        "--out-dir",
+        "/home/runner/work/_temp/rapier-wasm-threads/web/pkg",
+        "--out-name",
+        "rapier_threads",
+        "/home/runner/work/_temp/rapier-wasm-threads/target/wasm32-unknown-unknown/release/rapier_wasm_threads_probe.wasm"
+      ],
+      "cwd": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads",
+      "elapsed_seconds": 0.2440445480000335,
+      "output": {
+        "bytes": 0,
+        "path": "/home/runner/work/_temp/rapier-wasm-threads/commands/05.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "returncode": 0,
+      "timeout_seconds": 120
+    }
+  ],
+  "ended_utc": "2026-12-01T03:07:40Z",
+  "feature_graph": "    Updating crates.io index\n    Updating git repository `https://github.com/RReverser/wasm-bindgen-rayon`\n Downloading crates ...\n  Downloaded downcast-rs v2.0.2\n  Downloaded slab v0.4.12\n  Downloaded glamx v0.3.1\n  Downloaded cfg-if v1.0.5\n  Downloaded allocator-api2 v0.2.22\n  Downloaded num-integer v0.1.47\n  Downloaded futures-core v0.3.34\n  Downloaded bytemuck v1.25.2\n  Downloaded typenum v1.20.1\n  Downloaded quote v1.0.47\n  Downloaded equivalent v1.0.3\n  Downloaded thiserror-impl v2.0.21\n  Downloaded num-derive v0.5.1\n  Downloaded rapier2d v0.36.1\n  Downloaded glam v0.31.1\n  Downloaded wasm-bindgen v0.2.130\n  Downloaded serde_json v1.0.145\n  Downloaded proc-macro2 v1.0.107\n  Downloaded rawpointer v0.2.1\n  Downloaded serde_core v1.0.229\n  Downloaded wasm_sync v0.1.2\n  Downloaded smallvec v1.16.6\n  Downloaded autocfg v1.5.1\n  Downloaded crossbeam-epoch v0.9.21\n  Downloaded js-sys v0.3.107\n  Downloaded matrixmultiply v0.3.11\n  Downloaded glam v0.30.10\n  Downloaded num-bigint v0.4.8\n  Downloaded approx v0.5.1\n  Downloaded ryu v1.0.23\n  Downloaded robust v1.2.0\n  Downloaded crossbeam-channel v0.5.17\n  Downloaded web-sys v0.3.107\n  Downloaded rayon-core v1.13.0\n  Downloaded nalgebra v0.35.0\n  Downloaded wide v1.7.1\n  Downloaded spade v2.15.1\n  Downloaded ordered-float v5.5.1\n  Downloaded profiling v1.0.18\n  Downloaded glam v0.33.12\n  Downloaded crossbeam-utils v0.8.23\n  Downloaded wasm-bindgen-macro v0.2.130\n  Downloaded ena v0.14.4\n  Downloaded static_assertions v1.1.0\n  Downloaded num-complex v0.4.6\n  Downloaded arrayvec v0.7.9\n  Downloaded wasm-bindgen-macro-support v0.2.130\n  Downloaded num-traits v0.2.19\n  Downloaded simba v0.10.2\n  Downloaded itoa v1.0.19\n  Downloaded nalgebra-macros v0.3.0\n  Downloaded rustversion v1.0.23\n  Downloaded foldhash v0.2.0\n  Downloaded bumpalo v3.20.4\n  Downloaded syn v3.0.10\n  Downloaded safe_arch v1.2.0\n  Downloaded parry2d v0.31.1\n  Downloaded glam v0.32.1\n  Downloaded num-rational v0.4.2\n  Downloaded bitflags v2.13.2\n  Downloaded unicode-ident v1.0.27\n  Downloaded indexmap v2.14.2\n  Downloaded futures-task v0.3.34\n  Downloaded serde_derive v1.0.229\n  Downloaded thiserror v2.0.21\n  Downloaded profiling-procmacros v1.0.18\n  Downloaded hashbrown v0.16.1\n  Downloaded memchr v2.8.3\n  Downloaded either v1.19.0\n  Downloaded futures-util v0.3.34\n  Downloaded crossbeam-deque v0.8.8\n  Downloaded syn v2.0.119\n  Downloaded rayon v1.12.0\n  Downloaded pin-project-lite v0.2.18\n  Downloaded serde v1.0.229\n  Downloaded log v0.4.35\n  Downloaded wasm-bindgen-shared v0.2.130\n  Downloaded libm v0.2.16\n  Downloaded hashbrown v0.17.2\nrapier-wasm-threads-probe v0.1.0 (/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads)\n\u251c\u2500\u2500 rapier-platform-probe feature \"default\"\n\u2502   \u251c\u2500\u2500 rapier-platform-probe v0.1.0 (/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/platform-capability)\n\u2502   \u2502   \u2514\u2500\u2500 rapier2d feature \"default\"\n\u2502   \u2502       \u251c\u2500\u2500 rapier2d v0.36.1\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 approx v0.5.1\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 num-traits v0.2.19\n\u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 libm feature \"default\"\n\u2502   \u2502       \u2502   \u2502           \u251c\u2500\u2500 libm v0.2.16\n\u2502   \u2502       \u2502   \u2502           \u2514\u2500\u2500 libm feature \"arch\"\n\u2502   \u2502       \u2502   \u2502               \u2514\u2500\u2500 libm v0.2.16\n\u2502   \u2502       \u2502   \u2502       [build-dependencies]\n\u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 autocfg feature \"default\"\n\u2502   \u2502       \u2502   \u2502           \u2514\u2500\u2500 autocfg v1.5.1\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 arrayvec v0.7.9\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 glamx v0.3.1\n\u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 approx v0.5.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 glam v0.33.12\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 approx v0.5.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 libm v0.2.16\n\u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 simba v0.10.2\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 approx v0.5.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 num-complex v0.4.6\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 num-traits feature \"i128\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 num-traits v0.2.19 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 num-traits v0.2.19 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 wide v1.7.1\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 bytemuck feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 bytemuck v1.25.2\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 libm feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 num-traits feature \"libm\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 num-traits v0.2.19 (*)\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 nalgebra feature \"convert-glam033\"\n\u2502   \u2502       \u2502   \u2502       \u251c\u2500\u2500 nalgebra v0.35.0\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 approx v0.5.1 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 num-complex v0.4.6 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 num-rational v0.4.2\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 num-traits feature \"i128\" (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 num-integer feature \"i128\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 num-integer v0.1.47\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502           \u2514\u2500\u2500 num-traits feature \"i128\" (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 num-traits v0.2.19 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 simba v0.10.2 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 glam feature \"f64\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 glam v0.33.12 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 glam feature \"i32\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 glam v0.33.12 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 glam feature \"u32\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 glam v0.33.12 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 matrixmultiply feature \"default\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 matrixmultiply v0.3.11\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 rawpointer feature \"default\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2502       \u2514\u2500\u2500 rawpointer v0.2.1\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2502   [build-dependencies]\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 autocfg feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 matrixmultiply feature \"avx512\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 matrixmultiply v0.3.11 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 matrixmultiply feature \"std\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 matrixmultiply v0.3.11 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 nalgebra-macros feature \"default\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 nalgebra-macros v0.3.0 (proc-macro)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u251c\u2500\u2500 proc-macro2 feature \"default\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 proc-macro2 v1.0.107\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 unicode-ident feature \"default\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 unicode-ident v1.0.27\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2514\u2500\u2500 proc-macro2 feature \"proc-macro\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502       \u2514\u2500\u2500 proc-macro2 v1.0.107 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u251c\u2500\u2500 quote feature \"default\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 quote v1.0.47\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 proc-macro2 v1.0.107 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2514\u2500\u2500 quote feature \"proc-macro\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502       \u251c\u2500\u2500 quote v1.0.47 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502       \u2514\u2500\u2500 proc-macro2 feature \"proc-macro\" (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u251c\u2500\u2500 syn feature \"default\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 syn v2.0.119\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 proc-macro2 v1.0.107 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 quote v1.0.47 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 unicode-ident feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 syn feature \"clone-impls\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 syn v2.0.119 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 syn feature \"derive\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 syn v2.0.119 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 syn feature \"parsing\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 syn v2.0.119 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u251c\u2500\u2500 syn feature \"printing\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 syn v2.0.119 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502   \u2514\u2500\u2500 syn feature \"proc-macro\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502       \u251c\u2500\u2500 syn v2.0.119 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502       \u251c\u2500\u2500 proc-macro2 feature \"proc-macro\" (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2502       \u2514\u2500\u2500 quote feature \"proc-macro\" (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 syn feature \"full\"\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2502           \u2514\u2500\u2500 syn v2.0.119 (*)\n\u2502   \u2502       \u2502   \u2502       \u2502   \u2514\u2500\u2500 typenum feature \"default\"\n\u2502   \u2502       \u2502   \u2502       \u2502       \u2514\u2500\u2500 typenum v1.20.1\n\u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 nalgebra feature \"glam033\"\n\u2502   \u2502       \u2502   \u2502           \u2514\u2500\u2500 nalgebra v0.35.0 (*)\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 num-traits v0.2.19 (*)\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 thiserror v2.0.21\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 thiserror-impl feature \"default\"\n\u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 thiserror-impl v2.0.21 (proc-macro)\n\u2502   \u2502       \u2502   \u2502           \u251c\u2500\u2500 proc-macro2 feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502           \u251c\u2500\u2500 quote feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502           \u2514\u2500\u2500 syn feature \"default\"\n\u2502   \u2502       \u2502   \u2502               \u251c\u2500\u2500 syn v3.0.10\n\u2502   \u2502       \u2502   \u2502               \u2502   \u251c\u2500\u2500 proc-macro2 v1.0.107 (*)\n\u2502   \u2502       \u2502   \u2502               \u2502   \u251c\u2500\u2500 quote v1.0.47 (*)\n\u2502   \u2502       \u2502   \u2502               \u2502   \u2514\u2500\u2500 unicode-ident feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502               \u251c\u2500\u2500 syn feature \"clone-impls\"\n\u2502   \u2502       \u2502   \u2502               \u2502   \u2514\u2500\u2500 syn v3.0.10 (*)\n\u2502   \u2502       \u2502   \u2502               \u251c\u2500\u2500 syn feature \"derive\"\n\u2502   \u2502       \u2502   \u2502               \u2502   \u2514\u2500\u2500 syn v3.0.10 (*)\n\u2502   \u2502       \u2502   \u2502               \u251c\u2500\u2500 syn feature \"parsing\"\n\u2502   \u2502       \u2502   \u2502               \u2502   \u2514\u2500\u2500 syn v3.0.10 (*)\n\u2502   \u2502       \u2502   \u2502               \u251c\u2500\u2500 syn feature \"printing\"\n\u2502   \u2502       \u2502   \u2502               \u2502   \u2514\u2500\u2500 syn v3.0.10 (*)\n\u2502   \u2502       \u2502   \u2502               \u2514\u2500\u2500 syn feature \"proc-macro\"\n\u2502   \u2502       \u2502   \u2502                   \u251c\u2500\u2500 syn v3.0.10 (*)\n\u2502   \u2502       \u2502   \u2502                   \u251c\u2500\u2500 proc-macro2 feature \"proc-macro\" (*)\n\u2502   \u2502       \u2502   \u2502                   \u2514\u2500\u2500 quote feature \"proc-macro\" (*)\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 wide v1.7.1 (*)\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 bitflags feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 bitflags v2.13.2\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 glamx feature \"nalgebra\"\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 glamx v0.3.1 (*)\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 nalgebra feature \"macros\"\n\u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 nalgebra v0.35.0 (*)\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 nalgebra feature \"nalgebra-macros\"\n\u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 nalgebra v0.35.0 (*)\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 simba feature \"wide\"\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 simba v0.10.2 (*)\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 log feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 log v0.4.35\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 parry2d feature \"required-features\"\n\u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 parry2d v0.31.1\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 approx v0.5.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 arrayvec v0.7.9\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 either v1.19.0\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 ena v0.14.4\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 log feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 foldhash v0.2.0\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 num-traits v0.2.19 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 ordered-float v5.5.1\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 num-traits v0.2.19 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 spade v2.15.1\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 num-traits feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 num-traits v0.2.19 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 num-traits feature \"std\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 num-traits v0.2.19 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 smallvec feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 smallvec v1.16.6\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 hashbrown feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 hashbrown v0.16.1\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 equivalent v1.0.3\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 foldhash v0.2.0\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 allocator-api2 feature \"alloc\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 allocator-api2 v0.2.22\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 hashbrown feature \"allocator-api2\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 hashbrown v0.16.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 hashbrown feature \"default-hasher\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 hashbrown v0.16.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 hashbrown feature \"equivalent\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 hashbrown v0.16.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 hashbrown feature \"inline-more\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 hashbrown v0.16.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 hashbrown feature \"raw-entry\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 hashbrown v0.16.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 robust feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 robust v1.2.0\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 thiserror v2.0.21 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 bitflags feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 glamx feature \"i32\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 glamx v0.3.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 glam feature \"i32\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 glamx feature \"nostd-libm\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 glamx v0.3.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 glam feature \"nostd-libm\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 glam v0.33.12 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 simba feature \"libm\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u251c\u2500\u2500 simba v0.10.2 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 num-traits feature \"libm\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 simba feature \"wide\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 log feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 downcast-rs feature \"sync\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 downcast-rs v2.0.2\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 hashbrown feature \"default-hasher\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 hashbrown v0.17.2\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 foldhash v0.2.0\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 indexmap feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 indexmap v2.14.2\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 equivalent v1.0.3\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 hashbrown v0.17.2 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 serde_core v1.0.229\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 indexmap feature \"std\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 indexmap v2.14.2 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 indexmap feature \"serde\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 indexmap v2.14.2 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 num-derive feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 num-derive v0.5.1 (proc-macro)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u251c\u2500\u2500 proc-macro2 feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u251c\u2500\u2500 quote feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 syn feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 rayon feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 rayon v1.12.0\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u251c\u2500\u2500 either v1.19.0\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u251c\u2500\u2500 rayon-core feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502   \u2514\u2500\u2500 rayon-core v1.13.0\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u251c\u2500\u2500 crossbeam-deque feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502   \u251c\u2500\u2500 crossbeam-deque v0.8.8\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502   \u2502   \u251c\u2500\u2500 crossbeam-epoch v0.9.21\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 crossbeam-utils v0.8.23\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502   \u2502   \u2514\u2500\u2500 crossbeam-utils v0.8.23\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502   \u2514\u2500\u2500 crossbeam-deque feature \"std\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502       \u251c\u2500\u2500 crossbeam-deque v0.8.8 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502       \u251c\u2500\u2500 crossbeam-epoch feature \"std\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502       \u2502   \u251c\u2500\u2500 crossbeam-epoch v0.9.21 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502       \u2502   \u251c\u2500\u2500 crossbeam-epoch feature \"alloc\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502       \u2502   \u2502   \u2514\u2500\u2500 crossbeam-epoch v0.9.21 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502       \u2502   \u2514\u2500\u2500 crossbeam-utils feature \"std\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502       \u2502       \u2514\u2500\u2500 crossbeam-utils v0.8.23\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502       \u2514\u2500\u2500 crossbeam-utils feature \"std\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u251c\u2500\u2500 crossbeam-utils feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502   \u251c\u2500\u2500 crossbeam-utils v0.8.23\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2502   \u2514\u2500\u2500 crossbeam-utils feature \"std\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502       \u2514\u2500\u2500 wasm_sync feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502           \u2514\u2500\u2500 wasm_sync v0.1.2\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u251c\u2500\u2500 js-sys v0.3.107\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u251c\u2500\u2500 futures-util v0.3.34\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u251c\u2500\u2500 futures-core v0.3.34\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u251c\u2500\u2500 futures-task v0.3.34\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u251c\u2500\u2500 slab v0.4.12\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2514\u2500\u2500 pin-project-lite feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502       \u2514\u2500\u2500 pin-project-lite v0.2.18\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u251c\u2500\u2500 wasm-bindgen v0.2.130\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u251c\u2500\u2500 cfg-if feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502   \u2514\u2500\u2500 cfg-if v1.0.5\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u251c\u2500\u2500 wasm-bindgen-macro feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502   \u2514\u2500\u2500 wasm-bindgen-macro v0.2.130 (proc-macro)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502       \u251c\u2500\u2500 quote feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502       \u2514\u2500\u2500 wasm-bindgen-macro-support feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502           \u2514\u2500\u2500 wasm-bindgen-macro-support v0.2.130\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u251c\u2500\u2500 proc-macro2 feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u251c\u2500\u2500 quote feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u251c\u2500\u2500 syn feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u251c\u2500\u2500 syn feature \"extra-traits\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u2502   \u2514\u2500\u2500 syn v3.0.10 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u251c\u2500\u2500 syn feature \"full\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u2502   \u2514\u2500\u2500 syn v3.0.10 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u251c\u2500\u2500 syn feature \"visit\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u2502   \u2514\u2500\u2500 syn v3.0.10 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u251c\u2500\u2500 syn feature \"visit-mut\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u2502   \u2514\u2500\u2500 syn v3.0.10 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u251c\u2500\u2500 bumpalo feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u2502   \u2514\u2500\u2500 bumpalo v3.20.4\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502               \u2514\u2500\u2500 wasm-bindgen-shared feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502                   \u2514\u2500\u2500 wasm-bindgen-shared v0.2.130\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2502                       \u2514\u2500\u2500 unicode-ident feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2514\u2500\u2500 wasm-bindgen-shared feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502       \u2514\u2500\u2500 wasm-bindgen-shared v0.2.130\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502           \u2514\u2500\u2500 unicode-ident feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502               \u2514\u2500\u2500 unicode-ident v1.0.27\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   [build-dependencies]\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502   \u2514\u2500\u2500 rustversion feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2502       \u2514\u2500\u2500 rustversion v1.0.23 (proc-macro)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2502   \u2514\u2500\u2500 cfg-if feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u251c\u2500\u2500 wasm-bindgen v0.2.130 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502               \u2514\u2500\u2500 web-sys feature \"Window\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502                   \u251c\u2500\u2500 web-sys v0.3.107\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502                   \u2502   \u251c\u2500\u2500 js-sys v0.3.107 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502                   \u2502   \u2514\u2500\u2500 wasm-bindgen v0.2.130 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502                   \u2514\u2500\u2500 web-sys feature \"EventTarget\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2502                       \u2514\u2500\u2500 web-sys v0.3.107 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 wasm_sync feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 slab feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 slab v0.4.12\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 slab feature \"std\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 slab v0.4.12\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 smallvec feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 parry2d feature \"dim2\"\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 parry2d feature \"f32\"\n\u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 rayon feature \"default\" (*)\n\u2502   \u2502       \u2502   \u251c\u2500\u2500 profiling feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u251c\u2500\u2500 profiling v1.0.18\n\u2502   \u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 profiling-procmacros feature \"default\"\n\u2502   \u2502       \u2502   \u2502   \u2502       \u2514\u2500\u2500 profiling-procmacros v1.0.18 (proc-macro)\n\u2502   \u2502       \u2502   \u2502   \u2502           \u251c\u2500\u2500 quote v1.0.47 (*)\n\u2502   \u2502       \u2502   \u2502   \u2502           \u251c\u2500\u2500 syn feature \"default\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2502           \u2514\u2500\u2500 syn feature \"full\" (*)\n\u2502   \u2502       \u2502   \u2502   \u2514\u2500\u2500 profiling feature \"procmacros\"\n\u2502   \u2502       \u2502   \u2502       \u251c\u2500\u2500 profiling v1.0.18 (*)\n\u2502   \u2502       \u2502   \u2502       \u2514\u2500\u2500 profiling feature \"profiling-procmacros\"\n\u2502   \u2502       \u2502   \u2502           \u2514\u2500\u2500 profiling v1.0.18 (*)\n\u2502   \u2502       \u2502   \u2514\u2500\u2500 static_assertions feature \"default\"\n\u2502   \u2502       \u2502       \u2514\u2500\u2500 static_assertions v1.1.0\n\u2502   \u2502       \u251c\u2500\u2500 rapier2d feature \"block-solver\"\n\u2502   \u2502       \u2502   \u2514\u2500\u2500 rapier2d v0.36.1 (*)\n\u2502   \u2502       \u251c\u2500\u2500 rapier2d feature \"dim2\"\n\u2502   \u2502       \u2502   \u2514\u2500\u2500 rapier2d v0.36.1 (*)\n\u2502   \u2502       \u251c\u2500\u2500 rapier2d feature \"f32\"\n\u2502   \u2502       \u2502   \u2514\u2500\u2500 rapier2d v0.36.1 (*)\n\u2502   \u2502       \u2514\u2500\u2500 rapier2d feature \"std\"\n\u2502   \u2502           \u251c\u2500\u2500 rapier2d v0.36.1 (*)\n\u2502   \u2502           \u251c\u2500\u2500 rapier2d feature \"alloc\"\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 rapier2d v0.36.1 (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 nalgebra feature \"alloc\"\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 nalgebra v0.35.0 (*)\n\u2502   \u2502           \u2502   \u2514\u2500\u2500 parry2d feature \"alloc\"\n\u2502   \u2502           \u2502       \u251c\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502           \u2502       \u251c\u2500\u2500 glamx feature \"approx\"\n\u2502   \u2502           \u2502       \u2502   \u251c\u2500\u2500 glamx v0.3.1 (*)\n\u2502   \u2502           \u2502       \u2502   \u2514\u2500\u2500 glam feature \"approx\"\n\u2502   \u2502           \u2502       \u2502       \u251c\u2500\u2500 glam v0.33.12 (*)\n\u2502   \u2502           \u2502       \u2502       \u2514\u2500\u2500 glam feature \"approx-05\"\n\u2502   \u2502           \u2502       \u2502           \u2514\u2500\u2500 glam v0.33.12 (*)\n\u2502   \u2502           \u2502       \u251c\u2500\u2500 parry2d feature \"downcast-rs\"\n\u2502   \u2502           \u2502       \u2502   \u2514\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502           \u2502       \u251c\u2500\u2500 parry2d feature \"hashbrown\"\n\u2502   \u2502           \u2502       \u2502   \u2514\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502           \u2502       \u2514\u2500\u2500 parry2d feature \"smallvec\"\n\u2502   \u2502           \u2502           \u2514\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502           \u251c\u2500\u2500 approx feature \"std\"\n\u2502   \u2502           \u2502   \u2514\u2500\u2500 approx v0.5.1 (*)\n\u2502   \u2502           \u251c\u2500\u2500 num-traits feature \"std\" (*)\n\u2502   \u2502           \u251c\u2500\u2500 nalgebra feature \"std\"\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 nalgebra v0.35.0 (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 approx feature \"std\" (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 num-traits feature \"std\" (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 glam feature \"std\"\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 glam v0.33.12 (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 nalgebra feature \"matrixmultiply\"\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 nalgebra v0.35.0 (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 num-complex feature \"std\"\n\u2502   \u2502           \u2502   \u2502   \u251c\u2500\u2500 num-complex v0.4.6 (*)\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 num-traits feature \"std\" (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 num-rational feature \"std\"\n\u2502   \u2502           \u2502   \u2502   \u251c\u2500\u2500 num-rational v0.4.2 (*)\n\u2502   \u2502           \u2502   \u2502   \u251c\u2500\u2500 num-traits feature \"std\" (*)\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 num-integer feature \"std\"\n\u2502   \u2502           \u2502   \u2502       \u251c\u2500\u2500 num-integer v0.1.47 (*)\n\u2502   \u2502           \u2502   \u2502       \u2514\u2500\u2500 num-traits feature \"std\" (*)\n\u2502   \u2502           \u2502   \u2514\u2500\u2500 simba feature \"std\"\n\u2502   \u2502           \u2502       \u251c\u2500\u2500 simba v0.10.2 (*)\n\u2502   \u2502           \u2502       \u251c\u2500\u2500 simba feature \"wide\" (*)\n\u2502   \u2502           \u2502       \u2514\u2500\u2500 wide feature \"std\"\n\u2502   \u2502           \u2502           \u2514\u2500\u2500 wide v1.7.1 (*)\n\u2502   \u2502           \u251c\u2500\u2500 simba feature \"std\" (*)\n\u2502   \u2502           \u251c\u2500\u2500 wide feature \"std\" (*)\n\u2502   \u2502           \u251c\u2500\u2500 parry2d feature \"spade\"\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502           \u2502   \u2514\u2500\u2500 parry2d feature \"alloc\" (*)\n\u2502   \u2502           \u251c\u2500\u2500 parry2d feature \"std\"\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 arrayvec feature \"std\"\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 arrayvec v0.7.9\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 glamx feature \"std\"\n\u2502   \u2502           \u2502   \u2502   \u251c\u2500\u2500 glamx v0.3.1 (*)\n\u2502   \u2502           \u2502   \u2502   \u251c\u2500\u2500 approx feature \"std\" (*)\n\u2502   \u2502           \u2502   \u2502   \u251c\u2500\u2500 glam feature \"std\" (*)\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 simba feature \"std\" (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 simba feature \"std\" (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 parry2d feature \"alloc\" (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 parry2d feature \"ena\"\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 parry2d feature \"slab\"\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 parry2d v0.31.1 (*)\n\u2502   \u2502           \u2502   \u251c\u2500\u2500 spade feature \"std\"\n\u2502   \u2502           \u2502   \u2502   \u2514\u2500\u2500 spade v2.15.1 (*)\n\u2502   \u2502           \u2502   \u2514\u2500\u2500 thiserror feature \"std\"\n\u2502   \u2502           \u2502       \u2514\u2500\u2500 thiserror v2.0.21 (*)\n\u2502   \u2502           \u2514\u2500\u2500 thiserror feature \"std\" (*)\n\u2502   \u2514\u2500\u2500 rapier-platform-probe feature \"deterministic\"\n\u2502       \u251c\u2500\u2500 rapier-platform-probe v0.1.0 (/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/platform-capability) (*)\n\u2502       \u2514\u2500\u2500 rapier2d feature \"enhanced-determinism\"\n\u2502           \u251c\u2500\u2500 rapier2d v0.36.1 (*)\n\u2502           \u251c\u2500\u2500 simba feature \"libm_force\"\n\u2502           \u2502   \u2514\u2500\u2500 simba v0.10.2 (*)\n\u2502           \u2514\u2500\u2500 parry2d feature \"enhanced-determinism\"\n\u2502               \u251c\u2500\u2500 parry2d v0.31.1 (*)\n\u2502               \u251c\u2500\u2500 glamx feature \"libm\"\n\u2502               \u2502   \u251c\u2500\u2500 glamx v0.3.1 (*)\n\u2502               \u2502   \u251c\u2500\u2500 num-traits feature \"libm\" (*)\n\u2502               \u2502   \u251c\u2500\u2500 glam feature \"libm\"\n\u2502               \u2502   \u2502   \u2514\u2500\u2500 glam v0.33.12 (*)\n\u2502               \u2502   \u2514\u2500\u2500 simba feature \"libm_force\" (*)\n\u2502               \u251c\u2500\u2500 glamx feature \"scalar-math\"\n\u2502               \u2502   \u251c\u2500\u2500 glamx v0.3.1 (*)\n\u2502               \u2502   \u2514\u2500\u2500 glam feature \"scalar-math\"\n\u2502               \u2502       \u2514\u2500\u2500 glam v0.33.12 (*)\n\u2502               \u251c\u2500\u2500 simba feature \"libm_force\" (*)\n\u2502               \u2514\u2500\u2500 parry2d feature \"indexmap\"\n\u2502                   \u2514\u2500\u2500 parry2d v0.31.1 (*)\n\u251c\u2500\u2500 rapier-platform-probe feature \"parallel\"\n\u2502   \u251c\u2500\u2500 rapier-platform-probe v0.1.0 (/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/platform-capability) (*)\n\u2502   \u2514\u2500\u2500 rapier2d feature \"parallel\"\n\u2502       \u251c\u2500\u2500 rapier2d v0.36.1 (*)\n\u2502       \u251c\u2500\u2500 rapier2d feature \"std\" (*)\n\u2502       \u2514\u2500\u2500 parry2d feature \"parallel\"\n\u2502           \u251c\u2500\u2500 parry2d v0.31.1 (*)\n\u2502           \u2514\u2500\u2500 parry2d feature \"rayon\"\n\u2502               \u2514\u2500\u2500 parry2d v0.31.1 (*)\n\u251c\u2500\u2500 rapier2d feature \"default\" (*)\n\u251c\u2500\u2500 rapier2d feature \"enhanced-determinism\" (*)\n\u251c\u2500\u2500 rapier2d feature \"parallel\" (*)\n\u251c\u2500\u2500 rayon feature \"default\" (*)\n\u251c\u2500\u2500 rayon feature \"web_spin_lock\"\n\u2502   \u251c\u2500\u2500 rayon v1.12.0 (*)\n\u2502   \u2514\u2500\u2500 rayon-core feature \"web_spin_lock\"\n\u2502       \u2514\u2500\u2500 rayon-core v1.13.0 (*)\n\u251c\u2500\u2500 wasm-bindgen feature \"default\"\n\u2502   \u251c\u2500\u2500 wasm-bindgen v0.2.130 (*)\n\u2502   \u2514\u2500\u2500 wasm-bindgen feature \"std\"\n\u2502       \u2514\u2500\u2500 wasm-bindgen v0.2.130 (*)\n\u251c\u2500\u2500 serde_json feature \"default\"\n\u2502   \u251c\u2500\u2500 serde_json v1.0.145\n\u2502   \u2502   \u251c\u2500\u2500 memchr v2.8.3\n\u2502   \u2502   \u251c\u2500\u2500 serde_core v1.0.229\n\u2502   \u2502   \u251c\u2500\u2500 itoa feature \"default\"\n\u2502   \u2502   \u2502   \u2514\u2500\u2500 itoa v1.0.19\n\u2502   \u2502   \u2514\u2500\u2500 ryu feature \"default\"\n\u2502   \u2502       \u2514\u2500\u2500 ryu v1.0.23\n\u2502   \u2514\u2500\u2500 serde_json feature \"std\"\n\u2502       \u251c\u2500\u2500 serde_json v1.0.145 (*)\n\u2502       \u251c\u2500\u2500 serde_core feature \"std\"\n\u2502       \u2502   \u2514\u2500\u2500 serde_core v1.0.229\n\u2502       \u2514\u2500\u2500 memchr feature \"std\"\n\u2502           \u251c\u2500\u2500 memchr v2.8.3\n\u2502           \u2514\u2500\u2500 memchr feature \"alloc\"\n\u2502               \u2514\u2500\u2500 memchr v2.8.3\n\u251c\u2500\u2500 wasm-bindgen-rayon feature \"default\"\n\u2502   \u2514\u2500\u2500 wasm-bindgen-rayon v1.3.0 (https://github.com/RReverser/wasm-bindgen-rayon?rev=4eea1fa55a965ad516ef9f9e9449704c7eac91c5#4eea1fa5)\n\u2502       \u251c\u2500\u2500 rayon feature \"default\" (*)\n\u2502       \u251c\u2500\u2500 rayon feature \"web_spin_lock\" (*)\n\u2502       \u251c\u2500\u2500 js-sys feature \"default\"\n\u2502       \u2502   \u251c\u2500\u2500 js-sys v0.3.107 (*)\n\u2502       \u2502   \u251c\u2500\u2500 js-sys feature \"std\"\n\u2502       \u2502   \u2502   \u251c\u2500\u2500 js-sys v0.3.107 (*)\n\u2502       \u2502   \u2502   \u251c\u2500\u2500 js-sys feature \"futures-util\"\n\u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 js-sys v0.3.107 (*)\n\u2502       \u2502   \u2502   \u251c\u2500\u2500 futures-util feature \"std\"\n\u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-util v0.3.34 (*)\n\u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-util feature \"alloc\"\n\u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-util v0.3.34 (*)\n\u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-util feature \"slab\"\n\u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 futures-util v0.3.34 (*)\n\u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-core feature \"alloc\"\n\u2502       \u2502   \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 futures-core v0.3.34\n\u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 futures-task feature \"alloc\"\n\u2502       \u2502   \u2502   \u2502   \u2502       \u2514\u2500\u2500 futures-task v0.3.34\n\u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-util feature \"slab\" (*)\n\u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-core feature \"std\"\n\u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-core v0.3.34\n\u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 futures-core feature \"alloc\" (*)\n\u2502       \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-task feature \"std\"\n\u2502       \u2502   \u2502   \u2502   \u2502   \u251c\u2500\u2500 futures-task v0.3.34\n\u2502       \u2502   \u2502   \u2502   \u2502   \u2514\u2500\u2500 futures-task feature \"alloc\" (*)\n\u2502       \u2502   \u2502   \u2502   \u2514\u2500\u2500 slab feature \"std\" (*)\n\u2502       \u2502   \u2502   \u2514\u2500\u2500 wasm-bindgen feature \"std\" (*)\n\u2502       \u2502   \u2514\u2500\u2500 js-sys feature \"unsafe-eval\"\n\u2502       \u2502       \u2514\u2500\u2500 js-sys v0.3.107 (*)\n\u2502       \u251c\u2500\u2500 wasm-bindgen feature \"default\" (*)\n\u2502       \u2514\u2500\u2500 crossbeam-channel feature \"default\"\n\u2502           \u251c\u2500\u2500 crossbeam-channel v0.5.17\n\u2502           \u2502   \u2514\u2500\u2500 crossbeam-utils v0.8.23\n\u2502           \u2514\u2500\u2500 crossbeam-channel feature \"std\"\n\u2502               \u251c\u2500\u2500 crossbeam-channel v0.5.17 (*)\n\u2502               \u2514\u2500\u2500 crossbeam-utils feature \"std\" (*)\n\u2514\u2500\u2500 wasm-bindgen-rayon feature \"no-bundler\"\n    \u2514\u2500\u2500 wasm-bindgen-rayon v1.3.0 (https://github.com/RReverser/wasm-bindgen-rayon?rev=4eea1fa55a965ad516ef9f9e9449704c7eac91c5#4eea1fa5) (*)\n",
+  "generated_assets": {
+    "coordinator.mjs": {
+      "bytes": 1296,
+      "gzip_bytes": 523,
+      "path": "/home/runner/work/_temp/rapier-wasm-threads/web/coordinator.mjs",
+      "sha256": "eb00cbf7d44abccf83879545798e35911101535d7c191a3a395a14773cb39b54"
+    },
+    "index.html": {
+      "bytes": 1254,
+      "gzip_bytes": 599,
+      "path": "/home/runner/work/_temp/rapier-wasm-threads/web/index.html",
+      "sha256": "099ebf2c27379411b47c632f852cf79aa127b3ec25ce779963f1541e2e073216"
+    },
+    "pkg/rapier_threads.d.ts": {
+      "bytes": 3591,
+      "gzip_bytes": 1115,
+      "path": "/home/runner/work/_temp/rapier-wasm-threads/web/pkg/rapier_threads.d.ts",
+      "sha256": "6f1e37d64a72333ef718f871f30ba2723c3a825d7f41de52632ae8839cfae755"
+    },
+    "pkg/rapier_threads.js": {
+      "bytes": 13505,
+      "gzip_bytes": 3585,
+      "path": "/home/runner/work/_temp/rapier-wasm-threads/web/pkg/rapier_threads.js",
+      "sha256": "94b9266e541d57e07366ce440ef56dd14d76e37405014db417b80e212ae3f1e7"
+    },
+    "pkg/rapier_threads_bg.wasm": {
+      "bytes": 3115447,
+      "gzip_bytes": 768545,
+      "path": "/home/runner/work/_temp/rapier-wasm-threads/web/pkg/rapier_threads_bg.wasm",
+      "sha256": "a2ccf1ab68df2a95e97cbd836b51163bd5f26940fb88fa01ffd1613d11491625"
+    },
+    "pkg/rapier_threads_bg.wasm.d.ts": {
+      "bytes": 1363,
+      "gzip_bytes": 362,
+      "path": "/home/runner/work/_temp/rapier-wasm-threads/web/pkg/rapier_threads_bg.wasm.d.ts",
+      "sha256": "586685e8e2b5d3b22cc3356126028ec9d15805cc758b9f719222d55fefe2bef6"
+    },
+    "pkg/snippets/rapier-wasm-threads-probe-a6f55bc5ec546a73/inline0.js": {
+      "bytes": 282,
+      "gzip_bytes": 177,
+      "path": "/home/runner/work/_temp/rapier-wasm-threads/web/pkg/snippets/rapier-wasm-threads-probe-a6f55bc5ec546a73/inline0.js",
+      "sha256": "326b4f3f3e4834b30b3c8cbc2856afac8d8fe1252bbfbcb1a5f527cf2ddfa749"
+    },
+    "pkg/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.no-bundler.js": {
+      "bytes": 2428,
+      "gzip_bytes": 1184,
+      "path": "/home/runner/work/_temp/rapier-wasm-threads/web/pkg/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.no-bundler.js",
+      "sha256": "ba908dee0d38ba1587763b72c3b3c727dd593b42a2874c2e5a67e10cf5c24d8b"
+    }
+  },
+  "host": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.10 (main, Apr  8 2025, 22:38:13) [GCC 13.3.0]"
+  },
+  "playwright_version": "1.56.0",
+  "profile": {
+    "codegen_units": 16,
+    "lto": false,
+    "opt_level": 2,
+    "panic": "abort",
+    "strip": "debuginfo"
+  },
+  "raw_module": {
+    "bytes": 3382425,
+    "path": "/home/runner/work/_temp/rapier-wasm-threads/target/wasm32-unknown-unknown/release/rapier_wasm_threads_probe.wasm",
+    "sha256": "54b7471b23c6f2b3bed4b83062e75cb99519e822d15312abfe5bfbf8b4f6fbf0"
+  },
+  "reference_digest": "21f0cccee30b7cfe",
+  "reference_scope": "first hosted platform campaign c19fe8b / run 46558576271; distinct compiler and adapter graph here",
+  "reference_trace_sha256": "1f22ee84641a28e47da55c11710e9a7e4dd28bacaea4f95670bd4a4ac15543f6",
+  "run_attempt": "1",
+  "run_id": "46565889638",
+  "rustc": "rustc 1.102.0-nightly (739adecd4 2026-11-24)\nbinary: rustc\ncommit-hash: 739adecd444342128b4ef32cbbd8352856cb1651\ncommit-date: 2026-11-24\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.6\n",
+  "rustflags": "-C target-feature=+atomics,+bulk-memory -C link-arg=--shared-memory -C link-arg=--max-memory=1073741824 -C link-arg=--import-memory -C link-arg=--export=__wasm_init_tls -C link-arg=--export=__tls_size -C link-arg=--export=__tls_align -C link-arg=--export=__tls_base",
+  "schema": "rapier-wasm-threads-run-v1",
+  "scope": "raw upstream capability; not Godot/Emscripten or CyberSand qualification",
+  "source_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+  "source_files": {
+    "../platform-capability/Cargo.toml": {
+      "bytes": 544,
+      "path": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads/../platform-capability/Cargo.toml",
+      "sha256": "582d9f7befa2e816856380bf2ce91f4a6b27b05c0ca92e5b46089ec51553f401"
+    },
+    "../platform-capability/src/lib.rs": {
+      "bytes": 10072,
+      "path": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads/../platform-capability/src/lib.rs",
+      "sha256": "46275798a13de9b0e8062caa5fc499b83d1c93b9c60f011708d776239b977a29"
+    },
+    "Cargo.lock": {
+      "bytes": 19127,
+      "path": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads/Cargo.lock",
+      "sha256": "446903edd48e0b9b6f6a3e0ec54711fb3d7be583703cf4d6912f9972c14a140d"
+    },
+    "Cargo.toml": {
+      "bytes": 682,
+      "path": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads/Cargo.toml",
+      "sha256": "2a47b4557d5785042cb5d2e5b843cb14cd10156571dca0a38a417a7d1abc5e09"
+    },
+    "run_threads.py": {
+      "bytes": 14235,
+      "path": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads/run_threads.py",
+      "sha256": "5aabc06ac8f37508cb67c45dd9d2a77abb29ac678cbd3282bb7b6066394a19ec"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 126,
+      "path": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads/rust-toolchain.toml",
+      "sha256": "a6a840d264ddaa1fbe454c0069f8ac8894a98e4241a86b8aa55a4f7f6d069978"
+    },
+    "src/lib.rs": {
+      "bytes": 5985,
+      "path": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads/src/lib.rs",
+      "sha256": "d1690ee4c639139950e7489d7e82240e9500d83fd318f2ad794a29c6e90e67b5"
+    },
+    "web/coordinator.mjs": {
+      "bytes": 1296,
+      "path": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads/web/coordinator.mjs",
+      "sha256": "eb00cbf7d44abccf83879545798e35911101535d7c191a3a395a14773cb39b54"
+    },
+    "web/index.html": {
+      "bytes": 1254,
+      "path": "/home/runner/work/cybersand/cybersand/research/rapier-backend-forensics-001/wasm-threads/web/index.html",
+      "sha256": "099ebf2c27379411b47c632f852cf79aa127b3ec25ce779963f1541e2e073216"
+    }
+  },
+  "started_utc": "2026-12-01T03:06:32Z",
+  "toolchain_requested": "nightly-2026-11-25",
+  "verdict": "PASS",
+  "wasm_bindgen": "wasm-bindgen 0.2.130\n"
+}

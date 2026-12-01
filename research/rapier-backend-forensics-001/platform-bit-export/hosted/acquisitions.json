@@ -1,0 +1,38 @@
+{
+  "schema": "rapier-post-observation-bit-export-acquisitions/v1",
+  "acquired_utc": "2026-12-01T04:06:38.443727+00:00",
+  "run_id": 46572986099,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46572986099",
+  "source_commit": "799e896b0a30fb4b0c36b60d5cecb97c7b2a2a2f",
+  "source_tree": "7d8885f627a9782e0ae7186e32a26589511d48b4",
+  "archives": {
+    "linux": {
+      "job_id": 142388410733,
+      "artifact_id": 15450869027,
+      "bytes": 125713,
+      "sha256": "a040ea1bd466e69c532bcba0b6b4902c03c59aa883bd2464f7a4d149b0e08b38",
+      "created_at": "2026-12-01T04:04:11Z",
+      "download_sha256": "a040ea1bd466e69c532bcba0b6b4902c03c59aa883bd2464f7a4d149b0e08b38",
+      "job_conclusion": "success",
+      "expires_at": "2027-03-01T04:03:33Z",
+      "results_sha256": "51d6dea9238255d25a2308e19b653aaa249cdd5232144b80c1aac04780d2e5b0",
+      "provenance_sha256": "104d426e1703132881c2d015848423ae4af5d6baae6504fd27f0c3c068c19178"
+    },
+    "windows": {
+      "job_id": 142388410355,
+      "artifact_id": 15451680119,
+      "bytes": 125896,
+      "sha256": "8313b293f6bf631fae91151784b731d908f158a09a1da6a22cc0ff2fb970a477",
+      "created_at": "2026-12-01T04:04:13Z",
+      "download_sha256": "8313b293f6bf631fae91151784b731d908f158a09a1da6a22cc0ff2fb970a477",
+      "job_conclusion": "success",
+      "expires_at": "2027-03-01T04:03:33Z",
+      "results_sha256": "4117d7f78184c2773fdea977cc5e219bfdc578f38ebc06669b095f368b0ba029",
+      "provenance_sha256": "e6739d0f25c4629fef92b861f2af9e05cbb8b642cf087cb891a53e83439f2e6a"
+    }
+  },
+  "extraction": "No absolute paths, parent traversal or symlinks admitted",
+  "comparison": "cross-host-review.json",
+  "comparison_sha256": "ec5f9bc4966fe751217b8d9123d940ca9defcc951a7d62d7cdf21473619c2f27",
+  "scope": "32 hosted Godot processes reusing exact earlier libraries, with 16 cross-host pairs. Local preflight remains separately counted."
+}

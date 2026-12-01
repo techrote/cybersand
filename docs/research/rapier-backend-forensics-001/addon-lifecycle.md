@@ -2,7 +2,7 @@
 title: Rapier backend forensics — addon compound lifetime controls
 status: Current
 document-kind: research
-scope: Source-bound Linux Godot addon comparisons and controlled cumulative source-patch qualification; Research/Draft-HOLD, not production migration or upstream contribution approval
+scope: Source-bound Linux binary comparisons and Linux/Windows controlled cumulative source-patch qualification; Research/Draft-HOLD, not production migration or upstream contribution approval
 canonical-for: [rapier-backend-forensics-addon-lifecycle]
 last-reviewed: 2026-12-01
 related-documents: [README.md, version-api.md, kernel-parallelism.md]
@@ -22,8 +22,9 @@ over 15 small fixtures, not 66 independent defects.
 The new comparison extends the predecessor's existing evidence with disabled
 anchors, three-child compounds, repeated removal and clear-all controls. It is
 an isolated RID-level fixture: no CyberSand scene, cellular World, bridge or
-production settings are loaded. The source-patch candidate below remains
-unqualified because the paired source build ran out of disk space.
+production settings are loaded. The initial source build ran out of disk space;
+the later hosted campaigns compiled all four controlled variants on each OS
+and completed 720 additional processes, as recorded below.
 
 ## Exact input and result custody
 
@@ -99,8 +100,9 @@ nonanchor floor is a passing contact control in both versions.
 [Contact rows and checkpoints](../../../research/rapier-backend-forensics-001/addon-removal/observations.jsonl)
 
 This connects the query anomaly to real collision response. It is not merely
-a stale editor display or a duplicate query result. The experiment does not
-measure product performance or qualify Windows, Web or owner hardware.
+a stale editor display or a duplicate query result. The initial Linux binary experiment does not
+measure product performance or qualify Web or owner hardware. The later Windows
+source campaign is recorded separately below.
 
 ## Source explanation and separate adjacent defect
 
@@ -150,9 +152,11 @@ process completed without diagnostics or timeout.
 These outcomes exactly match the [hypotheses registered before execution](../../../research/rapier-backend-forensics-001/addon-removal/candidate-hypotheses.json).
 Source-built stock reproduces the prior official binary's retained physics/query
 observations after excluding Godot/thread metadata. Within each case/variant,
-all six physics observations are identical across repetitions and worker counts.
-An additional review verifies the correct body and logical child-shape identity
-in all 13 query cases for the combined candidate. Contact cases separately retain
+all six physics observations are identical across repetitions and configured
+worker counts. This does not measure actual solver-worker participation.
+The post-execution adjudicator also requires the correct body and logical
+child-shape identity in every expected-positive query case; all 13 query cases
+for the combined candidate satisfy that independent gate. Contact cases separately retain
 motion, velocity, sleep and impulse observations.
 
 The [adjudication](../../../research/rapier-backend-forensics-001/addon-removal/hosted/adjudication.json),
@@ -180,10 +184,55 @@ observed support interpretation. Every configured `refresh_queries` value is
 false, and query gates use the final positive-step state. Immediate pre-step
 visibility and `space_update_queries` are outside this campaign's scope.
 
-These finite Linux results do not qualify arbitrary shape mutations, custom
-shapes, Windows addon loading, Godot Web behavior, physical owner acceptance or
-the separate deferred-BVH liveness problem. The combined candidate remains
+The same finite contracts were subsequently qualified with actual Windows
+DLLs, as recorded below. These results do not qualify arbitrary shape mutations,
+custom shapes, Godot Web behavior, physical owner acceptance or the separate
+deferred-BVH liveness problem. The combined candidate remains
 Research/Draft-HOLD under the synthesis owner's retained-backend decision.
+
+## Windows source qualification and numeric export boundary
+
+[Run 46568458334](https://github.com/techrote/cybersand/actions/runs/46568458334)
+at source `14f1d1be74152903da54227e3878d75230a4af43` built four actual Windows
+x64 DLLs with the same Rust 1.100.1 compiler, upstream source, locked dependency
+graph and release profile. The 360 Windows processes reproduce exactly the
+Linux correctness progression: stock 24/90, lifetime 66/90, placement 78/90 and
+combined refresh 90/90. The independent review checked 5,730 conditions,
+including the original runtime/build streams and binary identities. Platform-only
+runner differences are recorded in the [Windows review](../../../research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-review.json)
+and [platform analysis](platform-capability.md#source-built-godot-addon-on-windows),
+which also documents the Godot console process-lifetime boundary.
+The original Windows artifact is `15450087005`, SHA-256
+`a54967d603ab6609a6b7a021f9ac1d33770f7604d8f5faf2efc1dd7e9a3c8fd2`.
+
+After excluding exactly `godot`, `thread_environment` and
+`thread_name_counts`, parsed observations agree across OS in 318 of 360 pairs. The remaining
+42 pairs retain 336 scalar occurrences drawn from seven numeric-value pairs
+at position/velocity paths. RID normalization changes none of these results, as recorded in the
+[method controls](../../../research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-method-controls.json).
+All those decimal differences project to identical f32 values, but that first
+comparison alone did not directly inspect retained engine-value bytes.
+[Original precision review](../../../research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-precision-review.json)
+
+The subsequent [bit-export witness](../../../research/rapier-backend-forensics-001/platform-bit-export/README.md)
+settles that narrower question using the exact archived DLLs/shared libraries.
+[Run 46572986099](https://github.com/techrote/cybersand/actions/runs/46572986099)
+executes 32 Godot processes, forming 16 cross-host pairs. The observation helper
+runs after the original JSON output and cleanup; it reads the retained Variant
+values without another physics call. All 4,048 numeric-field pairs match in
+direct f64 bytes and f32 projections. Every replay also matches its earlier
+same-OS observation after the same three metadata exclusions. The f32 export is generally a projection; for the declared
+standard-precision Vector2 fields it recovers their original real_t value.
+
+Default JSON still differs in 14/16 pairs. Seven explicit f32 constants reproduce
+the OS formatting difference, while full-precision text and encoded bytes agree.
+For example, the value 751.3326416015625 is printed as 751.332641601562 on Linux
+and 751.332641601563 on Windows in the original path. Signed zero is separately
+preserved by the byte export even though both JSON modes print 0.0.
+The [cross-host review](../../../research/rapier-backend-forensics-001/platform-bit-export/hosted/cross-host-review.json)
+records 25,124 checks with zero errors. These retained observations do not expose
+all solver state or explain the synthesis owner's separate coupled-platform
+rest differences. Both original exact-JSON inequality counts remain evidence.
 
 ## Preserved candidate and reproduction
 
@@ -193,14 +242,15 @@ is copied from the pinned predecessor, with its Git blob and SHA recorded.
 It destroys the removed record's collider before losing the handle. It is nine
 added lines in the addon, not a Rapier core fork. The first paired build failed
 with ENOSPC while compiling Rapier and Godot FFI. That failed preparation remains
-in the original receipt. The completed hosted campaign below supersedes this
+in the original receipt. The completed hosted campaign above supersedes this
 build limitation and qualifies three cumulative candidates in the finite fixture.
 
 The [paired build runner](../../../research/rapier-backend-forensics-001/addon-removal/build_and_run.py)
 validates 99 source/build inputs with an aggregate fingerprint, copies source
 outside the application, preserves stock and candidate libraries, applies the
-patch separately and runs the controls. Its relaxed research compilation profile
-is explicit. Use a new scratch work directory and sufficient disk/memory:
+patch separately and runs the controls. The hosted campaign used the exact
+upstream release profile; an optional relaxed research profile remains explicit
+and must not be conflated with that result. Use a new scratch work directory:
 
 ```sh
 python3 research/rapier-backend-forensics-001/addon-removal/build_and_run.py \

@@ -33,7 +33,7 @@ Two controls repeat the setup with CCD enabled during the wall edit and with the
 wall already at x=2.5 from the start. The pre-execution hypothesis is divergence
 only for 0.35.1's moved-wall/CCD-disabled capture; the restored-with-live-cache
 branch should continue like the original. Results may falsify that prediction.
-This source is prepared for execution; it does not yet claim that outcome.
+The completed hosted observations below confirm that bounded prediction.
 
 ## Hosted follow-on command
 
@@ -58,3 +58,42 @@ The question is whether rebuilding an omitted cache can change continuation afte
 an otherwise completed step in an old version with a stale-cache defect. This is
 research evidence for the synthesis owner, not a new save contract, production
 patch, backend selection or performance comparison.
+
+## Observed hosted result
+
+All six controls completed in
+[run 46565889653](https://github.com/techrote/cybersand/actions/runs/46565889653)
+at commit `1dc8c449fdd8842bbc40a5545bae8a57db5e02f1`. The queue and CCD results
+share verified artifact **15447762966**, ZIP SHA-256
+`1745ae457c6eed456e25ce8621a3c0e5064c951db61afb3e6bbccad08cc1e08c`.
+The CCD build compiled only the two new fixture binaries in about 3.2 seconds;
+the unpatched stock dependency graph was reused. This is build provenance, not
+a simulation performance comparison.
+
+The [compact evidence](evidence-hosted-linux.json) retains all 36 continuation
+rows, all six initial-state controls, source/binary/lock identities, and the full
+receipt hashes. The shared [source audit](../snapshot-queue-candidate/hosted-source-audit.json)
+verifies the executed source against the published tree.
+
+| Core and control | Ordinary restore versus original | Restore with live CCD cache cloned back |
+| --- | --- | --- |
+| 0.35.1, wall moved during CCD-disabled positive step | Body and serialized state differ at continuation step 1 | Exact body and serialized continuation for all six steps |
+| 0.35.1, wall moved with CCD enabled | Exact for all six steps | Exact for all six steps |
+| 0.35.1, unchanged wall | Exact for all six steps | Exact for all six steps |
+| 0.36.1, each of the three controls | Exact for all six steps | Exact for all six steps |
+
+At the disputed old-core capture, the query pipeline already sees the wall at
+x=2.5 and all three worlds have identical serialized bytes. On the next step the
+uninterrupted original reaches x=5.0000004768, passing through that wall, while
+ordinary restore clamps the ball to x=2.4349999428. Cloning the live CCD solver
+back into the restored world reproduces the original passage through the wall.
+After six steps the original is near x=30, while ordinary restore remains near
+x=2.440044 with near-zero velocity. In core 0.36.1 all three branches clamp and
+continue identically.
+
+The result isolates a stale old live cache. Reconstructing it from the serialized
+scene gives the corrected fixed-target sweep, but changes exact continuation
+relative to the defective uninterrupted original. Completing the positive step
+settled its user-change queues; it did not make that omitted cache semantically
+equivalent to a fresh one. This raw-core sequence does not establish that
+CyberSand's selected Godot adapter reaches the same cache state.
