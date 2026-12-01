@@ -3,6 +3,7 @@
   "reviewed": "2026-11-28",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "research/physics-coupling-lab-001.md",
     "operations/ramcache-strata-integration.md",
     "architecture/experimental-workbench-authoring-patch.md",
     "operations/swarm004-workbench-playtest.md",
@@ -214,6 +215,10 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "research/physics-coupling-lab-001/evidence/README.md",
+      "reason": "Source-bound receipt provenance, original failed attempts and scope limits supporting the canonical Physics Coupling Lab handoff. Read directly for evidence custody; it does not select production architecture or qualify a Rapier application."
+    },
     {
       "path": "audits/swarm006-finisher-native-review.md",
       "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "purpose": "Additive source-backed development questions for PHYSICS-COUPLING-LAB-001. The original frozen retrieval set is unchanged.",
+  "questions": [
+    {
+      "id": "PCL01",
+      "query": "What did the physics coupling laboratory establish about rigid bodies interacting with cellular sand, Water, heat and vegetation, and did it qualify Rapier?",
+      "canonical": ["research/physics-coupling-lab-001.md"],
+      "facts": [
+        "The isolated C++ experiments link actual native World but use neutral body integration and experimental constitutive laws.",
+        "Research / Draft-HOLD; no Rapier bridge execution, production architecture selection or vehicle implementation is established."
+      ],
+      "sources": ["../native/experiments/physics_coupling_lab/run.py"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PCL02",
+      "query": "Which bounded coupling representations failed: point-only granular support, displaced interior Water occupancy, sparse swept probes or centroid-only rotational drag?",
+      "canonical": ["research/physics-coupling-lab-001.md"],
+      "facts": [
+        "A local external contact band improves the tested support proxy but local packing does not establish grounded support.",
+        "Interior Water occupancy can be zero after displacement while external immersion remains nonzero; stored quantities remain authoritative under masks.",
+        "Endpoint sampling misses crossed walls, sparse swept paths miss obstacles between paths, and a full turn requires unwrapped angular motion.",
+        "Centroid-only drag misses pure rotational resistance; distributed application points are needed."
+      ],
+      "sources": ["../native/experiments/physics_coupling_lab/contract_main.cpp", "../native/experiments/physics_coupling_lab/fluids/main.cpp", "../native/experiments/physics_coupling_lab/granular_solid_main.cpp"]
+    },
+    {
+      "id": "PCL03",
+      "query": "How does the coupling lab account for cellular structure becoming a rigid aggregate, breaking and returning as cellular debris?",
+      "canonical": ["research/physics-coupling-lab-001.md"],
+      "facts": [
+        "Transfer preserves quantity, member identity and payload with exclusive ownership, generations and explicit pending or refused releases.",
+        "Retained centre of mass and point velocities are recomputed; masked, occupied, duplicate or invalid destinations refuse without silent loss.",
+        "Native solid cells do not carry general rigid velocity: discarded momentum and kinetic energy are explicit accounting residuals, not physical conservation claims."
+      ],
+      "sources": ["../native/experiments/physics_coupling_lab/granular_solid.hpp", "../native/experiments/physics_coupling_lab/reactive/reactive.hpp"]
+    }
+  ]
+}

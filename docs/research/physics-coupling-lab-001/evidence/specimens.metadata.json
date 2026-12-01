@@ -1,0 +1,78 @@
+{
+  "artifacts": {
+    "specimens.png": "303f16109bf22c6ea3195675f88212f31c8af44b70b33c342c43fd93d9a2cea4",
+    "specimens.svg": "a3058995b45b9f9faf3440064b6c052ebdc1930d138fb690057cfa105f4557f7"
+  },
+  "figure": {
+    "inches": [
+      15.5,
+      10.5
+    ],
+    "panels": 6,
+    "png_dpi": 170
+  },
+  "panels": {
+    "A": {
+      "lane": "granular",
+      "lane_binary_sha256": "d81d117de716ba45441cef6edaa6d721b72609d008408f08ab51ae9f42108fd7",
+      "row_count": 2,
+      "rows_sha256": "6187a62a9017bba301580a6e720825659fa4099c6f88cbe7afa2abc12aa1e77e",
+      "run_log_sha256": "9a16ffcb70cb93028d63de1469575503b42711b2f78a8a4b037c291c3894ab1b",
+      "scope": "Exact native stored-cell RLE; copied body outline; crop x0..64/y24..72"
+    },
+    "B": {
+      "lane": "granular",
+      "lane_binary_sha256": "d81d117de716ba45441cef6edaa6d721b72609d008408f08ab51ae9f42108fd7",
+      "row_count": 15,
+      "rows_sha256": "f458d06a9ba8445cb8aed1944e9528945e77bdbf6e212fe2eddf066e94bdd361",
+      "run_log_sha256": "9a16ffcb70cb93028d63de1469575503b42711b2f78a8a4b037c291c3894ab1b",
+      "scope": "Every recorded point-only/contact-band centre position"
+    },
+    "C": {
+      "lane": "granular",
+      "lane_binary_sha256": "d81d117de716ba45441cef6edaa6d721b72609d008408f08ab51ae9f42108fd7",
+      "row_count": 2,
+      "rows_sha256": "526967688b71eacfacb0c51b0dab516936097898f20facdfcc5fcc3f6b2fa2f6",
+      "run_log_sha256": "9a16ffcb70cb93028d63de1469575503b42711b2f78a8a4b037c291c3894ab1b",
+      "scope": "Exact native stored-cell RLE; copied body outline; crop x20..84/y46..96"
+    },
+    "D": {
+      "lane": "fluids",
+      "lane_binary_sha256": "3bb170a84b29044d97e5cae2383ef3e395d3aec4e18e29d30f52cb64c48385fd",
+      "row_count": 301,
+      "rows_sha256": "4fc95fe070c8d1d38026befa8ab8c4791245e7912e300fe8707de5c0d3318482",
+      "run_log_sha256": "8416fc6bbb6ecc6a3ebd6a17865c59a3d56034472bedf96ca13151887e12c171",
+      "scope": "Every recorded prescribed-plane scalar-body sample; no Rapier or native fluid feedback"
+    },
+    "E": {
+      "lane": "reactive",
+      "lane_binary_sha256": "3ba561c7a9297632b6c5aa2161dfd19a1db2a4d367bcadce0a8b0acf1fbdf43d",
+      "row_count": 1,
+      "rows_sha256": "9df608885f6f6dce9cd690bb506899229eb9cb0c74bdf0abb43d6b646a436496",
+      "run_log_sha256": "9244cfaa58e3a42300f9638d0420331364746c7598adc746d5c1f823c34b0e21",
+      "scope": "Every logged temperature sample; sample index, no invented substep times"
+    },
+    "F": {
+      "lane": "reactive",
+      "lane_binary_sha256": "3ba561c7a9297632b6c5aa2161dfd19a1db2a4d367bcadce0a8b0acf1fbdf43d",
+      "row_count": 1,
+      "rows_sha256": "d52b4feab174a4c55a3a88d59e62c729eb49394fd6dc53978f91ed718af2f7b1",
+      "run_log_sha256": "9244cfaa58e3a42300f9638d0420331364746c7598adc746d5c1f823c34b0e21",
+      "scope": "Every logged growth cell, including the seed; exact copied obstacle rectangle"
+    }
+  },
+  "receipt_file": "optimized-receipt.json",
+  "receipt_pass": true,
+  "receipt_sha256": "3e15dd4dfff8f8e30f1d0e468fa1dc4ed29a9ae0ecfdacbd236b35b036994dc5",
+  "renderer_sha256": "2366c592c6a993c7c4f290dff0b2ec8b6e72484a5b063d61930c6b13c2a29d31",
+  "runtime": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "python": "3.12.14"
+  },
+  "schema": "physics-coupling-lab-specimens-v1",
+  "scope": "Recorded native World values and declared laboratory proxies; no Rapier, application render, vehicle, or owner physical qualification",
+  "selected_run_index": 0,
+  "source_head": "f7edae56aafc2d4d7094738a46a1e80f3cbba7b9",
+  "source_input_digest": "16214ca87ad907281c8882d8822518e18822a07dd0344ce8a13a480b5194c6db"
+}

@@ -1,0 +1,69 @@
+name: Physics coupling laboratory
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'native/experiments/physics_coupling_lab/**/*.cpp'
+      - 'native/experiments/physics_coupling_lab/**/*.hpp'
+      - 'native/experiments/physics_coupling_lab/run.py'
+      - 'native/experiments/physics_coupling_lab/test_runner.py'
+      - '.github/workflows/physics-coupling-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: physics-coupling-lab-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-laboratory:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/physics-coupling-lab-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mode: [optimized, sanitized]
+    env:
+      CXX: g++-13
+      ASAN_OPTIONS: detect_leaks=1:strict_string_checks=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - name: Check out exact laboratory source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          lfs: false
+      - name: Check receipt acceptance regressions
+        run: python3 native/experiments/physics_coupling_lab/test_runner.py
+      - name: Build and execute all four native lanes
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          flags=()
+          if [ "$MODE" = sanitized ]; then flags+=(--sanitize); fi
+          python3 native/experiments/physics_coupling_lab/run.py \
+            --out "build/coupling-$MODE" --repeat 3 --jobs 2 --trace "${flags[@]}"
+      - name: Print receipts and original diagnostics
+        if: always()
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path('build/coupling-' + os.environ['MODE'])
+          receipt = p / 'receipt.json'
+          if receipt.exists():
+              print('COUPLING_RECEIPT', json.dumps(json.loads(receipt.read_text()), sort_keys=True))
+          for log in sorted(p.glob('*.log')):
+              if 'compile' in log.name or 'link' in log.name:
+                  print(log.name, log.read_text()[-20000:])
+          PY
+      - name: Retain receipts, traces, and original failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physics-coupling-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/coupling-${{ matrix.mode }}/
+          if-no-files-found: error
+          retention-days: 90

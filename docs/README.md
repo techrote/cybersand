@@ -10,6 +10,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+**PHYSICS-COUPLING-LAB-001 / Research Draft-HOLD:** [isolated native experiments and synthesis handoff](research/physics-coupling-lab-001.md) investigate granular support, fluid immersion, reactive/living matter, transfers and bounded sampling. Rapier synthesis retains architecture ownership; proxy results do not establish production or physical acceptance.
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Persistent authored areas · GEN-006
