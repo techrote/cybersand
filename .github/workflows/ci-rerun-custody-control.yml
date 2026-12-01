@@ -1,0 +1,208 @@
+name: Godot CI rerun custody control (synthetic)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/ci-rerun-custody-control.yml'
+      - '.github/workflows/gdextension.yml'
+      - 'tools/ci/godot_attempt_custody.py'
+      - 'tools/ci/test_godot_attempt_custody.py'
+  workflow_dispatch:
+    inputs:
+      fail_first_attempt:
+        description: Intentionally fail shard 1 after retaining attempt-one evidence; use rerun failed jobs
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    name: complete execution budgets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact control source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run permanent artifact and coverage regressions
+        run: |
+          python3 tools/ci/test_godot_attempt_custody.py
+          python3 tools/ci/test_verify_linux_godot_shards.py
+          python3 tools/ci/test_verify_windows_godot_shards.py
+          python3 tools/ci/test_physical_timing_history.py
+          python3 tools/ci/test_job_performance.py
+      - name: Create synthetic source-bound plan
+        run: |
+          mkdir -p build/control-plan
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path("build/control-plan/plan.json").write_text(json.dumps({
+              "source": os.environ["GITHUB_SHA"], "run": os.environ["GITHUB_RUN_ID"],
+              "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "shards": [0, 1, 2]}))
+          PY
+      - name: Retain immutable synthetic plan
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: godot-execution-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/control-plan/
+          if-no-files-found: error
+          retention-days: 30
+
+  producer:
+    name: linux build x86_64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      runtime_id: ${{ steps.runtime.outputs.artifact-id }}
+    steps:
+      - name: Create synthetic exact-source runtime
+        run: |
+          mkdir -p build/control-runtime
+          printf '%s\n' "$GITHUB_SHA" > build/control-runtime/source-sha.txt
+          printf 'synthetic custody payload for %s\n' "$GITHUB_SHA" > build/control-runtime/payload.txt
+          (cd build/control-runtime && sha256sum payload.txt > runtime.sha256)
+      - name: Publish immutable producer artifact
+        id: runtime
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/control-runtime/
+          if-no-files-found: error
+          retention-days: 30
+
+  shards:
+    name: linux regression shard ${{ matrix.shard }}
+    needs: [plan, producer]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2]
+    steps:
+      - name: Download exact producer even when retained from an older attempt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.producer.outputs.runtime_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/control-runtime
+      - name: Verify source and digest; retain deliberate first-attempt failure
+        env:
+          SHARD: ${{ matrix.shard }}
+          CONTROL_FAIL: ${{ (github.event_name == 'workflow_dispatch' && inputs.fail_first_attempt) || (github.event_name == 'pull_request' && contains(github.event.pull_request.body, '[custody-retry-control]')) }}
+        run: |
+          set -euo pipefail
+          test "$(cat build/control-runtime/source-sha.txt)" = "$GITHUB_SHA"
+          (cd build/control-runtime && sha256sum --check --strict runtime.sha256)
+          mkdir -p build/control-shard
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          index = int(os.environ["SHARD"])
+          fail = (os.environ["CONTROL_FAIL"] == "true" and
+                  os.environ["GITHUB_RUN_ATTEMPT"] == "1" and index == 1)
+          Path("build/control-shard/report.json").write_text(json.dumps({
+              "source": os.environ["GITHUB_SHA"], "run": os.environ["GITHUB_RUN_ID"],
+              "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "shard": index,
+              "status": "failed" if fail else "passed",
+              "runtime_sha256": hashlib.sha256(Path("build/control-runtime/payload.txt").read_bytes()).hexdigest()}))
+          if fail:
+              print("Expected synthetic first-attempt failure; rerun failed jobs.")
+          raise SystemExit(int(fail))
+          PY
+      - name: Preserve the original report, including negative evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-godot-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/control-shard/
+          if-no-files-found: error
+          retention-days: 30
+
+  aggregate:
+    name: synthetic original-artifact coverage
+    needs: [plan, producer, shards]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact control source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Select actual original producer, plan and every shard
+        id: custody
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count 3 --output build/control-custody.json
+      - name: Download selected original shards
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.custody.outputs.shard_ids || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          path: build/control-shards
+      - name: Download selected producer
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.custody.outputs.runtime_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/control-runtime
+      - name: Download selected plan
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.custody.outputs.plan_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/control-plan
+      - name: Verify complete synthetic source and runtime identity
+        env:
+          SHARD_RESULT: ${{ needs.shards.result }}
+        run: |
+          set -euo pipefail
+          test "$SHARD_RESULT" = success
+          test "$(cat build/control-runtime/source-sha.txt)" = "$GITHUB_SHA"
+          (cd build/control-runtime && sha256sum --check --strict runtime.sha256)
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "tools/ci")
+          from godot_attempt_custody import require, shard_attempt
+          source, run, attempt = (os.environ[key] for key in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
+          receipt = json.loads(Path("build/control-custody.json").read_text())
+          plan = json.loads(Path("build/control-plan/plan.json").read_text())
+          require(plan == {"source": source, "run": run, "attempt": receipt["plan"]["producer_attempt"],
+                           "shards": [0, 1, 2]}, "wrong synthetic execution plan")
+          root = Path("build/control-shards")
+          reports = list(root.rglob("report.json"))
+          require(len(reports) == 3, "missing or duplicated reports")
+          runtime_sha = hashlib.sha256(Path("build/control-runtime/payload.txt").read_bytes()).hexdigest()
+          indices = set()
+          for path in reports:
+              report = json.loads(path.read_text())
+              index = report["shard"]
+              require(index in range(3) and index not in indices, "wrong or duplicate shard")
+              indices.add(index)
+              require(report == {"source": source, "run": run,
+                                 "attempt": shard_attempt(receipt, path, root, index, attempt),
+                                 "shard": index, "status": "passed", "runtime_sha256": runtime_sha},
+                      "wrong synthetic report source/runtime/outcome")
+          print("SYNTHETIC_CUSTODY_PASS", json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Retain synthetic custody receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-custody-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/control-custody.json
+          if-no-files-found: warn
+          retention-days: 30

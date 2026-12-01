@@ -80,10 +80,12 @@ def main() -> int:
         int(gate.get("drained_sequence", 0)),
         int(gate.get("dispatch_return_sequence", 0)),
     ]
-    if not all(a < b for a, b in zip(sequence, sequence[1:])):
+    if sequence[0] <= 0 or not all(a < b for a, b in zip(sequence, sequence[1:])):
         failures.append(f"invalid phase/stop ordering: {sequence}")
     if gate.get("timed_out") is not False:
         failures.append("positive hold used the safety timeout")
+    if int(gate.get("expected_tasks", 0)) != int(row.get("native_phase_tasks", 0)):
+        failures.append("gate task count differs from the reported native phase")
     if int(gate.get("completed", -1)) != int(gate.get("expected_tasks", -2)):
         failures.append("selected dispatch did not drain exactly")
 

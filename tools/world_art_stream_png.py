@@ -111,6 +111,7 @@ def assemble_rgb_tiles(job_dir: Path, shot: dict) -> dict:
 
     sampled = set()
     edges = {side: set() for side in ("left", "right", "top", "bottom")}
+    edge_samples = {side: 0 for side in edges}
     non_background = 0
     samples = 0
     luma_min = 1.0
@@ -150,10 +151,17 @@ def assemble_rgb_tiles(job_dir: Path, shot: dict) -> dict:
                             edges["left"].add(tuple(pixels[x * 3:x * 3 + 3]))
                             right = width - strip + x
                             edges["right"].add(tuple(pixels[right * 3:right * 3 + 3]))
+                        edge_samples["left"] += strip
+                        edge_samples["right"] += strip
                     if y < strip or y >= height - strip:
                         for x in range(0, width, border_step_x):
-                            edges["top" if y < strip else "bottom"].add(
-                                tuple(pixels[x * 3:x * 3 + 3]))
+                            colour = tuple(pixels[x * 3:x * 3 + 3])
+                            if y < strip:
+                                edges["top"].add(colour)
+                                edge_samples["top"] += 1
+                            if y >= height - strip:
+                                edges["bottom"].add(colour)
+                                edge_samples["bottom"] += 1
                     compressed = compressor.compress(b"\x00" + pixels)
                     if compressed:
                         _chunk(output, b"IDAT", compressed)
@@ -174,7 +182,7 @@ def assemble_rgb_tiles(job_dir: Path, shot: dict) -> dict:
         "sampling": "streamed RGB8 scanline subset",
     }
     side_stats = {side: {"distinct_colours": len(colours),
-                         "samples": len(colours), "sampling": "streamed edge samples"}
+                         "samples": edge_samples[side], "sampling": "streamed edge samples"}
                   for side, colours in edges.items()}
     # Delete only the explicitly qualified private tile directory after PNG
     # bytes, hashes, and sampled metadata have been produced successfully.

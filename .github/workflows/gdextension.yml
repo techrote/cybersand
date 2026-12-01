@@ -156,7 +156,7 @@ jobs:
           python3 tools/ci/test_job_performance.py
           python3 tools/ci/test_godot_job_plan.py
           python3 tools/ci/test_godot_attempt_custody.py
-            python3 tools/ci/test_godot_scheduling.py
+          python3 tools/ci/test_godot_scheduling.py
           python3 tools/ci/test_verify_linux_godot_shards.py
           python3 tools/ci/test_verify_retained_play_readback.py
           python3 tools/ci/test_performance_history.py
@@ -175,6 +175,8 @@ jobs:
 
   linux-build:
     name: linux build x86_64
+    outputs:
+      runtime_id: ${{ steps.runtime_artifact.outputs.artifact-id }}
     needs: [ready_scope]
     if: >-
       always() && inputs.physical_actor_stress != true &&
@@ -268,13 +270,14 @@ jobs:
           git diff --exit-code -- .             ':!godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'             ':!godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
 
       - name: Publish Linux runtime for isolated regression shards
+        id: runtime_artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          # Artifact IDs can decrease across attempts; names must isolate them.
+          # Preserve immutable attempts; consumers use the actual producer artifact ID.
           name: linux-runtime-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/linux-runtime/
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 90
 
       # Candidate-only source/runtime identity. The production retained LFS
       # runtime and provenance guard remain unchanged; this artifact is for
@@ -298,6 +301,10 @@ jobs:
 
   windows-build:
     name: windows x86_64
+    outputs:
+      native_id: ${{ steps.native_artifact.outputs.artifact-id }}
+      rapier_id: ${{ steps.rapier_artifact.outputs.artifact-id }}
+      producer_attempt: ${{ steps.native_stage.outputs.attempt }}
     # Routine Windows cross-build validation runs on the standard GitHub-hosted
     # Ubuntu runner using the pinned LLVM-MinGW toolchain below.
     needs: [ready_scope]
@@ -377,6 +384,7 @@ jobs:
           sha256sum "$CYBERSAND_NATIVE_OUTPUT"
 
       - name: Stage exact-source Windows GDExtension candidate
+        id: native_stage
         shell: bash
         run: |
           set -euo pipefail
@@ -394,10 +402,12 @@ jobs:
             sha256sum --check --strict runtime.sha256
           )
           python3 tools/ci/native_candidate_identity.py build/windows-candidate --create
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
 
       # This candidate is NOT a replacement for the committed LFS DLL or its
       # source/identity manifest. No production provenance gate is bypassed.
       - name: Retain source-matched Windows GDExtension candidate
+        id: native_artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-candidate-windows-${{ github.run_id }}-${{ github.run_attempt }}
@@ -406,6 +416,7 @@ jobs:
           retention-days: 90
 
       - name: Retain original Windows Rapier acquisition and exact payload
+        id: rapier_artifact
         if: always()
         timeout-minutes: 5
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -466,11 +477,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Download exact same-attempt Windows Rapier payload
+      - name: Download exact Windows Rapier producer payload
         timeout-minutes: 5
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: windows-lfs-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
           path: build/windows-lfs-runtime
 
       - name: Verify committed Windows Rapier bytes and producer custody
@@ -478,7 +492,7 @@ jobs:
         run: |
           set -euo pipefail
           python tools/ci/lfs_runtime_artifact.py install --root . \
-            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
             --artifact build/windows-lfs-runtime --allowance-seconds 300 \
             --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
             --output "build/godot-regressions/windows-${{ matrix.shard }}/acquisition/install.json"
@@ -487,7 +501,10 @@ jobs:
         timeout-minutes: 5
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: native-candidate-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
           path: build/windows-candidate
 
       - name: Verify and install candidate without changing retained provenance
@@ -559,16 +576,36 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
+      - name: Resolve exact producer and complete shard custody
+        id: custody
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SHARD_COUNT: ${{ needs.execution-plan.outputs.windows_shard_count }}
+        run: python3 tools/ci/godot_attempt_custody.py --platform windows --shard-count "$SHARD_COUNT" --output build/windows-custody.json
       - name: Download every original Windows shard artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: windows-godot-headless-*-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ steps.custody.outputs.shard_ids || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
           path: build/windows-coverage-input
+      - name: Download original exact execution plan
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.custody.outputs.plan_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/coverage-plan
       - name: Download independently verified same-run Windows candidate
         timeout-minutes: 5
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: native-candidate-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ steps.custody.outputs.runtime_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
           path: build/windows-candidate
       - name: Independently verify complete, unique Windows case execution
         if: always()
@@ -589,6 +626,7 @@ jobs:
             --source-sha "${{ github.sha }}" \
             --run-id "${{ github.run_id }}" \
             --attempt "${{ github.run_attempt }}" \
+            --custody build/windows-custody.json --execution-plan build/coverage-plan/execution-plan.json \
             --shard-count "$SHARD_COUNT" \
             --output build/windows-coverage.json 2>&1 | tee build/windows-coverage-verification.log
           test "$SHARD_RESULT" = "success"
@@ -598,6 +636,7 @@ jobs:
         with:
           name: windows-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            build/windows-custody.json
             build/windows-coverage.json
             build/windows-coverage-verification.log
             build/windows-play-readback/
@@ -625,7 +664,10 @@ jobs:
         timeout-minutes: 5
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: linux-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.linux-build.outputs.runtime_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
           path: build/linux-runtime
 
       - name: Verify and install source-built runtime
@@ -703,7 +745,10 @@ jobs:
         timeout-minutes: 5
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: linux-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.linux-build.outputs.runtime_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
           path: build/linux-runtime
 
       - name: Verify and install runtime artifact
@@ -779,15 +824,35 @@ jobs:
     steps:
       - name: Check out exact verification source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Resolve exact producer and complete shard custody
+        id: custody
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SHARD_COUNT: ${{ needs.execution-plan.outputs.linux_shard_count }}
+        run: python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --output build/linux-custody.json
       - name: Download every original Linux shard artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: linux-godot-shard-*-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ steps.custody.outputs.shard_ids || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
           path: build/linux-coverage-input
+      - name: Download original exact execution plan
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.custody.outputs.plan_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/coverage-plan
       - name: Download source-matched built runtime
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: linux-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ steps.custody.outputs.runtime_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
           path: build/linux-runtime
       - name: Independently prove complete source and runtime matched Linux coverage
         if: always()
@@ -803,10 +868,12 @@ jobs:
             echo "Linux coverage incomplete: execution plan failed or has no valid shard count (plan=$PLAN_RESULT)" | tee build/linux-coverage-verification.log
             exit 1
           fi
+          (cd build/linux-runtime && sha256sum --check --strict runtime.sha256)
           python3 tools/ci/verify_linux_godot_shards.py \
             --root build/linux-coverage-input --runtime build/linux-runtime \
             --source-sha "${{ github.sha }}" --run-id "${{ github.run_id }}" \
             --attempt "${{ github.run_attempt }}" \
+            --custody build/linux-custody.json --execution-plan build/coverage-plan/execution-plan.json \
             --shard-count "$SHARD_COUNT" \
             --godot-version "$GODOT_VERSION" --output build/linux-coverage.json
           test "$SHARD_RESULT" = "success"
@@ -817,6 +884,7 @@ jobs:
         with:
           name: linux-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            build/linux-custody.json
             build/linux-coverage.json
             build/linux-coverage-verification.log
             build/linux-play-readback/
@@ -838,7 +906,9 @@ jobs:
       - name: Fetch existing per-platform Godot test evidence
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: '*-godot-*-${{ github.run_id }}-${{ github.run_attempt }}'
+          pattern: '*-godot-*-${{ github.run_id }}-*'
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
           path: build/physical-timing-input/
       - name: Produce source-bound distributions, retaining timeouts
         run: |
@@ -846,12 +916,14 @@ jobs:
             --root build/physical-timing-input \
             --output build/physical-timing-report \
             --run-id "${{ github.run_id }}" \
-            --attempt "${{ github.run_attempt }}"
+            --attempt "${{ github.run_attempt }}" --source-sha "${{ github.sha }}"
       - name: Fetch compiler process evidence
         if: always()
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: godot-build-timing-*-${{ github.run_id }}-${{ github.run_attempt }}
+          pattern: 'godot-build-timing-*-${{ github.run_id }}-*'
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
           path: build/compiler-timing-input/
       - name: Compare complete observations with matching hosted history
         if: always()

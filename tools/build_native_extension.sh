@@ -54,7 +54,9 @@ if [[ "${CYBERSAND_ALLOW_TOOLCHAIN_DRIFT:-0}" != "1" ]]; then
 fi
 
 source_revision=""
-if git -C "$godot_cpp_root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+# An extracted archive inside another checkout must keep its own source identity.
+if [[ -d "$godot_cpp_root/.git" || -f "$godot_cpp_root/.git" ]] &&
+    git -C "$godot_cpp_root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     source_revision="$(git -C "$godot_cpp_root" rev-parse HEAD)"
     if [[ -n "$(git -C "$godot_cpp_root" status --porcelain=v1 --untracked-files=no)" && "${CYBERSAND_ALLOW_TOOLCHAIN_DRIFT:-0}" != "1" ]]; then
         echo "godot-cpp tracked source is dirty; refusing a release build" >&2

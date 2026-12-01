@@ -70,6 +70,9 @@ func _expect(condition: bool, message: String) -> void:
 
 func _run() -> void:
 	_test_profiles()
+	_test_invalid_profile_scalars()
+	_test_rejected_profile_preserves_queue()
+	_test_panel_commits_typed_fields()
 	_test_gravity_and_terminal_independence()
 	_test_mass_and_granular_sensitivity()
 	_test_traversal_bands()
@@ -117,6 +120,71 @@ func _test_profiles() -> void:
 			"no-water-semantic-hook" in str(liquid_resolved.profile.liquid_response_identity),
 			"liquid profile identity no longer marks the Water semantic boundary"
 		)
+
+
+func _test_invalid_profile_scalars() -> void:
+	var baseline: Dictionary = Profiles.preset(Profiles.PRESET_CURRENT)
+	# JSON numbers arrive as floats; valid whole-pixel heights must retain the
+	# same normalized profile/hash after a save or external value round-trip.
+	var round_trip: Dictionary = Profiles.resolve(JSON.parse_string(JSON.stringify(baseline)))
+	_expect(round_trip.get("ok", false) and round_trip.get("profile", {}).get("hash", "") == baseline.hash,
+		"JSON numeric profiles must retain their resolved identity")
+	for key: String in Profiles.NUMERIC_LIMITS:
+		for invalid_value: Variant in [true, false, "1", "not a number", null, [], {}, NAN, INF, -INF]:
+			var candidate: Dictionary = baseline.duplicate(true)
+			candidate[key] = invalid_value
+			var rejected: Dictionary = Profiles.resolve(candidate)
+			_expect(rejected.get("ok") == false and not str(rejected.get("error", "")).is_empty(),
+				"numeric field %s must refuse malformed scalar %s with an error" % [key, str(invalid_value)])
+	for key: String in ["step_height", "knee_height", "clamber_height"]:
+		for invalid_value: Variant in [true, false, "1", null, [], {}, NAN, INF, -INF, -0.5, 1.5, 32.5]:
+			var candidate: Dictionary = baseline.duplicate(true)
+			candidate[key] = invalid_value
+			var rejected: Dictionary = Profiles.resolve(candidate)
+			_expect(rejected.get("ok") == false and not str(rejected.get("error", "")).is_empty(),
+				"whole-pixel traversal field %s must refuse malformed scalar %s with an error" % [key, str(invalid_value)])
+	var full_height: Dictionary = baseline.duplicate(true)
+	for key: String in ["step_height", "knee_height", "clamber_height"]:
+		full_height[key] = 32.0
+	_expect(Profiles.resolve(full_height).get("ok", false),
+		"exact whole-pixel traversal upper bound remains accepted")
+
+
+func _test_rejected_profile_preserves_queue() -> void:
+	var worker := CyberSimulationWorker.new()
+	_expect(worker.queue_player_environment_profile(Profiles.preset(Profiles.PRESET_EARTH_FEEL)),
+		"valid environment profile must still enter the worker queue")
+	var queued: Dictionary = worker._pending_player_environment_profile.duplicate(true)
+	var revision: int = worker._construction_settings_revision
+	worker._paused = false
+	_expect(not worker.queue_player_environment_profile({"gravity_acceleration": []}),
+		"malformed environment profile must be refused at the worker boundary")
+	_expect(worker._pending_player_environment_profile == queued
+		and worker._construction_settings_revision == revision and not worker._paused,
+		"rejected environment profile must preserve pending tuning, settings revision and pause state")
+
+
+func _test_panel_commits_typed_fields() -> void:
+	var panel = load("res://scripts/player_environment_panel.gd").new()
+	root.add_child(panel)
+	panel.configure(Profiles, Profiles.preset(Profiles.PRESET_CURRENT))
+	var requested: Array[Dictionary] = []
+	panel.apply_requested.connect(func(profile: Dictionary) -> void: requested.append(profile.duplicate(true)))
+	panel._on_apply()
+	_expect(requested.size() == 1 and requested[0].hash == Profiles.preset(Profiles.PRESET_CURRENT).hash,
+		"Apply without pending edits must retain the exact selected preset")
+	requested.clear()
+	var gravity: SpinBox = panel._fields["gravity_acceleration"]
+	gravity.get_line_edit().grab_focus()
+	gravity.get_line_edit().text = "247"
+	gravity.get_line_edit().text_changed.emit("247")
+	_expect(gravity.value == 92.0, "typed gravity must still be pending before Apply")
+	panel._on_apply()
+	_expect(requested.size() == 1 and float(requested[0].gravity_acceleration) == 247.0,
+		"Apply must commit visible numeric text before queueing the environment profile")
+	_expect(requested.size() == 1 and requested[0].id == "custom" and requested[0].label == "Custom",
+		"committing a typed field must select Custom before assigning profile identity")
+	panel.free()
 
 
 func _test_gravity_and_terminal_independence() -> void:
