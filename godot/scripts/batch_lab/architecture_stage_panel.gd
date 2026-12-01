@@ -136,10 +136,16 @@ var recipe_toggle := CheckBox.new()
 var recipe_summary := Label.new()
 var recipe_view: Control
 var recipe_propose_button: Button
+var recipe_fit_button: Button
+var recipe_resize_button: Button
+var recipe_add_button: Button
 var next_parts := ItemList.new()
 var next_parts_summary := Label.new()
 var next_part_review_button: Button
 var _next_part_result: Dictionary = {}
+var _next_part_selection: Dictionary = {}
+var _snap_target_preference: Dictionary = {}
+var _rechecking_match:=false
 
 func _ready() -> void:
 	title = "Architecture · native modules and staged construction"
@@ -503,7 +509,7 @@ func _actions() -> Node:
 
 func authoring_busy() -> bool:
 	var owner := _actions()
-	return _harvesting or _building_starters or (is_instance_valid(owner) and owner.busy())
+	return _harvesting or _building_starters or _rechecking_match or (is_instance_valid(owner) and owner.busy())
 
 func _build_workflow() -> void:
 	var body:=_scroll_tab("Intent and tasks")
@@ -624,6 +630,7 @@ func _invalidate_snap_poses() -> void:
 func _describe_snap_target() -> void:
 	if target_connector.selected<0 or target_connector.selected>=_snap_inventory.get("targets",[]).size(): return
 	var target: Dictionary=_snap_inventory.targets[target_connector.selected]
+	_snap_target_preference={"instance":target.module_instance,"connector":target.id}
 	var source: Dictionary={}
 	for connector: Dictionary in _selected_module().get("attachments",[]):
 		if source_connector.selected>=0 and connector.id==source_connector.get_item_metadata(source_connector.selected): source=connector; break
@@ -649,11 +656,17 @@ func inspect_snap_targets() -> void:
 	var captured: Dictionary=await session.inspect_region(_region())
 	if epoch!=_epoch: return
 	if not _result(captured): return
+	var previous_target:=_snap_target_preference.duplicate()
 	_snap_inventory=session.connection_targets()
 	_clear_next_parts("Native targets refreshed. Choose a target and find compatible library parts.")
 	target_connector.clear(); snap_list.clear(); _snap_candidates.clear(); _snap_request.clear()
 	for target: Dictionary in _snap_inventory.get("targets",[]):
 		target_connector.add_item("%s · %s · %s" % [target.id,", ".join(target.get("compatibility",[])),str(target.point)])
+	for index: int in _snap_inventory.get("targets",[]).size():
+		var target: Dictionary=_snap_inventory.targets[index]
+		if target.module_instance==previous_target.get("instance","") and target.id==previous_target.get("connector",""):
+			target_connector.select(index)
+			break
 	target_connector.disabled=target_connector.item_count==0
 	snap_status.text="%d contact descriptor(s) rechecked against the current native snapshot. This verifies contact material cells, not the whole part or physical support. %d omitted revision(s)." % [target_connector.item_count,_snap_inventory.get("omissions",[]).size()]
 	if target_connector.item_count>0: _describe_snap_target()
@@ -734,7 +747,7 @@ func show_assembly_recipes() -> void:
 	recipe_toggle.button_pressed=true
 	await get_tree().process_frame
 	var scroll:=recipe_toggle.get_parent().get_parent() as ScrollContainer
-	if scroll!=null: scroll.ensure_control_visible(recipe_toggle)
+	if scroll!=null: scroll.scroll_vertical=roundi(recipe_toggle.position.y)
 
 func _build_recipe_tools(parent: Node) -> void:
 	recipe_toggle.text="Multipart assembly recipes"
@@ -752,6 +765,11 @@ func _build_recipe_tools(parent: Node) -> void:
 	recipe_selector.item_selected.connect(func(_index: int) -> void: _update_assembly_recipe())
 	row.add_child(recipe_selector)
 	recipe_propose_button=_button(row,"Propose assembly stages",propose_assembly_recipe)
+	var fitting:=HFlowContainer.new()
+	body.add_child(fitting)
+	recipe_fit_button=_button(fitting,"Fit anchor inside selected region",fit_assembly_anchor,"Move only the foundation anchor to center the complete declared recipe inside the current allowed region. This does not inspect or authorize construction.")
+	recipe_resize_button=_button(fitting,"Resize selected region explicitly",resize_assembly_region)
+	recipe_add_button=_button(fitting,"Add curated templates",add_curated_templates,"Add the required source parts to this library. No World cells change.")
 	var anchor_help:=_label(body,"Destination X/Y is the western foundation anchor. Recipes use their pinned identity poses and materials; single-part repetition and variation controls do not change them.")
 	anchor_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	recipe_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -776,12 +794,43 @@ func _recipe_candidate(nonce := "review") -> Dictionary:
 	return AssemblyRecipes.plan(str(recipe_selector.get_item_metadata(recipe_selector.selected)),library,
 		Vector2i(int(origin_fields[0].value),int(origin_fields[1].value)),_region(),nonce)
 
+func fit_assembly_anchor() -> void:
+	if authoring_busy(): _note("Wait for native acknowledgement before changing the recipe destination."); return
+	var fitting:=AssemblyRecipes.placement_in_region(str(recipe_selector.get_item_metadata(recipe_selector.selected)),_region())
+	if not _result(fitting): return
+	origin_fields[0].value=fitting.anchor[0]
+	origin_fields[1].value=fitting.anchor[1]
+	_update_assembly_recipe()
+	_note("Foundation anchor fitted inside the unchanged selected region. This is declared geometry only; propose, inspect and approve native stages separately.")
+
+func resize_assembly_region() -> void:
+	if authoring_busy(): _note("Wait for native acknowledgement before changing the selected region."); return
+	var fitting:=AssemblyRecipes.placement_in_region(str(recipe_selector.get_item_metadata(recipe_selector.selected)),_region())
+	if fitting.get("ok",false): fit_assembly_anchor(); return
+	if not fitting.has("needed_size"): _result(fitting); return
+	area_fields[2].value=fitting.needed_size[0]
+	area_fields[3].value=fitting.needed_size[1]
+	fit_assembly_anchor()
+	_note("Selected region resized by your explicit action. Review its bounds and the fitted recipe; no native inspection, grant or construction has occurred.")
+
 func _update_assembly_recipe() -> void:
 	if not is_instance_valid(recipe_view) or not is_instance_valid(recipe_propose_button): return
+	var descriptor: Dictionary=AssemblyRecipes.descriptions()[recipe_selector.selected]
+	var fitting:=AssemblyRecipes.placement_in_region(str(descriptor.id),_region())
+	recipe_fit_button.disabled=not fitting.get("ok",false) or authoring_busy()
+	recipe_resize_button.visible=not fitting.get("ok",false) and fitting.has("needed_size")
+	recipe_resize_button.disabled=authoring_busy()
+	if recipe_resize_button.visible:
+		recipe_resize_button.text="Set region to W%d × H%d" % [fitting.needed_size[0],fitting.needed_size[1]]
+		recipe_resize_button.tooltip_text="Explicitly resize the selected region at X%d Y%d from W%d H%d to W%d H%d, then fit the anchor. No native authority or writes are granted." % [_region().position.x,_region().position.y,_region().size.x,_region().size.y,fitting.needed_size[0],fitting.needed_size[1]]
+	recipe_add_button.visible=false
+	for identity: String in descriptor.module_ids:
+		if library.get_module(identity).is_empty(): recipe_add_button.visible=true; break
+	recipe_add_button.disabled=authoring_busy()
 	var candidate:=_recipe_candidate()
 	recipe_propose_button.disabled=true
 	if not candidate.get("ok",false):
-		recipe_summary.text=str(candidate.get("reason","Assembly recipe unavailable."))
+		recipe_summary.text=str(candidate.get("reason","Assembly recipe unavailable."))+"\n"+("Fit the foundation anchor inside the selected region; its bounds remain unchanged." if fitting.get("ok",false) else str(fitting.get("reason","Review the selected region.")))
 		recipe_view.set_result(null,Vector2i.ONE,PackedByteArray(),"No valid declared arrangement")
 		return
 	var layout:=AssemblyRecipes.declared_layout(candidate.plan,library)
@@ -808,6 +857,11 @@ func propose_assembly_recipe() -> void:
 		_note("Assembly proposed: %d ordered stages. The arrangement is declared geometry; inspect and approve each stage against actual native material." % candidate.stage_count)
 
 func _clear_next_parts(reason := "Inspect native targets again before choosing a match.") -> void:
+	var selected:=next_parts.get_selected_items()
+	if not selected.is_empty() and selected[0]<_next_part_result.get("matches",[]).size():
+		var item: Dictionary=_next_part_result.matches[selected[0]]
+		_next_part_selection={"module_id":item.module_id,"source_connector":item.source_connector,"target":item.target.duplicate(true),
+			"origin":item.candidate.placement.origin.duplicate(),"transform":item.candidate.placement.transform}
 	_next_part_result.clear()
 	next_parts.clear()
 	next_parts.hide()
@@ -820,9 +874,16 @@ func inspect_next_parts() -> void:
 	if authoring_busy(): _note("Wait for the current native action before inspecting possible next parts."); return
 	tabs.current_tab=0
 	_snap_toggle.button_pressed=true
+	var previous_target:=_snap_target_preference.duplicate()
 	await inspect_snap_targets()
 	if not _snap_inventory.get("ok",false): return
-	var preferred:=NextPart.suggested_target_index(_snap_inventory)
+	var preferred:=-1
+	for index: int in _snap_inventory.get("targets",[]).size():
+		var target: Dictionary=_snap_inventory.targets[index]
+		if target.module_instance==previous_target.get("instance","") and target.id==previous_target.get("connector","") and NextPart.is_target_available(target,_snap_inventory):
+			preferred=index
+			break
+	if preferred<0: preferred=NextPart.suggested_target_index(_snap_inventory)
 	if preferred<0:
 		_clear_next_parts("No available inspected authored face. Place and verify a foundation first, or inspect another region.")
 		return
@@ -855,8 +916,16 @@ func find_next_parts() -> void:
 	else:
 		next_parts.show()
 		next_part_review_button.show()
-		next_parts.select(0)
-		_describe_next_part(0)
+		var restored:=0
+		for index: int in answer.matches.size():
+			var item: Dictionary=answer.matches[index]
+			if item.module_id==_next_part_selection.get("module_id","") and item.source_connector==_next_part_selection.get("source_connector","") \
+				and item.target==_next_part_selection.get("target",{}) and item.candidate.placement.origin==_next_part_selection.get("origin",[]) \
+				and item.candidate.placement.transform==_next_part_selection.get("transform",""):
+				restored=index
+				break
+		next_parts.select(restored)
+		_describe_next_part(restored)
 	await _reveal_module_control(next_parts if not answer.matches.is_empty() else next_parts_summary)
 
 func _reveal_module_control(control: Control) -> void:
@@ -869,6 +938,8 @@ func _describe_next_part(index: int) -> void:
 	if index<0 or index>=_next_part_result.get("matches",[]).size(): return
 	next_part_review_button.disabled=authoring_busy()
 	var match_value: Dictionary=_next_part_result.matches[index]
+	_next_part_selection={"module_id":match_value.module_id,"source_connector":match_value.source_connector,"target":match_value.target.duplicate(true),
+		"origin":match_value.candidate.placement.origin.duplicate(),"transform":match_value.candidate.placement.transform}
 	next_part_review_button.tooltip_text="%d declared clearances were checked for this fitting suggestion. Review prepares the existing snap controls; no construction occurs." % int(match_value.clearance_count)
 
 func review_next_part_match() -> void:
@@ -876,12 +947,31 @@ func review_next_part_match() -> void:
 	var selected:=next_parts.get_selected_items()
 	if selected.is_empty() or selected[0]>=_next_part_result.get("matches",[]).size(): _note("Select a fitting library match first."); return
 	var match_value: Dictionary=_next_part_result.matches[selected[0]].duplicate(true)
-	var inspected: Dictionary=session.inspection_view()
-	if not inspected.get("ok",false) or inspected.get("stale",true) or inspected.source_sha256!=_next_part_result.source_sha256 \
-		or int(inspected.generation)!=int(_next_part_result.generation) or _region()!=Compiler.rect(_next_part_result.region) \
+	var expected: Dictionary=_next_part_result.duplicate(true)
+	var epoch:=_epoch
+	# A cheap observation fence cannot see every native edit path. This explicit
+	# Review action reads the actual region again before preparing snap controls.
+	_rechecking_match=true
+	next_part_review_button.disabled=true
+	next_parts_summary.text="Rechecking the selected match against actual native material… No proposal or construction has been admitted."
+	_refresh_workflow_strip()
+	var inspected: Dictionary=await session.inspect_region(_region())
+	_rechecking_match=false
+	_refresh_workflow_strip()
+	if epoch!=_epoch: return
+	var current:=next_parts.get_selected_items()
+	if _next_part_result.is_empty() or current.is_empty() or current[0]!=selected[0]:
+		if not current.is_empty(): _describe_next_part(current[0])
+		next_parts_summary.text="The region or selected match changed during inspection. Search and review the current selection again."
+		_note(next_parts_summary.text)
+		return
+	if not inspected.get("ok",false) or inspected.get("stale",true) or inspected.source_sha256!=expected.source_sha256 \
+		or int(inspected.generation)!=int(expected.generation) or _region()!=Compiler.rect(expected.region) \
 		or library.get_module(match_value.module_id).get("content_sha256")!=match_value.module_sha256:
 		_clear_next_parts("Source, region or library content changed. Inspect native targets and search again.")
 		return
+	_describe_next_part(current[0])
+	next_parts_summary.text="Actual native source rechecked. This fitting suggestion remains unapproved; review the snap controls and propose it explicitly."
 	search.text=str(match_value.module_id)
 	part_filter.select(0)
 	_refresh_modules()
@@ -1535,11 +1625,15 @@ func _refresh_workflow_strip() -> void:
 		_next_action="choose_part"
 	elif authoring_busy():
 		next_text="Wait for native acknowledgement. Stop / cancel is always available; construction is incremental."
+		if _rechecking_match:
+			workflow_heading.text="Rechecking actual native source"
+			next_text="The selected library match is being checked against a fresh material capture. No construction is occurring. Stop / cancel discards this review."
 		_next_action="wait"
 	elif verified:
 		workflow_heading.text="Native result verified · %d changed cells" % int(native.changed_cells)
 		next_text="The exact retained readback matches this stage. Undo/Redo changes native history."
-		_next_action="next_stage" if summary.selected+1<summary.stages.size() else "choose_part"
+		_next_action="next_stage" if summary.selected+1<summary.stages.size() else ("continue_native" if session.plan.has("recipe_id") else "choose_part")
+		if _next_action=="continue_native": next_text+=" Inspect an installed contact to choose the next compatible part."
 	elif state=="partial":
 		workflow_heading.text="Construction stopped with a retained native prefix"
 		next_text="Inspect actual changed cells and the refusal. Use Undo or revise explicitly; do not assume rollback."
@@ -1550,6 +1644,10 @@ func _refresh_workflow_strip() -> void:
 		_next_action="approve"
 	elif state in ["refused","cancelled"]:
 		next_text="%s Review the blocker or revise the stage, then inspect a fresh preview. No new approval is retained." % ("Cancelled." if state=="cancelled" else "Refused.")
+	elif state=="proposed" and native.get("status")=="completed" and native.get("same_stage",false):
+		workflow_heading.text="Earlier native result retained · inspect current material"
+		next_text="This stage's completion was invalidated by history or source changes. Inspect installed contacts before continuing; its old approval is not restored."
+		_next_action="continue_native"
 	elif not selected.get("blocked_by",[]).is_empty():
 		next_text="This stage depends on: %s. Select and verify its prerequisites before continuing." % ", ".join(selected.blocked_by)
 		next_action_button.disabled=true
@@ -1561,7 +1659,7 @@ func _refresh_workflow_strip() -> void:
 		next_text="This delegated stage first needs a bounded local proposal from its inspected source."
 		_next_action="prepare_local"
 	workflow_next.text=stage_position+" · "+next_text
-	var captions:={"preview":"Inspect + zero-write preview","approve":"Approve this native stage","next_stage":"Inspect next stage","choose_part":"Choose next part","wait":"Waiting for native acknowledgement…","inspect_result":"Inspect partial native result","prepare_local":"Prepare bounded local job"}
+	var captions:={"preview":"Inspect + zero-write preview","approve":"Approve this native stage","next_stage":"Inspect next stage","choose_part":"Choose next part","continue_native":"Inspect installed parts for continuation","wait":"Waiting for native acknowledgement…","inspect_result":"Inspect partial native result","prepare_local":"Prepare bounded local job"}
 	next_action_button.text="Choose a part" if selected.is_empty() and _next_action=="choose_part" else str(captions.get(_next_action,"Inspect proposal"))
 	_construction_note.text=stage_position+" · "+str(selected.get("title","Choose a part in Modules or an offline example in Advanced tools."))+"
 "+next_text
@@ -1578,7 +1676,8 @@ func _perform_next_action() -> void:
 		"preview": tabs.current_tab=1; await preview_stage()
 		"approve": tabs.current_tab=1; await approve_stage()
 		"next_stage": _select_next_stage()
-		"choose_part": continue_assembly()
+		"choose_part": await continue_assembly()
+		"continue_native": await inspect_next_parts()
 		"prepare_local": tabs.current_tab=1; await prepare_local_job()
 		"inspect_result":
 			tabs.current_tab=1
@@ -1601,6 +1700,7 @@ func continue_assembly() -> void:
 	_refresh_modules()
 	search.grab_focus()
 	_note("Choose a part or assembly recipe. Continue from native part finds fitting library parts from freshly inspected contacts; each stage still needs preview and approval.")
+	await _reveal_module_control(search)
 
 func _refresh_result_views(force := false) -> void:
 	var inspected: Dictionary=session.inspection_view()

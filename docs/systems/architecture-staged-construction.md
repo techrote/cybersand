@@ -123,7 +123,11 @@ these same owners. Its three-part gallery and five-part twin-pier crossing have
 one pinned module per stage, explicit instance/connector bindings, all earlier
 stages as dependencies, identity poses, Hard Wall/Metal roles and bounded cell
 budgets. The user-selected region is retained exactly. An out-of-region recipe
-refuses instead of increasing authority or clipping geometry.
+refuses instead of increasing authority or clipping geometry. Anchor fitting moves
+only the destination inside those selected bounds. A separately labelled explicit
+region-resize action prepares larger controls when required; it grants no native
+construction authority. Routine stage titles describe the foundation, pier or span
+action rather than exposing generated instance identities.
 
 The complete **Declared arrangement** image is compiled from those module
 documents on a private empty drawing plane, with planned contact and clearance
@@ -144,8 +148,11 @@ uses `native_module_connections.gd` for finite fitting candidates. It
 examines at most 64 library modules, 32 connector searches, eight suggestions and
 262,144 scanned source cells. It reports search limits and retains source,
 generation, region and manifest identity. **Review selected library match**
-prepares the existing exact snap controls; it admits no plan and performs no
-native mutation. The subsequent proposal, native preview and approval keep their
+recaptures actual native material and compares it with the pinned suggestion
+before preparing the existing exact snap controls. It admits no plan and performs
+no native mutation. This comparison does not rely solely on lightweight edit
+counters. Fresh target/search navigation may restore the same still-fitting
+selection, but no approval survives that restoration. The subsequent proposal, native preview and approval keep their
 ordinary contracts. Native permissions and protection are not inferred from a
 suggestion.
 
@@ -154,7 +161,10 @@ The source fixtures are `test_architecture_assembly_recipes.gd` and
 three-/five-part recipes, separately verifies full contacts and outside-region
 cells, challenges the absent second bearing, source/protection/material and
 dependency conflicts, cancels approval during its fresh-source recheck, and
-compares exact Undo/Redo material planes. Its screenshots and platform receipts
+compares exact Undo/Redo material planes. It separately exercises acknowledged
+ordinary manual edits and legacy source mutation, without inventing manual Undo
+history for the latter. The first-use route checks default-region fitting and an
+explicitly required resize at 1024 × 720. Its screenshots and platform receipts
 remain separate from physical-owner acceptance.
 
 ## Persistence and adapter handoff
@@ -177,7 +187,8 @@ resumption or assumed current-World completion. The user reinspects and approves
 before replaying. Changing native history from the architecture window invalidates
 its approval preview and completed dependency state.
 
-The future Art successor can call `load_plan(plan)`, `revise(stage)`,
+The integrated Art proposal adapter uses the same session boundary:
+`load_plan(plan)`, `revise(stage)`,
 `preview_selected()`, `approve()`, `skip()` and `cancel()` on the session adapter,
 subscribe to `changed`/`terminal`, and consume compact retrieval context. It must
 not bypass the host inspection, permission, budget, decision or native receipt

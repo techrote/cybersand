@@ -19,13 +19,15 @@ static func _used_partners(target: Dictionary, inventory: Dictionary) -> int:
 		if contact.get("a")==reference or contact.get("b")==reference: count+=1
 	return count
 
+static func is_target_available(target: Dictionary, inventory: Dictionary) -> bool:
+	return target.get("module_format")==Module.FORMAT_V2 and _used_partners(target,inventory)<int(target.get("capacity",1))
+
 static func suggested_target_index(inventory: Dictionary) -> int:
 	var targets: Array=inventory.get("targets",[])
 	for prefer_up: bool in [true,false]:
 		for index: int in range(targets.size()-1,-1,-1):
 			var target: Dictionary=targets[index]
-			if target.get("module_format")!=Module.FORMAT_V2: continue
-			if _used_partners(target,inventory)>=int(target.get("capacity",1)): continue
+			if not is_target_available(target,inventory): continue
 			if prefer_up and target.get("facing")!=[0,-1]: continue
 			return index
 	return -1

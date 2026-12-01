@@ -46,6 +46,14 @@ func component_count(cells: PackedByteArray, extent: Vector2i) -> int:
 	return components
 
 func run() -> void:
+	var initial_region:=Rect2i(16,16,128,128)
+	var fit:=Recipes.placement_in_region("pier-gallery",initial_region)
+	check(fit.get("ok",false) and fit.anchor==[56,122] and initial_region.encloses(Compiler.rect(fit.bounds)),"default region fits the whole gallery recipe by moving only its foundation anchor")
+	check(initial_region==Rect2i(16,16,128,128),"fitting does not enlarge the selected region")
+	var too_small:=Recipes.placement_in_region("twin-pier-span",initial_region)
+	check(not too_small.ok and too_small.needed_size==[144,128],"five-part recipe explains the minimum explicit region resize")
+	check(Recipes.placement_in_region("twin-pier-span",Rect2i(16,16,144,128)).ok,"explicitly wider region can contain the complete twin-pier recipe")
+	check(not Recipes.placement_in_region("unknown",initial_region).ok,"anchor assistance refuses unknown recipe")
 	var original:=Catalogue.template_library()
 	var additions:=Parts.template_library()
 	if not check(original.get("ok",false) and additions.get("ok",false),"both source libraries validate"): finish(); return
@@ -75,6 +83,7 @@ func run() -> void:
 		var prior: Array=[]
 		for stage: Dictionary in built.plan.stages:
 			check(stage.depends_on==prior,"ordered dependencies retain every earlier native stage")
+			check(not str(stage.get("title","")).is_empty() and stage.title!=stage.id,"routine stage review has a meaningful title instead of a generated identity")
 			check(stage.materials==[28,58] and stage.budget.max_checked_cells<=4800,"finite material and per-stage cell bounds")
 			prior.append(stage.id)
 		var layout:=Recipes.declared_layout(built.plan,original.library)

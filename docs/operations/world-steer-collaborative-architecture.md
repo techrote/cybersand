@@ -80,8 +80,9 @@ construction checks and a separate approval for every stage:
 The persistent strip states what has happened and offers the next useful action.
 **Inspect + zero-write preview** reads native materials and predicts a result.
 **Approve this native stage** separately authorizes construction. When its exact
-readback is verified, the strip offers **Inspect next stage** or **Choose next
-part**. A partial result directs you to its retained native prefix and recovery.
+readback is verified, the strip offers **Inspect next stage**. A completed recipe
+offers **Inspect installed parts for continuation**; ordinary one-part proposals
+retain **Choose next part**. A partial result directs you to its retained native prefix and recovery.
 The **Undo native edit**, **Redo native edit** and **Stop / cancel** controls stay
 at the top in every mode. Changing modes grants no additional region, material,
 model or construction authority; none runs an automatic paid model loop.
@@ -270,6 +271,21 @@ to X200/Y250. For recipes, Destination is the western foundation's top-left
 anchor; the normal single-part transform, palette and repetition controls do not
 alter the reviewed recipe.
 
+For a first trial with the default X16/Y16/W128/H128 region, open **Multipart
+recipes** and choose **Fit anchor inside selected region**. This moves only the
+foundation anchor, keeping the selected bounds unchanged. It places the complete
+three-stage recipe inside that region. The shortcut opens the recipe controls
+in view at ordinary window sizes. If the library is empty, the same section
+offers **Add curated templates**.
+
+The five-stage crossing needs at least 144 × 120 cells. When the selected region
+is too small, the section explains the required dimensions and offers a separate,
+explicit **Set region to W… × H…** action. That button changes the displayed
+region controls and fits the anchor; it is not construction authorization.
+You can instead edit the allowed region yourself or choose the smaller recipe.
+Opening, selecting or fitting a recipe never enlarges its allowed region
+automatically.
+
 Choose **Pier and bearing gallery · 3 stages**. The declared arrangement shows
 the complete composition and its finite stage/cell bounds. It combines the
 original foundation and tapered pier with the new gallery's visible underside
@@ -299,7 +315,10 @@ presents its own zero-write preview, and requires explicit native approval.
 Changed or undone predecessor material refuses continuation. **Stop / cancel**
 retains any already completed stages and acknowledged native prefix; it never
 promises whole-assembly rollback. **Undo native edit** undoes the latest ordinary
-native edit. **Redo native edit** restores that edit. Save the authored World
+native edit. **Redo native edit** restores that edit. Earlier stage results remain labelled
+as retained evidence after history changes. Use **Inspect installed parts for
+continuation** to recheck actual contacts; history does not restore old stage
+approvals or mark dependencies complete again. Save the authored World
 through ordinary **Save start**, separately from recipe/session history.
 
 ## Find a compatible next part
@@ -308,6 +327,8 @@ After native construction, **Continue from native part** inspects the selected
 allowed region and opens the connector section. It proposes a recent available
 upward-facing contact when one exists, otherwise another available contact.
 Choose a different inspected native target when you want to extend another face.
+Fresh reinspection preserves that target when it remains available; a consumed
+face is not repeatedly suggested as the next free connection.
 
 **Find compatible library parts** runs the existing finite snap solver against
 that copied native material. The list shows the source part and connector,
@@ -317,12 +338,15 @@ suggestions**. A maximum of 64 modules, 32 connector searches, eight matches and
 that no other solution exists. Actual native permissions and protected regions
 remain checked by the subsequent native stage preview and approval.
 
-**Review selected library match** fills the ordinary source/target/pose controls;
+**Review selected library match** recaptures the actual native region and checks
+the suggestion’s pinned material identity, then fills the ordinary source/target/pose controls;
 it neither admits a new construction plan nor writes cells. Review those
 details, choose **Propose selected snapped placement**, then inspect the native
 zero-write preview and explicitly approve it. A changed World, inspection
 region, module manifest or target requires fresh inspection/search. The earlier
 construction proposal remains available if a stale suggestion is refused.
+Fresh search restores the previously selected match when the same part, face and
+pose still fit. This preserves navigation only; it retains no construction grant.
 
 For an additional connected gallery after the five-stage crossing, explicitly
 select region X64/Y64/W384/H384, use preferred Destination X332/Y150, and inspect
@@ -393,8 +417,9 @@ actual partial prefix and receipts. It never relabels queued operations as built
 
 **Save decision history…** and **Open decision history…** retain and reopen the
 discussion and task decisions. Reopened history is explicitly historical and
-cannot resume queued writes automatically. The separate Art successor remains
-an integration gate; offline proposals establish no language-model quality.
+cannot resume queued writes automatically. The integrated Art proposal route
+above still requires reviewed context and explicit one-shot external disclosure;
+these offline planning decisions establish no language-model quality.
 The task overview also shows the number of retained prior campaign histories.
 Starting an explicit recovery plan preserves bounded prior decisions and exact
 partial receipts; it does not promote those historical decisions into current
@@ -465,10 +490,17 @@ The extracted Windows qualification starts the unchanged **Open Workbench.cmd** 
 
 ## Optional first local-model trial
 
-The current Intent controls remain offline. The [first local-model trial guide](world-steer-first-model-trial.md)
-provides five runnable offline preflight commands and a registered three-request
-trial for a future qualified owner proposal route. It identifies the exact
-missing integration and the evidence a genuine request must retain. This
-protocol permits no paid or cloud calls; those require separate owner authority
-and an explicit budget. Opening Architecture, importing parts or running the
-offline preflight makes no inference request.
+The default **Inspect region + propose options** action remains offline. The
+separate **Prepare Art proposal** route above now integrates reviewed context
+with the existing provider and explicit one-shot disclosure authorization.
+Genuine-model acceptance is still pending; deterministic and mocked-provider
+qualification does not establish it.
+
+The [first local-model trial guide](world-steer-first-model-trial.md) records the
+earlier offline preflight and bounded three-request trial protocol. Its historical
+missing-integration observations describe that earlier milestone, not the current
+combined controls. Use its source-specific evidence requirements together with
+the current evaluator's decision packet before any owner-authorized local trial.
+That protocol grants no paid or cloud calls; those require separate owner
+authority and an explicit budget. Opening Architecture, importing parts or
+running the offline preflight makes no inference request.

@@ -14,6 +14,8 @@ func run() -> void:
 	panel=wb.architecture_lab
 	await process_frame
 	check(panel.session.plan.is_empty() and wb.art_batches==null,"opening creates no plan, native execution or provider")
+	await panel.show_assembly_recipes()
+	check(panel.recipe_add_button.visible and panel.recipe_propose_button.disabled,"empty-library recipe opening exposes the required source-template action")
 	await panel.add_curated_templates()
 	check(panel.library.count()>=42,"original and connected source templates are discoverable")
 	var art: Window=wb._ensure_art_batches()
@@ -22,6 +24,7 @@ func run() -> void:
 	if mode_name.is_empty(): mode_name="guided"
 	if not check(mode_name in ["rapid","guided","structured","advanced"],"known presentation mode"): await finish(); return
 	panel.set_workflow_mode(mode_name)
+	await verify_first_use_controls()
 	if not await run_recipe(0): await finish(); return
 	if not await run_recipe(1): await finish(); return
 	await verify_next_part_route()
@@ -34,6 +37,28 @@ func run() -> void:
 		"model_requests":provider_requests,"approval_policy":"each_stage",
 		"scope":"Actual native material and static grid contacts. No physical support, traversal, owner preference or genuine inference claim."}
 	await finish()
+
+func verify_first_use_controls() -> void:
+	var original_region:=panel._region()
+	var before: Dictionary=await wb.capture_batch_source(Rect2i(0,0,512,512))
+	panel.size=Vector2i(1024,720)
+	await panel.show_assembly_recipes()
+	await process_frame
+	check(original_region==Rect2i(16,16,128,128) and panel.recipe_propose_button.disabled,"first-use recipe reports the unfitted default foundation anchor")
+	check(not panel.recipe_fit_button.disabled and not panel.recipe_resize_button.visible,"the three-stage default exposes fitting without requesting region expansion")
+	var scroll:=panel.recipe_toggle.get_parent().get_parent() as ScrollContainer
+	check(scroll!=null and scroll.get_global_rect().encloses(panel.recipe_fit_button.get_global_rect()),"recipe shortcut exposes its fitting action at 1024 by 720")
+	panel.fit_assembly_anchor()
+	check(panel._region()==original_region and panel._recipe_candidate().get("ok",false),"fitting the foundation anchor preserves the allowed region and admits a complete declared arrangement")
+	check(not panel.recipe_propose_button.disabled,"fitted recipe presents the next proposal action")
+	await screenshot("00-default-region-recipe","First-use 1024 by 720 recipe review: the fitted complete arrangement keeps the originally selected region.")
+	panel.recipe_selector.select(1)
+	panel.recipe_selector.item_selected.emit(1)
+	check(panel.recipe_fit_button.disabled and panel.recipe_resize_button.visible and panel.recipe_resize_button.text.contains("144"),"wider recipe explains the required explicit region change")
+	panel.resize_assembly_region()
+	check(panel._region()==Rect2i(16,16,144,128) and panel._recipe_candidate().get("ok",false),"the explicit resize action changes only the displayed required dimensions and fits the anchor")
+	check(panel.session.plan.is_empty() and (await wb.capture_batch_source(Rect2i(0,0,512,512))).config.source_cells==before.config.source_cells,"first-use fitting and explicit region preparation admit no plan and write no native cells")
+	panel.size=Vector2i(1160,780)
 
 func configure_recipe(index: int, anchor:=Vector2i(200,250), region:=Rect2i(128,128,256,256)) -> void:
 	for field: int in 4:
@@ -88,6 +113,7 @@ func run_recipe(index: int) -> bool:
 			panel._select_next_stage()
 			action("Inspect next ordered stage")
 		if not check(panel.session.selected==stage_index,"next action selects the correct stage"): return false
+		check(not panel.stage_list.get_item_text(stage_index).begins_with("assembly-"),"ordered stage review presents a human-readable action")
 		if stage_index==count-1:
 			prefix_before_last=(await wb.capture_batch_source(region)).config.source_cells
 		if index==0 and stage_index==2:
@@ -110,6 +136,7 @@ func run_recipe(index: int) -> bool:
 	var whole_after: Dictionary=await wb.capture_batch_source(Rect2i(0,0,512,512))
 	check(outside_unchanged(whole_before.config.source_cells,whole_after.config.source_cells,region),"every cell outside the allowed recipe region is unchanged")
 	check(approvals==count,"one successful native approval per recipe stage")
+	check(panel._next_action=="continue_native" and panel.next_action_button.text.contains("installed parts"),"completed finite recipe offers fresh native contact inspection for continuation")
 	if index==0:
 		await screenshot("03-native-bearing-gallery","Three individually verified native parts with two admitted full bearing contacts.")
 	else:
@@ -129,6 +156,7 @@ func run_recipe(index: int) -> bool:
 	action("Redo last native part")
 	if not await until(func() -> bool: return not wb.paint_editor.busy() and not host.simulation_worker.paint_state().get("legacy_busy",false),"native Redo retires"): return false
 	check((await wb.capture_batch_source(region)).config.source_cells==result.config.source_cells,"Redo restores every exact native assembly cell")
+	check(panel._next_action=="continue_native" and panel.workflow_heading.text.contains("Earlier native result retained"),"history recovery distinguishes retained evidence and offers fresh native inspection")
 	assembly_scenarios.append({"recipe":Recipes.IDS[index],"changed_cells":changed,"contact_cells":contacts,
 		"construction_approvals":approvals,"model_requests":provider_requests,"native_result_sha256":Module.digest(result.config.source_cells),
 		"scripted_route_actions":actions.duplicate(),"recorded_actions":actions.size(),
@@ -180,6 +208,12 @@ func choose_gallery_match() -> bool:
 func wait_paint(point: Vector2i, material: int) -> bool:
 	return await until(func() -> bool: return not wb.paint_editor.busy() and not host.simulation_worker.paint_state().get("legacy_busy",false) and host.image.get_pixel(point.x,point.y).r8==material,"ordinary native edit acknowledged")
 
+func edit_cell(point: Vector2i, material: int, label: String) -> bool:
+	var before:=int(wb.paint_editor.completed_actions)
+	if not check(wb.paint_editor.commit_cells(PackedInt32Array([point.x,point.y,material]),label),label+" admitted through ordinary manual history"): return false
+	if not await wait_paint(point,material): return false
+	return check(wb.paint_editor.completed_actions==before+1 and wb.paint_editor.last_receipt.get("status")=="completed",label+" has an acknowledged native edit receipt")
+
 func verify_next_part_route() -> void:
 	var region:=Rect2i(64,64,384,384)
 	for index: int in 4: panel.area_fields[index].value=Compiler.rect_array(region)[index]
@@ -189,16 +223,28 @@ func verify_next_part_route() -> void:
 	if not choose_gallery_match(): return
 	check(panel._next_part_result.scan_cells<=262144 and panel._next_part_result.attempts<=32,"next-part matching stays within its finite scan envelope")
 	check(panel.next_parts_summary.text.contains("UNAPPROVED"),"library suggestions explicitly carry no native approval")
+	var before_review: Dictionary=await wb.capture_batch_source(region)
+	var review_done: Array=[false]
+	var review:=func() -> void:
+		await panel.review_next_part_match()
+		review_done[0]=true
+	review.call()
+	check(panel.authoring_busy() and panel.workflow_heading.text.contains("Rechecking"),"explicit match review exposes its native recapture state")
+	panel.stop_all()
+	await until(func() -> bool: return review_done[0] and not panel.authoring_busy(),"cancelled match inspection retires")
+	check(panel._next_part_result.is_empty() and (await wb.capture_batch_source(region)).config.source_cells==before_review.config.source_cells,"cancelled match recapture retires suggestions with zero native writes")
+	await panel.inspect_next_parts()
+	if not choose_gallery_match(): return
 	var plan_hash:=Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())
-	wb.applied.brush=0
-	check(wb.paint(Vector2i(70,70),58),"separate deliberate native edit challenges the inspected suggestions")
-	await wait_paint(Vector2i(70,70),58)
+	if not await edit_cell(Vector2i(70,70),58,"separate deliberate native edit challenges the inspected suggestions"): return
 	await panel.review_next_part_match()
 	check(panel._next_part_result.is_empty(),"stale suggested source cannot silently become a snap proposal")
 	check(Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())==plan_hash,"stale match does not replace the reusable plan")
 	check(wb.paint_editor.undo(),"ordinary Undo reverses the deliberate source challenge")
 	await wait_paint(Vector2i(70,70),0)
 	await panel.inspect_next_parts()
+	var restored:=panel.next_parts.get_selected_items()
+	check(not restored.is_empty() and panel._next_part_result.matches[restored[0]].module_id=="asymmetric-cable-gallery" and panel._next_part_result.matches[restored[0]].source_connector=="west-deck","fresh search restores the owner's selected compatible part without preserving old authority")
 	if not choose_gallery_match(): return
 	var before: Dictionary=await wb.capture_batch_source(region)
 	await panel.review_next_part_match()
@@ -216,15 +262,33 @@ func verify_next_part_route() -> void:
 	assembly_scenarios.append({"recipe":"native-next-part-gallery","construction_approvals":1,"changed_cells":[last.changed_cells],
 		"contact_cells":[4],"model_requests":provider_requests,"native_result_sha256":last.result_sha256})
 	adversarial.append({"case":"stale-next-part-inspection","native_writes_from_match":0,"recovery":"Undo deliberate edit, inspect fresh native targets and review again"})
+	await panel.inspect_snap_targets()
+	var west:=-1
+	for index: int in panel._snap_inventory.get("targets",[]).size():
+		var target: Dictionary=panel._snap_inventory.targets[index]
+		if target.get("module_id")=="twin-bearing-truss" and target.id=="west-deck": west=index; break
+	if not check(west>=0,"fresh inspection retains the span's unused western continuation face"): return
+	panel.target_connector.select(west)
+	panel._describe_snap_target()
+	await panel.find_next_parts()
+	if not check(not panel._next_part_result.get("matches",[]).is_empty(),"unused native face offers another fitting continuation"): return
+	var actions_before:=int(wb.paint_editor.completed_actions)
+	var plan_before:=Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())
+	wb.applied.brush=0
+	if not check(wb.paint(Vector2i(70,72),58),"legacy native mutation deliberately challenges the lightweight inspection fence"): return
+	if not await wait_paint(Vector2i(70,72),58): return
+	check(wb.paint_editor.completed_actions==actions_before,"legacy mutation is outside ordinary manual-action observation")
+	check(panel.session.inspection_view().get("stale",false),"native revision fence labels legacy-mutated inspection as stale")
+	await panel.review_next_part_match()
+	check(panel._next_part_result.is_empty() and Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())==plan_before,"actual review recapture refuses a legacy source change without replacing the retained proposal")
+	adversarial.append({"case":"legacy-native-source-change","native_writes_from_match":0,"recovery":"fresh native inspection required; no manual Undo history is invented"})
 
 func verify_native_conflicts() -> void:
 	if not await reset_blank(): return
 	configure_recipe(0)
 	panel.propose_assembly_recipe()
 	if not await preview_and_construct("dependency challenge foundation"): return
-	wb.applied.brush=0
-	check(wb.paint(Vector2i(212,250),0),"deliberate native edit removes a verified dependency cell")
-	await wait_paint(Vector2i(212,250),0)
+	if not await edit_cell(Vector2i(212,250),0,"deliberate native edit removes a verified dependency cell"): return
 	panel._select_next_stage()
 	var before: Dictionary=await wb.capture_batch_source(Rect2i(128,128,256,256))
 	await panel.preview_stage()
@@ -248,9 +312,7 @@ func verify_native_conflicts() -> void:
 	check(panel.session.preview.is_empty() and panel.session.message.to_lower().contains("material"),"invalid native material is refused before construction")
 	stage.materials=[28,58]
 	check(panel._actions().revise(stage).ok,"valid material policy restored for occupancy challenge")
-	wb.applied.brush=0
-	check(wb.paint(Vector2i(212,250),28),"ordinary owner edit installs the occupied Metal control")
-	await wait_paint(Vector2i(212,250),28)
+	if not await edit_cell(Vector2i(212,250),28,"ordinary owner edit installs the occupied Metal control"): return
 	before=await wb.capture_batch_source(Rect2i(128,128,256,256))
 	await panel.preview_stage()
 	check(panel.session.preview.is_empty() and panel.session.stage_state()=="refused","occupied nonreplaceable native material refuses the recipe")

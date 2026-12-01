@@ -10,11 +10,26 @@ const MAX_PARTS := 5
 
 static func descriptions() -> Array:
 	return [
-		{"id":IDS[0],"name":NAMES[0],"stages":3,"extent":[96,116],
+		{"id":IDS[0],"name":NAMES[0],"stages":3,"extent":[96,116],"anchor_offset":[24,100],
+			"module_ids":["stepped-foundation","tapered-pier","bearing-cable-gallery"],
 			"summary":"Foundation → tapered pier → gallery with one required 24-cell bearing. The anchor is the foundation's top-left cell."},
-		{"id":IDS[1],"name":NAMES[1],"stages":5,"extent":[144,120],
+		{"id":IDS[1],"name":NAMES[1],"stages":5,"extent":[144,120],"anchor_offset":[0,104],
+			"module_ids":["stepped-foundation","tapered-pier","twin-bearing-truss"],
 			"summary":"Two foundations → two piers → lattice span with two required 24-cell bearings. The anchor is the western foundation's top-left cell."}
 	]
+
+static func placement_in_region(recipe_id: String, region: Rect2i) -> Dictionary:
+	var index:=IDS.find(recipe_id)
+	if index<0: return _failure("Choose a bounded assembly recipe.")
+	var descriptor: Dictionary=descriptions()[index]
+	var extent:=Vector2i(descriptor.extent[0],descriptor.extent[1])
+	var needed:=Vector2i(maxi(region.size.x,extent.x),maxi(region.size.y,extent.y))
+	if region.size.x<extent.x or region.size.y<extent.y:
+		return {"ok":false,"reason":"This recipe needs at least %d × %d cells; the selected region is %d × %d. Explicitly resize the region or choose a smaller recipe." % [extent.x,extent.y,region.size.x,region.size.y],
+			"needed_size":[needed.x,needed.y],"zero_writes":true}
+	var top_left:=region.position+Vector2i(int((region.size.x-extent.x)/2),int((region.size.y-extent.y)/2))
+	var anchor:=top_left+Vector2i(descriptor.anchor_offset[0],descriptor.anchor_offset[1])
+	return {"ok":true,"anchor":[anchor.x,anchor.y],"bounds":Compiler.rect_array(Rect2i(top_left,extent)),"zero_writes":true}
 
 static func _failure(reason: String) -> Dictionary:
 	return {"ok":false,"reason":reason,"zero_writes":true}
@@ -26,6 +41,7 @@ static func _stage(library: RefCounted, module_id: String, instance: String, ori
 		region: Rect2i, previous: Array, bindings: Array, title: String) -> Dictionary:
 	var module: Dictionary=library.get_module(module_id)
 	var stage := Compiler.stage_defaults(instance,region)
+	stage.title=title
 	stage.intent=title
 	stage.depends_on=previous.duplicate()
 	stage.materials=[28,58]
