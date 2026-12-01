@@ -109,6 +109,13 @@ Dictionary CyberNativeCellWorld::native_failure_status() const {
 }
 
 void CyberNativeCellWorld::_bind_methods() {
+    ClassDB::bind_method(D_METHOD("mechanical_terrain_command","request"), &CyberNativeCellWorld::mechanical_terrain_command);
+    ClassDB::bind_method(D_METHOD("mechanical_terrain_snapshot","origin","size"), &CyberNativeCellWorld::mechanical_terrain_snapshot);
+    ClassDB::bind_method(D_METHOD("mechanical_terrain_probe","from","to"), &CyberNativeCellWorld::mechanical_terrain_probe);
+    ClassDB::bind_method(D_METHOD("mechanical_cargo_state"), &CyberNativeCellWorld::mechanical_cargo_state);
+    ClassDB::bind_method(D_METHOD("mechanical_restore_cargo","state"), &CyberNativeCellWorld::mechanical_restore_cargo);
+    ClassDB::bind_method(D_METHOD("mechanical_refresh_coupling"), &CyberNativeCellWorld::mechanical_refresh_coupling);
+    ClassDB::bind_method(D_METHOD("mechanical_prepare_occupancy","states","geometry","owners","session","epoch"), &CyberNativeCellWorld::mechanical_prepare_occupancy);
     ClassDB::bind_method(D_METHOD("get_material_audition_state"), &CyberNativeCellWorld::get_material_audition_state);
     ClassDB::bind_method(D_METHOD("apply_material_audition", "request"), &CyberNativeCellWorld::apply_material_audition);
     ClassDB::bind_method(D_METHOD("diagnostic_reset", "options"), &CyberNativeCellWorld::diagnostic_reset);
@@ -508,6 +515,9 @@ Dictionary CyberNativeCellWorld::get_default_demo_identity() const {
 }
 
 void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
+    mechanical_terrain_.reset();
+    mechanical_last_request_ = 0;
+    mechanical_cargo_import_allowed_ = false;
     diagnostic_fixture_ = false;
     body_diagnostics_.reset();
     displacement_gain_ = kBodyDisplacementReactionImpulse;
@@ -519,6 +529,7 @@ void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
 
 bool CyberNativeCellWorld::simulation_tick() {
     if (world_ == nullptr || world_->has_failed()) return false;
+    mechanical_cargo_import_allowed_ = false;
     const auto start = std::chrono::steady_clock::now();
     bool succeeded = false;
     try {
@@ -975,6 +986,12 @@ void CyberNativeCellWorld::accumulate_boundary_pressure() {
             }
             ++observations_[body_id].contacts;
             if (workbench_ && cybersand::MaterialRules::supports_granular_load(material)) continue;
+            // A hydro-enabled mechanical owner receives displaced-volume
+            // buoyancy and wet-surface resistance once in its physical row.
+            // Retain actual overlap displacement; suppress only the old Water
+            // boundary-pressure approximation for this opted-in owner.
+            if (material == cybersand::Material::Water && workbench_ &&
+                workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.enabled) continue;
             const Vector2 normal{-static_cast<double>(direction.x),
                                  -static_cast<double>(direction.y)};
             const auto impulse = normal * boundary_gain_ * density_scale(material, 0.01) *
@@ -1987,8 +2004,15 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         if (extent_value.get_type() != Variant::VECTOR2I)
             throw std::invalid_argument("diagnostic extent must be Vector2i");
         const Vector2i extent = extent_value;
-        if (extent.x < 64 || extent.y < 64 || extent.x > 2048 || extent.y > 2048)
-            throw std::invalid_argument("diagnostic extent outside 64..2048");
+        if (options.has("mechanical_world") && options["mechanical_world"].get_type() != Variant::BOOL)
+            throw std::invalid_argument("mechanical_world must be boolean");
+        const bool mechanical_world = options.get("mechanical_world",false);
+        const auto maximum_width = mechanical_world ? 8192 : 2048;
+        if (extent.x < 64 || extent.y < 64 || extent.x > maximum_width || extent.y > 2048 ||
+            static_cast<std::int64_t>(extent.x)*extent.y > 16'777'216)
+            throw std::invalid_argument("extent outside admitted diagnostic/mechanical canvas");
+        auto mechanical_owner = mechanical_world
+            ? std::make_unique<cybersand::MechanicalTerrain>() : nullptr;
         if (options.has("wave_flow") && options["wave_flow"].get_type() != Variant::BOOL)
             throw std::invalid_argument("wave_flow must be boolean");
         if (options.has("wave_substeps") && options["wave_substeps"].get_type() != Variant::INT)
@@ -2096,6 +2120,9 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         ++liquid_policy_session_generation_;
         body_diagnostics_ = std::move(diagnostics);
         diagnostic_fixture_ = true;
+        mechanical_terrain_ = std::move(mechanical_owner);
+        mechanical_last_request_ = 0;
+        mechanical_cargo_import_allowed_ = mechanical_world;
         worker_threads_ = config.worker_threads;
         displacement_gain_ = displacement; boundary_gain_ = boundary;
         contact_gain_ = contact; impulse_cap_ = cap; density_limit_ = density;
@@ -3040,7 +3067,10 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "pressure_optimization_inspection.inc"
 
 #include "workbench_granular_coupling.inc"
+#include "workbench_hydromechanics.inc"
 #include "water_spray_coupling.inc"
 #include "material_audition_adapter.inc"
+
+#include "pixeltanks_terrain_adapter.inc"
 
 }  // namespace godot

@@ -548,7 +548,8 @@ public:
     }
     [[nodiscard]] std::vector<std::uint8_t> save_physical_state() const;
     [[nodiscard]] static std::unique_ptr<World> restore_physical_state(
-        const WorldConfig& execution, std::span<const std::uint8_t> bytes);
+        const WorldConfig& execution, std::span<const std::uint8_t> bytes,
+        bool transient_granular_arrivals = false);
 
     [[nodiscard]] std::size_t dirty_chunk_count() const noexcept;
     [[nodiscard]] std::vector<DirtyChunk> take_dirty_chunks();

@@ -1,0 +1,101 @@
+name: PixelTanks development witnesses
+on:
+  push:
+    branches: [integration/pixeltanks-genesis-001]
+    paths:
+      - 'godot/scripts/pixeltanks/**'
+      - 'godot/tests/pixeltanks/**'
+      - 'native/include/cybersand/mechanical_terrain.hpp'
+      - 'native/tests/test_mechanical_terrain.cpp'
+      - 'native/include/cybersand/hydromechanics.hpp'
+      - 'native/tests/test_hydromechanics.cpp'
+      - 'tools/pixeltanks/devcheck.py'
+      - 'tools/pixeltanks/windows_observation.py'
+      - '.github/workflows/pixeltanks-development.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pixeltanks-development-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+jobs:
+  native:
+    name: Conservative terrain native witnesses
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Native conservation and sanitizer witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider.json
+          g++-13 -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/test_hydromechanics.cpp -o evidence/hydromechanics
+          evidence/hydromechanics 2>&1 | tee evidence/hydromechanics.log
+          make CXX=g++-13 pixeltanks-terrain-test 2>&1 | tee evidence/terrain-native.log
+          make CXX=g++-13 pixeltanks-terrain-sanitize 2>&1 | tee evidence/terrain-sanitize.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixeltanks-development-native-${{ github.sha }}-${{ github.run_id }}
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: error
+  mechanics:
+    name: Parser and bare Rapier mechanisms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Pinned engine and retained parse dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include='godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so,godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+      - name: Parser and physical mechanism tests
+        shell: bash
+        run: python3 tools/pixeltanks/devcheck.py --godot "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixeltanks-development-mechanics-${{ github.sha }}-${{ github.run_id }}
+          path: evidence/development/
+          retention-days: 30
+          if-no-files-found: error
+
+  windows_observer:
+    name: Windows engine-child resource observer
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Observe an allocated and CPU-active child
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
+          python tools/pixeltanks/windows_observation.py --self-test | Tee-Object evidence/windows-observer.json
+          if ($LASTEXITCODE -ne 0) { throw 'Windows descendant observation failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixeltanks-windows-observer-${{ github.sha }}-${{ github.run_id }}
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: error
