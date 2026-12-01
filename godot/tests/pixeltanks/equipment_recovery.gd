@@ -289,6 +289,19 @@ func _hook_lifecycle() -> void:
 	_check(int(equipment.refresh_observation().joint_count)==initial_joints,"reopening retires the live external pin")
 	_check(is_instance_valid(payload) and payload.is_inside_tree(),"reopening preserves independent payload ownership")
 	_check(equipment.attach_grapple(),"released continuation payload remains physically attachable")
+	# A topology refresh may include the currently held independent load.
+	var held_assembly: Array[RigidBody2D] = [chassis]
+	held_assembly.append_array(equipment.bodies())
+	held_assembly.append(payload)
+	equipment.exclude_assembly_bodies(held_assembly)
+	_check(payload.get_rid() in equipment._excluded and payload in hook.get_collision_exceptions(),
+		"held load may be excluded during an assembly topology refresh")
+	equipment.detach_grapple()
+	held_assembly.erase(payload)
+	equipment.exclude_assembly_bodies(held_assembly)
+	_check(payload.get_rid() not in equipment._excluded and payload not in hook.get_collision_exceptions(),
+		"replacement membership clears released-load ray and physical exclusions")
+	_check(equipment.attach_grapple(),"released load is physically reacquired after a topology refresh")
 	owner.remove_child(payload)
 	equipment.advance({},DT)
 	_check(not bool(equipment.refresh_observation().grapple_attached),"leaving the scene releases payload attachment")
@@ -296,6 +309,43 @@ func _hook_lifecycle() -> void:
 	_check(int(equipment.refresh_observation().joint_count)==initial_joints,"removed payload leaves no owned hook constraint")
 	_check(is_instance_valid(payload),"equipment never destroys externally owned payload")
 	payload.free()
+	bridge.shutdown()
+	# Actual destruction while hooked differs from mere scene removal.
+	# The external owner then readmits its surviving body roster.
+	var doomed: RigidBody2D = _body(owner,Equipment._pose(hook).origin+Vector2(0.0,10.0),Vector2(6.0,6.0),1.0)
+	bodies = [chassis]
+	bodies.append_array(equipment.bodies())
+	bodies.append(doomed)
+	bridge = Bridge.new()
+	_check(bridge.initialize(owner.get_world_2d().space,bodies,sizes)==OK,"replacement live hook roster admitted")
+	bridge.step()
+	admitted.clear()
+	admitted.append(doomed)
+	equipment.set_grapple_targets(admitted)
+	_check(equipment.attach_grapple(),"independent payload is hooked immediately before actual destruction")
+	doomed.free()
+	equipment.advance({},DT)
+	_check(not is_instance_valid(doomed) and not bool(equipment.refresh_observation().grapple_attached),
+		"destroying the live payload releases the weakly owned attachment")
+	_check(equipment.attached_payload_bodies().is_empty() and int(equipment.refresh_observation().joint_count)==initial_joints,
+		"destroyed payload leaves neither membership nor an owned lifting pin")
+	bridge.shutdown()
+	bodies = [chassis]
+	bodies.append_array(equipment.bodies())
+	var surviving_sizes := PackedVector2Array([Vector2(24.0,8.0)])
+	surviving_sizes.append_array(equipment.body_sizes())
+	bridge = Bridge.new()
+	_check(bridge.initialize(owner.get_world_2d().space,bodies,surviving_sizes)==OK,
+		"surviving machinery resumes with the external owner's reduced body roster")
+	var finite: bool = true
+	for tick: int in range(60):
+		equipment.advance({},DT)
+		bridge.step()
+		for part: RigidBody2D in equipment.bodies():
+			finite = finite and Equipment._pose(part).is_finite() and Equipment._velocity(part).is_finite() and is_finite(Equipment._omega(part))
+	_check(finite and equipment.fault.is_empty(),"machinery remains finite after live payload destruction")
+	rows.append({"case":"destroyed_hook_payload","physical_steps":62,"joint_count":int(equipment.refresh_observation().joint_count),
+		"attachment":bool(equipment.refresh_observation().grapple_attached),"finite":finite})
 	bridge.shutdown()
 	equipment.shutdown()
 	owner.queue_free()

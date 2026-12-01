@@ -1,7 +1,8 @@
 extends SceneTree
 
 # Runs the interactive Crane Load preset through the production native/Rapier
-# runtime. The only fixture action is paused object authoring before tick zero.
+# runtime. Fixture authoring occurs before tick zero and once while the crane
+# holds its load, exercising topology refresh without assigning operating poses.
 const Runtime = preload("res://scripts/pixeltanks/pixeltanks_runtime.gd")
 const Experiments = preload("res://scripts/pixeltanks/pixeltanks_experiments.gd")
 const Equipment = preload("res://scripts/pixeltanks/pixeltanks_equipment.gd")
@@ -44,6 +45,8 @@ func _run() -> void:
 	var initial_count: int = int(runtime.observation().body_count)
 	var initial_joints: int = int(runtime.equipment.refresh_observation().joint_count)
 	var attached: bool = false
+	var topology_refreshed: bool = false
+	var released_load_reacquired: bool = false
 	var detached_after_release: bool = false
 	var payload_before_lift: float = 0.0
 	var payload_after_lift: float = 0.0
@@ -67,6 +70,22 @@ func _run() -> void:
 			detached_after_release = true
 		if tick==359: payload_before_lift = Equipment._pose(payload).origin.y
 		if tick==659: payload_after_lift = Equipment._pose(payload).origin.y
+		if tick==660:
+			_check(bool(equipment.grapple_attached),"topology refresh begins with a physically held load")
+			runtime.set_paused(true)
+			topology_refreshed = runtime.spawn_object("crate",Vector2(400.0,200.0))
+			_check(topology_refreshed,"paused distant object authoring rebuilds the live native/physics roster")
+		if tick==720:
+			_check(not bool(equipment.grapple_attached),"scheduled release clears the live hook after topology refresh")
+			_check(payload.get_rid() not in runtime.equipment._excluded,
+				"runtime release removes the payload from equipment ray exclusions")
+			var collidable: bool = true
+			for part: RigidBody2D in runtime.equipment.bodies():
+				collidable = collidable and payload not in part.get_collision_exceptions()
+			_check(collidable,"runtime release removes apparatus collision exceptions with the payload")
+			released_load_reacquired = runtime.equipment.attach_grapple()
+			_check(released_load_reacquired,"the released load is physically reacquired at its existing pose")
+			runtime.equipment.detach_grapple()
 		if tick>=600 and tick<660:
 			steady_tilt += tilt
 			steady_count += 1
@@ -79,14 +98,15 @@ func _run() -> void:
 	_check(maximum_gap<2.0,"lifting attachment remains geometrically coherent")
 	_check(steady_tilt/maxi(1,steady_count)<0.35,"prepared platform remains within twenty degrees while holding load")
 	_check(detached_after_release,"scheduled release removes lifting attachment")
-	_check(is_instance_valid(payload) and runtime.objects.bodies().size()==1,"released crate remains independently owned in World")
+	_check(is_instance_valid(payload) and runtime.objects.bodies().size()==1+int(topology_refreshed),"released crate and authored topology object remain independently owned in World")
 	_check(int(runtime.equipment.refresh_observation().joint_count)==initial_joints,"release retires exactly the lifting constraint")
-	_check(int(runtime.observation().body_count)==initial_count,"crane operation creates no orphan bodies")
+	_check(int(runtime.observation().body_count)==initial_count+int(topology_refreshed),"crane operation retains exactly the explicitly authored body population")
 	_check(int(runtime.world.get_tick_index())==runtime.tick,"native and physical clocks remain synchronized")
 	data = {"ticks":runtime.tick,"payload_lift_cells":payload_before_lift-payload_after_lift,
 		"max_hook_gap":maximum_gap,"max_chassis_tilt":maximum_tilt,
 		"steady_chassis_tilt":steady_tilt/maxi(1,steady_count),
-		"body_count":initial_count,"checkpoints":checkpoints,
+		"body_count":int(runtime.observation().body_count),"topology_refreshed":topology_refreshed,
+		"released_load_reacquired":released_load_reacquired,"checkpoints":checkpoints,
 		"scope":"actual interactive preset with evolving native World, authored independent heavy crate and unfrozen vehicle"}
 	runtime.close()
 	runtime.free()

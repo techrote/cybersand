@@ -268,6 +268,33 @@ func _run() -> void:
 			var timing_summary: Dictionary = {}
 			if not timings.is_empty():
 				timing_summary = {"samples":timings.size(),"p50_ms":timings[int((timings.size()-1)*0.50)],"p95_ms":timings[int((timings.size()-1)*0.95)],"p99_ms":timings[int((timings.size()-1)*0.99)]}
+			# Retain the initial 2,400-tick comparison above, then continue the same
+			# actual drive through later terrain. Progress is evidence, not a
+			# promise that one crawler can clear every authored challenge.
+			var exploration_start: Vector2 = runtime.observation().position
+			var tail_start: Vector2 = exploration_start
+			var furthest_x: float = exploration_start.x
+			var exploration_timings: Array[float] = []
+			for extension_tick: int in range(4800):
+				if extension_tick==4200: tail_start = runtime.observation().position
+				var continued: Dictionary = runtime.step({"drive":0.8,"brace":true},true)
+				if runtime.failed: break
+				semantic_ticks += 1
+				exploration_timings.append(float(continued.step_ms))
+				furthest_x = maxf(furthest_x,continued.position.x)
+				if extension_tick%1200==1199:
+					print("PIXELTANKS_EXPLORATION_PROGRESS ",extent," tick=",runtime.tick," position=",continued.position)
+			expect(exploration_timings.size()==4800 and not runtime.failed,"later principal route completes 4,800 further physical steps")
+			var exploration_end: Vector2 = runtime.observation().position
+			exploration_timings.sort()
+			var exploration: Dictionary = {"steps":exploration_timings.size(),"start":exploration_start,
+				"end":exploration_end,"furthest_x":furthest_x,"extension_distance":exploration_end.x-exploration_start.x,
+				"last_600_tick_distance":exploration_end.x-tail_start.x,"final_velocity":runtime.observation().velocity,
+				"scope":"same uninterrupted unassisted runtime; unfinished routes and terminal stalls are recorded"}
+			if not exploration_timings.is_empty():
+				exploration["step_p50_ms"] = exploration_timings[int((exploration_timings.size()-1)*0.50)]
+				exploration["step_p95_ms"] = exploration_timings[int((exploration_timings.size()-1)*0.95)]
+				exploration["step_p99_ms"] = exploration_timings[int((exploration_timings.size()-1)*0.99)]
 			runtime.set_view(Rect2i(extent-Vector2i(512,288),Vector2i(512,288)))
 			expect(runtime.refresh_render(true),"far-edge large-world render crop succeeds")
 			expect(runtime.view.end == extent,"camera reaches principal canvas far boundary")
@@ -289,7 +316,7 @@ func _run() -> void:
 			if saved_file != null:
 				timing_summary["continuation_bytes"] = saved_file.get_length()
 				saved_file.close()
-			rows.append({"case":"principal_world","extent":str(extent),"construction_and_drive_ms":(Time.get_ticks_usec()-world_start)/1000.0,"timings":timing_summary,"remote_support":{"supported_tail_ticks":supported_tail_ticks,"trace":remote_trace},"distance":runtime.observation().position.x-drive_origin.x,"state":runtime.observation(),"scope":"construction, 2640 actual coupled ticks, selected drive, remote support, distant crop and complete continuation; not complete traversal"})
+			rows.append({"case":"principal_world","extent":str(extent),"construction_and_drive_ms":(Time.get_ticks_usec()-world_start)/1000.0,"timings":timing_summary,"exploration":exploration,"remote_support":{"supported_tail_ticks":supported_tail_ticks,"trace":remote_trace},"distance":runtime.observation().position.x-drive_origin.x,"state":runtime.observation(),"scope":"construction, 7440 actual coupled ticks, 7200 uninterrupted drive ticks, remote support, distant crop and complete continuation; not complete traversal"})
 		runtime.close()
 		runtime.free()
 		await process_frame
