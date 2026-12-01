@@ -96,6 +96,32 @@ class WindowsCoverageTests(unittest.TestCase):
     def verify(self):
         return subject.verify(self.root, SOURCE, "123", "1", 2, expected=self.expected)
 
+    def test_selected_mixed_attempt_reports_reject_wrong_attempt_and_source(self):
+        receipt = {"shards": {}}
+        for index in range(2):
+            attempt = "1" if index == 0 else "2"
+            name = f"windows-godot-headless-{index}-123-{attempt}"
+            original = self.root / f"shard-{index}"
+            original.rename(self.root / name)
+            path = self.root / name / "windows-execution.json"
+            value = json.loads(path.read_text())
+            value["run_attempt"] = attempt
+            path.write_text(json.dumps(value))
+            receipt["shards"][str(index)] = {"name": name, "producer_attempt": attempt}
+        def verify():
+            return subject.verify(self.root, SOURCE, "123", "2", 2, expected=self.expected, custody=receipt)
+        self.assertEqual(verify()["unique_case_count"], 3)
+        path = self.root / "windows-godot-headless-0-123-1" / "windows-execution.json"
+        value = json.loads(path.read_text())
+        value["run_attempt"] = "2"
+        path.write_text(json.dumps(value))
+        with self.assertRaisesRegex(ValueError, "wrong run/attempt"):
+            verify()
+        value.update(run_attempt="1", source_commit="b" * 40)
+        path.write_text(json.dumps(value))
+        with self.assertRaisesRegex(ValueError, "wrong source"):
+            verify()
+
     def mutate(self, shard, change):
         path = self.root / f"shard-{shard}" / "windows-execution.json"
         data = json.loads(path.read_text(encoding="utf-8")); change(data)
