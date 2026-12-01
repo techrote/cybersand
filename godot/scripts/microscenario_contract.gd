@@ -7,7 +7,7 @@ const VERSION: int = 2
 const SIDE: int = 1024
 const WORKBENCH_ID := "workbench/blank"
 const WORKBENCH_MAX_SIDE := 2048
-const MATERIAL_COUNT: int = 132
+const MATERIAL_COUNT: int = 186
 const MAX_RECORDS: int = 4096
 # Bound for the interactive Workbench only, never controlled scenarios.
 const WORKBENCH_MAX_RECORDS: int = 32768

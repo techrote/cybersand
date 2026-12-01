@@ -2,7 +2,8 @@
 """Compile explicitly authored metadata into unconsumed, native-parity shadows.
 
 The production headers, policy identities and Godot fallback are deliberately
-not generator outputs. Schema 1 has one explicit input file and no imports,
+not generator outputs. Schema 4 appends nineteen megaflora IDs to the retained
+schema-3 laboratory catalogue; it has one explicit input file and no imports,
 inheritance, family defaults, executable expressions or runtime loader.
 """
 
@@ -25,12 +26,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE = REPO_ROOT / "materials/catalogue/catalogue.json"
 DEFAULT_OUTPUT = REPO_ROOT / "materials/catalogue/generated"
 SCHEMA_ID = "cybersand.material-catalogue.shadow"
-SCHEMA_VERSION = 1
-GENERATOR_VERSION = 1
+SCHEMA_VERSION = 4
+GENERATOR_VERSION = 4
 MANIFEST_VERSION = 1
 GENERATOR_SHA256 = hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
-# Immutable schema-1 registry from the reviewed native source. This is an ID
+# Append-only schema-4 registry; the first 167 names preserve schema 3. This is an ID
 # allocation guard, not the descriptor/parity oracle (which compiles native C++).
 # A later production allocation needs a deliberately versioned admission.
 CURRENT_MATERIAL_NAMES = tuple("""
@@ -51,7 +52,17 @@ firebrick packed-snow rock-salt-block gypsum-board quicklime-block rammed-earth 
 gabion zinc-sheet aluminium-panel magnesium-plate thermite-brick bare-iron gold-leaf brass-panel
 glass-block frosted-glass quartz-crystal uranium-glass sugar-glass wax-block sulfur-block phosphor-panel
 polymer-panel solar-panel carbon-fibre heat-shield-tile
+fuel-gas flammable-vapour ash resin cured-resin aerogel conductive-granules
+nano-feed nano-waste nano-seed morph-gel branchite repair-gel scar-tissue
+synaptech pulse-cell inhibitor-cell grey-goo
+branch-vine tide-kelp shore-creeper bloom-climber lumen-coral mycelium
+living-spore nibblebyte bloomboing lanternsnail coilviper
+crystal-solution wick-fibre reactive-foam edge-weaver memory-mesh nutrient-vein
+broad-oak spire-tree blue-conifer drywood-tree mangrove-tree lattice-tree meadow-grass marsh-reed bramble-shrub climbing-vine carpet-moss giant-kelp floating-fern myco-network tower-fungus fan-coral prism-flora weave-flora lantern-bloom
 """.split())
+
+CURRENT_MATERIAL_COUNT = len(CURRENT_MATERIAL_NAMES)
+SYNTHETIC_MATERIAL_ID = CURRENT_MATERIAL_COUNT
 
 ENUM_DOMAINS = {
     "MaterialState": ["Empty", "Solid", "Powder", "Liquid", "Gas", "Agent"],
@@ -60,6 +71,8 @@ ENUM_DOMAINS = {
         "Ice", "Plant", "Acid", "Stone", "Dust", "Mite", "Oil", "Rocket",
         "Fungus", "Seed", "YieldingLiquid", "Steam", "Gunpowder", "Coal", "Metal",
         "Cement", "Spark", "MoltenGlass", "Foam",
+        "RenaissanceExotic", "LivingPlant", "LivingSpore", "LivingCritter",
+        "ArtisticMatter", "LivingLaboratory", "Megaflora",
     ],
     "DensityMotion": ["None", "Down", "Up"],
     "LateralFlowMode": ["None", "FreeMass", "CellularYield"],
@@ -228,7 +241,7 @@ def _read_json(path: Path, validator: _Validator) -> Any:
 
 
 def _material_records(value: Any, v: _Validator, p: str, isolated: bool) -> list[dict]:
-    count = 133 if isolated else 132
+    count = CURRENT_MATERIAL_COUNT + int(isolated)
     rows = v.array(value, p)
     for i, row in enumerate(rows):
         at = _pointer(p, i)
@@ -254,18 +267,18 @@ def _material_records(value: Any, v: _Validator, p: str, isolated: bool) -> list
     for i, row in enumerate(rows):
         at = _pointer(p, i)
         material_id, name = row["id"], row["name"]
-        if material_id < 132:
+        if material_id < CURRENT_MATERIAL_COUNT:
             if name != CURRENT_MATERIAL_NAMES[material_id]:
                 v.fail(at + "/name", f"immutable ID {material_id} belongs to {CURRENT_MATERIAL_NAMES[material_id]!r}")
             v.equal(row["valid"], material_id != 10, at + "/valid")
-        elif isolated and material_id == 132:
+        elif isolated and material_id == SYNTHETIC_MATERIAL_ID:
             # This deliberately cannot produce or export a production material.
             v.equal(name, "synthetic-powder", at + "/name")
             v.equal(row["state"], 2, at + "/state")
             v.equal(row["kernel"], 1, at + "/kernel")
             v.equal(row["valid"], True, at + "/valid")
         else:
-            v.fail(at + "/id", "unallocated production ID; schema 1 admits only 0..131 (132 requires isolated synthetic mode)")
+            v.fail(at + "/id", f"unallocated production ID; schema 4 admits only 0..{CURRENT_MATERIAL_COUNT - 1} ({SYNTHETIC_MATERIAL_ID} requires isolated synthetic mode)")
         if row["kernel"] == 0 and row["maximum_write_radius"] != 0:
             v.fail(at + "/maximum_write_radius", "inert native kernel requires radius zero", at + "/kernel")
         if row["kernel"] != 0 and row["maximum_write_radius"] == 0:
@@ -285,10 +298,10 @@ def _capability_records(value: Any, v: _Validator, p: str, isolated: bool) -> li
         material_id = v.integer(row["id"], at + "/id", 0, 255)
         for field in CAPABILITY_FIELDS[1:]:
             v.boolean(row[field], at + "/" + field)
-        if material_id == 10 or material_id >= (133 if isolated else 132):
+        if material_id == 10 or material_id >= (CURRENT_MATERIAL_COUNT + int(isolated)):
             for field in CAPABILITY_FIELDS[1:]:
                 v.equal(row[field], False, at + "/" + field)
-        if isolated and material_id == 132:
+        if isolated and material_id == SYNTHETIC_MATERIAL_ID:
             v.equal(row["hard_surface"], False, at + "/hard_surface")
     v.unique(rows, p, ("id",))
     v.array(rows, p, 256)
@@ -302,7 +315,7 @@ def _appearance_records(value: Any, v: _Validator, p: str, isolated: bool) -> li
         v.object(row, at, ("id", "visual_state_source"))
         material_id = v.integer(row["id"], at + "/id", 0, 255)
         v.integer(row["visual_state_source"], at + "/visual_state_source", 0, 2)
-        if material_id == 10 or material_id >= (133 if isolated else 132):
+        if material_id == 10 or material_id >= (CURRENT_MATERIAL_COUNT + int(isolated)):
             v.equal(row["visual_state_source"], 0, at + "/visual_state_source")
     v.unique(rows, p, ("id",))
     v.array(rows, p, 256)
@@ -369,7 +382,7 @@ def _rule_records(value: Any, v: _Validator, p: str, valid_ids: set[int], *, spe
 
 def _identity(value: Any, v: _Validator, p: str, isolated: bool, valid_ids: set[int]) -> dict:
     v.object(value, p, ("allocated_slots", "reserved_ids", "aliases"))
-    v.equal(value["allocated_slots"], 133 if isolated else 132, p + "/allocated_slots")
+    v.equal(value["allocated_slots"], CURRENT_MATERIAL_COUNT + int(isolated), p + "/allocated_slots")
     reserved = v.array(value["reserved_ids"], p + "/reserved_ids", 1)
     v.equal(reserved[0], 10, p + "/reserved_ids/0")
     aliases = v.array(value["aliases"], p + "/aliases")
@@ -515,7 +528,7 @@ def load_catalogue(source: Path = DEFAULT_SOURCE, *, isolated: bool = False) -> 
     appearance = _appearance_records(native["appearance"], v, "/native/appearance", isolated)
     # The isolated material tests explicit classification only; it cannot add
     # production interactions, aliases, family defaults or experimental exports.
-    interactions = _interactions(native["interactions"], v, "/native/interactions", valid_ids - {132})
+    interactions = _interactions(native["interactions"], v, "/native/interactions", valid_ids - {SYNTHETIC_MATERIAL_ID})
 
     participant_ids = {rule[key] for rule in interactions["pairs"] for key in ("first", "second")}
     material_origins = {row["id"]: f"/native/materials/{i}" for i, row in enumerate(native["materials"])}
@@ -581,7 +594,7 @@ def _render_cpp(catalogue: dict) -> bytes:
     native = catalogue["native"]
     interactions = native["interactions"]
     lines = [
-        "// Generated by the schema-1 material catalogue compiler. Do not edit.",
+        "// Generated by the schema-4 material catalogue compiler. Do not edit.",
         "// SHADOW ONLY: native-parity candidate, not a production or fallback definition.",
         "#pragma once", "", "#include <array>", "#include <cstdint>", "#include <string_view>", "",
         "namespace cybersand::material_catalogue_shadow {", "",
@@ -729,6 +742,7 @@ def render_outputs(catalogue: dict) -> dict[str, bytes]:
         "enum_domains": ENUM_DOMAINS,
         "projection_contract": {
             "water_state_a": "active native Water policy normalized_mass; no authored float arithmetic",
+            "memory_mesh_165": "native projection: active state_a -> 255; otherwise state_b latch bit 128 -> 128; otherwise 0",
             "other_state_a": "native uint8 truncation",
             "state_b": "native state_b byte",
             "unknown_id": 0,
@@ -736,7 +750,7 @@ def render_outputs(catalogue: dict) -> dict[str, bytes]:
         "native": native,
     }
     gd = (
-        "# Generated by the schema-1 material catalogue compiler. Do not edit.\n"
+        "# Generated by the schema-4 material catalogue compiler. Do not edit.\n"
         "# SHADOW ONLY: native-parity metadata; not the GDScript fallback's physical definitions.\n"
         "extends RefCounted\n\n"
         f"const SOURCE_SCHEMA_VERSION: int = {SCHEMA_VERSION}\n"
@@ -856,10 +870,10 @@ def compile_catalogue(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help="one explicit schema-1 catalogue JSON file")
+    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help="one explicit schema-4 catalogue JSON file")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="shadow output directory; production paths are forbidden")
     parser.add_argument("--check", action="store_true", help="report artifact drift without writing anything")
-    parser.add_argument("--isolated", action="store_true", help="allow one synthetic ID132 only, with output outside the repository")
+    parser.add_argument("--isolated", action="store_true", help="allow the next unallocated ID as one synthetic powder only, with output outside the repository")
     args = parser.parse_args(argv)
     try:
         changed = compile_catalogue(args.source, args.output, check=args.check, isolated=args.isolated)

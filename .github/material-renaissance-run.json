@@ -1,0 +1,10 @@
+{
+  "schema": "cybersand.material-renaissance.run-request",
+  "schema_version": 1,
+  "mission": "MATERIAL-RENAISSANCE-001",
+  "intent": "qualify-source-matched-material-renaissance",
+  "disposition": "Draft/HOLD",
+  "canonical_defaults_changed": true,
+  "request_sequence": 7,
+  "publish_runtimes": true
+}

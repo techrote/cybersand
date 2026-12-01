@@ -160,7 +160,7 @@ func set_materials(native_materials: Array) -> void:
 	for value: Variant in native_materials:
 		if not value is Dictionary: continue
 		var row: Dictionary = value
-		if not _whole(row.get("id"),0,131): continue
+		if not _whole(row.get("id"),0,185): continue
 		var id: int = int(row.id)
 		if id == 10 or not row.get("valid",false): continue
 		_materials[id] = row.duplicate(true)
@@ -193,12 +193,12 @@ func _scenario_error(value: Dictionary) -> String:
 	for key: String in SCENARIO_FIELDS:
 		if not value.has(key): return "Test recipe is missing %s." % key
 	for key: String in ["first","second"]:
-		if not _whole(value[key],0,131) or int(value[key]) == 10: return "Test recipe %s must be a valid native material ID; reserved ID 10 cannot be placed." % key
+		if not _whole(value[key],0,185) or int(value[key]) == 10: return "Test recipe %s must be a valid native material ID; reserved ID 10 cannot be placed." % key
 	if not _whole(value.seed,0,2147483647): return "Test recipe seed must be an integer in 0..2147483647."
 	if not _whole(value.ticks,1,600): return "Test recipe ticks must be an integer in 1..600."
 	if not _whole(value.workers,1,4) or int(value.workers) not in [1,4]: return "Test recipe workers must be 1 or 4."
 	var id: int = int(_candidate.get("target_id",-1))
-	if id < 1 or id > 131 or id == 10: return "Load a supported existing material candidate before its World recipe."
+	if id < 1 or id > 185 or id == 10: return "Load a supported existing material candidate before its World recipe."
 	if int(value.first) != id and int(value.second) != id: return "Test recipe must place this candidate as the upper dose or lower partner."
 	var partner: int = int(value.second) if int(value.first) == id else int(value.first)
 	if _partner.get_item_index(partner) < 0: return "Test recipe partner is unavailable in the native catalogue."
@@ -240,8 +240,8 @@ func invalidate(reason: String) -> void:
 func _blocked_reason() -> String:
 	if _candidate.is_empty(): return "Duplicate an existing material in the Candidate tab first."
 	var id: int = int(_candidate.get("target_id",-1))
-	if id == 132: return "Synthetic 132 is a descriptor-only fixture. This World backend retains the 132 production slots; use Build + check definition in the Candidate tab."
-	if id < 1 or id > 131 or id == 10: return "Choose a valid existing candidate identity; Empty and reserved ID 10 cannot be candidate templates."
+	if id == 186: return "Synthetic 186 is a descriptor-only fixture. This World backend retains the 186 allocated slots; use Build + check definition in the Candidate tab."
+	if id < 1 or id > 185 or id == 10: return "Choose a valid existing candidate identity; Empty and reserved ID 10 cannot be candidate templates."
 	if _partner.selected < 0: return "Native material choices are unavailable. Reload the native catalogue."
 	return ""
 
@@ -305,7 +305,7 @@ func _decode(grid: Variant, palette: Variant) -> Dictionary:
 	var count: int = width * height
 	if count > MAX_CELLS: return {"error":"Stored-grid preview exceeds 65536 cells."}
 	if int(rect[0]) + width > 2147483647 or int(rect[1]) + height > 2147483647: return {"error":"Stored-grid rectangle exceeds native coordinate bounds."}
-	if not palette is Array or palette.size() != 132: return {"error":"Compiled palette must contain exactly 132 allocated slots."}
+	if not palette is Array or palette.size() != 186: return {"error":"Compiled palette must contain exactly 186 allocated slots."}
 	for colour: Variant in palette:
 		if not colour is Array or colour.size() != 4: return {"error":"Compiled RGBA row is malformed."}
 		for channel: Variant in colour:
@@ -320,7 +320,7 @@ func _decode(grid: Variant, palette: Variant) -> Dictionary:
 	for run: Variant in runs:
 		if not run is Array or run.size() != 5: return {"error":"Stored-grid run must contain length, material, state A, state B and temperature."}
 		if not _whole(run[0],1,count) or offset + int(run[0]) > count: return {"error":"Stored-grid run lengths exceed the declared rectangle."}
-		if not _whole(run[1],0,131) or int(run[1]) == 10: return {"error":"Stored-grid material is invalid or reserved."}
+		if not _whole(run[1],0,185) or int(run[1]) == 10: return {"error":"Stored-grid material is invalid or reserved."}
 		if not _whole(run[2],0,255) or not _whole(run[3],0,255) or not _whole(run[4],-32768,32767): return {"error":"Stored-grid state or temperature is outside its native domain."}
 		var rgba: Array = palette[int(run[1])]
 		for index: int in range(offset,offset + int(run[0])):
@@ -372,7 +372,7 @@ func _receipt_error(world_receipt: Dictionary, expected_digest: String) -> Strin
 			if not _true(native_checks.get(key)): return "%s native qualification did not pass: %s." % [side.capitalize(),key]
 		if not _whole(native.get("requested_workers"),1,4) or int(native.requested_workers) != int(config.workers): return "The %s native worker request differs from the recipe." % side
 		var descriptor: Variant = native.get("descriptor_readback")
-		if not descriptor is Dictionary or not _whole(descriptor.get("id"),1,131) or int(descriptor.id) != int(_candidate.target_id): return "The %s descriptor readback belongs to another material." % side
+		if not descriptor is Dictionary or not _whole(descriptor.get("id"),1,185) or int(descriptor.id) != int(_candidate.target_id): return "The %s descriptor readback belongs to another material." % side
 		for key: String in ["density","viscosity_index"]:
 			if not _whole(descriptor.get(key),0,65535 if key == "density" else 255): return "The %s descriptor %s is malformed." % [side,key]
 		if side == "candidate":
@@ -404,7 +404,7 @@ func _receipt_error(world_receipt: Dictionary, expected_digest: String) -> Strin
 			if not counts is Array or counts.size() != 256: return "The %s %s material counts are malformed." % [side,stage]
 			for id: int in range(counts.size()):
 				if not _whole(counts[id],0,MAX_JSON_INTEGER): return "The %s %s material count is invalid." % [side,stage]
-				if (id == 10 or id >= 132) and int(counts[id]) != 0: return "The %s %s World contains a reserved or unallocated material." % [side,stage]
+				if (id == 10 or id >= 186) and int(counts[id]) != 0: return "The %s %s World contains a reserved or unallocated material." % [side,stage]
 	return ""
 
 func show_receipt(world_receipt: Dictionary, expected_digest: String = "") -> bool:
@@ -485,8 +485,8 @@ func _format_report(stage: String) -> String:
 	var after: Variant = authored.get("material_cells")
 	lines.append("Material cell differences at this stage (whole World, candidate − reference):")
 	var changed: int = 0
-	if before is Array and after is Array and before.size() >= 132 and after.size() >= 132:
-		for id: int in range(132):
+	if before is Array and after is Array and before.size() >= 186 and after.size() >= 186:
+		for id: int in range(186):
 			var delta: int = int(after[id]) - int(before[id])
 			if delta != 0:
 				changed += 1

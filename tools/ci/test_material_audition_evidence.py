@@ -264,7 +264,7 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Windows execution"):
             package.verified_execution(directory, manifest, graphical=True)
 
-    def evidence_fixture(self):
+    def evidence_fixture(self, additional_frames=()):
         """Structurally complete synthetic guard fixture; no process is run."""
         directory = Path(self.temporary.name) / "synthetic evidence"
         directory.mkdir()
@@ -280,7 +280,7 @@ class EvidenceTests(unittest.TestCase):
         png=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",width,height,8,2,0,0,0))
         png+=chunk(b"IDAT",zlib.compress((b"\0"+b"\x80\x90\xa0"*width)*height))+chunk(b"IEND",b"")
         for name in ("current-scene-density","current-scene-1000x650","current-scene-1280x720",
-                     "density-sorter","viscosity-channel","reaction-contact","industrial-loop"):
+                     "density-sorter","viscosity-channel","reaction-contact","industrial-loop", *additional_frames):
             path=directory / "frames" / (name+".png")
             path.write_bytes(png)
             marker["frames"].append({"name":name,"file":path.name,"width":width,"height":height,"sha256":subject.sha(path)})
@@ -309,6 +309,53 @@ class EvidenceTests(unittest.TestCase):
     def test_structurally_complete_fixture_validates_without_execution_claim(self):
         directory,manifest,report=self.evidence_fixture()
         self.assertEqual(package.verified_execution(directory,manifest,graphical=True),report)
+
+    def test_successor_frames_require_an_explicit_exact_extension(self):
+        additions=("material-industrial-bench","material-programmable-garden",
+                   "material-living-terrarium","material-mixed-playground")
+        directory,manifest,report=self.evidence_fixture(additions)
+        with self.assertRaisesRegex(ValueError,"framebuffer evidence is incomplete"):
+            package.verified_execution(directory,manifest,graphical=True)
+        self.assertEqual(package.verified_execution(directory,manifest,graphical=True,
+                                                    additional_frames=additions),report)
+        for expected in (additions[:-1], additions+("unrecorded-scene",)):
+            with self.subTest(expected=expected),self.assertRaisesRegex(ValueError,"framebuffer evidence is incomplete"):
+                package.verified_execution(directory,manifest,graphical=True,additional_frames=expected)
+
+    def test_successor_contract_cannot_remove_legacy_frames_or_accept_missing_new_frames(self):
+        directory,manifest,report=self.evidence_fixture()
+        with self.assertRaisesRegex(ValueError,"framebuffer evidence is incomplete"):
+            package.verified_execution(directory,manifest,graphical=True,additional_frames=("material-industrial-bench",))
+        for invalid in (("industrial-loop",), ("new-scene","new-scene"), ("../frame",), ["new-scene"]):
+            with self.subTest(invalid=invalid),self.assertRaisesRegex(ValueError,"contract is invalid"):
+                package.verified_execution(directory,manifest,graphical=True,additional_frames=invalid)
+
+    def test_successor_still_refuses_missing_legacy_duplicate_extra_and_changed_frames(self):
+        additions=("material-industrial-bench","material-programmable-garden",
+                   "material-living-terrarium","material-mixed-playground")
+        directory,manifest,report=self.evidence_fixture(additions)
+        case=next(case for case in report["cases"] if case["name"]=="test_material_audition")
+        original=copy.deepcopy(case["completion"])
+        changed_frames=(original["frames"][1:], original["frames"]+[original["frames"][-1]],
+                        original["frames"]+[dict(original["frames"][-1],name="unlisted-scene")])
+        for frames in changed_frames:
+            case["completion"]=copy.deepcopy(original)
+            case["completion"]["frames"]=frames
+            log=directory / "test_material_audition.log"
+            log.write_text("MATERIAL_AUDITION_RESULT "+json.dumps(case["completion"])+"\n")
+            case["log_sha256"]=subject.sha(log)
+            subject.write(directory / "test_material_audition.receipt.json",{key:value for key,value in case.items() if key!="name"})
+            subject.write(directory / "frames/native-readback.json",case["completion"])
+            self.refresh_inventory(directory,report)
+            with self.subTest(frames=len(frames)),self.assertRaisesRegex(ValueError,"framebuffer evidence is incomplete"):
+                package.verified_execution(directory,manifest,graphical=True,additional_frames=additions)
+
+    def test_successor_frames_keep_original_pixel_hash_checks(self):
+        additions=("material-industrial-bench",)
+        directory,manifest,report=self.evidence_fixture(additions)
+        (directory / "frames/material-industrial-bench.png").write_bytes(b"changed pixels")
+        with self.assertRaisesRegex(ValueError,"Original Windows evidence changed"):
+            package.verified_execution(directory,manifest,graphical=True,additional_frames=additions)
 
     def test_failed_original_process_cannot_be_promoted_by_summary(self):
         directory,manifest,report=self.evidence_fixture()

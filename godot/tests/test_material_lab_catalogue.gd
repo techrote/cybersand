@@ -31,15 +31,27 @@ func run() -> void:
 		print("MATERIAL_LAB_CATALOGUE: native acceptance unavailable; refusing a false pass")
 		quit(1)
 		return
-	expect(catalogue.materials.size() == 132, "All allocated slots including reserved ID 10 must be visible")
-	expect(catalogue.search("").size() == 132, "Browser silently dropped allocated slots")
+	expect(catalogue.materials.size() == 186, "All allocated slots including reserved ID 10 must be visible")
+	expect(catalogue.search("").size() == 186, "Browser silently dropped allocated slots")
 	expect(catalogue.search("", "Reserved") == [10], "Reserved ID 10 must remain visibly invalid")
-	expect(catalogue.search("3") == [3] and catalogue.search("10") == [10] and catalogue.search("132").is_empty(), "Standalone numeric search must match the exact stable ID")
+	expect(catalogue.search("3") == [3] and catalogue.search("10") == [10] and catalogue.search("167") == [167] and catalogue.search("185") == [185] and catalogue.search("186").is_empty(), "Standalone numeric search must match the exact stable ID")
 	expect(catalogue.profile.pair_rules.size() == 56, "Legacy sparse pair roster changed")
-	expect(catalogue.search("", "Hard surfaces").size() == 101, "Native hard-surface predicate changed")
-	expect(catalogue.search("", "Granular support").size() == 9, "Native granular capability changed")
+	var native_hard: Array[int] = []
+	var native_granular: Array[int] = []
+	var legacy_hard: int = 0
+	var legacy_granular: int = 0
+	for material: Dictionary in catalogue.materials:
+		if material.hard_surface:
+			native_hard.append(int(material.id))
+			if int(material.id) < 132: legacy_hard += 1
+		if material.granular_support:
+			native_granular.append(int(material.id))
+			if int(material.id) < 132: legacy_granular += 1
+	expect(catalogue.search("", "Hard surfaces") == native_hard, "Hard-surface filter must match all actual native capability IDs")
+	expect(catalogue.search("", "Granular support") == native_granular, "Granular-support filter must match all actual native capability IDs")
+	expect(legacy_hard == 101 and legacy_granular == 9, "Renaissance must preserve legacy hard and granular capabilities at IDs 0 through 131")
 	var paintable: int = 0
-	for id: int in range(132):
+	for id: int in range(186):
 		var view: Dictionary = catalogue.inspect(id)
 		expect(view.ok and view.id == id and view.origin == "compiled-native-readback", "Inspector identity/origin mismatch: %s" % id)
 		if view.paintable: paintable += 1
@@ -48,8 +60,8 @@ func run() -> void:
 			expect(entry.has("declared") and entry.has("effective") and not str(entry.get("consumer", "")).is_empty() and entry.has("applicability") and entry.has("editability"), "Missing effective parameter contract %s/%s" % [id, field])
 		view.descriptor["name"] = "MUTATION PROBE"
 		expect(catalogue.materials[id].name != "MUTATION PROBE", "Inspector exposed mutable native-catalogue model storage")
-	expect(paintable == 130, "Paintable roster must exclude Empty and invalid 10")
-	expect(not catalogue.inspect(-1).ok and not catalogue.inspect(132).ok and not catalogue.inspect(256).ok, "Invalid IDs accepted by inspector")
+	expect(paintable == catalogue.materials.size()-2, "Paintable roster must exclude only Empty and invalid 10")
+	expect(not catalogue.inspect(-1).ok and not catalogue.inspect(186).ok and not catalogue.inspect(256).ok, "Invalid IDs accepted by inspector")
 	var sand: Dictionary = catalogue.inspect(2)
 	expect(sand.descriptor.state_name == "Powder" and sand.descriptor.kernel_name == "Sand", "Sand was mislabeled as CellularYield or Solid")
 	for held_field: String in ["Stable material ID", "Physical type", "Movement kernel", "Movable", "Density motion", "Accepts density exchange", "Lateral flow", "Initial state A", "Initial state B", "Kernel write radius", "Thermal / lifecycle", "Procedural flair"]:
@@ -72,9 +84,17 @@ func run() -> void:
 	for id: int in [8, 12, 16]:
 		var entry: Dictionary = row(catalogue.inspect(id), "Viscosity index")
 		expect(str(entry.effective).contains("Ineffective") and str(entry.editability).begins_with("Unsupported"), "Specialized viscosity was exposed as working: %s" % id)
+	for id: int in [135, 142, 144, 149]:
+		var view: Dictionary = catalogue.inspect(id)
+		var entry: Dictionary = row(view, "Viscosity index")
+		expect(entry.editable_in_candidate and entry.effective == view.descriptor.viscosity_index and str(entry.consumer).contains("flow_as_yielding_liquid"), "Admitted exotic viscosity consumer must be visible to the Lab: %s" % id)
+	for id: int in [132, 133, 141, 143, 146, 147, 148]:
+		expect(not row(catalogue.inspect(id), "Viscosity index").editable_in_candidate, "Non-liquid exotic material must not gain a viscosity edit: %s" % id)
 	var glass: Dictionary = catalogue.inspect(36)
 	expect(str(row(glass, "Thermal / lifecycle").effective).contains("four-tick"), "MoltenGlass thermal cadence missing")
-	expect(" ".join(glass.notes).contains("#395"), "Known pending cooling correction was hidden")
+	var glass_notes: String = " ".join(glass.notes)
+	expect(glass_notes.contains("pending cold deadline") and not glass_notes.contains("unmerged repair candidate"), "Inspector must describe the implemented isolated cooling repair")
+	expect(glass_notes.contains("reset the countdown") and glass_notes.contains("Generic yielding rest remains unchanged"), "Cooling repair must retain the mutual-heating and generic-rest limits")
 	var water: Dictionary = catalogue.inspect(3)
 	expect(not water.solver.observed and str(water.solver.applicability).contains("not observed"), "Compiled default was misrepresented as applied World policy")
 	expect(not row(water, "Viscosity index").editable_in_candidate and str(row(water, "Viscosity index").editability).contains("Read-only"), "Water descriptor viscosity must not be advertised as an editable Lab v1 field")

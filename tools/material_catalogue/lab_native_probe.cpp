@@ -179,15 +179,16 @@ int main(int argc, char** argv) {
     const auto target_id = number(argv[3]);
     const auto roll = number(argv[4]);
     require(candidate_id < shadow::kMaterialDefinitions.size(), "Candidate descriptor is absent");
-    require(cybersand::kMaterialDefinitions.size() == 132U, "Production registry changed");
-    require(!cybersand::valid_material(10U) && !cybersand::valid_material(132U), "Reserved/new production identities changed");
+    require(cybersand::kMaterialDefinitions.size() == 186U, "Production registry changed");
+    require(!cybersand::valid_material(10U) && !cybersand::valid_material(186U), "Reserved/new production identities changed");
+    require(cybersand::valid_material(167U) && cybersand::valid_material(185U), "Megaflora production identity missing");
     const auto compiled = descriptor(candidate_id);
     const auto& cap = shadow::kCapabilities[candidate_id];
     require(compiled.valid && cap.valid, "Candidate validity was not compiled");
     require(compiled.density == shadow::kMaterialDefinitions[candidate_id].density, "Native descriptor conversion lost density");
     require(compiled.rgba == shadow::kMaterialDefinitions[candidate_id].rgba, "Native descriptor conversion lost appearance bytes");
     require(shadow::kVisualStateSources[candidate_id] <= 2U, "Unsupported visual projection");
-    if (candidate_id == 132U) {
+    if (candidate_id == 186U) {
         require(!cap.hard_surface, "Synthetic powder inherited a hard-surface identity");
         require(compiled.kernel == cybersand::RuleKernel::Sand && compiled.state == cybersand::MaterialState::Powder,
                 "Synthetic fixture changed its qualified mechanism");

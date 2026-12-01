@@ -62,7 +62,8 @@ uniform vec2 vapour_trail_origin_px = vec2(0.0);
 // cells. Zero retains the original view-sized convention for isolated users.
 uniform vec2 vapour_trail_size_px = vec2(0.0);
 uniform float vapour_trail_strength = 0.0;
-// Last valid material ID; mirrors CyberMaterialAppearanceLut.MATERIAL_COUNT - 1.
+// Upper bound of the original building catalogue. Renaissance materials use
+// their own bounded finishes and must not enter building extent/relief probes.
 const int LAST_MATERIAL_ID = 131;
 
 float presentation_time() {
@@ -1025,6 +1026,197 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	return colour;
 }
 
+// New industrial/nanomatter IDs retain distinct hues and obey the exact native
+// projection semantics. Zero is a valid persistent state for FuelGas, Aerogel,
+// NanoSeed, RepairGel, ScarTissue and InhibitorCell, never an expired lifetime.
+// Fixed arithmetic only; no extra texture sample or per-material neighbour scan.
+vec4 apply_exotic_material_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	float grain = cheap_hash(pixel + vec2(float(id) * 2.3, 17.0));
+	float t = presentation_time();
+	if (id == 132 || id == 133) {
+		float drift = id == 132 ? t * 0.22 : -t * 0.10;
+		float billow = value_noise(pixel / 6.0 + vec2(t * 0.06, drift));
+		float rim = 1.0 - triangle_wave(billow * 2.4);
+		colour.rgb *= 0.79 + billow * 0.24;
+		colour.rgb += (id == 132 ? vec3(0.14, 0.09, 0.025) : vec3(0.10, 0.035, 0.12)) * rim;
+		colour.a *= 0.46 + billow * 0.42;
+	} else if (id == 134 || id == 139 || id == 140) {
+		float clump = cheap_hash(floor(pixel / 2.0) + vec2(float(id)));
+		colour.rgb *= 0.80 + grain * 0.15 + clump * 0.12;
+		if (id == 139) colour.rgb += vec3(0.10, 0.08, 0.025) * step(0.88, grain);
+	} else if (id == 135 || id == 136) {
+		float wet = id == 135 ? clamp(condition * 255.0 / 64.0, 0.0, 1.0) : 0.0;
+		float ribbon = value_noise(pixel / vec2(5.0, 9.0) + vec2(t * wet * 0.04, 0.0));
+		colour.rgb *= 0.86 + ribbon * 0.20;
+		colour.rgb += vec3(0.16, 0.10, 0.025) * smoothstep(0.62, 0.82, ribbon) * (0.35 + wet * 0.65);
+		if (id == 136) colour = apply_burn(colour, pixel, condition);
+	} else if (id == 137) {
+		float pore = cheap_hash(floor(pixel / 2.0) + vec2(37.0, 8.0));
+		colour.rgb *= 0.82 + pore * 0.16;
+		colour.rgb += vec3(0.10, 0.16, 0.18) * step(0.76, grain);
+		colour.a *= 0.74 + pore * 0.20;
+	} else if (id == 138) {
+		float charge = clamp(condition * 255.0 / 24.0, 0.0, 1.0);
+		float facet = triangle_wave((pixel.x + pixel.y * 1.3) / 3.0);
+		colour.rgb *= 0.84 + grain * 0.13 + facet * 0.12;
+		colour.rgb += vec3(0.05, 0.22, 0.32) * charge;
+	} else if (id == 141 || id == 143) {
+		float energy = id == 141 ? 0.0 : clamp(condition * 255.0 / 24.0, 0.0, 1.0);
+		colour.rgb *= 0.86 + grain * 0.12;
+		colour.rgb = mix(colour.rgb, vec3(0.70, 0.97, 0.66), energy * 0.34);
+		if (id == 141) colour.rgb += vec3(0.10, 0.12, 0.06);
+	} else if (id == 142 || id == 144 || id == 149) {
+		float fold = value_noise(pixel / 6.0 + vec2(t * 0.06, -t * 0.035));
+		float skin = smoothstep(0.62, 0.82, fold);
+		colour.rgb *= 0.80 + fold * 0.22;
+		colour.rgb += (id == 149 ? vec3(0.15, 0.10, 0.20) : vec3(0.10, 0.22, 0.20)) * skin;
+	} else if (id == 145) {
+		float weave = triangle_wave((pixel.x + pixel.y) / 3.0)
+			* triangle_wave((pixel.x - pixel.y) / 4.0);
+		colour.rgb *= 0.82 + weave * 0.25;
+	} else if (id == 146 || id == 147) {
+		int phase = int(floor(condition * 255.0 + 0.5));
+		bool firing = id == 146 ? phase > 0 : phase >= 23;
+		colour.rgb *= 0.88 + grain * 0.08;
+		if (firing) colour.rgb += id == 146 ? vec3(0.08, 0.30, 0.34) : vec3(0.24, 0.14, 0.04);
+	} else if (id == 148) {
+		float band = triangle_wave((pixel.x - pixel.y) / 4.0);
+		colour.rgb *= 0.76 + band * 0.22;
+	}
+	return colour;
+}
+
+// Renaissance flora project morphology, not burn/charge. Only bit 6 marks an
+// accent; bit 7 is horizontal orientation and must never brighten or scorch a
+// left-facing specimen. This finish shades real occupied cells only: fruiting
+// bodies and pollen remain native material, not decorative Empty-cell sprites.
+vec4 apply_living_material_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	float grain = cheap_hash(pixel + vec2(float(id) * 3.7, 41.0));
+	if (id >= 150 && id <= 155) {
+		int morphology = int(floor(condition * 255.0 + 0.5));
+		int phase = morphology & 31;
+		bool accent = (morphology & 64) != 0;
+		float vein = 0.88 + float(phase % 3) * 0.045 + grain * 0.055;
+		if (id == 150) { // lime tips against a deeper branching stem
+			colour.rgb *= vein;
+			if (accent) colour.rgb = mix(colour.rgb, vec3(0.72, 0.88, 0.32), 0.56);
+		} else if (id == 151) { // blue-green ribbon and pale leaf edges
+			colour.rgb *= 0.92 + grain * 0.10;
+			if (accent) colour.rgb = mix(colour.rgb, vec3(0.52, 0.90, 0.66), 0.58);
+		} else if (id == 152) { // ochre-green runner, small fresh upright leaves
+			colour.rgb *= vein;
+			if (accent) colour.rgb = mix(colour.rgb, vec3(0.83, 0.91, 0.40), 0.55);
+		} else if (id == 153) { // green attachment stem; native accent cells bloom
+			colour.rgb = accent
+				? mix(colour.rgb, vec3(1.0, 0.63, 0.83), 0.52)
+				: vec3(0.20, 0.48, 0.29) * vein;
+			if (accent && phase % 2 == 0) colour.rgb += vec3(0.12, 0.08, 0.025);
+		} else if (id == 154) { // preserve the coral's cyan identity and open tips
+			float breath = 0.97 + 0.03 * sin(presentation_time() * 0.8 + float(phase) * 0.45);
+			colour.rgb *= breath;
+			if (accent) colour.rgb = mix(colour.rgb, vec3(0.80, 1.0, 0.91), 0.52);
+		} else { // pale stalks and lilac caps use the actual fruiting phase
+			colour.rgb *= 0.78 + grain * 0.16;
+			if (accent) {
+				colour.rgb = phase >= 3
+					? mix(vec3(0.68, 0.35, 0.78), vec3(0.93, 0.64, 0.90), grain)
+					: vec3(0.85, 0.80, 0.72) * (0.92 + grain * 0.08);
+			}
+		}
+	} else if (id == 156) { // the real airborne spore remains a readable pale mote
+		colour.rgb = mix(colour.rgb, vec3(1.0, 0.88, 0.95), 0.24);
+	} else {
+	// One-cell species keep their catalogue hues instead of sharing Mite's
+	// full rainbow cycle. Quiet highlights distinguish a grazer, pollinator,
+	// lantern shell and predator without drawing extra occupied pixels.
+	float t = presentation_time();
+	if (id == 157) {
+		colour.rgb *= 0.90 + grain * 0.10;
+		colour.rgb += vec3(0.11, 0.07, 0.015) * (0.5 + 0.5 * sin(t * 1.8 + grain));
+	} else if (id == 158) {
+		float flutter = 0.5 + 0.5 * sin(t * 4.0 + grain * 2.0);
+		colour.rgb = mix(colour.rgb, vec3(1.0, 0.84, 0.95), 0.12 + flutter * 0.16);
+	} else if (id == 159) {
+		colour.rgb = mix(colour.rgb, vec3(1.0, 0.86, 0.57), 0.18 + grain * 0.12);
+	} else if (id == 160) {
+		colour.rgb *= 0.90 + grain * 0.08;
+		colour.rgb += vec3(0.06, 0.09, 0.18) * (0.5 + 0.5 * sin(t * 1.2 + grain * 2.0));
+	}
+	}
+	return colour;
+}
+
+// Laboratory-only finish, using the existing native RG8 state projection.
+vec4 apply_laboratory_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	float grain = cheap_hash(pixel + vec2(37.0, 91.0));
+	if (id == 161) {
+		float facet = 0.5 + 0.5 * sin((pixel.x + pixel.y) * 0.31 + presentation_time() * 0.6);
+		colour.rgb = mix(colour.rgb, vec3(0.65, 0.92, 1.0), facet * 0.10);
+	} else if (id == 162) {
+		float fibre = mod(pixel.x + floor(pixel.y / 7.0), 3.0);
+		colour.rgb *= mix(0.84, 1.08, step(1.0, fibre));
+	} else if (id == 163) {
+		float bubbles = cheap_hash(floor(pixel / 2.0));
+		colour.rgb *= 0.85 + 0.23 * bubbles;
+	} else if (id == 164) {
+		colour.rgb = mix(colour.rgb, vec3(1.0, 0.86, 0.48), 0.22 + grain * 0.12);
+	} else if (id == 165) {
+		// 0 = clear, 128 = remembered, 255 = a real native excitation.
+		float remembered = step(0.25, condition) * (1.0 - step(0.8, condition));
+		float firing = step(0.8, condition);
+		colour.rgb = mix(colour.rgb, vec3(0.95, 0.55, 0.19), remembered * 0.82);
+		colour.rgb = mix(colour.rgb, vec3(0.65, 1.0, 0.98), firing * 0.85);
+	} else if (id == 166) {
+		float packet = clamp(condition * 255.0 / 96.0, 0.0, 1.0);
+		colour.rgb = mix(colour.rgb, vec3(0.85, 0.91, 0.32), packet * 0.65);
+	}
+	return colour;
+}
+
+// MEGAFLORA state_b is morphology, never an age or heat ramp. Only the
+// appended IDs use this projection; earlier material rows retain their finish.
+vec4 apply_megaflora_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	int bits = int(round(condition * 255.0));
+	int role = bits & 7;
+	int phase = bits >> 6;
+	vec3 rgb = vec3(100.0, 160.0, 50.0);
+	if (id <= 172) {
+		vec3 wood = vec3(105.0,69.0,44.0);
+		vec3 leaf = vec3(78.0,158.0,62.0);
+		if (id == 168) { wood=vec3(97.0,74.0,58.0); leaf=vec3(145.0,180.0,82.0); }
+		if (id == 169) { wood=vec3(88.0,79.0,65.0); leaf=vec3(48.0,125.0,113.0); }
+		if (id == 170) { wood=vec3(139.0,111.0,73.0); leaf=vec3(184.0,156.0,62.0); }
+		if (id == 171) { wood=vec3(110.0,77.0,44.0); leaf=vec3(50.0,161.0,96.0); }
+		if (id == 172) { wood=vec3(70.0,100.0,145.0); leaf=vec3(119.0,217.0,193.0); }
+		rgb = role == 5 ? leaf : wood;
+		if (role == 1) rgb *= 0.75;
+		if (role == 4) rgb += vec3(8.0);
+	} else if (id <= 179) {
+		if (id == 173) rgb=vec3(108.0,170.0,42.0);
+		if (id == 174) rgb=(role == 4 || (role == 5 && phase == 3)) ? vec3(172.0,116.0,49.0) : vec3(122.0,158.0,62.0);
+		if (id == 175) {
+			rgb=role == 5 ? vec3(69.0,137.0,58.0) : vec3(116.0,80.0,47.0);
+			if (role == 5 && cheap_hash(pixel + vec2(970.0)) > 0.96875) rgb=vec3(176.0,69.0,115.0);
+		}
+		if (id == 176) rgb=vec3(71.0,143.0,75.0);
+		if (id == 177) rgb=vec3(118.0,157.0,65.0);
+		if (id == 178) rgb=vec3(47.0,132.0,101.0);
+		if (id == 179) rgb=vec3(108.0,177.0,101.0);
+		if (role == 5) rgb.g += 12.0;
+		if (role == 1) rgb=id == 177 ? vec3(75.0,102.0,42.0) : vec3(91.0,66.0,36.0);
+	} else {
+		if (id == 180) rgb=role == 1 ? vec3(129.0,104.0,160.0) : vec3(172.0,140.0,194.0);
+		if (id == 181) rgb=(role == 2 || (role == 5 && phase == 1)) ? vec3(215.0,198.0,157.0) : role == 4 ? vec3(143.0,87.0,132.0) : vec3(209.0,98.0,166.0);
+		if (id == 182) rgb=role == 1 ? vec3(126.0,81.0,94.0) : (role == 4 || role == 5) ? vec3(255.0,176.0,138.0) : vec3(225.0,106.0,109.0);
+		if (id == 183) rgb=role == 5 ? vec3(210.0,250.0,255.0) : vec3(93.0,196.0,220.0);
+		if (id == 184) rgb=role == 5 ? vec3(197.0,244.0,147.0) : ((int(pixel.x) ^ int(pixel.y)) & 4) != 0 ? vec3(82.0,187.0,158.0) : vec3(107.0,153.0,219.0);
+		if (id == 185) rgb=(role == 4 || role == 5) ? vec3(239.0,201.0,117.0) : vec3(96.0,127.0,143.0);
+	}
+	if (role >= 6) rgb *= 0.66;
+	colour.rgb = clamp((rgb + vec3(cheap_hash(pixel + vec2(924.0)) * 12.0 - 6.0))/255.0, vec3(0.0), vec3(1.0));
+	return colour;
+}
+
 vec4 apply_material_flair(
 	vec4 colour,
 	int material_id,
@@ -1032,6 +1224,18 @@ vec4 apply_material_flair(
 	vec2 pixel,
 	float condition
 ) {
+	if (material_id >= 167 && material_id <= 185) {
+		colour = apply_megaflora_finish(colour, material_id, pixel, condition);
+	} else
+	if (material_id >= 161 && material_id <= 166) {
+		colour = apply_laboratory_finish(colour, material_id, pixel, condition);
+	} else
+	if (material_id >= 132 && material_id <= 149) {
+		colour = apply_exotic_material_finish(colour, material_id, pixel, condition);
+	} else
+	if (material_id >= 150 && material_id <= 160) {
+		colour = apply_living_material_finish(colour, material_id, pixel, condition);
+	} else
 	if (flair == 0) {colour = colour;} else
 
 

@@ -228,6 +228,24 @@ material-audition-sanitize: $(BUILD_DIR)/test_material_audition_sanitized
 material-audition-thread-sanitize: $(BUILD_DIR)/test_material_audition_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_material_audition_tsan
 
+# Focused bounded-material suites, each retaining its own native entry point.
+RENAISSANCE_TESTS := quality exotic living persistence
+RENAISSANCE_BINARIES := $(addprefix $(BUILD_DIR)/test_material_renaissance_,$(RENAISSANCE_TESTS))
+RENAISSANCE_SANITIZED := $(addsuffix _sanitized,$(RENAISSANCE_BINARIES))
+.PHONY: material-renaissance-test material-renaissance-sanitize
+
+$(BUILD_DIR)/test_material_renaissance_%: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
+
+$(BUILD_DIR)/test_material_renaissance_%_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
+
+material-renaissance-test: $(RENAISSANCE_BINARIES)
+	@set -e; for binary in $(RENAISSANCE_BINARIES); do ./$$binary; done
+
+material-renaissance-sanitize: $(RENAISSANCE_SANITIZED)
+	@set -e; for binary in $(RENAISSANCE_SANITIZED); do UBSAN_OPTIONS=halt_on_error=1 ./$$binary; done
+
 $(BUILD_DIR)/test_material_baseline: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_baseline.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_material_baseline.cpp -o $@
 
@@ -532,6 +550,7 @@ clean:
 		test_generation_grammar test_generation_grammar_sanitized \
 		test_generation_planes test_generation_planes_sanitized test_paint_fill_planner)
 	rm -f $(GENTEK_SHOWCASE_TEST_BINS) $(GENTEK_SHOWCASE_SANITIZED_BINS)
+	rm -f $(RENAISSANCE_BINARIES) $(RENAISSANCE_SANITIZED)
 	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects
 
 $(BUILD_DIR)/test_generation_typed: $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o $(CORE_HEADERS) native/tests/test_generation_typed.cpp | $(BUILD_DIR)

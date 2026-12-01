@@ -153,6 +153,60 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // solar panel
         VisualStateSource::Zero,   // carbon fibre
         VisualStateSource::Zero,   // heat-shield tile
+        VisualStateSource::Zero, // fuel-gas
+        VisualStateSource::StateA, // flammable-vapour
+        VisualStateSource::Zero, // ash
+        VisualStateSource::StateA, // resin
+        VisualStateSource::StateB, // cured-resin
+        VisualStateSource::Zero, // aerogel
+        VisualStateSource::StateB, // conductive-granules
+        VisualStateSource::Zero, // nano-feed
+        VisualStateSource::Zero, // nano-waste
+        VisualStateSource::Zero, // nano-seed
+        VisualStateSource::StateA, // morph-gel
+        VisualStateSource::StateA, // branchite
+        VisualStateSource::Zero, // repair-gel
+        VisualStateSource::Zero, // scar-tissue
+        VisualStateSource::StateA, // synaptech
+        VisualStateSource::StateB, // pulse-cell
+        VisualStateSource::Zero, // inhibitor-cell
+        VisualStateSource::StateA, // grey-goo
+        VisualStateSource::StateB, // branch-vine
+        VisualStateSource::StateB, // tide-kelp
+        VisualStateSource::StateB, // shore-creeper
+        VisualStateSource::StateB, // bloom-climber
+        VisualStateSource::StateB, // lumen-coral
+        VisualStateSource::StateB, // mycelium
+        VisualStateSource::StateA, // living-spore
+        VisualStateSource::StateA, // nibblebyte
+        VisualStateSource::StateA, // bloomboing
+        VisualStateSource::StateA, // lanternsnail
+        VisualStateSource::StateA, // coilviper
+        VisualStateSource::Zero,   // crystal-solution: local facets are presentation only
+        VisualStateSource::StateA, // wick-fibre: one held Oil cell
+        VisualStateSource::StateB, // reactive-foam: cure age
+        VisualStateSource::StateA, // edge-weaver: remaining construction budget
+        VisualStateSource::StateB, // memory-mesh: custom excitation/latch projection below
+        VisualStateSource::StateA, // nutrient-vein: travelling resource packet
+        VisualStateSource::StateB, // broad-oak structural role
+        VisualStateSource::StateB, // spire-tree structural role
+        VisualStateSource::StateB, // blue-conifer structural role
+        VisualStateSource::StateB, // drywood-tree structural role
+        VisualStateSource::StateB, // mangrove-tree structural role
+        VisualStateSource::StateB, // lattice-tree structural role
+        VisualStateSource::StateB, // meadow-grass structural role
+        VisualStateSource::StateB, // marsh-reed structural role
+        VisualStateSource::StateB, // bramble-shrub structural role
+        VisualStateSource::StateB, // climbing-vine structural role
+        VisualStateSource::StateB, // carpet-moss structural role
+        VisualStateSource::StateB, // giant-kelp structural role
+        VisualStateSource::StateB, // floating-fern structural role
+        VisualStateSource::StateB, // myco-network structural role
+        VisualStateSource::StateB, // tower-fungus structural role
+        VisualStateSource::StateB, // fan-coral structural role
+        VisualStateSource::StateB, // prism-flora structural role
+        VisualStateSource::StateB, // weave-flora structural role
+        VisualStateSource::StateB, // lantern-bloom structural role
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(
@@ -160,6 +214,10 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     const WaterExperimentPolicy& water_policy = WaterExperimentPolicy{}) noexcept {
     const auto index = static_cast<std::size_t>(material);
     if (index >= kVisualStateSources.size()) return 0;
+    // The laboratory mesh has three visible states: unlatched, remembered and
+    // firing. This projection is never written back into authoritative state.
+    if (material == Material::MemoryMesh)
+        return state_a != 0U ? 255U : (state_b & 128U) != 0U ? 128U : 0U;
     switch (kVisualStateSources[index]) {
         case VisualStateSource::StateA:
             return material == Material::Water

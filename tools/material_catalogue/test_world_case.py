@@ -68,7 +68,7 @@ class WorldCaseTests(unittest.TestCase):
 
     def test_rehashed_unsafe_material_and_recipe_are_rejected(self):
         original = self.saved()
-        for key, value in (("first", 10), ("second", 132), ("ticks", 601),
+        for key, value in (("first", 10), ("second", 186), ("ticks", 601),
                            ("seed", True), ("workers", 2), ("ticks", 1.0)):
             with self.subTest(field=key, value=value):
                 document = copy.deepcopy(original)

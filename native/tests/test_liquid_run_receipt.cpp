@@ -10,6 +10,13 @@ using namespace cybersand::receipt;
 using namespace cybersand::setup;
 static_assert(!std::is_constructible_v<NativeFacts, NativeFactValues>, "setup data must not construct native facts");
 namespace {
+#include "liquid_run_receipt_megaflora_vectors.inc"
+namespace laboratory_archive {
+#include "liquid_run_receipt_renaissance002_vectors.inc"
+}
+namespace renaissance_archive {
+#include "liquid_run_receipt_renaissance_vectors.inc"
+}
 std::size_t assertions = 0;
 void expect(bool ok, const char* message) { ++assertions; if (!ok) throw std::runtime_error(message); }
 template<class Call> void refuses(Call call) {
@@ -20,13 +27,31 @@ template<class Value> auto boxed(Value&& value) { return std::make_unique<std::d
 SetupDescriptor descriptor() { SetupDescriptor d; d.seed = 7; d.domain = {0,0,8,8}; return d; }
 void save(const std::filesystem::path& directory, const char* name, const ReceiptEncoding& r,
           const NativeFacts& facts) {
-    static constexpr std::pair<std::string_view,std::string_view> expected[] = {
+    static constexpr std::pair<std::string_view,std::string_view> historical[] = {
 #include "liquid_run_receipt_vectors.inc"
     };
-    const auto found=std::find_if(std::begin(expected),std::end(expected),
+    const auto found=std::find_if(std::begin(kMegafloraReceiptVectors),std::end(kMegafloraReceiptVectors),
         [name](const auto& value){return value.first==name;});
-    expect(found!=std::end(expected),"unregistered independent receipt vector");
-    expect(Sha256::hex(r.receipt_hash())==found->second,"native receipt differs from independent frozen byte oracle");
+    const auto laboratory=std::find_if(std::begin(laboratory_archive::kLaboratoryReceiptVectors),
+        std::end(laboratory_archive::kLaboratoryReceiptVectors),
+        [name](const auto& value){return value.first==name;});
+    const auto predecessor=std::find_if(std::begin(renaissance_archive::kRenaissanceReceiptVectors),
+        std::end(renaissance_archive::kRenaissanceReceiptVectors),
+        [name](const auto& value){return value.first==name;});
+    const auto prior=std::find_if(std::begin(historical),std::end(historical),
+        [name](const auto& value){return value.first==name;});
+    expect(found!=std::end(kMegafloraReceiptVectors) && prior!=std::end(historical) &&
+           laboratory!=std::end(laboratory_archive::kLaboratoryReceiptVectors) &&
+           predecessor!=std::end(renaissance_archive::kRenaissanceReceiptVectors),
+           "unregistered current or historical independent receipt vector");
+    expect(Sha256::hex(r.receipt_hash())==found->second,
+           "native receipt differs from the independent current-source byte oracle");
+    expect(Sha256::hex(r.receipt_hash())!=prior->second,
+           "current source silently reattested a historical receipt identity");
+    expect(Sha256::hex(r.receipt_hash())!=predecessor->second,
+           "current source silently reattested the #813 receipt identity");
+    expect(Sha256::hex(r.receipt_hash())!=laboratory->second,
+           "current source silently reattested the #823 receipt identity");
     if (directory.empty()) return;
     const auto path = directory / (std::string(name) + ".bin");
     std::ofstream out(path, std::ios::binary);
@@ -122,6 +147,22 @@ void test_liquid_run_receipt_native_identity() {
     if (!output.empty()) std::filesystem::create_directories(output);
     const auto setup = descriptor(); auto empty_owner = std::make_unique<World>(); auto& empty = *empty_owner; const auto native_owner = boxed(capture_native_facts(empty, setup)); const auto& native = *native_owner;
     const auto request = LiquidSolverPolicy::default_request();
+    expect(request.size()==70 && request[19]==16,
+           "Megaflora receipt did not retain all sixteen liquid assignments");
+    expect(empty.config().transport_policy.horizontal.size()==81 && TransportPolicy::packed_size==39529,
+           "receipt successor changed the historical transport schema");
+    const auto historical_policy=LiquidSolverPolicy::decode(std::span<const std::int32_t>(kHistoricalReceiptDefaultRequest));
+    expect(!historical_policy.accepted() &&
+           historical_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,
+           "historical source envelope was silently admitted as a current-source policy");
+    const auto predecessor_policy=LiquidSolverPolicy::decode(std::span<const std::int32_t>(kRenaissanceReceiptDefaultRequest));
+    expect(!predecessor_policy.accepted() &&
+           predecessor_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,
+           "#813 source envelope was silently admitted as a current-source policy");
+    const auto laboratory_policy=LiquidSolverPolicy::decode(std::span<const std::int32_t>(kLaboratoryReceiptDefaultRequest));
+    expect(!laboratory_policy.accepted() &&
+           laboratory_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,
+           "#823 source envelope was silently admitted as a current-source policy");
     const auto apply = [&](const NativeFacts& n, RunIntent mode, const HostExecution& execution,
                            const ProvenanceClaims& claims) {
         return build_applied_run_receipt(n, setup, request, mode, PlaneActivity::Active, execution, claims, 1);
