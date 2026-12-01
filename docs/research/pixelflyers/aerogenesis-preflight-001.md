@@ -12,3 +12,6 @@ Existing Flight Physics Lab exposes matched lab calm/head/tail/vertical crosswin
 
 ## Next steps
 Converge with main and the selected current Rapier architecture; implement native support topology / control region mapping and complete fragment/World custody; fix inherited scripted experiment lifecycle and derivative history before expanding claims; test ordinary Workbench live cut with source-bound before/after force/area/mass/COM/inertia and post-cut physical step counts; verify material conservation under blocked writes, second impacts, reconstruction, teardown; evaluate exact Windows package on owner machine. Do not merge either donor automatically.
+
+### Additional qualification boundaries
+The donor's wind time is the existing aircraft's elapsed semantic time. Different newly admitted aircraft can have different elapsed times; this is not yet a shared world weather clock across staggered spawns. Successor must bind a persisted world semantic epoch before claiming synchronized multi-aircraft weather. The 30 Hz interpolation is temporally continuous but not an exact continuous analytical solution between samples. The dedicated existing qualification workflow is enabled on the preflight branch; its runtime-publication guard remains limited to the original #820 branch. No runtime publication is requested.
