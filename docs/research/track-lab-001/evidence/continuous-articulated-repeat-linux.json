@@ -1,0 +1,216 @@
+{
+  "schema": "track-lab-c-sampled-repeat-v1",
+  "date_utc": "2026-12-01",
+  "scope": "Two fresh processes per architecture; isolated working-source stage, flat course, 180 settle + 900 commanded ticks; same-runtime stride-six motion comparison only.",
+  "comparison": "Full parsed trace arrays compared for equality; timing fields are not in these traces. Internal unsampled solver states and other platforms are unqualified.",
+  "results": [
+    {
+      "architecture": "continuous",
+      "repeat": 0,
+      "report_sha256": "e9dcc359534478b84cecb5560d7655abaa8a0486d83f624278526652d5228a01",
+      "trace_sha256": "b063a8bb2f015951f75c51299198163f3a5cf43156b877b8c3b7f90317442edb",
+      "distance": 526.79052734375,
+      "outcome": "cleared",
+      "solver_us": {
+        "max": 5410,
+        "mean": 88.6133333333333,
+        "p50": 62,
+        "p95": 107
+      },
+      "mechanics_us": {
+        "max": 804,
+        "mean": 389.175555555556,
+        "p50": 420,
+        "p95": 503
+      },
+      "initial_assembly": {
+        "mass": 6,
+        "com_offset_from_spawn": [
+          0,
+          0
+        ],
+        "explicit_assembly_inertia": 850,
+        "body_count": 1,
+        "joint_count": 0
+      },
+      "exact_sampled_trace_equal": true
+    },
+    {
+      "architecture": "continuous",
+      "repeat": 1,
+      "report_sha256": "2023f6e8ce430d4fb2b38f6267a32778907b77e2c0e274cc99e13b5d86a96d2c",
+      "trace_sha256": "b063a8bb2f015951f75c51299198163f3a5cf43156b877b8c3b7f90317442edb",
+      "distance": 526.79052734375,
+      "outcome": "cleared",
+      "solver_us": {
+        "max": 25637,
+        "mean": 117.357777777778,
+        "p50": 63,
+        "p95": 135
+      },
+      "mechanics_us": {
+        "max": 18721,
+        "mean": 412.432222222222,
+        "p50": 315,
+        "p95": 557
+      },
+      "initial_assembly": {
+        "mass": 6,
+        "com_offset_from_spawn": [
+          0,
+          0
+        ],
+        "explicit_assembly_inertia": 850,
+        "body_count": 1,
+        "joint_count": 0
+      },
+      "exact_sampled_trace_equal": true
+    },
+    {
+      "architecture": "articulated",
+      "repeat": 0,
+      "report_sha256": "e756e25f826f5f383f684a4c6b9a2d731646ed0ccaaaf340e53c46a35f4fd940",
+      "trace_sha256": "ee6b608e9d31d7b5f1b87d957d866803db09831821544139246636de3d61c42f",
+      "distance": 164.496383666992,
+      "outcome": "incomplete",
+      "solver_us": {
+        "max": 12119,
+        "mean": 464.317777777778,
+        "p50": 323,
+        "p95": 914
+      },
+      "mechanics_us": {
+        "max": 38302,
+        "mean": 767.581111111111,
+        "p50": 628,
+        "p95": 1024
+      },
+      "initial_assembly": {
+        "mass": 6.00000005960464,
+        "com_offset_from_spawn": [
+          0,
+          -0.00006103515625
+        ],
+        "explicit_assembly_inertia": 850.000147423569,
+        "body_count": 37,
+        "joint_count": 36
+      },
+      "exact_sampled_trace_equal": true
+    },
+    {
+      "architecture": "articulated",
+      "repeat": 1,
+      "report_sha256": "6851c0b21c56823dfba3439f4c7c7a14e20b6d5f499dfaac790c223369dfe1b2",
+      "trace_sha256": "ee6b608e9d31d7b5f1b87d957d866803db09831821544139246636de3d61c42f",
+      "distance": 164.496383666992,
+      "outcome": "incomplete",
+      "solver_us": {
+        "max": 8763,
+        "mean": 455.921111111111,
+        "p50": 352,
+        "p95": 906
+      },
+      "mechanics_us": {
+        "max": 10937,
+        "mean": 711.815555555556,
+        "p50": 640,
+        "p95": 1039
+      },
+      "initial_assembly": {
+        "mass": 6.00000005960464,
+        "com_offset_from_spawn": [
+          0,
+          -0.00006103515625
+        ],
+        "explicit_assembly_inertia": 850.000147423569,
+        "body_count": 37,
+        "joint_count": 36
+      },
+      "exact_sampled_trace_equal": true
+    }
+  ],
+  "project_manifest": {
+    "copied_from": {
+      "addons/godot-rapier2d/LICENSE": "godot/addons/godot-rapier2d/LICENSE",
+      "addons/godot-rapier2d/THIRDPARTY.txt": "godot/addons/godot-rapier2d/THIRDPARTY.txt",
+      "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "addons/godot-rapier2d/godot-rapier2d.gdextension": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+      "addons/godot-rapier2d/icons/Fluid2D.svg": "godot/addons/godot-rapier2d/icons/Fluid2D.svg",
+      "addons/godot-rapier2d/icons/StateManager2D.svg": "godot/addons/godot-rapier2d/icons/StateManager2D.svg",
+      "addons/godot-rapier2d/runtime-provenance.linux.json": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "scripts/cell_world.gd": "godot/scripts/cell_world.gd",
+      "scripts/interaction_policy.gd": "godot/scripts/interaction_policy.gd",
+      "scripts/rapier_physics_bridge.gd": "godot/scripts/rapier_physics_bridge.gd",
+      "scripts/rigid_body_coupling.gd": "godot/scripts/rigid_body_coupling.gd",
+      "track_lab/evaluator.gd": "godot/track_lab/evaluator.gd",
+      "track_lab/evaluator.tscn": "godot/track_lab/evaluator.tscn",
+      "track_lab/fixture.gd": "godot/track_lab/fixture.gd",
+      "track_lab/models/articulated_track.gd": "godot/track_lab/models/articulated_track.gd",
+      "track_lab/models/bogie_track.gd": "godot/track_lab/models/bogie_track.gd",
+      "track_lab/models/continuous_track.gd": "godot/track_lab/models/continuous_track.gd",
+      "track_lab/models/raycast_track.gd": "godot/track_lab/models/raycast_track.gd",
+      "track_lab/models/wheel_track.gd": "godot/track_lab/models/wheel_track.gd",
+      "track_lab/planar_steering.gd": "godot/track_lab/planar_steering.gd",
+      "track_lab/portable.gd": "godot/track_lab/portable.gd",
+      "track_lab/run_campaign.gd": "godot/track_lab/run_campaign.gd",
+      "track_lab/run_steering.gd": "godot/track_lab/run_steering.gd",
+      "track_lab/scenarios.gd": "godot/track_lab/scenarios.gd",
+      "track_lab/terrain.gd": "godot/track_lab/terrain.gd",
+      "track_lab/tests/test_continuous_articulated.gd": "godot/track_lab/tests/test_continuous_articulated.gd",
+      "track_lab/tests/test_continuous_footprint.gd": "godot/track_lab/tests/test_continuous_footprint.gd",
+      "track_lab/tests/test_evaluator.gd": "godot/track_lab/tests/test_evaluator.gd",
+      "track_lab/tests/test_raycast_track.gd": "godot/track_lab/tests/test_raycast_track.gd",
+      "track_lab/tests/test_wheel_sweep.gd": "godot/track_lab/tests/test_wheel_sweep.gd",
+      "track_lab/tests/test_wheel_track.gd": "godot/track_lab/tests/test_wheel_track.gd"
+    },
+    "feature_navigation_autoload": false,
+    "files_sha256": {
+      "addons/godot-rapier2d/LICENSE": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+      "addons/godot-rapier2d/THIRDPARTY.txt": "63405a03af6a0a85dace7cc08001b34f28e8792dd2b7fb4de09137a6b58392df",
+      "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "addons/godot-rapier2d/godot-rapier2d.gdextension": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+      "addons/godot-rapier2d/icons/Fluid2D.svg": "1eafee1284c6a2f1c50ec8d5b4c181c64da1b07cf3a5edf48d3c6cd23ec30bc5",
+      "addons/godot-rapier2d/icons/StateManager2D.svg": "48cbde17a3b8d7b99c564ef01db483320d5ffe7fd736c1dcd8ac5daef3c8f091",
+      "addons/godot-rapier2d/runtime-provenance.linux.json": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "project.godot": "a12b7cbe596df3cba66fc0fb5f0c589990343dadccd7ca6e4290b6414b802d67",
+      "scripts/cell_world.gd": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+      "scripts/interaction_policy.gd": "ba4acd7587b044ca412caaa75c740a6487f59ed6cae09c4d9d271a7342d06742",
+      "scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "scripts/rigid_body_coupling.gd": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703",
+      "track_lab/_qualification_catalog.gd": "98231bee299d822ba9d23fb6feb176a4df6702e84512ac16613ad0de82294245",
+      "track_lab/evaluator.gd": "9c3b36f4ed6696fb278fcfce9ae689eea7ff1b28444689010dae4f6950ced839",
+      "track_lab/evaluator.tscn": "af0a30240294b57c4074393a0f3d18a1b860530b5ab25ce1c5524eee27952b07",
+      "track_lab/fixture.gd": "e053958b2e092431eefef28e20efd0ce5a65ce09625d8de41b3644c2e437e172",
+      "track_lab/models/articulated_track.gd": "c0e132ca6d444c5f99a201ce4aa3df61064e5b06ef8ded780070d7fb9bfc6a79",
+      "track_lab/models/bogie_track.gd": "05fe1f828704616974e2f6970155ae0433f3750acc8fe9077f5cea0004e1a62b",
+      "track_lab/models/continuous_track.gd": "f0118e69b7c2e233ecca8e736e3d482ecf431588848511588edb37a1dd5b33af",
+      "track_lab/models/raycast_track.gd": "7efe8d055407a56b7810362d2f77b7946d7535c4844e913d6d344e88fcd7f34b",
+      "track_lab/models/wheel_track.gd": "15d8b29c8be0d9d82ac2bed9fbdf0d9fa7de6da5db60a518d7807866b8101c67",
+      "track_lab/planar_steering.gd": "c7238ee711247cfef01cb635293fbdd95144dfed1937f608eb1bbb71f700b96d",
+      "track_lab/portable.gd": "2fb662038f6e19682b04f890af13662ab219997bac3db43dc47d3ab2f519544d",
+      "track_lab/run_campaign.gd": "f00b648639825cbc75589fb3bb090f3180686d98132d83ee86537e58dbd5f820",
+      "track_lab/run_steering.gd": "c9a1b2b5cb790c11744c6fb4deb2a640e839e35ffcbf89004fdea4f496ef355b",
+      "track_lab/scenarios.gd": "7e067614c3ff2ee229b9964a70b6c97b68b8d2109f86e1cee54733d730c84f4a",
+      "track_lab/terrain.gd": "91ebf4680f93b2c9fd6fad353bfc861a0f2a8b13b8e5865b4085e0a98070da46",
+      "track_lab/tests/test_continuous_articulated.gd": "e8c7a59869dcf7fbedc08dcb9274e7a944aed3e7e3e8a0abead03dd58748566e",
+      "track_lab/tests/test_continuous_footprint.gd": "8e3e7d5d204ee3f5ec16ef4f27ba890dda9bae2fe3ed37852ac2731b0b6d8909",
+      "track_lab/tests/test_evaluator.gd": "21cc1e2bba8df6d7c629d7cd3dd002b6948ab6d28db6d556b6ee0f698daae6dd",
+      "track_lab/tests/test_raycast_track.gd": "f982bdd2f669d87b89ec9f939048ac34f86734cdedbc1e27804859718fda7ae5",
+      "track_lab/tests/test_wheel_sweep.gd": "6c3dcd9b6efc7b4a7fa19f28aaa02b79f043c4bcf50d0e2c9ef27447140670e6",
+      "track_lab/tests/test_wheel_track.gd": "26c5cf9c9263fc46579cfc85532c0d53bab55b8cef30a30eae17a96fe83825d2"
+    },
+    "generated": [
+      "project.godot",
+      "track_lab/_qualification_catalog.gd"
+    ],
+    "native_game_extension": false,
+    "physics_owner": "unchanged main-thread bridge",
+    "platform": "linux",
+    "schema": 1,
+    "source_sha": "restored-working-source-not-exact-commit"
+  },
+  "godot_executable_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "physical_owner_accepted": false,
+  "full_reports_in_this_summary": false,
+  "benchmark_limit": "Host was shared; timing maxima and mechanics medians vary materially. Use hosted isolated comparative campaign for ranking."
+}
