@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Versioned profile resolution, compact native tables and opt-in flow experiments
 canonical-for: [transport-tuning-profiles, motion-driven-grain-transport]
-last-reviewed: 2026-09-10
+last-reviewed: 2026-11-30
 related-documents: [granular-interaction-policy.md, water-design.md, ../operations/experiment-tower.md]
 ---
 
@@ -25,7 +25,9 @@ pair overrides. Resistance belongs to the target grain; permeability belongs to
 the liquid in either initiating direction. Mixing and carrying are directed source
 settings. Pairs declare directed or symmetric; permeability overrides must be
 symmetric, and lateral sampling/cadence remain material settings. The editor shows
-effective values and origins. Only Water→Sand/Dust/Rust can enable carrying in
+effective values and origins. Editing a symmetric pair updates the same record in
+either selector orientation; opposite directed pairs remain separate records.
+Only Water→Sand/Dust/Rust can enable carrying in
 schema v1; other liquids remain disabled pending screening. Mercury retains
 period 30 and disabled carrying.
 

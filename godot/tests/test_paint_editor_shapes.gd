@@ -427,7 +427,15 @@ func _test_operation_budgets() -> void:
 	expect(thick.get("cells", PackedInt32Array()) == Shapes.line(
 		Vector2i(1800, 400), Vector2i(30, 60), 8, extent, Shapes.MAX_OPERATION_CELLS).get("cells"),
 		"large thick line remains reverse-drag exact")
+	var maximum_capture: Rect2i = Shapes.grow_fill_capture(
+		Rect2i(0, 0, 256, 512), "right", extent, Shapes.MAX_FILL_SAMPLE_CELLS)
+	expect(maximum_capture == Rect2i(0, 0, 512, 512),
+		"capture growth reaches the exact 262144-cell sample ceiling")
+	expect(not Shapes.grow_fill_capture(Rect2i(0, 0, 512, 512), "right", extent,
+		524288).has_area(), "oversized caller budget cannot authorize a 524288-cell capture")
 	for invalid_limit: int in [0, -1, 262145]:
+		expect(not Shapes.grow_fill_capture(Rect2i(1, 1, 128, 128), "right", extent,
+			invalid_limit).has_area(), "capture growth refuses invalid sample budget %d" % invalid_limit)
 		expect(not Shapes.line(Vector2i(1, 1), Vector2i(2, 2), 0, extent, invalid_limit).get("accepted", true),
 			"line refuses invalid explicit operation budget %d" % invalid_limit)
 		expect(not Shapes.rectangle(Vector2i(1, 1), Vector2i(2, 2), true, extent,

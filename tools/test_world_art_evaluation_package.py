@@ -2,7 +2,12 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -121,6 +126,35 @@ class PackageTests(unittest.TestCase):
         self.assertIn('"%~dp0dependencies\\python\\python.exe"', capture)
         self.assertIn('--output-dir "%~1"', capture)
         self.assertNotIn("http", viewer + capture)
+
+    def test_copied_capture_cli_ignores_foreign_python_environment(self):
+        package.write_launchers(self.root, "a" * 40, True)
+        capture = (self.root / "Capture example.cmd").read_text(encoding="utf-8")
+        invocation = re.search(r'python\.exe" ([^\r\n]*?)"%~dp0tools\\world_art_preview_launcher\.py"', capture)
+        self.assertIsNotNone(invocation)
+        options = invocation.group(1).split()
+        # Exercise the emitted Python options on copied sources outside the
+        # checkout. This is CLI portability evidence, not Windows CMD/Godot.
+        copied_tools = self.root / "copied tools"
+        copied_tools.mkdir()
+        for name in ("world_art_preview_launcher.py", "world_art_capture_support.py", "world_art_stream_png.py"):
+            shutil.copyfile(package.ROOT / "tools" / name, copied_tools / name)
+        outside = self.root / "outside working directory"
+        outside.mkdir()
+        foreign = self.root / "other Python installation"
+        foreign.mkdir()
+        environment = dict(os.environ, PYTHONHOME=str(foreign), PYTHONPATH=str(foreign),
+                           PYTHONIOENCODING="ascii", PYTHONUTF8="0")
+        process = subprocess.run([sys.executable, *options, str(copied_tools / "world_art_preview_launcher.py"), "--help"],
+                                 cwd=outside, env=environment, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                 text=True, encoding="utf-8", errors="replace", timeout=30)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertIn("--capture", process.stdout)
+        self.assertFalse(any(copied_tools.rglob("__pycache__")))
+        for bundled in (True, False):
+            package.write_launchers(self.root, "a" * 40, bundled)
+            script = (self.root / "Capture example.cmd").read_text(encoding="utf-8")
+            self.assertIn(' -I -B -X utf8 "%~dp0tools\\world_art_preview_launcher.py"', script)
 
 
 if __name__ == "__main__":
