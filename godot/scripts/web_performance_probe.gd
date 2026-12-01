@@ -12,7 +12,9 @@ static func run(tree: SceneTree, progress: Callable, cancelled: Callable) -> Dic
 	var started_usec := Time.get_ticks_usec()
 	var setting_before := int(ProjectSettings.get_setting("cybersand/native_worker_threads",0))
 	var threaded := not OS.has_feature("web") or OS.has_feature("threads")
-	var counts: Array[int] = THREADED_REQUESTS.duplicate() if threaded else [1]
+	var counts: Array[int] = [1]
+	if threaded:
+		counts = THREADED_REQUESTS.duplicate()
 	var result := {"schema":"cybersand-web-reference-performance-v1", "ok":false,
 		"status":"running", "threaded_runtime":threaded, "requested_counts":counts,
 		"sides":SIDES, "ticks_per_row":TICKS, "warmup_ticks_per_row":WARMUP,

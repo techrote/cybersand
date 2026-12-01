@@ -1,0 +1,56 @@
+{
+  "schema": "cybersand-web-reference-compat-typed-array-triage-v1",
+  "application_source": "7aa12f4393c093304c96c2404069780439c3de67",
+  "failing_hosted_run": 46562598488,
+  "failing_hosted_job": 142353574060,
+  "original_artifact_sha256": "0db53b7b56633435f807e9012e02f22149cbd9926a9ad3b285064992aaed5519",
+  "hosted_observation": {
+    "progress_sequence": 0,
+    "progress_status": "starting",
+    "completed_rows": 0,
+    "failure": "page.waitForFunction timed out after180000ms",
+    "script_exception_captured_in_browser_receipt": false
+  },
+  "source_file": "godot/scripts/web_performance_probe.gd",
+  "source_file_sha256": "ec86364a5078d15aa1fa8fa3b27f4dbca6647898ec7747c6c62ebf0bf7e82411",
+  "local_fixed_source_sha256": "50e2ec068245cd8b9ea36c21f8f00835d49c7246281de9454e99f9c7d4895a3e",
+  "godot_binary": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "baseline_exact_branch_reproduction": {
+    "status": "timeout-after-script-error",
+    "exit_code": null,
+    "stdout": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n",
+    "stderr": "SCRIPT ERROR: Trying to assign an array of type \"Array\" to a variable of type \"Array[int]\".\n          at: _initialize (res://baseline-exact.gd:5)\n          GDScript backtrace (most recent call first):\n              [0] _initialize (res://baseline-exact.gd:5)\n",
+    "timeout_seconds": 3,
+    "wall_ms": 3009.741888001372,
+    "source": "extends SceneTree\nconst THREADED_REQUESTS: Array[int] = [1,2,4,6,0]\nfunc _initialize() -> void:\n\tvar threaded: bool = false\n\tvar counts: Array[int] = THREADED_REQUESTS.duplicate() if threaded else [1]\n\tprint(\"BASELINE_COMPAT_TYPED_ARRAY \", counts)\n\tquit()\n",
+    "source_sha256": "699c9696fa4a3087ab9561c575fce6c69cc587734f00489c824839ead5fa05ab",
+    "arguments": [
+      "--headless",
+      "--path",
+      "isolated-temporary-project",
+      "--script",
+      "res://baseline-exact.gd"
+    ]
+  },
+  "fixed_two_branch_reproduction": {
+    "status": "exited",
+    "exit_code": 0,
+    "stdout": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\nFIXED_TYPED_ARRAY false [1]\nFIXED_TYPED_ARRAY true [1, 2, 4, 6, 0]\n",
+    "stderr": "",
+    "wall_ms": 170.7536700014316,
+    "source": "extends SceneTree\nconst THREADED_REQUESTS: Array[int] = [1,2,4,6,0]\nfunc _initialize() -> void:\n\tfor threaded: bool in [false,true]:\n\t\tvar counts: Array[int] = [1]\n\t\tif threaded:\n\t\t\tcounts = THREADED_REQUESTS.duplicate()\n\t\tassert(counts == ([1,2,4,6,0] if threaded else [1]))\n\t\tprint(\"FIXED_TYPED_ARRAY \", threaded, \" \", counts)\n\tquit()\n",
+    "source_sha256": "348ede949488e68760f0a391ac8403fde8f4d3e4f8803c9615be7d8788a30f9a",
+    "arguments": [
+      "--headless",
+      "--path",
+      "isolated-temporary-project",
+      "--script",
+      "res://fixed.gd"
+    ]
+  },
+  "conclusion": "The compatibility-only typed-array ternary has a reproducible language runtime failure before the first progress update. The typed initialization plus conditional assignment succeeds for both profiles. The hosted report itself captured only a no-progress timeout; this is local pinned-engine branch reproduction, not a browser-captured exception.",
+  "performance_claim": null
+}
