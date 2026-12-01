@@ -154,5 +154,19 @@
   "schema": "physics-coupling-lab-qualification-v1",
   "source_input_digest": "16214ca87ad907281c8882d8822518e18822a07dd0344ce8a13a480b5194c6db",
   "source_inputs_match_delivery_checkout": true,
-  "total_check_executions": 89970
+  "total_check_executions": 89970,
+  "workflow_scheduling_policy": {
+    "corrected_failure": {
+      "interpretation": "Repository workflow scheduling-policy failure; the native physics campaign for that source passed both modes.",
+      "job_id": 142331195653,
+      "message": "physics-coupling-lab.yml/native-laboratory: matrix requires an explicit max-parallel",
+      "run_id": 46556034854,
+      "source_head": "fc25f05b016fcd86aa88e77e42eb09f523807389"
+    },
+    "explicit_matrix_max_parallel": 1,
+    "regression_tests": 10,
+    "status": "passed",
+    "workflow_count": 153,
+    "workflow_sha256": "927e05c7f9504e030dcce21e70e70ad1267951a80cdf62b102670f8e07d329e2"
+  }
 }
