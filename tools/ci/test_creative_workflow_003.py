@@ -397,7 +397,7 @@ class OriginalEvidenceReplayTests(unittest.TestCase):
             current = proof()
             folder, binding = runner.native_catalogue_input(
                 path, current["source"], current["runtime"], "windows")
-            self.assertEqual(folder, root / "test_native_module_catalogue_native")
+            self.assertEqual(folder, (root / "test_native_module_catalogue_native").resolve())
             self.assertEqual(binding["source_commit"], SOURCE)
             self.assertEqual(binding["source_tree"], TREE)
             self.assertEqual(binding["summary_sha256"], digest(path.read_bytes()))
@@ -433,7 +433,7 @@ class OriginalEvidenceReplayTests(unittest.TestCase):
                 folder, _binding = runner.native_catalogue_input(
                     Path("summary.json"), current["source"], current["runtime"], "windows")
                 self.assertTrue(folder.is_absolute())
-                self.assertEqual(folder, root / "test_native_module_catalogue_native")
+                self.assertEqual(folder, (root / "test_native_module_catalogue_native").resolve())
                 # The same environment path must remain usable after the child
                 # selects its Godot project rather than the Python caller's cwd.
                 with chdir(root / "godot"):
