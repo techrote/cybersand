@@ -1363,7 +1363,7 @@ def laboratory_successor_facts(before_sources: dict[str, bytes], current_sources
     for row in new["capabilities"][161:167]:
         hard = row["id"] in (162, 165, 166)
         if (row["valid"] is not True or row["current_rule"] is not True
-                or row["hard_surface"] is not hard or row["granular_support"] is not hard
+                or row["hard_surface"] is not hard or row["granular_support"] is not False
                 or row["free_leveling_liquid"] is not False or row["pair_participant"] is not False):
             raise CompatibilityError("laboratory successor: new capability flags must match the explicit six-material allocation")
     header = "native/include/cybersand/material.hpp"

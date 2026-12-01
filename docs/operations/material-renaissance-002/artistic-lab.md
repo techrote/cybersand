@@ -193,6 +193,16 @@ medians. The JSON retains the complete earlier and later intervals and the
 superseded foam composition so these examples cannot be mistaken for selected
 registered benchmark passes.
 
+The subsequent [authored gallery cost campaign](gallery-costs.md) provides the
+stronger comparative record: all six exact JSON recipes, three independent
+processes at each requested worker count, and separate early and after-2,048
+tick intervals. All 12 scene/phase state comparisons agree across workers.
+The artistic scenes remain active in the later interval, including after every
+Reactive Foam cell has cured, because their other authored materials still
+move or react. These scenes must therefore not be described as dormant costs.
+The campaign retains the distributions and actual participating-worker counts;
+it remains advisory Linux evidence and leaves the registered gate unchanged.
+
 ## Practical limits and next investigations
 
 Crystal conversion conserves the number of feedstock cells. It does not model

@@ -251,6 +251,69 @@ For one of these owned 512-square JSON starts, the normalized file contains
 each ordered `edits` row. This is a diagnostic input, not another Workbench
 save format. The shared Workbench opens the JSON source directly.
 
+## Experimental RAMCACHE continuation probe
+
+The focused successor
+[material_renaissance_002_ramcache_test.gd](../../../godot/tests/material_renaissance_002_ramcache_test.gd)
+inherits the predecessor's actual native fixture, Store, Cache, owner-fence and
+HOT-handoff helpers. The predecessor probe remains unchanged and separately owns
+its full simulation-worker/Main handoff-ticket matrix. The new probe creates
+ordinary authored starts for IDs 161–166 and evolves them for 17 real native
+ticks before retaining anything. It never injects compact state into a fixture.
+
+The evolved observations include:
+
+| Material | Actual state at retention | Meaning |
+|---|---|---|
+| Crystal Solution | One cell moved from `(32,79)` to `(32,83)` | Ordinary liquid movement remains authoritative. |
+| Wick Fibre | `a=1, b=0` | One Oil cell was consumed into an occupied pore. |
+| Reactive Foam | `a=48, b=17` | A confined precharged pocket retains real cure age. |
+| Edge Weaver | `a=88, b=0` at `(168,80)` | Construction spent eight units and left real Scar Tissue. |
+| Memory Mesh | `a=0, b=128` at `(280,80)` | A completed excitation left a remembered bit; other cells were still excited. |
+| Nutrient Vein | `a=92, b=128` at `(364,80)` | A real Feed pellet became Waste and its packet paid for transport. |
+
+Three actual native HOT handoffs preserve the complete serialized state without
+new construction, deserialization or checkpoint capture. The probe then captures
+inactive A, admits its capsule as WARM, rejects altered bytes with a stale
+digest, releases the real native handle, and closes and reopens the filesystem
+Store. Private WARM reconstruction preserves active B until commit, refuses a
+spent restoration token, receives a fresh native handle, and restores the
+sampled state and complete bytes exactly.
+
+After restoration, both A and an independent **uninterrupted** control advance
+another 32 ticks. The control evolved from the same authored start without
+deserialization, so agreement cannot come merely from two restorations making
+the same mistake. Physical hashes match at every tick; the final complete
+capsules match byte for byte at tick 49. Foam age reaches 49, Weaver budget is
+76, the sampled memory remains latched, and the nutrient packet has 79 units.
+
+Local Linux execution passed **605 checks** with no failures under pinned
+Godot `4.7.stable.official.5b4e0cb0f`. The tested script SHA256 was
+`3e1e44d871b38f9e2bc13271dcbc4cb03cec421166922b6858f3b0bf2a72f945`;
+the installed development extension SHA256 was
+`d551e1684645a4f389d1d52427394e5f321b8fb1bdcb070d891a5292d9b6cc3e`.
+The script was an uncommitted delta over source checkpoint
+`74dc0795a3c5f3f4b7dc52527d64c01b85602959` during that local run. This is
+local development evidence; the successor qualification binds the final
+committed probe and target-platform runtime separately. The final resumed and
+uninterrupted capsule digest was
+`a969d581dba4401c6d500ca8c0ad8dc08239bc5b05a4a650cafb8f3dd831d79b`.
+
+The first fixture attempt mistakenly supplied Wood instead of Oil and failed
+its occupied-pore assertions. That failure is retained alongside the corrected
+run and the strengthened uninterrupted-control run. No material law or
+assertion was weakened to correct the authored material ID.
+
+The process marker is `MATERIAL_RENAISSANCE_002_RAMCACHE_RESULT`. Its JSON binds
+the native digest, probe digest, actual compact-state observations, transitions
+and continuation result. Set `MATERIAL_RENAISSANCE_EXPECTED_NATIVE_SHA256` from
+the candidate receipt and `MATERIAL_RENAISSANCE_002_RAMCACHE_EVIDENCE_DIR` to a
+new evidence directory, then run the pinned engine with
+`--headless --audio-driver Dummy --path godot --script res://tests/material_renaissance_002_ramcache_test.gd`.
+This probe makes no claim about graphical rendering, physical owner acceptance,
+actorful persistence, cross-process HOT handles or Godot four-worker parity.
+Ordinary Workbench Save still stores the authored start.
+
 ## Rejected transport investigation and next decisions
 
 The retained

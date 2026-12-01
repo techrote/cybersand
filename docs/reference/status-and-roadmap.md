@@ -37,10 +37,12 @@ interaction ideas without importing an ecology engine or per-plant objects.
 
 Four ordinary Workbench starts and existing Materials Lab controls provide the
 [owner evaluation route](../operations/material-renaissance/owner-evaluation.md).
-Integrated hosted Windows qualification and the registered
+Runtime source `41da04299612101cebc5df9787a697329177d653` has completed Linux/Windows
+graphical and independently extracted portable-evaluator qualification. The registered
 [performance campaign](../operations/material-renaissance/performance-registration.md)
-remain pending at this checkpoint. Lane-local native and source checks retain
-their own source/platform scope. Physical owner acceptance is pending; no merge
+passes eleven of twelve median gates; the 2048-square sparse-rest four-worker
+row retains 94.3084% against its unchanged 95% gate. Closing documentation is
+`b9f3e0f579a63b286a9cbf77968578debb0988c0`; earlier lane-local evidence keeps its scope. Physical owner acceptance is pending; no merge
 or Ready promotion is authorized. The dated Materials Lab and experimental-ID
 entries below retain their original checkpoint scope.
 

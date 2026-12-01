@@ -5323,7 +5323,7 @@
         "valid": true,
         "current_rule": true,
         "hard_surface": true,
-        "granular_support": true,
+        "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
@@ -5350,7 +5350,7 @@
         "valid": true,
         "current_rule": true,
         "hard_surface": true,
-        "granular_support": true,
+        "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
@@ -5359,7 +5359,7 @@
         "valid": true,
         "current_rule": true,
         "hard_surface": true,
-        "granular_support": true,
+        "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },

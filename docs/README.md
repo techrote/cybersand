@@ -38,9 +38,10 @@ There are 161 allocated slots: 159 paintable materials plus the Empty eraser,
 with reserved ID 10 retained. Existing IDs 0–131 remain stable. Authoring catalogue
 schema 2 moves the isolated synthetic fixture to ID 161; native save formats are
 unchanged. The [performance registration](operations/material-renaissance/performance-registration.md)
-defines the unchanged-workload gate. Integrated hosted Windows and performance
-results remain pending at this checkpoint; source and lane-local tests do not
-grant physical owner acceptance. [Focused retrieval questions](reference/retrieval-questions-material-renaissance.json)
+defines the unchanged-workload gate. Source `41da04299612101cebc5df9787a697329177d653`
+has Linux/Windows graphical and independently extracted portable-evaluator
+qualification. Eleven of twelve registered median gates pass; the sparse-rest
+four-worker row still fails. Physical owner acceptance remains pending. [Focused retrieval questions](reference/retrieval-questions-material-renaissance.json)
 are additive to the unchanged frozen sets.
 
 Supplementary evidence is explicitly scoped: the

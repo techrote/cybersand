@@ -33,7 +33,7 @@ def laboratory_sources(before: dict[str, bytes]) -> dict[str, bytes]:
         native["materials"].append(row)
         native["capabilities"][index].update(valid=True, current_rule=True,
                                              hard_surface=index in (162, 165, 166),
-                                             granular_support=index in (162, 165, 166))
+                                             granular_support=False)
     current["materials/catalogue/catalogue.json"] = json.dumps(document, indent=2).encode() + b"\n"
     current[guard.NATIVE_CAPABILITY_HEADER] = native_capabilities.render(document)
     header = before["native/include/cybersand/material.hpp"].decode()
@@ -230,6 +230,10 @@ class LaboratorySuccessorGuards(unittest.TestCase):
 
     def test_new_hard_surface_flags_are_explicit(self):
         self.change_catalogue(lambda d: d["native"]["capabilities"][163].update(hard_surface=True))
+        self.reject("explicit six-material allocation")
+
+    def test_new_hard_solid_does_not_gain_granular_semantics(self):
+        self.change_catalogue(lambda d: d["native"]["capabilities"][162].update(granular_support=True))
         self.reject("explicit six-material allocation")
 
     def test_existing_interactions_cannot_change(self):

@@ -23,11 +23,11 @@ All existing descriptor rows 0–160, capability and appearance rows outside the
 | ID | Identity | Kernel | Hard surface / granular support | Write radius |
 |---:|---|---:|---|---:|
 | 161 | Crystal Solution | 31, ArtisticMatter | false / false | 1 |
-| 162 | Wick Fibre | 31, ArtisticMatter | true / true | 1 |
+| 162 | Wick Fibre | 31, ArtisticMatter | true / false | 1 |
 | 163 | Reactive Foam | 31, ArtisticMatter | false / false | 1 |
 | 164 | Edge Weaver | 32, LivingLaboratory | false / false | 1 |
-| 165 | Memory Mesh | 32, LivingLaboratory | true / true | 1 |
-| 166 | Nutrient Vein | 32, LivingLaboratory | true / true | 1 |
+| 165 | Memory Mesh | 32, LivingLaboratory | true / false | 1 |
+| 166 | Nutrient Vein | 32, LivingLaboratory | true / false | 1 |
 
 The two kernels append to the existing ordinal prefix. Capabilities are explicit masks; neither a Solid phase nor an ID interval grants hard-surface behavior. Reactive Foam becomes a hard material only when its rule converts it to existing Aerogel.
 
@@ -42,6 +42,14 @@ The only admitted edit to an old material-law include is one additional `charged
 The current catalogue/compiler use schema 3. The Materials Lab admits valid current templates through 166 and retains isolated synthetic ID 167. The six examples in `materials/catalogue/fixtures/renaissance-002/` carry the current catalogue digest. Both earlier fixture cohorts remain unchanged and serve as stale-source refusal controls. These are explicit successor exports, not silent reinterpretations of old presets.
 
 The source-bound native parity tool also names the current schema and descriptor count explicitly. Its older schema-1/132-slot checks were stale for an append-only successor; the updated oracle retains the exhaustive byte-ID capabilities, descriptor, interaction, transport and appearance comparisons.
+
+## Fallback qualification correction
+
+The first source-bound native-parity attempt on source checkpoint `c402baed7b7dabb1f0d249ac7105fac22932b623` reached a stale tooling comparison: current native 167 palette rows were compared with the immutable 132-row lock. The failure is retained. The corrected tooling keeps that frozen prefix comparison and independently reads the authenticated current fallback literals; it does not refresh the lock or claim fallback physics parity.
+
+That stricter current-source comparison exposed two actual metadata discrepancies. The new Wick Fibre, Memory Mesh and Nutrient Vein had accidentally received a granular-support flag alongside their intended hard-surface flag; the successor corrects them to hard=true, granular=false, matching established solid semantics. Their names are now explicit in the GDScript hard-surface predicate. An inherited #813 gap also omitted Ash 134, Conductive Granules 138, Nano Feed 139 and Nano Waste 140 from the fallback granular predicate despite their existing native capabilities; those four literal IDs are now included. The original 132-ID prefix and old native material laws remain unchanged. This is a narrowly scoped fallback metadata/interaction correction, not a new fallback implementation.
+
+Current literal checks cover 167 palette rows, 166 valid identities, 118 hard surfaces and 13 granular-support identities. The existing Slush density distinction (native 1080, fallback 1100) remains explicit. Source-bound compatibility and native compilation must be rerun against the corrected checkpoint; the failed intermediate source and its audit remain retained.
 
 ## Liquid receipts: three distinct generations
 

@@ -1,0 +1,11 @@
+{
+  "schema": "cybersand.material-renaissance-002.source-recovery",
+  "schema_version": 1,
+  "mission": "MATERIAL-RENAISSANCE-002",
+  "sequence": 1,
+  "disposition": "Draft/HOLD",
+  "intent": "canonical-metadata-regeneration-after-executor-loss",
+  "published_base": "74dc0795a3c5f3f4b7dc52527d64c01b85602959",
+  "publish_runtimes": false,
+  "source_admission": false
+}

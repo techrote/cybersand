@@ -35,3 +35,27 @@ Native tests cover budgets, masks, boundaries, dormancy, actual worker parity, c
 ## Next decisions
 
 Evaluate readable fronts, remembered wire and paid construction on the owner's Windows 11 / Ryzen 5 5600X / TITAN RTX / 1920×1080 compatibility configuration. Decide how held Oil affects body mass before vehicle use. Preserve receiver-owned signalling and finite local transport. Study cured composites before claiming pressure or buoyancy. Future PixelTanks, Pixelboats and PixelFlyers can consume these primitives without branch coupling. Coordinate epoch maintenance with the performance programme and requalify exact combined source before promotion.
+
+## Executor interruption and source recovery
+
+The local execution environment disconnected during a resource-constrained
+rebuild on 30 November 2026; a replacement also disconnected during read-only
+verification on 1 December. The initial source checkpoint
+`c402baed7b7dabb1f0d249ac7105fac22932b623` and guard commit
+`74dc0795a3c5f3f4b7dc52527d64c01b85602959` were already published.
+The six material implementations, recipes, retained negative patches, checked-in
+measurements and earlier qualified predecessor remain available.
+
+The final gallery and successor RAMCACHE probes were recovered from recorded
+content and matched their pre-interruption SHA256 digests. Other recovered edits
+are identified as reconstructed unless an independent digest matches. A
+read-only hosted recovery job runs the existing canonical generators and emits
+exact output patches, full command logs and 36 guarded input hashes. This
+recovery does not publish runtimes or grant qualification. Final source and
+target-platform gates must run on the recovered committed source.
+
+Unuploaded scratch logs and binaries became unavailable with the executor.
+Their recorded summaries and source/hash manifests remain in this repository,
+but this mission does not claim durable custody of those inaccessible raw
+files. Hosted qualification and regeneration attempts retain their original
+logs and artifacts separately; they do not replace or erase earlier failures.
