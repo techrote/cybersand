@@ -143,16 +143,33 @@ func _stamp_acid(point: Vector2i) -> bool:
 	if not f.expect(material in [0,Setup.ACID] and int(f.runtime().visible_target(point).get("owner",0))==0,
 		"Acid placement is on actual ordinary Empty/Acid, not an owned cell or Wood"): return false
 	var wood_before: int = f.material_count(Setup.WOOD)
+	var acid_before: int = f.material_count(Setup.ACID)
 	var tick_before: int = f.tick()
-	f.bench._brush.value=0
-	if not f.expect(int(f.bench.applied.brush)==0 and f.bench.paint(point,Setup.ACID),
-		"ordinary radius-zero Acid brush admitted"): return false
-	await process_frame
+	# The ordinary brush radius has a minimum of two. Use the public exact-cell
+	# Paint Editor instead; it validates protection, native stored before/after,
+	# the source fence, and the ordinary authored history rectangle budget.
+	var editor: Control = f.bench.paint_editor
+	var prior_receipt: int = int(editor.last_receipt.get("operation_id",-1))
+	if not f.expect(editor.commit_cells(PackedInt32Array([point.x,point.y,Setup.ACID]),"Acid investigation: exact ordinary cell"),
+		"ordinary exact-cell Acid input admitted"): return false
+	if not await f.until(func(): return not editor.busy() and int(editor.last_receipt.get("operation_id",-1))>prior_receipt,
+		"exact-cell native Acid edit returns a new completion receipt"): return false
 	if not await f.pause(): return false
+	var receipt: Dictionary = editor.last_receipt.duplicate(true)
 	evidence.acid_stamps.append({"stage":stage,"position":[point.x,point.y],"previous_material":material,
-		"tick_before":tick_before,"tick_after":f.tick(),"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD)})
-	return f.expect(f.tick()==tick_before and f.material_count(Setup.WOOD)==wood_before,
-		"Acid authoring itself did not overwrite or erase Wood")
+		"tick_before":tick_before,"tick_after":f.tick(),"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),
+		"acid_before":acid_before,"acid_after":f.material_count(Setup.ACID),"native_edit":receipt})
+	if not f.expect(receipt.get("status")=="completed" and receipt.get("kind")=="edit" \
+		and int(receipt.get("requested_cells",-1))==1 and int(receipt.get("applied",-1))==1 \
+		and receipt.get("cells")==PackedInt32Array([point.x,point.y,Setup.ACID]) \
+		and receipt.get("before")==PackedInt32Array([material]) \
+		and receipt.get("after")==PackedInt32Array([Setup.ACID]) \
+		and int(receipt.get("tick",-1))==tick_before,
+		"native exact-cell receipt proves Acid only replaced ordinary Empty/Acid"): return false
+	return f.expect(f.tick()==tick_before and f.material_count(Setup.WOOD)==wood_before \
+		and f.material_count(Setup.ACID)==acid_before+int(material==0) \
+		and _material_at(point,f.host.image.get_data())==Setup.ACID,
+		"Acid authoring changed exactly the admitted Acid inventory and did not erase Wood")
 
 func _release(point: Vector2i,label: String) -> bool:
 	stage=label
