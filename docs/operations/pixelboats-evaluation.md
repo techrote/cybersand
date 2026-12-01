@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Draft Renaissance candidate controls, physical evaluation route and acceptance boundaries
 canonical-for: [pixelboats-owner-evaluation]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [../systems/pixelboats.md, ../systems/pixelboats-large-worlds.md, ../systems/pixelboats-flooding-lab.md, workbench-water-lab.md, workbench-actor-composition.md]
 ---
 
@@ -41,6 +41,7 @@ measured owner-hardware performance.
 | Action | Binding |
 |---|---|
 | Forward / reverse thrust | W / S or Up / Down |
+| Reverse while holding Pump | Ctrl + Down |
 | Anticlockwise / clockwise pitch torque | A / D or Left / Right |
 | Pump: increase vessel weight while held | Ctrl |
 | Unweight: reduce vessel weight while held | Space |
@@ -62,8 +63,13 @@ Pump and Unweight settings are absolute targets; the Lab's neutral-gravity setti
 persists when held controls are released. These controls do not change inertial
 mass or cellular gravity. Ballast and internal Water change mass,
 centre of mass and inertia. All rotation is planar pitch. Bilge is separate
-from Ctrl Pump. Workbench authoring shortcuts retain priority; release all held
-controls after a focus or ownership change to rearm the pilot.
+from Ctrl Pump.
+
+**Ctrl+S retains Workbench Save start and sends neutral boat input. Use Ctrl+Down
+for reverse thrust with Pump.** Ctrl+Z, Ctrl+Y and Ctrl+O also retain their
+Workbench shortcut meanings. This preserves the existing authoring controls;
+Ctrl+W and Ctrl+Down remain ordinary forward/reverse Pump combinations. Release
+all held controls after a focus or ownership change to rearm the pilot.
 
 The default laboratory anchor is a unilateral spring/damper tether to a world
 point. Physical mode deploys a real equipment body. Drogue drag depends on its

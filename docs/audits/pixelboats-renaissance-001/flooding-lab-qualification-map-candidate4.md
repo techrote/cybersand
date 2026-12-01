@@ -1,0 +1,81 @@
+---
+title: Pixelboats candidate 4 flooding and Physics Lab qualification map
+status: Current
+document-kind: audit
+scope: Candidate 4 implementation map, inherited candidate 2 and candidate 3 observations, exact-state blocker, and unproven experiment coverage
+canonical-for: []
+last-reviewed: 2026-12-01
+related-documents: [../../systems/pixelboats.md, ../../systems/pixelboats-flooding-lab.md, ../../operations/pixelboats-evaluation.md, ../2026-11-30-pixelboats-renaissance-001/c-flooding-lab-qualification.md]
+---
+
+# Candidate 4 flooding, environments and Physics Lab qualification
+
+**Draft/HOLD.** This is a source and evidence snapshot recorded on **2026-12-01 at 01:31 UTC**. Candidate 4 is [563142590f82148544493495420bd9a4d4e27981](https://github.com/techrote/cybersand/commit/563142590f82148544493495420bd9a4d4e27981). Implemented source, assertions that executed, clean process qualification and owner physical acceptance are distinct statuses below.
+
+An **exact native checkpoint retention defect remains blocking**. Candidate 3's new compact and principal-world comparison detected three changed native state bytes after an ordinary paused save/reopen/re-save. Water, body and driver checks passing does not override that failure. The exact-state assertions remain required.
+
+## Source and evidence identities
+
+| Source / campaign | Runtime or evidence identity | Status at this snapshot |
+| --- | --- | --- |
+| Candidate 2: [894abf01ebb4202e78f91071690319914884c922](https://github.com/techrote/cybersand/commit/894abf01ebb4202e78f91071690319914884c922) | [Run 46538398036](https://github.com/techrote/cybersand/actions/runs/46538398036); Linux native SHA-256 `6a0179982903b429c6f1ecf340fc04efab435f09549cc79a7bfcbaae0140a912`; Windows native SHA-256 `954134957af65317f4bb423f9024cdaa9ca3b8a63e9eaddd1a5712166a166345` | Clean individual Workbench, flooding and compact voyage cases completed. The complete source campaign failed separate principal traversal/input-rearm and native-capacity recovery cases. |
+| Candidate 3: [fb608a49e20fed1cc51f382b7a360f9c97a534c5](https://github.com/techrote/cybersand/commit/fb608a49e20fed1cc51f382b7a360f9c97a534c5) | [Linux job 142294327629](https://github.com/techrote/cybersand/actions/runs/46543538823/job/142294327629); native SHA-256 `6efd8a25a8bb0a65d2681bbe31439ad146a3d8a7793916c4710c0291cfe55e6e`; original artifact `15442325413`, archive SHA-256 `c9dd2525e5bd503baf1dcca9e9b9544727636a962852bde0bf8b47dba323b18c` | Overall failure. Some actual UI assertions completed, but eager legacy-import parse/compile diagnostics also occurred and strict process qualification rejects those contaminated cases. Compact and principal voyage comparisons independently fail exact native state retention. |
+| Candidate 4: [563142590f82148544493495420bd9a4d4e27981](https://github.com/techrote/cybersand/commit/563142590f82148544493495420bd9a4d4e27981) | [Run 46549307404](https://github.com/techrote/cybersand/actions/runs/46549307404); Linux native SHA-256 `9157f97ba8e7fe526f4c7b0e847b3eb26c61a288611cf470ed6c22dbf91c3891`; Windows native SHA-256 `77714733482aa442897c20300010e5ace764b11d809516fd756e48d7e533ac81` | Attested builds, script preflight and native/sanitizer campaign completed successfully. Actual Linux and Windows application jobs are still running. No complete application acceptance is claimed. |
+
+Engine evidence uses the repository's Godot **4.7 stable**, engine commit `5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88`, and Rapier2D **0.35.2**. Hosted Windows execution is not physical evaluation on the owner's Ryzen 5600X / TITAN RTX / 1920×1080 target.
+
+## Implementation and practical limits
+
+Paths below identify real production code in the pinned candidate, not proposed architecture.
+
+| Capability | Implemented behavior and source | Evidence and material limitation |
+| --- | --- | --- |
+| Cellular flooding and valves | [Compartment core](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/native/include/cybersand/pixelboat_compartments.hpp) and [native transfer](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/native_extension/pixelboat_flooding.inc): two grids of 14 columns × 6 rows own 168 integer Water quantities. Fore/aft ports remove accepted external Water before admitting the identical quantity internally. Capacity, availability, 3×3 port searches and capped rate credits bound transfer. | Pure conservation, native prescribed-hull and actual moving Workbench witnesses exist. PressureFlow transfer is explicitly disabled. Arbitrary compartment geometry and hull-damage authoring are not implemented. |
+| Bilge pumping | Native transfer adds Water only where an external cell accepts it, then drains that quantity from its compartment. Blocked outlets retain internal Water. V and the Lab use the same runtime. | Clean candidate 2 moving flooding/bilge cases pass on Linux and Windows. The mechanical lane separately exercises a fully filled Flooding Test Vessel with 0.5 ballast, sinking and bilge-driven recovery. Resolved pump work, jet energy and outlet momentum are not exact conservation claims. |
+| Free-surface behavior | Bounded gravity-potential relaxation redistributes owned cells and changes local COM and inertia while conserving their quantity. | This is discrete internal redistribution. It has no internal velocity field, pressure CFD, trapped-air model or resolved slosh momentum. |
+| Inertial loading | Absolute native mass, COM and inertia receipts feed the real Rapier vessel. Generation/revision and cumulative ingress/discharge prevent repeated addition; delayed force refusal does not suppress valid Water ownership receipts. | Dynamic mass, delayed receipts and Galilean mass-transfer witnesses exercise the integration. Incoming fluid velocity and application-point transport are documented estimates, not exact total momentum/energy conservation. |
+| Wet-vessel lifecycle | Preserve-world replacement/deletion is refused while internal Water is owned. Full world reset explicitly retires both owners. | Refusal and reset are exercised. Automatic conservative spill on arbitrary wet-vessel destruction is not implemented. |
+| Water presentation | [Compartment visual](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/scripts/pixelboats_compartment_visual.gd) draws the actual 168-byte occupancy receipt; the normal HUD reports the actual amount. It performs no World scan and owns no fluid. | Cell patches are suppressed below 0.65 screen pixels per cell to avoid shimmer. Owner visual assessment remains pending. |
+| Environmental apparatus | [Scenes](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/scripts/pixelboats_scenes.gd) reuse the native wave/current driver, with bounded momentum-driven agitation and persistent phase. Long Coast includes an elevated finite Water reservoir with an open spill lip. | Native driver tests pass. No new general source/sink editor, controllable moving gate or variable-level basin controller is provided. The finite waterfall can drain before the vessel arrives. |
+| Environment portfolio | Six modern definitions: Mechanical Basin, Wave Laboratory, Constraint Laboratory, Flooding Laboratory, Channel Run and Long Coast; inherited legacy definitions remain available. Long Coast contains ten named reaches, changing bathymetry, submerged reefs, docks, lanterns, an industrial reservoir and overhead arch. | Actual 8192×1024 native creation/edit/checkpoint witnesses completed. Candidate 3 principal UI reached acknowledged distant editing and restored that material, but its complete voyage gate failed. Full physical end-to-end traversal remains unqualified at this snapshot. Several reaches differ chiefly through bathymetry/apparatus rather than dense surface decoration. |
+| Navigation and objectives | [Navigation](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/scripts/pixelboats_navigation.gd) supplies strip-map position and nearby visited landmarks; visited state is persisted. | There is no scored mission system, traversal timer or alternative-route network. |
+| Workbench authoring | Ordinary material/terrain painting, pause, stepping and world selection are retained. The principal voyage fixture paints at the far edge through the real UI and confirms native material after reopening. | Candidate 3 distant paint and restored-cell assertions executed successfully. That does not turn its failed exact-state voyage process into a qualified complete workflow. |
+| Lab controls and ownership | [Lab panel](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/scripts/pixelboats_lab_panel.gd) exposes vessel weight/forces, ballast/trim, tether, equipment, flooding and environmental parameters, normal pause/step, and 60/30/15 callbacks while preserving physical timestep. Selection changes stop an experiment before it can act on another hull; paused editor values resynchronize. | Candidate 3 recorded 245 UI assertions met, including distinct-parameter two-vessel selection, paused resynchronization and ownership-stop assertions, in an overall failed diagnostic process. Clean UI acceptance of those new guards awaits candidate 4 or a later repaired candidate. |
+| Instrumentation | Loaded hull mass/inertia/COM, attached assembly mass, independent clocks, dynamic/terrain body counts, collision-shape/carrying-joint counts, Water receipts and subsystem observations are exposed. Missing fields remain unavailable. | No assembly inertia/COM is claimed. Flow-derived buoyancy is labelled an estimate; upload submission timing is CPU work rather than GPU completion. |
+| History, plots and export | [Lab recorder](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/scripts/pixelboats_lab.gd) retains at most 900 observed samples, plots vertical position and anchor load, and explicitly exports CSV including velocity, attitude, mass, force and timing fields. | Actual CSV/history assertions executed. UI polling does not sample every semantic tick. Not every exported quantity has a plot. CSV `mass` means loaded hull mass. |
+| Experiment presets | All eleven presets below schedule ordinary parameter/input commands against completed physical ticks; they contain no independent laboratory physics. Reset-before-run and Flooding Test Vessel/0.5-ballast expectations are visible. | **Complete end-to-end runtime execution of all eleven presets is unproven.** Partial Pump Oscillation and Ballast Redistribution and a Static Equilibrium selection-stop path were exercised through the UI. Component witnesses exercise other mechanisms separately; schedule contract tests are not full experiment qualification. |
+| Live voyage | [Persistence](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/scripts/pixelboats_persistence.gd) captures World, wet loading, five body states, detached collision grace/equipment, camera, visited markers and driver phase; held manoeuvres reopen neutral. | Candidate 2 compact process pairs pass their then-current checks. Candidate 3's stronger full native byte/hash assertion detects a real retention discrepancy. Exact live-state acceptance is blocked until repaired and requalified. Live voyage support is Wave-specific. |
+| Lab presentation | Native Window, scrollable tabs, preset help, mechanical overlays and normal HUD are integrated. | Candidate 3 screenshots captured only the main viewport. Candidate 4 [Workbench fixture](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/tests/test_pixelboats_workbench.gd) explicitly captures the Lab Window after rendering; the actual image still awaits artifact review. |
+
+The eleven presets are **Static Equilibrium; Pump Oscillation; Unweight Re-entry; Anchored Thrust; Constraint Overload; Ballast Redistribution; Payload Release; Drogue Stability; Progressive Flooding; Flooding Recovery; Compound Excitation**. Their presence in the picker is implementation evidence, not proof that all eleven completed.
+
+## Completed observations and the exact-state blocker
+
+Candidate 2 produced clean individual graphical Workbench results of **227 checks**, moving flooding results of **47 checks**, and compact voyage creator/reopener results of **29 + 71 checks** on both Linux and Windows. Its saved native/physical clocks were **333 / 332**, followed by **453 native / 120 new-process physical ticks** after reopening. These are historical component observations; the later, stronger complete-CYPS comparison was not part of that candidate.
+
+Candidate 3 Linux's moving flooding footer reports **47 assertions met**, **669 native / 670 physical ticks**, and **20.033 seconds**. Its graphical Workbench footer reports **245 assertions met** in **315.516 seconds**. Parse/compile diagnostics remain in the original process logs, so the strict runner correctly rejects clean acceptance. Those footers nevertheless establish which runtime assertions actually executed.
+
+Candidate 3 compact creation completed **30 checks** and principal creation **33 checks**. Reopening reached **75 compact / 78 principal checks** and continued to native ticks **453 / 452** with 120 new physical ticks. Both fail the exact paused native checkpoint assertion. Principal far-edge material was acknowledged before saving and confirmed after reopening.
+
+The retained original and reopened CYPS6 payloads were compared byte-for-byte without running an engine:
+
+| World | CYPS bytes | Changed payload offsets (zero-based) | Other changed bytes |
+| --- | ---: | --- | --- |
+| 512×512 compact | 10,062,017 | 4,599,871; 4,599,874; 4,599,875, each 0→1 | Trailing 32-byte checksum |
+| 1024 high × 8192 wide principal | 184,104,998 | 7,388,861; 7,388,864; 7,388,865, each 0→1 | Trailing 32-byte checksum |
+
+Compact CYPS SHA-256 changes from `8d617c343c91e91853b069cb0512f52d41dc5d61a8c51e546efe380129ccb535` to `aa30dc3047ddfc7ebc732fe528e51c76c6d202c26e2169c7898b5d9e93265be8`; physical hash changes from `6bd53cc923cad038` to `9117624045eb522b`.
+
+Principal CYPS SHA-256 changes from `8cc9aa521faa6b27fc944947b80618ae75271db749ea624d08c8a93a91a8f5a5` to `44ec141284e3ad6c8f92a8c0efef7b2506301cd3f47e55ce20862ed04a88236a`; physical hash changes from `bdfea507e6096254` to `938db18d5ab3f8f7`.
+
+All other native payload bytes match. That narrows the investigation to post-restore native state mutation; it does not justify removing these state fields or weakening the assertion. The large-world lane is investigating paused body-mask preparation/wake behavior. Root integration owns the repair and qualification disposition.
+
+## Required remaining evidence
+
+- Repair and requalify exact native state through both ordinary compact and principal UI fresh-process voyage chains.
+- Complete the repaired full physical principal journey and the distinct actual-renderer principal-world witness.
+- Inspect the actual Lab Window image and retain clean selected-vessel/paused-editor UI process evidence.
+- Keep all-eleven-preset execution marked unproven until every complete normal-runtime sequence is exercised and its results recorded.
+- Verify the sealed extracted Windows evaluator, then obtain owner physical assessment on the specified hardware.
+
+Principal witnesses are [native flooding](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/tests/test_pixelboats_flooding.gd), [moving Workbench flooding](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/tests/test_pixelboats_flooding_workbench.gd), [Workbench/Lab integration](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/tests/test_pixelboats_workbench.gd), [fresh-process voyage](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/tests/test_pixelboats_voyage.gd), and [schedule/scene contracts](https://github.com/techrote/cybersand/blob/563142590f82148544493495420bd9a4d4e27981/godot/tests/test_pixelboats_renaissance_contracts.gd). Owner physical acceptance remains pending throughout.

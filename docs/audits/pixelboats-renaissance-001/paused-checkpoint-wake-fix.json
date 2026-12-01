@@ -1,0 +1,121 @@
+{
+  "schema": "pixelboats-paused-checkpoint-wake-fix-v1",
+  "source_base": "563142590f82148544493495420bd9a4d4e27981",
+  "disposition": "Pending rebuilt-native qualification; no pass is claimed for the repair.",
+  "issue": {
+    "observed_source": "fb608a49e20fed1cc51f382b7a360f9c97a534c5",
+    "workflow_run": 46543538823,
+    "linux_job": 142294327629,
+    "windows_job": 142294327868,
+    "symptom": "Actual sequential UI voyage restore preserved geometry, cellular quantities, mass, equipment and continued ticking, but paused re-save changed exact CYPS SHA and physical hash.",
+    "diagnosis": "The first paused Workbench sample calls prepare_body_coupling(false). Clearing and reinstalling an identical transient mask invokes wake_wave_chunk, setting the hull chunk's woken and both dry_reset flags. The rest of the native payload is unchanged.",
+    "serializer_fields": [
+      "WaveChunk.woken",
+      "WaveChunk.dry_reset[0]",
+      "WaveChunk.dry_reset[1]"
+    ],
+    "actual_artifact_comparisons": [
+      {
+        "canvas_height_width": [
+          512,
+          512
+        ],
+        "completed_tick": 333,
+        "native_bytes": 10062017,
+        "changed_payload_offsets": [
+          4599871,
+          4599874,
+          4599875
+        ],
+        "change": "0 -> 1 at each offset",
+        "other_changes": "Only the final 32-byte checksum.",
+        "saved_sha256": "8d617c343c91e91853b069cb0512f52d41dc5d61a8c51e546efe380129ccb535",
+        "reopened_sha256": "aa30dc3047ddfc7ebc732fe528e51c76c6d202c26e2169c7898b5d9e93265be8",
+        "saved_physical_hash": "6bd53cc923cad038",
+        "reopened_physical_hash": "9117624045eb522b"
+      },
+      {
+        "canvas_height_width": [
+          1024,
+          8192
+        ],
+        "completed_tick": 333,
+        "native_bytes": 184104998,
+        "changed_payload_offsets": [
+          7388861,
+          7388864,
+          7388865
+        ],
+        "change": "0 -> 1 at each offset",
+        "other_changes": "Only the final 32-byte checksum.",
+        "saved_sha256": "8cc9aa521faa6b27fc944947b80618ae75271db749ea624d08c8a93a91a8f5a5",
+        "reopened_sha256": "44ec141284e3ad6c8f92a8c0efef7b2506301cd3f47e55ce20862ed04a88236a",
+        "saved_physical_hash": "bdfea507e6096254",
+        "reopened_physical_hash": "938db18d5ab3f8f7"
+      }
+    ],
+    "comparison_provenance": "Subagent C decoded original Linux artifact files, comparing the native byte payloads directly. Windows separately reproduced the exact-checkpoint assertion failure; no Windows payload-byte comparison is claimed."
+  },
+  "implementation": {
+    "blobs": {
+      "godot/native_extension/cyber_native_cell_world.cpp": "24ffbdc6d113b2ebdce7bc6a8cd81eb4d8f462ce",
+      "godot/native_extension/cyber_native_cell_world.hpp": "17fad64383e9ff4fe442617c0c0a113544cfa2ef",
+      "godot/tests/test_pixelboats_checkpoint.gd": "f38c2b7a78646fdad46284427efe2bdf79361985"
+    },
+    "guard": "Workbench only; resolve_overlaps=false; every BodyState physical field exactly equals its previous sample, excluding the monotonic publication serial.",
+    "compared_fields": [
+      "valid",
+      "id",
+      "center",
+      "rotation",
+      "half_size",
+      "velocity",
+      "angular_velocity",
+      "mass",
+      "inertia",
+      "com",
+      "friction",
+      "dt"
+    ],
+    "state_ownership": "The prepared owner already installed its fresh mask, or exact checkpoint adoption restored that mask. Strict Workbench parsing preserves the owner/proxy roster. Read-only raster enumeration reconstructs adapter scratch by retained body ID and preserves first-owner overlap semantics.",
+    "reset_observations": "The existing clear_transient_contact_observations API still resets per-publication contact and ballistic-impulse counters; adapter observations, spray budgets and bins are also reset. These counters are not serialized or included in the physical hash.",
+    "unchanged_runtime_paths": "Every resolve_overlaps=true call and every changed physical BodyState retains the original swept mask, overlap resolution, boundary pressure, contact sampling and Water wake transfer. No changes to World serialization, global gravity, material write guards, simulation quality or offscreen evolution."
+  },
+  "regression": {
+    "existing_gate": "godot/tests/test_pixelboats_checkpoint.gd",
+    "intended_checks": 501,
+    "paired_continuation_ticks": 96,
+    "captured_tick": 96,
+    "repeated_paused_publications": 33,
+    "witnesses": [
+      "Fresh prepared body mask is installed before the first paused sample.",
+      "First restored and 32 subsequent paused publications advance owner serials while preserving exact native hash and byte-identical CYPS.",
+      "A valid owner receipt is still published without stale contact counters.",
+      "Source and restored Worlds remain exactly equal across 96 ordinary body-coupling and semantic-tick pairs.",
+      "Subpixel translation, small rotation and changed velocity retain ordinary waking even with unchanged integer occupancy.",
+      "Changed owner identity is refused before native mutation.",
+      "A body moves aside for a valid Water edit, returns paused over the actual Water, preserves that interaction while unchanged and paused, then contacts and displaces it on ordinary resumed coupling.",
+      "Existing corrupt-capsule and mismatched-clock refusal witnesses are retained."
+    ],
+    "negative_control": {
+      "execution": "Root reported actual execution against the previously pinned C3 native binary; first regression revision2b5a02331e551a6037d6cfd09063097523fff7d0.",
+      "wall_seconds": 7.21,
+      "checks": 496,
+      "genuine_original_defect_failures": 34,
+      "fixture_failures": 3,
+      "fixture_correction": "Revision f38c2b7a preserves the production refusal of nonempty masked writes and uses ordinary paused move-aside/fill/return setup instead.",
+      "passed_counterexamples": "All changed-transform/velocity counterexamples and the paired 96-tick continuation passed against the old runtime.",
+      "limitation": "The corrected fixture and new native implementation require rebuilt CI execution; this negative control is not a repair-pass claim."
+    },
+    "independent_static_reviews": [
+      "Subagent B hydromechanics",
+      "Subagent C flooding/lab",
+      "Principal commander"
+    ],
+    "required_acceptance": [
+      "Rebuilt-native focused checkpoint fixture passes.",
+      "Compact and principal sequential UI voyage retain strict paused CYPS SHA and physical-hash equality.",
+      "Existing mechanics, native, graphical and principal traversal gates remain required."
+    ]
+  }
+}

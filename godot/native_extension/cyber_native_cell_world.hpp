@@ -489,7 +489,7 @@ private:
     [[nodiscard]] PackedInt32Array diagnostic_full_hard_surface_chunk_rectangles() const;
     [[nodiscard]] Dictionary diagnostic_hard_surface_packet_stats() const;
     static void rasterize_transform_in(cybersand::World& world, Vector2i extent, std::vector<std::int32_t>* indices,
-        std::uint16_t body_id, Vector2 center, double rotation, Vector2 half_size);
+        std::uint16_t body_id, Vector2 center, double rotation, Vector2 half_size, bool read_only = false);
     void parse_body_states(const PackedFloat32Array& states);
     void rasterize_body(const BodyState& body);
     void rasterize_body_sweep(const BodyState& body, const BodyState& previous);

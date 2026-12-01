@@ -1,0 +1,315 @@
+{
+  "schema": "cybersand-pixelboats-mechanical-qualification-map-v1",
+  "recorded_utc_date": "2026-12-01",
+  "disposition": "Component evidence; mission remains HOLD. Candidate4 and packaged qualification are pending.",
+  "identity": {
+    "source_commit": "fb608a49e20fed1cc51f382b7a360f9c97a534c5",
+    "platform": "GitHub-hosted Linux x86_64, headless mechanical processes",
+    "native_sha256": "6efd8a25a8bb0a65d2681bbe31439ad146a3d8a7793916c4710c0291cfe55e6e",
+    "workflow_run": 46543538823,
+    "job_id": 142294327629,
+    "job_url": "https://github.com/techrote/cybersand/actions/runs/46543538823/job/142294327629",
+    "mechanics_fixture": "godot/tests/test_pixelboats_renaissance_mechanics.gd",
+    "mechanics_fixture_git_blob": "ab634585a268c7f24b53118ab910696946c641ff",
+    "inherited_fixture": "godot/tests/test_pixelboats_hydromechanics.gd",
+    "inherited_fixture_git_blob": "77dfa2dd955a24a9273e7c74b258be18e1043b0c",
+    "receipt_source": "Original completed GitHub job output: complete metrics/footer plus case result lines; raw logs are not committed.",
+    "overall_job_result": "failure; the passing component results below do not override other case failures"
+  },
+  "actual_completed_cases": {
+    "renaissance_mechanics": {
+      "checks": 435,
+      "failures": 0,
+      "exit_code": 0,
+      "semantic_steps": 7679,
+      "semantic_delta": 0.016666666666666666,
+      "simulated_seconds": 127.98333333333333,
+      "wall_seconds_ci_summary_rounded": 34.125,
+      "step_timing_us": {
+        "count": 7559,
+        "maximum": 5884,
+        "p50": 3742,
+        "p95": 4592
+      }
+    },
+    "inherited_hydromechanics": {
+      "checks": 123,
+      "failures": 0,
+      "exit_code": 0
+    },
+    "cruise": {
+      "checks": 37,
+      "failures": 0,
+      "exit_code": 0,
+      "semantic_steps": 5040,
+      "semantic_delta": 0.016666666666666666,
+      "wall_seconds_ci_summary_rounded": 28.625,
+      "steady_seconds_per_trial": 20,
+      "trials": [
+        {
+          "trial": "normal_W",
+          "steps": 1500,
+          "mean_progress_speed": 22.2690573120117,
+          "steady_progress_speed": 22.7829086303711,
+          "steady_vx_p10": 20.412181854248,
+          "steady_vx_p50": 23.2626857757568,
+          "steady_vx_p90": 25.1267471313477,
+          "steady_mean_propulsor_wetness": 0.917171387073348
+        },
+        {
+          "trial": "principal_pilot_60Hz",
+          "steps": 1500,
+          "mean_progress_speed": 25.6952780151367,
+          "steady_progress_speed": 26.382691192627,
+          "steady_vx_p10": 24.374361038208,
+          "steady_vx_p50": 26.2102546691895,
+          "steady_vx_p90": 29.0631847381592,
+          "steady_mean_propulsor_wetness": 0.964885257806826
+        },
+        {
+          "trial": "principal_pilot_15Hz",
+          "steps": 1500,
+          "mean_progress_speed": 25.5721212768555,
+          "steady_progress_speed": 26.2563423156738,
+          "steady_vx_p10": 23.9602909088135,
+          "steady_vx_p50": 26.1253967285156,
+          "steady_vx_p90": 28.956729888916,
+          "steady_mean_propulsor_wetness": 0.963348946986202
+        }
+      ]
+    }
+  },
+  "contiguous_operation": {
+    "measured_compound_steps": 1800,
+    "measured_compound_simulated_seconds": 30,
+    "longest_completed_single_vessel_lifetime_steps_in_mechanics_fixture": 1984,
+    "lifetime_derivation": "180 real settling steps + two two-step deployment pulses + 1800 compound steps; no world or vessel reset within this sequence.",
+    "lifetime_simulated_seconds": 33.06666666666667,
+    "campaign_total_is_not_contiguous": true,
+    "long_soak_qualified": false,
+    "body_count_before": 5,
+    "body_count_after": 5,
+    "carry_joints_at_fresh_spawn": 8,
+    "carry_joints_at_compound_start": 6,
+    "carry_joints_at_compound_end": 2,
+    "native_proxy_count_at_admission": 10,
+    "joint_explanation": "Lab anchor is a force constraint and leaves its two carry joints intact. Deploying the physical drogue removes two joints before the measured segment. Two payload releases remove four more; final count is two actual carry joints. No extra Rapier rope-joint count is claimed.",
+    "driver": {
+      "amplitude": 30,
+      "period_ticks": 64,
+      "current": -2,
+      "region": [
+        320,
+        80,
+        16,
+        150
+      ]
+    },
+    "issued_sequence": {
+      "pump_held_ticks": 640,
+      "unweight_held_ticks": 560,
+      "brace_held_ticks": 600,
+      "kick_edges": 18,
+      "payload_release_edges": 2,
+      "ballast_change_edges": 4,
+      "thrust_and_steering": "independent varying signed axes",
+      "trim": "initial 0.8 then varying signed input"
+    },
+    "observations": {
+      "payload_count": 0,
+      "constraint_breaks": 0,
+      "anchor_state": "laboratory",
+      "drogue_state": "deployed",
+      "final_anchor_load": 0,
+      "final_drogue_load": 0,
+      "final_water_quantity": 0,
+      "cumulative_ingress": 56871,
+      "cumulative_discharge": 56871
+    },
+    "proof_limits": "Each step admits the normal action/native packet/physics path and checks all part positions, linear velocities and rotations for finiteness; compound mass, inertia and tether-load values are also checked. The receipt does not record peak tether loads, global Rapier collider counts or a memory-growth series. Final zero loads do not prove the tethers stayed taut."
+  },
+  "mapping": [
+    {
+      "combination": "Anchor + full thrust",
+      "level": "isolated real-runtime sequence",
+      "proof": "90 steps of full forward command plus Pump with laboratory anchor deployed; retained state remains laboratory.",
+      "limitation": "No positive peak load or maximum-speed deployment assertion."
+    },
+    {
+      "combination": "Anchor + Kick",
+      "level": "isolated real-runtime sequence",
+      "proof": "Actual nonzero bounded Kick impulse and cooldown after the anchored thrust/Pump phase.",
+      "limitation": "No measured peak constraint response to that impulse."
+    },
+    {
+      "combination": "Anchor + Pump",
+      "level": "isolated and compound real runtime",
+      "proof": "90-step dedicated sequence and 640 issued Pump-held steps in the rough-water compound segment.",
+      "limitation": "No isolated grounded/contact or peak-load measurement."
+    },
+    {
+      "combination": "Anchor + Unweight",
+      "level": "isolated and compound real runtime",
+      "proof": "120-step physical-anchor/Unweight sequence; actual final physical-anchor load 66.8621741272606; lab anchor remains deployed during 560 compound Unweight steps.",
+      "limitation": "Physical anchor end load is one measured state, not a peak-load envelope."
+    },
+    {
+      "combination": "Anchor + rough water",
+      "level": "compound real runtime",
+      "proof": "1800-step actual Water driver and laboratory anchor with finite states and bounded roster.",
+      "limitation": "No deliberately forced real-runtime break; final break count is zero."
+    },
+    {
+      "combination": "Unweight + wave crest + Pump",
+      "level": "compound sequence only",
+      "proof": "Repeated effective-weight cycling while actual rough Water is driven.",
+      "limitation": "Inputs are not aligned to a measured wave crest; no dedicated crest/re-entry qualification."
+    },
+    {
+      "combination": "Grounded + Pump",
+      "level": "supported, no dedicated B witness",
+      "proof": "Normal contact and effective-weight systems coexist.",
+      "limitation": "No isolated grounded-Pump terrain-contact assertion in this suite."
+    },
+    {
+      "combination": "Maximum ballast + full thrust",
+      "level": "compound sequence only",
+      "proof": "Four ballast-cycle edges from initial ballast3 traverse the Workboat cycle including its configured maximum while thrust varies.",
+      "limitation": "No separate sustained full-thrust maximum-ballast performance comparison."
+    },
+    {
+      "combination": "Extreme trim + rough water",
+      "level": "compound real runtime",
+      "proof": "Initial trim0.8 with continuously varying trim and actual rough Water; finite mass properties throughout.",
+      "limitation": "No separate measured extreme-trim equilibrium/limit envelope."
+    },
+    {
+      "combination": "Ballast change while airborne",
+      "level": "pure mass-law plus separate runtime controls",
+      "proof": "Galilean-invariant mass redistribution is checked; airborne Brace/torque and actual ballast are separately exercised.",
+      "limitation": "No dedicated airborne ballast-transfer trajectory."
+    },
+    {
+      "combination": "Drop Weight during rotation",
+      "level": "compound sequence only",
+      "proof": "Two actual payload releases during varying torque/rough-water input; final inventory0 and carry-joint reduction recorded.",
+      "limitation": "Angular velocity at each release and exact release angular-momentum residual are not separately asserted."
+    },
+    {
+      "combination": "Drop Weight while anchored",
+      "level": "compound real runtime",
+      "proof": "Two payload releases while laboratory anchor remains deployed and unbroken; bodies5 to5, joints6 to2.",
+      "limitation": "No dedicated peak tether-load comparison across release."
+    },
+    {
+      "combination": "Drogue + reverse thrust",
+      "level": "isolated real-runtime sequence",
+      "proof": "90 steps of reverse command with actual drogue body released; state deployed, stow joints retired.",
+      "limitation": "No separate drag-versus-baseline braking-distance metric."
+    },
+    {
+      "combination": "Drogue + rough water",
+      "level": "compound real runtime",
+      "proof": "Physical drogue remains deployed through1800 real rough-water steps.",
+      "limitation": "No comparative stabilization or peak tether-load envelope."
+    },
+    {
+      "combination": "Flooding + Pump",
+      "level": "compound throughflow",
+      "proof": "Actual cellular inlet/bilge exchange runs while Pump cycles; cumulative transfers recorded.",
+      "limitation": "Bilge rate18 exceeds inlet rate8; final quantity0. This does not substitute for a retained flooded-mass Pump trajectory."
+    },
+    {
+      "combination": "Flooding + Unweight",
+      "level": "compound throughflow",
+      "proof": "Actual cellular exchange continues while Unweight cycles.",
+      "limitation": "Retained partial/full internal water plus Unweight is not separately isolated."
+    },
+    {
+      "combination": "Flooding + extreme trim",
+      "level": "retained-water lag witness and compound throughflow",
+      "proof": "120 lagged-receipt steps vary trim from-0.6 to0.59 with actual inlet; final water mass 0.539764705882353; 119 hull wrenches admitted after initial large-change refusal.",
+      "limitation": "Not an isolated maximal-trim flooded equilibrium test."
+    },
+    {
+      "combination": "Flooding + Drop Weight",
+      "level": "compound throughflow",
+      "proof": "Actual water transfer and two finite payload releases share the same runtime.",
+      "limitation": "No isolated release from a fully flooded rotating vessel."
+    },
+    {
+      "combination": "Bilge + rough water",
+      "level": "compound operation; calm recovery isolated",
+      "proof": "Bilge runs throughout rough-water compound sequence. A separate full-flood calm trial expels all42840 quanta and restores flotation in360 steps.",
+      "limitation": "Full-water recovery under rough forcing is not separately measured."
+    },
+    {
+      "combination": "Multiple active vessels and payloads",
+      "level": "isolated real-runtime sequence",
+      "proof": "360 steps; initial admission10 bodies/20 proxies; Pump affects only selected vessel; each vessel releases one payload; final10 bodies/12 carry joints.",
+      "limitation": "Initial16 joints follows fresh8-joint vessel definitions; final12 is explicitly asserted. This is two-vessel scaling, not an unbounded fleet test."
+    }
+  ],
+  "additional_witnesses": {
+    "effective_weight": {
+      "rest": [
+        105.286003112793,
+        93.1470947265625
+      ],
+      "pumped": [
+        117.260581970215,
+        118.039840698242
+      ],
+      "unweighted": [
+        100.960311889648,
+        56.6490211486816
+      ],
+      "mass_unchanged": 3.5,
+      "inertia_unchanged": 595.834289550781,
+      "scope": "240-step settling,90 Pump,90 Unweight,30 simultaneous-neutral; all actual bodies' pending forces/torques clear on cancellation"
+    },
+    "full_flood_calm": {
+      "dry_y": 94.3872909545898,
+      "full_mass": 11.5299998447299,
+      "full_vy": 8.46141242980957,
+      "full_y": 140.352249145508,
+      "quantity": 42840,
+      "recovered_y": 97.2832260131836,
+      "water_mass": 3.36,
+      "fill_steps": 600,
+      "recovery_steps": 360,
+      "settle_steps": 180,
+      "exact_integer_external_plus_internal_quantity_asserted": true,
+      "bilge_returns_all_water": true,
+      "artificial_pose_reset": false
+    },
+    "delayed_receipt": {
+      "iterations": 120,
+      "admitted_hull_wrenches": 119,
+      "first_large_change_refuses_old_force": true,
+      "water_receipt_survives_force_refusal": true
+    },
+    "retrieval": "Physical anchor and drogue deploy from8 to4 carry joints, retrieve back to8 within5.1-cell carry tolerance, preserve same-owner paused poses/velocities on restore, and continue60 steps; later retrieval beside a mature detached payload retains bilateral collision eligibility.",
+    "lifecycle": "Five profiles each construct five bodies/eight carry joints and advance90 steps; three further deploy/drop/reset cycles retain five bodies in each active owner. No global-server orphan counter or long-term memory series was collected.",
+    "overload": "Pure Gear.tether witness exercises slack, bounded force and deliberate break. Real compound run records zero breaks; physical overload/recovery is supported but not directly qualified by that run.",
+    "body_transfer": "Actual payload count, attached-mass decrease and carry-joint retirement are asserted. Code preserves existing body identity/velocity; exact momentum conservation of each physical release is not a separate measured assertion.",
+    "pause_restore": "Same-owner paused apparatus/state restore is qualified. Separate fresh-process persistence is owned by voyage tests and is not inferred from this suite."
+  },
+  "approximations": [
+    "Exterior row gauges estimate local waterline; this is not a resolved pressure field. One blocked side uses the observed side; two unknown sides infer no Water.",
+    "Nonoverlapping rectangle covers integrate the same bounded bilinear wet-area and buoyancy moments; drag still uses bounded surface samples.",
+    "Native surrounding-flow velocity and transfer momentum are estimates; exact integer Water ownership does not imply exact two-solver momentum or energy conservation.",
+    "Internal mass-map redistribution preserves linear momentum and COM-frame spin while holding collider origin fixed; internal actuator trajectory and positional recoil are not simulated.",
+    "Anchor/drogue tethers are unilateral bounded implicit spring-damper forces, not extra Rapier rope joints. Carry pins and detached bodies are real.",
+    "Finite local compartments approximate redistribution without hull fracture, trapped-air pressure, or a general moving cellular world.",
+    "Retrieval may reconstruct carry joints only within the documented5.1-cell witness tolerance; detached collision grace is bounded and persisted.",
+    "Instrumentation reports actual owned-body/joint counts; global physics collider counts and long-duration leak behavior remain outside this compact proof."
+  ],
+  "remaining_gates": [
+    "Candidate4 source-bound rerun, including corrected legacy import and complete Long Coast traversal.",
+    "Candidate4 principal graphical and compact/principal fresh-process voyage results.",
+    "Windows source-bound and extracted packaged-application qualification.",
+    "Owner physical Windows11/Ryzen5600X/TITAN RTX feel/performance evaluation.",
+    "Long-duration soak and explicitly untested compound/grounding/maximum-speed constraint cases."
+  ]
+}

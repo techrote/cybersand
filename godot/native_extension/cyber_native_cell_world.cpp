@@ -629,6 +629,43 @@ void CyberNativeCellWorld::prepare_rigid_body_coupling(const PackedFloat32Array&
 }
 
 void CyberNativeCellWorld::prepare_body_coupling(bool resolve_overlaps) {
+    // A paused publication adopts a new sample serial, not a new physical
+    // boundary. Reinstalling an identical mask would spuriously set Wave's
+    // woken/dry-reset flags and change an exactly restored CYPS checkpoint.
+    // This is deliberately NOT a running-step optimization: material edits,
+    // pressure/contact observations and wake transfer still use the complete
+    // coupling path whenever resolve_overlaps is true.
+    const bool unchanged_paused_workbench = !resolve_overlaps && workbench_ &&
+        std::equal(current_bodies_.begin(), current_bodies_.end(), previous_bodies_.begin(),
+            [](const BodyState& next, const BodyState& previous) {
+                if (next.valid != previous.valid) return false;
+                if (!next.valid) return true;
+                // Include subpixel transforms and velocity, not only integer
+                // coverage. A physical change must retain the normal wake path.
+                return next.id == previous.id && next.center == previous.center &&
+                    next.rotation == previous.rotation && next.half_size == previous.half_size &&
+                    next.velocity == previous.velocity && next.angular_velocity == previous.angular_velocity &&
+                    next.mass == previous.mass && next.inertia == previous.inertia &&
+                    next.com == previous.com && next.friction == previous.friction &&
+                    next.dt == previous.dt;
+            });
+    if (unchanged_paused_workbench) {
+        // Contact counters are per-publication observations, not CYPS state.
+        world_->clear_transient_contact_observations();
+        clear_observations();
+        spray_tick_ = {};
+        spray_budget_used_.fill(0);
+        // Private preparation installs the initial mask before adoption; exact
+        // checkpoint adoption restores it. Rebuild only this adapter's scratch,
+        // including after commit cleared it, without writing World authority.
+        raster_indices_.clear();
+        for (const auto& body : current_bodies_) if (body.valid)
+            rasterize_transform_in(*world_, extent_, &raster_indices_, body.id,
+                body.center, body.rotation, body.half_size, true);
+        previous_bodies_ = current_bodies_;
+        coupling_failure_context_ = {};
+        return;
+    }
     coupling_failure_context_ = {"clear swept mask"};
     world_->clear_transient_obstacles();
     clear_observations();
@@ -769,7 +806,7 @@ void CyberNativeCellWorld::rasterize_transform(std::uint16_t body_id, Vector2 ce
 
 void CyberNativeCellWorld::rasterize_transform_in(cybersand::World& world, Vector2i canvas,
     std::vector<std::int32_t>* indices, std::uint16_t body_id, Vector2 center,
-    double rotation, Vector2 half_size) {
+    double rotation, Vector2 half_size, bool read_only) {
     const auto cosine = std::cos(rotation);
     const auto sine = std::sin(rotation);
     const Vector2 extent{
@@ -793,7 +830,12 @@ void CyberNativeCellWorld::rasterize_transform_in(cybersand::World& world, Vecto
             const Vector2 local{cosine * delta.x + sine * delta.y,
                                 -sine * delta.x + cosine * delta.y};
             if (std::abs(local.x) > half_size.x || std::abs(local.y) > half_size.y) continue;
-            if (world.set_transient_obstacle(x, y, body_id)) {
+            if (read_only) {
+                // The first rasterized body owns overlapping cells. Reading the
+                // retained ID keeps each index unique without changing that law.
+                if (indices && world.transient_obstacle_at(x, y) == body_id)
+                    indices->push_back(y * canvas.x + x);
+            } else if (world.set_transient_obstacle(x, y, body_id)) {
                 if (indices) indices->push_back(y * canvas.x + x);
             }
         }

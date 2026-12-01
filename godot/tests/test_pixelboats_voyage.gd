@@ -36,6 +36,7 @@ var source_revision := ""
 var native_sha256 := ""
 var voyage_sha256 := ""
 var witness_sha256 := ""
+var checkpoint_comparison: Dictionary = {}
 
 func _initialize() -> void:
 	started = Time.get_ticks_usec()
@@ -365,7 +366,15 @@ func reopen() -> void:
 	var again := read_voyage(verification)
 	if again.is_empty(): return
 	check(int(again.capsule.completed_tick)==int(packet.capsule.completed_tick),"native completed tick retained across process")
-	check(again.capsule.sha256==packet.capsule.sha256 and again.capsule.physical_hash==packet.capsule.physical_hash,"exact paused native checkpoint state retained")
+	checkpoint_comparison = {
+		"saved_sha256":str(packet.capsule.sha256),"restored_sha256":str(again.capsule.sha256),
+		"saved_physical_hash":str(packet.capsule.physical_hash),"restored_physical_hash":str(again.capsule.physical_hash),
+		"saved_native_tick":int(packet.capsule.completed_tick),"restored_native_tick":int(again.capsule.completed_tick),
+		"saved_bytes":packet.capsule.bytes.size(),"restored_bytes":again.capsule.bytes.size(),
+		"bytes_equal":again.capsule.sha256==packet.capsule.sha256,
+		"physical_state_equal":again.capsule.physical_hash==packet.capsule.physical_hash}
+	check(bool(checkpoint_comparison.bytes_equal),"exact paused native checkpoint bytes retained")
+	check(bool(checkpoint_comparison.physical_state_equal),"exact paused native physical-state hash retained")
 	check(again.capsule.water_driver.settings==packet.capsule.water_driver.settings
 		and again.capsule.water_driver.phase_ticks==packet.capsule.water_driver.phase_ticks
 		and again.capsule.driver_last_tick==packet.capsule.driver_last_tick,"wave driver settings and semantic phase retained")
@@ -411,6 +420,7 @@ func finish() -> void:
 		"source_revision":source_revision,"native_sha256":native_sha256,"platform":OS.get_name(),
 		"voyage_sha256":voyage_sha256,"witness_sha256":witness_sha256,
 		"process_nonce":process_nonce,"parent_nonce":parent_nonce,"parent_pid":parent_pid,
+		"checkpoint_comparison":checkpoint_comparison,
 		"headless":DisplayServer.get_name()=="headless","phases":phases,"child":child_result,
 		"physical_windows_qualification":"pending"}
 	var encoded: Dictionary = Catalog._json_value(result)

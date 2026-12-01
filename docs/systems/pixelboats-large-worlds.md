@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Draft finite Workbench admission and exact Pixelboats Wave persistence contracts
 canonical-for: [pixelboats-large-worlds]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [pixelboats.md, ../operations/pixelboats-evaluation.md]
 ---
 
@@ -29,11 +29,17 @@ regional hard-surface invalidation remain the intended processing facilities.
 
 ## Qualification and recovery status
 
-The original local admission implementation passed the standalone native
-extent contract and 47 Godot assertions on pinned Godot 4.7 official before the
-execution environment became unavailable. The GitHub recovery reconstruction
-must be retested independently; original test results do not qualify
-reconstructed source merely because its behavior is intended to match.
+The original local admission implementation passed its standalone native
+extent contract and 47 Godot assertions before the first execution-environment
+loss. Fresh pinned candidate-2 CI independently exercised the reconstructed
+source: the seven-canvas native campaign passed 4,074 checks, and the actual
+actor-admission campaign passed 163 checks with 288 Rapier steps across the
+seven presets and five vessel profiles. The bounded native campaign includes
+exact principal-world disk checkpoint continuation. It does not qualify the
+failed candidate-2 full voyage or establish a graphical or owner-hardware pass.
+The [pinned native evidence](../audits/pixelboats-renaissance-001/candidate2-native-canvas-ci.json)
+retains the exact source, runtime and hosted-job identities, complete timing
+rows, explicit qualification limits, and the failed route receipt.
 
 Canvas admission alone does not establish realistic 8192-wide navigation,
 frame rates, physical Windows qualification or save/reopen correctness.
@@ -50,7 +56,8 @@ World storage.
 
 The schema-1 capsule contains CYPS6 bytes and their SHA-256, the native
 physical hash and completed tick, canvas dimensions, exact vessel compartment
-grids and water-driver settings and phase. Its maximum payload is 256 MiB.
+grids and water-driver settings and phase. Its maximum native payload is 512 MiB. The versioned outer voyage file is
+bounded separately to 576 MiB, plus its 40-byte envelope.
 A restore stages all cellular and compartment authority privately, validates
 the saved roster and Water-law configuration, then uses the established
 prepared-World swap. A refused restore leaves the previous World installed.

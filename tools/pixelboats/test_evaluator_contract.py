@@ -66,7 +66,7 @@ class QualificationEvidence(unittest.TestCase):
             "test_pixelboats_voyage_principal_create": "PIXELBOATS_VOYAGE_RESULT "+json.dumps(principal_created)+"\n",
             "test_pixelboats_voyage_principal": "PIXELBOATS_VOYAGE_RESULT "+json.dumps(principal_reopened)+"\n",
             "test_pixelboats_canvas_contract": "PIXELBOATS_CANVAS PASS assertions=47\n",
-            "test_pixelboats_checkpoint": "PIXELBOATS_CHECKPOINT PASS checks=200 captured_tick=96 resumed_ticks=96 bytes=1000 exact_native_state=true driver_phase_retained=true\n",
+            "test_pixelboats_checkpoint": "PIXELBOATS_CHECKPOINT PASS checks=200 captured_tick=96 resumed_ticks=96 bytes=1000 exact_native_state=true driver_phase_retained=true paused_body_publications=33 body_counterexamples=3 resumed_material_interaction=true\n",
             "test_pixelboats_renaissance_contracts": "{\"suite\":\"pixelboats_renaissance_contracts\",\"checks\":100,\"failures\":0}\n",
             "test_pixelboats_flooding": "{\"suite\":\"pixelboats_flooding\",\"checks\":100,\"failures\":0,\"semantic_ticks\":1200}\n",
             "test_pixelboats_renaissance_mechanics": "PIXELBOATS_RENAISSANCE_MECHANICS: 100 checks, 0 failures, 1800 semantic steps\n",
@@ -162,6 +162,18 @@ class QualificationEvidence(unittest.TestCase):
             ("test_pixelboats_workbench",'PIXELBOATS_WORKBENCH_RESULT {"checks":1,"passed":true,"failures":["force missing"]}\n'),
             ("test_pixelboats_worker","PIXELBOATS_WORKER: 23 checks, 0 failures\n"*2)):
             with self.subTest(name=name),self.assertRaises(ValueError):qualify.completion(name,text)
+
+    def test_checkpoint_requires_paused_body_and_resumed_material_witnesses(self):
+        row = next(item for item in self.report["results"] if item["name"] == "test_pixelboats_checkpoint")
+        footer = (self.root / row["log"]).read_text()
+        for before, after in (("paused_body_publications=33", "paused_body_publications=0"),
+                              ("body_counterexamples=3", "body_counterexamples=2"),
+                              ("resumed_material_interaction=true", "resumed_material_interaction=false"),
+                              (" paused_body_publications=33 body_counterexamples=3 resumed_material_interaction=true", "")):
+            with self.subTest(field=before), self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_checkpoint", footer.replace(before, after))
+        with self.assertRaises(ValueError):
+            qualify.completion("test_pixelboats_checkpoint", footer + footer)
 
     def test_legacy_import_requires_known_predecessor_and_actual_steps(self):
         footer = "PIXELBOATS_LEGACY_IMPORT PASS checks=34 actual_physics_ticks=12 source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1\n"

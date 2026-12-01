@@ -152,10 +152,11 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Missing complete canvas admission witness")
         return {"checks": int(found[0]), "failures": 0}
     if name == "test_pixelboats_checkpoint":
-        found = re.findall(r"^PIXELBOATS_CHECKPOINT PASS checks=(\d+) captured_tick=96 resumed_ticks=96 bytes=(\d+) exact_native_state=true driver_phase_retained=true$", output, re.M)
+        found = re.findall(r"^PIXELBOATS_CHECKPOINT PASS checks=(\d+) captured_tick=96 resumed_ticks=96 bytes=(\d+) exact_native_state=true driver_phase_retained=true paused_body_publications=33 body_counterexamples=3 resumed_material_interaction=true$", output, re.M)
         if len(found) != 1 or int(found[0][0]) < 100 or int(found[0][1]) <= 0:
             raise ValueError("Missing exact native checkpoint continuation witness")
-        return {"checks": int(found[0][0]), "failures": 0, "captured_tick": 96, "resumed_ticks": 96, "bytes": int(found[0][1])}
+        return {"checks": int(found[0][0]), "failures": 0, "captured_tick": 96, "resumed_ticks": 96, "bytes": int(found[0][1]),
+                "paused_body_publications": 33, "body_counterexamples": 3, "resumed_material_interaction": True}
     if name == "test_pixelboats_renaissance_mechanics":
         found = re.findall(r"^PIXELBOATS_RENAISSANCE_MECHANICS: (\d+) checks, (\d+) failures, (\d+) semantic steps$", output, re.M)
         if len(found) != 1 or int(found[0][0]) <= 0 or int(found[0][1]) != 0 or int(found[0][2]) < 1800:
