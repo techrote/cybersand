@@ -853,7 +853,12 @@ void projected_contact_conservation() {
         check_receipt(p, config);
         check_receipt(d, config);
         require(p.outcome == d.outcome && p.removed_cells == d.removed_cells &&
-                p.examined_cells == d.examined_cells && p.mean_sinkage_q8 == d.mean_sinkage_q8,
+                p.examined_cells == d.examined_cells && p.mean_sinkage_q8 == d.mean_sinkage_q8 &&
+                p.deposited_cells == d.deposited_cells && p.history_probes == d.history_probes &&
+                p.pressure_q8 == d.pressure_q8 && p.traction_q8 == d.traction_q8 &&
+                p.metrics_complete == d.metrics_complete && p.work_limited == d.work_limited &&
+                p.history_limited == d.history_limited &&
+                projected_lab->state_hash() == direct_lab->state_hash(),
                 "projected and direct contact responses agree");
         moved += p.removed_cells;
     }

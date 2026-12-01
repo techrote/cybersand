@@ -203,6 +203,7 @@ jobs:
     timeout-minutes: 65
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         variant: [o2, sanitize]
     steps:

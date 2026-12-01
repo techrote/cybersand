@@ -1,0 +1,69 @@
+name: PixelTanks Mechanogenesis exact-source preflight
+on:
+  push:
+    branches: [integration/pixeltanks-mechanogenesis-preflight-001]
+    paths:
+      - '.github/pixeltanks-mechanogenesis-preflight-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pixeltanks-mechanogenesis-preflight-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    name: Native conservation ${{ matrix.variant }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - variant: linux-optimized
+            os: ubuntu-24.04
+          - variant: linux-sanitized
+            os: ubuntu-24.04
+          - variant: windows-optimized
+            os: windows-2022
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Linux exact-source tests
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          python3 tools/ci/check_ci_provider_policy.py
+          args=(--tests-only --output "$RUNNER_TEMP/terrain-evidence" --build-dir "$RUNNER_TEMP/terrain-build")
+          if [[ "$VARIANT" == linux-sanitized ]]; then args+=(--sanitize); fi
+          python3 native/experiments/terramechanics/run.py "${args[@]}"
+      - name: Windows exact-source tests
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $installation = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $installation) { throw 'MSVC toolchain unavailable' }
+          $vcvars = Join-Path $installation 'VC\Auxiliary\Build\vcvars64.bat'
+          $evidence = Join-Path $env:RUNNER_TEMP 'terrain-evidence'
+          $build = Join-Path $env:RUNNER_TEMP 'terrain-build'
+          $line = 'call "' + $vcvars + '" && python native/experiments/terramechanics/run.py --compiler clang++ --output "' + $evidence + '" --build-dir "' + $build + '" --tests-only'
+          cmd.exe /d /s /c $line
+          if ($LASTEXITCODE -ne 0) { throw 'Windows terrain tests failed' }
+      - name: Retain unmodified test receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixeltanks-preflight-native-${{ matrix.variant }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/terrain-evidence
+          if-no-files-found: error
+          retention-days: 30
