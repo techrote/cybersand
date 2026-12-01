@@ -1,0 +1,988 @@
+{
+  "schema": "atmosphere-source-bound-evidence-v1",
+  "tested_source": "872020345ef9ea8dd77afb64db9d38e1e39f045c",
+  "scope": "Clean-source Linux cloud software qualification; no rendering or physical flight evaluation",
+  "manifest": {
+    "schema": "atmosphere-lab-stage-v1",
+    "source_commit": "872020345ef9ea8dd77afb64db9d38e1e39f045c",
+    "source_dirty": false,
+    "source_status": [],
+    "files": {
+      "scripts/atmosphere_lab/atmosphere_view.gd": "c017758b878e381ed2da4412d8154727b98763ba9d1c3f3c018e2aec3cdb467d",
+      "scripts/atmosphere_lab/atmosphere_world.gd": "7eb29726d378fb31c50800a82544174ffc578593ff341ad81271ea2e59cce868",
+      "scripts/atmosphere_lab/cloud_field.gd": "45020ea9e5c26dd19e6c9c9a57ad3a8ae190fee5be3f690de7f53a3cedecf190",
+      "scripts/atmosphere_lab/evaluator.gd": "f7828c698a7a3630a05ba887e31bc1c22252c0a3da55ab67623e546e2c7df0fb",
+      "scripts/atmosphere_lab/plume_field.gd": "0b3b7bdfa110784452b01dcd5c0a2134dcd9eece6adb68166731116558b0e1b6",
+      "scripts/atmosphere_lab/source_bridge.gd": "53163cbfde98c685cd0ed80a56e2c04bf401c85ac94b14d338a87ca7cf28ff08",
+      "scripts/atmosphere_lab/specimens.gd": "a8d8de5b9c1127bd0b55511f9a16c6c5ba07db43c2033e3f6e85692c5d1f656d",
+      "scripts/atmosphere_lab/velocity_grid.gd": "5518a586c277239fff4bafc449e4f748199297760403f99a9e9f1bfb913c4114",
+      "scripts/atmosphere_lab/wind_field.gd": "3fe4cb033b60aa30e3ffe0b68df44b809c5afca55cfec9da566144eacd83ac8e",
+      "tests/atmosphere_lab/test_air_query.gd": "a66a072fde999ab0bd061f648f292ee5cacf9be7cf44872702594178c8853cbc",
+      "tests/atmosphere_lab/test_clouds.gd": "8625adad5729a2bb00f71110e06ee20005f56ada68774cab0750eb024d92c830",
+      "tests/atmosphere_lab/test_composition_edges.gd": "3a9f924482acf675290f1fc71fa158ef3426823c0a7fa738aef6581ae40a1e5a",
+      "tests/atmosphere_lab/test_evaluator.gd": "57b516b85ef542dd5f67b0f6838fd592767e292841c42b0a3bd6e72f18d465b6",
+      "tests/atmosphere_lab/test_performance.gd": "82503b727e981cd00ef2aea5b8d3b5290b7853c4fd8cb8a87b9578fa86ad5989",
+      "tests/atmosphere_lab/test_plumes.gd": "9c5c872bae77699fba24e383bee7c8962f4dd73d4023569b522e94b6f0c6d72c",
+      "tests/atmosphere_lab/test_source_bridge.gd": "b17b7d3c1b54116c321bcf5e4d9463ef0716e13591c297adb5373916ed198d51",
+      "tests/atmosphere_lab/test_traversal.gd": "afda5df3ed3393dae6b767f97bc6dbc3b373d5be421bb4493c47d3da2f99c454",
+      "tests/atmosphere_lab/test_velocity_grid.gd": "8493ba9ea1c5680f4f5bc7fde7066fe751d130afbe1572afadcee9e278374718",
+      "tests/atmosphere_lab/test_wind.gd": "9c199d83824284aa2881074f9c311c1cc04f61f6dcaadee0c71f81a4df623ba6",
+      "tests/atmosphere_lab/test_world.gd": "99875ee498f16e0c1e3b20cbe271f8963c8280759dc13877707543259acca3ad",
+      "scenes/atmosphere_lab.tscn": "aa1eee67ed56048dc4e8709b2356d8abd53716a631af2fd628bc96c1810ef2c8",
+      "project.godot": "2ef089142bd5042869c74a82bb7d4fa026a77159db9fc1c5c0c3faaa711bbe53"
+    },
+    "source_inputs": {
+      "godot/scripts/atmosphere_lab/atmosphere_view.gd": "c017758b878e381ed2da4412d8154727b98763ba9d1c3f3c018e2aec3cdb467d",
+      "godot/scripts/atmosphere_lab/atmosphere_world.gd": "7eb29726d378fb31c50800a82544174ffc578593ff341ad81271ea2e59cce868",
+      "godot/scripts/atmosphere_lab/cloud_field.gd": "45020ea9e5c26dd19e6c9c9a57ad3a8ae190fee5be3f690de7f53a3cedecf190",
+      "godot/scripts/atmosphere_lab/evaluator.gd": "f7828c698a7a3630a05ba887e31bc1c22252c0a3da55ab67623e546e2c7df0fb",
+      "godot/scripts/atmosphere_lab/plume_field.gd": "0b3b7bdfa110784452b01dcd5c0a2134dcd9eece6adb68166731116558b0e1b6",
+      "godot/scripts/atmosphere_lab/source_bridge.gd": "53163cbfde98c685cd0ed80a56e2c04bf401c85ac94b14d338a87ca7cf28ff08",
+      "godot/scripts/atmosphere_lab/specimens.gd": "a8d8de5b9c1127bd0b55511f9a16c6c5ba07db43c2033e3f6e85692c5d1f656d",
+      "godot/scripts/atmosphere_lab/velocity_grid.gd": "5518a586c277239fff4bafc449e4f748199297760403f99a9e9f1bfb913c4114",
+      "godot/scripts/atmosphere_lab/wind_field.gd": "3fe4cb033b60aa30e3ffe0b68df44b809c5afca55cfec9da566144eacd83ac8e",
+      "godot/tests/atmosphere_lab/test_air_query.gd": "a66a072fde999ab0bd061f648f292ee5cacf9be7cf44872702594178c8853cbc",
+      "godot/tests/atmosphere_lab/test_clouds.gd": "8625adad5729a2bb00f71110e06ee20005f56ada68774cab0750eb024d92c830",
+      "godot/tests/atmosphere_lab/test_composition_edges.gd": "3a9f924482acf675290f1fc71fa158ef3426823c0a7fa738aef6581ae40a1e5a",
+      "godot/tests/atmosphere_lab/test_evaluator.gd": "57b516b85ef542dd5f67b0f6838fd592767e292841c42b0a3bd6e72f18d465b6",
+      "godot/tests/atmosphere_lab/test_performance.gd": "82503b727e981cd00ef2aea5b8d3b5290b7853c4fd8cb8a87b9578fa86ad5989",
+      "godot/tests/atmosphere_lab/test_plumes.gd": "9c5c872bae77699fba24e383bee7c8962f4dd73d4023569b522e94b6f0c6d72c",
+      "godot/tests/atmosphere_lab/test_source_bridge.gd": "b17b7d3c1b54116c321bcf5e4d9463ef0716e13591c297adb5373916ed198d51",
+      "godot/tests/atmosphere_lab/test_traversal.gd": "afda5df3ed3393dae6b767f97bc6dbc3b373d5be421bb4493c47d3da2f99c454",
+      "godot/tests/atmosphere_lab/test_velocity_grid.gd": "8493ba9ea1c5680f4f5bc7fde7066fe751d130afbe1572afadcee9e278374718",
+      "godot/tests/atmosphere_lab/test_wind.gd": "9c199d83824284aa2881074f9c311c1cc04f61f6dcaadee0c71f81a4df623ba6",
+      "godot/tests/atmosphere_lab/test_world.gd": "99875ee498f16e0c1e3b20cbe271f8963c8280759dc13877707543259acca3ad",
+      "godot/scenes/atmosphere_lab.tscn": "aa1eee67ed56048dc4e8709b2356d8abd53716a631af2fd628bc96c1810ef2c8"
+    },
+    "harness_inputs": {
+      "tools/atmosphere_lab/capture.py": "d4fafb72d284d14500a18d2884612dae935e04adf0c0092e6832d7d069c0d2a9",
+      "tools/atmosphere_lab/package.py": "3fd4d12809b5e335329290d2b0a4b4e14b553b896e235fbb7afd251a5e309262",
+      "tools/atmosphere_lab/qualify.py": "b7571b669299bb79645a559270b6fc87821e27f7380479bb627c722e82a78f56",
+      "tools/atmosphere_lab/runtime.py": "d3ba85eb65be51660cd875b1753e74a9ef4b520b49b9ecdf1f2014dfb199a416",
+      "tools/atmosphere_lab/stage.py": "2c8a35e5cb442674f75c281601a7074e01d27c1704453b74b616152a0a19c51b",
+      "tools/atmosphere_lab/test_harness.py": "0bba5d5b6f652d36261dad15d83aa67257f67237917fd0d0bd3753a7636a5ec7"
+    },
+    "scope": "Native-independent atmosphere laboratory; no flight, cellular or physical display acceptance",
+    "engine": {
+      "version": "4.7.stable.official.5b4e0cb0f",
+      "path": "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.57",
+      "machine": "x86_64",
+      "cpu_count": 9
+    },
+    "utc_time": "2026-12-01T02:00:08Z",
+    "requested_suites": [
+      "test_air_query",
+      "test_clouds",
+      "test_composition_edges",
+      "test_evaluator",
+      "test_performance",
+      "test_plumes",
+      "test_source_bridge",
+      "test_traversal",
+      "test_velocity_grid",
+      "test_wind",
+      "test_world"
+    ],
+    "full_suite_run": true,
+    "requested_long_ticks": 18000
+  },
+  "qualification": {
+    "schema": "atmosphere-lab-qualification-v1",
+    "passed": true,
+    "suite_count": 11,
+    "full_suite_run": true,
+    "checks": 1220,
+    "source_commit": "872020345ef9ea8dd77afb64db9d38e1e39f045c",
+    "source_dirty": false,
+    "manifest_sha256": "58d6297a41160ddf5d3108f84e2f44f0491fe370eac9f829bd02b6b3c625610a",
+    "results_sha256": "2b9798343c45ffb78f3aa61461ba8be355ee1dc4e2a40ff843bb72087b54f17b",
+    "physical_owner_acceptance": false
+  },
+  "results": [
+    {
+      "name": "test_air_query",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_air_query.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 0.27489066799989814,
+      "summary": {
+        "checks": 24,
+        "failures": [],
+        "passed": true,
+        "receipts": {
+          "elapsed_usec": 13285,
+          "pool": 1024,
+          "queries": 1000,
+          "timing_advisory": true
+        },
+        "suite": "air_query"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "944349f492f58ca7c23e9e79c151af9e60dd031d5f9ee1a4c8baa6e1e5bb0123"
+    },
+    {
+      "name": "test_clouds",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_clouds.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 4.589312291000169,
+      "summary": {
+        "checks": 150,
+        "failures": [],
+        "passed": true,
+        "receipts": {
+          "cloud_growth": 13.6007169783115,
+          "elapsed_usec": 3877856,
+          "evicted_cells": 7520,
+          "grid_cells": 640,
+          "largest_subcell_focus_density_jump": 0.000234603881835938,
+          "mirrored_route_steps": 300,
+          "state_digest": "68f18213a6535543c36854b021cd7b17309a10effa98e4698c9355c2f8b06103"
+        },
+        "suite": "clouds"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "8df47cc2fe383e293840537a5b30af8024b494c2d0dbac65afa52926196db7c6"
+    },
+    {
+      "name": "test_composition_edges",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_composition_edges.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 0.6176411110000117,
+      "summary": {
+        "checks": 57,
+        "failures": [],
+        "passed": true,
+        "receipts": {
+          "analytic_capacity": {
+            "allocated_cache_samples": 0,
+            "analytic_accepted": true,
+            "cache_pitch": 8,
+            "cell_size": 128,
+            "cloud_cells": 2048,
+            "scope": "Different explicit transport representations have independent capacities."
+          },
+          "quarantine": {
+            "fault": "child clock advanced independently for fault injection",
+            "policy": "Fail closed for subsequent operations and queries; explicit valid configure replaces failed state.",
+            "transaction_scope": "Successful ticks only; child failure can leave private owners at different clocks while quarantined."
+          }
+        },
+        "suite": "composition_edges"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "11510229094ac8a5849810e230fee0c09332fc8f40f24321165ca5fd5c06336c"
+    },
+    {
+      "name": "test_evaluator",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_evaluator.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 1.7366944879995572,
+      "summary": {
+        "checks": 58,
+        "failures": [],
+        "passed": true,
+        "receipts": {
+          "diagnostic_modes": 4,
+          "physical_owner_acceptance": false,
+          "pixel_review": false,
+          "specimens": 13
+        },
+        "suite": "evaluator"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "27d6640daa7a6ee56802c63ab238d9de25958e56a2fcd223534fb228fe1d8c46"
+    },
+    {
+      "name": "test_performance",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_performance.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 12.291892680000274,
+      "summary": {
+        "checks": 66,
+        "failures": [],
+        "passed": true,
+        "receipts": {
+          "environment": {
+            "architecture": "x86_64",
+            "engine": "4.7-stable (official)",
+            "os": "Linux",
+            "percentiles": "nearest rank over individual semantic update calls; each third tick also updates clouds and cache",
+            "physical_owner_hardware_measured": false,
+            "rendering_measured": false,
+            "timing_policy": "Advisory wall-time receipts; correctness gates cover execution, capacities and finite values, not machine-specific speed."
+          },
+          "query_and_cache_comparison": [
+            {
+              "cache_bytes": 6440,
+              "cache_samples": 805,
+              "cached_usec_per_query": {
+                "count": 5,
+                "maximum": 0.5478515625,
+                "mean": 0.5169921875,
+                "p50": 0.5029296875,
+                "p95": 0.5478515625
+              },
+              "checksum": [
+                311215.46875,
+                -53062.7421875
+              ],
+              "direct_usec_per_query": {
+                "count": 5,
+                "maximum": 7.2705078125,
+                "mean": 6.77353515625,
+                "p50": 6.65869140625,
+                "p95": 7.2705078125
+              },
+              "error_scope": "representative four-source field; no universal interpolation accuracy guarantee; aircraft use direct queries",
+              "maximum_cache_to_direct_boundary_difference": 0.0636842027306557,
+              "pitch_cells": 32.0,
+              "queries_per_repeat": 2048,
+              "rebuild_usec": {
+                "count": 5,
+                "maximum": 5828.0,
+                "mean": 5310.2,
+                "p50": 5221.0,
+                "p95": 5828.0
+              },
+              "repeats": 5,
+              "spatial_and_staleness_error": [
+                {
+                  "cache_age_ticks": 0,
+                  "maximum_error_cells_per_second": 1.06168782711029,
+                  "queries": 2048,
+                  "rms_error_cells_per_second": 0.312852078070043
+                },
+                {
+                  "cache_age_ticks": 1,
+                  "maximum_error_cells_per_second": 1.28844809532166,
+                  "queries": 2048,
+                  "rms_error_cells_per_second": 0.311572552396767
+                },
+                {
+                  "cache_age_ticks": 2,
+                  "maximum_error_cells_per_second": 1.53895354270935,
+                  "queries": 2048,
+                  "rms_error_cells_per_second": 0.409367066256452
+                }
+              ],
+              "timing_is_advisory": true
+            },
+            {
+              "cache_bytes": 1976,
+              "cache_samples": 247,
+              "cached_usec_per_query": {
+                "count": 5,
+                "maximum": 0.583984375,
+                "mean": 0.55732421875,
+                "p50": 0.57177734375,
+                "p95": 0.583984375
+              },
+              "checksum": [
+                310916.03125,
+                -52894.4140625
+              ],
+              "direct_usec_per_query": {
+                "count": 5,
+                "maximum": 7.71533203125,
+                "mean": 7.240625,
+                "p50": 7.01171875,
+                "p95": 7.71533203125
+              },
+              "error_scope": "representative four-source field; no universal interpolation accuracy guarantee; aircraft use direct queries",
+              "maximum_cache_to_direct_boundary_difference": 0.311976611614227,
+              "pitch_cells": 64.0,
+              "queries_per_repeat": 2048,
+              "rebuild_usec": {
+                "count": 5,
+                "maximum": 1755.0,
+                "mean": 1623.8,
+                "p50": 1567.0,
+                "p95": 1755.0
+              },
+              "repeats": 5,
+              "spatial_and_staleness_error": [
+                {
+                  "cache_age_ticks": 0,
+                  "maximum_error_cells_per_second": 3.68203830718994,
+                  "queries": 2048,
+                  "rms_error_cells_per_second": 1.17240670096091
+                },
+                {
+                  "cache_age_ticks": 1,
+                  "maximum_error_cells_per_second": 3.53294062614441,
+                  "queries": 2048,
+                  "rms_error_cells_per_second": 1.12732241634349
+                },
+                {
+                  "cache_age_ticks": 2,
+                  "maximum_error_cells_per_second": 3.40650653839111,
+                  "queries": 2048,
+                  "rms_error_cells_per_second": 1.11223227847145
+                }
+              ],
+              "timing_is_advisory": true
+            },
+            {
+              "cache_bytes": 704,
+              "cache_samples": 88,
+              "cached_usec_per_query": {
+                "count": 5,
+                "maximum": 0.8349609375,
+                "mean": 0.69716796875,
+                "p50": 0.80517578125,
+                "p95": 0.8349609375
+              },
+              "checksum": [
+                310696.5,
+                -51723.10546875
+              ],
+              "direct_usec_per_query": {
+                "count": 5,
+                "maximum": 9.97802734375,
+                "mean": 8.91748046875,
+                "p50": 9.87548828125,
+                "p95": 9.97802734375
+              },
+              "error_scope": "representative four-source field; no universal interpolation accuracy guarantee; aircraft use direct queries",
+              "maximum_cache_to_direct_boundary_difference": 0.880442976951599,
+              "pitch_cells": 128.0,
+              "queries_per_repeat": 2048,
+              "rebuild_usec": {
+                "count": 5,
+                "maximum": 609.0,
+                "mean": 566.2,
+                "p50": 553.0,
+                "p95": 609.0
+              },
+              "repeats": 5,
+              "spatial_and_staleness_error": [
+                {
+                  "cache_age_ticks": 0,
+                  "maximum_error_cells_per_second": 11.5618906021118,
+                  "queries": 2048,
+                  "rms_error_cells_per_second": 3.95745903464487
+                },
+                {
+                  "cache_age_ticks": 1,
+                  "maximum_error_cells_per_second": 11.3528385162354,
+                  "queries": 2048,
+                  "rms_error_cells_per_second": 3.89314209098852
+                },
+                {
+                  "cache_age_ticks": 2,
+                  "maximum_error_cells_per_second": 11.1483221054077,
+                  "queries": 2048,
+                  "rms_error_cells_per_second": 3.83645229137191
+                }
+              ],
+              "timing_is_advisory": true
+            }
+          ],
+          "workloads": [
+            {
+              "active_cloud_cells": 640,
+              "admitted_puffs": 1024,
+              "cache_bytes": 1976,
+              "cache_rebuild_peak_extra_bytes": 1976,
+              "cache_samples": 247,
+              "cloud_and_puff_update_usec": {
+                "count": 100,
+                "maximum": 19389.0,
+                "mean": 9004.14,
+                "p50": 7724.0,
+                "p95": 12460.0
+              },
+              "configured": true,
+              "final_puffs": 1024,
+              "id": "default",
+              "maximum_observed_puffs": 1024,
+              "mean_usec_per_admitted_puff": 3.92972005208333,
+              "measured_cache_fallback_queries": 0,
+              "measured_cache_queries": 371200,
+              "measured_cache_samples_built": 24700,
+              "measured_direct_field_queries": 24700,
+              "measured_particle_wind_queries": 307200,
+              "measured_ticks": 300,
+              "memory_scope": "Steady packed payloads; cache rebuild adds one cache buffer. GDScript dictionaries, source descriptors, snapshots, VM and renderer memory excluded.",
+              "minimum_observed_puffs": 1024,
+              "native_cell_updates": 0,
+              "packed_payload_bytes": 76728,
+              "puff_only_update_usec": {
+                "count": 200,
+                "maximum": 6636.0,
+                "mean": 1533.98,
+                "p50": 1338.0,
+                "p95": 2230.0
+              },
+              "puff_pool_bytes": 54272,
+              "rendering_measured": false,
+              "scalar_buffer_bytes": 20480,
+              "setup_usec": 2891,
+              "timing_is_advisory": true,
+              "update_usec": {
+                "count": 300,
+                "maximum": 19389.0,
+                "mean": 4024.03333333333,
+                "p50": 1493.0,
+                "p95": 11446.0
+              },
+              "velocity_mode": "cached",
+              "warmup_ticks": 30
+            },
+            {
+              "active_cloud_cells": 1280,
+              "admitted_puffs": 1024,
+              "cache_bytes": 3640,
+              "cache_rebuild_peak_extra_bytes": 3640,
+              "cache_samples": 455,
+              "cloud_and_puff_update_usec": {
+                "count": 100,
+                "maximum": 27057.0,
+                "mean": 14803.79,
+                "p50": 13341.0,
+                "p95": 22364.0
+              },
+              "configured": true,
+              "final_puffs": 1024,
+              "id": "double_cells",
+              "maximum_observed_puffs": 1024,
+              "mean_usec_per_admitted_puff": 5.83053059895833,
+              "measured_cache_fallback_queries": 0,
+              "measured_cache_queries": 435200,
+              "measured_cache_samples_built": 45500,
+              "measured_direct_field_queries": 45500,
+              "measured_particle_wind_queries": 307200,
+              "measured_ticks": 300,
+              "memory_scope": "Steady packed payloads; cache rebuild adds one cache buffer. GDScript dictionaries, source descriptors, snapshots, VM and renderer memory excluded.",
+              "minimum_observed_puffs": 1024,
+              "native_cell_updates": 0,
+              "packed_payload_bytes": 98872,
+              "puff_only_update_usec": {
+                "count": 200,
+                "maximum": 4847.0,
+                "mean": 1553.8,
+                "p50": 1312.0,
+                "p95": 2385.0
+              },
+              "puff_pool_bytes": 54272,
+              "rendering_measured": false,
+              "scalar_buffer_bytes": 40960,
+              "setup_usec": 7372,
+              "timing_is_advisory": true,
+              "update_usec": {
+                "count": 300,
+                "maximum": 27057.0,
+                "mean": 5970.46333333333,
+                "p50": 1543.0,
+                "p95": 18520.0
+              },
+              "velocity_mode": "cached",
+              "warmup_ticks": 30
+            },
+            {
+              "active_cloud_cells": 640,
+              "admitted_puffs": 2048,
+              "cache_bytes": 1976,
+              "cache_rebuild_peak_extra_bytes": 1976,
+              "cache_samples": 247,
+              "cloud_and_puff_update_usec": {
+                "count": 100,
+                "maximum": 21508.0,
+                "mean": 10590.38,
+                "p50": 9276.0,
+                "p95": 15275.0
+              },
+              "configured": true,
+              "final_puffs": 2048,
+              "id": "double_puffs",
+              "maximum_observed_puffs": 2048,
+              "mean_usec_per_admitted_puff": 2.74736165364583,
+              "measured_cache_fallback_queries": 0,
+              "measured_cache_queries": 678400,
+              "measured_cache_samples_built": 24700,
+              "measured_direct_field_queries": 24700,
+              "measured_particle_wind_queries": 614400,
+              "measured_ticks": 300,
+              "memory_scope": "Steady packed payloads; cache rebuild adds one cache buffer. GDScript dictionaries, source descriptors, snapshots, VM and renderer memory excluded.",
+              "minimum_observed_puffs": 2048,
+              "native_cell_updates": 0,
+              "packed_payload_bytes": 131000,
+              "puff_only_update_usec": {
+                "count": 200,
+                "maximum": 5969.0,
+                "mean": 3144.705,
+                "p50": 2759.0,
+                "p95": 4693.0
+              },
+              "puff_pool_bytes": 108544,
+              "rendering_measured": false,
+              "scalar_buffer_bytes": 20480,
+              "setup_usec": 3135,
+              "timing_is_advisory": true,
+              "update_usec": {
+                "count": 300,
+                "maximum": 21508.0,
+                "mean": 5626.59666666667,
+                "p50": 3200.0,
+                "p95": 14205.0
+              },
+              "velocity_mode": "cached",
+              "warmup_ticks": 30
+            },
+            {
+              "active_cloud_cells": 1280,
+              "admitted_puffs": 2048,
+              "cache_bytes": 3640,
+              "cache_rebuild_peak_extra_bytes": 3640,
+              "cache_samples": 455,
+              "cloud_and_puff_update_usec": {
+                "count": 100,
+                "maximum": 34842.0,
+                "mean": 15302.75,
+                "p50": 14534.0,
+                "p95": 17265.0
+              },
+              "configured": true,
+              "final_puffs": 2048,
+              "id": "double_both",
+              "maximum_observed_puffs": 2048,
+              "mean_usec_per_admitted_puff": 3.40560384114583,
+              "measured_cache_fallback_queries": 0,
+              "measured_cache_queries": 742400,
+              "measured_cache_samples_built": 45500,
+              "measured_direct_field_queries": 45500,
+              "measured_particle_wind_queries": 614400,
+              "measured_ticks": 300,
+              "memory_scope": "Steady packed payloads; cache rebuild adds one cache buffer. GDScript dictionaries, source descriptors, snapshots, VM and renderer memory excluded.",
+              "minimum_observed_puffs": 2048,
+              "native_cell_updates": 0,
+              "packed_payload_bytes": 153144,
+              "puff_only_update_usec": {
+                "count": 200,
+                "maximum": 5391.0,
+                "mean": 2810.64,
+                "p50": 2640.0,
+                "p95": 3907.0
+              },
+              "puff_pool_bytes": 108544,
+              "rendering_measured": false,
+              "scalar_buffer_bytes": 40960,
+              "setup_usec": 4954,
+              "timing_is_advisory": true,
+              "update_usec": {
+                "count": 300,
+                "maximum": 34842.0,
+                "mean": 6974.67666666667,
+                "p50": 2811.0,
+                "p95": 15387.0
+              },
+              "velocity_mode": "cached",
+              "warmup_ticks": 30
+            },
+            {
+              "active_cloud_cells": 640,
+              "admitted_puffs": 1024,
+              "cache_bytes": 0,
+              "cache_rebuild_peak_extra_bytes": 0,
+              "cache_samples": 0,
+              "cloud_and_puff_update_usec": {
+                "count": 100,
+                "maximum": 47495.0,
+                "mean": 18318.26,
+                "p50": 16632.0,
+                "p95": 26909.0
+              },
+              "configured": true,
+              "final_puffs": 1024,
+              "id": "analytic_control",
+              "maximum_observed_puffs": 1024,
+              "mean_usec_per_admitted_puff": 11.7759049479167,
+              "measured_cache_fallback_queries": 0,
+              "measured_cache_queries": 0,
+              "measured_cache_samples_built": 0,
+              "measured_direct_field_queries": 371200,
+              "measured_particle_wind_queries": 307200,
+              "measured_ticks": 300,
+              "memory_scope": "Steady packed payloads; cache rebuild adds one cache buffer. GDScript dictionaries, source descriptors, snapshots, VM and renderer memory excluded.",
+              "minimum_observed_puffs": 1024,
+              "native_cell_updates": 0,
+              "packed_payload_bytes": 74752,
+              "puff_only_update_usec": {
+                "count": 200,
+                "maximum": 29560.0,
+                "mean": 8928.66,
+                "p50": 8170.0,
+                "p95": 12914.0
+              },
+              "puff_pool_bytes": 54272,
+              "rendering_measured": false,
+              "scalar_buffer_bytes": 20480,
+              "setup_usec": 1170,
+              "timing_is_advisory": true,
+              "update_usec": {
+                "count": 300,
+                "maximum": 47495.0,
+                "mean": 12058.5266666667,
+                "p50": 8553.0,
+                "p95": 22067.0
+              },
+              "velocity_mode": "analytic",
+              "warmup_ticks": 30
+            }
+          ]
+        },
+        "suite": "performance"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "a42387cdcaebf7c196d890dd116531b9645e0f11e38c90ba56782cdb8e1faacf"
+    },
+    {
+      "name": "test_plumes",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_plumes.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 0.4418928839995715,
+      "summary": {
+        "checks": 212,
+        "failures": [],
+        "passed": true,
+        "suite": "plumes"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "54a8597988e01284ee058025059af468a88d85efd0fb80c91aea4d4a4748ff77"
+    },
+    {
+      "name": "test_source_bridge",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_source_bridge.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 0.5342024659994422,
+      "summary": {
+        "checks": 134,
+        "failures": [],
+        "passed": true,
+        "suite": "source_bridge"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "8a434aecc3177d22544fbee49f3121ca5b4a4080d72de3ab728291d84f531c0b"
+    },
+    {
+      "name": "test_traversal",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_traversal.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 63.31735090000075,
+      "summary": {
+        "checks": 35,
+        "failures": [],
+        "passed": true,
+        "receipts": {
+          "direct_tile_boundaries": {
+            "maximum_velocity_difference_cells_per_second": 0.00714610563591123,
+            "pairs": 3825,
+            "position_separation_cells": 0.02,
+            "scope": "Representative analytic field sampled across every 32-cell x boundary; not a universal derivative bound."
+          },
+          "environment": {
+            "architecture": "x86_64",
+            "determinism_scope": "Same configuration, route, source sequence and pinned runtime; no cross-platform bit-identity claim.",
+            "engine": "4.7-stable (official)",
+            "os": "Linux",
+            "physical_owner_hardware_measured": false,
+            "rendering_measured": false,
+            "timing_policy": "Advisory wall time; capacity, finite-state and semantic-clock assertions are correctness gates."
+          },
+          "long_run": {
+            "activated_cells": 396232,
+            "active_cloud_cells": 640,
+            "cache_bytes": 1976,
+            "cache_samples": 247,
+            "completed_ticks": 18000,
+            "evicted_cells": 395592,
+            "final_plume_sources": 0,
+            "final_puffs": 0,
+            "final_wind_sources": 0,
+            "focus_events_and_update_usec": {
+              "count": 18000,
+              "maximum": 78370.0,
+              "mean": 3335.58116666667,
+              "p50": 2159.0,
+              "p95": 8250.0
+            },
+            "full_finite_snapshots": 61,
+            "maximum_observed_plume_sources": 1,
+            "maximum_observed_puffs": 19,
+            "maximum_observed_wind_sources": 1,
+            "maximum_single_tick_focus_distance": 7906.00048828125,
+            "memory_scope": "Steady packed buffers only; dictionaries, snapshots, VM, diagnostic arrays and rendering are excluded.",
+            "nominal_proxy_speed_cells_per_second": 900.0,
+            "plume_sources_expired": 59,
+            "puff_capacity": 1024,
+            "puff_pool_bytes": 54272,
+            "puffs_retired_age": 921,
+            "puffs_retired_outside": 1116,
+            "requested_ticks": 18000,
+            "scalar_buffer_bytes": 20480,
+            "simulated_seconds": 600.0,
+            "timing_is_advisory": true,
+            "update_usec": {
+              "count": 18000,
+              "maximum": 77583.0,
+              "mean": 2937.87111111111,
+              "p50": 1768.0,
+              "p95": 7777.0
+            },
+            "wind_sources_expired": 59
+          },
+          "source_residency": {
+            "expired_particulate_sources": 1,
+            "expired_wind_sources": 1,
+            "persistent_dynamic_cells": 0,
+            "return_policy": "Re-entered scalar windows regenerate procedural background; discarded dynamic material does not persist.",
+            "suppressed_distant_puffs": 68,
+            "suppressed_timed_emissions": 60
+          },
+          "width_comparison": {
+            "active_cloud_cells_each": 640,
+            "cache_bytes_each": 1976,
+            "destination_activated_cells": 640,
+            "far_destination_x": 523776,
+            "large_cache_samples_built": 48659,
+            "large_direct_queries": 50599,
+            "large_width": 524288,
+            "paired_ticks": 300,
+            "persistent_dynamic_cells": 0,
+            "puff_pool_bytes_each": 54272,
+            "scalar_buffer_bytes_each": 20480,
+            "scope": "Widths are bounds/metadata, never full-world storage. Identical local route normalizes work.",
+            "small_cache_samples_built": 48659,
+            "small_direct_queries": 50599,
+            "small_width": 8192
+          }
+        },
+        "suite": "traversal"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "e6d536918e0866898b92062c9242e7677b14142e61a4c43de8574a50ecd8bc10"
+    },
+    {
+      "name": "test_velocity_grid",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_velocity_grid.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 0.15721908799969242,
+      "summary": {
+        "checks": 47,
+        "failures": [],
+        "passed": true,
+        "receipts": {
+          "affine": {
+            "interior_queries": 1024,
+            "maximum_error_cells_per_second": 7.86419968790142e-06,
+            "samples": 247,
+            "scope": "Affine interpolation correctness; nonlinear field approximation is measured separately."
+          },
+          "huge_finite_refusal": {
+            "input_extent": [
+              1e+30,
+              128
+            ],
+            "pitch": 8,
+            "policy": "Capacity checked before ceil-to-integer conversion and allocation.",
+            "preserved_samples": 247
+          }
+        },
+        "suite": "velocity_grid"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "d6f53ce9c20a320dd5ad37b9519b2199b7908dc49d5c0a53dc29771fd5a20904"
+    },
+    {
+      "name": "test_wind",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_wind.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 0.26238162200024817,
+      "summary": {
+        "checks": 264,
+        "failures": [],
+        "passed": true,
+        "suite": "wind"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "a74ee2fd2321955ec6676c3a69e6edc6b81ea1d9f848a470d6511d2872918800"
+    },
+    {
+      "name": "test_world",
+      "passed": true,
+      "command": [
+        "/tmp/atmosphere-lab-runtime/linux/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bd51d9da0663/atmosphere-evidence/local-8720203/project",
+        "--script",
+        "res://tests/atmosphere_lab/test_world.gd",
+        "--",
+        "--long-ticks=18000"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 3.6969886740007496,
+      "summary": {
+        "checks": 173,
+        "failures": [],
+        "passed": true,
+        "receipts": {
+          "forces_applied": 0,
+          "replay_ticks": 180,
+          "specimens": 13
+        },
+        "suite": "world"
+      },
+      "parse_error": "",
+      "execution_error": "",
+      "requested_long_ticks": 18000,
+      "log_sha256": "07624105b596108d7749a20e97f56ed24fb59e541e75c4b376874af384a62956"
+    }
+  ]
+}

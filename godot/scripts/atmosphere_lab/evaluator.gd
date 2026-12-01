@@ -275,7 +275,7 @@ func _refresh() -> void:
 	_metrics[2].text = "%.0f%%" % (100.0 * world.transmittance(probe_position - Vector2(128, 0), probe_position + Vector2(128, 0)))
 	_metrics[3].text = "%d / %d" % [diag.plumes.particle_count, diag.plumes.capacity]
 	_metrics[4].text = "%.1fs  ·  %d" % [float(world.tick) / 30.0, world.tick]
-	_inspector.text = "Probe (%.0f, %.0f)  ·  density %.3f  ·  humidity %.2f  ·  cloud cells %d  ·  %s transport" % [probe_position.x, probe_position.y, sample.density, sample.humidity_proxy, diag.clouds.active_cells, transport_mode]
+	_inspector.text = "Probe (%.0f, %.0f)  ·  air density %.3f  ·  humidity %.2f  ·  cloud %.2f  ·  %d cloud cells  ·  %s transport" % [probe_position.x, probe_position.y, sample.density, sample.humidity_proxy, sample.cloud_density, diag.clouds.active_cells, transport_mode]
 	var p95: float = 0.0
 	if not _update_times.is_empty():
 		var ordered: Array[int] = _update_times.duplicate(); ordered.sort()
@@ -317,6 +317,14 @@ func _capture() -> void:
 		push_error("Atmosphere capture requires a real graphical surface and valid capture arguments")
 		get_tree().quit(2)
 		return
+	# Hosted desktops may clamp the OS window below the requested resolution.
+	# Render to the exact base viewport, then let the OS window display that image.
+	# Canvas-items stretch alone renders at the clamped window's pixel dimensions.
+	var window: Window = get_tree().root
+	window.content_scale_size = Vector2i(1440, 900)
+	window.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	window.content_scale_factor = 1.0
 	view.mode = capture_mode
 	_mode_choice.select(capture_mode)
 	for i: int in capture_tick:
@@ -337,6 +345,8 @@ func _capture() -> void:
 		push_error("Atmosphere image write failed"); get_tree().quit(2); return
 	var receipt: Dictionary = {"schema": "atmosphere-graphical-capture-v1", "specimen": current_specimen.id,
 		"tick": world.tick, "mode": capture_mode, "width": image.get_width(), "height": image.get_height(),
+		"window_width": DisplayServer.window_get_size().x, "window_height": DisplayServer.window_get_size().y,
+		"capture_scaling": "fixed viewport, aspect retained",
 		"display": DisplayServer.get_name(), "adapter": RenderingServer.get_video_adapter_name(),
 		"vendor": RenderingServer.get_video_adapter_vendor(), "engine": Engine.get_version_info().string,
 		"clouds": world.clouds.diagnostics(), "plumes": world.plumes.diagnostics(), "physical_owner_acceptance": false}

@@ -19,7 +19,7 @@ capabilities, cloud execution and physical flight evaluation.
 ## Ownership and handoff
 
 One caller owns an `AtmosphereWorld` instance and advances its explicit integer
-30 Hz semantic clock. No module owns a Node, native World, material cell, Rapier
+30 Hz semantic clock. The field components own no Node, native World, material cell, Rapier
 RID, aircraft force or thread. Query results are copied values. The downstream
 PixelFlyers owner interprets velocity and density in its own flight model. Existing
 native Smoke, Steam and Water retain their laws; their [field roadmap](smoke-heat-pressure-roadmap.md)

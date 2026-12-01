@@ -114,12 +114,111 @@ the hosted jobs. No owner physical Windows evaluation or flight-feel claim is ma
 
 ## Evidence ledger
 
-Final source-bound qualification and performance receipts are being prepared.
-The reconstructed root integration first passed 255 checks across `world`,
-`air_query` and `evaluator`, with an explicitly dirty source manifest based on
-`afc9e68b`. That narrow development run is not a complete endurance, graphical or
-Windows qualification. The final ledger will name the tested source and platform
-for each completed campaign, preserving limitations and failures.
+The complete local software campaign tested clean source
+`872020345ef9ea8dd77afb64db9d38e1e39f045c` on Linux x86_64 with pinned Godot 4.7.
+**All eleven suites passed, with 1,220 assertions.** The
+[source manifest, commands, complete structured results and receipt](evidence/software-8720203.json)
+bind the result to actual bytes; each retained original log has its SHA256 in that
+receipt. The Python acceptance harness separately passed sixteen tests, including
+parameterized malformed-summary and damaged-image cases.
+
+| Suite | Assertions | Qualification scope |
+|---|---:|---|
+| Wind | 264 | Seeded coherent flow, sign conventions, finite sources, bounds and terrain proxies |
+| Clouds | 150 | Scalar sources, phase exchange, drift/decay, focus continuity and deterministic state |
+| Plumes | 212 | Source lifetime, advection, buoyancy/settling, bounded pool and optical integration |
+| Source bridge | 134 | Copied event validation, mappings, bounded batches and partial admission |
+| World | 173 | Thirteen specimens, replay, capacity, clock, query ownership and quarantine |
+| Air query | 24 | Full 1,024-puff fixture; 1,000 air-only queries avoid any puff-pool scan |
+| Velocity cache | 47 | Affine interpolation, finite-capacity admission and failed-rebuild publication |
+| Composition edges | 57 | Huge finite input, transactional configuration and analytic mode without unused cache |
+| Evaluator | 58 | Scene/input behavior, diagnostics and reset consistency; headless, not pixels |
+| Performance | 66 | Fixed-population workloads, cache accuracy/cost and observed packed buffers |
+| Traversal | 35 | Long run, distant activation, world-width comparison and source retirement |
+
+The [repository receipts](evidence/repository-8720203.json) record passing current
+documentation, repository identity, provider/scheduling policy, and retained M11
+integrity checks. Native/Rapier LFS binaries were deliberately not materialized
+for this independent lab; that check is not native runtime acceptance. An initial
+repository check refused missing companion expected-fact files; restoring the
+pinned companion at `6a58311982941b75f46e22109a0829e5acb83c7e` resolved it without
+changing a gate. Both outcomes are retained.
+
+The new atmospheric retrieval question reaches its canonical contract at rank
+one. The unchanged frozen set reaches 31/33 canonical documents in its top five;
+the existing Q19 and Q32 misses remain visible. Retrieval rank is not answer
+correctness.
+
+[Hosted campaign 46557603152](https://github.com/techrote/cybersand/actions/runs/46557603152)
+tested the same source. Windows passed all 1,220 software checks and all thirteen
+actual extracted-launcher cases, including changed/missing payload refusals and
+real engine exit-code propagation. Linux passed all sixteen decoded 1440 × 900
+graphical captures on X11/llvmpipe. These are source-specific intermediate results.
+
+The Windows capture gate correctly **failed all sixteen images**: the hosted
+desktop clamped the window, yielding 1028 × 642 frames. The failed artifact and
+original logs remain attached to that run. The subsequent capture-only fix renders
+at an exact 1440 × 900 base viewport, independently of the smaller OS window,
+while recording actual window dimensions separately. This follows Godot's
+[documented viewport stretch behavior](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html).
+The strict image-size assertion is retained.
+
+Visual review also found that uniformly high humidity in several authored weather
+scenes condensed across the entire active rectangle, creating a soft fog box.
+The revised specimens use localized wet volumes and source-driven humidity to
+form cloud structure. The thermal-street dose is strengthened locally so rising
+columns still develop clouds at tick 240. Cloud laws and residency budgets are
+unchanged. The density diagnostic now separates blue-to-amber cloud extinction
+from natural shading and violet puffs. Corrected graphical qualification remains
+pending; successful software and launch checks alone do not establish it.
+
+## Measured performance and traversal
+
+The clean-source local performance fixture warms up for thirty ticks, then measures
+300 sequential update calls with the full admitted puff population retained.
+Every third tick also updates cloud scalars and the cache. Wall-time measurements
+are advisory on a shared cloud host, exclude rendering and aircraft forces, and
+are not a guaranteed frame budget or owner-hardware prediction.
+
+| Active workload | Mean update | p95 update | Maximum update | Steady packed bytes |
+|---|---:|---:|---:|---:|
+| 640 cloud cells / 1,024 puffs / cached | 4.024 ms | 11.446 ms | 19.389 ms | 76,728 |
+| 1,280 cloud cells / 1,024 puffs / cached | 5.970 ms | 18.520 ms | 27.057 ms | 98,872 |
+| 640 cloud cells / 2,048 puffs / cached | 5.627 ms | 14.205 ms | 21.508 ms | 131,000 |
+| 1,280 cloud cells / 2,048 puffs / cached | 6.975 ms | 15.387 ms | 34.842 ms | 153,144 |
+| 640 cloud cells / 1,024 puffs / analytic | 12.059 ms | 22.067 ms | 47.495 ms | 74,752 |
+
+A separate representative four-source field compares 2,048 query locations at
+three cache pitches. These errors are observations, not universal bounds for
+every possible authored field. Aircraft queries always remain direct.
+
+| Pitch | Cached vectors | Rebuild mean | Same-tick RMS error | Maximum error |
+|---|---:|---:|---:|---:|
+| 32 cells | 805 | 5.310 ms | 0.313 cells/s | 1.062 cells/s |
+| 64 cells | 247 | 1.624 ms | 1.172 cells/s | 3.682 cells/s |
+| 128 cells | 88 | 0.566 ms | 3.957 cells/s | 11.562 cells/s |
+
+At the recommended pitch 64, cached queries averaged 0.557 microseconds versus
+7.241 microseconds for direct evaluation in that fixture. Ages zero, one and two
+semantic ticks are recorded separately in the complete receipt. Smaller pitch
+buys accuracy at more rebuild work; pitch 128 loses appreciably more structure.
+The default 64 is a transport compromise, not a change to the neutral wind query.
+
+The endurance route completes **18,000 ticks / 600 simulated seconds** at a nominal
+900 cells/s, including a 7,906-cell single-tick jump and 61 full finite-state
+snapshots. It keeps 640 active scalar cells and 247 cached vectors. This route
+uses intermittent sources, reaching nineteen observed puffs; dense fixed-pool
+stress is the separate table above. All 59 finite wind and 59 plume sources expire,
+921 puffs retire by age and 1,116 by residency, and final dynamic counts are zero.
+The route activates 396,232 cells cumulatively while retaining only 640 at once.
+
+The same 300-tick local route in 8,192-wide and 524,288-wide worlds produces
+matching state and exactly 50,599 direct queries and 48,659 cache samples built
+in each. A jump to x=523776 activates only 640 destination cells. Across 3,825
+representative direct-field pairs straddling 32-cell boundaries, a 0.02-cell
+position separation produces a maximum 0.007146-cells/s velocity difference.
+These fixtures distinguish global analytical continuity from explicit local
+material discard; they do not promise persistent remote weather.
 
 ## Integration recommendation
 

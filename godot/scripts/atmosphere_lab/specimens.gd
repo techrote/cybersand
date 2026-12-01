@@ -48,16 +48,21 @@ static func make(id: String) -> Dictionary:
 			primitives.append(primitive("ridge", Vector2(1100, 910), Vector2(420, 420), 52.0, "ridge"))
 			primitives.append(primitive("valley", Vector2(1510, 735), Vector2(280, 160), 30.0, "channel"))
 		"cloud_bank":
-			wind.prevailing = [25.0, 0.0]; cloud.ambient_humidity = 0.72; cloud.background_cloud = 0.48
+			wind.prevailing = [25.0, 0.0]; cloud.ambient_humidity = 0.25; cloud.background_cloud = 0.025
 			cloud.cloud_layer_y = 420.0; cloud.cloud_layer_depth = 350.0
-			sources.append({"kind": "cloud", "position": Vector2(920, 420), "radius": 170.0, "amount": 0.8})
+			# Local wet volumes form weather instead of condensing the whole residency rectangle.
+			for i: int in 3:
+				var position := Vector2(790 + i * 170, 495 - (i % 2) * 40)
+				sources.append({"kind": "cloud", "position": position, "radius": 120.0, "amount": 1.0})
+				sources.append({"kind": "humidity", "position": position, "radius": 145.0, "amount": 0.9, "heat": -1.0})
 		"storm_cell":
 			wind.prevailing = [30.0, 4.0]; wind.turbulence = 23.0
 			primitives.append(primitive("vortex", Vector2(1040, 420), Vector2(330, 300), 125.0, "storm-rotation"))
 			primitives.append(primitive("downdraft", Vector2(1230, 650), Vector2(150, 330), 100.0, "cold-core"))
-			cloud.merge({"ambient_humidity": 0.88, "background_cloud": 0.75, "cloud_layer_y": 370.0,
+			cloud.merge({"ambient_humidity": 0.26, "background_cloud": 0.035, "cloud_layer_y": 370.0,
 				"cloud_layer_depth": 360.0, "rain_threshold": 0.35, "rain_rate": 0.8}, true)
-			sources.append({"kind": "cloud", "position": Vector2(1000, 420), "radius": 150.0, "amount": 1.1})
+			sources.append({"kind": "cloud", "position": Vector2(1020, 495), "radius": 200.0, "amount": 1.6})
+			sources.append({"kind": "humidity", "position": Vector2(1040, 490), "radius": 190.0, "amount": 1.3, "heat": -2.0})
 		"forest_fire":
 			wind.prevailing = [16.0, 0.0]
 			primitives.append(primitive("thermal", Vector2(970, 650), Vector2(200, 420), 75.0, "fire-lift"))
@@ -68,7 +73,7 @@ static func make(id: String) -> Dictionary:
 			primitives.append(primitive("vortex", Vector2(1130, 700), Vector2(300, 200), 65.0, "basin-eddy"))
 			for i: int in 4: sources.append(puff("dust-" + str(i), "dust", Vector2(740 + i * 110, 835), 14.0, 0.65, 1.3))
 		"vapour_trails":
-			wind.prevailing = [12.0, 0.0]; cloud.ambient_humidity = 0.58
+			wind.prevailing = [12.0, 0.0]; cloud.ambient_humidity = 0.30
 			cloud.evaporation_rate = 0.18; cloud.cloud_decay = 0.025
 		"vortex_street":
 			wind.prevailing = [24.0, 0.0]
@@ -76,8 +81,8 @@ static func make(id: String) -> Dictionary:
 				primitives.append(primitive("vortex", Vector2(670 + i * 175, 480 + (i % 2) * 160), Vector2(145, 145), 75.0 if i % 2 == 0 else -75.0, "eddy-" + str(i)))
 			sources.append(puff("tracer", "smoke", Vector2(650, 540), 22.0, 0.0, 0.8))
 		"thermal_streets":
-			wind.prevailing = [20.0, 0.0]; cloud.ambient_humidity = 0.68
-			cloud.background_cloud = 0.20; cloud.cloud_layer_y = 310.0
+			wind.prevailing = [20.0, 0.0]; cloud.ambient_humidity = 0.25
+			cloud.background_cloud = 0.02; cloud.cloud_layer_y = 310.0
 			for i: int in 4: primitives.append(primitive("thermal", Vector2(720 + i * 210, 600), Vector2(90, 430), 90.0, "street-" + str(i)))
 		"ash_cloud":
 			wind.prevailing = [25.0, 0.0]
@@ -87,7 +92,7 @@ static func make(id: String) -> Dictionary:
 			wind.prevailing = [6.0, 0.0]; wind.turbulence = 14.0
 			primitives.append(primitive("vortex", Vector2(890, 460), Vector2(270, 270), 110.0, "alien-a"))
 			primitives.append(primitive("vortex", Vector2(1250, 540), Vector2(230, 280), -120.0, "alien-b"))
-			cloud.merge({"ambient_humidity": 0.76, "background_cloud": 0.30, "cloud_layer_y": 500.0, "cloud_layer_depth": 500.0}, true)
+			cloud.merge({"ambient_humidity": 0.30, "background_cloud": 0.035, "cloud_layer_y": 500.0, "cloud_layer_depth": 500.0}, true)
 			sources.append(puff("clean-heat", "clean_exhaust", Vector2(1024, 800), 40.0, 3.5, 1.8))
 	wind.primitives = primitives
 	info.config = {"wind": wind, "clouds": cloud, "plumes": {"seed": 20261201, "capacity": 1024}}
@@ -123,7 +128,7 @@ static func drive(world: RefCounted, id: String) -> Array[Dictionary]:
 			receipts.append(world.emit({"id": "trail-exhaust-" + str(tick), "kind": "clean_exhaust", "position": trail_position(tick), "radius": 5.0, "amount": 0.5, "heat": 1.2}))
 	if id == "thermal_streets" and tick % 12 == 0:
 		for i: int in 4:
-			receipts.append(world.emit({"kind": "humidity", "position": Vector2(720 + i * 210, 700), "radius": 58.0, "amount": 0.045, "heat": 1.0}))
+			receipts.append(world.emit({"kind": "humidity", "position": Vector2(720 + i * 210, 700), "radius": 80.0, "amount": 0.22, "heat": 1.0}))
 	if id == "forest_fire" and tick % 12 == 0 and tick < 1800:
 		receipts.append(world.emit({"kind": "vapour", "position": Vector2(980, 770), "radius": 90.0, "amount": 0.035, "heat": 3.0}))
 	if id == "alien_field" and tick % 9 == 0:

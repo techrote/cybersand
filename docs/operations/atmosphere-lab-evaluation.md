@@ -54,7 +54,7 @@ notices. From the repository root on Linux:
 ```bash
 python3 tools/atmosphere_lab/runtime.py --platform linux --output /tmp/atmosphere-runtime
 python3 tools/atmosphere_lab/stage.py /tmp/atmosphere-project
-/tmp/atmosphere-runtime/Godot_v4.7-stable_linux.x86_64 --path /tmp/atmosphere-project --rendering-method gl_compatibility --rendering-driver opengl3
+/tmp/atmosphere-runtime/Godot_v4.7-stable_linux.x86_64 --path /tmp/atmosphere-project --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3
 ```
 
 Choose fresh output directories for each staged run. The
@@ -63,6 +63,10 @@ and scene into a standalone Godot project, with hashes in `source-manifest.json`
 This avoids the ordinary project's native extension and autoload requirements.
 It uses a 1440 × 900 viewport, GL Compatibility and a 30 Hz semantic clock.
 The evaluator initially runs **Forest-fire plume**.
+
+Automated captures render at a fixed 1440 × 900 base viewport, then scale that
+image into the actual OS window. A smaller hosted desktop therefore retains the
+required capture dimensions. Receipts record both frame and OS-window sizes.
 
 The interactive command needs a graphical display. Headless execution is for
 automated fixtures; it cannot establish a rendered specimen. On a cloud host,
@@ -74,7 +78,7 @@ graphical surface, with the adapter and display recorded in capture receipts.
 Select a scene in the left column, or press **Tab** for the next one. Selection
 creates a fresh instance at tick zero, with focus `(1024, 600)` and probe
 `(1024, 500)`. It resets zoom, timing samples, prior injections and traversal.
-The existing run/pause state is retained.
+The existing run/pause state and transport-mode selection are retained.
 
 | Scene | Stable ID | What to inspect |
 | --- | --- | --- |
@@ -82,8 +86,8 @@ The existing run/pause state is retained.
 | Gust front | `gust_front` | A finite moving gust with a spatial envelope; a replacement front is authored every 450 ticks. |
 | Thermal field | `thermal_field` | A rising column beside a descending region; compare positive and negative vertical-flow readings. |
 | Ridge & lee | `ridge_flow` | Prescribed ridge lift, lee flow and a valley corridor; neither primitive samples native terrain. |
-| Cloud bank | `cloud_bank` | A humid background and local cloud deposit; observe drift, mixing, condensation and evaporation. |
-| Storm cell | `storm_cell` | Coherent rotation, a downdraft, a dense cloud layer and precipitation-like scalar conversion. |
+| Cloud bank | `cloud_bank` | Three overlapping wet volumes form a cloud bank; observe drift, mixing, condensation and evaporation. |
+| Storm cell | `storm_cell` | A finite cold/wet volume, coherent rotation, a downdraft and precipitation-like scalar conversion. |
 | Forest-fire plume | `forest_fire` | Five heated smoke emitters, an authored thermal and canopy disturbance, with finite vapour/heat pulses. |
 | Dust basin | `dust_basin` | Four dust emitters carried through a coherent eddy; inspect spreading and settling. |
 | Vapour-trail sky | `vapour_trails` | A moving neutral source deposits vapour and clean heat; the source icon has no aircraft physics. |
@@ -102,32 +106,32 @@ is expected; use **Reset** to recreate the authored start.
 | --- | --- |
 | **Pause / Run**, **Space** | Toggle advancement of the semantic clock. |
 | **Step**, **Right arrow** | Pause and advance one 1/30-second tick; clouds update every third tick. |
-| **Reset**, **R** | Reload the current specimen at tick zero, including its default cached transport setting. |
+| **Reset**, **R** | Reload the current specimen at tick zero using the selected transport mode. |
 | **Tab** | Load the next specimen. |
 | Left-click in the sky | Move the air probe to the clicked world position. |
-| **Shift** + left-click | Move the probe and inject the selected source there. |
+| **Shift** + left-click | Inject the selected source at the clicked world position. |
 | **At probe** | Inject the selected source at the current probe. |
 | Middle-button drag | Pan the active focus and stop automatic traversal. |
 | Mouse wheel | Zoom from 0.5× to 2.5×; zoom does not enlarge simulation residency. |
 | **Vectors**, **V** | Toggle analytical wind arrows. |
-| **Lattice**, **T** | Toggle the retained cloud-grid boundary and grid lines. |
+| **Lattice**, **T** | Toggle retained cloud-grid lines and the inner query-support outline. |
 | **Sources** | Toggle source markers. |
-| **Direct / cached transport** | Recreate the current specimen in the other cloud/puff transport mode. |
+| **Transport: cached / analytic** | Recreate the current specimen in the other cloud/puff transport mode. |
 | **Traverse 2048/s** | Start or stop the neutral camera route; this does not change run/pause state. |
 
 Coordinates and distances are game cells. Positive world y points down; the
-**Vertical flow** metric is positive upward. The wind card reports horizontal
+**Upward flow** metric is positive upward. The wind card reports horizontal
 and downward-positive vertical velocity in cells per second. The probe's short
 wind arrow is a direction indicator with a capped display length.
 
-The remaining cards show air-density and humidity proxies, live puffs and their
-cap, semantic tick/time, and sightline transmission. Humidity is a clipped proxy
-percentage, not meteorological relative humidity. The clock is simulation time:
+The metrics show air-density and humidity proxies, live puffs and their
+cap, semantic tick/time, and sightline transmission. Humidity is a clipped 0–1
+proxy, not meteorological relative humidity. The clock is simulation time:
 a slow graphical host can take longer than a wall-clock second to execute thirty
 ticks.
 
-**Sightline** evaluates the 256-cell horizontal segment from the probe to its
-right. It combines bounded cloud quadrature with the analytical puff-kernel
+**Sightline** evaluates a 256-cell horizontal segment centered on the probe,
+extending 128 cells to either side. It combines bounded cloud quadrature with the analytical puff-kernel
 integral. A lower percentage means stronger proxy attenuation; it is not a
 calibrated visibility range, collision check, navigation guarantee or aircraft
 silhouette simulation. Long cloud rays can miss narrow details at the fixed
@@ -139,10 +143,10 @@ sample count. Local air density and sightline attenuation have different meaning
 | --- | --- |
 | **Natural** | Cloud-density texture, translucent puff markers and precipitation strokes over schematic terrain. |
 | **Vertical flow** | Warm cells indicate upward flow; cool cells indicate downward flow. |
-| **Optical density** | Purple overlay shows cloud extinction from the bounded air query. Smoke, dust and ash retain individual puff rendering; the sightline metric includes both clouds and puffs. |
+| **Optical density** | Blue-to-amber bins show increasing cloud extinction from the bounded air query. Natural cloud shading is replaced by this diagnostic; puffs are violet. The sightline metric includes both clouds and puffs. |
 | **Heat proxies** | Field shading combines authored wind metadata and transported cloud-temperature proxies. Clean exhaust becomes visible through heat arcs on its puffs. |
 | **Vectors** | Direct analytical wind samples, with rising arrows warm and descending arrows cool. Arrows beneath schematic ground are omitted. |
-| **Lattice** | The full retained scalar grid, including the interpolation halo. It is larger than the continuously blended dynamic-query region. |
+| **Lattice** | The full retained scalar grid and its smaller inner query-support outline, separating the interpolation halo from the continuously blended dynamic-query region. |
 | **Sources** | Authored/dynamic wind descriptors and registered plume emitters, plus the neutral trail-source marker in its specimen. |
 
 Cloud images refresh every three semantic ticks or after an explicit view
@@ -184,11 +188,12 @@ each transport query.
 
 For a matched comparison, pause, select a specimen and leave traversal off.
 Choose a probe and diagnostic mode, then step to a recorded tick. Record the mode,
-probe, source actions, appearance and timing. Press **Direct / cached transport**
+probe, source actions, appearance and timing. Press **Transport: cached / analytic**
 to recreate the authored start in the other mode, then repeat the same ticks,
 focus route and source actions. The switch clears dynamic state and timing
 samples; it is not a live conversion of the previous cloud or puff state.
-**Reset** returns to the specimen's default cached configuration.
+**Reset** and scene selection retain the selected transport mode; a new evaluator
+session starts with cached transport.
 
 The UI's **update p95** comes from up to 300 completed `world.advance()` calls.
 It excludes rendering, most UI/diagnostic queries and the caller's source-driving
@@ -207,8 +212,8 @@ the focus. Pause freezes the route; middle drag stops it. This is a camera stres
 case, not an aircraft speed or flight-control test.
 
 Enable **Lattice** and inspect the transition between retained scalar state and
-procedural background. Watch eviction counts, puff counts, source refusals and
-update timing while crossing many grid boundaries. Wind remains analytical at
+procedural background. Watch puff counts, source-admission messages, cache size
+and update timing while crossing many grid boundaries. Wind remains analytical at
 every queried position, including locations without active cloud state.
 Returning to an old location is not a dynamic-weather save/load test.
 

@@ -100,7 +100,7 @@ func _draw() -> void:
 		draw_line(Vector2(0, sy), Vector2(size.x, sy), Color(0.7, 0.85, 0.9, 0.07))
 		_text(Vector2(12, sy - 6), str(1024 - altitude) + " cells", 10, Color(0.7, 0.85, 0.9, 0.4))
 	_landscape(true)
-	if _cloud_texture != null: draw_texture_rect(_cloud_texture, Rect2(Vector2.ZERO, size), false)
+	if _cloud_texture != null and mode != 2: draw_texture_rect(_cloud_texture, Rect2(Vector2.ZERO, size), false)
 	if mode != 0: _diagnostic_field()
 	for cell: Dictionary in _cells:
 		var rain: float = float(cell.precipitation)
@@ -124,7 +124,7 @@ func _draw() -> void:
 	_text(Vector2(18, size.y - 36), "128 cells", 10, Color("c0d7dc"))
 	_text(Vector2(maxf(18, size.x - 300), size.y - 16), "SCHEMATIC TERRAIN  /  ENVIRONMENT FIELDS", 10, Color("9db7be"))
 	if mode != 0:
-		_text(Vector2(18, 28), ["", "VERTICAL FLOW  /  WARM = RISING", "CLOUD OPTICAL DENSITY  /  PUFFS COLOURED SEPARATELY", "HEAT PROXIES  /  AUTHORED + TRANSPORTED"][mode], 11, Color("e1e8eb"))
+		_text(Vector2(18, 28), ["", "VERTICAL FLOW  /  WARM = RISING", "CLOUD OPTICAL DENSITY  /  BLUE TO AMBER = MORE  /  PUFFS IN VIOLET", "HEAT PROXIES  /  AUTHORED + TRANSPORTED"][mode], 11, Color("e1e8eb"))
 
 func _landscape(distant: bool) -> void:
 	var points := PackedVector2Array()
@@ -176,8 +176,9 @@ func _diagnostic_field() -> void:
 			var value: float = float(sample.vertical_flow) / 95.0
 			var color := Color("edaa77") if value >= 0.0 else Color("77b7e8")
 			if mode == 2:
-				value = float(sample.extinction) * 32.0
-				color = Color("b399df")
+				var density: float = float(sample.extinction) * 128.0
+				value = 1.0 - exp(-density * 2.0)
+				color = Color("718fe4").lerp(Color("efd29d"), clampf(density / 1.5, 0.0, 1.0))
 			elif mode == 3:
 				value = (float(sample.wind_temperature_proxy) - 0.45) * 3.0 + (float(sample.temperature_proxy) - 0.45) * 0.75
 				color = Color("f2a16f") if value >= 0.0 else Color("76c4e2")
