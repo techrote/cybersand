@@ -588,6 +588,13 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         // Both negative codes block Water transport. Oil can float, so it
         // does not supply the rigid-ceiling pressure response below it.
         constexpr std::int32_t oil_lid = -2;
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+        // Laboratory-only exact no-op elimination. A gathered column with
+        // no positive mass cannot settle, support falling Water or contain a
+        // wet stack. Keep all head/meta, dry/clean, flux and apply work: these
+        // fields and future activation remain part of physical identity.
+        bool has_water_mass = false;
+#endif
         for (std::uint32_t c = 0; c < task.count; ++c) {
             const auto& chunk = *entries[c].chunk;
             if (c < kMaximumGroup && (skip[c] || (WithEmptyDerived && reuse_empty[c]))) {
@@ -612,6 +619,9 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 }
                 mass[base + ly] = material == Material::Water ? static_cast<std::int32_t>(cell.state_a_value())
                                   : material == Material::Empty ? 0 : material == Material::Oil ? oil_lid : -1;
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+                has_water_mass |= mass[base + ly] > 0;
+#endif
                 flags[base + ly] = meta[static_cast<std::size_t>(ly) * static_cast<std::size_t>(size)] & WaveChunk::kFull;
             }
         }
@@ -632,6 +642,9 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         // distance limit, so a hydrostatic stack never splits. Loose liquid
         // above anything else falls one cell per round. Excess is carried up
         // to the surface, or stays as overfill under a solid ceiling.
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+        if (has_water_mass) {
+#endif
         std::int32_t dst = -1, segment_bottom = rows - 1;
         std::int64_t carry = 0;
         bool chain = false;
@@ -679,6 +692,9 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             if (dst <= r || mass[dst] >= maximum) dst = mass[r] < maximum ? r : -1;
         }
         retain_overfill(0, segment_bottom);
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+        }
+#endif
 
         // Heads, top-down. The head of a wet cell is the weight of the liquid
         // resting on its floor: its own mass, plus what the cell above carries
@@ -687,7 +703,11 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         // full, thin or falling cells, so retained flux cannot gain energy.
         // Accumulate in a wider temporary even though stored heads are bounded:
         // long legal uint16 stacks must never overflow before saturation.
-        if (spill) {
+        if (spill
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+            && has_water_mass
+#endif
+        ) {
             // Unsupported Water, bottom-up: a cell rests on a solid, on the
             // bottom of what is solved, or on a full resting cell. Anything
             // else is falling. `weight` holds the mark until heads replace it.
@@ -779,6 +799,9 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         // Depth class of every stack: how many rows respond together. A shallow
         // layer may level a larger share of its head difference per round than
         // a deep one without overshooting.
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+        if (has_water_mass)
+#endif
         for (std::int32_t r = 0; r < rows;) {
             if ((flags[r] & WaveChunk::kWet) == 0U || (flags[r] >> WaveChunk::kDepthShift) == WaveChunk::kFalling) { ++r; continue; }
             auto end = r;

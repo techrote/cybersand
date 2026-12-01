@@ -1,0 +1,98 @@
+name: Web performance dry-column experiment
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/web-performance-lab-001]
+
+permissions:
+  contents: read
+
+jobs:
+  native-candidate:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-dry]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify receipt contracts and build paired exact-source executables
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m unittest discover -s tools/web -p 'test_*performance*.py'
+          python3 tools/web/build_performance_native.py --profile native --compiler g++ --output build/dry/control
+          python3 tools/web/build_performance_native.py --profile native --compiler g++ --output build/dry/candidate --compiler-arg=-DCYBERSAND_PERFORMANCE_DRY_COLUMN
+      - name: Full registered corpus with terminal state gates
+        run: |
+          python3 tools/web/run_performance_native.py --executable build/dry/control --output build/dry/control-campaign --workers 1,4 --repeats 3 --label native-dry-column-control
+          python3 tools/web/run_performance_native.py --executable build/dry/candidate --output build/dry/candidate-campaign --workers 1,4 --repeats 3 --label native-dry-column-candidate
+          python3 tools/web/compare_performance_native.py build/dry/control-campaign/campaign.json build/dry/candidate-campaign/campaign.json --output build/dry/comparison.json
+      - name: Independent future activation and empty-derived lifecycle witnesses
+        shell: bash
+        run: |
+          for variant in control candidate; do
+            extra=()
+            if [ "$variant" = candidate ]; then extra=(-DCYBERSAND_PERFORMANCE_DRY_COLUMN); fi
+            g++ -std=c++20 -O3 -DNDEBUG -pthread -Inative/include "${extra[@]}" -c native/src/world.cpp -o "build/dry/$variant-world.o"
+            for entry in tools/bench/web_performance_dry_column_lifecycle.cpp native/tests/test_wave_empty_derived.cpp; do
+              name=$(basename "$entry" .cpp)
+              g++ -std=c++20 -O3 -DNDEBUG -pthread -Inative/include "${extra[@]}" "build/dry/$variant-world.o" native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp "$entry" -o "build/dry/$variant-$name"
+              for workers in 1 4; do
+                "build/dry/$variant-$name" "$workers" > "build/dry/$variant-$name-w$workers.json"
+              done
+            done
+          done
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          root=pathlib.Path("build/dry")
+          results={}
+          for name in ("web_performance_dry_column_lifecycle","test_wave_empty_derived"):
+              rows=[]
+              for variant in ("control","candidate"):
+                  for workers in (1,4):
+                      p=root/f"{variant}-{name}-w{workers}.json"
+                      data=json.loads(p.read_text())
+                      if data.get("workers") != workers:
+                          raise SystemExit(f"lifecycle worker identity differs: {p}")
+                      if name=="web_performance_dry_column_lifecycle":
+                          if data.get("schema")!="cybersand-dry-column-lifecycle-v1" or data.get("scenarios")!=4 or data.get("semantic_ticks_per_scenario")!=300:
+                              raise SystemExit("lifecycle shape differs")
+                          if len(data.get("witnesses",[]))!=328:
+                              raise SystemExit("future activation witnesses incomplete")
+                      else:
+                          if data.get("schema")!="pubpres-empty-derived-lifecycle-v2" or not data.get("checkpoints") or len(data.get("checkpoint_fields",[]))!=8:
+                              raise SystemExit("empty-derived lifecycle witnesses incomplete")
+                      payload={k:v for k,v in data.items() if k!="workers"}
+                      rows.append(payload)
+              if any(row!=rows[0] for row in rows[1:]):
+                  raise SystemExit("future-state lifecycle differs: "+name)
+              results[name]={"equal":True,"variants":2,"worker_counts":[1,4],"payload":rows[0]}
+          inputs={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.glob("*lifecycle*")) if p.is_file()}
+          receipt={"schema":"cybersand-dry-column-lifecycle-comparison-v1","ok":True,
+                   "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                   "results":results,"input_hashes":inputs}
+          (root/"lifecycle-comparison.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print(json.dumps({"ok":True,"suites":list(results)}))
+          PY
+      - name: Print descriptive performance comparison
+        if: always()
+        run: |
+          python3 tools/web/summarize_performance_lab.py build/dry --output build/dry-summary
+          python3 - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("build/dry/comparison.json")
+          if p.is_file():
+              r=json.loads(p.read_text())
+              print(json.dumps({"comparison_ok":r["ok"],"errors":r["errors"]}))
+              for row in r["rows"]: print(json.dumps(row))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-dry-native-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/dry/
+            build/dry-summary/
+          retention-days: 90
+          if-no-files-found: error

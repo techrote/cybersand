@@ -27,7 +27,8 @@ SOURCES = (
 )
 
 
-def build_command(compiler: str, output: Path, profile: str, instrumented: bool) -> list[str]:
+def build_command(compiler: str, output: Path, profile: str, instrumented: bool,
+                  compiler_args: list[str] | None = None) -> list[str]:
     command = [compiler, "-std=c++20", "-O3", "-DNDEBUG", "-I" + str(ROOT / "native/include")]
     if instrumented:
         command.append("-DCYBERSAND_PERFORMANCE_LAB")
@@ -40,7 +41,7 @@ def build_command(compiler: str, output: Path, profile: str, instrumented: bool)
                     "-sMAXIMUM_MEMORY=2147483648", "-sSTACK_SIZE=5242880", "-sEXIT_RUNTIME=1"]
         if profile == "threaded":
             command += ["-pthread", "-sPTHREAD_POOL_SIZE=8"]
-    return command + [str(ROOT / path) for path in SOURCES] + ["-o", str(output)]
+    return command + list(compiler_args or []) + [str(ROOT / path) for path in SOURCES] + ["-o", str(output)]
 
 
 def emitted_files(output: Path, profile: str) -> list[Path]:
@@ -77,10 +78,17 @@ def main() -> int:
     parser.add_argument("--compiler", default="g++")
     parser.add_argument("--profile", choices=("native", "compat", "threaded"), required=True)
     parser.add_argument("--instrumented", action="store_true")
+    parser.add_argument("--compiler-arg", action="append", default=[],
+                        help="Additional recorded compiler flag; repeat with --compiler-arg=FLAG (no shell expansion)")
     parser.add_argument("--timeout", type=int, default=1800)
     args = parser.parse_args()
     if args.timeout < 1 or args.timeout > 3600:
         parser.error("timeout must be 1..3600 seconds")
+    for flag in args.compiler_arg:
+        if (not flag.startswith("-") or any(character in flag for character in "\x00\r\n")
+                or flag in {"-c", "-E", "-S", "-fsyntax-only", "-o"}
+                or flag.startswith(("-o", "--output", "-DCYBERSAND_PERFORMANCE_LAB", "-UCYBERSAND_PERFORMANCE_LAB"))):
+            parser.error("compiler-arg must be a compile flag without output/mode/instrumentation overrides")
     output = args.output.resolve()
     receipt_path = Path(str(output) + ".build.json")
     log_path = Path(str(output) + ".build.log")
@@ -94,13 +102,14 @@ def main() -> int:
     if not compiler:
         parser.error("compiler is not available: " + args.compiler)
     output.parent.mkdir(parents=True, exist_ok=True)
-    command = build_command(compiler, output, args.profile, args.instrumented)
+    command = build_command(compiler, output, args.profile, args.instrumented, args.compiler_arg)
     report = {
         "schema": "cybersand-web-performance-build-v1", "status": "building",
         "created_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "profile": args.profile, "instrumented": args.instrumented,
         "source": source_identity(), "source_unchanged": False,
         "builder_sha256": digest(Path(__file__).resolve()), "compiler": compiler,
+        "additional_compiler_args": args.compiler_arg,
         "command": command, "cwd": str(ROOT), "timeout_seconds": args.timeout,
         "binaries": {}, "errors": [],
         "scope": "Actual private-World executable compilation. Node WASM is not a browser/Godot export; performance and correctness require separately retained executions.",

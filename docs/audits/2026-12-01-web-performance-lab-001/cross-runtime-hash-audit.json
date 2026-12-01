@@ -1,0 +1,340 @@
+{
+  "schema": "cybersand-cross-runtime-hash-audit-v1",
+  "source": "f70455b50cf54e7caaa85b82b343cb11b9b4b26c",
+  "campaigns": {
+    "native": {
+      "sha256": "425e7515cdf9559f628592bb07504b0275a8cbc2c1f9bf1749ed33572dfff2db",
+      "artifact_id": 15441574711
+    },
+    "wasm_compat": {
+      "sha256": "215eb93b5e8a31516d27168b03a02d981476c2c985a16ce36c1b12cd01f946ce",
+      "artifact_id": 15441703202
+    }
+  },
+  "compat_revalidated_rows": 24,
+  "validation_errors": [],
+  "physical_and_content_equal": true,
+  "legacy_state_hash_equal": false,
+  "source_finding": {
+    "emitter": "native/src/world.cpp:hash_integer emits sizeof(Integer) bytes",
+    "legacy_field": "World::state_hash hashes Chunk::non_empty_cell_count directly; field type std::size_t",
+    "native_size_t_bytes": 8,
+    "wasm32_size_t_bytes": 4,
+    "canonical_witness": "Existing physical_state_hash v6 (Wave) or v2 (Current), plus content_hash. No replacement hash or simulation change.",
+    "boundary": "Within one runtime, worker and candidate comparisons continue requiring all three hashes. Across native x86_64 and wasm32, legacy state_hash is not a portable identity."
+  },
+  "rows": [
+    {
+      "fixture": "empty512",
+      "completed_ticks": 221,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "2716580057b262c6",
+          "wasm": "2716580057b262c6",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "e0739507f3dd49e5",
+          "wasm": "cad4fedde037f125",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "15a39ce4ca7b4cb3",
+          "wasm": "15a39ce4ca7b4cb3",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "near-empty512",
+      "completed_ticks": 221,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "ab27252a79460660",
+          "wasm": "ab27252a79460660",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "e1b75740f68e850d",
+          "wasm": "a2843476ba36548d",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "5c6cd4e30251872f",
+          "wasm": "5c6cd4e30251872f",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "wave512",
+      "completed_ticks": 221,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "4c492d0cec0353ce",
+          "wasm": "4c492d0cec0353ce",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "2adbb54a44225075",
+          "wasm": "e1f7a2ea3f4214a5",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "f1fc3c655c4313f3",
+          "wasm": "f1fc3c655c4313f3",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "representative1024",
+      "completed_ticks": 221,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "e975daea871daf42",
+          "wasm": "e975daea871daf42",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "12f990c8de4547b2",
+          "wasm": "aa4b8e4016a42e42",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "8cf7981eb5c00bd9",
+          "wasm": "8cf7981eb5c00bd9",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "current-mixed1024",
+      "completed_ticks": 221,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "01a0182e3ba1f569",
+          "wasm": "01a0182e3ba1f569",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "25165637b6da88e3",
+          "wasm": "5ea6842b08458493",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "85f03d84e26a58eb",
+          "wasm": "85f03d84e26a58eb",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 2,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "sparse512",
+      "completed_ticks": 221,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "560678cf9fcc9c81",
+          "wasm": "560678cf9fcc9c81",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "73875ae80dc6da00",
+          "wasm": "d9a16a733854e8a0",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "81daab6265a59191",
+          "wasm": "81daab6265a59191",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "sparse1024",
+      "completed_ticks": 221,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "4d0c3e5c09632acd",
+          "wasm": "4d0c3e5c09632acd",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "c0a1ae8b0513c87c",
+          "wasm": "96c5c691e42cb71c",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "284ca30478c5647d",
+          "wasm": "284ca30478c5647d",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "sparse2048",
+      "completed_ticks": 161,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "91e5d3cb128a7b5c",
+          "wasm": "91e5d3cb128a7b5c",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "483997e9d882cbed",
+          "wasm": "aab2f014a12cc53d",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "7ddd1a423a2b00c8",
+          "wasm": "7ddd1a423a2b00c8",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "dense2048",
+      "completed_ticks": 21,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "2a0021daf142f462",
+          "wasm": "2a0021daf142f462",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "d8b7f7cfc3dd6c8d",
+          "wasm": "380e71e3ce79357d",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "903901f2ab557ddb",
+          "wasm": "903901f2ab557ddb",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "active-front512",
+      "completed_ticks": 221,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "4ea40eaefadb9ecd",
+          "wasm": "4ea40eaefadb9ecd",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "72390a6f97be04b7",
+          "wasm": "ddc35d7ebb5e88c7",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "74426cb5c1aedfd6",
+          "wasm": "74426cb5c1aedfd6",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "resting1024",
+      "completed_ticks": 321,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "b6b49d0f7b28fdbb",
+          "wasm": "b6b49d0f7b28fdbb",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "8cde7e72ddff2cce",
+          "wasm": "02110fd1b6e4b74e",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "590282d6e31f69cb",
+          "wasm": "590282d6e31f69cb",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    },
+    {
+      "fixture": "masked-wave512",
+      "completed_ticks": 221,
+      "native_runtime": "native",
+      "wasm_runtime": "wasm-compat",
+      "hashes": {
+        "physical_state_hash": {
+          "native": "0e561dc9162dbd54",
+          "wasm": "0e561dc9162dbd54",
+          "equal": true
+        },
+        "state_hash": {
+          "native": "3bee6fa1b9aefcb4",
+          "wasm": "ec2b9efb393829c4",
+          "equal": false
+        },
+        "content_hash": {
+          "native": "f1fc3c655c4313f3",
+          "wasm": "f1fc3c655c4313f3",
+          "equal": true
+        }
+      },
+      "physical_state_hash_version": 6,
+      "water_equal": true,
+      "population_equal": true
+    }
+  ]
+}

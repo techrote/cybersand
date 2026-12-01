@@ -1,0 +1,62 @@
+{
+  "schema": "cybersand-performance-lab-pool-validation-v1",
+  "time_utc": "2026-12-01T01:08:37.230164+00:00",
+  "source_head": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "source_status": [
+    " M godot/shaders/material_palette.gdshader",
+    " M native/include/cybersand/world.hpp",
+    " M native/src/persistent_worker_pool.hpp",
+    " M native/src/world.cpp",
+    "?? docs/operations/web-performance-lab.md",
+    "?? godot/scripts/web_memory_replacement_probe.gd",
+    "?? godot/tests/web_render_lab.gd",
+    "?? native/include/cybersand/performance_lab.hpp",
+    "?? tools/bench/",
+    "?? tools/web/performance_lab_browser.mjs",
+    "?? tools/web/performance_lab_corpus.json",
+    "?? tools/web/performance_lab_runner.mjs",
+    "?? tools/web/run_performance_lab.py",
+    "?? tools/web/run_performance_native.py",
+    "?? tools/web/stage_render_lab.py",
+    "?? tools/web/test_performance_lab_browser.mjs"
+  ],
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_flags": [
+    "-std=c++20",
+    "-O2",
+    "-pthread",
+    "-DCYBERSAND_PERFORMANCE_LAB",
+    "-Inative/include"
+  ],
+  "dependency_sha256": {
+    "native/src/persistent_worker_pool.hpp": "386676447dcb864053deb2b79a438d2ffbbab7e227f10a85de3dfe43d07388e3",
+    "native/include/cybersand/performance_lab.hpp": "ed02e10559b019ab8c06ccb48ab7de9d118f951681a0d8e8932459f786f452ed"
+  },
+  "tests": [
+    {
+      "binary": "/workspace/scratch/564703dc8dae/native-lab-build/pool_instrumented_test",
+      "binary_sha256": "63b3846bb9a8d32d803a572c807c97ed0b879a5f5c7a6cd795d15650a2b8ff47",
+      "source": "native/tests/test_persistent_worker_pool.cpp",
+      "source_sha256": "ab66a299eca36911ccf1bc569589c9fd87a79a16c11b611f4134edc07b43f3b1",
+      "command": [
+        "/workspace/scratch/564703dc8dae/native-lab-build/pool_instrumented_test"
+      ],
+      "exit_code": 0,
+      "stdout": "PUBPRES_POOL_LIFETIME_RESULT {\"checks\":509,\"failures\":[]}\n",
+      "stderr": ""
+    },
+    {
+      "binary": "/workspace/scratch/564703dc8dae/native-lab-build/pool_bounds_test",
+      "binary_sha256": "17fbe06f59fff4141e7bdbff6b91227f8cc606fd9ff71c93ca8c28fefad724a1",
+      "source": "tools/bench/web_performance_pool_test.cpp",
+      "source_sha256": "56aaa04520067b71fdf7e34896dbb679ee9cb5957984aba36c43ea703bc860fb",
+      "command": [
+        "/workspace/scratch/564703dc8dae/native-lab-build/pool_bounds_test"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"cybersand-performance-lab-pool-test-v1\",\"checks\":19944,\"failures\":[]}\n",
+      "stderr": ""
+    }
+  ],
+  "ok": true
+}
