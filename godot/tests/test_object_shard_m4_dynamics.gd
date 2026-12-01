@@ -59,6 +59,7 @@ func _sample(stage: String) -> Dictionary:
 		var collision_ready: bool = PhysicsServer2D.body_get_space(rid)==runtime.bridge.space \
 			and PhysicsServer2D.body_get_mode(rid)==PhysicsServer2D.BODY_MODE_RIGID \
 			and layer==1 and mask==1 and not shapes.is_empty()
+		if not row.is_empty(): collision_ready=collision_ready and shapes.size()*4==row.rectangles.size()
 		if not collision_ready and exact: classification="reproduced_enabled_collider_invariant_failure"
 		f.expect(exact and collision_ready,"exact completed native body has enabled real collision geometry")
 		if not row.is_empty():
@@ -138,7 +139,8 @@ func _install() -> bool:
 	_sample("intact_grounded")
 	gates.intact=f.expect(f.body_count()==0 and f.material_count(Setup.WOOD)==378,
 		"both intact supported assemblies remain ordinary native inventory")
-	return gates.intact
+	gates.initial_inventory=await f.validate_quantity_ledger()
+	return gates.intact and not gates.initial_inventory.is_empty() and f.failures.is_empty()
 
 func _release(point: Vector2i, expected: int, stage: String) -> bool:
 	var before: int = f.material_count(Setup.WOOD)
@@ -196,12 +198,30 @@ func _cut(id: int, neck: bool, stage: String) -> bool:
 		if not await _step(stage+"_synchronizing"): return false
 	var after: Dictionary = _sample(stage+"_after")
 	var retained: Dictionary = after.get(id,{})
-	edits.append({"stage":stage,"before":before,"after":after.values(),"receipt":receipt,
-		"physics_events":f.diagnostics().get("physics",{}).get("events",[])})
+	var events: Array = f.diagnostics().get("physics",{}).get("events",[])
+	edits.append({"stage":stage,"before":before,"after":after.values(),"receipt":receipt,"physics_events":events})
 	if not f.expect(not retained.is_empty() and int(retained.rid)==int(before.rid) \
 		and int(retained.body_generation)==int(before.body_generation) and int(retained.revision)>int(before.revision) \
 		and str(retained.digest)!=str(before.digest) and retained.shape_rids!=before.shape_rids \
 		and f.body_count()==count+(1 if neck else 0),"parent RID retained, new geometry installed, exact expected child count"): return false
+	var geometry_index: int = -1
+	var child_activation_index: int = -1
+	for index: int in range(events.size()):
+		var event: Dictionary = events[index]
+		if event.get("kind")=="GeometryInstalled" and int(event.id)==id \
+			and int(event.get("detail",{}).get("geometry_revision",-1))==int(retained.revision):
+			geometry_index=index
+			if stage=="sleeping_cut":
+				f.expect(bool(before.sleeping) and event.detail.get("was_sleeping")==true \
+					and event.detail.get("wake_for_changed_physics")==true,
+					"actual sleeping geometry replacement requests wake on changed contact graph")
+		if neck and event.get("kind")=="BodyActivated" and int(event.id)!=id and after.has(int(event.id)):
+			var other: int = int(event.id)
+			# The new child is not the previously released lower plate.
+			if int(after[other].rid)!=int(before.rid) and int(event.get("physics_step",-1))>=int(events[maxi(0,geometry_index)].get("physics_step",0)):
+				if geometry_index>=0 and index>geometry_index: child_activation_index=index
+	f.expect(geometry_index>=0,"actual changed-geometry installation event retained")
+	if neck: f.expect(child_activation_index>geometry_index,"parent collider reconstruction precedes new child activation")
 	f.validate_physics()
 	return f.failures.is_empty()
 
@@ -265,7 +285,15 @@ func _exercise() -> bool:
 	f.validate_physics()
 	gates.terrain_contact=_contact_since("lower_settle","terrain") or _contact_since("lower_release","terrain")
 	gates.body_contact=_contact_since("post_moving_cut_settle","shard") or _contact_since("post_split","shard") or _contact_since("post_child_reconstruction","shard")
-	gates.final_contact=_contact_since("post_child_reconstruction","terrain") or _contact_since("post_child_reconstruction","shard")
+	var final_child: Dictionary = _sample("final_child_boundary").get(child,{})
+	gates.final_contact=false
+	if not final_child.is_empty():
+		var child_key: String = str(final_child.identity)
+		for kind: String in ["terrain","shard"]:
+			gates.final_contact=gates.final_contact or contacts.has("post_child_reconstruction:"+child_key+":"+kind)
+	gates.child_final_sleeping=final_child.get("sleeping",false)
+	gates.final_child=final_child
+	f.expect(not gates.final_inventory.is_empty(),"final independent inventory receipt retained")
 	f.expect(gates.terrain_contact and gates.body_contact and gates.final_contact,
 		"actual terrain and inter-fragment contact observed, including contact after second reconstruction")
 	f.expect(f.runtime().motion_recovery_failures==0 and f.runtime().held_reason.is_empty(),
