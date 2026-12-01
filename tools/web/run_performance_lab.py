@@ -66,6 +66,7 @@ def main() -> int:
     parser.add_argument("--modes", default="paused,running")
     parser.add_argument("--viewports", default="1280x800,640x400,640x400,1280x800")
     parser.add_argument("--render-quality", choices=("efficient", "detailed"))
+    parser.add_argument("--render-backend", choices=("software", "default"), default="software")
     parser.add_argument("--input-probe", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--actor-probe", action="store_true")
     parser.add_argument("--overhead", action="store_true")
@@ -112,6 +113,7 @@ def main() -> int:
                        "--timeout-ms", str(args.timeout_seconds * 1000),
                        "--warmup-ticks", str(args.warmup_ticks), "--entry", args.entry,
                        "--workload", args.workload,
+                       "--render-backend", args.render_backend,
                        "--modes", args.modes, "--viewports", args.viewports,
                        "--input-probe", str(args.input_probe).lower(),
                        "--actor-probe", str(args.actor_probe).lower(),

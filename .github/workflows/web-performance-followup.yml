@@ -10,7 +10,7 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
 jobs:
   provenance-pack:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-followup]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-followup]') || contains(github.event.head_commit.message, '[web-perf-provenance]')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -39,10 +39,10 @@ jobs:
           "$GODOT_BIN" --headless --path build/provenance-stage --script res://pack.gd
       - name: Native exact dictionary and mutation guards
         run: |
-          "$GODOT_BIN" --headless --path build/provenance-stage -- --provenance-lab-output="$GITHUB_WORKSPACE/build/provenance-native.json"
+          "$GODOT_BIN" --headless --path build/provenance-stage -- --provenance-lab-output="$GITHUB_WORKSPACE/build/provenance-stage/provenance-native.json"
           python3 - <<'PY'
           import json,pathlib
-          r=json.loads(pathlib.Path("build/provenance-native.json").read_text())
+          r=json.loads(pathlib.Path("build/provenance-stage/provenance-native.json").read_text())
           if r.get("ok") is not True or r.get("failures") or len(r.get("checks",[])) != 91 or len(r.get("trials",[])) != 12:
               raise SystemExit("Native provenance correctness or completeness failed")
           print(json.dumps({"ok":r["ok"],"checks":len(r["checks"]),"trials":r["trials"]}))
@@ -54,7 +54,7 @@ jobs:
           path: |
             build/provenance-stage/web/
             build/provenance-stage/source-manifest.json
-            build/provenance-native.json
+            build/provenance-stage/provenance-native.json
           retention-days: 90
           if-no-files-found: error
 

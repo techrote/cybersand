@@ -18,10 +18,12 @@ if (!args.has('--url') || !args.has('--output')) {
     + '[--viewports 1280x800,640x400,640x400,1280x800] [--modes paused,running] '
     + '[--fixture authored-start.cybersand] [--entry workbench] [--workload default|wave512] [--warmup-ticks 120] '
     + '[--input-probe true|false] [--actor-probe true|false] [--overhead true|false] [--overhead-window-ms 4000] '
-    + '[--timeout-ms 600000] [--headed true] [--executable PATH]');
+    + '[--render-backend software|default] [--timeout-ms 600000] [--headed true] [--executable PATH]');
 }
 const browserName = args.get('--browser') ?? 'chromium';
 if (!['chromium', 'firefox'].includes(browserName)) throw new Error('Unknown browser');
+const renderBackend = args.get('--render-backend') ?? 'software';
+if (!['software', 'default'].includes(renderBackend)) throw new Error('Unknown render backend request');
 const windowMs = Number(args.get('--window-ms') ?? 8000);
 const timeoutMs = Number(args.get('--timeout-ms') ?? 600000);
 const warmupTicks = Number(args.get('--warmup-ticks') ?? 120);
@@ -78,10 +80,11 @@ const hostState = () => ({platform: os.platform(), release: os.release(), arch: 
 const report = {
   schema: 'cybersand-web-viewport-scheduling-lab-v1', status: 'running', browser: browserName,
   source_scope: 'Application identity comes from the served export. Harness source is independently hashed. Retained predecessor bytes are never relabelled as current application source.',
-  scope: 'Ordinary browser Workbench; same live native World across viewport changes. Paused windows hold authoritative ticks/revisions constant. Running windows have evolving state, so their viewport ordering alone is not an equal-work causal speedup proof. Hosted software rendering is not owner Firefox/TITAN RTX performance.',
+  scope: 'Ordinary browser Workbench; same live native World across viewport changes. Paused windows hold authoritative ticks/revisions constant. Running windows have evolving state, so their viewport ordering alone is not an equal-work causal speedup proof. Recorded host and observed renderer define the evidence boundary. A default-backend request alone does not establish hardware acceleration or owner Firefox/TITAN RTX performance.',
   conditions: [], startup: {}, checks: [], console: [], page_errors: [],
   host_start: hostState(), options: {url: url.toString(), window_ms: windowMs, timeout_ms: timeoutMs,
-    viewports: sizes, modes, entry, workload, warmup_ticks: warmupTicks, headless: args.get('--headed') !== 'true'},
+    viewports: sizes, modes, entry, workload, warmup_ticks: warmupTicks, headless: args.get('--headed') !== 'true',
+    render_backend_request: renderBackend},
   harness_sources: {},
 };
 report.options.input_probe = inputProbe;
@@ -262,9 +265,14 @@ try {
   }
   const launch = {headless: report.options.headless, timeout: 60000};
   if (args.has('--executable')) launch.executablePath = resolve(args.get('--executable'));
-  if (browserName === 'chromium') launch.args = ['--no-sandbox', '--use-angle=swiftshader',
-    '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'];
-  else launch.firefoxUserPrefs = {'webgl.force-enabled': true, 'webgl.disabled': false, 'gfx.webrender.software': true};
+  // Software remains the reproducible cloud default. The optional default mode
+  // delegates backend selection to the browser; capability readback must still
+  // establish the actual renderer before a physical-hardware claim is made.
+  if (renderBackend === 'software') {
+    if (browserName === 'chromium') launch.args = ['--no-sandbox', '--use-angle=swiftshader',
+      '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'];
+    else launch.firefoxUserPrefs = {'webgl.force-enabled': true, 'webgl.disabled': false, 'gfx.webrender.software': true};
+  }
   report.launch_options = launch;
   browser = await ({chromium, firefox}[browserName]).launch(launch);
   report.browser_version = browser.version();
