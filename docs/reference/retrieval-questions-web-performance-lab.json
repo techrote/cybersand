@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-01",
+  "purpose": "Additive WEB-PERFORMANCE-LAB-001 questions; the existing frozen set is unchanged.",
+  "questions": [
+    {"id": "WEB-PERFORMANCE-CORPUS", "query": "How can I compare Web native tick cost across workers without conflating rendering?", "canonical": ["operations/web-performance-lab.md"], "facts": ["The source-bound finite native corpus separates cold, warmup and measured ticks and records exact equal-work terminal hashes.", "Standalone Node WASM is not browser execution; browser application receipts remain separate."], "sources": ["../tools/web/performance_lab_corpus.json", "../tools/web/run_performance_native.py"]},
+    {"id": "WEB-PERFORMANCE-MEMORY", "query": "Does rising allocated WASM capacity prove CyberSand leaks memory?", "canonical": ["operations/web-performance-lab.md", "operations/web-threading.md"], "facts": ["Allocated linear capacity, live native allocation, JavaScript heap and process RSS are different measures.", "Retained capacity alone is not a leak proof."], "sources": ["../tools/bench/web_performance_native.cpp"]},
+    {"id": "WEB-PERFORMANCE-AUTHORITY", "query": "Who owns browser defaults and can hosted performance measurements establish owner Firefox acceptance?", "canonical": ["operations/web-performance-lab.md", "operations/web-threading.md"], "facts": ["Web Renaissance retains browser policy, product integration and owner evaluator ownership.", "Shared cloud and software-renderer measurements do not establish owner Firefox and TITAN RTX acceptance."], "sources": ["../tools/web/performance_lab_runner.mjs"]}
+  ]
+}

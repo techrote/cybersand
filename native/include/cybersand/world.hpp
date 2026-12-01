@@ -17,6 +17,7 @@
 #include "cybersand/water_cellular_yield.hpp"
 #include "cybersand/wave_flow.hpp"
 #include "cybersand/material_audition.hpp"
+#include "cybersand/performance_lab.hpp"
 
 #include <array>
 #include <cstddef>
@@ -226,6 +227,13 @@ public:
     // Exclusive owner readback after dispatch completion; no timing or fake
     // progress credit. A selected one-worker World can legitimately report0.
     [[nodiscard]] WorkerPoolDiagnostics worker_pool_diagnostics() const noexcept;
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    // Laboratory executable only. Read after a successful exclusive-owner tick.
+    [[nodiscard]] const PerformanceLabTickTiming& performance_lab_tick_timing() const noexcept {
+        return performance_lab_timing_;
+    }
+    [[nodiscard]] PerformanceLabPoolTiming performance_lab_pool_timing() const noexcept;
+#endif
 
     // All audition calls require the same exclusive external-owner boundary as
     // tick/set. Pool workers do not call them and cannot race a transition.
@@ -599,6 +607,9 @@ private:
     };
 
     WorldConfig config_;
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    PerformanceLabTickTiming performance_lab_timing_{};
+#endif
     std::unique_ptr<MaterialAuditionState> material_audition_;
     MaterialAuditionWorldToken material_audition_world_id_;
     std::uint64_t material_audition_revision_ = 0;

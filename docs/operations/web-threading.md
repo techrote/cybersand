@@ -32,6 +32,11 @@ and historical timing/failure records in the
 
 ## Current profiles
 
+The separate [performance laboratory](web-performance-lab.md) supplies opt-in
+cost decomposition and comparison tools. Its compiled native apparatus and
+browser windows are distinct evidence classes; it does not choose product
+defaults, worker policy, physics architecture or the owner evaluator.
+
 [build_web.py](../../tools/build_web.py) stages the same native solver, assets,
 shared launcher/autoload and application scripts with matching thread/no-thread Godot templates and Rapier
 WASM. [CyberNativeCellWorld::create_world](../../godot/native_extension/cyber_native_cell_world.cpp)

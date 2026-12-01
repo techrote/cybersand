@@ -1,0 +1,159 @@
+name: Web performance laboratory
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/web-performance-lab-001]
+
+permissions:
+  contents: read
+
+# An explicit checkpoint marker runs the expensive lab. Draft status remains
+# unchanged; this scoped apparatus does not replace product acceptance gates.
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify receipt and worker instrumentation contracts
+        shell: bash
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m unittest discover -s tools/web -p 'test_performance_native_receipts.py'
+          mkdir -p build/performance
+          g++ -std=c++20 -O2 -pthread -Inative/include -DCYBERSAND_PERFORMANCE_LAB tools/bench/web_performance_pool_test.cpp -o build/performance/pool-test
+          build/performance/pool-test | tee build/performance/pool-test.json
+          g++ -std=c++20 -O2 -pthread -Inative/include -DCYBERSAND_PERFORMANCE_LAB native/tests/test_persistent_worker_pool.cpp -o build/performance/pool-lifetime
+          build/performance/pool-lifetime | tee build/performance/pool-lifetime.txt
+      - name: Build the same source with and without laboratory clocks
+        run: |
+          python3 tools/web/build_performance_native.py --output build/performance/native-control --compiler g++ --profile native
+          python3 tools/web/build_performance_native.py --output build/performance/native-instrumented --compiler g++ --profile native --instrumented
+      - name: Measure complete native corpus and exact worker parity
+        run: |
+          python3 tools/web/run_performance_native.py --executable build/performance/native-control --output build/performance/control --workers 1,2,4,6 --repeats 3 --label native-control
+          python3 tools/web/run_performance_native.py --executable build/performance/native-instrumented --output build/performance/instrumented --workers 1,2,4,6 --repeats 3 --label native-phase-instrumented
+          python3 tools/web/compare_performance_native.py build/performance/control/campaign.json build/performance/instrumented/campaign.json --output build/performance/instrumentation-comparison.json
+      - name: Observe sparse area scaling through epoch rollover
+        run: |
+          python3 tools/web/run_performance_native.py --executable build/performance/native-instrumented --output build/performance/rollover --fixtures sparse512,sparse1024,sparse2048 --warmup 0 --ticks 300 --workers 1,4 --repeats 2 --label sparse-epoch-rollover
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-native-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/performance/
+          retention-days: 90
+          if-no-files-found: error
+
+  web-build:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      SCONS_JOBS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/cybersand-web-toolchain
+          key: cybersand-web-v3-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
+      - name: Prepare pinned compiler, editor and templates
+        run: |
+          python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
+          python3 -m venv "$RUNNER_TEMP/web-python"
+          "$RUNNER_TEMP/web-python/bin/pip" install --require-hashes -r tools/requirements-build.txt
+      - name: Materialize exact editor and Web extension inputs
+        shell: bash
+        run: |
+          python3 tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" \
+            --output "$RUNNER_TEMP/web-lfs" --allowance-seconds 1200 \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/godot-rapier2d/bin/godot_rapier.wasm \
+            --include godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm
+      - name: Build standalone WASM cost apparatus
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          python3 tools/web/build_performance_native.py --output build/performance/core.js --compiler em++ --profile "$PROFILE" --instrumented
+          workers=1
+          if [ "$PROFILE" = threaded ]; then workers=1,2,4,6; fi
+          python3 tools/web/run_performance_native.py --runtime node-wasm --executable build/performance/core.js --output build/performance/wasm --workers "$workers" --repeats 2 --row-timeout 300 --label "wasm-$PROFILE"
+      - name: Compile and export exact-source modern browser application
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$PROFILE"
+          if [ "$PROFILE" = threaded ]; then export_dir=build/web-threaded; else export_dir=build/web; fi
+          python3 tools/package_web.py --directory "$export_dir" --output "build/evaluators/CyberSand-Web-$PROFILE.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-build-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/evaluators/
+            build/performance/
+            build/web-libs/*.build.json
+            ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
+          retention-days: 90
+          if-no-files-found: error
+
+  browser:
+    needs: web-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+        browser: [chromium, firefox]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser and measurement contracts
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps "$BROWSER"
+          node --test tools/web/test_performance_lab_browser.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-build-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/download
+      - name: Extract source-bound evaluator
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: python3 -c 'import os,pathlib,zipfile; p=next(pathlib.Path("build/download").rglob("CyberSand-Web-"+os.environ["PROFILE"]+".zip")); zipfile.ZipFile(p).extractall("build/evaluator")'
+      - name: Paused and running viewport ABBA on actual browser
+        env:
+          PROFILE: ${{ matrix.profile }}
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          python3 tools/web/run_performance_lab.py --directory "build/evaluator/CyberSand-Web-$PROFILE" --output build/browser-lab --browser "$BROWSER" --window-ms 8000 --viewports 1280x800,640x400,640x400,1280x800 --modes paused,running --warmup-ticks 120 --timeout-seconds 1200
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-browser-${{ matrix.browser }}-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/browser-lab/
+          retention-days: 90
+          if-no-files-found: error
