@@ -18,7 +18,10 @@ public:
 namespace {
 using namespace cybersand;
 
+std::uint64_t checks = 0;
+
 void require(bool value, const char* message) {
+    ++checks;
     if (!value) throw std::runtime_error(message);
 }
 
@@ -69,9 +72,16 @@ void invalid_inputs_never_write_or_change_world() {
     world.set(8, 8, Material::Copper);
     const auto before = world.physical_state_hash();
     std::vector<std::uint8_t> bytes(material_baseline::byte_count(512, 512), 0);
-    for (const auto dimensions : std::array<std::array<std::int32_t,2>,7>{{
-        {{0,512}}, {{512,0}}, {{-1,512}}, {{255,512}}, {{512,257}}, {{2112,512}}, {{512,2147483647}}}})
+    for (const auto dimensions : std::array<std::array<std::int32_t,2>,8>{{
+        {{0,512}}, {{512,0}}, {{-1,512}}, {{255,512}}, {{512,257}}, {{8256,512}},
+        {{8192,4096}}, {{512,2147483647}}}})
         refuses([&]{ (void)material_baseline::byte_count(dimensions[0], dimensions[1]); }, "invalid dimension accepted");
+    require(material_baseline::byte_count(2112, 512) == 2112U * 512U * 2U,
+        "expanded aligned extent must remain admissible");
+    require(material_baseline::byte_count(8192, 1024) == 16777216U &&
+        material_baseline::byte_count(4096, 2048) == 16777216U &&
+        material_baseline::byte_count(8192, 2048) == material_baseline::kMaximumBytes,
+        "principal and exact total-area boundary extents must remain admissible");
     refuses([&]{ (void)material_baseline::byte_count(2048, 2048, 8388607); }, "staging capacity must refuse before allocation");
     for (const auto bad : {10U,132U,256U,65535U}) {
         bytes[bytes.size()-2] = static_cast<std::uint8_t>(bad & 255U);
@@ -151,9 +161,13 @@ int main() {
         simulation_derived_identity();
         supported_full_planes();
         std::cout << "PASS material baseline native contracts\n";
+        std::cout << "MATERIAL_BASELINE_NATIVE_REPORT={\"suite\":\"material_baseline\",\"checks\":"
+                  << checks << ",\"failures\":0,\"passed\":true}\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "FAIL material baseline native contracts: " << error.what() << '\n';
+        std::cout << "MATERIAL_BASELINE_NATIVE_REPORT={\"suite\":\"material_baseline\",\"checks\":"
+                  << checks << ",\"failures\":1,\"passed\":false}\n";
         return 1;
     }
 }

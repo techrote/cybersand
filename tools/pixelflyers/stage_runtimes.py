@@ -22,9 +22,8 @@ import run_qualification as gates
 
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = "integration/pixelflyers-aerogenesis-001"
-MANIFESTS = {"linux":"godot/addons/cybersand_native/runtime-provenance.linux.json",
-             "windows":"godot/addons/cybersand_native/runtime-provenance.json"}
-PATHS = set(native.ARTIFACTS.values()) | set(MANIFESTS.values())
+MANIFESTS = native.MANIFESTS
+PATHS = set(native.PUBLICATION_PATHS)
 
 def need(condition, message):
     if not condition: raise ValueError(message)
@@ -64,8 +63,9 @@ def verify_native_execution(directory, manifest, source):
         need(row.get("source_files")=={name:gates.sha(ROOT/name) for name in native_gates.source_files(suite)},
              "Native test source differs: "+identity)
         command = row.get("compile_command",[])
-        required_arguments = ["-std=c++20",*native_gates.FLAGS[mode],"-Wall","-Wextra","-Werror","-I","native/include",
-                              *native_gates.source_files(suite),"-o"]
+        required_arguments = native_gates.compiler_arguments(suite,mode)
+        need(row.get("execution_environment")==native_gates.execution_environment(suite),
+             "Native sanitizer environment differs: "+identity)
         need(isinstance(command,list) and len(command)==len(required_arguments)+2 and
              command[1:-1]==required_arguments and isinstance(command[-1],str) and
              Path(command[-1]).name=="pxf-"+identity,"Native recorded compiler invocation differs: "+identity)
@@ -112,7 +112,7 @@ def verify_rendered(directory, manifest, source):
     verified_path,receipt_path,log = directory/"verified.json",directory/"receipt.json",directory/"rendered.log"
     verified = json.loads(verified_path.read_text(encoding="utf-8"))
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-    need(receipt.get("schema")=="pixelflyers-rendered-application-v1" and receipt.get("passed") is True and
+    need(receipt.get("schema")==gate_records.RENDERED_RECORD[2] and receipt.get("passed") is True and
          verified.get("passed") is True and receipt.get("failures")==[],"Rendered Windows application did not pass")
     for record in (receipt,verified):
         need(record.get("source_commit")==source and record.get("native_sha256")==manifest["sha256"],
@@ -123,7 +123,7 @@ def verify_rendered(directory, manifest, source):
          "Rendered completion receipt or original log differs")
     text = log.read_text(encoding="utf-8",errors="replace")
     gate_records.reject_errors(text)
-    need(gate_records.json_record(text,("PIXELFLYERS_RENDERED_RESULT ","schema","pixelflyers-rendered-application-v1"))==receipt,
+    need(gate_records.rendered_result(text)==receipt,
          "Rendered terminal result differs from receipt")
     context = receipt.get("context",{})
     need(context==verified.get("context") and str(context.get("display","")).lower()=="windows" and
@@ -140,7 +140,10 @@ def verify_rendered(directory, manifest, source):
         need(path.is_file() and row.get("sha256")==gates.sha(path),"Rendered frame bytes differ")
         verify_png(path,row["width"],row["height"])
     return {"verified_sha256":gates.sha(verified_path),"receipt_sha256":gates.sha(receipt_path),
-            "log_sha256":gates.sha(log),"capture_count":len(captures),"context":context}
+            "log_sha256":gates.sha(log),"capture_count":len(captures),"context":context,
+            "schema":gate_records.RENDERED_RECORD[2],"principal_runs":receipt["principal_runs"],
+            "principal_material_probe_count":sum(len(row["material_probe"]["samples"]) for row in captures
+                                                  if row["name"].endswith("-principal"))}
 
 def verify_execution(directory, platform, manifest, source):
     receipt = json.loads((directory/"qualification.json").read_text(encoding="utf-8"))
@@ -199,9 +202,26 @@ def check_index(source):
         expected = "version https://git-lfs.github.com/spec/v1\noid sha256:"+manifest["sha256"]+"\nsize "+str(manifest["size"])
         need(pointer==expected,"Runtime is not an exact committed LFS pointer")
 
+
+def check_publication(source):
+    """Check the finished bot commit before push; preserve the original source lease."""
+    need(isinstance(source,str) and re.fullmatch(r"[0-9a-f]{40}",source), "Invalid source commit")
+    need(os.environ.get("GITHUB_REPOSITORY")=="techrote/cybersand", "Wrong repository")
+    need(os.environ.get("GITHUB_REF")=="refs/heads/"+BRANCH, "Wrong integration branch")
+    need(source==os.environ.get("GITHUB_SHA"), "Publication source differs from this workflow")
+    remote = git("ls-remote","origin","refs/heads/"+BRANCH).split()
+    need(len(remote)==2 and remote[0]==source, "Branch lease changed before publication")
+    need(not git("diff","--cached","--name-only"), "Publication leaves staged changes")
+    for platform,path in native.ARTIFACTS.items():
+        manifest = json.loads((ROOT/MANIFESTS[platform]).read_text(encoding="utf-8"))
+        need(manifest.get("source_commit")==source, "Published runtime belongs to another source")
+        native.verify_published(ROOT,platform,ROOT/path,manifest)
+    print(json.dumps({"source_commit":source,"publication_commit":git("rev-parse","HEAD"),
+                      "published_paths":sorted(PATHS),"physical_acceptance":"HOLD"}))
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices=("stage","check-source","check-index"))
+    parser.add_argument("command",choices=("stage","check-source","check-index","check-publication"))
     parser.add_argument("--source",required=True)
     parser.add_argument("--linux",type=Path)
     parser.add_argument("--windows",type=Path)
@@ -209,4 +229,5 @@ if __name__=="__main__":
     args=parser.parse_args()
     if args.command=="stage": stage(args)
     elif args.command=="check-index": check_index(args.source)
+    elif args.command=="check-publication": check_publication(args.source)
     else: check_source(args.source)

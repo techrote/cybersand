@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Execute the packaged Compatibility UI and verify retained rendered frames."""
 import argparse, base64, hashlib, json, os, subprocess, time
-from gate_records import reject_errors
+from gate_records import reject_errors, rendered_result
 from pathlib import Path
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -23,6 +23,7 @@ def main(args):
         print(text[-131072:])
         raise
     receipt=json.loads((args.output/"receipt.json").read_text(encoding="utf-8"))
+    if rendered_result(text)!=receipt: raise ValueError("Rendered terminal record differs from its receipt")
     if receipt.get("passed") is not True or receipt.get("source_commit")!=os.environ.get("CYBERSAND_SOURCE_REVISION") or len(receipt.get("captures",[]))!=8: raise ValueError("Rendered source/frames did not pass")
     native_name="cybersand_native.windows.x86_64.dll" if os.name=="nt" else "libcybersand_native.linux.x86_64.so"
     if receipt.get("native_sha256")!=sha(args.project/"addons/cybersand_native/bin"/native_name): raise ValueError("Rendered native runtime differs")

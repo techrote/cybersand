@@ -148,8 +148,12 @@ Ordinary Workbench save retains authored-start semantics. The Lab's flight
 snapshot waits for native pause acknowledgement, captures evolved material IDs,
 then persists aircraft configuration, local cells, ledgers, cargo, atmosphere,
 rigid motion and relevant resources. Transient held controls are excluded.
-Native pressure, temperature, reaction timers and solver history restart on
-reopen; this is a reconstructible material snapshot, not bit-identical replay.
+The inherited World file stores material identities, not fractional fluid
+quantity, overfill, airborne parcels, cell velocity, pressure, temperature,
+reaction timers or solver history. Water IDs restart at the selected policy's
+initial quantity on reopen. Aircraft inventory accounting is retained, but this
+file format does not conserve the complete World fluid quantity across reopen
+and does not provide bit-identical replay.
 
 Reset, replacement, fragmentation and reopening retire the old session and its
 bodies, colliders, observations and sample authority. Bounded populations and

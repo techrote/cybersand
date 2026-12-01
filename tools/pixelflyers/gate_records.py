@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 
 
@@ -33,7 +34,11 @@ NATIVE_RECORDS = {
     "aircraft_compound_capacity": ("PIXELFLYERS_COMPOUND_NATIVE ", None, None),
     "flight_world_admission": ("PIXELFLYERS_WORLD_ADMISSION ", None, None),
     "hydromechanics": ("PIXELFLYERS_NATIVE_HYDROMECHANICS_REPORT=", "suite", "pixelflyers_native_hydromechanics"),
+    "material_baseline": ("MATERIAL_BASELINE_NATIVE_REPORT=", "suite", "material_baseline"),
 }
+RENDERED_RECORD = ("PIXELFLYERS_RENDERED_RESULT ", "schema", "pixelflyers-rendered-application-v2")
+RENDERED_PRINCIPALS = {"skyline": ([8192, 1024], "pxf_kestrel"),
+                       "stratos": ([4096, 2048], "pxf_helix")}
 
 
 def need(condition: bool, message: str) -> None:
@@ -122,4 +127,87 @@ def native_result(suite: str, text: str) -> dict:
     need(suite in NATIVE_RECORDS, "Unknown native qualification suite")
     result = json_record(text, NATIVE_RECORDS[suite])
     successful_counts(result)
+    return result
+
+
+def rendered_result(text: str) -> dict:
+    """Share the actual v2 producer contract between wrapper and publisher."""
+    reject_errors(text)
+    result = json_record(text, RENDERED_RECORD)
+    need(result.get("passed") is True and result.get("failures") == [], "Rendered application did not pass")
+    captures = result.get("captures")
+    names = {"flight-depot", "skyline-principal", "stratos-principal"} | {"lab-" + str(i) for i in range(5)}
+    need(isinstance(captures, list) and len(captures) == len(names) and
+         all(isinstance(row, dict) for row in captures) and {row.get("name") for row in captures} == names,
+         "Rendered v2 capture inventory is missing, repeated or substituted")
+
+    def finite_vector(value, count):
+        return (isinstance(value, list) and len(value) == count and
+                all(type(item) in (int, float) and math.isfinite(item) for item in value))
+
+    def extent_valid(value):
+        return (isinstance(value, list) and len(value) == 2 and
+                all(type(side) is int and 512 <= side <= 8192 and side % 64 == 0 for side in value) and
+                value[0] * value[1] <= 16777216)
+
+    for row in captures:
+        published = row.get("publication", {})
+        need(isinstance(published, dict) and published.get("valid") is True and
+             published.get("terrain_ready") is True and published.get("actor_authority") == "completed_physics",
+             "Rendered capture lacks a valid completed-physics publication")
+        extent = published.get("extent")
+        need(extent_valid(extent) and all(extent_valid(published.get(key)) and published[key] == extent
+             for key in ("cpu_image_extent", "texture_extent")), "Rendered CPU/GPU World extents differ")
+        minimums = {"session": 1, "epoch": 1, "physical_epoch": 1, "world_generation": 0,
+                    "native_world_generation": 0, "material_revision": 0, "upload_serial": 0,
+                    "instance_id": 1, "body_index": 0, "part_count": 1, "selected_step": 0,
+                    "physical_step": 0, "native_tick": 0, "native_snapshot_serial": 0}
+        need(all(type(published.get(key)) is int and published[key] >= lower for key, lower in minimums.items()) and
+             published["epoch"] == published["physical_epoch"] and
+             published["world_generation"] == published["native_world_generation"] and
+             published["selected_step"] <= published["physical_step"],
+             "Rendered actor/material publication identity is incoherent")
+        for key in ("pose", "camera_mapping", "screen_transform"):
+            transform = published.get(key)
+            need(isinstance(transform, dict) and all(finite_vector(transform.get(axis), 2) for axis in ("x", "y", "origin")),
+                 "Rendered actor/camera transform is missing or nonfinite")
+        camera = published["camera_mapping"]
+        need(abs(camera["x"][0] * camera["y"][1] - camera["x"][1] * camera["y"][0]) >= 0.00001,
+             "Rendered camera transform is singular")
+        need(finite_vector(published.get("camera_origin"), 2) and finite_vector(published.get("aircraft_screen"), 2) and
+             finite_vector(published.get("content_rect"), 4) and all(side > 0 for side in published["content_rect"][2:]) and
+             isinstance(published.get("view_size"), list) and len(published["view_size"]) == 2 and
+             all(type(side) is int and side > 0 for side in published["view_size"]),
+             "Rendered camera/content framing is invalid")
+
+    runs = result.get("principal_runs")
+    need(isinstance(runs, list) and len(runs) == len(RENDERED_PRINCIPALS) and all(isinstance(row, dict) for row in runs) and
+         {row.get("environment") for row in runs} == set(RENDERED_PRINCIPALS),
+         "Both actual principal rendered runs are required")
+    for run in runs:
+        extent, aircraft = RENDERED_PRINCIPALS[run["environment"]]
+        need(extent_valid(run.get("extent")) and run["extent"] == extent and run.get("aircraft") == aircraft and
+             run.get("paused") is True and all(type(run.get(key)) is int and run[key] >= 60 for key in ("physical_steps", "native_steps")) and
+             type(run.get("wall_seconds")) in (int, float) and math.isfinite(run["wall_seconds"]) and run["wall_seconds"] > 0,
+             "Principal capture lacks its actual World, aircraft, stepping or pause witness")
+        capture = next(row for row in captures if row["name"] == run["environment"] + "-principal")
+        published = capture["publication"]
+        need(published["extent"] == extent and published["physical_step"] >= run["physical_steps"] and
+             published["native_tick"] >= run["native_steps"], "Principal rendered frame differs from the executed World")
+        probe = capture.get("material_probe", {})
+        samples = probe.get("samples") if isinstance(probe, dict) else None
+        expected = {(x, y): material for x in (4, extent[0] // 2, extent[0] - 5)
+                    for y, material in ((4, 0), (extent[1] - 2, 58))}
+        need(isinstance(probe, dict) and probe.get("valid") is True and isinstance(samples, list) and len(samples) == len(expected),
+             "Principal GPU material readback is missing or incomplete")
+        observed = set()
+        for sample in samples:
+            cell = sample.get("cell") if isinstance(sample, dict) else None
+            need(isinstance(cell, list) and len(cell) == 2 and all(type(axis) is int for axis in cell),
+                 "Principal material probe has an invalid cell coordinate")
+            key = tuple(cell)
+            need(key in expected and key not in observed and all(type(sample.get(field)) is int and
+                 sample[field] == expected[key] for field in ("expected_material", "cpu_material", "gpu_material")),
+                 "Principal GPU/CPU/authored material identity differs or a probe repeats")
+            observed.add(key)
     return result

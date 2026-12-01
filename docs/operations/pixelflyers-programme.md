@@ -81,8 +81,11 @@ and bounded measured recording. A bounded destination chart remains visible duri
 
 The explicit flight snapshot captures evolved material IDs, local aircraft
 state, ledgers, payload, atmosphere, resources and rigid motion after a native
-pause acknowledgement. Held controls are omitted. Pressure, temperature,
-reaction timers and solver history restart; this is not bit-identical replay.
+pause acknowledgement. Held controls are omitted. The inherited World file omits
+fractional fluid quantity/overfill, airborne parcels, cell velocity, pressure,
+temperature, reaction timers and solver history. Water IDs restart at the policy's
+initial fill; full World fluid quantity is not conserved across saved-file reopen.
+Aircraft inventory persists independently. This is not bit-identical replay.
 Ordinary Save start keeps authored-start semantics.
 
 ## Engineering lanes
@@ -151,6 +154,7 @@ controls, experiments, package integrity and local diagnostic collection.
 | a8f989222c7a | Seventeen extracted-Windows suites and six Compatibility captures; 93 Windows full-host checks. Linux completed with two paused leakage telemetry failures, retained in the evidence directory |
 | a405ddf2d9e5 | All eighteen Linux and extracted-Windows application suites pass, including strict first-impulse/thaw, 242 Drop Weight and 93 full-host checks. Linux normal/ASan/UBSan native gates pass. Eight rendered captures and all 12 principal CPU/GPU probes pass, but the overall renderer gate correctly rejects missing-device WASAPI errors |
 | acc33e19db29 | Eighteen application suites pass on Linux and extracted Windows; both principal binary planes round-trip with identical cross-platform hashes. The expanded full-host test fails to parse an inferred boolean before execution; explicit typing is the correction. Compound material/weather/control checks pass. Renderer and stock-thrust full-host evidence remain pending |
+| 72bdd54d1545 | All nineteen Linux and extracted-Windows application suites pass; 155 full-host checks on each platform, exact principal material-plane reconstruction, tiny-fragment impulse/momentum gates and stock-thrust 846.86-cell/s traversal. Eight rendered Windows captures and twelve GPU material probes pass. Runtime publication separately stops on a v2/v1 evidence-schema mismatch; no runtime commit is published |
 
 The a8f989 actual Windows headless SKYLINE route crossed about 7,210 cells in 1,812
 physical steps, peaking at 266.13 cells/s, with 31.61 semantic steps per wall second.

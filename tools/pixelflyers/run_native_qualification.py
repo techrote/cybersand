@@ -30,8 +30,32 @@ def input_digest(inputs: dict) -> str:
 
 
 def source_files(suite: str) -> list[str]:
+    if suite == "material_baseline":
+        return ["native/src/world.cpp", "native/src/material_rules.cpp", "native/src/scheduler_geometry.cpp",
+                "native/src/settled_world_discovery.cpp", "native/tests/test_material_baseline.cpp"]
     return ["native/tests/pixelflyers/test_" + suite + ".cpp"] + (
         ["native/src/material_rules.cpp"] if suite == "aircraft_structure" else [])
+
+
+def compiler_arguments(suite: str, mode: str) -> list[str]:
+    if mode not in FLAGS:
+        raise ValueError("Unknown native qualification mode")
+    if suite == "material_baseline":
+        # Match the existing Makefile target, including its warning contract.
+        # The four PixelFlyers suites keep their original -Werror commands.
+        flags = (["-O2", "-g", "-pthread"] if mode == "normal" else
+                 ["-O1", "-g", "-pthread", "-fno-omit-frame-pointer", "-fsanitize=address,undefined"])
+        return ["-std=c++20", "-Wall", "-Wextra", "-Wpedantic", "-Wconversion", "-Wshadow",
+                "-Inative/include", *flags, *source_files(suite), "-o"]
+    return ["-std=c++20", *FLAGS[mode], "-Wall", "-Wextra", "-Werror", "-I", "native/include",
+            *source_files(suite), "-o"]
+
+
+def execution_environment(suite: str) -> dict[str, str]:
+    asan = "detect_leaks=1:halt_on_error=1"
+    if suite == "material_baseline":
+        asan += ":strict_string_checks=1"
+    return {"ASAN_OPTIONS": asan, "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"}
 
 
 def run(args: argparse.Namespace) -> dict:
@@ -47,8 +71,6 @@ def run(args: argparse.Namespace) -> dict:
                "compiler_sha256": sha(compiler_file), "cases": [], "passed": False,
                "scope": "Actual standalone native units from the same captured sources; shared-library execution is recorded separately."}
     path = args.output / "native-qualification.json"
-    environment = os.environ | {"ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
-                                "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"}
     for mode, flags in FLAGS.items():
         for suite in SUITES:
             identity = suite + "-" + mode
@@ -57,14 +79,16 @@ def run(args: argparse.Namespace) -> dict:
             log = args.output / ("native-" + identity + ".log")
             compile_log = args.output / ("native-" + identity + "-compile.log")
             sources = {name: sha(ROOT / name) for name in source_files(suite)}
-            command = [args.compiler, "-std=c++20", *flags, "-Wall", "-Wextra", "-Werror", "-I", "native/include",
-                       *sources, "-o", str(executable)]
+            command = [args.compiler, *compiler_arguments(suite, mode), str(executable)]
+            environment_options = execution_environment(suite)
+            environment = os.environ | environment_options
             row = {"suite": suite, "mode": mode, "flags": flags, "source_files": sources,
-                   "compile_command": command, "passed": False}
+                   "compile_command": command, "execution_environment": environment_options, "passed": False}
             begun = time.monotonic()
             try:
                 with compile_log.open("w", encoding="utf-8") as stream:
-                    compiled = subprocess.run(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
+                    compiled = subprocess.run(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
+                                              timeout=600 if suite == "material_baseline" else 180)
                 row["compile_exit_code"] = compiled.returncode
                 gate_records.need(compiled.returncode == 0 and executable.is_file(), "Native compilation failed")
                 row["executable_sha256"] = sha(executable)

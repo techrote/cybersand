@@ -78,7 +78,8 @@ SKYLINE, STRATOS, VELOCITY RANGE, TEMPEST, AEROLAB, ARCHIPELAGO and RELAY contai
 actual authored materials. Labels show **height × width**. Principal targets are
 **1024 × 8192** and **2048 × 4096**. **2048 × 8192** remains a stretch workload,
 not an unconditional performance guarantee. Camera visibility does not determine
-whether physical simulation is relevant.
+whether physical simulation is relevant. KESTREL starts a newly created flight
+with wider framing; the toolbar's zoom and camera controls remain available.
 
 ## Physical evaluation
 
@@ -108,12 +109,19 @@ whether physical simulation is relevant.
 
 ## Persistence
 
-Ordinary **Save start** keeps authored-start semantics. The Lab's flight snapshot
-pauses, waits for native acknowledgement, captures current stored material IDs,
-and saves aircraft geometry, ownership ledgers, atmosphere, rigid motion and
-resources. Held controls are excluded. Native pressure, temperature, reaction
-timers and solver history restart on reopen: this is a reconstructible material
-snapshot, not a bit-identical continuation checkpoint.
+Ordinary **Save start** keeps authored-start semantics. For the current flight,
+open **Flight Physics Lab → Flight deck**, choose a snapshot name, and click
+**Save current flight**. Wait for the saved status before using **Reopen named
+flight**. Reusing a name replaces that named snapshot; choose a new name to
+keep another experiment. The flight snapshot pauses, waits for native
+acknowledgement, captures current stored material IDs, and saves aircraft
+geometry, ownership ledgers, atmosphere, rigid motion and resources. Held controls are excluded. The World baseline preserves material
+identities, but excludes fractional fluid quantity, overfill, airborne parcels,
+cell velocity, pressure, temperature, reaction timers and solver history. Water
+cells restart at the selected policy's initial fill. Aircraft cargo remains
+accounted; complete World fluid quantity is not conserved across a saved-file
+reopen. This is a reconstructible material snapshot, not a bit-identical
+continuation checkpoint.
 
 Structural changes use the existing retained-World ownership boundary. Laboratory
 repair/refill, replacement and reset are explicit authoring sources or sinks;

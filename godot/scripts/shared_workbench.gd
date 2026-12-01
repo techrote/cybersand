@@ -1061,6 +1061,8 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false) -> bool:
+	if not pixel_flight.applying and (not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty()):
+		return refuse("Wait for the current aircraft transaction before replacing its World.")
 	if preserve and not pixel_flight.applying and pixel_flight.has_aircraft(applied):
 		return pixel_flight.queue_apply([candidate,preserve,reset_id,convert_liquid_inventory,resume_play,generated_packet,material_baseline,apply_staged_water,pose_overrides,authoring_patch,retain_layers])
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
@@ -1264,7 +1266,7 @@ func installed(candidate: Dictionary) -> void:
 	_pending_material_baseline.clear()
 	_pending_retain_generated = false
 	applied = candidate.duplicate(true)
-	pixel_flight.installed.call_deferred()
+	pixel_flight.installed.call_deferred(not _saved_view.is_empty())
 	if is_instance_valid(strata): strata.play_installed()
 	var desired_pilot := _pending_pilot_id if _pending_pilot_id >= 0 else _pilot_instance_id
 	_pending_pilot_id = -1
@@ -1629,6 +1631,8 @@ func reset_selected() -> bool:
 	return _change_actor(applied,selected_id(),"Reset")
 
 func restore_start() -> bool:
+	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
+		return refuse("Wait for the current aircraft transaction before restoring its World.")
 	if applied.is_empty(): return refuse("No starting setup is installed.")
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
@@ -1749,6 +1753,8 @@ func save_setup() -> bool:
 	return true
 
 func load_setup() -> bool:
+	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
+		return refuse("Wait for the current aircraft transaction before loading a snapshot.")
 	if not host.simulation_worker.has_failed() and not _editable(): return false
 	var layered := StrataDocument.read_named(_name.text)
 	if layered.has("error"): return refuse(layered.error)
@@ -2260,3 +2266,15 @@ func pixelflyers_save_snapshot(snapshot_name: String) -> bool:
 
 func pixelflyers_experiment(id: String, action: String = "prepare") -> bool:
 	return pixel_flight.experiment_control(id,action)
+
+
+func pixelflyers_load_snapshot(snapshot_name: String) -> bool:
+	var label: String = snapshot_name.strip_edges()
+	if Setup._path(label).is_empty():
+		return refuse("Use 1–48 letters, digits, underscores or hyphens for the snapshot name.")
+	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
+		return refuse("Wait for the current aircraft transaction before loading a snapshot.")
+	if _name==null:
+		return refuse("The Workbench snapshot controls are not mounted.")
+	_name.text = label
+	return load_setup()

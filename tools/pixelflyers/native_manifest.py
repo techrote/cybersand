@@ -10,6 +10,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -25,6 +26,11 @@ ARTIFACTS = {
     "linux": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
     "windows": native.NATIVE,
 }
+MANIFESTS = {
+    "linux": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+    "windows": "godot/addons/cybersand_native/runtime-provenance.json",
+}
+PUBLICATION_PATHS = frozenset(ARTIFACTS.values()) | frozenset(MANIFESTS.values())
 CAPTURE_SCHEMA = "pixelflyers-native-build-inputs-v1"
 KIND = "source-built-pixelflyers-draft-runtime"
 
@@ -101,8 +107,7 @@ def sourcebuild(root, platform, binary, captured, *, toolchain=None, build_log=N
     return record
 
 
-def verify(root, platform, binary, manifest):
-    current = capture(root, platform)
+def _verify_capture(platform, binary, manifest, current):
     digest, size = validate_binary(binary, platform)
     expected = {"schema_version": 1, "kind": KIND, "artifact": ARTIFACTS[platform],
                 "platform": platform + " x86_64", "source_commit": current["source_commit"],
@@ -117,9 +122,61 @@ def verify(root, platform, binary, manifest):
     return manifest
 
 
+def verify(root, platform, binary, manifest):
+    """Verify a fresh candidate against the exact source checkout; never ancestors."""
+    return _verify_capture(platform, binary, manifest, capture(root, platform))
+
+
+def verify_published(root, platform, binary, manifest):
+    """Verify only the immediate four-path publication child of the built source.
+
+    This is an identity check, not a replay of the original execution evidence.
+    Keep source_commit/build_commit/build_capture at their actual tested parent.
+    No descendant, merge, source edit or rewritten publication record is accepted.
+    """
+    def git(*arguments):
+        return subprocess.check_output(["git", "-C", str(root), *arguments], timeout=60)
+
+    source = manifest.get("source_commit")
+    if not isinstance(source, str) or re.fullmatch(r"[0-9a-f]{40}", source) is None:
+        raise ValueError("Published runtime lacks an exact built source")
+    parents = git("rev-list", "--parents", "-n", "1", "HEAD").decode().split()
+    if len(parents) != 2 or parents[1] != source:
+        raise ValueError("Expected the immediate single-parent runtime publication commit")
+    changed = set(git("diff", "--name-only", "--no-renames", source, "HEAD", "--").decode().splitlines())
+    if changed != PUBLICATION_PATHS:
+        raise ValueError("Publication must change exactly the four runtime paths")
+    # Check the complete tracked checkout, including application/test source.
+    # Native capture below also rejects untracked compiler inputs.
+    git("diff", "--exit-code", "HEAD", "--")
+    current = capture(root, platform)
+    if current["source_commit"] != parents[0]:
+        raise ValueError("Publication head moved during identity verification")
+    current["source_commit"] = source
+    current["source_tree"] = git("rev-parse", source + "^{tree}").decode().strip()
+    result = _verify_capture(platform, binary, manifest, current)
+    committed = json.loads(git("show", "HEAD:" + MANIFESTS[platform]))
+    if committed != manifest:
+        raise ValueError("Published manifest differs from its committed record")
+    expected = ("version https://git-lfs.github.com/spec/v1\n"
+                + "oid sha256:" + result["sha256"] + "\n"
+                + "size " + str(result["size"]) + "\n").encode()
+    if git("show", "HEAD:" + ARTIFACTS[platform]) != expected:
+        raise ValueError("Published runtime pointer differs from the verified bytes")
+    qualification = manifest.get("qualification", {})
+    execution = qualification.get("execution", {})
+    if (manifest.get("status") != "validated-development-runtime"
+            or manifest.get("validated_platform") != platform
+            or qualification.get("claimed_by_this_manifest") is not True
+            or execution.get("source_commit") != source
+            or execution.get("native_sha256") != result["sha256"]):
+        raise ValueError("Published qualification identity differs from the built source/runtime")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("capture", "sourcebuild", "verify"))
+    parser.add_argument("command", choices=("capture", "sourcebuild", "verify", "verify-published"))
     parser.add_argument("--platform", choices=tuple(ARTIFACTS), required=True)
     parser.add_argument("--binary", type=Path)
     parser.add_argument("--capture", type=Path)
@@ -138,7 +195,8 @@ def main():
                              toolchain=args.toolchain,build_log=args.build_log)
     else:
         if args.binary is None or args.manifest is None: parser.error("verify requires --binary and --manifest")
-        result = verify(ROOT,args.platform,args.binary,json.loads(args.manifest.read_text(encoding="utf-8")))
+        verifier = verify_published if args.command == "verify-published" else verify
+        result = verifier(ROOT,args.platform,args.binary,json.loads(args.manifest.read_text(encoding="utf-8")))
     if args.output is not None:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8")

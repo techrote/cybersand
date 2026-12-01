@@ -328,6 +328,30 @@ and grant no physical owner acceptance. Custody unit tests use synthetic
 fixtures solely to check refusal behavior; those fixtures are never runtime
 qualification evidence.
 
+The source-build verifier deliberately requires the exact built commit.
+Retaining the two qualified binaries and two manifests creates a separate Git
+publication commit; it must not rewrite the manifest's tested source, build tree
+or capture to that new commit. The explicit `verify-published` command admits
+only the immediate single-parent child whose complete change set is exactly
+those four runtime paths. It checks a clean tracked checkout, unchanged native
+and builder inputs, both the committed manifest and canonical LFS pointer, and
+the original qualification source/runtime identity. Extra source changes,
+descendants, merges, stale pointers and substituted records refuse. This proves
+publication identity, not additional execution or physical acceptance.
+
+The publisher runs `stage_runtimes.py check-publication --source "$GITHUB_SHA"`
+after the bot commit and before pushing under the unchanged source lease. A
+retained Linux checkout can also be inspected explicitly:
+
+```sh
+python3 tools/pixelflyers/native_manifest.py verify-published --platform linux \
+  --binary godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+  --manifest godot/addons/cybersand_native/runtime-provenance.linux.json
+```
+
+The added Git-history and pointer adversaries are synthetic identity tests;
+fresh CI must execute them before their implementation is reported as qualified.
+
 Reproduction commands from the repository root:
 
 ```sh

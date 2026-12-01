@@ -192,9 +192,9 @@ class StagerTests(unittest.TestCase):
                 compile_log.write_text("")
                 receipt["cases"].append({"suite": suite, "mode": mode, "flags": flags, "passed": True,
                                          "compile_exit_code": 0, "exit_code": 0, "completion": completion,
-                                         "compile_command": ["fixture-compiler", "-std=c++20", *flags, "-Wall", "-Wextra", "-Werror",
-                                                             "-I", "native/include", *native_gates.source_files(suite),
-                                                             "-o", "/synthetic/pxf-" + suite + "-" + mode],
+                                         "compile_command": ["fixture-compiler", *native_gates.compiler_arguments(suite, mode),
+                                                             "/synthetic/pxf-" + suite + "-" + mode],
+                                         "execution_environment": native_gates.execution_environment(suite),
                                          "source_files": {name: gates.sha(self.root / name) for name in native_gates.source_files(suite)},
                                          "executable_sha256": "e" * 64, "log_sha256": gates.sha(log),
                                          "compile_log_sha256": gates.sha(compile_log)})
@@ -221,6 +221,53 @@ class StagerTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     subject.verify_native_execution(self.evidence, self.manifest, self.source)
 
+    def test_existing_baseline_command_matches_makefile_and_prior_eight_commands_stay_strict(self):
+        sources = ["native/src/world.cpp", "native/src/material_rules.cpp", "native/src/scheduler_geometry.cpp",
+                   "native/src/settled_world_discovery.cpp", "native/tests/test_material_baseline.cpp"]
+        common = ["-std=c++20", "-Wall", "-Wextra", "-Wpedantic", "-Wconversion", "-Wshadow", "-Inative/include"]
+        for mode, flags in (("normal", ["-O2", "-g", "-pthread"]),
+                            ("sanitized", ["-O1", "-g", "-pthread", "-fno-omit-frame-pointer",
+                                           "-fsanitize=address,undefined"])):
+            self.assertEqual(native_gates.compiler_arguments("material_baseline", mode),
+                             [*common, *flags, *sources, "-o"])
+        self.assertEqual(native_gates.execution_environment("material_baseline"),
+                         {"ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:strict_string_checks=1",
+                          "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"})
+        for suite in native_gates.SUITES:
+            if suite == "material_baseline": continue
+            for mode, flags in native_gates.FLAGS.items():
+                self.assertEqual(native_gates.compiler_arguments(suite, mode),
+                                 ["-std=c++20", *flags, "-Wall", "-Wextra", "-Werror",
+                                  "-I", "native/include", *native_gates.source_files(suite), "-o"])
+                self.assertEqual(native_gates.execution_environment(suite),
+                                 {"ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+                                  "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"})
+
+    def test_expanded_native_matrix_requires_both_existing_baseline_modes_and_core_sources(self):
+        original = self.native_receipt()
+        for mode in ("missing_normal", "missing_sanitized", "omitted_world", "missing_pthread",
+                     "missing_debug", "missing_pedantic", "missing_conversion", "missing_shadow", "sanitizer_environment"):
+            with self.subTest(mode=mode):
+                receipt = copy.deepcopy(original)
+                if mode in ("missing_normal", "missing_sanitized"):
+                    omitted = mode.removeprefix("missing_")
+                    receipt["cases"] = [row for row in receipt["cases"]
+                                        if not (row["suite"] == "material_baseline" and row["mode"] == omitted)]
+                else:
+                    row = next(row for row in receipt["cases"] if row["suite"] == "material_baseline")
+                    if mode == "omitted_world":
+                        row["source_files"].pop("native/src/world.cpp")
+                    elif mode == "sanitizer_environment":
+                        row["execution_environment"].pop("ASAN_OPTIONS")
+                    else:
+                        argument = {"missing_pthread": "-pthread", "missing_debug": "-g",
+                                    "missing_pedantic": "-Wpedantic", "missing_conversion": "-Wconversion",
+                                    "missing_shadow": "-Wshadow"}[mode]
+                        row["compile_command"].remove(argument)
+                write_json(self.evidence / "native-qualification.json", receipt)
+                with self.assertRaises(ValueError):
+                    subject.verify_native_execution(self.evidence, self.manifest, self.source)
+
     def rendered_receipt(self):
         directory = self.evidence / "rendered"
         directory.mkdir(exist_ok=True)
@@ -228,9 +275,32 @@ class StagerTests(unittest.TestCase):
         for index, name in enumerate(["flight-depot"] + ["lab-" + str(i) for i in range(5)] + ["skyline-principal","stratos-principal"]):
             path = directory / (name + ".png")
             path.write_bytes(png(400, 400, index))
-            captures.append({"name": name, "width": 400, "height": 400, "sampled_colors": 16, "sha256": gates.sha(path)})
-        return {"schema": "pixelflyers-rendered-application-v1", "source_commit": self.source,
+            extent = [8192, 1024] if name == "skyline-principal" else [4096, 2048] if name == "stratos-principal" else [512, 512]
+            step = 60 if name.endswith("-principal") else 0
+            identity = {"x": [1, 0], "y": [0, 1], "origin": [0, 0]}
+            published = {"valid": True, "terrain_ready": True, "actor_authority": "completed_physics",
+                         "extent": extent[:], "cpu_image_extent": extent[:], "texture_extent": extent[:],
+                         "session": 1, "epoch": 1, "physical_epoch": 1, "world_generation": 2,
+                         "native_world_generation": 2, "material_revision": 1, "upload_serial": 1,
+                         "instance_id": 1, "body_index": 0, "part_count": 1, "selected_step": step,
+                         "physical_step": step, "native_tick": step, "native_snapshot_serial": 1,
+                         "pose": copy.deepcopy(identity), "camera_mapping": copy.deepcopy(identity),
+                         "screen_transform": copy.deepcopy(identity), "camera_origin": [0, 0],
+                         "aircraft_screen": [0, 0], "content_rect": [0, 0, 400, 400], "view_size": [480, 270]}
+            capture = {"name": name, "width": 400, "height": 400, "sampled_colors": 16,
+                       "sha256": gates.sha(path), "publication": published}
+            if name.endswith("-principal"):
+                capture["material_probe"] = {"valid": True, "samples": [
+                    {"cell": [x, y], "expected_material": material, "cpu_material": material, "gpu_material": material}
+                    for x in (4, extent[0] // 2, extent[0] - 5) for y, material in ((4, 0), (extent[1] - 2, 58))]}
+            captures.append(capture)
+        principal_runs = [{"environment": name, "extent": extent, "aircraft": aircraft,
+                           "physical_steps": 60, "native_steps": 60, "paused": True, "wall_seconds": 1}
+                          for name, extent, aircraft in (("skyline", [8192, 1024], "pxf_kestrel"),
+                                                        ("stratos", [4096, 2048], "pxf_helix"))]
+        return {"schema": "pixelflyers-rendered-application-v2", "source_commit": self.source,
                 "native_sha256": self.manifest["sha256"], "passed": True, "failures": [], "captures": captures,
+                "principal_runs": principal_runs,
                 "context": {"display": "Windows", "adapter": "synthetic test fixture", "engine": "4.7-stable (official)"}}
 
     def save_rendered(self, receipt):
@@ -269,6 +339,47 @@ class StagerTests(unittest.TestCase):
             with self.subTest(size=len(data)):
                 path.write_bytes(data)
                 receipt["captures"][0]["sha256"] = gates.sha(path)
+                self.save_rendered(receipt)
+                with self.assertRaises(ValueError):
+                    subject.verify_rendered(self.evidence, self.manifest, self.source)
+
+    def test_v2_publication_principal_and_gpu_readback_corruption_refused(self):
+        original = self.rendered_receipt()
+        modes = ("old_schema", "missing_publication", "extent", "texture", "epoch", "authority", "generation",
+                 "pose", "camera", "future_pose", "missing_run", "repeated_run", "compact", "physics", "native",
+                 "fractional_steps", "aircraft", "unpaused", "time", "missing_probe", "short_probe",
+                 "repeated_probe", "cpu", "gpu", "authored")
+        for mode in modes:
+            with self.subTest(mode=mode):
+                receipt = copy.deepcopy(original)
+                capture = receipt["captures"][-1]
+                published = capture["publication"]
+                run = receipt["principal_runs"][-1]
+                if mode == "old_schema": receipt["schema"] = "pixelflyers-rendered-application-v1"
+                elif mode == "missing_publication": capture.pop("publication")
+                elif mode == "extent": published["extent"] = [512, 512]
+                elif mode == "texture": published["texture_extent"] = [512, 512]
+                elif mode == "epoch": published["physical_epoch"] += 1
+                elif mode == "authority": published["actor_authority"] = "unowned"
+                elif mode == "generation": published["native_world_generation"] += 1
+                elif mode == "pose": published["pose"]["origin"][0] = float("nan")
+                elif mode == "camera": published["camera_mapping"]["x"] = [0, 0]
+                elif mode == "future_pose": published["selected_step"] += 1
+                elif mode == "missing_run": receipt["principal_runs"].pop()
+                elif mode == "repeated_run": receipt["principal_runs"][0] = run
+                elif mode == "compact": run["extent"] = [512, 512]
+                elif mode == "physics": run["physical_steps"] = 59
+                elif mode == "native": run["native_steps"] = 59
+                elif mode == "fractional_steps": run["physical_steps"] = 60.0
+                elif mode == "aircraft": run["aircraft"] = "pxf_wisp"
+                elif mode == "unpaused": run["paused"] = False
+                elif mode == "time": run["wall_seconds"] = float("nan")
+                elif mode == "missing_probe": capture.pop("material_probe")
+                elif mode == "short_probe": capture["material_probe"]["samples"].pop()
+                elif mode == "repeated_probe": capture["material_probe"]["samples"][-1] = capture["material_probe"]["samples"][0]
+                else:
+                    field = {"cpu": "cpu_material", "gpu": "gpu_material", "authored": "expected_material"}[mode]
+                    capture["material_probe"]["samples"][0][field] += 1
                 self.save_rendered(receipt)
                 with self.assertRaises(ValueError):
                     subject.verify_rendered(self.evidence, self.manifest, self.source)

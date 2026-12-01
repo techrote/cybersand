@@ -18,6 +18,7 @@ var experiment := {"id":"","tick":0,"running":false,"start_tick":0,"events":[],"
 var _save_name := ""
 var _prepared_experiment := {}
 var _camera_lead := Vector2.ZERO
+var _prepared_camera_zoom := -1
 var _navigation: Control
 var _environment_reaction_times := {}
 var environment_reactions: Array = []
@@ -64,19 +65,24 @@ func load_environment(id: String, extent: Vector2i, model: String) -> bool:
 		candidate.actors[0].pixelflyers.assistance = str(initial_controls.get("assistance","manual"))
 	var ok: bool = workbench.apply(candidate)
 	if ok:
+		_prepared_camera_zoom = 2 if model=="pxf_kestrel" else 1
 		environment = scene
 		workbench._pending_pilot_id = 1
 		workbench.message = "Loading %s · %s. Press P to fly; open Flight Physics Lab for controls and measurements." % [scene.title,Environments.canvas_label(scene.extent)]
 	return ok
 
-func installed() -> void:
+func installed(preserve_view: bool = false) -> void:
 	var metadata: Dictionary = workbench.applied.get("pixelflyers_environment",{})
 	environment = Environments.build(str(metadata.id),Setup.extent_of(workbench.applied),int(metadata.seed)) if not metadata.is_empty() else {}
 	if is_instance_valid(_navigation): _navigation.hide()
 	if has_aircraft(workbench.applied):
-		workbench._camera.select(1)
-		workbench.set_camera(1)
-		_camera_lead = Vector2.ZERO
+		# A retained reconstruction keeps the owner\'s camera mode and framing.
+		if not preserve_view:
+			if _prepared_camera_zoom>=0: workbench._zoom = _prepared_camera_zoom
+			workbench._camera.select(1)
+			workbench.set_camera(1)
+			_camera_lead = Vector2.ZERO
+		_prepared_camera_zoom = -1
 	if not _prepared_experiment.is_empty():
 		experiment = {"id":str(_prepared_experiment.id),"tick":0,"running":false,"start_tick":0,"events":[],"last_event":-1}
 		_prepared_experiment = {}
@@ -123,6 +129,10 @@ func hud() -> String:
 		velocity.length(),float(workbench.host.world_extent.y)-position.y,float(aircraft.get("mass",0.0)),
 		int(cargo.get("stock",0)),int(cargo.get("capacity",0)),energy,int(structure.get("occupied_cells",0))]
 	var forces: Dictionary = aircraft.get("forces",{})
+	if forces.has("airspeed"): text += " · airspeed %.1f" % float(forces.airspeed)
+	var extent: Vector2i = workbench.host.world_extent
+	if position.x<0.0 or position.y<0.0 or position.x>=extent.x or position.y>=extent.y:
+		flags.append("OUTSIDE CANVAS · Reset selected to recover")
 	if not workbench.host.paused and bool(forces.get("boost_active",false)): flags.append("BOOST")
 	if forces.has("gravity_multiplier"): text += " · weight ×%.2f" % float(forces.gravity_multiplier)
 	if not flags.is_empty(): text += " · "+" / ".join(flags)
@@ -171,7 +181,7 @@ func poll() -> void:
 			_capture_all(workbench.applied,true)
 			workbench._name.text = _save_name
 			_save_name = ""
-			if workbench.save_setup(): workbench.message = "Saved flight material snapshot, aircraft geometry, cargo, atmosphere and rigid motion. Fluid pressure/heat/timers restart on reopen."
+			if workbench.save_setup(): workbench.message = "Saved flight material snapshot, aircraft geometry, cargo, atmosphere and rigid motion. World fractional fluid amounts, airborne parcels, flow/heat/reaction history restart on reopen."
 		elif not workbench.is_flatten_pending():
 			_save_name = ""
 	if pending.is_empty():

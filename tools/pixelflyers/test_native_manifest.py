@@ -1,5 +1,6 @@
 """Synthetic provenance adversaries; these fixture bytes are never runtime evidence."""
 import copy
+import json
 from pathlib import Path
 import struct
 import subprocess
@@ -17,6 +18,7 @@ class ManifestTests(unittest.TestCase):
         self.git("init","--quiet")
         for name in ["native/include/cybersand/aircraft_structure.hpp",
                      "godot/native_extension/cyber_aircraft_structure.hpp",
+                     "godot/scripts/pixelflyers/fixture.gd",
                      "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
                      "tools/build_pinned_godot_cpp.sh", "third_party/native-toolchain.lock.json"]:
             path = self.root/name
@@ -92,6 +94,142 @@ class ManifestTests(unittest.TestCase):
                 bad = copy.deepcopy(self.manifest)
                 bad[key] = {} if isinstance(bad[key],dict) else "0"*40
                 with self.assertRaises(ValueError): subject.verify(self.root,"linux",self.binary,bad)
+
+
+    def publication(self, *, commit=True):
+        """Synthetic Git/LFS records only; never execution qualification."""
+        source = self.git("rev-parse", "HEAD").decode().strip()
+        binaries, records = {}, {}
+        for platform in ("linux", "windows"):
+            binary = self.binary
+            if platform == "windows":
+                binary = self.root / "fixture.dll"
+                data = bytearray(128)
+                data[:2] = b"MZ"
+                struct.pack_into("<I", data, 0x3c, 64)
+                data[64:70] = b"PE\0\0\x64\x86"
+                binary.write_bytes(data)
+            record = subject.sourcebuild(self.root, platform, binary, subject.capture(self.root, platform))
+            record.update({"status": "validated-development-runtime", "validated_platform": platform,
+                           "qualification": {"claimed_by_this_manifest": True, "scope": "synthetic refusal fixture only",
+                                             "execution": {"source_commit": source, "native_sha256": record["sha256"]}}})
+            manifest = self.root / subject.MANIFESTS[platform]
+            artifact = self.root / subject.ARTIFACTS[platform]
+            artifact.parent.mkdir(parents=True, exist_ok=True)
+            manifest.write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+            artifact.write_text("version https://git-lfs.github.com/spec/v1\n"
+                                + "oid sha256:" + record["sha256"] + "\nsize " + str(record["size"]) + "\n",
+                                encoding="utf-8")
+            binaries[platform], records[platform] = binary, record
+        self.git("add", "--", *sorted(subject.PUBLICATION_PATHS))
+        if commit:
+            self.commit()
+        return source, binaries, records
+
+    def amend(self, *paths):
+        self.git("add", "--", *paths)
+        self.git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                 "commit", "--amend", "--no-edit", "--quiet")
+
+    def test_publication_child_preserves_original_build_identity(self):
+        source, binaries, records = self.publication()
+        publication = self.git("rev-parse", "HEAD").decode().strip()
+        self.assertNotEqual(source, publication)
+        for platform in ("linux", "windows"):
+            with self.subTest(platform=platform):
+                result = subject.verify_published(self.root, platform, binaries[platform], records[platform])
+                self.assertEqual(result, records[platform])
+                self.assertEqual(result["source_commit"], source)
+                self.assertEqual(result["build_commit"], source)
+                self.assertEqual(result["build_capture"]["source_commit"], source)
+                with self.assertRaises(ValueError):
+                    subject.verify(self.root, platform, binaries[platform], records[platform])
+
+    def test_publication_mode_rejects_an_unpublished_candidate(self):
+        with self.assertRaises(ValueError):
+            subject.verify_published(self.root, "linux", self.binary, self.manifest)
+
+    def test_publication_rejects_missing_or_unrelated_committed_paths(self):
+        base = self.git("rev-parse", "HEAD").decode().strip()
+        for mode in ("missing", "application", "unrelated"):
+            with self.subTest(mode=mode):
+                self.git("reset", "--hard", base)
+                _, binaries, records = self.publication(commit=False)
+                if mode == "missing":
+                    self.git("reset", "HEAD", "--", subject.ARTIFACTS["windows"])
+                else:
+                    name = ("godot/scripts/pixelflyers/fixture.gd" if mode == "application" else "unrelated.txt")
+                    (self.root / name).write_text("unqualified change\n")
+                    self.git("add", "--", name)
+                self.commit()
+                with self.assertRaises(ValueError):
+                    subject.verify_published(self.root, "linux", binaries["linux"], records["linux"])
+
+    def test_publication_rejects_dirty_or_staged_application_source(self):
+        _, binaries, records = self.publication()
+        name = "godot/scripts/pixelflyers/fixture.gd"
+        for staged in (False, True):
+            with self.subTest(staged=staged):
+                (self.root / name).write_text("unqualified live change\n")
+                if staged:
+                    self.git("add", "--", name)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    subject.verify_published(self.root, "linux", binaries["linux"], records["linux"])
+                self.git("reset", "--hard", "HEAD")
+
+    def test_publication_rejects_descendants_and_merge_commits(self):
+        source, binaries, records = self.publication()
+        published_tree = self.git("rev-parse", "HEAD^{tree}").decode().strip()
+        self.git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                 "commit", "--allow-empty", "-qm", "later unrelated commit")
+        later = self.git("rev-parse", "HEAD").decode().strip()
+        with self.assertRaises(ValueError):
+            subject.verify_published(self.root, "linux", binaries["linux"], records["linux"])
+        merged = self.git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                          "commit-tree", published_tree, "-p", source, "-p", later, "-m", "synthetic merge").decode().strip()
+        self.git("reset", "--hard", merged)
+        with self.assertRaises(ValueError):
+            subject.verify_published(self.root, "linux", binaries["linux"], records["linux"])
+
+    def test_publication_rejects_relabelled_or_uncommitted_manifest(self):
+        _, binaries, records = self.publication()
+        for key in ("source_commit", "source_tree", "build_capture", "qualification"):
+            with self.subTest(key=key):
+                bad = copy.deepcopy(records["linux"])
+                if key == "source_commit":
+                    bad[key] = self.git("rev-parse", "HEAD").decode().strip()
+                elif key == "source_tree":
+                    bad[key] = "0" * 40
+                elif key == "build_capture":
+                    bad[key]["source_commit"] = "0" * 40
+                else:
+                    bad[key]["scope"] = "substituted acceptance text"
+                with self.assertRaises(ValueError):
+                    subject.verify_published(self.root, "linux", binaries["linux"], bad)
+
+    def test_publication_rejects_replaced_runtime_bytes_or_pointer(self):
+        _, binaries, records = self.publication()
+        before = binaries["linux"].read_bytes()
+        binaries["linux"].write_bytes(before + b"changed")
+        with self.assertRaises(ValueError):
+            subject.verify_published(self.root, "linux", binaries["linux"], records["linux"])
+        binaries["linux"].write_bytes(before)
+        name = subject.ARTIFACTS["linux"]
+        path = self.root / name
+        path.write_text(path.read_text().replace(records["linux"]["sha256"], "0" * 64))
+        self.amend(name)
+        with self.assertRaises(ValueError):
+            subject.verify_published(self.root, "linux", binaries["linux"], records["linux"])
+
+    def test_publication_rejects_a_committed_unqualified_record(self):
+        _, binaries, records = self.publication()
+        bad = records["linux"]
+        bad["qualification"]["claimed_by_this_manifest"] = False
+        name = subject.MANIFESTS["linux"]
+        (self.root / name).write_text(json.dumps(bad) + "\n")
+        self.amend(name)
+        with self.assertRaises(ValueError):
+            subject.verify_published(self.root, "linux", binaries["linux"], bad)
 
 
 if __name__ == "__main__":

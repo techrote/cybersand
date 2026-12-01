@@ -286,7 +286,22 @@ func _build_deck(parent: Control) -> void:
 	_button(buttons,"Create selected flight world",func() -> void:
 		_call_workbench("pixelflyers_environment",[_selected("environment"),_selected("canvas"),_selected("aircraft")],"Create flight world"))
 	_button(buttons,"Replace selected aircraft",func() -> void: _edit("replace",{"model":_selected("aircraft")}))
-	_note(parent,"Create flight world replaces the current authored canvas. Use Workbench Save to retain it. Replace aircraft retains the environment and creates a fresh selected airframe.")
+	_note(parent,"Create flight world replaces the current authored canvas. Save current flight below retains a snapshot. Replace aircraft retains the environment and creates a fresh selected airframe.")
+	_section(parent,"CURRENT FLIGHT SNAPSHOT")
+	var snapshot_row := _row(parent,"Snapshot name")
+	var snapshot_name := LineEdit.new()
+	snapshot_name.text = "pixelflyers-flight"
+	snapshot_name.max_length = 48
+	snapshot_name.custom_minimum_size.x = 240
+	snapshot_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	snapshot_name.tooltip_text = "Use 1–48 letters, digits, underscores or hyphens. Saving the same name replaces its earlier snapshot."
+	snapshot_row.add_child(snapshot_name)
+	widgets["snapshot_name"] = snapshot_name
+	var snapshot_buttons := HFlowContainer.new()
+	parent.add_child(snapshot_buttons)
+	widgets["snapshot_save"] = _button(snapshot_buttons,"Save current flight",func() -> void: _snapshot_action(false))
+	widgets["snapshot_reopen"] = _button(snapshot_buttons,"Reopen named flight",func() -> void: _snapshot_action(true))
+	widgets["snapshot_scope"] = _note(parent,"Save keeps current material identities plus aircraft geometry, cargo, atmosphere and motion. Reopen replaces the active world and starts paused. World fractional fluid quantities reset to material defaults; flow, pressure, heat and timers restart, and airborne World parcels are not saved.")
 	_section(parent,"NAVIGATION")
 	_map = NavigationStrip.new()
 	_map.custom_minimum_size = Vector2(450,110)
@@ -422,6 +437,19 @@ func _call_workbench(method: String, arguments: Array, label: String) -> Variant
 		_status.text = str(result.get("reason",result.get("status",label+" requested.")))
 	else: _status.text = label+" requested."
 	return result
+
+func _snapshot_action(reopen: bool) -> void:
+	var label: String = str(widgets.snapshot_name.text).strip_edges()
+	if label.is_empty() or label.length()>48:
+		_status.text = "Use 1–48 letters, digits, underscores or hyphens for the snapshot name."
+		return
+	for character: String in label:
+		if not character in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_":
+			_status.text = "Use 1–48 letters, digits, underscores or hyphens for the snapshot name."
+			return
+	widgets.snapshot_name.text = label
+	_call_workbench("pixelflyers_load_snapshot" if reopen else "pixelflyers_save_snapshot",[label],
+		"Reopen flight snapshot" if reopen else "Save current flight")
 
 func _stage_weather() -> void:
 	var extent: Vector2i = _snapshot.get("extent",Vector2i(2048,1024))
@@ -584,14 +612,15 @@ static func _measured_text(value: Dictionary, aircraft: Dictionary) -> String:
 	if not measured.is_empty():
 		var timings: PackedStringArray = []
 		for item: Array in [["step_usec","Rapier step"],["flush_usec","flush"],["collider_update_usec","last terrain rebuild"],
-				["native_usec","native simulation"],["worker_step_usec","worker step"],["snapshot_copy_usec","snapshot copy"]]:
+				["native_usec","last native tick"],["worker_step_usec","latest worker turn"],["snapshot_copy_usec","snapshot copy"]]:
 			if measured.has(item[0]): timings.append("%s %s µs" % [item[1],_number(measured[item[0]])])
 		if not timings.is_empty(): text += "\nMeasured timings · "+" · ".join(timings)
 		var counts: PackedStringArray = []
 		for item: Array in [["body_count","bodies"],["body_collider_count","body colliders"],["terrain_collider_count","terrain colliders"],
-				["collider_count","total colliders"],["active_blocks","active material blocks"],["scanned_cells","scanned cells"]]:
+				["collider_count","total colliders"],["active_blocks","cellular core jobs"],["scanned_cells","kernel cells"]]:
 			if measured.has(item[0]): counts.append("%s %s" % [item[1],_number(measured[item[0]],0)])
 		if not counts.is_empty(): text += "\n"+" · ".join(counts)
+		text += "\nNative time retains the last material tick; paused worker turns can be newer. Cellular counts exclude Wave solver work."
 		if measured.has("godot_tracked_static_bytes"):
 			text += "\nGodot static allocator: %s MiB" % _number(float(measured.godot_tracked_static_bytes)/1048576.0)
 	var hydro: Dictionary = aircraft.get("hydromechanics",{})

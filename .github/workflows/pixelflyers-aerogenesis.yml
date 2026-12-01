@@ -252,4 +252,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'build(pixelflyers): retain qualified source-matched desktop runtimes [Draft HOLD]'
           test "$(git rev-list --parents -n 1 HEAD)" = "$(git rev-parse HEAD) $GITHUB_SHA"
+          python3 tools/pixelflyers/stage_runtimes.py check-publication --source "$GITHUB_SHA"
           git push --force-with-lease="refs/heads/integration/pixelflyers-aerogenesis-001:$GITHUB_SHA" origin HEAD:refs/heads/integration/pixelflyers-aerogenesis-001

@@ -3,6 +3,7 @@ extends SceneTree
 # Presentation/dispatch witness. The values use native catalogue structure and
 # production force evaluation; this test does not claim a flight trajectory.
 const FlightPanel = preload("res://scripts/pixelflyers/flight_lab_panel.gd")
+const WorkbenchOwner = preload("res://scripts/shared_workbench.gd")
 const Aircraft = preload("res://scripts/pixelflyers/catalogue.gd")
 const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
@@ -11,10 +12,20 @@ const Environments = preload("res://scripts/pixelflyers/environments.gd")
 var checks := 0
 var failures := 0
 
+class LoadOwnerFixture extends WorkbenchOwner:
+	var load_requests: Array[String] = []
+	var admit_load := true
+	func load_setup() -> bool:
+		load_requests.append(_name.text)
+		return admit_load
+	func native_load_setup() -> bool:
+		return super.load_setup()
+
 class WorkbenchFixture extends Control:
 	var host: Control
 	var calls: Array = []
 	var snapshot: Dictionary = {}
+	var accept_snapshots := true
 	func _cancel() -> void: calls.append(["cancel"])
 	func pixelflyers_environment(id: String,extent: Vector2i,aircraft: String) -> bool:
 		calls.append(["environment",id,extent,aircraft])
@@ -25,6 +36,12 @@ class WorkbenchFixture extends Control:
 	func pixelflyers_experiment(id: String,action: String) -> bool:
 		calls.append(["experiment",id,action])
 		return true
+	func pixelflyers_save_snapshot(label: String) -> bool:
+		calls.append(["snapshot_save",label])
+		return accept_snapshots
+	func pixelflyers_load_snapshot(label: String) -> bool:
+		calls.append(["snapshot_reopen",label])
+		return accept_snapshots
 	func pixelflyers_snapshot() -> Dictionary: return snapshot.duplicate(true)
 	func toggle_pause() -> bool: calls.append(["pause"]); return true
 	func step_once() -> bool: calls.append(["step"]); return true
@@ -38,7 +55,53 @@ func check(accepted: bool,label: String) -> void:
 		failures += 1
 		push_error("PIXELFLYERS_PANEL: "+label)
 
+func _snapshot_owner_admission() -> void:
+	# Real facade/apply methods, with only the file-loader endpoint replaced.
+	# Controlled queue states represent the acknowledged-pause/capture boundary;
+	# this fixture never constructs or impersonates a running native World.
+	var owner := LoadOwnerFixture.new()
+	owner._name.text = "existing-snapshot"
+	owner.pixel_flight.pending = {"operation":"save","pause_serial":7}
+	check(not owner.pixelflyers_load_snapshot("replacement") and owner.load_requests.is_empty() \
+		and owner._name.text=="existing-snapshot","actual Reopen facade cannot race an accepted save waiting for pause")
+	check(not owner.apply({}) and owner.message.contains("aircraft transaction"),"external generic World replacement is fenced before native preparation")
+	check(not owner.native_load_setup() and owner.message.contains("aircraft transaction"),"generic Load respects the accepted aircraft pause boundary")
+	check(not owner.restore_start() and owner.message.contains("aircraft transaction"),"Restore start respects the accepted aircraft pause boundary")
+	owner.pixel_flight.pending = {}
+	owner.pixel_flight._save_name = "accepted-save"
+	check(not owner.pixelflyers_load_snapshot("replacement") and owner.load_requests.is_empty() \
+		and owner._name.text=="existing-snapshot","actual Reopen facade cannot race a captured snapshot awaiting file commit")
+	check(not owner.apply({}) and owner.message.contains("aircraft transaction"),"generic replacement retains the accepted snapshot commit boundary")
+	check(not owner.native_load_setup() and owner.message.contains("aircraft transaction"),"generic Load respects the accepted snapshot commit boundary")
+	check(not owner.restore_start() and owner.message.contains("aircraft transaction"),"Restore start respects the accepted snapshot commit boundary")
+	owner.pixel_flight._save_name = ""
+	check(owner.pixelflyers_load_snapshot("  admitted-flight  ") and owner.load_requests==["admitted-flight"] \
+		and owner._name.text=="admitted-flight","idle facade uses the ordinary named load admission exactly once")
+	owner.admit_load = false
+	check(not owner.pixelflyers_load_snapshot("refused-flight") and owner.load_requests[-1]=="refused-flight",
+		"actual facade propagates loader refusal")
+	owner._name.text = "retained-name"
+	var calls: int = owner.load_requests.size()
+	check(not owner.pixelflyers_load_snapshot("../bad") and owner.load_requests.size()==calls \
+		and owner._name.text=="retained-name","invalid facade name cannot replace UI identity or reach the loader")
+	for node_owner: Object in [owner._generated_dialog,owner.water_spray,owner.equipment,owner]:
+		_free_detached_script_nodes(node_owner)
+	owner.free()
+
+# Same unmounted-fixture ownership cleanup used by test_workbench_edit_ordering.
+func _free_detached_script_nodes(owner: Object) -> void:
+	if not is_instance_valid(owner): return
+	for property: Dictionary in owner.get_property_list():
+		if (int(property.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE)==0: continue
+		var value: Variant = owner.get(property.name)
+		if typeof(value)!=TYPE_OBJECT or not is_instance_valid(value) or not value is Node or value==owner: continue
+		var node: Node = value
+		if node.get_parent()!=null: continue
+		_free_detached_script_nodes(node)
+		node.free()
+
 func run() -> void:
+	_snapshot_owner_admission()
 	root.size = Vector2i(1280,900)
 	root.gui_embed_subwindows = true
 	var workbench := WorkbenchFixture.new()
@@ -56,6 +119,24 @@ func run() -> void:
 	check(panel.widgets.experiment.item_count==16,"sixteen actual apparatus presets discoverable")
 	check(panel.tabs.get_tab_count()==5,"five bounded laboratory pages")
 	check(panel.widgets.has("environment_damage"),"native environmental material coupling is explicitly selectable")
+	check(panel.widgets.has("snapshot_name") and panel.widgets.has("snapshot_save") and panel.widgets.has("snapshot_reopen"),"named current-flight persistence actions are reachable from Flight deck")
+	check(panel.widgets.snapshot_name.max_length==48,"snapshot filename entry remains bounded")
+	check(panel.widgets.snapshot_scope.text.contains("fractional fluid quantities") and panel.widgets.snapshot_scope.text.contains("airborne World parcels are not saved"),"material-only World persistence limits are visible beside Save and Reopen")
+	panel.widgets.snapshot_name.text = "  flight-test_01  "
+	panel.widgets.snapshot_save.pressed.emit()
+	check(workbench.calls[-1]==["snapshot_save","flight-test_01"] and panel.widgets.snapshot_name.text=="flight-test_01","Save button delegates the canonical name to current-flight snapshot capture")
+	panel.widgets.snapshot_reopen.pressed.emit()
+	check(workbench.calls[-1]==["snapshot_reopen","flight-test_01"],"Reopen button delegates the same name to Workbench load admission")
+	var snapshot_calls: int = workbench.calls.size()
+	for invalid_name: String in ["","../flight","two names"]:
+		panel.widgets.snapshot_name.text = invalid_name
+		panel.widgets.snapshot_reopen.pressed.emit()
+		check(workbench.calls.size()==snapshot_calls and panel._status.text.contains("1–48"),"invalid snapshot name cannot reach a World reconstruction: "+invalid_name)
+	panel.widgets.snapshot_name.text = "flight-test_01"
+	workbench.accept_snapshots = false
+	panel.widgets.snapshot_save.pressed.emit()
+	check(panel._status.text.contains("refused"),"a refused owner snapshot request is not presented as completed")
+	workbench.accept_snapshots = true
 	var call_count := workbench.calls.size()
 	panel.widgets.weather.select(4)
 	panel._stage_weather()
@@ -108,11 +189,13 @@ func run() -> void:
 	panel.refresh()
 	check(panel._material_state.text.contains("breached; releases while running"),"actual native containment flag is visible")
 	# Supplied presentation fixtures validate display/export ownership only.
-	workbench.snapshot.performance = {"step_usec":123.5,"body_count":1,"active_blocks":4,"godot_tracked_static_bytes":1048576,"snapshot_copy_usec":NAN}
+	workbench.snapshot.performance = {"step_usec":123.5,"native_usec":11111.0,"worker_step_usec":100.0,"body_count":1,"active_blocks":4,"godot_tracked_static_bytes":1048576,"snapshot_copy_usec":NAN}
 	workbench.snapshot.observation.pixelflyers["hydromechanics"] = {"sample":7,"snapshot":10,"age":0,"response_scale":0.25,"fixed_delta":1.0/60.0,
 		"native":{"buoyancy_impulse":Vector2(0,-4),"resistance_impulse":Vector2(0,1),"buoyancy_torque":0.5,"resistance_torque":-0.2,"wet_area":20.0,"area":100.0,"capacity_scale":1.0}}
 	panel.refresh()
-	check(panel._telemetry.text.contains("Rapier step 123.50 µs") and panel._telemetry.text.contains("active material blocks 4"),"supplied timing and material-block measurements remain labeled")
+	check(panel._telemetry.text.contains("Rapier step 123.50 µs") and panel._telemetry.text.contains("cellular core jobs 4"),"supplied timing and native scheduled-core measurements remain labeled")
+	check(panel._telemetry.text.contains("last native tick 11111.00 µs") and panel._telemetry.text.contains("latest worker turn 100.00 µs") \
+		and panel._telemetry.text.contains("Cellular counts exclude Wave"),"different latest timing observations are not presented as one synchronous material step")
 	check(panel._telemetry.text.contains("Godot static allocator: 1.00 MiB") and not panel._telemetry.text.contains("RSS"),"Godot allocator measurement is not relabeled as process RSS")
 	check(panel._telemetry.text.contains("Native buoyancy impulse (0.00, -4.00)") and panel._telemetry.text.contains("response scale 0.25"),"raw native Water impulse and response scale remain separate")
 	check(panel._telemetry.text.contains("snapshot copy unavailable"),"invalid numeric timing is displayed as unavailable")
@@ -141,5 +224,5 @@ func run() -> void:
 	workbench.queue_free()
 	await process_frame
 	print("PIXELFLYERS_PANEL_RESULT "+JSON.stringify({"checks":checks,"failures":failures,
-		"scope":"Window policy, command ownership, native-backed aircraft telemetry, supplied measurement/Water receipt presentation and bounded recording. No rendered Windows or trajectory claim."}))
+		"scope":"Window policy, named snapshot dispatch, actual owner admission fences and visible material-only limits, command ownership, native-backed aircraft telemetry, supplied measurement/Water receipt presentation and bounded recording. File persistence is qualified separately; no rendered Windows or trajectory claim."}))
 	quit(1 if failures>0 else 0)

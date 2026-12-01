@@ -109,9 +109,12 @@ func install(id: String,extent: Vector2i,model: String) -> bool:
 	var snapshot: Dictionary = ui.pixelflyers_snapshot()
 	check(snapshot.observation.get("model","")==model,"requested aircraft installed in "+id)
 	check(host.image!=null and host.image.get_size()==extent,"actual native material publication dimensions "+id)
+	var expected_view := (Vector2i(960,540) if model=="pxf_kestrel" else Vector2i(480,270)).min(extent)
+	check(host.current_view_size==expected_view,"new flight environment installs aircraft-appropriate camera framing")
 	stages.append({"stage":"install","environment":id,"extent":[extent.x,extent.y],"aircraft":model,
 		"wall_seconds":float(Time.get_ticks_usec()-start)/1000000.0,"epoch":host._physical_epoch,
-		"body_count":host.physical_actor_session.bodies().size(),"presentation_policy":host.workbench_presentation_frame.get("policy","")})
+		"body_count":host.physical_actor_session.bodies().size(),"camera_view_size":[host.current_view_size.x,host.current_view_size.y],
+		"presentation_policy":host.workbench_presentation_frame.get("policy","")})
 	return true
 
 func edit(operation: String,values: Dictionary = {}) -> bool:
@@ -251,8 +254,16 @@ func compact_flight() -> bool:
 		"native_receipt":cargo_after.observation.pixelflyers.payload_receipt})
 	var stock := int(payload.stock)
 	var world_before_ballast: Dictionary = await material_ledger("before ballast")
+	ui._camera.select(0)
+	ui._zoom = 0
+	ui.set_camera(0)
+	ui._set_view(Vector2(32,240),Vector2i(240,135))
+	var retained_camera_origin: Vector2 = host.camera_origin
+	var retained_camera_size: Vector2i = host.current_view_size
 	if not await edit("ballast",{"value":1.0}): return false
 	var world_after_ballast: Dictionary = await material_ledger("after ballast")
+	check(ui._camera.selected==0 and host.current_view_size==retained_camera_size and host.camera_origin==retained_camera_origin,
+		"retained ballast reconstruction preserves manual camera framing")
 	stages.append({"stage":"retained_cargo","before":payload,"after":ui.pixelflyers_snapshot().state.payload})
 	check(int(ui.pixelflyers_snapshot().state.payload.stock)==stock,"retained reconstruction cannot refill acknowledged cargo")
 	if world_before_ballast.is_empty() or world_after_ballast.is_empty(): return false
@@ -263,8 +274,12 @@ func compact_flight() -> bool:
 	var intact: Dictionary = ui.pixelflyers_snapshot()
 	check(intact.state.structure.cells.has(107),"ICARUS contains its explicit native GypsumBoard reaction specimen")
 	var world_before_geometry: Dictionary = await material_ledger("before geometry removal")
+	ui._camera.select(2)
+	ui.set_camera(2)
 	if not await edit("damage_wing"): return false
 	var damaged: Dictionary = ui.pixelflyers_snapshot()
+	check(ui._camera.selected==2 and host.current_view_size==host.world_extent,
+		"retained material geometry change preserves overview camera")
 	var world_after_geometry: Dictionary = await material_ledger("after geometry removal")
 	check(int(damaged.observation.pixelflyers.structure.occupied_cells)<int(intact.observation.pixelflyers.structure.occupied_cells),"Workbench material operation removes actual structure cells")
 	check(float(damaged.observation.pixelflyers.mass)<float(intact.observation.pixelflyers.mass),"material geometry changes mechanical mass")
@@ -293,8 +308,7 @@ func persistence() -> bool:
 	var expected: Dictionary = expected_actor.pixelflyers
 	check(expected.payload.stock==before.state.payload.stock,"saved material payload retains acknowledged stock")
 	var epoch: int = host._physical_epoch
-	ui._name.text = save_name
-	if not check(ui.load_setup(),"saved flight snapshot reopen requested"): return false
+	if not check(ui.pixelflyers_load_snapshot(save_name),"named flight snapshot reopen requested through owner facade"): return false
 	if not await until(func() -> bool: return ready() and host._physical_epoch>epoch,"saved snapshot reconstructed",90000): return false
 	var after: Dictionary = ui.pixelflyers_snapshot()
 	check(host.world_extent==saved_extent and host.image!=null and host.image.get_size()==saved_extent,
@@ -518,7 +532,7 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 	var visible_observations := 0
 	var missing_observations := 0
 	var maximum_speed := 0.0
-	var maximum_native_ms := 0.0
+	var maximum_worker_ms := 0.0
 	var maximum_copy_ms := 0.0
 	var maximum_rapier_step_ms := 0.0
 	var maximum_rapier_flush_ms := 0.0
@@ -536,7 +550,7 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 		maximum_speed = maxf(maximum_speed,Vector2(state.linear_velocity).length())
 		minimum_y = minf(minimum_y,point.y)
 		maximum_y = maxf(maximum_y,point.y)
-		maximum_native_ms = maxf(maximum_native_ms,float(host.latest_snapshot.worker_step_time_ms))
+		maximum_worker_ms = maxf(maximum_worker_ms,float(host.latest_snapshot.worker_step_time_ms))
 		maximum_copy_ms = maxf(maximum_copy_ms,float(host.latest_snapshot.snapshot_copy_time_ms))
 		bands[int(floorf((point.x if axis=="x" else point.y)/64.0))] = true
 		if tick!=observed_steps:
@@ -575,13 +589,254 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 		"maximum_speed":maximum_speed,"minimum_y":minimum_y,"maximum_y":maximum_y,"spatial_bands_64_cells":bands.size(),
 		"physical_steps":int(after.semantic_tick)-int(before.semantic_tick),"native_steps":int(after.native_tick)-int(before.native_tick),
 		"wall_seconds":elapsed,"semantic_steps_per_wall_second":float(int(after.semantic_tick)-int(before.semantic_tick))/maxf(0.0001,elapsed),
-		"maximum_native_step_ms":maximum_native_ms,"maximum_snapshot_copy_ms":maximum_copy_ms,
+		"maximum_worker_step_ms":maximum_worker_ms,"maximum_snapshot_copy_ms":maximum_copy_ms,
 		"maximum_rapier_step_ms":maximum_rapier_step_ms,"maximum_rapier_flush_ms":maximum_rapier_flush_ms,
 		"peak_collider_counts":peak_counts,"collider_count_observations":count_observations,
 		"performance_before":before.get("performance",{}),"performance_after":after.get("performance",{}),
 		"visible_pose_observations":visible_observations,"missing_pose_observations":missing_observations,"path":path,
 		"scope":"Actual force-only main/worker/Rapier traversal; explicit profile, ordinary native world, no pose steering. CPU publication evidence; headless rendering is not physical visual qualification."})
 	return reached
+
+
+func integrated_mixed_operation() -> bool:
+	print("PIXELFLYERS_WORKBENCH_STAGE6000-step mixed native World operation")
+	if not await install("aerolab",Vector2i(512,512),"pxf_wisp"): return false
+	var candidate: Dictionary = ui.applied.duplicate(true)
+	candidate.edits.append_array([[0,0,3,512,58],[509,0,3,512,58],[0,0,512,3,58]])
+	candidate.actors = []
+	var models: Array[String] = ["pxf_wisp","pxf_albatross","pxf_nimbus","pxf_icarus"]
+	for index: int in models.size():
+		var actor: Dictionary = Setup.instance(models[index],index+1,Vector2(90.0+100.0*index,170.0))
+		actor["pixelflyers_motion"] = {"velocity":[0.0,0.0],"angular_velocity":0.0}
+		actor.pixelflyers.atmosphere = Atmosphere.preset("gusts",Vector2(512,512))
+		actor.pixelflyers.atmosphere.seed = 713
+		actor.pixelflyers.assistance = "hover" if index in [0,2] else "attitude"
+		candidate.actors.append(actor)
+	candidate.selected = 4
+	candidate.next_id = 5
+	var epoch: int = host._physical_epoch
+	if not check(ui.apply(candidate),"author mixed material aircraft in actual enclosed AEROLAB"): return false
+	if not await until(func() -> bool: return ready() and host._physical_epoch>epoch,"install mixed aircraft population",30000): return false
+	if not await edit("cut_tail"): return false
+	var expected_bodies: int = host.physical_actor_session.bodies().size()
+	check(expected_bodies>models.size(),"mixed workload includes actual independently owned native material fragments")
+	if not check(ui.select_instance(3) and ui.pilot_instance(3),"pilot material carrier during mixed operation"): return false
+	var before: Dictionary = ui.pixelflyers_snapshot()
+	var initial_counts: Dictionary = host.physical_actor_session.bridge.collider_counts()
+	var operation_epoch: int = host._physical_epoch
+	var operation_session: int = host.physical_actor_session.get_instance_id()
+	var identity_stable := true
+	var initial_memory := int(Performance.get_monitor(Performance.MEMORY_STATIC))
+	var maximum_memory := initial_memory
+	var maximum_speed := 0.0
+	var minimum_body_count := expected_bodies
+	var maximum_body_count := expected_bodies
+	var missing_poses := 0
+	var observed_samples := 0
+	var finite := true
+	var faults: Array[String] = []
+	var traces: Array = []
+	var worker_times: Array[float] = []
+	var physics_times: Array[float] = []
+	var started := Time.get_ticks_usec()
+	if not check(ui.toggle_pause(),"start6000-step mixed operation"): return false
+	if not await physics_steps(3,"mixed operation input rearm"): return false
+	key(KEY_V,true)
+	var deadline := Time.get_ticks_msec()+240000
+	var observed_tick := -1
+	var next_trace: int = int(before.semantic_tick)+300
+	while host.physical_actor_session.tick-int(before.semantic_tick)<6000 and Time.get_ticks_msec()<deadline:
+		if host._physical_epoch!=operation_epoch or host.physical_actor_session.get_instance_id()!=operation_session:
+			identity_stable = false
+			break
+		var tick: int = host.physical_actor_session.tick
+		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty(): break
+		if tick!=observed_tick:
+			observed_tick = tick
+			observed_samples += 1
+			var counts: Dictionary = host.physical_actor_session.bridge.collider_counts()
+			minimum_body_count = mini(minimum_body_count,int(counts.body_count))
+			maximum_body_count = maxi(maximum_body_count,int(counts.body_count))
+			maximum_memory = maxi(maximum_memory,int(Performance.get_monitor(Performance.MEMORY_STATIC)))
+			worker_times.append(float(host.latest_snapshot.worker_step_time_ms))
+			physics_times.append(host.physical_actor_session.bridge.last_step_time_ms())
+			for actor: Dictionary in ui.applied.actors:
+				var body: Dictionary = ui.body_state(int(actor.id))
+				if body.is_empty() or not Vector2(body.position).is_finite() or not Vector2(body.linear_velocity).is_finite() \
+						or not is_finite(float(body.rotation)) or not is_finite(float(body.angular_velocity)) or not is_finite(float(body.mass)) or float(body.mass)<=0.0:
+					finite = false
+					break
+				maximum_speed = maxf(maximum_speed,Vector2(body.linear_velocity).length())
+				var slot: int = host.physical_actor_session.slot_for_instance(int(actor.id))
+				var observation: Dictionary = host.physical_actor_session._view(slot,false)
+				if not str(observation.get("fault","")).is_empty(): faults.append(str(observation.fault))
+				if not host.workbench_presentation_frame.get("poses",{}).has(slot): missing_poses += 1
+			if not finite or not faults.is_empty(): break
+			if tick>=next_trace:
+				traces.append({"physical_tick":tick,"native_tick":host.latest_snapshot.tick_index,
+					"collider_counts":counts,"godot_tracked_static_bytes":int(Performance.get_monitor(Performance.MEMORY_STATIC)),
+					"active_blocks":host.latest_snapshot.active_blocks_last_tick,"worker_step_ms":host.latest_snapshot.worker_step_time_ms})
+				next_trace += 300
+		await process_frame
+	if not await pause(): return false
+	var after: Dictionary = ui.pixelflyers_snapshot()
+	var completed_steps: int = int(after.semantic_tick)-int(before.semantic_tick)
+	var cargo: Dictionary = after.state.payload
+	worker_times.sort()
+	physics_times.sort()
+	check(completed_steps>=6000,"mixed native World completes6000physicalsteps")
+	check(identity_stable and host._physical_epoch==operation_epoch and host.physical_actor_session.get_instance_id()==operation_session,
+		"mixed operation retains one physical epoch and session")
+	check(int(after.native_tick)-int(before.native_tick)>=completed_steps-2,"mixed physical operation advances the actual native World")
+	check(finite and faults.is_empty(),"mixed aircraft and fragments retain finite valid mechanical state")
+	check(minimum_body_count==expected_bodies and maximum_body_count==expected_bodies,"mixed operation retains exactly its admitted rigid bodies")
+	check(missing_poses==0 and observed_samples>100,"mixed operation publishes every observed admitted body")
+	check(int(cargo.released)>int(before.state.payload.released),"mixed operation dispenses actual native material")
+	check(int(cargo.stock)==int(cargo.supplied)+int(cargo.collected)-int(cargo.released),"mixed operation cargo ledger closes")
+	check(not host.simulation_worker.has_failed() and host._workbench_frame_error.is_empty(),"mixed operation preserves native and presentation owners")
+	var elapsed := float(Time.get_ticks_usec()-started)/1000000.0
+	var statistics := {}
+	for item: Array in [["worker_step_ms",worker_times],["rapier_step_ms",physics_times]]:
+		var values: Array = item[1]
+		if not values.is_empty():
+			statistics[item[0]] = {"samples":values.size(),"p50":values[int(floor(0.50*(values.size()-1)))],
+				"p95":values[int(floor(0.95*(values.size()-1)))],"p99":values[int(floor(0.99*(values.size()-1)))],"maximum":values[-1]}
+	stages.append({"stage":"integrated_mixed_operation","extent":[512,512],"aircraft":models,"weather":"gusts","seed":713,
+		"physical_steps":completed_steps,"simulated_seconds":completed_steps/60.0,
+		"native_steps":int(after.native_tick)-int(before.native_tick),"wall_seconds":elapsed,
+		"semantic_steps_per_wall_second":completed_steps/maxf(elapsed,0.0001),
+		"initial_collider_counts":initial_counts,"final_collider_counts":host.physical_actor_session.bridge.collider_counts(),
+		"minimum_body_count":minimum_body_count,"maximum_body_count":maximum_body_count,
+		"finite":finite,"faults":faults,"maximum_speed":maximum_speed,"identity_stable":identity_stable,
+		"physical_epoch":operation_epoch,"session_instance_id":operation_session,
+		"observed_samples":observed_samples,"missing_pose_observations":missing_poses,
+		"payload_before":before.state.payload,"payload_after":cargo,
+		"godot_tracked_static_initial_bytes":initial_memory,"godot_tracked_static_peak_bytes":maximum_memory,
+		"godot_tracked_static_final_bytes":int(Performance.get_monitor(Performance.MEMORY_STATIC)),
+		"timings":statistics,"trace":traces,
+		"scope":"Actual Main, native cellular AEROLAB, seeded atmosphere, four authored aircraft, detached native material fragments, actual cargo and Rapier/PUBPRES.100simulated seconds; measured wall duration, not a long-wall soak or owner-PC performance claim. Static allocator is not process RSS."})
+	return failures.is_empty()
+
+func collider_axis_bounds(body: RigidBody2D,axis: String) -> Dictionary:
+	var minimum := INF
+	var maximum := -INF
+	var rectangle_count := 0
+	for child: Node in body.get_children():
+		if child is CollisionShape2D and child.shape is RectangleShape2D and not child.disabled:
+			var half_size: Vector2 = child.shape.size*0.5
+			for sign_x: float in [-1.0,1.0]:
+				for sign_y: float in [-1.0,1.0]:
+					var point: Vector2 = child.global_transform*Vector2(sign_x*half_size.x,sign_y*half_size.y)
+					var coordinate: float = point.x if axis=="x" else point.y
+					minimum = minf(minimum,coordinate)
+					maximum = maxf(maximum,coordinate)
+			rectangle_count += 1
+	return {"valid":rectangle_count>0 and is_finite(minimum) and is_finite(maximum),
+		"minimum":minimum,"maximum":maximum,"rectangles":rectangle_count}
+
+func native_terrain_ccd() -> bool:
+	print("PIXELFLYERS_WORKBENCH_STAGE high-speed native terrain / clear controls")
+	for axis: String in ["x","y"]:
+		var clear_forward_speed := 0.0
+		for barrier: bool in [false,true]:
+			if not await pause(): return false
+			var start_point := Vector2(96.0,256.0) if axis=="x" else Vector2(256.0,96.0)
+			var launch_velocity := Vector2(4000.0,0.0) if axis=="x" else Vector2(0.0,4000.0)
+			var candidate := Setup.fresh(PackedInt32Array(ui.applied.liquid_policy),Vector2i(512,512))
+			candidate.edits = ([[256,0,1,512,58]] if axis=="x" else [[0,256,512,1,58]]) if barrier else []
+			candidate.actors = [Setup.instance("pxf_wisp",1,start_point)]
+			candidate.actors[0]["pixelflyers_motion"] = {"velocity":[launch_velocity.x,launch_velocity.y],"angular_velocity":0.0}
+			candidate.actors[0].pixelflyers.atmosphere = Atmosphere.preset("clear",Vector2(512,512))
+			candidate.selected = 1
+			candidate.next_id = 2
+			var epoch: int = host._physical_epoch
+			var label := axis+("_native_wall" if barrier else "_clear_control")
+			if not check(ui.apply(candidate),"author "+label+" with 4,000 cells/s initial motion"): return false
+			if not await until(func() -> bool: return ready() and host._physical_epoch>epoch and host.world_extent==Vector2i(512,512),
+					"install native contact case "+label,30000): return false
+			var initial: Dictionary = ui.pixelflyers_snapshot()
+			check(Vector2(initial.observation.position).distance_to(start_point)<0.001,"actual initial position matches contact fixture "+label)
+			check(Vector2(initial.observation.velocity).distance_to(launch_velocity)<0.001,"actual initial velocity matches contact fixture "+label)
+			var body_node: RigidBody2D = host.physical_actor_session.bodies()[0]
+			check(body_node.continuous_cd==RigidBody2D.CCD_MODE_CAST_SHAPE,"material aircraft uses local shape CCD "+label)
+			var initial_bounds := collider_axis_bounds(body_node,axis)
+			if not check(bool(initial_bounds.valid),"actual collider bounds are finite "+label): return false
+			var counts: Dictionary = host.physical_actor_session.bridge.collider_counts()
+			check(int(counts.terrain_collider_count)>0 if barrier else int(counts.terrain_collider_count)==0,
+				"native terrain collider admission matches authored material "+label)
+			var maximum_axis := start_point.x if axis=="x" else start_point.y
+			var previous_axis := maximum_axis
+			var maximum_leading_edge: float = initial_bounds.maximum
+			var maximum_step_translation := 0.0
+			var observed_tick: int = int(initial.semantic_tick)
+			var unobserved_step_gaps := 0
+			var observed_poses := 0
+			var missing_poses := 0
+			var finite := true
+			var peak_speed := launch_velocity.length()
+			var started := Time.get_ticks_usec()
+			if not check(ui.toggle_pause(),"run native high-speed contact case "+label): return false
+			var deadline := Time.get_ticks_msec()+20000
+			while host.physical_actor_session.tick-int(initial.semantic_tick)<6 and Time.get_ticks_msec()<deadline:
+				var tick: int = host.physical_actor_session.tick
+				var body: Dictionary = ui.body_state(1)
+				if body.is_empty() or not Vector2(body.position).is_finite() or not Vector2(body.linear_velocity).is_finite():
+					finite = false
+					break
+				if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty(): break
+				var position: Vector2 = body.position
+				var coordinate: float = position.x if axis=="x" else position.y
+				maximum_axis = maxf(maximum_axis,coordinate)
+				var bounds := collider_axis_bounds(body_node,axis)
+				if not bool(bounds.valid): finite = false; break
+				maximum_leading_edge = maxf(maximum_leading_edge,float(bounds.maximum))
+				peak_speed = maxf(peak_speed,Vector2(body.linear_velocity).length())
+				if tick>int(initial.semantic_tick) and tick!=observed_tick:
+					unobserved_step_gaps += maxi(0,tick-observed_tick-1)
+					maximum_step_translation = maxf(maximum_step_translation,absf(coordinate-previous_axis))
+					previous_axis = coordinate
+					if host.workbench_presentation_frame.get("poses",{}).has(0): observed_poses += 1
+					else: missing_poses += 1
+					observed_tick = tick
+				await process_frame
+			if not await pause(): return false
+			var after: Dictionary = ui.pixelflyers_snapshot()
+			var final_axis: float = after.observation.position.x if axis=="x" else after.observation.position.y
+			var forward_speed: float = after.observation.velocity.x if axis=="x" else after.observation.velocity.y
+			maximum_axis = maxf(maximum_axis,final_axis)
+			var final_bounds := collider_axis_bounds(body_node,axis)
+			maximum_leading_edge = maxf(maximum_leading_edge,float(final_bounds.maximum))
+			unobserved_step_gaps += maxi(0,int(after.semantic_tick)-observed_tick-1)
+			maximum_step_translation = maxf(maximum_step_translation,absf(final_axis-previous_axis))
+			check(int(after.semantic_tick)-int(initial.semantic_tick)>=6,"native contact workload completes six physical steps "+label)
+			check(finite and bool(final_bounds.valid) and Vector2(after.observation.position).is_finite() and Vector2(after.observation.velocity).is_finite(),
+				"native high-speed contact remains finite "+label)
+			check(unobserved_step_gaps==0,"contact observer sees every completed physics step "+label)
+			check(maximum_step_translation>float(initial_bounds.maximum)-float(initial_bounds.minimum),
+				"measured step travel exceeds the complete aircraft collider extent "+label)
+			if barrier:
+				check(maximum_axis>96.0+60.0,"barrier aircraft actually approaches the native contact plane "+label)
+				check(maximum_leading_edge<=257.0,"transformed aircraft colliders cannot cross the one-cell native barrier "+label)
+				check(absf(forward_speed)<clear_forward_speed*0.5,"native contact changes forward velocity beyond clear-control drag "+label)
+			else:
+				check(final_axis>288.0,"unobstructed positive control actually crosses the contact plane "+label)
+				clear_forward_speed = absf(forward_speed)
+			check(observed_poses>0 and missing_poses==0,"high-speed native contact preserves observed aircraft presentation "+label)
+			check(not host.simulation_worker.has_failed() and host._workbench_frame_error.is_empty(),"native contact worker and presentation remain consistent "+label)
+			stages.append({"stage":"native_terrain_ccd","case":label,"barrier":barrier,"axis":axis,"extent":[512,512],
+				"material":58 if barrier else 0,"barrier_thickness_cells":1 if barrier else 0,
+				"initial_position":[start_point.x,start_point.y],"initial_velocity":[launch_velocity.x,launch_velocity.y],
+				"final_position":[after.observation.position.x,after.observation.position.y],
+				"final_velocity":[after.observation.velocity.x,after.observation.velocity.y],
+				"maximum_axis_position":maximum_axis,"maximum_leading_edge":maximum_leading_edge,
+				"initial_collider_axis_extent":float(initial_bounds.maximum)-float(initial_bounds.minimum),
+				"maximum_step_translation":maximum_step_translation,"unobserved_step_gaps":unobserved_step_gaps,
+				"peak_speed":peak_speed,"finite":finite,
+				"physical_steps":int(after.semantic_tick)-int(initial.semantic_tick),"native_steps":int(after.native_tick)-int(initial.native_tick),
+				"wall_seconds":float(Time.get_ticks_usec()-started)/1000000.0,"collider_counts":counts,
+				"observed_poses":observed_poses,"missing_poses":missing_poses,
+				"scope":"Authored initial velocity, then ordinary stock WISP forces, real native material terrain, measured per-step travel beyond aircraft extent, actual Rapier shape CCD and Workbench publication. No test-authored postlaunch transform or velocity corrections; this qualifies combined native response and Rapier collision handling."})
+	return failures.is_empty()
 
 func run() -> void:
 	started_usec = Time.get_ticks_usec()
@@ -591,7 +846,9 @@ func run() -> void:
 	if await launcher():
 		if "--pixelflyers-principal-only" in OS.get_cmdline_user_args(): await large_worlds()
 		elif "--pixelflyers-failure-only" in OS.get_cmdline_user_args(): await environmental_failure()
-		elif await compact_flight() and await environmental_failure() and "--pixelflyers-compact-only" not in OS.get_cmdline_user_args(): await large_worlds()
+		elif "--pixelflyers-contact-only" in OS.get_cmdline_user_args(): await native_terrain_ccd()
+		elif "--pixelflyers-mixed-only" in OS.get_cmdline_user_args(): await integrated_mixed_operation()
+		elif await compact_flight() and await native_terrain_ccd() and await integrated_mixed_operation() and await environmental_failure() and "--pixelflyers-compact-only" not in OS.get_cmdline_user_args(): await large_worlds()
 	await finish()
 
 func finish() -> void:
