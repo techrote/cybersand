@@ -481,6 +481,7 @@ func _publish_snapshot() -> void:
 		if _test_mode:
 			state["input_focus"] = {"window_focused":scene.get_window().has_focus(),
 				"left_pressed":Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT),
+				"middle_pressed":Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE),
 				"right_pressed":Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT),
 				"physical_wasd_pressed":Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_A) \
 					or Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_D)}
