@@ -23,7 +23,14 @@ var _chain := ""
 var _sample_file: FileAccess
 var _events_file: FileAccess
 var _last_rows: Array = []
+var _last_rows_serialized := "[]"
 var _failure_count := 0
+var _sample_total := 0
+var _check_total := 0
+var _retained_successes := 0
+var _successes_dropped := 0
+var _check_counts: Dictionary = {}
+var _sample_peaks := {"reported_contact_points": 0, "sleeping": 0, "bodies": 0, "joints": 0, "shapes": 0}
 var costs := {"create": 0, "destroy": 0, "shape_replace": 0, "joint_create": 0, "teardown": 0, "reconstruction": 0, "create_max": 0, "destroy_max": 0, "teardown_max": 0, "reconstruction_max": 0}
 var counts := {"created": 0, "removed": 0, "refused": 0, "peak_bodies": 0, "peak_shapes": 0, "peak_joints": 0, "adapter_rebuilds": 0}
 
@@ -36,6 +43,8 @@ func setup(tree: SceneTree, settings: Dictionary) -> void:
 	if config.has("events_path"):
 		_events_file = FileAccess.open(str(config.events_path), FileAccess.WRITE)
 		check(_events_file != null, "events_file_open")
+	if int(config.get("sample_retention_limit", -1)) >= 0:
+		check(_sample_file != null and bool(config.get("streaming_observer", false)), "bounded_observer_requires_stream")
 	_new_world()
 
 func _new_world() -> void:
@@ -54,7 +63,17 @@ func _new_world() -> void:
 
 func check(condition: bool, code: String, details: Dictionary = {}) -> void:
 	var row := {"passed": condition, "code": code, "step": step_index, "generation": generation, "details": _json_value(details)}
-	checks.append(row)
+	_check_total += 1
+	if not _check_counts.has(code):
+		_check_counts[code] = {"passed": 0, "failed": 0}
+	_check_counts[code]["passed" if condition else "failed"] += 1
+	var limit := int(config.get("success_check_retention_limit", -1))
+	if not condition or limit < 0 or _retained_successes < limit:
+		checks.append(row)
+		if condition:
+			_retained_successes += 1
+	else:
+		_successes_dropped += 1
 	if not condition:
 		_failure_count += 1
 		_event("check_failed", row)
@@ -332,7 +351,8 @@ func advance() -> Dictionary:
 	var flush_usec := 0
 	var publication_usec := 0
 	var treatment := str(config.get("fault", "none"))
-	if treatment == "skip_step":
+	var skip_integration := treatment == "skip_step" or (treatment == "skip_step_after_warmup" and step_index >= int(config.get("fault_after_step", -1)))
+	if skip_integration:
 		pass # Explicit apparatus sensitivity control only.
 	elif _adapter == null:
 		ClassDB.class_call_static(SERVER, &"space_step", _space, dt)
@@ -353,7 +373,7 @@ func advance() -> Dictionary:
 		flush_usec = roundi(float(_adapter.call("last_flush_time_ms")) * 1000.0)
 	var total_usec := Time.get_ticks_usec() - start
 	step_index += 1
-	return {"completed": true, "step_usec": total_usec, "solver_usec": solver_usec, "flush_usec": flush_usec, "publication_usec": publication_usec, "semantic_step_executed": treatment != "skip_step"}
+	return {"completed": true, "step_usec": total_usec, "solver_usec": solver_usec, "flush_usec": flush_usec, "publication_usec": publication_usec, "semantic_step_executed": not skip_integration}
 
 func sample(timing: Dictionary) -> Dictionary:
 	var start := Time.get_ticks_usec()
@@ -382,13 +402,22 @@ func sample(timing: Dictionary) -> Dictionary:
 		rows.append([id, s.mode, snappedf(position.x, 0.0001), snappedf(position.y, 0.0001), snappedf(float(s.angle), 0.0001), snappedf(velocity.x, 0.0001), snappedf(velocity.y, 0.0001), snappedf(float(s.angular_velocity), 0.0001), bool(s.sleeping), float(s.mass)])
 	if not finite:
 		check(false, "nonfinite_state")
-	var digest := JSON.stringify(rows).sha256_text()
+	var serialized := JSON.stringify(rows)
+	var digest := serialized.sha256_text()
 	_chain = (_chain + digest).sha256_text()
 	_last_rows = rows
+	_last_rows_serialized = serialized
 	var row := {"step": step_index, "generation": generation, "bodies": ids.size(), "dynamic_bodies": dynamic, "static_bodies": ids.size() - dynamic, "shapes": shape_count(), "joints": _joints.size(), "sleeping": sleeping, "reported_contact_points": contacts, "contact_report_saturated_bodies": saturated, "max_speed": max_speed, "finite": finite, "state_digest": digest, "trace_digest": _chain, "godot_static_memory_bytes": OS.get_static_memory_usage()}
 	row.merge(timing)
 	row["observer_usec"] = Time.get_ticks_usec() - start
-	samples.append(row)
+	_sample_total += 1
+	for key: String in _sample_peaks:
+		_sample_peaks[key] = maxi(int(_sample_peaks[key]), int(row[key]))
+	var retention := int(config.get("sample_retention_limit", -1))
+	if retention != 0:
+		samples.append(row)
+		if retention > 0 and samples.size() > retention:
+			samples.pop_front()
 	if _sample_file != null:
 		_sample_file.store_line(JSON.stringify(row))
 		if step_index % 30 == 0:
@@ -445,14 +474,30 @@ func teardown() -> void:
 
 func final_record() -> Dictionary:
 	var accounting := counts.duplicate()
-	accounting.merge({"live_bodies": _bodies.size(), "live_joints": _joints.size(), "worlds_created": generation})
-	return {"checks": checks, "failures": _failure_count, "metrics": metrics, "final_state": _last_rows, "trace_digest": _chain, "lifecycle_tail": lifecycle, "resource_accounting": accounting, "cost_usec": costs}
+	accounting.merge({"live_bodies": _bodies.size(), "live_joints": _joints.size(), "worlds_created": generation,
+		"scope": "fixture_registered_resources", "excludes": ["adapter_internal_RIDs", "backend_internal_resources"]})
+	return {"checks": checks, "failures": _failure_count, "check_counts": _check_counts,
+		"check_accounting": {"total": _check_total, "retained": checks.size(), "successes_dropped": _successes_dropped, "failures_retained": _failure_count},
+		"sample_accounting": {"total": _sample_total, "retained": samples.size(), "dropped": _sample_total - samples.size()},
+		"sample_peaks": _sample_peaks, "metrics": metrics, "final_state": _last_rows,
+		"final_state_serialized": _last_rows_serialized, "final_state_digest": _last_rows_serialized.sha256_text(), "trace_digest": _chain,
+		"lifecycle_tail": lifecycle, "resource_accounting": accounting, "cost_usec": costs}
 
 func close_files() -> void:
+	var sample_ok := true
+	var events_ok := true
 	if _sample_file != null:
+		_sample_file.flush()
+		sample_ok = _sample_file.get_error() == OK
 		_sample_file.close()
+		_sample_file = null
 	if _events_file != null:
+		_events_file.flush()
+		events_ok = _events_file.get_error() == OK
 		_events_file.close()
+		_events_file = null
+	check(sample_ok, "sample_stream_write")
+	check(events_ok, "event_stream_write")
 
 func draw_snapshot() -> Array:
 	var out: Array = []

@@ -8,6 +8,12 @@ It exposes static `cases() -> Array[Dictionary]` and instance functions
 `after_step(lab, tick: int)`, and `finish(lab)`. All are synchronous and main-thread
 owned. One fresh module instance is used per case/process.
 
+An additive diagnostic may expose synchronous `drain_after_step(lab, tick) ->
+bool`. Only a case declaring `allow_frame_drains: true` may request it. A true
+result makes the harness await one process frame after the sample, record its
+time/opportunities and require unchanged physical state. It does not authorize
+another integration or change ordinary cases.
+
 Case rows contain `id`, `lane`, `steps`, `warmup` (default 0), `description`,
 `expected` (`pass` or `fail`), `tags`, optional `control_for` and `minimum_steps`.
 Declare a minimum duration that makes the oracles non-vacuous. Expected failure
@@ -59,6 +65,9 @@ requested `bodies`, `seed`, `capacity`, `steps`, and `adapter`.
 `lab.step_index` is the completed step number. Before-step tick starts at zero;
 after-step receives the same tick, after exactly one completed integration.
 `lab.dt` is 1/60, explicit gravity is 156 pixels/second squared.
+Deliberate no-step controls are an explicit exception: completed requested turns
+continue while `semantic_step` records false. A turn count, callback count or
+stale contact count must never stand in for completed physical integrations.
 
 The principal runner owns per-step samples, checksums, quantiles, resource counts,
 memory observations, process deadlines, receipts, and the matrix. Lane files own
@@ -66,3 +75,14 @@ physical oracles, deliberate paired controls, and source-grounded explanations.
 Capacity refusal is a neutral laboratory admission policy; never call it
 ObjectShard production acceptance. All fixed oracle bounds are registered before
 runtime execution; retain failures rather than relaxing them.
+
+Memory diagnostics may declare `streaming_observer: true` and bounded sample or
+successful-check retention. Complete streams, every failed check, per-code
+counts and retention accounting remain mandatory. Empty retained successes or a
+zero-count dummy key cannot replace registered oracle coverage.
+
+Case ID, module, minimum duration/population, warmup, expected outcome, control
+signature and required oracle coverage are registered metadata. Requests cannot
+select one receipt case and another fixture branch through `id`. Add essential
+physical check codes/counts to the oracle contract for new cases. Population-only
+measurements must state their limited physical-witness scope.

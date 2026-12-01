@@ -134,9 +134,11 @@ python3 "$LAB_ROOT/tools/ci/run_rapier_adversarial.py" \
 
 General lane force, mass and joint stimuli use the laboratory API. Passing them
 through a selected stepping adapter is narrower evidence than proving that every
-production command traverses an ownership boundary correctly. The owned-only
-case supplies additional command witnesses; the architecture owner must still
-qualify the intended production integration.
+production command traverses an ownership boundary correctly. The owned command
+and sleep pairs supply additional command witnesses. The
+[candidate boundary map](../../godot/qualification/rapier_adversarial/candidate_boundary_coverage.md)
+separates measured public operations, owner stepping with direct laboratory
+stimuli, and production boundaries that remain NOT_MEASURED.
 
 The default deadline is **180 seconds per case**, with a separate 60-second
 catalog preflight. A timeout retains evidence and terminates that process group.
@@ -271,12 +273,16 @@ A pair may be counted twice; saturated bodies are recorded. These are not exact
 unique contact-pair counts. Sleeping-body and live-body counts come from the
 observed physics state rather than a requested sleeping ratio alone.
 
-Memory has two limited witnesses. Per-step `OS.get_static_memory_usage()` sees
+Memory has limited witnesses. Per-step `OS.get_static_memory_usage()` sees
 Godot's static allocator, not every Rust/native/graphics allocation. The parent
-samples process RSS every 50 ms on Linux, or process working set through the
-Windows API. Sampling can miss short peaks and includes startup/import and
-non-physics allocations. The runner contains both platform paths; that does not
-establish Windows execution evidence. Balanced created/removed body counts and
+samples process RSS every 50 ms on Linux. On Windows the original `rss.json`
+measurement covers the launched console process. The
+[child-memory sampler](../../tools/ci/rapier_child_memory.md) adds separate
+observations for that launcher and its uniquely identified engine descendant.
+Missing, inaccessible or ambiguous children produce explicit unavailable values;
+launcher memory is never substituted for engine memory. Sampling can miss short
+peaks and includes startup/import and non-physics allocations. Portable tests
+alone do not establish native Windows execution evidence. Balanced created/removed body counts and
 zero remaining bodies/joints are required but do not prove the absence of an
 internal allocator leak. The policy registers no universal RSS leak threshold;
 retain soak trends and retirement counts without inventing a memory PASS.
@@ -294,13 +300,15 @@ processes and the staged project. Useful files are:
 | `cases/.../request.json`, `receipt.json` | Exact request and engine result, physical checks/metrics, semantic counts, lifetime/cost accounting and final projection. |
 | `samples.jsonl`, `events.jsonl` | Individual step measurements, state/trace digests and fixture/lifecycle event evidence. |
 | `process.log`, `process.json`, `rss.json`, `evaluation.json` | Original log, process exit/deadline record, sampled memory, evaluated disposition and hashes of the associated artifacts. |
+| `process-memory.json` on Windows | Separate launcher/verified-engine observations, including unavailable samples; process metadata records the measurement scope and executable identity. |
 
 Quote the campaign's `identity_sha256`, the relevant case label, its artifact
 hashes, adapter and parameters when citing a result. A Git head alone is
 insufficient when working-tree sources differ; the captured file hashes identify
 the actual lab and staged target inputs. The runner hashes relevant staged
-inputs again after execution and records drift. Import caches and unrelated art
-are explicitly outside this input inventory. The source-checkpoint procedure
+inputs again after execution and records drift. The portable extension list and
+global script-class cache are included because they affect loading. General
+import caches and unrelated art are outside this input inventory. The source-checkpoint procedure
 remains in [source custody](source-checkpoint-and-recovery.md).
 
 `campaign.completed` means all planned evaluations exist and staged sources did
@@ -353,3 +361,125 @@ repeat the affected real-engine cases with a fresh evidence directory. Passing
 Python tests is narrower evidence than real integration. Preserve old failures
 and source identities when introducing a new specimen or diagnostic, and report
 the completed plan and its missing coverage explicitly.
+
+## Additive diagnostic suites
+
+The follow-up retains the original corpus and its failed or insensitive controls.
+Each new diagnostic has its own source-bound receipts and a narrower question.
+
+| Diagnostic | Obligation and interpretation |
+|---|---|
+| [Lifecycle](../../godot/qualification/rapier_adversarial/lifecycle_diagnostics.md) | Object/World retirement, capacity recovery, generation fences, sleeping replacement and bounded observation. The bridge/owned sleeping-initialization failure has a matching direct reference and material-assignment reduction. |
+| [Command bursts](../../godot/qualification/rapier_adversarial/command_diagnostics.md) | Fixed bursts through 4,096 commands, atomic refusal, backpressure, caller mutation and agreement between published values and actual server state. A candidate cannot shrink this workload by advertising a smaller capacity. |
+| [Public sleep/wake](../../godot/qualification/rapier_adversarial/owned_sleep_diagnostics.md) | Awake motion, public sleep delivery, stopped pose and public velocity-driven wake. A truthful publication of sleeping bodies still fails the omitted-wake control. |
+| [Mixed-load witness](../../godot/qualification/rapier_adversarial/mixed_load_diagnostics.md) | An isolated awake analytic witness shares a loaded World with a compound-collider pile. The control integrates 30 times, then retains stale finite state and positive contacts while turns continue. A separate single-collider reference preserves the physical footprint and witness. |
+| [Machinery reductions](../../godot/qualification/rapier_adversarial/machinery_diagnostics.md) | Separates reported contacts, momentum transfer, narrow-phase impulse and callback dispatch. These standalone backend probes do not exercise candidate ownership. |
+| [Flight reductions](../../godot/qualification/rapier_adversarial/flight_diagnostics.md) | Raw-RID and scene-node probes of initial force/impulse loss, stale effective mass properties and CCD target/flag scope; includes an addon-only reproduction and prospective admission predicates. |
+
+The original `shape_population` measures population and service cost. It has no
+independent motion oracle for that mixed configuration. A separate freefall case
+cannot prove integration under every other load. The new mixed-load case closes
+that gap without changing earlier result meanings.
+
+The apparatus also has hostile tests. Registered identity and physical-oracle
+coverage must survive request serialization. The retained audit reproduced a
+false PASS when conflicting `case`/`id` values selected another fixture branch,
+and another when complete JSONL had a malformed tail. The corrected harness
+rejects those inputs and binds the final projection to its digest. These are
+laboratory defects, not candidate-architecture failures.
+The reader also requires the population matrix's observed body, mode and shape
+counts to match its registered construction and rejects lifecycle maxima larger
+than their corresponding totals. Original counterexamples remain retained.
+
+The [recorded-data plotting utility](../../godot/qualification/rapier_adversarial/mixed_load_diagnostics_plot.md)
+produces a shareable SVG/PNG plate from the two mixed-load pairs. It verifies
+input hashes, registered oracles and final projections before drawing measured
+checkpoints and reconstructed collider geometry. It does not invent intermediate
+trajectories or substitute for a graphical engine run.
+
+## Workloads that dominate the retained follow-up
+
+These observations belong to the source identities in the linked specimen notes.
+They are not hardware-normalized estimates or production acceptance.
+
+| Pressure | Retained observation | Consequence for qualification |
+|---|---|---|
+| Compound colliders and dense contacts | At 16 requested dynamic bodies, the loaded reference has 184 registered shapes and 702 reported checkpoint points; the single-collider reference has 19 shapes and 164 points. Their p95 values were 46.740 ms and 2.713 ms in separate cloud executions. | Count colliders and contact work alongside bodies. Preserve the compound FAIL; serial measurements do not isolate a causal speedup. |
+| Long observation and World retirement | Matched 32-body, 36,000-step arms have identical physical streams. Retaining 36,000 sample dictionaries grows Godot's observed static memory much faster than streaming with no sample retention. | Measure observer retention separately. A bounded observer and fixture retirement counts do not prove all native allocations were reclaimed. |
+| Initialization and immediate mutation | Custom mass-property initialization can lose the first force/impulse; immediate mass-property mutation can retain the previous effective response. | Require an actual physical response at the intended step. Getter agreement alone is insufficient. |
+| High-speed collision and report scope | CCD behavior depends on target type/flags and body size; a translated projectile can transfer momentum while reporting no contacts. | Register swept-boundary geometry and distinguish collision response from contact-report delivery. |
+| Command delivery and sleeping state | Fixed command bursts and the public sleep pair pass their physical witnesses; paired omitted/partially applied controls are detected. Initial sleeping replacement still fails under bridge/owned stepping. | Keep operation-specific results and initialization failures separate. Publication agreement does not prove requested action delivery. |
+
+The standalone force, CCD, contact and callback probes identify backend behavior.
+They do not certify the production ownership boundary. The boundary map records
+force, mutable mass/shape, body and joint production operations as NOT_MEASURED
+where the inspected prototype has no declared command contract for them.
+
+## Bounded observation and custody
+
+The lifecycle memory fixture can stream every sample while retaining no sample
+dictionaries in Godot memory. Successful-check detail can be capped independently;
+all failures and per-code aggregate counts remain. Original defaults are unchanged.
+
+```bash
+python3 "$LAB_ROOT/tools/ci/run_rapier_adversarial.py" \
+  --godot "$GODOT" --target-root "$TARGET_ROOT" --adapter owned \
+  --cases lifecycle_memory_soak --bodies 32 --steps 36000 \
+  --sample-retention-limit 0 --success-check-retention-limit 64 \
+  --output "$RESULT_ROOT/memory-bounded-01"
+```
+
+Repeat with `--sample-retention-limit -1` and a new directory for the retained arm.
+The [streaming comparator](../../godot/qualification/rapier_adversarial/lifecycle_memory_compare.py)
+requires matching sources, runtimes, configurations and every physical sample.
+`--drain-world-boundaries` is accepted only by a declaring diagnostic. Each drain
+is timed and must preserve physical state; its time stays in the loop. Growth
+sensitive to these cleanup opportunities does not alone demonstrate a native leak.
+
+Resource counts cover **fixture-registered resources**. The bridge creates raw
+resources, including a shapeless hard-surface body, outside that registry.
+`teardown_empty` does not inspect every backend RID allocator. WeakRef checks
+independently cover registered scene resources and World objects.
+
+Selected immutable libraries may share storage through hardlinks after committed
+LFS identity verification; copies are the fallback. Mutable project files remain
+separate copies. Actual storage mode and staged hashes are recorded. This does
+not change World reconstruction timing.
+
+Use [package_rapier_adversarial.py](../../tools/ci/package_rapier_adversarial.py)
+to retain exact bytes with a manifest and archive verification. A physics FAIL
+can be valid evidence. Missing, changed or incomplete evidence makes custody
+invalid; available bytes are still preserved and the utility exits nonzero.
+Use new output names. It never upgrades a physical verdict.
+
+The original runner hashed policy-source bytes but reformatted its retained JSON.
+New runs retain the exact bytes they attest. Historical `--policy-source` binding
+requires independently retained bytes with the declared hash and exactly equal
+parsed values. It records the discrepancy without rewriting either original.
+Final writes check flush status and byte count before rename; stream failures
+are also recorded. A completion message cannot make an empty receipt acceptable.
+
+## Hosted research campaigns
+
+The [research workflow](../../.github/workflows/rapier-adversarial-lab.yml) pins
+synthesis `98e8bd06eca11b4ef47d6bad99cc9492c37f1d15` for the follow-up. Research
+pushes run direct and owned on hosted Linux and Windows: independent smoke,
+corpus, matrix and 128-body/36,000-step soak steps. Direct jobs also run the
+standalone backend diagnostics. Dispatch selects another full commit, one adapter
+and explicit full/smoke coverage.
+
+Physical failures remain failing steps. Later independent workloads use the
+verified-runtime prerequisite; artifact upload runs after failure. Runs have
+distinct non-cancelling concurrency groups. Hosted artifacts expire after 30
+days, so retain completed packets separately. This remains outside production
+acceptance and mainline integration.
+
+The first [hosted baseline](https://github.com/techrote/cybersand/actions/runs/46557036538)
+used lab/target `6fbf697a2888959f47111e52eb2d1340724905a3` and direct stepping.
+Each platform completed 34 cases: 10 PASS, 16 CONTROL_DETECTED, six CONTROL_INVALID
+and two buoyancy FAIL results. All paired outcomes and failed-code sets agreed;
+30 of 34 quantized digests agreed. Downloaded ZIP hashes are
+`9fb3104cbedcf22a58e0469096c0ac37811f414565ec887c8934fb4acf9d0a7d` (Linux) and
+`dd9ebceb41bb25b70389f832ee8c9b1cfa9a1f102284e1e88dc08a6eeb3bad9e` (Windows).
+These are observations of those runs, not general cross-platform determinism or
+owner-machine physical acceptance.

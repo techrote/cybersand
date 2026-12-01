@@ -1,7 +1,8 @@
 name: Rapier adversarial laboratory (research only)
 
-# This does not join the ordinary production or pull-request gates. A research
-# branch push runs smoke only; the more expensive corpus/matrix/soak is explicit.
+# Research-only acceptance corpus. The authorized follow-up pins synthesis
+# candidate 98e8bd0 and runs direct/owned comparisons on each research push.
+# Failed physical specimens remain failing steps; independent evidence continues.
 on:
   push:
     branches: [research/rapier-adversarial-lab-001]
@@ -10,6 +11,11 @@ on:
       - godot/qualification/rapier_adversarial/**
       - tools/ci/run_rapier_adversarial.py
       - tools/ci/test_rapier_adversarial.py
+      - tools/ci/test_rapier_adversarial_artifacts.py
+      - tools/ci/package_rapier_adversarial.py
+      - tools/ci/probe_rapier_artifact_writes.py
+      - tools/ci/rapier_child_memory.py
+      - tools/ci/test_rapier_child_memory.py
       - tools/ci/rapier_adversarial_policy.json
       - godot/scripts/rapier_physics_bridge.gd
       - godot/scripts/rapier_owned_session.gd
@@ -31,7 +37,7 @@ on:
         default: direct
         required: true
       target_commit:
-        description: Optional full lowercase 40-character candidate commit; blank uses this workflow commit
+        description: Full lowercase candidate commit; blank uses the pinned synthesis 98e8bd0 snapshot
         type: string
         default: ''
         required: false
@@ -49,15 +55,21 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
   PYTHONUNBUFFERED: '1'
   PYTHONDONTWRITEBYTECODE: '1'
-  RAPIER_COVERAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.coverage || 'smoke' }}
-  RAPIER_ADAPTER: ${{ inputs.adapter || 'direct' }}
-  RAPIER_TARGET_COMMIT: ${{ inputs.target_commit || github.sha }}
+  RAPIER_COVERAGE: ${{ inputs.coverage || 'full' }}
+  RAPIER_TARGET_COMMIT: ${{ inputs.target_commit || '98e8bd06eca11b4ef47d6bad99cc9492c37f1d15' }}
 
 jobs:
   linux:
-    name: linux source-bound rigid-body corpus
+    name: linux ${{ matrix.adapter }} source-bound rigid-body corpus
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        adapter: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.adapter) || '["direct","owned"]') }}
+    env:
+      RAPIER_ADAPTER: ${{ matrix.adapter }}
     defaults:
       run:
         shell: bash
@@ -99,7 +111,11 @@ jobs:
           pathlib.Path('build/rapier-adversarial/bootstrap/request.json').write_text(json.dumps(record, indent=2) + '\n')
           PYCODE
           python tools/ci/check_ci_provider_policy.py
-          python -m unittest discover -s tools/ci -p test_rapier_adversarial.py 2>&1 | tee build/rapier-adversarial/bootstrap/evidence-reader.log
+          python -m unittest discover -s tools/ci -p 'test_rapier_adversarial*.py' 2>&1 | tee build/rapier-adversarial/bootstrap/evidence-reader.log
+          python -m unittest discover -s tools/ci -p 'test_rapier_child_memory.py' 2>&1 | tee build/rapier-adversarial/bootstrap/process-memory-reader.log
+          python godot/qualification/rapier_adversarial/flight_diagnostics_test.py 2>&1 | tee build/rapier-adversarial/bootstrap/flight-reader.log
+          python godot/qualification/rapier_adversarial/machinery_diagnostics_test.py 2>&1 | tee build/rapier-adversarial/bootstrap/machinery-reader.log
+          python godot/qualification/rapier_adversarial/test_lifecycle_memory_compare.py 2>&1 | tee build/rapier-adversarial/bootstrap/memory-reader.log
       - name: Check out the exact target without replacing the laboratory
         timeout-minutes: 3
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -177,6 +193,13 @@ jobs:
             --output build/rapier-adversarial/smoke
       # A physical FAIL must stay a failing step, while the remaining independent
       # workloads still run. Do not add continue-on-error or mask the exit code.
+      - name: Actual partial-write sensitivity
+        if: ${{ always() && steps.ready.outcome == 'success' && matrix.adapter == 'direct' }}
+        timeout-minutes: 2
+        run: |
+          python tools/ci/probe_rapier_artifact_writes.py --godot "$GODOT_BIN" \
+            --project build/rapier-adversarial/smoke/project \
+            --output build/rapier-adversarial/artifact-write-probe
       - name: Complete registered workload corpus
         id: corpus
         if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
@@ -206,6 +229,22 @@ jobs:
             --target-root ../target --adapter "$RAPIER_ADAPTER" \
             --suite soak --bodies 128 --seed 1701 --repeat 1 --timeout 600 \
             --output build/rapier-adversarial/soak
+      - name: Independent force, mass and CCD backend diagnostics
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' && matrix.adapter == 'direct' }}
+        timeout-minutes: 6
+        run: |
+          python godot/qualification/rapier_adversarial/flight_diagnostics.py \
+            --godot "$GODOT_BIN" --project-root ../target --repeat 2 \
+            --output build/rapier-adversarial/flight-diagnostics
+      - name: Independent contact and callback backend diagnostics
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' && matrix.adapter == 'direct' }}
+        timeout-minutes: 15
+        run: |
+          VERIFIED_GODOT_SHA=$(python -c "import json; d=json.load(open('build/rapier-adversarial/bootstrap/godot.json')); print(d.get('binary_sha256', d.get('console_sha256', '')))" )
+          python godot/qualification/rapier_adversarial/machinery_diagnostics.py \
+            --godot "$GODOT_BIN" --godot-sha256 "$VERIFIED_GODOT_SHA" \
+            --target-root ../target --suite all \
+            --output build/rapier-adversarial/machinery-diagnostics
       - name: Preserve original receipts, failures and partial process evidence
         if: always()
         timeout-minutes: 8
@@ -220,9 +259,16 @@ jobs:
           compression-level: 6
 
   windows:
-    name: windows source-bound rigid-body corpus
+    name: windows ${{ matrix.adapter }} source-bound rigid-body corpus
     runs-on: windows-2022
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        adapter: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.adapter) || '["direct","owned"]') }}
+    env:
+      RAPIER_ADAPTER: ${{ matrix.adapter }}
     defaults:
       run:
         shell: bash
@@ -264,7 +310,11 @@ jobs:
           pathlib.Path('build/rapier-adversarial/bootstrap/request.json').write_text(json.dumps(record, indent=2) + '\n')
           PYCODE
           python tools/ci/check_ci_provider_policy.py
-          python -m unittest discover -s tools/ci -p test_rapier_adversarial.py 2>&1 | tee build/rapier-adversarial/bootstrap/evidence-reader.log
+          python -m unittest discover -s tools/ci -p 'test_rapier_adversarial*.py' 2>&1 | tee build/rapier-adversarial/bootstrap/evidence-reader.log
+          python -m unittest discover -s tools/ci -p 'test_rapier_child_memory.py' 2>&1 | tee build/rapier-adversarial/bootstrap/process-memory-reader.log
+          python godot/qualification/rapier_adversarial/flight_diagnostics_test.py 2>&1 | tee build/rapier-adversarial/bootstrap/flight-reader.log
+          python godot/qualification/rapier_adversarial/machinery_diagnostics_test.py 2>&1 | tee build/rapier-adversarial/bootstrap/machinery-reader.log
+          python godot/qualification/rapier_adversarial/test_lifecycle_memory_compare.py 2>&1 | tee build/rapier-adversarial/bootstrap/memory-reader.log
       - name: Check out the exact target without replacing the laboratory
         timeout-minutes: 3
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -328,6 +378,12 @@ jobs:
             --target-root ../target --adapter "$RAPIER_ADAPTER" \
             --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
             --output build/rapier-adversarial/smoke
+      - name: Actual Windows child-memory sensitivity
+        if: ${{ always() && steps.ready.outcome == 'success' && matrix.adapter == 'direct' }}
+        timeout-minutes: 2
+        run: |
+          python tools/ci/rapier_child_memory.py --smoke \
+            --output build/rapier-adversarial/bootstrap/process-memory-smoke.json
       # A physical FAIL must stay a failing step, while the remaining independent
       # workloads still run. Do not add continue-on-error or mask the exit code.
       - name: Complete registered workload corpus
@@ -359,6 +415,22 @@ jobs:
             --target-root ../target --adapter "$RAPIER_ADAPTER" \
             --suite soak --bodies 128 --seed 1701 --repeat 1 --timeout 600 \
             --output build/rapier-adversarial/soak
+      - name: Independent force, mass and CCD backend diagnostics
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' && matrix.adapter == 'direct' }}
+        timeout-minutes: 6
+        run: |
+          python godot/qualification/rapier_adversarial/flight_diagnostics.py \
+            --godot "$GODOT_BIN" --project-root ../target --repeat 2 \
+            --output build/rapier-adversarial/flight-diagnostics
+      - name: Independent contact and callback backend diagnostics
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' && matrix.adapter == 'direct' }}
+        timeout-minutes: 15
+        run: |
+          VERIFIED_GODOT_SHA=$(python -c "import json; d=json.load(open('build/rapier-adversarial/bootstrap/godot.json')); print(d.get('binary_sha256', d.get('console_sha256', '')))" )
+          python godot/qualification/rapier_adversarial/machinery_diagnostics.py \
+            --godot "$GODOT_BIN" --godot-sha256 "$VERIFIED_GODOT_SHA" \
+            --target-root ../target --suite all \
+            --output build/rapier-adversarial/machinery-diagnostics
       - name: Preserve original receipts, failures and partial process evidence
         if: always()
         timeout-minutes: 8
