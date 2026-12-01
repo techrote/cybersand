@@ -86,6 +86,10 @@ func installed(preserve_view: bool = false) -> void:
 	if not _prepared_experiment.is_empty():
 		experiment = {"id":str(_prepared_experiment.id),"tick":0,"running":false,"start_tick":0,"events":[],"last_event":-1}
 		_prepared_experiment = {}
+	# Installation can complete while paused, between the ordinary 150 ms HUD
+	# updates. Publish instruments from the new owner before its first draw.
+	workbench._flight_status.text = hud()
+	workbench._flight_status.visible = not workbench._flight_status.text.is_empty()
 
 
 func pilot_controls_active() -> bool:

@@ -189,3 +189,5 @@ Final recommendation must distinguish implementation, automatic qualification,
 physical qualification, experiments, partial work and absent capabilities.
 ACCEPTABLE or ACCEPTABLE WITH LIMITATIONS still leaves owner physical Windows
 acceptance and any mainline merge on HOLD.
+
+The `3b3d02f8637cc` checkpoint passes all nineteen application suites on both platforms, 263 full-host checks, all ten native runs and the original eight rendered captures. Its new live-window Lab gate finds one paused replacement chart-publication failure after 108 checks; publication remains blocked. The following correction refreshes the HUD from the newly installed owner immediately, retaining the unchanged gate. See the [retained failure and qualification boundary](../research/pixelflyers/qualification.md#live-lab-checkpoint-3b3d02).

@@ -227,3 +227,13 @@ registry repair matches the SHA-256 of the actual pinned Godot import diff.
 [The integration repair record](evidence/checkpoints/integration-bootstrap-review.json)
 retains those failures and distinguishes the prepared corrections from subsequent
 complete regression passes. Neither strict gate is relaxed.
+
+## Live Lab checkpoint: 3b3d02
+
+Source `3b3d02f8637cc2988b00f53125e26ddfac831a2b` passes all nineteen application suites on Linux and extracted Windows, with 263 full-host checks per platform, 195 input-lifecycle checks, ten native normal/sanitized runs and all 22 manifest / 21 staging unit tests. The original eight-capture Windows rendered gate also passes. The broader documentation and Linux displayed Art gates pass.
+
+The new native-window Lab gate executes 108 checks and correctly fails one: the destination chart is hidden at the paused replacement capture. Actual scripted thrust, Lab focus isolation, held-key exclusion, force/history display, paused sample deduplication, manual release-to-rearm and changed-owner recording boundaries pass. The [original failure receipt](evidence/checkpoints/3b3d02-live-reset-failure.json) retains all observations and exact artifact identity. Runtime publication is skipped; this source has no newly qualified evaluator artifact.
+
+Source review identifies a deferred installation hiding the chart between the ordinary 150 ms HUD refreshes. The following candidate refreshes the existing HUD/chart immediately from the installed owner. It does not step the paused simulation, modify the strict captured-publication checks, or reclassify the failed run as a pass. Independent complete qualification is required.
+
+The [3b3d02 earlier/later profile record](evidence/environment/3b3d02-linux-windows-native-phase-analysis.json) retains both platforms' whole and later distributions, all three Wave endpoints and exact counter partitions. The observed split is native tick 90 or 91, not a proven steady-state boundary. For stock SKYLINE, six measured Wave wall-time scopes average 59.481→6.573 ms/tick on Linux and 146.375→16.021 ms/tick on Windows across those earlier/later intervals. These scopes include dispatch and barriers; sampled native distributions remain incomplete. No algorithm treatment occurred, and cross-run timing changes are not an optimization result. The hosted live rendered history records low single-digit render FPS on Microsoft Basic Render Driver; it cannot establish owner TITAN RTX performance.
