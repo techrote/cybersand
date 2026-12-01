@@ -459,16 +459,23 @@ func use_stage_region() -> void:
 
 func _placement_controls_changed() -> void:
 	if not is_instance_valid(columns) or not is_instance_valid(rows): return
+	# Recipe bounds are reviewed separately. Keep the ordinary part's actual
+	# footprint available on its own action without presenting it as a recipe error.
+	placement_summary.visible=not recipe_toggle.button_pressed
 	var module:=_selected_module()
 	if module.is_empty():
 		placement_summary.text="Add curated templates and select a part. No native cells have changed."
-		if is_instance_valid(place_button): place_button.disabled=true
+		if is_instance_valid(place_button):
+			place_button.disabled=true
+			place_button.tooltip_text=placement_summary.text
 		return
 	var size: Vector2i=Module.transformed_size(Vector2i(module.extent[0],module.extent[1]),Module.TRANSFORMS[transform.selected])
 	var footprint:=Rect2i(Vector2i(int(origin_fields[0].value),int(origin_fields[1].value)),Vector2i(int(columns.value)*(size.x+int(gap.value))-int(gap.value),int(rows.value)*(size.y+int(gap.value))-int(gap.value)))
 	var fits:=_region().encloses(footprint)
-	placement_summary.text="Proposed footprint X%d Y%d · %d × %d cells · %d part(s) · %d declared clearance(s). %s" % [footprint.position.x,footprint.position.y,footprint.size.x,footprint.size.y,int(columns.value)*int(rows.value),module.clearances.size(),"Inside the selected region; native preview still checks materials and protection." if fits else "Outside the selected region. Move the destination or explicitly adjust the region before proposing."]
-	if is_instance_valid(place_button): place_button.disabled=not fits or authoring_busy()
+	placement_summary.text="Single-part proposal footprint X%d Y%d · %d × %d cells · %d part(s) · %d declared clearance(s). %s" % [footprint.position.x,footprint.position.y,footprint.size.x,footprint.size.y,int(columns.value)*int(rows.value),module.clearances.size(),"Inside the selected region; native preview still checks materials and protection." if fits else "Outside the selected region. Move the destination or explicitly adjust the region before proposing."]
+	if is_instance_valid(place_button):
+		place_button.disabled=not fits or authoring_busy()
+		place_button.tooltip_text=placement_summary.text
 	if not _placement_source.is_empty() and _region()!=_placement_region:
 		placement_canvas_label.text="Region controls changed. Inspect the new region before picking coordinates. The retained image is historical."
 
@@ -767,6 +774,7 @@ func _build_recipe_tools(parent: Node) -> void:
 	parent.add_child(body)
 	recipe_toggle.toggled.connect(func(value: bool) -> void:
 		body.visible=value
+		_placement_controls_changed()
 		if value: _update_assembly_recipe())
 	var row:=HFlowContainer.new()
 	body.add_child(row)
@@ -1724,6 +1732,9 @@ func _select_next_stage() -> void:
 		_last_stage=""
 		tabs.current_tab=1
 		_refresh_session()
+		# Explicit navigation reveals its destination; passive refreshes keep the
+		# owner's existing stage-list scroll position.
+		stage_list.ensure_current_is_visible()
 
 func continue_assembly() -> void:
 	if authoring_busy(): _note("Wait for native acknowledgement before choosing the next part."); return

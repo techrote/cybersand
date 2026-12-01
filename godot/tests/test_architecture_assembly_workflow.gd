@@ -51,6 +51,11 @@ func verify_first_use_controls() -> void:
 	panel.fit_assembly_anchor()
 	check(panel._region()==original_region and panel._recipe_candidate().get("ok",false),"fitting the foundation anchor preserves the allowed region and admits a complete declared arrangement")
 	check(not panel.recipe_propose_button.disabled,"fitted recipe presents the next proposal action")
+	check(not panel.placement_summary.visible and panel.place_button.tooltip_text==panel.placement_summary.text,"valid recipe review keeps the independent single-part footprint scoped to its own action")
+	panel.recipe_toggle.button_pressed=false
+	check(panel.placement_summary.visible and panel.placement_summary.text.begins_with("Single-part proposal footprint"),"closing recipe review restores the authoritative ordinary placement warning")
+	panel.recipe_toggle.button_pressed=true
+	await panel._reveal_module_control(panel.recipe_toggle)
 	await screenshot("00-default-region-recipe","First-use 1024 by 720 recipe review: the fitted complete arrangement keeps the originally selected region.")
 	panel.recipe_selector.select(1)
 	panel.recipe_selector.item_selected.emit(1)
@@ -113,6 +118,13 @@ func run_recipe(index: int) -> bool:
 			panel._select_next_stage()
 			action("Inspect next ordered stage")
 		if not check(panel.session.selected==stage_index,"next action selects the correct stage"): return false
+		if index==1 and stage_index==count-1 and panel.stage_list.visible:
+			await process_frame
+			var explicit_stage_scroll: float=panel.stage_list.get_v_scroll_bar().value
+			check(explicit_stage_scroll>0.0 and panel.stage_list.get_selected_items()==PackedInt32Array([stage_index]),"explicit Next-stage navigation reveals the later selected stage")
+			panel._refresh_session()
+			await process_frame
+			check(is_equal_approx(panel.stage_list.get_v_scroll_bar().value,explicit_stage_scroll) and panel.session.selected==stage_index,"passive refresh preserves the inspected stage and its scroll position")
 		check(not panel.stage_list.get_item_text(stage_index).begins_with("assembly-"),"ordered stage review presents a human-readable action")
 		if stage_index==count-1:
 			prefix_before_last=(await wb.capture_batch_source(region)).config.source_cells
@@ -201,7 +213,8 @@ func choose_gallery_match() -> bool:
 		var match_value: Dictionary=panel._next_part_result.matches[index]
 		if match_value.module_id=="asymmetric-cable-gallery" and match_value.source_connector=="west-deck" and match_value.candidate.placement.transform=="identity":
 			panel.next_parts.select(index)
-			panel._describe_next_part(index)
+			panel.next_parts.item_selected.emit(index)
+			panel.next_parts.ensure_current_is_visible()
 			return true
 	return check(false,"finite next-part search discovers the compatible identity gallery extension")
 
@@ -246,6 +259,7 @@ func verify_next_part_route() -> void:
 	adversarial.append({"case":"target-inspection-choices-changed","native_writes":0,"recovery":"retain newer workspace, target and destination; explicitly inspect again"})
 	await panel.review_next_part_match()
 	if not check(not panel.snap_list.get_selected_items().is_empty(),"real match review provides a selected candidate pose for the inspection challenge"): return
+	await screenshot("04-compatible-next-part","Fresh native target and an unapproved fitting library match; existing source/target/pose controls remain inspectable.")
 	var poses_before_inspection: Array=panel._snap_candidates.duplicate(true)
 	var pose_request_before_inspection: Dictionary=panel._snap_request.duplicate(true)
 	var candidate_inspection_done: Array=[false]
@@ -341,7 +355,6 @@ func verify_next_part_route() -> void:
 	check(not panel._snap_candidates.is_empty() and not panel.snap_button.disabled,"reviewed next-part suggestion fills the existing exact snap route")
 	check((await wb.capture_batch_source(region)).config.source_cells==before.config.source_cells,"match discovery and review perform zero native writes")
 	check(Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())==plan_hash,"reviewing a library match admits no construction plan")
-	await screenshot("04-compatible-next-part","Fresh native target and an unapproved fitting library match; existing source/target/pose controls remain inspectable.")
 	panel.propose_snap()
 	if not await preview_and_construct("compatible gallery continuation"): return
 	var last: Dictionary=panel.session.records.back()
