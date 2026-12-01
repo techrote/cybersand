@@ -1173,6 +1173,50 @@ vec4 apply_laboratory_finish(vec4 colour, int id, vec2 pixel, float condition) {
 	return colour;
 }
 
+// MEGAFLORA state_b is morphology, never an age or heat ramp. Only the
+// appended IDs use this projection; earlier material rows retain their finish.
+vec4 apply_megaflora_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	int bits = int(round(condition * 255.0));
+	int role = bits & 7;
+	int phase = bits >> 6;
+	vec3 rgb = vec3(100.0, 160.0, 50.0);
+	if (id <= 172) {
+		vec3 wood = vec3(105.0,69.0,44.0);
+		vec3 leaf = vec3(78.0,158.0,62.0);
+		if (id == 168) { wood=vec3(97.0,74.0,58.0); leaf=vec3(145.0,180.0,82.0); }
+		if (id == 169) { wood=vec3(88.0,79.0,65.0); leaf=vec3(48.0,125.0,113.0); }
+		if (id == 170) { wood=vec3(139.0,111.0,73.0); leaf=vec3(184.0,156.0,62.0); }
+		if (id == 171) { wood=vec3(110.0,77.0,44.0); leaf=vec3(50.0,161.0,96.0); }
+		if (id == 172) { wood=vec3(70.0,100.0,145.0); leaf=vec3(119.0,217.0,193.0); }
+		rgb = role == 5 ? leaf : wood;
+		if (role == 1) rgb *= 0.75;
+		if (role == 4) rgb += vec3(8.0);
+	} else if (id <= 179) {
+		if (id == 173) rgb=vec3(108.0,170.0,42.0);
+		if (id == 174) rgb=(role == 4 || (role == 5 && phase == 3)) ? vec3(172.0,116.0,49.0) : vec3(122.0,158.0,62.0);
+		if (id == 175) {
+			rgb=role == 5 ? vec3(69.0,137.0,58.0) : vec3(116.0,80.0,47.0);
+			if (role == 5 && cheap_hash(pixel + vec2(970.0)) > 0.96875) rgb=vec3(176.0,69.0,115.0);
+		}
+		if (id == 176) rgb=vec3(71.0,143.0,75.0);
+		if (id == 177) rgb=vec3(118.0,157.0,65.0);
+		if (id == 178) rgb=vec3(47.0,132.0,101.0);
+		if (id == 179) rgb=vec3(108.0,177.0,101.0);
+		if (role == 5) rgb.g += 12.0;
+		if (role == 1) rgb=id == 177 ? vec3(75.0,102.0,42.0) : vec3(91.0,66.0,36.0);
+	} else {
+		if (id == 180) rgb=role == 1 ? vec3(129.0,104.0,160.0) : vec3(172.0,140.0,194.0);
+		if (id == 181) rgb=(role == 2 || (role == 5 && phase == 1)) ? vec3(215.0,198.0,157.0) : role == 4 ? vec3(143.0,87.0,132.0) : vec3(209.0,98.0,166.0);
+		if (id == 182) rgb=role == 1 ? vec3(126.0,81.0,94.0) : (role == 4 || role == 5) ? vec3(255.0,176.0,138.0) : vec3(225.0,106.0,109.0);
+		if (id == 183) rgb=role == 5 ? vec3(210.0,250.0,255.0) : vec3(93.0,196.0,220.0);
+		if (id == 184) rgb=role == 5 ? vec3(197.0,244.0,147.0) : ((int(pixel.x) ^ int(pixel.y)) & 4) != 0 ? vec3(82.0,187.0,158.0) : vec3(107.0,153.0,219.0);
+		if (id == 185) rgb=(role == 4 || role == 5) ? vec3(239.0,201.0,117.0) : vec3(96.0,127.0,143.0);
+	}
+	if (role >= 6) rgb *= 0.66;
+	colour.rgb = clamp((rgb + vec3(cheap_hash(pixel + vec2(924.0)) * 12.0 - 6.0))/255.0, vec3(0.0), vec3(1.0));
+	return colour;
+}
+
 vec4 apply_material_flair(
 	vec4 colour,
 	int material_id,
@@ -1180,6 +1224,9 @@ vec4 apply_material_flair(
 	vec2 pixel,
 	float condition
 ) {
+	if (material_id >= 167 && material_id <= 185) {
+		colour = apply_megaflora_finish(colour, material_id, pixel, condition);
+	} else
 	if (material_id >= 161 && material_id <= 166) {
 		colour = apply_laboratory_finish(colour, material_id, pixel, condition);
 	} else

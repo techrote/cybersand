@@ -6,6 +6,10 @@
 #include "cybersand/material_rules.hpp"
 #include "cybersand/interaction_rules.hpp"
 #include "cybersand/material_appearance.hpp"
+#include "cybersand/megaflora.hpp"
+#include "cybersand/megaflora_woody.hpp"
+#include "cybersand/megaflora_colonies.hpp"
+#include "cybersand/megaflora_fungal.hpp"
 #include "cybersand/render_snapshot.hpp"
 
 #include "render_snapshot_internal.hpp"
@@ -1934,6 +1938,7 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
         case RuleKernel::LivingCritter:
         case RuleKernel::ArtisticMatter:
         case RuleKernel::LivingLaboratory:
+        case RuleKernel::Megaflora:
             return true;
     }
     return false;
@@ -3701,6 +3706,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 #include "world_living_kernels.inc"
 #include "material_renaissance002_artistic.inc"
 #include "material_renaissance002_living.inc"
+#include "world_megaflora.inc"
         case RuleKernel::None:
             return false;
 
@@ -5655,7 +5661,14 @@ void World::copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::
                     0xffU);
                 if (threshold >= mass) material = Material::Empty;
             }
-            const auto colour = MaterialRules::descriptor(material).rgba;
+            auto colour = MaterialRules::descriptor(material).rgba;
+            if (megaflora::is_flora(material)) {
+                const auto a=static_cast<std::uint8_t>(stored_state_a(world_x,world_y));
+                const auto b=stored_state_b(world_x,world_y);
+                if(material<=Material::LatticeTree) colour=megaflora::woody_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
+                else if(material<=Material::FloatingFern) colour=megaflora::colony_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
+                else colour=megaflora::fungal_color(material,a,b,static_cast<int>(world_x),static_cast<int>(world_y));
+            }
             const auto offset = static_cast<std::size_t>(column) * 4U;
             std::copy(colour.begin(), colour.end(), output + offset);
         }

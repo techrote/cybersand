@@ -3,6 +3,7 @@ extends SceneTree
 # Schema/provenance/admission regression, separate from native effect evidence.
 const Profiles = preload("res://scripts/material_audition_profile.gd")
 const Scenes = preload("res://scripts/workbench_material_audition_scenes.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
 var checks := 0
 var failures := 0
 
@@ -45,8 +46,8 @@ func run() -> void:
 	var unsupported := Profiles.defaults("water-viscosity")
 	unsupported.materials = [{"material_id":3,"viscosity":10}]
 	expect(not Profiles.validate_profile(unsupported,state).ok,"metadata-only Water viscosity is not exposed as live")
-	unsupported.materials = [{"material_id":167,"density":1000}]
-	expect(not Profiles.validate_profile(unsupported,state).ok,"isolated material167 cannot enter a current-scene profile")
+	unsupported.materials = [{"material_id":186,"density":1000}]
+	expect(not Profiles.validate_profile(unsupported,state).ok,"isolated material186 cannot enter a current-scene profile")
 	var fuel_cap: Dictionary = state.capabilities[0].duplicate(true)
 	fuel_cap.material_id = 132
 	fuel_cap.declared = 16
@@ -93,11 +94,17 @@ func run() -> void:
 	var original := FileAccess.get_file_as_bytes(output)
 	expect(not Profiles.save(output,unsupported,state,"Invalid trial").ok and FileAccess.get_file_as_bytes(output)==original,"failed validation preserves previous saved profile bytes")
 	DirAccess.remove_absolute(output)
+	# The retained capillary orchard has 894 input rectangles. Authored stamps
+	# and the coalesced native runs have separate existing admission limits.
+	var rectangle_limit := mini(Setup.MAX_RUNS,Setup.native_rectangle_budget())
 	for entry: Dictionary in Scenes.SCENES:
 		var built := Scenes.build(str(entry.id),PackedInt32Array([1]))
 		expect(built.get("ok",false),"ordinary authored scene validates: " + str(entry.id))
 		expect(built.setup.liquid_policy == [1],"demo preserves incoming solver family without implicit retuning: " + str(entry.id))
-		expect(built.setup.edits.size() > 10 and built.setup.edits.size() < 512,"demo construction stays finite and bounded: " + str(entry.id))
+		expect(built.setup.edits.size() > 10 and built.setup.edits.size() <= Setup.MAX_STAMPS,"demo fits the existing authored-stamp budget: " + str(entry.id))
+		var compiled := Setup.rectangles(built.setup)
+		expect(not compiled.has("error") and compiled.has("runs") and compiled.runs.size() % 5 == 0 \
+			and compiled.runs.size() <= rectangle_limit * 5,"compiled demo fits the existing Workbench/native run budget: " + str(entry.id))
 		expect(not built.setup.has("material_profile"),"scene recipe and runtime material profile remain explicit separate artifacts")
 	print("MAT_AUDITION_PROFILE: %d checks, %d failures; schema and UI-contract evidence only" % [checks,failures])
 	quit(1 if failures else 0)

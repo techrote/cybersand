@@ -188,6 +188,25 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // edge-weaver: remaining construction budget
         VisualStateSource::StateB, // memory-mesh: custom excitation/latch projection below
         VisualStateSource::StateA, // nutrient-vein: travelling resource packet
+        VisualStateSource::StateB, // broad-oak structural role
+        VisualStateSource::StateB, // spire-tree structural role
+        VisualStateSource::StateB, // blue-conifer structural role
+        VisualStateSource::StateB, // drywood-tree structural role
+        VisualStateSource::StateB, // mangrove-tree structural role
+        VisualStateSource::StateB, // lattice-tree structural role
+        VisualStateSource::StateB, // meadow-grass structural role
+        VisualStateSource::StateB, // marsh-reed structural role
+        VisualStateSource::StateB, // bramble-shrub structural role
+        VisualStateSource::StateB, // climbing-vine structural role
+        VisualStateSource::StateB, // carpet-moss structural role
+        VisualStateSource::StateB, // giant-kelp structural role
+        VisualStateSource::StateB, // floating-fern structural role
+        VisualStateSource::StateB, // myco-network structural role
+        VisualStateSource::StateB, // tower-fungus structural role
+        VisualStateSource::StateB, // fan-coral structural role
+        VisualStateSource::StateB, // prism-flora structural role
+        VisualStateSource::StateB, // weave-flora structural role
+        VisualStateSource::StateB, // lantern-bloom structural role
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(

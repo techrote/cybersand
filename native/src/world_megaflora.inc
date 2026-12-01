@@ -1,0 +1,219 @@
+// MEGAFLORA-001: local cellular morphogenesis.
+case RuleKernel::Megaflora: {
+    namespace mf = megaflora;
+    const auto bits = state_b(x,y);
+    const auto tissue = mf::role(bits);
+    auto next_bits=bits;
+    // Anchor has no parent: bit3 records that it has grown real tissue.
+    bool established=tissue==mf::Role::Anchor&&(bits&8U)!=0U;
+    unsigned energy = state_a(x,y);
+    mf::Context ctx;
+    ctx.species=material; ctx.x=static_cast<int>(x); ctx.y=static_cast<int>(y);
+    ctx.energy=static_cast<std::uint8_t>(energy);
+    ctx.cells[4]={material,static_cast<std::uint8_t>(energy),bits};
+    // One read-only local tuple per neighbour serves both support and planning.
+    // Interior reads reuse the already admitted cursor chunk. Masked cells and
+    // boundary fallbacks retain the ordinary World's visible-state semantics.
+    // All reads precede mutations; later relay reads must observe fresh writes.
+    const auto read_neighbour=[&](int dx,int dy) -> mf::Neighbour {
+        const auto nx=x+dx,ny=y+dy;
+        if(transient_obstacle_at(nx,ny)!=0U) return {Material::Wall,0,0};
+        const auto lx=cursor.source.local_x+dx,ly=cursor.source.local_y+dy;
+        if(cursor.chunk!=nullptr&&lx>=0&&ly>=0&&lx<config_.chunk_size&&ly<config_.chunk_size) {
+            const auto& cell=cursor.chunk->cells[static_cast<std::size_t>(ly)*
+                static_cast<std::size_t>(config_.chunk_size)+static_cast<std::size_t>(lx)];
+            const mf::Neighbour result{cell.material_value(),static_cast<std::uint8_t>(cell.state_a_value()),cell.state_b_value()};
+#if defined(CYBERSAND_VERIFY_LOCAL_NEIGHBOUR)
+            if(result.material!=cursor.visible(nx,ny)||result.energy!=static_cast<std::uint8_t>(state_a(nx,ny))||
+               result.state!=state_b(nx,ny)) std::terminate();
+#endif
+            return result;
+        }
+        return {cursor.visible(nx,ny),static_cast<std::uint8_t>(state_a(nx,ny)),state_b(nx,ny)};
+    };
+    bool hot=false, chemical=false, moist=false, inhibited=false, anchored=false, rooted=false;
+    for (const auto offset : kMooreNeighbours) {
+        auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
+        neighbour=read_neighbour(offset.x,offset.y);
+        const auto m=neighbour.material;
+        hot=hot||is_hot(m);
+        chemical=chemical||m==Material::Acid||m==Material::ToxicSludge;
+        moist=moist||mf::wet(m); inhibited=inhibited||m==Material::InhibitorCell;
+        const auto neighbour_bits=neighbour.state;
+        rooted=rooted||(mf::is_flora(m)&&mf::role(neighbour_bits)==mf::Role::Root&&
+            mf::parent(neighbour_bits)==mf::direction(-offset.x,-offset.y));
+        if(tissue==mf::Role::Anchor&&mf::is_flora(m)&&mf::role(neighbour_bits)!=mf::Role::Anchor&&
+            mf::parent(neighbour_bits)==mf::direction(-offset.x,-offset.y)) established=true;
+        const auto s=MaterialRules::descriptor(m).state;
+        const bool depleted=m==Material::Wood&&neighbour.energy==255U;
+        anchored=anchored||(!mf::is_flora(m)&&m!=Material::Empty&&m!=Material::Dust&&!depleted&&
+            (s==MaterialState::Solid||s==MaterialState::Powder));
+    }
+    if(established) next_bits=mf::encode(mf::Role::Anchor,1,mf::phase(bits));
+    const bool aquatic=material==Material::GiantKelp||material==Material::FloatingFern||material==Material::FanCoral;
+    bool parent_masked=false;
+    if(tissue!=mf::Role::Anchor) {
+        const auto p=mf::parent(bits);
+        parent_masked=transient_obstacle_at(x+mf::kDx[p],y+mf::kDy[p])!=0U;
+        const auto pm=cursor.visible(x+mf::kDx[p],y+mf::kDy[p]);
+        if(!parent_masked&&!mf::is_flora(pm)) {
+            if(tissue==mf::Role::Root && anchored && energy>=8U)
+                return write_kernel_cell(x,y,material,static_cast<std::uint16_t>(energy-8U),
+                    mf::encode(mf::Role::Anchor,1,mf::phase(bits)),effects);
+            const bool timber=tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Twig;
+            return write_kernel_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
+        }
+    }
+    if(hot||chemical) {
+        if(!(hot&&moist&&!chemical?temporal_lane_due(16U,212U):contact_chemistry_due)) {
+            keep_cell_active(x,y,effects); return false;
+        }
+        return write_kernel_cell(x,y,chemical?Material::Dust:Material::Fire,chemical?0U:24U,0,effects);
+    }
+    // A masked parent suspends support/growth observation, but cannot shield an
+    // exposed child from that child's own visible Fire or chemical contact.
+    if(parent_masked) return false;
+    // Exact child roots keep an established crown attached after root growth
+    // replaces the adjacent soil. Support is directed toward root descendants,
+    // never back through a parent. Exhausted unsupported root tips retire and
+    // wake their parents, so excavating all terrain cannot leave a root cycle
+    // acting as a permanent floating anchor. Funded tips may explore first.
+    if(tissue==mf::Role::Anchor&&!(anchored||rooted||(aquatic&&moist))) {
+        if(established) return write_kernel_cell(x,y,
+            material<=Material::LatticeTree?Material::Wood:Material::Dust,
+            material<=Material::LatticeTree?255U:0U,0,effects);
+        return false;
+    }
+    if(inhibited) return false;
+    // The establishment marker cannot alter a seed's morphology heading.
+    ctx.state=tissue==mf::Role::Anchor?mf::encode(tissue,0,mf::phase(bits)):bits;
+    mf::Plan plan;
+    if(material<=Material::LatticeTree) plan=mf::woody_plan(ctx);
+    else if(material<=Material::FloatingFern) plan=mf::colony_plan(ctx);
+    else plan=mf::fungal_plan(ctx);
+    if(tissue==mf::Role::Root&&!anchored&&!rooted&&!(aquatic&&moist)) {
+        // A nonempty plan can still be completely blocked. Retaining a funded
+        // root merely because it proposes occupied ports creates a permanent
+        // floating support after excavation. Only a real root outlet lets an
+        // unsupported tip spend its finite reserve seeking terrain.
+        bool root_outlet=false;
+        for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size();++i) {
+            const auto& bud=plan.buds[i];
+            if(bud.role!=mf::Role::Root||(bud.dx==0&&bud.dy==0)||
+               bud.dx< -1||bud.dx>1||bud.dy< -1||bud.dy>1) continue;
+            const auto target=ctx.at(bud.dx,bud.dy).material;
+            root_outlet=root_outlet||target==Material::Empty||mf::soil_credit(target)!=0U;
+        }
+        if(energy<=8U||!root_outlet)
+            return write_kernel_cell(x,y,Material::Dust,0,0,effects);
+    }
+    bool changed=false;
+    // Receiver-owned uptake respects local inhibition and exact donor debit.
+    if(energy<=63U && (tissue==mf::Role::Root || plan.count!=0U)) for(const auto offset:kMooreNeighbours) {
+        const auto tx=x+offset.x,ty=y+offset.y;
+        const auto m=cursor.visible(tx,ty);
+        if(m==Material::NanoFeed) {
+            if(write_kernel_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
+                energy+=192U; changed=true; break;
+            }
+        } else if(m==Material::NutrientVein && state_a(tx,ty)!=0U) {
+            const auto amount=std::min<unsigned>(32U,state_a(tx,ty));
+            if(write_kernel_cell(tx,ty,m,static_cast<std::uint16_t>(state_a(tx,ty)-amount),state_b(tx,ty),effects)) {
+                energy+=amount; changed=true; break;
+            }
+        } else if((material==Material::MycoNetwork||material==Material::TowerFungus)&&
+                  (m==Material::Wood||m==Material::CharredTimber||m==Material::Driftwood)&&state_a(tx,ty)!=255U) {
+            if(write_kernel_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
+                energy+=48U; changed=true; break;
+            }
+        }
+    }
+    // Four local proposals; zero-weight buds are paid terminal structure.
+    for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size()&&energy!=0U;++i) {
+        const auto& bud=plan.buds[i];
+        if((bud.dx==0&&bud.dy==0)||bud.dx< -1||bud.dx>1||bud.dy< -1||bud.dy>1) continue;
+        const auto tx=x+bud.dx,ty=y+bud.dy;
+        auto target=cursor.visible(tx,ty);
+        const unsigned credit=bud.role==mf::Role::Root?mf::soil_credit(target):0U;
+        if(plan.aquatic&&target==Material::Water) {
+            // Existing whole-tuple transport preserves Water state and optional
+            // backend data. Full sealed pools without a local vacancy refuse.
+            for(const auto offset:kMooreNeighbours) {
+                const auto vx=x+offset.x,vy=y+offset.y;
+                if((vx==tx&&vy==ty)||cursor.visible(vx,vy)!=Material::Empty) continue;
+                const auto* destination=find_chunk(address(vx,vy).chunk);
+                if(destination==nullptr || (temperature(tx,ty)!=config_.ambient_temperature &&
+                    destination->temperatures==nullptr)) continue;
+                move_cell(tx,ty,vx,vy,false,effects);
+                changed=cursor.visible(tx,ty)==Material::Empty||changed;
+                break;
+            }
+            target=cursor.visible(tx,ty);
+        }
+        // Wood differentiates through its own young canopy. Leaves can race
+        // into a leader's next cell; letting them permanently stop that leader
+        // produces stunted saplings. The generated woody hierarchy never has
+        // a Twig/Foliage ancestor of a Stem/Branch, so this reparenting cannot
+        // introduce a cycle. Root/Anchor/competitor cells are never replaced.
+        const auto target_bits=state_b(tx,ty);
+        const auto target_role=mf::role(target_bits);
+        const auto parent_direction=mf::parent(bits);
+        const bool own_young_canopy=material<=Material::LatticeTree&&target==material&&
+            (tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Anchor)&&
+            (bud.role==mf::Role::Stem||bud.role==mf::Role::Branch)&&
+            (tissue==mf::Role::Anchor||!(bud.dx==mf::kDx[parent_direction]&&bud.dy==mf::kDy[parent_direction]))&&
+            (target_role==mf::Role::Foliage||target_role==mf::Role::Twig||
+             (bud.role==mf::Role::Stem&&target_role==mf::Role::Branch&&mf::phase(target_bits)==3U));
+        const unsigned carried=own_young_canopy?state_a(tx,ty):0U;
+        if(target!=Material::Empty&&credit==0U&&!own_young_canopy) continue;
+        const auto child=bud.species==Material::Empty?material:bud.species;
+        if(!mf::is_flora(child)) continue;
+        const auto bootstrap=bud.role==mf::Role::Root&&credit==0U?std::min<unsigned>(16U,energy-1U):0U;
+        if(write_kernel_cell(tx,ty,child,static_cast<std::uint16_t>(credit+bootstrap+carried),
+            mf::encode(bud.role,mf::direction(-bud.dx,-bud.dy),bud.phase),effects)) {
+            energy-=1U+bootstrap; changed=true;
+            if(tissue==mf::Role::Anchor) next_bits=mf::encode(tissue,1,mf::phase(bits));
+        }
+    }
+    unsigned total_weight=0;
+    std::array<bool,4> eligible{};
+    for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size();++i) {
+        const auto& bud=plan.buds[i]; const auto tx=x+bud.dx,ty=y+bud.dy;
+        const auto m=cursor.visible(tx,ty); const auto b=state_b(tx,ty);
+        eligible[i]=bud.weight!=0U&&bud.role!=mf::Role::Root&&mf::is_flora(m)&&
+            mf::role(b)==bud.role&&mf::phase(b)==bud.phase&&
+            m==(bud.species==Material::Empty?material:bud.species)&&
+            mf::role(b)!=mf::Role::Anchor&&mf::parent(b)==mf::direction(-bud.dx,-bud.dy)&&state_a(tx,ty)==0U;
+        if(eligible[i]) total_weight+=bud.weight;
+    }
+    const auto available=tissue==mf::Role::Root?(energy>8U?(energy-8U)/2U:0U):energy;
+    unsigned routed=0;
+    for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size()&&routed<available;++i) {
+        if(!eligible[i]||total_weight==0U) continue;
+        const auto& bud=plan.buds[i]; const auto tx=x+bud.dx,ty=y+bud.dy;
+        const auto old=state_a(tx,ty);
+        const auto share=std::max<unsigned>(1U,available*bud.weight/total_weight);
+        // Refill an empty downstream packet, rather than parking 255 credits
+        // in each blocked branch. Every refused credit stays with its donor.
+        const auto amount=std::min({available-routed,16U,share});
+        if(amount!=0U&&write_kernel_cell(tx,ty,cursor.visible(tx,ty),
+            static_cast<std::uint16_t>(old+amount),state_b(tx,ty),effects)) {
+            energy-=amount; routed+=amount; changed=true;
+        }
+    }
+    if(tissue==mf::Role::Root && energy>8U) {
+        // Eight finite credits stay as a coppicing reserve; blocked tissue sleeps.
+        const auto p=mf::parent(bits); const auto px=x+mf::kDx[p],py=y+mf::kDy[p];
+        const auto pm=cursor.visible(px,py);
+        if(mf::is_flora(pm)) {
+            const auto old=state_a(px,py);
+            const auto amount=std::min<unsigned>(energy-8U,old<96U?96U-old:0U);
+            if(amount!=0U&&write_kernel_cell(px,py,pm,static_cast<std::uint16_t>(old+amount),state_b(px,py),effects)) {
+                energy-=amount; changed=true;
+            }
+        }
+    }
+    if(energy!=state_a(x,y)||next_bits!=bits) changed=write_kernel_cell(x,y,material,
+        static_cast<std::uint16_t>(energy),next_bits,effects)||changed;
+    return changed;
+}

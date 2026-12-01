@@ -18,9 +18,11 @@ ROOT = Path(__file__).resolve().parents[2]
 VECTORS = ROOT / "docs/reference/liquid-run-receipt-vectors.json"
 NATIVE = ROOT / "native/tests/liquid_run_receipt_vectors.inc"
 RENAISSANCE_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance-vectors.json"
-CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance002-vectors.json"
+LABORATORY_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance002-vectors.json"
+CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-megaflora-vectors.json"
 RENAISSANCE_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance_vectors.inc"
-CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance002_vectors.inc"
+LABORATORY_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance002_vectors.inc"
+CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_megaflora_vectors.inc"
 CASES = ("controlled_native_scope", "exploratory", "caller_claims", "selected_region",
          "pressure_state_extension", "normalized_bound", "refused_attempt")
 LIQUIDS = ((3, 1), (8, 2), (12, 2), (16, 2), (20, 2), (21, 2), (24, 2),
@@ -100,8 +102,8 @@ RENAISSANCE_IDENTITY = {'catalogue_digest': 'e841ef5cf527d3069711b69314738334515
  'matrix_file_sha256': '77fa9b7ae98176d73da11a2ee0d699ff0172be43fd3a2a601adff32853fba4b4'}
 RENAISSANCE_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-renaissance-vectors.json': '4674cdfe1b0edd8739d3296655816a1c1e3235699f88ff378299c67d67285ef4',
  'native/tests/liquid_run_receipt_renaissance_vectors.inc': '5cd8a6fbb09a9e1b642dfe795959267aa44048b90138d30ca9518803455c1980'}
-CURRENT_LIQUIDS = RENAISSANCE_LIQUIDS + ((161, 2),)
-CURRENT_PHYSICAL_FACTS = {'binary_sha256': '967c37753f398c88d1b841f1164bee0ca50e4a966da44fb1535d743dbbfc709e',
+LABORATORY_LIQUIDS = RENAISSANCE_LIQUIDS + ((161, 2),)
+LABORATORY_PHYSICAL_FACTS = {'binary_sha256': '967c37753f398c88d1b841f1164bee0ca50e4a966da44fb1535d743dbbfc709e',
  'capture_facts_sha256': 'a9b6342d061d35cf7b6044daf956fc71d4c0a7f2b74b3a65ad7358a51cb4f38c',
  'captured_date': '2026-11-30',
  'compiler': 'GCC 14.2.0 (Debian 14.2.0-19), -O1 C++20',
@@ -122,6 +124,35 @@ CURRENT_PHYSICAL_FACTS = {'binary_sha256': '967c37753f398c88d1b841f1164bee0ca50e
  'source_base': 'b9f3e0f579a63b286a9cbf77968578debb0988c0',
  'source_status': 'MATERIAL-RENAISSANCE-002 working-source capture; exact '
                   'inputs authenticated by native_input_manifest_sha256'}
+
+
+# The #823 generation remains frozen; landscape flora adds no liquid identity.
+LABORATORY_IDENTITY = {'catalogue_digest': '762f1f670e865afb14fbe1bb3d39a6d2a3935b66c4748f5845ee124d576de9b8',
+ 'capability_matrix_digest': 'ed3dfdf861a2ab721bb329851eac2dbd1a9f88b0d2097b87beeaeab2e7368c14',
+ 'catalogue_source_sha256': {'native/include/cybersand/material.hpp': '58f073bc0d4c654c7e9945002534720086090f0ac48f4cb7cfa6473ffe873fd4',
+                             'native/include/cybersand/interaction_rules.hpp': 'aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5'},
+ 'matrix_file_sha256': 'ebd4657b54f42f56b8a25da6c6da6b53644ebb161583a53dc1100057b5ca8e58'}
+LABORATORY_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-renaissance002-vectors.json': '100828667411ac1beec44d6925ff7565df09074d241ab4e4552949e45ff3eec6',
+ 'native/tests/liquid_run_receipt_renaissance002_vectors.inc': '9dbe47456c8b565c048b74d8f619b6d6c78c2627811b9d82c8b6323ad89914df'}
+CURRENT_LIQUIDS = LABORATORY_LIQUIDS
+CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-01',
+ 'platform': 'Linux x86_64',
+ 'compiler': 'g++ (Debian 14.2.0-19) 14.2.0, -O2 C++20; source-matched final World and support objects',
+ 'binary_sha256': '1592cb07df2acddac9dc3a783fe607bd2281abd92c053bfcce96ca4ae85b8de1',
+ 'capture_facts_sha256': '016028804d115f84c93f1ab48d763e8d68ac7d3851407b241a1e50f69965308f',
+ 'native_input_manifest_sha256': '6309f6cbdd9a0b753ae5ddb15089a16a9b8e527a57c9b1a06bc5cddeb8d485fb',
+ 'fixture_source_path': 'native/tests/liquid_run_receipt_facts_probe.cpp',
+ 'fixture_source_sha256': 'd866b116365590d32b7751b33438a3392225f23efcf1b2dae2d4e871fdce5ea9',
+ 'source_commit': '3fe916bd53f6bb1dd14254d8f9583be878498e06',
+ 'hash_version': 2,
+ 'hashes': {'empty': 9135981191628452532,
+            'selected': 18089295322736675543,
+            'pressure': 15641646826887013458,
+            'normalized': 15626805855661448898},
+ 'qualification': 'Four freshly measured native physical hashes with unchanged explicit cell/a/b/temperature, '
+                  'quantity, transport and sixteen-liquid assertions. Local cloud Linux source capture, not '
+                  'Windows, owner physical acceptance, or published-runtime proof. Native receipt bytes do not '
+                  'supply Python encoding expectations.'}
 
 def p(fmt, *values):
     return struct.pack("<" + fmt, *values)
@@ -357,8 +388,8 @@ def render_renaissance(identity):
     return json.dumps(document, indent=1) + "\n", native_text
 
 
-def render_current(identity):
-    document_text, pairs = render(identity, CURRENT_LIQUIDS, CURRENT_PHYSICAL_FACTS)
+def render_laboratory(identity):
+    document_text, pairs = render(identity, LABORATORY_LIQUIDS, LABORATORY_PHYSICAL_FACTS)
     document = json.loads(document_text)
     document["schema"] = 3  # Oracle envelope only; native receipt encoding stays v1.
     document["generation"] = "MATERIAL-RENAISSANCE-002"
@@ -381,6 +412,31 @@ def render_current(identity):
     native_text += "};\n"
     return json.dumps(document, indent=1) + "\n", native_text
 
+def render_current(identity):
+    document_text, pairs = render(identity, CURRENT_LIQUIDS, CURRENT_PHYSICAL_FACTS)
+    document = json.loads(document_text)
+    document["schema"] = 4  # Oracle envelope only; native receipt encoding stays v1.
+    document["generation"] = "MEGAFLORA-001"
+    document["historical_artifact_sha256"] = HISTORICAL_ARTIFACT_SHA256
+    document["renaissance_artifact_sha256"] = RENAISSANCE_ARTIFACT_SHA256
+    document["laboratory_artifact_sha256"] = LABORATORY_ARTIFACT_SHA256
+    native_text = "// Generated by tools/lcb/liquid_run_receipt_contract.py --write; do not edit.\n"
+    native_text += "// Current-source oracle: docs/reference/liquid-run-receipt-megaflora-vectors.json\n"
+    native_text += "static constexpr std::pair<std::string_view,std::string_view> kMegafloraReceiptVectors[]{\n"
+    native_text += "\n".join(pairs.splitlines()[2:]) + "\n};\n"
+    native_text += "// Historical source requests are refusal controls, not current defaults.\n"
+    for name, prior, liquids in (
+            ("Historical", HISTORICAL_IDENTITY, LIQUIDS),
+            ("Renaissance", RENAISSANCE_IDENTITY, RENAISSANCE_LIQUIDS),
+            ("Laboratory", LABORATORY_IDENTITY, LABORATORY_LIQUIDS)):
+        native_text += f"static constexpr std::int32_t k{name}ReceiptDefaultRequest[]{{\n"
+        request = policy_request(prior, liquids=liquids)
+        for start in range(0, len(request), 8):
+            native_text += "    " + ", ".join(str(value) for value in request[start:start + 8]) + ",\n"
+        native_text += "};\n"
+    return json.dumps(document, indent=1) + "\n", native_text
+
+
 
 def historical_errors():
     errors = []
@@ -398,6 +454,13 @@ def historical_errors():
     for path, expected in zip((RENAISSANCE_VECTORS, RENAISSANCE_NATIVE), render_renaissance(RENAISSANCE_IDENTITY)):
         if not path.exists() or path.read_text(encoding="utf-8") != expected:
             errors.append(f"#813 independent encoding differs: {path.relative_to(ROOT)}")
+    for relative, digest in LABORATORY_ARTIFACT_SHA256.items():
+        path = ROOT / relative
+        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            errors.append(f"frozen #823 receipt artifact changed: {relative}")
+    for path, expected in zip((LABORATORY_VECTORS, LABORATORY_NATIVE), render_laboratory(LABORATORY_IDENTITY)):
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            errors.append(f"#823 independent encoding differs: {path.relative_to(ROOT)}")
     return errors
 
 
@@ -446,7 +509,7 @@ def main():
             elif not path.exists() or path.read_text(encoding="utf-8") != value:
                 print(f"stale current receipt artifact: {path.relative_to(ROOT)}", file=sys.stderr)
                 return 1
-    print(f"liquid run receipts: {len(CASES)} frozen historical vectors match" +
+    print(f"liquid run receipts: {3 * len(CASES)} frozen historical vectors match" +
           (f"; {len(CASES)} current vectors {'written' if args.write else 'match'}" if args.scope != "historical" else "") +
           ("; native bytes match" if args.native_dir else ""))
     return 0

@@ -198,10 +198,12 @@ def _current_fallback_facts(root: Path, count: int) -> dict:
         r"^const ([A-Z][A-Z0-9_]*): int = ([0-9]+)\s*$",
         cell.split("const FIRST_BUILDING_MATERIAL:", 1)[0], re.M)
         if name not in {"WORLD_WIDTH", "WORLD_HEIGHT", "LAST_BUILDING_MATERIAL",
-                        "FIRST_RENAISSANCE_MATERIAL", "FIRST_LABORATORY_MATERIAL"})
-    if (len(identities) != count - 1 or set(identities.values()) != set(range(count)) - {10}
+                        "FIRST_RENAISSANCE_MATERIAL", "FIRST_LABORATORY_MATERIAL", "FIRST_MEGAFLORA_MATERIAL"})
+    if (count not in (167, 186)
+            or len(identities) != count - 1 or set(identities.values()) != set(range(count)) - {10}
             or constants.get("LAST_MATERIAL") != count - 1 or constants.get("LAST_BUILDING_MATERIAL") != 131
-            or constants.get("FIRST_RENAISSANCE_MATERIAL") != 132 or constants.get("FIRST_LABORATORY_MATERIAL") != 161):
+            or constants.get("FIRST_RENAISSANCE_MATERIAL") != 132 or constants.get("FIRST_LABORATORY_MATERIAL") != 161
+            or constants.get("FIRST_MEGAFLORA_MATERIAL") != (167 if count == 186 else None)):
         raise ParityError("current fallback: identities must retain Invalid10 and exact append-only bounds")
     density = [0] * 256
     body = compatibility._function(cell, "_material_density")
@@ -312,7 +314,9 @@ def check(root: Path = ROOT, *, source: Path | None = None, candidate: Path | No
     authored = read_json(source.read_text(encoding="utf-8"), str(source))
     if not isinstance(authored, dict) or "native" not in authored:
         raise ParityError(f"{source}#/: expected an authored object with /native")
-    compare({"schema_id": "cybersand.material-catalogue.shadow", "schema_version": 3, "scope": "current-shadow"},
+    successor = protected.get("identity_successor") or {}
+    admitted_schema = 4 if successor.get("to_schema") == 4 else 3
+    compare({"schema_id": "cybersand.material-catalogue.shadow", "schema_version": admitted_schema, "scope": "current-shadow"},
             {key: value for key, value in authored.items() if key != "native"}, str(source))
     if not candidate.is_file():
         raise ParityError(f"{candidate}: missing shadow header; run the compiler explicitly")
@@ -428,7 +432,7 @@ def _report_output(path: Path, root: Path, *, source: Path | None = None,
                 Path("tools/material_catalogue/check_native_parity.py"),
                 Path("tools/material_catalogue/compatibility.py"),
                 Path("tools/material_catalogue/compiler.py"),
-                *map(Path, compatibility.LABORATORY_SOURCE_ROLES),
+                *map(Path, compatibility.MEGAFLORA_SOURCE_ROLES),
                 *map(Path, compatibility.NATIVE_CAPABILITY_INPUTS),
             ))
             protected.update((repository / CANDIDATE).with_name(name).resolve() for name in (

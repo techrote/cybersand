@@ -835,7 +835,7 @@ func run() -> void:
 		expect(false,"Matching rebuilt native inspector is required: " + str(panel.catalogue.error))
 		finish()
 		return
-	expect(panel.catalogue.materials.size() == 167,"All 167 stable native slots are visible")
+	expect(panel.catalogue.materials.size() == 186,"All 186 stable native slots are visible")
 	for id: int in [3,2,21,36,10]:
 		if not search_select(id): continue
 		expect(panel._property_tree.get_root() != null and panel._property_tree.get_root().get_child_count() >= 10,
@@ -858,7 +858,7 @@ func run() -> void:
 	if not await authoring("New powder (definition test only)"):
 		finish()
 		return
-	expect(panel.candidate_state == "Draft" and panel.candidate.target_id == 167,"Create uses isolated candidate identity and Draft status")
+	expect(panel.candidate_state == "Draft" and panel.candidate.target_id == 186,"Create uses isolated candidate identity and Draft status")
 	expect(panel._hard.disabled and not panel._hard.button_pressed,"Synthetic powder has explicit non-hard capability")
 	panel._fields.density.value = 1437
 	panel._colour.color = Color8(210,90,180,255)
@@ -902,7 +902,7 @@ func run() -> void:
 		return
 	var compiled: Dictionary = panel.last_backend_result
 	expect(panel.candidate_state.begins_with("Compiled/tested"),"Compiled status requires executed C++ receipt")
-	expect(not compiled.runtime_active and compiled.receipt.observed.candidate_material.id == 167,
+	expect(not compiled.runtime_active and compiled.receipt.observed.candidate_material.id == 186,
 		"Actual compiled synthetic descriptor remains separate from runtime activation")
 	expect(compiled.receipt.observed.candidate_material.density == 1440 and panel.candidate.descriptor.density == 1440 and not compiled.receipt.observed.candidate_material.hard_surface,
 		"Immediate Compile commits the displayed density before capturing request data or revision")
@@ -928,7 +928,7 @@ func run() -> void:
 	var published_receipt: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(bundle.path_join("native-receipt.json")))
 	expect(published_receipt.candidate_digest == exported_digest and published_receipt.observed.production_registry_unchanged,
 		"Published native receipt binds the exported candidate while preserving production identities")
-	var export_path: String = output_directory.path_join("powder-167.json")
+	var export_path: String = output_directory.path_join("powder-186.json")
 	if not await selected_file("Save material preset…",export_path):
 		finish()
 		return

@@ -19,8 +19,16 @@ class LiquidReceiptSuccessor(unittest.TestCase):
             self.assertEqual(hashlib.sha256((contract.ROOT / relative).read_bytes()).hexdigest(), digest)
         for relative, digest in contract.RENAISSANCE_ARTIFACT_SHA256.items():
             self.assertEqual(hashlib.sha256((contract.ROOT / relative).read_bytes()).hexdigest(), digest)
+        for relative, digest in contract.LABORATORY_ARTIFACT_SHA256.items():
+            self.assertEqual(hashlib.sha256((contract.ROOT / relative).read_bytes()).hexdigest(), digest)
         self.assertEqual(len(contract.RENAISSANCE_LIQUIDS), 15)
         self.assertEqual(contract.RENAISSANCE_PHYSICAL_FACTS["hashes"]["empty"], 13301273069652934230)
+        self.assertEqual(len(contract.LABORATORY_LIQUIDS), 16)
+        self.assertEqual(contract.LABORATORY_PHYSICAL_FACTS["hashes"]["empty"], 9384576763624273445)
+        self.assertEqual(contract.LABORATORY_VECTORS.read_text(),
+                         contract.render_laboratory(contract.LABORATORY_IDENTITY)[0])
+        self.assertEqual(contract.LABORATORY_NATIVE.read_text(),
+                         contract.render_laboratory(contract.LABORATORY_IDENTITY)[1])
 
     def test_current_artifacts_bind_explicit_successor_and_unchanged_transport(self):
         identity = contract.current_identities()
@@ -28,7 +36,10 @@ class LiquidReceiptSuccessor(unittest.TestCase):
         self.assertEqual(contract.CURRENT_VECTORS.read_text(), expected[0])
         self.assertEqual(contract.CURRENT_NATIVE.read_text(), expected[1])
         document = json.loads(expected[0])
-        self.assertEqual(document["generation"], "MATERIAL-RENAISSANCE-002")
+        self.assertEqual(document["generation"], "MEGAFLORA-001")
+        self.assertEqual(document["schema"], 4)
+        self.assertEqual(document["laboratory_artifact_sha256"], contract.LABORATORY_ARTIFACT_SHA256)
+        self.assertEqual(contract.CURRENT_LIQUIDS, contract.LABORATORY_LIQUIDS)
         self.assertEqual(document["fixture_inputs"]["liquids"][-5:], [[135, 2], [142, 2], [144, 2], [149, 2], [161, 2]])
         self.assertEqual(document["fixture_inputs"]["config"]["transport"]["materials"], 81)
         self.assertEqual(len(contract.policy_request(identity, liquids=contract.CURRENT_LIQUIDS)), 70)
@@ -39,6 +50,10 @@ class LiquidReceiptSuccessor(unittest.TestCase):
                                                    contract.CURRENT_PHYSICAL_FACTS))
             self.assertNotEqual(contract.canonical(name, contract.RENAISSANCE_IDENTITY,
                                                    contract.RENAISSANCE_LIQUIDS, contract.RENAISSANCE_PHYSICAL_FACTS),
+                                contract.canonical(name, identity, contract.CURRENT_LIQUIDS,
+                                                   contract.CURRENT_PHYSICAL_FACTS))
+            self.assertNotEqual(contract.canonical(name, contract.LABORATORY_IDENTITY,
+                                                   contract.LABORATORY_LIQUIDS, contract.LABORATORY_PHYSICAL_FACTS),
                                 contract.canonical(name, identity, contract.CURRENT_LIQUIDS,
                                                    contract.CURRENT_PHYSICAL_FACTS))
 
@@ -55,6 +70,9 @@ class LiquidReceiptSuccessor(unittest.TestCase):
             self.write_vectors(directory, identity, contract.CURRENT_LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
             self.assertIsNone(check())
             self.write_vectors(directory, contract.HISTORICAL_IDENTITY, contract.LIQUIDS, contract.PHYSICAL_FACTS)
+            self.assertIn("complete bytes differ", check())
+            self.write_vectors(directory, contract.LABORATORY_IDENTITY,
+                               contract.LABORATORY_LIQUIDS, contract.LABORATORY_PHYSICAL_FACTS)
             self.assertIn("complete bytes differ", check())
             self.write_vectors(directory, identity, contract.CURRENT_LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
             target = directory / (contract.CASES[0] + ".bin")

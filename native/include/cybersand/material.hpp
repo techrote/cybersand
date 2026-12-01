@@ -183,6 +183,26 @@ enum class Material : std::uint8_t {
     EdgeWeaver = 164,
     MemoryMesh = 165,
     NutrientVein = 166,
+    // MEGAFLORA-001: append-only cellular species; role is in state_b.
+    BroadOak = 167,
+    SpireTree = 168,
+    BlueConifer = 169,
+    DrywoodTree = 170,
+    MangroveTree = 171,
+    LatticeTree = 172,
+    MeadowGrass = 173,
+    MarshReed = 174,
+    BrambleShrub = 175,
+    ClimbingVine = 176,
+    CarpetMoss = 177,
+    GiantKelp = 178,
+    FloatingFern = 179,
+    MycoNetwork = 180,
+    TowerFungus = 181,
+    FanCoral = 182,
+    PrismFlora = 183,
+    WeaveFlora = 184,
+    LanternBloom = 185,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -228,6 +248,7 @@ enum class RuleKernel : std::uint8_t {
     LivingCritter,
     ArtisticMatter,
     LivingLaboratory,
+    Megaflora,
 };
 
 // Density exchange is directional and opt-in. A falling material may displace
@@ -270,7 +291,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 167> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 186> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -615,6 +636,44 @@ inline constexpr std::array<MaterialDefinition, 167> kMaterialDefinitions{{
      RuleKernel::LivingLaboratory, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"nutrient-vein", MaterialState::Solid, 540, {69, 144, 103, 255}, false, true, true,
      RuleKernel::LivingLaboratory, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"broad-oak", MaterialState::Solid, 600, {81,153,70,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"spire-tree", MaterialState::Solid, 600, {112,173,103,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"blue-conifer", MaterialState::Solid, 600, {63,142,156,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"drywood-tree", MaterialState::Solid, 600, {160,134,85,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"mangrove-tree", MaterialState::Solid, 600, {66,149,94,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lattice-tree", MaterialState::Solid, 600, {102,217,171,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"meadow-grass", MaterialState::Solid, 600, {132,187,65,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"marsh-reed", MaterialState::Solid, 600, {169,185,93,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"bramble-shrub", MaterialState::Solid, 600, {111,152,71,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"climbing-vine", MaterialState::Solid, 600, {94,176,89,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"carpet-moss", MaterialState::Solid, 600, {99,162,71,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"giant-kelp", MaterialState::Solid, 600, {50,175,160,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"floating-fern", MaterialState::Solid, 600, {100,192,120,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"myco-network", MaterialState::Solid, 600, {196,162,217,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"tower-fungus", MaterialState::Solid, 600, {211,124,171,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"fan-coral", MaterialState::Solid, 600, {240,143,120,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"prism-flora", MaterialState::Solid, 600, {126,211,243,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"weave-flora", MaterialState::Solid, 600, {102,240,192,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lantern-bloom", MaterialState::Solid, 600, {245,194,93,255}, false, true, true,
+     RuleKernel::Megaflora, 224, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -627,7 +686,7 @@ inline constexpr std::array<MaterialDefinition, 167> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::NutrientVein;
+inline constexpr Material kLastMaterial = Material::LanternBloom;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

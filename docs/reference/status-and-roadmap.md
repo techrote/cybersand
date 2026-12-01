@@ -10,6 +10,10 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Megaflora — landscape-scale candidate
+
+[MEGAFLORA-001 mission and original outcomes](../operations/megaflora/mission.md) owns the Draft/HOLD extension on [PR #827](https://github.com/techrote/cybersand/pull/827), stacked on #823. Nineteen candidate species at IDs 167–185 add local root/wood/canopy roles, finite resource transfer and support loss using existing cell storage; catalogue schema 4 has 186 allocated slots. Checkpoint `c2b78668` passed hosted Linux/Windows native suites, 34 Linux scale cases and the source-matched graphical application (932 checks, twenty early-growth frames). Refined runtime `3fe916bd` now passes clean Linux/Windows native qualification (35/24 scale cases) and the grown-stage graphical campaign (949 application checks, 2,484 recipe checks, twenty verified frames). Final implementation `b40ed58e` also passes both native platforms and the complete eighteen-process current-consumer application campaign; documentation passes on its recorded PR-merge checkout with identical protected flora inputs. [Exact cloud costs and limitations](../operations/megaflora/cloud-qualification.md) include 19.43 native ticks/s for the 8192-wide active forest and poor software-rendered frame cadence. The 8192-wide active forest remains costly; the original #813 sparse-rest failure remains unresolved. The owner's positive #813 evaluation supports the direction and does not waive that limit. There is no physical Windows evaluation in this mission. Predecessor sections retain their original source scope.
+
 ## Material Renaissance 002 — experimental successor
 
 [Mission and dispositions](../operations/material-renaissance-002/mission.md) · [Owner gallery tour](../operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](../operations/material-renaissance-002/performance-closure.md).

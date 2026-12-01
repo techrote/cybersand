@@ -1,0 +1,93 @@
+name: MEGAFLORA-001 source-matched graphical landscapes
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['native/**', 'godot/**', 'tools/megaflora/**', 'tools/material_catalogue/**', '.github/workflows/megaflora-app-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: megaflora-app-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  linux-app:
+    if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+      SCONS_JOBS: '2'
+      CYBERSAND_REAL_CXX: /usr/bin/g++-13
+      LINUX_CXX: /usr/bin/g++-13
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      CYBERSAND_CI_WATCHDOG_SCALE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate the strict current catalogue checkpoint
+        run: |
+          mkdir -p evidence/megaflora-app
+          python3 tools/material_catalogue/compatibility.py --check > evidence/megaflora-app/catalogue-compatibility.json
+      - name: Prepare exact engine, bindings and existing Rapier runtime
+        run: |
+          export GODOT_CPP_ROOT="$RUNNER_TEMP/godot-cpp"
+          export SCONS_PYTHON="$RUNNER_TEMP/scons/bin/python"
+          echo "GODOT_CPP_ROOT=$GODOT_CPP_ROOT" >> "$GITHUB_ENV"
+          echo "SCONS_PYTHON=$SCONS_PYTHON" >> "$GITHUB_ENV"
+          mkdir -p evidence/megaflora-app/runtime
+          git rev-parse HEAD > evidence/megaflora-app/runtime/source-sha.txt
+          python3 tools/ci/materialize_lfs.py --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --expected-source "$(git rev-parse HEAD)" --output evidence/megaflora-app/lfs
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$SCONS_PYTHON" -m pip install --require-hashes -r tools/requirements-build.txt
+          git init "$GODOT_CPP_ROOT"
+          git -C "$GODOT_CPP_ROOT" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 600 git -C "$GODOT_CPP_ROOT" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$GODOT_CPP_ROOT" checkout --detach FETCH_HEAD
+          timeout 600 curl --fail --location --retry 3 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          test "$("$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --version)" = 4.7.stable.official.5b4e0cb0f
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
+          bash tools/ci/prepare_linux_display.sh
+      - name: Build source-matched native extension
+        run: |
+          timeout 2400 tools/build_pinned_godot_cpp.sh linux > evidence/megaflora-app/bindings-build.log 2>&1
+          timeout 1200 tools/build_native_extension.sh > evidence/megaflora-app/native-build.log 2>&1
+          cp godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so evidence/megaflora-app/runtime/
+          cp godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so evidence/megaflora-app/runtime/
+          sha256sum evidence/megaflora-app/runtime/*.so > evidence/megaflora-app/runtime/sha256.txt
+          g++-13 --version > evidence/megaflora-app/runtime/compiler.txt
+      - name: Import exact application source
+        id: source_import
+        run: timeout 600 "$GODOT_BIN" --headless --path godot --editor --import --quit > evidence/megaflora-app/import.log 2>&1
+      - name: Exercise real authoring, rendering and ten landscapes
+        env:
+          MEGAFLORA_APP_EVIDENCE_DIR: ${{ github.workspace }}/evidence/megaflora-app/graphical
+        run: |
+          export MEGAFLORA_EXPECTED_NATIVE_SHA256="$(sha256sum godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so | cut -d ' ' -f1)"
+          export MEGAFLORA_SOURCE_SHA="$(git rev-parse HEAD)"
+          timeout 1800 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" "$GODOT_BIN" --path godot --script res://tests/test_megaflora_app.gd > evidence/megaflora-app/app.log 2>&1
+      - name: Qualify all changed current catalogue consumers and fresh-process reopen
+        if: ${{ !cancelled() && steps.source_import.outcome == 'success' }}
+        run: |
+          xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" \
+            python3 tools/megaflora/qualify_catalogue_app.py --godot "$GODOT_BIN" \
+              --evidence evidence/megaflora-app/catalogue-app --expected-source "$(git rev-parse HEAD)" \
+              > evidence/megaflora-app/catalogue-app.log 2>&1
+      - name: Export exact authored ecological recipes
+        if: always()
+        env:
+          MEGAFLORA_STARTS_OUTPUT: ${{ github.workspace }}/evidence/megaflora-app/recipes
+        run: timeout 120 "$GODOT_BIN" --headless --path godot --script res://tests/test_megaflora_starts.gd > evidence/megaflora-app/recipes.log 2>&1
+      - name: Retain original source, runtime, frames and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-app-Linux-${{ github.run_attempt }}
+          path: evidence/megaflora-app
+          if-no-files-found: error
+          retention-days: 30

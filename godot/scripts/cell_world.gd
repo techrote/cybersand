@@ -178,11 +178,31 @@ const REACTIVE_FOAM: int = 163
 const EDGE_WEAVER: int = 164
 const MEMORY_MESH: int = 165
 const NUTRIENT_VEIN: int = 166
+const BROAD_OAK: int = 167
+const SPIRE_TREE: int = 168
+const BLUE_CONIFER: int = 169
+const DRYWOOD_TREE: int = 170
+const MANGROVE_TREE: int = 171
+const LATTICE_TREE: int = 172
+const MEADOW_GRASS: int = 173
+const MARSH_REED: int = 174
+const BRAMBLE_SHRUB: int = 175
+const CLIMBING_VINE: int = 176
+const CARPET_MOSS: int = 177
+const GIANT_KELP: int = 178
+const FLOATING_FERN: int = 179
+const MYCO_NETWORK: int = 180
+const TOWER_FUNGUS: int = 181
+const FAN_CORAL: int = 182
+const PRISM_FLORA: int = 183
+const WEAVE_FLORA: int = 184
+const LANTERN_BLOOM: int = 185
+const FIRST_MEGAFLORA_MATERIAL: int = 167
 const FIRST_LABORATORY_MATERIAL: int = 161
 const FIRST_RENAISSANCE_MATERIAL: int = 132
 const LAST_BUILDING_MATERIAL: int = 131
 const FIRST_BUILDING_MATERIAL: int = 81
-const LAST_MATERIAL: int = 166
+const LAST_MATERIAL: int = 185
 # Display names for IDs FIRST_BUILDING_MATERIAL..LAST_BUILDING_MATERIAL.
 const RENAISSANCE_MATERIAL_NAMES: Array[String] = [
 	"fuel gas",
@@ -220,6 +240,25 @@ const RENAISSANCE_MATERIAL_NAMES: Array[String] = [
 	"edge weaver · experimental",
 	"memory mesh · experimental",
 	"nutrient vein · experimental",
+	"broad oak",
+	"spire tree",
+	"blue conifer",
+	"drywood tree",
+	"mangrove tree",
+	"lattice tree",
+	"meadow grass",
+	"marsh reed",
+	"bramble shrub",
+	"climbing vine",
+	"carpet moss",
+	"giant kelp",
+	"floating fern",
+	"myco network",
+	"tower fungus",
+	"fan coral",
+	"prism flora",
+	"weave flora",
+	"lantern bloom",
 ]
 const BUILDING_MATERIAL_NAMES: Array[String] = [
 	"pine planks",
@@ -2276,7 +2315,7 @@ func _is_hard_surface_material(material_id: int) -> bool:
 	if material_id >= LIMESTONE_BLOCK and material_id <= LAST_BUILDING_MATERIAL:
 		return true
 	match material_id:
-		WALL, CLONER, WOOD, ICE, METAL, CONCRETE, GLASS, CURED_RESIN, AEROGEL, NANO_SEED, BRANCHITE, SCAR_TISSUE, SYNAPTECH, PULSE_CELL, INHIBITOR_CELL, BRANCH_VINE, TIDE_KELP, SHORE_CREEPER, BLOOM_CLIMBER, LUMEN_CORAL, MYCELIUM, WICK_FIBRE, MEMORY_MESH, NUTRIENT_VEIN:
+		WALL, CLONER, WOOD, ICE, METAL, CONCRETE, GLASS, CURED_RESIN, AEROGEL, NANO_SEED, BRANCHITE, SCAR_TISSUE, SYNAPTECH, PULSE_CELL, INHIBITOR_CELL, BRANCH_VINE, TIDE_KELP, SHORE_CREEPER, BLOOM_CLIMBER, LUMEN_CORAL, MYCELIUM, WICK_FIBRE, MEMORY_MESH, NUTRIENT_VEIN, BROAD_OAK, SPIRE_TREE, BLUE_CONIFER, DRYWOOD_TREE, MANGROVE_TREE, LATTICE_TREE, BRAMBLE_SHRUB, CLIMBING_VINE, TOWER_FUNGUS, FAN_CORAL, PRISM_FLORA, WEAVE_FLORA:
 			return true
 		_:
 			return false
