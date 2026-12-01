@@ -43,4 +43,3 @@
   "correction": "Remove PSModulePath only from the child process environment; generated CMD uses setlocal and clears PSModulePath before Windows PowerShell. Runtime, existing VC stager and signature checks unchanged.",
   "corrected_native_qualification": "pending next hosted run"
 }
-

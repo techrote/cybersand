@@ -49,6 +49,47 @@ class ValidatorTests(unittest.TestCase):
     def test_incomplete_traversal_remains_evidence(self):
         self.assertEqual(self.validate()["outcomes"], {"incomplete":1})
 
+    def test_grade_behavior_misses_are_retained_but_faults_and_missing_coverage_fail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            hashes = {}
+            for relative in qualify.FULL_GRADE_SOURCES:
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("fixture\n", encoding="utf-8")
+                hashes[relative] = runtime.sha256(path)
+            schedule = [{"name": name, "ticks": ticks, "left": drive, "right": drive, "brake": brake}
+                        for name, ticks, drive, brake in qualify.FULL_GRADE_PHASES]
+            phases, tick = [], 0
+            for contract in schedule:
+                phases.append({"name": contract["name"], "command": {key: contract[key] for key in
+                    ["left", "right", "brake"]}, "start_tick": tick, "end_tick": tick + contract["ticks"],
+                    "requested_ticks": contract["ticks"], "completed_ticks": contract["ticks"],
+                    "finite": True, "fixture_faults": [], "tail_window_ticks": 60})
+                tick += contract["ticks"]
+            report = {"specimen": "matched_full_grade_control", "checks": 61, "failures": [],
+                "source_sha": self.source, "backend": "Rapier2D", "grade": 0.1,
+                "ticks_per_architecture": 1260, "behavior_gates_ci": False, "phases": schedule,
+                "source_files_sha256": hashes, "observations": [{"architecture": architecture,
+                    "completed_ticks": 1260, "body_nodes_surviving": 0, "joint_nodes_surviving": 0,
+                    "phases": copy.deepcopy(phases), "behavior": {"held_within_half_cell": False}}
+                    for architecture in qualify.ARCHITECTURES]}
+            def validate(candidate):
+                return qualify.validate_focused("full-grade-control", candidate,
+                    {"checks": 61, "failures": []}, root, self.source)
+            self.assertEqual(validate(report)["ticks"], 6300)
+            mutations = []
+            bad = copy.deepcopy(report); bad["observations"].pop(); mutations.append(bad)
+            bad = copy.deepcopy(report); bad["source_sha"] = "b" * 40; mutations.append(bad)
+            bad = copy.deepcopy(report); bad["source_files_sha256"][qualify.FULL_GRADE_SOURCES[0]] = "bad"; mutations.append(bad)
+            bad = copy.deepcopy(report); bad["observations"][0]["joint_nodes_surviving"] = 1; mutations.append(bad)
+            bad = copy.deepcopy(report); bad["observations"][0]["phases"][1]["fixture_faults"] = ["bounded_motion_exceeded"]; mutations.append(bad)
+            bad = copy.deepcopy(report); bad["observations"][0]["phases"][2]["command"]["brake"] = 1; mutations.append(bad)
+            bad = copy.deepcopy(report); bad["observations"][0]["phases"][3]["completed_ticks"] -= 1; mutations.append(bad)
+            for index, bad in enumerate(mutations):
+                with self.subTest(index=index), self.assertRaises(RuntimeError):
+                    validate(bad)
+
     def test_missing_and_duplicate_coverage_fail(self):
         for rows in [[], self.report["results"] * 2]:
             report = copy.deepcopy(self.report)

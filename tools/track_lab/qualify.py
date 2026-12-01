@@ -23,7 +23,18 @@ FOCUSED = [
     ("continuous-footprint", "track_lab/tests/test_continuous_footprint.gd", "TRACK_LAB_C_FOOTPRINT", "TRACKLAB_C_FOOTPRINT_REPORT"),
     ("planar-steering", "track_lab/run_steering.gd", "TRACK_STEERING", ""),
     ("evaluator", "track_lab/tests/test_evaluator.gd", "TRACK_LAB_EVALUATOR", "TRACK_LAB_EVALUATOR_REPORT"),
+    ("full-grade-control", "track_lab/tests/test_full_grade_control.gd", "TRACK_LAB_FULL_GRADE", "TRACK_LAB_FULL_GRADE_REPORT"),
 ]
+
+FULL_GRADE_PHASES = [
+    ("settle_braked", 360, 0.0, 1.0), ("hold", 300, 0.0, 1.0),
+    ("controlled_descent", 180, -0.05, 0.0), ("stop", 180, 0.0, 1.0),
+    ("neutral_release", 120, 0.0, 0.0), ("final_stop", 120, 0.0, 1.0),
+]
+FULL_GRADE_SOURCES = ["track_lab/tests/test_full_grade_control.gd", "track_lab/fixture.gd",
+    "scripts/rapier_physics_bridge.gd", "track_lab/terrain.gd"] + [
+    "track_lab/models/" + name + "_track.gd" for name in
+    ["raycast", "wheel", "bogie", "continuous", "articulated"]]
 
 
 def finite_json(text):
@@ -54,7 +65,44 @@ def marker(log, name):
     return result
 
 
-def validate_focused(name, report, terminal, project):
+def validate_full_grade(report, project, source):
+    if (report.get("specimen") != "matched_full_grade_control" or
+            report.get("source_sha") != source or report.get("backend") != "Rapier2D" or
+            report.get("ticks_per_architecture") != 1260 or report.get("grade") != 0.1 or
+            report.get("behavior_gates_ci") is not False):
+        raise RuntimeError("Full-grade source, backend or specimen admission mismatch")
+    expected = [{"name": name, "ticks": ticks, "left": drive, "right": drive, "brake": brake}
+                for name, ticks, drive, brake in FULL_GRADE_PHASES]
+    if report.get("phases") != expected:
+        raise RuntimeError("Full-grade exact control schedule differs")
+    hashes = report.get("source_files_sha256", {})
+    if set(hashes) != set(FULL_GRADE_SOURCES):
+        raise RuntimeError("Full-grade source coverage differs")
+    for relative in FULL_GRADE_SOURCES:
+        if rt.sha256(project / relative) != hashes[relative]:
+            raise RuntimeError("Full-grade actual source differs: " + relative)
+    observations = report.get("observations", [])
+    if Counter(row.get("architecture") for row in observations) != Counter(ARCHITECTURES):
+        raise RuntimeError("Full-grade architecture coverage differs")
+    for row in observations:
+        if (row.get("completed_ticks") != 1260 or row.get("body_nodes_surviving") != 0 or
+                row.get("joint_nodes_surviving") != 0 or len(row.get("phases", [])) != 6):
+            raise RuntimeError("Full-grade execution or teardown incomplete")
+        start = 0
+        for phase, contract in zip(row["phases"], expected):
+            command = {key: contract[key] for key in ["left", "right", "brake"]}
+            if (phase.get("name") != contract["name"] or phase.get("command") != command or
+                    phase.get("start_tick") != start or phase.get("end_tick") != start + contract["ticks"] or
+                    phase.get("requested_ticks") != contract["ticks"] or
+                    phase.get("completed_ticks") != contract["ticks"] or phase.get("finite") is not True or
+                    phase.get("fixture_faults") != [] or phase.get("tail_window_ticks") != 60):
+                raise RuntimeError("Full-grade phase incomplete, changed or faulted")
+            start += contract["ticks"]
+    return {"checks": report["checks"], "specimens": 5, "ticks": 6300,
+            "classification": "matched full-grade execution; hold, descent and grade exposure remain separate outcomes"}
+
+
+def validate_focused(name, report, terminal, project, source=None):
     if report.get("failures", []) or terminal.get("failures", []):
         raise RuntimeError("Focused test reports failures: " + name)
     if name == "wheel-sensitivity":
@@ -70,6 +118,8 @@ def validate_focused(name, report, terminal, project):
         raise RuntimeError("Focused report/terminal counts disagree: " + name)
     if name == "planar-steering" and (len(report.get("results", [])) != 8 or checks < 32):
         raise RuntimeError("Planar steering coverage is incomplete")
+    if name == "full-grade-control":
+        return validate_full_grade(report, project, source)
     for resource, digest in report.get("source_sha256", {}).items():
         if not resource.startswith("res://") or rt.sha256(project / resource[6:]) != digest:
             raise RuntimeError("Focused source identity differs: " + resource)
@@ -212,7 +262,7 @@ def main():
                                  cwd=project, log=log, env=local_env,
                                  seconds=rt.allowance("complex_fixture_seconds"))
                 raw = finite_json(destination.read_text(encoding="utf-8"))
-                checked = validate_focused(name, raw, marker(log, terminal_name), project)
+                checked = validate_focused(name, raw, marker(log, terminal_name), project, args.source)
                 report["focused"].append({"name": name, "report": destination.name,
                     "sha256": rt.sha256(destination), "process": process, **checked})
             attempt("focused " + name, focused)
