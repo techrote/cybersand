@@ -2,7 +2,7 @@
   "schema": 1,
   "programme": "PRODUCTION-CONVERGENCE-CLOSEOUT-001",
   "lane": "resident-world-lifecycle",
-  "disposition": "Draft/HOLD; focused Linux evidence only",
+  "disposition": "Draft/HOLD; LW1–LW3 and LC1 hosted source qualification passed; owner physical acceptance pending",
   "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
   "source_commit": "e05402a2f3a5d8b3c834546c2edc6375398c6047",
   "test_commit": "6b34376c25bfbda955c21868fd923f17f5cf1e4c",
@@ -166,11 +166,8 @@
     "build": "unoptimized development; source explicitly unspecified; no performance claim"
   },
   "remaining": [
-    "combined sanitizer execution",
-    "hosted Windows/Linux comparison",
-    "combined exactness and application qualification",
-    "source-matched runtime and evaluator",
-    "owner physical acceptance"
+    "owner physical acceptance and explicit merge approval",
+    "graphical cold/settled cadence and equal-wall-clock/equal-tick memory qualification"
   ],
   "combined_sanitizer_attempts": [
     {
@@ -279,5 +276,87 @@
       "runtime_tests_executed": false
     }
   ],
-  "sanitizer_disposition": "Local qualification unavailable: compiler terminated externally before object generation; hosted combined gates required. No runtime or sanitizer failure inferred."
+  "sanitizer_disposition": "Hosted combined optimized ASan/UBSan with leak scanning and TSan passed. Original local compiler-kill attempts remain historical evidence and are not represented as successful local sanitizer execution.",
+  "initial_checkpoint_disposition": "Draft/HOLD; focused Linux evidence only",
+  "initial_checkpoint_remaining": [
+    "combined sanitizer execution",
+    "hosted Windows/Linux comparison",
+    "combined exactness and application qualification",
+    "source-matched runtime and evaluator",
+    "owner physical acceptance"
+  ],
+  "initial_sanitizer_disposition": "Local qualification unavailable: compiler terminated externally before object generation; hosted combined gates required. No runtime or sanitizer failure inferred.",
+  "final_status_addendum": {
+    "date": "2026-12-01",
+    "native_production_source": "06807a3a484738f612015458c3f61bd2a154814a",
+    "full_qualification_source": "2bf2edad62f8d2eca96be9c54e81bdfb619f848c",
+    "combined_exactness": {
+      "record": "wave-native-results.json",
+      "run_id": 46527829427,
+      "eight_channel_comparisons": 111,
+      "compared_ticks": 37400,
+      "coordinate_epoch_comparisons": 30,
+      "result": "passed"
+    },
+    "optimized_sanitizers": {
+      "record": "wave-native-results.json",
+      "run_id": 46527829427,
+      "asan_ubsan_invocations": 24,
+      "tsan_invocations": 24,
+      "asan_leak_scanning": true,
+      "separate_continuation_residency_deadline_fixtures": true,
+      "production_shortcuts_enabled": true,
+      "result": "passed"
+    },
+    "full_native": {
+      "run_id": 46535817419,
+      "families_passed": 6,
+      "aggregate": "passed",
+      "result": "success"
+    },
+    "full_application": {
+      "run_id": 46535817442,
+      "windows_shards": 34,
+      "linux_shards": 36,
+      "source_builds_coverage_aggregates_and_art_smoke": "passed",
+      "result": "success"
+    },
+    "durable_invariants": {
+      "record": "simulation-derived-state-ci.json",
+      "run_id": 46535817465,
+      "modes": [
+        "normal",
+        "verify",
+        "fallback",
+        "asan",
+        "tsan"
+      ],
+      "case_executions": 105,
+      "independently_verified_evidence_digests": 171,
+      "result": "passed"
+    },
+    "native_performance": {
+      "record": "native-performance-qualified.json",
+      "completion_guarded_process_executions": 378,
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "scope": "Equal completed semantic ticks; native body masks and lifecycle, not full graphical actor performance"
+    },
+    "runtime_publication": {
+      "commit": "566953f0f8d1e800a6a431d2b9e0e9cb409d2203",
+      "application_source": "fdd5b1dfade910f7f61eeb70991eea96ce56494b",
+      "result": "published",
+      "final_delivery_record": "README.md"
+    },
+    "later_checkpoint_ci": "The principal mission ledger owns terminal status for later publication-only checkpoints; this addendum cites the completed source runs above.",
+    "preserved_limits": [
+      "Original local raw logs were lost with the executor; retained hosted artifacts are separate evidence.",
+      "Local sanitizer compiler terminations remain preserved without reclassification.",
+      "LC1 timing covers complete World destruction; default value move assignment retains ordinary overwritten-map destruction order.",
+      "Immediate post-destruction RSS is not a live-allocation census; repeated large-cycle process-RSS growth was not measured.",
+      "No owner physical acceptance or merge authorization is inferred."
+    ]
+  }
 }

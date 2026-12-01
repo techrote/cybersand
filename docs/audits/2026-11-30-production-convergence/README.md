@@ -1,6 +1,6 @@
 # PRODUCTION-CONVERGENCE-CLOSEOUT-001 evidence ledger
 
-**Production source qualified; Draft/HOLD pending source-matched publication and owner physical acceptance.** [Candidate PR #815](https://github.com/techrote/cybersand/pull/815).
+**Production source qualified; Linux/Windows runtimes and Windows evaluator delivered. Draft/HOLD pending explicit owner physical acceptance.** [Candidate PR #815](https://github.com/techrote/cybersand/pull/815).
 
 | Role | Immutable identity / intake disposition |
 |---|---|
@@ -13,6 +13,12 @@
 | Fresh reactive confirmation | `fea527512eb737730d41c0c8a1e2828bcb9431e8` |
 | #800 | `485cb89e7e50bdddb7681abfc6b271ed430cfc84`, Draft/unmerged |
 | #797 | `eac25f8f8994ec4d2f52a35862a5ca18b6f1f275`, Draft/unmerged |
+
+## Delivered checkpoint
+
+[Closeout](CLOSEOUT.md) · [Runtime delivery evidence](../production-convergence-closeout-001/runtime-delivery-evidence.json) · [Archive verification](../production-convergence-closeout-001/owner-archive-verification.json).
+
+Build source: `fdd5b1dfade910f7f61eeb70991eea96ce56494b`. Publication: `566953f0f8d1e800a6a431d2b9e0e9cb409d2203`. [Windows evaluator](https://github.com/techrote/cybersand/actions/runs/46539268463/artifacts/15435569286) and [owner guide](../../operations/production-convergence-closeout.md). Publication is not owner acceptance or merge authority.
 
 ## Source portfolio
 
@@ -61,11 +67,15 @@ Native-owned storage increases by 131,152 bytes at 8,192² and 524,368 bytes at 
 
 ## Runtime delivery and remaining qualification
 
-The second source-bound request corrects the publisher's companion-workspace checkout after source qualification. It must freshly build Linux and Windows runtimes, execute thirteen registered cases on each actual target OS with isolated user data, validate source and evidence identities, test the extracted Windows evaluator including its delivered launcher, and atomically publish only the two runtimes and two provenance manifests. A successful build alone is not publication. [First armed run](https://github.com/techrote/cybersand/actions/runs/46535816898) passed both target-OS suites and all five extracted-package cases, but final repository consistency correctly refused six expected-fact references because the publish job omitted the pinned companion workspace used by the established documentation workflow. No branch push occurred. Request sequence 2 restores that exact checkout layout and preflight, retains all existing checks, and requires fresh builds and execution. [Failure evidence](../production-convergence-closeout-001/runtime-publication-attempt-001-failure.json) is preserved. No authoritative runtime or evaluator acceptance is claimed before publication succeeds.
+[Publication run 46539268463](https://github.com/techrote/cybersand/actions/runs/46539268463) passed. Its direct-child commit changes only the two native runtimes and two provenance manifests. Strict documentation, protected-source compatibility, repository consistency and atomic source-lease checks passed. Both platforms bind the same 116 native and 1,434 build/qualification inputs.
 
-The existing Art workflow consumed the old repository runtime and failed to find the new polling binding at all three call sites on both platforms. [Preserved causal evidence](../production-convergence-closeout-001/art-retained-runtime-failure.json) identifies the exact old runtimes and shows the same Art test passing 35 checks per platform with source-built candidate runtimes. Ordinary Art qualification must run again after authoritative runtime publication; no workflow is disabled.
+Fresh import plus thirteen registered tests passed on each actual target OS with isolated user data. The extracted Windows package passed all five cases, including its delivered launcher, with unchanged sealed payload. Independent verification matched both archive checksums, manifest, exact file set and all 1,701 manifested files to the published DLL.
 
-Full graphical Mixed2048 0/1/5/10-actor cold 0–3-second and settled cadence/draw/CPU/RSS comparisons, equal-wall/equal-tick graphical memory attribution, naturally occurring Windows timer-lapse capture, and owner physical acceptance remain outstanding. Hosted graphical smoke does not substitute for that physical campaign.
+The [first attempt](../production-convergence-closeout-001/runtime-publication-attempt-001-failure.json) passed runtime/package cases but correctly refused missing companion-workspace references before pushing. The correction reproduces the established pinned companion/source layout. All checks remain enforced; no evidence was fabricated. Fresh builds and execution passed at the corrected source. The first evaluator remains non-final.
+
+The complete [Native](https://github.com/techrote/cybersand/actions/runs/46535817419) and [Godot](https://github.com/techrote/cybersand/actions/runs/46535817442) campaigns at the byte-identical production checkpoint passed, as did all five permanent invariant modes. [Art evidence](../production-convergence-closeout-001/art-retained-runtime-failure.json) identifies the former stale runtime. Ordinary Art must confirm the new retained runtimes; current confirmation and repeated full-suite status are linked from [PR #815](https://github.com/techrote/cybersand/pull/815).
+
+Full graphical Mixed2048 0/1/5/10-actor cold/settled physics/native/draw/CPU/RSS comparison, equal-wall/equal-tick graphical memory attribution, naturally occurring timer-lapse capture and owner physical acceptance remain outstanding. Hosted smoke and native timing do not establish those physical results.
 
 ## Integration and merge disposition
 
