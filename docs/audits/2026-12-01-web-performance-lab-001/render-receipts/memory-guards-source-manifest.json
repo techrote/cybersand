@@ -1,0 +1,9 @@
+{
+  "scripts/web_memory_replacement_probe.gd": "a0962a4b0476dfbcfbd9cdc6aea0be432ebec8aaae9a25f918966621d06f06dc",
+  "scripts/web_memory_probe.gd": "7d8c111df1005b89c13d589b458fb737192cdf2c9ffabfd67b4d46b266cf9446",
+  "scripts/worker_benchmark.gd": "9028c48f440f3ee436403fa4b65e209094514ecceb274c6a1cbc6d81b539f121",
+  "scripts/microscenario_contract.gd": "0a32ecacd2dff9f4712fd752d6d356d4937739abbf9f1d3c1c810047b7779af1",
+  "scripts/transport_profiles.gd": "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21",
+  "tests/fixtures/persistent_area_native_fixture.gd": "1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248",
+  "tests/test_web_memory_replacement_probe.gd": "f000a728e6a63753da33a9dcc0b465b8810a88e4874199853011138337ba9e82"
+}

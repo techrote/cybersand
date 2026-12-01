@@ -1,0 +1,10 @@
+{
+  "schema": "cybersand-web-render-experiment-v1",
+  "baseline_source": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "baseline_shader_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+  "candidate_shader_sha256": "3a12e2b090e51094814914e5328c4e166a5cc1767116b938743f2fce76bf7a84",
+  "patch_sha256": "2609ce76a7198fa3fef0a4bca25043122f4e98c387ea491129cd55e85d3bcdeb",
+  "disposition": "not promoted; native timings mixed and full Web timing sweep incomplete after browser crash",
+  "correctness_scope": "19 native OpenGL and 23 Chromium WebGL2 exact raster comparisons; not full application or cross-platform qualification",
+  "production_shader_restored": true
+}

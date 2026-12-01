@@ -1,0 +1,3647 @@
+{
+  "schema": "cybersand-dry-column-native-results-v1",
+  "source_commit": "63722e63ad8a29c1d9ac26905184cbc2caa73e6c",
+  "run_id": 46556347992,
+  "job_id": 142332287153,
+  "artifact_id": 15443288689,
+  "artifact_zip_sha256": "7c11b0486d1fe547705e0902a75733c6bd7081a3a18521fb7e336cb89a72985f",
+  "scope": "GitHub cloud Ubuntu24 native core, GCC13.3 O3, four logical CPUs. No browser, Godot, Rapier or owner hardware claim. Control full campaign preceded candidate; no interleaved ABBA timing.",
+  "decision": "Retain default-off experiment; reject broad promotion because dense2048 regressed while near-empty improved.",
+  "all_terminal_hashes_equal": true,
+  "validated_native_rows": 144,
+  "comparison_groups": 24,
+  "controls_per_group": 3,
+  "candidates_per_group": 3,
+  "comparison_rows": [
+    {
+      "fixture": "active-front512",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 8909240,
+      "candidate_median_tick_ns": 8984190,
+      "native_tick_time_ratio": 1.0084126143195156,
+      "baseline_semantic_ticks_per_second": 112.535758378,
+      "candidate_semantic_ticks_per_second": 111.354741056,
+      "semantic_throughput_ratio": 0.9895054039798351,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 8881102.98333,
+            "p50": 8909240,
+            "p95": 9159568,
+            "p99": 9308207,
+            "max": 9353496
+          },
+          {
+            "count": 120,
+            "mean": 8846792.14167,
+            "p50": 8868926,
+            "p95": 9138395,
+            "p99": 9199941,
+            "max": 9255714
+          },
+          {
+            "count": 120,
+            "mean": 8953791.95833,
+            "p50": 8990860,
+            "p95": 9232228,
+            "p99": 9274738,
+            "max": 9293357
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 8914822,
+          "p95": 9199941,
+          "p99": 9274738,
+          "max": 9353496,
+          "count": 360
+        },
+        "cold_native_ns": [
+          7225564,
+          7199208,
+          7145757
+        ],
+        "setup_ns": [
+          20602296,
+          21068023,
+          20661136
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 5083453,
+          "p95": 5208578,
+          "p99": 5263734,
+          "max": 5405364,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1856069,
+          "p95": 1891636,
+          "p99": 1912462,
+          "max": 2164569,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 738188,
+          "p95": 774723,
+          "p99": 789633,
+          "max": 856344,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 8975550.30833,
+            "p50": 8984190,
+            "p95": 9250993,
+            "p99": 9304786,
+            "max": 9577145
+          },
+          {
+            "count": 120,
+            "mean": 8983461.44167,
+            "p50": 9028430,
+            "p95": 9263846,
+            "p99": 9294925,
+            "max": 9300503
+          },
+          {
+            "count": 120,
+            "mean": 8946252.65,
+            "p50": 8976887,
+            "p95": 9227618,
+            "p99": 9275196,
+            "max": 9292100
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 8987510,
+          "p95": 9250993,
+          "p99": 9294925,
+          "max": 9577145,
+          "count": 360
+        },
+        "cold_native_ns": [
+          7307922,
+          7291512,
+          7271678
+        ],
+        "setup_ns": [
+          20943747,
+          21270732,
+          20233159
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 5158571,
+          "p95": 5260519,
+          "p99": 5283295,
+          "max": 5285935,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1855744,
+          "p95": 1894969,
+          "p99": 1963713,
+          "max": 2275308,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 741506,
+          "p95": 776126,
+          "p99": 787509,
+          "max": 801629,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "active-front512",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 6296963,
+      "candidate_median_tick_ns": 6269735,
+      "native_tick_time_ratio": 0.9956760108007622,
+      "baseline_semantic_ticks_per_second": 160.967391703,
+      "candidate_semantic_ticks_per_second": 160.917875562,
+      "semantic_throughput_ratio": 0.9996923840258817,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 6207000.15,
+            "p50": 6296963,
+            "p95": 6567657,
+            "p99": 6615583,
+            "max": 6636641
+          },
+          {
+            "count": 120,
+            "mean": 6233444.95833,
+            "p50": 6316444,
+            "p95": 6621175,
+            "p99": 6686854,
+            "max": 6756044
+          },
+          {
+            "count": 120,
+            "mean": 6163416.275,
+            "p50": 6240253,
+            "p95": 6524128,
+            "p99": 6575112,
+            "max": 6582442
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 6274707,
+          "p95": 6582442,
+          "p99": 6653041,
+          "max": 6756044,
+          "count": 360
+        },
+        "cold_native_ns": [
+          5109919,
+          5004581,
+          4699275
+        ],
+        "setup_ns": [
+          20519360,
+          20287370,
+          19535912
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 3784165,
+          "p95": 3987256,
+          "p99": 4089616,
+          "max": 4118915,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1036221,
+          "p95": 1086462,
+          "p99": 1111130,
+          "max": 1156917,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 553852,
+          "p95": 653879,
+          "p99": 724544,
+          "max": 775521,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 6209150.18333,
+            "p50": 6269735,
+            "p95": 6508015,
+            "p99": 6597100,
+            "max": 7294762
+          },
+          {
+            "count": 120,
+            "mean": 6152254.24167,
+            "p50": 6236838,
+            "p95": 6488904,
+            "p99": 6645375,
+            "max": 6676767
+          },
+          {
+            "count": 120,
+            "mean": 6213462.59167,
+            "p50": 6278529,
+            "p95": 6550971,
+            "p99": 6619028,
+            "max": 6764012
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 6263162,
+          "p95": 6525315,
+          "p99": 6645375,
+          "max": 7294762,
+          "count": 360
+        },
+        "cold_native_ns": [
+          5139248,
+          5307410,
+          5042108
+        ],
+        "setup_ns": [
+          20916449,
+          18785927,
+          20642546
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 3777111,
+          "p95": 3956880,
+          "p99": 4019258,
+          "max": 4145034,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1028867,
+          "p95": 1074946,
+          "p99": 1099558,
+          "max": 1672208,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 560872,
+          "p95": 645477,
+          "p99": 687484,
+          "max": 860840,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "current-mixed1024",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 9749059,
+      "candidate_median_tick_ns": 9705962,
+      "native_tick_time_ratio": 0.9955793682241537,
+      "baseline_semantic_ticks_per_second": 102.652746984,
+      "candidate_semantic_ticks_per_second": 103.023351608,
+      "semantic_throughput_ratio": 1.003610274784539,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 9765102.5,
+            "p50": 9781048,
+            "p95": 9965524,
+            "p99": 9973151,
+            "max": 10370883
+          },
+          {
+            "count": 120,
+            "mean": 9740977.08333,
+            "p50": 9749059,
+            "p95": 9947734,
+            "p99": 9980105,
+            "max": 10068407
+          },
+          {
+            "count": 120,
+            "mean": 9734606.91667,
+            "p50": 9744176,
+            "p95": 9937013,
+            "p99": 10058294,
+            "max": 10180524
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 9758214,
+          "p95": 9950731,
+          "p99": 10058294,
+          "max": 10370883,
+          "count": 360
+        },
+        "cold_native_ns": [
+          10612700,
+          10297509,
+          10410107
+        ],
+        "setup_ns": [
+          20334161,
+          21297607,
+          21835708
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 9724222.30833,
+            "p50": 9733941,
+            "p95": 9905268,
+            "p99": 10147178,
+            "max": 10984586
+          },
+          {
+            "count": 120,
+            "mean": 9699732.38333,
+            "p50": 9705962,
+            "p95": 9902545,
+            "p99": 10226837,
+            "max": 10395318
+          },
+          {
+            "count": 120,
+            "mean": 9705893.76667,
+            "p50": 9703858,
+            "p95": 9909923,
+            "p99": 10204704,
+            "max": 10628611
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 9717605,
+          "p95": 9905268,
+          "p99": 10226837,
+          "max": 10984586,
+          "count": 360
+        },
+        "cold_native_ns": [
+          10175274,
+          10332804,
+          10299965
+        ],
+        "setup_ns": [
+          22354803,
+          21746092,
+          22607780
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "current-mixed1024",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 5190770,
+      "candidate_median_tick_ns": 5079256,
+      "native_tick_time_ratio": 0.9785168674397055,
+      "baseline_semantic_ticks_per_second": 192.640273082,
+      "candidate_semantic_ticks_per_second": 196.525258522,
+      "semantic_throughput_ratio": 1.0201670469930568,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 5190185.65,
+            "p50": 5190770,
+            "p95": 5335857,
+            "p99": 5525152,
+            "max": 6052058
+          },
+          {
+            "count": 120,
+            "mean": 5202416.81667,
+            "p50": 5204577,
+            "p95": 5325103,
+            "p99": 5378115,
+            "max": 5470404
+          },
+          {
+            "count": 120,
+            "mean": 5175532.24167,
+            "p50": 5160435,
+            "p95": 5302995,
+            "p99": 5399226,
+            "max": 5417014
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 5189508,
+          "p95": 5334020,
+          "p99": 5470404,
+          "max": 6052058,
+          "count": 360
+        },
+        "cold_native_ns": [
+          5421624,
+          5421559,
+          5440029
+        ],
+        "setup_ns": [
+          21011982,
+          21028593,
+          21437568
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 5087739.73333,
+            "p50": 5079256,
+            "p95": 5263303,
+            "p99": 5326394,
+            "max": 5381186
+          },
+          {
+            "count": 120,
+            "mean": 5186254.90833,
+            "p50": 5181501,
+            "p95": 5340854,
+            "p99": 5403740,
+            "max": 5967936
+          },
+          {
+            "count": 120,
+            "mean": 5075322.50833,
+            "p50": 5049943,
+            "p95": 5289698,
+            "p99": 5322232,
+            "max": 5445805
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 5117560,
+          "p95": 5301457,
+          "p99": 5381186,
+          "max": 5967936,
+          "count": 360
+        },
+        "cold_native_ns": [
+          5325428,
+          5547442,
+          5222682
+        ],
+        "setup_ns": [
+          21071344,
+          22129320,
+          19635140
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "dense2048",
+      "workers": 1,
+      "warmup": 4,
+      "ticks": 16,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 159039440,
+      "candidate_median_tick_ns": 166851093,
+      "native_tick_time_ratio": 1.049117709418494,
+      "baseline_semantic_ticks_per_second": 6.27159091697,
+      "candidate_semantic_ticks_per_second": 5.98378912913,
+      "semantic_throughput_ratio": 0.9541102422574708,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 16,
+            "mean": 160254803.5,
+            "p50": 160249935,
+            "p95": 161656718,
+            "p99": 161656718,
+            "max": 161656718
+          },
+          {
+            "count": 16,
+            "mean": 159446245.375,
+            "p50": 159039440,
+            "p95": 161160990,
+            "p99": 161160990,
+            "max": 161160990
+          },
+          {
+            "count": 16,
+            "mean": 157434717.688,
+            "p50": 157375218,
+            "p95": 157932669,
+            "p99": 157932669,
+            "max": 157932669
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 158940585,
+          "p95": 161160990,
+          "p99": 161656718,
+          "max": 161656718,
+          "count": 48
+        },
+        "cold_native_ns": [
+          173603019,
+          172323472,
+          171232600
+        ],
+        "setup_ns": [
+          214725330,
+          219977782,
+          217600149
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 92608086,
+          "p95": 94031449,
+          "p99": 94472194,
+          "max": 94472194,
+          "count": 48
+        },
+        "measured_wave_flux_ns": {
+          "p50": 28241086,
+          "p95": 28359379,
+          "p99": 28419388,
+          "max": 28419388,
+          "count": 48
+        },
+        "measured_wave_apply_ns": {
+          "p50": 8703467,
+          "p95": 8778359,
+          "p99": 10098191,
+          "max": 10098191,
+          "count": 48
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 16,
+            "mean": 164331224.938,
+            "p50": 163503356,
+            "p95": 169833627,
+            "p99": 169833627,
+            "max": 169833627
+          },
+          {
+            "count": 16,
+            "mean": 167114724.625,
+            "p50": 166851093,
+            "p95": 170779842,
+            "p99": 170779842,
+            "max": 170779842
+          },
+          {
+            "count": 16,
+            "mean": 171955936,
+            "p50": 171910304,
+            "p95": 176674741,
+            "p99": 176674741,
+            "max": 176674741
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 166906580,
+          "p95": 174651651,
+          "p99": 176674741,
+          "max": 176674741,
+          "count": 48
+        },
+        "cold_native_ns": [
+          177344897,
+          180609457,
+          182777555
+        ],
+        "setup_ns": [
+          220525158,
+          220757544,
+          220931382
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 98988188,
+          "p95": 105290704,
+          "p99": 106467285,
+          "max": 106467285,
+          "count": 48
+        },
+        "measured_wave_flux_ns": {
+          "p50": 28759859,
+          "p95": 29937606,
+          "p99": 30658429,
+          "max": 30658429,
+          "count": 48
+        },
+        "measured_wave_apply_ns": {
+          "p50": 8847562,
+          "p95": 9203851,
+          "p99": 9376367,
+          "max": 9376367,
+          "count": 48
+        }
+      }
+    },
+    {
+      "fixture": "dense2048",
+      "workers": 4,
+      "warmup": 4,
+      "ticks": 16,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 79277389,
+      "candidate_median_tick_ns": 83565547,
+      "native_tick_time_ratio": 1.0540905553789113,
+      "baseline_semantic_ticks_per_second": 12.7334451042,
+      "candidate_semantic_ticks_per_second": 12.0481286656,
+      "semantic_throughput_ratio": 0.9461798097064906,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 16,
+            "mean": 78215396.3125,
+            "p50": 75713027,
+            "p95": 93817913,
+            "p99": 93817913,
+            "max": 93817913
+          },
+          {
+            "count": 16,
+            "mean": 78529959.625,
+            "p50": 80169314,
+            "p95": 83879987,
+            "p99": 83879987,
+            "max": 83879987
+          },
+          {
+            "count": 16,
+            "mean": 79003948.75,
+            "p50": 79277389,
+            "p95": 90127559,
+            "p99": 90127559,
+            "max": 90127559
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 80169314,
+          "p95": 86550665,
+          "p99": 93817913,
+          "max": 93817913,
+          "count": 48
+        },
+        "cold_native_ns": [
+          101971834,
+          101894754,
+          102069779
+        ],
+        "setup_ns": [
+          218036597,
+          219923904,
+          220971189
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 47815187,
+          "p95": 54042683,
+          "p99": 61335150,
+          "max": 61335150,
+          "count": 48
+        },
+        "measured_wave_flux_ns": {
+          "p50": 13813409,
+          "p95": 14111095,
+          "p99": 14176048,
+          "max": 14176048,
+          "count": 48
+        },
+        "measured_wave_apply_ns": {
+          "p50": 3942939,
+          "p95": 4168642,
+          "p99": 4368532,
+          "max": 4368532,
+          "count": 48
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 16,
+            "mean": 82996731.125,
+            "p50": 83565547,
+            "p95": 96269489,
+            "p99": 96269489,
+            "max": 96269489
+          },
+          {
+            "count": 16,
+            "mean": 83847168.5,
+            "p50": 83865130,
+            "p95": 97441675,
+            "p99": 97441675,
+            "max": 97441675
+          },
+          {
+            "count": 16,
+            "mean": 81510980.3125,
+            "p50": 81071407,
+            "p95": 94919790,
+            "p99": 94919790,
+            "max": 94919790
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 83565547,
+          "p95": 96269489,
+          "p99": 97441675,
+          "max": 97441675,
+          "count": 48
+        },
+        "cold_native_ns": [
+          93628805,
+          107127480,
+          103598793
+        ],
+        "setup_ns": [
+          221248695,
+          219919974,
+          219142355
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 50169010,
+          "p95": 63348361,
+          "p99": 64356838,
+          "max": 64356838,
+          "count": 48
+        },
+        "measured_wave_flux_ns": {
+          "p50": 13828867,
+          "p95": 14083327,
+          "p99": 14285621,
+          "max": 14285621,
+          "count": 48
+        },
+        "measured_wave_apply_ns": {
+          "p50": 4000114,
+          "p95": 4227419,
+          "p99": 4298971,
+          "max": 4298971,
+          "count": 48
+        }
+      }
+    },
+    {
+      "fixture": "empty512",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 1070,
+      "candidate_median_tick_ns": 1040,
+      "native_tick_time_ratio": 0.9719626168224299,
+      "baseline_semantic_ticks_per_second": 728942.668659,
+      "candidate_semantic_ticks_per_second": 746361.487747,
+      "semantic_throughput_ratio": 1.0238960069658765,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1070.60833333,
+            "p50": 1070,
+            "p95": 1135,
+            "p99": 1173,
+            "max": 1223
+          },
+          {
+            "count": 120,
+            "mean": 1070.075,
+            "p50": 1057,
+            "p95": 1182,
+            "p99": 1203,
+            "max": 1223
+          },
+          {
+            "count": 120,
+            "mean": 1103.20833333,
+            "p50": 1079,
+            "p95": 1220,
+            "p99": 1474,
+            "max": 1722
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1077,
+          "p95": 1190,
+          "p99": 1245,
+          "max": 1722,
+          "count": 360
+        },
+        "cold_native_ns": [
+          3104665,
+          3138678,
+          3053126
+        ],
+        "setup_ns": [
+          16245381,
+          17116913,
+          15878256
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1020.96666667,
+            "p50": 1005,
+            "p95": 1131,
+            "p99": 1159,
+            "max": 1170
+          },
+          {
+            "count": 120,
+            "mean": 1053.69166667,
+            "p50": 1040,
+            "p95": 1177,
+            "p99": 1221,
+            "max": 1239
+          },
+          {
+            "count": 120,
+            "mean": 1047.33333333,
+            "p50": 1046,
+            "p95": 1137,
+            "p99": 1169,
+            "max": 1243
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1033,
+          "p95": 1149,
+          "p99": 1207,
+          "max": 1243,
+          "count": 360
+        },
+        "cold_native_ns": [
+          2668543,
+          2685585,
+          2679216
+        ],
+        "setup_ns": [
+          16829695,
+          16182830,
+          16432776
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "empty512",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 1032,
+      "candidate_median_tick_ns": 1056,
+      "native_tick_time_ratio": 1.0232558139534884,
+      "baseline_semantic_ticks_per_second": 758586.248096,
+      "candidate_semantic_ticks_per_second": 734322.22059,
+      "semantic_throughput_ratio": 0.9680141479404601,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1032.675,
+            "p50": 1032,
+            "p95": 1116,
+            "p99": 1131,
+            "max": 1166
+          },
+          {
+            "count": 120,
+            "mean": 1203.78333333,
+            "p50": 1073,
+            "p95": 1184,
+            "p99": 1552,
+            "max": 15210
+          },
+          {
+            "count": 120,
+            "mean": 1056.34166667,
+            "p50": 1027,
+            "p95": 1182,
+            "p99": 1258,
+            "max": 1892
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1049,
+          "p95": 1175,
+          "p99": 1455,
+          "max": 15210,
+          "count": 360
+        },
+        "cold_native_ns": [
+          2479259,
+          2603162,
+          2489919
+        ],
+        "setup_ns": [
+          15666395,
+          17486832,
+          15742540
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1058.825,
+            "p50": 1033,
+            "p95": 1173,
+            "p99": 1199,
+            "max": 1205
+          },
+          {
+            "count": 120,
+            "mean": 1184.98333333,
+            "p50": 1056,
+            "p95": 1155,
+            "p99": 1986,
+            "max": 15299
+          },
+          {
+            "count": 120,
+            "mean": 1086.88333333,
+            "p50": 1074,
+            "p95": 1196,
+            "p99": 1228,
+            "max": 1258
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1060,
+          "p95": 1186,
+          "p99": 1258,
+          "max": 15299,
+          "count": 360
+        },
+        "cold_native_ns": [
+          1736014,
+          2369417,
+          2416161
+        ],
+        "setup_ns": [
+          16221012,
+          17822380,
+          17327827
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "masked-wave512",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 7789878,
+      "candidate_median_tick_ns": 7860323,
+      "native_tick_time_ratio": 1.0090431454767328,
+      "baseline_semantic_ticks_per_second": 127.84450045,
+      "candidate_semantic_ticks_per_second": 126.705243648,
+      "semantic_throughput_ratio": 0.9910887304656053,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 7723695.50833,
+            "p50": 7708291,
+            "p95": 7808567,
+            "p99": 8160136,
+            "max": 8259100
+          },
+          {
+            "count": 120,
+            "mean": 7802738.475,
+            "p50": 7789878,
+            "p95": 7900975,
+            "p99": 7956937,
+            "max": 8214998
+          },
+          {
+            "count": 120,
+            "mean": 7802050.05,
+            "p50": 7793775,
+            "p95": 7890150,
+            "p99": 7926891,
+            "max": 7934730
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 7774134,
+          "p95": 7889839,
+          "p99": 7992760,
+          "max": 8259100,
+          "count": 360
+        },
+        "cold_native_ns": [
+          7999939,
+          8020910,
+          8055789
+        ],
+        "setup_ns": [
+          19906763,
+          19946922,
+          20505709
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 4638761,
+          "p95": 4716586,
+          "p99": 4792760,
+          "max": 4941778,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1987700,
+          "p95": 2021091,
+          "p99": 2031170,
+          "max": 2261047,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 668467,
+          "p95": 687896,
+          "p99": 697394,
+          "max": 793835,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 7911179.575,
+            "p50": 7898136,
+            "p95": 8091423,
+            "p99": 8293007,
+            "max": 8311052
+          },
+          {
+            "count": 120,
+            "mean": 7872595.325,
+            "p50": 7860323,
+            "p95": 7963676,
+            "p99": 8027336,
+            "max": 8353425
+          },
+          {
+            "count": 120,
+            "mean": 7753168.175,
+            "p50": 7745646,
+            "p95": 7845742,
+            "p99": 7888794,
+            "max": 8112106
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 7840172,
+          "p95": 7996425,
+          "p99": 8129164,
+          "max": 8353425,
+          "count": 360
+        },
+        "cold_native_ns": [
+          8154334,
+          8088680,
+          7928529
+        ],
+        "setup_ns": [
+          20759995,
+          20590594,
+          20542372
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 4709948,
+          "p95": 4811161,
+          "p99": 4992775,
+          "max": 5227134,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1991689,
+          "p95": 2027229,
+          "p99": 2053358,
+          "max": 2462400,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 668385,
+          "p95": 689384,
+          "p99": 705651,
+          "max": 750586,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "masked-wave512",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 5473628,
+      "candidate_median_tick_ns": 5470901,
+      "native_tick_time_ratio": 0.9995017929607201,
+      "baseline_semantic_ticks_per_second": 182.503609518,
+      "candidate_semantic_ticks_per_second": 183.067515258,
+      "semantic_throughput_ratio": 1.0030898333544707,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 5475570.15833,
+            "p50": 5489008,
+            "p95": 5762535,
+            "p99": 5834521,
+            "max": 5837690
+          },
+          {
+            "count": 120,
+            "mean": 5457054.71667,
+            "p50": 5473628,
+            "p95": 5683765,
+            "p99": 5805734,
+            "max": 5924379
+          },
+          {
+            "count": 120,
+            "mean": 5446255.525,
+            "p50": 5451838,
+            "p95": 5708876,
+            "p99": 5795135,
+            "max": 5816342
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 5473628,
+          "p95": 5710906,
+          "p99": 5820869,
+          "max": 5924379,
+          "count": 360
+        },
+        "cold_native_ns": [
+          5479255,
+          5494424,
+          5685009
+        ],
+        "setup_ns": [
+          21172041,
+          21036184,
+          20643097
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 3436303,
+          "p95": 3572438,
+          "p99": 3651080,
+          "max": 3705237,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1071859,
+          "p95": 1103155,
+          "p99": 1127956,
+          "max": 1662309,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 498426,
+          "p95": 564436,
+          "p99": 604525,
+          "max": 728723,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 5117390.20833,
+            "p50": 5376649,
+            "p95": 5719852,
+            "p99": 5902707,
+            "max": 6104704
+          },
+          {
+            "count": 120,
+            "mean": 5440403.41667,
+            "p50": 5470901,
+            "p95": 5685502,
+            "p99": 5757096,
+            "max": 5810125
+          },
+          {
+            "count": 120,
+            "mean": 5467107.225,
+            "p50": 5483911,
+            "p95": 5716147,
+            "p99": 5778137,
+            "max": 5778683
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 5465239,
+          "p95": 5716147,
+          "p99": 5778683,
+          "max": 6104704,
+          "count": 360
+        },
+        "cold_native_ns": [
+          4932047,
+          5228851,
+          5611926
+        ],
+        "setup_ns": [
+          20151387,
+          20864791,
+          20784709
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 3427075,
+          "p95": 3552454,
+          "p99": 3593391,
+          "max": 4008231,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1068884,
+          "p95": 1098307,
+          "p99": 1121786,
+          "max": 1489142,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 492134,
+          "p95": 563848,
+          "p99": 600340,
+          "max": 813265,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "near-empty512",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 754231,
+      "candidate_median_tick_ns": 662915,
+      "native_tick_time_ratio": 0.8789283389306459,
+      "baseline_semantic_ticks_per_second": 1216.34809547,
+      "candidate_semantic_ticks_per_second": 1375.20833547,
+      "semantic_throughput_ratio": 1.1306042576065496,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 824127.033333,
+            "p50": 756423,
+            "p95": 1168990,
+            "p99": 1176346,
+            "max": 1176769
+          },
+          {
+            "count": 120,
+            "mean": 821514.166667,
+            "p50": 754231,
+            "p95": 1168764,
+            "p99": 1187523,
+            "max": 1193143
+          },
+          {
+            "count": 120,
+            "mean": 812777.183333,
+            "p50": 742900,
+            "p95": 1154580,
+            "p99": 1161652,
+            "max": 1170195
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 753266,
+          "p95": 1166973,
+          "p99": 1176769,
+          "max": 1193143,
+          "count": 360
+        },
+        "cold_native_ns": [
+          4077119,
+          4257221,
+          4342050
+        ],
+        "setup_ns": [
+          14654270,
+          16397044,
+          16560775
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 389057,
+          "p95": 619924,
+          "p99": 632463,
+          "max": 648522,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 156685,
+          "p95": 270532,
+          "p99": 280927,
+          "max": 282737,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 120636,
+          "p95": 201015,
+          "p99": 213685,
+          "max": 216733,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 726635.466667,
+            "p50": 664077,
+            "p95": 1045181,
+            "p99": 1053837,
+            "max": 1054147
+          },
+          {
+            "count": 120,
+            "mean": 727750.325,
+            "p50": 662915,
+            "p95": 1048924,
+            "p99": 1068555,
+            "max": 1087339
+          },
+          {
+            "count": 120,
+            "mean": 724660.3,
+            "p50": 657104,
+            "p95": 1050305,
+            "p99": 1061918,
+            "max": 1063565
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 662081,
+          "p95": 1049219,
+          "p99": 1061918,
+          "max": 1087339,
+          "count": 360
+        },
+        "cold_native_ns": [
+          3586684,
+          3821278,
+          3870863
+        ],
+        "setup_ns": [
+          15226902,
+          16795594,
+          16648387
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 299017,
+          "p95": 502545,
+          "p99": 513194,
+          "max": 536118,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 157934,
+          "p95": 273289,
+          "p99": 283362,
+          "max": 284914,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 120229,
+          "p95": 204223,
+          "p99": 214373,
+          "max": 216155,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "near-empty512",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 752603,
+      "candidate_median_tick_ns": 729633,
+      "native_tick_time_ratio": 0.969479260646051,
+      "baseline_semantic_ticks_per_second": 1262.85499564,
+      "candidate_semantic_ticks_per_second": 1316.31766058,
+      "semantic_throughput_ratio": 1.0423347614132894,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 786396.333333,
+            "p50": 752603,
+            "p95": 994278,
+            "p99": 1032337,
+            "max": 1071562
+          },
+          {
+            "count": 120,
+            "mean": 791130.25,
+            "p50": 753880,
+            "p95": 996635,
+            "p99": 1065388,
+            "max": 1093628
+          },
+          {
+            "count": 120,
+            "mean": 795841.025,
+            "p50": 749369,
+            "p95": 1058032,
+            "p99": 1111468,
+            "max": 1205790
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 753487,
+          "p95": 1013680,
+          "p99": 1097759,
+          "max": 1205790,
+          "count": 360
+        },
+        "cold_native_ns": [
+          3531869,
+          2995103,
+          3380144
+        ],
+        "setup_ns": [
+          16785281,
+          16547267,
+          16502729
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 386352,
+          "p95": 577475,
+          "p99": 650340,
+          "max": 748652,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 144048,
+          "p95": 190969,
+          "p99": 210933,
+          "max": 235470,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 121907,
+          "p95": 179317,
+          "p99": 198565,
+          "max": 217116,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 759044.1,
+            "p50": 724388,
+            "p95": 946567,
+            "p99": 1010446,
+            "max": 1014155
+          },
+          {
+            "count": 120,
+            "mean": 764162.958333,
+            "p50": 737159,
+            "p95": 944294,
+            "p99": 1015669,
+            "max": 1017640
+          },
+          {
+            "count": 120,
+            "mean": 753535.966667,
+            "p50": 729633,
+            "p95": 912895,
+            "p99": 952670,
+            "max": 953937
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 732289,
+          "p95": 936975,
+          "p99": 1010446,
+          "max": 1017640,
+          "count": 360
+        },
+        "cold_native_ns": [
+          3244644,
+          3287319,
+          3303170
+        ],
+        "setup_ns": [
+          17360377,
+          15643801,
+          17232508
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 362544,
+          "p95": 516964,
+          "p99": 576011,
+          "max": 598736,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 145551,
+          "p95": 187589,
+          "p99": 202455,
+          "max": 320861,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 121341,
+          "p95": 166872,
+          "p99": 180420,
+          "max": 189297,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "representative1024",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 44923052,
+      "candidate_median_tick_ns": 45073307,
+      "native_tick_time_ratio": 1.0033447193213854,
+      "baseline_semantic_ticks_per_second": 22.3022457859,
+      "candidate_semantic_ticks_per_second": 22.2770211572,
+      "semantic_throughput_ratio": 0.9988689646351245,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 44652936.825,
+            "p50": 44793069,
+            "p95": 46704947,
+            "p99": 46821499,
+            "max": 47720939
+          },
+          {
+            "count": 120,
+            "mean": 44837175.5333,
+            "p50": 44923052,
+            "p95": 46919814,
+            "p99": 47272185,
+            "max": 47963271
+          },
+          {
+            "count": 120,
+            "mean": 44974282.525,
+            "p50": 45079578,
+            "p95": 47079434,
+            "p99": 47338070,
+            "max": 48027284
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 44923052,
+          "p95": 46957125,
+          "p99": 47338070,
+          "max": 48027284,
+          "count": 360
+        },
+        "cold_native_ns": [
+          28943196,
+          29257769,
+          29625111
+        ],
+        "setup_ns": [
+          26148645,
+          26774757,
+          27149010
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 25382252,
+          "p95": 26129886,
+          "p99": 26325136,
+          "max": 26429810,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 10060164,
+          "p95": 10770563,
+          "p99": 10881176,
+          "max": 11145271,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 3098048,
+          "p95": 3208161,
+          "p99": 3266781,
+          "max": 3798770,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 44886837.5667,
+            "p50": 45073307,
+            "p95": 46977887,
+            "p99": 47171275,
+            "max": 48074006
+          },
+          {
+            "count": 120,
+            "mean": 45048130.9917,
+            "p50": 45156138,
+            "p95": 47329498,
+            "p99": 47604026,
+            "max": 48408531
+          },
+          {
+            "count": 120,
+            "mean": 44854884.5167,
+            "p50": 44981760,
+            "p95": 47121912,
+            "p99": 47752728,
+            "max": 47992867
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 45073307,
+          "p95": 47133919,
+          "p99": 47752728,
+          "max": 48408531,
+          "count": 360
+        },
+        "cold_native_ns": [
+          28249163,
+          28409018,
+          28165326
+        ],
+        "setup_ns": [
+          27500719,
+          27747499,
+          28129503
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 25475856,
+          "p95": 26207649,
+          "p99": 26367597,
+          "max": 26550232,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 10067669,
+          "p95": 10806494,
+          "p99": 10885557,
+          "max": 10960997,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 3105366,
+          "p95": 3205209,
+          "p99": 3234939,
+          "max": 3272979,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "representative1024",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 22451029,
+      "candidate_median_tick_ns": 22203363,
+      "native_tick_time_ratio": 0.9889686125299647,
+      "baseline_semantic_ticks_per_second": 44.7256632141,
+      "candidate_semantic_ticks_per_second": 44.7518372898,
+      "semantic_throughput_ratio": 1.0005852138083386,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 22352726.1917,
+            "p50": 22132608,
+            "p95": 25724080,
+            "p99": 26169836,
+            "max": 27025572
+          },
+          {
+            "count": 120,
+            "mean": 22605234.1,
+            "p50": 22617514,
+            "p95": 24791123,
+            "p99": 26066641,
+            "max": 26492170
+          },
+          {
+            "count": 120,
+            "mean": 22357219.8333,
+            "p50": 22451029,
+            "p95": 25111943,
+            "p99": 26038905,
+            "max": 26981329
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 22400682,
+          "p95": 25304608,
+          "p99": 26169836,
+          "max": 27025572,
+          "count": 360
+        },
+        "cold_native_ns": [
+          16803195,
+          17481046,
+          17608753
+        ],
+        "setup_ns": [
+          25915623,
+          25178311,
+          26885705
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 13055657,
+          "p95": 15624533,
+          "p99": 15979115,
+          "max": 16295832,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 4333237,
+          "p95": 4805982,
+          "p99": 4983161,
+          "max": 5234874,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 1682397,
+          "p95": 1848318,
+          "p99": 1978052,
+          "max": 2950782,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 22344221.65,
+            "p50": 22203363,
+            "p95": 25307630,
+            "p99": 26118118,
+            "max": 26770650
+          },
+          {
+            "count": 120,
+            "mean": 22048882.85,
+            "p50": 22109321,
+            "p95": 24644455,
+            "p99": 25456717,
+            "max": 26661477
+          },
+          {
+            "count": 120,
+            "mean": 22558910.1833,
+            "p50": 22340353,
+            "p95": 25973250,
+            "p99": 26411303,
+            "max": 26510338
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 22226052,
+          "p95": 25456717,
+          "p99": 26411303,
+          "max": 26770650,
+          "count": 360
+        },
+        "cold_native_ns": [
+          17496094,
+          17466100,
+          17217265
+        ],
+        "setup_ns": [
+          26650129,
+          27135383,
+          28291556
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 12871047,
+          "p95": 15516830,
+          "p99": 16142235,
+          "max": 16515642,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 4274785,
+          "p95": 4863208,
+          "p99": 5235259,
+          "max": 5407721,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 1683779,
+          "p95": 1865090,
+          "p99": 2071921,
+          "max": 2483080,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "resting1024",
+      "workers": 1,
+      "warmup": 200,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 4154,
+      "candidate_median_tick_ns": 4151,
+      "native_tick_time_ratio": 0.9992778045257583,
+      "baseline_semantic_ticks_per_second": 112384.910827,
+      "candidate_semantic_ticks_per_second": 107972.995954,
+      "semantic_throughput_ratio": 0.9607428182259139,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 8691.85,
+            "p50": 4154,
+            "p95": 4309,
+            "p99": 4424,
+            "max": 548893
+          },
+          {
+            "count": 120,
+            "mean": 8350.15833333,
+            "p50": 4154,
+            "p95": 4555,
+            "p99": 8928,
+            "max": 502312
+          },
+          {
+            "count": 120,
+            "mean": 8137.54166667,
+            "p50": 4167,
+            "p95": 4404,
+            "p99": 23953,
+            "max": 463447
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 4158,
+          "p95": 4406,
+          "p99": 23953,
+          "max": 548893,
+          "count": 360
+        },
+        "cold_native_ns": [
+          23297190,
+          22775619,
+          22839924
+        ],
+        "setup_ns": [
+          26762223,
+          26101821,
+          26655344
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 8677.025,
+            "p50": 4317,
+            "p95": 4785,
+            "p99": 4877,
+            "max": 521862
+          },
+          {
+            "count": 120,
+            "mean": 8797.38333333,
+            "p50": 4124,
+            "p95": 4477,
+            "p99": 24197,
+            "max": 538199
+          },
+          {
+            "count": 120,
+            "mean": 8716.4,
+            "p50": 4151,
+            "p95": 4366,
+            "p99": 4562,
+            "max": 549798
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 4172,
+          "p95": 4763,
+          "p99": 24197,
+          "max": 549798,
+          "count": 360
+        },
+        "cold_native_ns": [
+          22916516,
+          22871940,
+          22962653
+        ],
+        "setup_ns": [
+          27716379,
+          26885473,
+          27139929
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "resting1024",
+      "workers": 4,
+      "warmup": 200,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 4058,
+      "candidate_median_tick_ns": 4173,
+      "native_tick_time_ratio": 1.028339083292262,
+      "baseline_semantic_ticks_per_second": 68166.0160599,
+      "candidate_semantic_ticks_per_second": 73024.3268374,
+      "semantic_throughput_ratio": 1.0712717429933243,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 13988.4416667,
+            "p50": 3972,
+            "p95": 4187,
+            "p99": 4639,
+            "max": 1205381
+          },
+          {
+            "count": 120,
+            "mean": 15393.5333333,
+            "p50": 4182,
+            "p95": 4377,
+            "p99": 4835,
+            "max": 1349821
+          },
+          {
+            "count": 120,
+            "mean": 13409.7416667,
+            "p50": 4058,
+            "p95": 4639,
+            "p99": 19679,
+            "max": 1103280
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 4068,
+          "p95": 4400,
+          "p99": 19679,
+          "max": 1349821,
+          "count": 360
+        },
+        "cold_native_ns": [
+          14620719,
+          13901188,
+          12615765
+        ],
+        "setup_ns": [
+          27063315,
+          26185726,
+          26676116
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 15969.6083333,
+            "p50": 4173,
+            "p95": 4538,
+            "p99": 25932,
+            "max": 1380151
+          },
+          {
+            "count": 120,
+            "mean": 13050.5833333,
+            "p50": 4248,
+            "p95": 4693,
+            "p99": 18583,
+            "max": 1035321
+          },
+          {
+            "count": 120,
+            "mean": 13122.625,
+            "p50": 4124,
+            "p95": 4344,
+            "p99": 23441,
+            "max": 1066929
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 4181,
+          "p95": 4580,
+          "p99": 25932,
+          "max": 1380151,
+          "count": 360
+        },
+        "cold_native_ns": [
+          14996052,
+          14366448,
+          15211222
+        ],
+        "setup_ns": [
+          27078757,
+          26937902,
+          27177687
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "sparse1024",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 1405792,
+      "candidate_median_tick_ns": 1404817,
+      "native_tick_time_ratio": 0.9993064407821356,
+      "baseline_semantic_ticks_per_second": 677.636322513,
+      "candidate_semantic_ticks_per_second": 687.713342648,
+      "semantic_throughput_ratio": 1.0148708382361051,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1479942.60833,
+            "p50": 1416412,
+            "p95": 1685512,
+            "p99": 1710774,
+            "max": 1717254
+          },
+          {
+            "count": 120,
+            "mean": 1474742.625,
+            "p50": 1405254,
+            "p95": 1686168,
+            "p99": 1705689,
+            "max": 1716752
+          },
+          {
+            "count": 120,
+            "mean": 1473353.4,
+            "p50": 1405792,
+            "p95": 1685357,
+            "p99": 1712086,
+            "max": 1734796
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1410577,
+          "p95": 1685549,
+          "p99": 1712086,
+          "max": 1734796,
+          "count": 360
+        },
+        "cold_native_ns": [
+          16716769,
+          16702357,
+          16549659
+        ],
+        "setup_ns": [
+          22966785,
+          23308669,
+          23749547
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 821518,
+          "p95": 1081179,
+          "p99": 1097242,
+          "max": 1122011,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 298677,
+          "p95": 315933,
+          "p99": 318611,
+          "max": 321925,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 189555,
+          "p95": 205671,
+          "p99": 210836,
+          "max": 212782,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1453162.375,
+            "p50": 1406157,
+            "p95": 1615039,
+            "p99": 1631949,
+            "max": 1664261
+          },
+          {
+            "count": 120,
+            "mean": 1445663.65,
+            "p50": 1396830,
+            "p95": 1604563,
+            "p99": 1639904,
+            "max": 1659578
+          },
+          {
+            "count": 120,
+            "mean": 1453582.93333,
+            "p50": 1404817,
+            "p95": 1621342,
+            "p99": 1646346,
+            "max": 1689298
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1401742,
+          "p95": 1618472,
+          "p99": 1646346,
+          "max": 1689298,
+          "count": 360
+        },
+        "cold_native_ns": [
+          14116245,
+          14736032,
+          14766752
+        ],
+        "setup_ns": [
+          22204620,
+          22803602,
+          24052063
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 811558,
+          "p95": 1004827,
+          "p99": 1018535,
+          "max": 1028826,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 299795,
+          "p95": 316668,
+          "p99": 322723,
+          "max": 370315,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 188655,
+          "p95": 206229,
+          "p99": 211310,
+          "max": 287415,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "sparse1024",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 1213571,
+      "candidate_median_tick_ns": 1227132,
+      "native_tick_time_ratio": 1.0111744595083436,
+      "baseline_semantic_ticks_per_second": 801.022836741,
+      "candidate_semantic_ticks_per_second": 806.4948265,
+      "semantic_throughput_ratio": 1.0068312531278922,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1239689.675,
+            "p50": 1212344,
+            "p95": 1399008,
+            "p99": 1426856,
+            "max": 1445228
+          },
+          {
+            "count": 120,
+            "mean": 1247982.30833,
+            "p50": 1213571,
+            "p95": 1423970,
+            "p99": 1449789,
+            "max": 1535596
+          },
+          {
+            "count": 120,
+            "mean": 1247334.79167,
+            "p50": 1216030,
+            "p95": 1386326,
+            "p99": 1490401,
+            "max": 1568022
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1213571,
+          "p95": 1415400,
+          "p99": 1450613,
+          "max": 1568022,
+          "count": 360
+        },
+        "cold_native_ns": [
+          10703975,
+          11330995,
+          11017362
+        ],
+        "setup_ns": [
+          21355235,
+          22716152,
+          23158432
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 692478,
+          "p95": 873783,
+          "p99": 947422,
+          "max": 1001618,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 226651,
+          "p95": 251382,
+          "p99": 262178,
+          "max": 296640,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 178279,
+          "p95": 211507,
+          "p99": 217776,
+          "max": 224054,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1238907.375,
+            "p50": 1227675,
+            "p95": 1349119,
+            "p99": 1377956,
+            "max": 1424647
+          },
+          {
+            "count": 120,
+            "mean": 1247733.275,
+            "p50": 1227132,
+            "p95": 1356744,
+            "p99": 1450333,
+            "max": 1912402
+          },
+          {
+            "count": 120,
+            "mean": 1238353.84167,
+            "p50": 1220182,
+            "p95": 1368154,
+            "p99": 1389200,
+            "max": 1401799
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1226388,
+          "p95": 1360760,
+          "p99": 1424647,
+          "max": 1912402,
+          "count": 360
+        },
+        "cold_native_ns": [
+          10462508,
+          8127154,
+          10306497
+        ],
+        "setup_ns": [
+          21551420,
+          23360243,
+          22858622
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 713115,
+          "p95": 820317,
+          "p99": 838988,
+          "max": 1350638,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 225235,
+          "p95": 248890,
+          "p99": 259186,
+          "max": 281555,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 177462,
+          "p95": 213808,
+          "p99": 226024,
+          "max": 230659,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "sparse2048",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 60,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 1478724,
+      "candidate_median_tick_ns": 1470653,
+      "native_tick_time_ratio": 0.9945419158680051,
+      "baseline_semantic_ticks_per_second": 645.833318084,
+      "candidate_semantic_ticks_per_second": 660.385112824,
+      "semantic_throughput_ratio": 1.0225318117423408,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 60,
+            "mean": 1542043.08333,
+            "p50": 1478724,
+            "p95": 1720805,
+            "p99": 1763320,
+            "max": 1763320
+          },
+          {
+            "count": 60,
+            "mean": 1545117.1,
+            "p50": 1468642,
+            "p95": 1734424,
+            "p99": 2293781,
+            "max": 2293781
+          },
+          {
+            "count": 60,
+            "mean": 1551905.86667,
+            "p50": 1490883,
+            "p95": 1743867,
+            "p99": 1763560,
+            "max": 1763560
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1481601,
+          "p95": 1736623,
+          "p99": 1763560,
+          "max": 2293781,
+          "count": 180
+        },
+        "cold_native_ns": [
+          65594821,
+          64892759,
+          69176141
+        ],
+        "setup_ns": [
+          46020839,
+          45179533,
+          48446539
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 840228,
+          "p95": 1098645,
+          "p99": 1119068,
+          "max": 1483382,
+          "count": 180
+        },
+        "measured_wave_flux_ns": {
+          "p50": 299299,
+          "p95": 317536,
+          "p99": 341367,
+          "max": 427255,
+          "count": 180
+        },
+        "measured_wave_apply_ns": {
+          "p50": 190336,
+          "p95": 207371,
+          "p99": 212825,
+          "max": 248489,
+          "count": 180
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 60,
+            "mean": 1507553.6,
+            "p50": 1465136,
+            "p95": 1653819,
+            "p99": 1687610,
+            "max": 1687610
+          },
+          {
+            "count": 60,
+            "mean": 1517394.26667,
+            "p50": 1472453,
+            "p95": 1673129,
+            "p99": 1842654,
+            "max": 1842654
+          },
+          {
+            "count": 60,
+            "mean": 1511361.75,
+            "p50": 1470653,
+            "p95": 1660354,
+            "p99": 1700792,
+            "max": 1700792
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1472369,
+          "p95": 1663225,
+          "p99": 1727990,
+          "max": 1842654,
+          "count": 180
+        },
+        "cold_native_ns": [
+          58704510,
+          58980266,
+          59108009
+        ],
+        "setup_ns": [
+          48550605,
+          45444860,
+          48079554
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 828110,
+          "p95": 1019914,
+          "p99": 1034896,
+          "max": 1207485,
+          "count": 180
+        },
+        "measured_wave_flux_ns": {
+          "p50": 302101,
+          "p95": 318873,
+          "p99": 328267,
+          "max": 329602,
+          "count": 180
+        },
+        "measured_wave_apply_ns": {
+          "p50": 190335,
+          "p95": 206821,
+          "p99": 211878,
+          "max": 212997,
+          "count": 180
+        }
+      }
+    },
+    {
+      "fixture": "sparse2048",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 60,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 1375637,
+      "candidate_median_tick_ns": 1404750,
+      "native_tick_time_ratio": 1.0211632865356195,
+      "baseline_semantic_ticks_per_second": 713.951007254,
+      "candidate_semantic_ticks_per_second": 710.875172168,
+      "semantic_throughput_ratio": 0.9956918121065053,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 60,
+            "mean": 1398665.66667,
+            "p50": 1384510,
+            "p95": 1555299,
+            "p99": 1577777,
+            "max": 1577777
+          },
+          {
+            "count": 60,
+            "mean": 1384914.78333,
+            "p50": 1360021,
+            "p95": 1579448,
+            "p99": 1596332,
+            "max": 1596332
+          },
+          {
+            "count": 60,
+            "mean": 1397631.9,
+            "p50": 1375637,
+            "p95": 1556649,
+            "p99": 1575493,
+            "max": 1575493
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1372641,
+          "p95": 1557648,
+          "p99": 1593459,
+          "max": 1596332,
+          "count": 180
+        },
+        "cold_native_ns": [
+          44269301,
+          45546584,
+          45696699
+        ],
+        "setup_ns": [
+          45048404,
+          47612422,
+          47499836
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 802482,
+          "p95": 972931,
+          "p99": 997689,
+          "max": 1020604,
+          "count": 180
+        },
+        "measured_wave_flux_ns": {
+          "p50": 230233,
+          "p95": 251723,
+          "p99": 269280,
+          "max": 279848,
+          "count": 180
+        },
+        "measured_wave_apply_ns": {
+          "p50": 189982,
+          "p95": 222577,
+          "p99": 228361,
+          "max": 231263,
+          "count": 180
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 60,
+            "mean": 1404050.75,
+            "p50": 1415822,
+            "p95": 1524570,
+            "p99": 1530451,
+            "max": 1530451
+          },
+          {
+            "count": 60,
+            "mean": 1405042.8,
+            "p50": 1404750,
+            "p95": 1517977,
+            "p99": 1571313,
+            "max": 1571313
+          },
+          {
+            "count": 60,
+            "mean": 1395074.61667,
+            "p50": 1397495,
+            "p95": 1511315,
+            "p99": 1555465,
+            "max": 1555465
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1407164,
+          "p95": 1523817,
+          "p99": 1555465,
+          "max": 1571313,
+          "count": 180
+        },
+        "cold_native_ns": [
+          42866997,
+          43494052,
+          43189643
+        ],
+        "setup_ns": [
+          43940170,
+          46806106,
+          47084946
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 852167,
+          "p95": 941039,
+          "p99": 975103,
+          "max": 995835,
+          "count": 180
+        },
+        "measured_wave_flux_ns": {
+          "p50": 227488,
+          "p95": 250214,
+          "p99": 259439,
+          "max": 261250,
+          "count": 180
+        },
+        "measured_wave_apply_ns": {
+          "p50": 185397,
+          "p95": 221152,
+          "p99": 235473,
+          "max": 254634,
+          "count": 180
+        }
+      }
+    },
+    {
+      "fixture": "sparse512",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 1426891,
+      "candidate_median_tick_ns": 1410366,
+      "native_tick_time_ratio": 0.9884188771251623,
+      "baseline_semantic_ticks_per_second": 670.295632325,
+      "candidate_semantic_ticks_per_second": 685.38757908,
+      "semantic_throughput_ratio": 1.0225153589359546,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1491205.05,
+            "p50": 1426891,
+            "p95": 1708222,
+            "p99": 1728161,
+            "max": 1737341
+          },
+          {
+            "count": 120,
+            "mean": 1488222.85833,
+            "p50": 1422575,
+            "p95": 1693563,
+            "p99": 1723817,
+            "max": 1730443
+          },
+          {
+            "count": 120,
+            "mean": 1501618,
+            "p50": 1433398,
+            "p95": 1719159,
+            "p99": 1762666,
+            "max": 1819826
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1429918,
+          "p95": 1710151,
+          "p99": 1734262,
+          "max": 1819826,
+          "count": 360
+        },
+        "cold_native_ns": [
+          4638362,
+          4645267,
+          4786239
+        ],
+        "setup_ns": [
+          17045889,
+          17603342,
+          17246437
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 843673,
+          "p95": 1106728,
+          "p99": 1125725,
+          "max": 1238774,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 298077,
+          "p95": 315422,
+          "p99": 320587,
+          "max": 348360,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 189538,
+          "p95": 205449,
+          "p99": 209979,
+          "max": 230609,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1458765.45,
+            "p50": 1411647,
+            "p95": 1614813,
+            "p99": 1631398,
+            "max": 1638034
+          },
+          {
+            "count": 120,
+            "mean": 1452192.93333,
+            "p50": 1403769,
+            "p95": 1614844,
+            "p99": 1649397,
+            "max": 1685199
+          },
+          {
+            "count": 120,
+            "mean": 1458327.53333,
+            "p50": 1410366,
+            "p95": 1617062,
+            "p99": 1643612,
+            "max": 1657154
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1409285,
+          "p95": 1617062,
+          "p99": 1643612,
+          "max": 1685199,
+          "count": 360
+        },
+        "cold_native_ns": [
+          4082767,
+          4202131,
+          4251705
+        ],
+        "setup_ns": [
+          16463614,
+          16589280,
+          17011502
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 825710,
+          "p95": 1016087,
+          "p99": 1032052,
+          "max": 1040240,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 299156,
+          "p95": 316043,
+          "p99": 320361,
+          "max": 328552,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 188499,
+          "p95": 204487,
+          "p99": 207711,
+          "max": 209814,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "sparse512",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 1353138,
+      "candidate_median_tick_ns": 1398839,
+      "native_tick_time_ratio": 1.0337740866046183,
+      "baseline_semantic_ticks_per_second": 724.81334335,
+      "candidate_semantic_ticks_per_second": 717.026955284,
+      "semantic_throughput_ratio": 0.9892573886264121,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1379032.13333,
+            "p50": 1361594,
+            "p95": 1544273,
+            "p99": 1561234,
+            "max": 1619041
+          },
+          {
+            "count": 120,
+            "mean": 1395729.2,
+            "p50": 1353138,
+            "p95": 1540582,
+            "p99": 1596300,
+            "max": 3414565
+          },
+          {
+            "count": 120,
+            "mean": 1355219.25,
+            "p50": 1346132,
+            "p95": 1520625,
+            "p99": 1529316,
+            "max": 1644339
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1351119,
+          "p95": 1535335,
+          "p99": 1596300,
+          "max": 3414565,
+          "count": 360
+        },
+        "cold_native_ns": [
+          3662632,
+          3597486,
+          3765038
+        ],
+        "setup_ns": [
+          16601611,
+          17172639,
+          17138745
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 828660,
+          "p95": 992051,
+          "p99": 1028954,
+          "max": 1074579,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 226777,
+          "p95": 255931,
+          "p99": 274774,
+          "max": 2492887,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 189905,
+          "p95": 214927,
+          "p99": 227314,
+          "max": 335649,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 1393939.85,
+            "p50": 1398839,
+            "p95": 1506163,
+            "p99": 1536857,
+            "max": 1541005
+          },
+          {
+            "count": 120,
+            "mean": 1380054.00833,
+            "p50": 1384965,
+            "p95": 1499854,
+            "p99": 1542336,
+            "max": 1613843
+          },
+          {
+            "count": 120,
+            "mean": 1404597.43333,
+            "p50": 1402573,
+            "p95": 1550689,
+            "p99": 1648834,
+            "max": 1657960
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 1395899,
+          "p95": 1523896,
+          "p99": 1613843,
+          "max": 1657960,
+          "count": 360
+        },
+        "cold_native_ns": [
+          2945596,
+          3361689,
+          3238936
+        ],
+        "setup_ns": [
+          16094373,
+          17673066,
+          18074591
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 879274,
+          "p95": 970243,
+          "p99": 1027175,
+          "max": 1145572,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 226498,
+          "p95": 251028,
+          "p99": 258208,
+          "max": 310435,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 190675,
+          "p95": 221909,
+          "p99": 229969,
+          "max": 235517,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "wave512",
+      "workers": 1,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 4983512,
+      "candidate_median_tick_ns": 5075709,
+      "native_tick_time_ratio": 1.0185004069419317,
+      "baseline_semantic_ticks_per_second": 201.571127339,
+      "candidate_semantic_ticks_per_second": 198.817947444,
+      "semantic_throughput_ratio": 0.9863413975436585,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 4936906.01667,
+            "p50": 4983512,
+            "p95": 5063421,
+            "p99": 5087487,
+            "max": 5154387
+          },
+          {
+            "count": 120,
+            "mean": 4970641.875,
+            "p50": 5017475,
+            "p95": 5102220,
+            "p99": 5133332,
+            "max": 5150633
+          },
+          {
+            "count": 120,
+            "mean": 4960229.1,
+            "p50": 4979883,
+            "p95": 5221443,
+            "p99": 5293977,
+            "max": 5548771
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 4993635,
+          "p95": 5098382,
+          "p99": 5277610,
+          "max": 5548771,
+          "count": 360
+        },
+        "cold_native_ns": [
+          7079499,
+          7161442,
+          7145153
+        ],
+        "setup_ns": [
+          20600321,
+          21107169,
+          20794746
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 2956295,
+          "p95": 3026669,
+          "p99": 3124003,
+          "max": 3369011,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1252453,
+          "p95": 1284772,
+          "p99": 1321712,
+          "max": 1450097,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 393265,
+          "p95": 419273,
+          "p99": 430379,
+          "max": 480094,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 5028867.375,
+            "p50": 5073660,
+            "p95": 5166604,
+            "p99": 5177533,
+            "max": 5204674
+          },
+          {
+            "count": 120,
+            "mean": 5027811.30833,
+            "p50": 5075709,
+            "p95": 5185389,
+            "p99": 5206302,
+            "max": 5586783
+          },
+          {
+            "count": 120,
+            "mean": 5037664.025,
+            "p50": 5090000,
+            "p95": 5174255,
+            "p99": 5257824,
+            "max": 5371754
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 5078998,
+          "p95": 5173341,
+          "p99": 5227470,
+          "max": 5586783,
+          "count": 360
+        },
+        "cold_native_ns": [
+          7173424,
+          7160498,
+          7093673
+        ],
+        "setup_ns": [
+          19932498,
+          20538475,
+          20619860
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 3040892,
+          "p95": 3095732,
+          "p99": 3179106,
+          "max": 3323661,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 1250056,
+          "p95": 1282746,
+          "p99": 1300395,
+          "max": 1347750,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 394494,
+          "p95": 426886,
+          "p99": 437501,
+          "max": 513133,
+          "count": 360
+        }
+      }
+    },
+    {
+      "fixture": "wave512",
+      "workers": 4,
+      "warmup": 100,
+      "ticks": 120,
+      "baseline_repeats": 3,
+      "candidate_repeats": 3,
+      "terminal_parity": true,
+      "baseline_median_tick_ns": 3506426,
+      "candidate_median_tick_ns": 3498567,
+      "native_tick_time_ratio": 0.9977586864801938,
+      "baseline_semantic_ticks_per_second": 289.114247234,
+      "candidate_semantic_ticks_per_second": 286.759751686,
+      "semantic_throughput_ratio": 0.99185617599089,
+      "control": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 3422129.89167,
+            "p50": 3423826,
+            "p95": 3661192,
+            "p99": 3718715,
+            "max": 3746580
+          },
+          {
+            "count": 120,
+            "mean": 3482688.90833,
+            "p50": 3506973,
+            "p95": 3708609,
+            "p99": 3752595,
+            "max": 3777907
+          },
+          {
+            "count": 120,
+            "mean": 3457545.425,
+            "p50": 3506426,
+            "p95": 3658828,
+            "p99": 3789012,
+            "max": 3862661
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 3479875,
+          "p95": 3688259,
+          "p99": 3763236,
+          "max": 3862661,
+          "count": 360
+        },
+        "cold_native_ns": [
+          5014695,
+          4897333,
+          4929254
+        ],
+        "setup_ns": [
+          20118262,
+          19970932,
+          17892919
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 1974525,
+          "p95": 2094724,
+          "p99": 2258632,
+          "max": 2350458,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 691216,
+          "p95": 727205,
+          "p99": 777114,
+          "max": 892743,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 402844,
+          "p95": 463987,
+          "p99": 481171,
+          "max": 496253,
+          "count": 360
+        }
+      },
+      "candidate": {
+        "repeat_native_ns": [
+          {
+            "count": 120,
+            "mean": 3470766.96667,
+            "p50": 3498567,
+            "p95": 3719729,
+            "p99": 3751100,
+            "max": 4323068
+          },
+          {
+            "count": 120,
+            "mean": 3496204.525,
+            "p50": 3497495,
+            "p95": 3717841,
+            "p99": 3829236,
+            "max": 4153609
+          },
+          {
+            "count": 120,
+            "mean": 3486071.225,
+            "p50": 3514702,
+            "p95": 3730261,
+            "p99": 3850711,
+            "max": 3919050
+          }
+        ],
+        "pooled_measured_native_ns": {
+          "p50": 3501865,
+          "p95": 3725643,
+          "p99": 3850711,
+          "max": 4323068,
+          "count": 360
+        },
+        "cold_native_ns": [
+          5006218,
+          4863939,
+          4623654
+        ],
+        "setup_ns": [
+          22074179,
+          21465259,
+          20411688
+        ],
+        "measured_wave_columns_ns": {
+          "p50": 2011154,
+          "p95": 2127135,
+          "p99": 2203448,
+          "max": 2272976,
+          "count": 360
+        },
+        "measured_wave_flux_ns": {
+          "p50": 689197,
+          "p95": 713945,
+          "p99": 747903,
+          "max": 1557960,
+          "count": 360
+        },
+        "measured_wave_apply_ns": {
+          "p50": 409486,
+          "p95": 463354,
+          "p99": 488537,
+          "max": 494798,
+          "count": 360
+        }
+      }
+    }
+  ],
+  "lifecycle": {
+    "web_performance_dry_column_lifecycle": {
+      "equal": true,
+      "worker_counts": [
+        1,
+        4
+      ],
+      "variants": [
+        "control",
+        "candidate"
+      ],
+      "observed_values": 328,
+      "per_scenario_witnesses": [
+        80,
+        82,
+        82,
+        84
+      ],
+      "checkpoint_fields": null,
+      "complete_checkpoints": 328,
+      "input_sha256": {
+        "control-binary": "b133c12d3f809cc510953109d860f1d94095ed5873b4741e836d16d84e2b4832",
+        "control-web_performance_dry_column_lifecycle-w1.json": "8ddc35639b6e51e5e0a04b3ffb1a2a261aa8408904dfbc86e69f038e4fde6c48",
+        "control-web_performance_dry_column_lifecycle-w4.json": "426fbc642f38e2e26ae73e80902badd1891da4c97b0b52e92781458790fe39a3",
+        "candidate-binary": "1911f1e896058412089b2fc2c303273c5a29b53e6ec5ea8e8c50ba35d102cde7",
+        "candidate-web_performance_dry_column_lifecycle-w1.json": "8ddc35639b6e51e5e0a04b3ffb1a2a261aa8408904dfbc86e69f038e4fde6c48",
+        "candidate-web_performance_dry_column_lifecycle-w4.json": "426fbc642f38e2e26ae73e80902badd1891da4c97b0b52e92781458790fe39a3"
+      }
+    },
+    "test_wave_empty_derived": {
+      "equal": true,
+      "worker_counts": [
+        1,
+        4
+      ],
+      "variants": [
+        "control",
+        "candidate"
+      ],
+      "observed_values": 1416,
+      "per_scenario_witnesses": null,
+      "checkpoint_fields": [
+        "physical",
+        "state",
+        "content",
+        "water",
+        "ballistic",
+        "contacts",
+        "impulse_x",
+        "impulse_y"
+      ],
+      "complete_checkpoints": 177,
+      "input_sha256": {
+        "control-binary": "d6cab9eb354c4096168ab91cd27797686ce735f72da962160fb5126821503630",
+        "control-test_wave_empty_derived-w1.json": "8b30254c9af68c7179be98204fd52b264df3a996bd34c13bd77ada32f1f3c6d7",
+        "control-test_wave_empty_derived-w4.json": "7888215c228a98db4f11dc5fc6a3d46e4a1fb5f5d5f2f083a29d24c80a4c7ec5",
+        "candidate-binary": "69fce563596fa6d5e9c691654d15af0bc3be58ddc794b430bc843e11a850b233",
+        "candidate-test_wave_empty_derived-w1.json": "8b30254c9af68c7179be98204fd52b264df3a996bd34c13bd77ada32f1f3c6d7",
+        "candidate-test_wave_empty_derived-w4.json": "7888215c228a98db4f11dc5fc6a3d46e4a1fb5f5d5f2f083a29d24c80a4c7ec5"
+      }
+    }
+  },
+  "archived_input_sha256": {
+    "control-campaign/campaign.json": "2daddce06024046a91a8c875a536407dfec682516aeac39bbfc29aafab98ce3e",
+    "candidate-campaign/campaign.json": "8bff1938ee8d0503719e9f6991db8aeef65d0f697f740ff011c7df8ea5423010",
+    "comparison.json": "515b10c1d439867c99e1bbab0b2677abd3a1895687bc4248766c97f9601a070c",
+    "lifecycle-comparison.json": "01ec08f2912a043a0e4fd89d7ed8cecf5dc5007c0db018c47d38ebf30c488f4d",
+    "control.build.json": "42d804be0c3a038b83a5769f5136db56366050759b0f447e9aec10eaef6197cb",
+    "candidate.build.json": "8601e82219ec38415cda7db0e99e7100f52f8cd3b1890997c19bfde5059ece5a",
+    "control-world.o": "f1bf9ee7aac4f869b6aed3ea49b85a8736ccc18690dc94102860cba15dff27d9",
+    "candidate-world.o": "fc356dc598e23f2ef9ecc241b89481db43bc3bccf7bbad6a91dabebd3806366f"
+  },
+  "source_files_sha256_reconstructed_from_retained_commit": {
+    "native/src/world_wave.inc": "ad2aea5dd29b071d13abdb9ad6dce2d80c46b345fab2c3165adea7617f359ec1",
+    "tools/bench/web_performance_dry_column_lifecycle.cpp": "24eaa3b71fe8d2f0e707cb8f2a01f15863325e1e1c2285e4028b25cd862a1e3b",
+    "native/tests/test_wave_empty_derived.cpp": "c3584fabd0e08ea74d57fb40e18f91c70b53fe4b52683611b68e8ec6fd008747",
+    ".github/workflows/web-performance-dry-column.yml": "ed515191db6b223880b7bf7a4a004662eb841064c6fbabecfd1fe71cf667021e"
+  },
+  "raw_timing_quantile": "Nearest-rank quantiles pooled over retained measured samples; comparison ratio is median of per-repetition p50 values.",
+  "first_workflow_limit": "The first workflow checked nonempty old lifecycle output with eight fields rather than exact1416 values, and omitted that suite from its input_hashes glob. This artifact-level revalidation checked all4 exact1416-value streams and their binary/output hashes; the source-pinned original is retained unchanged.",
+  "host": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "logical_cpus": 4,
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "load_average": [
+      1.01953125,
+      0.4287109375,
+      0.16015625
+    ],
+    "memory": {
+      "MemTotal_bytes": 16464269312,
+      "MemAvailable_bytes": 15166754816,
+      "SwapTotal_bytes": 3221221376,
+      "SwapFree_bytes": 3221221376
+    }
+  }
+}

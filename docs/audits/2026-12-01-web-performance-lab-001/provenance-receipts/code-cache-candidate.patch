@@ -1,0 +1,64 @@
+--- a/godot/scripts/palette_shader_selector.gd
++++ b/godot/scripts/palette_shader_selector.gd
+@@ -80,22 +80,39 @@
+-	return palette.get_meta(SOURCE_META, palette) as Shader
+-
+-
+-static func provenance(palette: Shader) -> Dictionary:
+-	var source: Shader = source_shader(palette)
+-	var efficient: bool = palette.code.begins_with(EFFICIENT_DEFINE)
+-	var code: String = palette.code.trim_prefix(EFFICIENT_DEFINE) if efficient else palette.code
+-	var web_bounded: bool = code.begins_with(WEB_CROSSFADE_DEFINE)
+-	var bounded: bool = web_bounded or code.begins_with(BOUNDED_CROSSFADE_DEFINE)
+-	var prefix: String = EFFICIENT_DEFINE if efficient else ""
+-	if bounded: prefix += WEB_CROSSFADE_DEFINE if web_bounded else BOUNDED_CROSSFADE_DEFINE
+-	var expected: String = prefix + source.code
+-	var file_hash: String = FileAccess.get_sha256(source.resource_path) if not source.resource_path.is_empty() else ""
+-	return {
+-		"source_path":source.resource_path,
+-		"source_sha256":source.code.sha256_text(),
+-		"source_file_sha256":file_hash,
+-		"source_file_bound":not file_hash.is_empty() and file_hash == source.code.sha256_text(),
+-		"variant_sha256":palette.code.sha256_text(),
+-		"variant":("web_bounded_crossfade" if web_bounded else ("angle_bounded_crossfade" if bounded else "full_crossfade"))
+-			+ ("_efficient" if efficient else ""),
+-		"quality":"efficient" if efficient else "detailed",
++	return palette.get_meta(SOURCE_META, palette) as Shader
++
++
++# Diagnostic hashes depend only on exact code bytes. Keep two current snapshots
++# without retaining any Shader or body identity. File contents are always read
++# fresh below, so editor changes and mutable user:// paths remain observable.
++static var _provenance_digest_cache: Array[Dictionary] = []
++
++
++static func _provenance_code_sha256(code: String) -> String:
++	for entry: Dictionary in _provenance_digest_cache:
++		if entry.code == code: return str(entry.sha256)
++	var digest: String = code.sha256_text()
++	if _provenance_digest_cache.size() == 2: _provenance_digest_cache.pop_front()
++	_provenance_digest_cache.append({"code":code,"sha256":digest})
++	return digest
++
++
++static func provenance(palette: Shader) -> Dictionary:
++	var source: Shader = source_shader(palette)
++	var efficient: bool = palette.code.begins_with(EFFICIENT_DEFINE)
++	var code: String = palette.code.trim_prefix(EFFICIENT_DEFINE) if efficient else palette.code
++	var web_bounded: bool = code.begins_with(WEB_CROSSFADE_DEFINE)
++	var bounded: bool = web_bounded or code.begins_with(BOUNDED_CROSSFADE_DEFINE)
++	var prefix: String = EFFICIENT_DEFINE if efficient else ""
++	if bounded: prefix += WEB_CROSSFADE_DEFINE if web_bounded else BOUNDED_CROSSFADE_DEFINE
++	var expected: String = prefix + source.code
++	var file_hash: String = FileAccess.get_sha256(source.resource_path) if not source.resource_path.is_empty() else ""
++	var source_hash: String = _provenance_code_sha256(source.code)
++	var variant_hash: String = _provenance_code_sha256(palette.code)
++	return {
++		"source_path":source.resource_path,
++		"source_sha256":source_hash,
++		"source_file_sha256":file_hash,
++		"source_file_bound":not file_hash.is_empty() and file_hash == source_hash,
++		"variant_sha256":variant_hash,
++		"variant":("web_bounded_crossfade" if web_bounded else ("angle_bounded_crossfade" if bounded else "full_crossfade"))
++			+ ("_efficient" if efficient else ""),
++		"quality":"efficient" if efficient else "detailed",

@@ -1,0 +1,71 @@
+diff --git a/godot/shaders/material_palette.gdshader b/godot/shaders/material_palette.gdshader
+index 72cc3ec..d1dc227 100644
+--- a/godot/shaders/material_palette.gdshader
++++ b/godot/shaders/material_palette.gdshader
+@@ -2787,11 +2787,8 @@ void fragment() {
+ 	vec2 cell_fraction = fract(continuous_world_pixel);
+ 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
+ 	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
+-	vec2 previous_cell_sample = texture(previous_world_texture, world_uv).rg;
+ 	int stored_material_id = int(floor(cell_sample.r * 255.0 + 0.5));
+-	int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
+ 	float condition = cell_sample.g;
+-	float previous_condition = previous_cell_sample.g;
+ 	int material_id = displayed_material_id(
+ 		stored_material_id,
+ 		condition,
+@@ -2799,22 +2796,30 @@ void fragment() {
+ 		cell_fraction,
+ 		false
+ 	);
+-	int previous_material_id = displayed_material_id(
+-		previous_stored_material_id,
+-		previous_condition,
+-		world_pixel,
+-		cell_fraction,
+-		true
+-	);
+ 	vec4 colour = material_colour(inside_view ? material_id : 0,
+ 		inside_view ? condition : 0.0, world_pixel, false);
+-	if (
+-		inside_view && previous_material_id != material_id
+-		&& (
+-			is_temporally_smoothed_material(material_id)
+-			|| is_temporally_smoothed_material(previous_material_id)
+-		)
+-	) {
++	// A completed Web blend selects only the current colour. The previous
++	// plane (including oriented partial-Water coverage) cannot contribute.
++	// Keep the historical path for every other weight, including extrapolated
++	// diagnostic values, and preserve both owned textures and publication ACKs.
++#ifdef CYBER_WEB_PALETTE
++	if (inside_view && snapshot_blend != 1.0) {
++#else
++	if (inside_view) {
++#endif
++		vec2 previous_cell_sample = texture(previous_world_texture, world_uv).rg;
++		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
++		float previous_condition = previous_cell_sample.g;
++		int previous_material_id = displayed_material_id(
++			previous_stored_material_id,
++			previous_condition,
++			world_pixel,
++			cell_fraction,
++			true
++		);
++		if (previous_material_id != material_id
++			&& (is_temporally_smoothed_material(material_id)
++				|| is_temporally_smoothed_material(previous_material_id))) {
+ #ifdef CYBER_BOUNDED_CROSSFADE
+ 		// ANGLE/WebGL2: fade from the base colour, so the full finish inlines once.
+ 		int previous_flair;
+@@ -2823,7 +2828,8 @@ void fragment() {
+ #else
+ 		vec4 previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
+ #endif
+-		colour = mix(previous_colour, colour, snapshot_blend);
++			colour = mix(previous_colour, colour, snapshot_blend);
++		}
+ 	}
+ 	if (material_id == 0 && inside_view) {
+ #ifdef CYBER_EFFICIENT_PALETTE

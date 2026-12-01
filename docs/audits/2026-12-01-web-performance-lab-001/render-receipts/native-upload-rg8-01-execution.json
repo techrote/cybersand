@@ -1,0 +1,24 @@
+{
+  "name": "native-upload-rg8-01",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "started_utc": "2026-12-01T02:04:08Z",
+  "loadavg_before": "2.09 2.12 2.34 6/506 4",
+  "cpu_before": "cpu  1465110 11 343486 3731884 34435 0 18989 82468 0 0",
+  "scope": "isolated RG8 upload API and readback, native software OpenGL on a shared cloud host; not Web GPU throughput",
+  "command": [
+    "/workspace/scratch/pixelboats-toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/564703dc8dae/render-lab/stage-upload-native-02",
+    "--rendering-method",
+    "gl_compatibility",
+    "--audio-driver",
+    "Dummy",
+    "--",
+    "--upload-lab-output=/workspace/scratch/564703dc8dae/render-lab/native-upload-rg8-01.json",
+    "--upload-lab-samples=16"
+  ],
+  "elapsed_s": 1.9214945659996374,
+  "exit_code": 0,
+  "loadavg_after": "2.09 2.12 2.34 5/347 102",
+  "cpu_after": "cpu  1465897 11 343619 3732716 34436 0 18999 82526 0 0"
+}

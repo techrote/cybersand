@@ -1,0 +1,26 @@
+{
+  "schema": "cybersand-web-memory-guards-execution-v1",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "exit_code": 0,
+  "original_stdout": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\nWEB_MEMORY_REPLACEMENT_GUARDS {\"checks\":49,\"engine\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"failures\":[],\"native_class_available\":false,\"probe_sha256\":\"47c141645efd624bb47371d07b4f03f8d5997f62bb80c3b7d6819553432acefa\",\"scope\":\"Actual production guard and receipt code; no native memory/endurance or gameplay result\",\"test_sha256\":\"385efb37970f36b2e7274ac1744b4e2de27db5ea47e420a82a9f052af50ae31d\"}\n",
+  "observed_result": {
+    "checks": 49,
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "failures": [],
+    "native_class_available": false,
+    "probe_sha256": "47c141645efd624bb47371d07b4f03f8d5997f62bb80c3b7d6819553432acefa",
+    "scope": "Actual production guard and receipt code; no native memory/endurance or gameplay result",
+    "test_sha256": "385efb37970f36b2e7274ac1744b4e2de27db5ea47e420a82a9f052af50ae31d"
+  },
+  "scope": "Actual isolated production guard/refusal/normalization/progress code, no native extension or memory endurance execution"
+}

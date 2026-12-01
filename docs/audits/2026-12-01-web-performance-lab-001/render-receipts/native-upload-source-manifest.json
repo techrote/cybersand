@@ -1,0 +1,41 @@
+{
+  "schema": "cybersand-render-lab-source-v1",
+  "baseline_source": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "candidate_checkout_head": "63722e63ad8a29c1d9ac26905184cbc2caa73e6c",
+  "candidate_source_kind": "checkout_file",
+  "candidate_local_delta_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "candidate_palette_changed_from_baseline": false,
+  "apparatus": "upload",
+  "main_script": "tests/web_upload_lab.gd",
+  "scope": "Exact isolated renderer or RGBA8 upload apparatus. The upload entry uses only its own script, not the retained palette/LUT inputs. No whole application/native runtime is built by this helper.",
+  "inputs": {
+    "baseline.gdshader.txt": {
+      "bytes": 128622,
+      "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+    },
+    "candidate.gdshader.txt": {
+      "bytes": 128622,
+      "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+    },
+    "tests/web_render_lab.gd": {
+      "bytes": 13022,
+      "sha256": "792cce6feef3f11792bf2955e97519713e32a27c08e015bbcd48382b542f1ea3"
+    },
+    "scripts/material_appearance_lut.gd": {
+      "bytes": 22597,
+      "sha256": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a"
+    },
+    "pack_render_lab.gd": {
+      "bytes": 2014,
+      "sha256": "d5711743a405be6dbad7bee3eb90ed9a95f403f2ef322363a3a651b17539b083"
+    },
+    ".godot/global_script_class_cache.cfg": {
+      "bytes": 202,
+      "sha256": "51f09f777bf0ab5ff1aed30fc17588e32b0121594e25aad7562a3e069c0694d1"
+    },
+    "tests/web_upload_lab.gd": {
+      "bytes": 9816,
+      "sha256": "2323386ca9b85462a338c8d840893c9a5c89e6c2d2873f6d8da9a83a2dc75acb"
+    }
+  }
+}

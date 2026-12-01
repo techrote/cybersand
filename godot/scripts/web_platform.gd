@@ -332,6 +332,17 @@ func _run_qualification_probes() -> void:
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_memory_test') === '1'",true)):
 		var memory: Dictionary = await preload("res://scripts/web_memory_probe.gd").run(get_tree())
 		JavaScriptBridge.eval("window.cybersandMemoryProbe=" + JSON.stringify(memory),true)
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_memory_replacement_test') === '1'",true)):
+		# An explicit laboratory query owns these private Worlds. A scene change
+		# cancels between samples; no ordinary session or live World is changed.
+		var memory_origin := get_tree().current_scene
+		JavaScriptBridge.eval("window.cybersandMemoryReplacementRows=[];window.cybersandMemoryReplacementProgress={sequence:0,status:'starting'}",true)
+		var memory_progress := func(value: Dictionary) -> void:
+			JavaScriptBridge.eval("(() => {const p="+JSON.stringify(value)+";p.sequence=(window.cybersandMemoryReplacementProgress?.sequence||0)+1;window.cybersandMemoryReplacementProgress=p;if(p.sample)window.cybersandMemoryReplacementRows.push(p.sample);})()",true)
+		var memory_cancelled := func() -> bool:
+			return not is_instance_valid(memory_origin) or get_tree().current_scene != memory_origin
+		var replacements: Dictionary = await preload("res://scripts/web_memory_replacement_probe.gd").run(get_tree(),3,memory_progress,memory_cancelled)
+		JavaScriptBridge.eval("window.cybersandMemoryReplacementProbe="+JSON.stringify(replacements),true)
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_performance_test') === '1'",true)):
 		# An explicit private benchmark starts while the launcher is idle. The
 		# harness must wait for completion before activating Workbench; ordinary
@@ -451,6 +462,8 @@ func _publish_snapshot() -> void:
 		"physics_ticks_per_second":Engine.physics_ticks_per_second,
 		"max_physics_steps_per_frame":Engine.max_physics_steps_per_frame,
 		"fps":Engine.get_frames_per_second(), "process_frames":Engine.get_process_frames(),
+		"physics_frames":Engine.get_physics_frames(),
+		"frames_drawn":Engine.get_frames_drawn(),
 		"godot_static_memory_bytes":OS.get_static_memory_usage(),
 		# Keep the legacy array's meaning; new wall intervals are independently
 		# named so a historical capped-delta series cannot be relabeled as FPS.
@@ -562,7 +575,12 @@ func _publish_snapshot() -> void:
 						"body_states":snapshot.current_rigid_body_states,"body_publication":snapshot.consumed_rigid_body_publication}
 					if properties.has("physical_actor_session"):
 						var actor_session: Variant = scene.get("physical_actor_session")
+						state.actors["physics_observation"] = _actor_physics_observation(actor_session)
 						if is_instance_valid(actor_session):
+							# Lossless session identity plus epoch fence prevents a new
+							# actor owner from inheriting an older owner's rate interval.
+							state.actors["actor_session_id"] = str(actor_session.get_instance_id())
+							state.actors["actor_epoch"] = str(actor_session.epoch)
 							state.actors["physical_tick"] = actor_session.tick
 							state.actors["accepted_commands"] = actor_session.accepted_commands
 							state.actors["rejected_commands"] = actor_session.rejected_commands
@@ -614,6 +632,45 @@ func _publish_snapshot() -> void:
 	_observation_clock.finish_sample(Time.get_ticks_usec())
 
 
+static func _actor_physics_observation(session: Variant) -> Dictionary:
+	# Test-mode observation of the existing owner. Do not enable contacts, wake
+	# bodies, request a step, or infer sleeping from small pose displacement.
+	var result := {"available":true,"owner_present":is_instance_valid(session),
+		"total_bodies":0,"observed_bodies":0,"truncated":false,
+		"sleeping_bodies":0,"awake_bodies":0,"bodies_with_reported_contacts":0,
+		"awake_bodies_with_reported_contacts":0,
+		"reported_contact_points":0,"unavailable_states":0,"parts":[],
+		"scope":"Actual owned RID sleep states and already-enabled direct-state contact reports, sampled by the Web observer. Contact points are capped by each existing body configuration, can include duplicate pairs, and are not all solver contacts. No physics state is changed."}
+	if not is_instance_valid(session): return result
+	if not is_instance_valid(session.bridge) or not session.bridge._initialized:
+		result.available = false
+		result["reason"] = "Actor bridge is not initialized."
+		return result
+	var total: int = session.bridge._body_rids.size()
+	result.total_bodies = total
+	result.truncated = total > MAX_OBSERVED_ACTORS
+	for index: int in range(mini(total,MAX_OBSERVED_ACTORS)):
+		var rid: RID = session.bridge._body_rids[index]
+		if not rid.is_valid():
+			result.unavailable_states += 1
+			continue
+		var sleeping: Variant = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING)
+		var direct := PhysicsServer2D.body_get_direct_state(rid)
+		if not sleeping is bool or direct == null:
+			result.unavailable_states += 1
+			continue
+		var contacts: int = direct.get_contact_count()
+		result.observed_bodies += 1
+		result.sleeping_bodies += int(sleeping)
+		result.awake_bodies += int(not sleeping)
+		result.bodies_with_reported_contacts += int(contacts > 0)
+		result.awake_bodies_with_reported_contacts += int(not sleeping and contacts > 0)
+		result.reported_contact_points += contacts
+		result.parts.append({"slot":index,"rid":str(rid.get_id()),"sleeping":sleeping,
+			"reported_contacts":contacts})
+	return result
+
+
 static func _workbench_actor_observation(session: Variant, snapshot: Variant, host: Node) -> Dictionary:
 	# Modern Workbench publishes completed samples independently of the legacy
 	# current_rigid_body_states array. Observe each boundary separately; never
@@ -627,7 +684,8 @@ static func _workbench_actor_observation(session: Variant, snapshot: Variant, ho
 		var velocity: Vector2 = observed.linear_velocity
 		bodies.append({"instance_id":observed.instance_id,"model":observed.model,
 			"position":[position.x,position.y],"linear_velocity":[velocity.x,velocity.y],
-			"rotation":observed.rotation,"control_generation":observed.control_generation})
+			"rotation":observed.rotation,"angular_velocity":observed.angular_velocity,
+			"control_generation":observed.control_generation})
 	var source: Dictionary = snapshot.lab_context.get("workbench_display",{})
 	var display: Dictionary = {}
 	for key: String in ["session","epoch","sample_tick","tick","revision","world_generation"]:

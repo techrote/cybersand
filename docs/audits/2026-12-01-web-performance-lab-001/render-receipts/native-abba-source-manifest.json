@@ -1,0 +1,26 @@
+{
+  "schema": "cybersand-render-lab-source-v1",
+  "baseline_source": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "candidate_checkout_head": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "candidate_local_delta_sha256": "2609ce76a7198fa3fef0a4bca25043122f4e98c387ea491129cd55e85d3bcdeb",
+  "candidate_palette_changed_from_baseline": true,
+  "scope": "Exact copied renderer sources only; the whole application/native runtime is not built by this staging helper.",
+  "inputs": {
+    "baseline.gdshader.txt": {
+      "bytes": 128622,
+      "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+    },
+    "candidate.gdshader.txt": {
+      "bytes": 129015,
+      "sha256": "3a12e2b090e51094814914e5328c4e166a5cc1767116b938743f2fce76bf7a84"
+    },
+    "tests/web_render_lab.gd": {
+      "bytes": 12936,
+      "sha256": "aa0fd5de685f2b63ef3b5deb455626b2465640bbc09db820a935eb28db21cd15"
+    },
+    "scripts/material_appearance_lut.gd": {
+      "bytes": 22597,
+      "sha256": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a"
+    }
+  }
+}

@@ -1583,6 +1583,12 @@ WorkerPoolDiagnostics World::worker_pool_diagnostics() const noexcept {
     }
     return result;
 }
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+PerformanceLabPoolTiming World::performance_lab_pool_timing() const noexcept {
+    return parallel_ && parallel_->pool ? parallel_->pool->performance_lab_timing()
+                                      : PerformanceLabPoolTiming{};
+}
+#endif
 SimulationBackend World::backend() const noexcept { return config_.backend; }
 
 World::Address World::address(std::int64_t x, std::int64_t y) const noexcept {
@@ -4421,6 +4427,9 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 }
 
 void World::begin_tick(TickStats& stats) {
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    auto lab_lap = performance_lab_now_ns();
+#endif
     ++tick_index_;
     update_epoch_ = static_cast<std::uint8_t>(update_epoch_ + 1U);
     if (update_epoch_ == 0) {
@@ -4498,15 +4507,35 @@ void World::begin_tick(TickStats& stats) {
     // dirty-region, and sleep accounting for this tick. Event-written cells
     // carry the current epoch and therefore begin material simulation on the
     // following tick instead of receiving an accidental double update.
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    auto lab_now = performance_lab_now_ns();
+    performance_lab_timing_.begin_metadata_ns = lab_now - lab_lap;
+    lab_lap = lab_now;
+#endif
     apply_pending_explosions(stats);
     // BW-001 parcels advance serially at the same boundary: deposits are
     // visible to pressure preparation and simulate from the next tick.
     advance_ballistic_water();
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    lab_now = performance_lab_now_ns();
+    performance_lab_timing_.boundary_events_ns = lab_now - lab_lap;
+    lab_lap = lab_now;
+#endif
     // Serial, deterministic gas topology and head preparation. It may wake
     // sleeping blocks, so it precedes the active-chunk list for this tick.
     if (pressure_ != nullptr) prepare_pressure_tick();
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    lab_now = performance_lab_now_ns();
+    performance_lab_timing_.pressure_ns = lab_now - lab_lap;
+    lab_lap = lab_now;
+#endif
     // Bulk strip-parallel Water rounds; they may wake blocks for other materials.
     if (wave_ != nullptr) advance_wave_flow(stats);
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    lab_now = performance_lab_now_ns();
+    performance_lab_timing_.wave_ns = lab_now - lab_lap;
+    lab_lap = lab_now;
+#endif
 
     for (const auto& [coord, chunk] : chunks_) {
         if (chunk->active) {
@@ -4517,6 +4546,9 @@ void World::begin_tick(TickStats& stats) {
         }
     }
     stats.active_chunks_before = active_chunk_scratch_.size();
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    performance_lab_timing_.active_chunks_ns = performance_lab_now_ns() - lab_lap;
+#endif
 }
 
 World::CoreRange World::block_core_range(ChunkCoord coord, std::size_t index) const noexcept {
@@ -4539,6 +4571,9 @@ World::CoreRange World::clip_core_range(CoreRange block, std::optional<CoreRange
 }
 
 void World::finish_tick(TickStats& stats) {
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    const auto lab_started = performance_lab_now_ns();
+#endif
     for (auto& [coord, chunk] : chunks_) {
         bool any_active_block = false;
         for (std::size_t index = 0; index < chunk->activity_blocks.size(); ++index) {
@@ -4568,17 +4603,28 @@ void World::finish_tick(TickStats& stats) {
         if (chunk->active) ++stats.active_chunks_after;
         if (chunk->dirty) ++stats.dirty_chunks;
     }
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    performance_lab_timing_.finish_activity_ns = performance_lab_now_ns() - lab_started;
+#endif
 }
 
 TickStats World::tick_serial() {
     TickStats stats{};
     begin_tick(stats);
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    auto lab_lap = performance_lab_now_ns();
+#endif
     std::sort(active_chunk_scratch_.begin(), active_chunk_scratch_.end(),
               [this](const ChunkCoord& left, const ChunkCoord& right) {
         if (left.y != right.y) return left.y > right.y;
         return (tick_index_ & 1ULL) == 0 ? left.x < right.x : left.x > right.x;
     });
 
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    auto lab_now = performance_lab_now_ns();
+    performance_lab_timing_.gather_cores_ns = lab_now - lab_lap;
+    lab_lap = lab_now;
+#endif
     for (const auto coord : active_chunk_scratch_) {
         auto* chunk = find_chunk(coord);
         if (chunk == nullptr || !chunk->active) continue;
@@ -4604,6 +4650,9 @@ TickStats World::tick_serial() {
         }
     }
 
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    performance_lab_timing_.material_dispatch_ns = performance_lab_now_ns() - lab_lap;
+#endif
     finish_tick(stats);
     return stats;
 }
@@ -5063,14 +5112,23 @@ void World::merge_job_effects(const JobEffects& effects) {
 TickStats World::tick_phased() {
     TickStats stats{};
     begin_tick(stats);
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    auto lab_lap = performance_lab_now_ns();
+#endif
     gather_active_cores();
     stats.scheduled_cores = active_core_scratch_.size();
     if (parallel_ == nullptr || parallel_->results.size() < active_core_scratch_.size()) {
         throw std::logic_error("phased scheduler scratch capacity is unavailable");
     }
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    performance_lab_timing_.gather_cores_ns = performance_lab_now_ns() - lab_lap;
+#endif
 
     const auto first_phase = static_cast<std::uint8_t>(tick_index_ % SchedulerGeometry::kPhaseCount);
     for (std::uint8_t pass = 0; pass < SchedulerGeometry::kPhaseCount; ++pass) {
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+        lab_lap = performance_lab_now_ns();
+#endif
         const auto phase = static_cast<std::uint8_t>(
             (first_phase + pass) % SchedulerGeometry::kPhaseCount);
         parallel_->phase_job_indices.clear();
@@ -5100,6 +5158,11 @@ TickStats World::tick_phased() {
                 result.stats, &result.effects);
         };
 
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+        auto lab_now = performance_lab_now_ns();
+        performance_lab_timing_.prepare_jobs_ns += lab_now - lab_lap;
+        lab_lap = lab_now;
+#endif
         if (parallel_->pool != nullptr &&
             parallel_->phase_job_indices.size() >= config_.parallel_job_threshold) {
             parallel_->pool->dispatch(parallel_->phase_job_indices.size(), &context, execute_task);
@@ -5112,12 +5175,20 @@ TickStats World::tick_phased() {
             }
         }
 
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+        lab_now = performance_lab_now_ns();
+        performance_lab_timing_.material_dispatch_ns += lab_now - lab_lap;
+        lab_lap = lab_now;
+#endif
         for (const auto core_index : parallel_->phase_job_indices) {
             const auto& result = parallel_->results[core_index];
             stats.visited_cells += result.stats.visited_cells;
             stats.moved_cells += result.stats.moved_cells;
             merge_job_effects(result.effects);
         }
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+        performance_lab_timing_.merge_jobs_ns += performance_lab_now_ns() - lab_lap;
+#endif
     }
 
     finish_tick(stats);
@@ -5125,6 +5196,10 @@ TickStats World::tick_phased() {
 }
 
 TickStats World::tick() {
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+    const auto lab_started = performance_lab_now_ns();
+    performance_lab_timing_ = {};
+#endif
     require_healthy();
     if (tick_in_progress_) throw std::logic_error("world tick is not reentrant");
     tick_in_progress_ = true;
@@ -5146,11 +5221,19 @@ TickStats World::tick() {
         stats.temperature_field_allocations = tick_temperature_field_allocations_;
         completed_tick_index_ = tick_index_;
         tick_in_progress_ = false;
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+        const auto lab_post_started = performance_lab_now_ns();
+#endif
         if (settled_discovery_ != nullptr && config_.settled_discovery_tick_budget != 0)
             (void)advance_settled_discovery(config_.settled_discovery_tick_budget);
         if (settled_discovery_ != nullptr && config_.settled_region_tick_budget != 0)
             (void)advance_settled_regions(config_.settled_region_tick_budget);
         finish_pressure_certificate_tick();
+#if defined(CYBERSAND_PERFORMANCE_LAB)
+        const auto lab_completed = performance_lab_now_ns();
+        performance_lab_timing_.post_tick_ns = lab_completed - lab_post_started;
+        performance_lab_timing_.total_ns = lab_completed - lab_started;
+#endif
         return stats;
     } catch (...) {
         // Partial cell/event/epoch/metadata progress is diagnostic only. Workers

@@ -10,6 +10,13 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Web performance laboratory
+
+Use the [laboratory runbook](../operations/web-performance-lab.md) for the finite
+native corpus, cold/warm separation, worker clocks, source-bound comparisons and
+measurement limitations. [Additional questions](retrieval-questions-web-performance-lab.json)
+keep these experimental claims separate from browser product acceptance.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

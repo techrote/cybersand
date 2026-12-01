@@ -92,6 +92,7 @@
     "operations/testing-validation-and-replay.md",
     "operations/troubleshooting.md",
     "operations/web-threading.md",
+    "operations/web-performance-lab.md",
     "reference/configuration-reference.md",
     "reference/glossary.md",
     "reference/interfaces-and-message-contracts.md",

@@ -1,0 +1,73 @@
+{
+  "schema": "cybersand-render-browser-run-v1",
+  "status": "running",
+  "browser": "chromium",
+  "started_utc": "2026-12-01T01:13:56.990Z",
+  "scope": "Isolated source-bound production palette/LUT raster, no native World or whole-application speed claim",
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.22.3"
+  },
+  "loadavg_before": "2.11 3.93 5.87 2/407 12",
+  "console": [
+    {
+      "type": "log",
+      "text": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org"
+    },
+    {
+      "type": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "type": "error",
+      "text": "ERROR: Could not load global script cache."
+    },
+    {
+      "type": "error",
+      "text": "   at: get_global_class_list (core/config/project_settings.cpp:1458)"
+    },
+    {
+      "type": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, GDExtension support."
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x12b40a989200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x12b40a989200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x12b40a989200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x12b40a989200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "page_errors": [],
+  "request_failures": [],
+  "resource_sha256": {
+    "index.html": "bbfa0212018017a4d7b3d22ecba6a7ec6f357d8375f4dbdfcbc6b80fb0e444ac",
+    "index.pck": "21ae4e2245a555f865641c901744f34db5f50a48d96784c9b4e974f3cc1961a1",
+    "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+    "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a",
+    "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2"
+  },
+  "runner_sha256": "758e7e39be635621742028ac16b15c27179cd75c7c7bb2c703b023000400b74c",
+  "launch": {
+    "headless": true,
+    "args": [
+      "--no-sandbox",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "browser_version": "141.0.7390.37",
+  "url": "http://127.0.0.1:37785/?frames=32",
+  "crashed": true
+}

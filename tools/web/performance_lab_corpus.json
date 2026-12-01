@@ -1,0 +1,30 @@
+{
+  "schema": "cybersand-web-performance-corpus-v1",
+  "recipe_version": 1,
+  "recipe_source": "tools/bench/web_performance_native.cpp",
+  "scope": "Finite deterministic private native Worlds. Wave fixtures use the intake gameplay parameters. These are not rendered Workbench or Rapier benchmarks.",
+  "default_repeats": 3,
+  "worker_requests": [1, 2, 4, 6],
+  "fixtures": [
+    {"id": "empty512", "side": 512, "warmup": 100, "ticks": 120, "purpose": "Empty-world cold activation and settled lower bound"},
+    {"id": "near-empty512", "side": 512, "warmup": 100, "ticks": 120, "purpose": "One small Sand patch in a walled world"},
+    {"id": "wave512", "side": 512, "warmup": 100, "ticks": 120, "purpose": "Unequal Water reservoirs and a fixed obstacle"},
+    {"id": "representative1024", "side": 1024, "warmup": 100, "ticks": 120, "purpose": "Distributed Sand and Wave Water patches"},
+    {"id": "current-mixed1024", "side": 1024, "warmup": 100, "ticks": 120, "purpose": "Same authored mixture using Current FreeMass Water"},
+    {"id": "sparse512", "side": 512, "warmup": 100, "ticks": 120, "purpose": "Fixed enclosed active island, small allocation control"},
+    {"id": "sparse1024", "side": 1024, "warmup": 100, "ticks": 120, "purpose": "Same active island with four times the world area"},
+    {"id": "sparse2048", "side": 2048, "warmup": 100, "ticks": 60, "purpose": "Same active island in the explicit large-world stress class"},
+    {"id": "dense2048", "side": 2048, "warmup": 4, "ticks": 16, "purpose": "Dense active Water and Sand stress; short-tail quantiles are descriptive only"},
+    {"id": "active-front512", "side": 512, "warmup": 100, "ticks": 120, "purpose": "Reservoir with deterministic periodic material admission"},
+    {"id": "resting1024", "side": 1024, "warmup": 200, "ticks": 120, "purpose": "Supported Water strip and genuine solver sleep observation"},
+    {"id": "masked-wave512", "side": 512, "warmup": 100, "ticks": 120, "purpose": "Eight deterministic native body masks; no Rapier execution is claimed"}
+  ],
+  "comparison_rules": {
+    "equal_work": "Compare identical fixture, warmup and completed tick count. Sparse scaling uses the common first 60 measured ticks or an explicit --ticks override.",
+    "correctness": "Require identical terminal physical_state_hash/version, state_hash and content_hash for equal-work worker/instrumentation comparisons. This is a bounded fixture oracle, not a universal determinism guarantee.",
+    "cold": "Exactly one cold tick is recorded before warmup; construction, command admission, observation and terminal hashing have separate clocks.",
+    "rates": "Native timed throughput, full wall throughput, physics steps, process callbacks and presentation callbacks are distinct measures.",
+    "memory": "Owned allocation capacities, WASM linear capacity and process RSS are separately named; none alone establishes a leak.",
+    "browser": "Full application and isolated render/browser observations use separate receipts and cannot be spliced into a native frame budget."
+  }
+}

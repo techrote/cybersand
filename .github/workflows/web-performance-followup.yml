@@ -1,0 +1,299 @@
+name: Web performance focused follow-up
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/web-performance-lab-001]
+permissions:
+  contents: read
+  actions: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  provenance-pack:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-followup]') || contains(github.event.head_commit.message, '[web-perf-provenance]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/cybersand-web-toolchain
+          key: cybersand-web-v3-${{ runner.os }}-compat-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
+      - run: python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-build-compat-f70455b50cf54e7caaa85b82b343cb11b9b4b26c-1
+          run-id: 46552376103
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/donor
+      - name: Check isolated apparatus syntax
+        run: |
+          python3 -m py_compile tools/web/stage_provenance_lab.py
+          node --check tools/web/run_provenance_lab_browser.mjs
+      - name: Freeze baseline and unpromoted candidate in one isolated PCK
+        run: |
+          python3 -c 'import pathlib,zipfile; p=next(pathlib.Path("build/donor").rglob("CyberSand-Web-compat.zip")); zipfile.ZipFile(p).extractall("build/donor-export")'
+          python3 tools/web/stage_provenance_lab.py --output build/provenance-stage --candidate-selector docs/audits/2026-12-01-web-performance-lab-001/provenance-receipts/code-cache-candidate.gd --engine-runtime-dir build/donor-export/CyberSand-Web-compat
+          "$GODOT_BIN" --headless --path build/provenance-stage --script res://pack.gd
+      - name: Native exact dictionary and mutation guards
+        run: |
+          "$GODOT_BIN" --headless --path build/provenance-stage -- --provenance-lab-output="$GITHUB_WORKSPACE/build/provenance-stage/provenance-native.json"
+          python3 - <<'PY'
+          import json,pathlib
+          r=json.loads(pathlib.Path("build/provenance-stage/provenance-native.json").read_text())
+          if r.get("ok") is not True or r.get("failures") or len(r.get("checks",[])) != 91 or len(r.get("trials",[])) != 12:
+              raise SystemExit("Native provenance correctness or completeness failed")
+          print(json.dumps({"ok":r["ok"],"checks":len(r["checks"]),"trials":r["trials"]}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-provenance-pack-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/provenance-stage/web/
+            build/provenance-stage/source-manifest.json
+            build/provenance-stage/provenance-native.json
+          retention-days: 90
+          if-no-files-found: error
+
+  provenance-chromium:
+    needs: provenance-pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-provenance-pack-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/provenance
+      - name: Actual browser correctness and ABBA API timings
+        run: node tools/web/run_provenance_lab_browser.mjs --directory=build/provenance/web --output=build/provenance-observed --browser=chromium --timeout-ms=90000
+      - name: Print bounded provenance result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("build/provenance-observed/report.json")
+          if p.is_file():
+              r=json.loads(p.read_text());s=r.get("result") or r.get("latest_original_receipt") or {}
+              print(json.dumps({"status":r.get("status"),"error":r.get("error"),"browser":r.get("browser_version"),"result_ok":s.get("ok"),"checks":len(s.get("checks",[])),"trials":s.get("trials")}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-provenance-chromium-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/provenance-observed/
+          retention-days: 90
+          if-no-files-found: error
+
+  provenance-firefox:
+    needs: provenance-pack
+    runs-on: windows-2025
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-provenance-pack-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/provenance
+      - name: Actual browser correctness and ABBA API timings
+        run: node tools/web/run_provenance_lab_browser.mjs --directory=build/provenance/web --output=build/provenance-observed --browser=firefox --timeout-ms=90000
+      - name: Print bounded provenance result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("build/provenance-observed/report.json")
+          if p.is_file():
+              r=json.loads(p.read_text());s=r.get("result") or r.get("latest_original_receipt") or {}
+              print(json.dumps({"status":r.get("status"),"error":r.get("error"),"browser":r.get("browser_version"),"result_ok":s.get("ok"),"checks":len(s.get("checks",[])),"trials":s.get("trials")}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-provenance-firefox-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/provenance-observed/
+          retention-days: 90
+          if-no-files-found: error
+
+  reference-firefox:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-followup]')
+    runs-on: windows-2025
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Await selected immutable source export
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import json,os,time,urllib.request
+          source="7aa12f4393c093304c96c2404069780439c3de67"
+          base="https://api.github.com/repos/techrote/cybersand/actions/runs/46559615117"
+          name="web-performance-build-"+os.environ["PROFILE"]+"-"+source+"-1"
+          def read(url):
+              q=urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+              with urllib.request.urlopen(q,timeout=30) as r:return json.load(r)
+          for attempt in range(50):
+              run=read(base)
+              if run["head_sha"]!=source:raise SystemExit("wrong source run")
+              matches=[a for a in read(base+"/artifacts")["artifacts"] if a["name"]==name]
+              if matches:
+                  print(json.dumps({k:matches[0].get(k) for k in ("id","name","digest","size_in_bytes")}));break
+              if run["status"]=="completed":raise SystemExit("selected run ended without required artifact")
+              time.sleep(30)
+          else:raise SystemExit("bounded artifact wait expired")
+          PY
+      - run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-build-${{ matrix.profile }}-7aa12f4393c093304c96c2404069780439c3de67-1
+          run-id: 46559615117
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/download
+      - name: Extract selected sealed export
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: python -c 'import os,pathlib,zipfile; p=next(pathlib.Path("build/download").rglob("CyberSand-Web-"+os.environ["PROFILE"]+".zip")); zipfile.ZipFile(p).extractall("build/evaluator")'
+      - name: Existing private worker sweep and public fixed-quantum pacing
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: python tools/web_browser_smoke.py --directory "build/evaluator/CyberSand-Web-$PROFILE" --output build/reference-browser --browser firefox --scenario performance --skip-core-interaction --timeout-seconds 1200 --observation-note "Cloud-only laboratory. Exact 7aa12f43 application and independently identified harness. Existing worker and public pacing controls; no owner-hardware or product acceptance claim."
+      - name: Print independent native and pacing result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("build/reference-browser/report.json")
+          if p.is_file():
+              r=json.loads(p.read_text());s=r.get("web_reference_performance") or {}
+              print(json.dumps({"status":r.get("status"),"error":r.get("error"),"source":r.get("build_info",{}).get("source_commit"),"reference_ok":s.get("ok"),"workers":s.get("distinct_actual_counts"),"parity":s.get("parity"),"pacing":r.get("web_performance")}))
+              for row in s.get("rows",r.get("web_reference_partial",[])):
+                  print(json.dumps({k:v for k,v in row.items() if k not in ("tick_samples","diagnostics","level")}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-reference-firefox-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/reference-browser/
+          retention-days: 90
+          if-no-files-found: error
+
+  reference-chromium:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-followup]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [threaded]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Await selected immutable source export
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import json,os,time,urllib.request
+          source="7aa12f4393c093304c96c2404069780439c3de67"
+          base="https://api.github.com/repos/techrote/cybersand/actions/runs/46559615117"
+          name="web-performance-build-"+os.environ["PROFILE"]+"-"+source+"-1"
+          def read(url):
+              q=urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+              with urllib.request.urlopen(q,timeout=30) as r:return json.load(r)
+          for attempt in range(50):
+              run=read(base)
+              if run["head_sha"]!=source:raise SystemExit("wrong source run")
+              matches=[a for a in read(base+"/artifacts")["artifacts"] if a["name"]==name]
+              if matches:
+                  print(json.dumps({k:matches[0].get(k) for k in ("id","name","digest","size_in_bytes")}));break
+              if run["status"]=="completed":raise SystemExit("selected run ended without required artifact")
+              time.sleep(30)
+          else:raise SystemExit("bounded artifact wait expired")
+          PY
+      - run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-build-${{ matrix.profile }}-7aa12f4393c093304c96c2404069780439c3de67-1
+          run-id: 46559615117
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/download
+      - name: Extract selected sealed export
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: python -c 'import os,pathlib,zipfile; p=next(pathlib.Path("build/download").rglob("CyberSand-Web-"+os.environ["PROFILE"]+".zip")); zipfile.ZipFile(p).extractall("build/evaluator")'
+      - name: Existing private worker sweep and public fixed-quantum pacing
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: python tools/web_browser_smoke.py --directory "build/evaluator/CyberSand-Web-$PROFILE" --output build/reference-browser --browser chromium --scenario performance --skip-core-interaction --timeout-seconds 1200 --observation-note "Cloud-only laboratory. Exact 7aa12f43 application and independently identified harness. Existing worker and public pacing controls; no owner-hardware or product acceptance claim."
+      - name: Print independent native and pacing result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("build/reference-browser/report.json")
+          if p.is_file():
+              r=json.loads(p.read_text());s=r.get("web_reference_performance") or {}
+              print(json.dumps({"status":r.get("status"),"error":r.get("error"),"source":r.get("build_info",{}).get("source_commit"),"reference_ok":s.get("ok"),"workers":s.get("distinct_actual_counts"),"parity":s.get("parity"),"pacing":r.get("web_performance")}))
+              for row in s.get("rows",r.get("web_reference_partial",[])):
+                  print(json.dumps({k:v for k,v in row.items() if k not in ("tick_samples","diagnostics","level")}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-reference-chromium-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/reference-browser/
+          retention-days: 90
+          if-no-files-found: error

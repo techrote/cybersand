@@ -1,0 +1,64 @@
+name: Web performance retained receipt digest
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/web-performance-lab-001]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  digest:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-evidence]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify unchanged cloud default and apparatus syntax
+        run: |
+          python3 -m py_compile tools/web/digest_browser_performance_receipts.py tools/web/run_performance_lab.py
+          node --check tools/web/performance_lab_runner.mjs
+          node --test tools/web/test_performance_lab_browser.mjs tools/web/test_performance_lab_actor_scenarios.mjs tools/web/test_performance_lab_workloads.mjs
+          python3 tools/web/run_performance_lab.py --help
+          python3 tools/ci/check_ci_provider_policy.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: web-performance-browser-*
+          run-id: 46559615117
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/retained
+      - name: Record immutable original artifact identities
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,urllib.request
+          url="https://api.github.com/repos/techrote/cybersand/actions/runs/46559615117/artifacts?per_page=100"
+          q=urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+          with urllib.request.urlopen(q,timeout=30) as response: original=json.load(response)
+          rows=[a for a in original["artifacts"] if a["name"].startswith("web-performance-browser-")]
+          source="7aa12f4393c093304c96c2404069780439c3de67"
+          if len(rows)!=4 or any(a["workflow_run"]["head_sha"]!=source or a["expired"] for a in rows):
+              raise SystemExit("Original browser artifact inventory differs")
+          result={"source":source,"run":46559615117,"artifacts":[{k:a[k] for k in ("id","name","digest","size_in_bytes","workflow_run")} for a in rows]}
+          pathlib.Path("build/original-artifacts.json").write_text(json.dumps(result,indent=2)+"\n")
+          print("WEB_PERF_ARTIFACTS "+json.dumps(result))
+          PY
+      - name: Read existing original reports without repeating workloads
+        run: python3 tools/web/digest_browser_performance_receipts.py --input build/retained --output build/digest --source 7aa12f4393c093304c96c2404069780439c3de67 --expected-reports 8
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-receipt-digest-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/digest/
+            build/original-artifacts.json
+          retention-days: 90
+          if-no-files-found: error

@@ -1,0 +1,26 @@
+{
+  "schema": "cybersand-performance-lab-default-path-audit-v1",
+  "source_head": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "scope": "Textual comparison after excluding only explicit CYBERSAND_PERFORMANCE_LAB blocks, the guarded header include and empty lines; not a machine-code or runtime equivalence claim.",
+  "ok": true,
+  "files": [
+    {
+      "path": "native/include/cybersand/world.hpp",
+      "macro_disabled_text_matches_intake": true,
+      "intake_sha256": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d",
+      "current_sha256": "cddaa19386ba09f997e6cd0cc91e991314e55f134ce66d9e9c8c0fce60d21c90"
+    },
+    {
+      "path": "native/src/world.cpp",
+      "macro_disabled_text_matches_intake": true,
+      "intake_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+      "current_sha256": "2ff18e09248647d3f98fd48d1af5accac3cdf71d715400501e20d6277edd128f"
+    },
+    {
+      "path": "native/src/persistent_worker_pool.hpp",
+      "macro_disabled_text_matches_intake": true,
+      "intake_sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+      "current_sha256": "386676447dcb864053deb2b79a438d2ffbbab7e227f10a85de3dfe43d07388e3"
+    }
+  ]
+}

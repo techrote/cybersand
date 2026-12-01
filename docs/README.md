@@ -10,6 +10,11 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+**WEB-PERFORMANCE-LAB-001 — experimental, Draft/HOLD:** the
+[performance laboratory](operations/web-performance-lab.md) owns source-bound
+native/WASM cost decomposition, browser scheduling and isolated rendering
+experiments. Web Renaissance retains product and browser-policy ownership.
+
 **WEB-RENAISSANCE-002 — browser convergence, Draft/HOLD:** the
 [successor handover](../WEB-RENAISSANCE-002-HANDOVER.md) distinguishes predecessor
 runtime evidence, current implementation, exact-source qualification and the

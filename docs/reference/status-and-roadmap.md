@@ -10,6 +10,14 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## WEB-PERFORMANCE-LAB-001 — 2026-12-01
+
+**Experimental apparatus / Draft-HOLD:** the [performance laboratory](../operations/web-performance-lab.md)
+adds an opt-in native phase/worker corpus and window-specific browser scheduling
+measurements to the pinned WEB-RENAISSANCE-002 source. Qualification is recorded
+per exact source and runtime; no speedup, platform-policy change or owner-hardware
+acceptance follows from source presence. Production instrumentation is disabled.
+
 ## WEB-RENAISSANCE-002 — 2026-12-01
 
 **Implemented successor under qualification; Draft/HOLD:** [PR #824](https://github.com/techrote/cybersand/pull/824)

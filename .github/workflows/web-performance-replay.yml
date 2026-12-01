@@ -1,0 +1,245 @@
+name: Web performance retained replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/web-performance-lab-001]
+
+permissions:
+  contents: read
+  actions: read
+
+# Serve the immutable f70455b5 export, with independently identified probe code.
+env:
+  RETAINED_RUN: '46552376103'
+  RETAINED_SOURCE: f70455b50cf54e7caaa85b82b343cb11b9b4b26c
+  RETAINED_ATTEMPT: '1'
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  chromium:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-replay]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned measurement tools
+        env:
+          BROWSER: chromium
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps "$BROWSER"
+          node --test tools/web/test_performance_lab_browser.mjs
+          python -m py_compile tools/web/run_performance_lab.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-build-compat-f70455b50cf54e7caaa85b82b343cb11b9b4b26c-1
+          run-id: 46552376103
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/download
+      - name: Extract immutable evaluator and retain replay identity
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          archive = next(pathlib.Path("build/download").rglob("CyberSand-Web-compat.zip"))
+          zipfile.ZipFile(archive).extractall("build/evaluator")
+          identity = json.loads(pathlib.Path("build/evaluator/CyberSand-Web-compat/build-info.json").read_text())
+          if identity["source_commit"] != os.environ["RETAINED_SOURCE"] or identity["profile"] != "compat":
+              raise SystemExit("retained application identity mismatch")
+          out = pathlib.Path("build/replay-identity.json")
+          out.write_text(json.dumps({
+              "source_commit": identity["source_commit"], "profile": identity["profile"],
+              "run": os.environ["RETAINED_RUN"], "attempt": os.environ["RETAINED_ATTEMPT"],
+              "archive_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+              "harness_commit": os.environ["GITHUB_SHA"], "hosted_os": os.environ["RUNNER_OS"]
+          }, indent=2) + "\n")
+          print(out.read_text())
+          PY
+      - name: Ordinary paused and running viewport measurements
+        env:
+          BROWSER: chromium
+        run: |
+          python tools/web/run_performance_lab.py --directory build/evaluator/CyberSand-Web-compat --output build/browser-lab --browser "$BROWSER" --window-ms 8000 --viewports 1280x800,640x400,640x400,1280x800 --modes paused,running --warmup-ticks 120 --timeout-seconds 1200
+      - name: Print compact application measurement receipt
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("build/browser-lab/report.json")
+          if not p.is_file():
+              print("No application report was produced; inspect retained process log.")
+          else:
+              r = json.loads(p.read_text())
+              print(json.dumps({k:r.get(k) for k in ("status","browser","browser_version","build_info","error","input_latency","observer_overhead")}))
+              for c in r.get("conditions", []):
+                  print(json.dumps({"label":c["label"], "rates":c["scheduling"].get("application_rates"),
+                      "raf_hz":c["scheduling"].get("raf_callback_hz"), "timer":c["scheduling"].get("timer_lateness_ms"),
+                      "phases":c.get("subsampled_phase_summary"), "browser":c["after"]["browser"]}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-replay-chromium-ubuntu-24.04-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/browser-lab/
+            build/replay-identity.json
+          retention-days: 90
+          if-no-files-found: error
+
+  firefox:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-replay]')
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned measurement tools
+        env:
+          BROWSER: firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps "$BROWSER"
+          node --test tools/web/test_performance_lab_browser.mjs
+          python -m py_compile tools/web/run_performance_lab.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-build-compat-f70455b50cf54e7caaa85b82b343cb11b9b4b26c-1
+          run-id: 46552376103
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/download
+      - name: Extract immutable evaluator and retain replay identity
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          archive = next(pathlib.Path("build/download").rglob("CyberSand-Web-compat.zip"))
+          zipfile.ZipFile(archive).extractall("build/evaluator")
+          identity = json.loads(pathlib.Path("build/evaluator/CyberSand-Web-compat/build-info.json").read_text())
+          if identity["source_commit"] != os.environ["RETAINED_SOURCE"] or identity["profile"] != "compat":
+              raise SystemExit("retained application identity mismatch")
+          out = pathlib.Path("build/replay-identity.json")
+          out.write_text(json.dumps({
+              "source_commit": identity["source_commit"], "profile": identity["profile"],
+              "run": os.environ["RETAINED_RUN"], "attempt": os.environ["RETAINED_ATTEMPT"],
+              "archive_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+              "harness_commit": os.environ["GITHUB_SHA"], "hosted_os": os.environ["RUNNER_OS"]
+          }, indent=2) + "\n")
+          print(out.read_text())
+          PY
+      - name: Ordinary paused and running viewport measurements
+        env:
+          BROWSER: firefox
+        run: |
+          python tools/web/run_performance_lab.py --directory build/evaluator/CyberSand-Web-compat --output build/browser-lab --browser "$BROWSER" --window-ms 8000 --viewports 1280x800,640x400,640x400,1280x800 --modes paused,running --warmup-ticks 120 --timeout-seconds 1200
+      - name: Print compact application measurement receipt
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("build/browser-lab/report.json")
+          if not p.is_file():
+              print("No application report was produced; inspect retained process log.")
+          else:
+              r = json.loads(p.read_text())
+              print(json.dumps({k:r.get(k) for k in ("status","browser","browser_version","build_info","error","input_latency","observer_overhead")}))
+              for c in r.get("conditions", []):
+                  print(json.dumps({"label":c["label"], "rates":c["scheduling"].get("application_rates"),
+                      "raf_hz":c["scheduling"].get("raf_callback_hz"), "timer":c["scheduling"].get("timer_lateness_ms"),
+                      "phases":c.get("subsampled_phase_summary"), "browser":c["after"]["browser"]}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-replay-firefox-windows-2025-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/browser-lab/
+            build/replay-identity.json
+          retention-days: 90
+          if-no-files-found: error
+
+  retained-wasm-summary:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-replay]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check reducer semantics
+        run: python3 -m unittest discover -s tools/web -p 'test_summarize_performance_lab.py'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: web-performance-build-*-f70455b50cf54e7caaa85b82b343cb11b9b4b26c-1
+          run-id: 46552376103
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/retained
+      - name: Reduce complete rows and preserve rejected rows
+        run: python3 tools/web/summarize_performance_lab.py build/retained --output build/retained-wasm-summary
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-retained-wasm-summary-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/retained-wasm-summary/
+          retention-days: 90
+          if-no-files-found: error
+
+  retained-native-summary:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-replay]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Await original native artifact without rerunning its workload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          name = "web-performance-native-" + os.environ["RETAINED_SOURCE"] + "-1"
+          url = "https://api.github.com/repos/techrote/cybersand/actions/runs/" + os.environ["RETAINED_RUN"] + "/artifacts"
+          for attempt in range(110):
+              request = urllib.request.Request(url, headers={"Authorization":"Bearer " + os.environ["GH_TOKEN"], "Accept":"application/vnd.github+json"})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  artifacts = json.load(response)["artifacts"]
+              match = next((a for a in artifacts if a["name"] == name), None)
+              if match:
+                  print(json.dumps({k:match.get(k) for k in ("id","name","digest","size_in_bytes","workflow_run")}))
+                  break
+              time.sleep(30)
+          else:
+              raise SystemExit("original native artifact not available within bounded wait")
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-native-f70455b50cf54e7caaa85b82b343cb11b9b4b26c-1
+          run-id: 46552376103
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/retained
+      - name: Reduce source-bound native, overhead and sparse rollover observations
+        run: python3 tools/web/summarize_performance_lab.py build/retained --output build/retained-native-summary
+      - name: Print retained instrumentation comparison
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          for p in pathlib.Path("build/retained").rglob("instrumentation-comparison.json"):
+              print(p.read_text())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-retained-native-summary-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/retained-native-summary/
+          retention-days: 90
+          if-no-files-found: error
