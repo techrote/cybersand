@@ -11,6 +11,19 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $global:LASTEXITCODE = 0
+# Windows PowerShell can inherit a host PSModulePath that cannot autoload
+# Get-FileHash. Match the verifier's streaming .NET SHA-256 implementation.
+function Get-PixelTanksSha256([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    $hasher = $null
+    try {
+        $hasher = [Security.Cryptography.SHA256]::Create()
+        return ([BitConverter]::ToString($hasher.ComputeHash($stream))).Replace('-','').ToLowerInvariant()
+    } finally {
+        if ($null -ne $hasher) { $hasher.Dispose() }
+        $stream.Dispose()
+    }
+}
 if ($PersistenceProbe -ne 'None' -and (-not $SmokeTest -or $Mode -ne 'Tanks')) { throw 'Continuation probe requires the PixelTanks smoke test' }
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $verifier = Join-Path $root 'tools/acceptance/gentek80_owner.ps1'
@@ -21,7 +34,7 @@ Write-Output "Checking sealed PixelTanks payload: $ExpectedSource"
 if ($LASTEXITCODE -ne 0) { throw 'PixelTanks payload verification failed' }
 if ($VerifyOnly) { exit 0 }
 $manifest = Get-Content -LiteralPath (Join-Path $root 'candidate-manifest.json') -Raw | ConvertFrom-Json
-$manifestHash = (Get-FileHash -LiteralPath (Join-Path $root 'candidate-manifest.json') -Algorithm SHA256).Hash.ToLowerInvariant()
+$manifestHash = Get-PixelTanksSha256 (Join-Path $root 'candidate-manifest.json')
 $userBase = [Environment]::GetFolderPath('LocalApplicationData')
 if ([string]::IsNullOrWhiteSpace($userBase)) { throw 'Windows user data directory is unavailable' }
 $profile = Join-Path $userBase ('CyberSand-PixelTanks-'+$ExpectedSource.Substring(0,12))
