@@ -27,7 +27,9 @@ func _initialize() -> void:
 			return
 	var packer := PCKPacker.new()
 	var error: Error = packer.pck_start(output)
-	for path: String in FILES:
+	var packed_files: Array[String] = FILES.duplicate()
+	if manifest.get("apparatus","render") == "upload": packed_files.append("tests/web_upload_lab.gd")
+	for path: String in packed_files:
 		if error != OK: break
 		error = packer.add_file("res://"+path,"res://"+path)
 	if error == OK: error = packer.flush()
@@ -37,5 +39,5 @@ func _initialize() -> void:
 		return
 	print("WEB_RENDER_LAB_PACK "+JSON.stringify({"engine":Engine.get_version_info(),
 		"pck_sha256":FileAccess.get_sha256(output),"manifest_sha256":FileAccess.get_sha256("res://source-manifest.json"),
-		"files":FILES,"scope":"Raw-source isolated rendering apparatus; not a product export or native runtime qualification"}))
+		"files":packed_files,"scope":"Raw-source isolated rendering/upload apparatus; not a product export or native runtime qualification"}))
 	quit(0)

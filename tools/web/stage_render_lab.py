@@ -27,6 +27,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline-ref", default=DEFAULT_BASELINE)
     parser.add_argument("--candidate-shader", type=Path, help="Exact optional candidate source file; defaults to the checkout palette")
+    parser.add_argument("--apparatus", choices=("render", "upload"), default="render", help="Separate draw or RG8/RGBA8 texture-upload probe; their source hashes remain independent")
     web = parser.add_mutually_exclusive_group()
     web.add_argument("--web-template", type=Path, help="Pinned Godot 4.7 nothreads release template ZIP")
     web.add_argument("--engine-runtime-dir", type=Path, help="Verified compatibility export whose Godot JS/WASM files can be copied for this isolated PCK")
@@ -65,6 +66,10 @@ def main() -> int:
 }]
 ''',
     }
+    main_script = "tests/web_render_lab.gd"
+    if args.apparatus == "upload":
+        main_script = "tests/web_upload_lab.gd"
+        files[main_script] = (ROOT / "godot" / main_script).read_bytes()
     manifest = {
         "schema": "cybersand-render-lab-source-v1",
         "baseline_source": baseline_sha,
@@ -72,7 +77,9 @@ def main() -> int:
         "candidate_source_kind": "explicit_source_file" if args.candidate_shader else "checkout_file",
         "candidate_local_delta_sha256": None if args.candidate_shader else hashlib.sha256(git("diff", "HEAD", "--", PALETTE)).hexdigest(),
         "candidate_palette_changed_from_baseline": baseline != candidate,
-        "scope": "Exact copied renderer sources only; the whole application/native runtime is not built by this staging helper.",
+        "apparatus": args.apparatus,
+        "main_script": main_script,
+        "scope": "Exact isolated renderer or RG8/RGBA8 upload apparatus. The upload entry uses only its own script, not the retained palette/LUT inputs. No whole application/native runtime is built by this helper.",
         "inputs": {name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()} for name, data in files.items()},
     }
     for name, data in files.items():
@@ -80,7 +87,7 @@ def main() -> int:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(data)
     (target / "source-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    (target / "main.tscn").write_text('[gd_scene load_steps=2 format=3]\n\n[ext_resource type="Script" path="res://tests/web_render_lab.gd" id="1"]\n\n[node name="RenderLab" type="Node"]\nscript = ExtResource("1")\n')
+    (target / "main.tscn").write_text('[gd_scene load_steps=2 format=3]\n\n[ext_resource type="Script" path="res://' + main_script + '" id="1"]\n\n[node name="RenderLab" type="Node"]\nscript = ExtResource("1")\n')
     (target / "project.godot").write_text('''config_version=5
 
 [application]

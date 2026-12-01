@@ -19,6 +19,10 @@ func check(ok: bool, message: String) -> void:
 
 
 func _run() -> void:
+	var identity: Dictionary = Probe.source_receipt()
+	check(identity.kind == "readable_source_files","Isolated source qualification declares direct file hashes")
+	for key: String in Probe.SOURCE_PATHS:
+		check(identity.files[key] == FileAccess.get_sha256("res://"+Probe.SOURCE_PATHS[key]),"Readable source hash matches its exact file: "+key)
 	var missing: Dictionary = Probe.normalize_memory({})
 	for key: String in Probe.MEMORY_FIELDS:
 		check(missing[key] == null,"Missing "+key+" stays unavailable")

@@ -20,7 +20,7 @@ if (!['chromium', 'firefox'].includes(browserName)) throw new Error('Browser mus
 const timeout = Number(args.get('--timeout-ms') || 240000);
 const report = {schema: 'cybersand-render-browser-run-v1', status: 'running',
   browser: browserName, started_utc: new Date().toISOString(),
-  scope: 'Isolated source-bound production palette/LUT raster, no native World or whole-application speed claim',
+  scope: 'Isolated source-bound Godot palette raster or RG8/RGBA8 texture-upload apparatus; no native World or whole-application speed claim',
   host: {platform: process.platform, arch: process.arch, node: process.version},
   loadavg_before: readFileSync('/proc/loadavg', 'utf8').trim(),
   console: [], page_errors: [], request_failures: [], resource_sha256: {}};
@@ -82,6 +82,7 @@ try {
   if (args.get('--parity-only') === 'true') query.set('parity_only','1');
   if (args.get('--detailed') === 'true') query.set('detailed','1');
   if (args.has('--case')) query.set('case',args.get('--case'));
+  if (args.has('--format')) query.set('format',args.get('--format'));
   const url = `http://127.0.0.1:${server.address().port}/?${query}`;
   report.url = url;
   await Promise.race([page.goto(url,{waitUntil:'domcontentloaded',timeout:30000}),fatal]);
@@ -110,5 +111,6 @@ try {
   await new Promise(resolveClose => server.close(resolveClose));
 }
 console.log(JSON.stringify({status:report.status,browser:browserName,elapsed_seconds:report.elapsed_seconds,
-  parity:report.result?.parity?.length??0,trials:report.result?.render_trials?.length??0,error:report.error??null}));
+  parity:report.result?.parity?.length??0,trials:report.result?.render_trials?.length??0,
+  upload_trials:report.result?.upload_trials?.length??0,error:report.error??null}));
 process.exitCode = report.status === 'passed' ? 0 : 1;

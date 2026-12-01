@@ -2,7 +2,7 @@
   "schema": "cybersand-web-render-memory-summary-v1",
   "date": "2026-12-01",
   "disposition": "Research / Draft-HOLD. Candidate is not promoted; production shader is restored.",
-  "scope": "Actual isolated palette/LUT draws only. No native World, Rapier, Workbench, production startup, upload-only timing, owner hardware or full-application throughput claim. All measurements are from a shared cloud host.",
+  "scope": "Actual isolated palette/LUT draws and separate native RG8/RGBA8 upload API experiments. No World, Rapier, Workbench, product startup, owner hardware or whole-application throughput claim. Shared cloud host.",
   "source": {
     "schema": "cybersand-web-render-experiment-v1",
     "baseline_source": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
@@ -865,14 +865,15 @@
     "qualification": "Crash prefix, not a completed campaign. Empty ABBA is retained; sparse lacks final baseline. GPU timer values were unavailable. No stable Web speedup established; crash cause unassigned."
   },
   "memory_guards": {
-    "receipt": "render-receipts/memory-guards-02.json",
-    "checks": 49,
+    "receipt": "render-receipts/memory-guards-03.json",
+    "checks": 54,
     "failures": [],
     "native_class_available": false,
     "qualification": "Source and refusal/normalization behavior qualified. Repeated native/world replacement memory execution remains pending; no leak finding.",
-    "probe_sha256": "47c141645efd624bb47371d07b4f03f8d5997f62bb80c3b7d6819553432acefa",
-    "test_sha256": "385efb37970f36b2e7274ac1744b4e2de27db5ea47e420a82a9f052af50ae31d",
-    "progress_scope": "Bounded metadata plus newest sample only on sample_complete; previous samples are not republished."
+    "probe_sha256": "e3e59cc1dc059e46d7a5953b6be73439727b2a593217cf53c4c803a866d728d2",
+    "test_sha256": "aeb647ee3450957c32a49a326deb624829d2d7a49c07818e4afce98ae630947f",
+    "progress_scope": "Bounded metadata plus newest sample only on sample_complete; previous samples are not republished.",
+    "packed_source_guard_receipt": "render-receipts/memory-packed-source-01.json"
   },
   "pending": [
     "Source-bound hosted per-case A/B in independent fresh browsers",
@@ -881,5 +882,534 @@
     "Independent upload/staging timings in a full source-bound application",
     "Repeated world replacement in native and Web profiles",
     "Owner physical Firefox/TITAN RTX A/B"
-  ]
+  ],
+  "native_upload": {
+    "status": "complete",
+    "receipt": "render-receipts/native-upload-01.json",
+    "execution_receipt": "render-receipts/native-upload-01-execution.json",
+    "source_manifest": "render-receipts/native-upload-source-manifest.json",
+    "upload_probe_sha256": "2323386ca9b85462a338c8d840893c9a5c89e6c2d2873f6d8da9a83a2dc75acb",
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "renderer": "opengl3",
+    "scope": "Native software OpenGL, RGBA8 known payloads at four bytes/pixel. API elapsed time is CPU admission, not GPU completion or actual product RG8 upload cost. Headless drawing explicitly refuses. Web upload remains pending.",
+    "warnings": [
+      "Driver reported V-Sync mode changes unsupported."
+    ],
+    "trials": [
+      {
+        "side": 512,
+        "pixels": 262144,
+        "channels": 4,
+        "payload_bytes": 1048576,
+        "warmup_count": 3,
+        "measured_count": 16,
+        "cold": {
+          "create_texture_api_usec": 3715,
+          "image_prepare_usec": 6,
+          "memory": {
+            "godot_static_bytes": 33359096,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": null
+          },
+          "payload_prepare_usec": 6200,
+          "readback": {
+            "bytes": 1048576,
+            "exact": true,
+            "expected_sha256": "a6b1d74efed9ca76b13d7c2fff23f33af1b435b0c6e8da9131497fb597e5b84f",
+            "observed_sha256": "a6b1d74efed9ca76b13d7c2fff23f33af1b435b0c6e8da9131497fb597e5b84f",
+            "readback_and_equality_usec": 383,
+            "readback_api_usec": 325,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 131879
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 3,
+            "median": 2.0,
+            "p95": 3,
+            "p99": 3
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 842,
+            "median": 695.5,
+            "p95": 842,
+            "p99": 842
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 843,
+            "median": 697.5,
+            "p95": 843,
+            "p99": 843
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 5902,
+            "median": 4917.5,
+            "p95": 5902,
+            "p99": 5902
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 380,
+            "median": 239.5,
+            "p95": 380,
+            "p99": 380
+          }
+        },
+        "warm_readback": {
+          "bytes": 1048576,
+          "exact": true,
+          "expected_sha256": "df4d9c6b5de353016bf58d931d80e916abb83a574fffb6273853b0eb8a748e75",
+          "observed_sha256": "df4d9c6b5de353016bf58d931d80e916abb83a574fffb6273853b0eb8a748e75",
+          "readback_and_equality_usec": 404,
+          "readback_api_usec": 364,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "ok": true
+      },
+      {
+        "side": 1024,
+        "pixels": 1048576,
+        "channels": 4,
+        "payload_bytes": 4194304,
+        "warmup_count": 3,
+        "measured_count": 16,
+        "cold": {
+          "create_texture_api_usec": 1215,
+          "image_prepare_usec": 5,
+          "memory": {
+            "godot_static_bytes": 36536084,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": null
+          },
+          "payload_prepare_usec": 3797,
+          "readback": {
+            "bytes": 4194304,
+            "exact": true,
+            "expected_sha256": "04468f83648be906725c10b42a415ce08a3cd12bbb3cfa960cfadfe6773bf370",
+            "observed_sha256": "04468f83648be906725c10b42a415ce08a3cd12bbb3cfa960cfadfe6773bf370",
+            "readback_and_equality_usec": 1949,
+            "readback_api_usec": 1616,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 6197
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 73,
+            "median": 3.0,
+            "p95": 73,
+            "p99": 73
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 3164,
+            "median": 2764.5,
+            "p95": 3164,
+            "p99": 3164
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 3217,
+            "median": 2767.5,
+            "p95": 3217,
+            "p99": 3217
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 5668,
+            "median": 5319.5,
+            "p95": 5668,
+            "p99": 5668
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 488,
+            "median": 431.0,
+            "p95": 488,
+            "p99": 488
+          }
+        },
+        "warm_readback": {
+          "bytes": 4194304,
+          "exact": true,
+          "expected_sha256": "318fb48e7131e5a941f34658eddbaee4206e4bf94f748863f37abe6a0b85a25f",
+          "observed_sha256": "318fb48e7131e5a941f34658eddbaee4206e4bf94f748863f37abe6a0b85a25f",
+          "readback_and_equality_usec": 1203,
+          "readback_api_usec": 978,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "ok": true
+      },
+      {
+        "side": 2048,
+        "pixels": 4194304,
+        "channels": 4,
+        "payload_bytes": 16777216,
+        "warmup_count": 3,
+        "measured_count": 16,
+        "cold": {
+          "create_texture_api_usec": 51392,
+          "image_prepare_usec": 403,
+          "memory": {
+            "godot_static_bytes": 49149472,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": null
+          },
+          "payload_prepare_usec": 96416,
+          "readback": {
+            "bytes": 16777216,
+            "exact": true,
+            "expected_sha256": "f27e0cb20c99c21cceea9a44036859f9a4211037b1dc44a2322312912bf99cd2",
+            "observed_sha256": "f27e0cb20c99c21cceea9a44036859f9a4211037b1dc44a2322312912bf99cd2",
+            "readback_and_equality_usec": 27383,
+            "readback_api_usec": 26127,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 26072
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 5,
+            "median": 4.0,
+            "p95": 5,
+            "p99": 5
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 19693,
+            "median": 18874.5,
+            "p95": 19693,
+            "p99": 19693
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 19698,
+            "median": 18879.5,
+            "p95": 19698,
+            "p99": 19698
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 10226,
+            "median": 8099.5,
+            "p95": 10226,
+            "p99": 10226
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 4300,
+            "median": 2675.0,
+            "p95": 4300,
+            "p99": 4300
+          }
+        },
+        "warm_readback": {
+          "bytes": 16777216,
+          "exact": true,
+          "expected_sha256": "ae9567b1ef70cc76f39a2986c26134c0f2986a71a9d841b882d428ab42239526",
+          "observed_sha256": "ae9567b1ef70cc76f39a2986c26134c0f2986a71a9d841b882d428ab42239526",
+          "readback_and_equality_usec": 11631,
+          "readback_api_usec": 10430,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "ok": true
+      }
+    ],
+    "format": "RGBA8",
+    "measured_probe_source_snapshot": "render-receipts/upload-rgba8-probe.gd"
+  },
+  "native_upload_rg8": {
+    "status": "complete",
+    "format": "RG8",
+    "receipt": "render-receipts/native-upload-rg8-01.json",
+    "execution_receipt": "render-receipts/native-upload-rg8-01-execution.json",
+    "source_manifest": "render-receipts/native-upload-rg8-source-manifest.json",
+    "upload_probe_sha256": "6128b484484cb2c607b81d8397acb2cbb016399fff4ffb01c531cac1eb8fc156",
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "renderer": "opengl3",
+    "scope": "Native software OpenGL, synthetic RG8 payloads matching the product 2-byte/cell layout. API CPU admission is distinct from GPU completion. This does not measure native packet preparation or browser upload. Six strict readbacks pass with no format conversion.",
+    "trials": [
+      {
+        "side": 512,
+        "format": "RG8",
+        "pixels": 262144,
+        "channels": 2,
+        "payload_bytes": 524288,
+        "warmup_count": 3,
+        "measured_count": 16,
+        "cold": {
+          "create_texture_api_usec": 163,
+          "image_prepare_usec": 3,
+          "memory": {
+            "godot_static_bytes": 32844312,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": null
+          },
+          "payload_prepare_usec": 665,
+          "readback": {
+            "bytes": 524288,
+            "exact": true,
+            "expected_sha256": "6192eb8f622b83d9b0e530070edbb7c88e65f74afe74678fb65e504f309174ae",
+            "format_conversion_used": false,
+            "observed_format_enum": 3,
+            "observed_sha256": "6192eb8f622b83d9b0e530070edbb7c88e65f74afe74678fb65e504f309174ae",
+            "readback_and_equality_usec": 222,
+            "readback_api_usec": 188,
+            "requested_format": "RG8",
+            "requested_format_enum": 3,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 87867
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 4,
+            "median": 3.0,
+            "p95": 4,
+            "p99": 4
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 531,
+            "median": 369.0,
+            "p95": 531,
+            "p99": 531
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 533,
+            "median": 372.0,
+            "p95": 533,
+            "p99": 533
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 14105,
+            "median": 6344.0,
+            "p95": 14105,
+            "p99": 14105
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 622,
+            "median": 219.5,
+            "p95": 622,
+            "p99": 622
+          }
+        },
+        "warm_readback": {
+          "bytes": 524288,
+          "exact": true,
+          "expected_sha256": "b443d1c8bbdb626fd7e7a5cfb75472aa1fedcffcbfe90e83a636f75fde19896c",
+          "format_conversion_used": false,
+          "observed_format_enum": 3,
+          "observed_sha256": "b443d1c8bbdb626fd7e7a5cfb75472aa1fedcffcbfe90e83a636f75fde19896c",
+          "readback_and_equality_usec": 91,
+          "readback_api_usec": 71,
+          "requested_format": "RG8",
+          "requested_format_enum": 3,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "ok": true
+      },
+      {
+        "side": 1024,
+        "format": "RG8",
+        "pixels": 1048576,
+        "channels": 2,
+        "payload_bytes": 2097152,
+        "warmup_count": 3,
+        "measured_count": 16,
+        "cold": {
+          "create_texture_api_usec": 637,
+          "image_prepare_usec": 5,
+          "memory": {
+            "godot_static_bytes": 34448948,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": null
+          },
+          "payload_prepare_usec": 1686,
+          "readback": {
+            "bytes": 2097152,
+            "exact": true,
+            "expected_sha256": "98e664d88d5d1331141a13f1d8f5ddfeaac676358410ee6daf39e7d1cac0a530",
+            "format_conversion_used": false,
+            "observed_format_enum": 3,
+            "observed_sha256": "98e664d88d5d1331141a13f1d8f5ddfeaac676358410ee6daf39e7d1cac0a530",
+            "readback_and_equality_usec": 767,
+            "readback_api_usec": 669,
+            "requested_format": "RG8",
+            "requested_format_enum": 3,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 16584
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 4,
+            "median": 3.0,
+            "p95": 4,
+            "p99": 4
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 2117,
+            "median": 1361.0,
+            "p95": 2117,
+            "p99": 2117
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 2120,
+            "median": 1363.5,
+            "p95": 2120,
+            "p99": 2120
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 25130,
+            "median": 7381.5,
+            "p95": 25130,
+            "p99": 25130
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 1047,
+            "median": 318.5,
+            "p95": 1047,
+            "p99": 1047
+          }
+        },
+        "warm_readback": {
+          "bytes": 2097152,
+          "exact": true,
+          "expected_sha256": "8e0abf8eda8549f6dc3b8835c7f00bb46777a6ad7ba3cb3ec53897d4724c6b31",
+          "format_conversion_used": false,
+          "observed_format_enum": 3,
+          "observed_sha256": "8e0abf8eda8549f6dc3b8835c7f00bb46777a6ad7ba3cb3ec53897d4724c6b31",
+          "readback_and_equality_usec": 1326,
+          "readback_api_usec": 768,
+          "requested_format": "RG8",
+          "requested_format_enum": 3,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "ok": true
+      },
+      {
+        "side": 2048,
+        "format": "RG8",
+        "pixels": 4194304,
+        "channels": 2,
+        "payload_bytes": 8388608,
+        "warmup_count": 3,
+        "measured_count": 16,
+        "cold": {
+          "create_texture_api_usec": 2884,
+          "image_prepare_usec": 27,
+          "memory": {
+            "godot_static_bytes": 40771392,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": null
+          },
+          "payload_prepare_usec": 7231,
+          "readback": {
+            "bytes": 8388608,
+            "exact": true,
+            "expected_sha256": "31fa17d42c08360b75dd666f5661efa39d456573f946b511e63ad0c5ad834141",
+            "format_conversion_used": false,
+            "observed_format_enum": 3,
+            "observed_sha256": "31fa17d42c08360b75dd666f5661efa39d456573f946b511e63ad0c5ad834141",
+            "readback_and_equality_usec": 4142,
+            "readback_api_usec": 3609,
+            "requested_format": "RG8",
+            "requested_format_enum": 3,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 12189
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 4,
+            "median": 3.0,
+            "p95": 4,
+            "p99": 4
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 24455,
+            "median": 9419.5,
+            "p95": 24455,
+            "p99": 24455
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 24458,
+            "median": 9423.0,
+            "p95": 24458,
+            "p99": 24458
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 34515,
+            "median": 12081.5,
+            "p95": 34515,
+            "p99": 34515
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 5451,
+            "median": 1038.5,
+            "p95": 5451,
+            "p99": 5451
+          }
+        },
+        "warm_readback": {
+          "bytes": 8388608,
+          "exact": true,
+          "expected_sha256": "3c2b9e901b796f7208f3587d86d1644e5c44aee5d21dd0cf234f90f13c1e9859",
+          "format_conversion_used": false,
+          "observed_format_enum": 3,
+          "observed_sha256": "3c2b9e901b796f7208f3587d86d1644e5c44aee5d21dd0cf234f90f13c1e9859",
+          "readback_and_equality_usec": 3760,
+          "readback_api_usec": 3151,
+          "requested_format": "RG8",
+          "requested_format_enum": 3,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "ok": true
+      }
+    ]
+  }
 }

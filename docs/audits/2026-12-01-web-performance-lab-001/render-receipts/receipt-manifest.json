@@ -80,6 +80,61 @@
       "sha256": "5317e6892a286d478191869318ca025fd9e04b6af6d541a5a18ccfb6a22ef42f",
       "bytes": 766,
       "kind": "original source manifest or stdout plus parsed original result"
+    },
+    "memory-guards-03.json": {
+      "sha256": "f9b6110023ee19f122968613ac3aea5694034524f3fac4ae45c0236873951ccd",
+      "bytes": 1640,
+      "kind": "original source manifest or stdout plus parsed original result"
+    },
+    "memory-guards-03-source-manifest.json": {
+      "sha256": "5da61841fd973cc243e050cbf5cc5bcb5e02a722ee030c4d805c874fdd4dae74",
+      "bytes": 766,
+      "kind": "original source manifest or stdout plus parsed original result"
+    },
+    "memory-packed-source-01.json": {
+      "sha256": "019f15252000c0ea88519e4f04165969200a3f94f1ffb0ffb849d3e9070641a7",
+      "bytes": 3762,
+      "kind": "original source manifest or stdout plus parsed original result"
+    },
+    "native-upload-01.json": {
+      "sha256": "d6f4d9043c456394362e040aa39a51e08ded8970e1b0c367150eeb62f2d94f4d",
+      "bytes": 27205,
+      "kind": "original native upload receipt, execution receipt or exact input manifest"
+    },
+    "native-upload-01-execution.json": {
+      "sha256": "4e3a184adb5fec6931f65cac8921422c9562f93a9749ce3f5abbb70aa2c6468b",
+      "bytes": 990,
+      "kind": "original native upload receipt, execution receipt or exact input manifest"
+    },
+    "native-upload-source-manifest.json": {
+      "sha256": "0e0dfdd19aa5e0f7262d58fabcab1d71b32dcab395772851855c264837e05548",
+      "bytes": 1707,
+      "kind": "original native upload receipt, execution receipt or exact input manifest"
+    },
+    "upload-headless-refusal-01.json": {
+      "sha256": "8724673b5f6e58e9f41890b805609e57b90f7b46d32503ef621b60b58a59d18e",
+      "bytes": 2496,
+      "kind": "original native upload receipt, execution receipt or exact input manifest"
+    },
+    "upload-rgba8-probe.gd": {
+      "sha256": "2323386ca9b85462a338c8d840893c9a5c89e6c2d2873f6d8da9a83a2dc75acb",
+      "bytes": 9816,
+      "kind": "exact measured native RGBA8 upload probe source, before adding format selection"
+    },
+    "native-upload-rg8-01.json": {
+      "sha256": "309341c04f5f70335580c2a4a0bb70a98ed8e710c2fbef30b3331886f11aad02",
+      "bytes": 27912,
+      "kind": "original native RG8 upload receipt, execution or source manifest"
+    },
+    "native-upload-rg8-01-execution.json": {
+      "sha256": "541ebc29789cef4a2f7b5404152303c6da2655e7e44e27e6d8c5e740603356b0",
+      "bytes": 996,
+      "kind": "original native RG8 upload receipt, execution or source manifest"
+    },
+    "native-upload-rg8-source-manifest.json": {
+      "sha256": "4d5c4ff4bbcb56546ed283a765ceb998c678024648aa27e4e039ddea088ee7e2",
+      "bytes": 1712,
+      "kind": "original native RG8 upload receipt, execution or source manifest"
     }
   }
 }

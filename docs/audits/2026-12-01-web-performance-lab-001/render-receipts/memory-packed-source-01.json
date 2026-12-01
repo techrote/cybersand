@@ -1,0 +1,28 @@
+{
+  "schema": "cybersand-packed-memory-source-guard-v1",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "exit_code": 0,
+  "probe_sha256": "e3e59cc1dc059e46d7a5953b6be73439727b2a593217cf53c4c803a866d728d2",
+  "helper_source": "extends SceneTree\nconst Probe = preload(\"res://scripts/web_memory_replacement_probe.gd\")\n\nfunc _initialize() -> void:\n\tvar packed: bool = ProjectSettings.load_resource_pack(\"/workspace/scratch/564703dc8dae/artifacts/baseline-compat/CyberSand-Web-compat/index.pck\",true)\n\tvar result: Dictionary = Probe.source_receipt()\n\tvar ok: bool = packed and result.kind == \"embedded_application_source_manifest\" \\\n\t\tand result.files.envelope_probe_sha256 == \"7d8c111df1005b89c13d589b458fb737192cdf2c9ffabfd67b4d46b266cf9446\" \\\n\t\tand result.files.replacement_probe_sha256 == null\n\tprint(\"PACKED_MEMORY_SOURCE_GUARD \"+JSON.stringify({\"ok\":ok,\"loaded_retained_pck\":packed,\n\t\t\"probe_identity\":result,\"scope\":\"Actual production source resolver with retained compiled PCK. The old PCK predates replacement, so its missing replacement identity must remain null. No native world was constructed.\"}))\n\tquit(0 if ok else 1)\n",
+  "helper_sha256": "9b8d6c1e50b1ee69c065424adef7a5aa5a91ef9f8608d843dbb57227e6b44f97",
+  "loaded_pck_sha256": "413fef0a0ae49451231b5b5cce570e21807548c71fbbcb59ee70b91665c3bb12",
+  "observed_result": {
+    "loaded_retained_pck": true,
+    "ok": true,
+    "probe_identity": {
+      "files": {
+        "envelope_probe_sha256": "7d8c111df1005b89c13d589b458fb737192cdf2c9ffabfd67b4d46b266cf9446",
+        "fixture_sha256": "1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248",
+        "replacement_probe_sha256": null,
+        "worker_benchmark_sha256": "9028c48f440f3ee436403fa4b65e209094514ecceb274c6a1cbc6d81b539f121"
+      },
+      "kind": "embedded_application_source_manifest",
+      "manifest_sha256": "c34f7f30ab6f7bb9935eb642195a113d26f85026112ac72d64bf4c2706d07ab8",
+      "scope": "Embedded manifest values identify original source bytes, not compiled GDScript bytecode. Readable source projects hash their existing files directly. Missing identities stay null.",
+      "source_commit": "e3b76fd4a500c9671946823a6c67f74bd314b685"
+    },
+    "scope": "Actual production source resolver with retained compiled PCK. The old PCK predates replacement, so its missing replacement identity must remain null. No native world was constructed."
+  },
+  "original_stdout": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\nPACKED_MEMORY_SOURCE_GUARD {\"loaded_retained_pck\":true,\"ok\":true,\"probe_identity\":{\"files\":{\"envelope_probe_sha256\":\"7d8c111df1005b89c13d589b458fb737192cdf2c9ffabfd67b4d46b266cf9446\",\"fixture_sha256\":\"1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248\",\"replacement_probe_sha256\":null,\"worker_benchmark_sha256\":\"9028c48f440f3ee436403fa4b65e209094514ecceb274c6a1cbc6d81b539f121\"},\"kind\":\"embedded_application_source_manifest\",\"manifest_sha256\":\"c34f7f30ab6f7bb9935eb642195a113d26f85026112ac72d64bf4c2706d07ab8\",\"scope\":\"Embedded manifest values identify original source bytes, not compiled GDScript bytecode. Readable source projects hash their existing files directly. Missing identities stay null.\",\"source_commit\":\"e3b76fd4a500c9671946823a6c67f74bd314b685\"},\"scope\":\"Actual production source resolver with retained compiled PCK. The old PCK predates replacement, so its missing replacement identity must remain null. No native world was constructed.\"}\n",
+  "scope": "Actual source resolver against a retained compiled product PCK; original source manifest hash equals the served manifest. No native runtime/workload execution."
+}

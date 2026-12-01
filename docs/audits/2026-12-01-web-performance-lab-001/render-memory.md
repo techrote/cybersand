@@ -153,6 +153,70 @@ runner now retains original cumulative receipts at publication boundaries
 and terminates on a page crash. This preserved the later seven-row prefix.
 Publication never occurs inside a measured draw window.
 
+## Separate texture upload API qualification
+
+The independent [`web_upload_lab.gd`](../../../godot/tests/web_upload_lab.gd)
+entry keeps the historically measured draw probe unchanged. It defaults to
+the product's RG8 format (two bytes per cell), with RGBA8 as an optional
+four-byte control. It creates known payloads at 512, 1024 and 2048, records cold
+image/texture creation, then
+performs three warmup and sixteen measured updates per size. Every update
+changes the complete payload and four corner markers, reuses one Image and
+ImageTexture, and waits for two draw callbacks before the next update. A small
+128-by-128 SubViewport samples the texture. These callbacks bound submission
+cadence; they are not GPU completion fences. Initial and final full-texture
+readbacks compare every byte and SHA256 outside the measured update interval.
+
+The [actual native RG8 run](render-receipts/native-upload-rg8-01.json) passed
+all six initial/final full-byte and SHA256 readbacks with observed RG8 format
+and no conversion. Its [execution receipt](render-receipts/native-upload-rg8-01-execution.json)
+records 1.921 seconds and unchanged one-minute load at 2.09. Its observations
+were:
+
+| Side | RG8 payload | Warm preparation median (ms) | Update API median (ms) | Update API p95 / max (ms) | Final readback API (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 512 | 0.5 MiB | 0.372 | 0.220 | 0.622 | 0.071 |
+| 1024 | 2 MiB | 1.364 | 0.319 | 1.047 | 0.768 |
+| 2048 | 8 MiB | 9.423 | 1.039 | 5.451 | 3.151 |
+
+The separately measured [RGBA8 control](render-receipts/native-upload-01.json) passed all six
+readbacks on pinned Godot 4.7 / llvmpipe OpenGL. Its
+[execution receipt](render-receipts/native-upload-01-execution.json) records
+2.533 seconds and unchanged one-minute host load at 3.63. The driver warned
+that changing V-Sync mode was unsupported. All clocks below are milliseconds.
+
+| Side | Payload | Warm preparation median | Update API median | Update API p95 / max | Final readback API |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 512 | 1 MiB | 0.698 | 0.240 | 0.380 | 0.364 |
+| 1024 | 4 MiB | 2.768 | 0.431 | 0.488 | 0.978 |
+| 2048 | 16 MiB | 18.880 | 2.675 | 4.300 | 10.430 |
+
+Preparation includes allocating/filling the known synthetic payload and
+`Image.set_data`; the payload fill dominates this fixture's preparation.
+The API clock measures the elapsed `ImageTexture.update` call, not transfer
+completion or a physical GPU bandwidth limit. Readback can include waiting for
+earlier GPU work and copying its results. Its clock remains separate.
+
+Cold creation is retained separately: initial payload preparation was
+6.200/3.797/96.416 ms and texture creation was 3.715/1.215/51.392 ms for the
+three sizes. These are single first-use observations in size order, not stable
+population estimates or complete product startup times. Raw warm samples,
+median, p95, p99 and maximum remain in the original receipt. Sixteen samples
+put both p95 and p99 at the sample maximum.
+
+These are native software-backend qualifications. They do not establish browser
+GPU upload performance, and the two format runs are not an interleaved A/B
+campaign. RG8 matches product byte layout, but synthetic payload preparation
+still does not measure the native render-packet producer or the product's
+image preparation. The originally measured RGBA8 source is preserved
+[byte for byte](render-receipts/upload-rgba8-probe.gd); the later selectable
+format probe has a separate source hash. The new probe reports requested and
+observed readback formats. Any conversion produces a separately labeled
+witness and cannot pass its strict raw-byte gate. Hosted Web replay of the same
+entry remains a distinct evidence class. A headless control explicitly refused
+upload qualification, with [its original receipt](render-receipts/upload-headless-refusal-01.json)
+retained.
+
 ## Memory replacement and guard qualification
 
 The new opt-in
@@ -190,14 +254,25 @@ retained sample receipts, whose allocations can rise during a campaign.
 Fragmentation, caches and reuse remain possible explanations for capacity
 growth.
 
-The latest [guard receipt](render-receipts/memory-guards-02.json) records
-**49 checks, zero failures**, under pinned Godot 4.7 with actual production
+The latest [guard receipt](render-receipts/memory-guards-03.json) records
+**54 checks, zero failures**, under pinned Godot 4.7 with actual production
 dependencies in an isolated project without the native extension. It covers
 refusal before native resolution, missing-counter handling, legitimate signed
 deltas, cancellation, immutable progress snapshots and publication of only
 newly completed samples. It does not execute memory endurance. Repeated native
 and Web replacement, process RSS and allocation-lifetime leak analysis remain
-pending. The earlier 41-check guard receipt is retained separately.
+pending. Earlier 41- and 49-check guard receipts are retained separately.
+
+Product exports compile GDScript and remap source paths. Directly hashing a
+missing `.gd` file would not identify exported code. An
+[actual retained-PCK check](render-receipts/memory-packed-source-01.json)
+qualified the production resolver against the embedded
+`res://web-application-source.json`: its original-source declarations and hash
+match the served application source seal, and a missing source entry remains
+null. Source projects still hash their readable files directly. This metadata
+identifies original source inputs, not bytecode bytes. The host independently
+verifies the complete export seal and checks the terminal receipt's embedded
+manifest hash and commit against that seal.
 
 ## Reproduction and next useful experiments
 
@@ -233,6 +308,15 @@ Firefox is supported by the runner but unqualified here. Native parity requires
 an actual rendering backend; headless drawing is refused. Native arguments
 use the probe's `--render-lab-*` interface instead of browser queries.
 
+For the separate upload entry, add `--apparatus upload` to staging, retain the
+same bounded pack step, and run the host with `--frames=16 --case=512` (or 1024
+or 2048). Omit `--case` for all three. Each invocation starts a fresh browser;
+use distinct output directories. RG8 is the default; `--format=rgba8` requests
+the optional control. Native upload arguments are
+`--upload-lab-output=...`, `--upload-lab-samples=16` and optionally
+`--upload-lab-side=512` or `--upload-lab-format=rgba8`. This entry's receipt has schema
+`cybersand-web-upload-lab-v1` and `upload_trials`; no `render_trials` are invented.
+
 Next measurements should run bounded per-case ABBA in fresh hosted browsers,
 qualify detailed and Firefox rasters, and execute the guarded replacement probe
 in both Web profiles. Full application texture preparation, upload submission,
@@ -240,6 +324,28 @@ overlays and presentation need separate phase clocks. The current production
 full-image patch path, texture ring and desktop blit publisher already exist;
 they are not new optimisations from this lab. The desktop blit publisher is
 not admitted on Web, so it cannot establish browser upload performance.
+
+The full-application replacement runner accepts a fresh source-bound export
+that actually contains the new probe. Older sealed exports are refused before
+launching a browser. It serves a verified isolated copy using the existing
+cross-origin headers, saves each original sample immediately, retains progress
+JSONL and a terminal original receipt, and bounds the owned browser process
+group to 900 seconds. Missing terminal results, cancellation or failed samples
+prevent a pass. Its optional scheduling observer is off by default.
+
+```sh
+python3 tools/web/run_memory_replacement_lab.py \
+  --directory /path/to/new/sealed/CyberSand-Web-compat \
+  --output /tmp/cybersand-memory-replacements \
+  --browser chromium --timeout-seconds 900
+```
+
+Use the independently sealed threaded export for the threaded profile. The
+runner retains each profile's actual worker count, source hashes, memory
+availability and longest logical sample. A 600-second in-application budget
+applies between samples; the external deadline also bounds a sample that fails
+to yield. Host termination can therefore leave a valid partial receipt rather
+than a completed campaign. That prefix must not be presented as a leak result.
 
 A later owner physical A/B should hold scene, camera, state, shader, canvas
 dimensions, browser build and profile fixed, with semantic tick and
