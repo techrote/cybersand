@@ -2,15 +2,15 @@
 title: Creative workflow modes and approval boundaries
 status: Current
 document-kind: contract
-scope: ART-WORKBENCH-WORKFLOW-003 presentation policy, recovery and qualification; Draft/HOLD
+scope: ART-WORKBENCH-WORKFLOW-003 modes, immutable plan review, recovery and qualification; Draft/HOLD
 canonical-for: [creative-workflow-modes]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-12-01
 related-documents: [art-native-context-proposals.md, art-owned-proposal-transport.md, native-curated-parts.md, ../operations/world-steer-collaborative-architecture.md]
 ---
 
 # Creative workflow modes and approval boundaries
 
-Art and Architecture offer four presentation modes over their existing native
+Art and Architecture offer four workflow modes over their existing native
 owners. `creative_workflow_policy.gd` supplies a copied, bounded mode profile and
 common lifecycle language. It owns no World, transport, credential, source capture,
 stage grant, history or executor. Switching modes cannot send a request, construct
@@ -25,14 +25,17 @@ provider or automatic paid inference is activated.
 
 | Mode | Routine presentation | Approval and execution |
 | --- | --- | --- |
-| Rapid prototype | Intent and next useful construction action; compact details; defaults to Propose in Art | Review each disclosed request; explicitly approve each native stage |
-| Guided | Whole-proposal summary and preview, with optional individual-stage inspection; defaults to Propose in Art | The same request and per-stage approvals |
-| Structured collaborative | Discuss, Propose, Develop and Review; stage details visible | The same request and per-stage approvals |
-| Advanced | Existing specialist controls and detailed stage inspection; preserves deliberate navigation | The same request and per-stage approvals |
+| Rapid prototype | Intent and next useful construction action; compact details; defaults to Propose in Art | Review each disclosed request. Art additionally offers explicit review and approval of the finite remaining plan; individual stages remain available. |
+| Guided | Whole-proposal summary and preview, with optional individual-stage inspection; defaults to Propose in Art | The same explicit Art construction choices, with a complete ordered review. Architecture retains per-stage native approval. |
+| Structured collaborative | Discuss, Propose, Develop and Review; stage details visible | Review each disclosed request and approve each native stage individually. |
+| Advanced | Existing specialist controls and detailed stage inspection; preserves deliberate navigation | Individual native stage approval and the same source, policy and readback gates. |
 
-Guided is the initial presentation choice. Rapid and Guided intentionally share
-the same initial approval granularity. Their labels do not promise whole-plan
-execution or fewer native checks. The policy allows explicit Boolean overrides
+Guided is the initial presentation choice. Every profile still defaults to
+individual stage approval. The separate `construction_capabilities` query reports
+whether the current workspace and mode can offer an explicit finite-plan review;
+it never returns an active grant. Only Art in Rapid or Guided supports that route.
+Architecture has no complete ordered projection of future native connector and
+dependency evidence, so its whole-plan capability remains false. The policy allows explicit Boolean overrides
 for stage details, advanced details and automatic proposal focus only. Unknown
 mode identifiers fall back to Guided; unknown fields and authority-like settings
 are ignored. Profiles are independent copies, so modifying a returned dictionary
@@ -54,7 +57,7 @@ native source, proposal compiler and session authority contracts.
 | Awaiting response | Show request progress and allow scoped Stop | Actual dispatched status comes from the request owner, not the phase name |
 | Validation | Check structured geometry, material policy, dependencies and host-computed bounds | A conversation response is not an admitted proposal |
 | Preview | Compute a projection over copied native source | Preview changes zero native cells |
-| Construction approval | Show the current stage and preview; offer explicit stage approval | Requires admitted proposal and ready preview; owner revalidates native freshness |
+| Construction approval | Show the current stage and preview; offer stage approval or the supported explicit finite-plan review | Requires an admitted proposal and ready preview; the session revalidates native freshness |
 | Execution | Report incremental native work and Stop | Stop does not imply atomic rollback |
 | Verification | Read actual stored material after execution | Predicted counts cannot substitute for readback |
 | Verified | Show actual receipt; continue to the next appropriate action or Undo/Redo | Historical readback describes the completed operation, not future World state |
@@ -86,17 +89,86 @@ regions, dependencies and owner constraints. A changed disclosure is not itself 
 changed World; changed source cannot be excused as a presentation preference.
 
 Construction continues through the existing Art or Architecture session. Each
-stage receives its own fresh native approval, bounded operation request and actual
-material verification. A mode selection does not replace any of these gates.
+stage still passes fresh native admission, a bounded operation request and actual
+material verification. Human authorization is either a separate stage decision or,
+for the supported Art route, one explicit decision covering an immutable finite
+ordered suffix. A mode selection cannot authorize either route.
 Uncertainty resolution may record owner assumptions; it cannot certify actor
 traversal, structural stability, protected-region access or valid native material.
 
-**Whole-plan authorization is not implemented by these modes.** A future design
-would have to bind an immutable ordered stage sequence, source/policy identities,
-material and region limits, operation bounds and the expected post-stage source.
-Each subsequent stage would revalidate against that expected state and stop on
-drift, interruption or conflict. Execution would remain incremental. A plan grant
-could never authorize provider disclosure or an unrestricted replan.
+## Finite Art plan review and approval
+
+`creative_plan_review.gd` is a copied-data review and ephemeral grant helper. It
+contains no World, capture callback, provider, executor, native write or persistence
+operation. It reuses the existing pure Art operation expansion to retain exact
+primitive counts, including polylines. It does not implement another construction
+engine or rasterizer.
+
+The owner chooses **Review remaining plan**, reads the finite-plan dialog, then
+explicitly approves the stated remaining stages. Opening or cancelling the review
+submits no native work. The original **Approve next stage** route remains available.
+The review reports ordered stages, dependencies, actual expanded operations,
+conservative raster candidates, requested cells, predicted changes, permitted
+materials, protected rectangles, destructive permission and the exact construction
+scope. A proposal may narrow that scope inside the larger native observation;
+the review records both without expanding either.
+
+The approved suffix has at most eight stages and remains inside the existing
+64-operation, 262,144-candidate-per-stage and 1,048,576-candidate-total Art bounds.
+Its execution deadline is 120 seconds measured with the host's monotonic clock.
+The deadline does not extend after each stage. An expired grant retires the
+remainder and asks the owning session to Stop any active native work. Actual
+acknowledged material remains governed by the existing executor and history.
+
+The review has two identities. The stable plan fingerprint binds every ordered
+compiled stage, its operations, scope, guards, palette, dependencies and budgets,
+the proposal and original capture identities, and the complete preview's ordered
+before/after material hashes and accounting. The displayed review fingerprint
+additionally binds the current remaining suffix, current native source and
+material identity, readable bounds and finite deadline. Unrelated next-request
+disclosure metadata does not replace the proposal-bound construction identity.
+
+| Grant state | Permitted operation | Required evidence |
+| --- | --- | --- |
+| Idle | Prepare a review | A complete admitted plan and conflict-free zero-write projection |
+| Reviewed | Explicitly authorize the displayed review | The current review fingerprint still equals the displayed fingerprint |
+| Authorized | Consume the next stage once | Same session, immutable plan, exact cursor, policy, expected source/materials and unexpired clock |
+| Executing | Record verified readback | Completed status; no refusal/exclusion; exact checked/changed/unchanged counts and expected after-material hash |
+| Completed | Inspect result or start a fresh review | Every approved stage was independently verified; no remaining authorization |
+| Revoked | Inspect/recover through the native owner | Stop, changed data, timeout, drift, partial work or failed verification ended the grant |
+
+The grant is private to one session instance. Published status and review values
+are detached copies. Serialized status is not a loadable grant; a new process has
+no review or approval. Duplicate authorization, duplicate admission, foreign
+session use and replayed receipts cannot authorize another stage.
+
+After each actual native stage, the owning session performs its existing readback.
+Only a completed, verified receipt matching the expected material plane and
+accounting advances the expected source. The World generation and paused tick
+must remain continuous, with no revision or authoring-generation regression.
+Before the next stage, the session compares the current native source with that
+specific verified post-stage source, rechecks dependencies and policy, and repeats
+the ordinary executor's guarded admission. Matching geometry alone cannot excuse
+source drift. Continuation is scheduled for a later poll, never executed
+recursively inside a receipt or audit callback.
+
+The stage admission consumes its permit before observable audit callbacks, and
+the session repeats its immutable-plan and native-source checks immediately before
+submission. Cancellation, a changed brief/region, a different request, native
+history changes, an invalidated proposal and a switch to a mode without sequence
+approval retire the prior grant. Failed or partial native work never authorizes
+the next stage. The user's actual receipts and native history retain their
+acknowledged prefix; sequence approval is incremental and does not imply rollback,
+atomic construction or a merged Undo transaction.
+
+Architecture deliberately remains at per-stage approval. Its current dependency
+and connector admission checks require actual completed native receipts and
+inspected native contact. A future whole-plan feature must separately qualify
+prediction of that sequence without placing predicted connectors into the native
+completed-dependency store. Art's capability cannot grant Architecture authority.
+
+A native sequence approval never authorizes external disclosure, provider retries,
+another model turn, an unrestricted replan or automatic creator/judge activity.
 
 ## Recovery and history
 
@@ -106,6 +178,14 @@ They do not discard reusable geometry or revive execution permission. A local
 proposal correction creates newly validated content; any old approval is invalid.
 Historical revisions remain inspection-only until separately admitted against
 current native context.
+
+The local Art proposal notebook stores bounded typed geometry and descriptive
+metadata, with at most 24 entries and 2 MiB through the existing atomic file
+transaction boundary. It excludes captures, credentials, current native receipts,
+request permissions and construction grants. Reuse at original coordinates or an
+explicit region alignment performs a fresh native capture, normal compilation and
+zero-write preview. Native material, palette, protection or source conflicts still
+refuse. Reopening saved geometry never resumes work or restores a prior approval.
 
 Native cancellation preserves the actual acknowledged prefix. The next action is
 to inspect its receipt, use ordinary native Undo where appropriate, or prepare a
@@ -120,6 +200,16 @@ authority.
 isolation, distinguishes model prediction from native evidence, and retains partial
 results on cancellation. It uses no World
 or network and is not a native execution qualification.
+
+`test_creative_plan_review.gd` uses the real proposal compiler and zero-write
+projection over synthetic copied material captures to challenge immutable stage
+order, bounds, palette, protection, policy and capture identities; foreign or
+persisted authority; duplicate admission and receipts; exact native accounting;
+source-only drift; clock reversal and deadline expiry; partial/failed readback;
+and finite completion. Narrowed scopes and native-expanded polylines are positive
+controls. These pure receipt inputs are not evidence of native execution.
+The Art session's separate native sequence/notebook regression supplies actual
+World execution, frame-driven cancellation, readback and history evidence.
 
 `test_architecture_workflow_003.gd` records a fixed three-part native construction
 route through each requested mode. An interaction is one explicit control activation or committed
@@ -140,8 +230,13 @@ transport request and from genuine inference.
 The same representative objective must be exercised through Rapid, Guided and
 Structured modes, reporting interactions, transitions, both approval counts,
 recoveries, actual requests and native readback. Equal counts are a valid outcome.
-The first versions intentionally retain the same native safety and may differ
-principally in navigation and detail exposure. Hosted graphical and extracted
+The initial 29 November candidate reported equal counts because the modes differed
+principally in navigation and detail. The continuation must measure the explicit
+finite-plan Art option separately from individual stage approval, including the
+review dialog and its confirmation. It must count one human finite-plan decision
+separately from the multiple native stage admissions and actual readbacks. A lower
+human approval count never implies fewer native safety checks. Retain the original
+per-stage measurements as historical evidence rather than rewriting them. Hosted graphical and extracted
 Windows evidence belongs to the exact tested source and cannot establish physical
 owner usability or subjective creative quality.
 

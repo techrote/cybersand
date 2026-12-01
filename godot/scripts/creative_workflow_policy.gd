@@ -10,8 +10,8 @@ const STATE_IDS := ["idle", "preparing_context", "review_context", "awaiting_res
 static func profile(mode: String) -> Dictionary:
 	var selected := mode if mode in MODE_IDS else DEFAULT_MODE
 	var profiles := {
-		"rapid": {"label":"Rapid prototype", "description":"Focus on the next useful action. Review each request and approve every native stage.", "review_style":"next_action", "show_advanced":false, "show_stage_details":false, "request_mode":"propose", "auto_focus_proposal":true},
-		"guided": {"label":"Guided", "description":"Review the complete proposal and preview; inspect individual stages when useful.", "review_style":"whole_proposal", "show_advanced":false, "show_stage_details":false, "request_mode":"propose", "auto_focus_proposal":true},
+		"rapid": {"label":"Rapid prototype", "description":"Focus on the next useful action. Review every request and choose an explicit construction approval.", "review_style":"next_action", "show_advanced":false, "show_stage_details":false, "request_mode":"propose", "auto_focus_proposal":true},
+		"guided": {"label":"Guided", "description":"Review the complete proposal and preview; choose stage control or an available finite-plan approval.", "review_style":"whole_proposal", "show_advanced":false, "show_stage_details":false, "request_mode":"propose", "auto_focus_proposal":true},
 		"structured": {"label":"Structured collaborative", "description":"Discuss, propose, develop and review with stage details visible and separate approvals.", "review_style":"each_stage", "show_advanced":false, "show_stage_details":true, "request_mode":"discuss", "auto_focus_proposal":true},
 		"advanced": {"label":"Advanced", "description":"Keep specialist controls and detailed stage inspection available. Native safeguards are unchanged.", "review_style":"specialist", "show_advanced":true, "show_stage_details":true, "request_mode":"discuss", "auto_focus_proposal":false},
 	}
@@ -23,6 +23,18 @@ static func profile(mode: String) -> Dictionary:
 	result["native_execution_automatic"] = false
 	result["whole_plan_authorization"] = false
 	return result
+
+static func construction_capabilities(workspace: String, mode: String = DEFAULT_MODE) -> Dictionary:
+	# Capability describes an available explicit route, never an active grant.
+	var selected := str(profile(mode).id)
+	var sequence := workspace == "art" and selected in ["rapid","guided"]
+	return {"workspace":workspace,"mode":selected,"sequence_supported":sequence,
+		"approval_default":"each_stage",
+		"approval_options":["each_stage","reviewed_finite_plan"] if sequence else ["each_stage"],
+		"review_required":true,"native_revalidation_each_stage":true,
+		"provider_authority":false,"persisted_authority":false,
+		"reason":"" if sequence else ("Architecture requires separately inspected native stages; predicted future connectors are not native evidence."
+			if workspace == "architecture" else "This mode retains deliberate individual stage approvals.")}
 
 static func modes() -> Array:
 	var result: Array = []

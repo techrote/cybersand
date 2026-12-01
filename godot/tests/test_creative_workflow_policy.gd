@@ -44,5 +44,18 @@ func run() -> void:
 	var terminal := Policy.presentation("cancelled", {"native_changed":37, "native_verified":true})
 	check(terminal.evidence.native_changed == 37 and terminal.summary.contains("does not imply rollback"), "cancelled construction preserves its acknowledged prefix")
 	check(Policy.presentation("refused", {"reason":"Protected native cells changed"}).reason == "Protected native cells changed", "precise host refusal reason survives presentation")
+	for mode: String in Policy.MODE_IDS:
+		var art: Dictionary = Policy.construction_capabilities("art",mode)
+		check(art.sequence_supported == (mode in ["rapid","guided"]),mode+" exposes only the supported explicit Art sequence route")
+		check(art.approval_default == "each_stage" and art.review_required and art.native_revalidation_each_stage,
+			mode+" capability cannot skip review or native stage verification")
+		check(not art.provider_authority and not art.persisted_authority,mode+" native capability has no request or restored authority")
+		var architecture: Dictionary = Policy.construction_capabilities("architecture",mode)
+		check(not architecture.sequence_supported and architecture.approval_options == ["each_stage"],
+			mode+" does not claim unimplemented Architecture whole-plan projection")
+	var detached: Dictionary = Policy.construction_capabilities("art","guided")
+	detached.approval_options.clear()
+	check(Policy.construction_capabilities("art","guided").approval_options.size() == 2,"Capability lists are detached copies")
+	check(not Policy.construction_capabilities("foreign","guided").sequence_supported,"Unknown workspace cannot acquire a sequence capability")
 	print("CREATIVE_WORKFLOW_POLICY: %d checks, %d failures" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)
