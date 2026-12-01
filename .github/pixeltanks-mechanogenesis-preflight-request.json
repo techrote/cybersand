@@ -1,6 +1,6 @@
 {
   "mission": "PIXELTANKS-MECHANOGENESIS-PREFLIGHT-002",
-  "campaign": 1,
-  "scope": "Five native test suites including 64-contact matched conservation and history. Linux O2, Linux ASan/UBSan, Windows optimized. No integrated Godot claim.",
+  "campaign": 2,
+  "scope": "Native five-suite exact-source qualification, literal hosted runners. Preserve campaign 1 refusal. No integrated Godot claim.",
   "source": "github.sha"
 }
