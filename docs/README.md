@@ -10,6 +10,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+**Rapier synthesis candidate (Draft/HOLD):** [owned physics sessions](architecture/rapier-owned-physics-sessions.md) selects the accepted repaired backend and main-thread owner, with explicit generation/command/publication boundaries and separate worker pools. It records the #808–#812 adjudication and ObjectShard/vehicle handoff; physical Windows and final platform qualification remain gates.
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Persistent authored areas · GEN-006

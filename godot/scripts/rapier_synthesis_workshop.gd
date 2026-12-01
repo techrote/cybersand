@@ -1,0 +1,670 @@
+extends Node2D
+## Opt-in real World evaluator; all scene/server calls stay on the main owner.
+const Session = preload("res://scripts/rapier_owned_session.gd")
+const EXTENT := Vector2i(1024, 512)
+const COUNTS: Array[int] = [1, 2, 3, 8, 32, 64, 256]
+const SPECIMENS: Dictionary = {
+	"bodies": {"label":"Bodies + sand", "count":32, "goal":"Watch coherent bodies meet native sand. Try 32, then 256 bodies; launch, pause and single-step."},
+	"terrain": {"label":"Terrain removal", "count":2, "goal":"Remove the left support. The left body should fall; the right body should remain supported."},
+	"fragments": {"label":"Coherent fragments", "count":64, "goal":"Let the fragment pile settle, then launch it. Look for persistent jitter, tunnelling or lost bodies."},
+	"mechanism": {"label":"Articulated mechanism", "count":8, "goal":"Eight pinned links hang from a fixed anchor. Look for stretching or broken constraint behavior."},
+	"vehicle": {"label":"Vehicle proxy", "count":3, "goal":"A hull and two pinned wheels move across native terrain. Check wheel attachment and smooth movement."},
+	"breakup": {"label":"Breakup proxy", "count":8, "goal":"Release the eight real pins. Detached bodies should keep their motion and collide with terrain."}
+}
+const LEASES_META: StringName = &"_cybersand_physics_space_leases_v1"
+
+class ExitWitness extends Node:
+	var report: Dictionary
+	var previous_scene: WeakRef
+	var space_id: int
+	var frames: int = 0
+
+	func _process(_delta: float) -> void:
+		frames += 1
+		if frames < 6: return
+		var tree: SceneTree = get_tree()
+		var scene: Node = tree.current_scene
+		var failures: Array = report.failures
+		if scene == null or scene.scene_file_path != "res://feature_launcher.tscn":
+			failures.append("F2 launcher transition")
+		if previous_scene.get_ref() != null:
+			failures.append("old scene released")
+		if tree.get_meta(LEASES_META, {}).has(space_id):
+			failures.append("retired space lease released")
+		report.ok = failures.is_empty()
+		report.failures = failures
+		report.scene_transition = "actual FeatureNavigation return_to_launcher"
+		print("RAPIER_SYNTHESIS_WORKSHOP_SMOKE ", JSON.stringify(report))
+		tree.quit(0 if report.ok else 1)
+		set_process(false)
+
+var _world: Object
+var _viewport: SubViewport
+var _session
+var _bodies: Array[RigidBody2D] = []
+var _sizes := PackedVector2Array()
+var _pending_response := PackedFloat32Array()
+var _pending_tick: int = -1
+var _publication: Dictionary = {}
+var _sequence: int = 0
+var _count: int = 32
+var _paused: bool = false
+var _support: bool = true
+var _remove_requested: bool = false
+var _impulse_requested: bool = false
+var _total_steps: int = 0
+var _replacements: int = 0
+var _stale_refusals: int = 0
+var _transaction_us: int = 0
+var _publication_us: int = 0
+var _replacement_us: int = 0
+var _failures: Array[String] = []
+var _smoke: bool = false
+var _smoke_finishing: bool = false
+var _status: Label
+var _notice: Label
+var _pause_button: Button
+var _sprite: Sprite2D
+var _texture: ImageTexture
+var _specimen: String = "bodies"
+var _joints: Array[RID] = []
+var _joint_anchors: Array[Dictionary] = []
+var _static_anchor: RID
+var _break_requested: bool = false
+var _sleep_request: int = -1
+var _joint_error_max: float = 0.0
+var _joint_points := PackedVector2Array()
+var _command_latency_us: int = 0
+var _joint_error: float = 0.0
+var _step_samples: Array[int] = []
+var _frame_samples: Array[int] = []
+var _previous_frame_usec: int = 0
+var _sleeping_count: int = 0
+var _contacts: int = 0
+var _case_observations: Dictionary = {}
+var _package_identity: Dictionary = {}
+var _case_picker: OptionButton
+var _count_picker: OptionButton
+var _notes: LineEdit
+var _metrics: Label
+var _world_origin := Vector2(32, 280)
+var _world_scale: float = 1.0
+
+func _ready() -> void:
+	_smoke = OS.get_cmdline_user_args().has("--rapier-synthesis-smoke")
+	_load_package_identity()
+	_make_ui()
+	if not ClassDB.class_exists(&"CyberNativeCellWorld") or not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		_fail("Selected native and Rapier extensions must both be loaded")
+		return
+	_sprite = Sprite2D.new()
+	_sprite.centered = false
+	_sprite.z_index = -1
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var shader := Shader.new()
+	shader.code = "shader_type canvas_item; render_mode unshaded; void fragment(){float m=round(texture(TEXTURE,UV).r*255.0); vec3 c=vec3(0.035,0.055,0.085); if(m==1.0)c=vec3(0.30,0.38,0.46); else if(m==2.0)c=vec3(0.91,0.69,0.29); else if(m>0.0)c=vec3(0.27,0.63,0.73); COLOR=vec4(c,1.0);}"
+	var surface := ShaderMaterial.new()
+	surface.shader = shader
+	_sprite.material = surface
+	add_child(_sprite)
+	get_viewport().size_changed.connect(_layout_world)
+	_layout_world()
+	_replace_world()
+	print("RAPIER_SYNTHESIS_WORKSHOP_READY ", JSON.stringify({"ok":_failures.is_empty() and _session != null and _session.is_initialized(), "engine":Engine.get_version_info().string, "platform":OS.get_name(), "bodies":_count,
+		"executable_path":OS.get_executable_path(), "project_path":ProjectSettings.globalize_path("res://"),
+		"scene":scene_file_path, "scene_path":scene_file_path, "display":DisplayServer.get_name(), "renderer":RenderingServer.get_current_rendering_method()}))
+
+func _make_ui() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	for side: String in ["left", "right"]: margin.add_theme_constant_override("margin_" + side, 32)
+	margin.add_theme_constant_override("margin_top", 20)
+	layer.add_child(margin)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 9)
+	margin.add_child(column)
+	var title := Label.new()
+	title.text = "CYBERSAND / PHYSICS OWNER"
+	title.add_theme_font_size_override("font_size", 28)
+	column.add_child(title)
+	var subtitle := Label.new()
+	subtitle.text = "DRAFT / HOLD    Main-thread physics owner · independent worker pools    F2 returns to launcher"
+	subtitle.modulate = Color(0.65, 0.77, 0.87)
+	column.add_child(subtitle)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	column.add_child(row)
+	_case_picker = OptionButton.new()
+	for key: String in SPECIMENS: _case_picker.add_item(SPECIMENS[key].label)
+	_case_picker.item_selected.connect(func(index: int) -> void: select_specimen(SPECIMENS.keys()[index]))
+	row.add_child(_case_picker)
+	_count_picker = OptionButton.new()
+	for count: int in COUNTS: _count_picker.add_item("%d bodies" % count)
+	_count_picker.select(COUNTS.find(_count))
+	_count_picker.item_selected.connect(func(index: int) -> void:
+		_count = COUNTS[index]
+		_replace_world())
+	row.add_child(_count_picker)
+	_button(row, "Launch bodies", func() -> void: _impulse_requested = true)
+	_pause_button = _button(row, "Pause", func() -> void:
+		_paused = not _paused
+		_pause_button.text = "Resume" if _paused else "Pause")
+	_button(row, "Single step", func() -> void:
+		_paused = true
+		_pause_button.text = "Resume"
+		_tick())
+	_button(row, "Replace World", _replace_world)
+	_button(row, "Return to launcher", func() -> void: get_node("/root/FeatureNavigation").return_to_launcher())
+	var observations := HBoxContainer.new()
+	observations.add_theme_constant_override("separation", 10)
+	column.add_child(observations)
+	_button(observations, "Remove support", request_support_removal)
+	_button(observations, "Release joints", request_breakup)
+	_button(observations, "Sleep", func() -> void: request_sleep(true))
+	_button(observations, "Wake", func() -> void: request_sleep(false))
+	_button(observations, "Record PASS", func() -> void: _record_from_ui("PASS"))
+	_button(observations, "Record FAIL", func() -> void: _record_from_ui("FAIL"))
+	_notes = LineEdit.new()
+	_notes.placeholder_text = "Observation / reproduction note (optional)"
+	_notes.max_length = 4096
+	_notes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	observations.add_child(_notes)
+	_button(observations, "Open reports", func() -> void:
+		var directory: String = ProjectSettings.globalize_path("user://rapier-synthesis-evaluation")
+		DirAccess.make_dir_recursive_absolute(directory)
+		OS.shell_open(directory))
+	_status = Label.new()
+	_status.add_theme_font_size_override("font_size", 16)
+	column.add_child(_status)
+	_metrics = Label.new()
+	_metrics.add_theme_font_size_override("font_size", 14)
+	_metrics.modulate = Color(0.65, 0.77, 0.87)
+	column.add_child(_metrics)
+	_notice = Label.new()
+	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_notice.modulate = Color(0.85, 0.79, 0.57)
+	column.add_child(_notice)
+
+func _button(row: HBoxContainer, text: String, action: Callable) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.pressed.connect(action)
+	row.add_child(button)
+	return button
+
+func _layout_world() -> void:
+	var size: Vector2 = get_viewport_rect().size
+	_world_scale = maxf(0.1, minf((size.x - 64.0) / EXTENT.x, (size.y - 344.0) / EXTENT.y))
+	_world_origin = Vector2((size.x - EXTENT.x * _world_scale) * 0.5, 280)
+	if _sprite != null:
+		_sprite.position = _world_origin
+		_sprite.scale = Vector2.ONE * _world_scale
+	queue_redraw()
+
+func select_specimen(key: String) -> bool:
+	if not SPECIMENS.has(key) or not _failures.is_empty(): return false
+	_specimen = key
+	_count = int(SPECIMENS[key].count)
+	_count_picker.select(COUNTS.find(_count))
+	_count_picker.disabled = key not in ["bodies", "fragments"]
+	_case_picker.select(SPECIMENS.keys().find(key))
+	_notes.clear()
+	_replace_world()
+	return _session != null and _session.is_initialized() and _failures.is_empty()
+
+func request_support_removal() -> bool:
+	if not _support or _specimen not in ["bodies", "terrain"]: return false
+	_remove_requested = true
+	return true
+
+func request_sleep(sleeping: bool) -> bool:
+	if _session == null or not _failures.is_empty(): return false
+	_sleep_request = 1 if sleeping else 0
+	return true
+
+func request_breakup() -> bool:
+	if _specimen != "breakup" or _joints.is_empty(): return false
+	_break_requested = true
+	return true
+
+func _replace_world() -> void:
+	if not _failures.is_empty() or _sprite == null: return
+	var start: int = Time.get_ticks_usec()
+	var old_generation: int = _session.generation() if _session != null else 0
+	_retire_world()
+	_world = ClassDB.instantiate(&"CyberNativeCellWorld")
+	if not _world.diagnostic_reset({"workers":1, "extent":EXTENT}):
+		_fail("Native World admission failed")
+		return
+	_world.simulation_window_enabled = false
+	var floor_y: int = 400 if _specimen == "vehicle" else 476
+	_world.diagnostic_fill_rect(Vector2i(0, floor_y), Vector2i(1024, 12), 1)
+	_support = _specimen in ["bodies", "terrain"]
+	if _specimen == "bodies":
+		_world.diagnostic_fill_rect(Vector2i(128, 370), Vector2i(768, 6), 1)
+		_world.diagnostic_fill_rect(Vector2i(408, 252), Vector2i(176, 52), 2)
+	elif _specimen == "terrain":
+		for x: int in [396, 428]:
+			_world.diagnostic_fill_rect(Vector2i(x, 310), Vector2i(8, 4), 1)
+	_viewport = SubViewport.new()
+	_viewport.world_2d = World2D.new()
+	_viewport.size = Vector2i(2, 2)
+	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(_viewport)
+	PhysicsServer2D.space_set_active(_viewport.world_2d.space, false)
+	for index: int in range(_count): _make_body(index)
+	_session = Session.new()
+	if _session.initialize(_viewport.world_2d.space, _bodies, _sizes) != OK:
+		_fail("Physics owner admission failed")
+		return
+	_session.rebuild_hard_surface_colliders_from_rectangles_chunked(_world.get_hard_surface_rectangles(), EXTENT.x, EXTENT.y)
+	for index: int in range(_bodies.size()): _session.reset_body(index, _bodies[index].position, 0.0)
+	if _specimen in ["mechanism", "breakup"]:
+		_static_anchor = PhysicsServer2D.body_create()
+		PhysicsServer2D.body_set_mode(_static_anchor, PhysicsServer2D.BODY_MODE_STATIC)
+		PhysicsServer2D.body_set_space(_static_anchor, _viewport.world_2d.space)
+		PhysicsServer2D.body_set_state(_static_anchor, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0, Vector2(396, 100)))
+		for index: int in range(_count):
+			_pin(index, index - 1, Vector2(396 + index * 8, 100), Vector2(-4, 0), Vector2.ZERO if index == 0 else Vector2(4, 0))
+	elif _specimen == "vehicle":
+		for index: int in range(1, 3):
+			_pin(index, 0, _bodies[index].position, Vector2.ZERO, _bodies[index].position - _bodies[0].position)
+	_sequence = 0
+	_remove_requested = false
+	_impulse_requested = false
+	_break_requested = false
+	_sleep_request = -1
+	_joint_error = 0.0
+	_joint_error_max = 0.0
+	_joint_points.clear()
+	_sleeping_count = 0
+	_contacts = 0
+	_command_latency_us = 0
+	_step_samples.clear()
+	_frame_samples.clear()
+	_previous_frame_usec = 0
+	_publication = _session.observe()
+	if old_generation > 0:
+		_replacements += 1
+		var refusal: Dictionary = _session.submit_commands({"generation":old_generation, "sequence":1,
+			"target_step":1, "commands":[{"kind":"impulse", "body_id":1, "impulse":Vector2(0, -40), "torque":0.0}]})
+		if refusal.get("accepted", true) or refusal.get("reason", "") != "generation":
+			_fail("Replacement accepted an old-generation command")
+		else: _stale_refusals += 1
+	_replacement_us = Time.get_ticks_usec() - start
+	_notice.text = str(SPECIMENS[_specimen].goal) + " Record PASS after at least 180 steps; FAIL is available immediately."
+	_publish_cells()
+	_update_status()
+	queue_redraw()
+
+func _make_body(index: int) -> void:
+	var body := RigidBody2D.new()
+	var dimensions := Vector2(12, 12)
+	body.position = Vector2(160 + (index % 32) * 22, 56 + (index / 32) * 22)
+	if _specimen == "terrain":
+		dimensions = Vector2(6, 6)
+		body.position = Vector2(400 + index * 32, 280)
+	elif _specimen == "fragments":
+		body.position = Vector2(376 + (index % 16) * 15, 460 - (index / 16) * 15)
+	elif _specimen in ["mechanism", "breakup"]:
+		dimensions = Vector2(6, 6)
+		body.position = Vector2(400 + index * 8, 100)
+		body.collision_mask = 0
+	elif _specimen == "vehicle":
+		dimensions = Vector2(30, 8) if index == 0 else Vector2(8, 8)
+		body.position = Vector2(400, 380) if index == 0 else Vector2(390 + (index - 1) * 20, 387)
+	body.mass = 2.0 if _specimen == "vehicle" and index == 0 else 1.0
+	body.max_contacts_reported = 8
+	body.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.linear_damp = 0.0
+	body.angular_damp = 0.0
+	var collision := CollisionShape2D.new()
+	if _specimen == "vehicle" and index > 0:
+		var circle := CircleShape2D.new()
+		circle.radius = 4.0
+		collision.shape = circle
+	else:
+		var rectangle := RectangleShape2D.new()
+		rectangle.size = dimensions
+		collision.shape = rectangle
+	body.add_child(collision)
+	_viewport.add_child(body)
+	_bodies.append(body)
+	_sizes.append(dimensions)
+
+func _pin(first_slot: int, second_slot: int, point: Vector2, a: Vector2, b: Vector2) -> void:
+	var first: RID = _bodies[first_slot].get_rid()
+	var second: RID = _static_anchor if second_slot < 0 else _bodies[second_slot].get_rid()
+	var joint: RID = PhysicsServer2D.joint_create()
+	PhysicsServer2D.joint_make_pin(joint, point, first, second)
+	PhysicsServer2D.joint_disable_collisions_between_bodies(joint, true)
+	_joints.append(joint)
+	_joint_anchors.append({"first":first, "second":second, "a":a, "b":b})
+
+func _physics_process(_delta: float) -> void:
+	if _smoke_finishing or not _failures.is_empty(): return
+	if _smoke:
+		if _total_steps == 30: _impulse_requested = true
+		if _total_steps == 60: _remove_requested = true
+		if _total_steps == 120: _replace_world()
+		if _total_steps >= 240:
+			_finish_smoke()
+			return
+	if not _paused: _tick()
+
+func _process(_delta: float) -> void:
+	var now: int = Time.get_ticks_usec()
+	if _previous_frame_usec > 0:
+		_frame_samples.append(now - _previous_frame_usec)
+		if _frame_samples.size() > 360: _frame_samples.pop_front()
+	_previous_frame_usec = now
+
+func _tick() -> void:
+	if _world == null or _session == null or not _failures.is_empty(): return
+	var start: int = Time.get_ticks_usec()
+	# Consume this World's completed response at its ordinary owner turn.
+	if _pending_tick >= 0:
+		_session.apply_cellular_results(_pending_tick, _pending_response)
+		_pending_response = PackedFloat32Array()
+		_pending_tick = -1
+	if _remove_requested and _support:
+		if _specimen == "terrain":
+			_world.diagnostic_fill_rect(Vector2i(396, 310), Vector2i(8, 4), 0)
+		else:
+			_world.diagnostic_fill_rect(Vector2i(128, 370), Vector2i(768, 6), 0)
+		if not _session.queue_hard_surface_chunk_snapshot(_world.get_hard_surface_chunk_rectangles()):
+			_fail("Terrain mutation admission failed")
+			return
+		_support = false
+	_remove_requested = false
+	_session.process_hard_surface_collider_budget(32, 0)
+	if _session.pending_hard_surface_chunks() > 0:
+		_update_status()
+		return
+	if _break_requested:
+		_release_joints()
+		for body: RigidBody2D in _bodies:
+			body.collision_mask = 1
+			PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
+		_break_requested = false
+	var commands: Array = []
+	if _sleep_request >= 0:
+		for index: int in range(_count):
+			commands.append({"kind":"sleep", "body_id":index + 1, "sleeping":_sleep_request == 1})
+		_sleep_request = -1
+	if _impulse_requested:
+		for index: int in range(_count):
+			commands.append({"kind":"impulse", "body_id":index + 1, "impulse":Vector2(24 if index % 2 == 0 else -24, -55), "torque":2.0})
+		_impulse_requested = false
+	# A deliberately simple force proxy, not a wheel motor/vehicle programme.
+	if _specimen == "vehicle":
+		var state: PackedFloat64Array = _publication.get("states", PackedFloat64Array())
+		if state.size() >= Session.OBSERVATION_STRIDE:
+			commands.append({"kind":"impulse", "body_id":1, "impulse":Vector2(clampf((30.0 - state[3]) * 0.05, -2.0, 2.0), 0), "torque":0.0})
+	if not commands.is_empty():
+		var admitted: Dictionary = _session.submit_commands({"generation":_session.generation(),
+			"sequence":_sequence + 1, "target_step":_session.next_step(), "commands":commands})
+		if not admitted.get("accepted", false):
+			_fail("Command refused: " + str(admitted.get("reason")))
+			return
+		_sequence += 1
+	var receipt: Dictionary = _session.advance()
+	if not receipt.get("accepted", false):
+		_fail("Physics step refused: " + str(receipt.get("reason")))
+		return
+	_publication = _session.observe()
+	_publication_us = int(receipt.get("publication_usec", 0))
+	_command_latency_us = int(receipt.get("command_latency_usec", 0))
+	_world.prepare_rigid_body_coupling(_session.pack_body_states())
+	if not _world.simulation_tick():
+		_fail("Native simulation tick failed")
+		return
+	_pending_response = _world.rigid_body_results().duplicate()
+	_pending_tick = int(_world.get_tick_index())
+	_total_steps += 1
+	if int(_publication.get("generation", -1)) != _session.generation() or int(_publication.get("step", -1)) != _pending_tick:
+		_fail("Physics/native publication identity diverged")
+		return
+	var values: PackedFloat64Array = _publication.get("states", PackedFloat64Array())
+	if values.size() != _count * Session.OBSERVATION_STRIDE:
+		_fail("Publication body count changed")
+		return
+	for value: float in values:
+		if not is_finite(value):
+			_fail("Non-finite physics observation")
+			return
+	_observe_diagnostics()
+	_transaction_us = Time.get_ticks_usec() - start
+	_step_samples.append(_transaction_us)
+	if _step_samples.size() > 360: _step_samples.pop_front()
+	if _total_steps % 3 == 0: _publish_cells()
+	_update_status()
+	queue_redraw()
+
+func _observe_diagnostics() -> void:
+	_sleeping_count = 0
+	_contacts = 0
+	var values: PackedFloat64Array = _publication.get("states", PackedFloat64Array())
+	for offset: int in range(0, values.size(), Session.OBSERVATION_STRIDE):
+		if values[offset + 9] != 0.0: _sleeping_count += 1
+	for body: RigidBody2D in _bodies:
+		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+		if direct != null: _contacts += direct.get_contact_count()
+	_joint_error = 0.0
+	_joint_points.clear()
+	for entry: Dictionary in _joint_anchors:
+		var first: Transform2D = PhysicsServer2D.body_get_state(entry.first, PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var second: Transform2D = PhysicsServer2D.body_get_state(entry.second, PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var a: Vector2 = first * Vector2(entry.a)
+		var b: Vector2 = second * Vector2(entry.b)
+		_joint_points.append(a)
+		_joint_points.append(b)
+		_joint_error = maxf(_joint_error, a.distance_to(b))
+	_joint_error_max = maxf(_joint_error_max, _joint_error)
+
+func _release_joints() -> void:
+	for joint: RID in _joints:
+		if joint.is_valid(): PhysicsServer2D.free_rid(joint)
+	_joints.clear()
+	_joint_anchors.clear()
+	_joint_points.clear()
+	_joint_error = 0.0
+
+func _publish_cells() -> void:
+	var bytes: PackedByteArray = _world.get_cells()
+	if bytes.size() != EXTENT.x * EXTENT.y:
+		_fail("Native render projection has wrong extent")
+		return
+	var image := Image.create_from_data(EXTENT.x, EXTENT.y, false, Image.FORMAT_R8, bytes)
+	if _texture == null:
+		_texture = ImageTexture.create_from_image(image)
+		_sprite.texture = _texture
+	else:
+		_texture.update(image)
+
+func _sample_tail(samples: Array[int], percentile: float) -> int:
+	if samples.is_empty(): return 0
+	var sorted: Array[int] = samples.duplicate()
+	sorted.sort()
+	return sorted[clampi(int(ceil(percentile * sorted.size())) - 1, 0, sorted.size() - 1)]
+
+func evaluation_status() -> Dictionary:
+	var values: PackedFloat64Array = _publication.get("states", PackedFloat64Array())
+	var ids: PackedInt64Array = _publication.get("body_ids", PackedInt64Array())
+	var bodies: Array[Dictionary] = []
+	for offset: int in range(0, values.size(), Session.OBSERVATION_STRIDE):
+		bodies.append({"id":ids[offset / Session.OBSERVATION_STRIDE], "x":values[offset], "y":values[offset + 1],
+			"angle":values[offset + 2], "vx":values[offset + 3], "vy":values[offset + 4],
+			"angular_velocity":values[offset + 5], "mass":values[offset + 6], "sleeping":values[offset + 9] != 0.0})
+	return {"schema":"cybersand-physics-evaluator-state/v1", "specimen":_specimen,
+		"generation":_session.generation() if _session != null else 0,
+		"physics_steps":_session.manual_step_count() if _session != null else 0,
+		"native_tick":int(_world.get_tick_index()) if _world != null else 0,
+		"body_count":_bodies.size(), "joint_count":_joints.size(), "support_present":_support,
+		"terrain_pending":_session.pending_hard_surface_chunks() if _session != null else 0,
+		"bodies":bodies, "publication":_publication.duplicate(true), "failures":_failures.duplicate(),
+		"sleeping_bodies":_sleeping_count, "contacts":_contacts, "contact_scope":"sum of reports capped at 8 per body; not unique contacts",
+		"joint_error_px":_joint_error, "joint_error_max_px":_joint_error_max,
+		"command_sequence":_sequence, "command_latency_us":_command_latency_us,
+		"publication_us":_publication_us, "replacement_us":_replacement_us,
+		"replacements":_replacements, "stale_refusals":_stale_refusals,
+		"main_thread_owner":OS.get_thread_caller_id() == OS.get_main_thread_id(),
+		"native_workers":1, "worker_relationship":"independent native and Rapier pools",
+		"paused":_paused, "total_steps":_total_steps,
+		"timing":{"window":360, "step_samples":_step_samples.size(), "frame_samples":_frame_samples.size(),
+			"coupled_step_p50_us":_sample_tail(_step_samples, 0.5), "coupled_step_p95_us":_sample_tail(_step_samples, 0.95),
+			"coupled_step_max_us":_sample_tail(_step_samples, 1.0), "frame_p95_us":_sample_tail(_frame_samples, 0.95),
+			"frame_max_us":_sample_tail(_frame_samples, 1.0),
+			"scope":"step includes owner, native and diagnostics; excludes cell texture refresh/render. Frame is wall time between process callbacks.",
+			"publication_scope":"snapshot construction; not display latency"},
+		"observations":_case_observations.duplicate(true)}
+
+func _load_package_identity() -> void:
+	var executable: String = OS.get_executable_path()
+	_package_identity = {"source_commit":"development-unpackaged", "manifest_present":false,
+		"executable_path":executable, "project_path":ProjectSettings.globalize_path("res://")}
+	var manifest_path: String = executable.get_base_dir().path_join("physics-package.json")
+	if not FileAccess.file_exists(manifest_path): return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+	if typeof(parsed) != TYPE_DICTIONARY: return
+	var manifest: Dictionary = parsed
+	_package_identity.source_commit = str(manifest.get("source_commit", "unknown"))
+	_package_identity.manifest_present = true
+	_package_identity.manifest_sha256 = FileAccess.get_sha256(manifest_path)
+	_package_identity.manifest_path = manifest_path
+	# The generated launcher independently verifies the sealed manifest/files.
+	# Merely reading a manifest here does not assert launcher verification.
+	_package_identity.verification_scope = "identity read by scene; verification evidence belongs to generated launcher"
+
+func record_observation(verdict: String, note: String, output_dir: String = "") -> Dictionary:
+	if verdict not in ["PASS", "FAIL"]:
+		return {"ok":false, "accepted":false, "reason":"verdict must be PASS or FAIL"}
+	if note.length() > 4096:
+		return {"ok":false, "accepted":false, "reason":"note exceeds 4096 characters"}
+	var state: Dictionary = evaluation_status()
+	if verdict == "PASS":
+		if not _failures.is_empty() or int(state.physics_steps) < 180:
+			return {"ok":false, "accepted":false, "reason":"PASS requires 180 completed steps and no diagnostic failure"}
+		if _specimen == "terrain" and _support:
+			return {"ok":false, "accepted":false, "reason":"Remove the left support before recording this case"}
+		if _specimen == "breakup" and not _joints.is_empty():
+			return {"ok":false, "accepted":false, "reason":"Release joints before recording breakup"}
+	var directory: String = output_dir if not output_dir.is_empty() else "user://rapier-synthesis-evaluation"
+	directory = ProjectSettings.globalize_path(directory)
+	if DirAccess.make_dir_recursive_absolute(directory) != OK:
+		return {"ok":false, "accepted":false, "reason":"Cannot create observation directory: " + directory}
+	var stamp: String = Time.get_datetime_string_from_system(true).replace(":", "-")
+	var path: String = directory.path_join("%s-%s-%s-%d.json" % [stamp, _specimen, verdict.to_lower(), Time.get_ticks_usec()])
+	var report: Dictionary = {"schema":"cybersand-physics-owner-observation/v1", "verdict":verdict, "note":note,
+		"recorded_utc":Time.get_datetime_string_from_system(true), "package":_package_identity.duplicate(true),
+		"runtime":{"engine":Engine.get_version_info().string, "os":OS.get_name(), "os_version":OS.get_version(),
+			"processor":OS.get_processor_name(), "logical_processors":OS.get_processor_count(),
+			"renderer":RenderingServer.get_current_rendering_method(), "video_adapter":RenderingServer.get_video_adapter_name(),
+			"display":DisplayServer.get_name(), "viewport_width":int(get_viewport_rect().size.x), "viewport_height":int(get_viewport_rect().size.y)},
+		"evaluation":state, "owner_physical_acceptance":false,
+		"scope":"One declared observation, not automatic hardware acceptance or promotion. Review all specimens, replacement, F2 and process exit."}
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return {"ok":false, "accepted":false, "reason":"Cannot write observation: " + path}
+	file.store_string(JSON.stringify(report, "\t") + "\n")
+	file.flush()
+	var error: Error = file.get_error()
+	file.close()
+	if error != OK:
+		return {"ok":false, "accepted":false, "reason":"Observation write failed: " + error_string(error)}
+	_case_observations[_specimen] = {"verdict":verdict, "path":path, "generation":state.generation,
+		"physics_steps":state.physics_steps, "body_count":state.body_count}
+	return {"ok":true, "accepted":true, "path":path, "verdict":verdict}
+
+func _record_from_ui(verdict: String) -> void:
+	var result: Dictionary = record_observation(verdict, _notes.text)
+	_notice.text = ("Saved " + verdict + ": " + str(result.path)) if result.get("ok", false) else str(result.get("reason", "Observation failed"))
+	_update_status()
+
+func _update_status() -> void:
+	if _session == null: return
+	_status.text = "Generation %d    Physics / native ticks %d / %d    Bodies %d    Joints %d    Terrain queue %d    Late commands refused %d" % [
+		_session.generation(), _session.manual_step_count(), int(_world.get_tick_index()), _count, _joints.size(),
+		_session.pending_hard_surface_chunks(), _stale_refusals]
+	_metrics.text = "Step p95 / max %.2f / %.2f ms    Frame p95 / max %.2f / %.2f ms    Publish %.2f ms    Replace %.2f ms\nSleeping %d    Contact reports %d (cap 8/body)    Pin error / max %.3f / %.3f px    Records %d / 6" % [
+		_sample_tail(_step_samples, 0.95) / 1000.0, _sample_tail(_step_samples, 1.0) / 1000.0,
+		_sample_tail(_frame_samples, 0.95) / 1000.0, _sample_tail(_frame_samples, 1.0) / 1000.0,
+		_publication_us / 1000.0, _replacement_us / 1000.0, _sleeping_count, _contacts, _joint_error, _joint_error_max, _case_observations.size()]
+
+func _draw_cohort(values: PackedFloat64Array, origin: Vector2, zoom: float) -> void:
+	for offset: int in range(0, values.size(), Session.OBSERVATION_STRIDE):
+		var position := Vector2(values[offset], values[offset + 1])
+		var size := Vector2(values[offset + 7], values[offset + 8])
+		draw_set_transform(origin + position * zoom, values[offset + 2], Vector2.ONE * zoom)
+		var color := Color(0.30, 0.72, 0.92) if values[offset + 9] == 0 else Color(0.45, 0.55, 0.65)
+		if _specimen == "vehicle" and offset > 0:
+			draw_circle(Vector2.ZERO, size.x * 0.5, color)
+		else:
+			draw_rect(Rect2(-size * 0.5, size), color)
+		draw_line(Vector2.ZERO, Vector2(size.x * 0.45, 0), Color(0.05, 0.13, 0.21), 1.0)
+	draw_set_transform(Vector2.ZERO)
+	for index: int in range(0, _joint_points.size(), 2):
+		var a: Vector2 = origin + _joint_points[index] * zoom
+		var b: Vector2 = origin + _joint_points[index + 1] * zoom
+		draw_line(a, b, Color(1.0, 0.75, 0.25), 1.5)
+		draw_circle(a, 2.0, Color(1.0, 0.75, 0.25))
+
+func _draw() -> void:
+	var values: PackedFloat64Array = _publication.get("states", PackedFloat64Array())
+	_draw_cohort(values, _world_origin, _world_scale)
+	if _specimen in ["mechanism", "vehicle", "breakup"] and not values.is_empty():
+		var bounds := Rect2(Vector2(values[0], values[1]), Vector2.ZERO)
+		for offset: int in range(0, values.size(), Session.OBSERVATION_STRIDE):
+			bounds = bounds.expand(Vector2(values[offset], values[offset + 1]))
+		bounds = bounds.grow(12.0)
+		var inset := Rect2(Vector2(get_viewport_rect().size.x - 440, _world_origin.y + 20), Vector2(400, 220))
+		draw_rect(inset, Color(0.055, 0.08, 0.12))
+		draw_rect(inset, Color(0.25, 0.38, 0.48), false, 1.0)
+		draw_string(ThemeDB.fallback_font, inset.position + Vector2(12, 24), "COHORT DETAIL / detached observation", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.7, 0.8, 0.9))
+		var zoom: float = minf(5.0, minf(370.0 / bounds.size.x, 165.0 / bounds.size.y))
+		var center: Vector2 = inset.position + Vector2(200, 125)
+		_draw_cohort(values, center - bounds.get_center() * zoom, zoom)
+
+func _retire_world() -> void:
+	_pending_response = PackedFloat32Array()
+	_pending_tick = -1
+	_publication = {}
+	_release_joints()
+	if _static_anchor.is_valid(): PhysicsServer2D.free_rid(_static_anchor)
+	_static_anchor = RID()
+	if _session != null:
+		_session.shutdown()
+		_session = null
+	if is_instance_valid(_viewport): _viewport.free()
+	_viewport = null
+	_bodies.clear()
+	_sizes = PackedVector2Array()
+	_world = null
+
+func _finish_smoke() -> void:
+	_smoke_finishing = true
+	var witness := ExitWitness.new()
+	witness.previous_scene = weakref(self)
+	witness.space_id = _viewport.world_2d.space.get_id()
+	witness.report = {"schema":"cybersand-rapier-synthesis-workshop/v1", "ok":false,
+		"engine":Engine.get_version_info().string, "platform":OS.get_name(), "steps":_total_steps,
+		"executable_path":OS.get_executable_path(), "project_path":ProjectSettings.globalize_path("res://"),
+		"replacements":_replacements, "stale_refusals":_stale_refusals, "failures":_failures.duplicate()}
+	if _total_steps != 240 or _replacements != 1 or _stale_refusals != 1:
+		witness.report.failures.append("smoke completed required transactions")
+	get_tree().root.add_child(witness)
+	get_node("/root/FeatureNavigation").return_to_launcher()
+
+func _fail(message: String) -> void:
+	_failures.append(message)
+	if _notice != null: _notice.text = "STOPPED: " + message
+	push_error(message)
+	if _smoke:
+		print("RAPIER_SYNTHESIS_WORKSHOP_SMOKE ", JSON.stringify({"ok":false, "failures":_failures}))
+		get_tree().quit(1)
+
+func _exit_tree() -> void:
+	_retire_world()

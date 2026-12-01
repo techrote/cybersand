@@ -1,0 +1,184 @@
+name: Rapier synthesis source-bound qualification
+
+on:
+  push:
+    branches: [integration/rapier-renaissance-synthesis-001]
+    paths:
+      - 'godot/**'
+      - 'native/**'
+      - 'research/rapier-synthesis-001/**'
+      - 'tools/rapier_synthesis/**'
+      - 'tools/ci/**'
+      - 'third_party/**'
+      - '.github/workflows/rapier-synthesis-001.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapier-synthesis-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+
+jobs:
+  owner-linux:
+    if: github.ref == 'refs/heads/integration/rapier-renaissance-synthesis-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify provider and materialize selected Linux runtimes
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/check_ci_provider_policy.py
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-synthesis/lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 \
+            --output "$RUNNER_TEMP/rapier-synthesis-godot.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+      - name: Qualify owner, reconstruction, workload and retained application controls
+        timeout-minutes: 70
+        shell: bash
+        run: |
+          python tools/rapier_synthesis/qualify.py --expected-source "$GITHUB_SHA" \
+            --godot-archive "$RUNNER_TEMP/rapier-synthesis-godot.zip" --output build/rapier-synthesis/qualification
+      - name: Prepare headed compatibility renderer capture
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri
+      - name: Capture and verify the actual 1920x1080 workshop layout
+        timeout-minutes: 5
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          python tools/rapier_synthesis/capture_workshop.py --expected-source "$GITHUB_SHA" \
+            --godot "$RUNNER_TEMP/rapier-synthesis-godot/Godot_v4.7-stable_linux.x86_64" --output build/rapier-synthesis/layout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-synthesis-linux-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/rapier-synthesis/
+          if-no-files-found: error
+          retention-days: 90
+
+  scheduler-linux:
+    if: github.ref == 'refs/heads/integration/rapier-renaissance-synthesis-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        backend: [baseline, modern]
+    env:
+      RUSTUP_TOOLCHAIN: '1.98.0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install exact Rust toolchain
+        run: rustup toolchain install 1.98.0 --profile minimal
+      - name: Execute real Rapier BVH and retained R01 positive/negative controls
+        timeout-minutes: 45
+        shell: bash
+        run: |
+          python tools/rapier_synthesis/run_scheduler.py --backend "${{ matrix.backend }}" \
+            --target-dir "$RUNNER_TEMP/rapier-target" --output "build/rapier-synthesis/scheduler-${{ matrix.backend }}.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-synthesis-scheduler-linux-${{ matrix.backend }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/rapier-synthesis/
+          if-no-files-found: error
+          retention-days: 90
+
+  scheduler-windows:
+    if: github.ref == 'refs/heads/integration/rapier-renaissance-synthesis-001'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        backend: [baseline, modern]
+    env:
+      RUSTUP_TOOLCHAIN: '1.98.0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install exact Rust toolchain
+        run: rustup toolchain install 1.98.0 --profile minimal
+      - name: Execute real Rapier BVH and retained R01 positive/negative controls
+        timeout-minutes: 45
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python tools/rapier_synthesis/run_scheduler.py --backend "${{ matrix.backend }}" --target-dir "$env:RUNNER_TEMP/rapier-target" --output "build/rapier-synthesis/scheduler-${{ matrix.backend }}.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-synthesis-scheduler-windows-${{ matrix.backend }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/rapier-synthesis/
+          if-no-files-found: error
+          retention-days: 90
+
+  owner-windows:
+    if: github.ref == 'refs/heads/integration/rapier-renaissance-synthesis-001'
+    runs-on: windows-2022
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify provider and materialize selected Windows runtimes
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/ci/materialize_lfs.py --expected-source "$env:GITHUB_SHA" --output build/rapier-synthesis/lfs --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          curl.exe --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$env:RUNNER_TEMP/rapier-synthesis-godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Qualify owner, reconstruction, workload and retained application controls
+        timeout-minutes: 70
+        shell: pwsh
+        run: |
+          python tools/rapier_synthesis/qualify.py --expected-source "$env:GITHUB_SHA" --godot-archive "$env:RUNNER_TEMP/rapier-synthesis-godot.zip" --output build/rapier-synthesis/qualification
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and smoke the portable Windows physics workshop
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/rapier-owner-dependencies"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/rapier_synthesis/package_windows.py --godot-archive "$env:RUNNER_TEMP/rapier-synthesis-godot.zip" --qualification build/rapier-synthesis/qualification/qualification.json --engine-notices "$env:RUNNER_TEMP/rapier-owner-dependencies/notices" --vc-runtime "$env:RUNNER_TEMP/rapier-owner-dependencies/vc" --output "$env:RUNNER_TEMP/rapier-owner-package" --zip build/rapier-synthesis/rapier-synthesis-windows.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-synthesis-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/rapier-synthesis/
+          if-no-files-found: error
+          retention-days: 90

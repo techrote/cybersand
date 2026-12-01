@@ -11,6 +11,11 @@ last-reviewed: 2026-10-24
 
 # ADR-009: Rapier2D rigid-body backend
 
+## RAPIER-RENAISSANCE-SYNTHESIS-001 candidate
+
+The [Draft/HOLD synthesis decision](../architecture/rapier-owned-physics-sessions.md) retains this selected repaired 0.35.2 backend and main-thread stepping. Its opt-in owner adds generation-fenced value commands and detached observations while keeping native/Rapier pools separate. The five Renaissance branches remain evidence; no 0.36.1 runtime or shared executor is promoted. Existing save schemas remain reconstructive within their admission contracts. Exact candidate platform qualification and owner physical Windows evaluation remain required.
+
+
 ## Decision and implementation status
 
 **Approved and Current:** Rapier2D is the sole runtime rigid-body backend.

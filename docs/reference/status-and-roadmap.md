@@ -10,6 +10,11 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Rapier synthesis: selected architecture, Draft/HOLD prototype
+
+[RAPIER-RENAISSANCE-SYNTHESIS-001](../architecture/rapier-owned-physics-sessions.md) resolves #808–#812 to the current repaired backend, main-thread physics owner, generation-fenced commands/publications and independent native/Rapier pools. A real owner prototype, reconstruction fixtures, workload corpus and restricted target-claim/BVH experiment are implemented. Existing consumers retain the accepted bridge. Final source-bound platform qualification, browser evaluation and owner physical Windows acceptance remain gates; no sibling Draft/HOLD programme or default backend is promoted. ObjectShard and vehicles receive bounded interface migration steps in the decision.
+
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.

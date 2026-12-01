@@ -73,6 +73,18 @@ The Web controller performs these operations on its synchronous owner. A future
 asynchronous save service needs an explicit capture/handoff contract; borrowing
 mutable World storage from a writer is **Rejected**.
 
+The native mask clear also resets transient contact accumulators. The synchronous
+Web owner therefore retains the completed cellular response before CYSD1 export
+and consumes it once at the ordinary next Rapier-step boundary. Repeated saves
+at the same boundary retain the first response. Native object/generation,
+physics bridge, completed native tick and physical step identities must still
+match; replacement or retirement discards stale response authority. Capture
+does not apply impulses early. This transient owner record is not serialized
+into CYSD1 and does not turn a reconstructed level into exact continuation.
+The [Rapier synthesis evidence](../research/rapier-renaissance-synthesis-001/persistence-and-reconstruction.md)
+preserves the original capture-only contact-response loss and the bounded
+qualification of this repair.
+
 ## What does import validate, and what stays intact on failure?
 
 The codec checks lengths, header/version fields, checksum, decompression and
