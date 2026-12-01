@@ -4,7 +4,7 @@ status: Approved design
 document-kind: guide
 scope: PixelTanks Draft/HOLD evaluator and physical owner acceptance
 canonical-for: [pixeltanks-owner-evaluation]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [pixeltanks-programme.md, ../systems/pixeltanks.md]
 ---
 

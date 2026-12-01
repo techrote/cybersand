@@ -4,7 +4,7 @@ status: Approved design
 document-kind: design
 scope: PIXELTANKS-GENESIS-001 and evidence-backed continuation
 canonical-for: [pixeltanks-programme]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [../systems/pixeltanks.md]
 ---
 
@@ -28,7 +28,7 @@ GENESIS contains a shared mechanical runtime, articulated machinery and native e
 
 | Domain | Implemented behaviour | Boundary |
 |---|---|---|
-| Mobility | Sampled spring/damper contact propulsion, physical-wheel and 24-link alternatives, braking, slip/load models, active ride height | Sampled production selected from measured tests; wheel/link stair and slope stalls retained as experimental limits |
+| Mobility | Sampled spring/damper contact propulsion, physical-wheel and 24-link alternatives, braking, slip/load models, active ride height | Sampled production selected from measured tests; unfinished wheel/link obstacle passages retained as experimental limits |
 | Controls | Pump, Unweight, ballast, trim, Brace, Kick, Drop Weight and suspension adjustment | Actual assembly forces/mass properties; no global gravity or transform propulsion |
 | Machines | SCOUT, MAMMOTH, TERRAFORMER, EXCAVATOR, ATLAS, AMPHIBIAN, PROTEUS and hinge-connected CENTIPEDE | Distinct geometry, mass, equipment or mechanics |
 | Native material | Conservative pushing, native cargo collection/release, persistent redistribution and rut work | Real material/state/temperature custody; no density-compaction or calibrated soil law |
@@ -118,7 +118,7 @@ The missions below retain work remaining after GENESIS. Existing systems are inp
 
 **Remaining objective/value:** Improve physical wheel/track climbing, tension/slack and sprocket engagement; add available contact/constraint measurements and comparative plotting. Keep linked cost optional.
 
-**Dependencies/qualification:** Pinned Rapier APIs and current baselines; identical geometry/input trials for drive/brake/stair/gap/slope/drop, body/joint/contact cost and prolonged stability. Current wheel/link obstacle stalls are retained evidence motivating the work.
+**Dependencies/qualification:** Pinned Rapier APIs and current baselines; identical geometry/input trials for drive/brake/stair/gap/slope/drop, body/joint/contact cost and prolonged stability. Current unfinished wheel/link obstacle passages and differing cost are retained evidence motivating the work; an unfinished timed climb is not necessarily a stationary stall.
 
 ### PIXELTANKS-AMPHIBIOUS-001
 

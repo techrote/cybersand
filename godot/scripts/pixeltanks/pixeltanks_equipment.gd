@@ -749,10 +749,16 @@ func refresh_observation() -> Dictionary:
 			"gravity_feedforward_torque": float(joint.gravity_torque), "saturated": bool(joint.saturated),
 			"relative_angular_velocity": _omega(joint.b) - _omega(joint.a)})
 	var legs: Array[Dictionary] = []
+	var chassis_pose: Transform2D = _pose(_chassis) if is_instance_valid(_chassis) else Transform2D.IDENTITY
 	for leg: Dictionary in _legs:
 		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(leg.body.get_rid())
-		legs.append({"extension": float(leg.extension), "target": float(leg.target), "applied_force": float(leg.force),
-			"mount": _pose(_chassis) * Vector2(leg.mount), "foot_position": _pose(leg.body).origin,
+		var mount: Vector2 = chassis_pose * Vector2(leg.mount)
+		var foot_position: Vector2 = _pose(leg.body).origin
+		# Observation must also be correct immediately after paused reopen.
+		# The controller cache has not advanced on a freshly restored assembly.
+		var extension: float = (foot_position-mount).dot(chassis_pose.y.normalized())
+		legs.append({"extension": extension, "target": float(leg.target), "applied_force": float(leg.force),
+			"mount": mount, "foot_position": foot_position,
 			"contact_count": direct.get_contact_count() if direct != null else 0})
 	var tether: Dictionary = {"active": not _tether.is_empty(), "reason": _last_tether_reason}
 	if not _tether.is_empty():

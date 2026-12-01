@@ -4,7 +4,7 @@ status: Approved design
 document-kind: contract
 scope: Tracked vehicle composition, native terrain authority and experimental machinery
 canonical-for: [pixeltanks-mechanical-workshop]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [../operations/pixeltanks-programme.md, pixeltanks-mobility.md, pixeltanks-terrain.md, pixeltanks-equipment.md, ../operations/pixeltanks-evaluation.md]
 ---
 
@@ -46,14 +46,14 @@ A native refusal, stale packet, non-finite pose or collider-capacity violation p
 
 Each physical part is registered through a small owner adapter, preserving the inherited per-owner part bound. There are no per-cell rigid bodies.
 
-Up to four complete machines share the actual World and clock. Their append-only identities own separate native cargo banks. The selected machine receives transient input; other machines continue suspension, servo, contact and native coupling. Equipment requests are batched once and routed by bank. Flattened body maps rebuild at explicit topology boundaries. Crane hooks target eligible loose objects and detached weights; another machine remains available to the recovery winch. Current hooks retain their own eligible target while competing hooks exclude it.
+Up to four complete machines share the actual World and clock. Their append-only identities own separate native cargo banks. The selected machine receives transient input; other machines continue suspension, servo, contact and native coupling. Equipment requests are batched once and routed by bank. Flattened body maps rebuild at explicit topology boundaries. Crane hooks target eligible loose objects and detached weights; another machine remains available to the recovery winch. Current hooks retain their own eligible target while competing hooks exclude it. Assembly collision exclusions are replaced before and after equipment advancement and after topology changes. Released payloads regain physical contacts and remain eligible for reacquisition; historical body ownership is not current attachment.
 
 ## Mobility fidelity
 
 | Tier | Actual representation | Qualification meaning |
 |---|---|---|
 | Production | One chassis, sampled spring-damper suspension and contact-limited distributed traction | Selected from successful forward/reverse/braking and obstacle witnesses |
-| Advanced | Physical wheels, constrained suspension, torque-limited wheel drive and visual belt | Rolling-contact comparison; observed stair/slope stalls remain recorded |
+| Advanced | Physical wheels, constrained suspension, torque-limited wheel drive and visual belt | Rolling-contact comparison; unfinished obstacle passages remain recorded |
 | Laboratory | Physical wheels plus twenty-four physical belt links and bounded joints | Contact/solver stress; friction-driven belt is not a toothed sprocket model |
 
 All tiers share drive, reverse, brake, loading and telemetry concepts. There is no two-dimensional yaw or left/right steering claim. Topology is chosen at construction, not switched under load.
@@ -82,7 +82,7 @@ The blade, boom, stick, bucket and crane links are physical bodies with actual c
 
 The bulldozer pushes eligible native grains into available destinations. The excavator collects them into native custody, carries their mass and releases into empty space. Conservation counts both World and cargo. Partial unloading is reported as partial; completing an input schedule does not prove an empty bucket.
 
-The anchor/winch is a bounded slack spring-damper tether, not a frozen chassis. It targets valid terrain or an independent body. Moving targets use local attachment geometry and equal/opposite forces. Support is rechecked geometrically, so harmless collider replacement does not detach a cable but removed support does. Sustained overload breaks the tether. Powered outriggers redistribute support through physical feet; loaded-machine stability is separately qualified.
+The anchor/winch is a bounded slack spring-damper tether, not a frozen chassis. It targets valid terrain or an independent body. Moving targets use local attachment geometry and equal/opposite forces. Support is rechecked geometrically, so harmless collider replacement does not detach a cable but removed support does. Sustained overload breaks the tether. Powered outriggers redistribute support through physical feet; loaded-machine stability is separately qualified. The Workshop distinguishes wheel contacts from touching feet. Paused restored foot extension is measured from current physical poses rather than a cached actuator step.
 
 ## Bounded amphibious convergence
 

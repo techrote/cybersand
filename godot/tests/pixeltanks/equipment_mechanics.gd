@@ -127,6 +127,23 @@ func _run_kind(kind: String) -> void:
 		altered_geometry.outrigger_mount_outset = float(saved.outrigger_mount_outset)+1.0
 		_check(apparatus.restore_state(altered_geometry)==ERR_INVALID_DATA,kind+": mismatched mounting geometry is refused")
 		_check(apparatus.export_state()==before_refusal,kind+": mounting refusal preserves physical state")
+		# Restore onto a fresh owner, as transactional runtime reopen does.
+		# No step occurs between restoration and the paused observation.
+		var reopened = Equipment.new()
+		owner.add_child(reopened)
+		_check(reopened.configure(chassis,specification,owner.get_world_2d().space,1)==OK,
+			kind+": fresh support continuation apparatus admitted")
+		_check(reopened.restore_state(roundtrip)==OK,kind+": fresh support poses and targets restored")
+		var reopened_view: Dictionary = reopened.refresh_observation()
+		_check(bool(reopened_view.outriggers_deployed) and reopened.export_state().leg_targets==saved.leg_targets,
+			kind+": paused reopen retains deployed support targets")
+		var chassis_pose: Transform2D = Equipment._pose(chassis)
+		for leg_index: int in range(reopened._legs.size()):
+			var leg: Dictionary = reopened._legs[leg_index]
+			var actual_extension: float = (Equipment._pose(leg.body).origin-chassis_pose*Vector2(leg.mount)).dot(chassis_pose.y.normalized())
+			_check(actual_extension>10.0 and absf(float(reopened_view.outriggers[leg_index].extension)-actual_extension)<0.0001,
+				kind+": paused reopened foot reports its actual deployed geometry "+str(leg_index))
+		reopened.free()
 	if kind in ["blade", "excavator"]:
 		for tick: int in range(20):
 			apparatus.advance({"tool": true, "drive": 0.5}, 1.0 / 60.0)
