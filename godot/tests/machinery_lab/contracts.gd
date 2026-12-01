@@ -51,6 +51,31 @@ func _run() -> void:
 	controls.key(KEY_C, true)
 	check(controls.command("ballast").drop_weight, "physical ballast release edge")
 	check(not controls.command("ballast").drop_weight, "no repeated ballast spawning")
+	controls.clear()
+	controls.key(KEY_Q, true)
+	check(controls.command("ballast").unweight, "ballast Unweight starts on the actual key press")
+	check(controls.command("ballast").unweight and controls.command("ballast").unweight,
+		"held ballast Unweight remains active across semantic steps without another edge")
+	controls.key(KEY_Q, false)
+	check(not controls.command("ballast").unweight, "releasing Q stops the physical Unweight stroke")
+	controls.key(KEY_Q, true)
+	controls.clear()
+	check(not controls.command("ballast").unweight, "pause and focus clear stop held Unweight")
+	for kind: String in ["telescope", "turret_azimuth", "turret_elevation"]:
+		controls.clear()
+		controls.key(KEY_Q, true)
+		controls.key(KEY_X, true)
+		controls.key(KEY_C, true)
+		var contextual: Dictionary = controls.command(kind)
+		check(not contextual.has("unweight") and not contextual.has("drop_weight"),
+			kind + ": irrelevant ballast actions are absent even while their keys are held")
+		check(not Controls.help(kind).contains("Q ") and not Controls.help(kind).contains("C "),
+			kind + ": help advertises only applicable ballast actions")
+		if kind == "telescope":
+			check(contextual.kick and not controls.command(kind).kick, "slider Kick remains a single reciprocal impulse edge")
+		else:
+			check(not contextual.has("kick") and not Controls.help(kind).contains("X "),
+				kind + ": unsupported rotary Kick is neither emitted nor advertised")
 	controls.key(-42, true)
 	check(not controls._held.has(-42), "unrecognized keys do not grow control state")
 	var telemetry = Telemetry.new()
@@ -63,6 +88,6 @@ func _run() -> void:
 	check(not telemetry.record(NAN, 1.0, empty, 0), "nonfinite observations refused")
 	check(telemetry.summary().total_steps == snapshot.total_steps, "rejected observation does not advance sample count")
 	check(telemetry.summary().invalid_samples == 1, "invalid observations are visible")
-	check(checks == 20, "complete control and telemetry corpus executed")
+	check(checks == 33, "complete control and telemetry corpus executed")
 	print("MACHINERY_CONTRACTS " + JSON.stringify({"checks": checks, "failures": failures, "telemetry": telemetry.summary()}))
 	quit(0 if failures.is_empty() else 1)

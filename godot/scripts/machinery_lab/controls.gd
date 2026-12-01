@@ -46,9 +46,12 @@ func command(kind: String) -> Dictionary:
 			result["actuator"] = _axis(KEY_W, KEY_S)
 			result["trim"] = result.actuator
 			result["pump"] = bool(_held.get(KEY_E, false))
-			result["unweight"] = bool(_edges.get(KEY_Q, false))
-			result["kick"] = bool(_edges.get(KEY_X, false))
-			result["drop_weight"] = bool(_edges.get(KEY_C, false))
+			if kind == "ballast":
+				# Unweight is a rate-limited physical stroke, not a one-step pulse.
+				result["unweight"] = bool(_held.get(KEY_Q, false))
+				result["drop_weight"] = bool(_edges.get(KEY_C, false))
+			if kind in ["ballast", "telescope"]:
+				result["kick"] = bool(_edges.get(KEY_X, false))
 	_edges.clear()
 	return result
 
@@ -59,4 +62,8 @@ static func help(kind: String) -> String:
 		"bulldozer", "engineering": return common + "\nE push native matter · choose a grade above"
 		"crane": return common + "\nE hook · Q release"
 		"recovery": return "A/D drive · Shift brake\nE deploy winch · Q release · J/K reel in/out · click aim"
-		_: return "W/S stroke / trim · E finite actuator boost\nQ unload stroke · X reciprocal kick · C drop weight (ballast only)"
+		"ballast": return "W/S trim · E finite actuator boost\nHold Q to unweight · X reciprocal kick · C drop weight"
+		"telescope": return "W/S extend / retract · E finite actuator boost\nX reciprocal kick"
+		"turret_azimuth": return "W/S rotate · E finite actuator boost"
+		"turret_elevation": return "W/S raise / lower · E finite actuator boost"
+		_: return ""
