@@ -106,7 +106,7 @@ def verify_payload(directory: Path) -> dict:
     if not isinstance(native, dict):
         raise ValueError('Native runtime identity must be a JSON object')
     expected_native = f'libcybersand_native.web.{"nothreads" if profile == "compat" else "threads"}.wasm'
-    if (native.get('profile') != profile or native.get('source_commit') != identity['source_commit']
+    if (type(native.get('size')) is not int or native.get('profile') != profile or native.get('source_commit') != identity['source_commit']
             or native.get('artifact') != expected_native or native.get('sha256') != sealed.get(expected_native)
             or native.get('size') != _file(root, expected_native).stat().st_size):
         raise ValueError('Native runtime identity does not match the sealed application/profile')

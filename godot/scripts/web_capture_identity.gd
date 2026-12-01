@@ -43,6 +43,31 @@ static func from_manifests(native: Variant, application: Variant, profile: Strin
 	return result
 
 
+# A Web pose trace cannot hash a desktop library. Adapt the generic header
+# fields from the already validated packaged declarations and retain that
+# envelope and its scope. Missing identity must erase any desktop-like fallback.
+static func pose_trace_settings(settings: Dictionary, declared: Dictionary) -> Dictionary:
+	var result: Dictionary = settings.duplicate(true)
+	result["web_capture_identity"] = declared.duplicate(true)
+	result["identity_scope"] = "Packaged Web manifest declarations; no desktop library or executing WASM is hashed by pose capture."
+	result["identity_status"] = str(declared.get("status","unavailable"))
+	result["source_commit"] = ""
+	result["native_sha256"] = ""
+	if declared.get("schema","") != "cybersand-web-capture-identity-v1" \
+			or declared.get("profile","") not in ["compat","threaded"] \
+			or declared.get("status","") not in ["manifest-declared","partial"]:
+		return result
+	var native: Variant = declared.get("native",{})
+	if native is Dictionary and _hex(native.get("wasm_sha256"),64) \
+			and native.get("profile","") == declared.profile:
+		result["native_sha256"] = native.wasm_sha256
+	var application: Variant = declared.get("application",{})
+	if application is Dictionary and _hex(application.get("source_commit"),40) \
+			and _hex(application.get("inputs_sha256"),64):
+		result["source_commit"] = application.source_commit
+	return result
+
+
 static func _read_manifest(path: String) -> Variant:
 	var file := FileAccess.open(path,FileAccess.READ)
 	if file == null: return null

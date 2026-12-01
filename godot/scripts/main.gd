@@ -5271,11 +5271,15 @@ func _commit_workbench_presentation_submission(engine_admission: bool = false) -
 func begin_workbench_pose_trace(settings: Dictionary = {}) -> bool:
 	if shared_workbench == null or physical_actor_session == null or latest_snapshot == null: return false
 	var identity: Dictionary = settings.duplicate(true)
-	identity["source_commit"] = OS.get_environment("CYBERSAND_SOURCE_REVISION")
 	identity["pose_mode"] = OS.get_environment("CYBERSAND_DIAG_FLYER_POSE")
-	identity["native_sha256"] = FileAccess.get_sha256("res://addons/cybersand_native/bin/" +
-		("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows"
-			else "libcybersand_native.linux.x86_64.so"))
+	if OS.has_feature("web"):
+		var web_identity: Dictionary = preload("res://scripts/web_capture_identity.gd").read()
+		identity = preload("res://scripts/web_capture_identity.gd").pose_trace_settings(identity,web_identity)
+	else:
+		identity["source_commit"] = OS.get_environment("CYBERSAND_SOURCE_REVISION")
+		identity["native_sha256"] = FileAccess.get_sha256("res://addons/cybersand_native/bin/" +
+			("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows"
+				else "libcybersand_native.linux.x86_64.so"))
 	identity["render_cadence_mode"] = "legacy" if _legacy_render_cadence() else "repaired"
 	identity["fixed_physics_delta"] = rapier_bridge.fixed_delta()
 	identity["native_rendezvous"] = native_rendezvous_status()

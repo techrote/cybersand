@@ -185,7 +185,8 @@ class WebDeliveryTests(unittest.TestCase):
 
     def test_resealed_wrong_native_bytes_size_and_profile_refused(self):
         original = self.identity['water_runtime'].copy()
-        for key,value in [('sha256','f'*64),('size',original['size']+1),('profile','threaded'),
+        for key,value in [('sha256','f'*64),('size',original['size']+1),
+                          ('size',float(original['size'])),('profile','threaded'),
                           ('source_commit','e'*40),('artifact','libcybersand_native.web.threads.wasm')]:
             with self.subTest(key=key):
                 self.identity['water_runtime'] = {**original,key:value}

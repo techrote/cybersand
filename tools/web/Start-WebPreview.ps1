@@ -44,7 +44,7 @@ function Quote-CanonicalJson([string]$Value) {
     return $quoted.ToString()
 }
 function Test-SourceFields($Value) {
-    if ($Value.profile -cnotin @('compat','threaded') -or $Value.source_commit -isnot [string] -or
+    if ($Value.profile -isnot [string] -or $Value.profile -cnotin @('compat','threaded') -or $Value.source_commit -isnot [string] -or
         $Value.source_commit -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid application/profile declaration' }
     if ($null -ne $Value.source_tree -and ($Value.source_tree -isnot [string] -or $Value.source_tree -cnotmatch '^[0-9a-f]{40}$')) {
         throw 'Application source tree must be an exact identity or null'
@@ -100,14 +100,18 @@ try {
     if ($inputHash -cne $application.inputs_sha256 -or $inputHash -cne $identity.application_inputs_sha256) { throw 'Application input digest differs from this runtime' }
     $native = $identity.water_runtime
     $nativeName = if ($identity.profile -ceq 'compat') { 'libcybersand_native.web.nothreads.wasm' } else { 'libcybersand_native.web.threads.wasm' }
-    if ($null -eq $native -or $native -isnot [PSCustomObject] -or $native.profile -cne $identity.profile -or
+    if ($null -eq $native -or $native -isnot [PSCustomObject] -or
+        $native.profile -isnot [string] -or $native.source_commit -isnot [string] -or
+        $native.artifact -isnot [string] -or $native.sha256 -isnot [string] -or
+        $native.profile -cne $identity.profile -or
         $native.source_commit -cne $identity.source_commit -or $native.artifact -cne $nativeName -or
         -not $sealed.ContainsKey($nativeName) -or $native.sha256 -cne $sealed[$nativeName] -or
         ($native.size -isnot [int] -and $native.size -isnot [long]) -or
         $native.size -ne (Get-Item -LiteralPath (Get-PayloadFile $nativeName)).Length) { throw 'Native runtime identity does not match the sealed application/profile' }
+    if ($identity.rapier -isnot [string] -or [string]::IsNullOrEmpty($identity.rapier)) { throw 'Invalid Rapier declaration' }
     if ($identity.rapier -cne 'disabled') {
         if ($identity.rapier -isnot [string] -or [string]::IsNullOrEmpty($identity.rapier) -or
-            $identity.rapier_sha256 -cnotmatch '^[0-9a-f]{64}$' -or -not $sealed.ContainsKey('godot_rapier.wasm') -or
+            $identity.rapier_sha256 -isnot [string] -or $identity.rapier_sha256 -cnotmatch '^[0-9a-f]{64}$' -or -not $sealed.ContainsKey('godot_rapier.wasm') -or
             $identity.rapier_sha256 -cne $sealed['godot_rapier.wasm']) { throw 'Rapier runtime identity does not match the sealed application' }
     }
     $shell = $identity.browser_shell
@@ -118,7 +122,7 @@ try {
             ($shell.assets -join '|') -cne 'cybersand-browser.js|cybersand-browser.css' -or
             $null -eq $shell.inputs -or $shell.inputs -isnot [PSCustomObject]) { throw 'Invalid browser shell identity' }
         foreach ($pair in @(@('browser_shell.mjs','cybersand-browser.js'),@('browser_shell.css','cybersand-browser.css'))) {
-            if (-not $sealed.ContainsKey($pair[1]) -or $shell.inputs.($pair[0]) -cne $sealed[$pair[1]]) { throw "Browser shell asset differs from declared source: $($pair[1])" }
+            if ($shell.inputs.($pair[0]) -isnot [string] -or -not $sealed.ContainsKey($pair[1]) -or $shell.inputs.($pair[0]) -cne $sealed[$pair[1]]) { throw "Browser shell asset differs from declared source: $($pair[1])" }
         }
     }
 } catch { throw "Preview refused: $($_.Exception.Message). Extract the complete matching evaluator again." }
