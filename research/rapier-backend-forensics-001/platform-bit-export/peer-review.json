@@ -1,0 +1,140 @@
+{
+  "schema": "rapier-post-observation-bit-export-peer-review/v1",
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "reviewed_utc": "2026-12-01 04:01:11 UTC",
+  "reviewer": "version-api lane",
+  "review_type": "Read-only source and apparatus review; no physics execution or core compilation by this reviewer",
+  "verdict": "SOURCE_REVIEW_PASS",
+  "reviewed_inputs": [
+    {
+      "path": "research/rapier-backend-forensics-001/platform-bit-export/run.py",
+      "sha256": "ffb81429bba9ab4a514414b7406cd9974c35cccb5d7eb16bd6e283bf00e114b1"
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/platform-bit-export/numeric_bits.gd.inc",
+      "sha256": "1995cdc041b528a381d7cc75d7993a9c976e8e3c4f1bb8caad4e51d600a3aab3"
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/addon-removal/probe.gd",
+      "sha256": "aff702fac5f227ead9bc5a614dcb439498d1b9d9a757cc9be82df70a11f5ad6a"
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/addon-removal/run.py",
+      "sha256": "f5459958653b67516f792644aa97185188110d666526d478d59ffc7c5507e073"
+    },
+    {
+      "path": "research/rapier-backend-forensics-001/addon-windows/portability.json",
+      "sha256": "a97735db48226cf40e35db6cc69c35cc1abff5fbd882ca66cf778864c1d1e7bc"
+    }
+  ],
+  "checks": [
+    {
+      "id": "observation_order",
+      "result": "PASS",
+      "finding": "The existing case completes, metadata is collected, cleanup runs, and the original JSON print remains unchanged. Exactly one new bit-export print follows that print; the original quit statement remains after it. Source reversal removes that print and appended helper to recover the exact original probe text."
+    },
+    {
+      "id": "physics_isolation",
+      "result": "PASS",
+      "finding": "The helper reads the retained result Dictionary and encodes scalar float Variants. It has no server calls, body/space queries, physics stepping, world mutation or arithmetic on observed values. The known-value formatting controls run only after observations and cleanup."
+    },
+    {
+      "id": "unchanged_cases_and_oracles",
+      "result": "PASS",
+      "finding": "The runner hashes the frozen base source and portability recipe; AST checks preserve cases() and product_oracle(). It selects the existing contact-anchor/contact-nonanchor cases, four existing variants, worker requests 1/4 and one repeat: sixteen original-case processes per host, with no new physics case."
+    },
+    {
+      "id": "retained_runtime_identity",
+      "result": "PASS",
+      "finding": "Each original artifact is fixed by ID, exact ZIP SHA-256 and byte size. Each reused addon library is checked against its archived build receipt. The original campaign is also hash-bound. Godot archive/member identities and the exact executable hash are checked, including agreement with the original build receipt. No addon or core build command exists in this runner."
+    },
+    {
+      "id": "independent_original_observation_gate",
+      "result": "PASS",
+      "finding": "The original parsed JSON physics fields are compared to the same-host historical row after excluding only the previously declared metadata fields. Original topology and apparatus outcomes remain separate gates. Direct byte measurements do not replace the original cross-host decimal-JSON comparison."
+    },
+    {
+      "id": "complete_numeric_paths",
+      "result": "PASS",
+      "finding": "The sorted exported float-field path list must equal the independently collected parsed-JSON float-field list. Missing or extra numeric fields do not silently count as equality. The frozen contact results use the traversed Dictionary/Array containers."
+    },
+    {
+      "id": "numeric_meaning",
+      "result": "PASS",
+      "finding": "f64_le_hex directly encodes the retained GDScript float Variant without parsing the previously printed JSON. f32_le_hex narrows that value and is a projection for general scalar fields. For a standard-real_t Vector2 component exactly widened into a Variant, that projection recovers its observed f32 value. These are observed API values, not a dump of all hidden solver state."
+    },
+    {
+      "id": "signed_zero",
+      "result": "PASS",
+      "finding": "The actual f32/f64 bytes remain unchanged. A parsed-JSON zero whose sign differs from the exported f32 zero is recorded as default_json_lost_zero_sign_paths. Exported f64-to-f32 consistency remains strict. This isolates known formatter sign loss without normalizing direct cross-host byte comparisons."
+    },
+    {
+      "id": "formatting_controls",
+      "result": "PASS",
+      "finding": "Seven exact f32 words plus positive and negative zero are constructed via integer bytes and decode_float, avoiding decimal-input ambiguity. The runner verifies all nine words, exact f32 re-encoding and exact widened f64 bytes, and retains default/full-precision JSON strings for independent comparison."
+    },
+    {
+      "id": "precision_and_child_environment",
+      "result": "PASS",
+      "finding": "The runner requires the pinned Godot version and standard precision. Child processes inherit the ordinary environment except GH_TOKEN/GITHUB_TOKEN are removed; the frozen driver still sets the requested Rapier worker environment itself. This last environment-only edit is included in the reviewed runner hash."
+    }
+  ],
+  "godot_source_commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+  "independently_read_source_evidence": [
+    {
+      "path": "core/variant/variant.h",
+      "git_blob_sha": "3c9531f19bb845188f689ef880adfc66b8174e34",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/variant/variant.h",
+      "finding": "Variant FLOAT storage is double."
+    },
+    {
+      "path": "core/variant/variant_call.cpp",
+      "git_blob_sha": "7320a3616ede4770a68d41747d276fb3e55bc788",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/variant/variant_call.cpp",
+      "finding": "PackedByteArray.encode_double accepts double directly; encode_float accepts double then passes it to a float encoder."
+    },
+    {
+      "path": "core/io/marshalls.h",
+      "git_blob_sha": "f6e79a4f310571693ea435b9ccdb162ffc7cb4d8",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/io/marshalls.h",
+      "finding": "Float and double bit unions are emitted through integer encoders in explicitly little-endian byte order."
+    },
+    {
+      "path": "core/os/os.cpp",
+      "git_blob_sha": "ffc0dff1c747abb5f0ba60f2cf375db74cb60f65",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/os/os.cpp",
+      "finding": "The double/single runtime feature tags are selected by REAL_T_IS_DOUBLE."
+    },
+    {
+      "path": "core/math/vector2.h",
+      "git_blob_sha": "5bb064523b1f374be402af96b6023e0d7cf04c25",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/math/vector2.h",
+      "finding": "Vector2 x and y are real_t components."
+    },
+    {
+      "path": "core/math/math_defs.h",
+      "git_blob_sha": "4213b810a24f172d9726491798e6f659939ce13b",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/math/math_defs.h",
+      "finding": "real_t is float in the standard build and double only with REAL_T_IS_DOUBLE."
+    },
+    {
+      "path": "core/io/json.cpp",
+      "git_blob_sha": "e055346c43c54f15b8810be88aaee4ec7c54f235",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/io/json.cpp",
+      "finding": "Exactly zero is formatted as 0.0 before either precision branch; other floats use String::num or String::num_scientific."
+    },
+    {
+      "path": "core/string/ustring.cpp",
+      "git_blob_sha": "a303375cdbb3356969c701b24858da3ebb28c7fc",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/string/ustring.cpp",
+      "finding": "String::num uses snprintf, which is aliased to _snprintf_s on the inspected Windows branches; num_scientific uses grisu2."
+    }
+  ],
+  "limits": [
+    "This source review does not itself establish Linux/Windows bit equality; the executed artifacts must be acquired and compared separately.",
+    "The exporter captures only numeric values already retained in the frozen observation result, not every physics tick, all core state, custom callbacks or arbitrary scenes.",
+    "General scalar f32 projections must not be relabeled as original backend f32 storage.",
+    "Direct byte equivalence in new replays must not rewrite the historical 318/360 exact parsed-JSON comparison or diagnose the earlier coupled application campaign.",
+    "The fixture owner's reported local preflight preceded the final token-removal environment edit; that execution has a separate source identity from this final reviewed runner."
+  ]
+}
