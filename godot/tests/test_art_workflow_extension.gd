@@ -510,6 +510,13 @@ func run() -> void:
 	var world_extent: Vector2i = wb.paint_editor.art_context_state().extent
 	if not check(Rect2i(Vector2i.ZERO,world_extent).encloses(menu_region),"owner-menu fixture fits a fresh bounded native region"): finish(); return
 	panel.focus_selection(menu_region)
+	# Frame the actual specimen with the existing presentation-only camera API.
+	# Selecting an authorization region does not itself pan the Workbench camera.
+	var framing_source := source()
+	wb._set_view(Vector2(menu_region.position)-Vector2(16,0),Vector2i(480,270))
+	await process_frame
+	check(source()==framing_source and panel.rectangle(panel.fields)==menu_region,"specimen framing changes neither native source nor the selected authorization region")
+	check(Rect2i(Vector2i(main.camera_origin),main.current_view_size).encloses(menu_region),"actual camera frames the complete owner-menu specimen for graphical inspection")
 	var menu_index := -1
 	for index: int in view.examples.item_count:
 		if str(view.examples.get_item_metadata(index))=="revised_arcology": menu_index = index
@@ -559,6 +566,7 @@ func run() -> void:
 	var menu_installed := await observe(menu_region)
 	var menu_hash := Context.hash_materials(menu_installed.materials)
 	check(menu_hash==session.preview_result.predicted_materials_sha256 and view.notice.text.contains("Readback: verified"),"actual menu geometry matches the complete preview and reports current-source verification")
+	check(view.preview_caption.text.contains("All 3 native stages verified") and not view.preview_caption.text.contains("during native construction") and view.notice.text.contains("Preview: original prediction retained") and not session.overlay.enabled,"actual verified menu result labels its retained original prediction without restoring an overlay or an execution-only note")
 	var menu_changes: Array[int] = []
 	var menu_total_changed := 0
 	for index: int in range(menu_receipts,session.receipts.size()):

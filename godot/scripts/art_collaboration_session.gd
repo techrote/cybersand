@@ -186,13 +186,16 @@ func _publish() -> void:
 	var source_current := not stale and _construction_current()
 	var changed := 0
 	var current_verified := false
+	var current_receipt := false
 	for receipt: Dictionary in receipts:
 		if str(receipt.get("proposal_digest","")) == str(compiled.get("proposal_digest","")) \
 				and int(receipt.get("proposal_generation",-1)) == proposal_generation:
+			current_receipt = true
 			changed += maxi(0,int(receipt.get("changed",0)))
 			current_verified = bool(receipt.get("verified",false))
 	var facts := {"request_dispatched":request_dispatched,"proposal_admitted":not compiled.is_empty(),
-		"preview_ready":bool(preview_result.get("ok",false)) and projection_current and source_current,"native_changed":changed,
+		"preview_ready":bool(preview_result.get("ok",false)) and projection_current and source_current,
+		"preview_retained":current_receipt and bool(preview_result.get("geometry_ok",false)),"native_changed":changed,
 		"native_verified":current_verified and source_current and projection_current}
 	view.set_request_state({"message":status,"busy":busy(),"can_stop":busy(),
 		"workflow":Workflow.presentation(workflow_state,facts),"model_request_count":model_request_count})
@@ -879,6 +882,8 @@ func _finish_stage_verification() -> void:
 			_refuse("finite_plan_readback",str(verified.get("error","Finite-plan continuation refused after native readback.")))
 			return
 		_sequence_pending = not bool(verified.get("completed",false))
+	_preview_inspection = "All %d native stages verified. Original predictions remain hidden until explicitly inspected." % compiled.stages.size() \
+		if stage_index == compiled.stages.size() else "Stage %d/%d verified. Next: stage %d/%d. Original predictions remain hidden." % [stage_index,compiled.stages.size(),stage_index+1,compiled.stages.size()]
 	decisions.append("Verified stage %s: %d actual changed cells; material plane %s." % [result.stage,int(result.changed),str(result.materials_sha256).left(12)])
 	if decisions.size() > 32: decisions.pop_front()
 	_publish_inspection()
