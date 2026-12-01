@@ -1,0 +1,7 @@
+[workspace]
+members = ["versions/v035", "versions/v036"]
+resolver = "2"
+
+[profile.release]
+opt-level = 0
+codegen-units = 256

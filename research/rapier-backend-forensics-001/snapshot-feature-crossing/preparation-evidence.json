@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-BACKEND-FORENSICS-001",
+  "date_utc": "2026-12-01T03:29:17.060481+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "state": "prepared",
+  "source_sha256": {
+    "Cargo.toml": "0c06a6c5c17d3420bc9c434aa095cd92e8c1fb1fd6813c3ea080d7a31bdbe58c",
+    "Cargo.lock": "09123bf0513b66ea4349850bf8bb4f954c8606badf542c9a0f234da8f3326603",
+    "versions/v035/Cargo.toml": "a935eb8b74b6dc9997193edbe1f2acf9629780812a424c53447d3dc1069ea575",
+    "versions/v036/Cargo.toml": "cd3ca9e40b61a226ee2d6f570c45763a137a63638e46dd49da23d6077b6524c2",
+    "src/main.rs": "c6eeec25a0e0a5011a130e3a34f33566194ee414e2eca2609630ffad9e49762a",
+    "src/fixture_exports.rs": "4e7195c60aaa50b55295694c420e8711e9906f3fa8290eb9d7f16de650e86899",
+    "fixture-manifest.json": "e7f298a4e5270b43d6368f4ac6ec96c934e994e56f75f765b23a8a9accd0632d",
+    "run.py": "d7aa1c7579080c7f293bd3055616cd1776f0d03c838f6c1a35bbee9f8f4eb78f"
+  },
+  "frozen_fixture": {
+    "schema": 1,
+    "frozen_source_commit": "c19fe8bccb1c69bca792464f5d2d26bcf95c8414",
+    "frozen_source_path": "research/rapier-backend-forensics-001/version-api/src/main.rs",
+    "frozen_source_sha256": "8b5f1f3a79e1b4186e4293d063816ec329b20ab73239a440afa83e8e2db31390",
+    "baseline_lock_sha256": "063af6c589183d56a3c4ff80a1cee203376fcaedd24006885cf28d7f7dea13d9",
+    "expected_added_registry_packages": [
+      {
+        "name": "crossbeam-deque",
+        "version": "0.8.8",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a"
+      },
+      {
+        "name": "crossbeam-epoch",
+        "version": "0.9.21",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d"
+      },
+      {
+        "name": "crossbeam-utils",
+        "version": "0.8.23",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
+      },
+      {
+        "name": "rayon",
+        "version": "1.12.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d"
+      },
+      {
+        "name": "rayon-core",
+        "version": "1.13.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
+      }
+    ],
+    "scope": "Same-version sequential/parallel feature interchange; no core patch or production codec."
+  },
+  "generated_fixture_module_sha256": "05a6803c344bba5425de819d399e25c728ba659fc9e5dae8f863d2fc740bb461",
+  "graph_audit": {
+    "all_existing_versions_sources_checksums_preserved": true,
+    "added_registry_packages": [
+      {
+        "name": "crossbeam-deque",
+        "version": "0.8.8",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a"
+      },
+      {
+        "name": "crossbeam-epoch",
+        "version": "0.9.21",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d"
+      },
+      {
+        "name": "crossbeam-utils",
+        "version": "0.8.23",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
+      },
+      {
+        "name": "rayon",
+        "version": "1.12.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d"
+      },
+      {
+        "name": "rayon-core",
+        "version": "1.13.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
+      }
+    ],
+    "existing_package_edge_changes": [
+      {
+        "name": "forensics-version-035",
+        "version": "0.35.1",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "forensics-version-036",
+        "version": "0.36.1",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "parry2d",
+        "version": "0.30.2",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "parry2d",
+        "version": "0.31.1",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.35.1",
+        "added_dependency": "rayon"
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.36.1",
+        "added_dependency": "rayon"
+      }
+    ]
+  },
+  "profile": {
+    "opt_level": 0,
+    "codegen_units": 256,
+    "cargo_jobs": 1,
+    "common": "f32,dim2,default block solver,serde-serialize,enhanced-determinism",
+    "variable": "parallel feature absent/present; global Rayon capacity 1/4 when present",
+    "RUSTFLAGS": null
+  },
+  "scope": "Finite same-version feature-profile snapshot interchange on the recorded host. No four-worker utilization claim, cross-version opaque codec, native/WASM byte exchange or production save guarantee.",
+  "processes": {},
+  "feature_graphs": {},
+  "binaries": {},
+  "captures": [],
+  "replays": [],
+  "source_receipt_sha256": "79040ec1db383903300940fdec37449a7b925e59879767465a5a2d69dd28d407",
+  "cargo_resolution": "Actual cargo metadata --offline --all-features produced the committed Cargo.lock; no local compilation.",
+  "metadata_checks": {
+    "sequential": {
+      "stdout_sha256": "be39030b5fe150db510e472f8efb389681e1bec25c2bbda4f88b4f1c84478c21",
+      "core_features": [
+        {
+          "name": "parry2d",
+          "version": "0.30.2",
+          "features": [
+            "alloc",
+            "dim2",
+            "downcast-rs",
+            "ena",
+            "enhanced-determinism",
+            "f32",
+            "hashbrown",
+            "indexmap",
+            "required-features",
+            "serde",
+            "serde-serialize",
+            "serde_arrays",
+            "slab",
+            "smallvec",
+            "std"
+          ]
+        },
+        {
+          "name": "parry2d",
+          "version": "0.31.1",
+          "features": [
+            "alloc",
+            "dim2",
+            "downcast-rs",
+            "ena",
+            "enhanced-determinism",
+            "f32",
+            "hashbrown",
+            "indexmap",
+            "required-features",
+            "serde",
+            "serde-serialize",
+            "serde_arrays",
+            "slab",
+            "smallvec",
+            "spade",
+            "std"
+          ]
+        },
+        {
+          "name": "rapier2d",
+          "version": "0.35.1",
+          "features": [
+            "alloc",
+            "block-solver",
+            "default",
+            "dim2",
+            "enhanced-determinism",
+            "f32",
+            "serde-serialize",
+            "std"
+          ]
+        },
+        {
+          "name": "rapier2d",
+          "version": "0.36.1",
+          "features": [
+            "alloc",
+            "block-solver",
+            "default",
+            "dim2",
+            "enhanced-determinism",
+            "f32",
+            "serde-serialize",
+            "std"
+          ]
+        }
+      ]
+    },
+    "parallel": {
+      "stdout_sha256": "1df6c8eac4e8ac459d264a68aa4a880c669002dcac514f7d2b1a0d61c122cd93",
+      "core_features": [
+        {
+          "name": "parry2d",
+          "version": "0.30.2",
+          "features": [
+            "alloc",
+            "dim2",
+            "downcast-rs",
+            "ena",
+            "enhanced-determinism",
+            "f32",
+            "hashbrown",
+            "indexmap",
+            "parallel",
+            "rayon",
+            "required-features",
+            "serde",
+            "serde-serialize",
+            "serde_arrays",
+            "slab",
+            "smallvec",
+            "std"
+          ]
+        },
+        {
+          "name": "parry2d",
+          "version": "0.31.1",
+          "features": [
+            "alloc",
+            "dim2",
+            "downcast-rs",
+            "ena",
+            "enhanced-determinism",
+            "f32",
+            "hashbrown",
+            "indexmap",
+            "parallel",
+            "rayon",
+            "required-features",
+            "serde",
+            "serde-serialize",
+            "serde_arrays",
+            "slab",
+            "smallvec",
+            "spade",
+            "std"
+          ]
+        },
+        {
+          "name": "rapier2d",
+          "version": "0.35.1",
+          "features": [
+            "alloc",
+            "block-solver",
+            "default",
+            "dim2",
+            "enhanced-determinism",
+            "f32",
+            "parallel",
+            "serde-serialize",
+            "std"
+          ]
+        },
+        {
+          "name": "rapier2d",
+          "version": "0.36.1",
+          "features": [
+            "alloc",
+            "block-solver",
+            "default",
+            "dim2",
+            "enhanced-determinism",
+            "f32",
+            "parallel",
+            "serde-serialize",
+            "std"
+          ]
+        },
+        {
+          "name": "rayon",
+          "version": "1.12.0",
+          "features": []
+        }
+      ]
+    }
+  }
+}

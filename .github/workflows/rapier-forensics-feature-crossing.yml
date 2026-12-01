@@ -1,0 +1,43 @@
+name: Rapier forensics snapshot feature crossing
+on:
+  push:
+    branches: [research/rapier-backend-forensics-001]
+    paths:
+      - '.github/workflows/rapier-forensics-feature-crossing.yml'
+      - 'research/rapier-backend-forensics-001/snapshot-feature-crossing/run.py'
+      - 'research/rapier-backend-forensics-001/snapshot-feature-crossing/src/**'
+      - 'research/rapier-backend-forensics-001/snapshot-feature-crossing/**/Cargo.toml'
+      - 'research/rapier-backend-forensics-001/snapshot-feature-crossing/**/Cargo.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rapier-forensics-feature-crossing-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  RUSTUP_TOOLCHAIN: '1.100.1'
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - name: Install exact Rust toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Record source and runner identity
+        run: python3 research/rapier-backend-forensics-001/ci_receipt.py --lane version-api --output "$RUNNER_TEMP/rapier-feature-results/provenance.json"
+      - name: Capture and replay across sequential and parallel profiles
+        run: python3 research/rapier-backend-forensics-001/snapshot-feature-crossing/run.py --work-dir "$RUNNER_TEMP/rapier-feature-work" --output "$RUNNER_TEMP/rapier-feature-results"
+      - name: Preserve source audits, snapshots and all continuation traces
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-forensics-feature-crossing-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rapier-feature-results/
+          if-no-files-found: error
+          retention-days: 90
