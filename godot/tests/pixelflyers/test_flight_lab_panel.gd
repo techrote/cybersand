@@ -4,6 +4,8 @@ extends SceneTree
 # production force evaluation; this test does not claim a flight trajectory.
 const FlightPanel = preload("res://scripts/pixelflyers/flight_lab_panel.gd")
 const WorkbenchOwner = preload("res://scripts/shared_workbench.gd")
+const Timing = preload("res://scripts/pixelflyers/timing_observation.gd")
+const Snapshot = preload("res://scripts/simulation_snapshot.gd")
 const Aircraft = preload("res://scripts/pixelflyers/catalogue.gd")
 const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
@@ -190,12 +192,34 @@ func run() -> void:
 	check(panel._material_state.text.contains("breached; releases while running"),"actual native containment flag is visible")
 	# Supplied presentation fixtures validate display/export ownership only.
 	workbench.snapshot.performance = {"step_usec":123.5,"native_usec":11111.0,"worker_step_usec":100.0,"body_count":1,"active_blocks":4,"godot_tracked_static_bytes":1048576,"snapshot_copy_usec":NAN}
+	var timing_source := Snapshot.new()
+	timing_source.serial = 77
+	timing_source.physics_world_generation = 5
+	timing_source.rigid_body_epoch = 2
+	timing_source.tick_index = 44
+	timing_source.paused = true
+	timing_source.published_usec = 200000
+	timing_source.worker_handoff_usec = 201000
+	timing_source.last_native_tick_world_generation = 5
+	timing_source.last_native_tick_started_usec = 108889
+	timing_source.last_native_tick_completed_usec = 120000
+	timing_source.last_native_tick_body_sample = 13
+	timing_source.render_exchange_time_ms = 1.2
+	timing_source.hard_surface_packet_time_ms = 0.3
+	timing_source.snapshot_publication_time_ms = 0.7
+	workbench.snapshot.performance.merge(Timing.snapshot_fields(timing_source,240000))
 	workbench.snapshot.observation.pixelflyers["hydromechanics"] = {"sample":7,"snapshot":10,"age":0,"response_scale":0.25,"fixed_delta":1.0/60.0,
 		"native":{"buoyancy_impulse":Vector2(0,-4),"resistance_impulse":Vector2(0,1),"buoyancy_torque":0.5,"resistance_torque":-0.2,"wet_area":20.0,"area":100.0,"capacity_scale":1.0}}
 	panel.refresh()
 	check(panel._telemetry.text.contains("Rapier step 123.50 µs") and panel._telemetry.text.contains("cellular core jobs 4"),"supplied timing and native scheduled-core measurements remain labeled")
 	check(panel._telemetry.text.contains("last native tick 11111.00 µs") and panel._telemetry.text.contains("latest worker turn 100.00 µs") \
 		and panel._telemetry.text.contains("Cellular counts exclude Wave"),"different latest timing observations are not presented as one synchronous material step")
+	check(panel._telemetry.text.contains("render capture (within snapshot copy) 1200.00 µs")
+		and panel._telemetry.text.contains("terrain packet (within snapshot copy) 300.00 µs")
+		and panel._telemetry.text.contains("snapshot publication 700.00 µs"),"publication subscopes are labeled without implying additive capture cost")
+	check(panel._telemetry.text.contains("Timing snapshot 77 · paused publication")
+		and panel._telemetry.text.contains("World 5 · tick 44 · body sample 13 · age 120.00 ms"),
+		"copied native completion age remains distinct from a newer paused publication")
 	check(panel._telemetry.text.contains("Godot static allocator: 1.00 MiB") and not panel._telemetry.text.contains("RSS"),"Godot allocator measurement is not relabeled as process RSS")
 	check(panel._telemetry.text.contains("Native buoyancy impulse (0.00, -4.00)") and panel._telemetry.text.contains("response scale 0.25"),"raw native Water impulse and response scale remain separate")
 	check(panel._telemetry.text.contains("snapshot copy unavailable"),"invalid numeric timing is displayed as unavailable")
@@ -207,6 +231,8 @@ func run() -> void:
 	check(panel._recorder.samples().size()==1 and is_equal_approx(panel._recorder.samples()[0].dt,1.0/60.0),"recording uses actual completed physics time")
 	var measured_row: Dictionary = panel._recorder.samples()[0]
 	check(measured_row.step_usec==123.5 and measured_row.active_blocks==4 and measured_row.godot_tracked_static_bytes==1048576,"recording retains supplied measurements with original units")
+	check(measured_row.timing.native_completed_usec==120000 and measured_row.timing.native_age_usec==120000
+		and measured_row.snapshot_publication_usec==700.0,"panel recording retains copied clock identity and separate publication measurements")
 	check(measured_row.hydro_buoyancy_impulse==[0.0,-4.0] and measured_row.hydro_response_scale==0.25,"recording neither reapplies response scaling nor converts an impulse into a force")
 	check(not measured_row.has("snapshot_copy_usec") and not measured_row.has("memory_bytes"),"invalid timing and unavailable process-memory fields remain absent from export")
 	panel.refresh()
@@ -219,6 +245,10 @@ func run() -> void:
 	workbench.snapshot.observation.epoch = 2
 	panel.refresh()
 	check(not panel._recording and panel._status.text.contains("reconstruction"),"reconstruction terminates a recording segment")
+	workbench.snapshot.performance.timing.native_world_generation = 4
+	panel.refresh()
+	check(panel._telemetry.text.contains("Native completion identity unavailable") and not panel._telemetry.text.contains("age 120.00 ms"),
+		"a retired-World timing identity cannot retain a displayed current age")
 	panel._close()
 	check(not panel.visible and workbench.calls[-1]==["cancel"],"closing cancels held Workbench inputs")
 	workbench.queue_free()

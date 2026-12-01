@@ -1,0 +1,65 @@
+{
+  "schema": "pixelflyers-existing-baseline-command-review-v1",
+  "prepared_commit": "4d580b012b2b9de0c372baeb8f3e19f515896320",
+  "passed": true,
+  "cases": [
+    {
+      "mode": "normal",
+      "makefile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O2",
+        "-g",
+        "-pthread",
+        "native/src/world.cpp",
+        "native/src/material_rules.cpp",
+        "native/src/scheduler_geometry.cpp",
+        "native/src/settled_world_discovery.cpp",
+        "native/tests/test_material_baseline.cpp",
+        "-o",
+        "build/test_material_baseline"
+      ],
+      "runner_arguments_equal": true
+    },
+    {
+      "mode": "sanitized",
+      "makefile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-Inative/include",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "native/src/world.cpp",
+        "native/src/material_rules.cpp",
+        "native/src/scheduler_geometry.cpp",
+        "native/src/settled_world_discovery.cpp",
+        "native/tests/test_material_baseline.cpp",
+        "-o",
+        "build/test_material_baseline_sanitized"
+      ],
+      "runner_arguments_equal": true
+    }
+  ],
+  "scope": "Executed make dry-run and exact argument comparison only; no compilation or native execution.",
+  "unit_tests": {
+    "command": "python3 -m unittest discover -s tools/pixelflyers -p test_stage_runtimes.py -v",
+    "tests": 16,
+    "failures": 0,
+    "reported_seconds": 0.172,
+    "scope": "Actual local Python unit execution against the three prepared 4d580 files and unchanged strict v2 reader; not native runtime execution."
+  }
+}

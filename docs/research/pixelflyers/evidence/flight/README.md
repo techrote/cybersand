@@ -2,16 +2,16 @@
 title: PixelFlyers flight and atmospheric qualification
 status: Current
 document-kind: evidence
-scope: Dated Linux force, actual-Rapier flight, native material and live cargo measurements, separate from rendered integrated-world and Windows owner acceptance
+scope: Dated Linux and Windows flight, material and integrated-world evidence, with explicit runtime identities and separate owner physical acceptance
 canonical-for: [pixelflyers-flight-evidence]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [../../../../systems/pixelflyers-flight.md]
 ---
 
-# Flight and atmospheric qualification — 30 November 2026
+# Flight and atmospheric qualification — 30 November–1 December 2026
 
-**Disposition: passed in the recorded Linux scope; mission remains Draft/HOLD.**
-The [manifest](manifest.json) binds exact test/runtime source hashes, engine,
+**Disposition: passed in the recorded platform and runtime scopes; mission remains Draft/HOLD.**
+The original Linux [manifest](manifest.json) binds exact test/runtime source hashes, engine,
 commands, host and result hashes. The canonical runs use pinned Godot 4.7; the earlier 4.7.2 witness is retained
 in `prior-godot-4.7.2` and does not substitute for that pin. The test checkout's context commit is not
 substituted for the exact local source hashes. Root integration may produce a
@@ -106,6 +106,97 @@ allocator reading includes the bounded 18,000-element test timing history; it
 is not an isolated leak measurement. The high headless step rate excludes
 native cellular work, publication, rendering and integrated application overhead.
 It must not be advertised as large-world CyberSand throughput.
+
+
+## Pinned Windows evidence review — source 72f2a1b
+
+The [extracted review record](windows-72f2-flight-review.json) binds this review
+to source `72f2a1b7022e3a3a71c061ba2c25fd018b4847d7` and the
+[successful original Windows job](https://github.com/techrote/cybersand/actions/runs/46554436424/job/142328315778).
+Godot is **4.7 stable**, with the recorded Windows Rapier and native DLL hashes.
+The native hash is identical at the beginning and end of the host suite.
+Actual flight physics passes 23,753 assertions; the expanded actual Workbench
+host passes 239 checks. The record includes both original per-suite log hashes.
+
+The common-start unpowered comparison repeats the earlier results: after
+1,200 physical steps, the no-lift control travels 648.197 cells horizontally
+and falls 7,917.963; lumped lift travels 1,741.578 and falls 243.597; distributed
+surfaces travel 3,104.421 and fall 852.489. Lumped lift acts at COM and retains
+the initial attitude, while the distributed craft changes pitch and reaches
+0.251962 rad/s maximum angular speed. These are useful differences between
+the retained game-scale approximations, not calibrated real-aircraft glide
+ratios or evidence that one model is universally superior.
+
+### Actual native-terrain contact
+
+Four fresh 512×512 host cases launch an ordinary material WISP at 4,000 cells/s
+and then use its stock flight forces. The x/y clear controls cross the future
+wall location. The x/y one-cell Wall controls include eight real terrain
+colliders and retain the seven actual aircraft shapes. Measured travel in one
+step is 66.510/66.538 cells, beyond the complete 38/11-cell aircraft extent.
+The maximum leading edges are 255.97557 and 256.19974 against a wall occupying
+[256,257]. Neither aircraft crosses its far face. The vertical case includes
+**0.19974 cell of penetration**; this is not a zero-penetration result.
+
+The wall cases rebound with finite velocities rather than being stopped by a
+test-authored velocity assignment. Six actual native and physical steps occur
+in each case, with five loop pose observations, a final bounds observation,
+and no missing observed publication. This qualifies combined native material
+response and Rapier shape CCD against available terrain, not delayed collider
+preparation or every collision orientation.
+
+### Actual mixed World operation
+
+The enclosed AEROLAB runs **6,000 physical and 6,001 native steps**, keeping one
+session and physical epoch. Four aircraft and one actual detached material
+fragment remain as five rigid bodies with 17 body shapes. There are 5,997
+observed completed states, no missing observed poses, no faults and a maximum
+speed of 253.910 cells/s. NIMBUS releases all 256 owned Water cells; its ledger
+closes with zero stock and no collection. This is finite-stock dispensing
+during sustained operation, not continuous emission for all 6,000 steps.
+
+The 100 simulated seconds take **115.889308 wall seconds**, or 51.773542 semantic
+steps/s on this hosted Windows worker. Observed worker-step median/p95/p99 is
+7.049/8.169/8.760 ms; the corresponding Rapier durations are 0.119/0.167/0.190 ms.
+Mutable-terrain colliders change from 50 to 60 while body shapes stay at 17.
+Godot tracked allocation grows by 3,388,202 bytes, including bounded fixture
+history and caches; this is not RSS or proof of an asymptotic memory plateau.
+The result qualifies integrated operation, not continuous airborne flight for
+every aircraft, rendered 60 FPS, or performance on the owner's Windows PC.
+
+## Ten-aircraft compatibility preflight — 1 December 2026
+
+[The scoped preflight record](mixed-population-compatibility-2026-12-01.json)
+retains a **Godot 4.7.2 compatibility run**, separately from the pinned 4.7
+qualification above. The updated actual-Rapier suite passed **95,783 assertions**
+with no failures. Its existing 18,000-step flight witness remains unchanged.
+The additional case admits all ten catalogue aircraft through production
+`AircraftRig.configure`, including their native material geometry, payload mass,
+compound colliders and selected flight model. Each aircraft samples a separately
+seeded gust field. The test uses hover or attitude assistance and bounded
+Pump, Unweight, Brace and Boost input sequences.
+
+Across **1,800 shared physics steps / 30 simulated seconds**, the ten aircraft
+receive 18,000 production updates. Actual backend counts remain **10 bodies,
+42 shapes and zero joints**; teardown returns all three counts exactly to their
+zero baseline. Every step checks finite physical state, unchanged per-aircraft
+mass and inertia, and the configured acceleration/torque limits. The largest
+observed speed is 640.052 cells/s and angular speed is 0.55746 rad/s.
+
+The mixed case takes 8.365268 wall seconds on the constrained shared Linux host;
+the whole suite takes 12.933061 seconds. Median/p95 ten-aircraft update batches
+are 2.646/5.829 ms, including the fixture's assertions. Median/p95 Rapier step
+and query flush costs are 0.227/4.427 ms. The record retains maximum wall-latency
+samples and six population checkpoints; these are measured shared-host timings,
+not isolated aerodynamic costs or an owner-PC performance prediction.
+
+This case has no cellular World, terrain, rendering or intended aircraft-to-
+aircraft contact. It does not qualify a ten-aircraft integrated World. Its
+allocator readings are Godot tracked allocation, not process RSS. The terminal
+record binds test, flight, atmosphere, rig, catalogue and Rapier hashes; the
+complete local application tree and native runtime hash were not independently
+captured in this compatibility record. The required pinned Godot 4.7, source-
+bound CI execution remains a separate gate.
 
 ## Reproduction and remaining gates
 

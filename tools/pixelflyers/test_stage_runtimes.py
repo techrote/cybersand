@@ -221,6 +221,15 @@ class StagerTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     subject.verify_native_execution(self.evidence, self.manifest, self.source)
 
+    def test_empty_compiler_observation_cannot_pass_the_prefix_identity_check(self):
+        receipt = self.native_receipt()
+        compiler = self.evidence / "native-compiler.txt"
+        compiler.write_text("")
+        receipt["compiler_sha256"] = gates.sha(compiler)
+        write_json(self.evidence / "native-qualification.json", receipt)
+        with self.assertRaisesRegex(ValueError, "compiler observation is empty"):
+            subject.verify_native_execution(self.evidence, self.manifest, self.source)
+
     def test_existing_baseline_command_matches_makefile_and_prior_eight_commands_stay_strict(self):
         sources = ["native/src/world.cpp", "native/src/material_rules.cpp", "native/src/scheduler_geometry.cpp",
                    "native/src/settled_world_discovery.cpp", "native/tests/test_material_baseline.cpp"]

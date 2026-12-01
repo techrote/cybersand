@@ -4,6 +4,7 @@ extends RefCounted
 # Owns no integrator, body, World or material. Pose/velocity are reset conditions,
 # never tick-time locomotion. Presets are apparatus, not qualification results.
 const VERSION := 1
+const Timing = preload("res://scripts/pixelflyers/timing_observation.gd")
 const MAX_SAMPLES := 1024
 const MAX_EXPORT_BYTES := 4194304
 const IDS := ["thrust_response","unpowered_glide","lift_drag_comparison","stall_recovery",
@@ -157,9 +158,12 @@ func record(tick: int, dt: float, motion: Dictionary, forces: Dictionary = {}, s
 	for key: String in ["mass","stock","released","collected"]:
 		_copy_scalar(row,payload,key,"payload_"+key)
 	for key: String in ["step_usec","flush_usec","collider_update_usec","native_usec","worker_step_usec","snapshot_copy_usec",
+			"render_exchange_usec","hard_surface_packet_usec","snapshot_publication_usec",
 			"render_fps","body_count","body_collider_count","terrain_collider_count","collider_count","active_blocks","scanned_cells",
 			"godot_tracked_static_bytes","active_regions","dirty_regions","memory_bytes"]:
 		_copy_scalar(row,performance,key,key)
+	var timing: Dictionary = Timing.copied_identity(performance.get("timing",{}))
+	if not timing.is_empty(): row["timing"] = timing
 	for key: String in ["sample","snapshot","age","response_scale","fixed_delta"]:
 		_copy_scalar(row,hydromechanics,key,"hydro_"+key)
 	var native_hydro: Dictionary = hydromechanics.get("native",{})

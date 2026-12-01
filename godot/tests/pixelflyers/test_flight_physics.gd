@@ -4,6 +4,8 @@ extends SceneTree
 # separately owned; these scenarios qualify force semantics and flight response.
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
+const Aircraft = preload("res://scripts/pixelflyers/catalogue.gd")
+const AircraftRig = preload("res://scripts/pixelflyers/aircraft_rig.gd")
 const DT: float = 1.0 / 60.0
 const SERVER: StringName = &"RapierPhysicsServer2D"
 var assertions: int = 0
@@ -216,6 +218,136 @@ func test_sustained_flight() -> void:
 		"trace": trace, "end": result, "scope": "actual Rapier single-body flight; no native World/rendering"})
 	await close_fixture()
 
+func timing_summary(values: Array[int]) -> Dictionary:
+	values.sort()
+	return {"samples":values.size(),"p50_usec":values[values.size()/2],
+		"p95_usec":values[int(floor(0.95*(values.size()-1)))],"maximum_usec":values[-1]}
+
+func test_mixed_population() -> void:
+	if not ClassDB.class_exists(&"CyberAircraftStructure"):
+		check(false,"mixed population requires actual native aircraft geometry")
+		return
+	var population_owner := Node2D.new()
+	root.add_child(population_owner)
+	var population_space: RID = population_owner.get_world_2d().space
+	PhysicsServer2D.space_set_active(population_space,false)
+	var before_stats: Dictionary = ClassDB.class_call_static(SERVER,&"get_stats")
+	var initial_memory: int = OS.get_static_memory_usage()
+	var rigs: Array[AircraftRig] = []
+	var descriptions: Array[Dictionary] = []
+	var shapes := 0
+	var models: Array[String] = Aircraft.ids()
+	check(models.size()==10,"mixed population contains all ten implemented archetypes")
+	for index: int in models.size():
+		var id: String = models[index]
+		var authored: Dictionary = Aircraft.initial_state(id)
+		var origin := Vector2(100.0+4096.0*index,100.0+4096.0*index)
+		authored.atmosphere = Atmosphere.preset("gusts",Vector2(8192,1024))
+		authored.atmosphere.seed = 701+index
+		authored.atmosphere.reference_y = origin.y+512.0
+		authored.assistance = "hover" if authored.flight.model=="thrust" else "attitude"
+		var rig := AircraftRig.new()
+		population_owner.add_child(rig)
+		var accepted: bool = rig.configure(Aircraft.definition(id,authored),origin,index,1)==OK
+		check(accepted,"mixed actual native aircraft configures "+id)
+		if not accepted:
+			population_owner.free()
+			await process_frame
+			return
+		var aircraft_body: RigidBody2D = rig.bodies()[0]
+		var attached_shapes: int = PhysicsServer2D.body_get_shape_count(aircraft_body.get_rid())
+		check(PhysicsServer2D.body_get_space(aircraft_body.get_rid())==population_space and attached_shapes>0,
+			"mixed aircraft has live backend body/shapes "+id)
+		shapes += attached_shapes
+		descriptions.append({"id":id,"model":authored.flight.model,"mass":aircraft_body.mass,
+			"inertia":aircraft_body.inertia,"shapes":attached_shapes,"seed":authored.atmosphere.seed,
+			"native_cells":rig.structure.mechanical_state().occupied_cells,
+			"max_acceleration":authored.flight.max_acceleration,
+			"max_angular_acceleration":authored.flight.max_angular_acceleration,
+			"powered":float(authored.flight.max_thrust)>0.0})
+		rigs.append(rig)
+	var admitted_stats: Dictionary = ClassDB.class_call_static(SERVER,&"get_stats")
+	check(int(admitted_stats.collision_objects)-int(before_stats.collision_objects)==rigs.size(),
+		"backend collision-object delta equals ten live aircraft bodies")
+	check(int(admitted_stats.shapes)-int(before_stats.shapes)==shapes,
+		"backend shape delta equals actual attached compound shapes")
+	check(int(admitted_stats.joints)==int(before_stats.joints),"mixed airframes create no orphan joints")
+	var flight_times: Array[int] = []
+	var physics_times: Array[int] = []
+	var trace: Array = []
+	var peak_speed := 0.0
+	var peak_omega := 0.0
+	var peak_memory := OS.get_static_memory_usage()
+	var started: int = Time.get_ticks_usec()
+	for tick: int in range(1800):
+		var flight_started: int = Time.get_ticks_usec()
+		for index: int in rigs.size():
+			var rig: AircraftRig = rigs[index]
+			var description: Dictionary = descriptions[index]
+			var controls := {"thrust":0.0 if description.model=="thrust" else 0.35,
+				"glide":not bool(description.powered),"pump":tick%600>=120 and tick%600<140,
+				"unweight":tick%600>=300 and tick%600<320,"brace":tick%300<30,
+				"boost":bool(description.powered) and tick%600==0}
+			rig.advance({"pixelflyers":controls},DT,true)
+			var force: Dictionary = rig._flight_forces
+			var aircraft_body: RigidBody2D = rig.bodies()[0]
+			check(str(rig.fault).is_empty() and bool(force.get("valid",false)),
+				"mixed live aircraft admits force "+str(description.id))
+			check((Vector2(force.total_force)-Vector2(force.gravity_modifier)).length()
+				<=aircraft_body.mass*float(description.max_acceleration)+0.01
+				and absf(float(force.total_torque))<=aircraft_body.inertia*float(description.max_angular_acceleration)+0.01,
+				"mixed actual actuation respects acceleration limits "+str(description.id))
+			check(aircraft_body.mass==float(description.mass) and aircraft_body.inertia==float(description.inertia),
+				"mixed loading controls preserve each native aircraft mass and inertia "+str(description.id))
+		flight_times.append(Time.get_ticks_usec()-flight_started)
+		var physics_started: int = Time.get_ticks_usec()
+		ClassDB.class_call_static(SERVER,&"space_step",population_space,DT)
+		ClassDB.class_call_static(SERVER,&"space_flush_queries",population_space)
+		physics_times.append(Time.get_ticks_usec()-physics_started)
+		var sample: Array = []
+		for index: int in rigs.size():
+			var rig: AircraftRig = rigs[index]
+			rig.complete_step()
+			var aircraft_body: RigidBody2D = rig.bodies()[0]
+			var rid: RID = aircraft_body.get_rid()
+			var pose: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+			var velocity: Vector2 = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			var omega: float = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+			check(pose.is_finite() and velocity.is_finite() and is_finite(omega),
+				"mixed physical aircraft remains finite "+str(descriptions[index].id))
+			peak_speed = maxf(peak_speed,velocity.length())
+			peak_omega = maxf(peak_omega,absf(omega))
+			if tick%300==299:
+				sample.append({"id":descriptions[index].id,"position":pose.origin,"velocity":velocity,
+					"angle":pose.get_rotation(),"angular_velocity":omega,"mass":aircraft_body.mass})
+		if tick%300==299:
+			peak_memory = maxi(peak_memory,OS.get_static_memory_usage())
+			trace.append({"tick":tick+1,"aircraft":sample,"godot_static_bytes":OS.get_static_memory_usage()})
+	var wall_seconds: float = float(Time.get_ticks_usec()-started)/1000000.0
+	var final_stats: Dictionary = ClassDB.class_call_static(SERVER,&"get_stats")
+	for key: String in ["collision_objects","shapes","joints"]:
+		check(final_stats[key]==admitted_stats[key],"mixed backend population stays constant: "+key)
+	var retained_memory: int = OS.get_static_memory_usage()
+	for rig: AircraftRig in rigs:
+		rig.close()
+		rig.free()
+	rigs.clear()
+	population_owner.free()
+	await process_frame
+	await process_frame
+	var retired_stats: Dictionary = ClassDB.class_call_static(SERVER,&"get_stats")
+	for key: String in ["collision_objects","shapes","joints"]:
+		check(retired_stats[key]==before_stats[key],"mixed teardown returns backend "+key+" to baseline")
+	cases.append({"name":"mixed_native_aircraft_population","steps":1800,"duration_seconds":30.0,
+		"aircraft_updates":1800*models.size(),"body_count":models.size(),"attached_shape_count":shapes,
+		"aircraft":descriptions,"wall_seconds":wall_seconds,"semantic_steps_per_wall_second":1800.0/wall_seconds,
+		"flight_update_batch":timing_summary(flight_times),"physics_step_and_flush":timing_summary(physics_times),
+		"max_speed":peak_speed,"max_angular_speed":peak_omega,"before_backend":before_stats,
+		"admitted_backend":admitted_stats,"final_backend":final_stats,"retired_backend":retired_stats,
+		"godot_static_initial_bytes":initial_memory,"godot_static_peak_sampled_bytes":peak_memory,
+		"godot_static_before_teardown_bytes":retained_memory,"godot_static_after_teardown_bytes":OS.get_static_memory_usage(),
+		"trace":trace,"scope":"Ten actual catalogue AircraftRig/native material owners in one manually stepped Rapier space with distinct seeded gust fields. No cellular World, terrain, rendering, fleet interaction guarantee or owner-PC throughput claim. Allocator measurements are not RSS."})
+
 func json_value(value: Variant) -> Variant:
 	if value is Vector2:
 		return [float(value.x), float(value.y)]
@@ -248,13 +380,17 @@ func run() -> void:
 	await test_thermal_and_airbrake()
 	await test_thin_wall_ccd()
 	await test_sustained_flight()
+	await test_mixed_population()
 	var report: Dictionary = {"suite": "pixelflyers_flight_physics", "engine": Engine.get_version_info().string,
 		"physics_engine": "Rapier2D", "assertions": assertions, "failures": failures, "passed": failures.is_empty(),
 		"wall_seconds": float(Time.get_ticks_usec() - started) / 1000000.0, "cases": cases,
 		"flight_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/flight_model.gd"),
 		"atmosphere_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/atmosphere.gd"),
 		"rapier_runtime_path": rapier_runtime_path(),
-		"rapier_runtime_sha256": FileAccess.get_sha256(rapier_runtime_path())}
+		"rapier_runtime_sha256": FileAccess.get_sha256(rapier_runtime_path()),
+		"aircraft_rig_sha256":FileAccess.get_sha256("res://scripts/pixelflyers/aircraft_rig.gd"),
+		"catalogue_sha256":FileAccess.get_sha256("res://scripts/pixelflyers/catalogue.gd"),
+		"test_sha256":FileAccess.get_sha256("res://tests/pixelflyers/test_flight_physics.gd")}
 	report = json_value(report)
 	var output_path: String = OS.get_environment("PIXELFLYERS_FLIGHT_REPORT")
 	if not output_path.is_empty():

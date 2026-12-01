@@ -48,7 +48,9 @@ def verify_native_execution(directory, manifest, source):
     need(receipt.get("native_inputs_sha256")==native_gates.input_digest(manifest["source_inputs"]), "Native test build inputs differ")
     compiler = directory/"native-compiler.txt"
     need(compiler.is_file() and receipt.get("compiler_sha256")==gates.sha(compiler), "Native compiler record differs")
-    need(manifest.get("toolchain","").startswith(compiler.read_text(encoding="utf-8")),
+    compiler_record = compiler.read_text(encoding="utf-8")
+    need(bool(compiler_record.strip()), "Native compiler observation is empty")
+    need(manifest.get("toolchain","").startswith(compiler_record),
          "Native units used a different compiler from the source-built runtime")
     required = {(suite,mode) for suite in native_gates.SUITES for mode in native_gates.FLAGS}
     rows = receipt.get("cases",[])
@@ -192,7 +194,8 @@ def stage(args):
 
 def check_index(source):
     check_source(source)
-    need(set(git("diff","--cached","--name-only").splitlines())==PATHS, "Publication index contains missing or unrelated files")
+    need(native.publication_changes_valid(git("diff","--cached","--name-only").splitlines()),
+         "Publication index must update both manifests and only the four runtime paths")
     need(not git("diff","--name-only"), "Unstaged tracked changes remain")
     for platform,path in native.ARTIFACTS.items():
         manifest = json.loads((ROOT/MANIFESTS[platform]).read_text())

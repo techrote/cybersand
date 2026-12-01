@@ -31,8 +31,15 @@ MANIFESTS = {
     "windows": "godot/addons/cybersand_native/runtime-provenance.json",
 }
 PUBLICATION_PATHS = frozenset(ARTIFACTS.values()) | frozenset(MANIFESTS.values())
+PUBLICATION_REQUIRED_CHANGES = frozenset(MANIFESTS.values())
 CAPTURE_SCHEMA = "pixelflyers-native-build-inputs-v1"
 KIND = "source-built-pixelflyers-draft-runtime"
+
+
+def publication_changes_valid(paths):
+    """Both fresh source-bound records must change; identical binary bytes may not."""
+    changed = set(paths)
+    return PUBLICATION_REQUIRED_CHANGES.issubset(changed) and changed.issubset(PUBLICATION_PATHS)
 
 
 def canonical_sha(path):
@@ -128,7 +135,7 @@ def verify(root, platform, binary, manifest):
 
 
 def verify_published(root, platform, binary, manifest):
-    """Verify only the immediate four-path publication child of the built source.
+    """Verify only the immediate publication child within the four runtime paths.
 
     This is an identity check, not a replay of the original execution evidence.
     Keep source_commit/build_commit/build_capture at their actual tested parent.
@@ -144,8 +151,18 @@ def verify_published(root, platform, binary, manifest):
     if len(parents) != 2 or parents[1] != source:
         raise ValueError("Expected the immediate single-parent runtime publication commit")
     changed = set(git("diff", "--name-only", "--no-renames", source, "HEAD", "--").decode().splitlines())
-    if changed != PUBLICATION_PATHS:
-        raise ValueError("Publication must change exactly the four runtime paths")
+    if not publication_changes_valid(changed):
+        raise ValueError("Publication must update both manifests and only the four runtime paths")
+    # A reproducible fresh build may leave one or both LFS pointers unchanged.
+    # All four records must still be committed blobs; absence is not sameness.
+    present = set()
+    for entry in git("ls-tree", "HEAD", "--", *sorted(PUBLICATION_PATHS)).decode().splitlines():
+        metadata, path = entry.split("\t", 1)
+        if metadata.split()[1] != "blob":
+            raise ValueError("Publication runtime path is not a committed file")
+        present.add(path)
+    if present != PUBLICATION_PATHS:
+        raise ValueError("Publication is missing a committed runtime path")
     # Check the complete tracked checkout, including application/test source.
     # Native capture below also rejects untracked compiler inputs.
     git("diff", "--exit-code", "HEAD", "--")

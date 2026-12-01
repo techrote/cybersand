@@ -20,8 +20,10 @@ headless or virtual-renderer checks do not establish desktop quality on Windows
 
 ## Start
 
-Extract the complete ZIP into a writable folder using Windows Explorer.
-Double-click **Start PixelFlyers.cmd**. The launcher verifies the sealed files,
+A GitHub Actions artifact download contains the distribution ZIP named
+`CyberSand-PixelFlyers-<commit>-Windows.zip` and its checksum record. Extract that
+distribution ZIP into a writable folder using Windows Explorer, then double-click
+**Start PixelFlyers.cmd**. The launcher verifies the sealed files,
 imports the bundled project with bundled Godot 4.7, and opens PixelFlyers with
 Compatibility rendering and the Safe render thread. Keep the folder together;
 no separate Godot installation or developer commands are required.

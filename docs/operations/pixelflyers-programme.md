@@ -156,6 +156,8 @@ controls, experiments, package integrity and local diagnostic collection.
 | acc33e19db29 | Eighteen application suites pass on Linux and extracted Windows; both principal binary planes round-trip with identical cross-platform hashes. The expanded full-host test fails to parse an inferred boolean before execution; explicit typing is the correction. Compound material/weather/control checks pass. Renderer and stock-thrust full-host evidence remain pending |
 | 72bdd54d1545 | All nineteen Linux and extracted-Windows application suites pass; 155 full-host checks on each platform, exact principal material-plane reconstruction, tiny-fragment impulse/momentum gates and stock-thrust 846.86-cell/s traversal. Eight rendered Windows captures and twelve GPU material probes pass. Runtime publication separately stops on a v2/v1 evidence-schema mismatch; no runtime commit is published |
 
+The completed `72f2a1b7022e` checkpoint adds 239 full-host checks per platform, actual 4,000-cell/s native terrain contact controls and 6,000-step mixed native World operation. All 19 application suites pass on both platforms, all 10 normal/sanitized native gates pass, and 8 rendered captures / 12 GPU probes pass. Runtime publication succeeds as immediate child `8932b7b60542005feb87409d2ab7dd20f9e33faa`. See [the qualification review](../research/pixelflyers/qualification.md) and its source-bound original receipts for scope and remaining limitations.
+
 The a8f989 actual Windows headless SKYLINE route crossed about 7,210 cells in 1,812
 physical steps, peaking at 266.13 cells/s, with 31.61 semantic steps per wall second.
 It explicitly used reduced 210 thrust. STRATOS climbed about 1,500 cells in 270

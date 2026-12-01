@@ -155,6 +155,7 @@ func snapshot() -> Dictionary:
 		var latest = host.latest_snapshot
 		performance.merge({"native_usec":latest.simulation_time_ms*1000.0,"worker_step_usec":latest.worker_step_time_ms*1000.0,
 			"snapshot_copy_usec":latest.snapshot_copy_time_ms*1000.0,"active_blocks":latest.active_blocks_last_tick,"scanned_cells":latest.scanned_last_tick})
+		performance.merge(preload("res://scripts/pixelflyers/timing_observation.gd").snapshot_fields(latest,Time.get_ticks_usec()))
 	performance["godot_tracked_static_bytes"] = Performance.get_monitor(Performance.MEMORY_STATIC)
 	return {"observation":session._view(slot,false) if slot>=0 else {},"state":session.capture_aircraft_state(id) if slot>=0 else {},"environment":environment.duplicate(true),"extent":host.world_extent,"paused":host.paused,"semantic_tick":session.tick if session!=null else 0,"native_tick":host.latest_snapshot.tick_index if host.latest_snapshot!=null else 0,"render_fps":Engine.get_frames_per_second(),"experiment":experiment.duplicate(true),"environment_reactions":environment_reactions.duplicate(true),"performance":performance,"status":workbench.message}
 

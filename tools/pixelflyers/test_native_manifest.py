@@ -145,6 +145,54 @@ class ManifestTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     subject.verify(self.root, platform, binaries[platform], records[platform])
 
+    def next_application_source(self):
+        name = "godot/scripts/pixelflyers/fixture.gd"
+        path = self.root / name
+        path.write_text(path.read_text() + "// next application-only source\n")
+        self.git("add", "--", name)
+        self.commit()
+
+    def test_republication_accepts_both_unchanged_verified_binary_pointers(self):
+        self.publication()
+        self.next_application_source()
+        source, binaries, records = self.publication()
+        changed = set(self.git("diff", "--name-only", source, "HEAD").decode().splitlines())
+        self.assertEqual(changed, set(subject.MANIFESTS.values()))
+        for platform in ("linux", "windows"):
+            self.assertEqual(subject.verify_published(self.root, platform, binaries[platform], records[platform]),
+                             records[platform])
+
+    def test_republication_accepts_one_unchanged_verified_binary_pointer(self):
+        self.publication()
+        self.next_application_source()
+        self.binary.write_bytes(self.binary.read_bytes() + b"new synthetic native bytes")
+        source, binaries, records = self.publication()
+        changed = set(self.git("diff", "--name-only", source, "HEAD").decode().splitlines())
+        self.assertEqual(changed, set(subject.MANIFESTS.values()) | {subject.ARTIFACTS["linux"]})
+        for platform in ("linux", "windows"):
+            self.assertEqual(subject.verify_published(self.root, platform, binaries[platform], records[platform]),
+                             records[platform])
+
+    def test_republication_rejects_one_stale_manifest_even_with_unchanged_binaries(self):
+        self.publication()
+        self.next_application_source()
+        _, binaries, records = self.publication(commit=False)
+        self.git("checkout", "HEAD", "--", subject.MANIFESTS["windows"])
+        self.commit()
+        with self.assertRaises(ValueError):
+            subject.verify_published(self.root, "linux", binaries["linux"], records["linux"])
+
+    def test_publication_change_contract_rejects_empty_binary_only_or_unrelated_deltas(self):
+        records = set(subject.MANIFESTS.values())
+        binaries = set(subject.ARTIFACTS.values())
+        for changed in (set(), binaries, {subject.MANIFESTS["linux"]},
+                        records | {"godot/scripts/pixelflyers/fixture.gd"}):
+            with self.subTest(changed=changed):
+                self.assertFalse(subject.publication_changes_valid(changed))
+        for changed in (records, records | {subject.ARTIFACTS["windows"]}, records | binaries):
+            with self.subTest(changed=changed):
+                self.assertTrue(subject.publication_changes_valid(changed))
+
     def test_publication_mode_rejects_an_unpublished_candidate(self):
         with self.assertRaises(ValueError):
             subject.verify_published(self.root, "linux", self.binary, self.manifest)

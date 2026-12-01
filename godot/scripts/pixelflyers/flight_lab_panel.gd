@@ -8,6 +8,7 @@ const Environments = preload("res://scripts/pixelflyers/environments.gd")
 const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Experiments = preload("res://scripts/pixelflyers/lab_experiments.gd")
+const Timing = preload("res://scripts/pixelflyers/timing_observation.gd")
 const WEATHER := ["clear","crosswind","gusts","thermals","storm","shear"]
 const WEATHER_LABELS := ["Clear","Crosswind","Gusts","Thermal updraft","Storm field","Altitude shear"]
 const FLIGHT_FIELDS := ["max_thrust","torque","angular_damping","aero_scale","wing_area","body_drag_coefficient","pump_multiplier","unweight_multiplier"]
@@ -612,7 +613,9 @@ static func _measured_text(value: Dictionary, aircraft: Dictionary) -> String:
 	if not measured.is_empty():
 		var timings: PackedStringArray = []
 		for item: Array in [["step_usec","Rapier step"],["flush_usec","flush"],["collider_update_usec","last terrain rebuild"],
-				["native_usec","last native tick"],["worker_step_usec","latest worker turn"],["snapshot_copy_usec","snapshot copy"]]:
+				["native_usec","last native tick"],["worker_step_usec","latest worker turn"],["snapshot_copy_usec","snapshot copy"],
+				["render_exchange_usec","render capture (within snapshot copy)"],["hard_surface_packet_usec","terrain packet (within snapshot copy)"],
+				["snapshot_publication_usec","snapshot publication"]]:
 			if measured.has(item[0]): timings.append("%s %s µs" % [item[1],_number(measured[item[0]])])
 		if not timings.is_empty(): text += "\nMeasured timings · "+" · ".join(timings)
 		var counts: PackedStringArray = []
@@ -621,6 +624,16 @@ static func _measured_text(value: Dictionary, aircraft: Dictionary) -> String:
 			if measured.has(item[0]): counts.append("%s %s" % [item[1],_number(measured[item[0]],0)])
 		if not counts.is_empty(): text += "\n"+" · ".join(counts)
 		text += "\nNative time retains the last material tick; paused worker turns can be newer. Cellular counts exclude Wave solver work."
+		var timing: Dictionary = Timing.copied_identity(measured.get("timing",{}))
+		if not timing.is_empty():
+			text += "\nTiming snapshot %s · %s" % [str(timing.get("snapshot_serial","unavailable")),
+				("paused publication" if timing.snapshot_paused else "running publication") if timing.has("snapshot_paused") else "publication state unavailable"]
+			if timing.get("native_completion_valid",false):
+				text += "\nNative completion · World %d · tick %d · body sample %d · age %s ms" % [
+					int(timing.world_generation),int(timing.native_tick),int(timing.get("native_body_sample",-1)),
+					_number(float(timing.native_age_usec)/1000.0)]
+			else:
+				text += "\nNative completion identity unavailable for this snapshot."
 		if measured.has("godot_tracked_static_bytes"):
 			text += "\nGodot static allocator: %s MiB" % _number(float(measured.godot_tracked_static_bytes)/1048576.0)
 	var hydro: Dictionary = aircraft.get("hydromechanics",{})

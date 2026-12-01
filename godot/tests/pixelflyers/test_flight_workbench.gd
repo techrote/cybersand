@@ -518,11 +518,67 @@ func environmental_failure() -> bool:
 		"scope":"Finite native Fire evolves normally; sampled source-preserving pair reaction changes local geometry through the acknowledged pause boundary. No full thermodynamic aircraft model."})
 	return reaction_found
 
+func native_timing_sample() -> Dictionary:
+	# Read only completed publications and cached bridge timers; no World query,
+	# geometry traversal or full aircraft snapshot enters the per-step profile.
+	var latest = host.latest_snapshot
+	if latest==null: return {}
+	var result: Dictionary = {"native_usec":latest.simulation_time_ms*1000.0,
+		"worker_step_usec":latest.worker_step_time_ms*1000.0,
+		"snapshot_copy_usec":latest.snapshot_copy_time_ms*1000.0,
+		"active_blocks":latest.active_blocks_last_tick,"scanned_cells":latest.scanned_last_tick}
+	result.merge(preload("res://scripts/pixelflyers/timing_observation.gd").snapshot_fields(latest,Time.get_ticks_usec()))
+	var session = host.physical_actor_session
+	if session!=null and session.bridge!=null:
+		result.merge({"step_usec":session.bridge.last_step_time_ms()*1000.0,
+			"flush_usec":session.bridge.last_flush_time_ms()*1000.0,
+			"collider_update_usec":session.bridge.last_hard_surface_build_time_ms()*1000.0})
+	return result
+
+func copied_wave_profile() -> Dictionary:
+	var latest = host.latest_snapshot
+	if latest==null: return {}
+	var wave: Dictionary = latest.lab_context.get("wave_flow",{})
+	var result: Dictionary = {"world_generation":latest.physics_world_generation,
+		"rigid_epoch":latest.rigid_body_epoch,"native_tick":latest.tick_index,"column_probe":{}}
+	for key_name: String in ["enabled","completed_tick","ticks","rounds","last_tasks","last_solved_chunks",
+			"chunks","active_chunks","resident_cell_bytes","workers_requested","workers_observed"]:
+		var value: Variant = wave.get(key_name)
+		if value is bool or ((value is int or value is float) and is_finite(float(value))): result[key_name] = value
+	var probe: Dictionary = wave.get("column_probe",{})
+	for key_name: String in probe:
+		var value: Variant = probe[key_name]
+		if value is bool or ((value is int or value is float) and is_finite(float(value))): result.column_probe[key_name] = value
+	if probe.get("schema","")=="PUBPRES-WAVE-COLUMNS-V1": result.column_probe["schema"] = probe.schema
+	return result
+
+func check_wave_interval(before: Dictionary,after: Dictionary,label: String) -> void:
+	var valid: bool = before.get("world_generation",-1)==after.get("world_generation",-2) \
+		and before.get("rigid_epoch",-1)==after.get("rigid_epoch",-2)
+	var stage_keys: Array[String] = ["prepare_ns","column_ns","flux_ns","apply_ns","merge_ns","launch_ns"]
+	for endpoint: Dictionary in [before,after]:
+		var probe: Dictionary = endpoint.get("column_probe",{})
+		valid = valid and endpoint.get("enabled",false)==true and probe.get("schema","")=="PUBPRES-WAVE-COLUMNS-V1" \
+			and endpoint.get("completed_tick",-1)==endpoint.get("native_tick",-2) \
+			and probe.get("ticks",-1)==endpoint.get("ticks",-2)
+		for stage_key: String in stage_keys:
+			var value: Variant = probe.get(stage_key)
+			valid = valid and value is int and int(value)>=0
+	if valid:
+		valid = int(after.ticks)>int(before.ticks)
+		for stage_key: String in stage_keys:
+			valid = valid and int(after.column_probe[stage_key])>=int(before.column_probe[stage_key])
+	check(valid,"actual monotone Wave stage counters span one completed owner interval "+label)
+
 func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> bool:
 	var before: Dictionary = ui.pixelflyers_snapshot()
 	var start := Time.get_ticks_usec()
 	if not check(ui.toggle_pause(),"start principal trajectory "+label): return false
 	if not await physics_steps(3,"principal world input rearm"): return false
+	var native_profile = preload("res://scripts/pixelflyers/native_timing_profile.gd").new()
+	check(native_profile.begin({"case":label,"extent":[host.world_extent.x,host.world_extent.y],
+		"sampling_starts_after_input_rearm":true},native_timing_sample().get("timing",{})),"start bounded native profile "+label)
+	var wave_profile_before := copied_wave_profile()
 	key(KEY_W,true)
 	var deadline := Time.get_ticks_msec()+180000
 	var reached := false
@@ -554,6 +610,7 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 		maximum_copy_ms = maxf(maximum_copy_ms,float(host.latest_snapshot.snapshot_copy_time_ms))
 		bands[int(floorf((point.x if axis=="x" else point.y)/64.0))] = true
 		if tick!=observed_steps:
+			native_profile.observe(native_timing_sample())
 			var bridge = host.physical_actor_session.bridge
 			var counts: Dictionary = bridge.collider_counts()
 			for metric: String in ["body_count","body_collider_count","terrain_collider_count","collider_count"]:
@@ -575,6 +632,11 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 	if not await pause(): return false
 	var after: Dictionary = ui.pixelflyers_snapshot()
 	var elapsed := float(Time.get_ticks_usec()-start)/1000000.0
+	var native_timing: Dictionary = native_profile.finish(native_timing_sample())
+	var wave_profile_after := copied_wave_profile()
+	check(int(native_timing.accepted_native_samples)>20 and native_timing.boundary_change.is_empty(),
+		"principal route samples fresh native completions in one owner generation "+label)
+	check_wave_interval(wave_profile_before,wave_profile_after,label)
 	check(reached,"principal force-only trajectory reaches destination: "+label)
 	if label=="skyline_stock_high_speed":
 		check(maximum_speed>=700.0,"stock-thrust native World traversal exceeds700cells/s")
@@ -589,6 +651,7 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 		"maximum_speed":maximum_speed,"minimum_y":minimum_y,"maximum_y":maximum_y,"spatial_bands_64_cells":bands.size(),
 		"physical_steps":int(after.semantic_tick)-int(before.semantic_tick),"native_steps":int(after.native_tick)-int(before.native_tick),
 		"wall_seconds":elapsed,"semantic_steps_per_wall_second":float(int(after.semantic_tick)-int(before.semantic_tick))/maxf(0.0001,elapsed),
+		"native_timing_profile":native_timing,"wave_profile_before":wave_profile_before,"wave_profile_after":wave_profile_after,
 		"maximum_worker_step_ms":maximum_worker_ms,"maximum_snapshot_copy_ms":maximum_copy_ms,
 		"maximum_rapier_step_ms":maximum_rapier_step_ms,"maximum_rapier_flush_ms":maximum_rapier_flush_ms,
 		"peak_collider_counts":peak_counts,"collider_count_observations":count_observations,
@@ -641,6 +704,10 @@ func integrated_mixed_operation() -> bool:
 	var started := Time.get_ticks_usec()
 	if not check(ui.toggle_pause(),"start6000-step mixed operation"): return false
 	if not await physics_steps(3,"mixed operation input rearm"): return false
+	var native_profile = preload("res://scripts/pixelflyers/native_timing_profile.gd").new()
+	check(native_profile.begin({"case":"integrated_mixed_operation","extent":[512,512],
+		"sampling_starts_after_input_rearm":true},native_timing_sample().get("timing",{})),"start bounded mixed native profile")
+	var wave_profile_before := copied_wave_profile()
 	key(KEY_V,true)
 	var deadline := Time.get_ticks_msec()+240000
 	var observed_tick := -1
@@ -652,6 +719,7 @@ func integrated_mixed_operation() -> bool:
 		var tick: int = host.physical_actor_session.tick
 		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty(): break
 		if tick!=observed_tick:
+			native_profile.observe(native_timing_sample())
 			observed_tick = tick
 			observed_samples += 1
 			var counts: Dictionary = host.physical_actor_session.bridge.collider_counts()
@@ -682,6 +750,11 @@ func integrated_mixed_operation() -> bool:
 	var after: Dictionary = ui.pixelflyers_snapshot()
 	var completed_steps: int = int(after.semantic_tick)-int(before.semantic_tick)
 	var cargo: Dictionary = after.state.payload
+	var native_timing: Dictionary = native_profile.finish(native_timing_sample())
+	var wave_profile_after := copied_wave_profile()
+	check(int(native_timing.accepted_native_samples)>100 and native_timing.boundary_change.is_empty(),
+		"mixed workload samples fresh native completions in one physical owner")
+	check_wave_interval(wave_profile_before,wave_profile_after,"mixed operation")
 	worker_times.sort()
 	physics_times.sort()
 	check(completed_steps>=6000,"mixed native World completes6000physicalsteps")
@@ -713,6 +786,7 @@ func integrated_mixed_operation() -> bool:
 		"payload_before":before.state.payload,"payload_after":cargo,
 		"godot_tracked_static_initial_bytes":initial_memory,"godot_tracked_static_peak_bytes":maximum_memory,
 		"godot_tracked_static_final_bytes":int(Performance.get_monitor(Performance.MEMORY_STATIC)),
+		"native_timing_profile":native_timing,"wave_profile_before":wave_profile_before,"wave_profile_after":wave_profile_after,
 		"timings":statistics,"trace":traces,
 		"scope":"Actual Main, native cellular AEROLAB, seeded atmosphere, four authored aircraft, detached native material fragments, actual cargo and Rapier/PUBPRES.100simulated seconds; measured wall duration, not a long-wall soak or owner-PC performance claim. Static allocator is not process RSS."})
 	return failures.is_empty()
@@ -721,12 +795,13 @@ func collider_axis_bounds(body: RigidBody2D,axis: String) -> Dictionary:
 	var minimum := INF
 	var maximum := -INF
 	var rectangle_count := 0
+	var body_transform: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
 	for child: Node in body.get_children():
 		if child is CollisionShape2D and child.shape is RectangleShape2D and not child.disabled:
 			var half_size: Vector2 = child.shape.size*0.5
 			for sign_x: float in [-1.0,1.0]:
 				for sign_y: float in [-1.0,1.0]:
-					var point: Vector2 = child.global_transform*Vector2(sign_x*half_size.x,sign_y*half_size.y)
+					var point: Vector2 = body_transform*child.transform*Vector2(sign_x*half_size.x,sign_y*half_size.y)
 					var coordinate: float = point.x if axis=="x" else point.y
 					minimum = minf(minimum,coordinate)
 					maximum = maxf(maximum,coordinate)
@@ -843,6 +918,8 @@ func run() -> void:
 	native_sha256_start = FileAccess.get_sha256(native_path())
 	root.size = Vector2i(1920,1080)
 	root.gui_embed_subwindows = true
+	# Diagnostic counters only; must be selected before native World construction.
+	ProjectSettings.set_setting("cybersand/pubpres_wave_column_probe",true)
 	if await launcher():
 		if "--pixelflyers-principal-only" in OS.get_cmdline_user_args(): await large_worlds()
 		elif "--pixelflyers-failure-only" in OS.get_cmdline_user_args(): await environmental_failure()

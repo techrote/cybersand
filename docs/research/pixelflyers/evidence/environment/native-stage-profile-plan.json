@@ -1,0 +1,107 @@
+{
+  "schema": "pixelflyers-native-stage-profile-plan-v1",
+  "status": "bounded_observer_wired_pending_pinned_ci_full_causal_trace_not_executed",
+  "base_source": "72f2a1b7022e3a3a71c061ba2c25fd018b4847d7",
+  "purpose": "Measure unchanged principal-World flight with existing native stage counters and causally bound publications. Source inspection alone does not establish the dominant stage.",
+  "integration": {
+    "path": "godot/scripts/pixelflyers/workbench_flight.gd",
+    "location": "snapshot(), after the existing latest-snapshot performance.merge",
+    "insert": "performance.merge(preload(\"res://scripts/pixelflyers/timing_observation.gd\").snapshot_fields(latest,Time.get_ticks_usec()))",
+    "preserve": "Existing native_usec, worker_step_usec, snapshot_copy_usec, active_blocks and scanned_cells raw keys remain unchanged."
+  },
+  "prerequisites": [
+    "Confirm an exclusive runtime window with root/A/B and sufficient memory for one8M World; do not overlap compilation or another World.",
+    "Use exact tested source/native SHA and actual main.tscn --pixelflyers; no standalone force integrator or reduced canvas.",
+    "Use existing stock-thrust SKYLINE route and existing HELIX STRATOS route from the fullhost harness, including their admission/deadline/publication assertions.",
+    "Set cybersand/pubpres_wave_column_probe=true before constructing Main/native World; this enables copied diagnostic counters only. Set CYBERSAND_DIAG_PHYSICS_CAUSAL_TRACE=1 before process launch. Leave alternate scheduling/publication treatment flags unchanged."
+  ],
+  "cases": [
+    {
+      "id": "skyline-stock",
+      "extent_width_height": [
+        8192,
+        1024
+      ],
+      "aircraft": "pxf_kestrel",
+      "initial_position": [
+        655.36,
+        280
+      ],
+      "initial_velocity": [
+        0,
+        0
+      ],
+      "controls": "Existing fullhost stock2100 thrust,trim0.74,altitude assistance,no Boost/Pump/Unweight",
+      "end": "Existing substantial traversal endpoint before the finite right edge; expected roughly561 steps from72bdd is historical evidence, not a fixed result requirement."
+    },
+    {
+      "id": "stratos-vertical",
+      "extent_width_height": [
+        4096,
+        2048
+      ],
+      "aircraft": "pxf_helix",
+      "controls": "Existing fullhost attitude-assisted ordinary-gravity full-thrust vertical route",
+      "end": "Existing altitude endpoint near200 cells from the top; stop by the actual route condition before leaving the finite canvas."
+    }
+  ],
+  "bounds": {
+    "one_world_at_a_time": true,
+    "world_install_deadline_seconds": 90,
+    "route_deadline_seconds": 120,
+    "max_trace_events": 120000,
+    "max_trace_export_bytes": 8388608,
+    "drain_interval_wall_seconds": 0.25,
+    "full_world_cell_scans_during_profile": 0,
+    "per_cell_timers": 0
+  },
+  "procedure": [
+    "Record actual World generation, rigid epoch, native SHA, canvas dimensions, physics/pixel/render target rates, worker request, actual water family/Wave/pressure state, geometry and initial material/cargo counts after accepted installation.",
+    "Start the existing bounded worker causal trace. Capture initial copied wave_flow.column_probe counters and completed_tick from a generation-matched publication. Store source identity for this endpoint.",
+    "Execute the unchanged fullhost control sequence. Drain existing trace values periodically; never touch the worker's live World from Main. Reject incomplete evidence if native trace drops or the recording budget is exceeded; do not silently discard outliers.",
+    "Keep fresh-native completion observations keyed by World generation,native tick,native completion timestamp. A newer paused/status snapshot is not another material tick. Record snapshot/coupling/render serials separately.",
+    "Pause through the existing acknowledged owner boundary. Capture final generation-matched native/Wave counters; compute stage deltas over the exact common tick interval. Report the first/last sampled tick explicitly.",
+    "Export raw bounded events plus summarized native-wrapper/coupling/publication/handoff distributions, Wave cumulative-stage deltas, solved-chunk/task/resident-chunk counts, and trace coverage. Do not add render_exchange/hard_surface_packet again to snapshot_copy.",
+    "Keep simulation outputs and finite-state/material-conservation checks. Record aggregate semantic Rapier steps, native ticks, rendered frames and material uploads per wall second separately. Do not claim owner-hardware qualification from CI.",
+    "Only compare against an untraced repeat with identical source/native identity and settings when measuring probe overhead; report asynchronous tick differences and observed wall-time variance rather than claiming exact evolved-World determinism."
+  ],
+  "interpretation_limits": [
+    "Existing Wave stage counters are cumulative; differences require the same World and a positive completed-tick interval.",
+    "Rapier space_step excludes body readback/flush; native tick excludes coupling and publication; copied last-value timers can belong to different turns.",
+    "The8-bit update-epoch wrap clears resident cell epoch bits. Correlate outliers with actual tick identity/resident counts before attributing a tail to this pass.",
+    "Stage profiling must not change offscreen physical activation or reduce material/environment activity.",
+    "The bounded observer subset is wired; the full causal trace procedure above remains planned and unexecuted. Compatibility apparatus checks do not qualify a native World workload."
+  ],
+  "native_tail_helper": {
+    "path": "godot/scripts/pixelflyers/native_timing_profile.gd",
+    "api": [
+      "begin(metadata,initial_performance.get('timing',{}))",
+      "observe(performance)",
+      "finish(final_performance)"
+    ],
+    "limits": {
+      "slowest_samples": 16,
+      "histogram_bins": 267,
+      "metadata_bytes": 16384,
+      "full_sample_history": false
+    },
+    "coverage": "Only finish(final_performance) can establish the final tick endpoint. Reports duplicate/stale/unavailable/inconsistent observations, unknown leading/trailing endpoints and skipped native ticks. World or rigid epoch change seals the current segment.",
+    "statistics": "Exact observed count/min/max/online mean; fixed histogram with250us bins through64ms then bounded wider tail buckets. Quantiles are reported as containing bounds. Open-ended bucket retains actual maximum and slow sample.",
+    "tick_phase": "tick_modulo_256 is descriptive only. It is not an epoch-reset indicator or evidence of causality.",
+    "validation": "Apparatus1807/1807 and panel60/60 passed on installedGodot4.7.2; compatibility scope only. Pinned4.7 candidate CI is required."
+  },
+  "wired_subset": {
+    "host_test": "godot/tests/pixelflyers/test_flight_workbench.gd",
+    "cases": [
+      "integrated_mixed_operation",
+      "skyline_horizontal",
+      "skyline_stock_high_speed",
+      "stratos_vertical"
+    ],
+    "native_observer": "Fresh native completions sampled from completed snapshots, deduplicated by world generation, rigid epoch, native tick and completion timestamp; fixed histogram and16slowest records.",
+    "wave_probe": "Existing column probe enabled before World construction; copied same-owner cumulative endpoints exported. No live World access, per-cell timer, scheduling change or causal trace activation.",
+    "per_step_work": "Copies scalar snapshot identities and cached bridge timers only; does not call full aircraft snapshots or scan material grids.",
+    "coverage": "Explicit accepted/missing/duplicate counts. Input rearm precedes profile baseline. Final acknowledged pause supplies the trailing endpoint. Native gaps are reported, not imputed.",
+    "status": "Wired in the next candidate; no pinned4.7 execution claimed until its CI receipt exists."
+  }
+}
