@@ -381,3 +381,77 @@ releases, its pin is retired, the independent payload survives, and the same
 physical payload can be attached again. A blade, crane or equipment-free
 assembly cannot restore nonzero native bucket cargo; this prevents inventory
 from being represented without a physical excavation carrier.
+
+### Final ownership and paused-continuation review
+
+A final integration review found that a topology rebuild during a live crane
+attachment could retain the load in equipment query exclusions and collision
+exceptions after release. The runtime now refreshes replacement assembly
+membership before and after equipment input, immediately after attached-payload
+registration. A released load regains physical contact and hook eligibility.
+The native crane regression authors a distant object while the real crane
+holds its load, then checks release and actual reacquisition at the unchanged
+physical pose. It does not repair the host's exclusions itself.
+
+A separate paused-reopen observation defect reported zero support extension
+from a fresh controller cache despite restored deployed foot poses. Extension
+telemetry now derives from authoritative chassis and foot server poses. The
+fresh-instance continuation witnesses observe deployed excavator and crane
+feet before any subsequent physics step.
+
+The live-body destruction witness frees an independently owned payload while
+actually hooked, checks retirement of the lifting pin and assembly membership,
+then executes 60 further actual physics steps after its owner readmits the
+surviving body roster. The survivors remain finite, and the crane retains its
+original three arm pins. External ownership remains with the object owner.
+
+At [source 547930a](https://github.com/techrote/cybersand/commit/547930a08182243fb66dfdd9daf76551ec786a68),
+[source-built Linux job 142310580098](https://github.com/techrote/cybersand/actions/runs/46549185983/job/142310580098)
+passed every equipment, Lab-effect and sustained machinery gate below.
+
+| Gate | Passed checks | Exercised scope |
+| --- | ---: | --- |
+| Equipment mechanics | 126 | Actual pins, actuation, finite sustained motion and fresh paused foot restoration |
+| Native equipment | 53 | Conservative native powder custody and release |
+| Loaded actuation | 50 | Feedback/feedforward comparison, normal/Pump/Unweight loading |
+| Recovery | 71 | Tether slack, moving targets, overload, AUTO COM, released membership and live payload destruction |
+| Outriggers | 47 | Free loaded platform, support-force transfer and actual ground-support destruction |
+| Complete excavation | 14 | Loaded native save/reopen, powered lift and complete release |
+| Crane integration | 19 | Actual lifting, topology rebuild during attachment, release and physical reacquisition |
+| Shared Lab effects | 81 | Sixteen ordinary runtime experiment schedules |
+| Sustained fleet | 400 | 18,240 native/Rapier ticks, conservative material activity, midpoint continuation and lifecycle |
+
+The extended crane gate retained its 16.17-cell lift, 0.04305-radian mean
+holding-phase tilt and 0.02744-cell maximum hook-anchor separation. Its final
+eight-body population comprises the original seven bodies plus exactly one
+deliberately authored topology-test crate. The same released load was actually
+reacquired after the topology refresh; body and joint ownership remained exact.
+
+The first longrun fixture at [source 438711b](https://github.com/techrote/cybersand/commit/438711b69b45aa8b4804aa516784145c00028301)
+completed 18,240 finite ticks in [job 142293298008](https://github.com/techrote/cybersand/actions/runs/46545005500/job/142293298008) but
+failed its two material-effect assertions. Loose seed grains fell below the
+bucket's finite cutting footprint before collection began, and an unselected
+bulldozer moved away from its initial small seed before its driving phase.
+The repaired fixture authors real concrete shelves and retained Sand banks
+before the fixed conservation ledger, places the bulldozer in the existing
+material bed and selects it first. No material is added after that baseline.
+The original effect assertions remain in place.
+
+The repaired sustained run collected 196 cells, released 196 cells and performed
+5,187 conservative material relocations. Every complete-World-plus-bank ledger
+remained exact. The fleet retained fifteen original physical parts and exactly
+one deliberately released payload; the midpoint continuation retired all
+sixteen previous bodies and reconstructed one matching fleet. Native state
+bytes and native cargo tuples remained exact across reopen.
+
+This hosted Linux run recorded 18,000 controlled step timings: median 3.358 ms,
+p95 3.712 ms and p99 3.938 ms, with 294.48 semantic steps per measured step
+second. Total test wall time was 65.17 seconds. Rendering was excluded.
+Godot-tracked static allocations rose by 3,170,920 bytes across the run,
+including bounded runtime histories and retained test checkpoints; complete
+process RSS and GPU allocation are separate measurement scopes.
+
+The overall source7 campaign remained blocked by two separate worker-budget
+continuation assertions. These successful subsystem gates establish the
+mechanical result at the cited source; evaluator sealing and owner physical
+Windows acceptance have their own gates.

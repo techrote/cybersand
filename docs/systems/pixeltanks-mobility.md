@@ -632,7 +632,7 @@ repaired without lowering its spawn height or assigning a recovery transform.
 All supported trace contacts identify actual native ReinforcedConcrete
 material 58, with `native_granular_bearing=false` and
 `native_bearing_suppressed=false`. Original failed observations, both bare
-drops, the corrected payload release, and all twelve native trace rows with
+drops, the corrected payload release, and all twelve Linux native trace rows with
 individual wheel state are retained in
 [heavy-drop-recovery.json](../audits/2026-11-30-pixeltanks-genesis/heavy-drop-recovery.json).
 
@@ -640,3 +640,20 @@ The containing Linux job still failed a separate long-running material-tool
 fixture whose effect assertions saw no transfers. That result is retained
 separately from the passed hard-support, track and amphibious cases; it does
 not establish a fully green programme build or physical owner qualification.
+
+The corresponding
+[Windows job 142305052100](https://github.com/techrote/cybersand/actions/runs/46545005500/job/142305052100)
+also passed all 186 runtime assertions and 13,448 coupled ticks. Both remote
+machines again had 60 of 60 supported tail ticks, with the same final heights
+698.3293 and 126.3293. The retained evidence includes their additional twelve
+full wheel-state traces and exact authored spawn positions. Each final
+2,640-tick observation includes 60 actual ticks after reopening the complete
+large-world continuation. The Windows track suite passed 357 assertions over
+29,917 ticks; its amphibious case passed 33 assertions over 2,534 ticks with
+all 9,720,600 native Water inventory units conserved.
+
+The current equipment-membership repair also remained green at
+`547930a08182243fb66dfdd9daf76551ec786a68` in
+[development job 142307907804](https://github.com/techrote/cybersand/actions/runs/46549185904/job/142307907804):
+365 track assertions over 29,917 actual ticks. These hosted results retain
+the separate requirement for owner physical Windows evaluation.

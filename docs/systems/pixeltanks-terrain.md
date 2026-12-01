@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: PIXELTANKS-GENESIS-001 opt-in terrain adapter, material custody, bounded support probes and qualification limits
 canonical-for: [pixeltanks-terrain-coupling]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [../architecture/rigid-body-and-cellular-coupling.md, ../architecture/simulation-tick-and-threading.md, ../reference/level-saves-and-replay.md]
 ---
 
@@ -39,7 +39,11 @@ The native probe samples a segment no longer than 192 cells at half-cell
 intervals. It reports the nearest actual hard-surface cell or existing native
 granular_support_at witness. Transient vehicle masks do not become support.
 The hit contains material identity, position, local normal, density and
-displaceability.
+displaceability. `native_granular_bearing` is true only for an admitted granular
+support hit; hard surfaces and misses return false. A sampled suspension uses
+this distinction when its contact reaches into the hull: soft native bearing
+must not be duplicated, while hard contact must still permit spring extension
+after bottoming out. This is separate from cargo eligibility.
 
 Friction and support multipliers are **model parameters**, not measurements or
 material science calibration. Defaults are hard support 1.0, packed granular
@@ -158,6 +162,13 @@ The physical codec preserves authoritative cells and supported native
 sidecars. Live Rapier body handles, joints and transient obstacle masks are
 reconstructed, not deserialized. This is playable checkpoint restoration, not
 a promise of bit-identical multi-engine trajectory replay.
+
+`get_physical_state_hash()` includes the current transient obstacle mask as well
+as cellular authority. CYPS excludes that live mask. A post-step hash therefore
+need not equal a fresh reopened hash before occupancy is rebuilt. Worker-budget
+comparisons should hash the same live phase; continuation checks compare full
+CYPS bytes, cargo and mechanical poses. They must not discard authoritative
+cell state merely to obtain a matching reduced hash.
 
 ## Large canvases and cropped observation
 
@@ -642,3 +653,64 @@ The [Windows source archive](https://github.com/techrote/cybersand/actions/runs/
 has SHA-256
 `4e91fc97dc7092cf5fb6ae4de2c60c2e9abbea7acfe487481fcc670c7fdc5651`.
 Neither source archive is a sealed, independently extracted owner evaluator.
+
+## Sustained four-machine material and custody workload
+
+[Source 547930a](https://github.com/techrote/cybersand/commit/547930a08182243fb66dfdd9daf76551ec786a68)
+executes the corrected [longrun witness](../../godot/tests/pixeltanks/test_longrun.gd)
+through the actual production runtime. The
+[Linux job](https://github.com/techrote/cybersand/actions/runs/46549185983/job/142310580098)
+passes all **400 assertions** over **18,240 native/Rapier ticks** in **65.173610
+seconds**. The run comprises 240 warmup ticks and 18,000 controlled ticks,
+equivalent to 304 seconds of simulated time, on a 1024-wide by 512-high World.
+It retains two articulated excavators, MAMMOTH and TERRAFORMER throughout.
+
+| Observation | Executed result |
+| --- | ---: |
+| Actual collect events | 196 cells |
+| Actual release events | 196 cells |
+| Conservative push/rut transfer events | 5,187 cells |
+| World plus all cargo banks | Exactly 7,058 Sand cells |
+| Periodic checkpoints / full-canvas material scans | 31 / 33 |
+| Owned physical body count | 15, then 16 after one deliberate payload release |
+| Owned joints | 15 throughout |
+| Maximum runtime / material history | 600 / 240 entries |
+| Measured step p50 / p95 / p99 | 3.358 / 3.712 / 3.938 ms |
+
+These are transfer events, not a count of unique grains. Material scans occur
+at bounded checkpoints, not every tick. Selection rotates across all four
+machines; parked and offscreen parts remain physically active. The workload
+includes driving, ballast, one physical payload release, Pump, Unweight,
+powered bucket motions, collection, release and conservative displacement.
+
+At native tick 9,240 the witness saves and reopens the World. All 3,814,692 CYPS
+bytes and the cargo tuples match, all 16 previous physical parts retire, the
+complete fleet is reconstructed once, and operation continues to the final
+tick. This run's 600-tick checkpoints occur after dumping, so the cargo is empty
+at the midpoint; the separate loaded-fleet witness establishes continuation of
+two nonempty buckets. Final teardown also retires every physical part.
+
+Godot's tracked static allocations rise from 35,805,576 to 38,976,496 bytes.
+That 3,170,920-byte increase includes telemetry and this test's accumulated,
+bounded report data. It is not a measurement of complete native allocations,
+process RSS or GPU memory, and no arbitrary memory or performance pass threshold
+is used. Rendering is excluded from this workload.
+
+The first longrun fixture, on source 438711b, correctly failed both physical
+effect gates despite completing all 18,240 ticks. Its unsupported seed clouds
+fell below the cutting mouths before selection, and the parked blade moved
+away from its isolated seed. The correction authors actual native support
+shelves and retained Sand banks before establishing the fixed conservation
+ledger, places TERRAFORMER on the existing granular bed, and selects it first.
+It does not reseed during the run, inject cargo or weaken either effect gate.
+The equipment lane separately checked that the shelves clear the bucket and
+outrigger colliders.
+
+The [complete source-pinned record](../../evidence/pixeltanks/genesis-longrun-547930a.json)
+retains every checkpoint, pose, cargo ledger and continuation receipt.
+The broader source7 Linux qualifier still fails two newly added worker-reopen
+hash comparisons: the live hash includes transient occupancy, while CYPS
+intentionally does not. Same-phase one/four-worker initial and final hashes,
+chassis positions and worker-budget admission pass. That comparison error
+does not change the passing longrun evidence or qualify the complete evaluator.
+Owner physical Windows evaluation remains required.

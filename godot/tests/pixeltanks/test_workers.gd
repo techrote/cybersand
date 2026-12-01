@@ -79,8 +79,18 @@ func _run() -> void:
 		expect(continuation.get("ok",false) and int(continuation.get("workers",-1))==workers,
 			"continuation records the actual native worker budget")
 		expect(runtime.restore_state(continuation),"worker-aware continuation reopens")
-		expect(int(runtime.world.get_worker_threads())==workers and runtime.world.get_physical_state_hash()==final_hash,
-			"reopen preserves worker budget and exact native physical state")
+		# The live physical hash also includes transient rigid occupancy.
+		# Continuation deliberately rebuilds that occupancy; compare the complete
+		# serialized native authority and cargo at the paused boundary instead.
+		var reopened: Dictionary = runtime.capture_state()
+		var restored_workers: int = int(runtime.world.get_worker_threads())
+		var native_equal: bool = bool(reopened.get("ok",false)) and reopened.native==continuation.native
+		var cargo_equal: bool = bool(reopened.get("ok",false)) and reopened.cargo==continuation.cargo
+		expect(restored_workers==workers,"reopen preserves the actual native worker budget")
+		expect(native_equal and cargo_equal,"reopen preserves complete serialized native state and cargo tuples")
+		row["continuation"] = {"workers":restored_workers,"native_bytes_equal":native_equal,
+			"cargo_equal":cargo_equal,"native_bytes":PackedByteArray(continuation.native).size(),
+			"scope":"exact CYPS and cargo; transient rigid occupancy is intentionally reconstructed"}
 		expect(runtime.observation().position.distance_to(observation.position)<0.01,
 			"worker-aware reopen preserves mechanical pose")
 		advance(runtime,30,{"drive":0.7})

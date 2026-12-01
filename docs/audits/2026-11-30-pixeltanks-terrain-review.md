@@ -72,6 +72,14 @@ mechanical poses live in the enclosing PixelTanks continuation. Rapier handles,
 solver caches, previous contact observations and live recovery tethers are
 reconstructed or deliberately released; none is fabricated from saved material.
 
+The live physical-state hash includes transient obstacle indices and body IDs;
+CYPS does not serialize those masks. Save/reopen equality therefore compares
+complete CYPS bytes plus separately saved cargo and mechanical ownership.
+Same-phase worker comparisons retain the full live hash. The source7 worker
+witness exposed this distinction by incorrectly comparing a post-step live
+hash to a fresh reopened mask; its one/four-worker hashes and poses themselves
+match. No native physical law or codec change is needed for that correction.
+
 The optional observer flag enables existing granular-arrival observation on
 the unexposed tick-zero restoration candidate before installing saved native
 time. Default callers remain opted out. A paired native regression restores
@@ -116,4 +124,9 @@ total fluid/rigid momentum, flooding and trapped-air mechanics.
 
 No further native custody or observer defect was found in this review's stated
 scope. The retained limitations belong in continuation qualification, and the
-broader failing anchor gate and physical Windows evaluation remain separate.
+earlier source797 anchor failure is retained as historical evidence. Source7
+passes the native material gates and a 400-assertion, 18,240-tick four-machine
+workload with 196 collect events, 196 releases and 5,187 relocations while
+preserving 7,058 Sand cells. Its only broader Linux failures are the two
+worker-reopen hash-phase comparisons described above. Physical Windows
+evaluation remains separate.
