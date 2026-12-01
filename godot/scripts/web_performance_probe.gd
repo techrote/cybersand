@@ -8,11 +8,20 @@ const TICKS := 120
 const WARMUP := 10
 
 
+static func worker_requests(threaded: bool) -> Array[int]:
+	# Keep both branches typed. A ternary containing the untyped literal [1]
+	# can fail only in the single-threaded Web runtime, before any progress.
+	if threaded:
+		return THREADED_REQUESTS.duplicate()
+	var serial: Array[int] = [1]
+	return serial
+
+
 static func run(tree: SceneTree, progress: Callable, cancelled: Callable) -> Dictionary:
 	var started_usec := Time.get_ticks_usec()
 	var setting_before := int(ProjectSettings.get_setting("cybersand/native_worker_threads",0))
 	var threaded := not OS.has_feature("web") or OS.has_feature("threads")
-	var counts: Array[int] = THREADED_REQUESTS.duplicate() if threaded else [1]
+	var counts: Array[int] = worker_requests(threaded)
 	var result := {"schema":"cybersand-web-reference-performance-v1", "ok":false,
 		"status":"running", "threaded_runtime":threaded, "requested_counts":counts,
 		"sides":SIDES, "ticks_per_row":TICKS, "warmup_ticks_per_row":WARMUP,

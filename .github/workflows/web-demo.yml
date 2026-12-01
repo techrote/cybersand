@@ -127,6 +127,7 @@ jobs:
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_capture_identity.gd 2>&1 | tee build/qualification/web-capture-identity.log
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_coordinates.gd 2>&1 | tee build/qualification/web-observer-coordinates.log
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_collection.gd 2>&1 | tee build/qualification/web-observer-collection.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_performance_profile.gd 2>&1 | tee build/qualification/web-performance-profile.log
       - name: Package portable evaluator
         env:
           WEB_PROFILE: ${{ matrix.profile }}
@@ -160,6 +161,7 @@ jobs:
             build/qualification/web-capture-identity.log
             build/qualification/web-observer-coordinates.log
             build/qualification/web-observer-collection.log
+            build/qualification/web-performance-profile.log
           retention-days: 90
           if-no-files-found: warn
 
