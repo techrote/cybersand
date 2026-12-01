@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -25,15 +26,17 @@ FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver",
            "test_pixelboats_hydromechanics", "test_pixelboats_workbench",
            "test_pixelboats_canvas_contract", "test_pixelboats_checkpoint",
            "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding",
-           "test_pixelboats_renaissance_mechanics", "test_pixelboats_rectangle_sweep",
+           "test_pixelboats_renaissance_mechanics", "test_pixelboats_legacy_import", "test_pixelboats_cruise", "test_pixelboats_rectangle_sweep",
            "test_pixelboats_hydro_geometry", "test_pixelboats_actor_canvas",
            "test_pixelboats_large_world_native", "test_pixelboats_flooding_workbench",
-           "test_pixelboats_voyage", "test_pixelboats_large_world")
+           "test_pixelboats_voyage", "test_pixelboats_voyage_principal", "test_pixelboats_large_world")
 REGRESSIONS = ("test_workbench_actor_catalog", "test_workbench_input",
                "test_workbench_physics_play", "test_workbench_wave",
                "test_workbench_wave_spill", "test_workbench_water_composition_native",
                "test_workbench_actor_composition_native")
 
+
+VOYAGE_CASES = ("test_pixelboats_voyage", "test_pixelboats_voyage_principal")
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -49,6 +52,37 @@ def driver_identity() -> dict[str, str]:
 
 
 def completion(name: str, output: str) -> dict:
+    if name == "test_pixelboats_legacy_import":
+        found = re.findall(r"^PIXELBOATS_LEGACY_IMPORT PASS checks=(\d+) actual_physics_ticks=(\d+) source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1$", output, re.M)
+        if len(found) != 1 or int(found[0][0]) < 34 or int(found[0][1]) != 12:
+            raise ValueError("Missing exact predecessor import and current real-body construction")
+        return {"checks": int(found[0][0]), "physical_ticks": 12, "failures": 0, "predecessor_commit": "99a28299703b94bb4403b27c2cfcd88852e134f1"}
+    if name == "test_pixelboats_cruise":
+        prefix = "PIXELBOATS_CRUISE_RESULT "
+        rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows) != 1:
+            raise ValueError("Missing complete measured cruise receipt")
+        row = rows[0]
+        if row.get("passed") is not True or type(row.get("failures")) is not int or row["failures"] != 0 \
+                or row.get("checks", 0) <= 0 or row.get("world_width") != 1024 or row.get("world_height") != 256:
+            raise ValueError("Incomplete actual-runtime cruise trials")
+        trials = row.get("trials", [])
+        if len(trials) != 3 or [trial.get("trial") for trial in trials] != ["normal_W", "principal_pilot_60Hz", "principal_pilot_15Hz"] \
+                or [trial.get("cadence_ticks") for trial in trials] != [1, 1, 4]:
+            raise ValueError("Cruise control or input-cadence comparison is missing")
+        for trial in trials:
+            steps = trial.get("steps", 0)
+            if not 600 <= steps <= 1500 or trial.get("physical_steps") != steps or trial.get("steady_seconds", 0) < 5:
+                raise ValueError("Cruise trial lacks completed native and physical steps")
+            for field in ("mean_progress_speed", "steady_progress_speed", "steady_vx_p10", "steady_vx_p50", "steady_vx_p90", "steady_mean_propulsor_wetness"):
+                if not isinstance(trial.get(field), (int, float)) or not math.isfinite(trial[field]):
+                    raise ValueError("Nonfinite or absent measured cruise value: " + field)
+            end = trial.get("end", [])
+            if len(end) != 2 or not all(isinstance(value, (int, float)) and math.isfinite(value) for value in end) or end[0] >= 960:
+                raise ValueError("Cruise measurement reached the finite basin wall")
+        if row.get("semantic_steps") != 3 * 180 + sum(trial["steps"] for trial in trials) or row["semantic_steps"] < 2340:
+            raise ValueError("Cruise semantic clock differs from completed trials")
+        return row
     if name == "test_pixelboats_actor_canvas":
         found = re.findall(r"^PIXELBOATS_ACTOR_CANVAS PASS checks=(\d+) actual_physics_ticks=(\d+) ordinary_canvas_presets=7 principal_vessel_types=5$", output, re.M)
         if len(found) != 1 or int(found[0][0]) < 150 or int(found[0][1]) < 288:
@@ -69,13 +103,21 @@ def completion(name: str, output: str) -> dict:
         if len(found) != 1 or int(found[0]) < 100:
             raise ValueError("Missing seven-canvas native operation and exact continuation")
         return {"checks": int(found[0]), "failures": 0, "canvases": 7, "measured_ticks_per_canvas": 128}
-    if name in ("test_pixelboats_flooding_workbench", "test_pixelboats_voyage", "test_pixelboats_voyage_create"):
+    if name == "test_pixelboats_flooding_workbench" or any(name in (family, family+"_create") for family in VOYAGE_CASES):
         prefix = "PIXELBOATS_FLOODING_WORKBENCH_RESULT " if name.endswith("flooding_workbench") else "PIXELBOATS_VOYAGE_RESULT "
         rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
         if len(rows) != 1 or rows[0].get("passed") is not True or rows[0].get("failures") != [] or rows[0].get("checks", 0) < 20:
             raise ValueError("Missing complete actual-owner receipt for " + name)
         if "voyage" in name:
             row = rows[0]
+            principal = name.startswith("test_pixelboats_voyage_principal")
+            expected_extent = [8192,1024] if principal else [512,512]
+            if row.get("saved_extent") != expected_extent:
+                raise ValueError("Voyage did not save the requested actual canvas")
+            if principal:
+                proof = "far_edge_paint_acknowledged" if name.endswith("_create") else "restored_far_edge_confirmed"
+                if row.get("principal_world") is not True or row.get(proof) is not True:
+                    raise ValueError("Principal voyage lacks real distant authoring and restoration")
             if row.get("saved_native_tick", 0) < 300 or row.get("saved_physical_tick", 0) < 300:
                 raise ValueError("Voyage lacks completed wet-vessel simulation before capture")
             for field in ("voyage_sha256", "witness_sha256", "native_sha256"):
@@ -159,12 +201,13 @@ def completion(name: str, output: str) -> dict:
     return {}
 
 
-def verify_voyage_chain(report: dict, directory: Path) -> None:
+def verify_voyage_chain(report: dict, directory: Path, family: str = "test_pixelboats_voyage") -> None:
     rows = {row["name"]: row for row in report["results"]}
-    if not {"test_pixelboats_voyage_create", "test_pixelboats_voyage"}.issubset(rows):
+    if not {family+"_create", family}.issubset(rows):
         raise ValueError("Both sequential voyage processes and original logs are required")
-    created = rows["test_pixelboats_voyage_create"]["completion"]
-    reopened = rows["test_pixelboats_voyage"]["completion"]
+    created = rows[family+"_create"]["completion"]
+    reopened = rows[family]["completion"]
+    artifact_key = "principal_voyage_artifacts" if family.endswith("_principal") else "voyage_artifacts"
     for field in ("saved_native_tick", "saved_physical_tick", "saved_extent", "voyage_sha256", "witness_sha256"):
         if created.get(field) != reopened.get(field):
             raise ValueError("Voyage process handoff differs: " + field)
@@ -178,7 +221,7 @@ def verify_voyage_chain(report: dict, directory: Path) -> None:
         if receipt.get("source_revision") != report.get("source_commit") or receipt.get("native_sha256") != report.get("native_sha256"):
             raise ValueError("Voyage source/runtime differs from the qualification campaign")
     for name, field in (("voyage", "voyage_sha256"), ("witness", "witness_sha256")):
-        artifact = report.get("voyage_artifacts", {}).get(name, {})
+        artifact = report.get(artifact_key, {}).get(name, {})
         path = (directory / artifact.get("path", "")).resolve()
         if not path.is_relative_to(directory.resolve()) or not path.is_file() \
                 or sha(path) != artifact.get("sha256") or artifact.get("sha256") != created[field]:
@@ -205,8 +248,8 @@ def verify_report(path: Path, *, require_graphical: bool = False, required: tupl
             raise ValueError("Original process log contains runtime diagnostics")
         if completion(row["name"],output) != row.get("completion",{}):
             raise ValueError("Assertion receipt differs from original process log")
-    if "test_pixelboats_voyage" in required:
-        verify_voyage_chain(report, path.parent)
+    for family in VOYAGE_CASES:
+        if family in required: verify_voyage_chain(report, path.parent, family)
     if require_graphical:
         boat = next(row for row in rows if row["name"] == "test_pixelboats_workbench")
         if not boat.get("requires_display") or "--headless" in boat.get("command",[]):
@@ -254,6 +297,8 @@ def main() -> int:
     if len(requested) != len(set(requested)):
         raise ValueError("Duplicate test request")
     available = {case.name:case for case in runner.discover_cases()}
+    if "test_pixelboats_voyage" in available:
+        available["test_pixelboats_voyage_principal"] = available["test_pixelboats_voyage"]
     if any(name not in available for name in requested):
         raise ValueError("A requested actual fixture is missing")
     args.output.mkdir(parents=True)
@@ -269,16 +314,20 @@ def main() -> int:
     failed = False
     try:
         cases = [runner.Case("import",("--editor","--quit"),execution_policy.watchdog_seconds("godot_import_seconds"),3)]
+        voyage_files = {}
         for name in requested:
             case = available[name]
             graphical = args.graphical and name in ("test_pixelboats_workbench", "test_pixelboats_large_world")
             flags = case.flags
             if graphical and platform == "windows": flags += ("--rendering-driver","opengl3_angle")
-            if name == "test_pixelboats_voyage":
-                voyage_path = (args.output / "test_pixelboats_voyage_create-data" / "wet-voyage.cyboat").resolve()
-                cases.append(runner.Case(name+"_create", flags+("--", "--voyage-create", str(voyage_path)), case.timeout, case.weight))
-                flags += ("--", "--voyage-reopen", str(voyage_path))
-            cases.append(runner.Case(case.name,flags,max(case.timeout, 1200) if name == "test_pixelboats_large_world" else case.timeout,case.weight,graphical))
+            timeout = max(case.timeout, 1200) if name in ("test_pixelboats_large_world", "test_pixelboats_voyage_principal") else case.timeout
+            if name in VOYAGE_CASES:
+                voyage_path = (args.output / (name+"_create-data") / "wet-voyage.cyboat").resolve()
+                voyage_files[name+"_create"] = voyage_path
+                principal_flags = ("--voyage-principal",) if name.endswith("_principal") else ()
+                cases.append(runner.Case(name+"_create", flags+("--", "--voyage-create", str(voyage_path))+principal_flags, timeout, case.weight))
+                flags += ("--", "--voyage-reopen", str(voyage_path))+principal_flags
+            cases.append(runner.Case(name,flags,timeout,case.weight,graphical))
         for case in cases:
             case_output = (args.output / (case.name + "-data")).resolve()
             case_output.mkdir()
@@ -294,15 +343,18 @@ def main() -> int:
                 row.update(status="failed",completion_error=str(error))
                 bad = True
             report["results"].append(row)
-            if case.name == "test_pixelboats_voyage_create":
-                report["voyage_artifacts"] = {}
+            if case.name in voyage_files:
+                voyage_path = voyage_files[case.name]
+                artifact_key = "principal_voyage_artifacts" if case.name == "test_pixelboats_voyage_principal_create" else "voyage_artifacts"
+                report[artifact_key] = {}
                 for name, artifact_path in (("voyage", voyage_path), ("witness", Path(str(voyage_path)+".witness"))):
                     if artifact_path.is_file():
-                        report["voyage_artifacts"][name] = {"path": artifact_path.relative_to(args.output.resolve()).as_posix(), "sha256": sha(artifact_path)}
+                        report[artifact_key][name] = {"path": artifact_path.relative_to(args.output.resolve()).as_posix(), "sha256": sha(artifact_path)}
             failed |= bad
             write(report_path,report)
-        if not failed and "test_pixelboats_voyage" in requested:
-            verify_voyage_chain(report, args.output)
+        if not failed:
+            for family in VOYAGE_CASES:
+                if family in requested: verify_voyage_chain(report, args.output, family)
         if not args.development and (custody.project_inputs() != before or driver_identity() != driver):
             raise ValueError("Qualification source changed while engine processes ran")
         if args.package and custody.verify_package(project,candidate) != package_manifest:

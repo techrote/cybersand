@@ -30,6 +30,7 @@ var anchor_mode: OptionButton
 var valve: OptionButton
 var bilge: CheckButton
 var preset: OptionButton
+var preset_help: Label
 var measurements: RichTextLabel
 var status: Label
 var vertical_plot: Control
@@ -40,6 +41,7 @@ var experiment_actor := 0
 var experiment_action: Dictionary = {}
 var _last_experiment_tick := -1
 var _last_observed_tick := -1
+var _displayed_actor := 0
 var _last_report: Dictionary = {}
 var _message := "Live controls affect the selected vessel. Measurements use native cell units."
 var _prior_callback_hz := -1
@@ -135,9 +137,11 @@ func _build() -> void:
 	body = _tab(tabs,"Experiments")
 	row = _row(body)
 	preset = OptionButton.new()
-	wb._picker(row,preset,Laboratory.PRESETS.map(func(v: Dictionary) -> String: return str(v.label)))
+	wb._picker(row,preset,Laboratory.PRESETS.map(func(v: Dictionary) -> String: return str(v.label)),_show_preset_help)
 	_button(row,"Run selected experiment",start_experiment)
 	_button(row,"Stop and release input",stop_experiment)
+	preset_help = _caption(body,"")
+	_show_preset_help(preset.selected)
 	_caption(body,"Schedules use completed physical ticks. Restore world start before running for repeatable initial conditions. Pause stops the physical clock.")
 	row = _row(body)
 	vertical_plot = Plot.new()
@@ -214,6 +218,7 @@ func _restore_speed() -> void:
 func _sync_fields() -> void:
 	var rig: Variant = _rig()
 	if rig == null or not is_instance_valid(window): return
+	_displayed_actor = owner._first_boat()
 	var state: Dictionary = rig.pixelboat_state()
 	var values: Dictionary = state.get("parameters",state.get("settings",{}))
 	var flood: Dictionary = state.get("flood_settings",{})
@@ -265,6 +270,11 @@ func start_experiment() -> void:
 	if owner.wb.host.paused: owner.wb.toggle_pause()
 	_message = "Running "+str(item.label)+" against the actual vessel."
 
+func _show_preset_help(index: int) -> void:
+	if not is_instance_valid(preset_help) or index < 0 or index >= Laboratory.PRESETS.size(): return
+	preset_help.text = str(Laboratory.PRESETS[index].get("help",""))
+	preset.tooltip_text = preset_help.text
+
 func stop_experiment() -> void:
 	experiment_active = false
 	experiment_action.clear()
@@ -278,6 +288,12 @@ func experimental_action() -> Dictionary:
 	var host: Control = owner.wb.host
 	if owner.wb.pilot_id() != experiment_actor or host.simulation_worker.has_failed() or not host.pending_microscenario_apply.is_empty():
 		stop_experiment()
+		return {}
+	# Selection and piloting are independent Workbench operations. Parameters
+	# must not follow a new selection while input drives the previous hull.
+	if owner._first_boat() != experiment_actor:
+		stop_experiment()
+		_message = "Experiment stopped after vessel selection changed."
 		return {}
 	if not host._actor_window_has_focus() and not (is_instance_valid(window) and window.visible and window.has_focus()):
 		stop_experiment()
@@ -308,6 +324,7 @@ func experimental_action() -> Dictionary:
 func refresh(context: Dictionary) -> void:
 	var rig: Variant = _rig()
 	if rig == null or owner == null or owner.wb == null: return
+	if is_instance_valid(window) and _displayed_actor != owner._first_boat(): _sync_fields()
 	var host: Control = owner.wb.host
 	if not is_instance_valid(overlay):
 		overlay = Overlay.new()
@@ -358,8 +375,8 @@ func refresh(context: Dictionary) -> void:
 	if not is_instance_valid(window) or not window.visible: return
 	status.text = _message
 	var lines: Array[String] = []
-	for pair: Array in [["hull_mass","Vessel mass"],["attached_mass","Attached mass"],["inertia","Moment of inertia"],
-			["center_of_mass","World centre of mass"],["effective_weight","Effective weight"],["gravity_multiplier","Weight multiplier"],
+	for pair: Array in [["hull_mass","Hull + ballast + internal Water mass"],["attached_mass","Vessel assembly mass (attached bodies)"],["inertia","Loaded hull moment of inertia"],
+			["center_of_mass","Loaded hull COM / world"],["effective_weight","Effective weight"],["gravity_multiplier","Weight multiplier"],
 			["linear_velocity","Linear velocity"],["angular_velocity","Angular velocity"],["attitude","Attitude / radians"],
 			["anchor_load","Anchor load"],["drogue_load","Drogue load"],["payload_count","Remaining payloads"],
 			["water_mass","Internal water mass"],["body_count","Dynamic bodies"],["owned_bodies","Owned Rapier bodies including terrain"],

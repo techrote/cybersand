@@ -1,11 +1,12 @@
 {
   "schema": 1,
   "mission": "PIXELBOATS-RENAISSANCE-001",
-  "checkpoint": 2,
-  "request": "Qualify integrated voyages, seven canvases, real traversal, native hydromechanics geometry, mass ownership and packaged Windows runtime; retain original failures; Draft/HOLD",
-  "dimensions": "height x width",
-  "principal": [
+  "checkpoint": 3,
+  "disposition": "Draft/HOLD pending owner physical Windows evaluation",
+  "dimensions_order": "height x width",
+  "principal_canvas": [
     1024,
     8192
-  ]
+  ],
+  "purpose": "Qualify exclusive prepared-cell ownership, independent boat input axes, measured cruise, explicit predecessor import, selected-vessel Lab controls, principal-world separate-process voyage, complete physical traversal and sealed Windows evaluator."
 }

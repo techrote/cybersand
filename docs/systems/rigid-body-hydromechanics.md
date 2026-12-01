@@ -115,6 +115,13 @@ identity and velocity, and is never also counted in hull mass.
 | C | Deploy/retrieve the physical drogue |
 | V | Toggle bilge pumping, independently of Ctrl Pump |
 
+Digital thrust and steering are admitted as independent bounded axes. Holding
+W with A/D retains full requested thrust; the boat admission path does not
+apply the ordinary actor's radial movement normalization. Keyboard input owns
+only axes with pressed directional keys, preserving other supplied analogue
+components and the existing gamepad capability buttons. Other actor and flight
+input contracts retain their previous normalization.
+
 The stern propulsor uses a native 3 × 3 unmasked Water probe at its authored
 outboard foot. Air gives no normal thrust. The deeper foot avoids ordinary
 equipped-vessel trim leaving the propulsor mostly dry. Probe observations expire

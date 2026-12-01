@@ -252,6 +252,10 @@ func _physics_lab() -> bool:
 	check(is_instance_valid(lab.window) and lab.window.visible and lab.fields.size()>=20,
 		"Physics Lab exposes real vessel, constraint and flooding controls")
 	check(lab.preset.item_count==11,"eleven ordinary-runtime experiments are selectable")
+	lab.preset.select(8)
+	lab.preset.item_selected.emit(8)
+	check(lab.preset_help.text.contains("Flooding Test Vessel") and lab.preset_help.text.contains("0.5"),
+		"selected experiment displays its vessel and ballast preconditions")
 	check(ui.pixelboats._pilot_view,"new boating world opens the compact piloting view")
 	ui.pixelboats.set_pilot_view(false)
 	check(not ui.pixelboats._pilot_view and ui._tool.is_visible_in_tree(),"authoring tools remain accessible in the same live world")
@@ -317,6 +321,46 @@ func _physics_lab() -> bool:
 	check(exported.begins_with("physics_tick,native_tick,") and exported.count("\n")>=2,"CSV contains schema and measured rows")
 	if output.is_empty(): DirAccess.remove_absolute(export_path)
 	await capture("02b-physics-lab")
+	lab.close()
+	return await _physics_lab_selection()
+
+func _physics_lab_selection() -> bool:
+	# Two real rigs exercise the independent authoring selection and pilot.
+	var candidate: Dictionary = ui.applied.duplicate(true)
+	var second_actor := Setup.instance(str(Boat.ID),2,Vector2(360,Scenes.waterline(Setup.extent_of(candidate))-10))
+	second_actor.options["boat"] = Boat.boat_defaults()
+	second_actor.options.boat.merge({"ballast":0.4,"trim":0.2,"pump_multiplier":3.1},true)
+	candidate.actors.append(second_actor)
+	candidate.next_id = 3
+	candidate.selected = 1
+	if not check(ui.apply(candidate),"prepare two actual boats for Lab ownership witness"): return false
+	if not await until(installed,"two-vessel native and Rapier owners acknowledged"): return false
+	if not check(ui.pilot_instance(1) and ui.select_instance(1),"first hull is selected and piloted"): return false
+	if not check(ui.toggle_pause(),"settle initial loading on both real rigs"): return false
+	if not await phase("Lab two-vessel initial loading",6): return false
+	if not check(ui.toggle_pause(),"pause settled loading before experiment target change"): return false
+	if not await until(func() -> bool: return host.latest_snapshot!=null and host.latest_snapshot.paused,"two-vessel native pause acknowledged"): return false
+	var lab: RefCounted = ui.pixelboats.laboratory
+	var session: Variant = host.physical_actor_session
+	var first: Variant = session._rigs[session.slot_for_instance(1)]
+	var second: Variant = session._rigs[session.slot_for_instance(2)]
+	var first_before: Dictionary = first.pixelboat_state()
+	var second_before: Dictionary = second.pixelboat_state()
+	lab.open()
+	lab.preset.select(0) # Real ballast scheduled at tick zero.
+	lab.start_experiment()
+	check(lab.experiment_active,"two-vessel experiment admitted before its first physical step")
+	if not check(ui.select_instance(2) and ui.pilot_id()==1,"select second hull while first remains pilot"): return false
+	lab.refresh(host.tower_context)
+	check(is_equal_approx(float(lab.fields.ballast.value),0.4) and is_equal_approx(float(lab.fields.trim.value),0.2)
+		and is_equal_approx(float(lab.fields.pump_multiplier.value),3.1),"open Lab editors follow the newly selected hull without applying old values")
+	if not await phase("Lab selection revokes scheduled parameter target",6): return false
+	check(not lab.experiment_active and not lab.laboratory.is_running(),"selection stops experiment before dispatch")
+	check(first.pixelboat_state().parameters==first_before.parameters and second.pixelboat_state().parameters==second_before.parameters,
+		"scheduled ballast cannot migrate to the selected second hull")
+	check(is_equal_approx(float(first.pixelboat_state().hull_mass),float(first_before.hull_mass)) \
+		and is_equal_approx(float(second.pixelboat_state().hull_mass),float(second_before.hull_mass)),"both actual masses unchanged after target revocation")
+	check(lab._message.contains("selection changed"),"Lab explains experiment target revocation")
 	lab.close()
 	return true
 

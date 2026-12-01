@@ -10,7 +10,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: pixelboats-renaissance-${{ github.ref }}
+  group: pixelboats-renaissance-${{ github.run_id }}
   cancel-in-progress: false
 
 # Explicit candidate requests preserve Draft/HOLD and avoid rebuilding on every
@@ -23,7 +23,7 @@ env:
 
 jobs:
   runtimes:
-    name: Pinned runtimes and graphical Linux boating
+    name: Build and attest identical native runtimes
     if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 110
@@ -31,6 +31,7 @@ jobs:
       CYBERSAND_LAB_CXX: /usr/bin/g++-13
     outputs:
       windows_candidate_ready: ${{ steps.windows_upload.outcome }}
+      linux_candidate_ready: ${{ steps.linux_upload.outcome }}
       artifact_attempt: ${{ steps.identity.outputs.attempt }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -81,7 +82,7 @@ jobs:
           python3 tools/ci/run_workbench_actor_qualification.py record --platform linux --binary "$CYBERSAND_NATIVE_OUTPUT" --output build/candidate-linux --toolchain evidence/linux-toolchain.txt
           python3 tools/ci/run_workbench_actor_qualification.py install --platform linux --candidate build/candidate-linux
           bash tools/check_linux_runtime_floor.sh > evidence/linux-abi-floor.log
-      - name: Authenticate pinned engine and graphical Linux display
+      - name: Authenticate pinned engine
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/godot"
@@ -90,7 +91,6 @@ jobs:
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
           chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
-          bash tools/ci/prepare_linux_display.sh > evidence/display-setup.log 2>&1
       - name: Parse all Pixelboats scripts before the Windows build
         run: |
           set -euo pipefail
@@ -121,6 +121,59 @@ jobs:
           path: build/candidate-windows/
           if-no-files-found: error
           retention-days: 90
+      - name: Transfer exact Linux runtime
+        id: linux_upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixelboats-linux-runtime-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/candidate-linux/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Surface bounded original diagnostics
+        if: always()
+        run: python3 tools/pixelboats/summarize_evidence.py evidence
+      - name: Retain source runtime and every original result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixelboats-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            build/candidate-linux/
+          if-no-files-found: warn
+          retention-days: 90
+
+  linux:
+    name: Graphical Linux boating and source regressions
+    needs: runtimes
+    if: ${{ !cancelled() && needs.runtimes.outputs.linux_candidate_ready == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CYBERSAND_LAB_CXX: /usr/bin/g++-13
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelboats-linux-runtime-${{ github.sha }}-${{ github.run_id }}-${{ needs.runtimes.outputs.artifact_attempt }}
+          path: build/candidate-linux
+      - name: Install attested runtime and authenticate engine
+        run: |
+          set -euo pipefail
+          mkdir -p evidence "$RUNNER_TEMP/godot"
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/tools/gentek_reciprocal' --exclude=''
+          python3 tools/ci/run_workbench_actor_qualification.py install --platform linux --candidate build/candidate-linux
+          timeout 600 curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip' > evidence/godot-download.log 2>&1
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
+          bash tools/ci/prepare_linux_display.sh > evidence/display-setup.log 2>&1
       - name: Execute ordinary Workbench boating and representative regressions
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -133,14 +186,12 @@ jobs:
       - name: Surface bounded original diagnostics
         if: always()
         run: python3 tools/pixelboats/summarize_evidence.py evidence
-      - name: Retain source runtime and every original result
+      - name: Retain every original Linux result
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: pixelboats-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            evidence/
-            build/candidate-linux/
+          path: evidence/
           if-no-files-found: warn
           retention-days: 90
 
@@ -161,7 +212,7 @@ jobs:
           mkdir -p evidence
           make CXX=g++-13 build/tests > evidence/build-native.log 2>&1
           timeout 3600 build/tests > evidence/native.log 2>&1
-          make CXX=g++-13 wave-flow-test wave-spill-test wave-body-boundary-test workbench-canvas-test pixelboats-canvas-admission-test wave-checkpoint-test > evidence/water-contracts.log 2>&1
+          make CXX=g++-13 wave-flow-test wave-spill-test wave-body-boundary-test workbench-canvas-test pixelboats-canvas-admission-test prepared-move-test wave-checkpoint-test > evidence/water-contracts.log 2>&1
           g++-13 -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/test_pixelboat_compartments.cpp -o build/test_pixelboat_compartments
           build/test_pixelboat_compartments > evidence/pixelboat-compartments.log 2>&1
           g++-13 -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/test_hydromechanics.cpp -o build/test_hydromechanics
@@ -170,7 +221,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          make CXX=g++-13 wave-flow-sanitize wave-body-boundary-sanitize wave-checkpoint-sanitize > evidence/water-sanitizers.log 2>&1
+          make CXX=g++-13 wave-flow-sanitize wave-body-boundary-sanitize prepared-move-sanitize wave-checkpoint-sanitize > evidence/water-sanitizers.log 2>&1
           g++-13 -std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -I native/include native/tests/test_hydromechanics.cpp -o build/test_hydromechanics_sanitized
           build/test_hydromechanics_sanitized > evidence/hydromechanics-sanitizers.log 2>&1
           g++-13 -std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -I native/include native/tests/test_pixelboat_compartments.cpp -o build/test_pixelboat_compartments_sanitized

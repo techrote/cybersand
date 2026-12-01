@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "scope": "Attempted actual Workbench/Rapier principal voyage; neither attempt qualifies end-to-end traversal",
+  "recovery_note": "Reconstructed only from retained process output and inspected logs after the second executor loss. Original local raw files and the detailed report had been saved before the loss; unavailable raw hashes are not invented.",
+  "original_local_file_sha256": "99086eda7ab31b538189723e05e462b019b779fa367f01f118212eb13ad3f519",
+  "runtime": {
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "diagnostic_native_sha256": "fcc50512b83120861e0e25388a7ee679a52461f5baf540816b38672055413111",
+    "compiler": "GCC14.2 WorldO2/adapterO0 diagnostic",
+    "base_commit": "c8e0e8c8abc669721145578a5ed3c5e77702b127"
+  },
+  "attempts": [
+    {
+      "name": "principal-physical-a16",
+      "exit_code": 1,
+      "wall_seconds": 160.33348887499596,
+      "process_peak_rss_bytes": 1137938432,
+      "user_seconds": 74.209199,
+      "system_seconds": 10.312493,
+      "source_input_sha256": "3258ecbe3b861c9ac6174bdaad02c8cfabe2ac7fe1211e364acc98f52dfd1e1e",
+      "changed_inputs_during_run": [],
+      "voyage_ticks": 0,
+      "explanation": "Actual8192x1024 UI creation succeeded and native distant brush reported113 confirmed cells. The fixture incorrectly required authored rectangle count growth, although canonicalization may reduce that count. The resulting wait timed out before piloting began. C corrected the predicate to completed action/changed recipe/idle/no-recovery and exact native target-cell receipt."
+    },
+    {
+      "name": "principal-physical-a17",
+      "exit_code": -9,
+      "wall_seconds": 25.00627179100411,
+      "process_peak_rss_bytes": 698019840,
+      "user_seconds": 21.575438,
+      "system_seconds": 4.340596,
+      "source_input_sha256": "36dc1b2f1c3fe64687f1388b1b3533b822cbd32baea67f79764fe843c9e32c1d",
+      "changed_inputs_during_run": [],
+      "voyage_ticks": 0,
+      "explanation": "Corrected fixture process was killed by signal9 during principal initialization under host memory pressure; no owner refusal or result footer was produced. No navigation evidence."
+    }
+  ],
+  "host_memory_context": {
+    "observed_shmem_kib": 7188548,
+    "observed_available_kib": 1223300,
+    "other_retained_project_storage": "Untouched; most shared-memory usage belonged to other projects."
+  },
+  "qualification": "HOLD for actual end-to-end principal physical traversal; neither allocation/native checkpoint witnesses nor these attempts substitute for it."
+}

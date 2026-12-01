@@ -57,8 +57,10 @@ measured owner-hardware performance.
 | Single physical step | Period or Physics Lab |
 | Reset selected vessel | R or Boating strip |
 
-Pump and Unweight together request normal effective weight. They do not change
-inertial mass or cellular gravity. Ballast and internal Water change mass,
+Pump and Unweight together request the configured neutral effective weight (1× by default).
+Pump and Unweight settings are absolute targets; the Lab's neutral-gravity setting
+persists when held controls are released. These controls do not change inertial
+mass or cellular gravity. Ballast and internal Water change mass,
 centre of mass and inertia. All rotation is planar pitch. Bilge is separate
 from Ctrl Pump. Workbench authoring shortcuts retain priority; release all held
 controls after a focus or ownership change to rearm the pilot.
@@ -66,7 +68,8 @@ controls after a focus or ownership change to rearm the pilot.
 The default laboratory anchor is a unilateral spring/damper tether to a world
 point. Physical mode deploys a real equipment body. Drogue drag depends on its
 wet native observation and relative velocity. There are two payloads; released
-bodies remain in the finite physical roster until the world is reset.
+bodies remain in that vessel's finite physical roster until the roster is replaced
+or the world is reset. Payload refill requires a fresh vessel; there is no live refill.
 
 ## Physical evaluation route
 
@@ -95,7 +98,10 @@ Physics Lab parameters are validated before acceptance and take effect at the
 next physical step. The same runtime handles normal play and experiment schedules.
 Normal, half and quarter speed request 60, 30 and 15 physical callbacks per
 wall-clock second; each physical integration step remains 1/60 simulation second.
-Actual throughput can be lower under load. History is limited to 900 observed
+The Lab exposes neutral weight, Pump, Unweight, hull angular damping and anchor
+attachment offsets independently. Wave strength, period and current are available
+under **World / vessel → Sea conditions**. Actual throughput can be lower under load.
+History is limited to 900 observed
 samples; exports are explicit per session.
 Unavailable measurements remain unavailable. Render FPS and cellular semantic
 steps per second are separate quantities.
@@ -108,6 +114,8 @@ resets both inventories. This is not a damage percentage or trapped-air model.
 
 Ordinary Workbench Save records an authored start. The native CYPS6 checkpoint
 additionally preserves Wave state, actuator phase and internal compartment cells.
+Live voyages currently require **Wave Flow**. Current and Inertial Water remain
+playable but do not support this live-voyage format.
 **Save voyage** pauses both owners and writes the live cellular state, compartment
 water, current physical transforms and velocities, ballast, trim, equipment and
 camera into a checksummed `.cyboat` file. **Open voyage** stages a replacement and
@@ -116,6 +124,16 @@ detached payloads reconstruct from their saved configuration and body poses.
 Rapier solver warm-start caches are rebuilt, so bit-identical future rigid-body
 trajectories are not promised. The complete fresh-process receipt remains a
 required release gate; a native codec test alone does not establish this workflow.
+
+## Import a historical Pixelboats authored start
+
+In **Authoring tools → Paint Editor**, enter the old authored-start name and
+choose **Import Pixelboats v1 start**. This accepts the exact published PR #814
+boat definition, validates the current five-body geometry and capacity, and
+selects an unused `<name>-renaissance` name. Inspect the result, then choose
+**Save start**. The original file remains unchanged. Ordinary Load keeps its
+strict identity checks. This action imports authored starting conditions;
+live voyage capsules and unknown definition hashes are refused.
 
 ## Evidence, diagnostics and acceptance
 

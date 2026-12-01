@@ -1,0 +1,29 @@
+{
+  "source_head": "894abf01ebb4202e78f91071690319914884c922",
+  "source_files": {
+    "godot/scripts/pixelboat_profile.gd": "e773349b26baa248a58a3459158979e00e35bde4680103574a27f37f0cbe86c7",
+    "godot/scripts/pixelboat_controller.gd": "58acc29cb9226eec6ff9d18a8eccbdbf5ff316867beeb628047a4dc98737a814",
+    "godot/scripts/pixelboat_mass.gd": "15db663cc9e080a60fdc7bde4247cc30f1fb833a2b9860c2f96c3cb4b2faad6e",
+    "godot/scripts/pixelboat_equipment.gd": "9de041529097c16f17620db8968a59d56e82cc0c835efacfe1aa2bfaeea5a9bc",
+    "godot/scripts/pixelboat_runtime.gd": "9466c9b1cf49cca8b1bf7764310638f10864f4762a3d17f2cf808f464b3b785c",
+    "godot/scripts/physical_actor_rig.gd": "66f13cd4675bbb3aef76adda8bc13be20d3f495d44f7e18354b6a9ceb430d301",
+    "godot/scripts/physical_actor_session.gd": "1cb1dac9f2df6b411e4f30ed34c790cb7515837cfb95216faffb238484f396aa",
+    "godot/scripts/workbench_physics_bridge.gd": "51813f673e28ff80f2ba4c4ca0d0de6f90570f14096065c57c343faab6071401",
+    "godot/tests/test_pixelboats_renaissance_mechanics.gd": "4019b396994bfc98974393ea92fc1c2fe6a5dfcdc82a0c77293da96859961ff4"
+  },
+  "native_sha256": "fcc50512b83120861e0e25388a7ee679a52461f5baf540816b38672055413111",
+  "engine": "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+  "command": [
+    "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "godot",
+    "--script",
+    "res://tests/test_pixelboats_renaissance_mechanics.gd"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 88.13091274700128,
+  "maximum_rss_kib": 268452,
+  "user_cpu_seconds": 87.095688,
+  "system_cpu_seconds": 1.114546
+}

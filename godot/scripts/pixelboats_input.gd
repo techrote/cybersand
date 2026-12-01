@@ -21,6 +21,16 @@ static func normalized(value: Variant) -> Dictionary:
 
 static func from_state(keys: Dictionary, base: Dictionary = {}) -> Dictionary:
 	var result: Dictionary = base.duplicate(true) if not base.is_empty() else CyberPlayerPlaygroundInput.from_state(keys)
+	# Digital thrust and steering are independent boat actuators. Override only
+	# axes claimed by keyboard input; preserve untouched analogue/base axes.
+	var movement: Vector2=result.get("move",Vector2.ZERO)
+	var left: bool=bool(keys.get(KEY_A,false)) or bool(keys.get(KEY_LEFT,false))
+	var right: bool=bool(keys.get(KEY_D,false)) or bool(keys.get(KEY_RIGHT,false))
+	var forward: bool=bool(keys.get(KEY_W,false)) or bool(keys.get(KEY_UP,false))
+	var reverse: bool=bool(keys.get(KEY_S,false)) or bool(keys.get(KEY_DOWN,false))
+	if left or right: movement.x=int(right)-int(left)
+	if forward or reverse: movement.y=int(reverse)-int(forward)
+	result.move=movement
 	var boat := normalized({})
 	for key: String in BINDINGS: boat[key] = bool(keys.get(BINDINGS[key],false))
 	# Preserve the existing gamepad's face-button access to these capabilities.

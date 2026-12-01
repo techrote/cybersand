@@ -58,7 +58,7 @@ boat action active.
 | Drop Weight | G | Release an existing physical payload body |
 | Drogue | C | Deploy/retrieve the physical drag device |
 | Bilge | V | Toggle discharge of owned internal cellular Water |
-| Physics Lab | Panel entry | Live parameters, plots, experiments and explicit export |
+| Physics Lab | F9 / panel entry | Live parameters, plots, experiments and explicit export |
 
 Pump, Unweight and Brace are momentary. Pause, input revocation, focus loss,
 reset and teardown cancel held actions. Simultaneous Pump and Unweight request

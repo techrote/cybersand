@@ -787,7 +787,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                         "Retained Wave Water overfill exceeds the target law's cell capacity; load a comparison scene with the requested solver");
         }
         auto result = std::make_unique<cybersand::PreparedWorldBuilder::Result>(cybersand::PreparedWorldBuilder::prepare(
-            *config, input, normalize_water ? cybersand::normalization::NormalizationOptIn::WaterNormalizeV1 :
+            *config, std::move(input), normalize_water ? cybersand::normalization::NormalizationOptIn::WaterNormalizeV1 :
                 cybersand::normalization::NormalizationOptIn::None, limits));
         if (const auto* refused = std::get_if<cybersand::ConstructionRefusal>(result.get())) {
             record_refusal(*refused);
@@ -1063,12 +1063,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         pending->receipt["prepared_payload_hash"] = prepared_liquid_detail::digest(prepared.setup().native_payload_hash());
         if (level_payload != nullptr) {
             pending->receipt["setup_kind"] = "native_cell_fixture";
-            pending->receipt["source_payload_sha256"] = prepared_liquid_detail::digest(*input.setup.definition_digest);
+            pending->receipt["source_payload_sha256"] = prepared_liquid_detail::digest(*prepared.setup().setup_descriptor().definition_digest);
         }
         if (default_demo) {
             pending->receipt["setup_kind"] = "native_cell_fixture";
             pending->receipt["native_recipe_id"] = String(cybersand::demo::kDefaultRecipeIdentity.data());
-            pending->receipt["native_recipe_identity_sha256"] = prepared_liquid_detail::digest(*input.setup.definition_digest);
+            pending->receipt["native_recipe_identity_sha256"] = prepared_liquid_detail::digest(*prepared.setup().setup_descriptor().definition_digest);
         }
         if (checkpoint) {
             pending->receipt["setup_kind"] = "pixelboats_runtime_checkpoint";

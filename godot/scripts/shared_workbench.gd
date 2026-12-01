@@ -1,6 +1,7 @@
 extends VBoxContainer
 
 const Setup = preload("res://scripts/workbench_setup.gd")
+const LegacyPixelboats = preload("res://scripts/pixelboats_legacy_import.gd")
 const WaterComparisonScenes = preload("res://scripts/workbench_water_comparison_scenes.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
@@ -390,6 +391,8 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_name.tooltip_text = "Name of the authored starting map; Save does not capture evolved simulation."
 	save_start_button.reparent(paint_editor)
 	load_start_button.reparent(paint_editor)
+	var import_boat_button := _button(paint_editor,"Import Pixelboats v1 start",import_pixelboats_predecessor)
+	import_boat_button.tooltip_text = "Explicitly import an exact PR #814 authored start under a new name. Preserves the original file; rechecks current five-body geometry and capacity. Does not import live physics snapshots."
 	_flatten_button = _button(paint_editor,"Flatten / Bake History…",_flatten_pressed)
 	_flatten_button.tooltip_text = "Make the current stored materials the new baseline and discard earlier construction/Undo history. The live World keeps running. Save remains separate."
 	_flatten_confirmation.title = "Flatten / Bake History"
@@ -1751,6 +1754,16 @@ func save_setup() -> bool:
 		var material_state: Dictionary = material_audition.material_audition_state()
 		if material_state.get("changes_behavior",false):
 			message += ". Material audition profile is separate: save it in Materials Lab and reapply after loading."
+	return true
+
+func import_pixelboats_predecessor() -> bool:
+	if not host.simulation_worker.has_failed() and not _editable(): return false
+	var result := LegacyPixelboats.read_named(_name.text)
+	if result.has("error"): return refuse(result.error)
+	var accepted: bool = host.workbench_restart(result.setup) if host.simulation_worker.has_failed() else apply(result.setup)
+	if not accepted: return false
+	_name.text = str(result.suggested_name)
+	message = "Imported %d predecessor boat definition(s). Original file preserved; Save start writes %s. Current five-body vessels begin from the authored start." % [int(result.converted_actors),_name.text]
 	return true
 
 func load_setup() -> bool:

@@ -3,6 +3,10 @@ extends SceneTree
 # its owners shut down, another real Godot process opens the saved voyage.
 const Voyage = preload("res://scripts/pixelboats_persistence.gd")
 const Catalog = preload("res://scripts/workbench_actor_catalog.gd")
+const Scenes = preload("res://scripts/pixelboats_scenes.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
+const PRINCIPAL_EXTENT := Vector2i(8192,1024)
+const PRINCIPAL_EDIT := Vector2i(8064,498)
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool:
 		return DisplayServer.get_name()=="headless" or super._actor_window_has_focus()
@@ -16,6 +20,9 @@ var phases: Array[Dictionary] = []
 var started := 0
 var path := ""
 var child_mode := false
+var principal_world := false
+var far_edge_paint_acknowledged := false
+var restored_far_edge_confirmed := false
 var create_only := false
 var fresh_process := false
 var child_result: Dictionary = {}
@@ -39,6 +46,7 @@ func _initialize() -> void:
 	var native_path := "res://addons/cybersand_native/bin/" + ("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so")
 	native_sha256 = FileAccess.get_sha256(native_path)
 	var arguments := OS.get_cmdline_user_args()
+	principal_world = arguments.has("--voyage-principal")
 	var marker := arguments.find("--voyage-reopen")
 	if marker>=0 and marker+1<arguments.size():
 		child_mode = true
@@ -63,7 +71,7 @@ func physics_tick() -> int:
 	return int(host.physical_actor_session.tick) if host!=null and host.physical_actor_session!=null else -1
 
 func until(predicate: Callable,label: String) -> bool:
-	var deadline := Time.get_ticks_msec()+120000
+	var deadline := Time.get_ticks_msec()+(600000 if principal_world else 120000)
 	while Time.get_ticks_msec()<deadline:
 		if bool(predicate.call()): return true
 		if host!=null and host.simulation_worker!=null and host.simulation_worker.has_failed(): break
@@ -140,13 +148,62 @@ func run() -> void:
 		await author_and_save()
 	await finish()
 
+func paint_principal_edge() -> bool:
+	ui._camera.select(0)
+	ui._zoom=1
+	ui.set_camera(0)
+	host.camera_origin=Vector2(PRINCIPAL_EXTENT.x-480,420)
+	host.update_worker_frame_state()
+	ui.paint_editor.select_material(Setup.WALL)
+	ui._tool.select(0)
+	var before := int(ui.paint_editor.completed_actions)
+	await process_frame
+	await process_frame
+	var content: Rect2 = host.view_content_rect()
+	var local: Vector2 = content.position+(Vector2(PRINCIPAL_EDIT)+Vector2(0.5,0.5)-host.camera_origin.floor())*content.size/Vector2(host.current_view_size)
+	if not check(content.has_point(local),"principal distant edit fits actual viewport"): return false
+	var position: Vector2 = host.world_view.get_global_transform_with_canvas()*local
+	for pressed: bool in [true,false]:
+		var event := InputEventMouseButton.new()
+		event.position=position
+		event.global_position=position
+		event.button_index=MOUSE_BUTTON_LEFT
+		event.button_mask=MOUSE_BUTTON_MASK_LEFT if pressed else 0
+		event.pressed=pressed
+		host.world_view.get_viewport().push_input(event,true)
+		await process_frame
+	if not await until(func() -> bool: return ui.paint_editor.completed_actions>before and not ui.paint_editor.busy() and ui._save_block_reason().is_empty(),"principal brush native receipt settled"): return false
+	var receipt: Dictionary = ui.paint_editor.last_receipt
+	if not check(receipt.get("status")=="completed" and int(receipt.get("applied",0))>0 and receipt.get("applied")==receipt.get("requested_cells"),"principal complete native paint receipt"): return false
+	var cells: PackedInt32Array = receipt.get("cells",PackedInt32Array())
+	var after: PackedInt32Array = receipt.get("after",PackedInt32Array())
+	if cells.size()==after.size()*3:
+		for index: int in after.size():
+			if Vector2i(cells[index*3],cells[index*3+1])==PRINCIPAL_EDIT and after[index]==Setup.WALL:
+				far_edge_paint_acknowledged=true
+	if not check(far_edge_paint_acknowledged,"principal distant cell became actual native Wall"): return false
+	ui._camera.select(1)
+	ui.set_camera(1)
+	return true
+
+func inspect_restored_principal_edge() -> bool:
+	ui.paint_editor.selection=Rect2i(PRINCIPAL_EDIT,Vector2i.ONE)
+	if not check(ui.paint_editor.copy_selection(),"ordinary native capture of restored far-edge cell admitted"): return false
+	if not await until(func() -> bool: return not ui.paint_editor.busy(),"restored far-edge capture completes"): return false
+	var receipt: Dictionary = ui.paint_editor.last_receipt
+	var values: PackedInt32Array = receipt.get("materials",PackedInt32Array())
+	restored_far_edge_confirmed=receipt.get("status")=="completed" and receipt.get("kind")=="capture" and receipt.get("region")==Rect2i(PRINCIPAL_EDIT,Vector2i.ONE) and values.size()==1 and values[0]==Setup.WALL
+	return check(restored_far_edge_confirmed,"exact far-edge native edit survives principal save/reopen")
+
 func author_and_save() -> void:
-	# This witness isolates wet mechanical continuation. Principal-world size,
-	# native state and traversal have separate explicit large-world witnesses.
-	var selected: bool = ui.pixelboats.load_scene("flooding_lab",{},Vector2i(512,512))
-	if not check(selected,"select compact Flooding Lab through ordinary UI / "+str(ui.message)): return
-	if not await until(installed,"compact flooding owners acknowledged"): return
+	# Both sizes use the same ordinary owners. Principal mode qualifies large
+	# UI checkpoint/authoring transport; full-route piloting is a separate test.
+	var selected: bool = ui.pixelboats.load_scene("long_coast" if principal_world else "flooding_lab",{},PRINCIPAL_EXTENT if principal_world else Vector2i(512,512))
+	if not check(selected,"select requested voyage world through ordinary UI / "+str(ui.message)): return
+	if not await until(installed,"voyage world owners acknowledged"): return
 	rig=ui.pixelboats.selected_rig()
+	if not check(host.world_extent==(PRINCIPAL_EXTENT if principal_world else Vector2i(512,512)),"actual requested canvas installed"): return
+	if principal_world and not await paint_principal_edge(): return
 	var directory := OS.get_environment("CYBERSAND_PIXELBOATS_OUTPUT")
 	if directory.is_empty(): directory=OS.get_cache_dir().path_join("cybersand-pixelboats-voyage-"+str(OS.get_process_id()))
 	if not path.is_empty(): directory=path.get_base_dir()
@@ -170,7 +227,8 @@ func author_and_save() -> void:
 	check(int(state.get("payload_count",2))==1,"payload physically released")
 	check(str(state.get("anchor_state",""))=="laboratory","anchor remains deployed")
 	check(str(state.get("drogue_state",""))=="deployed","drogue physically deployed")
-	ui.pixelboats.navigation.visited["starting_harbour"]=true
+	var markers: Array[Dictionary] = Scenes.landmarks("long_coast" if principal_world else "flooding_lab",host.world_extent)
+	ui.pixelboats.navigation.visited[str(markers[0].id)]=true
 	key(KEY_CTRL,true)
 	if not await advance("held Pump before save",6): return
 	check(float(rig.pixelboat_state().get("gravity_multiplier",1.0))>1.1,"active weight modifier before save")
@@ -186,6 +244,7 @@ func author_and_save() -> void:
 		and not rig._parts[0].get_collision_exceptions().has(rig._parts[1]),"mature released payload has ordinary hull collision before save")
 	voyage_sha256 = FileAccess.get_sha256(path)
 	var expected := {"pid":OS.get_process_id(),"process_nonce":process_nonce,
+		"principal_world":principal_world,"far_edge_paint_acknowledged":far_edge_paint_acknowledged,
 		"source_revision":source_revision,"native_sha256":native_sha256,"voyage_sha256":voyage_sha256,
 		"saved_native_tick":saved_native_tick,"saved_extent":saved_extent,"hull_mass":state.hull_mass,"inertia":state.inertia,
 		"center_of_mass_local":state.center_of_mass_local,"attached_mass":state.attached_mass,
@@ -199,6 +258,9 @@ func author_and_save() -> void:
 	packet.clear()
 	await release_host()
 	if create_only: return
+	if principal_world:
+		check(false,"Principal voyage requires sequential --voyage-create and --voyage-reopen invocations.")
+		return
 	var output: Array = []
 	var arguments := PackedStringArray(["--headless","--path",ProjectSettings.globalize_path("res://"),
 		"--script","res://tests/test_pixelboats_voyage.gd","--","--voyage-reopen",path])
@@ -225,6 +287,10 @@ func reopen() -> void:
 	if not check(file!=null,"parent expectation file available"): return
 	var expected: Dictionary = bytes_to_var(file.get_buffer(file.get_length()))
 	file.close()
+	if not check(saved_extent==(PRINCIPAL_EXTENT if principal_world else Vector2i(512,512)),"saved voyage matches explicitly requested canvas class"): return
+	if not check(bool(expected.get("principal_world",false))==principal_world,"creator and reopener agree on principal scope"): return
+	far_edge_paint_acknowledged=bool(expected.get("far_edge_paint_acknowledged",false))
+	if principal_world and not check(far_edge_paint_acknowledged,"principal creator confirmed its native distant edit"): return
 	parent_pid = int(expected.get("pid",-1))
 	parent_nonce = str(expected.get("process_nonce",""))
 	# A PID can be reused after a process exits, especially across isolated
@@ -299,6 +365,10 @@ func reopen() -> void:
 	var again := read_voyage(verification)
 	if again.is_empty(): return
 	check(int(again.capsule.completed_tick)==int(packet.capsule.completed_tick),"native completed tick retained across process")
+	check(again.capsule.sha256==packet.capsule.sha256 and again.capsule.physical_hash==packet.capsule.physical_hash,"exact paused native checkpoint state retained")
+	check(again.capsule.water_driver.settings==packet.capsule.water_driver.settings
+		and again.capsule.water_driver.phase_ticks==packet.capsule.water_driver.phase_ticks
+		and again.capsule.driver_last_tick==packet.capsule.driver_last_tick,"wave driver settings and semantic phase retained")
 	check(int(again.capsule.flooding.quantity)==int(expected.quantity) and int(expected.quantity)>0,"exact owned Water quantity restored")
 	var owners: Array = packet.capsule.flooding.owners
 	var new_owners: Array = again.capsule.flooding.owners
@@ -306,6 +376,13 @@ func reopen() -> void:
 	for i: int in mini(owners.size(),new_owners.size()):
 		check(owners[i].cells==new_owners[i].cells,"exact internal cellular state "+str(i))
 		check(owners[i].cumulative_ingress==new_owners[i].cumulative_ingress and owners[i].cumulative_discharge==new_owners[i].cumulative_discharge,"water transfer ledger preserved "+str(i))
+	# These are private decoded expectations. Release large checkpoint blobs
+	# before resumed simulation; only the actual prepared owners remain live.
+	packet.clear()
+	again.clear()
+	owners.clear()
+	new_owners.clear()
+	if principal_world and not await inspect_restored_principal_edge(): return
 	if not check(ui.toggle_pause(),"continue reopened voyage through Play"): return
 	if not await advance("fresh-process continued navigation",120): return
 	state=rig.pixelboat_state()
@@ -326,7 +403,8 @@ func release_host() -> void:
 func finish() -> void:
 	var result := {"suite":"pixelboats_voyage","passed":failures.is_empty(),"checks":checks,"failures":failures,
 		"fresh_process":fresh_process,"child_mode":child_mode,"pid":OS.get_process_id(),"path":path,
-		"creation_only":create_only,
+		"creation_only":create_only,"principal_world":principal_world,
+		"far_edge_paint_acknowledged":far_edge_paint_acknowledged,"restored_far_edge_confirmed":restored_far_edge_confirmed,
 		"elapsed_usec":Time.get_ticks_usec()-started,"native_tick":native_tick(),"physical_tick":physics_tick(),
 		"saved_native_tick":saved_native_tick,"saved_physical_tick":saved_physical_tick,
 		"saved_extent":[saved_extent.x,saved_extent.y],

@@ -925,7 +925,7 @@ static func _integer(value: Variant, minimum: int, maximum: int) -> bool:
 		and float(value) == floorf(float(value)) and float(value) >= minimum and float(value) <= maximum
 
 
-static func normalized_action(value: Variant) -> Dictionary:
+static func normalized_action(value: Variant, boat_axes: bool = false) -> Dictionary:
 	if not value is Dictionary or value.is_empty():
 		return {}
 	var result: Dictionary = {"move": Vector2.ZERO, "aim": Vector2.ZERO, "effort": 0.7,
@@ -954,7 +954,7 @@ static func normalized_action(value: Variant) -> Dictionary:
 				item = Vector2(float(item[0]), float(item[1]))
 			if not item is Vector2 or not item.is_finite():
 				return {}
-			result[name] = item.limit_length(1.0)
+			result[name] = Vector2(clampf(item.x,-1.0,1.0),clampf(item.y,-1.0,1.0)) if name == "move" and boat_axes else item.limit_length(1.0)
 		elif name in ["effort", "trim", "reel"]:
 			if not (item is int or item is float) or not is_finite(float(item)):
 				return {}
@@ -1018,7 +1018,8 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		or command.get("observation_id") != _observation_id(actor_id, observed):
 		return _reject("observation_not_issued", actor_id)
 	var flight: bool = is_flight_actor(actor_id)
-	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"))
+	var boat_axes: bool = StringName(str(_definitions[actor_id].model)) in Boats.IDS
+	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"),boat_axes)
 	if action.is_empty():
 		return _reject("action", actor_id)
 	if action.has("boat") and str(_definitions[actor_id].model) not in Boats.IDS:

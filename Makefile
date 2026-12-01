@@ -642,6 +642,20 @@ $(BUILD_DIR)/test_pixelboats_canvas_admission: $(SIMULATION_SOURCES) $(CORE_HEAD
 pixelboats-canvas-admission-test: $(BUILD_DIR)/test_pixelboats_canvas_admission
 	./$(BUILD_DIR)/test_pixelboats_canvas_admission
 
+# Exclusive prepared-owner input must retain canonical identity and refusals.
+.PHONY: prepared-move-test prepared-move-sanitize
+$(BUILD_DIR)/test_prepared_move: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_prepared_move.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_prepared_move.cpp -o $@
+
+$(BUILD_DIR)/test_prepared_move_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_prepared_move.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/tests/test_prepared_move.cpp -o $@
+
+prepared-move-test: $(BUILD_DIR)/test_prepared_move
+	./$(BUILD_DIR)/test_prepared_move
+
+prepared-move-sanitize: $(BUILD_DIR)/test_prepared_move_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_prepared_move_sanitized
+
 # CYPS6 preserves Wave continuation, sparse scheduling and exact Water.
 .PHONY: wave-checkpoint-test wave-checkpoint-sanitize
 $(BUILD_DIR)/test_wave_checkpoint: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_wave_checkpoint.cpp | $(BUILD_DIR)

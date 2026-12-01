@@ -223,6 +223,21 @@ public:
     static std::variant<PreparedSetup, Refusal> prepare(
         const FinalSetupInput& input, WaterQuantityRegime regime, NormalizationOptIn opt_in,
         PreparationLimits limits = {}) {
+        return prepare_impl(input, regime, opt_in, limits);
+    }
+    // An exclusive construction owner can transfer its resolved payload. The
+    // lvalue overload retains its immutable-input contract. Both use exactly
+    // the same validation, canonicalization, normalization and receipt codec.
+    static std::variant<PreparedSetup, Refusal> prepare(
+        FinalSetupInput&& input, WaterQuantityRegime regime, NormalizationOptIn opt_in,
+        PreparationLimits limits = {}) {
+        return prepare_impl(std::move(input), regime, opt_in, limits);
+    }
+private:
+    template<class Input>
+    static std::variant<PreparedSetup, Refusal> prepare_impl(
+        Input&& input, WaterQuantityRegime regime, NormalizationOptIn opt_in,
+        PreparationLimits limits) {
         const auto refuse = [](RefusalCode code, std::string detail,
                                std::optional<std::uint16_t> material = std::nullopt) {
             return std::variant<PreparedSetup, Refusal>{Refusal{code, material, std::move(detail)}};
@@ -253,7 +268,9 @@ public:
             domain.y > std::numeric_limits<std::int64_t>::max() - static_cast<std::int64_t>(domain.height - 1U))
             return refuse(RefusalCode::MalformedPolicy, "final setup domain is invalid or exceeds configured side limit");
 
-        auto cells = input.cells;
+        // Move only the tuple vector after all preallocation admission checks.
+        // Scalar metadata remains readable throughout the shared implementation.
+        auto cells = std::forward<Input>(input).cells;
         std::sort(cells.begin(), cells.end(), [](const auto& left, const auto& right) {
             return left.y < right.y || (left.y == right.y && left.x < right.x);
         });

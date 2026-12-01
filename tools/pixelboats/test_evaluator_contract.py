@@ -28,7 +28,25 @@ class QualificationEvidence(unittest.TestCase):
         created = {**shared,"creation_only":True,"child_mode":False,"fresh_process":False,"pid":11,"process_nonce":"1"*32}
         reopened = {**shared,"creation_only":False,"child_mode":True,"fresh_process":True,
             "pid":22,"parent_pid":11,"process_nonce":"2"*32,"parent_nonce":"1"*32,"native_tick":453,"physical_tick":120}
+        principal_voyage = self.root / "principal-voyage.cyboat"
+        principal_witness = self.root / "principal-voyage.cyboat.witness"
+        principal_voyage.write_bytes(b"synthetic principal custody fixture; not runtime evidence")
+        principal_witness.write_bytes(b"synthetic principal process expectations")
+        principal_shared = {**shared,"saved_extent":[8192,1024],"principal_world":True,
+            "voyage_sha256":qualify.sha(principal_voyage),"witness_sha256":qualify.sha(principal_witness)}
+        principal_created = {**created,**principal_shared,"far_edge_paint_acknowledged":True,"pid":33,"process_nonce":"3"*32}
+        principal_reopened = {**reopened,**principal_shared,"restored_far_edge_confirmed":True,
+            "pid":44,"parent_pid":33,"process_nonce":"4"*32,"parent_nonce":"3"*32}
+        cruise_trials = [{"trial":name,"cadence_ticks":cadence,"steps":600,"physical_steps":600,
+            "steady_seconds":5.0,"mean_progress_speed":20.0,"steady_progress_speed":20.0,
+            "steady_vx_p10":19.0,"steady_vx_p50":20.0,"steady_vx_p90":21.0,
+            "steady_mean_propulsor_wetness":0.75,"end":[300.0,96.0]}
+            for name,cadence in (("normal_W",1),("principal_pilot_60Hz",1),("principal_pilot_15Hz",4))]
+        cruise = {"passed":True,"checks":12,"failures":0,"world_width":1024,"world_height":256,
+            "semantic_steps":2340,"trials":cruise_trials}
         text = {
+            "test_pixelboats_legacy_import": "PIXELBOATS_LEGACY_IMPORT PASS checks=34 actual_physics_ticks=12 source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1\n",
+            "test_pixelboats_cruise": "PIXELBOATS_CRUISE_RESULT "+json.dumps(cruise)+"\n",
             "test_pixelboats_actor_canvas": "PIXELBOATS_ACTOR_CANVAS PASS checks=163 actual_physics_ticks=288 ordinary_canvas_presets=7 principal_vessel_types=5\n",
             "test_pixelboats_hydro_geometry": "PIXELBOATS_HYDRO_GEOMETRY: 50 checks, 0 failures\n",
             "test_pixelboats_rectangle_sweep": "PIXELBOATS_RECTANGLES PASS checks=1000\n",
@@ -36,6 +54,8 @@ class QualificationEvidence(unittest.TestCase):
             "test_pixelboats_flooding_workbench": 'PIXELBOATS_FLOODING_WORKBENCH_RESULT {"passed":true,"checks":50,"failures":[]}\n',
             "test_pixelboats_voyage_create": "PIXELBOATS_VOYAGE_RESULT "+json.dumps(created)+"\n",
             "test_pixelboats_voyage": "PIXELBOATS_VOYAGE_RESULT "+json.dumps(reopened)+"\n",
+            "test_pixelboats_voyage_principal_create": "PIXELBOATS_VOYAGE_RESULT "+json.dumps(principal_created)+"\n",
+            "test_pixelboats_voyage_principal": "PIXELBOATS_VOYAGE_RESULT "+json.dumps(principal_reopened)+"\n",
             "test_pixelboats_canvas_contract": "PIXELBOATS_CANVAS PASS assertions=47\n",
             "test_pixelboats_checkpoint": "PIXELBOATS_CHECKPOINT PASS checks=200 captured_tick=96 resumed_ticks=96 bytes=1000 exact_native_state=true driver_phase_retained=true\n",
             "test_pixelboats_renaissance_contracts": "{\"suite\":\"pixelboats_renaissance_contracts\",\"checks\":100,\"failures\":0}\n",
@@ -52,6 +72,9 @@ class QualificationEvidence(unittest.TestCase):
             "development":False,"completed":True,"results":[],"source_commit":"a"*40,"native_sha256":"b"*64,
             "voyage_artifacts":{"voyage":{"path":voyage.name,"sha256":qualify.sha(voyage)},
                                 "witness":{"path":witness.name,"sha256":qualify.sha(witness)}}}
+        self.report["principal_voyage_artifacts"] = {
+            "voyage":{"path":principal_voyage.name,"sha256":qualify.sha(principal_voyage)},
+            "witness":{"path":principal_witness.name,"sha256":qualify.sha(principal_witness)}}
         for name, output in text.items():
             log = self.root / (name + ".log")
             log.write_text(output)
@@ -129,6 +152,37 @@ class QualificationEvidence(unittest.TestCase):
             ("test_pixelboats_workbench",'PIXELBOATS_WORKBENCH_RESULT {"checks":1,"passed":true,"failures":["force missing"]}\n'),
             ("test_pixelboats_worker","PIXELBOATS_WORKER: 23 checks, 0 failures\n"*2)):
             with self.subTest(name=name),self.assertRaises(ValueError):qualify.completion(name,text)
+
+    def test_legacy_import_requires_known_predecessor_and_actual_steps(self):
+        footer = "PIXELBOATS_LEGACY_IMPORT PASS checks=34 actual_physics_ticks=12 source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1\n"
+        for before,after in (("checks=34","checks=33"),("actual_physics_ticks=12","actual_physics_ticks=0"),("99a28299703b94bb4403b27c2cfcd88852e134f1","a"*40)):
+            with self.subTest(field=before), self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_legacy_import",footer.replace(before,after))
+
+    def test_cruise_requires_real_steps_and_finite_measurements(self):
+        row = next(row for row in self.report["results"] if row["name"] == "test_pixelboats_cruise")
+        baseline = copy.deepcopy(row["completion"])
+        for field,value in (("physical_steps",599),("steady_seconds",4.9),("steady_vx_p50",float("nan")),("end",[960.0,96.0])):
+            broken = copy.deepcopy(baseline)
+            broken["trials"][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_cruise","PIXELBOATS_CRUISE_RESULT "+json.dumps(broken)+"\n")
+
+    def test_principal_voyage_requires_canvas_and_restored_distant_edit(self):
+        row = next(row for row in self.report["results"] if row["name"] == "test_pixelboats_voyage_principal")
+        for field,value in (("saved_extent",[512,512]),("restored_far_edge_confirmed",False),("principal_world",False)):
+            receipt = dict(row["completion"])
+            receipt[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                qualify.completion(row["name"],"PIXELBOATS_VOYAGE_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_principal_voyage_has_its_own_required_process_chain(self):
+        self.report["results"] = [row for row in self.report["results"] if row["name"] != "test_pixelboats_voyage_principal_create"]
+        self.refused()
+
+    def test_principal_original_handoff_bytes_are_required(self):
+        (self.root / "principal-voyage.cyboat").write_bytes(b"different principal saved state")
+        self.refused()
 
     def test_voyage_requires_creator_process(self):
         self.report["results"] = [row for row in self.report["results"] if row["name"] != "test_pixelboats_voyage_create"]
