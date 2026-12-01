@@ -54,6 +54,8 @@ func _run() -> void:
 		await _water_input_admission()
 		await _dynamic_support_reaction()
 		await _released_contact_characterization()
+		for drop_height: float in [60.0, 120.0]:
+			await _heavy_drop(drop_height)
 		await _linked_track_lab()
 		for architecture: String in Definitions.ARCHITECTURES:
 			await _centipede(architecture)
@@ -748,3 +750,72 @@ func _release_overlap_area(parts: Array[RigidBody2D], sizes: PackedVector2Array)
 			absf(pose.x.y) * half.x + absf(pose.y.y) * half.y)
 		bounds.append(Rect2(pose.origin - extent, extent * 2.0))
 	return bounds[0].intersection(bounds[1]).get_area() if bounds[0].intersects(bounds[1]) else 0.0
+
+func _heavy_drop(drop_height: float) -> void:
+	var floor_y: float = 300.0
+	var fixture: Dictionary = _new_fixture("sampled", Vector2(100, floor_y - drop_height),
+		PackedInt32Array([-1000, int(floor_y), 4000, 32]), "mammoth")
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	await process_frame
+	var maximum_speed: float = 0.0
+	var maximum_compression: float = 0.0
+	var hull_contact_ticks: int = 0
+	var supported_tail_ticks: int = 0
+	var tail_load_sum: float = 0.0
+	var tail_vertical_speed_peak: float = 0.0
+	var first_support: int = -1
+	var first_hull_contact: int = -1
+	var at_180: Dictionary = {}
+	var trace: Array = []
+	var final: Dictionary = {}
+	var finite: bool = true
+	var executed_ticks: int = 0
+	var tail_samples: int = 0
+	for index: int in range(600):
+		fixture.vehicle.advance({}, DT)
+		fixture.bridge.step()
+		final = fixture.vehicle.complete_step()
+		total_ticks += 1
+		executed_ticks += 1
+		var velocity: Vector2 = final.linear_velocity
+		finite = finite and Vector2(final.position).is_finite() and velocity.is_finite() and is_finite(float(final.angular_velocity)) and str(final.fault).is_empty()
+		if not finite: break
+		maximum_speed = maxf(maximum_speed, velocity.length())
+		for wheel: Dictionary in final.wheels:
+			maximum_compression = maxf(maximum_compression, float(wheel.compression))
+		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(fixture.vehicle.chassis_body().get_rid())
+		var hull_contacts: int = direct.get_contact_count()
+		if hull_contacts > 0:
+			hull_contact_ticks += 1
+			if first_hull_contact < 0: first_hull_contact = index + 1
+		if int(final.contact_count) > 0 and first_support < 0: first_support = index + 1
+		if index == 179:
+			at_180 = {"position": final.position, "velocity": final.linear_velocity,
+				"support_count": final.contact_count, "hull_contact_points": hull_contacts,
+				"normal_load_estimate": final.normal_load_estimate, "wheels": final.wheels}
+		if index >= 480:
+			tail_samples += 1
+			if int(final.contact_count) > 0: supported_tail_ticks += 1
+			tail_load_sum += float(final.normal_load_estimate)
+			tail_vertical_speed_peak = maxf(tail_vertical_speed_peak, absf(velocity.y))
+		if index % 30 == 0:
+			trace.append({"tick": index + 1, "y": final.position.y, "vy": velocity.y,
+				"wheel_supports": final.contact_count, "hull_contacts": hull_contacts,
+				"normal_load_estimate": final.normal_load_estimate})
+	check(finite and not final.is_empty(), "bare heavy-drop states remain finite at height " + str(drop_height))
+	rows.append({"architecture": "sampled", "fixture": "heavy_drop",
+		"domain": "bare Rapier hard floor; no native material probe", "model": "mammoth",
+		"initial_chassis_height_above_floor": drop_height, "floor_y": floor_y,
+		"semantic_ticks": executed_ticks, "mass": fixture.vehicle.chassis_body().mass,
+		"first_support_tick": first_support, "first_hull_contact_tick": first_hull_contact,
+		"hull_contact_ticks": hull_contact_ticks, "maximum_linear_speed": maximum_speed,
+		"maximum_compression": maximum_compression, "at_180": at_180,
+		"tail_supported_ticks_of_120": supported_tail_ticks, "tail_samples": tail_samples,
+		"tail_mean_normal_load": tail_load_sum / float(maxi(1, tail_samples)),
+		"tail_peak_vertical_speed": tail_vertical_speed_peak,
+		"final_position": final.get("position"), "final_velocity": final.get("linear_velocity"),
+		"trace": trace, "qualification_role": "impact and recovery characterization"})
+	_destroy(fixture)
+	await process_frame

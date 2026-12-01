@@ -5,11 +5,13 @@ param(
     [string]$ExpectedManifestSha256,
     [ValidateSet('Tanks','Workbench')][string]$Mode='Tanks',
     [switch]$VerifyOnly,
-    [switch]$SmokeTest
+    [switch]$SmokeTest,
+    [ValidateSet('None','Create','Reopen')][string]$PersistenceProbe='None'
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $global:LASTEXITCODE = 0
+if ($PersistenceProbe -ne 'None' -and (-not $SmokeTest -or $Mode -ne 'Tanks')) { throw 'Continuation probe requires the PixelTanks smoke test' }
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $verifier = Join-Path $root 'tools/acceptance/gentek80_owner.ps1'
 $verifyArgs = @{Action='VerifyPayload';PackagePath=$root;ExpectedSource=$ExpectedSource}
@@ -23,6 +25,7 @@ $manifestHash = (Get-FileHash -LiteralPath (Join-Path $root 'candidate-manifest.
 $userBase = [Environment]::GetFolderPath('LocalApplicationData')
 if ([string]::IsNullOrWhiteSpace($userBase)) { throw 'Windows user data directory is unavailable' }
 $profile = Join-Path $userBase ('CyberSand-PixelTanks-'+$ExpectedSource.Substring(0,12))
+$env:CYBERSAND_PIXELTANKS_PROFILE = $profile
 $env:LOCALAPPDATA = Join-Path $profile 'Local'
 $env:APPDATA = Join-Path $profile 'Roaming'
 $logs = Join-Path $profile ('Logs/'+[Guid]::NewGuid().ToString('N'))
@@ -55,11 +58,15 @@ try {
     }
     $engineArgs += @('--',$route)
     if ($SmokeTest -and $Mode -eq 'Tanks') { $engineArgs += '--pixeltanks-smoke' }
-    Write-Output "Launching $Mode; saved starts: $profile; logs: $logs"
+    if ($PersistenceProbe -eq 'Create') { $engineArgs += '--pixeltanks-save-on-smoke' }
+    if ($PersistenceProbe -eq 'Reopen') { $engineArgs += '--pixeltanks-reopen-on-smoke' }
+    Write-Output "Launching $Mode; user data: $profile; logs: $logs"
     $process = Start-Process -FilePath $engine -WorkingDirectory $runtime -ArgumentList $engineArgs -RedirectStandardOutput (Join-Path $logs 'game.stdout.log') -RedirectStandardError (Join-Path $logs 'game.stderr.log') -PassThru -Wait
     if ($process.ExitCode -ne 0) { throw "PixelTanks exited with code $($process.ExitCode)" }
     if ($SmokeTest) {
         $output = (Get-Content -LiteralPath (Join-Path $logs 'game.stdout.log') -Raw) + (Get-Content -LiteralPath (Join-Path $logs 'game.stderr.log') -Raw)
+        if ($PersistenceProbe -eq 'Create' -and $output -notmatch 'PIXELTANKS_COLD_SAVE_COMPLETE:') { throw 'Cold continuation was not saved' }
+        if ($PersistenceProbe -eq 'Reopen' -and $output -notmatch 'PIXELTANKS_COLD_REOPEN_VERIFIED:') { throw 'Fresh owner process did not verify saved state' }
         if ($output -notmatch 'Rapier2D' -or ($Mode -eq 'Tanks' -and $output -notmatch 'PIXELTANKS_OWNER_LAUNCH_COMPLETE:') -or $output -match '(?im)SCRIPT ERROR:|^ERROR:') { throw 'Owner launch smoke diagnostics failed; inspect logs' }
     }
     & $verifier @verifyArgs

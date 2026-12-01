@@ -232,10 +232,27 @@ func _run() -> void:
 			var far_spawn := Vector2(extent.x-96,extent.y*0.70-120.0) if extent.x==8192 else Vector2(extent.x-96,64)
 			expect(runtime.spawn_vehicle(Definitions.entry("mammoth"),far_spawn),"principal World admits distant independent machine")
 			runtime.select_vehicle(0)
-			advance(runtime,180)
+			var remote_trace: Array[Dictionary] = []
+			var supported_tail_ticks: int = 0
+			var settled_steps: int = 0
+			for settle_tick: int in range(180):
+				runtime.step({},true)
+				if runtime.failed: break
+				settled_steps += 1
+				semantic_ticks += 1
+				if runtime.fleet.size()==2:
+					var remote: Dictionary = runtime.fleet[1].vehicle.refresh_observation()
+					if settle_tick>=120 and int(remote.contact_count)>0: supported_tail_ticks += 1
+					if settle_tick%30==29:
+						remote_trace.append({"tick":runtime.tick,"position":remote.position,"velocity":remote.linear_velocity,
+							"contacts":remote.contact_count,"normal_load":remote.normal_load_estimate,"wheels":remote.wheels})
+			expect(settled_steps==180 and runtime.tick==int(runtime.world.get_tick_index()),"remote settling completes actual shared ticks")
 			if runtime.fleet.size()==2:
 				var far: Dictionary = runtime.fleet[1].vehicle.refresh_observation()
-				expect(Vector2(far.position).y>far_spawn.y+10.0 and int(far.contact_count)>0,"offscreen machine settles on actual remote terrain")
+				expect(Vector2(far.position).y>far_spawn.y+10.0 and supported_tail_ticks>=30,
+					"offscreen machine has sustained actual support after its authored drop")
+			print("PIXELTANKS_REMOTE_SUPPORT "+JSON.stringify({"extent":str(extent),"spawn":far_spawn,
+				"supported_tail_ticks":supported_tail_ticks,"trace":remote_trace}))
 			var drive_origin: Vector2 = runtime.observation().position
 			var timings: Array[float] = []
 			for step_index: int in range(2400):
@@ -272,7 +289,7 @@ func _run() -> void:
 			if saved_file != null:
 				timing_summary["continuation_bytes"] = saved_file.get_length()
 				saved_file.close()
-			rows.append({"case":"principal_world","extent":str(extent),"construction_and_drive_ms":(Time.get_ticks_usec()-world_start)/1000.0,"timings":timing_summary,"distance":runtime.observation().position.x-drive_origin.x,"state":runtime.observation(),"scope":"construction, 2640 actual coupled ticks, selected drive, remote support, distant crop and complete continuation; not complete traversal"})
+			rows.append({"case":"principal_world","extent":str(extent),"construction_and_drive_ms":(Time.get_ticks_usec()-world_start)/1000.0,"timings":timing_summary,"remote_support":{"supported_tail_ticks":supported_tail_ticks,"trace":remote_trace},"distance":runtime.observation().position.x-drive_origin.x,"state":runtime.observation(),"scope":"construction, 2640 actual coupled ticks, selected drive, remote support, distant crop and complete continuation; not complete traversal"})
 		runtime.close()
 		runtime.free()
 		await process_frame

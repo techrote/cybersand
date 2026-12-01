@@ -338,8 +338,12 @@ That run's broad preset gate had one failure: Anchored Full Torque stayed
 attached for 780 ticks but carried zero tension. Its recipe drove toward the
 right-hand anchor, so the tension-only cable correctly became slack. The
 catalogue correction commands reverse drive away from the same raised anchor;
-Kick/Pump timing and the actual-load assertion are unchanged. This recipe
-correction requires its later source-bound passing run.
+Kick/Pump timing and the actual-load assertion are unchanged. At [source 3cc2881](https://github.com/techrote/cybersand/commit/3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403),
+[source-built Linux job 142276860632](https://github.com/techrote/cybersand/actions/runs/46539914702/job/142276860632)
+passed all 81 Lab effect checks over the same 16,080 native/Rapier ticks. The
+corrected anchor stayed attached for 780 ticks and carried peak tension
+1,016.64 model units while resisting full reverse drive, Kick and Pump. The
+crane and complete native unload gates also remained green.
 
 The dedicated loaded save/reopen/full-unload gate also passed at this source,
 this time collecting 15 cells, retaining all 15 across reopen, raising the

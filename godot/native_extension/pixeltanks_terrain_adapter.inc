@@ -119,6 +119,7 @@ Dictionary CyberNativeCellWorld::mechanical_terrain_snapshot(Vector2i origin, Ve
 
 Dictionary CyberNativeCellWorld::mechanical_terrain_probe(Vector2 from, Vector2 to) const {
     Dictionary out; out["hit"] = false; out["support"] = 0.0;
+    out["native_granular_bearing"] = false;
     if (!mechanical_terrain_ || !world_ || world_->has_failed() ||
         !std::isfinite(from.x) || !std::isfinite(from.y) ||
         !std::isfinite(to.x) || !std::isfinite(to.y) ||
@@ -160,6 +161,10 @@ Dictionary CyberNativeCellWorld::mechanical_terrain_probe(Vector2 from, Vector2 
         out["material_id"]=static_cast<std::int64_t>(material);
         out["friction"]=friction;
         out["support"]=hard ? 1.0 : 0.72;
+        // A hard-cell probe is also a contact witness, but its bearing belongs
+        // to Rapier. Only the admitted granular branch can duplicate native
+        // hull bearing when a sampled suspension reaches inside the hull.
+        out["native_granular_bearing"]=!hard;
         out["displaceable"]=cybersand::MechanicalTerrain::cargo_material(material);
         out["density"]=static_cast<std::int64_t>(cybersand::MaterialRules::descriptor(material).density);
         out["semantics"]="native_support_witness_model_friction_and_support";

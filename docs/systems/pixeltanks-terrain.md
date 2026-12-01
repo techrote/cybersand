@@ -565,3 +565,80 @@ has SHA-256
 The same Physics Lab anchor-load assertion fails on Windows, so source3 package
 sealing and independent extraction are skipped. The passing subsystem results
 remain automated hosted evidence, separate from owner physical qualification.
+
+## Measured loading and repeated granular traversal
+
+The source-matched Linux qualification of
+`3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403` executes
+[the loading and repeated-traverse witness](../../godot/tests/pixeltanks/test_terramechanics.gd)
+through the same native/Rapier component harness used by the population test.
+[Job 142276860632](https://github.com/techrote/cybersand/actions/runs/46539914702/job/142276860632)
+passes all 81 assertions over 3,540 actual coupled ticks in 4.176126 seconds.
+Each loading case settles for 180 ticks, drives for 180 and reverses for 60.
+Every case preserves its complete 4,064-cell Sand ledger.
+
+| Configuration | Actual mass | Moment of inertia | Settled suspension load estimate | Mean compression, cells | Forward travel, cells | Grain transfer events |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SCOUT, normal | 3 | 425 | 467.912 | 2.128 | 109.761 | 44 |
+| SCOUT, Pump | 3 | 425 | 935.825 | 4.255 | 104.868 | 52 |
+| SCOUT, Unweight | 3 | 425 | 93.582 | 0.426 | 25.614 | 155 |
+| SCOUT, Pump and Unweight together | 3 | 425 | 467.912 | 2.128 | 109.761 | 44 |
+| SCOUT, four added ballast units | 7 | 545.381 | 1,090.503 | 5.217 | 66.860 | 76 |
+| MAMMOTH | 12 | 3,856 | 1,871.648 | 3.235 | 70.911 | 60 |
+
+These are simulation mass, inertia and force units. Reported pressure is force
+divided by two-dimensional contact length, **not pascals**. Normal SCOUT,
+Pump and Unweight report settled estimates of 16.247, 32.494 and 3.249
+respectively. Pump changes force balance without changing inertial properties;
+ballast changes both mass and inertia. MAMMOTH uses its actual heavy geometry,
+drivetrain and suspension, so its compression is not a same-spring mass
+comparison.
+
+The Unweight result is particularly informative: lower normal load reduces
+available traction in this bed. At the end of the forward phase its slip ratio
+is approximately 0.712, compared with 0.00158 for normal loading, and it advances
+only 25.614 cells. More grains are relocated by the slip-driven bounded tool.
+This fixture does **not** show that Unweight reliably improves recovery.
+The simultaneous-input case matches neutral loading.
+
+The repeated-traverse case makes four 180-tick passes, alternating direction.
+Measured travel is +109.761, -49.859, +22.608 and -50.965 cells, with 16, 40,
+64 and 40 grain-transfer events. After a further 120 braking ticks, two native
+occupancy cells remain different from the settled starting surface: one
+one-cell depression and one one-cell accumulation. The complete Sand count
+remains 4,064. Most earlier displacements settle back; this is a **modest
+persistent redistribution witness**, not evidence of a mature rut or soil
+compaction model. The ballast case leaves four changed occupancy cells, with
+two one-cell depressions and two one-cell accumulations.
+
+The [source-specific numerical record](../../evidence/pixeltanks/genesis-terramechanics-loading-3cc2881.json)
+contains configuration, loads, travel, phase results and timing distributions.
+The same source's native job passes 4,328 release and 4,328 ASan/UBSan terrain
+assertions, 192 core tests and 117 pure hydromechanics checks. Its 3,600-tick
+native custody stress run retains exactly 3,000 grains while making 1,477
+transfers.
+
+The wider source4 Linux qualifier still fails a distant-machine support
+assertion and the previous outrigger support-removal fixture. Those failures
+are retained separately from the passing terrain results. The same two broader failures occur on hosted Windows. Sealing and independent
+package extraction are skipped for this source, so the passing subsystem
+measurements do not qualify an owner evaluator.
+
+### Windows loading and persistent redistribution
+
+[Windows job 142287826837](https://github.com/techrote/cybersand/actions/runs/46539914702/job/142287826837)
+passes the same 81 loading assertions and 3,540 coupled ticks in 3.069707 seconds.
+The tabulated masses, inertias, suspension loads, compression, forward travel,
+grain-transfer counts and final two-cell redistribution match the Linux record
+in this fixture. General cross-platform trajectory determinism is not claimed.
+Windows semantic-step medians range from 0.730 to 0.873 ms for these individual
+cases; Linux medians range from 0.954 to 1.233 ms. These hosted workloads exclude
+rendered frame-rate qualification.
+
+The [Linux source archive](https://github.com/techrote/cybersand/actions/runs/46539914702/artifacts/15437168412)
+has SHA-256
+`61e7dc4850668ba0a05368a2df7a33affb94b1c1c0bcde187b7d0b1b730be603`.
+The [Windows source archive](https://github.com/techrote/cybersand/actions/runs/46539914702/artifacts/15437791702)
+has SHA-256
+`4e91fc97dc7092cf5fb6ae4de2c60c2e9abbea7acfe487481fcc670c7fdc5651`.
+Neither source archive is a sealed, independently extracted owner evaluator.

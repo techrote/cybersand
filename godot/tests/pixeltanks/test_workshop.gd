@@ -150,6 +150,7 @@ func _run() -> void:
 	workshop._zoom = 0
 	workshop._follow = false
 	workshop._camera_center = runtime.observation().position+Vector2(60,-25)
+	workshop._trace_mode.select(3)
 	workshop._message = "Excavation: powered articulated machinery and actual native material."
 	await _capture_scene(workshop,output,"excavator")
 	visual_scenes.append({"scene":"excavator","state":runtime.observation()})
@@ -169,6 +170,7 @@ func _run() -> void:
 	workshop._zoom = 2
 	workshop._follow = false
 	workshop._camera_center = Vector2(480,270)
+	workshop._trace_mode.select(2)
 	workshop._message = "Four independently owned machines share one mutable World."
 	await _capture_scene(workshop,output,"fleet")
 	visual_scenes.append({"scene":"fleet","state":runtime.observation()})

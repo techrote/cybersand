@@ -1,0 +1,1504 @@
+{
+  "schema": 1,
+  "programme": "PIXELTANKS",
+  "mission": "PIXELTANKS-GENESIS-001",
+  "tested_commit": "3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403",
+  "test_path": "godot/tests/pixeltanks/test_terramechanics.gd",
+  "test_blob": "10c81dccffde8e078bb7fece1c7cc9c9395726dd",
+  "harness_path": "godot/tests/pixeltanks/test_population.gd",
+  "harness_blob": "98d61d0f6db04b4a7dfec7f81eccd30deb929717",
+  "workflow_run": 46539914702,
+  "linux": {
+    "job_id": 142276860632,
+    "checks": 81,
+    "failures": [],
+    "semantic_ticks": 3540,
+    "wall_seconds": 4.176126,
+    "cases": [
+      {
+        "case": "loading_normal",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "actual_added_ballast": 0,
+        "loading_action": {},
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.12759399414062,
+          "mean_pressure_estimate": 16.2469539509879,
+          "motor_torque": 0,
+          "normal_load_estimate": 467.912273788452,
+          "position": "(100.0, 300.1276)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 3.53972102260716e-14,
+          "track_speed": -1.90945121118418e-10,
+          "velocity": "(-0.0, 0.974733)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.12751817703247,
+          "mean_pressure_estimate": 16.2468681136767,
+          "motor_torque": 30.76496104737,
+          "normal_load_estimate": 467.909801673889,
+          "position": "(209.7608, 300.1276)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.00157655131002167,
+          "track_speed": 45.638654951202,
+          "velocity": "(45.55172, 0.975106)"
+        },
+        "reversed": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.30842971801758,
+          "mean_pressure_estimate": 16.804520006395,
+          "motor_torque": -1100,
+          "normal_load_estimate": 483.970176184177,
+          "position": "(230.086, 300.3656)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.437779145961074,
+          "track_speed": -8.07279569133181,
+          "velocity": "(-4.950126, 0.371136)"
+        },
+        "forward_distance_cells": 109.760772705078,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 44,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_overlap_displaced": 0,
+        "material_cell_changes_from_settled_start": 0,
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 2.226,
+          "p50": 0.954,
+          "p95": 1.151,
+          "p99": 1.217
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 1.096653,
+          "p50": 0.080031,
+          "p95": 0.273885,
+          "p99": 0.326304
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.121,
+          "p50": 0.049,
+          "p95": 0.059,
+          "p99": 0.068
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.162,
+          "p50": 0.059,
+          "p95": 0.077,
+          "p99": 0.145
+        },
+        "hard_collider_count": 18,
+        "body_count": 1,
+        "joint_count": 0,
+        "fault": ""
+      },
+      {
+        "case": "loading_pump",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "actual_added_ballast": 0,
+        "loading_action": {
+          "pump": true
+        },
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 936,
+          "gravity_multiplier": 2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 4.25521850585938,
+          "mean_pressure_estimate": 32.4939076105754,
+          "motor_torque": 0,
+          "normal_load_estimate": 935.82453918457,
+          "position": "(100.0, 302.2552)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 3.00272938416388e-14,
+          "track_speed": 1.61953837803653e-10,
+          "velocity": "(0.0, 1.949312)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 936,
+          "gravity_multiplier": 2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 4.25494432449341,
+          "mean_pressure_estimate": 32.4939598888159,
+          "motor_torque": 29.4062184383677,
+          "normal_load_estimate": 935.826044797897,
+          "position": "(204.868, 302.255)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.00147005961210161,
+          "track_speed": 45.6542392933622,
+          "velocity": "(45.58191, 1.950734)"
+        },
+        "reversed": {
+          "contact_count": 4,
+          "effective_weight": 936,
+          "gravity_multiplier": 2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 4.53082311153412,
+          "mean_pressure_estimate": 33.0466666710046,
+          "motor_torque": -1100,
+          "normal_load_estimate": 951.744000124931,
+          "position": "(226.0786, 302.5581)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.731999802441404,
+          "track_speed": -4.76952844689218,
+          "velocity": "(-1.704558, 0.890914)"
+        },
+        "forward_distance_cells": 104.868041992188,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 52,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_overlap_displaced": 0,
+        "material_cell_changes_from_settled_start": 0,
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 2.144,
+          "p50": 1.01,
+          "p95": 1.204,
+          "p99": 1.31
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 1.078979,
+          "p50": 0.081283,
+          "p95": 0.296147,
+          "p99": 0.342494
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.1,
+          "p50": 0.043,
+          "p95": 0.056,
+          "p99": 0.066
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.177,
+          "p50": 0.061,
+          "p95": 0.086,
+          "p99": 0.152
+        },
+        "hard_collider_count": 18,
+        "body_count": 1,
+        "joint_count": 0,
+        "fault": ""
+      },
+      {
+        "case": "loading_unweight",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "actual_added_ballast": 0,
+        "loading_action": {
+          "unweight": true
+        },
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 93.6,
+          "gravity_multiplier": 0.2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 0.425537109375,
+          "mean_pressure_estimate": 3.24936984065506,
+          "motor_torque": 0,
+          "normal_load_estimate": 93.5818514108658,
+          "position": "(100.0, 298.4255)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 1.13161240760346e-9,
+          "track_speed": -7.98488307492943e-9,
+          "velocity": "(0.0, 0.194843)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 93.6,
+          "gravity_multiplier": 0.2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 0.175727844238281,
+          "mean_pressure_estimate": 2.26153378147218,
+          "motor_torque": 206.867245707752,
+          "normal_load_estimate": 65.1321729063988,
+          "position": "(125.6135, 298.1876)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.711781698363397,
+          "track_speed": 43.6269608732543,
+          "velocity": "(11.88592, 0.903399)"
+        },
+        "reversed": {
+          "contact_count": 4,
+          "effective_weight": 93.6,
+          "gravity_multiplier": 0.2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 0.421210765838623,
+          "mean_pressure_estimate": 3.12836006521765,
+          "motor_torque": -255.153328989821,
+          "normal_load_estimate": 90.0967698782682,
+          "position": "(131.8119, 298.3891)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.980474543089573,
+          "track_speed": -43.0195732706185,
+          "velocity": "(-1.537723, 0.133374)"
+        },
+        "forward_distance_cells": 25.613525390625,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 155,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_overlap_displaced": 0,
+        "material_cell_changes_from_settled_start": 0,
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 2.162,
+          "p50": 1.004,
+          "p95": 1.182,
+          "p99": 1.221
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 1.081324,
+          "p50": 0.095139,
+          "p95": 0.30826,
+          "p99": 0.330131
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.104,
+          "p50": 0.049,
+          "p95": 0.061,
+          "p99": 0.068
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.169,
+          "p50": 0.06,
+          "p95": 0.145,
+          "p99": 0.15
+        },
+        "hard_collider_count": 18,
+        "body_count": 1,
+        "joint_count": 0,
+        "fault": ""
+      },
+      {
+        "case": "loading_simultaneous",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "actual_added_ballast": 0,
+        "loading_action": {
+          "pump": true,
+          "unweight": true
+        },
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.12759399414062,
+          "mean_pressure_estimate": 16.2469539509879,
+          "motor_torque": 0,
+          "normal_load_estimate": 467.912273788452,
+          "position": "(100.0, 300.1276)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 3.53972102260716e-14,
+          "track_speed": -1.90945121118418e-10,
+          "velocity": "(-0.0, 0.974733)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.12751817703247,
+          "mean_pressure_estimate": 16.2468681136767,
+          "motor_torque": 30.76496104737,
+          "normal_load_estimate": 467.909801673889,
+          "position": "(209.7608, 300.1276)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.00157655131002167,
+          "track_speed": 45.638654951202,
+          "velocity": "(45.55172, 0.975106)"
+        },
+        "reversed": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.30842971801758,
+          "mean_pressure_estimate": 16.804520006395,
+          "motor_torque": -1100,
+          "normal_load_estimate": 483.970176184177,
+          "position": "(230.086, 300.3656)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.437779145961074,
+          "track_speed": -8.07279569133181,
+          "velocity": "(-4.950126, 0.371136)"
+        },
+        "forward_distance_cells": 109.760772705078,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 44,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_overlap_displaced": 0,
+        "material_cell_changes_from_settled_start": 0,
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 2.352,
+          "p50": 0.993,
+          "p95": 1.181,
+          "p99": 1.276
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 1.142309,
+          "p50": 0.080111,
+          "p95": 0.277201,
+          "p99": 0.328679
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.107,
+          "p50": 0.043,
+          "p95": 0.064,
+          "p99": 0.082
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.163,
+          "p50": 0.062,
+          "p95": 0.075,
+          "p99": 0.149
+        },
+        "hard_collider_count": 18,
+        "body_count": 1,
+        "joint_count": 0,
+        "fault": ""
+      },
+      {
+        "case": "loading_ballast",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "actual_added_ballast": 4,
+        "loading_action": {},
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 1092,
+          "gravity_multiplier": 1,
+          "inertia": 545.380920410156,
+          "mass": 7,
+          "mean_compression": 5.21670532226562,
+          "mean_pressure_estimate": 37.864703906907,
+          "motor_torque": 0,
+          "normal_load_estimate": 1090.50347251892,
+          "position": "(100.0, 303.2167)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 1.23793825634979e-7,
+          "track_speed": 2.52978608223408e-7,
+          "velocity": "(-0.0, 0.973468)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 1092,
+          "gravity_multiplier": 1,
+          "inertia": 545.380920410156,
+          "mass": 7,
+          "mean_compression": 5.26243364810944,
+          "mean_pressure_estimate": 38.2894176319242,
+          "motor_torque": 238.659649733625,
+          "normal_load_estimate": 1102.73522779942,
+          "position": "(166.8603, 303.439)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.0189133621582493,
+          "track_speed": 43.2511533831113,
+          "velocity": "(43.24329, 0.910411)"
+        },
+        "reversed": {
+          "contact_count": 4,
+          "effective_weight": 1092,
+          "gravity_multiplier": 1,
+          "inertia": 545.380920410156,
+          "mass": 7,
+          "mean_compression": 4.95993602275848,
+          "mean_pressure_estimate": 33.8402340577708,
+          "motor_torque": -1100,
+          "normal_load_estimate": 974.5987408638,
+          "position": "(195.3814, 303.6084)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.0844060835567994,
+          "track_speed": 6.7265726929421,
+          "velocity": "(11.74154, -0.427433)"
+        },
+        "forward_distance_cells": 66.8602905273438,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 2,
+          "collected": 0,
+          "moved": 76,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_overlap_displaced": 3,
+        "material_cell_changes_from_settled_start": 4,
+        "final_surface": {
+          "depressed_columns": 2,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 1,
+          "maximum_depression_cells": 1,
+          "raised_columns": 2,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 2.155,
+          "p50": 1.009,
+          "p95": 1.244,
+          "p99": 1.315
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 1.075973,
+          "p50": 0.081273,
+          "p95": 0.310845,
+          "p99": 0.34055
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.1,
+          "p50": 0.05,
+          "p95": 0.063,
+          "p99": 0.08
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.181,
+          "p50": 0.061,
+          "p95": 0.092,
+          "p99": 0.159
+        },
+        "hard_collider_count": 18,
+        "body_count": 1,
+        "joint_count": 0,
+        "fault": ""
+      },
+      {
+        "case": "loading_mammoth",
+        "vehicle_id": "mammoth",
+        "ticks": 420,
+        "actual_added_ballast": 0,
+        "loading_action": {},
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 1872,
+          "gravity_multiplier": 1,
+          "inertia": 3856,
+          "mass": 12,
+          "mean_compression": 3.23507690429688,
+          "mean_pressure_estimate": 43.3251773163124,
+          "motor_torque": 0,
+          "normal_load_estimate": 1871.6476600647,
+          "position": "(100.0, 295.2351)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 2.34894372581682e-8,
+          "track_speed": -8.19857418068891e-8,
+          "velocity": "(0.0, 0.975132)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 1872,
+          "gravity_multiplier": 1,
+          "inertia": 3856,
+          "mass": 12,
+          "mean_compression": 3.2352466583252,
+          "mean_pressure_estimate": 43.3252217791699,
+          "motor_torque": 93.9476799508787,
+          "normal_load_estimate": 1871.64958086014,
+          "position": "(170.9113, 295.2353)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.00258946040703261,
+          "track_speed": 28.738331593703,
+          "velocity": "(28.65083, 0.974275)"
+        },
+        "reversed": {
+          "contact_count": 4,
+          "effective_weight": 1872,
+          "gravity_multiplier": 1,
+          "inertia": 3856,
+          "mass": 12,
+          "mean_compression": 3.26159501075745,
+          "mean_pressure_estimate": 41.8151394426823,
+          "motor_torque": -4600,
+          "normal_load_estimate": 1806.41402392387,
+          "position": "(180.3647, 295.2912)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.335093592835339,
+          "track_speed": -12.1190920154878,
+          "velocity": "(-8.662038, 0.267721)"
+        },
+        "forward_distance_cells": 70.9112548828125,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 60,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_overlap_displaced": 0,
+        "material_cell_changes_from_settled_start": 0,
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 2.554,
+          "p50": 1.233,
+          "p95": 1.454,
+          "p99": 2.025
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 1.267434,
+          "p50": 0.154691,
+          "p95": 0.307698,
+          "p99": 0.352593
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.144,
+          "p50": 0.058,
+          "p95": 0.069,
+          "p99": 0.085
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.216,
+          "p50": 0.062,
+          "p95": 0.1,
+          "p99": 0.164
+        },
+        "hard_collider_count": 18,
+        "body_count": 1,
+        "joint_count": 0,
+        "fault": ""
+      },
+      {
+        "case": "repeated_granular_traverse",
+        "ticks": 1020,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 160,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_overlap_displaced": 0,
+        "final_cell_changes_after120_braking_ticks": 2,
+        "final_surface": {
+          "depressed_columns": 1,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 1,
+          "maximum_depression_cells": 1,
+          "raised_columns": 1,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "phases": [
+          {
+            "direction": 1,
+            "ticks": 180,
+            "distance_cells": 109.760772705078,
+            "grain_transfer_events": 16,
+            "cell_changes_from_previous_phase": 0,
+            "finish": {
+              "contact_count": 4,
+              "effective_weight": 468,
+              "gravity_multiplier": 1,
+              "inertia": 425,
+              "mass": 3,
+              "mean_compression": 2.12751817703247,
+              "mean_pressure_estimate": 16.2468681136767,
+              "motor_torque": 30.76496104737,
+              "normal_load_estimate": 467.909801673889,
+              "position": "(209.7608, 300.1276)",
+              "pressure_units": "model force per 2D contact length; not Pa",
+              "slip_ratio": 0.00157655131002167,
+              "track_speed": 45.638654951202,
+              "velocity": "(45.55172, 0.975106)"
+            },
+            "surface": {
+              "depressed_columns": 0,
+              "initial_surface_y": 312,
+              "maximum_accumulation_cells": 0,
+              "maximum_depression_cells": 0,
+              "raised_columns": 0,
+              "x_first": 64,
+              "x_last_exclusive": 300
+            }
+          },
+          {
+            "direction": -1,
+            "ticks": 180,
+            "distance_cells": -49.8585205078125,
+            "grain_transfer_events": 40,
+            "cell_changes_from_previous_phase": 0,
+            "finish": {
+              "contact_count": 4,
+              "effective_weight": 468,
+              "gravity_multiplier": 1,
+              "inertia": 425,
+              "mass": 3,
+              "mean_compression": 2.12735366821289,
+              "mean_pressure_estimate": 16.2478679898712,
+              "motor_torque": -21.3364133612843,
+              "normal_load_estimate": 467.938598108292,
+              "position": "(159.9023, 300.1274)",
+              "pressure_units": "model force per 2D contact length; not Pa",
+              "slip_ratio": 0.0007430567660992,
+              "track_speed": -45.7493929581029,
+              "velocity": "(-45.80725, 0.976212)"
+            },
+            "surface": {
+              "depressed_columns": 0,
+              "initial_surface_y": 312,
+              "maximum_accumulation_cells": 0,
+              "maximum_depression_cells": 0,
+              "raised_columns": 0,
+              "x_first": 64,
+              "x_last_exclusive": 300
+            }
+          },
+          {
+            "direction": 1,
+            "ticks": 180,
+            "distance_cells": 22.6082153320312,
+            "grain_transfer_events": 64,
+            "cell_changes_from_previous_phase": 2,
+            "finish": {
+              "contact_count": 4,
+              "effective_weight": 468,
+              "gravity_multiplier": 1,
+              "inertia": 425,
+              "mass": 3,
+              "mean_compression": 2.01677775382996,
+              "mean_pressure_estimate": 15.3388915699389,
+              "motor_torque": 306.408499014218,
+              "normal_load_estimate": 441.760077214241,
+              "position": "(182.5105, 300.0199)",
+              "pressure_units": "model force per 2D contact length; not Pa",
+              "slip_ratio": 0.0128440911577247,
+              "track_speed": 42.7774289550719,
+              "velocity": "(43.4885, 0.992693)"
+            },
+            "surface": {
+              "depressed_columns": 1,
+              "initial_surface_y": 312,
+              "maximum_accumulation_cells": 1,
+              "maximum_depression_cells": 1,
+              "raised_columns": 1,
+              "x_first": 64,
+              "x_last_exclusive": 300
+            }
+          },
+          {
+            "direction": -1,
+            "ticks": 180,
+            "distance_cells": -50.96484375,
+            "grain_transfer_events": 40,
+            "cell_changes_from_previous_phase": 0,
+            "finish": {
+              "contact_count": 4,
+              "effective_weight": 468,
+              "gravity_multiplier": 1,
+              "inertia": 425,
+              "mass": 3,
+              "mean_compression": 2.11212825775146,
+              "mean_pressure_estimate": 16.2718558087945,
+              "motor_torque": -65.368944541417,
+              "normal_load_estimate": 468.629447293282,
+              "position": "(131.5456, 300.1137)",
+              "pressure_units": "model force per 2D contact length; not Pa",
+              "slip_ratio": 0.00370166161702718,
+              "track_speed": -45.2581154477223,
+              "velocity": "(-44.93789, 1.067076)"
+            },
+            "surface": {
+              "depressed_columns": 1,
+              "initial_surface_y": 312,
+              "maximum_accumulation_cells": 1,
+              "maximum_depression_cells": 1,
+              "raised_columns": 1,
+              "x_first": 64,
+              "x_last_exclusive": 300
+            }
+          }
+        ],
+        "step_ms": {
+          "count": 1020,
+          "maximum": 2.154,
+          "p50": 1.021,
+          "p95": 1.193,
+          "p99": 1.381
+        },
+        "native_ms": {
+          "count": 1020,
+          "maximum": 1.128703,
+          "p50": 0.153919,
+          "p95": 0.209364,
+          "p99": 0.326744
+        },
+        "physics_ms": {
+          "count": 1020,
+          "maximum": 0.127,
+          "p50": 0.057,
+          "p95": 0.07,
+          "p99": 0.082
+        },
+        "material_ms": {
+          "count": 1020,
+          "maximum": 0.236,
+          "p50": 0.063,
+          "p95": 0.089,
+          "p99": 0.159
+        },
+        "hard_collider_count": 18,
+        "body_count": 1,
+        "joint_count": 0,
+        "fault": ""
+      }
+    ]
+  },
+  "native": {
+    "job_id": 142276860360,
+    "release_checks": 4328,
+    "asan_ubsan_checks": 4328,
+    "core_tests": 192,
+    "pure_hydromechanics_checks": 117,
+    "sustained": {
+      "ticks": 3600,
+      "transfers": 1477,
+      "conserved_sand_cells": 3000,
+      "allocated_chunks": 2,
+      "release_seconds": 0.670402,
+      "release_steps_per_second": 5369.91,
+      "asan_ubsan_seconds": 6.91711,
+      "asan_ubsan_steps_per_second": 520.448
+    }
+  },
+  "qualification": {
+    "owner_physically_qualified": false,
+    "windows_loading_result": "passed",
+    "complete_source4_linux_qualifier": "failed",
+    "complete_source4_linux_failures": [
+      "offscreen machine settles on actual remote terrain",
+      "deployed_then_support_removed: loaded foot experiences actual contact loss"
+    ],
+    "runtime_subsystem": {
+      "checks": 188,
+      "semantic_ticks": 13448,
+      "wall_seconds": 68.356042,
+      "failures": [
+        "offscreen machine settles on actual remote terrain"
+      ]
+    },
+    "complete_source4_windows_qualifier": "failed",
+    "complete_source4_windows_failures": [
+      "offscreen machine settles on actual remote terrain",
+      "deployed_then_support_removed: loaded foot experiences actual contact loss"
+    ],
+    "packaging": "sealing and independent extraction skipped because the complete source qualifier failed"
+  },
+  "interpretation": [
+    "The measured loading changes are actual suspension impulses and body mass/inertia changes in the shared native/Rapier runtime.",
+    "Pressure is model force divided by two-dimensional contact length, not pascals or calibrated ground pressure.",
+    "Pump and Unweight retain inertial mass and inertia; simultaneous inputs restore neutral effective gravity.",
+    "Unweight reduces available traction here: forward travel is lower and slip-driven grain transfer is higher than normal. This does not establish automatic recovery.",
+    "The six loading cases conserve 4064 native Sand cells each, including displacement induced by real overlap and bounded track tools.",
+    "After four alternating traversals and 120 braking ticks, two occupancy cells differ: one one-cell depression and one one-cell accumulation. Most disturbances resettle.",
+    "This is a modest persistent redistribution witness. There is no calibrated sinkage, pressure-yield or compaction constitutive law.",
+    "MAMMOTH actual forward travel, increased inertia and ground loading are exercised; vehicle configurations have different dimensions and suspension stiffness.",
+    "Timing is hosted semantic native/physics work, not rendered FPS or owner hardware qualification.",
+    "The recorded Linux and Windows loading configuration, load, travel, transfer count and final occupancy summaries match in this fixture; that observation does not establish general cross-platform determinism."
+  ],
+  "windows": {
+    "job_id": 142287826837,
+    "checks": 81,
+    "failures": [],
+    "semantic_ticks": 3540,
+    "wall_seconds": 3.069707,
+    "cases": [
+      {
+        "case": "loading_normal",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.12759399414063,
+          "mean_pressure_estimate": 16.2469539509879,
+          "motor_torque": 0,
+          "normal_load_estimate": 467.912273788452,
+          "position": "(100.0, 300.1276)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 3.53972102260716e-14,
+          "track_speed": -1.90945121118418e-10,
+          "velocity": "(-0.0, 0.974733)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.12751817703247,
+          "mean_pressure_estimate": 16.2468681136767,
+          "motor_torque": 30.76496104737,
+          "normal_load_estimate": 467.909801673889,
+          "position": "(209.7608, 300.1276)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.00157655131002167,
+          "track_speed": 45.638654951202,
+          "velocity": "(45.55172, 0.975106)"
+        },
+        "forward_distance_cells": 109.760772705078,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 44,
+          "released": 0,
+          "unsupported": 0
+        },
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 1.685,
+          "p50": 0.74,
+          "p95": 0.858,
+          "p99": 0.923
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 0.5577,
+          "p50": 0.0438,
+          "p95": 0.1483,
+          "p99": 0.172
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.213,
+          "p50": 0.05,
+          "p95": 0.066,
+          "p99": 0.079
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.184,
+          "p50": 0.052,
+          "p95": 0.061,
+          "p99": 0.128
+        },
+        "fault": ""
+      },
+      {
+        "case": "loading_pump",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 936,
+          "gravity_multiplier": 2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 4.25521850585938,
+          "mean_pressure_estimate": 32.4939076105754,
+          "motor_torque": 0,
+          "normal_load_estimate": 935.82453918457,
+          "position": "(100.0, 302.2552)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 3.00272938416388e-14,
+          "track_speed": 1.61953837803653e-10,
+          "velocity": "(0.0, 1.949312)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 936,
+          "gravity_multiplier": 2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 4.25494432449341,
+          "mean_pressure_estimate": 32.4939598888159,
+          "motor_torque": 29.4062184383677,
+          "normal_load_estimate": 935.826044797897,
+          "position": "(204.868, 302.255)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.00147005961210161,
+          "track_speed": 45.6542392933622,
+          "velocity": "(45.58191, 1.950734)"
+        },
+        "forward_distance_cells": 104.868041992188,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 52,
+          "released": 0,
+          "unsupported": 0
+        },
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 1.363,
+          "p50": 0.746,
+          "p95": 0.885,
+          "p99": 1.058
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 0.5544,
+          "p50": 0.0438,
+          "p95": 0.1556,
+          "p99": 0.1822
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.12,
+          "p50": 0.052,
+          "p95": 0.067,
+          "p99": 0.08
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.151,
+          "p50": 0.053,
+          "p95": 0.074,
+          "p99": 0.131
+        },
+        "fault": ""
+      },
+      {
+        "case": "loading_unweight",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 93.6,
+          "gravity_multiplier": 0.2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 0.425537109375,
+          "mean_pressure_estimate": 3.24936984065506,
+          "motor_torque": 0,
+          "normal_load_estimate": 93.5818514108658,
+          "position": "(100.0, 298.4255)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 1.13161240760346e-9,
+          "track_speed": -7.98488307492943e-9,
+          "velocity": "(0.0, 0.194843)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 93.6,
+          "gravity_multiplier": 0.2,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 0.175727844238281,
+          "mean_pressure_estimate": 2.26153378147218,
+          "motor_torque": 206.867245707752,
+          "normal_load_estimate": 65.1321729063988,
+          "position": "(125.6135, 298.1876)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.711781698363397,
+          "track_speed": 43.6269608732543,
+          "velocity": "(11.88592, 0.903399)"
+        },
+        "forward_distance_cells": 25.613525390625,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 155,
+          "released": 0,
+          "unsupported": 0
+        },
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 1.309,
+          "p50": 0.754,
+          "p95": 0.888,
+          "p99": 0.92
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 0.537,
+          "p50": 0.0457,
+          "p95": 0.1585,
+          "p99": 0.1738
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.106,
+          "p50": 0.05,
+          "p95": 0.065,
+          "p99": 0.078
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.156,
+          "p50": 0.052,
+          "p95": 0.125,
+          "p99": 0.135
+        },
+        "fault": ""
+      },
+      {
+        "case": "loading_simultaneous",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.12759399414063,
+          "mean_pressure_estimate": 16.2469539509879,
+          "motor_torque": 0,
+          "normal_load_estimate": 467.912273788452,
+          "position": "(100.0, 300.1276)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 3.53972102260716e-14,
+          "track_speed": -1.90945121118418e-10,
+          "velocity": "(-0.0, 0.974733)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 468,
+          "gravity_multiplier": 1,
+          "inertia": 425,
+          "mass": 3,
+          "mean_compression": 2.12751817703247,
+          "mean_pressure_estimate": 16.2468681136767,
+          "motor_torque": 30.76496104737,
+          "normal_load_estimate": 467.909801673889,
+          "position": "(209.7608, 300.1276)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.00157655131002167,
+          "track_speed": 45.638654951202,
+          "velocity": "(45.55172, 0.975106)"
+        },
+        "forward_distance_cells": 109.760772705078,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 44,
+          "released": 0,
+          "unsupported": 0
+        },
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 1.456,
+          "p50": 0.73,
+          "p95": 0.883,
+          "p99": 0.926
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 0.577,
+          "p50": 0.0437,
+          "p95": 0.1514,
+          "p99": 0.1842
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.128,
+          "p50": 0.049,
+          "p95": 0.066,
+          "p99": 0.081
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.156,
+          "p50": 0.052,
+          "p95": 0.065,
+          "p99": 0.137
+        },
+        "fault": ""
+      },
+      {
+        "case": "loading_ballast",
+        "vehicle_id": "scout",
+        "ticks": 420,
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 1092,
+          "gravity_multiplier": 1,
+          "inertia": 545.380920410156,
+          "mass": 7,
+          "mean_compression": 5.21670532226563,
+          "mean_pressure_estimate": 37.864703906907,
+          "motor_torque": 0,
+          "normal_load_estimate": 1090.50347251892,
+          "position": "(100.0, 303.2167)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 1.23793825634979e-7,
+          "track_speed": 2.52978608223408e-7,
+          "velocity": "(-0.0, 0.973468)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 1092,
+          "gravity_multiplier": 1,
+          "inertia": 545.380920410156,
+          "mass": 7,
+          "mean_compression": 5.26243364810944,
+          "mean_pressure_estimate": 38.2894176319242,
+          "motor_torque": 238.659649733625,
+          "normal_load_estimate": 1102.73522779942,
+          "position": "(166.8603, 303.439)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.0189133621582493,
+          "track_speed": 43.2511533831113,
+          "velocity": "(43.24329, 0.910411)"
+        },
+        "forward_distance_cells": 66.8602905273438,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 2,
+          "collected": 0,
+          "moved": 76,
+          "released": 0,
+          "unsupported": 0
+        },
+        "final_surface": {
+          "depressed_columns": 2,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 1,
+          "maximum_depression_cells": 1,
+          "raised_columns": 2,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 1.356,
+          "p50": 0.773,
+          "p95": 0.912,
+          "p99": 1.127
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 0.5518,
+          "p50": 0.0446,
+          "p95": 0.1586,
+          "p99": 0.1895
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.122,
+          "p50": 0.051,
+          "p95": 0.07,
+          "p99": 0.084
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.158,
+          "p50": 0.053,
+          "p95": 0.089,
+          "p99": 0.131
+        },
+        "fault": ""
+      },
+      {
+        "case": "loading_mammoth",
+        "vehicle_id": "mammoth",
+        "ticks": 420,
+        "rest": {
+          "contact_count": 4,
+          "effective_weight": 1872,
+          "gravity_multiplier": 1,
+          "inertia": 3856,
+          "mass": 12,
+          "mean_compression": 3.23507690429688,
+          "mean_pressure_estimate": 43.3251773163124,
+          "motor_torque": 0,
+          "normal_load_estimate": 1871.6476600647,
+          "position": "(100.0, 295.2351)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 2.34894372581682e-8,
+          "track_speed": -8.19857418068891e-8,
+          "velocity": "(0.0, 0.975132)"
+        },
+        "driven": {
+          "contact_count": 4,
+          "effective_weight": 1872,
+          "gravity_multiplier": 1,
+          "inertia": 3856,
+          "mass": 12,
+          "mean_compression": 3.2352466583252,
+          "mean_pressure_estimate": 43.3252217791699,
+          "motor_torque": 93.9476799508787,
+          "normal_load_estimate": 1871.64958086014,
+          "position": "(170.9113, 295.2353)",
+          "pressure_units": "model force per 2D contact length; not Pa",
+          "slip_ratio": 0.00258946040703261,
+          "track_speed": 28.738331593703,
+          "velocity": "(28.65083, 0.974275)"
+        },
+        "forward_distance_cells": 70.9112548828125,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 60,
+          "released": 0,
+          "unsupported": 0
+        },
+        "final_surface": {
+          "depressed_columns": 0,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 0,
+          "maximum_depression_cells": 0,
+          "raised_columns": 0,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 420,
+          "maximum": 1.437,
+          "p50": 0.873,
+          "p95": 1.002,
+          "p99": 1.083
+        },
+        "native_ms": {
+          "count": 420,
+          "maximum": 0.5536,
+          "p50": 0.0845,
+          "p95": 0.1579,
+          "p99": 0.1852
+        },
+        "physics_ms": {
+          "count": 420,
+          "maximum": 0.112,
+          "p50": 0.052,
+          "p95": 0.064,
+          "p99": 0.077
+        },
+        "material_ms": {
+          "count": 420,
+          "maximum": 0.169,
+          "p50": 0.053,
+          "p95": 0.074,
+          "p99": 0.131
+        },
+        "fault": ""
+      },
+      {
+        "case": "repeated_granular_traverse",
+        "ticks": 1020,
+        "total_sand_initial_and_final": 4064,
+        "transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 160,
+          "released": 0,
+          "unsupported": 0
+        },
+        "final_cell_changes_after120_braking_ticks": 2,
+        "final_surface": {
+          "depressed_columns": 1,
+          "initial_surface_y": 312,
+          "maximum_accumulation_cells": 1,
+          "maximum_depression_cells": 1,
+          "raised_columns": 1,
+          "x_first": 64,
+          "x_last_exclusive": 300
+        },
+        "step_ms": {
+          "count": 1020,
+          "maximum": 1.321,
+          "p50": 0.765,
+          "p95": 0.86,
+          "p99": 0.948
+        },
+        "native_ms": {
+          "count": 1020,
+          "maximum": 0.5366,
+          "p50": 0.0829,
+          "p95": 0.1129,
+          "p99": 0.1612
+        },
+        "physics_ms": {
+          "count": 1020,
+          "maximum": 0.105,
+          "p50": 0.051,
+          "p95": 0.067,
+          "p99": 0.077
+        },
+        "material_ms": {
+          "count": 1020,
+          "maximum": 0.159,
+          "p50": 0.054,
+          "p95": 0.075,
+          "p99": 0.13
+        },
+        "fault": ""
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 15437791702,
+      "name": "pixeltanks-windows-source-3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403-46539914702-1",
+      "sha256": "4e91fc97dc7092cf5fb6ae4de2c60c2e9abbea7acfe487481fcc670c7fdc5651",
+      "bytes": 4821088,
+      "expires_at": "2027-02-28T23:48:55Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46539914702/artifacts/15437791702"
+    },
+    {
+      "id": 15437168412,
+      "name": "pixeltanks-linux-3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403-46539914702-1",
+      "sha256": "61e7dc4850668ba0a05368a2df7a33affb94b1c1c0bcde187b7d0b1b730be603",
+      "bytes": 4049198,
+      "expires_at": "2027-02-28T23:48:55Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46539914702/artifacts/15437168412"
+    },
+    {
+      "id": 15436912928,
+      "name": "pixeltanks-windows-runtime-3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403-46539914702-1",
+      "sha256": "d95e8d305bf77dff9b62b39b877bf1d973aef5c3e93efb11b4ee202c9b781dda",
+      "bytes": 2597657,
+      "expires_at": "2027-02-28T23:48:55Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46539914702/artifacts/15436912928"
+    },
+    {
+      "id": 15436078315,
+      "name": "pixeltanks-native-3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403-46539914702-1",
+      "sha256": "e092d59cc9dc85b8a0f801ac3d77b9aaedfa275f995335773359ea175793bd4b",
+      "bytes": 25457,
+      "expires_at": "2027-02-28T23:48:55Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46539914702/artifacts/15436078315"
+    }
+  ]
+}

@@ -37,7 +37,9 @@ var _message: String = ""
 var _closed: bool = false
 var _tuning: Dictionary = {}
 var _smoke_frames: int = 0
+var _smoke_persistence: String = ""
 var _trace: Control
+var _trace_mode: OptionButton
 var _definition_dialog: Window
 var _definition_text: CodeEdit
 var _definition_status: Label
@@ -53,7 +55,13 @@ func _ready() -> void:
 		if "--pixeltanks-smoke" in OS.get_cmdline_user_args(): get_tree().quit(1)
 		return
 	print("PIXELTANKS_WORKSHOP_READY")
+	print("PIXELTANKS_USER_DATA_DIR: "+OS.get_user_data_dir())
 	if "--pixeltanks-smoke" in OS.get_cmdline_user_args():
+		if "--pixeltanks-save-on-smoke" in OS.get_cmdline_user_args(): _smoke_persistence = "create"
+		elif "--pixeltanks-reopen-on-smoke" in OS.get_cmdline_user_args(): _smoke_persistence = "reopen"
+		if not _smoke_persistence.is_empty() and not _prepare_smoke_continuation():
+			get_tree().quit(1)
+			return
 		_smoke_frames = 120
 		runtime.set_paused(false)
 
@@ -165,17 +173,19 @@ func _build_ui() -> void:
 	split.add_child(side)
 	_label(side,"PHYSICS LAB",19)
 	_telemetry = RichTextLabel.new()
-	_telemetry.custom_minimum_size = Vector2(300,300)
+	_telemetry.custom_minimum_size = Vector2(300,260)
 	_telemetry.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_telemetry.bbcode_enabled = true
 	side.add_child(_telemetry)
+	_trace_mode = _picker(side,["Speed and track","Slip","Suspension","Motor and actuators","Winch load","Step timings"])
+	_trace_mode.item_selected.connect(func(_index: int) -> void: _trace.queue_redraw())
 	_trace = Control.new()
-	_trace.custom_minimum_size = Vector2(300,72)
+	_trace.custom_minimum_size = Vector2(300,88)
 	_trace.draw.connect(_draw_trace)
 	side.add_child(_trace)
 
 	_label(side,"Parameters apply on rebuild",14)
-	for item: Array in [["chassis_mass","Mass",0.25,80.0,0.25],["spring_stiffness","Spring",5.0,1000.0,5.0],
+	for item: Array in [["chassis_mass","Chassis mass",0.25,80.0,0.25],["spring_stiffness","Spring",5.0,1000.0,5.0],
 			["spring_damping","Damping",0.0,80.0,1.0],["drive_torque","Motor torque",1.0,8000.0,50.0],
 			["target_speed","Track target",2.0,120.0,1.0]]:
 		var line := HBoxContainer.new()
@@ -267,7 +277,7 @@ func _load() -> void:
 		_canvas.texture = runtime.viewport.get_texture()
 		_camera_center = runtime.observation().position
 		_sync_definition_controls()
-		_message = "Reopened paused. Native material/cargo and mechanical poses retained; recovery tether released."
+		_message = "Reopened paused. Native material/cargo and mechanical poses retained; recovery tethers and lifting hooks released."
 	else: _message = str(result.get("reason","Load failed."))
 
 func _export() -> void:
@@ -345,6 +355,9 @@ func _physics_process(_delta: float) -> void:
 	if _slow_credit < 1.0: return
 	_slow_credit -= 1.0
 	var action: Dictionary = _experiment_action() if _experiment_tick >= 0 else _input_state()
+	if _smoke_persistence=="create":
+		action = {"drive":0.3 if runtime.tick<70 else 0.0,"ballast":runtime.tick==30,
+			"drop_weight":runtime.tick==90,"brake":runtime.tick>=70}
 	runtime.step(action)
 	if _experiment_tick >= 0:
 		_experiment_tick += 1
@@ -355,6 +368,9 @@ func _physics_process(_delta: float) -> void:
 	if _smoke_frames > 0:
 		_smoke_frames -= 1
 		if _smoke_frames == 0:
+			if _smoke_persistence=="create" and not _write_smoke_continuation():
+				get_tree().quit(1)
+				return
 			print("PIXELTANKS_OWNER_LAUNCH_COMPLETE: "+str(runtime.tick))
 			get_tree().quit(1 if runtime.failed else 0)
 
@@ -378,6 +394,10 @@ func _process(delta: float) -> void:
 	if _fleet_picker.item_count!=state.fleet.size():
 		_fleet_picker.clear()
 		for member: Dictionary in state.fleet: _fleet_picker.add_item("%d · %s" % [member.id,member.name])
+	for index: int in range(state.fleet.size()):
+		var member: Dictionary = state.fleet[index]
+		var caption: String = "%d · %s" % [member.id,member.name]
+		if _fleet_picker.get_item_text(index)!=caption: _fleet_picker.set_item_text(index,caption)
 	_fleet_picker.select(int(state.selected_vehicle))
 	var v: Dictionary = state.vehicle
 	var e: Dictionary = state.equipment
@@ -399,18 +419,59 @@ func _process(delta: float) -> void:
 
 func _draw_trace() -> void:
 	_trace.draw_rect(Rect2(Vector2.ZERO,_trace.size),Color("#182c37"))
-	_trace.draw_string(ThemeDB.fallback_font,Vector2(6,13),"600 steps · speed / slip",HORIZONTAL_ALIGNMENT_LEFT,280,10,Color("#b4ced2"))
-	if runtime == null or runtime.history.size() < 2: return
-	var speed := PackedVector2Array()
-	var slip := PackedVector2Array()
-	for i: int in range(runtime.history.size()):
-		var sample: Dictionary = runtime.history[i]
-		var x: float = 4.0+float(i)/maxi(1,runtime.history.size()-1)*(_trace.size.x-8.0)
-		var velocity: Vector2 = sample.get("velocity",Vector2.ZERO)
-		speed.append(Vector2(x,65.0-clampf(velocity.length()/80.0,0.0,1.0)*45.0))
-		slip.append(Vector2(x,65.0-clampf(absf(float(sample.get("slip",0.0))),0.0,1.0)*45.0))
-	_trace.draw_polyline(speed,Color("#f6cd66"),1.0)
-	_trace.draw_polyline(slip,Color("#72c5d2"),1.0)
+	var mode: int = _trace_mode.selected if is_instance_valid(_trace_mode) else 0
+	var fields: Array[String] = ["speed","track_speed"]
+	var labels: Array[String] = ["chassis","track model"]
+	var units: String = "cells/s"
+	match mode:
+		1:
+			fields = ["slip"]
+			labels = ["slip model"]
+			units = "ratio"
+		2:
+			fields = ["compression","ride"]
+			labels = ["compression model","ride target"]
+			units = "cells"
+		3:
+			fields = ["drive_torque","actuator_effort"]
+			labels = ["drive","actuator sum |effort|"]
+			units = "model torque"
+		4:
+			fields = ["winch"]
+			labels = ["tension model"]
+			units = "model force"
+		5:
+			fields = ["step_ms","native_ms","physics_ms"]
+			labels = ["total","native","Rapier"]
+			units = "ms"
+	if runtime == null or runtime.history.size()<2:
+		_trace.draw_string(ThemeDB.fallback_font,Vector2(6,13),"Up to 600 semantic steps · "+units,HORIZONTAL_ALIGNMENT_LEFT,290,11,Color("#b4ced2"))
+		return
+	var scale_value: float = 0.001
+	var signed_values: bool = false
+	for sample: Dictionary in runtime.history:
+		for field: String in fields:
+			var value: float = float(sample.get(field,0.0))
+			scale_value = maxf(scale_value,absf(value))
+			if value<0.0: signed_values = true
+	var top: float = 31.0
+	var bottom: float = _trace.size.y-5.0
+	var zero: float = (top+bottom)*0.5 if signed_values else bottom
+	var height: float = (bottom-top)*0.5 if signed_values else bottom-top
+	_trace.draw_line(Vector2(4,zero),Vector2(_trace.size.x-4,zero),Color("#3e5861"))
+	_trace.draw_string(ThemeDB.fallback_font,Vector2(6,12),"%d steps · %s · %s%.2f" % [
+		runtime.history.size(),units,"±" if signed_values else "0…",scale_value],HORIZONTAL_ALIGNMENT_LEFT,290,10,Color("#b4ced2"))
+	var palette: Array[Color] = [Color("#f6cd66"),Color("#72c5d2"),Color("#d7a0d4")]
+	var legend_x: float = 6.0
+	for series: int in range(fields.size()):
+		var points := PackedVector2Array()
+		for index: int in range(runtime.history.size()):
+			var sample: Dictionary = runtime.history[index]
+			var x: float = 4.0+float(index)/(runtime.history.size()-1)*(_trace.size.x-8.0)
+			points.append(Vector2(x,zero-float(sample.get(fields[series],0.0))/scale_value*height))
+		_trace.draw_polyline(points,palette[series],1.0)
+		_trace.draw_string(ThemeDB.fallback_font,Vector2(legend_x,25),labels[series],HORIZONTAL_ALIGNMENT_LEFT,165,11,palette[series])
+		legend_x += ThemeDB.fallback_font.get_string_size(labels[series],HORIZONTAL_ALIGNMENT_LEFT,-1,11).x+12.0
 
 func _content_rect() -> Rect2:
 	var scale_factor: float = minf(_canvas.size.x/960.0,_canvas.size.y/540.0)
@@ -642,3 +703,68 @@ func _read_definition(path: String) -> void:
 	_definition_text.text = file.get_as_text()
 	file.close()
 	_definition_status.text = "Opened for review. Validate and build to apply."
+
+# Explicit packaged smoke probes preserve the owner's manual continuation.
+func _prepare_smoke_continuation() -> bool:
+	var expected: String = OS.get_environment("CYBERSAND_PIXELTANKS_PROFILE").replace("\\","/").to_lower()
+	var actual: String = OS.get_user_data_dir().replace("\\","/").to_lower()
+	if expected.is_empty() or not actual.begins_with(expected+"/"):
+		push_error("PixelTanks user data escaped the source-specific profile: "+actual)
+		return false
+	if _smoke_persistence!="reopen": return true
+	var receipt_path: String = "user://pixeltanks/evaluator-smoke.json"
+	if not FileAccess.file_exists(receipt_path):
+		push_error("Cold continuation receipt is absent.")
+		return false
+	var receipt: Variant = JSON.parse_string(FileAccess.get_file_as_string(receipt_path))
+	if not receipt is Dictionary or receipt.get("source","")!=OS.get_environment("CYBERSAND_SOURCE_REVISION") \
+		or not receipt.get("position",null) is Array:
+		push_error("Cold continuation source receipt differs.")
+		return false
+	var restored: Dictionary = Persistence.restore(runtime,"user://pixeltanks/evaluator-smoke.pxt")
+	if not bool(restored.get("ok",false)):
+		push_error("Cold continuation restore refused: "+str(restored.get("reason","unknown")))
+		return false
+	var state: Dictionary = runtime.capture_state()
+	var expected_pose: Array = receipt.get("position",[])
+	if not state.get("ok",false) or expected_pose.size()!=2 or runtime.tick!=int(receipt.get("tick",-1)) \
+		or Persistence._hash(state.native).hex_encode()!=str(receipt.get("native_sha256","")) \
+		or runtime.observation().body_count!=int(receipt.get("body_count",-1)) \
+		or runtime.observation().position.distance_to(Vector2(float(expected_pose[0]),float(expected_pose[1])))>0.01:
+		push_error("Cold continuation changed native state, tick or physical ownership.")
+		return false
+	_canvas.texture = runtime.viewport.get_texture()
+	_camera_center = runtime.observation().position
+	_sync_definition_controls()
+	print("PIXELTANKS_COLD_REOPEN_VERIFIED: "+JSON.stringify(receipt))
+	return true
+
+func _write_smoke_continuation() -> bool:
+	runtime.set_paused(true)
+	if not runtime.paint(Vector2i(125,290),2,4):
+		push_error("Cold continuation terrain authoring failed.")
+		return false
+	var saved: Dictionary = Persistence.save(runtime,"user://pixeltanks/evaluator-smoke.pxt")
+	var state: Dictionary = runtime.capture_state()
+	if not saved.get("ok",false) or not state.get("ok",false):
+		push_error("Cold continuation could not be saved.")
+		return false
+	var observation: Dictionary = runtime.observation()
+	if observation.body_count<2:
+		push_error("Cold continuation probe did not create its independent payload.")
+		return false
+	var receipt := {"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"tick":runtime.tick,
+		"position":[observation.position.x,observation.position.y],"body_count":observation.body_count,
+		"native_sha256":Persistence._hash(state.native).hex_encode(),"user_data":OS.get_user_data_dir(),
+		"payload_sha256":saved.sha256}
+	var file := FileAccess.open("user://pixeltanks/evaluator-smoke.json",FileAccess.WRITE)
+	if file==null:
+		push_error("Cold continuation receipt could not be written.")
+		return false
+	file.store_string(JSON.stringify(receipt))
+	file.flush()
+	var result: Error = file.get_error()
+	file.close()
+	if result!=OK: return false
+	print("PIXELTANKS_COLD_SAVE_COMPLETE: "+JSON.stringify(receipt))
+	return true

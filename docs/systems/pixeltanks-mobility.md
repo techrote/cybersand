@@ -25,23 +25,62 @@ Equipment and native material conservation have separate owners and witnesses.
 
 ## Architecture selection
 
-| Architecture | Chassis/wheel/link bodies | Joints | Role |
-| --- | ---: | ---: | --- |
-| sampled | 1 / 0 / 0 | 0 | Production default |
-| suspended_wheels | 1 / 4 / 0 | 4 suspension grooves | Advanced comparison; obstacle limits retained |
-| linked_tracks | 1 / 4 / 24 | 4 grooves + 24 pins | Laboratory physical belt |
+**Use sampled suspension for exploration.** The advanced and laboratory models
+are useful physical comparisons with measured obstacle limits. The table uses
+the same SCOUT chassis, four mount positions, 4.5-cell wheel radius, 1,100 shared
+torque budget and 46-cell/s commanded speed at source
+`797d72b4341bec2b1a8e122191d004664a9aba5e`.
+Full original fixture rows are retained in
+[track-architecture-comparison.json](../audits/2026-11-30-pixeltanks-genesis/track-architecture-comparison.json),
+from the source-matched
+[Linux](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142265941923)
+and [Windows](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142273091857)
+jobs. The bare-Rapier movement results shown agree across those two runs.
 
-Counts describe a four-wheel Scout before equipment or released payloads.
-They are constructed bodies and constraints, not estimates. Equipment, cargo
-and recovered independent objects add their actual ownership costs. Each
-physical part receives one native response owner in the host's flattened map;
-the ordinary Workbench eight-part rig admission is unchanged.
+| Same-fixture measure | Sampled suspension | Physical suspended wheels | Physical linked belt |
+| --- | ---: | ---: | ---: |
+| Intended role | Production | Advanced comparison | Laboratory |
+| Vehicle bodies / joints | 1 / 0 | 5 / 4 | 29 / 28 |
+| Full-drive response after 4 seconds: distance / final speed | 160.91 cells / 45.56 cells/s | 161.57 / 45.43 | 79.52 / 32.92 |
+| Signed speed after 3 seconds of braking | +0.000111 cells/s | -0.000065 cells/s | +0.778 cells/s |
+| Reverse distance over 4 seconds | -160.91 cells | -161.57 cells | -85.35 cells |
+| Six 4-cell stair risers, 12 driven seconds; clear if x >330 | Cleared; x=464.02 | Stopped; x=150.83 | Not cleared; x=167.71 |
+| 1:5 stepped slope, 12 driven seconds; clear if x >375 | Cleared; x=436.87 | Incomplete; x=366.49 | Not cleared; x=180.70 |
+| Contact observations at stair endpoint | 4 active support rays | 4 wheels; 5 reported points | 4 wheels; 31 reported points† |
+| Matched gap-crossing witness | Not measured | Not measured | Not measured |
+| Full 5,221-tick flat block: Linux / Windows wall time | 0.927 / 1.582 s | 1.134 / 1.897 s | 2.208 / 3.725 s |
+| Derived instrumented semantic ticks/s: Linux / Windows | 5,635 / 3,299 | 4,602 / 2,752 | 2,364 / 1,402 |
+| Relative block cost: Linux / Windows | 1.00 / 1.00 | 1.22 / 1.20 | 2.38 / 2.35 |
 
-The production selection is supported by measured flat traversal, braking,
-loading, stair and slope witnesses. The initial physical-wheel baseline stopped
-at a four-cell step with a 4.5-cell-radius wheel. That valid mechanical failure
-does not become a numerical failure or a claim that all architectures have
-equal obstacle capability. Historical noncompletion remains in the results.
+The physical-wheel slope case was still moving at 29.01 cells/s when its
+12-second driving window ended. Its noncompletion is a timed-course result,
+not evidence that this slope is mechanically impossible. Stair noncompletion
+is retained as a distinct observed limit. The sampled model omits physical
+wheel/link collision volumes, so its clearance is a reduced-contact-model
+result; it is not proof that an equivalently shaped physical belt will climb.
+
+† Wheel contact reports are capped at eight points per wheel. Linked-wheel
+reports include internal wheel/belt contact; 31 is not a total terrain-contact
+count. No comparable contact-continuity history or whole-solver contact count
+was retained. Contact impulses and solver joint reactions are also absent from
+this report. Initial acceleration curves, time to commanded speed, exact
+stopping distance/time, maximum practical steady speed and gap limits remain
+unmeasured here. The four-second drive result is the available acceleration
+witness, and the three-second residual speed is the available braking witness.
+
+The flat block contains settling, forward/reverse driving, braking, Pump and
+Unweight, plus a 3,600-tick sustained stability hold. Wall time includes
+controllers and instrumentation. These are fast-forward semantic simulation
+rates with native cells and rendering excluded, not rendered FPS or owner
+hardware predictions. The retained last-step timestamp is not a latency
+distribution. Ordinary UI callback/render measurements are a separate gate.
+
+Actual additional masses are retained: 3 game-mass for sampled SCOUT, 4.12 with
+four physical wheels, and 5.56 with 24 links. This compares complete configured
+architectures rather than normalizing total mass. Equipment and released
+payloads add their actual bodies and constraints. Each physical part receives
+one native response owner in the host's flattened map; ordinary Workbench's
+eight-part rig admission remains unchanged.
 
 ## Forces, suspension and traction
 
@@ -277,23 +316,9 @@ recorded zero chassis x drift for both architectures, with settled angular
 offsets below 0.00000003 radians; the physical belt retained a small measured
 0.00191-cell drift and 0.00927-radian angle.
 
-| Matched Scout measure | Sampled | Physical wheels | Linked belt |
-| --- | ---: | ---: | ---: |
-| Bodies / joints | 1 / 0 | 5 / 4 | 29 / 28 |
-| Forward distance over 240 driven ticks, cells | 160.908 | 161.575 | 79.521 |
-| Final forward speed, cells/s | 45.557 | 45.428 | 32.925 |
-| Speed after 180 braking ticks, cells/s | 0.000111 | -0.000065 | 0.778 |
-| Reverse distance over 240 ticks, cells | -160.908 | -161.571 | -85.346 |
-| Pump suspension sag, cells | 1.532 | 1.536 | 1.391 |
-| Unweight rise, cells | 2.757 | 2.764 | 2.701 |
-| Stair final x; target >330 | 464.019, clear | 150.826, stopped | 167.709, stopped |
-| Slope final x; target >375 | 436.866, clear | 366.491, incomplete | 180.695, stopped |
-| Flat-fixture wall seconds, including instrumentation | 0.883 | 1.096 | 2.328 |
-
-The physical belt was about 2.64 times the sampled fixture's wall cost in this
-one matched hosted block. This includes diagnostic observation and the rest of
-the apparatus; it is not an isolated solver benchmark, native cellular
-throughput, rendered frame rate, or owner-hardware prediction. A separate
+The complete historical three-way report remains in the evidence JSON. The
+owner-facing table above uses the later source3 matched run; the movement
+outcomes agree while host wall timings vary. The separate
 2,400-tick linked stress traveled 220.469 cells, kept all 29 bodies finite,
 reached 1.720 cells maximum pin separation, and reported no wheel centres
 outside the belt-loop heuristic. The mechanism remains a laboratory option

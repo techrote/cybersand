@@ -413,10 +413,13 @@ func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe
 			var spring: float = float(definition.spring_stiffness) * float(hit.support) * compression
 			var damping: float = -float(definition.spring_damping) * (3.0 if _brace else 1.0) * relative_velocity.dot(normal)
 			var load: float = clampf(spring + damping, 0.0, wheel_load_limit)
-			# Native bearing alone owns actual chassis penetration. This spring
-			# only supports the nonpenetrating suspension gap below the hull.
+			# Only admitted native granular bearing owns penetrating soft support.
+			# Hard support belongs to Rapier's unilateral collider reaction:
+			# springs must still extend after a hard landing bottoms the hull.
 			var hull_penetration: bool = str(hit.get("source", "")) == "cellular" and distance <= Vector2(definition.chassis_size).y * 0.5 - _mounts[index].y
-			if hull_penetration: load = 0.0
+			var native_bearing: bool = bool(hit.get("native_granular_bearing", false))
+			var bearing_suppressed: bool = hull_penetration and native_bearing
+			if bearing_suppressed: load = 0.0
 			var tangent := Vector2(-normal.y, normal.x)
 			if tangent.dot(pose.x) < 0.0: tangent = -tangent
 			var contact_speed: float = relative_velocity.dot(tangent)
@@ -437,6 +440,7 @@ func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe
 				"pressure_estimate": load / maxf(1.0, Vector2(definition.chassis_size).x * 0.72 / float(count)),
 				"displaceable": bool(hit.get("displaceable", false)),
 				"source": str(hit.get("source", "")), "hull_penetration": hull_penetration,
+				"native_granular_bearing": native_bearing, "native_bearing_suppressed": bearing_suppressed,
 				"dynamic_support": hit.get("reaction_body") is RigidBody2D}, true)
 		_wheel_rows[index] = row
 	# Every contact samples the same pre-command chassis state.

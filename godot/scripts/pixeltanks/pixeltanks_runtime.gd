@@ -312,10 +312,22 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		if not str(member.vehicle.fault).is_empty(): _fail(str(member.vehicle.fault))
 	_last_step_usec = Time.get_ticks_usec()-started
 	var state: Dictionary = observation()
+	var compression: float = 0.0
+	var suspension_samples: int = 0
+	for wheel: Dictionary in state.vehicle.get("wheels",[]):
+		compression += float(wheel.get("compression",0.0))
+		suspension_samples += 1
+	var actuator_effort: float = 0.0
+	for actuator: Dictionary in state.equipment.get("actuators",[]):
+		actuator_effort += absf(float(actuator.get("applied_torque",0.0)))
 	history.append({"tick":tick,"position":state.position,"velocity":state.velocity,
 		"step_ms":_last_step_usec/1000.0,"native_ms":state.native_ms,
 		"physics_ms":state.physics_ms,"contacts":state.vehicle.get("contact_count",0),
 		"slip":state.vehicle.get("slip_ratio",0.0),
+		"speed":state.velocity.x,"track_speed":state.vehicle.get("track_speed",0.0),
+		"compression":compression/maxi(1,suspension_samples),"ride":state.vehicle.get("ride_offset",0.0),
+		"drive_torque":state.vehicle.get("motor_torque",0.0),"actuator_effort":actuator_effort,
+		"angular_velocity":state.vehicle.get("angular_velocity",0.0),
 		"winch":state.equipment.get("tether",{}).get("tension",0.0)})
 	if history.size() > HISTORY_LIMIT: history.pop_front()
 	for member: Dictionary in fleet:

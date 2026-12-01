@@ -50,6 +50,7 @@ func _run() -> void:
 		workshop._open()
 		expect(runtime.active() and not runtime.failed,scenario.id+": actual canvas constructs")
 		if not runtime.active() or runtime.failed: continue
+		workshop._trace_mode.select(5 if scenario.id=="traverse" else (2 if scenario.id=="ascent" else 0))
 		workshop._zoom = 1
 		workshop._follow = true
 		workshop._rearm = false

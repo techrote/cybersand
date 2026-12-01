@@ -74,6 +74,12 @@ AMPHIBIAN is an experimental land/water profile; use its transition laboratory a
 consult the exact candidate results before treating water passage as qualified.
 Configuration is versioned, with explicit body and constraint ownership.
 
+For a quick equipment demonstration, select **Excavation**, **Bulldozing** or
+**Crane Load** in the experiment picker and press **Run experiment**. The normal
+runtime performs the declared controls. Pause to inspect the result, then use
+**Tab** and the shown joint controls to continue manually. Crane Load authors an
+independent crate before motion; the hook lifts it through a real joint.
+
 The blade redistributes eligible granular cells into nearby available positions.
 The bucket transfers bounded native-owned granular parcels, retains them during
 transport, and releases into available cells. Hard terrain and water are not
@@ -126,8 +132,9 @@ Parameters marked **apply on rebuild** construct a new assembly. Telemetry
 distinguishes measured Rapier transforms/velocities, commanded actuator effort,
 and model estimates such as slip and support load. Unavailable solver reaction
 impulses are not invented. Render FPS and completed semantic steps per wall-clock
-second are shown separately. The speed/slip plot retains at most 600 samples;
-material history is also bounded. **Export log** writes a per-session JSON report.
+second are shown separately. The plot selector shows chassis/track speed, slip, suspension, applied motor/actuator
+effort, winch load or native/Rapier/total timings. Each plot retains at most 600
+semantic samples and displays its units and common scale; material history is also bounded. **Export log** writes a per-session JSON report.
 
 ## Author a vehicle
 
@@ -153,6 +160,11 @@ so this is continuation, not bit-identical rigid replay.
 User data remains beneath
 **%LOCALAPPDATA%\CyberSand-PixelTanks-<source-prefix>**. The launcher prints exact
 profile and log locations. Source versions have separate profiles.
+
+The packaged qualification includes separate save/exit and reopen/continue
+launches. They use evaluator-smoke.pxt, leaving your ordinary workshop.pxt save
+separate. The probe checks exact native bytes, semantic tick, chassis pose and
+independent payload ownership before continuing in the new process.
 
 ## Diagnostics and acceptance
 

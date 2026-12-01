@@ -289,7 +289,8 @@ jobs:
         run: |
           $pin = (Get-Content build/sealed/CyberSand-PixelTanks-Windows.json -Raw | ConvertFrom-Json).manifest_sha256
           foreach ($attempt in 1,2) {
-            & (Join-Path $env:PIXELTANKS_PACKAGE 'Open PixelTanks.cmd') -ExpectedManifestSha256 $pin -SmokeTest *> "evidence/owner-launch-$attempt.log"
+            $probe = if ($attempt -eq 1) { 'Create' } else { 'Reopen' }
+            & (Join-Path $env:PIXELTANKS_PACKAGE 'Open PixelTanks.cmd') -ExpectedManifestSha256 $pin -SmokeTest -PersistenceProbe $probe *> "evidence/owner-launch-$attempt.log"
             if ($LASTEXITCODE -ne 0 -or -not (Select-String -Path "evidence/owner-launch-$attempt.log" -SimpleMatch 'PIXELTANKS OWNER LAUNCH COMPLETE: Tanks')) { throw "Actual owner launch $attempt failed" }
           }
       - name: Execute extracted application, input, rendering and save/reopen
