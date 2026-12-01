@@ -2,7 +2,7 @@ name: MEGAFLORA-001 source-matched graphical landscapes
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-    paths: ['native/**', 'godot/**', 'tools/megaflora/**', '.github/workflows/megaflora-app-001.yml']
+    paths: ['native/**', 'godot/**', 'tools/megaflora/**', 'tools/material_catalogue/**', '.github/workflows/megaflora-app-001.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,19 +13,24 @@ jobs:
   linux-app:
     if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     env:
       GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
       SCONS_JOBS: '2'
       CYBERSAND_REAL_CXX: /usr/bin/g++-13
       LINUX_CXX: /usr/bin/g++-13
       LIBGL_ALWAYS_SOFTWARE: '1'
+      CYBERSAND_CI_WATCHDOG_SCALE: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Authenticate the strict current catalogue checkpoint
+        run: |
+          mkdir -p evidence/megaflora-app
+          python3 tools/material_catalogue/compatibility.py --check > evidence/megaflora-app/catalogue-compatibility.json
       - name: Prepare exact engine, bindings and existing Rapier runtime
         run: |
           export GODOT_CPP_ROOT="$RUNNER_TEMP/godot-cpp"
@@ -57,6 +62,7 @@ jobs:
           sha256sum evidence/megaflora-app/runtime/*.so > evidence/megaflora-app/runtime/sha256.txt
           g++-13 --version > evidence/megaflora-app/runtime/compiler.txt
       - name: Import exact application source
+        id: source_import
         run: timeout 600 "$GODOT_BIN" --headless --path godot --editor --import --quit > evidence/megaflora-app/import.log 2>&1
       - name: Exercise real authoring, rendering and ten landscapes
         env:
@@ -65,6 +71,13 @@ jobs:
           export MEGAFLORA_EXPECTED_NATIVE_SHA256="$(sha256sum godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so | cut -d ' ' -f1)"
           export MEGAFLORA_SOURCE_SHA="$(git rev-parse HEAD)"
           timeout 1800 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" "$GODOT_BIN" --path godot --script res://tests/test_megaflora_app.gd > evidence/megaflora-app/app.log 2>&1
+      - name: Qualify all changed current catalogue consumers and fresh-process reopen
+        if: ${{ !cancelled() && steps.source_import.outcome == 'success' }}
+        run: |
+          xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" \
+            python3 tools/megaflora/qualify_catalogue_app.py --godot "$GODOT_BIN" \
+              --evidence evidence/megaflora-app/catalogue-app --expected-source "$(git rev-parse HEAD)" \
+              > evidence/megaflora-app/catalogue-app.log 2>&1
       - name: Export exact authored ecological recipes
         if: always()
         env:
