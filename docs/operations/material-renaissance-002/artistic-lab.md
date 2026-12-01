@@ -4,7 +4,7 @@ status: Current
 document-kind: evidence
 scope: Implemented artistic experiments, native observations, authored gallery recipes and explicit limitations
 canonical-for: [material-renaissance-002-artistic-experiments]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [../material-renaissance/owner-evaluation.md, ../../systems/material-renaissance.md]
 ---
 
@@ -85,6 +85,46 @@ the existing sorbent/cure pair into a constructible porous structure. Painting
 a small foam patch into a narrow construction slit can leave a cured filler;
 this does not establish structural load, fracture or ObjectShard qualification.
 
+
+### Orchard revision after the first hosted refusal
+
+The original Orchard contained 894 authored rectangles. At source
+`f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4`, the unchanged audition profile
+test required more than 10 and fewer than 512, and failed on that scene
+(86 checks, one failure). The
+[original failure receipt and log](evidence/orchard-original-linux-failure.json)
+remain evidence. That attempt had already passed the ordinary native audition
+(4,038 checks) and authored-scene replay (111 checks over 12 trials), but it
+stopped before the successor graphical gallery and Windows evaluator stages.
+Those earlier successes do not qualify the revised Orchard or establish that
+the six new scenes were displayed.
+
+Source `76d8433f4cb49c8ea0702c97638c51df51d185d1` replaces each branch's
+36 overlapping diagonal squares with the original first square followed by
+steps 2, 4, through 36. This gives 19 retained squares per branch and 486 total
+edits. Keeping the first square preserves the trunk junction; successive 2×2
+squares still touch along a radius-one upward diagonal, which the existing
+Wick rule can traverse. All terminal squares, three trunks, both Oil reservoirs
+and the severed gap remain.
+
+This is a disclosed scene redesign. Exactly 816 Wick cells become Empty:
+total pore capacity falls from 5,472 to 4,656 cells, while visible Oil remains
+20,320 cells. Static directed reach from the Oil-connected lower trunk falls
+from 840 to 704 pores in the severed tree and from 1,686 to 1,414 in the intact
+wet tree. The left upper four branch tips remain disconnected; the middle
+tree's eight tips remain connected. The right tree has no Oil source.
+Those topology checks establish possible transport paths, not filling time,
+saturation or an exact native-state equivalence.
+
+The [geometry proof](evidence/orchard-bound-refinement.json) and
+[static before/after material-ID image](evidence/orchard-before-after.png)
+record the change. The image is an authored raster, not a Workbench framebuffer.
+The former recipe remains accessible at its original Git blob
+`4e4403d4b19a036fe7eef4d4ec648f72fa0e2545`; the revised blob is
+`a65768f62d7f784e09b06ef1c38d4586bf1a76de`. Native material laws and
+the authoring bound are unchanged. Filling behavior and cost require the new
+source-bound qualification; old Orchard timings below remain historical.
+
 ## What the visual auditions taught us
 
 The selected crystal rule makes rectilinear fingers, corridors and eventually
@@ -114,12 +154,13 @@ colour; actual Workbench shader appearance must be judged separately.
 The first foam/Oil scene put foam directly inside an Oil pool. It demonstrated
 uptake but offered almost no space for expansion, leaving a weak thin amber
 line. The revised layout drops a finite Oil volume through already expanded
-porous clusters. The failed scene arrangement is retained in the local audition
-record; it was a composition problem, not a reason to inflate the catalogue.
+porous clusters. The earlier weak result remains described in the
+[artistic evidence record](artistic-lab-evidence.json); it was a composition
+problem, not a reason to inflate the catalogue.
 
 ## Native qualification and execution limits
 
-The selected implementation passed ten focused native groups, 2,067
+The initial local source snapshot passed ten focused native groups, 2,067
 non-image assertions, plus eight successful state-frame writes when the gallery
 option was used (2,075 total). The groups exercise:
 
@@ -137,8 +178,9 @@ option was used (2,075 total). The groups exercise:
 The first local invocation stopped on a test-fixture mistake: asking
 `set_cell_state` to set an already dry fibre to the same zero state returns
 false because no write occurs. The fixture now writes only the wet variant.
-The original failed log is retained. No kernel behavior or acceptance threshold
-was weakened to fix that assertion.
+The initial failed invocation and correction are recorded in the artistic
+evidence JSON. No kernel behavior or acceptance threshold was weakened to fix
+that assertion.
 
 The standalone O2 observations are preliminary local evidence from the shared
 mission source. They do not replace the principal's final source-bound native,
@@ -157,9 +199,51 @@ An earlier nine-group ASan/UBSan execution passed 2,057 assertions with leak
 detection disabled because LeakSanitizer aborts under this host's ptrace
 restriction. Two attempts to compile the final immutable snapshot with combined
 sanitizers were terminated by the host before execution, first with O1/debug
-symbols and then with O0/no debug symbols. Both failures are retained. The final
-ten-group sanitizer gate remains for isolated hosted qualification; the earlier
-pass is not substituted for it. Local leak checking remains unqualified.
+symbols and then with O0/no debug symbols. Both unsuccessful attempts remain recorded as infrastructure failures. The
+earlier nine-group pass is not substituted for the ten-group gate. Local leak
+checking remains unqualified; the separate hosted result below closes the
+native sanitizer execution gap for its exact source.
+
+
+### Hosted native result for the original 894-edit source
+
+[Run 46547506225, source job 142302030297](https://github.com/techrote/cybersand/actions/runs/46547506225/job/142302030297)
+completed the six native executables normally and with ASan/UBSan at source
+`f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4`, tree
+`c9651c24c541942431129cf18e4ebf832dcd7656`. The artistic executable
+passed all ten groups and 2,067 assertions in both modes using GCC 13.3,
+C++20 and O1. The sanitizer build added debug symbols, frame pointers and
+`-fsanitize=address,undefined`; the runner explicitly enabled leak
+detection and halted on sanitizer errors.
+
+Both artistic logs have SHA256
+`a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5`.
+They report the same 940/1,140 crystal result, 42/49 foam bound, actual four-worker
+parity, restored continuation and 96/47/0 viscosity observations. The normal
+binary is `7990de8ab90f7225d21d77d3740928a238f8aac9f9302510ad6db09e6d2f3f67`;
+the sanitized binary is
+`0e928176e5cd5c39203c1543479c414fbdcaf3672ab99a9714860062bdeeef63`.
+
+The [source evidence artifact](https://github.com/techrote/cybersand/actions/runs/46547506225/artifacts/15440884607)
+has archive SHA256
+`ac1c747e90e6b2741816aed2635d33db88c45093865f1ed10858d5e14ab785d2`.
+Independent review verified that archive digest, both execution-to-build manifest
+links, all twelve process receipts and their logs, matching build/execution
+binary identities, and equal 119-file native input manifests across modes.
+The artifact retains receipts and logs; its recorded binary hashes do not mean
+the Linux executables themselves are included in that source artifact.
+
+This native success does not turn the failed companion Linux audition into a
+pass. It also does not supply Windows execution, the revised 486-edit Orchard,
+or a source-matched Workbench framebuffer. The new campaign at the revised
+source must establish those results separately.
+
+Execution backend resets made the unarchived local temporary logs and full
+raster sequences unavailable. The repository retains the compact local
+source/input manifests, numerical observations, rejected patch and comparison
+image. Those records are narrower than a complete raw local campaign archive;
+the hosted artifact provides the independently retained raw native receipts
+and logs for the source above.
 
 For a direct Linux source replay, from the repository root:
 
@@ -180,7 +264,8 @@ dispatch. They are costs of those mixed recipes on this shared Linux host,
 not isolated kernel costs or a throughput comparison to accepted main. They
 do not clear the registered performance gate.
 
-For the retained current-layout interval from tick 96 to tick 192:
+For the retained early local interval from tick 96 to tick 192, using the
+original 894-rectangle Orchard and the earlier native capability metadata:
 
 | Authored scene | Mean native time per tick | Visited cells over 96 ticks | Material observation |
 |---|---:|---:|---|
@@ -193,8 +278,9 @@ medians. The JSON retains the complete earlier and later intervals and the
 superseded foam composition so these examples cannot be mistaken for selected
 registered benchmark passes.
 
-The subsequent [authored gallery cost campaign](gallery-costs.md) provides the
-stronger comparative record: all six exact JSON recipes, three independent
+The subsequent [authored gallery cost campaign](gallery-costs.md) provides a
+stronger historical comparative record for its sealed source and original
+894-rectangle Orchard: all six then-current exact JSON recipes, three independent
 processes at each requested worker count, and separate early and after-2,048
 tick intervals. All 12 scene/phase state comparisons agree across workers.
 The artistic scenes remain active in the later interval, including after every
@@ -202,6 +288,8 @@ Reactive Foam cell has cured, because their other authored materials still
 move or react. These scenes must therefore not be described as dormant costs.
 The campaign retains the distributions and actual participating-worker counts;
 it remains advisory Linux evidence and leaves the registered gate unchanged.
+It must not be relabelled as cost evidence for the 486-edit Orchard or a later
+corrected-source execution.
 
 ## Practical limits and next investigations
 
