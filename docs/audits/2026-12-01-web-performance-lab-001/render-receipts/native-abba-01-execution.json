@@ -1,0 +1,24 @@
+{
+  "name": "native-abba-01",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "started_utc": "2026-12-01T01:07:26Z",
+  "loadavg_before": "4.04 5.17 6.91 5/414 5",
+  "cpu_before": "cpu  940491 9 224236 1371419 17925 0 11202 47290 0 0",
+  "scope": "isolated palette rendering, shared cloud host; load counters include unrelated workloads",
+  "command": [
+    "/workspace/scratch/pixelboats-toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "--path",
+    "/workspace/scratch/564703dc8dae/render-lab/stage-native-02",
+    "--rendering-method",
+    "gl_compatibility",
+    "--audio-driver",
+    "Dummy",
+    "--",
+    "--render-lab-output=/workspace/scratch/564703dc8dae/render-lab/native-abba-01.json",
+    "--render-lab-frames=48"
+  ],
+  "elapsed_s": 36.524144073000116,
+  "exit_code": 0,
+  "loadavg_after": "8.09 6.07 7.14 2/347 103",
+  "cpu_after": "cpu  952322 10 235690 1378471 19458 0 11419 48118 0 0"
+}

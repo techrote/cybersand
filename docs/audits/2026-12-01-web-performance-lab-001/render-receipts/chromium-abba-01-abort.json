@@ -1,0 +1,6 @@
+{
+  "terminated_utc": "2026-12-01T01:16:04Z",
+  "reason": "Observed renderer/page crash before terminal result; supervisor stopped waiting. Original running/crashed report retained.",
+  "performance_pass": false,
+  "measured_terminal_trials": 0
+}

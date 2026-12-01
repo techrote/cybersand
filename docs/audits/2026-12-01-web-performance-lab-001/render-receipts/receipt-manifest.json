@@ -1,0 +1,85 @@
+{
+  "schema": "cybersand-render-receipt-manifest-v1",
+  "files": {
+    "native-parity-01.json": {
+      "sha256": "ffe0dc5ca959cc09a3985f5b488cda2c47e80ac910d739e9ffa39376330cc0c0",
+      "bytes": 9772,
+      "kind": "original receipt or original input manifest"
+    },
+    "native-abba-01.json": {
+      "sha256": "97fe80a6750fab8b464af4023dcaec0bd2b77c4a81b668c8298c979a6fd8f1f9",
+      "bytes": 87135,
+      "kind": "original receipt or original input manifest"
+    },
+    "native-abba-01-execution.json": {
+      "sha256": "bec9b783e1f4d2ffa3e7951daa1bc1f281af0e17d21a42d854fa8029aa6ad123",
+      "bytes": 954,
+      "kind": "original receipt or original input manifest"
+    },
+    "chromium-parity-02.json": {
+      "sha256": "122c2f65dd9a5ea5158d1c5704d90be4fa2dd03a48daf81ebebd4ef54a4e69f6",
+      "bytes": 43696,
+      "kind": "original receipt or original input manifest"
+    },
+    "chromium-abba-02.json": {
+      "sha256": "14c702716bfe4f2cc15f59d2808853407233cbeb86bd492cf1d02d5642ec2d0e",
+      "bytes": 41169,
+      "kind": "original receipt or original input manifest"
+    },
+    "chromium-abba-01.json": {
+      "sha256": "2f2f00701a58b6a14e0fb3f753af587c7db94cf5a051d0502d6659fef166564b",
+      "bytes": 2637,
+      "kind": "original receipt or original input manifest"
+    },
+    "chromium-abba-01-abort.json": {
+      "sha256": "b7ca0c14c4d6575ac15c58bef5c7bce1f5cfabdd89df9e9c52306eacad5c3738",
+      "bytes": 247,
+      "kind": "original receipt or original input manifest"
+    },
+    "native-parity-source-manifest.json": {
+      "sha256": "c426d6d24fb35dfce2eaa55fb694150565045d988563efb896e7bf01b9cfa83d",
+      "bytes": 1064,
+      "kind": "original receipt or original input manifest"
+    },
+    "native-abba-source-manifest.json": {
+      "sha256": "1d964383ac90e4dea4cc285faae3f6355842d73ed753ed83acb9495c451739c9",
+      "bytes": 1072,
+      "kind": "original receipt or original input manifest"
+    },
+    "web-source-manifest.json": {
+      "sha256": "e0639c087c8be2f7de4bf448c3c601a569618669a9be2723cc1601559d1a02a2",
+      "bytes": 2272,
+      "kind": "original receipt or original input manifest"
+    },
+    "memory-guards-source-manifest.json": {
+      "sha256": "845ab22412fea9b08fa6d454a49ce31976ddc64830e4ade879badffc9cc0577c",
+      "bytes": 766,
+      "kind": "original receipt or original input manifest"
+    },
+    "native-parity-probe.patch": {
+      "sha256": "e137035987533273a3e8811d4ced753cb43431784d9ee3cc2974b00ecefe3e2d",
+      "bytes": 2148,
+      "kind": "reproduction patch from Web probe 792cce6feef3f11792bf2955e97519713e32a27c08e015bbcd48382b542f1ea3 to measured native probe; apply only in isolated staging"
+    },
+    "native-abba-probe.patch": {
+      "sha256": "90ba814486d489ac996866a3a68db0b1d351d442a3cb10885960dc3fac491eb7",
+      "bytes": 1312,
+      "kind": "reproduction patch from Web probe 792cce6feef3f11792bf2955e97519713e32a27c08e015bbcd48382b542f1ea3 to measured native probe; apply only in isolated staging"
+    },
+    "memory-guards-01.json": {
+      "sha256": "beaaaecad47e76936c9cb53a7def4cf122b168222701db2f1305f2350a49b32f",
+      "bytes": 1608,
+      "kind": "original stdout plus parsed original result"
+    },
+    "memory-guards-02.json": {
+      "sha256": "d1dd3bf0f198c109f9ec7b702cf10e11e0dbe54a863d3f1bd816d99409d77c3e",
+      "bytes": 1633,
+      "kind": "original source manifest or stdout plus parsed original result"
+    },
+    "memory-guards-02-source-manifest.json": {
+      "sha256": "5317e6892a286d478191869318ca025fd9e04b6af6d541a5a18ccfb6a22ef42f",
+      "bytes": 766,
+      "kind": "original source manifest or stdout plus parsed original result"
+    }
+  }
+}

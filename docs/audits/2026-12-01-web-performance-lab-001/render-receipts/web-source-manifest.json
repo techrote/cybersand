@@ -1,0 +1,47 @@
+{
+  "schema": "cybersand-render-lab-source-v1",
+  "baseline_source": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "candidate_checkout_head": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "candidate_local_delta_sha256": "2609ce76a7198fa3fef0a4bca25043122f4e98c387ea491129cd55e85d3bcdeb",
+  "candidate_palette_changed_from_baseline": true,
+  "scope": "Exact copied renderer sources only; the whole application/native runtime is not built by this staging helper.",
+  "inputs": {
+    "baseline.gdshader.txt": {
+      "bytes": 128622,
+      "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+    },
+    "candidate.gdshader.txt": {
+      "bytes": 129015,
+      "sha256": "3a12e2b090e51094814914e5328c4e166a5cc1767116b938743f2fce76bf7a84"
+    },
+    "tests/web_render_lab.gd": {
+      "bytes": 13022,
+      "sha256": "792cce6feef3f11792bf2955e97519713e32a27c08e015bbcd48382b542f1ea3"
+    },
+    "scripts/material_appearance_lut.gd": {
+      "bytes": 22597,
+      "sha256": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a"
+    },
+    "pack_render_lab.gd": {
+      "bytes": 1841,
+      "sha256": "b10f2e8b29f3a242aa0ca5d72c50d7f40da3dc139eb8f295d66a4be071a78100"
+    },
+    ".godot/global_script_class_cache.cfg": {
+      "bytes": 202,
+      "sha256": "51f09f777bf0ab5ff1aed30fc17588e32b0121594e25aad7562a3e069c0694d1"
+    }
+  },
+  "engine_runtime": {
+    "donor_application_source": "e3b76fd4a500c9671946823a6c67f74bd314b685",
+    "donor_build_info_sha256": "0e6b81d9ebeb110ef7d5489e3b87f4537033f5976e417b34b05a32e8b877bd16",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "scope": "Only the listed unchanged engine files were reused. No CyberSand native module, Rapier module, product PCK or evaluator acceptance is inherited.",
+    "files": {
+      "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+      "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a",
+      "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2",
+      "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    }
+  }
+}

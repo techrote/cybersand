@@ -1,0 +1,885 @@
+{
+  "schema": "cybersand-web-render-memory-summary-v1",
+  "date": "2026-12-01",
+  "disposition": "Research / Draft-HOLD. Candidate is not promoted; production shader is restored.",
+  "scope": "Actual isolated palette/LUT draws only. No native World, Rapier, Workbench, production startup, upload-only timing, owner hardware or full-application throughput claim. All measurements are from a shared cloud host.",
+  "source": {
+    "schema": "cybersand-web-render-experiment-v1",
+    "baseline_source": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+    "baseline_shader_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+    "candidate_shader_sha256": "3a12e2b090e51094814914e5328c4e166a5cc1767116b938743f2fce76bf7a84",
+    "patch_sha256": "2609ce76a7198fa3fef0a4bca25043122f4e98c387ea491129cd55e85d3bcdeb",
+    "disposition": "not promoted; native timings mixed and full Web timing sweep incomplete after browser crash",
+    "correctness_scope": "19 native OpenGL and 23 Chromium WebGL2 exact raster comparisons; not full application or cross-platform qualification",
+    "production_shader_restored": true
+  },
+  "native": {
+    "receipt": "render-receipts/native-abba-01.json",
+    "execution_receipt": "render-receipts/native-abba-01-execution.json",
+    "status": "complete",
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "renderer": "opengl3",
+    "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "parity": {
+      "cases": 19,
+      "all_exact": true,
+      "differing_components": 0,
+      "rgba8_components_compared": 1867776,
+      "distinct_baseline_rasters": 19,
+      "quality": "efficient"
+    },
+    "blocks": [
+      {
+        "case_in_original_receipt": "empty",
+        "semantic_fixture": "empty_after_water",
+        "complete_abba": true,
+        "arm_order": [
+          "baseline",
+          "candidate",
+          "candidate",
+          "baseline"
+        ],
+        "world_size": [
+          512,
+          512
+        ],
+        "viewport_size": [
+          960,
+          540
+        ],
+        "blend": 1.0,
+        "measured_frames_per_arm": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "frame_interval_ms": [
+          {
+            "count": 48,
+            "median": 11.763,
+            "p95": 17.284,
+            "p99": 22.427,
+            "max": 22.427
+          },
+          {
+            "count": 48,
+            "median": 16.8285,
+            "p95": 22.115,
+            "p99": 22.997,
+            "max": 22.997
+          },
+          {
+            "count": 48,
+            "median": 23.4655,
+            "p95": 51.47,
+            "p99": 5061.465,
+            "max": 5061.465
+          },
+          {
+            "count": 48,
+            "median": 16.569,
+            "p95": 69.987,
+            "p99": 1853.048,
+            "max": 1853.048
+          }
+        ],
+        "renderer_cpu_ms": [
+          {
+            "count": 48,
+            "median": 0.211999997496605,
+            "p95": 0.333000004291534,
+            "p99": 1.37600004673004,
+            "max": 1.37600004673004
+          },
+          {
+            "count": 48,
+            "median": 0.204999998211861,
+            "p95": 2.29800009727478,
+            "p99": 126.244003295898,
+            "max": 126.244003295898
+          },
+          {
+            "count": 48,
+            "median": 0.202500000596046,
+            "p95": 0.393999993801117,
+            "p99": 4.24100017547607,
+            "max": 4.24100017547607
+          },
+          {
+            "count": 48,
+            "median": 0.32600000500679,
+            "p95": 3.72199988365173,
+            "p99": 6.74900007247925,
+            "max": 6.74900007247925
+          }
+        ],
+        "renderer_gpu_ms": [
+          {
+            "count": 48,
+            "median": 7.76999998092651,
+            "p95": 10.2410001754761,
+            "p99": 11.4829998016357,
+            "max": 11.4829998016357
+          },
+          {
+            "count": 48,
+            "median": 8.64700031280518,
+            "p95": 14.3219995498657,
+            "p99": 23.6299991607666,
+            "max": 23.6299991607666
+          },
+          {
+            "count": 48,
+            "median": 9.6085000038147,
+            "p95": 19.992000579834,
+            "p99": 41.0779991149902,
+            "max": 41.0779991149902
+          },
+          {
+            "count": 48,
+            "median": 9.51300001144409,
+            "p95": 20.2229995727539,
+            "p99": 28.9839992523193,
+            "max": 28.9839992523193
+          }
+        ]
+      },
+      {
+        "case_in_original_receipt": "sparse",
+        "semantic_fixture": "sparse",
+        "complete_abba": true,
+        "arm_order": [
+          "baseline",
+          "candidate",
+          "candidate",
+          "baseline"
+        ],
+        "world_size": [
+          512,
+          512
+        ],
+        "viewport_size": [
+          960,
+          540
+        ],
+        "blend": 1.0,
+        "measured_frames_per_arm": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "frame_interval_ms": [
+          {
+            "count": 48,
+            "median": 7.2355,
+            "p95": 10.455,
+            "p99": 14.67,
+            "max": 14.67
+          },
+          {
+            "count": 48,
+            "median": 6.439,
+            "p95": 8.26,
+            "p99": 10.6,
+            "max": 10.6
+          },
+          {
+            "count": 48,
+            "median": 5.9315,
+            "p95": 6.99,
+            "p99": 7.268,
+            "max": 7.268
+          },
+          {
+            "count": 48,
+            "median": 6.491,
+            "p95": 13.549,
+            "p99": 16.783,
+            "max": 16.783
+          }
+        ],
+        "renderer_cpu_ms": [
+          {
+            "count": 48,
+            "median": 0.171999998390675,
+            "p95": 0.337999999523163,
+            "p99": 1.25999999046326,
+            "max": 1.25999999046326
+          },
+          {
+            "count": 48,
+            "median": 0.190999999642372,
+            "p95": 0.503000020980835,
+            "p99": 3.68400001525879,
+            "max": 3.68400001525879
+          },
+          {
+            "count": 48,
+            "median": 0.207500003278255,
+            "p95": 3.91700005531311,
+            "p99": 4.48999977111816,
+            "max": 4.48999977111816
+          },
+          {
+            "count": 48,
+            "median": 0.187999993562698,
+            "p95": 3.87599992752075,
+            "p99": 4.11700010299683,
+            "max": 4.11700010299683
+          }
+        ],
+        "renderer_gpu_ms": [
+          {
+            "count": 48,
+            "median": 4.79200005531311,
+            "p95": 6.37200021743774,
+            "p99": 11.2629995346069,
+            "max": 11.2629995346069
+          },
+          {
+            "count": 48,
+            "median": 3.70550000667572,
+            "p95": 4.48999977111816,
+            "p99": 4.72599983215332,
+            "max": 4.72599983215332
+          },
+          {
+            "count": 48,
+            "median": 3.64850008487701,
+            "p95": 4.22399997711182,
+            "p99": 5.06300020217896,
+            "max": 5.06300020217896
+          },
+          {
+            "count": 48,
+            "median": 4.06200003623962,
+            "p95": 4.40799999237061,
+            "p99": 8.9060001373291,
+            "max": 8.9060001373291
+          }
+        ]
+      },
+      {
+        "case_in_original_receipt": "water",
+        "semantic_fixture": "water",
+        "complete_abba": true,
+        "arm_order": [
+          "baseline",
+          "candidate",
+          "candidate",
+          "baseline"
+        ],
+        "world_size": [
+          512,
+          512
+        ],
+        "viewport_size": [
+          960,
+          540
+        ],
+        "blend": 1.0,
+        "measured_frames_per_arm": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "frame_interval_ms": [
+          {
+            "count": 48,
+            "median": 12.7465,
+            "p95": 55.974,
+            "p99": 95.355,
+            "max": 95.355
+          },
+          {
+            "count": 48,
+            "median": 8.728,
+            "p95": 13.224,
+            "p99": 15.755,
+            "max": 15.755
+          },
+          {
+            "count": 48,
+            "median": 8.5375,
+            "p95": 9.608,
+            "p99": 12.243,
+            "max": 12.243
+          },
+          {
+            "count": 48,
+            "median": 10.6315,
+            "p95": 12.568,
+            "p99": 12.784,
+            "max": 12.784
+          }
+        ],
+        "renderer_cpu_ms": [
+          {
+            "count": 48,
+            "median": 0.267000004649162,
+            "p95": 5.63600015640259,
+            "p99": 20.6299991607666,
+            "max": 20.6299991607666
+          },
+          {
+            "count": 48,
+            "median": 0.200499996542931,
+            "p95": 4.16300010681152,
+            "p99": 6.08400011062622,
+            "max": 6.08400011062622
+          },
+          {
+            "count": 48,
+            "median": 0.22749999910593,
+            "p95": 0.363000005483627,
+            "p99": 5.86299991607666,
+            "max": 5.86299991607666
+          },
+          {
+            "count": 48,
+            "median": 0.186999998986721,
+            "p95": 0.319000005722046,
+            "p99": 5.66900014877319,
+            "max": 5.66900014877319
+          }
+        ],
+        "renderer_gpu_ms": [
+          {
+            "count": 48,
+            "median": 10.0349998474121,
+            "p95": 15.0559997558594,
+            "p99": 25.0879993438721,
+            "max": 25.0879993438721
+          },
+          {
+            "count": 48,
+            "median": 6.4524998664856,
+            "p95": 8.43400001525879,
+            "p99": 10.1440000534058,
+            "max": 10.1440000534058
+          },
+          {
+            "count": 48,
+            "median": 6.56399989128113,
+            "p95": 9.84700012207031,
+            "p99": 12.1300001144409,
+            "max": 12.1300001144409
+          },
+          {
+            "count": 48,
+            "median": 8.52699995040894,
+            "p95": 10.1929998397827,
+            "p99": 10.585000038147,
+            "max": 10.585000038147
+          }
+        ]
+      },
+      {
+        "case_in_original_receipt": "dense",
+        "semantic_fixture": "dense",
+        "complete_abba": true,
+        "arm_order": [
+          "baseline",
+          "candidate",
+          "candidate",
+          "baseline"
+        ],
+        "world_size": [
+          512,
+          512
+        ],
+        "viewport_size": [
+          960,
+          540
+        ],
+        "blend": 1.0,
+        "measured_frames_per_arm": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "frame_interval_ms": [
+          {
+            "count": 48,
+            "median": 9.7755,
+            "p95": 17.886,
+            "p99": 20.892,
+            "max": 20.892
+          },
+          {
+            "count": 48,
+            "median": 6.976,
+            "p95": 7.971,
+            "p99": 8.34,
+            "max": 8.34
+          },
+          {
+            "count": 48,
+            "median": 7.635,
+            "p95": 9.438,
+            "p99": 10.92,
+            "max": 10.92
+          },
+          {
+            "count": 48,
+            "median": 9.3225,
+            "p95": 21.957,
+            "p99": 55.446,
+            "max": 55.446
+          }
+        ],
+        "renderer_cpu_ms": [
+          {
+            "count": 48,
+            "median": 0.278999999165535,
+            "p95": 2.12899994850159,
+            "p99": 8.9370002746582,
+            "max": 8.9370002746582
+          },
+          {
+            "count": 48,
+            "median": 0.186999998986721,
+            "p95": 0.439000010490417,
+            "p99": 0.550999999046326,
+            "max": 0.550999999046326
+          },
+          {
+            "count": 48,
+            "median": 0.207000002264977,
+            "p95": 0.404000014066696,
+            "p99": 4.44600009918213,
+            "max": 4.44600009918213
+          },
+          {
+            "count": 48,
+            "median": 0.234000004827976,
+            "p95": 0.34799998998642,
+            "p99": 5.9689998626709,
+            "max": 5.9689998626709
+          }
+        ],
+        "renderer_gpu_ms": [
+          {
+            "count": 48,
+            "median": 7.25799989700317,
+            "p95": 12.706000328064,
+            "p99": 16.25,
+            "max": 16.25
+          },
+          {
+            "count": 48,
+            "median": 4.38050007820129,
+            "p95": 5.18200016021729,
+            "p99": 5.41200017929077,
+            "max": 5.41200017929077
+          },
+          {
+            "count": 48,
+            "median": 4.39050006866455,
+            "p95": 5.50299978256226,
+            "p99": 6.81799983978271,
+            "max": 6.81799983978271
+          },
+          {
+            "count": 48,
+            "median": 6.94199991226196,
+            "p95": 8.4370002746582,
+            "p99": 34.8839988708496,
+            "max": 34.8839988708496
+          }
+        ]
+      },
+      {
+        "case_in_original_receipt": "water_blending",
+        "semantic_fixture": "water_blending",
+        "complete_abba": true,
+        "arm_order": [
+          "baseline",
+          "candidate",
+          "candidate",
+          "baseline"
+        ],
+        "world_size": [
+          512,
+          512
+        ],
+        "viewport_size": [
+          960,
+          540
+        ],
+        "blend": 0.5,
+        "measured_frames_per_arm": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "frame_interval_ms": [
+          {
+            "count": 48,
+            "median": 15.8455,
+            "p95": 19.825,
+            "p99": 21.19,
+            "max": 21.19
+          },
+          {
+            "count": 48,
+            "median": 14.989,
+            "p95": 21.96,
+            "p99": 25.766,
+            "max": 25.766
+          },
+          {
+            "count": 48,
+            "median": 15.479,
+            "p95": 58.577,
+            "p99": 118.878,
+            "max": 118.878
+          },
+          {
+            "count": 48,
+            "median": 11.8515,
+            "p95": 14.649,
+            "p99": 16.936,
+            "max": 16.936
+          }
+        ],
+        "renderer_cpu_ms": [
+          {
+            "count": 48,
+            "median": 0.264000006020069,
+            "p95": 0.456000000238419,
+            "p99": 2.47000002861023,
+            "max": 2.47000002861023
+          },
+          {
+            "count": 48,
+            "median": 0.271999999880791,
+            "p95": 0.361000001430511,
+            "p99": 0.537000000476837,
+            "max": 0.537000000476837
+          },
+          {
+            "count": 48,
+            "median": 0.259499996900558,
+            "p95": 6.76999998092651,
+            "p99": 22.4479999542236,
+            "max": 22.4479999542236
+          },
+          {
+            "count": 48,
+            "median": 0.197999998927116,
+            "p95": 0.314999997615814,
+            "p99": 0.42399999499321,
+            "max": 0.42399999499321
+          }
+        ],
+        "renderer_gpu_ms": [
+          {
+            "count": 48,
+            "median": 10.5359997749329,
+            "p95": 16.8090000152588,
+            "p99": 24.1030006408691,
+            "max": 24.1030006408691
+          },
+          {
+            "count": 48,
+            "median": 11.9134998321533,
+            "p95": 16.1790008544922,
+            "p99": 16.8120002746582,
+            "max": 16.8120002746582
+          },
+          {
+            "count": 48,
+            "median": 11.5265002250671,
+            "p95": 18.5919990539551,
+            "p99": 23.7670001983643,
+            "max": 23.7670001983643
+          },
+          {
+            "count": 48,
+            "median": 9.62899971008301,
+            "p95": 10.6800003051758,
+            "p99": 13.2449998855591,
+            "max": 13.2449998855591
+          }
+        ]
+      }
+    ],
+    "qualification": "Native OpenGL software renderer. The old receipt case named empty had an empty current plane and a Water previous plane; its normalized semantic fixture is empty_after_water. Rendering times are descriptive, with host load rising during this block."
+  },
+  "web_parity": {
+    "receipt": "render-receipts/chromium-parity-02.json",
+    "status": "passed",
+    "browser": "chromium",
+    "browser_version": "141.0.7390.37",
+    "elapsed_seconds": 4.9233872860000005,
+    "browser_observations": {
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+      "hardware_concurrency": 9,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "wasm_linear_capacity_bytes": 40304640,
+      "scope": "WASM linear capacity is not native live bytes or process RSS; renderer identity is browser-reported"
+    },
+    "parity": {
+      "cases": 23,
+      "all_exact": true,
+      "differing_components": 0,
+      "rgba8_components_compared": 2260992,
+      "distinct_baseline_rasters": 19,
+      "quality": "efficient"
+    },
+    "qualification": "Actual Godot 4.7 WebGL2 using retained compatibility engine files only; product PCK/native/Rapier were not loaded. Efficient visual mode only."
+  },
+  "web_timing": {
+    "receipt": "render-receipts/chromium-abba-02.json",
+    "status": "failed",
+    "error": "Error: Browser page crashed",
+    "elapsed_seconds": 43.967960842000004,
+    "retained_trial_rows": 7,
+    "blocks": [
+      {
+        "case_in_original_receipt": "empty",
+        "semantic_fixture": "empty",
+        "complete_abba": true,
+        "arm_order": [
+          "baseline",
+          "candidate",
+          "candidate",
+          "baseline"
+        ],
+        "world_size": [
+          512,
+          512
+        ],
+        "viewport_size": [
+          960,
+          540
+        ],
+        "blend": 1,
+        "measured_frames_per_arm": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "frame_interval_ms": [
+          {
+            "count": 48,
+            "median": 77.6,
+            "p95": 155.8,
+            "p99": 196.2,
+            "max": 196.2
+          },
+          {
+            "count": 48,
+            "median": 72.15,
+            "p95": 167.3,
+            "p99": 216,
+            "max": 216
+          },
+          {
+            "count": 48,
+            "median": 92.65,
+            "p95": 176.3,
+            "p99": 185.9,
+            "max": 185.9
+          },
+          {
+            "count": 48,
+            "median": 84.35,
+            "p95": 172.8,
+            "p99": 226.5,
+            "max": 226.5
+          }
+        ],
+        "renderer_cpu_ms": [
+          {
+            "count": 48,
+            "median": 0.200000002980232,
+            "p95": 3.20000004768372,
+            "p99": 5.09999990463257,
+            "max": 5.09999990463257
+          },
+          {
+            "count": 48,
+            "median": 0.200000002980232,
+            "p95": 0.899999976158142,
+            "p99": 4.5,
+            "max": 4.5
+          },
+          {
+            "count": 48,
+            "median": 0.200000002980232,
+            "p95": 3,
+            "p99": 6.40000009536743,
+            "max": 6.40000009536743
+          },
+          {
+            "count": 48,
+            "median": 0.200000002980232,
+            "p95": 0.300000011920929,
+            "p99": 0.400000005960464,
+            "max": 0.400000005960464
+          }
+        ],
+        "renderer_gpu_ms": [
+          {
+            "count": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          {
+            "count": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          {
+            "count": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          {
+            "count": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "case_in_original_receipt": "sparse",
+        "semantic_fixture": "sparse",
+        "complete_abba": false,
+        "arm_order": [
+          "baseline",
+          "candidate",
+          "candidate"
+        ],
+        "world_size": [
+          512,
+          512
+        ],
+        "viewport_size": [
+          960,
+          540
+        ],
+        "blend": 1,
+        "measured_frames_per_arm": [
+          48,
+          48,
+          48
+        ],
+        "frame_interval_ms": [
+          {
+            "count": 48,
+            "median": 77.3,
+            "p95": 181,
+            "p99": 191.7,
+            "max": 191.7
+          },
+          {
+            "count": 48,
+            "median": 62.45,
+            "p95": 158.6,
+            "p99": 169.5,
+            "max": 169.5
+          },
+          {
+            "count": 48,
+            "median": 75.15,
+            "p95": 173.4,
+            "p99": 199.2,
+            "max": 199.2
+          }
+        ],
+        "renderer_cpu_ms": [
+          {
+            "count": 48,
+            "median": 0.200000002980232,
+            "p95": 1.5,
+            "p99": 4.40000009536743,
+            "max": 4.40000009536743
+          },
+          {
+            "count": 48,
+            "median": 0.200000002980232,
+            "p95": 0.400000005960464,
+            "p99": 2.09999990463257,
+            "max": 2.09999990463257
+          },
+          {
+            "count": 48,
+            "median": 0.200000002980232,
+            "p95": 0.899999976158142,
+            "p99": 4.09999990463257,
+            "max": 4.09999990463257
+          }
+        ],
+        "renderer_gpu_ms": [
+          {
+            "count": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          {
+            "count": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          {
+            "count": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        ]
+      }
+    ],
+    "qualification": "Crash prefix, not a completed campaign. Empty ABBA is retained; sparse lacks final baseline. GPU timer values were unavailable. No stable Web speedup established; crash cause unassigned."
+  },
+  "memory_guards": {
+    "receipt": "render-receipts/memory-guards-02.json",
+    "checks": 49,
+    "failures": [],
+    "native_class_available": false,
+    "qualification": "Source and refusal/normalization behavior qualified. Repeated native/world replacement memory execution remains pending; no leak finding.",
+    "probe_sha256": "47c141645efd624bb47371d07b4f03f8d5997f62bb80c3b7d6819553432acefa",
+    "test_sha256": "385efb37970f36b2e7274ac1744b4e2de27db5ea47e420a82a9f052af50ae31d",
+    "progress_scope": "Bounded metadata plus newest sample only on sample_complete; previous samples are not republished."
+  },
+  "pending": [
+    "Source-bound hosted per-case A/B in independent fresh browsers",
+    "Detailed visual-mode raster parity",
+    "Firefox isolated renderer parity and timing",
+    "Independent upload/staging timings in a full source-bound application",
+    "Repeated world replacement in native and Web profiles",
+    "Owner physical Firefox/TITAN RTX A/B"
+  ]
+}
