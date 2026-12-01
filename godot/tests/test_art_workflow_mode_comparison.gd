@@ -146,6 +146,18 @@ func compare_mode(mode: String, server: TCPServer) -> bool:
 		unique_batches[int(result.batch_sequence)] = true
 		native_checked += int(result.get("checked",0))
 		native_changed += int(result.get("changed",0))
+	var observed_native: Array = native_events.slice(first_events)
+	var event_batches := {}
+	for event: Dictionary in observed_native: event_batches[int(event.batch_sequence)] = true
+	check(observed_native.size() >= 3 and event_batches.size() == 3,
+		mode+" observes actual native receipt callbacks for each admitted stage")
+	for batch: int in unique_batches:
+		check(event_batches.has(batch),mode+" verified receipt is linked to an observed native batch")
+	var actual_order: Array = []
+	for result: Dictionary in current_receipts: actual_order.append(str(result.stage))
+	var reviewed_order: Array = []
+	for prediction: Dictionary in predictions: reviewed_order.append(str(prediction.id))
+	check(actual_order == reviewed_order,mode+" actual native receipt order matches the reviewed stage order")
 	var admissions := int(panel.executor.batch_sequence)-first_batch
 	check(admissions == 3 and current_receipts.size() == 3 and unique_batches.size() == 3,
 		mode+" uses three actual native admissions and three verified readbacks")
@@ -172,7 +184,7 @@ func compare_mode(mode: String, server: TCPServer) -> bool:
 		"human_native_approvals":single_count+plan_count,"human_stage_approvals":single_count,
 		"human_finite_plan_approvals":plan_count,"external_disclosure_approvals":external_approvals-first_external,
 		"native_stage_admissions":admissions,"verified_stage_readbacks":current_receipts.size(),
-		"native_receipt_events":native_events.slice(first_events),
+		"native_receipt_events":observed_native,"observed_native_receipt_events":observed_native.size(),
 		"model_requests":provider_starts-first_provider,"genuine_model_calls":0,"recovery_control_activations":0,
 		"observed_state_transitions":maxi(0,state_trace.size()-1),"state_trace":state_trace.duplicate(true),
 		"actions":action_trace.duplicate(true),"actual_native_checked":native_checked,
@@ -194,8 +206,7 @@ func run() -> void:
 	await scene_changed
 	main = current_scene
 	wb = main.shared_workbench
-	if not await until(func() -> bool: return not wb.applied.is_empty() and not wb.busy()
-			and main.pending_microscenario_apply.is_empty(),"mode comparison native Workbench ready"): finish(); return
+	if not await until(func() -> bool: return not wb.applied.is_empty() and not wb.busy() and main.pending_microscenario_apply.is_empty(),"mode comparison native Workbench ready"): finish(); return
 	panel = wb._ensure_art_batches()
 	session = panel.collaboration
 	wb.open_art_batches()

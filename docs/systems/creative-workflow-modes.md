@@ -125,7 +125,7 @@ compiled stage, its operations, scope, guards, palette, dependencies and budgets
 the proposal and original capture identities, and the complete preview's ordered
 before/after material hashes and accounting. The displayed review fingerprint
 additionally binds the current remaining suffix, current native source and
-material identity, readable bounds and finite deadline. Unrelated next-request
+material identity, readable bounds and the finite execution-time limit. Unrelated next-request
 disclosure metadata does not replace the proposal-bound construction identity.
 
 | Grant state | Permitted operation | Required evidence |
@@ -210,6 +210,26 @@ and finite completion. Narrowed scopes and native-expanded polylines are positiv
 controls. These pure receipt inputs are not evidence of native execution.
 The Art session's separate native sequence/notebook regression supplies actual
 World execution, frame-driven cancellation, readback and history evidence.
+
+`test_art_workflow_mode_comparison.gd` starts each mode from byte-identical native
+materials and the same admitted three-stage Relay Nine proposal. Its measured
+construction route uses the shipped button signals: plan review and its actual
+confirmation button in Rapid/Guided, and the three separate stage approval controls
+in Structured. Mode selection and common fixture preparation are reported
+separately. Each route links its three ordered verified stage receipts to actual
+native receipt callbacks, compares the final native material hash, then separately
+checks all three native Undo operations and all three Redo operations against
+their intermediate predicted planes. Provider-start and external-approval signals
+remain counted independently.
+
+The comparison's transition count is an observed frame/control-sampled trace of
+the owning session phase, stage cursor and sequence state, with consecutive
+duplicates removed. A phase that starts and ends within one callback may not
+appear. The count is therefore not a claim about every internal transition or
+a timing-independent minimum. Its approval fields count the corresponding
+scripted owner-approval controls; they do not claim that a human performed the
+fixture or establish a minimum human click count. No metric converts a prediction
+or a phase name into native evidence.
 
 `test_architecture_workflow_003.gd` records a fixed three-part native construction
 route through each requested mode. An interaction is one explicit control activation or committed
