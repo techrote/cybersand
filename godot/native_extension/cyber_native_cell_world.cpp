@@ -725,6 +725,31 @@ void CyberNativeCellWorld::rasterize_body(const BodyState& body) {
 void CyberNativeCellWorld::rasterize_body_sweep(const BodyState& body,
                                                 const BodyState& previous) {
     const auto travel = static_cast<double>(body.center.distance_to(previous.center));
+    const bool material_geometry = workbench_ &&
+        workbench_->sample.owners[workbench_->sample.owner_of[body.id]].material_geometry;
+    if (material_geometry) {
+        // Material samples are rejected before publication when the sum of
+        // translation and rotational corner travel exceeds this finite bound.
+        // Keep at most half-cell spacing; never silently replace a fast sweep
+        // by its endpoint. This is bounded cellular sampling, separate from
+        // Rapier's continuous hard-body collision detection.
+        const double rotation_delta = std::remainder(body.rotation - previous.rotation, 2.0 * std::numbers::pi);
+        const double corner_travel = travel + std::abs(rotation_delta) *
+            std::max(body.half_size.length(), previous.half_size.length());
+        if (corner_travel > kWorkbenchMaterialSweepExtent)
+            throw std::invalid_argument("Material aircraft sweep exceeds the admitted 128-cell extent");
+        if (corner_travel == 0.0) {
+            rasterize_body(body);
+            return;
+        }
+        const auto steps = std::max(1, static_cast<int>(std::ceil(corner_travel / kWorkbenchMaterialSweepSpacing)));
+        for (int step = 0; step <= steps; ++step) {
+            const double weight = double(step) / steps;
+            rasterize_transform(body.id, previous.center.lerp(body.center, weight),
+                previous.rotation + rotation_delta * weight, body.half_size);
+        }
+        return;
+    }
     if (travel > kMaximumBodySweepDistance) {
         rasterize_body(body);
         return;
@@ -975,6 +1000,11 @@ void CyberNativeCellWorld::accumulate_boundary_pressure() {
             }
             ++observations_[body_id].contacts;
             if (workbench_ && cybersand::MaterialRules::supports_granular_load(material)) continue;
+            // Hydrostatic support comes from the opted-in displaced-volume
+            // wrench. Do not add the legacy constant Water boundary push a
+            // second time. Existing ejection/contact bookkeeping is retained.
+            if (workbench_ && material == cybersand::Material::Water &&
+                workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.enabled) continue;
             const Vector2 normal{-static_cast<double>(direction.x),
                                  -static_cast<double>(direction.y)};
             const auto impulse = normal * boundary_gain_ * density_scale(material, 0.01) *
@@ -3040,6 +3070,7 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "pressure_optimization_inspection.inc"
 
 #include "workbench_granular_coupling.inc"
+#include "workbench_hydromechanics.inc"
 #include "water_spray_coupling.inc"
 #include "material_audition_adapter.inc"
 

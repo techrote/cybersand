@@ -133,8 +133,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             if (response != "RFT" && response != "LA" && response != "LA-SELECTIVE" && response != "LA-EVENT-OFF")
                 throw std::invalid_argument("Unknown workbench response");
             extent = options["workbench_extent"];
-            if (extent.x < 256 || extent.y < 256 || extent.x > 2048 || extent.y > 2048 || extent.x % 64 || extent.y % 64)
-                throw std::invalid_argument("Workbench extent must be a multiple of 64 in 256..2048");
+            if (extent.x < 256 || extent.y < 256 || extent.x > 8192 || extent.y > 8192 || extent.x % 64 || extent.y % 64 ||
+                static_cast<std::int64_t>(extent.x) * extent.y > 16777216)
+                throw std::invalid_argument("Workbench extent must be a multiple of 64 in 256..8192 and at most 16777216 cells");
         } else if (options.has("workbench_extent") || options.has("workbench_sample") || options.has("workbench_retain_cells") ||
                    options.has("workbench_convert_liquid_inventory")) {
             throw std::invalid_argument("Incomplete workbench configuration");
@@ -830,6 +831,11 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 identity.integer(std::bit_cast<std::uint64_t>(owner.budget));
                 identity.integer(std::bit_cast<std::uint64_t>(owner.gravity));
                 identity.integer(static_cast<std::uint8_t>(owner.external_drive));
+                if (owner.material_geometry) {
+                    // Optional extension preserves byte-identical legacy input
+                    // identity while binding the new material geometry contract.
+                    identity.text("pixelflyers-material-geometry-v1");
+                }
             }
             pending->workbench_initial_digest=prepared_liquid_detail::digest(cybersand::Sha256::of(identity.bytes));
             pending->workbench->sample = initial;

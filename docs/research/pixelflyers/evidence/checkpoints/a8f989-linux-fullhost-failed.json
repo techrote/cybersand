@@ -1,0 +1,1878 @@
+{
+  "schema": "pixelflyers-extracted-ci-evidence-v1",
+  "source_commit": "a8f989222c7a3e4cb3623d4a2a9470ee27eaa458",
+  "run_id": 46539340273,
+  "artifact_id": 15435493683,
+  "extraction_job_id": 142290999246,
+  "original_test_sha256": "0c64769a2e71b5cfd8387fc33eafbdd3df672323ebb444cca7b24e65b8c72e98",
+  "scope": "Parsed terminal JSON from the original retained artifact; normalized formatting is not the original log byte stream. Headless actual main/worker/Rapier, not owner physical Windows acceptance.",
+  "record": {
+    "checks": 93,
+    "complete": true,
+    "diagnostics": [],
+    "display": "headless",
+    "failures": [
+      "paused leakage telemetry exposes the acknowledged cargo ledger",
+      "paused leakage mass telemetry matches the live physical body"
+    ],
+    "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
+    "native_sha256_start": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
+    "principal_worlds_requested": true,
+    "runtime": "4.7-stable (official)",
+    "scope": "Actual launcher and Workbench/native/Rapier integration; only input focus predicate overridden for headless operation. No Windows physical qualification or rendered screenshot.",
+    "stages": [
+      {
+        "epoch_after": 2,
+        "epoch_before": 1,
+        "operation": "replace",
+        "retune": false,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.192821,
+        "world_generation_after": 3,
+        "world_generation_before": 2
+      },
+      {
+        "after": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0,
+            2
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 4,
+          "revision": 2,
+          "stock": 252,
+          "supplied": 256,
+          "version": 1
+        },
+        "before": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0,
+            2
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 0,
+          "revision": 1,
+          "stock": 256,
+          "supplied": 256,
+          "version": 1
+        },
+        "mass_after": 5.21600008010864,
+        "mass_before": 5.2480001449585,
+        "native_receipt": {
+          "accepted": 4,
+          "halt_required": false,
+          "ledger_closed": true,
+          "material": 3,
+          "native_water_quantity": 1020,
+          "operation": "release",
+          "refusal": "",
+          "remaining": 252,
+          "requested": 4,
+          "revision": 2
+        },
+        "stage": "payload"
+      },
+      {
+        "epoch_after": 3,
+        "epoch_before": 2,
+        "operation": "ballast",
+        "retune": false,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.177766,
+        "world_generation_after": 4,
+        "world_generation_before": 3
+      },
+      {
+        "after": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0,
+            2
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 4,
+          "revision": 2,
+          "stock": 252,
+          "supplied": 256,
+          "version": 1
+        },
+        "before": {
+          "capacity": 256,
+          "collected": 0,
+          "local_offset": [
+            0,
+            2
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 4,
+          "revision": 2,
+          "stock": 252,
+          "supplied": 256,
+          "version": 1
+        },
+        "stage": "retained_cargo"
+      },
+      {
+        "after": {
+          "aircraft_and_pending": {
+            "3": 252,
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "after ballast",
+          "native_tick": 0,
+          "total": {
+            "3": 6040,
+            "6": 512,
+            "7": 1129,
+            "28": 28,
+            "35": 18,
+            "58": 23194
+          },
+          "world": {
+            "3": 5788,
+            "6": 512,
+            "7": 917,
+            "58": 23194
+          },
+          "world_generation": 4,
+          "world_sha256": "2d053a810ff226aae0c3e2c0fd2efb8eaac525ff69db18b5dd8ad7a22544511a"
+        },
+        "before": {
+          "aircraft_and_pending": {
+            "3": 252,
+            "7": 212,
+            "28": 28,
+            "35": 18
+          },
+          "capture_attempts": 1,
+          "label": "before ballast",
+          "native_tick": 6,
+          "total": {
+            "3": 6040,
+            "6": 512,
+            "7": 1129,
+            "28": 28,
+            "35": 18,
+            "58": 23194
+          },
+          "world": {
+            "3": 5788,
+            "6": 512,
+            "7": 917,
+            "58": 23194
+          },
+          "world_generation": 3,
+          "world_sha256": "2d053a810ff226aae0c3e2c0fd2efb8eaac525ff69db18b5dd8ad7a22544511a"
+        },
+        "stage": "ballast_material_conservation"
+      },
+      {
+        "epoch_after": 4,
+        "epoch_before": 3,
+        "operation": "replace",
+        "retune": false,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.184688,
+        "world_generation_after": 5,
+        "world_generation_before": 4
+      },
+      {
+        "epoch_after": 5,
+        "epoch_before": 4,
+        "operation": "damage_wing",
+        "retune": false,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.184253,
+        "world_generation_after": 6,
+        "world_generation_before": 5
+      },
+      {
+        "after": {
+          "aerodynamic_surfaces": [
+            {
+              "area_fraction": 0.454545454545455,
+              "authored_cells": 66,
+              "breached": true,
+              "center": "(-5.0, -2.5)",
+              "id": "main_wing",
+              "kind": "aerodynamic",
+              "occupied_cells": 30,
+              "rect": "[P: (10, 7), S: (28, 4)]"
+            },
+            {
+              "area_fraction": 1,
+              "authored_cells": 40,
+              "breached": false,
+              "center": "(-20.0, -2.0)",
+              "id": "tail",
+              "kind": "aerodynamic",
+              "occupied_cells": 40,
+              "rect": "[P: (2, 5), S: (4, 10)]"
+            }
+          ],
+          "cell_balance_error": 0,
+          "center_of_mass": "(7.446738, 0.527297)",
+          "compartments": [
+            {
+              "area_fraction": 1,
+              "authored_cells": 56,
+              "breached": false,
+              "center": "(-1.0, 1.0)",
+              "id": "cargo",
+              "kind": "compartment",
+              "occupied_cells": 56,
+              "rect": "[P: (16, 11), S: (14, 4)]"
+            }
+          ],
+          "component_count": 1,
+          "configured": true,
+          "contact_probe_count": 110,
+          "detached_material_mass": 0,
+          "geometry_rebuilds": 1,
+          "geometry_update_us": 19.334,
+          "inertia": 427.030501583584,
+          "initial_cells": 258,
+          "mass": 2.50024660912453,
+          "mass_balance_error": -4.16333634234434e-16,
+          "occupancy_fraction": 0.86046511627907,
+          "occupied_cells": 222,
+          "pending_material_cells": 36,
+          "pending_material_mass": 0.199753390875462,
+          "propulsion_fraction": 1,
+          "revision": 2
+        },
+        "before": {
+          "aerodynamic_surfaces": [
+            {
+              "area_fraction": 1,
+              "authored_cells": 66,
+              "breached": true,
+              "center": "(1.0, -2.5)",
+              "id": "main_wing",
+              "kind": "aerodynamic",
+              "occupied_cells": 66,
+              "rect": "[P: (10, 7), S: (28, 4)]"
+            },
+            {
+              "area_fraction": 1,
+              "authored_cells": 40,
+              "breached": false,
+              "center": "(-20.0, -2.0)",
+              "id": "tail",
+              "kind": "aerodynamic",
+              "occupied_cells": 40,
+              "rect": "[P: (2, 5), S: (4, 10)]"
+            }
+          ],
+          "cell_balance_error": 0,
+          "center_of_mass": "(7.339704, 0.303329)",
+          "compartments": [
+            {
+              "area_fraction": 1,
+              "authored_cells": 56,
+              "breached": false,
+              "center": "(-1.0, 1.0)",
+              "id": "cargo",
+              "kind": "compartment",
+              "occupied_cells": 56,
+              "rect": "[P: (16, 11), S: (14, 4)]"
+            }
+          ],
+          "component_count": 1,
+          "configured": true,
+          "contact_probe_count": 110,
+          "detached_material_mass": 0,
+          "geometry_rebuilds": 1,
+          "geometry_update_us": 20.383,
+          "inertia": 431.659728555116,
+          "initial_cells": 258,
+          "mass": 2.69999999999999,
+          "mass_balance_error": 0,
+          "occupancy_fraction": 1,
+          "occupied_cells": 258,
+          "pending_material_cells": 0,
+          "pending_material_mass": 0,
+          "propulsion_fraction": 1,
+          "revision": 1
+        },
+        "stage": "geometry"
+      },
+      {
+        "after": {
+          "aircraft_and_pending": {
+            "3": 64,
+            "7": 164,
+            "28": 28,
+            "107": 58
+          },
+          "capture_attempts": 1,
+          "label": "after geometry removal",
+          "native_tick": 0,
+          "total": {
+            "3": 5852,
+            "6": 512,
+            "7": 1081,
+            "28": 28,
+            "58": 23194,
+            "107": 66
+          },
+          "world": {
+            "3": 5788,
+            "6": 512,
+            "7": 917,
+            "58": 23194,
+            "107": 8
+          },
+          "world_generation": 6,
+          "world_sha256": "9547d5de5c26bde56f94cdfbe62b80df8964429fa6b0a30420b84814f978c04e"
+        },
+        "before": {
+          "aircraft_and_pending": {
+            "3": 64,
+            "7": 164,
+            "28": 28,
+            "107": 66
+          },
+          "capture_attempts": 1,
+          "label": "before geometry removal",
+          "native_tick": 0,
+          "total": {
+            "3": 5852,
+            "6": 512,
+            "7": 1081,
+            "28": 28,
+            "58": 23194,
+            "107": 66
+          },
+          "world": {
+            "3": 5788,
+            "6": 512,
+            "7": 917,
+            "58": 23194
+          },
+          "world_generation": 5,
+          "world_sha256": "2d053a810ff226aae0c3e2c0fd2efb8eaac525ff69db18b5dd8ad7a22544511a"
+        },
+        "stage": "geometry_material_conservation"
+      },
+      {
+        "epoch_after": 6,
+        "epoch_before": 5,
+        "operation": "cut_tail",
+        "retune": false,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.202144,
+        "world_generation_after": 7,
+        "world_generation_before": 6
+      },
+      {
+        "actual_payload": {
+          "capacity": 64,
+          "collected": 0,
+          "local_offset": [
+            0,
+            2
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 0,
+          "revision": 1,
+          "stock": 64,
+          "supplied": 64,
+          "version": 1
+        },
+        "actual_pending_cells": 29,
+        "actual_structure_sha256": "aee97b1e1e72487177b0cc25ac0ae7180513a426aad70662aa50633f7fe60ed7",
+        "expected_payload": {
+          "capacity": 64,
+          "collected": 0,
+          "local_offset": [
+            0,
+            2
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 0,
+          "revision": 1,
+          "stock": 64,
+          "supplied": 64,
+          "version": 1
+        },
+        "expected_pending_cells": 29,
+        "expected_structure_sha256": "aee97b1e1e72487177b0cc25ac0ae7180513a426aad70662aa50633f7fe60ed7",
+        "stage": "persistence_local_state"
+      },
+      {
+        "actors": 2,
+        "baseline_bytes": 524288,
+        "paused": true,
+        "payload": {
+          "capacity": 64,
+          "collected": 0,
+          "local_offset": [
+            0,
+            2
+          ],
+          "mass_per_cell": 0.008,
+          "material": 3,
+          "released": 0,
+          "revision": 1,
+          "stock": 64,
+          "supplied": 64,
+          "version": 1
+        },
+        "sha256": "38e48397916f14a3ef5118b8a8e38f9d0d591e2382d4e5afdf4a312177ed6b93",
+        "stage": "persistence"
+      },
+      {
+        "aircraft": "pxf_icarus",
+        "body_count": 1,
+        "environment": "aerolab",
+        "epoch": 8,
+        "extent": [
+          512,
+          512
+        ],
+        "presentation_policy": "physical_owner",
+        "stage": "install",
+        "wall_seconds": 0.193686
+      },
+      {
+        "epoch_after": 9,
+        "epoch_before": 8,
+        "operation": "breach_cargo",
+        "retune": false,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.185503,
+        "world_generation_after": 10,
+        "world_generation_before": 9
+      },
+      {
+        "compartments": [
+          {
+            "area_fraction": 0.857142857142857,
+            "authored_cells": 56,
+            "breached": true,
+            "center": "(0.0, 1.0)",
+            "id": "cargo",
+            "kind": "compartment",
+            "occupied_cells": 48,
+            "rect": "[P: (16, 11), S: (14, 4)]"
+          }
+        ],
+        "mass_after": 3.14004921913147,
+        "mass_before": 3.17204928398132,
+        "receipt": {
+          "accepted": 1,
+          "halt_required": false,
+          "ledger_closed": true,
+          "material": 3,
+          "native_water_quantity": 255,
+          "operation": "release",
+          "refusal": "",
+          "remaining": 60,
+          "requested": 1,
+          "revision": 5
+        },
+        "stage": "compartment_leak",
+        "stock_after": 59,
+        "stock_before": 64,
+        "unpiloted": true,
+        "unselected_during_release": true
+      },
+      {
+        "aircraft": "pxf_icarus",
+        "body_count": 1,
+        "environment": "aerolab",
+        "epoch": 10,
+        "extent": [
+          512,
+          512
+        ],
+        "presentation_policy": "physical_owner",
+        "stage": "install",
+        "wall_seconds": 0.176854
+      },
+      {
+        "after": {
+          "aerodynamic_surfaces": [
+            {
+              "area_fraction": 0.984848484848485,
+              "authored_cells": 66,
+              "breached": true,
+              "center": "(1.023077, -2.484615)",
+              "id": "main_wing",
+              "kind": "aerodynamic",
+              "occupied_cells": 65,
+              "rect": "[P: (10, 7), S: (28, 4)]"
+            },
+            {
+              "area_fraction": 1,
+              "authored_cells": 40,
+              "breached": false,
+              "center": "(-20.0, -2.0)",
+              "id": "tail",
+              "kind": "aerodynamic",
+              "occupied_cells": 40,
+              "rect": "[P: (2, 5), S: (4, 10)]"
+            }
+          ],
+          "cell_balance_error": 0,
+          "center_of_mass": "(7.355848, 0.311161)",
+          "compartments": [
+            {
+              "area_fraction": 1,
+              "authored_cells": 56,
+              "breached": false,
+              "center": "(-1.0, 1.0)",
+              "id": "cargo",
+              "kind": "compartment",
+              "occupied_cells": 56,
+              "rect": "[P: (16, 11), S: (14, 4)]"
+            }
+          ],
+          "component_count": 1,
+          "configured": true,
+          "contact_probe_count": 112,
+          "detached_material_mass": 0,
+          "geometry_rebuilds": 1,
+          "geometry_update_us": 20.685,
+          "inertia": 431.236643685871,
+          "initial_cells": 258,
+          "mass": 2.69445129469789,
+          "mass_balance_error": 1.73038666728687e-16,
+          "occupancy_fraction": 0.996124031007752,
+          "occupied_cells": 257,
+          "pending_material_cells": 1,
+          "pending_material_mass": 0.00291307028360049,
+          "propulsion_fraction": 1,
+          "revision": 2
+        },
+        "before": {
+          "aerodynamic_surfaces": [
+            {
+              "area_fraction": 1,
+              "authored_cells": 66,
+              "breached": true,
+              "center": "(1.0, -2.5)",
+              "id": "main_wing",
+              "kind": "aerodynamic",
+              "occupied_cells": 66,
+              "rect": "[P: (10, 7), S: (28, 4)]"
+            },
+            {
+              "area_fraction": 1,
+              "authored_cells": 40,
+              "breached": false,
+              "center": "(-20.0, -2.0)",
+              "id": "tail",
+              "kind": "aerodynamic",
+              "occupied_cells": 40,
+              "rect": "[P: (2, 5), S: (4, 10)]"
+            }
+          ],
+          "cell_balance_error": 0,
+          "center_of_mass": "(7.339704, 0.303329)",
+          "compartments": [
+            {
+              "area_fraction": 1,
+              "authored_cells": 56,
+              "breached": false,
+              "center": "(-1.0, 1.0)",
+              "id": "cargo",
+              "kind": "compartment",
+              "occupied_cells": 56,
+              "rect": "[P: (16, 11), S: (14, 4)]"
+            }
+          ],
+          "component_count": 1,
+          "configured": true,
+          "contact_probe_count": 110,
+          "detached_material_mass": 0,
+          "geometry_rebuilds": 1,
+          "geometry_update_us": 19.982,
+          "inertia": 431.659728555116,
+          "initial_cells": 258,
+          "mass": 2.69999999999999,
+          "mass_balance_error": 0,
+          "occupancy_fraction": 1,
+          "occupied_cells": 258,
+          "pending_material_cells": 0,
+          "pending_material_mass": 0,
+          "propulsion_fraction": 1,
+          "revision": 1
+        },
+        "contact_trace": [
+          {
+            "body": {
+              "angular_velocity": 0,
+              "budget": 20,
+              "center_of_mass": "(7.339704, 0.303329)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0,
+              "gravity": 0,
+              "inertia": 431.659729003906,
+              "instance_id": 1,
+              "linear_velocity": "(0.0, 0.0)",
+              "mass": 2.70000004768372,
+              "model": "pxf_icarus",
+              "position": "(150.0, 160.0)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 0,
+                  "linear_velocity": "(0.0, 0.0)",
+                  "position": "(150.0, 160.0)",
+                  "rotation": 0
+                }
+              ],
+              "rotation": 0,
+              "torque_limit": 0
+            },
+            "contacts": [],
+            "contacts_sample": -1,
+            "contacts_scanned": 0,
+            "native_tick": 0,
+            "sample": 1,
+            "semantic_tick": 0
+          },
+          {
+            "body": {
+              "angular_velocity": 0.0116674471646547,
+              "budget": 20,
+              "center_of_mass": "(7.339704, 0.303329)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0,
+              "gravity": 0,
+              "inertia": 431.659729003906,
+              "instance_id": 1,
+              "linear_velocity": "(0.461813, -1.46725)",
+              "mass": 2.70000004768372,
+              "model": "pxf_icarus",
+              "position": "(150.0523, 158.9241)",
+              "retained_parts": [
+                {
+                  "angular_velocity": 0.0116674471646547,
+                  "linear_velocity": "(0.461813, -1.46725)",
+                  "position": "(150.0523, 158.9241)",
+                  "rotation": 0.0375609919428825
+                }
+              ],
+              "rotation": 0.0375609919428825,
+              "torque_limit": 0
+            },
+            "contacts": [
+              {
+                "cell": [
+                  2,
+                  5
+                ],
+                "environment_material": 6,
+                "roll": 196,
+                "sample": 16,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  127,
+                  151
+                ]
+              },
+              {
+                "cell": [
+                  3,
+                  5
+                ],
+                "environment_material": 6,
+                "roll": 227,
+                "sample": 16,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  129,
+                  150
+                ]
+              },
+              {
+                "cell": [
+                  4,
+                  5
+                ],
+                "environment_material": 6,
+                "roll": 2,
+                "sample": 16,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  130,
+                  150
+                ]
+              },
+              {
+                "cell": [
+                  5,
+                  5
+                ],
+                "environment_material": 6,
+                "roll": 33,
+                "sample": 16,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  132,
+                  151
+                ]
+              },
+              {
+                "cell": [
+                  2,
+                  6
+                ],
+                "environment_material": 6,
+                "roll": 37,
+                "sample": 16,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  127,
+                  152
+                ]
+              },
+              {
+                "cell": [
+                  5,
+                  6
+                ],
+                "environment_material": 6,
+                "roll": 130,
+                "sample": 16,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  132,
+                  152
+                ]
+              }
+            ],
+            "contacts_sample": 16,
+            "contacts_scanned": 8,
+            "native_tick": 15,
+            "sample": 16,
+            "semantic_tick": 15
+          },
+          {
+            "body": {
+              "angular_velocity": -0.132008329033852,
+              "budget": 20,
+              "center_of_mass": "(7.339704, 0.303329)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0,
+              "gravity": 0,
+              "inertia": 431.659729003906,
+              "instance_id": 1,
+              "linear_velocity": "(1.492114, -1.355691)",
+              "mass": 2.70000004768372,
+              "model": "pxf_icarus",
+              "position": "(150.5219, 158.287)",
+              "retained_parts": [
+                {
+                  "angular_velocity": -0.132008329033852,
+                  "linear_velocity": "(1.492114, -1.355691)",
+                  "position": "(150.5219, 158.287)",
+                  "rotation": 0.0431213416159153
+                }
+              ],
+              "rotation": 0.0431213416159153,
+              "torque_limit": 0
+            },
+            "contacts": [
+              {
+                "cell": [
+                  2,
+                  7
+                ],
+                "environment_material": 6,
+                "roll": 205,
+                "sample": 31,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  128,
+                  152
+                ]
+              },
+              {
+                "cell": [
+                  5,
+                  7
+                ],
+                "environment_material": 6,
+                "roll": 42,
+                "sample": 31,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  133,
+                  153
+                ]
+              },
+              {
+                "cell": [
+                  2,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 46,
+                "sample": 31,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  128,
+                  153
+                ]
+              },
+              {
+                "cell": [
+                  5,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 139,
+                "sample": 31,
+                "structure_revision": 1,
+                "target": 7,
+                "world_cell": [
+                  133,
+                  154
+                ]
+              },
+              {
+                "cell": [
+                  14,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 162,
+                "sample": 31,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  140,
+                  154
+                ]
+              },
+              {
+                "cell": [
+                  15,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 193,
+                "sample": 31,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  142,
+                  153
+                ]
+              },
+              {
+                "cell": [
+                  16,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 224,
+                "sample": 31,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  143,
+                  153
+                ]
+              }
+            ],
+            "contacts_sample": 31,
+            "contacts_scanned": 8,
+            "native_tick": 30,
+            "sample": 31,
+            "semantic_tick": 30
+          },
+          {
+            "body": {
+              "angular_velocity": -0.00614436622709036,
+              "budget": 20,
+              "center_of_mass": "(7.339704, 0.303329)",
+              "control_generation": 4,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0,
+              "gravity": 0,
+              "inertia": 431.659729003906,
+              "instance_id": 1,
+              "linear_velocity": "(1.243595, -1.867546)",
+              "mass": 2.70000004768372,
+              "model": "pxf_icarus",
+              "position": "(150.456, 158.4977)",
+              "retained_parts": [
+                {
+                  "angular_velocity": -0.00614436622709036,
+                  "linear_velocity": "(1.243595, -1.867546)",
+                  "position": "(150.456, 158.4977)",
+                  "rotation": 0.0120146181434393
+                }
+              ],
+              "rotation": 0.0120146181434393,
+              "torque_limit": 0
+            },
+            "contacts": [
+              {
+                "cell": [
+                  17,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 70,
+                "sample": 46,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  143,
+                  153
+                ]
+              },
+              {
+                "cell": [
+                  18,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 101,
+                "sample": 46,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  144,
+                  153
+                ]
+              },
+              {
+                "cell": [
+                  19,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 132,
+                "sample": 46,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  145,
+                  153
+                ]
+              },
+              {
+                "cell": [
+                  20,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 163,
+                "sample": 46,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  146,
+                  153
+                ]
+              },
+              {
+                "cell": [
+                  21,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 194,
+                "sample": 46,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  147,
+                  153
+                ]
+              },
+              {
+                "cell": [
+                  22,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 225,
+                "sample": 46,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  148,
+                  154
+                ]
+              },
+              {
+                "cell": [
+                  23,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 0,
+                "sample": 46,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  149,
+                  154
+                ]
+              },
+              {
+                "cell": [
+                  24,
+                  8
+                ],
+                "environment_material": 6,
+                "roll": 31,
+                "sample": 46,
+                "structure_revision": 1,
+                "target": 107,
+                "world_cell": [
+                  150,
+                  154
+                ]
+              }
+            ],
+            "contacts_sample": 46,
+            "contacts_scanned": 8,
+            "native_tick": 45,
+            "sample": 46,
+            "semantic_tick": 45
+          },
+          {
+            "body": {
+              "angular_velocity": -0.0323839448392391,
+              "budget": 20,
+              "center_of_mass": "(7.355848, 0.311161)",
+              "control_generation": 2,
+              "controller": {},
+              "definition_hash": "",
+              "force_limit": 0,
+              "gravity": 0,
+              "inertia": 431.236633300781,
+              "instance_id": 1,
+              "linear_velocity": "(1.307402, -1.635332)",
+              "mass": 2.69445133209229,
+              "model": "pxf_icarus",
+              "position": "(150.456, 158.4977)",
+              "retained_parts": [
+                {
+                  "angular_velocity": -0.0323839448392391,
+                  "linear_velocity": "(1.307402, -1.635332)",
+                  "position": "(150.456, 158.4977)",
+                  "rotation": 0.0120146181434393
+                }
+              ],
+              "rotation": 0.0120146181434393,
+              "torque_limit": 0
+            },
+            "contacts": [],
+            "contacts_sample": -1,
+            "contacts_scanned": 0,
+            "native_tick": 0,
+            "sample": 1,
+            "semantic_tick": 0
+          }
+        ],
+        "end_position": "(150.456, 158.4977)",
+        "environment_damage": true,
+        "reactions": [
+          {
+            "contact": {
+              "cell": [
+                23,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 0,
+              "sample": 46,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                149,
+                154
+              ]
+            },
+            "instance_id": 1,
+            "result": {
+              "accepted": true,
+              "changed_cells": 1,
+              "reaction_rule": 31,
+              "reason": "",
+              "removed_mass": 0.00554870530209617,
+              "revision": 2
+            }
+          }
+        ],
+        "scope": "Finite native Fire evolves normally; sampled source-preserving pair reaction changes local geometry through the acknowledged pause boundary. No full thermodynamic aircraft model.",
+        "stage": "environmental_reaction",
+        "start_position": "(150.0, 160.0)",
+        "world_after": {
+          "aircraft_and_pending": {
+            "7": 164,
+            "14": 1,
+            "28": 28,
+            "107": 65
+          },
+          "capture_attempts": 1,
+          "label": "after environmental reaction",
+          "native_tick": 0,
+          "total": {
+            "1": 6144,
+            "6": 14000,
+            "7": 164,
+            "14": 1,
+            "28": 28,
+            "107": 65
+          },
+          "world": {
+            "1": 6144,
+            "6": 14000
+          },
+          "world_generation": 13,
+          "world_sha256": "4bff687d97e4c3b3925d2b38f881e8f3d63caafd847b6aea6576407e897fdadc"
+        },
+        "world_before": {
+          "aircraft_and_pending": {
+            "7": 164,
+            "28": 28,
+            "107": 66
+          },
+          "capture_attempts": 1,
+          "label": "before environmental reaction",
+          "native_tick": 0,
+          "total": {
+            "1": 6144,
+            "6": 14000,
+            "7": 164,
+            "28": 28,
+            "107": 66
+          },
+          "world": {
+            "1": 6144,
+            "6": 14000
+          },
+          "world_generation": 12,
+          "world_sha256": "a4e2fad097ec166fbc31d305e66028a5cb120c610336804bd7c08609f3089cde"
+        }
+      },
+      {
+        "aircraft": "pxf_kestrel",
+        "body_count": 1,
+        "environment": "skyline",
+        "epoch": 13,
+        "extent": [
+          8192,
+          1024
+        ],
+        "presentation_policy": "physical_owner",
+        "stage": "install",
+        "wall_seconds": 2.227007
+      },
+      {
+        "epoch_after": 13,
+        "epoch_before": 13,
+        "operation": "flight",
+        "retune": true,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.007632,
+        "world_generation_after": 14,
+        "world_generation_before": 14
+      },
+      {
+        "epoch_after": 13,
+        "epoch_before": 13,
+        "operation": "trim",
+        "retune": true,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.007117,
+        "world_generation_after": 14,
+        "world_generation_before": 14
+      },
+      {
+        "epoch_after": 13,
+        "epoch_before": 13,
+        "operation": "assistance",
+        "retune": true,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.00781,
+        "world_generation_after": 14,
+        "world_generation_before": 14
+      },
+      {
+        "aircraft": "pxf_kestrel",
+        "assistance": "manual",
+        "boost": false,
+        "case": "skyline_horizontal",
+        "end_position": [
+          7865.37841796875,
+          204.311309814453
+        ],
+        "extent": [
+          8192,
+          1024
+        ],
+        "force_model": "lumped",
+        "maximum_native_step_ms": 86.885,
+        "maximum_snapshot_copy_ms": 0.196,
+        "maximum_speed": 266.132080078125,
+        "maximum_thrust": 210,
+        "maximum_y": 634.076782226562,
+        "minimum_y": 204.311309814453,
+        "missing_pose_observations": 0,
+        "native_steps": 1813,
+        "path": [
+          {
+            "active_blocks": 541,
+            "hard_surface_revision": 1278453,
+            "native_tick": 2,
+            "position": [
+              655.359985351562,
+              594.129821777344
+            ],
+            "tick": 3,
+            "velocity": [
+              0.00167534966021776,
+              7.71764183044434
+            ],
+            "worker_step_ms": 0.209
+          },
+          {
+            "active_blocks": 12,
+            "hard_surface_revision": 1278453,
+            "native_tick": 63,
+            "position": [
+              698.993408203125,
+              631.302734375
+            ],
+            "tick": 63,
+            "velocity": [
+              97.8387145996094,
+              17.0109539031982
+            ],
+            "worker_step_ms": 81.268
+          },
+          {
+            "active_blocks": 16,
+            "hard_surface_revision": 1278453,
+            "native_tick": 123,
+            "position": [
+              832.778625488281,
+              633.63330078125
+            ],
+            "tick": 123,
+            "velocity": [
+              163.011108398438,
+              -2.38008499145508
+            ],
+            "worker_step_ms": 7.892
+          },
+          {
+            "active_blocks": 14,
+            "hard_surface_revision": 1278453,
+            "native_tick": 183,
+            "position": [
+              1016.93402099609,
+              628.945068359375
+            ],
+            "tick": 183,
+            "velocity": [
+              201.763427734375,
+              -6.49356365203857
+            ],
+            "worker_step_ms": 8.256
+          },
+          {
+            "active_blocks": 11,
+            "hard_surface_revision": 1278453,
+            "native_tick": 243,
+            "position": [
+              1230.94128417969,
+              621.292785644531
+            ],
+            "tick": 243,
+            "velocity": [
+              224.0009765625,
+              -8.57503604888916
+            ],
+            "worker_step_ms": 9.277
+          },
+          {
+            "active_blocks": 15,
+            "hard_surface_revision": 1278453,
+            "native_tick": 303,
+            "position": [
+              1461.67980957031,
+              612.117858886719
+            ],
+            "tick": 303,
+            "velocity": [
+              236.1796875,
+              -9.65379047393799
+            ],
+            "worker_step_ms": 12.063
+          },
+          {
+            "active_blocks": 16,
+            "hard_surface_revision": 1278453,
+            "native_tick": 363,
+            "position": [
+              1701.48266601562,
+              602.152526855469
+            ],
+            "tick": 363,
+            "velocity": [
+              242.722900390625,
+              -10.2143173217773
+            ],
+            "worker_step_ms": 0.12
+          },
+          {
+            "active_blocks": 21,
+            "hard_surface_revision": 1278453,
+            "native_tick": 422,
+            "position": [
+              1946.15698242188,
+              591.775451660156
+            ],
+            "tick": 423,
+            "velocity": [
+              246.256286621094,
+              -10.5076560974121
+            ],
+            "worker_step_ms": 0.118
+          },
+          {
+            "active_blocks": 25,
+            "hard_surface_revision": 1278453,
+            "native_tick": 483,
+            "position": [
+              2193.49169921875,
+              581.181213378906
+            ],
+            "tick": 483,
+            "velocity": [
+              248.222229003906,
+              -10.664134979248
+            ],
+            "worker_step_ms": 10.582
+          },
+          {
+            "active_blocks": 28,
+            "hard_surface_revision": 1278453,
+            "native_tick": 542,
+            "position": [
+              2442.34326171875,
+              570.469543457031
+            ],
+            "tick": 543,
+            "velocity": [
+              249.382202148438,
+              -10.7507858276367
+            ],
+            "worker_step_ms": 11.784
+          },
+          {
+            "active_blocks": 31,
+            "hard_surface_revision": 1278453,
+            "native_tick": 602,
+            "position": [
+              2692.12573242188,
+              559.69140625
+            ],
+            "tick": 603,
+            "velocity": [
+              250.130981445312,
+              -10.8019371032715
+            ],
+            "worker_step_ms": 0.119
+          },
+          {
+            "active_blocks": 30,
+            "hard_surface_revision": 1278453,
+            "native_tick": 662,
+            "position": [
+              2942.53930664062,
+              548.871643066406
+            ],
+            "tick": 663,
+            "velocity": [
+              250.669860839844,
+              -10.8349952697754
+            ],
+            "worker_step_ms": 11.668
+          },
+          {
+            "active_blocks": 28,
+            "hard_surface_revision": 1278453,
+            "native_tick": 722,
+            "position": [
+              3193.431640625,
+              538.024108886719
+            ],
+            "tick": 723,
+            "velocity": [
+              251.102233886719,
+              -10.8588638305664
+            ],
+            "worker_step_ms": 0.15
+          },
+          {
+            "active_blocks": 30,
+            "hard_surface_revision": 1278453,
+            "native_tick": 783,
+            "position": [
+              3444.72827148438,
+              527.155700683594
+            ],
+            "tick": 783,
+            "velocity": [
+              251.48095703125,
+              -10.8780784606934
+            ],
+            "worker_step_ms": 11.914
+          },
+          {
+            "active_blocks": 26,
+            "hard_surface_revision": 1278453,
+            "native_tick": 842,
+            "position": [
+              3696.38745117188,
+              516.268432617188
+            ],
+            "tick": 843,
+            "velocity": [
+              251.832580566406,
+              -10.8949279785156
+            ],
+            "worker_step_ms": 0.137
+          },
+          {
+            "active_blocks": 26,
+            "hard_surface_revision": 1278453,
+            "native_tick": 902,
+            "position": [
+              3948.36157226562,
+              504.336639404297
+            ],
+            "tick": 903,
+            "velocity": [
+              251.958618164062,
+              -18.9089584350586
+            ],
+            "worker_step_ms": 0.116
+          },
+          {
+            "active_blocks": 28,
+            "hard_surface_revision": 1278453,
+            "native_tick": 963,
+            "position": [
+              4200.4072265625,
+              459.889465332031
+            ],
+            "tick": 963,
+            "velocity": [
+              252.6328125,
+              -68.9612121582031
+            ],
+            "worker_step_ms": 0.121
+          },
+          {
+            "active_blocks": 32,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1022,
+            "position": [
+              4454.677734375,
+              385.110992431641
+            ],
+            "tick": 1023,
+            "velocity": [
+              256.209411621094,
+              -67.5840454101562
+            ],
+            "worker_step_ms": 0.127
+          },
+          {
+            "active_blocks": 29,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1083,
+            "position": [
+              4712.6201171875,
+              341.933868408203
+            ],
+            "tick": 1083,
+            "velocity": [
+              259.107116699219,
+              -18.876636505127
+            ],
+            "worker_step_ms": 0.107
+          },
+          {
+            "active_blocks": 31,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1143,
+            "position": [
+              4971.59814453125,
+              329.704040527344
+            ],
+            "tick": 1143,
+            "velocity": [
+              258.682189941406,
+              -11.2514915466309
+            ],
+            "worker_step_ms": 0.113
+          },
+          {
+            "active_blocks": 33,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1203,
+            "position": [
+              5230.1201171875,
+              318.472808837891
+            ],
+            "tick": 1203,
+            "velocity": [
+              258.434143066406,
+              -11.2162704467773
+            ],
+            "worker_step_ms": 0.119
+          },
+          {
+            "active_blocks": 32,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1263,
+            "position": [
+              5488.53125,
+              307.263793945312
+            ],
+            "tick": 1263,
+            "velocity": [
+              258.469665527344,
+              -11.2052955627441
+            ],
+            "worker_step_ms": 11.639
+          },
+          {
+            "active_blocks": 34,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1322,
+            "position": [
+              5747.08984375,
+              296.057739257812
+            ],
+            "tick": 1323,
+            "velocity": [
+              258.651916503906,
+              -11.2068786621094
+            ],
+            "worker_step_ms": 0.109
+          },
+          {
+            "active_blocks": 34,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1382,
+            "position": [
+              6005.8642578125,
+              284.847412109375
+            ],
+            "tick": 1383,
+            "velocity": [
+              258.911193847656,
+              -11.2150230407715
+            ],
+            "worker_step_ms": 0.121
+          },
+          {
+            "active_blocks": 36,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1442,
+            "position": [
+              6264.9267578125,
+              273.626770019531
+            ],
+            "tick": 1443,
+            "velocity": [
+              259.210632324219,
+              -11.2265815734863
+            ],
+            "worker_step_ms": 0.109
+          },
+          {
+            "active_blocks": 29,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1503,
+            "position": [
+              6524.29541015625,
+              262.393768310547
+            ],
+            "tick": 1503,
+            "velocity": [
+              259.531799316406,
+              -11.2399711608887
+            ],
+            "worker_step_ms": 0.13
+          },
+          {
+            "active_blocks": 33,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1562,
+            "position": [
+              6783.99072265625,
+              251.146438598633
+            ],
+            "tick": 1563,
+            "velocity": [
+              259.864685058594,
+              -11.2543258666992
+            ],
+            "worker_step_ms": 0.116
+          },
+          {
+            "active_blocks": 33,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1623,
+            "position": [
+              7044.0263671875,
+              239.884735107422
+            ],
+            "tick": 1623,
+            "velocity": [
+              260.203186035156,
+              -11.2691230773926
+            ],
+            "worker_step_ms": 0.131
+          },
+          {
+            "active_blocks": 35,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1682,
+            "position": [
+              7304.4033203125,
+              228.607986450195
+            ],
+            "tick": 1683,
+            "velocity": [
+              260.547424316406,
+              -11.2843780517578
+            ],
+            "worker_step_ms": 0.147
+          },
+          {
+            "active_blocks": 29,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1742,
+            "position": [
+              7565.12451171875,
+              217.315979003906
+            ],
+            "tick": 1743,
+            "velocity": [
+              260.891662597656,
+              -11.2995986938477
+            ],
+            "worker_step_ms": 0.129
+          },
+          {
+            "active_blocks": 36,
+            "hard_surface_revision": 1278453,
+            "native_tick": 1803,
+            "position": [
+              7826.189453125,
+              206.008697509766
+            ],
+            "tick": 1803,
+            "velocity": [
+              261.237487792969,
+              -11.3148994445801
+            ],
+            "worker_step_ms": 0.116
+          }
+        ],
+        "physical_steps": 1812,
+        "pump": false,
+        "reached": true,
+        "scope": "Actual force-only main/worker/Rapier traversal; explicit profile, ordinary native world, no pose steering. CPU publication evidence; headless rendering is not physical visual qualification.",
+        "semantic_steps_per_wall_second": 37.5952758589675,
+        "spatial_bands_64_cells": 113,
+        "stage": "principal_world_traversal",
+        "start_position": [
+          655.359985351562,
+          593.919982910156
+        ],
+        "trim": 0.2,
+        "unweight": false,
+        "visible_pose_observations": 1810,
+        "wall_seconds": 48.197545
+      },
+      {
+        "aircraft": "pxf_helix",
+        "body_count": 1,
+        "environment": "stratos",
+        "epoch": 14,
+        "extent": [
+          4096,
+          2048
+        ],
+        "presentation_policy": "physical_owner",
+        "stage": "install",
+        "wall_seconds": 3.293321
+      },
+      {
+        "epoch_after": 14,
+        "epoch_before": 14,
+        "operation": "assistance",
+        "retune": true,
+        "stage": "aircraft_edit",
+        "wall_seconds": 0.008465,
+        "world_generation_after": 15,
+        "world_generation_before": 15
+      },
+      {
+        "aircraft": "pxf_helix",
+        "assistance": "attitude",
+        "boost": false,
+        "case": "stratos_vertical",
+        "end_position": [
+          482.652587890625,
+          199.179183959961
+        ],
+        "extent": [
+          4096,
+          2048
+        ],
+        "force_model": "thrust",
+        "maximum_native_step_ms": 85.282,
+        "maximum_snapshot_copy_ms": 0.232,
+        "maximum_speed": 548.889526367188,
+        "maximum_thrust": 1450,
+        "maximum_y": 1700.80786132812,
+        "minimum_y": 199.179183959961,
+        "missing_pose_observations": 0,
+        "native_steps": 271,
+        "path": [
+          {
+            "active_blocks": 614,
+            "hard_surface_revision": 1920126,
+            "native_tick": 3,
+            "position": [
+              409.6005859375,
+              1700.05102539062
+            ],
+            "tick": 3,
+            "velocity": [
+              0.022165073081851,
+              7.79097127914429
+            ],
+            "worker_step_ms": 0.224
+          },
+          {
+            "active_blocks": 12,
+            "hard_surface_revision": 1920126,
+            "native_tick": 63,
+            "position": [
+              410.162811279297,
+              1617.2548828125
+            ],
+            "tick": 63,
+            "velocity": [
+              1.70912075042725,
+              -187.753616333008
+            ],
+            "worker_step_ms": 82.831
+          },
+          {
+            "active_blocks": 13,
+            "hard_surface_revision": 1920126,
+            "native_tick": 122,
+            "position": [
+              414.766448974609,
+              1340.31115722656
+            ],
+            "tick": 123,
+            "velocity": [
+              8.70334625244141,
+              -353.243591308594
+            ],
+            "worker_step_ms": 7.212
+          },
+          {
+            "active_blocks": 14,
+            "hard_surface_revision": 1920126,
+            "native_tick": 182,
+            "position": [
+              430.126403808594,
+              931.142578125
+            ],
+            "tick": 183,
+            "velocity": [
+              22.9889793395996,
+              -456.005432128906
+            ],
+            "worker_step_ms": 5.928
+          },
+          {
+            "active_blocks": 10,
+            "hard_surface_revision": 1920126,
+            "native_tick": 242,
+            "position": [
+              461.996917724609,
+              439.752502441406
+            ],
+            "tick": 243,
+            "velocity": [
+              41.1849098205566,
+              -521.859924316406
+            ],
+            "worker_step_ms": 8.949
+          }
+        ],
+        "physical_steps": 270,
+        "pump": false,
+        "reached": true,
+        "scope": "Actual force-only main/worker/Rapier traversal; explicit profile, ordinary native world, no pose steering. CPU publication evidence; headless rendering is not physical visual qualification.",
+        "semantic_steps_per_wall_second": 24.1105979919444,
+        "spatial_bands_64_cells": 24,
+        "stage": "principal_world_traversal",
+        "start_position": [
+          409.600006103516,
+          1699.83996582031
+        ],
+        "trim": 0,
+        "unweight": false,
+        "visible_pose_observations": 268,
+        "wall_seconds": 11.198395
+      }
+    ],
+    "wall_seconds": 71.772531
+  }
+}

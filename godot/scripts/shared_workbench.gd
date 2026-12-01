@@ -1,5 +1,10 @@
 extends VBoxContainer
 
+const FlightWorkbench = preload("res://scripts/pixelflyers/workbench_flight.gd")
+var pixel_flight = FlightWorkbench.new()
+var _flight_status := Label.new()
+var _flight_reset_button: Button
+var _flight_burst_button: Button
 const Setup = preload("res://scripts/workbench_setup.gd")
 const WaterComparisonScenes = preload("res://scripts/workbench_water_comparison_scenes.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
@@ -250,6 +255,7 @@ func _spin(row: Control, caption: String, field: SpinBox, low: float, high: floa
 
 func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	host = controller
+	pixel_flight.mount(self)
 	# No previous Art conversation or profile session is read at game startup.
 	_art_history_session = {"state":"no_session","source":"","error":""}
 	host.tower_panel.refresh(false,0,{})
@@ -271,12 +277,13 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_fill_roster()
 	_button(row,"Play / Pause [P]",toggle_pause)
 	_button(row,"Step [.]",step_once)
-	_button(row,"Reset selected [R]",reset_selected)
+	_flight_reset_button = _button(row,"Reset selected [R]",reset_selected)
 	_button(row,"Restore start",restore_start)
 	_button(row,"New blank",new_canvas)
 	_button(row,"New from generator…",func() -> void: _generated_dialog.open_new())
 	_button(row,"Reciprocal assembly…",open_reciprocal)
 	_button(row,"Materials Lab…",open_materials_lab)
+	_button(row,"Flight Physics Lab…",pixel_flight.open)
 	_button(row,"Strata Theatre…",open_strata)
 	_button(row,"Water Lab…",water_lab.open)
 	engine_lab = preload("res://scripts/workbench_engine_lab.gd").new()
@@ -323,7 +330,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_brush.value_changed.connect(func(value: float) -> void:
 		if not applied.is_empty(): applied.brush = maxi(2,int(value)))
 	_button(row,"Source at X/Y",func() -> void: place_source(Vector2i(entered_position())))
-	_button(row,"Burst [B]",burst)
+	_flight_burst_button = _button(row,"Burst [B]",burst)
 	_stream.text = "Stream ≤600 ticks"
 	_stream.focus_mode = Control.FOCUS_NONE
 	_stream.toggled.connect(stream)
@@ -364,7 +371,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Reload JSON + reset",reload_definitions)
 	row = _row(_details)
 	for axis: String in ["New width","height"]:
-		_extent.append(_spin(row,axis,SpinBox.new(),512,2048,64,2048))
+		_extent.append(_spin(row,axis,SpinBox.new(),512,8192,64,2048))
 	_name.text = "my-canvas"
 	_name.custom_minimum_size.x = 150
 	_name.focus_entered.connect(_cancel)
@@ -413,13 +420,22 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
+	_flight_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_flight_status.max_lines_visible = 2
+	_flight_status.mouse_filter = Control.MOUSE_FILTER_PASS
+	_flight_status.add_theme_color_override("font_color",Color("a8e6ef"))
+	_flight_status.tooltip_text = "Aircraft measurements update from the physical owner. Altitude is above the canvas bottom, not terrain clearance. W/S thrust · A/D torque · Ctrl Pump · Space Unweight · Shift Brace · F Boost · Q/E trim · R airbrake · T flaps · V dispense · C collect · B ballast · G drop · P pause."
+	_flight_status.hide()
+	add_child(_flight_status)
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
 	var binary_hash := FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
-	if recovery.is_empty(): new_canvas.call_deferred()
+	if recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
+		pixelflyers_environment.call_deferred("aerolab",Vector2i(512,512),"pxf_wisp")
+	elif recovery.is_empty(): new_canvas.call_deferred()
 	else: apply.call_deferred(recovery)
 
 
@@ -939,7 +955,7 @@ func _refuse_flatten(reason: String) -> Dictionary:
 	_flatten_status = {"status":"failed","reason":reason}
 	return {"ok":false,"reason":reason}
 
-func request_flatten(capacity_bytes: int = 2048*2048*2) -> Dictionary:
+func request_flatten(capacity_bytes: int = 16777216*2) -> Dictionary:
 	if actor_interaction != null: actor_interaction.cancel("flatten")
 	var layer_guard := strata_play_edit_reason()
 	if not layer_guard.is_empty(): return _refuse_flatten("Flatten changes Play material history. " + layer_guard)
@@ -1045,6 +1061,10 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false) -> bool:
+	if not pixel_flight.applying and (not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty()):
+		return refuse("Wait for the current aircraft transaction before replacing its World.")
+	if preserve and not pixel_flight.applying and pixel_flight.has_aircraft(applied):
+		return pixel_flight.queue_apply([candidate,preserve,reset_id,convert_liquid_inventory,resume_play,generated_packet,material_baseline,apply_staged_water,pose_overrides,authoring_patch,retain_layers])
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
 	if busy(): return refuse("Wait for the current owner transaction.")
 	var observed: bool = host._owner_gameplay != null
@@ -1125,6 +1145,9 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 				else:
 					a.retained_motion = {"rotation":state.rotation,"linear_velocity":state.linear_velocity,
 						"angular_velocity":state.angular_velocity}
+					if a.has("pixelflyers"):
+						var prepared := ActorCatalog.definition(str(a.model),a.pixelflyers)
+						a.retained_motion.linear_velocity = FlightWorkbench.Structure.velocity_after_com_shift(state.linear_velocity,float(state.angular_velocity),float(state.rotation),state.center_of_mass,prepared.parts[0].center_of_mass)
 		_saved_view = {"origin":host.camera_origin,"size":host.current_view_size}
 	else:
 		_saved_view.clear()
@@ -1243,6 +1266,7 @@ func installed(candidate: Dictionary) -> void:
 	_pending_material_baseline.clear()
 	_pending_retain_generated = false
 	applied = candidate.duplicate(true)
+	pixel_flight.installed.call_deferred(not _saved_view.is_empty())
 	if is_instance_valid(strata): strata.play_installed()
 	var desired_pilot := _pending_pilot_id if _pending_pilot_id >= 0 else _pilot_instance_id
 	_pending_pilot_id = -1
@@ -1607,6 +1631,8 @@ func reset_selected() -> bool:
 	return _change_actor(applied,selected_id(),"Reset")
 
 func restore_start() -> bool:
+	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
+		return refuse("Wait for the current aircraft transaction before restoring its World.")
 	if applied.is_empty(): return refuse("No starting setup is installed.")
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
@@ -1727,6 +1753,8 @@ func save_setup() -> bool:
 	return true
 
 func load_setup() -> bool:
+	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
+		return refuse("Wait for the current aircraft transaction before loading a snapshot.")
 	if not host.simulation_worker.has_failed() and not _editable(): return false
 	var layered := StrataDocument.read_named(_name.text)
 	if layered.has("error"): return refuse(layered.error)
@@ -1936,7 +1964,7 @@ func focus_selected(presentation: Dictionary = {}) -> void:
 			return
 		var selected: Vector2 = presentation.get("follow_target",Vector2.INF)
 		_focus_pending = not selected.is_finite() and selected_id() > 0
-		if selected.is_finite(): _set_view(selected-Vector2(host.current_view_size)*0.5,host.current_view_size)
+		if selected.is_finite(): _set_view(pixel_flight.camera_target(selected)-Vector2(host.current_view_size)*0.5,host.current_view_size)
 		return
 	_focus_pending = false
 	var state := body_state(selected_id())
@@ -1979,6 +2007,9 @@ func _input(event: InputEvent) -> void:
 	if is_instance_valid(strata) and strata.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
+	if host != null and not applied.is_empty() and pixelflyers_key(event):
+		get_viewport().set_input_as_handled()
+		return
 	if paint_editor != null and paint_editor.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -1992,6 +2023,9 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if not event is InputEventKey or not event.pressed or event.echo: return
+	if pixelflyers_key(event):
+		get_viewport().set_input_as_handled()
+		return
 	if event.keycode == KEY_F:
 		var mode := (_camera.selected+1) % _camera.item_count
 		_camera.select(mode)
@@ -2108,6 +2142,7 @@ func update_camera(presentation: Dictionary = {}) -> void:
 
 func _process(_delta: float) -> void:
 	if host == null: return
+	pixel_flight.poll()
 	if actor_interaction != null: actor_interaction.poll()
 	if _ambient_overlay_id > 0 and is_instance_valid(_ambient_overlay):
 		var control: Dictionary = host.physical_actor_session.workbench_control(_ambient_overlay_id) if host.physical_actor_session != null else {}
@@ -2176,6 +2211,11 @@ func _process(_delta: float) -> void:
 	_status.text += " · pilot " + pilot_description()
 	_status.text += " · granular %s · active Water %s" % [gcr.get("response","pending"),_water_identity(context)]
 	_status.tooltip_text = _status.text
+	_flight_status.text = pixel_flight.hud()
+	_flight_status.visible = not _flight_status.text.is_empty()
+	var flight_keys: bool = pixel_flight.pilot_controls_active()
+	_flight_reset_button.text = "Reset selected" if flight_keys else "Reset selected [R]"
+	_flight_burst_button.text = "Material burst" if flight_keys else "Burst [B]"
 	water_spray.refresh(context)
 	equipment.refresh(context)
 	if _details.visible:
@@ -2207,3 +2247,34 @@ func _process(_delta: float) -> void:
 		_detail_label.text += "\nWorld limits · %s bodies, %s proxies, %s raster cells · arrivals %s bytes" % [
 			gcr.get("body_limit","—"),gcr.get("proxy_limit","—"),gcr.get("world_mask_cell_limit","—"),gcr.get("arrival_storage_bytes","—")]
 		_detail_label.text += "\n" + _participation_report(host.latest_snapshot)
+
+
+func pixelflyers_environment(id: String, extent: Vector2i, aircraft: String) -> bool:
+	return pixel_flight.load_environment(id,extent,aircraft)
+
+func pixelflyers_edit(operation: String, values: Dictionary = {}) -> bool:
+	return pixel_flight.edit(operation,values)
+
+func pixelflyers_snapshot() -> Dictionary:
+	return pixel_flight.snapshot()
+
+func pixelflyers_key(event: InputEvent) -> bool:
+	return pixel_flight.key(event)
+
+func pixelflyers_save_snapshot(snapshot_name: String) -> bool:
+	return pixel_flight.save_snapshot(snapshot_name)
+
+func pixelflyers_experiment(id: String, action: String = "prepare") -> bool:
+	return pixel_flight.experiment_control(id,action)
+
+
+func pixelflyers_load_snapshot(snapshot_name: String) -> bool:
+	var label: String = snapshot_name.strip_edges()
+	if Setup._path(label).is_empty():
+		return refuse("Use 1–48 letters, digits, underscores or hyphens for the snapshot name.")
+	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
+		return refuse("Wait for the current aircraft transaction before loading a snapshot.")
+	if _name==null:
+		return refuse("The Workbench snapshot controls are not mounted.")
+	_name.text = label
+	return load_setup()

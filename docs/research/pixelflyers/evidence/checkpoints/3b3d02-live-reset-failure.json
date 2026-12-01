@@ -1,0 +1,2214 @@
+{
+  "schema": "pixelflyers-live-reset-failure-v1",
+  "source_commit": "3b3d02f8637cc2988b00f53125e26ddfac831a2b",
+  "workflow_run": 46562245940,
+  "windows_job": 142354464040,
+  "linux_job": 142352372692,
+  "disposition": "Retained actual failure; no runtime publication or qualified evaluator for this source.",
+  "artifact": {
+    "id": 15447028175,
+    "bytes": 1714766,
+    "sha256": "0ff3790f9df0698f43b15de48b285339d96683b7bfcd2bc39e46873eab974859"
+  },
+  "applications": {
+    "linux": [
+      {
+        "suite": "pixelflyers/test_flight_model.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.364202,
+        "test_sha256": "5a4c835e60d1992ba798d857fcc0590af195b760ffb92f1340207e2e771ab28d",
+        "log_sha256": "9f13bd89a20beb4c1326fafede5c7b2e9ca8890d4e55db09afdbe904125188ce",
+        "executed_assertions": 7264
+      },
+      {
+        "suite": "pixelflyers/test_flight_physics.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 4.51982,
+        "test_sha256": "a477fd866203872f76746deb88f7f797b3699f1c011cfa16a35c5d0f82866c2a",
+        "log_sha256": "0ce0f72df746fff3ec7d1933d41ef5b08f274568f1230571f1f16dfcd332edba",
+        "executed_assertions": 95783
+      },
+      {
+        "suite": "pixelflyers/test_catalogue_flight.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 2.316979,
+        "test_sha256": "c5f737024e631b4ec91eab25fd7781b642b1260fb07f5d5b35ceb9a3d4c4aba9",
+        "log_sha256": "b9779c38ff12cb70a0eeaac67d21933dd669a41e35d5b34e3490ec21c03a0a5d",
+        "executed_assertions": 55364
+      },
+      {
+        "suite": "pixelflyers/test_aircraft_structure.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.264242,
+        "test_sha256": "7baef99aa74f818b75435bfbb842938662600529a78f41941feeaf8399984621",
+        "log_sha256": "80c082bfa291d4a1bf730f2e2fd6d00e175374f22e065b30f3053154b8431f17",
+        "executed_assertions": 89
+      },
+      {
+        "suite": "pixelflyers/test_aircraft_native_coupling.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.766545,
+        "test_sha256": "851f2d8c7be31258c0f767cbff380da68b02f6c642f46b519d9a6d120cdba765",
+        "log_sha256": "cebefd28dcd6b2873e32161813c34370bf509b8d5ce02db01b08e3cea32ce685",
+        "executed_assertions": 12348
+      },
+      {
+        "suite": "pixelflyers/test_flight_mass_transition.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.564844,
+        "test_sha256": "3f05b2e920324df1aefb7865396359e50a2632b726a4ae316c807fe6d96f19c0",
+        "log_sha256": "5204cdfdb9e3fcbc23b47c52b28a77e3593f92c4213134a81ddb6e687165f37b",
+        "executed_assertions": 1606
+      },
+      {
+        "suite": "pixelflyers/test_drop_weight.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.714886,
+        "test_sha256": "16a1aea02fbb59aabdc8dfbaac627c2787c59f4275402b6dc27952d9757bc419",
+        "log_sha256": "7a3f468b5526a1b9dd2d1ddd2322687e9fb078c82fc70f0f8939aa6ce7370e24",
+        "executed_assertions": 270
+      },
+      {
+        "suite": "pixelflyers/test_world_persistence.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.115546,
+        "test_sha256": "9808f4c6cdc2626ee21644b6bf1d2f2d774fc83644aa0577bb1dc736f2a3988c",
+        "log_sha256": "baceff3647cfe3d377529259ae81af66e7c760a0dc6aef8ccd562debd70420fc",
+        "executed_assertions": 34
+      },
+      {
+        "suite": "pixelflyers/test_flight_routes.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.815058,
+        "test_sha256": "8e62368832452ae2c206ea1f56cfa1c3f734afac956661f9a496511b3bcdfd05",
+        "log_sha256": "d5a12bcd4300bee0cfbf34775c398a20461df419cb6f69a5a888842620bb5152",
+        "executed_assertions": 5113
+      },
+      {
+        "suite": "pixelflyers/test_aircraft_hydromechanics.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 21.844194,
+        "test_sha256": "61da43c9c2f3726781c9a697acf926743f4b5fa53efe5a0656365ce30a1e3093",
+        "log_sha256": "f80aec5d8773d0744b62193afea8969451ba470164b21b685ab6f1da918e5b6e",
+        "executed_assertions": 31702
+      },
+      {
+        "suite": "pixelflyers/test_material_flight.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.464472,
+        "test_sha256": "3fae4d3d13d6b40bc95b745e3317fe6938aef30060952ff267f6cdf00ba2ee25",
+        "log_sha256": "3ea9ed970a01ca7a94a8eec3b1f78333542dcb544b790686087ac0f532f52766",
+        "executed_assertions": 9659
+      },
+      {
+        "suite": "pixelflyers/test_payload_environment.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.366369,
+        "test_sha256": "9eeaa52099db32afca901a45310d38eac6d1f442177fc7f9cf1e20c91ab537ee",
+        "log_sha256": "dc0e756d5ff3d20405d7525a4950f7a3431f13e93931199496daf1b3bfbda598",
+        "executed_assertions": 2852
+      },
+      {
+        "suite": "pixelflyers/test_lab_apparatus.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.46447,
+        "test_sha256": "903543e1bc8371742af77994a1585abd9f048aa532c56202f6cae4ecd27720d0",
+        "log_sha256": "107e57c296e2f4dd3cf708db95390c7963c73fa0a30e531f977c48816d1999a6",
+        "executed_assertions": 1817
+      },
+      {
+        "suite": "pixelflyers/test_flight_lab_panel.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 2.417864,
+        "test_sha256": "df6858be34b2e6db27e973526d25e82b083fe5a4a3ff8e9890d400a7172965c1",
+        "log_sha256": "4a35bda57b875a4d9fb5394f93e030ae6c5d673cd8682f316313a918e3144524",
+        "executed_assertions": 66
+      },
+      {
+        "suite": "pixelflyers/test_aircraft_integration.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.766669,
+        "test_sha256": "107149684862f505ec0e1e0e2e29dbc3556d5037e431c8eb2e72cb9cf9ce976f",
+        "log_sha256": "1da30bcb90b9590c5c24a9899d38386d91b9c11dedcd3a27562a9b0e908be54d",
+        "executed_assertions": 195
+      },
+      {
+        "suite": "test_workbench_fleet_session.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.664889,
+        "test_sha256": "3ed803fdf728b2dea9880e54a5ecef9a13b827cb4b849428b3e0fe4badb788f2",
+        "log_sha256": "de1a37723411ff3f440a3a7ffa1857ef7c78f992dfd435ead9e0af40307bae72",
+        "executed_assertions": 88
+      },
+      {
+        "suite": "test_workbench_presentation_coherence.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.164077,
+        "test_sha256": "67528fb7c0755118a8b5f9227a25747332f677e51de151e4c5d79249847525a0",
+        "log_sha256": "bd17c55025604da9936fb5287a045b8eff00db7ed15f8a48314b916b74c4c435",
+        "executed_assertions": 43
+      },
+      {
+        "suite": "test_physical_flight_physics.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.714875,
+        "test_sha256": "3e8fe465dab0a65024357fb027ced96bfb49cc240cd3d3e1f79e1e3b0fad2e67",
+        "log_sha256": "166595b4a81d2b0ad077103f6ee62b8d3e75c99cdc5e76d5f8897505685f252a",
+        "executed_assertions": 9892
+      },
+      {
+        "suite": "pixelflyers/test_flight_workbench.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 180.646699,
+        "test_sha256": "bf51ab02d9df304a3701c08baaa5f54fb1a9163530bc41926c6ddb4b33673c59",
+        "log_sha256": "5aa5c6ea9489d3e818ad2304241c950cf60a3dbb6aa5a73748e2820734093d7d",
+        "executed_assertions": 263
+      }
+    ],
+    "windows": [
+      {
+        "suite": "pixelflyers/test_flight_model.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.766,
+        "test_sha256": "5a4c835e60d1992ba798d857fcc0590af195b760ffb92f1340207e2e771ab28d",
+        "log_sha256": "11e5053d4d480a723454ba1b9681482fd5a4e12dc675a7c0000e82d1ed952667",
+        "executed_assertions": 7264
+      },
+      {
+        "suite": "pixelflyers/test_flight_physics.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 10.422,
+        "test_sha256": "a477fd866203872f76746deb88f7f797b3699f1c011cfa16a35c5d0f82866c2a",
+        "log_sha256": "1fbbbdc885a703be9529455f9ba0520e55d109b3e87c4a6a55e1d4cbcbe11d49",
+        "executed_assertions": 95783
+      },
+      {
+        "suite": "pixelflyers/test_catalogue_flight.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 6.547,
+        "test_sha256": "c5f737024e631b4ec91eab25fd7781b642b1260fb07f5d5b35ceb9a3d4c4aba9",
+        "log_sha256": "91c37b2b23e3ec1e5d9985437ab07f06055e65b7d171971cfe6c05c71edcc883",
+        "executed_assertions": 55364
+      },
+      {
+        "suite": "pixelflyers/test_aircraft_structure.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.484,
+        "test_sha256": "7baef99aa74f818b75435bfbb842938662600529a78f41941feeaf8399984621",
+        "log_sha256": "da6097e04d4e0b75f6fe29f77542af92788cfc1f792364e6424121ef4c3ef341",
+        "executed_assertions": 89
+      },
+      {
+        "suite": "pixelflyers/test_aircraft_native_coupling.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.953,
+        "test_sha256": "851f2d8c7be31258c0f767cbff380da68b02f6c642f46b519d9a6d120cdba765",
+        "log_sha256": "28471227e759d79eaf3c2b7ee60edc004896b6d75da86db59a0df5d6b456ba86",
+        "executed_assertions": 58
+      },
+      {
+        "suite": "pixelflyers/test_flight_mass_transition.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.141,
+        "test_sha256": "3f05b2e920324df1aefb7865396359e50a2632b726a4ae316c807fe6d96f19c0",
+        "log_sha256": "7ed6fc7c26e07776f53778880c77c25e001c382d4b82ae96a82874f1b763076d",
+        "executed_assertions": 1606
+      },
+      {
+        "suite": "pixelflyers/test_drop_weight.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.515,
+        "test_sha256": "16a1aea02fbb59aabdc8dfbaac627c2787c59f4275402b6dc27952d9757bc419",
+        "log_sha256": "376da0a4854d9b3dcaeeb25747f8b1e30c4a5eb89e9a833d7c4aba99b81ddabc",
+        "executed_assertions": 270
+      },
+      {
+        "suite": "pixelflyers/test_world_persistence.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 2.157,
+        "test_sha256": "9808f4c6cdc2626ee21644b6bf1d2f2d774fc83644aa0577bb1dc736f2a3988c",
+        "log_sha256": "deb3deaeecab7e3a926bf74c0fd5e27dd14a9fbd91044d0a693fbc3e47f07333",
+        "executed_assertions": 34
+      },
+      {
+        "suite": "pixelflyers/test_flight_routes.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.782,
+        "test_sha256": "8e62368832452ae2c206ea1f56cfa1c3f734afac956661f9a496511b3bcdfd05",
+        "log_sha256": "acaf3a289c005695ec93b83909589d24a2288765e73deb4b8fb8383afe75ca4d",
+        "executed_assertions": 5113
+      },
+      {
+        "suite": "pixelflyers/test_aircraft_hydromechanics.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 35.531,
+        "test_sha256": "61da43c9c2f3726781c9a697acf926743f4b5fa53efe5a0656365ce30a1e3093",
+        "log_sha256": "5daced4fcc19a63caa966e3caab288ba65eca93738ea459e5cd50e48d61b6151",
+        "executed_assertions": 31702
+      },
+      {
+        "suite": "pixelflyers/test_material_flight.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.125,
+        "test_sha256": "3fae4d3d13d6b40bc95b745e3317fe6938aef30060952ff267f6cdf00ba2ee25",
+        "log_sha256": "3880a592bd159249f4db8d3fc3140230d730c08a221506d19ee5fea72ef74f8a",
+        "executed_assertions": 9659
+      },
+      {
+        "suite": "pixelflyers/test_payload_environment.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 2.609,
+        "test_sha256": "9eeaa52099db32afca901a45310d38eac6d1f442177fc7f9cf1e20c91ab537ee",
+        "log_sha256": "314b46555f0b5652990fe731cf0f4830b1253ea698d360b1c6ada144ea78becf",
+        "executed_assertions": 2852
+      },
+      {
+        "suite": "pixelflyers/test_lab_apparatus.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.859,
+        "test_sha256": "903543e1bc8371742af77994a1585abd9f048aa532c56202f6cae4ecd27720d0",
+        "log_sha256": "27fdeace1bd123e54cb737302dca5ac540b8a04928efe3322e03d38fcda903ab",
+        "executed_assertions": 1817
+      },
+      {
+        "suite": "pixelflyers/test_flight_lab_panel.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 5.219,
+        "test_sha256": "df6858be34b2e6db27e973526d25e82b083fe5a4a3ff8e9890d400a7172965c1",
+        "log_sha256": "fbe6de49fe87c1d08fb0b7256f02efd76692b33501d33dd823a845bdffaedf10",
+        "executed_assertions": 66
+      },
+      {
+        "suite": "pixelflyers/test_aircraft_integration.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 3.656,
+        "test_sha256": "107149684862f505ec0e1e0e2e29dbc3556d5037e431c8eb2e72cb9cf9ce976f",
+        "log_sha256": "7876b489f9fec0bf19bebe1ada89a7fb5fe8fdc1f6a6f9d870a4a7d782dc907d",
+        "executed_assertions": 195
+      },
+      {
+        "suite": "test_workbench_fleet_session.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.313,
+        "test_sha256": "3ed803fdf728b2dea9880e54a5ecef9a13b827cb4b849428b3e0fe4badb788f2",
+        "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
+        "executed_assertions": 88
+      },
+      {
+        "suite": "test_workbench_presentation_coherence.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 0.297,
+        "test_sha256": "67528fb7c0755118a8b5f9227a25747332f677e51de151e4c5d79249847525a0",
+        "log_sha256": "f25d7439a324abc50d0e6a5483eda6c3b19c7df672c24b013594f3ad0575b064",
+        "executed_assertions": 43
+      },
+      {
+        "suite": "test_physical_flight_physics.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 1.594,
+        "test_sha256": "3e8fe465dab0a65024357fb027ced96bfb49cc240cd3d3e1f79e1e3b0fad2e67",
+        "log_sha256": "ff71d161b93c7d09271db5e8e50ed3f9d28df8df27037fe0903ee66c4916fd36",
+        "executed_assertions": 9892
+      },
+      {
+        "suite": "pixelflyers/test_flight_workbench.gd",
+        "passed": true,
+        "exit_code": 0,
+        "wall_seconds": 302.406,
+        "test_sha256": "bf51ab02d9df304a3701c08baaa5f54fb1a9163530bc41926c6ddb4b33673c59",
+        "log_sha256": "b1cffe7021abd743f4513e79ca227792256494b8cef6975f72b0d6009cf58351",
+        "executed_assertions": 263
+      }
+    ]
+  },
+  "native": {
+    "normal_and_sanitized_runs": 10,
+    "all_passed": true
+  },
+  "python_units": {
+    "manifest": 22,
+    "stager": 21,
+    "all_passed": true
+  },
+  "live": {
+    "captures": [
+      {
+        "height": 728,
+        "name": "live-telemetry",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            410.098663330078,
+            670.228515625
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              221,
+              233
+            ],
+            "x": [
+              3.07777786254883,
+              0
+            ],
+            "y": [
+              0,
+              3.07777786254883
+            ]
+          },
+          "camera_origin": [
+            0.108296640217304,
+            0
+          ],
+          "content_rect": [
+            201.333312988281,
+            0,
+            1477.33337402344,
+            831
+          ],
+          "cpu_image_extent": [
+            512,
+            512
+          ],
+          "epoch": 2,
+          "extent": [
+            512,
+            512
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 354539,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 78,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 73,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 524288,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 40,
+          "native_snapshot_serial": 795,
+          "native_tick": 37,
+          "native_world_generation": 3,
+          "part_count": 36,
+          "physical_epoch": 2,
+          "physical_step": 36,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              61.439998626709,
+              142.059814453125
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              233
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 36,
+          "session": 2,
+          "terrain_ready": true,
+          "texture_extent": [
+            512,
+            512
+          ],
+          "upload_serial": 36,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 3
+        },
+        "sampled_colors": 163,
+        "sha256": "f8ae310d9a3807cf806bfc7d6161dfcb7e6c82f633aa919a7461328b83039e96",
+        "width": 972
+      },
+      {
+        "height": 728,
+        "name": "live-history",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            410.098663330078,
+            670.228515625
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              221,
+              233
+            ],
+            "x": [
+              3.07777786254883,
+              0
+            ],
+            "y": [
+              0,
+              3.07777786254883
+            ]
+          },
+          "camera_origin": [
+            0.108296640217304,
+            0
+          ],
+          "content_rect": [
+            201.333312988281,
+            0,
+            1477.33337402344,
+            831
+          ],
+          "cpu_image_extent": [
+            512,
+            512
+          ],
+          "epoch": 2,
+          "extent": [
+            512,
+            512
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 354539,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 78,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 73,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 524288,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 40,
+          "native_snapshot_serial": 850,
+          "native_tick": 37,
+          "native_world_generation": 3,
+          "part_count": 36,
+          "physical_epoch": 2,
+          "physical_step": 36,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              61.439998626709,
+              142.059814453125
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              233
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 36,
+          "session": 2,
+          "terrain_ready": true,
+          "texture_extent": [
+            512,
+            512
+          ],
+          "upload_serial": 36,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 3
+        },
+        "sampled_colors": 143,
+        "sha256": "15e104eed1e7b329130cc4eff140cd06a7a201a5ae76b768c787d39dd777ca3e",
+        "width": 972
+      },
+      {
+        "height": 728,
+        "name": "reset-telemetry",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            410.098663330078,
+            606.594787597656
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              221,
+              233
+            ],
+            "x": [
+              3.07777786254883,
+              0
+            ],
+            "y": [
+              0,
+              3.07777786254883
+            ]
+          },
+          "camera_origin": [
+            0.108296640217304,
+            0
+          ],
+          "content_rect": [
+            201.333312988281,
+            0,
+            1477.33337402344,
+            831
+          ],
+          "cpu_image_extent": [
+            512,
+            512
+          ],
+          "epoch": 3,
+          "extent": [
+            512,
+            512
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 687395,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 58,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 33,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 524288,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 53,
+          "native_snapshot_serial": 1772,
+          "native_tick": 0,
+          "native_world_generation": 4,
+          "part_count": 36,
+          "physical_epoch": 3,
+          "physical_step": 0,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              61.439998626709,
+              121.384582519531
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              233
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 0,
+          "session": 3,
+          "terrain_ready": true,
+          "texture_extent": [
+            512,
+            512
+          ],
+          "upload_serial": 46,
+          "valid": false,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 4
+        },
+        "sampled_colors": 151,
+        "sha256": "076fbfbb4d2032b5226bccacb6bb5a741563d318567262b844179552968bcfdb",
+        "width": 972
+      }
+    ],
+    "checks": 108,
+    "context": {
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "display": "Windows",
+      "engine": "4.7-stable (official)",
+      "vendor": "Google Inc. (Microsoft)",
+      "version": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      }
+    },
+    "failures": [
+      "Visible destination chart uses the actual World extent: reset-telemetry"
+    ],
+    "history": {
+      "assistance_arrow": [
+        0,
+        7.659987449646
+      ],
+      "expected_assistance_arrow": [
+        0,
+        7.659987449646
+      ],
+      "paused_tick": 36,
+      "recording_before_reset": true,
+      "retained_after_paused_refresh": 10,
+      "rows": [
+        {
+          "active_blocks": 18,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 141,
+          "altitude": 332.860946655273,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            -307.527130126953
+          ],
+          "assistance_force_magnitude": 307.527130126953,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            0.00584343494847417
+          ],
+          "drag_magnitude": 0.00584343494847417,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 14,
+          "godot_tracked_static_bytes": 152966392,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 6739.4,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            179.139053344727
+          ],
+          "relative_velocity": [
+            0,
+            -1.3418585062027
+          ],
+          "relative_velocity_magnitude": 1.3418585062027,
+          "render_exchange_usec": 42,
+          "render_fps": 1,
+          "scanned_cells": 510,
+          "snapshot_copy_usec": 54,
+          "snapshot_publication_usec": 691,
+          "speed": 3.70395040512085,
+          "stabilisation_torque": 0,
+          "step_usec": 648,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -287.9296875
+          ],
+          "thrust_magnitude": 287.9296875,
+          "tick": 2,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 346230,
+            "native_body_publication": 1,
+            "native_body_sample": 3,
+            "native_completed_usec": 11856339,
+            "native_completion_valid": true,
+            "native_lateness_usec": 3451,
+            "native_started_usec": 11849594,
+            "native_tick": 2,
+            "native_world_generation": 3,
+            "observed_usec": 12202569,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": false,
+            "snapshot_published_usec": 11856701,
+            "snapshot_serial": 294,
+            "worker_handoff_usec": 11857259,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -3.70395040512085
+          ],
+          "worker_step_usec": 7902
+        },
+        {
+          "active_blocks": 8,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 119,
+          "altitude": 333.322113037109,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            -261.156188964844
+          ],
+          "assistance_force_magnitude": 261.156188964844,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            0.359973698854446
+          ],
+          "drag_magnitude": 0.359973698854446,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 15,
+          "godot_tracked_static_bytes": 153052380,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 6988.4,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            178.677886962891
+          ],
+          "relative_velocity": [
+            0,
+            -10.5323085784912
+          ],
+          "relative_velocity_magnitude": 10.5323085784912,
+          "render_exchange_usec": 43,
+          "render_fps": 3,
+          "scanned_cells": 512,
+          "snapshot_copy_usec": 56,
+          "snapshot_publication_usec": 604,
+          "speed": 14.2626438140869,
+          "stabilisation_torque": 0,
+          "step_usec": 832,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -498.843841552734
+          ],
+          "thrust_magnitude": 498.843841552734,
+          "tick": 5,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 362181,
+            "native_body_publication": 1,
+            "native_body_sample": 6,
+            "native_completed_usec": 12629519,
+            "native_completion_valid": true,
+            "native_lateness_usec": 973,
+            "native_started_usec": 12622516,
+            "native_tick": 5,
+            "native_world_generation": 3,
+            "observed_usec": 12991700,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": false,
+            "snapshot_published_usec": 12629910,
+            "snapshot_serial": 322,
+            "worker_handoff_usec": 12630428,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -14.2626438140869
+          ],
+          "worker_step_usec": 8180
+        },
+        {
+          "active_blocks": 8,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 126,
+          "altitude": 335.325134277344,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            -180.496765136719
+          ],
+          "assistance_force_magnitude": 180.496765136719,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            2.75654602050781
+          ],
+          "drag_magnitude": 2.75654602050781,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 16,
+          "godot_tracked_static_bytes": 153080556,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 5245.7,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            176.674865722656
+          ],
+          "relative_velocity": [
+            0,
+            -29.1514778137207
+          ],
+          "relative_velocity_magnitude": 29.1514778137207,
+          "render_exchange_usec": 0,
+          "render_fps": 2,
+          "scanned_cells": 513,
+          "snapshot_copy_usec": 8,
+          "snapshot_publication_usec": 506,
+          "speed": 32.8618431091309,
+          "stabilisation_torque": 0,
+          "step_usec": 105,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -579.503234863281
+          ],
+          "thrust_magnitude": 579.503234863281,
+          "tick": 10,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 337899,
+            "native_body_publication": 1,
+            "native_body_sample": 12,
+            "native_completed_usec": 13434521,
+            "native_completion_valid": true,
+            "native_lateness_usec": 1035,
+            "native_started_usec": 13429269,
+            "native_tick": 11,
+            "native_world_generation": 3,
+            "observed_usec": 13772420,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": false,
+            "snapshot_published_usec": 13434760,
+            "snapshot_serial": 367,
+            "worker_handoff_usec": 13435184,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -32.8618431091309
+          ],
+          "worker_step_usec": 6386
+        },
+        {
+          "active_blocks": 8,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 107,
+          "altitude": 338.871871948242,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            -130.568115234375
+          ],
+          "assistance_force_magnitude": 130.568115234375,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            7.35415077209473
+          ],
+          "drag_magnitude": 7.35415077209473,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 13,
+          "godot_tracked_static_bytes": 153166222,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 6862.8,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            173.128128051758
+          ],
+          "relative_velocity": [
+            0,
+            -47.6338768005371
+          ],
+          "relative_velocity_magnitude": 47.6338768005371,
+          "render_exchange_usec": 0,
+          "render_fps": 2,
+          "scanned_cells": 514,
+          "snapshot_copy_usec": 8,
+          "snapshot_publication_usec": 504,
+          "speed": 51.3059196472168,
+          "stabilisation_torque": 0,
+          "step_usec": 104,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -629.431884765625
+          ],
+          "thrust_magnitude": 629.431884765625,
+          "tick": 15,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 350796,
+            "native_body_publication": 1,
+            "native_body_sample": 16,
+            "native_completed_usec": 14228615,
+            "native_completion_valid": true,
+            "native_lateness_usec": 925,
+            "native_started_usec": 14221747,
+            "native_tick": 15,
+            "native_world_generation": 3,
+            "observed_usec": 14579411,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": false,
+            "snapshot_published_usec": 14228867,
+            "snapshot_serial": 416,
+            "worker_handoff_usec": 14229276,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -51.3059196472168
+          ],
+          "worker_step_usec": 7901
+        },
+        {
+          "active_blocks": 8,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 114,
+          "altitude": 341.734222412109,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            -102.311637878418
+          ],
+          "assistance_force_magnitude": 102.311637878418,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            11.1303071975708
+          ],
+          "drag_magnitude": 11.1303071975708,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 17,
+          "godot_tracked_static_bytes": 153312262,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 6200.6,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            170.265777587891
+          ],
+          "relative_velocity": [
+            0,
+            -58.619930267334
+          ],
+          "relative_velocity_magnitude": 58.619930267334,
+          "render_exchange_usec": 51,
+          "render_fps": 3,
+          "scanned_cells": 514,
+          "snapshot_copy_usec": 61,
+          "snapshot_publication_usec": 595,
+          "speed": 62.2605094909668,
+          "stabilisation_torque": 0,
+          "step_usec": 154,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -657.688415527344
+          ],
+          "thrust_magnitude": 657.688415527344,
+          "tick": 18,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 358135,
+            "native_body_publication": 1,
+            "native_body_sample": 20,
+            "native_completed_usec": 15004087,
+            "native_completion_valid": true,
+            "native_lateness_usec": 1066,
+            "native_started_usec": 14997881,
+            "native_tick": 19,
+            "native_world_generation": 3,
+            "observed_usec": 15362222,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": false,
+            "snapshot_published_usec": 15004393,
+            "snapshot_serial": 464,
+            "worker_handoff_usec": 15004901,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -62.2605094909668
+          ],
+          "worker_step_usec": 7388
+        },
+        {
+          "active_blocks": 8,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 110,
+          "altitude": 346.397384643555,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            -62.9792709350586
+          ],
+          "assistance_force_magnitude": 62.9792709350586,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            17.2935085296631
+          ],
+          "drag_magnitude": 17.2935085296631,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 16,
+          "godot_tracked_static_bytes": 153372766,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 5593.6,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            165.602615356445
+          ],
+          "relative_velocity": [
+            0,
+            -73.1084747314453
+          ],
+          "relative_velocity_magnitude": 73.1084747314453,
+          "render_exchange_usec": 49,
+          "render_fps": 3,
+          "scanned_cells": 516,
+          "snapshot_copy_usec": 57,
+          "snapshot_publication_usec": 587,
+          "speed": 76.6977081298828,
+          "stabilisation_torque": 0,
+          "step_usec": 127,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -697.020690917969
+          ],
+          "thrust_magnitude": 697.020690917969,
+          "tick": 22,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 367640,
+            "native_body_publication": 1,
+            "native_body_sample": 23,
+            "native_completed_usec": 15798753,
+            "native_completion_valid": true,
+            "native_lateness_usec": 1050,
+            "native_started_usec": 15793153,
+            "native_tick": 22,
+            "native_world_generation": 3,
+            "observed_usec": 16166393,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": false,
+            "snapshot_published_usec": 15799056,
+            "snapshot_serial": 505,
+            "worker_handoff_usec": 15799558,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -76.6977081298828
+          ],
+          "worker_step_usec": 6763
+        },
+        {
+          "active_blocks": 8,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 121,
+          "altitude": 353.566711425781,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            -8.89601802825928
+          ],
+          "assistance_force_magnitude": 8.89601802825928,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            26.6921997070313
+          ],
+          "drag_magnitude": 26.6921997070313,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 18,
+          "godot_tracked_static_bytes": 153413664,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 17491.3,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            158.433288574219
+          ],
+          "relative_velocity": [
+            0,
+            -90.9039459228516
+          ],
+          "relative_velocity_magnitude": 90.9039459228516,
+          "render_exchange_usec": 0,
+          "render_fps": 2,
+          "scanned_cells": 517,
+          "snapshot_copy_usec": 7,
+          "snapshot_publication_usec": 445,
+          "speed": 94.4148406982422,
+          "stabilisation_torque": 0,
+          "step_usec": 127,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -751.103942871094
+          ],
+          "thrust_magnitude": 751.103942871094,
+          "tick": 27,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 330441,
+            "native_body_publication": 1,
+            "native_body_sample": 28,
+            "native_completed_usec": 16623022,
+            "native_completion_valid": true,
+            "native_lateness_usec": 897,
+            "native_started_usec": 16605521,
+            "native_tick": 27,
+            "native_world_generation": 3,
+            "observed_usec": 16953463,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": true,
+            "snapshot_published_usec": 16925965,
+            "snapshot_serial": 568,
+            "worker_handoff_usec": 16926346,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -94.4148406982422
+          ],
+          "worker_step_usec": 255
+        },
+        {
+          "active_blocks": 8,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 112,
+          "altitude": 358.563461303711,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            25.427001953125
+          ],
+          "assistance_force_magnitude": 25.427001953125,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            33.0604858398438
+          ],
+          "drag_magnitude": 33.0604858398438,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 16,
+          "godot_tracked_static_bytes": 153489342,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 5286.5,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            153.436538696289
+          ],
+          "relative_velocity": [
+            0,
+            -101.228103637695
+          ],
+          "relative_velocity_magnitude": 101.228103637695,
+          "render_exchange_usec": 55,
+          "render_fps": 2,
+          "scanned_cells": 517,
+          "snapshot_copy_usec": 66,
+          "snapshot_publication_usec": 621,
+          "speed": 104.469039916992,
+          "stabilisation_torque": 0,
+          "step_usec": 139,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -759.399230957031
+          ],
+          "thrust_magnitude": 759.399230957031,
+          "tick": 30,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 369165,
+            "native_body_publication": 1,
+            "native_body_sample": 31,
+            "native_completed_usec": 17373908,
+            "native_completion_valid": true,
+            "native_lateness_usec": 989,
+            "native_started_usec": 17368615,
+            "native_tick": 30,
+            "native_world_generation": 3,
+            "observed_usec": 17743073,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": false,
+            "snapshot_published_usec": 17374226,
+            "snapshot_serial": 593,
+            "worker_handoff_usec": 17374760,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -104.469039916992
+          ],
+          "worker_step_usec": 6406
+        },
+        {
+          "active_blocks": 8,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 109,
+          "altitude": 367.927185058594,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            75.9774169921875
+          ],
+          "assistance_force_magnitude": 75.9774169921875,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            43.6109886169434
+          ],
+          "drag_magnitude": 43.6109886169434,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 13,
+          "godot_tracked_static_bytes": 153525450,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 7466,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            144.072814941406
+          ],
+          "relative_velocity": [
+            0,
+            -116.39323425293
+          ],
+          "relative_velocity_magnitude": 116.39323425293,
+          "render_exchange_usec": 0,
+          "render_fps": 3,
+          "scanned_cells": 518,
+          "snapshot_copy_usec": 8,
+          "snapshot_publication_usec": 458,
+          "speed": 119.128463745117,
+          "stabilisation_torque": 0,
+          "step_usec": 109,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -759.817321777344
+          ],
+          "thrust_magnitude": 759.817321777344,
+          "tick": 35,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 347092,
+            "native_body_publication": 1,
+            "native_body_sample": 37,
+            "native_completed_usec": 18203718,
+            "native_completion_valid": true,
+            "native_lateness_usec": 880,
+            "native_started_usec": 18196246,
+            "native_tick": 36,
+            "native_world_generation": 3,
+            "observed_usec": 18550810,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": true,
+            "snapshot_published_usec": 18229712,
+            "snapshot_serial": 647,
+            "worker_handoff_usec": 18230107,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -119.128463745117
+          ],
+          "worker_step_usec": 259
+        },
+        {
+          "acceleration": [
+            0,
+            -158.549194335937
+          ],
+          "acceleration_magnitude": 158.549194335937,
+          "active_blocks": 8,
+          "aerodynamic_torque": 0,
+          "aerodynamic_usec": 189,
+          "altitude": 369.940185546875,
+          "angle": 0,
+          "angular_velocity": 0,
+          "assistance_force": [
+            0,
+            85.0948486328125
+          ],
+          "assistance_force_magnitude": 85.0948486328125,
+          "body_collider_count": 7,
+          "body_count": 1,
+          "collider_count": 37,
+          "collider_update_usec": 0,
+          "drag": [
+            0,
+            45.6628303527832
+          ],
+          "drag_magnitude": 45.6628303527832,
+          "dt": 0.0166666666666667,
+          "effective_weight": [
+            0,
+            312
+          ],
+          "effective_weight_magnitude": 312,
+          "flush_usec": 19,
+          "godot_tracked_static_bytes": 153555992,
+          "gravity_multiplier": 1,
+          "hard_surface_packet_usec": 0,
+          "inertia": 144.098342895508,
+          "lift": [
+            0,
+            0
+          ],
+          "lift_magnitude": 0,
+          "mass": 2,
+          "native_usec": 6773.7,
+          "payload_collected": 0,
+          "payload_released": 0,
+          "payload_stock": 0,
+          "position": [
+            61.439998626709,
+            142.059814453125
+          ],
+          "relative_velocity": [
+            0,
+            -119.128463745117
+          ],
+          "relative_velocity_magnitude": 119.128463745117,
+          "render_exchange_usec": 0,
+          "render_fps": 2,
+          "scanned_cells": 518,
+          "snapshot_copy_usec": 20,
+          "snapshot_publication_usec": 647,
+          "speed": 121.770950317383,
+          "stabilisation_torque": 0,
+          "step_usec": 156,
+          "structure_cell_balance_error": 0,
+          "structure_component_count": 1,
+          "structure_detached_material_mass": 0,
+          "structure_geometry_update_us": 51.4,
+          "structure_mass": 1.99999999999999,
+          "structure_mass_balance_error": 0,
+          "structure_occupied_cells": 352,
+          "structure_pending_material_cells": 0,
+          "structure_pending_material_mass": 0,
+          "structure_revision": 1,
+          "terrain_collider_count": 30,
+          "thrust": [
+            0,
+            -759.856018066406
+          ],
+          "thrust_magnitude": 759.856018066406,
+          "tick": 36,
+          "timing": {
+            "first_physics_handoff_usec": 0,
+            "native_age_usec": 383332,
+            "native_body_publication": 1,
+            "native_body_sample": 38,
+            "native_completed_usec": 18584422,
+            "native_completion_valid": true,
+            "native_lateness_usec": 988,
+            "native_started_usec": 18577643,
+            "native_tick": 37,
+            "native_world_generation": 3,
+            "observed_usec": 18967754,
+            "physics_handoff_usec": 0,
+            "rigid_epoch": 2,
+            "schema": "pixelflyers-timing-observation-v1",
+            "snapshot_paused": true,
+            "snapshot_published_usec": 18961537,
+            "snapshot_serial": 682,
+            "worker_handoff_usec": 18962084,
+            "world_generation": 3
+          },
+          "velocity": [
+            0,
+            -121.770950317383
+          ],
+          "worker_step_usec": 344
+        }
+      ],
+      "summary": {
+        "experiment": "thrust_response",
+        "extrema": {
+          "acceleration_magnitude": [
+            158.549194335937,
+            158.549194335937
+          ],
+          "active_blocks": [
+            8,
+            18
+          ],
+          "aerodynamic_torque": [
+            0,
+            0
+          ],
+          "aerodynamic_usec": [
+            107,
+            189
+          ],
+          "altitude": [
+            332.860946655273,
+            369.940185546875
+          ],
+          "angle": [
+            0,
+            0
+          ],
+          "angular_velocity": [
+            0,
+            0
+          ],
+          "assistance_force_magnitude": [
+            8.89601802825928,
+            307.527130126953
+          ],
+          "body_collider_count": [
+            7,
+            7
+          ],
+          "body_count": [
+            1,
+            1
+          ],
+          "collider_count": [
+            37,
+            37
+          ],
+          "collider_update_usec": [
+            0,
+            0
+          ],
+          "drag_magnitude": [
+            0.00584343494847417,
+            45.6628303527832
+          ],
+          "dt": [
+            0.0166666666666667,
+            0.0166666666666667
+          ],
+          "effective_weight_magnitude": [
+            312,
+            312
+          ],
+          "flush_usec": [
+            13,
+            19
+          ],
+          "godot_tracked_static_bytes": [
+            152966392,
+            153555992
+          ],
+          "gravity_multiplier": [
+            1,
+            1
+          ],
+          "hard_surface_packet_usec": [
+            0,
+            0
+          ],
+          "inertia": [
+            144.098342895508,
+            144.098342895508
+          ],
+          "lift_magnitude": [
+            0,
+            0
+          ],
+          "mass": [
+            2,
+            2
+          ],
+          "native_usec": [
+            5245.7,
+            17491.3
+          ],
+          "payload_collected": [
+            0,
+            0
+          ],
+          "payload_released": [
+            0,
+            0
+          ],
+          "payload_stock": [
+            0,
+            0
+          ],
+          "relative_velocity_magnitude": [
+            1.3418585062027,
+            119.128463745117
+          ],
+          "render_exchange_usec": [
+            0,
+            55
+          ],
+          "render_fps": [
+            1,
+            3
+          ],
+          "scanned_cells": [
+            510,
+            518
+          ],
+          "snapshot_copy_usec": [
+            7,
+            66
+          ],
+          "snapshot_publication_usec": [
+            445,
+            691
+          ],
+          "speed": [
+            3.70395040512085,
+            121.770950317383
+          ],
+          "stabilisation_torque": [
+            0,
+            0
+          ],
+          "step_usec": [
+            104,
+            832
+          ],
+          "structure_cell_balance_error": [
+            0,
+            0
+          ],
+          "structure_component_count": [
+            1,
+            1
+          ],
+          "structure_detached_material_mass": [
+            0,
+            0
+          ],
+          "structure_geometry_update_us": [
+            51.4,
+            51.4
+          ],
+          "structure_mass": [
+            1.99999999999999,
+            1.99999999999999
+          ],
+          "structure_mass_balance_error": [
+            0,
+            0
+          ],
+          "structure_occupied_cells": [
+            352,
+            352
+          ],
+          "structure_pending_material_cells": [
+            0,
+            0
+          ],
+          "structure_pending_material_mass": [
+            0,
+            0
+          ],
+          "structure_revision": [
+            1,
+            1
+          ],
+          "terrain_collider_count": [
+            30,
+            30
+          ],
+          "thrust_magnitude": [
+            287.9296875,
+            759.856018066406
+          ],
+          "tick": [
+            2,
+            36
+          ],
+          "worker_step_usec": [
+            255,
+            8180
+          ]
+        },
+        "first_tick": 2,
+        "last_tick": 36,
+        "metadata": {
+          "sampling": "Panel observations; semantic tick gaps are retained.",
+          "session_identity": "565c7f3652497aadc9dca5a4eb010c99:2:1",
+          "source": "Workbench PixelFlyers snapshot",
+          "step_time_source": "Completed physics time divided by actual semantic step interval.",
+          "world_extent": [
+            512,
+            512
+          ]
+        },
+        "refused_samples": 0,
+        "sample_capacity": 1024,
+        "samples_recorded": 10,
+        "samples_retained": 10,
+        "semantic_steps_per_wall_second": 5.02535290540778,
+        "telemetry_scope": "Only supplied finite runtime observations; absent fields are unavailable.",
+        "version": 1,
+        "wall_seconds": 6.765694
+      }
+    },
+    "native_sha256": "40f100afbfb527bc7b3ccf0ec0765fd9ca233f73f10f5b6b423b54a64777f502",
+    "native_sha256_start": "40f100afbfb527bc7b3ccf0ec0765fd9ca233f73f10f5b6b423b54a64777f502",
+    "observations": [
+      {
+        "assistance_force": [
+          0,
+          0
+        ],
+        "boost_active": null,
+        "epoch": 2,
+        "experiment_running": false,
+        "force_valid": false,
+        "gravity_multiplier": null,
+        "input_rearm": true,
+        "lab_embedded": false,
+        "lab_focus": true,
+        "main_focus": false,
+        "mass": 2,
+        "native_tick": 0,
+        "phase": "prepared",
+        "physical_tick": 0,
+        "position": [
+          61.439998626709,
+          179.199996948242
+        ],
+        "thrust": [
+          0,
+          0
+        ],
+        "velocity": [
+          0,
+          0
+        ]
+      },
+      {
+        "assistance_force": [
+          0,
+          -102.311637878418
+        ],
+        "boost_active": false,
+        "epoch": 2,
+        "experiment_running": true,
+        "force_valid": true,
+        "gravity_multiplier": 1,
+        "input_rearm": false,
+        "lab_embedded": false,
+        "lab_focus": true,
+        "main_focus": false,
+        "mass": 2,
+        "native_tick": 17,
+        "phase": "scripted_ctrl",
+        "physical_tick": 18,
+        "position": [
+          61.439998626709,
+          170.265777587891
+        ],
+        "thrust": [
+          0,
+          -657.688415527344
+        ],
+        "velocity": [
+          0,
+          -62.2605094909668
+        ]
+      },
+      {
+        "assistance_force": [
+          0,
+          85.0948486328125
+        ],
+        "boost_active": false,
+        "epoch": 2,
+        "experiment_running": true,
+        "force_valid": true,
+        "gravity_multiplier": 1,
+        "input_rearm": false,
+        "lab_embedded": false,
+        "lab_focus": true,
+        "main_focus": false,
+        "mass": 2,
+        "native_tick": 36,
+        "phase": "scripted_space",
+        "physical_tick": 36,
+        "position": [
+          61.439998626709,
+          142.059814453125
+        ],
+        "thrust": [
+          0,
+          -759.856018066406
+        ],
+        "velocity": [
+          0,
+          -121.770950317383
+        ]
+      },
+      {
+        "assistance_force": [
+          0,
+          0
+        ],
+        "boost_active": false,
+        "epoch": 2,
+        "experiment_running": false,
+        "force_valid": true,
+        "gravity_multiplier": 1,
+        "input_rearm": true,
+        "lab_embedded": false,
+        "lab_focus": false,
+        "main_focus": true,
+        "mass": 2,
+        "native_tick": 39,
+        "phase": "manual_held_after_stop",
+        "physical_tick": 41,
+        "position": [
+          61.439998626709,
+          132.562744140625
+        ],
+        "thrust": [
+          0,
+          0
+        ],
+        "velocity": [
+          0,
+          -106.972854614258
+        ]
+      },
+      {
+        "assistance_force": [
+          0,
+          -327.763488769531
+        ],
+        "boost_active": false,
+        "epoch": 2,
+        "experiment_running": false,
+        "force_valid": true,
+        "gravity_multiplier": 2,
+        "input_rearm": false,
+        "lab_embedded": false,
+        "lab_focus": false,
+        "main_focus": true,
+        "mass": 2,
+        "native_tick": 46,
+        "phase": "fresh_manual_pump",
+        "physical_tick": 48,
+        "position": [
+          61.439998626709,
+          121.384582519531
+        ],
+        "thrust": [
+          0,
+          0
+        ],
+        "velocity": [
+          0,
+          -86.1916351318359
+        ]
+      }
+    ],
+    "passed": false,
+    "reset": {
+      "new_forces_empty": true,
+      "new_identity": "8c1c120932fdd8b89b03138feacdac59:3:1",
+      "new_tick": 0,
+      "old_identity": "565c7f3652497aadc9dca5a4eb010c99:2:1",
+      "recording": false,
+      "retained_samples": 12
+    },
+    "schema": "pixelflyers-live-lab-rendered-v1",
+    "scope": "Actual native Lab Window focus and production Main dispatch, force-driven compact World flight, copied assistance vectors/history, pause/rearm and reconstruction. Captures pause completed observations for readability. No owner-hardware or full-world rendered throughput claim.",
+    "source_commit": "3b3d02f8637cc2988b00f53125e26ddfac831a2b",
+    "wall_seconds": 26.583616
+  },
+  "diagnosis": {
+    "source_paths": [
+      "godot/scripts/pixelflyers/workbench_flight.gd",
+      "godot/scripts/shared_workbench.gd"
+    ],
+    "observed": "All force, focus, recording, rearm and new-owner assertions passed; only the paused replacement destination chart failed the unchanged inherited publication predicate.",
+    "source_inference": "Deferred installed() hides the chart after a possible status refresh; ordinary HUD refresh is throttled to 150 ms. A Lab capture can observe the new coherent paused owner before the next status refresh.",
+    "prepared_correction": "Refresh flight status and destination chart through the existing hud() at the end of installation, using the new actual owner. Do not advance physics or weaken the capture predicate.",
+    "qualification": "The following source must independently pass the complete required gates."
+  }
+}

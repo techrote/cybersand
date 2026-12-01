@@ -1,0 +1,372 @@
+{
+  "schema": "pixelflyers-pinned-population-evidence-v1",
+  "date_utc": "2026-12-01",
+  "evidence": "Original decoded GitHub Actions logs, exact PIXELFLYERS_SUITE_COMPLETION terminal record emitted by the source-bound runner; not compatibility preflight.",
+  "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46558130924",
+  "platforms": [
+    {
+      "platform": "linux",
+      "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+      "run_id": 46558130924,
+      "job_id": 142338286222,
+      "engine": "4.7-stable (official)",
+      "test_sha256": "a477fd866203872f76746deb88f7f797b3699f1c011cfa16a35c5d0f82866c2a",
+      "rapier_runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "recorded_native_hash_candidates": [
+        "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978"
+      ],
+      "assertions": 95783,
+      "failures": [],
+      "steps": 1800,
+      "aircraft_updates": 18000,
+      "simulated_seconds": 30,
+      "body_count": 10,
+      "shape_count": 42,
+      "models": [
+        {
+          "id": "pxf_wisp",
+          "model": "thrust",
+          "mass": 2,
+          "inertia": 144.098342895508,
+          "native_cells": 352,
+          "seed": 701,
+          "shapes": 7
+        },
+        {
+          "id": "pxf_albatross",
+          "model": "surfaces",
+          "mass": 2.79999995231628,
+          "inertia": 418.115570068359,
+          "native_cells": 258,
+          "seed": 702,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_kestrel",
+          "model": "lumped",
+          "mass": 2.40000009536743,
+          "inertia": 358.384765625,
+          "native_cells": 258,
+          "seed": 703,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_stratus",
+          "model": "surfaces",
+          "mass": 3.5,
+          "inertia": 522.644470214844,
+          "native_cells": 258,
+          "seed": 704,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_helix",
+          "model": "thrust",
+          "mass": 3.76799988746643,
+          "inertia": 220.512115478516,
+          "native_cells": 352,
+          "seed": 705,
+          "shapes": 7
+        },
+        {
+          "id": "pxf_atlas",
+          "model": "lumped",
+          "mass": 7.2480001449585,
+          "inertia": 862.347473144531,
+          "native_cells": 258,
+          "seed": 706,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_nimbus",
+          "model": "lumped",
+          "mass": 5.2480001449585,
+          "inertia": 550.859619140625,
+          "native_cells": 258,
+          "seed": 707,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_pelican",
+          "model": "lumped",
+          "mass": 5.02400016784668,
+          "inertia": 740.575378417969,
+          "native_cells": 614,
+          "seed": 708,
+          "shapes": 6
+        },
+        {
+          "id": "pxf_icarus",
+          "model": "surfaces",
+          "mass": 3.21199989318848,
+          "inertia": 456.16943359375,
+          "native_cells": 258,
+          "seed": 709,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_zephyr",
+          "model": "surfaces",
+          "mass": 1.70000004768372,
+          "inertia": 252.961654663086,
+          "native_cells": 286,
+          "seed": 710,
+          "shapes": 4
+        }
+      ],
+      "initial_backend": {
+        "active_spaces": 0,
+        "collision_objects": 0,
+        "fluids": 0,
+        "ids": 1,
+        "joints": 0,
+        "physics_engine_shapes": 0,
+        "physics_worlds": 1,
+        "shapes": 0,
+        "spaces": 1
+      },
+      "active_backend": {
+        "active_spaces": 0,
+        "collision_objects": 10,
+        "fluids": 0,
+        "ids": 53,
+        "joints": 0,
+        "physics_engine_shapes": 42,
+        "physics_worlds": 1,
+        "shapes": 42,
+        "spaces": 1
+      },
+      "final_backend": {
+        "active_spaces": 0,
+        "collision_objects": 10,
+        "fluids": 0,
+        "ids": 53,
+        "joints": 0,
+        "physics_engine_shapes": 42,
+        "physics_worlds": 1,
+        "shapes": 42,
+        "spaces": 1
+      },
+      "retired_backend": {
+        "active_spaces": 0,
+        "collision_objects": 0,
+        "fluids": 0,
+        "ids": 1,
+        "joints": 0,
+        "physics_engine_shapes": 0,
+        "physics_worlds": 1,
+        "shapes": 0,
+        "spaces": 1
+      },
+      "wall_seconds": 3.275546,
+      "semantic_steps_per_wall_second": 549.526704860808,
+      "max_speed": 640.051513671875,
+      "max_angular_speed": 0.557454645633698,
+      "flight_update_batch": {
+        "maximum_usec": 2722,
+        "p50_usec": 1697,
+        "p95_usec": 1744,
+        "samples": 1800
+      },
+      "physics_step_and_flush": {
+        "maximum_usec": 2325,
+        "p50_usec": 67,
+        "p95_usec": 242,
+        "samples": 1800
+      },
+      "allocator": {
+        "initial": 30895147,
+        "before_teardown": 34921867,
+        "after_teardown": 31863035,
+        "peak_sampled": 34919015
+      },
+      "scope": "Ten actual catalogue AircraftRig/native material owners in one manually stepped Rapier space with distinct seeded gust fields. No cellular World, terrain, rendering, fleet interaction guarantee or owner-PC throughput claim. Allocator measurements are not RSS."
+    },
+    {
+      "platform": "windows",
+      "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+      "run_id": 46558130924,
+      "job_id": 142341596657,
+      "engine": "4.7-stable (official)",
+      "test_sha256": "a477fd866203872f76746deb88f7f797b3699f1c011cfa16a35c5d0f82866c2a",
+      "rapier_runtime_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "recorded_native_hash_candidates": [
+        "aac095f4e7f6242c7f93906256f220499700be4cc76640ce19df2e61c99c6ea1"
+      ],
+      "assertions": 95783,
+      "failures": [],
+      "steps": 1800,
+      "aircraft_updates": 18000,
+      "simulated_seconds": 30,
+      "body_count": 10,
+      "shape_count": 42,
+      "models": [
+        {
+          "id": "pxf_wisp",
+          "model": "thrust",
+          "mass": 2,
+          "inertia": 144.098342895508,
+          "native_cells": 352,
+          "seed": 701,
+          "shapes": 7
+        },
+        {
+          "id": "pxf_albatross",
+          "model": "surfaces",
+          "mass": 2.79999995231628,
+          "inertia": 418.115570068359,
+          "native_cells": 258,
+          "seed": 702,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_kestrel",
+          "model": "lumped",
+          "mass": 2.40000009536743,
+          "inertia": 358.384765625,
+          "native_cells": 258,
+          "seed": 703,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_stratus",
+          "model": "surfaces",
+          "mass": 3.5,
+          "inertia": 522.644470214844,
+          "native_cells": 258,
+          "seed": 704,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_helix",
+          "model": "thrust",
+          "mass": 3.76799988746643,
+          "inertia": 220.512115478516,
+          "native_cells": 352,
+          "seed": 705,
+          "shapes": 7
+        },
+        {
+          "id": "pxf_atlas",
+          "model": "lumped",
+          "mass": 7.2480001449585,
+          "inertia": 862.347473144531,
+          "native_cells": 258,
+          "seed": 706,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_nimbus",
+          "model": "lumped",
+          "mass": 5.2480001449585,
+          "inertia": 550.859619140625,
+          "native_cells": 258,
+          "seed": 707,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_pelican",
+          "model": "lumped",
+          "mass": 5.02400016784668,
+          "inertia": 740.575378417969,
+          "native_cells": 614,
+          "seed": 708,
+          "shapes": 6
+        },
+        {
+          "id": "pxf_icarus",
+          "model": "surfaces",
+          "mass": 3.21199989318848,
+          "inertia": 456.16943359375,
+          "native_cells": 258,
+          "seed": 709,
+          "shapes": 3
+        },
+        {
+          "id": "pxf_zephyr",
+          "model": "surfaces",
+          "mass": 1.70000004768372,
+          "inertia": 252.961654663086,
+          "native_cells": 286,
+          "seed": 710,
+          "shapes": 4
+        }
+      ],
+      "initial_backend": {
+        "active_spaces": 0,
+        "collision_objects": 0,
+        "fluids": 0,
+        "ids": 1,
+        "joints": 0,
+        "physics_engine_shapes": 0,
+        "physics_worlds": 1,
+        "shapes": 0,
+        "spaces": 1
+      },
+      "active_backend": {
+        "active_spaces": 0,
+        "collision_objects": 10,
+        "fluids": 0,
+        "ids": 53,
+        "joints": 0,
+        "physics_engine_shapes": 42,
+        "physics_worlds": 1,
+        "shapes": 42,
+        "spaces": 1
+      },
+      "final_backend": {
+        "active_spaces": 0,
+        "collision_objects": 10,
+        "fluids": 0,
+        "ids": 53,
+        "joints": 0,
+        "physics_engine_shapes": 42,
+        "physics_worlds": 1,
+        "shapes": 42,
+        "spaces": 1
+      },
+      "retired_backend": {
+        "active_spaces": 0,
+        "collision_objects": 0,
+        "fluids": 0,
+        "ids": 1,
+        "joints": 0,
+        "physics_engine_shapes": 0,
+        "physics_worlds": 1,
+        "shapes": 0,
+        "spaces": 1
+      },
+      "wall_seconds": 5.199302,
+      "semantic_steps_per_wall_second": 346.20031688869,
+      "max_speed": 640.051513671875,
+      "max_angular_speed": 0.557454586029053,
+      "flight_update_batch": {
+        "maximum_usec": 5045,
+        "p50_usec": 2712,
+        "p95_usec": 2882,
+        "samples": 1800
+      },
+      "physics_step_and_flush": {
+        "maximum_usec": 224,
+        "p50_usec": 104,
+        "p95_usec": 132,
+        "samples": 1800
+      },
+      "allocator": {
+        "initial": 31012331,
+        "before_teardown": 35035611,
+        "after_teardown": 31980235,
+        "peak_sampled": 35032759
+      },
+      "scope": "Ten actual catalogue AircraftRig/native material owners in one manually stepped Rapier space with distinct seeded gust fields. No cellular World, terrain, rendering, fleet interaction guarantee or owner-PC throughput claim. Allocator measurements are not RSS."
+    }
+  ],
+  "limitations": [
+    "This is one manually stepped Rapier space with ten native aircraft material owners and distinct seeded gust fields. It has no cellular World, terrain, rendering or fluid field.",
+    "The 30 simulated second population case preserves the separately executed 18000-step/300-second single-body hover witness. It is not a long-duration ten-aircraft soak.",
+    "Broadphase separation and per-owner invariants qualify mixed model scheduling and lifecycle; they do not establish collision interaction among the fleet.",
+    "Godot tracked allocator bytes include retained test structures and caches. The exact backend body/shape/joint teardown result is stronger than any allocator-leak inference.",
+    "Timing describes GitHub-hosted CI only and cannot establish owner Windows/TITAN RTX presentation performance."
+  ]
+}

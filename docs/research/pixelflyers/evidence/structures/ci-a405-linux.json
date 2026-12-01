@@ -1,0 +1,1682 @@
+{
+  "schema": "pixelflyers-structures-ci-observation-v1",
+  "source_commit": "a405ddf2d9e55c590f4df7759df9b8f3109c1920",
+  "workflow": {
+    "run_id": 46544345901,
+    "job_id": 142290999685,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46544345901/job/142290999685",
+    "artifact_id": 15439340587,
+    "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46544345901/artifacts/15439340587"
+  },
+  "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
+  "platform": "Linux",
+  "qualification_scope": "Observed completed exact-source CI records. This checkpoint predates the new principal binary-persistence test and stock high-speed route. No physical Windows, rendered presentation, or final integrated-head qualification is claimed.",
+  "job_exit_codes": {
+    "exit_codes": {
+      "application": 0,
+      "manifest": 0,
+      "stager": 0,
+      "native": 0
+    },
+    "passed": true
+  },
+  "application_case_count": 18,
+  "application_records": [
+    {
+      "suite": "pixelflyers/test_flight_model.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.364698,
+      "test_sha256": "5a4c835e60d1992ba798d857fcc0590af195b760ffb92f1340207e2e771ab28d",
+      "log_sha256": "3fbc3bc490eb7078af6ece795f89fd38198f818a8c1cd677df1680fc3fd401f4",
+      "executed_assertions": 7264
+    },
+    {
+      "suite": "pixelflyers/test_flight_physics.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 2.118225,
+      "test_sha256": "2b2312866f18da4d5facdc386bd0709fe3dfe4eb6025be10051b29ce11d2af89",
+      "log_sha256": "2f68a4ad7e51e3e0c3e34df403ca2e2b4bff7e12d51f64eb8d813ab3046a5dce",
+      "executed_assertions": 23753
+    },
+    {
+      "suite": "pixelflyers/test_catalogue_flight.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 2.418986,
+      "test_sha256": "c5f737024e631b4ec91eab25fd7781b642b1260fb07f5d5b35ceb9a3d4c4aba9",
+      "log_sha256": "7ed49bc9942394d0ff4fcba2784315de6bf6017e44b29c4945ac58bc7c358adb",
+      "executed_assertions": 55364
+    },
+    {
+      "suite": "pixelflyers/test_aircraft_structure.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.264467,
+      "test_sha256": "7baef99aa74f818b75435bfbb842938662600529a78f41941feeaf8399984621",
+      "log_sha256": "80c082bfa291d4a1bf730f2e2fd6d00e175374f22e065b30f3053154b8431f17",
+      "executed_assertions": 89
+    },
+    {
+      "suite": "pixelflyers/test_aircraft_native_coupling.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.868217,
+      "test_sha256": "fb8a3e348ffb0d0643342f88a8e80a1eab8a03af8c71f8c7624450a88ae71a66",
+      "log_sha256": "9122cf53dde5a047dee4b99c2006cc82341517ef94bf4065e8d9379e57dc1c34",
+      "executed_assertions": 12340
+    },
+    {
+      "suite": "pixelflyers/test_flight_mass_transition.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.665491,
+      "test_sha256": "3f05b2e920324df1aefb7865396359e50a2632b726a4ae316c807fe6d96f19c0",
+      "log_sha256": "63cf0dc6cf6e7146d446bab23ca802bc39b79e0ffeb9be53e62179b7d2ca8587",
+      "executed_assertions": 1606
+    },
+    {
+      "suite": "pixelflyers/test_drop_weight.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.765575,
+      "test_sha256": "f4aa0b76a9dd4d44a78d7085d4e6988512a33b40120ff0c6f4118d7c906a5fe2",
+      "log_sha256": "8d06cf9704f8a779ede26a94ddf9056f354752ff8fa582a7d3d3d665b89f0140",
+      "executed_assertions": 242
+    },
+    {
+      "suite": "pixelflyers/test_flight_routes.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.865833,
+      "test_sha256": "8e62368832452ae2c206ea1f56cfa1c3f734afac956661f9a496511b3bcdfd05",
+      "log_sha256": "f866806e51cf44acb468b05f6b30b0eef8e11e79d4217085093b41d93f81c3fd",
+      "executed_assertions": 5113
+    },
+    {
+      "suite": "pixelflyers/test_aircraft_hydromechanics.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 25.113665,
+      "test_sha256": "61da43c9c2f3726781c9a697acf926743f4b5fa53efe5a0656365ce30a1e3093",
+      "log_sha256": "2c1407bed00c22089df64adf96f42923ce0f0ed24e5652d72b0f58ad30a30bd2",
+      "executed_assertions": 31702
+    },
+    {
+      "suite": "pixelflyers/test_material_flight.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.465061,
+      "test_sha256": "c70b9771b41658317d37dfaba2ea304dd4dc02b1164862328746a3b9680a88fd",
+      "log_sha256": "cf519a3d53d1bd7a51adce85903bd2411470235029645e8e09c962eda209b8c5",
+      "executed_assertions": 4227
+    },
+    {
+      "suite": "pixelflyers/test_payload_environment.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 1.567588,
+      "test_sha256": "9eeaa52099db32afca901a45310d38eac6d1f442177fc7f9cf1e20c91ab537ee",
+      "log_sha256": "e22c4f93177de742737195b83d2c757a158246adc4331bd700f353ea7c3cd712",
+      "executed_assertions": 2852
+    },
+    {
+      "suite": "pixelflyers/test_lab_apparatus.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.464854,
+      "test_sha256": "c2009872c1751bbd7659a0287bf06d2fa446103b02b58e71ffb9ca2d4c52183b",
+      "log_sha256": "f3da4213d9c28560bac83fc5311ed9aa59a89e7c546bf4ddbe70732764848ac8",
+      "executed_assertions": 1771
+    },
+    {
+      "suite": "pixelflyers/test_flight_lab_panel.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.364689,
+      "test_sha256": "901a900f5df703945812f1440ec13c3b5459633f31f31e5365a29115cce23ee6",
+      "log_sha256": "7bb8abf29993e62d8f0d5eee4f88d73e61631606f73731419dbadcab1130f680",
+      "executed_assertions": 35
+    },
+    {
+      "suite": "pixelflyers/test_aircraft_integration.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.915961,
+      "test_sha256": "3758d988afb90e30ae66931dc7f5bbfa914b530d8a1c9d56268e716f79c3f289",
+      "log_sha256": "819356935c58a5e52f6697d9649ba0efee0acfc227346ececb5c2496a314db3a",
+      "executed_assertions": 148
+    },
+    {
+      "suite": "test_workbench_fleet_session.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.815793,
+      "test_sha256": "3ed803fdf728b2dea9880e54a5ecef9a13b827cb4b849428b3e0fe4badb788f2",
+      "log_sha256": "de1a37723411ff3f440a3a7ffa1857ef7c78f992dfd435ead9e0af40307bae72",
+      "executed_assertions": 88
+    },
+    {
+      "suite": "test_workbench_presentation_coherence.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.264355,
+      "test_sha256": "67528fb7c0755118a8b5f9227a25747332f677e51de151e4c5d79249847525a0",
+      "log_sha256": "bd17c55025604da9936fb5287a045b8eff00db7ed15f8a48314b916b74c4c435",
+      "executed_assertions": 43
+    },
+    {
+      "suite": "test_physical_flight_physics.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 0.815891,
+      "test_sha256": "3e8fe465dab0a65024357fb027ced96bfb49cc240cd3d3e1f79e1e3b0fad2e67",
+      "log_sha256": "166595b4a81d2b0ad077103f6ee62b8d3e75c99cdc5e76d5f8897505685f252a",
+      "executed_assertions": 9892
+    },
+    {
+      "suite": "pixelflyers/test_flight_workbench.gd",
+      "passed": true,
+      "exit_code": 0,
+      "wall_seconds": 63.574451,
+      "test_sha256": "0c64769a2e71b5cfd8387fc33eafbdd3df672323ebb444cca7b24e65b8c72e98",
+      "log_sha256": "037b50a5aa3c52b1b641342444c46dab463af05390f8a20254c3f02c09f58c66",
+      "executed_assertions": 93
+    }
+  ],
+  "structure_completions": {
+    "pixelflyers/test_aircraft_structure.gd": {
+      "assertions": 89,
+      "failures": 0,
+      "metrics": {
+        "fragment_cells": 28,
+        "fragment_count": 1,
+        "geometry_after": {
+          "aerodynamic_area_fraction": 0.619047619047619,
+          "cells": 207,
+          "inertia": 680.427633962263,
+          "mass": 4.77000000000001
+        },
+        "geometry_before": {
+          "cells": 231,
+          "inertia": 692.074384615384,
+          "mass": 4.91400000000001
+        },
+        "material_flight": {
+          "lift_after": "(0.0, -85.8)",
+          "lift_before": "(0.0, -138.6)",
+          "remaining_area_fraction": 0.619047619047619,
+          "torque_after": 202.371036529541,
+          "torque_before": -197.505485534668
+        },
+        "native_contact_probes": {
+          "cyclic_faces_observed": 20,
+          "geometry_rebuilds_during_reads": 0,
+          "initial_faces": 20,
+          "pending_products": 1
+        },
+        "rapier_backend": "Rapier2D",
+        "rapier_impulse_after_speed": 2.09643602371216,
+        "rapier_impulse_before_speed": 2.03500199317932
+      },
+      "passed": true,
+      "suite": "pixelflyers_structure_runtime"
+    },
+    "pixelflyers/test_aircraft_native_coupling.gd": {
+      "checks": 12340,
+      "failures": 0,
+      "godot": "4.7-stable (official)",
+      "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
+      "scope": "controlled actual native coupling; no flight or desktop claims",
+      "stress": {
+        "collider_proxies": 128,
+        "completed_native_steps": 4096,
+        "coupling_max_us": 749,
+        "coupling_p50_us": 156,
+        "coupling_p95_us": 181,
+        "largest_contact_impulse": 0,
+        "native_steps_per_wall_second": 3048.9688515377,
+        "native_tick_seconds": 0.166376,
+        "physical_owners": 1,
+        "requested_steps": 4096,
+        "scope": "controlled native publication stress with actual material ticks; no Rapier flight/render/soak claim",
+        "wall_seconds": 1.343405
+      },
+      "sweeps": [
+        {
+          "coupling_us": 128,
+          "displaced": 0,
+          "distance_cells": 64,
+          "material_geometry": false,
+          "sand_after": 24,
+          "sand_before": 24
+        },
+        {
+          "coupling_us": 134,
+          "displaced": 4,
+          "distance_cells": 64,
+          "material_geometry": true,
+          "sand_after": 24,
+          "sand_before": 24
+        }
+      ]
+    },
+    "pixelflyers/test_drop_weight.gd": {
+      "cases": [
+        {
+          "angle": 0,
+          "angular_momentum_error": 0.00023651123046875,
+          "ballast": 0.1,
+          "kinetic_energy_error": 0.0000535137951374054,
+          "mass_after": 2.10000000149012,
+          "mass_before": 2.09999990463257,
+          "model": "pxf_wisp",
+          "momentum_error": 0.0000019073486328125,
+          "omega": 0,
+          "rack": [
+            0,
+            22
+          ]
+        },
+        {
+          "angle": 0.4,
+          "angular_momentum_error": 0.000864286743308185,
+          "ballast": 2.25,
+          "kinetic_energy_error": 0.00038727623405066,
+          "mass_after": 4.25,
+          "mass_before": 4.25,
+          "model": "pxf_wisp",
+          "momentum_error": 0,
+          "omega": 1.3,
+          "rack": [
+            16,
+            22
+          ]
+        },
+        {
+          "angle": -1.2,
+          "angular_momentum_error": 0.00493621826171875,
+          "ballast": 20,
+          "kinetic_energy_error": 0.00016021728515625,
+          "mass_after": 22,
+          "mass_before": 22,
+          "model": "pxf_wisp",
+          "momentum_error": 0,
+          "omega": -2,
+          "rack": [
+            -16,
+            22
+          ]
+        },
+        {
+          "angle": 0,
+          "angular_momentum_error": 0.000255584716796875,
+          "ballast": 0.1,
+          "kinetic_energy_error": 0.0000782124698162079,
+          "mass_after": 2.8999999538064,
+          "mass_before": 2.90000009536743,
+          "model": "pxf_albatross",
+          "momentum_error": 0.00000852992252475815,
+          "omega": 0,
+          "rack": [
+            0,
+            22
+          ]
+        },
+        {
+          "angle": 0.4,
+          "angular_momentum_error": 0.0012505275735748,
+          "ballast": 2.25,
+          "kinetic_energy_error": 0.000102346410130849,
+          "mass_after": 5.04999995231628,
+          "mass_before": 5.05000019073486,
+          "model": "pxf_albatross",
+          "momentum_error": 0.000003814697265625,
+          "omega": 1.3,
+          "rack": [
+            16,
+            22
+          ]
+        },
+        {
+          "angle": -1.2,
+          "angular_momentum_error": 0.00429534912109375,
+          "ballast": 20,
+          "kinetic_energy_error": 0.00249788813380292,
+          "mass_after": 22.7999999523163,
+          "mass_before": 22.7999992370605,
+          "model": "pxf_albatross",
+          "momentum_error": 0.000030517578125,
+          "omega": -2,
+          "rack": [
+            -16,
+            22
+          ]
+        },
+        {
+          "angle": 0,
+          "angular_momentum_error": 0.000980377197265625,
+          "ballast": 0.1,
+          "kinetic_energy_error": 0.0000535137951374054,
+          "mass_after": 7.34800014644861,
+          "mass_before": 7.34800004959106,
+          "model": "pxf_atlas",
+          "momentum_error": 0.0000170598450495163,
+          "omega": 0,
+          "rack": [
+            0,
+            22
+          ]
+        },
+        {
+          "angle": 0.4,
+          "angular_momentum_error": 0.00447603223437909,
+          "ballast": 2.25,
+          "kinetic_energy_error": 0.000278917031209858,
+          "mass_after": 9.4980001449585,
+          "mass_before": 9.4980001449585,
+          "model": "pxf_atlas",
+          "momentum_error": 0.00000762939453125,
+          "omega": 1.3,
+          "rack": [
+            16,
+            22
+          ]
+        },
+        {
+          "angle": -1.2,
+          "angular_momentum_error": 0.00228118896484375,
+          "ballast": 20,
+          "kinetic_energy_error": 0.00125049526832299,
+          "mass_after": 27.2480001449585,
+          "mass_before": 27.2479991912842,
+          "model": "pxf_atlas",
+          "momentum_error": 0.0000682393801980652,
+          "omega": -2,
+          "rack": [
+            -16,
+            22
+          ]
+        }
+      ],
+      "checks": 242,
+      "failures": [],
+      "passed": true,
+      "scope": "Production Drop Weight planning, actual native material and Rapier reconstructed mass/motion; no cellular World allocation or physical Windows acceptance.",
+      "suite": "pixelflyers_actual_drop_weight",
+      "wall_seconds": 0.171782
+    }
+  },
+  "native_records": [
+    {
+      "suite": "aircraft_structure",
+      "mode": "normal",
+      "flags": [
+        "-O2"
+      ],
+      "source_files": {
+        "native/tests/pixelflyers/test_aircraft_structure.cpp": "6e50de72094624ba606a1275c5ce0a18de21db74815750af369850491e2d9f5d",
+        "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+      },
+      "compile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "native/include",
+        "native/tests/pixelflyers/test_aircraft_structure.cpp",
+        "native/src/material_rules.cpp",
+        "-o",
+        "/home/runner/work/_temp/pixelflyers-native-tests/pxf-aircraft_structure-normal"
+      ],
+      "passed": true,
+      "compile_exit_code": 0,
+      "executable_sha256": "06969b4bc15899b0c374f419eda4922d9cc3f0a4f6569315ce52306ca2d75255",
+      "exit_code": 0,
+      "completion": {
+        "suite": "aircraft_structure",
+        "passed": true,
+        "assertions": 5730673
+      },
+      "wall_seconds": 2.785888,
+      "log_sha256": "c216dafbd3c7a5ebd04e4e79a54a144b0a31f69d4214fb28bf1e3f5c89b22ce3",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "suite": "aircraft_compound_capacity",
+      "mode": "normal",
+      "flags": [
+        "-O2"
+      ],
+      "source_files": {
+        "native/tests/pixelflyers/test_aircraft_compound_capacity.cpp": "463ec3f7c0ffa9fee094909f0d132f1deba177922ee5797b28f1feb04101a61c"
+      },
+      "compile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "native/include",
+        "native/tests/pixelflyers/test_aircraft_compound_capacity.cpp",
+        "-o",
+        "/home/runner/work/_temp/pixelflyers-native-tests/pxf-aircraft_compound_capacity-normal"
+      ],
+      "passed": true,
+      "compile_exit_code": 0,
+      "executable_sha256": "0bfa4d304c834a9fffc91de7fda41913cd22373ea81bbe2bbdc4b24476b8f511",
+      "exit_code": 0,
+      "completion": {
+        "checks": 10,
+        "failures": 0,
+        "rectangles": 128,
+        "contact_bins": 1024,
+        "contact_nodes": 2048,
+        "workspace_bytes": 147456,
+        "energy_before": 1055,
+        "energy_after": 26.8088
+      },
+      "wall_seconds": 0.468797,
+      "log_sha256": "d8debbf3231e0dc864bf30ffbd7ff29cd338f96721e7f75952245b7f9dafddf9",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "suite": "flight_world_admission",
+      "mode": "normal",
+      "flags": [
+        "-O2"
+      ],
+      "source_files": {
+        "native/tests/pixelflyers/test_flight_world_admission.cpp": "36fbe63085e25f6cc4ca5d2b100163c13cf5b2d5e8d1265c6539b69ce809b6df"
+      },
+      "compile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "native/include",
+        "native/tests/pixelflyers/test_flight_world_admission.cpp",
+        "-o",
+        "/home/runner/work/_temp/pixelflyers-native-tests/pxf-flight_world_admission-normal"
+      ],
+      "passed": true,
+      "compile_exit_code": 0,
+      "executable_sha256": "b8f7b30458a2443ca39aa36fce400ecfc0fa1d7036cef1f8093f09c65708bb2b",
+      "exit_code": 0,
+      "completion": {
+        "checks": 25,
+        "failures": 0,
+        "maximum_side": 8192,
+        "maximum_cells": 16777216,
+        "scope": "native domain and sparse-payload preparation bounds; not full-world allocation or traversal"
+      },
+      "wall_seconds": 0.870059,
+      "log_sha256": "6418aac246450045015f21f22daf299a4c84abd7b8fc4b9dfd4ab5e695d2d837",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "suite": "hydromechanics",
+      "mode": "normal",
+      "flags": [
+        "-O2"
+      ],
+      "source_files": {
+        "native/tests/pixelflyers/test_hydromechanics.cpp": "0b9962a00aaaff586872d3164bd5a09a9d55c27ed50b2e9c05b1a7a2d2ab4edd"
+      },
+      "compile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "native/include",
+        "native/tests/pixelflyers/test_hydromechanics.cpp",
+        "-o",
+        "/home/runner/work/_temp/pixelflyers-native-tests/pxf-hydromechanics-normal"
+      ],
+      "passed": true,
+      "compile_exit_code": 0,
+      "executable_sha256": "3087da081e97f3afd6557dbba9cf8640352ab7e512248035f7595d92b42c7a19",
+      "exit_code": 0,
+      "completion": {
+        "suite": "pixelflyers_native_hydromechanics",
+        "checks": 6019,
+        "failures": 0,
+        "passed": true
+      },
+      "wall_seconds": 0.573322,
+      "log_sha256": "20975ac873a0641b5206e1b13ada3979bf1c0a35fd01a9e27f53ccbd8042e3a8",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "suite": "aircraft_structure",
+      "mode": "sanitized",
+      "flags": [
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "source_files": {
+        "native/tests/pixelflyers/test_aircraft_structure.cpp": "6e50de72094624ba606a1275c5ce0a18de21db74815750af369850491e2d9f5d",
+        "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+      },
+      "compile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "native/include",
+        "native/tests/pixelflyers/test_aircraft_structure.cpp",
+        "native/src/material_rules.cpp",
+        "-o",
+        "/home/runner/work/_temp/pixelflyers-native-tests/pxf-aircraft_structure-sanitized"
+      ],
+      "passed": true,
+      "compile_exit_code": 0,
+      "executable_sha256": "4b409468b45f78cc37fd17c28ea9f1b634e83249600d46ad2183c2d0fa7cb44f",
+      "exit_code": 0,
+      "completion": {
+        "suite": "aircraft_structure",
+        "passed": true,
+        "assertions": 5730673
+      },
+      "wall_seconds": 7.552171,
+      "log_sha256": "c5ab201e50288ef4a0b258bf5e52702dbab71a0013c0822a9f56f3af52445b1a",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "suite": "aircraft_compound_capacity",
+      "mode": "sanitized",
+      "flags": [
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "source_files": {
+        "native/tests/pixelflyers/test_aircraft_compound_capacity.cpp": "463ec3f7c0ffa9fee094909f0d132f1deba177922ee5797b28f1feb04101a61c"
+      },
+      "compile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "native/include",
+        "native/tests/pixelflyers/test_aircraft_compound_capacity.cpp",
+        "-o",
+        "/home/runner/work/_temp/pixelflyers-native-tests/pxf-aircraft_compound_capacity-sanitized"
+      ],
+      "passed": true,
+      "compile_exit_code": 0,
+      "executable_sha256": "5493a1e71af78a77a271fc6c85e6ea8ce7216e1e4e497723094d0a05b48f0ccf",
+      "exit_code": 0,
+      "completion": {
+        "checks": 10,
+        "failures": 0,
+        "rectangles": 128,
+        "contact_bins": 1024,
+        "contact_nodes": 2048,
+        "workspace_bytes": 147456,
+        "energy_before": 1055,
+        "energy_after": 26.8088
+      },
+      "wall_seconds": 0.73255,
+      "log_sha256": "d8debbf3231e0dc864bf30ffbd7ff29cd338f96721e7f75952245b7f9dafddf9",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "suite": "flight_world_admission",
+      "mode": "sanitized",
+      "flags": [
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "source_files": {
+        "native/tests/pixelflyers/test_flight_world_admission.cpp": "36fbe63085e25f6cc4ca5d2b100163c13cf5b2d5e8d1265c6539b69ce809b6df"
+      },
+      "compile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "native/include",
+        "native/tests/pixelflyers/test_flight_world_admission.cpp",
+        "-o",
+        "/home/runner/work/_temp/pixelflyers-native-tests/pxf-flight_world_admission-sanitized"
+      ],
+      "passed": true,
+      "compile_exit_code": 0,
+      "executable_sha256": "73ac0d5dccb6b9f9c6bf8d0e3463f1534fc06ace02c5608955d5ec8c8b9487c6",
+      "exit_code": 0,
+      "completion": {
+        "checks": 25,
+        "failures": 0,
+        "maximum_side": 8192,
+        "maximum_cells": 16777216,
+        "scope": "native domain and sparse-payload preparation bounds; not full-world allocation or traversal"
+      },
+      "wall_seconds": 1.886669,
+      "log_sha256": "6418aac246450045015f21f22daf299a4c84abd7b8fc4b9dfd4ab5e695d2d837",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "suite": "hydromechanics",
+      "mode": "sanitized",
+      "flags": [
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined"
+      ],
+      "source_files": {
+        "native/tests/pixelflyers/test_hydromechanics.cpp": "0b9962a00aaaff586872d3164bd5a09a9d55c27ed50b2e9c05b1a7a2d2ab4edd"
+      },
+      "compile_command": [
+        "g++-13",
+        "-std=c++20",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "native/include",
+        "native/tests/pixelflyers/test_hydromechanics.cpp",
+        "-o",
+        "/home/runner/work/_temp/pixelflyers-native-tests/pxf-hydromechanics-sanitized"
+      ],
+      "passed": true,
+      "compile_exit_code": 0,
+      "executable_sha256": "dd438f61a5ab24e009439b1ab1a7756d912fa2724a4f4d63e6154b31152710be",
+      "exit_code": 0,
+      "completion": {
+        "suite": "pixelflyers_native_hydromechanics",
+        "checks": 6019,
+        "failures": 0,
+        "passed": true
+      },
+      "wall_seconds": 0.849695,
+      "log_sha256": "20975ac873a0641b5206e1b13ada3979bf1c0a35fd01a9e27f53ccbd8042e3a8",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "custody_unit_tests": {
+    "manifest": {
+      "tests": 10,
+      "passed": true
+    },
+    "stager": {
+      "tests": 12,
+      "passed": true
+    },
+    "scope": "Synthetic provenance/custody tests; not runtime witnesses."
+  },
+  "derived_drop_extrema": {
+    "cases": 9,
+    "maximum_linear_momentum_error": 0.0000682393801980652,
+    "maximum_angular_momentum_error": 0.00493621826171875,
+    "maximum_kinetic_energy_error": 0.00249788813380292
+  },
+  "fullhost_structure_stages": [
+    {
+      "after": {
+        "aerodynamic_surfaces": [
+          {
+            "area_fraction": 0.454545454545455,
+            "authored_cells": 66,
+            "breached": true,
+            "center": "(-5.0, -2.5)",
+            "id": "main_wing",
+            "kind": "aerodynamic",
+            "occupied_cells": 30,
+            "rect": "[P: (10, 7), S: (28, 4)]"
+          },
+          {
+            "area_fraction": 1,
+            "authored_cells": 40,
+            "breached": false,
+            "center": "(-20.0, -2.0)",
+            "id": "tail",
+            "kind": "aerodynamic",
+            "occupied_cells": 40,
+            "rect": "[P: (2, 5), S: (4, 10)]"
+          }
+        ],
+        "cell_balance_error": 0,
+        "center_of_mass": "(7.446738, 0.527297)",
+        "compartments": [
+          {
+            "area_fraction": 1,
+            "authored_cells": 56,
+            "breached": false,
+            "center": "(-1.0, 1.0)",
+            "id": "cargo",
+            "kind": "compartment",
+            "occupied_cells": 56,
+            "rect": "[P: (16, 11), S: (14, 4)]"
+          }
+        ],
+        "component_count": 1,
+        "configured": true,
+        "contact_probe_count": 110,
+        "detached_material_mass": 0,
+        "geometry_rebuilds": 1,
+        "geometry_update_us": 12.83,
+        "inertia": 427.030501583584,
+        "initial_cells": 258,
+        "mass": 2.50024660912453,
+        "mass_balance_error": -4.16333634234434e-16,
+        "occupancy_fraction": 0.86046511627907,
+        "occupied_cells": 222,
+        "pending_material_cells": 36,
+        "pending_material_mass": 0.199753390875462,
+        "propulsion_fraction": 1,
+        "revision": 2
+      },
+      "before": {
+        "aerodynamic_surfaces": [
+          {
+            "area_fraction": 1,
+            "authored_cells": 66,
+            "breached": true,
+            "center": "(1.0, -2.5)",
+            "id": "main_wing",
+            "kind": "aerodynamic",
+            "occupied_cells": 66,
+            "rect": "[P: (10, 7), S: (28, 4)]"
+          },
+          {
+            "area_fraction": 1,
+            "authored_cells": 40,
+            "breached": false,
+            "center": "(-20.0, -2.0)",
+            "id": "tail",
+            "kind": "aerodynamic",
+            "occupied_cells": 40,
+            "rect": "[P: (2, 5), S: (4, 10)]"
+          }
+        ],
+        "cell_balance_error": 0,
+        "center_of_mass": "(7.339704, 0.303329)",
+        "compartments": [
+          {
+            "area_fraction": 1,
+            "authored_cells": 56,
+            "breached": false,
+            "center": "(-1.0, 1.0)",
+            "id": "cargo",
+            "kind": "compartment",
+            "occupied_cells": 56,
+            "rect": "[P: (16, 11), S: (14, 4)]"
+          }
+        ],
+        "component_count": 1,
+        "configured": true,
+        "contact_probe_count": 110,
+        "detached_material_mass": 0,
+        "geometry_rebuilds": 1,
+        "geometry_update_us": 13.951,
+        "inertia": 431.659728555116,
+        "initial_cells": 258,
+        "mass": 2.69999999999999,
+        "mass_balance_error": 0,
+        "occupancy_fraction": 1,
+        "occupied_cells": 258,
+        "pending_material_cells": 0,
+        "pending_material_mass": 0,
+        "propulsion_fraction": 1,
+        "revision": 1
+      },
+      "stage": "geometry"
+    },
+    {
+      "after": {
+        "aircraft_and_pending": {
+          "3": 64,
+          "7": 164,
+          "28": 28,
+          "107": 58
+        },
+        "capture_attempts": 1,
+        "label": "after geometry removal",
+        "native_tick": 0,
+        "total": {
+          "3": 5858,
+          "6": 512,
+          "7": 1081,
+          "28": 28,
+          "58": 23194,
+          "107": 66
+        },
+        "world": {
+          "3": 5794,
+          "6": 512,
+          "7": 917,
+          "58": 23194,
+          "107": 8
+        },
+        "world_generation": 6,
+        "world_sha256": "3e8bddd08a0dd0d11aad398b862350166ad7b3dc17b5a6461ccc9921c10f9bab"
+      },
+      "before": {
+        "aircraft_and_pending": {
+          "3": 64,
+          "7": 164,
+          "28": 28,
+          "107": 66
+        },
+        "capture_attempts": 1,
+        "label": "before geometry removal",
+        "native_tick": 0,
+        "total": {
+          "3": 5858,
+          "6": 512,
+          "7": 1081,
+          "28": 28,
+          "58": 23194,
+          "107": 66
+        },
+        "world": {
+          "3": 5794,
+          "6": 512,
+          "7": 917,
+          "58": 23194
+        },
+        "world_generation": 5,
+        "world_sha256": "f7a7d52bba25e34d9685faf2257f3b79c4711fc79c5c1dcdaac47423e67ee807"
+      },
+      "stage": "geometry_material_conservation"
+    },
+    {
+      "actual_payload": {
+        "capacity": 64,
+        "collected": 0,
+        "local_offset": [
+          0,
+          2
+        ],
+        "mass_per_cell": 0.008,
+        "material": 3,
+        "released": 0,
+        "revision": 1,
+        "stock": 64,
+        "supplied": 64,
+        "version": 1
+      },
+      "actual_pending_cells": 29,
+      "actual_structure_sha256": "aee97b1e1e72487177b0cc25ac0ae7180513a426aad70662aa50633f7fe60ed7",
+      "expected_payload": {
+        "capacity": 64,
+        "collected": 0,
+        "local_offset": [
+          0,
+          2
+        ],
+        "mass_per_cell": 0.008,
+        "material": 3,
+        "released": 0,
+        "revision": 1,
+        "stock": 64,
+        "supplied": 64,
+        "version": 1
+      },
+      "expected_pending_cells": 29,
+      "expected_structure_sha256": "aee97b1e1e72487177b0cc25ac0ae7180513a426aad70662aa50633f7fe60ed7",
+      "stage": "persistence_local_state"
+    },
+    {
+      "compartments": [
+        {
+          "area_fraction": 0.857142857142857,
+          "authored_cells": 56,
+          "breached": true,
+          "center": "(0.0, 1.0)",
+          "id": "cargo",
+          "kind": "compartment",
+          "occupied_cells": 48,
+          "rect": "[P: (16, 11), S: (14, 4)]"
+        }
+      ],
+      "mass_after": 3.1320493221283,
+      "mass_before": 3.17204928398132,
+      "receipt": {
+        "accepted": 1,
+        "halt_required": false,
+        "ledger_closed": true,
+        "material": 3,
+        "native_water_quantity": 255,
+        "operation": "release",
+        "refusal": "",
+        "remaining": 59,
+        "requested": 1,
+        "revision": 6
+      },
+      "stage": "compartment_leak",
+      "stock_after": 59,
+      "stock_before": 64,
+      "unpiloted": true,
+      "unselected_during_release": true
+    },
+    {
+      "after": {
+        "aerodynamic_surfaces": [
+          {
+            "area_fraction": 0.984848484848485,
+            "authored_cells": 66,
+            "breached": true,
+            "center": "(1.023077, -2.484615)",
+            "id": "main_wing",
+            "kind": "aerodynamic",
+            "occupied_cells": 65,
+            "rect": "[P: (10, 7), S: (28, 4)]"
+          },
+          {
+            "area_fraction": 1,
+            "authored_cells": 40,
+            "breached": false,
+            "center": "(-20.0, -2.0)",
+            "id": "tail",
+            "kind": "aerodynamic",
+            "occupied_cells": 40,
+            "rect": "[P: (2, 5), S: (4, 10)]"
+          }
+        ],
+        "cell_balance_error": 0,
+        "center_of_mass": "(7.355848, 0.311161)",
+        "compartments": [
+          {
+            "area_fraction": 1,
+            "authored_cells": 56,
+            "breached": false,
+            "center": "(-1.0, 1.0)",
+            "id": "cargo",
+            "kind": "compartment",
+            "occupied_cells": 56,
+            "rect": "[P: (16, 11), S: (14, 4)]"
+          }
+        ],
+        "component_count": 1,
+        "configured": true,
+        "contact_probe_count": 112,
+        "detached_material_mass": 0,
+        "geometry_rebuilds": 1,
+        "geometry_update_us": 13.089,
+        "inertia": 431.236643685871,
+        "initial_cells": 258,
+        "mass": 2.69445129469789,
+        "mass_balance_error": 1.73038666728687e-16,
+        "occupancy_fraction": 0.996124031007752,
+        "occupied_cells": 257,
+        "pending_material_cells": 1,
+        "pending_material_mass": 0.00291307028360049,
+        "propulsion_fraction": 1,
+        "revision": 2
+      },
+      "before": {
+        "aerodynamic_surfaces": [
+          {
+            "area_fraction": 1,
+            "authored_cells": 66,
+            "breached": true,
+            "center": "(1.0, -2.5)",
+            "id": "main_wing",
+            "kind": "aerodynamic",
+            "occupied_cells": 66,
+            "rect": "[P: (10, 7), S: (28, 4)]"
+          },
+          {
+            "area_fraction": 1,
+            "authored_cells": 40,
+            "breached": false,
+            "center": "(-20.0, -2.0)",
+            "id": "tail",
+            "kind": "aerodynamic",
+            "occupied_cells": 40,
+            "rect": "[P: (2, 5), S: (4, 10)]"
+          }
+        ],
+        "cell_balance_error": 0,
+        "center_of_mass": "(7.339704, 0.303329)",
+        "compartments": [
+          {
+            "area_fraction": 1,
+            "authored_cells": 56,
+            "breached": false,
+            "center": "(-1.0, 1.0)",
+            "id": "cargo",
+            "kind": "compartment",
+            "occupied_cells": 56,
+            "rect": "[P: (16, 11), S: (14, 4)]"
+          }
+        ],
+        "component_count": 1,
+        "configured": true,
+        "contact_probe_count": 110,
+        "detached_material_mass": 0,
+        "geometry_rebuilds": 1,
+        "geometry_update_us": 14.211,
+        "inertia": 431.659728555116,
+        "initial_cells": 258,
+        "mass": 2.69999999999999,
+        "mass_balance_error": 0,
+        "occupancy_fraction": 1,
+        "occupied_cells": 258,
+        "pending_material_cells": 0,
+        "pending_material_mass": 0,
+        "propulsion_fraction": 1,
+        "revision": 1
+      },
+      "contact_trace": [
+        {
+          "body": {
+            "angular_velocity": 0,
+            "budget": 20,
+            "center_of_mass": "(7.339704, 0.303329)",
+            "control_generation": 4,
+            "controller": {},
+            "definition_hash": "",
+            "force_limit": 0,
+            "gravity": 0,
+            "inertia": 431.659729003906,
+            "instance_id": 1,
+            "linear_velocity": "(0.0, 0.0)",
+            "mass": 2.70000004768372,
+            "model": "pxf_icarus",
+            "position": "(150.0, 160.0)",
+            "retained_parts": [
+              {
+                "angular_velocity": 0,
+                "linear_velocity": "(0.0, 0.0)",
+                "position": "(150.0, 160.0)",
+                "rotation": 0
+              }
+            ],
+            "rotation": 0,
+            "torque_limit": 0
+          },
+          "contacts": [],
+          "contacts_sample": -1,
+          "contacts_scanned": 0,
+          "native_tick": 0,
+          "sample": 1,
+          "semantic_tick": 0
+        },
+        {
+          "body": {
+            "angular_velocity": -0.00563198514282703,
+            "budget": 20,
+            "center_of_mass": "(7.339704, 0.303329)",
+            "control_generation": 4,
+            "controller": {},
+            "definition_hash": "",
+            "force_limit": 0,
+            "gravity": 0,
+            "inertia": 431.659729003906,
+            "instance_id": 1,
+            "linear_velocity": "(0.576383, -1.398234)",
+            "mass": 2.70000004768372,
+            "model": "pxf_icarus",
+            "position": "(150.0619, 158.9014)",
+            "retained_parts": [
+              {
+                "angular_velocity": -0.00563198514282703,
+                "linear_velocity": "(0.576383, -1.398234)",
+                "position": "(150.0619, 158.9014)",
+                "rotation": 0.0374668017029762
+              }
+            ],
+            "rotation": 0.0374668017029762,
+            "torque_limit": 0
+          },
+          "contacts": [
+            {
+              "cell": [
+                2,
+                5
+              ],
+              "environment_material": 6,
+              "roll": 196,
+              "sample": 16,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                127,
+                151
+              ]
+            },
+            {
+              "cell": [
+                3,
+                5
+              ],
+              "environment_material": 6,
+              "roll": 227,
+              "sample": 16,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                129,
+                150
+              ]
+            },
+            {
+              "cell": [
+                4,
+                5
+              ],
+              "environment_material": 6,
+              "roll": 2,
+              "sample": 16,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                130,
+                150
+              ]
+            },
+            {
+              "cell": [
+                5,
+                5
+              ],
+              "environment_material": 6,
+              "roll": 33,
+              "sample": 16,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                132,
+                151
+              ]
+            },
+            {
+              "cell": [
+                2,
+                6
+              ],
+              "environment_material": 6,
+              "roll": 37,
+              "sample": 16,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                127,
+                152
+              ]
+            },
+            {
+              "cell": [
+                5,
+                6
+              ],
+              "environment_material": 6,
+              "roll": 130,
+              "sample": 16,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                132,
+                152
+              ]
+            }
+          ],
+          "contacts_sample": 16,
+          "contacts_scanned": 8,
+          "native_tick": 15,
+          "sample": 16,
+          "semantic_tick": 15
+        },
+        {
+          "body": {
+            "angular_velocity": -0.157908290624619,
+            "budget": 20,
+            "center_of_mass": "(7.339704, 0.303329)",
+            "control_generation": 4,
+            "controller": {},
+            "definition_hash": "",
+            "force_limit": 0,
+            "gravity": 0,
+            "inertia": 431.659729003906,
+            "instance_id": 1,
+            "linear_velocity": "(1.320192, -1.024922)",
+            "mass": 2.70000004768372,
+            "model": "pxf_icarus",
+            "position": "(150.5423, 158.2892)",
+            "retained_parts": [
+              {
+                "angular_velocity": -0.157908290624619,
+                "linear_velocity": "(1.320192, -1.024922)",
+                "position": "(150.5423, 158.2892)",
+                "rotation": 0.0404804050922394
+              }
+            ],
+            "rotation": 0.0404804050922394,
+            "torque_limit": 0
+          },
+          "contacts": [
+            {
+              "cell": [
+                2,
+                7
+              ],
+              "environment_material": 6,
+              "roll": 205,
+              "sample": 31,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                128,
+                152
+              ]
+            },
+            {
+              "cell": [
+                5,
+                7
+              ],
+              "environment_material": 6,
+              "roll": 42,
+              "sample": 31,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                133,
+                153
+              ]
+            },
+            {
+              "cell": [
+                2,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 46,
+              "sample": 31,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                128,
+                153
+              ]
+            },
+            {
+              "cell": [
+                5,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 139,
+              "sample": 31,
+              "structure_revision": 1,
+              "target": 7,
+              "world_cell": [
+                133,
+                154
+              ]
+            },
+            {
+              "cell": [
+                14,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 162,
+              "sample": 31,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                140,
+                154
+              ]
+            },
+            {
+              "cell": [
+                15,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 193,
+              "sample": 31,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                142,
+                153
+              ]
+            },
+            {
+              "cell": [
+                16,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 224,
+              "sample": 31,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                143,
+                153
+              ]
+            }
+          ],
+          "contacts_sample": 31,
+          "contacts_scanned": 8,
+          "native_tick": 30,
+          "sample": 31,
+          "semantic_tick": 30
+        },
+        {
+          "body": {
+            "angular_velocity": -0.0320870988070965,
+            "budget": 20,
+            "center_of_mass": "(7.339704, 0.303329)",
+            "control_generation": 6,
+            "controller": {},
+            "definition_hash": "",
+            "force_limit": 0,
+            "gravity": 0,
+            "inertia": 431.659729003906,
+            "instance_id": 1,
+            "linear_velocity": "(1.307131, -1.634798)",
+            "mass": 2.70000004768372,
+            "model": "pxf_icarus",
+            "position": "(150.4776, 158.4744)",
+            "retained_parts": [
+              {
+                "angular_velocity": -0.0320870988070965,
+                "linear_velocity": "(1.307131, -1.634798)",
+                "position": "(150.4776, 158.4744)",
+                "rotation": 0.011477978900075
+              }
+            ],
+            "rotation": 0.011477978900075,
+            "torque_limit": 0
+          },
+          "contacts": [
+            {
+              "cell": [
+                17,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 70,
+              "sample": 46,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                144,
+                153
+              ]
+            },
+            {
+              "cell": [
+                18,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 101,
+              "sample": 46,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                145,
+                153
+              ]
+            },
+            {
+              "cell": [
+                19,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 132,
+              "sample": 46,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                146,
+                153
+              ]
+            },
+            {
+              "cell": [
+                20,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 163,
+              "sample": 46,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                147,
+                153
+              ]
+            },
+            {
+              "cell": [
+                21,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 194,
+              "sample": 46,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                148,
+                153
+              ]
+            },
+            {
+              "cell": [
+                22,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 225,
+              "sample": 46,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                149,
+                153
+              ]
+            },
+            {
+              "cell": [
+                23,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 0,
+              "sample": 46,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                150,
+                153
+              ]
+            },
+            {
+              "cell": [
+                24,
+                8
+              ],
+              "environment_material": 6,
+              "roll": 31,
+              "sample": 46,
+              "structure_revision": 1,
+              "target": 107,
+              "world_cell": [
+                151,
+                154
+              ]
+            }
+          ],
+          "contacts_sample": 46,
+          "contacts_scanned": 8,
+          "native_tick": 45,
+          "sample": 46,
+          "semantic_tick": 45
+        },
+        {
+          "body": {
+            "angular_velocity": -0.0593947358429432,
+            "budget": 20,
+            "center_of_mass": "(7.355848, 0.311161)",
+            "control_generation": 3,
+            "controller": {},
+            "definition_hash": "",
+            "force_limit": 0,
+            "gravity": 0,
+            "inertia": 431.236633300781,
+            "instance_id": 1,
+            "linear_velocity": "(1.095283, -1.28385)",
+            "mass": 2.69445133209229,
+            "model": "pxf_icarus",
+            "position": "(150.4955, 158.4603)",
+            "retained_parts": [
+              {
+                "angular_velocity": -0.0593947358429432,
+                "linear_velocity": "(1.095283, -1.28385)",
+                "position": "(150.4955, 158.4603)",
+                "rotation": 0.0104846321046352
+              }
+            ],
+            "rotation": 0.0104846321046352,
+            "torque_limit": 0
+          },
+          "contacts": [],
+          "contacts_sample": -1,
+          "contacts_scanned": 0,
+          "native_tick": 0,
+          "sample": 1,
+          "semantic_tick": 1
+        }
+      ],
+      "end_position": "(150.4955, 158.4603)",
+      "environment_damage": true,
+      "reactions": [
+        {
+          "contact": {
+            "cell": [
+              23,
+              8
+            ],
+            "environment_material": 6,
+            "roll": 0,
+            "sample": 46,
+            "structure_revision": 1,
+            "target": 107,
+            "world_cell": [
+              150,
+              153
+            ]
+          },
+          "instance_id": 1,
+          "result": {
+            "accepted": true,
+            "changed_cells": 1,
+            "reaction_rule": 31,
+            "reason": "",
+            "removed_mass": 0.00554870530209617,
+            "revision": 2
+          }
+        }
+      ],
+      "scope": "Finite native Fire evolves normally; sampled source-preserving pair reaction changes local geometry through the acknowledged pause boundary. No full thermodynamic aircraft model.",
+      "stage": "environmental_reaction",
+      "start_position": "(150.0, 160.0)",
+      "world_after": {
+        "aircraft_and_pending": {
+          "7": 164,
+          "14": 1,
+          "28": 28,
+          "107": 65
+        },
+        "capture_attempts": 1,
+        "label": "after environmental reaction",
+        "native_tick": 1,
+        "total": {
+          "1": 6144,
+          "6": 14000,
+          "7": 164,
+          "14": 1,
+          "28": 28,
+          "107": 65
+        },
+        "world": {
+          "1": 6144,
+          "6": 14000
+        },
+        "world_generation": 13,
+        "world_sha256": "7c622e3a33da3b5a093415b3af2f7df3e1d75ca3558250cecde2c8553e774fec"
+      },
+      "world_before": {
+        "aircraft_and_pending": {
+          "7": 164,
+          "28": 28,
+          "107": 66
+        },
+        "capture_attempts": 1,
+        "label": "before environmental reaction",
+        "native_tick": 0,
+        "total": {
+          "1": 6144,
+          "6": 14000,
+          "7": 164,
+          "28": 28,
+          "107": 66
+        },
+        "world": {
+          "1": 6144,
+          "6": 14000
+        },
+        "world_generation": 12,
+        "world_sha256": "a4e2fad097ec166fbc31d305e66028a5cb120c610336804bd7c08609f3089cde"
+      }
+    }
+  ],
+  "fullhost_observation": {
+    "checks": 93,
+    "failures": [],
+    "scope": "Actual launcher and Workbench/native/Rapier integration; only input focus predicate overridden for headless operation. No Windows physical qualification or rendered screenshot."
+  },
+  "evidence_custody": "The original application logs, native build/execution logs and qualification receipts remain in the linked exact-run artifact. Values here are copied from the completed job's terminal records, with the explicitly labelled extrema computed from its nine Drop Weight cases."
+}

@@ -1,0 +1,266 @@
+name: PixelFlyers source build and Windows evaluator (Draft HOLD)
+on:
+  push:
+    branches: [integration/pixelflyers-aerogenesis-001]
+  workflow_dispatch:
+    inputs:
+      publish_runtimes:
+        description: Publish runtimes only to the unchanged integration branch after all gates
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+concurrency:
+  group: pixelflyers-evaluator-${{ github.event_name }}-${{ github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  build-windows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - name: Checkout exact PR source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Record identity and validate provider
+        run: |
+          set -euo pipefail
+          mkdir -p build/pixelflyers/windows
+          git rev-parse HEAD >build/pixelflyers/windows/source-sha.txt
+          python3 tools/pixelflyers/native_manifest.py capture --platform windows --output build/pixelflyers/windows/build-capture.json
+          python3 tools/ci/check_ci_provider_policy.py
+      - name: Install pinned SCons and godot-cpp
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" \
+            git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+      - name: Fetch exact LLVM-MinGW
+        run: |
+          set -euo pipefail
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" \
+            curl --fail --location --retry 3 -o "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          test -x "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+          if test ! -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; then
+            ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          fi
+      - name: Build actual source-matched Windows runtime DLL
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: "2"
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
+        run: |
+          set -euo pipefail
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds \
+            --label pixelflyers-win-godotcpp --output-dir build/pixelflyers/windows/timing-godotcpp -- \
+            tools/build_pinned_godot_cpp.sh windows
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds \
+            --label pixelflyers-win-extension --output-dir build/pixelflyers/windows/timing-extension -- \
+            tools/build_native_extension_windows.sh 2>&1 | tee build/pixelflyers/windows/native-build.log
+          file "$CYBERSAND_NATIVE_OUTPUT" | tee build/pixelflyers/windows/dll-type.txt
+          grep -q 'PE32+ executable (DLL).*x86-64' build/pixelflyers/windows/dll-type.txt
+          cp "$CYBERSAND_NATIVE_OUTPUT" build/pixelflyers/windows/cybersand_native.windows.x86_64.dll
+          "$LLVM_MINGW_ROOT/bin/llvm-objdump" -p "$CYBERSAND_NATIVE_OUTPUT" >build/pixelflyers/windows/imports.txt
+          (cd build/pixelflyers/windows && sha256sum cybersand_native.windows.x86_64.dll >runtime.sha256 && sha256sum --check --strict runtime.sha256)
+          python3 tools/ci/native_candidate_identity.py build/pixelflyers/windows --create
+          { "$WINDOWS_CXX" --version; "$LLVM_MINGW_ROOT/bin/ld.lld" --version; sha256sum "$GODOT_CPP_ROOT/bin/libgodot-cpp.windows.template_debug.x86_64.a"; } > build/pixelflyers/windows/toolchain.txt
+          python3 tools/pixelflyers/native_manifest.py sourcebuild --platform windows --binary build/pixelflyers/windows/cybersand_native.windows.x86_64.dll --capture build/pixelflyers/windows/build-capture.json --toolchain build/pixelflyers/windows/toolchain.txt --build-log build/pixelflyers/windows/native-build.log --output build/pixelflyers/windows/runtime-provenance.json
+      - name: Upload complete exact-head Windows runtime candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixelflyers-windows-runtime
+          path: build/pixelflyers/windows/
+          retention-days: 90
+          if-no-files-found: error
+
+  linux-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Build exact pinned runtime and execute native and application gates
+        run: bash tools/pixelflyers/ci_linux.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-linux-runtime
+          path: build/pixelflyers/linux/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-evaluator:
+    needs: build-windows
+    runs-on: windows-2022
+    timeout-minutes: 80
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-windows-runtime
+          path: build/pixelflyers/windows
+      - name: Stage exact engine, Rapier, reciprocal CLI and signed VC runtime
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Fetch([string]$Url, [string]$File) {
+            curl.exe --fail --location --retry 3 --max-time 300 --output $File $Url
+            if ($LASTEXITCODE -ne 0) { throw ('Dependency download failed: ' + $Url) }
+          }
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Retained dependency materialization failed' }
+          $Notices = Join-Path $env:RUNNER_TEMP 'pixelflyers-notices'
+          [void][IO.Directory]::CreateDirectory($Notices)
+          Fetch 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip' (Join-Path $env:RUNNER_TEMP 'pixelflyers-godot.zip')
+          foreach ($File in @('LICENSE.txt','COPYRIGHT.txt')) {
+            Fetch ('https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/' + $File) (Join-Path $Notices $File)
+          }
+          $RuntimeLicense = Join-Path $Notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $DeveloperLicense = Join-Path $Notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          Fetch 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx' $RuntimeLicense
+          Fetch 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx' $DeveloperLicense
+          ./tools/ci/stage_windows_vc_runtime.ps1 -Output (Join-Path $env:RUNNER_TEMP 'pixelflyers-vc') -License $RuntimeLicense -DeveloperLicense $DeveloperLicense
+      - name: Package exact source and verify ordinary Windows extraction
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Zip = Join-Path $PWD ('delivery\CyberSand-PixelFlyers-' + '${{ github.sha }}'.Substring(0,12) + '-Windows.zip')
+          python tools/pixelflyers/package_windows.py --source-sha '${{ github.sha }}' --native build/pixelflyers/windows --godot-zip (Join-Path $env:RUNNER_TEMP 'pixelflyers-godot.zip') --notices (Join-Path $env:RUNNER_TEMP 'pixelflyers-notices') --vc (Join-Path $env:RUNNER_TEMP 'pixelflyers-vc') --output (Join-Path $env:RUNNER_TEMP 'pixelflyers-build') --archive $Zip
+          if ($LASTEXITCODE -ne 0) { throw 'Package failed' }
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          Expand-Archive -LiteralPath $Zip -DestinationPath $Installed
+          python tools/pixelflyers/package_windows.py --verify --output $Installed
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted package differs from manifest' }
+          & (Join-Path $Installed 'Launch-PixelFlyers.ps1') -CheckOnly
+          if ($LASTEXITCODE -ne 0) { throw 'Packaged launcher/import failed' }
+      - name: Test the actual extracted Windows application
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $Engine = Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe'
+          $Project = Join-Path $Installed 'godot'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ github.sha }}'
+          python tools/pixelflyers/run_qualification.py --godot $Engine --project $Project --output installed-evidence --include-host
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted Windows qualification failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during tests' }
+      - name: Render the actual extracted Compatibility application and Flight Lab
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ github.sha }}'
+          python tools/pixelflyers/run_rendered.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/rendered --emit-preview
+          if ($LASTEXITCODE -ne 0) { throw 'Actual Compatibility rendering qualification failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during rendered run' }
+      - name: Qualify focused live Flight Lab input and measured displays
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ github.sha }}'
+          python tools/pixelflyers/run_live_rendered.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/live-rendered
+          if ($LASTEXITCODE -ne 0) { throw 'Focused live Flight Lab qualification failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during live Lab run' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: pixelflyers-windows-evaluator-${{ github.sha }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+      - name: Collect packaged diagnostics with execution evidence
+        if: always()
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force installed-evidence | Out-Null
+          $Logs = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed/diagnostics'
+          if (Test-Path -LiteralPath $Logs) { Copy-Item -LiteralPath $Logs -Destination installed-evidence/packaged-diagnostics -Recurse -Force }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-windows-evidence-${{ github.run_id }}
+          path: installed-evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  publish-runtimes:
+    needs: [linux-qualification, windows-evaluator]
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/pixelflyers-aerogenesis-001' && (inputs.publish_runtimes == true || contains(github.event.head_commit.message, '[pxf-publish-runtimes]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+      - name: Check unchanged source lease
+        run: python3 tools/pixelflyers/stage_runtimes.py check-source --source "$GITHUB_SHA"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-linux-runtime
+          path: build/pixelflyers/linux
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-windows-runtime
+          path: build/pixelflyers/windows
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-windows-evidence-${{ github.run_id }}
+          path: build/pixelflyers/windows-evidence
+      - name: Independently bind tests and stage exactly four runtime paths
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          python3 tools/pixelflyers/stage_runtimes.py stage --source "$GITHUB_SHA" --linux build/pixelflyers/linux --windows build/pixelflyers/windows --windows-evidence build/pixelflyers/windows-evidence
+          git add -- godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/runtime-provenance.linux.json godot/addons/cybersand_native/runtime-provenance.json
+          python3 tools/pixelflyers/stage_runtimes.py check-index --source "$GITHUB_SHA"
+          git diff --check --cached
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build(pixelflyers): retain qualified source-matched desktop runtimes [Draft HOLD]'
+          test "$(git rev-list --parents -n 1 HEAD)" = "$(git rev-parse HEAD) $GITHUB_SHA"
+          python3 tools/pixelflyers/stage_runtimes.py check-publication --source "$GITHUB_SHA"
+          git push --force-with-lease="refs/heads/integration/pixelflyers-aerogenesis-001:$GITHUB_SHA" origin HEAD:refs/heads/integration/pixelflyers-aerogenesis-001

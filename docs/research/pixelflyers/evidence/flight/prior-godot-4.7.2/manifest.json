@@ -1,0 +1,33 @@
+{
+  "mission": "PIXELFLYERS-AEROGENESIS-001",
+  "lane": "flight and atmosphere",
+  "recorded_utc": "2026-11-30T22:40:14.059646+00:00",
+  "source_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "source_context_commit": "35747677fa72a8ec96860333810f031b9f64879e",
+  "source_identity_rule": "sha256 of exact tested files; context commit may precede uncommitted lane delta",
+  "source_files": {
+    "godot/scripts/pixelflyers/flight_model.gd": "9567e34f5ef36e75597df4998f83184e8646755be9920e9374468a1cd6a5ea54",
+    "godot/scripts/pixelflyers/atmosphere.gd": "0058404a290d7e4e2a8fbabfc67fa5879ca9bc9f1334ed8e909f04623d48a8cd",
+    "godot/tests/pixelflyers/test_flight_model.gd": "029c42c0aa5b094a61a2fb0d0c13137d1b19c72f5b60cbbb7bd4e7f5f3ab8194",
+    "godot/tests/pixelflyers/test_flight_physics.gd": "681632281d0b0a3a2fe95a9f2135fc3d2d1bf528dfc8cfd8b72d103695fce642"
+  },
+  "host": {
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "logical_cpu_count": 9,
+    "scope": "hosted Linux, not owner Windows hardware"
+  },
+  "commands": [
+    "PIXELFLYERS_FLIGHT_REPORT=<output.json> godot --headless --path godot --script res://tests/pixelflyers/test_flight_model.gd",
+    "PIXELFLYERS_FLIGHT_REPORT=<output.json> godot --headless --path godot --script res://tests/pixelflyers/test_flight_physics.gd"
+  ],
+  "execution": {
+    "project": "isolated temporary Godot project preloading exact repository scripts and main-pinned Rapier binary",
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "native_world": false,
+    "rendering": false
+  },
+  "results": {
+    "rapier-flight-results.json": "28f5581e3bffe3274bf00a6099e712c72db23290565f6b43e5c1ca4f509d4506",
+    "force-and-atmosphere-results.json": "61669d35d535e29eaeaf44b134795bf001894b2ad3e50e25d50c1bcf8a55a9c9"
+  }
+}

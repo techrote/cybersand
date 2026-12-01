@@ -1,0 +1,56 @@
+{
+  "schema": "pixelflyers-baseline/v1",
+  "date": "2026-11-30",
+  "base_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "branch": "integration/pixelflyers-aerogenesis-001",
+  "disposition": "Draft/HOLD",
+  "platform": "Linux hosted; not physical Windows acceptance",
+  "godot": "4.7.stable.official.5b4e0cb0f",
+  "rapier": "0.35.2 existing pinned runtime",
+  "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+  "inheritance": [
+    "godot/scripts/gcr_review_fleet.gd",
+    "godot/scripts/physical_actor_rig.gd",
+    "godot/scripts/physical_actor_session.gd",
+    "godot/scripts/workbench_physics_bridge.gd",
+    "godot/scripts/workbench_presentation_coherence.gd",
+    "godot/scripts/workbench_water_composition.gd"
+  ],
+  "capabilities": [
+    "native Workbench",
+    "legacy thrust fleet",
+    "shape CCD",
+    "copied body masks",
+    "authored-start save",
+    "retained-world reconstruction"
+  ],
+  "missing_at_baseline": [
+    "optional material-aware aerodynamics",
+    "native aircraft material owner",
+    "conserved flyer payload",
+    "principal large canvases",
+    "integrated Flight Physics Lab"
+  ],
+  "owner_feedback": {
+    "source": "prior PUBPRES owner evaluation",
+    "app_sha": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+    "flicker_hitch": "no longer noticeable",
+    "spawn_slowdown": "remains; cause unproven"
+  },
+  "concurrent_prs": [
+    797,
+    800,
+    804,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    815,
+    816,
+    818
+  ],
+  "imported_companion_work": [],
+  "controls": "Legacy unchanged; new PixelFlyers bindings are context-specific"
+}

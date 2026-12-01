@@ -216,8 +216,11 @@ func negative_cases() -> void:
 	wrong_hash.definition_hash = "0".repeat(62)
 	refused_native("invalid complete-source digest length",PackedInt32Array(checked.definition.rectangles),checked,wrong_hash)
 	var too_large := options.duplicate(true)
-	too_large.workbench_extent = Vector2i(2112,1024)
-	refused_native("unchanged native World extent ceiling",PackedInt32Array(checked.definition.rectangles),checked,too_large)
+	too_large.workbench_extent = Vector2i(8256,1024)
+	refused_native("native World side limit",PackedInt32Array(checked.definition.rectangles),checked,too_large)
+	too_large = options.duplicate(true)
+	too_large.workbench_extent = Vector2i(8192,4096)
+	refused_native("native World total-area limit",PackedInt32Array(checked.definition.rectangles),checked,too_large)
 	var invalid_response := options.duplicate(true)
 	invalid_response.workbench_response = "unsupported-response"
 	refused_native("unchanged native response allowlist",PackedInt32Array(checked.definition.rectangles),checked,invalid_response)

@@ -43,7 +43,8 @@ inline bool workbench_same_authoring_physics(const cybersand::WorldConfig& sourc
 inline void workbench_copy_retained_cells(const cybersand::World& source,
                                           cybersand::normalization::FinalSetupInput& input) {
     const auto& domain = input.setup.domain;
-    if (domain.x != 0 || domain.y != 0 || domain.width > 2048 || domain.height > 2048 ||
+    if (domain.x != 0 || domain.y != 0 || domain.width > 8192 || domain.height > 8192 ||
+        static_cast<std::uint64_t>(domain.width) * domain.height > 16777216 ||
         input.mass_bits != source.config().water_experiment_policy.mass_bits() ||
         input.ambient_temperature != source.config().ambient_temperature)
         throw std::invalid_argument("Incompatible retained workbench extent, Water precision or ambient temperature");

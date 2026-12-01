@@ -1,0 +1,250 @@
+extends RefCounted
+
+# Sparse authored native-material recipes. Dimensions are width,height here;
+# owner-facing labels explicitly display height x width. No dense sky volume,
+# per-frame minimap rebuilding or decorative collision substitute is created.
+const VERSION := 1
+const IDS := ["skyline","stratos","velocity_range","tempest","aerolab","archipelago","relay"]
+const CANVASES := [Vector2i(512,512),Vector2i(1024,1024),Vector2i(2048,512),
+	Vector2i(2048,1024),Vector2i(4096,1024),Vector2i(8192,1024),Vector2i(4096,2048),Vector2i(8192,2048)]
+const DEFAULTS := {"skyline":Vector2i(8192,1024),"stratos":Vector2i(4096,2048),
+	"velocity_range":Vector2i(2048,512),"tempest":Vector2i(2048,1024),
+	"aerolab":Vector2i(512,512),"archipelago":Vector2i(4096,1024),"relay":Vector2i(2048,1024)}
+const TITLES := {"skyline":"SKYLINE — coastal exploration","stratos":"STRATOS — vertical atmosphere",
+	"velocity_range":"VELOCITY RANGE — traversal laboratory","tempest":"TEMPEST — weather encounters",
+	"aerolab":"AEROLAB — structure and material experiments","archipelago":"ARCHIPELAGO — water operations",
+	"relay":"RELAY — environmental logistics"}
+const MAX_RECTANGLES := 32768
+const WALL := 58
+const STONE := 13
+const WATER := 3
+const SAND := 2
+const WOOD := 7
+const SMOKE := 4
+const STEAM := 22
+const DUST := 14
+const FIRE := 6
+const PLANT := 11
+const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
+
+static func catalog() -> Array:
+	var result: Array = []
+	for id: String in IDS:
+		result.append({"id":id,"title":TITLES[id],"extent":DEFAULTS[id]})
+	return result
+
+static func canvas_label(extent: Vector2i) -> String:
+	return "%d high × %d wide" % [extent.y,extent.x]
+
+static func build(id: String, extent: Vector2i = Vector2i.ZERO, seed: int = 1) -> Dictionary:
+	if not id in IDS or seed < 0 or seed > 2147483647: return {}
+	if extent == Vector2i.ZERO: extent = DEFAULTS[id]
+	if not extent in CANVASES: return {}
+	var result := {"version":VERSION,"id":id,"title":TITLES[id],"extent":extent,"seed":seed,
+		"edits":[],"landmarks":[],"objectives":[],"spawn":Vector2(0.08*extent.x,0.58*extent.y),
+		"weather":"clear","atmosphere":{},"material_regions":[],"depot_regions":[],
+		"description":"","construction_cells":0,"volatile_material_cells":0}
+	# Thin impervious base and edge posts contain materials without blocking sky.
+	_box(result,Rect2i(0,extent.y-6,extent.x,6),WALL)
+	_box(result,Rect2i(0,extent.y-80,3,74),WALL)
+	_box(result,Rect2i(extent.x-3,extent.y-80,3,74),WALL)
+	match id:
+		"skyline": _skyline(result)
+		"stratos": _stratos(result)
+		"velocity_range": _velocity(result)
+		"tempest": _tempest(result)
+		"aerolab": _aerolab(result)
+		"archipelago": _archipelago(result)
+		"relay": _relay(result)
+	result.atmosphere = Atmosphere.preset(result.weather,Vector2(extent))
+	result.atmosphere.seed = seed
+	# Analytic thermal positions match terrain landmarks; they are authored
+	# updraft approximations, not temperature-derived fluid dynamics.
+	if id in ["skyline","stratos"]:
+		result.atmosphere.regions = [_thermal("ridge-updraft",Vector2(0.53*extent.x,0.49*extent.y),
+			Vector2(maxf(56.0,extent.x*0.06),extent.y*0.43),72.0)]
+	if result.edits.size()>MAX_RECTANGLES: return {}
+	result.objectives = _objectives(result.landmarks)
+	return result
+
+static func _box(scene: Dictionary, rectangle: Rect2i, material: int) -> void:
+	var clipped := rectangle.intersection(Rect2i(Vector2i.ZERO,scene.extent))
+	if not clipped.has_area(): return
+	scene.edits.append([clipped.position.x,clipped.position.y,clipped.size.x,clipped.size.y,material])
+	scene.construction_cells += clipped.get_area()
+	if material in [WATER,SAND,SMOKE,STEAM,DUST,FIRE,PLANT]: scene.volatile_material_cells += clipped.get_area()
+
+static func _rect(scene: Dictionary, x: float, y: float, width: float, height: float, material: int) -> void:
+	var extent: Vector2i = scene.extent
+	_box(scene,Rect2i(roundi(x*extent.x),roundi(y*extent.y),maxi(1,roundi(width*extent.x)),maxi(1,roundi(height*extent.y))),material)
+
+static func _landmark(scene: Dictionary, id: String, label: String, x: float, y: float, kind: String = "destination") -> void:
+	var extent: Vector2i = scene.extent
+	scene.landmarks.append({"id":id,"label":label,"position":Vector2(x*extent.x,y*extent.y),"kind":kind,
+		"radius":maxf(22.0,minf(extent.x,extent.y)*0.045)})
+
+static func _platform(scene: Dictionary, x: float, y: float, width: float) -> void:
+	_rect(scene,x,y,width,0.012,WALL)
+	_rect(scene,x+0.008,y+0.012,0.004,0.06,WOOD)
+	_rect(scene,x+width-0.012,y+0.012,0.004,0.06,WOOD)
+
+static func _mountain(scene: Dictionary, left: float, width: float, peak: float, base: float, steps: int = 28) -> void:
+	for index: int in steps:
+		var t := (float(index)+0.5)/float(steps)
+		var ridge := 1.0-absf(2.0*t-1.0)
+		var top := base-(base-peak)*ridge
+		_rect(scene,left+width*float(index)/float(steps),top,width/float(steps)+0.002,1.0-top,WALL)
+
+static func _basin(scene: Dictionary, x: float, y: float, width: float, depth: float, label: String) -> void:
+	var extent: Vector2i = scene.extent
+	var left := roundi(x*extent.x)
+	var top := roundi(y*extent.y)
+	var size := Vector2i(maxi(12,roundi(width*extent.x)),maxi(8,roundi(depth*extent.y)))
+	_box(scene,Rect2i(left-3,top,3,size.y+3),WALL)
+	_box(scene,Rect2i(left+size.x,top,3,size.y+3),WALL)
+	_box(scene,Rect2i(left-3,top+size.y,size.x+6,3),WALL)
+	_box(scene,Rect2i(left,top+2,size.x,size.y-2),WATER)
+	scene.material_regions.append({"id":label,"material":WATER,"rect":Rect2i(left,top+2,size.x,size.y-2),"role":"reservoir"})
+
+static func _cloud(scene: Dictionary, x: float, y: float, material: int = STEAM) -> void:
+	var extent: Vector2i = scene.extent
+	# Bounded actual material patch independent of world dimensions.
+	var origin := Vector2i(roundi(x*extent.x),roundi(y*extent.y))
+	var region := Rect2i(origin,Vector2i(48,8)).intersection(Rect2i(Vector2i.ZERO,extent))
+	_box(scene,region,material)
+	scene.material_regions.append({"id":"cloud-%d" % scene.material_regions.size(),"material":material,"rect":region,
+		"role":"finite native material cloud"})
+
+static func _skyline(scene: Dictionary) -> void:
+	scene.description = "Airfield, industrial coast, reservoir, mountain thermals, vapour layer and remote research island."
+	_rect(scene,0.0,0.82,0.20,0.18,WALL)
+	_platform(scene,0.03,0.78,0.12)
+	for index: int in 4:
+		_rect(scene,0.20+float(index)*0.028,0.72-float(index%2)*0.09,0.018,0.28,WALL)
+	_cloud(scene,0.265,0.57,SMOKE)
+	_basin(scene,0.33,0.84,0.12,0.10,"reservoir")
+	_mountain(scene,0.47,0.20,0.35,0.91)
+	_cloud(scene,0.64,0.28)
+	_cloud(scene,0.72,0.34)
+	_basin(scene,0.73,0.85,0.20,0.10,"coastal-water")
+	_rect(scene,0.93,0.79,0.07,0.21,WALL)
+	_platform(scene,0.94,0.74,0.045)
+	scene.weather = "thermals"
+	_landmark(scene,"airfield","Flight depot",0.09,0.73,"landing")
+	_landmark(scene,"works","Industrial stacks",0.25,0.52)
+	_landmark(scene,"reservoir","Reservoir",0.39,0.78,"water")
+	_landmark(scene,"summit","Ridge thermal",0.57,0.27,"atmosphere")
+	_landmark(scene,"cloud","Vapour layer",0.70,0.30,"atmosphere")
+	_landmark(scene,"station","Distant research station",0.96,0.68,"landing")
+
+static func _stratos(scene: Dictionary) -> void:
+	scene.description = "Deep valley, stepped mountain wall, high-altitude platforms and density/wind-shear observation."
+	_rect(scene,0.0,0.91,0.23,0.09,WALL)
+	_mountain(scene,0.28,0.30,0.22,0.96,40)
+	_mountain(scene,0.63,0.26,0.43,0.96,32)
+	_platform(scene,0.12,0.70,0.09)
+	_platform(scene,0.17,0.46,0.07)
+	_platform(scene,0.12,0.20,0.08)
+	_platform(scene,0.82,0.12,0.12)
+	_basin(scene,0.52,0.88,0.09,0.07,"valley-lake")
+	_cloud(scene,0.17,0.34)
+	_cloud(scene,0.62,0.18)
+	scene.spawn = Vector2(scene.extent.x*0.10,scene.extent.y*0.83)
+	scene.weather = "shear"
+	_landmark(scene,"valley","Valley departure",0.10,0.85,"landing")
+	_landmark(scene,"lower","Lower observation platform",0.16,0.65,"landing")
+	_landmark(scene,"middle","Middle platform",0.20,0.40,"landing")
+	_landmark(scene,"upper","Upper platform",0.16,0.15,"landing")
+	_landmark(scene,"observatory","High observatory",0.88,0.07,"landing")
+
+static func _velocity(scene: Dictionary) -> void:
+	scene.description = "Long clear flight corridor, alternating native-material gate towers and marked region crossings."
+	_rect(scene,0.0,0.88,1.0,0.12,WALL)
+	_platform(scene,0.02,0.80,0.12)
+	for index: int in 12:
+		var x := 0.17+float(index)*0.065
+		var high := 0.70 if index%2==0 else 0.78
+		_rect(scene,x,high,0.009,0.18,WALL)
+		_landmark(scene,"gate-%02d" % index,"Range gate %d" % (index+1),x+0.0045,0.42+0.10*float(index%2),"gate")
+	_platform(scene,0.90,0.76,0.075)
+	scene.spawn = Vector2(scene.extent.x*0.06,scene.extent.y*0.43)
+	_landmark(scene,"range-end","Range turnaround",0.95,0.45,"destination")
+
+static func _tempest(scene: Dictionary) -> void:
+	scene.description = "Finite native steam/smoke/dust clouds, rain water and an analytic gusting turbulent wind field."
+	_rect(scene,0.0,0.90,1.0,0.10,WALL)
+	_platform(scene,0.025,0.81,0.11)
+	_mountain(scene,0.49,0.19,0.53,0.90)
+	for index: int in 6:
+		_cloud(scene,0.22+float(index)*0.105,0.25+0.09*float(index%3),[STEAM,SMOKE,DUST][index%3])
+	for index: int in 16:
+		_rect(scene,0.30+float(index)*0.025,0.20+float(index%3)*0.025,0.001,0.009,WATER)
+	_basin(scene,0.76,0.82,0.16,0.07,"rain-basin")
+	scene.weather = "storm"
+	_landmark(scene,"clouds","Mixed material clouds",0.40,0.35,"atmosphere")
+	_landmark(scene,"turbulence","Mountain turbulence",0.60,0.40,"atmosphere")
+	_landmark(scene,"shelter","Sheltered water basin",0.84,0.75,"water")
+
+static func _aerolab(scene: Dictionary) -> void:
+	scene.description = "Open structural observation volume, water basin, payload deposition tray and a native cellular fire witness."
+	_rect(scene,0.0,0.92,1.0,0.08,WALL)
+	_platform(scene,0.03,0.80,0.18)
+	_basin(scene,0.26,0.79,0.23,0.10,"water-lab")
+	_rect(scene,0.55,0.85,0.18,0.012,WALL)
+	_rect(scene,0.55,0.79,0.006,0.06,WALL)
+	_rect(scene,0.724,0.79,0.006,0.06,WALL)
+	_rect(scene,0.80,0.86,0.12,0.025,WOOD)
+	_rect(scene,0.81,0.84,0.10,0.02,FIRE)
+	scene.spawn = Vector2(scene.extent.x*0.18,scene.extent.y*0.64)
+	_landmark(scene,"structure","Structure inspection area",0.18,0.66,"lab")
+	_landmark(scene,"basin","Water laboratory",0.37,0.73,"water")
+	_landmark(scene,"deposition","Material deposition tray",0.64,0.74,"delivery")
+	_landmark(scene,"fire","Fire suppression witness",0.86,0.76,"delivery")
+
+static func _archipelago(scene: Dictionary) -> void:
+	scene.description = "Three linked native-water basins, island airstrips and a sheltered collection harbour."
+	_basin(scene,0.02,0.84,0.29,0.10,"western-sea")
+	_basin(scene,0.34,0.84,0.28,0.10,"central-sea")
+	_basin(scene,0.66,0.84,0.31,0.10,"eastern-sea")
+	for island: Array in [[0.06,0.12],[0.43,0.09],[0.82,0.10]]:
+		_rect(scene,island[0],0.77,island[1],0.18,WALL)
+		_platform(scene,island[0]+0.01,0.73,island[1]-0.02)
+	_cloud(scene,0.59,0.31)
+	scene.weather = "crosswind"
+	_landmark(scene,"west","Western island depot",0.12,0.67,"landing")
+	_landmark(scene,"harbour","Collection harbour",0.28,0.76,"water")
+	_landmark(scene,"central","Central island",0.48,0.67,"landing")
+	_landmark(scene,"east","Eastern island",0.87,0.67,"landing")
+
+static func _relay(scene: Dictionary) -> void:
+	scene.description = "Water and sand depots, collecting basin, deposition pit and actual cellular woodland fire."
+	_rect(scene,0.0,0.90,1.0,0.10,WALL)
+	_platform(scene,0.02,0.79,0.12)
+	_basin(scene,0.18,0.78,0.14,0.10,"collection-depot")
+	_rect(scene,0.36,0.82,0.09,0.07,SAND)
+	_rect(scene,0.52,0.87,0.16,0.012,WALL)
+	_rect(scene,0.52,0.80,0.006,0.07,WALL)
+	_rect(scene,0.674,0.80,0.006,0.07,WALL)
+	for index: int in 6:
+		var x := 0.76+float(index)*0.028
+		_rect(scene,x,0.79,0.006,0.11,WOOD)
+		_rect(scene,x-0.005,0.76,0.018,0.045,PLANT)
+	_rect(scene,0.77,0.86,0.12,0.015,FIRE)
+	scene.depot_regions = [{"material":WATER,"rect":Rect2i(roundi(scene.extent.x*0.18),roundi(scene.extent.y*0.78),roundi(scene.extent.x*0.14),roundi(scene.extent.y*0.10))},
+		{"material":SAND,"rect":Rect2i(roundi(scene.extent.x*0.36),roundi(scene.extent.y*0.82),roundi(scene.extent.x*0.09),roundi(scene.extent.y*0.07))}]
+	_landmark(scene,"base","Logistics depot",0.08,0.73,"landing")
+	_landmark(scene,"load-water","Water collection",0.25,0.72,"water")
+	_landmark(scene,"load-sand","Sand depot",0.405,0.76,"delivery")
+	_landmark(scene,"pit","Delivery pit",0.60,0.74,"delivery")
+	_landmark(scene,"woodland","Woodland fire",0.84,0.69,"delivery")
+
+static func _thermal(id: String, center: Vector2, radius: Vector2, updraft: float) -> Dictionary:
+	return {"id":id,"center":[center.x,center.y],"radius":[radius.x,radius.y],
+		"wind":[0.0,0.0],"updraft":updraft,"density_multiplier":0.96}
+
+static func _objectives(landmarks: Array) -> Array:
+	var result: Array = []
+	for landmark: Dictionary in landmarks:
+		result.append({"id":landmark.id,"label":landmark.label,"position":landmark.position,"radius":landmark.radius,
+			"kind":"visit","required":false})
+	return result

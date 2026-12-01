@@ -1,0 +1,2970 @@
+{
+  "schema": "pixelflyers-checkpoint-observation-v1",
+  "source_commit": "a405ddf2d9e55c590f4df7759df9b8f3109c1920",
+  "workflow_run": "https://github.com/techrote/cybersand/actions/runs/46544345901",
+  "recovery_job": "https://github.com/techrote/cybersand/actions/runs/46546774270/job/142299475002",
+  "scope": "Normalized extraction of original a405 application evidence; not qualification of a later source and not original stdout bytes.",
+  "artifacts": {
+    "linux": 15439340587,
+    "windows": 15437474172
+  },
+  "overall_windows_gate": "failed: the rendered application assertions passed, but the strict wrapper rejected actual WASAPI missing-device engine errors",
+  "observed_render_errors": [
+    "ERROR: Condition \"hr != ((HRESULT)0x00000000)\" is true. Returning: ERR_CANT_OPEN",
+    "ERROR: WASAPI: init_output_device error.",
+    "WARNING: All audio drivers failed, falling back to the dummy driver."
+  ],
+  "audio_resolution": "Later source explicitly selects Dummy audio for visual CI only; no owner audio hardware qualification.",
+  "rendering": {
+    "captures": [
+      {
+        "height": 1080,
+        "name": "flight-depot",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            481.325347900391,
+            626.797912597656
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              183,
+              -3
+            ],
+            "x": [
+              3.23703694343567,
+              0
+            ],
+            "y": [
+              0,
+              3.23703694343567
+            ]
+          },
+          "camera_origin": [
+            0.0343354195356369,
+            59.622428894043
+          ],
+          "content_rect": [
+            163.111145019531,
+            0,
+            1553.77770996094,
+            874
+          ],
+          "cpu_image_extent": [
+            512,
+            512
+          ],
+          "epoch": 1,
+          "extent": [
+            512,
+            512
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 44,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 67,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 27,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 524288,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 2,
+          "native_snapshot_serial": 254,
+          "native_tick": 0,
+          "native_world_generation": 2,
+          "part_count": 36,
+          "physical_epoch": 1,
+          "physical_step": 0,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              92.1600036621094,
+              194.559997558594
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              190
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 0,
+          "session": 1,
+          "terrain_ready": true,
+          "texture_extent": [
+            512,
+            512
+          ],
+          "upload_serial": 2,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 2
+        },
+        "sampled_colors": 119,
+        "sha256": "ada0fa4c84af5cecfe7db9a55d9614876b050792eb71647341d100534c3ad266",
+        "width": 1920
+      },
+      {
+        "height": 728,
+        "name": "lab-0",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            481.325347900391,
+            626.797912597656
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              183,
+              -3
+            ],
+            "x": [
+              3.23703694343567,
+              0
+            ],
+            "y": [
+              0,
+              3.23703694343567
+            ]
+          },
+          "camera_origin": [
+            0.0343354195356369,
+            59.622428894043
+          ],
+          "content_rect": [
+            163.111145019531,
+            0,
+            1553.77770996094,
+            874
+          ],
+          "cpu_image_extent": [
+            512,
+            512
+          ],
+          "epoch": 1,
+          "extent": [
+            512,
+            512
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 44,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 67,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 27,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 524288,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 2,
+          "native_snapshot_serial": 286,
+          "native_tick": 0,
+          "native_world_generation": 2,
+          "part_count": 36,
+          "physical_epoch": 1,
+          "physical_step": 0,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              92.1600036621094,
+              194.559997558594
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              190
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 0,
+          "session": 1,
+          "terrain_ready": true,
+          "texture_extent": [
+            512,
+            512
+          ],
+          "upload_serial": 2,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 2
+        },
+        "sampled_colors": 110,
+        "sha256": "c4b8f833a30f7f8a7ec876f7f37bbe13d9f2be5d80bbcdc46906d19de6df20b5",
+        "width": 972
+      },
+      {
+        "height": 728,
+        "name": "lab-1",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            481.325347900391,
+            626.797912597656
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              183,
+              -3
+            ],
+            "x": [
+              3.23703694343567,
+              0
+            ],
+            "y": [
+              0,
+              3.23703694343567
+            ]
+          },
+          "camera_origin": [
+            0.0343354195356369,
+            59.622428894043
+          ],
+          "content_rect": [
+            163.111145019531,
+            0,
+            1553.77770996094,
+            874
+          ],
+          "cpu_image_extent": [
+            512,
+            512
+          ],
+          "epoch": 1,
+          "extent": [
+            512,
+            512
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 44,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 67,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 27,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 524288,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 2,
+          "native_snapshot_serial": 315,
+          "native_tick": 0,
+          "native_world_generation": 2,
+          "part_count": 36,
+          "physical_epoch": 1,
+          "physical_step": 0,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              92.1600036621094,
+              194.559997558594
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              190
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 0,
+          "session": 1,
+          "terrain_ready": true,
+          "texture_extent": [
+            512,
+            512
+          ],
+          "upload_serial": 2,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 2
+        },
+        "sampled_colors": 112,
+        "sha256": "c8a89c18c7846db9678546faa46e12f4fdb9bdd8b6706ed5fc882d30cca710d2",
+        "width": 972
+      },
+      {
+        "height": 728,
+        "name": "lab-2",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            481.325347900391,
+            626.797912597656
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              183,
+              -3
+            ],
+            "x": [
+              3.23703694343567,
+              0
+            ],
+            "y": [
+              0,
+              3.23703694343567
+            ]
+          },
+          "camera_origin": [
+            0.0343354195356369,
+            59.622428894043
+          ],
+          "content_rect": [
+            163.111145019531,
+            0,
+            1553.77770996094,
+            874
+          ],
+          "cpu_image_extent": [
+            512,
+            512
+          ],
+          "epoch": 1,
+          "extent": [
+            512,
+            512
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 44,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 67,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 27,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 524288,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 2,
+          "native_snapshot_serial": 342,
+          "native_tick": 0,
+          "native_world_generation": 2,
+          "part_count": 36,
+          "physical_epoch": 1,
+          "physical_step": 0,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              92.1600036621094,
+              194.559997558594
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              190
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 0,
+          "session": 1,
+          "terrain_ready": true,
+          "texture_extent": [
+            512,
+            512
+          ],
+          "upload_serial": 2,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 2
+        },
+        "sampled_colors": 156,
+        "sha256": "c397586fa88577398361774ef1933934419c1063ab220b04e7e49193cc103f39",
+        "width": 972
+      },
+      {
+        "height": 728,
+        "name": "lab-3",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            481.325347900391,
+            626.797912597656
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              183,
+              -3
+            ],
+            "x": [
+              3.23703694343567,
+              0
+            ],
+            "y": [
+              0,
+              3.23703694343567
+            ]
+          },
+          "camera_origin": [
+            0.0343354195356369,
+            59.622428894043
+          ],
+          "content_rect": [
+            163.111145019531,
+            0,
+            1553.77770996094,
+            874
+          ],
+          "cpu_image_extent": [
+            512,
+            512
+          ],
+          "epoch": 1,
+          "extent": [
+            512,
+            512
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 44,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 67,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 27,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 524288,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 2,
+          "native_snapshot_serial": 369,
+          "native_tick": 0,
+          "native_world_generation": 2,
+          "part_count": 36,
+          "physical_epoch": 1,
+          "physical_step": 0,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              92.1600036621094,
+              194.559997558594
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              190
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 0,
+          "session": 1,
+          "terrain_ready": true,
+          "texture_extent": [
+            512,
+            512
+          ],
+          "upload_serial": 2,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 2
+        },
+        "sampled_colors": 134,
+        "sha256": "93ec8cb4d6f4fa916708687b0848c36f722ad9a82a02958ff82f03cff88729bf",
+        "width": 972
+      },
+      {
+        "height": 728,
+        "name": "lab-4",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            481.325347900391,
+            626.797912597656
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              183,
+              -3
+            ],
+            "x": [
+              3.23703694343567,
+              0
+            ],
+            "y": [
+              0,
+              3.23703694343567
+            ]
+          },
+          "camera_origin": [
+            0.0343354195356369,
+            59.622428894043
+          ],
+          "content_rect": [
+            163.111145019531,
+            0,
+            1553.77770996094,
+            874
+          ],
+          "cpu_image_extent": [
+            512,
+            512
+          ],
+          "epoch": 1,
+          "extent": [
+            512,
+            512
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 44,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 67,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 27,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 524288,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 2,
+          "native_snapshot_serial": 396,
+          "native_tick": 0,
+          "native_world_generation": 2,
+          "part_count": 36,
+          "physical_epoch": 1,
+          "physical_step": 0,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              92.1600036621094,
+              194.559997558594
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              190
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 0,
+          "session": 1,
+          "terrain_ready": true,
+          "texture_extent": [
+            512,
+            512
+          ],
+          "upload_serial": 2,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 2
+        },
+        "sampled_colors": 131,
+        "sha256": "f3a112dbeea0338e3c37359faae20dab8dc950a04a6f9621167805b7cd350511",
+        "width": 972
+      },
+      {
+        "height": 1080,
+        "material_probe": {
+          "samples": [
+            {
+              "cell": [
+                4,
+                4
+              ],
+              "cpu_material": 0,
+              "expected_material": 0,
+              "gpu_material": 0
+            },
+            {
+              "cell": [
+                4,
+                1022
+              ],
+              "cpu_material": 58,
+              "expected_material": 58,
+              "gpu_material": 58
+            },
+            {
+              "cell": [
+                4096,
+                4
+              ],
+              "cpu_material": 0,
+              "expected_material": 0,
+              "gpu_material": 0
+            },
+            {
+              "cell": [
+                4096,
+                1022
+              ],
+              "cpu_material": 58,
+              "expected_material": 58,
+              "gpu_material": 58
+            },
+            {
+              "cell": [
+                8187,
+                4
+              ],
+              "cpu_material": 0,
+              "expected_material": 0,
+              "gpu_material": 0
+            },
+            {
+              "cell": [
+                8187,
+                1022
+              ],
+              "cpu_material": 58,
+              "expected_material": 58,
+              "gpu_material": 58
+            }
+          ],
+          "scope": "Six actual GPU material-history readback samples spanning near/middle/far world columns; no full-world scan or live World read.",
+          "valid": true
+        },
+        "name": "skyline-principal",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            970.340087890625,
+            548.55712890625
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              -1143,
+              -1509
+            ],
+            "x": [
+              3.23703694343567,
+              0
+            ],
+            "y": [
+              0,
+              3.23703694343567
+            ]
+          },
+          "camera_origin": [
+            409.668212890625,
+            524.862731933594
+          ],
+          "content_rect": [
+            163.111145019531,
+            0,
+            1553.77770996094,
+            874
+          ],
+          "cpu_image_extent": [
+            8192,
+            1024
+          ],
+          "epoch": 2,
+          "extent": [
+            8192,
+            1024
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 231999,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 1226,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 3316,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 16777216,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 64,
+          "native_snapshot_serial": 931,
+          "native_tick": 61,
+          "native_world_generation": 3,
+          "part_count": 23,
+          "physical_epoch": 2,
+          "physical_step": 60,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              652.862487792969,
+              635.629760742188
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              190
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 60,
+          "session": 2,
+          "terrain_ready": true,
+          "texture_extent": [
+            8192,
+            1024
+          ],
+          "upload_serial": 64,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 3
+        },
+        "sampled_colors": 126,
+        "sha256": "1c9596c09f783c8dff4efede2a0fedf89c5b66854e001fa0eb722217bfcc1490",
+        "width": 1920
+      },
+      {
+        "height": 1080,
+        "material_probe": {
+          "samples": [
+            {
+              "cell": [
+                4,
+                4
+              ],
+              "cpu_material": 0,
+              "expected_material": 0,
+              "gpu_material": 0
+            },
+            {
+              "cell": [
+                4,
+                2046
+              ],
+              "cpu_material": 58,
+              "expected_material": 58,
+              "gpu_material": 58
+            },
+            {
+              "cell": [
+                2048,
+                4
+              ],
+              "cpu_material": 0,
+              "expected_material": 0,
+              "gpu_material": 0
+            },
+            {
+              "cell": [
+                2048,
+                2046
+              ],
+              "cpu_material": 58,
+              "expected_material": 58,
+              "gpu_material": 58
+            },
+            {
+              "cell": [
+                4091,
+                4
+              ],
+              "cpu_material": 0,
+              "expected_material": 0,
+              "gpu_material": 0
+            },
+            {
+              "cell": [
+                4091,
+                2046
+              ],
+              "cpu_material": 58,
+              "expected_material": 58,
+              "gpu_material": 58
+            }
+          ],
+          "scope": "Six actual GPU material-history readback samples spanning near/middle/far world columns; no full-world scan or live World read.",
+          "valid": true
+        },
+        "name": "stratos-principal",
+        "publication": {
+          "actor_authority": "completed_physics",
+          "aircraft_screen": [
+            958.32421875,
+            435.36572265625
+          ],
+          "body_index": 0,
+          "camera_mapping": {
+            "origin": [
+              -369,
+              -5315
+            ],
+            "x": [
+              3.23703694343567,
+              0
+            ],
+            "y": [
+              0,
+              3.23703694343567
+            ]
+          },
+          "camera_origin": [
+            170.560653686523,
+            1700.62939453125
+          ],
+          "content_rect": [
+            163.111145019531,
+            0,
+            1553.77770996094,
+            874
+          ],
+          "cpu_image_extent": [
+            4096,
+            2048
+          ],
+          "epoch": 3,
+          "extent": [
+            4096,
+            2048
+          ],
+          "instance_id": 1,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 643520,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 1044,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 2778,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 16777216,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "material_revision": 126,
+          "native_snapshot_serial": 1571,
+          "native_tick": 61,
+          "native_world_generation": 4,
+          "part_count": 36,
+          "physical_epoch": 3,
+          "physical_step": 60,
+          "policy": "physical_owner",
+          "pose": {
+            "origin": [
+              410.04296875,
+              1776.42883300781
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "screen_transform": {
+            "origin": [
+              20,
+              190
+            ],
+            "x": [
+              1,
+              0
+            ],
+            "y": [
+              0,
+              1
+            ]
+          },
+          "selected_step": 60,
+          "session": 3,
+          "terrain_ready": true,
+          "texture_extent": [
+            4096,
+            2048
+          ],
+          "upload_serial": 126,
+          "valid": true,
+          "view_size": [
+            480,
+            270
+          ],
+          "world_generation": 4
+        },
+        "sampled_colors": 860,
+        "sha256": "a0161d5b15fb358d77f9a48e05e7d732401f1eeb3fabad3799cd5dbbfe226c78",
+        "width": 1920
+      }
+    ],
+    "context": {
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "display": "Windows",
+      "engine": "4.7-stable (official)",
+      "vendor": "Google Inc. (Microsoft)"
+    },
+    "failures": [],
+    "native_sha256": "a631852f86d0131af902a0c83b565623316e701606a9211c917a3b6a165c98c8",
+    "passed": true,
+    "principal_runs": [
+      {
+        "aircraft": "pxf_kestrel",
+        "environment": "skyline",
+        "extent": [
+          8192,
+          1024
+        ],
+        "native_steps": 61,
+        "paused": true,
+        "physical_steps": 60,
+        "scope": "Actual native World and force-driven Rapier simulation followed by a paused real renderer capture; no high-speed traversal or owner-hardware performance claim.",
+        "wall_seconds": 38.581577
+      },
+      {
+        "aircraft": "pxf_helix",
+        "environment": "stratos",
+        "extent": [
+          4096,
+          2048
+        ],
+        "native_steps": 61,
+        "paused": true,
+        "physical_steps": 60,
+        "scope": "Actual native World and force-driven Rapier simulation followed by a paused real renderer capture; no high-speed traversal or owner-hardware performance claim.",
+        "wall_seconds": 41.549188
+      }
+    ],
+    "schema": "pixelflyers-rendered-application-v2",
+    "scope": "Actual production launcher, five Flight Lab tabs and both principal eight-million-cell Worlds rendered with submitted-pose/texture identity and sparse GPU material readback. Owner physical playability remains HOLD.",
+    "source_commit": "a405ddf2d9e55c590f4df7759df9b8f3109c1920"
+  },
+  "hydromechanics": [
+    {
+      "suite": "pixelflyers_actual_water_hydromechanics",
+      "checks": 31702,
+      "failures": [],
+      "passed": true,
+      "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
+      "sources": {
+        "res://authoring/pixelflyers/catalogue.json": "761db8bf9ce9c689e92e7c2cae26370c9c347341a7568469b466221294c34ecf",
+        "res://scripts/physical_actor_session.gd": "97be2859c05e18c21dd628cfdb4db5ff586323d0fde035b4088547d04227a6c4",
+        "res://scripts/pixelflyers/aircraft_rig.gd": "af570b86432f6268670a8c50f241d07bd9412c85968d0b50a12d9d3729388e6e",
+        "res://scripts/pixelflyers/atmosphere.gd": "0058404a290d7e4e2a8fbabfc67fa5879ca9bc9f1334ed8e909f04623d48a8cd",
+        "res://scripts/pixelflyers/catalogue.gd": "17dcd78b90c7b7ff9c5d122eed63c1ed7a03989497144e145f1de55fe042ac9c",
+        "res://scripts/pixelflyers/flight_model.gd": "fb5793e9ef2cb57f87f6e33c1b3cfa7bfa39b21d41b13c23450311ab9af71733",
+        "res://scripts/pixelflyers/mass_properties_sync.gd": "cb7e0560d6e0a25e48f4c1a9e393c69f75316058a20a74032a4cdb7221e7cea7",
+        "res://scripts/workbench_physics_bridge.gd": "94f13a37968a6fd67088e143599d4d0040c96d4d04c07e980e7d631656be4022",
+        "res://tests/pixelflyers/test_aircraft_hydromechanics.gd": "61da43c9c2f3726781c9a697acf926743f4b5fa53efe5a0656365ce30a1e3093"
+      },
+      "artifact_root": "prior-linux/evidence",
+      "source_commit": "a405ddf2d9e55c590f4df7759df9b8f3109c1920",
+      "cases": [
+        {
+          "id": "dry_opted_in",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.0000111184381239582,
+            "angular_velocity": 3.35111188798365e-10,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              255.999862670898,
+              236.000549316406
+            ],
+            "velocity": [
+              2.81436074445196e-9,
+              4.94053296051788e-8
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 0,
+          "wet_steps": 0,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 33,
+          "readback_p95_usec": 48,
+          "initial_water": {
+            "content_hash": "1c37771e8d8d35b3",
+            "state_hash": "36bb443000f7aab6",
+            "tick": 0,
+            "water_cells": 0,
+            "water_integer": 0,
+            "water_overfill": 0,
+            "water_visible": 0
+          },
+          "final_water": {
+            "content_hash": "1c37771e8d8d35b3",
+            "state_hash": "c795efb08211dac7",
+            "tick": 600,
+            "water_cells": 0,
+            "water_integer": 0,
+            "water_overfill": 0,
+            "water_visible": 0
+          },
+          "wall_seconds": 0.49848,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "legacy_water",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": -0.000014802957593929,
+            "angular_velocity": -0.00112866470590234,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256.107177734375,
+              235.998580932617
+            ],
+            "velocity": [
+              -0.010744689963758,
+              0.000207924051210284
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 0,
+          "wet_steps": 0,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 34,
+          "readback_p95_usec": 71,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "6a691d00191386f5",
+            "state_hash": "5080128b487a54cd",
+            "tick": 600,
+            "water_cells": 59587,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 2.906952,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 19,
+              "velocity_error": 0,
+              "angular_velocity_error": 4.05515596796358e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 7.45058059692383e-9,
+              "angular_velocity_error": 6.17242989359168e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 7.45058059692383e-9,
+              "angular_velocity_error": 2.67997023878364e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "intact_float",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.113018654286861,
+            "angular_velocity": -0.0165483150631189,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              263.146026611328,
+              119.959396362305
+            ],
+            "velocity": [
+              0.268577575683594,
+              2.26995372772217
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 307.999552395628,
+          "wet_steps": 580,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 54,
+          "readback_p95_usec": 72,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "6a2a328ce85c3dcb",
+            "state_hash": "3b844bf13774f7af",
+            "tick": 600,
+            "water_cells": 59657,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 2.816606,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 18,
+              "velocity_error": 0,
+              "angular_velocity_error": 4.66530009068933e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 7.04622082903228e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 2.38418579101562e-7,
+              "angular_velocity_error": 1.8670427356926e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "damaged_float",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00236894190311432,
+            "godot_reported_inverse_mass": 0.279550075531006,
+            "inertia": 422.12939453125,
+            "mass": 3.57717680931091,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.452766895294189,
+            "angular_velocity": 0.00126050435937941,
+            "godot_reported_inverse_inertia": 0.00236894190311432,
+            "godot_reported_inverse_mass": 0.279550075531006,
+            "inertia": 422.12939453125,
+            "mass": 3.57717680931091,
+            "position": [
+              262.884887695312,
+              129.946105957031
+            ],
+            "velocity": [
+              0.0483105070888996,
+              0.965057373046875
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 189.260127714103,
+          "wet_steps": 572,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 50,
+          "readback_p95_usec": 70,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "8fef3b02658860bf",
+            "state_hash": "2f7de23710c1bac3",
+            "tick": 600,
+            "water_cells": 59593,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 2.499772,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 27,
+              "velocity_error": 0,
+              "angular_velocity_error": 8.83908647664189e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.49603325283465e-8,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 3.72529029846191e-9,
+              "angular_velocity_error": 9.1930131042306e-11,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "heavy_ballast",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.000778061104938388,
+            "godot_reported_inverse_mass": 0.142369017004967,
+            "inertia": 1285.24609375,
+            "mass": 7.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.0485939159989357,
+            "angular_velocity": -0.175330355763435,
+            "godot_reported_inverse_inertia": 0.000778061104938388,
+            "godot_reported_inverse_mass": 0.142369017004967,
+            "inertia": 1285.24609375,
+            "mass": 7.02400016784668,
+            "position": [
+              263.677062988281,
+              120.991165161133
+            ],
+            "velocity": [
+              0.178793802857399,
+              1.85911512374878
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 424.49643989687,
+          "wet_steps": 580,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 64,
+          "readback_p95_usec": 98,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "19a4fa5f7fa774d6",
+            "state_hash": "f4966e4b905eaaf5",
+            "tick": 600,
+            "water_cells": 59670,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 3.011994,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 18,
+              "velocity_error": 0,
+              "angular_velocity_error": 5.36188321173525e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.46976666948184e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 0,
+              "angular_velocity_error": 3.28716415198826e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "fully_immersed_intact",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              170
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.101198680698872,
+            "angular_velocity": 0.0798850357532501,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              219.062194824219,
+              118.751831054688
+            ],
+            "velocity": [
+              0.0288105010986328,
+              -2.75569343566895
+            ]
+          },
+          "lifecycle": {
+            "adopted": {
+              "angle": 0,
+              "angular_velocity": 0,
+              "godot_reported_inverse_inertia": 0.00135030143428594,
+              "godot_reported_inverse_mass": 0.199044585227966,
+              "inertia": 740.575378417969,
+              "mass": 5.02400016784668,
+              "position": [
+                256,
+                170
+              ],
+              "velocity": [
+                0,
+                0
+              ]
+            },
+            "before": {
+              "angle": 0,
+              "angular_velocity": 0,
+              "godot_reported_inverse_inertia": 0.00135030143428594,
+              "godot_reported_inverse_mass": 0.199044585227966,
+              "inertia": 740.575378417969,
+              "mass": 5.02400016784668,
+              "position": [
+                256,
+                170
+              ],
+              "velocity": [
+                170,
+                0
+              ]
+            },
+            "frozen": {
+              "angle": 0,
+              "angular_velocity": 0,
+              "godot_reported_inverse_inertia": 0.00135030143428594,
+              "godot_reported_inverse_mass": 0.199044585227966,
+              "inertia": 740.575378417969,
+              "mass": 5.02400016784668,
+              "position": [
+                256,
+                170
+              ],
+              "velocity": [
+                0,
+                0
+              ]
+            },
+            "steps_after": 0,
+            "steps_before": 0,
+            "thawed_before_adoption": {
+              "angle": 0,
+              "angular_velocity": 0,
+              "godot_reported_inverse_inertia": 0.00135030143428594,
+              "godot_reported_inverse_mass": 0.199044585227966,
+              "inertia": 740.575378417969,
+              "mass": 5.02400016784668,
+              "position": [
+                256,
+                170
+              ],
+              "velocity": [
+                0,
+                0
+              ]
+            }
+          },
+          "maximum_wet_area": 614,
+          "wet_steps": 600,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 55,
+          "readback_p95_usec": 75,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "69c51d92cc270518",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "565252719a7526ac",
+            "state_hash": "6923bb2da47e4e88",
+            "tick": 600,
+            "water_cells": 59702,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 2.881259,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 1.16415321826935e-10,
+              "angular_velocity_error": 4.02661237686175e-12,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 8.96350504930865e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 0,
+              "angular_velocity_error": 3.14590607730647e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "fully_immersed_damaged",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00236894190311432,
+            "godot_reported_inverse_mass": 0.279550075531006,
+            "inertia": 422.12939453125,
+            "mass": 3.57717680931091,
+            "position": [
+              256,
+              170
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.576231956481934,
+            "angular_velocity": 0.0732430294156075,
+            "godot_reported_inverse_inertia": 0.00236894190311432,
+            "godot_reported_inverse_mass": 0.279550075531006,
+            "inertia": 422.12939453125,
+            "mass": 3.57717680931091,
+            "position": [
+              245.442749023438,
+              131.162078857422
+            ],
+            "velocity": [
+              0.532066106796265,
+              0.665361940860748
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 262,
+          "wet_steps": 600,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 50,
+          "readback_p95_usec": 86,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "69c51d92cc270518",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "87bbcb84608928fe",
+            "state_hash": "fc830b15c90dd409",
+            "tick": 600,
+            "water_cells": 59654,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 2.655152,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.46999719341512e-8,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.23310761601658e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 2.38418579101562e-7,
+              "angular_velocity_error": 2.28980259753264e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "unweight_float",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": -0.0299899540841579,
+            "angular_velocity": -0.2706578373909,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              261.610473632812,
+              116.781433105469
+            ],
+            "velocity": [
+              0.808526158332825,
+              1.0460901260376
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 143.728660364847,
+          "wet_steps": 555,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 45,
+          "readback_p95_usec": 57,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "b532413a4c61d1",
+            "state_hash": "29eefef4932a6a9d",
+            "tick": 600,
+            "water_cells": 59646,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 2.433373,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 41,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.78755850399615e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.65258043360872e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.52379922013779e-8,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "entry_and_powered_exit",
+          "ticks": 730,
+          "semantic_seconds": 12.1666666666667,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": -1.21443581581116,
+            "angular_velocity": -0.765924572944641,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              404.508880615234,
+              61.5826530456543
+            ],
+            "velocity": [
+              239.185882568359,
+              -118.229431152344
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 307.999552395628,
+          "wet_steps": 680,
+          "dry_after_wet": 30,
+          "readback_p50_usec": 51,
+          "readback_p95_usec": 70,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "2e39d5ca1f1d9a27",
+            "state_hash": "6c8dd606078146bf",
+            "tick": 730,
+            "water_cells": 59614,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 3.497015,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 18,
+              "velocity_error": 0,
+              "angular_velocity_error": 4.66530009068933e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 7.04622082903228e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 2.38418579101562e-7,
+              "angular_velocity_error": 1.8670427356926e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "pixelflyers_actual_water_hydromechanics",
+      "checks": 31702,
+      "failures": [],
+      "passed": true,
+      "native_sha256": "a631852f86d0131af902a0c83b565623316e701606a9211c917a3b6a165c98c8",
+      "sources": {
+        "res://authoring/pixelflyers/catalogue.json": "761db8bf9ce9c689e92e7c2cae26370c9c347341a7568469b466221294c34ecf",
+        "res://scripts/physical_actor_session.gd": "97be2859c05e18c21dd628cfdb4db5ff586323d0fde035b4088547d04227a6c4",
+        "res://scripts/pixelflyers/aircraft_rig.gd": "af570b86432f6268670a8c50f241d07bd9412c85968d0b50a12d9d3729388e6e",
+        "res://scripts/pixelflyers/atmosphere.gd": "0058404a290d7e4e2a8fbabfc67fa5879ca9bc9f1334ed8e909f04623d48a8cd",
+        "res://scripts/pixelflyers/catalogue.gd": "17dcd78b90c7b7ff9c5d122eed63c1ed7a03989497144e145f1de55fe042ac9c",
+        "res://scripts/pixelflyers/flight_model.gd": "fb5793e9ef2cb57f87f6e33c1b3cfa7bfa39b21d41b13c23450311ab9af71733",
+        "res://scripts/pixelflyers/mass_properties_sync.gd": "cb7e0560d6e0a25e48f4c1a9e393c69f75316058a20a74032a4cdb7221e7cea7",
+        "res://scripts/workbench_physics_bridge.gd": "94f13a37968a6fd67088e143599d4d0040c96d4d04c07e980e7d631656be4022",
+        "res://tests/pixelflyers/test_aircraft_hydromechanics.gd": "61da43c9c2f3726781c9a697acf926743f4b5fa53efe5a0656365ce30a1e3093"
+      },
+      "artifact_root": "prior-windows",
+      "source_commit": "a405ddf2d9e55c590f4df7759df9b8f3109c1920",
+      "cases": [
+        {
+          "id": "dry_opted_in",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.0000111184381239582,
+            "angular_velocity": 3.35111188798365e-10,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              255.999862670898,
+              236.000549316406
+            ],
+            "velocity": [
+              2.81436074445196e-9,
+              4.94053296051788e-8
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 0,
+          "wet_steps": 0,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 62,
+          "readback_p95_usec": 75,
+          "initial_water": {
+            "content_hash": "1c37771e8d8d35b3",
+            "state_hash": "36bb443000f7aab6",
+            "tick": 0,
+            "water_cells": 0,
+            "water_integer": 0,
+            "water_overfill": 0,
+            "water_visible": 0
+          },
+          "final_water": {
+            "content_hash": "1c37771e8d8d35b3",
+            "state_hash": "c795efb08211dac7",
+            "tick": 600,
+            "water_cells": 0,
+            "water_integer": 0,
+            "water_overfill": 0,
+            "water_visible": 0
+          },
+          "wall_seconds": 0.949069,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "legacy_water",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": -0.000014802957593929,
+            "angular_velocity": -0.00112866470590234,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256.107177734375,
+              235.998580932617
+            ],
+            "velocity": [
+              -0.010744689963758,
+              0.000207924051210284
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 0,
+          "wet_steps": 0,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 43,
+          "readback_p95_usec": 58,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "6a691d00191386f5",
+            "state_hash": "5080128b487a54cd",
+            "tick": 600,
+            "water_cells": 59587,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 3.782392,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 19,
+              "velocity_error": 0,
+              "angular_velocity_error": 4.05515596796358e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 7.45058059692383e-9,
+              "angular_velocity_error": 6.17242989359168e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 7.45058059692383e-9,
+              "angular_velocity_error": 2.67997023878364e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "intact_float",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.053426917642355,
+            "angular_velocity": 0.0208230279386044,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              261.162170410156,
+              118.65111541748
+            ],
+            "velocity": [
+              -0.244611650705338,
+              -2.33718299865723
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 307.999552854393,
+          "wet_steps": 580,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 71,
+          "readback_p95_usec": 92,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "2843dcf6bf351d56",
+            "state_hash": "4ceec7646cc990c2",
+            "tick": 600,
+            "water_cells": 59667,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 3.811514,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 18,
+              "velocity_error": 0,
+              "angular_velocity_error": 4.66530009068933e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.11144426995224e-11,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 4.76837158203125e-7,
+              "angular_velocity_error": 1.57150825338959e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "damaged_float",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00236894190311432,
+            "godot_reported_inverse_mass": 0.279550075531006,
+            "inertia": 422.12939453125,
+            "mass": 3.57717680931091,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.455997198820114,
+            "angular_velocity": 0.00531427934765816,
+            "godot_reported_inverse_inertia": 0.00236894190311432,
+            "godot_reported_inverse_mass": 0.279550075531006,
+            "inertia": 422.12939453125,
+            "mass": 3.57717680931091,
+            "position": [
+              262.892578125,
+              129.917984008789
+            ],
+            "velocity": [
+              0.0104926992207766,
+              0.948743641376495
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 189.260140188629,
+          "wet_steps": 572,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 64,
+          "readback_p95_usec": 80,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "1941c0c5815e4af3",
+            "state_hash": "64b3234e145046c4",
+            "tick": 600,
+            "water_cells": 59595,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 3.369164,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 27,
+              "velocity_error": 0,
+              "angular_velocity_error": 8.83908647664189e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.00667217894923e-8,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 2.38418579101563e-7,
+              "angular_velocity_error": 1.24955878977318e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "heavy_ballast",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.000778061104938388,
+            "godot_reported_inverse_mass": 0.142369017004967,
+            "inertia": 1285.24609375,
+            "mass": 7.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.0486184768378735,
+            "angular_velocity": -0.169876649975777,
+            "godot_reported_inverse_inertia": 0.000778061104938388,
+            "godot_reported_inverse_mass": 0.142369017004967,
+            "inertia": 1285.24609375,
+            "mass": 7.02400016784668,
+            "position": [
+              263.712799072266,
+              121.065216064453
+            ],
+            "velocity": [
+              0.228463396430016,
+              1.51821565628052
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 424.49643989687,
+          "wet_steps": 580,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 71,
+          "readback_p95_usec": 91,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "277421a7ff16dca7",
+            "state_hash": "a702d1bb817852f5",
+            "tick": 600,
+            "water_cells": 59679,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 3.837383,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 18,
+              "velocity_error": 0,
+              "angular_velocity_error": 5.36188321173525e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.54750934289183e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 0,
+              "angular_velocity_error": 6.21303078429669e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "fully_immersed_intact",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              170
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.10119703412056,
+            "angular_velocity": 0.0798799246549606,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              219.062118530273,
+              118.751838684082
+            ],
+            "velocity": [
+              0.0288435518741608,
+              -2.75559139251709
+            ]
+          },
+          "lifecycle": {
+            "adopted": {
+              "angle": 0,
+              "angular_velocity": 0,
+              "godot_reported_inverse_inertia": 0.00135030143428594,
+              "godot_reported_inverse_mass": 0.199044585227966,
+              "inertia": 740.575378417969,
+              "mass": 5.02400016784668,
+              "position": [
+                256,
+                170
+              ],
+              "velocity": [
+                0,
+                0
+              ]
+            },
+            "before": {
+              "angle": 0,
+              "angular_velocity": 0,
+              "godot_reported_inverse_inertia": 0.00135030143428594,
+              "godot_reported_inverse_mass": 0.199044585227966,
+              "inertia": 740.575378417969,
+              "mass": 5.02400016784668,
+              "position": [
+                256,
+                170
+              ],
+              "velocity": [
+                170,
+                0
+              ]
+            },
+            "frozen": {
+              "angle": 0,
+              "angular_velocity": 0,
+              "godot_reported_inverse_inertia": 0.00135030143428594,
+              "godot_reported_inverse_mass": 0.199044585227966,
+              "inertia": 740.575378417969,
+              "mass": 5.02400016784668,
+              "position": [
+                256,
+                170
+              ],
+              "velocity": [
+                0,
+                0
+              ]
+            },
+            "steps_after": 0,
+            "steps_before": 0,
+            "thawed_before_adoption": {
+              "angle": 0,
+              "angular_velocity": 0,
+              "godot_reported_inverse_inertia": 0.00135030143428594,
+              "godot_reported_inverse_mass": 0.199044585227966,
+              "inertia": 740.575378417969,
+              "mass": 5.02400016784668,
+              "position": [
+                256,
+                170
+              ],
+              "velocity": [
+                0,
+                0
+              ]
+            }
+          },
+          "maximum_wet_area": 614,
+          "wet_steps": 600,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 72,
+          "readback_p95_usec": 88,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "69c51d92cc270518",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "565252719a7526ac",
+            "state_hash": "6923bb2da47e4e88",
+            "tick": 600,
+            "water_cells": 59702,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 3.726918,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 1.16415321826935e-10,
+              "angular_velocity_error": 4.02661237686175e-12,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 8.96350504930865e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 7.45058059692383e-9,
+              "angular_velocity_error": 3.18513809771659e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "fully_immersed_damaged",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00236894190311432,
+            "godot_reported_inverse_mass": 0.279550075531006,
+            "inertia": 422.12939453125,
+            "mass": 3.57717680931091,
+            "position": [
+              256,
+              170
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": 0.57475483417511,
+            "angular_velocity": 0.0584802441298962,
+            "godot_reported_inverse_inertia": 0.00236894190311432,
+            "godot_reported_inverse_mass": 0.279550075531006,
+            "inertia": 422.12939453125,
+            "mass": 3.57717680931091,
+            "position": [
+              245.043960571289,
+              130.954788208008
+            ],
+            "velocity": [
+              -0.633161842823029,
+              1.24642777442932
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 262,
+          "wet_steps": 600,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 70,
+          "readback_p95_usec": 80,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "69c51d92cc270518",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "64eb8f3ea0b77444",
+            "state_hash": "227013c967ddf291",
+            "tick": 600,
+            "water_cells": 59657,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 3.410745,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.46999719341512e-8,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.23310761601658e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 2.38418579101563e-7,
+              "angular_velocity_error": 6.31242745574578e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "unweight_float",
+          "ticks": 600,
+          "semantic_seconds": 10,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": -0.0299900341778994,
+            "angular_velocity": -0.270657241344452,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              261.610473632813,
+              116.781440734863
+            ],
+            "velocity": [
+              0.808525383472443,
+              1.04607903957367
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 143.728660364847,
+          "wet_steps": 555,
+          "dry_after_wet": 0,
+          "readback_p50_usec": 70,
+          "readback_p95_usec": 83,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "b532413a4c61d1",
+            "state_hash": "29eefef4932a6a9d",
+            "tick": 600,
+            "water_cells": 59646,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 3.364366,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 41,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.78755850399615e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 8.64149904411526e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.31850743656514e-8,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        },
+        {
+          "id": "entry_and_powered_exit",
+          "ticks": 730,
+          "semantic_seconds": 12.1666666666667,
+          "initial": {
+            "angle": 0,
+            "angular_velocity": 0,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              256,
+              108
+            ],
+            "velocity": [
+              0,
+              0
+            ]
+          },
+          "end": {
+            "angle": -1.19695794582367,
+            "angular_velocity": -0.807073175907135,
+            "godot_reported_inverse_inertia": 0.00135030143428594,
+            "godot_reported_inverse_mass": 0.199044585227966,
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "position": [
+              406.693328857422,
+              63.7548370361328
+            ],
+            "velocity": [
+              246.933242797852,
+              -114.159599304199
+            ]
+          },
+          "lifecycle": {},
+          "maximum_wet_area": 307.999552854393,
+          "wet_steps": 680,
+          "dry_after_wet": 30,
+          "readback_p50_usec": 71,
+          "readback_p95_usec": 90,
+          "initial_water": {
+            "content_hash": "d397780cc72b8343",
+            "state_hash": "9041c4bc358f2ce",
+            "tick": 0,
+            "water_cells": 59520,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "final_water": {
+            "content_hash": "477eb77b98b4bc65",
+            "state_hash": "572e0b881cf752e8",
+            "tick": 730,
+            "water_cells": 59621,
+            "water_integer": 15177600,
+            "water_overfill": 0,
+            "water_visible": 15177600
+          },
+          "wall_seconds": 4.765042,
+          "errors": [],
+          "impulse_oracles": [
+            {
+              "tick": 0,
+              "velocity_error": 0,
+              "angular_velocity_error": 0,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 18,
+              "velocity_error": 0,
+              "angular_velocity_error": 4.66530009068933e-10,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": true
+            },
+            {
+              "tick": 120,
+              "velocity_error": 0,
+              "angular_velocity_error": 1.11144426995224e-11,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            },
+            {
+              "tick": 599,
+              "velocity_error": 4.76837158203125e-7,
+              "angular_velocity_error": 1.57150825338959e-9,
+              "oracle_applicable": true,
+              "first_nonzero_impulse": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

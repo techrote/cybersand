@@ -1,0 +1,71 @@
+{
+  "schema": "pixelflyers-timing-compatibility-preflight-v1",
+  "prepared_source_commit": "a091ce84aa4408cee522dfe371b5d25526cd4d18",
+  "scope": "Compatibility preflight for the named source blobs in a shared working checkout. This does not qualify the entire prepared commit tree, pinned Godot4.7 packaging, native-stage profile results or physical Windows performance.",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "pinned_ci_required": "Godot4.7 source-qualified Linux/Windows application gates",
+  "local_checkout_head": "72bdd54d154520fe40944d00aa50cbd2754b51d1",
+  "source_blobs": {
+    "godot/scripts/pixelflyers/timing_observation.gd": "31de0499d6176fe87cbf4bd8f6b74b785ae38bde",
+    "godot/scripts/pixelflyers/native_timing_profile.gd": "d1db6aa4b0f383d1df081678e741945c7848dfd1",
+    "godot/scripts/pixelflyers/flight_lab_panel.gd": "a2717ce8a569fcb0d02a32e1200acc5edf898c22",
+    "godot/scripts/pixelflyers/lab_experiments.gd": "81029a1e1374cbc88a25d5a8ba7604a29a2004a8",
+    "godot/tests/pixelflyers/test_flight_lab_panel.gd": "bed846182f0c5bfb00656633341cd01ce7386cb8",
+    "godot/tests/pixelflyers/test_lab_apparatus.gd": "e3c081ff37acf1cf3cd164a1996411156ad113da"
+  },
+  "logs": {
+    "apparatus": {
+      "sha256": "d253ab31fb03ac3960e9190557305b2b041426c3a302eaef681edef4c0379ddb",
+      "content": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\nGodot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nPIXELFLYERS_LAB_RESULT {\"checks\":1807,\"failures\":0,\"presets\":16,\"retained\":1024,\"samples\":1400,\"scope\":\"Input and observation apparatus; trajectory qualification belongs to actual Rapier runtime.\"}\n"
+    },
+    "panel": {
+      "sha256": "c8d2d701573dc91b310e122080e3bd9e743024837535af38690e8b85acae9924",
+      "content": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\nGodot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nPIXELFLYERS_PANEL_RESULT {\"checks\":60,\"failures\":0,\"scope\":\"Window policy, named snapshot dispatch, actual owner admission fences and visible material-only limits, command ownership, native-backed aircraft telemetry, supplied measurement/Water receipt presentation and bounded recording. File persistence is qualified separately; no rendered Windows or trajectory claim.\"}\n"
+    }
+  },
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
+  "runs": [
+    {
+      "id": "apparatus",
+      "script": "res://tests/pixelflyers/test_lab_apparatus.gd",
+      "exit_code": 0,
+      "checks": 1807,
+      "failures": 0,
+      "engine_errors": 0,
+      "wall_seconds": 0.7168753719997767,
+      "peak_child_rss_kib": 98448
+    },
+    {
+      "id": "panel",
+      "script": "res://tests/pixelflyers/test_flight_lab_panel.gd",
+      "exit_code": 0,
+      "checks": 60,
+      "failures": 0,
+      "engine_errors": 0,
+      "wall_seconds": 4.630693138999959,
+      "peak_child_rss_kib": 317312
+    }
+  ],
+  "native_world_profile_executed": false,
+  "source_mutations": "Six owned GDScript files copied from the prepared objects; Git index and refs unchanged.",
+  "terminal_identity_followup": {
+    "scope": "Named-source-blob compatibility preflight only; installed Godot 4.7.2. No World created or engine/scheduler changes. Pinned 4.7 CI remains authoritative.",
+    "source_blobs": {
+      "godot/scripts/pixelflyers/native_timing_profile.gd": "477faff8eedae46de51c11eef2b27a47042b75b1",
+      "godot/tests/pixelflyers/test_lab_apparatus.gd": "e5cf09bf99567d03e358c12943977faf22bab943"
+    },
+    "checks": 1812,
+    "failures": 0,
+    "exit_code": 0,
+    "wall_seconds": 0.7060304160004307,
+    "peak_child_rss_kib": 98652,
+    "log_sha256": "710018e22d6bcfa3955d7031e5acdf49daeedd6478bf7712c836ad053a5912f7",
+    "changes": [
+      "Real paused startup tick zero remains an admitted baseline and empty interval.",
+      "Positive baseline requires same-World native completion clocks.",
+      "Unavailable or regressed terminal identity cannot certify full interval coverage."
+    ],
+    "raw_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\nGodot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nPIXELFLYERS_LAB_RESULT {\"checks\":1812,\"failures\":0,\"presets\":16,\"retained\":1024,\"samples\":1400,\"scope\":\"Input and observation apparatus; trajectory qualification belongs to actual Rapier runtime.\"}\n"
+  }
+}

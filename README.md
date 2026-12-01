@@ -1,6 +1,8 @@
 
 # CyberSand
 
+**PixelFlyers AEROGENESIS — Draft/HOLD:** [programme, architecture and evidence boundary](docs/operations/pixelflyers-programme.md) establishes the additive aerial mechanics mission. Physical Windows evaluation remains required.
+
 The owner-accepted RAMCACHE and Strata Theatre integration is documented in the [combined Workbench guide](docs/operations/ramcache-strata-integration.md). RAMCACHE remains an opt-in persistent-area mode; Strata starts in Classic and enhanced optical profiles remain optional.
 
 <img width="1196" height="2644" alt="cybersand_material_tiles_preview" src="https://github.com/user-attachments/assets/f49ebc85-d2bc-4404-96f2-a4eac07b6deb" />

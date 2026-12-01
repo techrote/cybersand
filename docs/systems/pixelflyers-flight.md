@@ -1,0 +1,189 @@
+---
+title: PixelFlyers flight and atmosphere
+status: Current
+document-kind: contract
+scope: Optional planar aircraft forces, bounded atmospheric fields and actual Rapier flight witnesses; integrated Windows owner qualification is separate
+canonical-for: [pixelflyers-flight, pixelflyers-atmosphere]
+last-reviewed: 2026-11-30
+related-documents: [physical-free-flight.md, physical-actor-rigs.md, ../architecture/rigid-body-and-cellular-coupling.md, ../research/pixelflyers/evidence/flight/README.md]
+---
+
+# PixelFlyers flight and atmosphere
+
+## Current source and ownership
+
+The optional [flight model](../../godot/scripts/pixelflyers/flight_model.gd)
+provides `thrust`, `lumped` and `surfaces` alternatives through one force contract.
+The [analytic atmosphere](../../godot/scripts/pixelflyers/atmosphere.gd) supplies
+sampled air density and wind. These are bounded authored game approximations,
+not calibrated aerodynamics or a compressible-fluid solver. They do not replace
+the inherited physical actor catalogue, its velocity-assisted 4LY profiles,
+Rapier ownership, native cell authority or PUBPRES publication.
+
+The caller owns the actual body, input lifetime, native material owner and
+semantic time. `configure(profile)` accepts finite, bounded authored values;
+failed configuration preserves the previous accepted profile. `advance(motion,
+controls, atmosphere, dt, material)` returns forces and telemetry. It never sets
+position, orientation, velocity, body mass or global gravity. Every admitted step
+is between 1/600 and 1/20 second; the ordinary owner uses 1/60 second.
+
+Motion contains actual `position`, `velocity`, `angle`, `angular_velocity`,
+`mass`, `inertia`, and optional local `center_of_mass`. Distances are cells,
+time is seconds, mass is the authored engine quantity, angles are radians.
+The world frame is +x right, +y down. Body +x is the aerodynamic chord direction;
+the configurable local thrust axis distinguishes hovering and forward-thrust craft.
+
+Each force entry has `force`, `offset`, `kind`, and `id`. **Offsets are world
+vectors relative to the body origin.** `total_force` sums the supplied force
+entries. `total_torque` is their torque about the actual center of mass plus the
+separate actuator `control_torque`. An owner either applies each offset force and
+`control_torque`, or applies the summed force centrally and `total_torque`; it must
+not do both. Ordinary base gravity is excluded from `total_force` and remains
+Rapier-owned. Sustained force participates in Rapier's substep integration through
+the owner’s constant-force/torque channel, which the owner clears after each step.
+The actual-step force/torque oracle qualifies this convention independently.
+
+## Flight alternatives
+
+| Model | Force approximation | Intended role and explicit limit |
+|---|---|---|
+| `thrust` | Body-axis thrust, steering torque, angular damping and optional body drag | Accessible hovering/exploration and preservation of torque-and-thrust control; no wing lift |
+| `lumped` | One authored lifting region, applied at COM by default, with body drag | Low-cost fixed-wing/glide experiments; a central lift region alone supplies no aerodynamic pitch torque |
+| `surfaces` | Up to 16 independently evaluated lifting regions | Local rotational airspeed, force placement, material area/centroid changes and emergent planar aerodynamic torque |
+
+Relative air velocity is body velocity minus sampled wind. Each distributed
+surface adds the rigid body's rotational velocity at that surface relative to
+its actual center of mass. Effective dynamic pressure is `0.5 * density *
+airspeed^2 * aero_scale`. The positive angle-of-attack convention is flight-path
+angle minus body/surface chord angle in the y-down frame. Lift is perpendicular
+to relative flow; drag opposes it. A bounded linear attached-flow coefficient
+blends smoothly into a flat-plate `sin(2 * alpha)` approximation beyond the
+configured stall angle. Separated-flow drag increases with incidence. Returning
+to attached conditions restores lift immediately; there is no hidden stall latch.
+
+Default values are fully specified by `default_profile(model)`. The root aircraft
+catalogue chooses values per aircraft rather than changing the model's source.
+`lumped_at_center_of_mass=true` is the Tier-B default: occupied area still
+changes lift, but the aggregate force acts at the actual COM. Setting it false
+retains the off-center material-region experiment. Distributed surfaces always
+use occupied centroids. This avoids unintended pitch torque in the lightweight
+model when payload or authored nose mass places the COM far from a wing region.
+
+The main wing's default incidence is 0.03 rad; the tail's is 0.08 rad, providing
+positive-lift trim with a tail behind the center of mass. This is a side-view
+model. It has no independent roll, yaw, banking turn, three-dimensional wingtip
+vortex or sideslip representation.
+
+Drag has a dt-dependent no-reversal budget, and a common force scale preserves
+force lines of action when the acceleration or offset-torque cap is reached.
+The final torque is bounded by actual inertia and the configured maximum angular
+acceleration. The force sample is limited before quadratic arithmetic; actual
+body velocity is never overwritten. Finite extreme-motion tests guard against
+intermediate overflow in optional assistance as well as aerodynamics.
+
+## Material geometry and dynamic mass
+
+A copied material view may contain `aerodynamic_surfaces`, each with `id`,
+`area_fraction` and local `center`, plus `propulsion_fraction`. The native material
+owner derives those values from actual occupied authored regions. Matching surface
+area scales by `area_fraction`; distributed surface force application points move
+to occupied material centroids. The default lumped model retains its explicit
+whole-aircraft force-at-COM approximation. Missing or zero-area material therefore changes lift and
+torque without an abstract hull-health multiplier. The caller supplies actual
+current mass, center of mass and inertia separately. All local geometry must use
+the same body-origin coordinate frame.
+
+The force helper does not rescan aircraft cells. The material owner caches
+geometry by revision and provides bounded copied region metadata. The helper
+also supports a bounded `surface_availability` mapping for controlled experimental
+witnesses, but that mapping is not a claim of native material modification.
+The pure geometry test establishes force consequences of supplied area/centroid
+changes; the native structure and integrated aircraft tests must establish the
+actual cell-to-body path.
+
+The actual aircraft owner updates cargo mass, COM and inertia only after the
+worker acknowledges the transferred inventory. At a COM change it preserves body
+origin and angular velocity, correcting COM linear velocity by
+`omega × rotated(new_com - old_com)`. This preserves surviving material-point
+velocity; it does not promise fluid momentum continuation for at-rest whole-cell
+deposition. Receipts share the worker's one-million-value modular counter.
+Duplicate, stale and ambiguous half-window receipts cannot change ownership or
+mass. Repeated parcel acknowledgements are filtered against the still-owned
+native outbox before atomic settlement.
+
+Propulsion availability scales the engine budget. Optional translation assistance
+shares that budget with manual thrust, so assistance cannot bypass an injured
+engine or create a second full thrust supply. Resource exhaustion is communicated
+by `powered=false`; `glide=true` also disables propulsion and powered assistance.
+The authored manual control torque remains a gameplay actuator, not a claim of
+real-world pressure-driven control-surface mechanics.
+
+## Controls and force accounting
+
+| Control | Mechanical effect |
+|---|---|
+| Thrust / reverse | Smoothed body-axis engine force; reverse has an explicit per-aircraft ratio |
+| Steering | Bounded signed torque; positive is clockwise |
+| Pump | Add `(pump_multiplier - 1) * mass * gravity` downward at the COM |
+| Unweight | Add `(unweight_multiplier - 1) * mass * gravity` at the COM |
+| Both Pump and Unweight | Ordinary effective gravity, multiplier 1 |
+| Brace | Additional bounded angular damping; never an orientation lock |
+| Boost | Rising-edge engine pulse with finite duration/cooldown; holding cannot retrigger continuously |
+| Airbrake | Additional physical drag coefficient |
+| Flaps | Modified attached lift and drag coefficients |
+| Aerodynamic trim | Adjusted incidence, distinct from physical ballast redistribution |
+| Glide | No propulsion or powered assistance; aerodynamic forces continue |
+
+Pump/Unweight leave inertial mass and global gravity unchanged. Their force is
+excluded from propulsion saturation so a high throttle cannot silently weaken
+the requested gravity multiplier. Telemetry reports actual additive gravity
+force and effective weight separately from base gravity. The owner must call
+`cancel()` on focus loss, pause, destruction or input cancellation; this clears
+throttle, boost and assistance memory. Neutral controls still compute passive
+aerodynamics and damping.
+
+Assistance can be `manual`, `attitude`, `velocity`, `hover`, or `altitude`.
+Attitude mode retains a target attitude and advances it through the same steering
+input. Velocity/hover modes apply bounded velocity feedback and local weight
+compensation. Altitude mode adds a bounded vertical target velocity from a retained
+or explicitly supplied altitude. All assistance uses forces or torque. Hover
+holds velocity, not position: wind and transients may cause finite accumulated
+drift, which the physical five-minute witness records rather than conceals.
+
+## Sparse analytic atmosphere
+
+The configuration has uniform density and wind, an altitude density scale height,
+altitude shear, gusts, reproducible spatial/time-varying turbulence, and up to 16
+elliptical regions. Each region supplies local wind, an updraft or downdraft and
+an effective density multiplier. A smooth compact spatial weight reaches zero
+with zero slope at each ellipse boundary. Density is capped to 0–4 authored
+units; the final wind vector is capped to 320 cells/s. Returned thermal, regional,
+gust and turbulence components describe the contributions before the final wind
+cap. The sampled final `wind` is the actual mechanical input.
+
+The atmosphere samples semantic time rather than render-frame count and has no
+mutable RNG stream. Identical configuration, seed, position and time give
+identical same-host values. The two sine/cosine turbulence waves are an authored
+field, not resolved fluid turbulence or a temperature simulation. A declared
+thermal is not evidence of automatic thermodynamic coupling to a fire.
+
+Presets are `clear`, `crosswind`, `gusts`, `thermals`, `storm`, and `shear`.
+No dense 8-million-cell atmospheric array is allocated. The analytic representation
+was selected for its bounded regional work and measured microsecond-scale sampling.
+Actual native smoke, weather particles, exhaust and water interactions belong to
+the environment/material transfer owners, not this field sampler. Density affects
+aerodynamic forces and never changes the body's inertial mass.
+
+## Qualification and remaining gates
+
+The [flight evidence record](../research/pixelflyers/evidence/flight/README.md)
+separates helper invariants from actual retained-Rapier motion. It includes
+independent force/torque and gravity oracles, common-start flight-model comparison,
+unpowered glide, updraft interaction, airbrake response, one-cell-wall CCD at
+1000 cells/s, and a 300-second actual physics run. Native witnesses add live wing
+removal, actual collider/mass/COM/inertia updates, surviving material velocity,
+native World cargo transfer, modular replay rejection and mixed debris ACKs.
+Force-only route calibration supplies measured inputs for integrated traversal.
+These Linux-host results have pinned source/runtime identities. They do not
+establish rendered large-world throughput, combined aircraft lifecycle, Windows
+packaging or physical TITAN RTX playability. Those remain integrated mission gates.

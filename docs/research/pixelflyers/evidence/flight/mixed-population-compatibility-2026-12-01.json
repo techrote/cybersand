@@ -1,0 +1,1105 @@
+{
+  "schema": "pixelflyers-compatibility-preflight-v1",
+  "recorded_utc": "2026-12-01",
+  "disposition": "Compatibility preflight only; does not qualify pinned Godot 4.7 or owner hardware.",
+  "fixture_commit": "54d6a011649ca6d2ad678f9261b21b277170c765",
+  "fixture_blob": "b6359613eccb9bcb551f5f106d9aa71e5154951f",
+  "fixture_path": "godot/tests/pixelflyers/test_flight_physics.gd",
+  "original_log_sha256": "381047f551ada5d5456e3ed5f7b2eb4a3930c5b619f6d1e7562f77c5a735f6db",
+  "provenance_limitations": [
+    "The complete local application tree was not independently bound; exact test/flight/atmosphere/rig/catalogue hashes are recorded below.",
+    "The native library hash was not included in this compatibility terminal record; authoritative CI must bind it.",
+    "Godot 4.7.2 differs from the required 4.7 stable. This result is not a substitute for the pinned suite."
+  ],
+  "report": {
+    "aircraft_rig_sha256": "55178901100ac2761d9d6e68feb99bb2b086250bd9a697a446f47f1f861932ea",
+    "assertions": 95783,
+    "atmosphere_source_sha256": "0058404a290d7e4e2a8fbabfc67fa5879ca9bc9f1334ed8e909f04623d48a8cd",
+    "cases": [
+      {
+        "admitted_backend": {
+          "active_spaces": 0,
+          "collision_objects": 10,
+          "fluids": 0,
+          "ids": 53,
+          "joints": 0,
+          "physics_engine_shapes": 42,
+          "physics_worlds": 1,
+          "shapes": 42,
+          "spaces": 1
+        },
+        "aircraft": [
+          {
+            "id": "pxf_wisp",
+            "inertia": 144.098342895508,
+            "mass": 2,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "thrust",
+            "native_cells": 352,
+            "powered": true,
+            "seed": 701,
+            "shapes": 7
+          },
+          {
+            "id": "pxf_albatross",
+            "inertia": 418.115570068359,
+            "mass": 2.79999995231628,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "surfaces",
+            "native_cells": 258,
+            "powered": true,
+            "seed": 702,
+            "shapes": 3
+          },
+          {
+            "id": "pxf_kestrel",
+            "inertia": 358.384765625,
+            "mass": 2.40000009536743,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "lumped",
+            "native_cells": 258,
+            "powered": true,
+            "seed": 703,
+            "shapes": 3
+          },
+          {
+            "id": "pxf_stratus",
+            "inertia": 522.644470214844,
+            "mass": 3.5,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "surfaces",
+            "native_cells": 258,
+            "powered": true,
+            "seed": 704,
+            "shapes": 3
+          },
+          {
+            "id": "pxf_helix",
+            "inertia": 220.512115478516,
+            "mass": 3.76799988746643,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "thrust",
+            "native_cells": 352,
+            "powered": true,
+            "seed": 705,
+            "shapes": 7
+          },
+          {
+            "id": "pxf_atlas",
+            "inertia": 862.347473144531,
+            "mass": 7.2480001449585,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "lumped",
+            "native_cells": 258,
+            "powered": true,
+            "seed": 706,
+            "shapes": 3
+          },
+          {
+            "id": "pxf_nimbus",
+            "inertia": 550.859619140625,
+            "mass": 5.2480001449585,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "lumped",
+            "native_cells": 258,
+            "powered": true,
+            "seed": 707,
+            "shapes": 3
+          },
+          {
+            "id": "pxf_pelican",
+            "inertia": 740.575378417969,
+            "mass": 5.02400016784668,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "lumped",
+            "native_cells": 614,
+            "powered": true,
+            "seed": 708,
+            "shapes": 6
+          },
+          {
+            "id": "pxf_icarus",
+            "inertia": 456.16943359375,
+            "mass": 3.21199989318848,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "surfaces",
+            "native_cells": 258,
+            "powered": true,
+            "seed": 709,
+            "shapes": 3
+          },
+          {
+            "id": "pxf_zephyr",
+            "inertia": 252.961654663086,
+            "mass": 1.70000004768372,
+            "max_acceleration": 900,
+            "max_angular_acceleration": 60,
+            "model": "surfaces",
+            "native_cells": 286,
+            "powered": false,
+            "seed": 710,
+            "shapes": 4
+          }
+        ],
+        "aircraft_updates": 18000,
+        "attached_shape_count": 42,
+        "before_backend": {
+          "active_spaces": 0,
+          "collision_objects": 0,
+          "fluids": 0,
+          "ids": 1,
+          "joints": 0,
+          "physics_engine_shapes": 0,
+          "physics_worlds": 1,
+          "shapes": 0,
+          "spaces": 1
+        },
+        "body_count": 10,
+        "duration_seconds": 30,
+        "final_backend": {
+          "active_spaces": 0,
+          "collision_objects": 10,
+          "fluids": 0,
+          "ids": 53,
+          "joints": 0,
+          "physics_engine_shapes": 42,
+          "physics_worlds": 1,
+          "shapes": 42,
+          "spaces": 1
+        },
+        "flight_update_batch": {
+          "maximum_usec": 394160,
+          "p50_usec": 2646,
+          "p95_usec": 5829,
+          "samples": 1800
+        },
+        "godot_static_after_teardown_bytes": 31670530,
+        "godot_static_before_teardown_bytes": 34729362,
+        "godot_static_initial_bytes": 30702642,
+        "godot_static_peak_sampled_bytes": 34726510,
+        "max_angular_speed": 0.557454586029053,
+        "max_speed": 640.051513671875,
+        "name": "mixed_native_aircraft_population",
+        "physics_step_and_flush": {
+          "maximum_usec": 12255,
+          "p50_usec": 227,
+          "p95_usec": 4427,
+          "samples": 1800
+        },
+        "retired_backend": {
+          "active_spaces": 0,
+          "collision_objects": 0,
+          "fluids": 0,
+          "ids": 1,
+          "joints": 0,
+          "physics_engine_shapes": 0,
+          "physics_worlds": 1,
+          "shapes": 0,
+          "spaces": 1
+        },
+        "scope": "Ten actual catalogue AircraftRig/native material owners in one manually stepped Rapier space with distinct seeded gust fields. No cellular World, terrain, rendering, fleet interaction guarantee or owner-PC throughput claim. Allocator measurements are not RSS.",
+        "semantic_steps_per_wall_second": 215.175413387832,
+        "steps": 1800,
+        "trace": [
+          {
+            "aircraft": [
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_wisp",
+                "mass": 2,
+                "position": [
+                  101.544845581055,
+                  99.8531646728516
+                ],
+                "velocity": [
+                  0.0266234260052443,
+                  -0.0149981118738651
+                ]
+              },
+              {
+                "angle": -0.0611127987504005,
+                "angular_velocity": -0.0296175181865692,
+                "id": "pxf_albatross",
+                "mass": 2.79999995231628,
+                "position": [
+                  5258.99951171875,
+                  4253.7265625
+                ],
+                "velocity": [
+                  216.437255859375,
+                  -9.0280294418335
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_kestrel",
+                "mass": 2.40000009536743,
+                "position": [
+                  10470.865234375,
+                  8126.9599609375
+                ],
+                "velocity": [
+                  501.208435058594,
+                  -35.766185760498
+                ]
+              },
+              {
+                "angle": -0.0539173781871796,
+                "angular_velocity": 0.000169962178915739,
+                "id": "pxf_stratus",
+                "mass": 3.5,
+                "position": [
+                  13449.5986328125,
+                  12416.2109375
+                ],
+                "velocity": [
+                  193.696411132812,
+                  -20.5537891387939
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_helix",
+                "mass": 3.76799988746643,
+                "position": [
+                  16485.169921875,
+                  16484
+                ],
+                "velocity": [
+                  0.446222126483917,
+                  -0.0632691830396652
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_atlas",
+                "mass": 7.2480001449585,
+                "position": [
+                  22049.900390625,
+                  20481.54296875
+                ],
+                "velocity": [
+                  330.082946777344,
+                  -16.48486328125
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_nimbus",
+                "mass": 5.2480001449585,
+                "position": [
+                  26085.90625,
+                  24592.810546875
+                ],
+                "velocity": [
+                  306.551391601562,
+                  -21.7676906585693
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_pelican",
+                "mass": 5.02400016784668,
+                "position": [
+                  30154.00390625,
+                  28682.666015625
+                ],
+                "velocity": [
+                  322.941223144531,
+                  -27.2365283966064
+                ]
+              },
+              {
+                "angle": -0.0297451745718718,
+                "angular_velocity": 0.00392786599695683,
+                "id": "pxf_icarus",
+                "mass": 3.21199989318848,
+                "position": [
+                  33881.04296875,
+                  32911.546875
+                ],
+                "velocity": [
+                  188.88525390625,
+                  -5.05564975738525
+                ]
+              },
+              {
+                "angle": 0.126657724380493,
+                "angular_velocity": -0.148613542318344,
+                "id": "pxf_zephyr",
+                "mass": 1.70000004768372,
+                "position": [
+                  37779.16015625,
+                  37216.1875
+                ],
+                "velocity": [
+                  179.008575439453,
+                  24.2187271118164
+                ]
+              }
+            ],
+            "godot_static_bytes": 34582122,
+            "tick": 300
+          },
+          {
+            "aircraft": [
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_wisp",
+                "mass": 2,
+                "position": [
+                  104.852592468262,
+                  99.833740234375
+                ],
+                "velocity": [
+                  0.108141928911209,
+                  0.0209218859672546
+                ]
+              },
+              {
+                "angle": 0.108622722327709,
+                "angular_velocity": -0.0212201941758394,
+                "id": "pxf_albatross",
+                "mass": 2.79999995231628,
+                "position": [
+                  6221.66455078125,
+                  4239.1142578125
+                ],
+                "velocity": [
+                  219.736328125,
+                  17.7021713256836
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_kestrel",
+                "mass": 2.40000009536743,
+                "position": [
+                  12979.513671875,
+                  7919.986328125
+                ],
+                "velocity": [
+                  489.864074707031,
+                  -39.7563438415527
+                ]
+              },
+              {
+                "angle": -0.00148277136031538,
+                "angular_velocity": -0.0903659164905548,
+                "id": "pxf_stratus",
+                "mass": 3.5,
+                "position": [
+                  14461.7119140625,
+                  12418.724609375
+                ],
+                "velocity": [
+                  221.748962402344,
+                  -2.90970396995544
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_helix",
+                "mass": 3.76799988746643,
+                "position": [
+                  16485.78125,
+                  16484
+                ],
+                "velocity": [
+                  0.397255450487137,
+                  0.0771637558937073
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_atlas",
+                "mass": 7.2480001449585,
+                "position": [
+                  23789.12109375,
+                  20359.673828125
+                ],
+                "velocity": [
+                  338.930480957031,
+                  -27.5413436889648
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_nimbus",
+                "mass": 5.2480001449585,
+                "position": [
+                  27639.923828125,
+                  24480.388671875
+                ],
+                "velocity": [
+                  328.121459960938,
+                  -24.3002853393555
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_pelican",
+                "mass": 5.02400016784668,
+                "position": [
+                  31758.755859375,
+                  28561.435546875
+                ],
+                "velocity": [
+                  313.612731933594,
+                  -15.7609825134277
+                ]
+              },
+              {
+                "angle": -0.0228938534855843,
+                "angular_velocity": -0.062497153878212,
+                "id": "pxf_icarus",
+                "mass": 3.21199989318848,
+                "position": [
+                  34884.62109375,
+                  32946.25390625
+                ],
+                "velocity": [
+                  206.608215332031,
+                  0.790277361869812
+                ]
+              },
+              {
+                "angle": 0.473509550094604,
+                "angular_velocity": -0.150067448616028,
+                "id": "pxf_zephyr",
+                "mass": 1.70000004768372,
+                "position": [
+                  38477.57421875,
+                  37409.5234375
+                ],
+                "velocity": [
+                  179.255249023438,
+                  71.4016494750977
+                ]
+              }
+            ],
+            "godot_static_bytes": 34610022,
+            "tick": 600
+          },
+          {
+            "aircraft": [
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_wisp",
+                "mass": 2,
+                "position": [
+                  106.886207580566,
+                  99.8193740844727
+                ],
+                "velocity": [
+                  1.1921820640564,
+                  -0.12571419775486
+                ]
+              },
+              {
+                "angle": -0.00545120006427169,
+                "angular_velocity": 0.0773531794548035,
+                "id": "pxf_albatross",
+                "mass": 2.79999995231628,
+                "position": [
+                  7279.06640625,
+                  4234.1962890625
+                ],
+                "velocity": [
+                  189.016540527344,
+                  3.22571516036987
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_kestrel",
+                "mass": 2.40000009536743,
+                "position": [
+                  15650.6005859375,
+                  7713.5283203125
+                ],
+                "velocity": [
+                  517.003601074219,
+                  -39.0938568115234
+                ]
+              },
+              {
+                "angle": 0.0916589498519897,
+                "angular_velocity": -0.0298822410404682,
+                "id": "pxf_stratus",
+                "mass": 3.5,
+                "position": [
+                  15484.4248046875,
+                  12410.673828125
+                ],
+                "velocity": [
+                  218.892700195312,
+                  10.8515090942383
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_helix",
+                "mass": 3.76799988746643,
+                "position": [
+                  16487.052734375,
+                  16484
+                ],
+                "velocity": [
+                  0.01287776324898,
+                  -0.0162882320582867
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_atlas",
+                "mass": 7.2480001449585,
+                "position": [
+                  25591.228515625,
+                  20228.197265625
+                ],
+                "velocity": [
+                  363.689758300781,
+                  -25.2528381347656
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_nimbus",
+                "mass": 5.2480001449585,
+                "position": [
+                  29271.923828125,
+                  24363.9140625
+                ],
+                "velocity": [
+                  318.246215820312,
+                  -13.5038356781006
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_pelican",
+                "mass": 5.02400016784668,
+                "position": [
+                  33463.96875,
+                  28446.744140625
+                ],
+                "velocity": [
+                  324.272888183594,
+                  -22.702018737793
+                ]
+              },
+              {
+                "angle": 0.0865845233201981,
+                "angular_velocity": -0.0944505780935287,
+                "id": "pxf_icarus",
+                "mass": 3.21199989318848,
+                "position": [
+                  35883.36328125,
+                  32976.2109375
+                ],
+                "velocity": [
+                  221.553527832031,
+                  13.3966255187988
+                ]
+              },
+              {
+                "angle": 0.278865396976471,
+                "angular_velocity": 0.230145812034607,
+                "id": "pxf_zephyr",
+                "mass": 1.70000004768372,
+                "position": [
+                  39277.47265625,
+                  37596.25390625
+                ],
+                "velocity": [
+                  124.262062072754,
+                  34.2749710083008
+                ]
+              }
+            ],
+            "godot_static_bytes": 34635922,
+            "tick": 900
+          },
+          {
+            "aircraft": [
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_wisp",
+                "mass": 2,
+                "position": [
+                  108.521072387695,
+                  99.8256988525391
+                ],
+                "velocity": [
+                  0.506693542003632,
+                  0.0802031010389328
+                ]
+              },
+              {
+                "angle": -0.0329489186406136,
+                "angular_velocity": 0.0447738207876682,
+                "id": "pxf_albatross",
+                "mass": 2.79999995231628,
+                "position": [
+                  8312.8291015625,
+                  4251.57177734375
+                ],
+                "velocity": [
+                  196.810852050781,
+                  -9.13928890228271
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_kestrel",
+                "mass": 2.40000009536743,
+                "position": [
+                  18256.201171875,
+                  7501.99365234375
+                ],
+                "velocity": [
+                  546.732971191406,
+                  -50.3646545410156
+                ]
+              },
+              {
+                "angle": -0.00910061970353127,
+                "angular_velocity": -0.00822133291512728,
+                "id": "pxf_stratus",
+                "mass": 3.5,
+                "position": [
+                  16512.3359375,
+                  12379.16796875
+                ],
+                "velocity": [
+                  186.457336425781,
+                  -2.72150135040283
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_helix",
+                "mass": 3.76799988746643,
+                "position": [
+                  16488.63671875,
+                  16484
+                ],
+                "velocity": [
+                  0.199353128671646,
+                  0.0169999022036791
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_atlas",
+                "mass": 7.2480001449585,
+                "position": [
+                  27353.669921875,
+                  20102.62890625
+                ],
+                "velocity": [
+                  360.502990722656,
+                  -24.7367553710938
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_nimbus",
+                "mass": 5.2480001449585,
+                "position": [
+                  30909.5390625,
+                  24247.638671875
+                ],
+                "velocity": [
+                  314.75732421875,
+                  -30.7107467651367
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_pelican",
+                "mass": 5.02400016784668,
+                "position": [
+                  35109.94921875,
+                  28325.455078125
+                ],
+                "velocity": [
+                  344.828308105469,
+                  -27.5740489959717
+                ]
+              },
+              {
+                "angle": 0.042847752571106,
+                "angular_velocity": 0.0108307544142008,
+                "id": "pxf_icarus",
+                "mass": 3.21199989318848,
+                "position": [
+                  36862.1796875,
+                  32967.76953125
+                ],
+                "velocity": [
+                  184.181579589844,
+                  13.9755306243896
+                ]
+              },
+              {
+                "angle": 0.136552557349205,
+                "angular_velocity": 0.0282254051417112,
+                "id": "pxf_zephyr",
+                "mass": 1.70000004768372,
+                "position": [
+                  40045.7265625,
+                  37830.7421875
+                ],
+                "velocity": [
+                  140.016021728516,
+                  18.2116241455078
+                ]
+              }
+            ],
+            "godot_static_bytes": 34670390,
+            "tick": 1200
+          },
+          {
+            "aircraft": [
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_wisp",
+                "mass": 2,
+                "position": [
+                  111.45295715332,
+                  99.8057708740234
+                ],
+                "velocity": [
+                  0.0121781714260578,
+                  -0.00925919506698847
+                ]
+              },
+              {
+                "angle": 0.0240015611052513,
+                "angular_velocity": -0.0283080078661442,
+                "id": "pxf_albatross",
+                "mass": 2.79999995231628,
+                "position": [
+                  9348.75,
+                  4276.06494140625
+                ],
+                "velocity": [
+                  227.825134277344,
+                  0.902754664421082
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_kestrel",
+                "mass": 2.40000009536743,
+                "position": [
+                  21023.251953125,
+                  7277.26318359375
+                ],
+                "velocity": [
+                  539.554016113281,
+                  -36.7559356689453
+                ]
+              },
+              {
+                "angle": -0.0756384655833244,
+                "angular_velocity": -0.0543595030903816,
+                "id": "pxf_stratus",
+                "mass": 3.5,
+                "position": [
+                  17607.07421875,
+                  12405.177734375
+                ],
+                "velocity": [
+                  206.823547363281,
+                  -14.5284595489502
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_helix",
+                "mass": 3.76799988746643,
+                "position": [
+                  16489.232421875,
+                  16484
+                ],
+                "velocity": [
+                  0.54089230298996,
+                  -0.0488268136978149
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_atlas",
+                "mass": 7.2480001449585,
+                "position": [
+                  29227.669921875,
+                  19960.62109375
+                ],
+                "velocity": [
+                  352.620422363281,
+                  -31.0045013427734
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_nimbus",
+                "mass": 5.2480001449585,
+                "position": [
+                  32601.03515625,
+                  24129.46875
+                ],
+                "velocity": [
+                  338.778930664062,
+                  -24.6058502197266
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_pelican",
+                "mass": 5.02400016784668,
+                "position": [
+                  36822.64453125,
+                  28204.9453125
+                ],
+                "velocity": [
+                  337.527282714844,
+                  -23.0978622436523
+                ]
+              },
+              {
+                "angle": -0.0510663948953152,
+                "angular_velocity": -0.0284623671323061,
+                "id": "pxf_icarus",
+                "mass": 3.21199989318848,
+                "position": [
+                  37925.18359375,
+                  33012.8046875
+                ],
+                "velocity": [
+                  190.94580078125,
+                  -11.6379299163818
+                ]
+              },
+              {
+                "angle": 0.283502250909805,
+                "angular_velocity": -0.0685041546821594,
+                "id": "pxf_zephyr",
+                "mass": 1.70000004768372,
+                "position": [
+                  40774.5546875,
+                  38053.54296875
+                ],
+                "velocity": [
+                  174.722915649414,
+                  32.4618148803711
+                ]
+              }
+            ],
+            "godot_static_bytes": 34679298,
+            "tick": 1500
+          },
+          {
+            "aircraft": [
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_wisp",
+                "mass": 2,
+                "position": [
+                  114.405372619629,
+                  99.80029296875
+                ],
+                "velocity": [
+                  0.456762909889221,
+                  0.00893093273043633
+                ]
+              },
+              {
+                "angle": 0.0882819965481758,
+                "angular_velocity": 0.0996952727437019,
+                "id": "pxf_albatross",
+                "mass": 2.79999995231628,
+                "position": [
+                  10323.013671875,
+                  4251.31298828125
+                ],
+                "velocity": [
+                  200.727844238281,
+                  18.7612361907959
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_kestrel",
+                "mass": 2.40000009536743,
+                "position": [
+                  23813.330078125,
+                  7056.44580078125
+                ],
+                "velocity": [
+                  547.173889160156,
+                  -46.0359039306641
+                ]
+              },
+              {
+                "angle": 0.0654991194605827,
+                "angular_velocity": -0.106636837124825,
+                "id": "pxf_stratus",
+                "mass": 3.5,
+                "position": [
+                  18589.3515625,
+                  12391.376953125
+                ],
+                "velocity": [
+                  227.88623046875,
+                  9.35350131988525
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_helix",
+                "mass": 3.76799988746643,
+                "position": [
+                  16490.1796875,
+                  16484
+                ],
+                "velocity": [
+                  0.0908834636211395,
+                  0.015164827927947
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_atlas",
+                "mass": 7.2480001449585,
+                "position": [
+                  31076.443359375,
+                  19832.919921875
+                ],
+                "velocity": [
+                  371.510925292969,
+                  -21.0781803131104
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_nimbus",
+                "mass": 5.2480001449585,
+                "position": [
+                  34243.71484375,
+                  24014.625
+                ],
+                "velocity": [
+                  338.941650390625,
+                  -23.4608383178711
+                ]
+              },
+              {
+                "angle": 0,
+                "angular_velocity": 0,
+                "id": "pxf_pelican",
+                "mass": 5.02400016784668,
+                "position": [
+                  38542.52734375,
+                  28078.0390625
+                ],
+                "velocity": [
+                  329.590026855469,
+                  -32.6571044921875
+                ]
+              },
+              {
+                "angle": 0.0414233393967152,
+                "angular_velocity": -0.124132707715034,
+                "id": "pxf_icarus",
+                "mass": 3.21199989318848,
+                "position": [
+                  38887.33203125,
+                  33038.5234375
+                ],
+                "velocity": [
+                  218.557739257812,
+                  8.33785629272461
+                ]
+              },
+              {
+                "angle": 0.461374640464783,
+                "angular_velocity": 0.143098890781403,
+                "id": "pxf_zephyr",
+                "mass": 1.70000004768372,
+                "position": [
+                  41431.640625,
+                  38208.28515625
+                ],
+                "velocity": [
+                  139.784698486328,
+                  57.0941352844238
+                ]
+              }
+            ],
+            "godot_static_bytes": 34726510,
+            "tick": 1800
+          }
+        ],
+        "wall_seconds": 8.365268
+      }
+    ],
+    "catalogue_sha256": "b6e3a351f3de98cec8cbb531d3ee34dc5e8ace2a9e60a46a2924ce09dc598100",
+    "engine": "4.7.2-stable (official)",
+    "failures": [],
+    "flight_source_sha256": "fb5793e9ef2cb57f87f6e33c1b3cfa7bfa39b21d41b13c23450311ab9af71733",
+    "passed": true,
+    "physics_engine": "Rapier2D",
+    "rapier_runtime_path": "res://addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "rapier_runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "suite": "pixelflyers_flight_physics",
+    "test_sha256": "a477fd866203872f76746deb88f7f797b3699f1c011cfa16a35c5d0f82866c2a",
+    "wall_seconds": 12.933061
+  }
+}

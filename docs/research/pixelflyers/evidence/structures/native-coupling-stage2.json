@@ -1,0 +1,35 @@
+{
+  "checks": 50,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "failures": 0,
+  "godot": "4.7-stable (official)",
+  "limitation": "Linux diagnostic build with toolchain drift allowed; controlled adapter path, not Rapier CCD or physical playfeel.",
+  "native_sha256": "3765aa9dc806eb9fe5722f4ab0ae5517c5659ab509f43fba78549be4d59a345f",
+  "native_source_sha256": {
+    "godot/native_extension/cyber_native_cell_world.cpp": "018e9f451bed205a2b61a8232debe9c787463a03488a652d87ac05934ef1e302",
+    "godot/native_extension/cyber_native_cell_world.hpp": "a29c1dd119a85fe3905b53b1ff746f38fb4743185b5b36c3fca9cf960a40314c",
+    "godot/native_extension/workbench_granular_coupling.inc": "0a0cf5e0443f85a5ae217151a5038ba55a9918a61b4d99a9af5ff815cf6fbeda",
+    "native/include/cybersand/granular_contact_response.hpp": "3a8a0fe898b695224791be6b77214644f9ec4dff052c16dc1d04bdc9ace1af7e"
+  },
+  "scope": "controlled actual native coupling; no flight or desktop claims",
+  "source_commit_at_test": "ed997a760d1340e2d9a3ff0ad454921ce2bdc0ef",
+  "source_has_uncommitted_integration_changes": true,
+  "sweeps": [
+    {
+      "coupling_us": 392,
+      "displaced": 0,
+      "distance_cells": 64,
+      "material_geometry": false,
+      "sand_after": 24,
+      "sand_before": 24
+    },
+    {
+      "coupling_us": 322,
+      "displaced": 4,
+      "distance_cells": 64,
+      "material_geometry": true,
+      "sand_after": 24,
+      "sand_before": 24
+    }
+  ]
+}

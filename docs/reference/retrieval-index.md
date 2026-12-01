@@ -10,6 +10,22 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## PixelFlyers aerial mechanics and owner evaluation
+
+| Question | Current owner |
+|---|---|
+| What does PixelFlyers implement, and what remains HOLD? | [Programme and roadmap](../operations/pixelflyers-programme.md) |
+| How do aircraft, material ownership, reconstruction and persistence work? | [Runtime contract](../systems/pixelflyers.md) |
+| How are planar flight, atmosphere and model comparisons defined? | [Flight contract](../systems/pixelflyers-flight.md) |
+| How do actual payload transfer and the Flight Lab work? | [Logistics contract](../systems/pixelflyers-logistics.md) |
+| How does aircraft buoyancy interact with actual Water? | [Hydromechanics contract](../systems/pixelflyers-hydromechanics.md) |
+| How are first-impulse mass properties synchronized? | [Pinned backend contract](../systems/pixelflyers-mass-properties.md) |
+| What are the bounded native structural operations? | [Structures reference](../research/pixelflyers/structures.md) |
+| How is the extracted Windows evaluator used? | [Owner guide](../operations/pixelflyers-evaluation.md) |
+
+Automated evidence is source-bound. The programme remains Draft/HOLD pending
+physical owner evaluation; none of these routes grants mainline merge approval.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

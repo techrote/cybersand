@@ -1,0 +1,1824 @@
+{
+	"cases": [
+		{
+			"atmosphere_configuration": {
+				"density": 1.0,
+				"density_scale_height": 4096.0,
+				"gust_amplitude": 0.0,
+				"gust_period": 7.0,
+				"minimum_density": 0.08,
+				"reference_y": 1024.0,
+				"regions": [
+					{
+						"center": [
+							4341.759765625,
+							501.760009765625
+						],
+						"density_multiplier": 0.96,
+						"id": "ridge-updraft",
+						"radius": [
+							491.519989013672,
+							440.320007324219
+						],
+						"updraft": 72.0,
+						"wind": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"seed": 1,
+				"shear": [
+					0.0,
+					0.0
+				],
+				"turbulence": 0.0,
+				"turbulence_period": 4.0,
+				"turbulence_scale": 128.0,
+				"version": 1,
+				"wind": [
+					8.0,
+					0.0
+				]
+			},
+			"authored_wall_bbox_intersections": 0,
+			"configuration": {
+				"aircraft": "pxf_kestrel",
+				"assistance": "manual",
+				"environment": "skyline",
+				"id": "skyline_reduced_thrust",
+				"max_thrust": 210.0,
+				"maximum_speed": 300.0,
+				"maximum_y": 610.0,
+				"minimum_y": 150.0,
+				"trim": 0.2
+			},
+			"density_range": [
+				0.811690340327559,
+				0.900324518829819
+			],
+			"end": {
+				"angle": 0.0,
+				"angular_velocity": 0.0,
+				"position": [
+					7901.73486328125,
+					169.235992431641
+				],
+				"velocity": [
+					262.375732421875,
+					-11.3657150268555
+				]
+			},
+			"id": "skyline_reduced_thrust",
+			"initial_position": [
+				655.359985351562,
+				593.919982910156
+			],
+			"maximum_y": 593.919982910156,
+			"minimum_y": 169.235992431641,
+			"peak_speed": 265.655975341797,
+			"production_flight_configuration": {
+				"aero_scale": 0.004,
+				"airbrake_drag": 1.2,
+				"angular_damping": 0.35,
+				"assist_altitude_response": 1.5,
+				"assist_damping": 7.0,
+				"assist_strength": 14.0,
+				"assist_turn_rate": 1.5,
+				"assist_velocity_response": 0.6,
+				"assistance": "manual",
+				"body_drag_area": 5.0,
+				"body_drag_coefficient": 0.08,
+				"boost_cooldown": 1.3,
+				"boost_duration": 0.35,
+				"boost_multiplier": 2.0,
+				"brace_damping": 5.0,
+				"camber": 0.4,
+				"drag_coefficient": 0.035,
+				"flap_drag": 0.12,
+				"flap_lift": 0.35,
+				"gravity": 156.0,
+				"induced_drag": 0.08,
+				"lift_slope": 4.5,
+				"lumped_at_center_of_mass": true,
+				"max_acceleration": 900.0,
+				"max_angular_acceleration": 60.0,
+				"max_thrust": 210.0,
+				"model": "lumped",
+				"post_stall_drag": 1.6,
+				"pump_multiplier": 2.0,
+				"reverse_ratio": 0.0,
+				"stall_angle": 0.29,
+				"stall_transition": 0.22,
+				"surfaces": [
+					{
+						"area": 34.4,
+						"camber": 0.4,
+						"drag_coefficient": 0.035,
+						"id": "main_wing",
+						"incidence": 0.03,
+						"induced_drag": 0.08,
+						"lift_slope": 4.5,
+						"offset": [
+							0.0,
+							0.0
+						],
+						"stall_angle": 0.29
+					},
+					{
+						"area": 5.6,
+						"camber": 0.0,
+						"drag_coefficient": 0.025,
+						"id": "tail",
+						"incidence": 0.08,
+						"induced_drag": 0.06,
+						"lift_slope": 3.2,
+						"offset": [
+							-20.0,
+							-2.0
+						],
+						"stall_angle": 0.34
+					}
+				],
+				"thrust_axis": [
+					1.0,
+					0.0
+				],
+				"thrust_offset": [
+					16.5,
+					0.123017013072968
+				],
+				"thrust_response_seconds": 0.07,
+				"torque": 1800.0,
+				"trim_angle": 0.12,
+				"unweight_multiplier": 0.2,
+				"version": 1,
+				"wing_area": 40.0,
+				"wing_offset": [
+					0.0,
+					0.0
+				]
+			},
+			"semantic_seconds": 28.8666666666667,
+			"steps": 1732,
+			"trace": [
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.899312752225545,
+					"lift": [
+						-12.8833446502686,
+						-385.475524902344
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							841.137023925781,
+							589.205627441406
+						],
+						"velocity": [
+							202.915588378906,
+							-6.5456223487854
+						]
+					},
+					"thrust": [
+						209.999877929688,
+						0.0
+					],
+					"tick": 60,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.897631372557163,
+					"lift": [
+						-15.2276372909546,
+						-384.109344482422
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							1056.25573730469,
+							581.505737304688
+						],
+						"velocity": [
+							225.088745117188,
+							-8.62007141113281
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 120,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.895617134581502,
+					"lift": [
+						-16.2138557434082,
+						-383.539398193359
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							1288.07861328125,
+							572.2861328125
+						],
+						"velocity": [
+							237.267456054688,
+							-9.69869613647461
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 180,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.893432823578876,
+					"lift": [
+						-16.6709632873535,
+						-383.275543212891
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							1528.9775390625,
+							562.27490234375
+						],
+						"velocity": [
+							243.831665039062,
+							-10.2609786987305
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 240,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.89116295127547,
+					"lift": [
+						-16.8929576873779,
+						-383.148040771484
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							1774.77185058594,
+							551.850219726562
+						],
+						"velocity": [
+							247.388244628906,
+							-10.556224822998
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 300,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.888850831758718,
+					"lift": [
+						-17.0032711029053,
+						-383.084320068359
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							2023.24877929688,
+							541.206848144531
+						],
+						"velocity": [
+							249.372924804688,
+							-10.7142028808594
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 360,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.886518739476582,
+					"lift": [
+						-17.0587673187256,
+						-383.052368164062
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							2273.25854492188,
+							530.444519042969
+						],
+						"velocity": [
+							250.547058105469,
+							-10.8019523620605
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 420,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.884177969981127,
+					"lift": [
+						-17.086820602417,
+						-383.035858154297
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							2524.21044921875,
+							519.614135742188
+						],
+						"velocity": [
+							251.305419921875,
+							-10.8538055419922
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 480,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.881834478430462,
+					"lift": [
+						-17.101053237915,
+						-383.027954101562
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							2775.80224609375,
+							508.742889404297
+						],
+						"velocity": [
+							251.851501464844,
+							-10.8873481750488
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 540,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.879490960035492,
+					"lift": [
+						-17.1082611083984,
+						-383.023498535156
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							3027.88037109375,
+							497.842590332031
+						],
+						"velocity": [
+							252.289733886719,
+							-10.9115829467773
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 600,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.877149101489967,
+					"lift": [
+						-17.1119079589844,
+						-383.021392822266
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							3280.36572265625,
+							486.921203613281
+						],
+						"velocity": [
+							252.673095703125,
+							-10.9310722351074
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 660,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.874809522375155,
+					"lift": [
+						-17.1137256622314,
+						-383.020233154297
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							3533.21875,
+							475.981170654297
+						],
+						"velocity": [
+							253.028869628906,
+							-10.9481468200684
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 720,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.872472699274749,
+					"lift": [
+						-17.114616394043,
+						-383.019561767578
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							3786.42065429688,
+							465.02490234375
+						],
+						"velocity": [
+							253.370910644531,
+							-10.9640121459961
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 780,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.856424215615109,
+					"lift": [
+						-19.0794677734375,
+						-508.867645263672
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							4039.81591796875,
+							447.405517578125
+						],
+						"velocity": [
+							253.291931152344,
+							-35.7504425048828
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 840,
+					"wind": [
+						8.0,
+						-25.6693878173828
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.827365442230708,
+					"lift": [
+						-17.0878963470459,
+						-396.094421386719
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							4293.72412109375,
+							389.079040527344
+						],
+						"velocity": [
+							255.069030761719,
+							-72.3018035888672
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 900,
+					"wind": [
+						8.0,
+						-61.5501594543457
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.828405563393386,
+					"lift": [
+						-13.4775266647339,
+						-265.350982666016
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							4550.646484375,
+							326.201751708984
+						],
+						"velocity": [
+							258.729614257812,
+							-44.1464691162109
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 960,
+					"wind": [
+						8.0,
+						-32.2381782531738
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.838681999295562,
+					"lift": [
+						-17.2103595733643,
+						-382.873138427734
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							4810.30029296875,
+							303.227935791016
+						],
+						"velocity": [
+							259.863037109375,
+							-11.3200454711914
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1020,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.836373169812441,
+					"lift": [
+						-17.1655368804932,
+						-382.988891601562
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							5069.90478515625,
+							291.937255859375
+						],
+						"velocity": [
+							259.438354492188,
+							-11.2690773010254
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1080,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.834077569422262,
+					"lift": [
+						-17.1409358978271,
+						-383.003326416016
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							5329.27392578125,
+							280.679840087891
+						],
+						"velocity": [
+							259.382568359375,
+							-11.250186920166
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1140,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.831789850099968,
+					"lift": [
+						-17.1280403137207,
+						-383.009887695312
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							5588.712890625,
+							269.429840087891
+						],
+						"velocity": [
+							259.518432617188,
+							-11.247688293457
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1200,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.829508405565403,
+					"lift": [
+						-17.1212921142578,
+						-383.013916015625
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							5848.34521484375,
+							258.179748535156
+						],
+						"velocity": [
+							259.754150390625,
+							-11.253734588623
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1260,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.827231344946313,
+					"lift": [
+						-17.1177234649658,
+						-383.016052246094
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							6108.24560546875,
+							246.920318603516
+						],
+						"velocity": [
+							260.042358398438,
+							-11.2642250061035
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1320,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.824958316163419,
+					"lift": [
+						-17.1158199310303,
+						-383.016754150391
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							6368.443359375,
+							235.649841308594
+						],
+						"velocity": [
+							260.3583984375,
+							-11.2770919799805
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1380,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.822688796275552,
+					"lift": [
+						-17.1148300170898,
+						-383.017852783203
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							6628.96484375,
+							224.365676879883
+						],
+						"velocity": [
+							260.68994140625,
+							-11.2912292480469
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1440,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.820422631780382,
+					"lift": [
+						-17.1142520904541,
+						-383.018402099609
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							6889.82421875,
+							213.067092895508
+						],
+						"velocity": [
+							261.029174804688,
+							-11.3059921264648
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1500,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.818159716597148,
+					"lift": [
+						-17.1139030456543,
+						-383.017913818359
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							7151.02734375,
+							201.753524780273
+						],
+						"velocity": [
+							261.373413085938,
+							-11.321159362793
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1560,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.815900018784145,
+					"lift": [
+						-17.1136417388916,
+						-383.018493652344
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							7412.57470703125,
+							190.424713134766
+						],
+						"velocity": [
+							261.719604492188,
+							-11.3364372253418
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1620,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.813643461314314,
+					"lift": [
+						-17.1136360168457,
+						-383.018676757812
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							7674.47119140625,
+							179.080352783203
+						],
+						"velocity": [
+							262.071044921875,
+							-11.3521347045898
+						]
+					},
+					"thrust": [
+						210.0,
+						0.0
+					],
+					"tick": 1680,
+					"wind": [
+						8.0,
+						0.0
+					]
+				}
+			],
+			"wall_seconds": 0.66229
+		},
+		{
+			"atmosphere_configuration": {
+				"density": 1.0,
+				"density_scale_height": 4096.0,
+				"gust_amplitude": 0.0,
+				"gust_period": 7.0,
+				"minimum_density": 0.08,
+				"reference_y": 1024.0,
+				"regions": [
+					{
+						"center": [
+							4341.759765625,
+							501.760009765625
+						],
+						"density_multiplier": 0.96,
+						"id": "ridge-updraft",
+						"radius": [
+							491.519989013672,
+							440.320007324219
+						],
+						"updraft": 72.0,
+						"wind": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"seed": 1,
+				"shear": [
+					0.0,
+					0.0
+				],
+				"turbulence": 0.0,
+				"turbulence_period": 4.0,
+				"turbulence_scale": 128.0,
+				"version": 1,
+				"wind": [
+					8.0,
+					0.0
+				]
+			},
+			"authored_wall_bbox_intersections": 0,
+			"configuration": {
+				"aircraft": "pxf_kestrel",
+				"assistance": "altitude",
+				"environment": "skyline",
+				"id": "skyline_high_speed",
+				"initial_y": 280.0,
+				"maximum_speed": 1000.0,
+				"maximum_y": 290.0,
+				"minimum_y": 230.0,
+				"trim": 0.74
+			},
+			"density_range": [
+				0.814451511152122,
+				0.833900969733866
+			],
+			"end": {
+				"angle": 0.0,
+				"angular_velocity": 0.0,
+				"position": [
+					7911.07421875,
+					260.839141845703
+				],
+				"velocity": [
+					841.437927246094,
+					0.142585530877113
+				]
+			},
+			"id": "skyline_high_speed",
+			"initial_position": [
+				655.359985351562,
+				280.0
+			],
+			"maximum_y": 280.0,
+			"minimum_y": 260.290618896484,
+			"peak_speed": 846.861999511719,
+			"production_flight_configuration": {
+				"aero_scale": 0.004,
+				"airbrake_drag": 1.2,
+				"angular_damping": 0.35,
+				"assist_altitude_response": 1.5,
+				"assist_damping": 7.0,
+				"assist_strength": 14.0,
+				"assist_turn_rate": 1.5,
+				"assist_velocity_response": 0.6,
+				"assistance": "manual",
+				"body_drag_area": 5.0,
+				"body_drag_coefficient": 0.08,
+				"boost_cooldown": 1.3,
+				"boost_duration": 0.35,
+				"boost_multiplier": 2.0,
+				"brace_damping": 5.0,
+				"camber": 0.4,
+				"drag_coefficient": 0.035,
+				"flap_drag": 0.12,
+				"flap_lift": 0.35,
+				"gravity": 156.0,
+				"induced_drag": 0.08,
+				"lift_slope": 4.5,
+				"lumped_at_center_of_mass": true,
+				"max_acceleration": 900.0,
+				"max_angular_acceleration": 60.0,
+				"max_thrust": 2100.0,
+				"model": "lumped",
+				"post_stall_drag": 1.6,
+				"pump_multiplier": 2.0,
+				"reverse_ratio": 0.0,
+				"stall_angle": 0.29,
+				"stall_transition": 0.22,
+				"surfaces": [
+					{
+						"area": 34.4,
+						"camber": 0.4,
+						"drag_coefficient": 0.035,
+						"id": "main_wing",
+						"incidence": 0.03,
+						"induced_drag": 0.08,
+						"lift_slope": 4.5,
+						"offset": [
+							0.0,
+							0.0
+						],
+						"stall_angle": 0.29
+					},
+					{
+						"area": 5.6,
+						"camber": 0.0,
+						"drag_coefficient": 0.025,
+						"id": "tail",
+						"incidence": 0.08,
+						"induced_drag": 0.06,
+						"lift_slope": 3.2,
+						"offset": [
+							-20.0,
+							-2.0
+						],
+						"stall_angle": 0.34
+					}
+				],
+				"thrust_axis": [
+					1.0,
+					0.0
+				],
+				"thrust_offset": [
+					16.5,
+					0.123017013072968
+				],
+				"thrust_response_seconds": 0.07,
+				"torque": 1800.0,
+				"trim_angle": 0.12,
+				"unweight_multiplier": 0.2,
+				"version": 1,
+				"wing_area": 40.0,
+				"wing_offset": [
+					0.0,
+					0.0
+				]
+			},
+			"semantic_seconds": 9.16666666666667,
+			"steps": 550,
+			"trace": [
+				{
+					"assistance_force": [
+						0.0,
+						-368.433074951172
+					],
+					"density": 0.833897981263909,
+					"lift": [
+						-0.000276310543995351,
+						-6.1168909072876
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							1118.40673828125,
+							279.984832763672
+						],
+						"velocity": [
+							695.343200683594,
+							-0.0314413830637932
+						]
+					},
+					"thrust": [
+						2067.427734375,
+						0.0
+					],
+					"tick": 60,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						-368.269683837891
+					],
+					"density": 0.833889662066112,
+					"lift": [
+						-0.000357570505002514,
+						-6.25337696075439
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							1894.78540039062,
+							279.943725585938
+						],
+						"velocity": [
+							819.182067871094,
+							-0.046417273581028
+						]
+					},
+					"thrust": [
+						2067.45678710938,
+						0.0
+					],
+					"tick": 120,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						-368.142425537109
+					],
+					"density": 0.833879951262835,
+					"lift": [
+						-0.000369013956515118,
+						-6.37669134140015
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							2724.8779296875,
+							279.895904541016
+						],
+						"velocity": [
+							835.596862792969,
+							-0.0478886887431145
+						]
+					},
+					"thrust": [
+						2067.4794921875,
+						0.0
+					],
+					"tick": 180,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						-368.013000488281
+					],
+					"density": 0.83386951367332,
+					"lift": [
+						-0.000373401067918167,
+						-6.50461530685425
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							3561.81567382812,
+							279.844635009766
+						],
+						"velocity": [
+							837.612731933594,
+							-0.0476170256733894
+						]
+					},
+					"thrust": [
+						2067.50244140625,
+						0.0
+					],
+					"tick": 240,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						-197.238815307617
+					],
+					"density": 0.814698007028582,
+					"lift": [
+						0.024123216047883,
+						-80.0827941894531
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							4401.033203125,
+							267.2685546875
+						],
+						"velocity": [
+							844.872253417969,
+							-35.3089866638184
+						]
+					},
+					"thrust": [
+						2090.716796875,
+						0.0
+					],
+					"tick": 300,
+					"wind": [
+						8.0,
+						-36.2308578491211
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						-318.909423828125
+					],
+					"density": 0.829914904386519,
+					"lift": [
+						0.00969690922647715,
+						-55.1255340576172
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							5245.85302734375,
+							260.376525878906
+						],
+						"velocity": [
+							842.701599121094,
+							0.14682848751545
+						]
+					},
+					"thrust": [
+						2075.64379882812,
+						0.0
+					],
+					"tick": 360,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						-319.282348632812
+					],
+					"density": 0.829944584987088,
+					"lift": [
+						0.0095732444897294,
+						-54.757984161377
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							6087.8466796875,
+							260.523010253906
+						],
+						"velocity": [
+							841.634704589844,
+							0.145720615983009
+						]
+					},
+					"thrust": [
+						2075.58642578125,
+						0.0
+					],
+					"tick": 420,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						-319.653991699219
+					],
+					"density": 0.829974266649137,
+					"lift": [
+						0.00941739697009325,
+						-54.3900833129883
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							6929.39208984375,
+							260.669494628906
+						],
+						"velocity": [
+							841.482849121094,
+							0.144289806485176
+						]
+					},
+					"thrust": [
+						2075.529296875,
+						0.0
+					],
+					"tick": 480,
+					"wind": [
+						8.0,
+						0.0
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						-320.025421142578
+					],
+					"density": 0.830003949372704,
+					"lift": [
+						0.00925889611244202,
+						-54.0223808288574
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							7770.83984375,
+							260.815948486328
+						],
+						"velocity": [
+							841.442810058594,
+							0.142819300293922
+						]
+					},
+					"thrust": [
+						2075.47192382812,
+						0.0
+					],
+					"tick": 540,
+					"wind": [
+						8.0,
+						0.0
+					]
+				}
+			],
+			"wall_seconds": 0.189282
+		},
+		{
+			"atmosphere_configuration": {
+				"density": 1.0,
+				"density_scale_height": 4096.0,
+				"gust_amplitude": 0.0,
+				"gust_period": 7.0,
+				"minimum_density": 0.08,
+				"reference_y": 2048.0,
+				"regions": [
+					{
+						"center": [
+							2170.8798828125,
+							1003.52001953125
+						],
+						"density_multiplier": 0.96,
+						"id": "ridge-updraft",
+						"radius": [
+							245.759994506836,
+							880.640014648438
+						],
+						"updraft": 72.0,
+						"wind": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"seed": 1,
+				"shear": [
+					75.0,
+					0.0
+				],
+				"turbulence": 9.0,
+				"turbulence_period": 4.0,
+				"turbulence_scale": 128.0,
+				"version": 1,
+				"wind": [
+					-10.0,
+					0.0
+				]
+			},
+			"authored_wall_bbox_intersections": 0,
+			"configuration": {
+				"aircraft": "pxf_helix",
+				"assistance": "attitude",
+				"environment": "stratos",
+				"id": "stratos_vertical",
+				"maximum_speed": 650.0,
+				"maximum_y": 1710.0,
+				"minimum_y": 180.0,
+				"trim": 0.0
+			},
+			"density_range": [
+				0.637930955200644,
+				0.918523883300896
+			],
+			"end": {
+				"angle": 0.0,
+				"angular_velocity": 0.0,
+				"position": [
+					482.717742919922,
+					197.63883972168
+				],
+				"velocity": [
+					50.7628288269043,
+					-546.659912109375
+				]
+			},
+			"id": "stratos_vertical",
+			"initial_position": [
+				409.600006103516,
+				1699.83996582031
+			],
+			"maximum_y": 1699.89172363281,
+			"minimum_y": 197.63883972168,
+			"peak_speed": 549.011779785156,
+			"production_flight_configuration": {
+				"aero_scale": 0.004,
+				"airbrake_drag": 1.2,
+				"angular_damping": 0.35,
+				"assist_altitude_response": 1.5,
+				"assist_damping": 7.0,
+				"assist_strength": 14.0,
+				"assist_turn_rate": 1.5,
+				"assist_velocity_response": 0.6,
+				"assistance": "manual",
+				"body_drag_area": 8.0,
+				"body_drag_coefficient": 0.22,
+				"boost_cooldown": 1.3,
+				"boost_duration": 0.35,
+				"boost_multiplier": 2.0,
+				"brace_damping": 5.0,
+				"camber": 0.4,
+				"drag_coefficient": 0.035,
+				"flap_drag": 0.12,
+				"flap_lift": 0.35,
+				"gravity": 156.0,
+				"induced_drag": 0.08,
+				"lift_slope": 4.5,
+				"lumped_at_center_of_mass": true,
+				"max_acceleration": 900.0,
+				"max_angular_acceleration": 60.0,
+				"max_thrust": 1450.0,
+				"model": "thrust",
+				"post_stall_drag": 1.6,
+				"pump_multiplier": 2.0,
+				"reverse_ratio": 0.45,
+				"stall_angle": 0.29,
+				"stall_transition": 0.22,
+				"surfaces": [
+					{
+						"area": 10.32,
+						"camber": 0.4,
+						"drag_coefficient": 0.035,
+						"id": "main_wing",
+						"incidence": 0.03,
+						"induced_drag": 0.08,
+						"lift_slope": 4.5,
+						"offset": [
+							0.0,
+							0.0
+						],
+						"stall_angle": 0.29
+					},
+					{
+						"area": 1.68,
+						"camber": 0.0,
+						"drag_coefficient": 0.025,
+						"id": "tail",
+						"incidence": 0.08,
+						"induced_drag": 0.06,
+						"lift_slope": 3.2,
+						"offset": [
+							-20.0,
+							-2.0
+						],
+						"stall_angle": 0.34
+					}
+				],
+				"thrust_axis": [
+					0.0,
+					-1.0
+				],
+				"thrust_offset": [
+					-0.0000000000000000524836734980362,
+					-5.0
+				],
+				"thrust_response_seconds": 0.07,
+				"torque": 1300.0,
+				"trim_angle": 0.12,
+				"unweight_multiplier": 0.2,
+				"version": 1,
+				"wing_area": 12.0,
+				"wing_offset": [
+					0.0,
+					0.0
+				]
+			},
+			"semantic_seconds": 4.41666666666667,
+			"steps": 265,
+			"trace": [
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.899200098720353,
+					"lift": [
+						0.0,
+						0.0
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							410.191528320312,
+							1609.58056640625
+						],
+						"velocity": [
+							1.84909653663635,
+							-194.480117797852
+						]
+					},
+					"thrust": [
+						0.0,
+						-1449.99914550781
+					],
+					"tick": 60,
+					"wind": [
+						26.2541732788086,
+						4.51879501342773
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.839835915299285,
+					"lift": [
+						0.0,
+						0.0
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							415.117401123047,
+							1327.10034179688
+						],
+						"velocity": [
+							9.20935249328613,
+							-357.662719726562
+						]
+					},
+					"thrust": [
+						0.0,
+						-1450.0
+					],
+					"tick": 120,
+					"wind": [
+						48.5542030334473,
+						6.33232736587524
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.759664539926022,
+					"lift": [
+						0.0,
+						0.0
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							431.072235107422,
+							914.460388183594
+						],
+						"velocity": [
+							23.5824661254883,
+							-458.745727539062
+						]
+					},
+					"thrust": [
+						0.0,
+						-1450.0
+					],
+					"tick": 180,
+					"wind": [
+						74.2739105224609,
+						6.21775722503662
+					]
+				},
+				{
+					"assistance_force": [
+						0.0,
+						0.0
+					],
+					"density": 0.673586774726111,
+					"lift": [
+						0.0,
+						0.0
+					],
+					"state": {
+						"angle": 0.0,
+						"angular_velocity": 0.0,
+						"position": [
+							463.476776123047,
+							420.78857421875
+						],
+						"velocity": [
+							41.7396507263184,
+							-523.802978515625
+						]
+					},
+					"thrust": [
+						0.0,
+						-1450.0
+					],
+					"tick": 240,
+					"wind": [
+						102.266609191895,
+						0.936549544334412
+					]
+				}
+			],
+			"wall_seconds": 0.087074
+		}
+	],
+	"checks": 5113,
+	"engine": "4.7-stable (official)",
+	"failures": [],
+	"passed": true,
+	"scope": "actual AircraftRig, native aircraft geometry and Rapier with exact authored atmosphere; no native terrain/material contact, rendering, or large-world allocation",
+	"sources": {
+		"res://authoring/pixelflyers/catalogue.json": "3c0f348893ade52dfdc79d4f219a3efc25ea7c7759ce0a1480847877f60b2763",
+		"res://scripts/pixelflyers/aircraft_rig.gd": "92afa780a7a9e9f91289fd6a0a162ffe4e48334265aba66a8742e3230b05aa2d",
+		"res://scripts/pixelflyers/atmosphere.gd": "0058404a290d7e4e2a8fbabfc67fa5879ca9bc9f1334ed8e909f04623d48a8cd",
+		"res://scripts/pixelflyers/catalogue.gd": "f67fc2824d986f532cf4bed2a14b908029c70954843b95ce78927717be042719",
+		"res://scripts/pixelflyers/environments.gd": "8806bc204b7d0833bab6c5907b5d4a838aa2acec4fc511fdd8b81ca77aebcdac",
+		"res://scripts/pixelflyers/flight_model.gd": "fb5793e9ef2cb57f87f6e33c1b3cfa7bfa39b21d41b13c23450311ab9af71733"
+	},
+	"suite": "pixelflyers_force_only_route_calibration"
+}
