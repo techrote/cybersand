@@ -27,7 +27,7 @@ RAPIER = {
 HELPERS = ["rapier_physics_bridge.gd", "rigid_body_coupling.gd",
            "cell_world.gd", "interaction_policy.gd"]
 SCOPES = [
-    "godot/track_lab", "tools/track_lab", ".github/workflows/track-lab-001.yml",
+    ".gitattributes", "godot/track_lab", "tools/track_lab", ".github/workflows/track-lab-001.yml",
     *["godot/scripts/" + name for name in HELPERS],
     ADDON + "godot-rapier2d.gdextension", ADDON + "icons",
     ADDON + "LICENSE", ADDON + "THIRDPARTY.txt",
@@ -95,6 +95,14 @@ def git(*args: str) -> bytes:
     return subprocess.check_output(["git", "-C", str(ROOT), *args], timeout=300)
 
 
+def admit_source_bytes(data: bytes, committed: bytes, eol: str) -> str:
+    if data == committed:
+        return "byte-exact"
+    if eol == "crlf" and b"\r" not in committed and data == committed.replace(b"\n", b"\r\n"):
+        return "git-attribute-crlf-checkout"
+    raise RuntimeError("Working bytes differ from committed source beyond configured EOL conversion")
+
+
 def source_identity(expected: str) -> dict:
     if not re.fullmatch("[0-9a-f]{40}", expected):
         raise RuntimeError("Expected an exact 40-character source SHA")
@@ -104,15 +112,21 @@ def source_identity(expected: str) -> dict:
              if p and not p.endswith((".uid", ".import"))]
     if not paths or "tools/track_lab/qualify.py" not in paths:
         raise RuntimeError("Qualification inputs are absent from the committed source")
-    inputs = {}
+    inputs, committed_inputs, transforms = {}, {}, {}
     for relative in sorted(paths):
         path = ROOT / relative
         data = path.read_bytes()
-        if data != git("show", expected + ":" + relative):
-            raise RuntimeError("Input differs from committed source: " + relative)
+        committed = git("show", expected + ":" + relative)
+        eol = git("check-attr", "-z", "eol", "--", relative).split(b"\0")[-2].decode()
+        try:
+            transforms[relative] = admit_source_bytes(data, committed, eol)
+        except RuntimeError as error:
+            raise RuntimeError("Input differs from committed source: " + relative) from error
         inputs[relative] = hashlib.sha256(data).hexdigest()
+        committed_inputs[relative] = hashlib.sha256(committed).hexdigest()
     return {"source_sha": expected, "source_tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
-            "inputs_sha256": inputs}
+            "inputs_sha256": inputs, "committed_inputs_sha256": committed_inputs,
+            "checkout_transforms": transforms}
 
 
 def verify_source(identity: dict) -> None:

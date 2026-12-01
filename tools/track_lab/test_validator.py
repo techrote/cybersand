@@ -23,6 +23,16 @@ class ValidatorTests(unittest.TestCase):
         return qualify.validate_campaign(report or self.report, self.terminal,
                                           "wheels", self.catalog, self.source)
 
+    def test_only_configured_exact_crlf_checkout_is_admitted(self):
+        source = b"first\nsecond\n"
+        checkout = b"first\r\nsecond\r\n"
+        self.assertEqual(runtime.admit_source_bytes(source, source, "crlf"), "byte-exact")
+        self.assertEqual(runtime.admit_source_bytes(checkout, source, "crlf"), "git-attribute-crlf-checkout")
+        for data, eol in [(checkout, "lf"), (checkout + b"changed", "crlf"),
+                          (b"first\r\nsecond\n", "crlf")]:
+            with self.assertRaises(RuntimeError):
+                runtime.admit_source_bytes(data, source, eol)
+
     def test_incomplete_traversal_remains_evidence(self):
         self.assertEqual(self.validate()["outcomes"], {"incomplete":1})
 
