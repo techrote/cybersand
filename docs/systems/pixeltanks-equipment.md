@@ -455,3 +455,7 @@ The overall source7 campaign remained blocked by two separate worker-budget
 continuation assertions. These successful subsystem gates establish the
 mechanical result at the cited source; evaluator sealing and owner physical
 Windows acceptance have their own gates.
+
+## Consolidated cross-platform qualification
+
+The [Linux and Windows equipment qualification](../research/pixeltanks-genesis-001/equipment-qualification.md) records exact-source apparatus results, complete native excavation, loaded crane lifecycle, active fleet endurance and remaining boundaries. The portable evaluator has a separate launch/extraction gate; hosted apparatus success does not establish owner physical acceptance.

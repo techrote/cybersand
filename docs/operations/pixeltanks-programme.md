@@ -24,7 +24,9 @@ Establish PixelTanks as a CyberSand programme for mechanically expressive tracke
 
 ## Integrated GENESIS scope
 
-GENESIS contains a shared mechanical runtime, articulated machinery and native environmental modification. Implementation and qualification remain distinct. Source `797d72b4341bec2b1a8e122191d004664a9aba5e` passed every Linux focused case except the anchored-load experiment: its controls approached the anchor and correctly left the cable slack. Candidate `3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403` corrects that shared schedule and extends continuation, material-loading and failure qualification. Its results must be read before claiming those additions passed.
+GENESIS has an integrated mechanical runtime, native environmental manipulation, articulated equipment and shared laboratories. Application candidate `0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8` passes native, Linux and Windows source qualification. The original portable archive fails before Godot because its launcher requires an unavailable Windows PowerShell Get-FileHash command. Committed launcher revision `1ed1368d6423bff1a1f5d0aeee7d26766a871707` replaces that dependency with the existing verifier's streaming .NET hashing pattern. Its new sealed archive must pass independent extraction, cold continuation, full application and dependency checks before acceptance.
+
+The [integrated qualification audit](../audits/2026-12-01-pixeltanks-genesis.md) records exact source identities, measured results, route limits and the separate owner gate.
 
 | Domain | Implemented behaviour | Boundary |
 |---|---|---|
@@ -36,21 +38,22 @@ GENESIS contains a shared mechanical runtime, articulated machinery and native e
 | Recovery | Slack anchor/winch, reel/pay-out, force cap, overload and support-loss lifecycle | Real constraints and two-vehicle recovery; no guaranteed automatic self-righting |
 | Shared fleet | Four independent machines and sixteen loose crates/girders in one native World | Continuation, selection and vehicle winching qualified; individual machine deletion not exposed |
 | Land/water | Native occupancy-derived hydro force/torque and receipt-gated water thrust | Actual dry–wet–dry passage passed; continuous fluid momentum feedback remains absent |
-| Worlds | Eight canvas choices, twelve-region Traverse, terraced Ascent, six compact labs and amphibious course | Both principal eight-million-cell worlds driven for 2,580 actual ticks each; complete routes remain unqualified |
+| Worlds | Eight canvas choices, twelve-region Traverse, terraced Ascent, six compact labs and amphibious course | Both principal eight-million-cell worlds complete 7,440 ticks, including 7,200 uninterrupted drive ticks, remote support and full save/reopen; observed route limits remain explicit |
 | Workshop | Native painting, selection, camera/map, object/fleet placement, versioned JSON authoring | Exclusive manually stepped World; does not migrate an open asynchronous Workbench session |
-| Physics Lab | Sixteen shared input schedules, observations, bounded graph/history, pause/step/slow/reset and export | Effects asserted separately from completion; unavailable reaction forces not fabricated |
-| Continuation | Native cells/cargo, fleet/selection, loose/detached bodies, mass properties, equipment targets and camera | Fresh-owner adoption; live hooks/tethers release and solver caches are not serialized |
+| Physics Lab | Sixteen shared input schedules, six bounded graph modes, observations, pause/step/slow/reset and export | Effects asserted separately from completion; unavailable reaction forces not fabricated |
+| Continuation | Native cells/cargo, fleet/selection, loose/detached bodies, mass properties, equipment targets and camera | Fresh-owner adoption and worker-budget persistence; live hooks/tethers release and solver caches are not serialized |
 | Evaluation | Exact source-built Linux/Windows native binaries, retained regressions, portable launcher and extraction gate | Packaging requires passing Windows evidence; physical owner acceptance remains mandatory |
 
 ## Established evidence
 
-- [Mobility contract](../systems/pixeltanks-mobility.md), [track witnesses](../audits/2026-11-30-pixeltanks-genesis/tracks-established.json), [native amphibian record](../audits/2026-11-30-pixeltanks-genesis/amphibian-native.json).
-- [Native terrain/hydro/cargo evidence](../../evidence/pixeltanks/genesis-terrain-hydro-cargo-797d72b.json), [earlier Windows population evidence](../../evidence/pixeltanks/genesis-terrain-population-d490698.json), [terrain contract](../systems/pixeltanks-terrain.md).
-- [Equipment contract](../systems/pixeltanks-equipment.md) and [development evidence](../research/pixeltanks-genesis-001/equipment-development-evidence.json).
-- [Source3 campaign](https://github.com/techrote/cybersand/actions/runs/46537128064): 192 native core tests, 4,328 mechanical assertions each in release/sanitizer, 117 pure hydro checks. Linux runtime 160 checks/13,328 ticks, fleet 49/1,201, native amphibian 33/2,547 and two loaded-excavator custody 74/720.
-- [Candidate4 campaign](https://github.com/techrote/cybersand/actions/runs/46539914702): additional offscreen machines, complete principal-world save/reopen, loading/rut trials, support-loss crane stress, maximum authored mass continuation and rendered machinery views. Outcome is not predeclared.
-
-The source3 Traverse drive progressed 819.69 cells in 2,400 driven ticks, with Linux semantic-step p50/p95/p99 of 11.484/11.914/12.775 ms. The revised lower Ascent progressed 772.90 cells and passed an actual vertical-rise gate, with 1.039/1.096/1.245 ms. These are hosted transaction timings, not owner GPU performance or complete-route qualification.
+- [Final source campaign](https://github.com/techrote/cybersand/actions/runs/46553340580): native core 192; mechanical terrain 4,328 assertions each release/sanitizer; hydro 117. Both source platforms pass twenty focused application cases, four retained Workbench regressions and import.
+- Runtime 190 checks / 23,048 actual ticks, tracks 365 / 29,917, laboratory schedules 81 / 16,080, active four-machine endurance 400 / 18,240 and worker equivalence/continuation 29 / 1,380 pass on both platforms.
+- [Final terrain/conservation evidence](../../evidence/pixeltanks/genesis-terrain-final-0d33fd5.json), [mobility](../systems/pixeltanks-mobility.md), [equipment qualification](../research/pixeltanks-genesis-001/equipment-qualification.md) and [complete audit](../audits/2026-12-01-pixeltanks-genesis.md) state original observations and limits.
+- Endurance conserves the complete initial Sand inventory on each host: Linux 7,058 grains with 196 collected/released and 5,187 relocations; Windows 7,051 with 200 collected/released and 3,884 relocations. Midpoint retirement/reconstruction preserves exact CYPS bytes and cargo.
+- Each principal world completes 7,440 actual ticks and complete save/reopen. Unassisted driving stalls near x=1,480 Traverse and x=977 Ascent. These are retained route limits, not full-route passes.
+- Actual normal rendered callbacks at 1920×1080: Linux compact/Traverse/Ascent 19.09/5.32/18.29 FPS with 60.03/41.98/59.97 semantic steps/s; Windows software ANGLE 31.13/19.41/30.88 FPS with 60.01/59.86/59.90 steps/s. Hosted software values do not predict owner GPU performance.
+- Paired one/four-worker native medians change 13.668→8.539 ms on Linux and 7.992→4.852 ms on Windows, with matching live state/pose and exact 50,455,172-byte CYPS/cargo reopening. One remains the default.
+- [Launcher revision qualification](https://github.com/techrote/cybersand/actions/runs/46561020220) preserves runtime build identity and records the committed launcher byte delta. Its extracted-package result remains pending in this checkpoint.
 
 ## Engineering lanes and execution
 
@@ -60,7 +63,7 @@ Exactly three actual concurrent subagents were launched and retained. Initial lo
 
 ## Architecture decisions
 
-The [mechanical contract](../systems/pixeltanks.md) defines ownership, step ordering and persistence. The [baseline manifest](../../tools/pixeltanks/baseline.json) records inherited facilities, concurrent programmes and narrow hydro reuse.
+The [mechanical contract](https://github.com/techrote/cybersand/blob/integration/pixeltanks-genesis-001/docs/systems/pixeltanks.md) defines ownership, step ordering and persistence. The [baseline manifest](https://github.com/techrote/cybersand/blob/integration/pixeltanks-genesis-001/tools/pixeltanks/baseline.json) records inherited facilities, concurrent programmes and narrow hydro reuse.
 
 Native cells remain authoritative. Physics stays on the main thread. Regional collider changes preserve unchanged chunks. Equipment cargo has explicit native bank identity. Four machines share the actual World and clock; only the selected machine receives transient user input. Parked machinery continues physical simulation.
 
@@ -110,7 +113,7 @@ The missions below retain work remaining after GENESIS. Existing systems are inp
 
 **Remaining objective/value:** Complete both principal routes, refine engineering opportunities/recovery landmarks, qualify the 16,777,216-position stretch world and sustain remote-region operation. Preserve intentional challenges while removing accidental impassable starts.
 
-**Dependencies/qualification:** Runtime/tools and owner performance budget; complete route logs, remote edits, full principal-size continuation, offscreen machines and memory/timing trends. Current drive evidence covers an initial segment, not complete traversability.
+**Dependencies/qualification:** Runtime/tools and owner performance budget; complete route logs, remote edits, full principal-size continuation, offscreen machines and memory/timing trends. Current unassisted drive evidence stops at the Traverse block beginning x=1,500 and the Ascent grade change near x=980. Qualify route preparation and available recovery controls there, then complete the remaining route.
 
 ### PIXELTANKS-PHYSLAB-001
 

@@ -15,6 +15,12 @@ PixelTanks integration branch. Actual native, Godot and Windows qualification
 must be recorded against the exact integrated source; authored tests are not
 execution evidence.
 
+**Latest executed checkpoint:** native and Linux/Windows application gates pass at
+`0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8`; see
+[final source qualification](#final-source-qualification-0d33fd5) and its
+[compact evidence record](../../evidence/pixeltanks/genesis-terrain-final-0d33fd5.json).
+Historical failed gates below remain attributed to their earlier source.
+
 ## Ownership and native integration
 
 The PixelTanks Workshop owns one exclusive CyberNativeCellWorld. It calls
@@ -714,3 +720,156 @@ intentionally does not. Same-phase one/four-worker initial and final hashes,
 chassis positions and worker-budget admission pass. That comparison error
 does not change the passing longrun evidence or qualify the complete evaluator.
 Owner physical Windows evaluation remains required.
+
+### Windows sustained material and custody execution
+
+[Windows job 142318798553](https://github.com/techrote/cybersand/actions/runs/46549185983/job/142318798553)
+also passes all 400 longrun assertions and 18,240 actual ticks, in 59.032670
+seconds. It records 200 collect events, 200 releases and 3,884 conservative
+relocations while preserving exactly 7,051 Sand cells. All 31 checkpoints,
+15-to-16 body ownership, 15 joints, bounded histories, exact midpoint CYPS and
+cargo tuples, and teardown pass. Its step p50/p95/p99 is
+3.060/3.289/3.520 ms.
+
+The fixtures are authored at actual evolved tool poses before the conservation
+baseline. Those poses can differ across platforms, so initial counts and
+transfer totals differ. Each platform retains its own exact ledger; general
+cross-platform trajectory determinism is not claimed.
+
+Windows tracked static allocations rise from 35,919,916 to 39,091,660 bytes.
+The external observer identifies the actual engine child and reads its
+operating-system peak working set as 231,239,680 bytes. Its separately sampled
+aggregate peak is 182,611,968 bytes; sampled aggregates can miss brief peaks,
+and shared pages can be counted twice. Neither statistic measures GPU memory.
+These scopes remain explicit in the original evidence.
+
+The [Windows source archive](https://github.com/techrote/cybersand/actions/runs/46549185983/artifacts/15441913608)
+has SHA-256
+`d470c2832d1bfe364b3801a26f72527855f201edd6f7b209d786ca506f4c6613`.
+The same two worker-reopen hash-phase assertions fail outside the longrun,
+so source7 sealing and independent extraction are skipped. Later corrected
+qualification must establish the complete evaluator.
+
+
+## Final source qualification 0d33fd5
+
+The final native/material source checkpoint is
+[0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8](https://github.com/techrote/cybersand/commit/0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8).
+Its [native job](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142324160122),
+[Linux application job](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142324160507)
+and [Windows application/sealing job](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142336135941)
+all pass. The [final native/terrain record](../../evidence/pixeltanks/genesis-terrain-final-0d33fd5.json)
+retains exact test blobs, checkpoint projections, complete worker rows, platform
+measurements and artifact-container digests. Independent evaluator extraction
+and owner physical acceptance remain separate programme gates.
+
+The native campaign passes 4,328 terrain assertions in both release and
+ASan/UBSan, 192 retained core tests, 117 pure hydro checks and 14,405,631
+pressure-head checks. The observer, nine-Powder tuple, paired drainage and
+3,600-tick conservative stress witnesses pass unchanged. Both application
+platforms pass 123 native-binding checks, 74 loaded-fleet custody checks,
+81 loading/repeated-traverse checks and 44 material/population checks.
+
+### Sustained shared-world result
+
+| Measurement | Linux | Windows |
+| --- | ---: | ---: |
+| Assertions / actual ticks | 400 / 18,240 | 400 / 18,240 |
+| Controlled ticks after warmup | 18,000 | 18,000 |
+| Collected / released transfer events | 196 / 196 | 200 / 200 |
+| Conservative relocation events | 5,187 | 3,884 |
+| Exact World-plus-bank Sand count | 7,058 | 7,051 |
+| Wall seconds | 83.882521 | 58.568547 |
+| Step p50 / p95 / p99, ms | 4.316 / 4.889 / 5.674 | 3.038 / 3.260 / 3.426 |
+| Godot tracked-static increase, bytes | 3,170,920 | 3,171,744 |
+
+Each platform retains its own exact ledger at all 31 checkpoints, with 33 full
+material scans across the entire run. Body ownership changes from 15 to 16 only
+for the deliberate independent payload; joints remain 15. Runtime history stays
+at or below 600 entries and material history at or below 240. Midpoint save/reopen
+preserves all 3,814,692 native bytes, cargo tuples, request identity and tick 9,240,
+retires the old 16 physical owners, and continues the same workload.
+
+The scheduled dumps leave cargo empty at these checkpoints and at the midpoint.
+Nonempty custody continuation is separately established by the two-loaded-
+excavator witness: Linux carries 52+50 Sand parcels and conserves 1,413 total;
+Windows carries 53+21 and conserves 1,415. Both reconstruct 12 physical bodies,
+release their own inventories and refuse replay or corrupted loaded mass.
+
+These counts are transfer events, not unique grains. The different platform
+fixture poses are retained rather than normalized. The native drainage witness
+also retains 1,070,490 Current/FreeMass Water inventory units while downstream
+inventory changes from zero behind the closed bank to 3,472 after excavation;
+those units are not occupied-cell counts or SI volume.
+
+The Linux longrun observer obtains a 275,017,728-byte direct-process RSS peak.
+The Windows engine child's operating-system peak working set is 229,429,248
+bytes; the independently sampled parent-plus-child peak is 206,757,888 bytes.
+Godot static counters include telemetry and bounded test-report arrays and omit
+some native allocations. Sampled process aggregates can miss brief peaks and
+double-count shared pages; none measures GPU memory. The Linux broad-runtime
+RSS is unavailable and remains null in the record.
+
+### Worker equivalence and continuation
+
+The corrected witness passes all 29 assertions on each platform, across 1,380
+actual ticks. One and four native workers start and finish with equal live
+physical hashes at matching coupling phases and with the same measured chassis
+pose. Both preserve exactly 50,455,172 CYPS bytes, separate cargo and the selected
+worker budget across fresh-owner reopen, then advance another 30 actual ticks.
+
+| Hosted platform | Native p50, 1 / 4 workers (ms) | Complete step p50, 1 / 4 workers (ms) | Measured steps/s, 1 / 4 workers |
+| --- | --- | --- | --- |
+| Linux | 13.668256 / 8.538754 | 15.008 / 10.005 | 65.3788 / 96.3066 |
+| Windows | 7.9924 / 4.8517 | 8.894 / 5.821 | 109.3716 / 165.5688 |
+
+The paired trials have identical initial native state and input, 56 active
+blocks, 31,978 scanned cells and 56 scheduler jobs. Four workers execute four
+parallel phases; one executes none. These are hosted comparisons, not target-
+hardware predictions or rendered FPS. One worker remains the default.
+
+Source7's two failing reopen comparisons tested different authority phases.
+The full live hash contains transient body occupancy, which CYPS deliberately
+does not serialize. Source8 compares complete CYPS/cargo bytes for continuation
+and retains the full live hashes for the same-phase worker comparison. No
+native physical law or serialized cell field was removed from qualification.
+
+### Principal canvases
+
+Both platforms complete 7,440 actual coupled ticks in each principal canvas:
+180 settling ticks, 7,200 uninterrupted driven ticks and 60 after full reopen.
+A distant MAMMOTH remains physically active and supported for all 60 measured
+tail ticks in both geometries. The far-edge crop, collider bound, exact canvas
+extent and both machine owners survive complete saved-world reconstruction.
+
+| Canvas, width × height | Linux initial-drive step p50 (ms) | Windows initial-drive step p50 (ms) | Complete continuation envelope (bytes) |
+| --- | ---: | ---: | ---: |
+| 8192 × 1024 | 15.706 | 9.332 | 51,249,188 |
+| 4096 × 2048 | 1.802 | 1.337 | 50,462,756 |
+
+Each timing column covers the original 2,400 driven-step interval; the evidence
+also retains the later 4,800-step distribution. The ordinary SCOUT reaches about
+x=1,480 in Traverse and x=979 in Ascent, then makes negligible progress over the
+last 600 driven ticks. Complete routes remain unqualified.
+
+These principal-world tests establish full saved-world reconstruction and
+continued operation. The worker witness additionally establishes exact full
+CYPS byte equality for the horizontal eight-million-position canvas. The
+principal Ascent test does not separately count every material species or
+assert a full byte comparison, and this record does not claim that stronger
+check.
+
+### Retained interpretation
+
+The final checkpoint confirms useful material-dependent mobility, conserved
+machinery custody, bounded multi-machine operation and native worker equivalence.
+The earlier loading result remains informative: Unweight reduces support and
+traction on the matched level Sand bed, while most redistributed grains settle
+again. Four repeated passes leave two changed cells after braking, including
+one one-cell depression and one one-cell accumulation. Neither that evidence
+nor the sustained blade transfers establish calibrated compaction or sinkage.
+Hard-surface spring recovery uses the explicit granular-bearing discriminator.
+
+The remaining force-limited cutting, cohesive soil, reciprocal fluid momentum,
+full-route and owner-hardware work remains described above. Draft/HOLD and
+physical owner evaluation are unchanged.

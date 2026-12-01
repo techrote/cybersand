@@ -657,3 +657,118 @@ The current equipment-membership repair also remained green at
 [development job 142307907804](https://github.com/techrote/cybersand/actions/runs/46549185904/job/142307907804):
 365 track assertions over 29,917 actual ticks. These hosted results retain
 the separate requirement for owner physical Windows evaluation.
+
+## Extended principal-world driving
+
+At `547930a08182243fb66dfdd9daf76551ec786a68`, the same default sampled SCOUT
+continued for 7,200 uninterrupted driven ticks in each principal world.
+At the fixed 1/60-second mechanical step, this is 120 simulated seconds.
+The input remained drive=0.8 with Brace held. The first 2,400-tick comparison
+was retained, followed by 4,800 additional ticks without resetting the world.
+Each world also contained a distant independent MAMMOTH; both configurations
+contain 8,388,608 cellular positions.
+
+Both the
+[Linux job 142310580098](https://github.com/techrote/cybersand/actions/runs/46549185983/job/142310580098)
+and [Windows job 142318798553](https://github.com/techrote/cybersand/actions/runs/46549185983/job/142318798553)
+passed all 190 integrated-runtime assertions over 23,048 coupled ticks.
+Each principal-world sequence contained 180 settling ticks, 7,200 driven ticks,
+complete save/reopen, and 60 subsequent ticks with transient controls cleared.
+The full track suite separately passed 365 assertions over 29,917 ticks on
+both hosts. The cited jobs retained two failures in the separate
+worker-continuation observer; those are not represented as a green overall
+programme build here.
+
+| World and host | x after 40 driven seconds | x after 120 seconds | Furthest x | Final 10-second displacement | Extension step p50 / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| THE TRAVERSE, Linux | 903.690 | 1479.823 | 1480.058 | -0.00012 cells | 12.830 / 13.205 ms |
+| THE TRAVERSE, Windows | 900.837 | 1479.827 | 1480.012 | 0.00000 cells | 10.264 / 11.103 ms |
+| THE ASCENT, Linux | 856.905 | 977.366 | 979.330 | -0.00769 cells | 1.561 / 1.770 ms |
+| THE ASCENT, Windows | 856.905 | 977.366 | 979.330 | -0.00769 cells | 1.285 / 1.379 ms |
+
+The timer measures the coupled runtime step in a headless witness. Rendered
+frames and the owner's hardware are outside this measurement. The Linux
+large-world continuations were approximately 51.25 MB and 50.46 MB; the
+selected and remote machines survived reopening and continued physically.
+
+The sustained stops are useful limits of the tested input sequence.
+THE TRAVERSE clears its Sand bed, then reaches the first eight-cell
+ReinforcedConcrete block at authored x=1500. The SCOUT's chassis centre stops
+near x=1480, immediately before that obstruction. THE ASCENT reaches the
+change from the lower approach into the steeper upper mountain at x=980.
+Both remain finite and supported. Pump, Unweight, ride adjustment and recovery
+equipment were not applied to these two stopping points, so their local
+recovery effectiveness remains unqualified by this run.
+
+The upper Ascent grade also exposes a plausible drivetrain limit. Its authored
+rise/run is 1648/2936, about 0.561. A simple steady-rise force budget for the
+mass-3 SCOUT is 3 × 156 × 0.561, about 263 model force units. The configured
+1,100 torque through a 4.5-cell radius provides at most about 244 before losses.
+This is an analytical model comparison, not a measured decomposition of the
+stall: individual step faces, contact geometry and chassis clearance also
+matter. It motivates a distinct operator-assisted climbing qualification.
+
+[principal-route-mobility.json](../audits/2026-11-30-pixeltanks-genesis/principal-route-mobility.json)
+retains both hosts' exact route measurements, later-step timings, remote
+support results and post-continuation vehicle states. These runs establish
+sustained processing and persistence of both full principal canvases.
+Complete traversal of either route remains unqualified. Further world work
+should establish and teach viable vehicle, active-suspension and recovery
+sequences through the measured obstacles.
+
+## Final source-bound mobility recheck
+
+The frozen candidate `0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8` passed
+the complete source-bound
+[Linux job 142324160507](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142324160507)
+and [Windows job 142336135941](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142336135941).
+This section concerns mechanism and native-runtime qualification. Independent
+Windows extraction and owner physical evaluation have their own gates.
+
+| Final source suite | Linux checks / ticks / wall seconds | Windows checks / ticks / wall seconds |
+| --- | ---: | ---: |
+| Track mechanics | 365 / 29,917 / 15.382 | 365 / 29,917 / 12.927 |
+| Integrated runtime | 190 / 23,048 / 159.332 | 190 / 23,048 / 101.442 |
+| Native amphibious course | 33 / 2,547 / 14.507 | 33 / 2,534 / 9.020 |
+
+All nine matched flat, stair and slope rows retain the source3 kinematic
+measurements, clearance flags and body/joint counts exactly as reported.
+The frozen apparatus confirms identical initial poses, collider rectangles
+and controls across the three architectures. Its flat block is exactly
+5,221 actual steps, plus one separately unstepped control-cancellation call;
+obstacle driving is 0.75 for 720 steps after 240 settling steps.
+The differing physical assembly masses remain explicit in the comparison.
+
+Each platform also reproduces its own source7 principal-world endpoints,
+end velocities, furthest positions, final-600-tick progress and remote support.
+The complete amphibious result objects are unchanged, including event counts,
+positions and all 9,720,600 native Water inventory units. This is a comparison
+of retained same-platform report fields; it does not assert cross-platform
+lockstep or identity of unrecorded trajectories. Both measured route plateaus
+remain present.
+
+Hosted wall costs vary. The final coupled, headless route measurements are:
+
+| World and host | First 2,400 driven steps p50 / p95 / p99 | Further 4,800 driven steps p50 / p95 / p99 |
+| --- | ---: | ---: |
+| THE TRAVERSE, Linux | 15.706 / 17.411 / 19.708 ms | 16.678 / 18.168 / 19.550 ms |
+| THE TRAVERSE, Windows | 9.332 / 9.958 / 10.930 ms | 10.100 / 10.850 / 12.723 ms |
+| THE ASCENT, Linux | 1.802 / 1.911 / 2.571 ms | 1.819 / 1.957 / 2.517 ms |
+| THE ASCENT, Windows | 1.337 / 2.173 / 4.296 ms | 1.302 / 1.420 / 1.945 ms |
+
+The separate final bare-Rapier flat blocks took 1.436 / 1.659 / 3.021 seconds
+on Linux and 1.277 / 1.410 / 2.569 seconds on Windows for sampled, physical-wheel
+and linked architectures respectively. Each contains the same 5,221 steps.
+These observations preserve the cost ordering while illustrating why a
+single hosted ratio is not a universal performance constant. Rendering and
+native cells are excluded from those flat-block costs.
+
+The final recheck is appended to
+[principal-route-mobility.json](../audits/2026-11-30-pixeltanks-genesis/principal-route-mobility.json);
+the earlier original reports remain intact. No controller changes were
+introduced during this review. Sampled suspension remains the production
+choice because it passes the strict bounded mobility gates with the lowest
+body/joint cost and has actual native-world support, material and continuation
+evidence. Physical wheels and linked tracks remain useful experimental
+workloads with the measured limits above. Complete principal-route traversal
+and physical acceptance on the owner's Windows hardware remain outstanding.

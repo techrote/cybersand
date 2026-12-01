@@ -114,7 +114,7 @@ A paused continuation binds canvas, native physical bytes, native cargo, vehicle
 
 Restore prevalidates typed envelope fields, constructs a fresh candidate, admits native extent/tick identity, validates every assembly and reconciles every native/equipment cargo bank before adoption. Refusal retains the running World. The admitted viewport stays in its original subtree because reparenting invokes body exit callbacks.
 
-Live recovery tethers and hooks are intentionally released on reopen. Articulated constraints are reconstructed; Rapier warm-start caches are not serialized. Held controls clear on pause, focus loss, reset, load and destruction. Native granular observer reconstruction cold-starts without changing the saved physical cell hash.
+Live recovery tethers and hooks are intentionally released on reopen. Articulated constraints are reconstructed; Rapier warm-start caches are not serialized. Held controls clear on pause, focus loss, reset, load and destruction. Restoration preserves the complete serialized CYPS bytes and native cargo. Transient occupancy and native granular observer history are reconstructed. Full live physical hashes are compared only at matching coupling phases.
 
 Teardown retires bridge handles, equipment constraints, vehicles, passive rigs, colliders, textures and the private viewport. Lifecycle tests exercise topology changes and loaded continuation, not merely fresh startup.
 

@@ -5239,16 +5239,26 @@
     "The midpoint retains exactly3814692 CYPS bytes and native cargo tuples; all16 prior physical parts are retired, and continued operation completes.",
     "Godot tracked static memory increases3170920 bytes including telemetry and the test's bounded report arrays. This excludes full native allocations, process RSS and GPU. No memory/performance threshold was imposed.",
     "Rendered FPS and owner hardware performance are not measured by this witness.",
-    "The complete source7 Linux qualifier still fails two worker reopen assertions because the live physical hash includes transient obstacle masks while CYPS excludes them. Both same-phase1/4-worker hashes and poses match; compare exact CYPS bytes and saved mechanical/cargo ownership at reopen."
+    "The complete source7 Linux qualifier still fails two worker reopen assertions because the live physical hash includes transient obstacle masks while CYPS excludes them. Both same-phase1/4-worker hashes and poses match; compare exact CYPS bytes and saved mechanical/cargo ownership at reopen.",
+    "Windows independently passes all400 assertions and18240 ticks, with200 collections,200 releases,3884 relocations and a7051-cell conserved ledger. Counts differ because fixtures are authored at actual mechanically evolved tool poses; each run checks its own exact ledger.",
+    "The Windows observer finds the real engine child and reports its operating-system peak working set as231239680 bytes. The sampled aggregate peak is182611968 bytes; these are different observations, not interchangeable peak-memory statistics."
   ],
   "qualification": {
     "longrun": "passed on hosted Linux",
-    "windows_longrun": "pending",
+    "windows_longrun": "passed on hosted Windows",
     "owner_physically_qualified": false,
     "complete_source7_linux": "failed only worker reopen hash-phase assertions",
-    "sealed_owner_evaluator": "not qualified by this record"
+    "sealed_owner_evaluator": "sealing and independent extraction skipped because the complete source7 qualifier failed",
+    "complete_source7_windows": "failed only worker reopen hash-phase assertions"
   },
   "artifacts": [
+    {
+      "id": 15441913608,
+      "name": "pixeltanks-windows-source-547930a08182243fb66dfdd9daf76551ec786a68-46549185983-1",
+      "bytes": 5666958,
+      "sha256": "d470c2832d1bfe364b3801a26f72527855f201edd6f7b209d786ca506f4c6613",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46549185983/artifacts/15441913608"
+    },
     {
       "id": 15441645748,
       "name": "pixeltanks-windows-runtime-547930a08182243fb66dfdd9daf76551ec786a68-46549185983-1",
@@ -5270,5 +5280,5220 @@
       "sha256": "fced9c498bcafded9b773c11f25eaedf82fbf0858f44ee92794b1617db8fcabe",
       "url": "https://github.com/techrote/cybersand/actions/runs/46549185983/artifacts/15441182890"
     }
-  ]
+  ],
+  "windows_job": 142318798553,
+  "windows_result": {
+    "authored_tool_fixtures": [
+      {
+        "cutting_mouth": [
+          136.826843261719,
+          344.221099853516
+        ],
+        "fleet_index": 0,
+        "sand_origin": [
+          128,
+          341
+        ],
+        "sand_size": [
+          16,
+          8
+        ],
+        "semantics": "native authored fixture before conservation baseline; no later reseeding",
+        "shelf_origin": [
+          124,
+          349
+        ],
+        "shelf_size": [
+          32,
+          2
+        ]
+      },
+      {
+        "cutting_mouth": [
+          540.729248046875,
+          346.944122314453
+        ],
+        "fleet_index": 1,
+        "sand_origin": [
+          532,
+          343
+        ],
+        "sand_size": [
+          16,
+          8
+        ],
+        "semantics": "native authored fixture before conservation baseline; no later reseeding",
+        "shelf_origin": [
+          528,
+          351
+        ],
+        "shelf_size": [
+          32,
+          2
+        ]
+      }
+    ],
+    "checkpoints": [
+      {
+        "body_count": 15,
+        "control_ticks": 0,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 35919916,
+        "hard_collider_count": 63,
+        "history_count": 0,
+        "joint_count": 15,
+        "last_step_ms": 2.807,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 0,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 0,
+        "material_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 0,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_ms": 0.2201,
+        "native_tick": 240,
+        "positions": [
+          [
+            82.3464050292969,
+            338.508544921875,
+            0.0178713072091341
+          ],
+          [
+            111.674224853516,
+            329.247192382813,
+            -0.598900198936462
+          ],
+          [
+            126.589859008789,
+            329.667694091797,
+            0.738375663757324
+          ],
+          [
+            135.49348449707,
+            338.544647216797,
+            0.309708327054977
+          ],
+          [
+            50.0107307434082,
+            357.015686035156,
+            -0.0000354866933776066
+          ],
+          [
+            114.020568847656,
+            357.031585693359,
+            0.0000329329814121593
+          ],
+          [
+            488.420593261719,
+            338.524322509766,
+            0.0183897856622934
+          ],
+          [
+            518.024047851563,
+            329.697631835938,
+            -0.548450350761414
+          ],
+          [
+            532.491516113281,
+            331.250579833984,
+            0.850848615169525
+          ],
+          [
+            540.237976074219,
+            341.133911132813,
+            0.456068962812424
+          ],
+          [
+            456.075500488281,
+            357.015441894531,
+            -0.0000402863806812093
+          ],
+          [
+            520.085693359375,
+            357.032135009766,
+            0.00010061763896374
+          ],
+          [
+            700,
+            340.329223632813,
+            -1.22375993782953e-8
+          ],
+          [
+            349.217803955078,
+            327.531127929688,
+            0.0584454461932182
+          ],
+          [
+            379.134063720703,
+            332.781707763672,
+            -0.00409371173009276
+          ]
+        ],
+        "rapier_ms": 0.067,
+        "runtime_children": 1,
+        "unique_rids": 15
+      },
+      {
+        "body_count": 15,
+        "control_ticks": 600,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 37902816,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 2.996,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 228,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 228,
+        "material_totals": {
+          "blocked": 234,
+          "collected": 0,
+          "moved": 1187,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_ms": 0.3544,
+        "native_tick": 840,
+        "positions": [
+          [
+            82.3316192626953,
+            338.490814208984,
+            0.0170869920402765
+          ],
+          [
+            111.460479736328,
+            328.935852050781,
+            -0.632849991321564
+          ],
+          [
+            126.597038269043,
+            328.586639404297,
+            0.666647553443909
+          ],
+          [
+            136.167953491211,
+            336.751861572266,
+            0.217410400509834
+          ],
+          [
+            50.0105323791504,
+            357.015808105469,
+            -0.00001467165111535
+          ],
+          [
+            114.019569396973,
+            357.031036376953,
+            0.0000145552203321131
+          ],
+          [
+            488.392028808594,
+            338.490600585938,
+            0.0170596037060022
+          ],
+          [
+            517.521362304688,
+            328.935882568359,
+            -0.632743179798126
+          ],
+          [
+            532.657897949219,
+            328.588470458984,
+            0.666779577732086
+          ],
+          [
+            542.228149414063,
+            336.754547119141,
+            0.217384323477745
+          ],
+          [
+            456.071502685547,
+            357.015533447266,
+            0.000034624470572453
+          ],
+          [
+            520.080505371094,
+            357.031005859375,
+            0.0000385487910534721
+          ],
+          [
+            700,
+            340.329223632813,
+            -1.10579421175316e-8
+          ],
+          [
+            343.65380859375,
+            327.662231445313,
+            0.016203386709094
+          ],
+          [
+            373.619415283203,
+            332.059112548828,
+            0.00507382536306977
+          ]
+        ],
+        "rapier_ms": 0.081,
+        "runtime_children": 1,
+        "unique_rids": 15
+      },
+      {
+        "body_count": 15,
+        "control_ticks": 1200,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 37978232,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 2.927,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 240,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 234,
+          "collected": 27,
+          "moved": 1187,
+          "released": 27,
+          "unsupported": 0
+        },
+        "native_ms": 0.3508,
+        "native_tick": 1440,
+        "positions": [
+          [
+            80.7332305908203,
+            338.490905761719,
+            0.0170391779392958
+          ],
+          [
+            109.854042053223,
+            328.924224853516,
+            -0.63418036699295
+          ],
+          [
+            125.000755310059,
+            328.541229248047,
+            0.663399696350098
+          ],
+          [
+            134.601440429688,
+            336.672149658203,
+            0.212893649935722
+          ],
+          [
+            48.4131278991699,
+            357.015838623047,
+            -0.0000371710339095443
+          ],
+          [
+            112.422058105469,
+            357.031005859375,
+            0.0000382006837753579
+          ],
+          [
+            488.381195068359,
+            338.490692138672,
+            0.0170764643698931
+          ],
+          [
+            517.511291503906,
+            328.937194824219,
+            -0.632635056972504
+          ],
+          [
+            532.6474609375,
+            328.591827392578,
+            0.666944265365601
+          ],
+          [
+            542.216186523438,
+            336.759674072266,
+            0.217614218592644
+          ],
+          [
+            456.060272216797,
+            357.015533447266,
+            0.0000733166962163523
+          ],
+          [
+            520.0693359375,
+            357.031005859375,
+            0.0000045644328565686
+          ],
+          [
+            700,
+            340.329223632813,
+            -1.10579421175316e-8
+          ],
+          [
+            344.482421875,
+            328.146392822266,
+            0.0211169924587011
+          ],
+          [
+            374.429168701172,
+            332.682342529297,
+            0.00896925386041403
+          ]
+        ],
+        "rapier_ms": 0.067,
+        "runtime_children": 1,
+        "unique_rids": 15
+      },
+      {
+        "body_count": 15,
+        "control_ticks": 1800,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38013384,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 2.818,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 252,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 234,
+          "collected": 30,
+          "moved": 1187,
+          "released": 30,
+          "unsupported": 0
+        },
+        "native_ms": 0.2424,
+        "native_tick": 2040,
+        "positions": [
+          [
+            80.7334365844727,
+            338.490814208984,
+            0.0170794129371643
+          ],
+          [
+            109.862289428711,
+            328.935729980469,
+            -0.632847487926483
+          ],
+          [
+            124.998641967773,
+            328.586822509766,
+            0.666686713695526
+          ],
+          [
+            134.56916809082,
+            336.752471923828,
+            0.21747262775898
+          ],
+          [
+            48.4125518798828,
+            357.015808105469,
+            -0.0000378420954803005
+          ],
+          [
+            112.421531677246,
+            357.031036376953,
+            0.000037801313737873
+          ],
+          [
+            487.554260253906,
+            338.496917724609,
+            0.0172629188746214
+          ],
+          [
+            516.817565917969,
+            329.132537841797,
+            -0.609861493110657
+          ],
+          [
+            531.778625488281,
+            329.342315673828,
+            0.720416605472565
+          ],
+          [
+            540.848999023438,
+            338.050689697266,
+            0.288587212562561
+          ],
+          [
+            455.230072021484,
+            357.015441894531,
+            -0.00000326925169247261
+          ],
+          [
+            519.239135742188,
+            357.031219482422,
+            0.0000635408796370029
+          ],
+          [
+            700,
+            340.329223632813,
+            -1.10579421175316e-8
+          ],
+          [
+            345.05419921875,
+            328.146392822266,
+            0.0211169924587011
+          ],
+          [
+            375.000946044922,
+            332.682342529297,
+            0.00896909832954407
+          ]
+        ],
+        "rapier_ms": 0.073,
+        "runtime_children": 1,
+        "unique_rids": 15
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 2400,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38068604,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 2.872,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 252,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 234,
+          "collected": 30,
+          "moved": 1187,
+          "released": 30,
+          "unsupported": 0
+        },
+        "native_ms": 0.2228,
+        "native_tick": 2640,
+        "positions": [
+          [
+            80.7336349487305,
+            338.490844726563,
+            0.0170938894152641
+          ],
+          [
+            109.862884521484,
+            328.936553955078,
+            -0.632789492607117
+          ],
+          [
+            124.99919128418,
+            328.588562011719,
+            0.666754901409149
+          ],
+          [
+            134.56916809082,
+            336.754913330078,
+            0.217540845274925
+          ],
+          [
+            48.4123764038086,
+            357.015808105469,
+            -0.00000164776383826393
+          ],
+          [
+            112.421463012695,
+            357.031036376953,
+            8.75700550295733e-7
+          ],
+          [
+            487.547271728516,
+            338.490661621094,
+            0.0170777421444654
+          ],
+          [
+            516.676696777344,
+            328.936279296875,
+            -0.632746934890747
+          ],
+          [
+            531.813232421875,
+            328.588653564453,
+            0.666752874851227
+          ],
+          [
+            541.383850097656,
+            336.75439453125,
+            0.217317461967468
+          ],
+          [
+            455.226318359375,
+            357.015502929688,
+            0.0000684794940752909
+          ],
+          [
+            519.235412597656,
+            357.031005859375,
+            -0.00000317388980874966
+          ],
+          [
+            699.998474121094,
+            340.853942871094,
+            0.000261767534539104
+          ],
+          [
+            700.182678222656,
+            330.86083984375,
+            0.000313187949359417
+          ],
+          [
+            345.455200195313,
+            328.146392822266,
+            0.0211169924587011
+          ],
+          [
+            375.401947021484,
+            332.682342529297,
+            0.00896893907338381
+          ]
+        ],
+        "rapier_ms": 0.085,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 3000,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38088600,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.046,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 457,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 377,
+          "collected": 30,
+          "moved": 1599,
+          "released": 30,
+          "unsupported": 0
+        },
+        "native_ms": 0.3473,
+        "native_tick": 3240,
+        "positions": [
+          [
+            80.7335433959961,
+            338.490783691406,
+            0.0170938652008772
+          ],
+          [
+            109.862846374512,
+            328.936553955078,
+            -0.632779359817505
+          ],
+          [
+            124.999168395996,
+            328.588714599609,
+            0.666763126850128
+          ],
+          [
+            134.569091796875,
+            336.755096435547,
+            0.217546716332436
+          ],
+          [
+            48.4122848510742,
+            357.015808105469,
+            -0.00000140880263188592
+          ],
+          [
+            112.421371459961,
+            357.031036376953,
+            3.35691474617761e-8
+          ],
+          [
+            487.541015625,
+            338.49072265625,
+            0.0170837994664907
+          ],
+          [
+            516.671020507813,
+            328.937286376953,
+            -0.632643818855286
+          ],
+          [
+            531.807189941406,
+            328.591827392578,
+            0.66694039106369
+          ],
+          [
+            541.375915527344,
+            336.759674072266,
+            0.217617407441139
+          ],
+          [
+            455.219879150391,
+            357.015502929688,
+            0.0000822518341010436
+          ],
+          [
+            519.22900390625,
+            357.031005859375,
+            -0.0000143648139783181
+          ],
+          [
+            699.998474121094,
+            341.149475097656,
+            0.000260701752267778
+          ],
+          [
+            700.440307617188,
+            331.157867431641,
+            0.00031027989462018
+          ],
+          [
+            344.536437988281,
+            327.657745361328,
+            0.0159353725612164
+          ],
+          [
+            374.503082275391,
+            332.046997070313,
+            0.00485322345048189
+          ]
+        ],
+        "rapier_ms": 0.07,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 3600,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38149012,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.142,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 469,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 377,
+          "collected": 61,
+          "moved": 1599,
+          "released": 61,
+          "unsupported": 0
+        },
+        "native_ms": 0.2196,
+        "native_tick": 3840,
+        "positions": [
+          [
+            79.0784912109375,
+            338.490600585938,
+            0.0170290488749743
+          ],
+          [
+            108.194091796875,
+            328.916656494141,
+            -0.635054349899292
+          ],
+          [
+            123.348861694336,
+            328.509674072266,
+            0.661007463932037
+          ],
+          [
+            132.971389770508,
+            336.615234375,
+            0.209560185670853
+          ],
+          [
+            46.7585601806641,
+            357.015838623047,
+            -0.0000347744498867542
+          ],
+          [
+            110.76749420166,
+            357.031005859375,
+            0.0000345392982126214
+          ],
+          [
+            487.535705566406,
+            338.49072265625,
+            0.0170855987817049
+          ],
+          [
+            516.665710449219,
+            328.937316894531,
+            -0.632647633552551
+          ],
+          [
+            531.801696777344,
+            328.592010498047,
+            0.666967034339905
+          ],
+          [
+            541.370361328125,
+            336.759979248047,
+            0.217611938714981
+          ],
+          [
+            455.214569091797,
+            357.015502929688,
+            0.0000831058787298389
+          ],
+          [
+            519.223693847656,
+            357.031005859375,
+            -0.0000134175670609693
+          ],
+          [
+            699.998474121094,
+            341.149475097656,
+            0.000260695320321247
+          ],
+          [
+            700.696655273438,
+            331.159362792969,
+            0.000310097791953012
+          ],
+          [
+            345.423400878906,
+            328.146392822266,
+            0.021116204559803
+          ],
+          [
+            375.370147705078,
+            332.682312011719,
+            0.00896775536239147
+          ]
+        ],
+        "rapier_ms": 0.085,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 4200,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38163328,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 2.882,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 481,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 377,
+          "collected": 64,
+          "moved": 1599,
+          "released": 64,
+          "unsupported": 0
+        },
+        "native_ms": 0.22,
+        "native_tick": 4440,
+        "positions": [
+          [
+            79.0787811279297,
+            338.490783691406,
+            0.0170817188918591
+          ],
+          [
+            108.207702636719,
+            328.935821533203,
+            -0.632834196090698
+          ],
+          [
+            123.34407043457,
+            328.587066650391,
+            0.666698038578033
+          ],
+          [
+            132.91455078125,
+            336.752777099609,
+            0.217476278543472
+          ],
+          [
+            46.7578430175781,
+            357.015808105469,
+            -0.0000351701382896863
+          ],
+          [
+            110.766830444336,
+            357.031036376953,
+            0.0000349562506016809
+          ],
+          [
+            486.756378173828,
+            338.494873046875,
+            0.0172164123505354
+          ],
+          [
+            516.0009765625,
+            329.10302734375,
+            -0.613096415996552
+          ],
+          [
+            530.990478515625,
+            329.232269287109,
+            0.712450683116913
+          ],
+          [
+            540.137573242188,
+            337.861663818359,
+            0.277867347002029
+          ],
+          [
+            454.433013916016,
+            357.015441894531,
+            -0.00000257155966210121
+          ],
+          [
+            518.442077636719,
+            357.031158447266,
+            0.0000638272176729515
+          ],
+          [
+            699.998474121094,
+            341.149475097656,
+            0.000260691769653931
+          ],
+          [
+            700.897155761719,
+            331.160552978516,
+            0.000309907656628639
+          ],
+          [
+            346.032775878906,
+            328.146392822266,
+            0.021116204559803
+          ],
+          [
+            375.979522705078,
+            332.682312011719,
+            0.00896756444126368
+          ]
+        ],
+        "rapier_ms": 0.068,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 4800,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38169164,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 2.88,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 481,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 377,
+          "collected": 64,
+          "moved": 1599,
+          "released": 64,
+          "unsupported": 0
+        },
+        "native_ms": 0.2353,
+        "native_tick": 5040,
+        "positions": [
+          [
+            79.0784606933594,
+            338.490814208984,
+            0.0170808490365744
+          ],
+          [
+            108.207450866699,
+            328.935943603516,
+            -0.632822573184967
+          ],
+          [
+            123.343673706055,
+            328.587585449219,
+            0.666737198829651
+          ],
+          [
+            132.913772583008,
+            336.753753662109,
+            0.217536926269531
+          ],
+          [
+            46.7575492858887,
+            357.015808105469,
+            -0.0000354546755261254
+          ],
+          [
+            110.766532897949,
+            357.031036376953,
+            0.0000353730465576518
+          ],
+          [
+            486.748840332031,
+            338.490692138672,
+            0.0170565918087959
+          ],
+          [
+            515.8779296875,
+            328.935485839844,
+            -0.632795393466949
+          ],
+          [
+            531.014526367188,
+            328.587066650391,
+            0.666698038578033
+          ],
+          [
+            540.585388183594,
+            336.75244140625,
+            0.217327237129211
+          ],
+          [
+            454.428466796875,
+            357.015563964844,
+            0.0000125793285405962
+          ],
+          [
+            518.437377929688,
+            357.031005859375,
+            0.0000544554022781085
+          ],
+          [
+            699.98681640625,
+            341.669647216797,
+            0.000292627344606444
+          ],
+          [
+            701.111450195313,
+            328.931884765625,
+            0.000341808277880773
+          ],
+          [
+            346.462707519531,
+            328.146392822266,
+            0.0211161971092224
+          ],
+          [
+            376.409454345703,
+            332.682312011719,
+            0.00896743126213551
+          ]
+        ],
+        "rapier_ms": 0.074,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 5400,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38256992,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 2.974,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 724,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 535,
+          "collected": 64,
+          "moved": 1977,
+          "released": 64,
+          "unsupported": 0
+        },
+        "native_ms": 0.345,
+        "native_tick": 5640,
+        "positions": [
+          [
+            79.0783004760742,
+            338.490844726563,
+            0.0170806106179953
+          ],
+          [
+            108.207313537598,
+            328.935974121094,
+            -0.63282185792923
+          ],
+          [
+            123.343551635742,
+            328.587615966797,
+            0.666733622550964
+          ],
+          [
+            132.913696289063,
+            336.753723144531,
+            0.217522472143173
+          ],
+          [
+            46.757396697998,
+            357.015808105469,
+            -0.0000354799449269194
+          ],
+          [
+            110.766372680664,
+            357.031036376953,
+            0.0000363753424608149
+          ],
+          [
+            486.743743896484,
+            338.49072265625,
+            0.0170674882829189
+          ],
+          [
+            515.873413085938,
+            328.936553955078,
+            -0.632699012756348
+          ],
+          [
+            531.009338378906,
+            328.590454101563,
+            0.66692054271698
+          ],
+          [
+            540.578247070313,
+            336.758087158203,
+            0.217601299285889
+          ],
+          [
+            454.423065185547,
+            357.015563964844,
+            0.0000308110102196224
+          ],
+          [
+            518.432067871094,
+            357.031036376953,
+            0.0000316075929731596
+          ],
+          [
+            699.98681640625,
+            341.970642089844,
+            0.000294603523798287
+          ],
+          [
+            701.404418945313,
+            329.234649658203,
+            0.000340768019668758
+          ],
+          [
+            343.868774414063,
+            328.407531738281,
+            0.00506004225462675
+          ],
+          [
+            373.881500244141,
+            332.470153808594,
+            -0.00608230987563729
+          ]
+        ],
+        "rapier_ms": 0.071,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 6000,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38272652,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.022,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 736,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 535,
+          "collected": 95,
+          "moved": 1977,
+          "released": 95,
+          "unsupported": 0
+        },
+        "native_ms": 0.3418,
+        "native_tick": 6240,
+        "positions": [
+          [
+            77.4165267944336,
+            338.490386962891,
+            0.0170275736600161
+          ],
+          [
+            106.529647827148,
+            328.913055419922,
+            -0.6354700922966
+          ],
+          [
+            121.688064575195,
+            328.494873046875,
+            0.659900367259979
+          ],
+          [
+            131.320602416992,
+            336.588775634766,
+            0.208053395152092
+          ],
+          [
+            45.0966186523438,
+            357.015808105469,
+            -0.000032217718398897
+          ],
+          [
+            109.105545043945,
+            357.031005859375,
+            0.0000335520344378892
+          ],
+          [
+            486.738494873047,
+            338.49072265625,
+            0.0170714985579252
+          ],
+          [
+            515.868347167969,
+            328.936798095703,
+            -0.632676899433136
+          ],
+          [
+            531.004455566406,
+            328.5908203125,
+            0.666908919811249
+          ],
+          [
+            540.573486328125,
+            336.758331298828,
+            0.217591106891632
+          ],
+          [
+            454.417724609375,
+            357.015563964844,
+            0.0000477007633890025
+          ],
+          [
+            518.426696777344,
+            357.031036376953,
+            0.0000217908800550504
+          ],
+          [
+            699.98681640625,
+            341.970642089844,
+            0.000294607889372855
+          ],
+          [
+            701.681335449219,
+            329.236267089844,
+            0.000340415543178096
+          ],
+          [
+            344.074157714844,
+            328.894256591797,
+            0.0101013816893101
+          ],
+          [
+            374.069061279297,
+            333.100067138672,
+            -0.0020447950810194
+          ]
+        ],
+        "rapier_ms": 0.081,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 6600,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38285512,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.012,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 748,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 535,
+          "collected": 99,
+          "moved": 1977,
+          "released": 99,
+          "unsupported": 0
+        },
+        "native_ms": 0.3593,
+        "native_tick": 6840,
+        "positions": [
+          [
+            77.4168395996094,
+            338.490814208984,
+            0.0170809384435415
+          ],
+          [
+            106.545745849609,
+            328.935821533203,
+            -0.632838726043701
+          ],
+          [
+            121.682075500488,
+            328.587066650391,
+            0.666699469089508
+          ],
+          [
+            131.252487182617,
+            336.752868652344,
+            0.217488914728165
+          ],
+          [
+            45.0959205627441,
+            357.015808105469,
+            -0.0000349140645994339
+          ],
+          [
+            109.104904174805,
+            357.031036376953,
+            0.0000320573853969108
+          ],
+          [
+            486.127380371094,
+            338.496032714844,
+            0.0172297321259975
+          ],
+          [
+            515.375671386719,
+            329.109741210938,
+            -0.612453460693359
+          ],
+          [
+            530.358825683594,
+            329.255981445313,
+            0.71417909860611
+          ],
+          [
+            539.489074707031,
+            337.902740478516,
+            0.2802554666996
+          ],
+          [
+            453.803771972656,
+            357.015472412109,
+            0.00000486757699036389
+          ],
+          [
+            517.812866210938,
+            357.031219482422,
+            0.0000558620049559977
+          ],
+          [
+            699.98681640625,
+            341.970642089844,
+            0.000294604542432353
+          ],
+          [
+            701.937683105469,
+            329.23779296875,
+            0.000340055266860873
+          ],
+          [
+            344.388519287109,
+            328.890197753906,
+            0.0112379472702742
+          ],
+          [
+            374.382263183594,
+            333.120330810547,
+            -0.00212986720725894
+          ]
+        ],
+        "rapier_ms": 0.086,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 7200,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38291348,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.004,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 748,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 535,
+          "collected": 99,
+          "moved": 1977,
+          "released": 99,
+          "unsupported": 0
+        },
+        "native_ms": 0.3536,
+        "native_tick": 7440,
+        "positions": [
+          [
+            77.4166030883789,
+            338.490783691406,
+            0.017081331461668
+          ],
+          [
+            106.545631408691,
+            328.935974121094,
+            -0.63281637430191
+          ],
+          [
+            121.681861877441,
+            328.587677001953,
+            0.666740834712982
+          ],
+          [
+            131.251953125,
+            336.753875732422,
+            0.217530488967896
+          ],
+          [
+            45.0956764221191,
+            357.015808105469,
+            -0.0000341496597684454
+          ],
+          [
+            109.104652404785,
+            357.031036376953,
+            0.0000346242959494703
+          ],
+          [
+            486.120025634766,
+            338.490692138672,
+            0.0170622169971466
+          ],
+          [
+            515.249145507813,
+            328.935668945313,
+            -0.632789373397827
+          ],
+          [
+            530.3857421875,
+            328.587310791016,
+            0.666701674461365
+          ],
+          [
+            539.956665039063,
+            336.752624511719,
+            0.217292606830597
+          ],
+          [
+            453.799499511719,
+            357.015563964844,
+            0.0000216399876080686
+          ],
+          [
+            517.808410644531,
+            357.031036376953,
+            0.0000402771765948273
+          ],
+          [
+            699.973022460938,
+            342.487915039063,
+            0.000279832951491699
+          ],
+          [
+            702.153259277344,
+            328.106353759766,
+            0.00032803337671794
+          ],
+          [
+            344.046997070313,
+            328.89453125,
+            0.0101330010220408
+          ],
+          [
+            374.041442871094,
+            333.102081298828,
+            -0.001916179433465
+          ]
+        ],
+        "rapier_ms": 0.075,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 7800,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38313088,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.068,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 986,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 652,
+          "collected": 99,
+          "moved": 2349,
+          "released": 99,
+          "unsupported": 0
+        },
+        "native_ms": 0.3642,
+        "native_tick": 8040,
+        "positions": [
+          [
+            77.4164047241211,
+            338.490814208984,
+            0.0170810520648956
+          ],
+          [
+            106.545425415039,
+            328.935974121094,
+            -0.632820010185242
+          ],
+          [
+            121.681632995605,
+            328.587646484375,
+            0.666740000247955
+          ],
+          [
+            131.251708984375,
+            336.753845214844,
+            0.21753779053688
+          ],
+          [
+            45.0954856872559,
+            357.015808105469,
+            -0.0000357774224539753
+          ],
+          [
+            109.104461669922,
+            357.031036376953,
+            0.0000351116032106802
+          ],
+          [
+            486.114593505859,
+            338.490753173828,
+            0.0170675832778215
+          ],
+          [
+            515.244201660156,
+            328.936492919922,
+            -0.632707417011261
+          ],
+          [
+            530.380004882813,
+            328.590454101563,
+            0.666930377483368
+          ],
+          [
+            539.948852539063,
+            336.758178710938,
+            0.217599540948868
+          ],
+          [
+            453.793914794922,
+            357.015563964844,
+            0.0000320132567139808
+          ],
+          [
+            517.802917480469,
+            357.031036376953,
+            0.0000302755070151761
+          ],
+          [
+            700.078796386719,
+            342.791564941406,
+            0.000329864502418786
+          ],
+          [
+            702.480895996094,
+            328.411224365234,
+            0.000381787307560444
+          ],
+          [
+            342.275939941406,
+            328.167144775391,
+            -0.025566378608346
+          ],
+          [
+            372.400024414063,
+            331.305816650391,
+            -0.037076361477375
+          ]
+        ],
+        "rapier_ms": 0.073,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 8400,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38427308,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 2.967,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 998,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 652,
+          "collected": 126,
+          "moved": 2349,
+          "released": 126,
+          "unsupported": 0
+        },
+        "native_ms": 0.342,
+        "native_tick": 8640,
+        "positions": [
+          [
+            75.8754577636719,
+            338.490905761719,
+            0.0170405376702547
+          ],
+          [
+            104.995956420898,
+            328.923797607422,
+            -0.634235203266144
+          ],
+          [
+            120.143081665039,
+            328.539428710938,
+            0.663266658782959
+          ],
+          [
+            129.745010375977,
+            336.668884277344,
+            0.21269465982914
+          ],
+          [
+            43.5553207397461,
+            357.015838623047,
+            -0.0000370285415556282
+          ],
+          [
+            107.564247131348,
+            357.031005859375,
+            0.0000375057788915001
+          ],
+          [
+            486.108551025391,
+            338.490753173828,
+            0.017074353992939
+          ],
+          [
+            515.238464355469,
+            328.936981201172,
+            -0.632664442062378
+          ],
+          [
+            530.37451171875,
+            328.591217041016,
+            0.666921436786652
+          ],
+          [
+            539.943542480469,
+            336.7587890625,
+            0.217588543891907
+          ],
+          [
+            453.787689208984,
+            357.015563964844,
+            0.0000490392521896865
+          ],
+          [
+            517.796752929688,
+            357.031036376953,
+            0.0000117391364256036
+          ],
+          [
+            700.095520019531,
+            342.791564941406,
+            0.000329862436046824
+          ],
+          [
+            702.773864746094,
+            328.412872314453,
+            0.000381291843950748
+          ],
+          [
+            342.444946289063,
+            328.647033691406,
+            -0.0233716517686844
+          ],
+          [
+            372.563995361328,
+            331.846069335938,
+            -0.0355912037193775
+          ]
+        ],
+        "rapier_ms": 0.069,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 9000,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38440168,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.036,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1010,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 652,
+          "collected": 132,
+          "moved": 2349,
+          "released": 132,
+          "unsupported": 0
+        },
+        "native_ms": 0.3575,
+        "native_tick": 9240,
+        "positions": [
+          [
+            75.8756484985352,
+            338.490783691406,
+            0.0170804429799318
+          ],
+          [
+            105.004508972168,
+            328.935729980469,
+            -0.632845759391785
+          ],
+          [
+            120.140815734863,
+            328.586883544922,
+            0.66669499874115
+          ],
+          [
+            129.71125793457,
+            336.752685546875,
+            0.217493578791618
+          ],
+          [
+            43.5547523498535,
+            357.015808105469,
+            -0.0000375433774024714
+          ],
+          [
+            107.563720703125,
+            357.031036376953,
+            0.0000370735433534719
+          ],
+          [
+            485.348419189453,
+            338.495880126953,
+            0.0172250661998987
+          ],
+          [
+            514.598510742188,
+            329.112030029297,
+            -0.612142443656921
+          ],
+          [
+            529.57861328125,
+            329.266448974609,
+            0.714998483657837
+          ],
+          [
+            538.700805664063,
+            337.921478271484,
+            0.281431049108505
+          ],
+          [
+            453.02490234375,
+            357.015655517578,
+            -0.0000124260141092236
+          ],
+          [
+            517.033935546875,
+            357.031219482422,
+            0.0000607661277172156
+          ],
+          [
+            700.095520019531,
+            342.791564941406,
+            0.000329861766658723
+          ],
+          [
+            703.066833496094,
+            328.414581298828,
+            0.000381929567083716
+          ],
+          [
+            342.56787109375,
+            328.647033691406,
+            -0.0233716443181038
+          ],
+          [
+            372.686920166016,
+            331.846069335938,
+            -0.0355912111699581
+          ]
+        ],
+        "rapier_ms": 0.07,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 9600,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38012668,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.32,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1010,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 0,
+        "material_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 0,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_ms": 0.4148,
+        "native_tick": 9840,
+        "positions": [
+          [
+            75.8758850097656,
+            338.490814208984,
+            0.0170930810272694
+          ],
+          [
+            105.005149841309,
+            328.9365234375,
+            -0.63278466463089
+          ],
+          [
+            120.141426086426,
+            328.588653564453,
+            0.666765749454498
+          ],
+          [
+            129.711318969727,
+            336.755065917969,
+            0.217551290988922
+          ],
+          [
+            43.5546455383301,
+            357.015808105469,
+            -6.69013729748258e-7
+          ],
+          [
+            107.56372833252,
+            357.031036376953,
+            0.00000213075236388249
+          ],
+          [
+            485.345611572266,
+            338.490753173828,
+            0.0170809626579285
+          ],
+          [
+            514.474792480469,
+            328.936096191406,
+            -0.632790803909302
+          ],
+          [
+            529.611389160156,
+            328.587738037109,
+            0.666704118251801
+          ],
+          [
+            539.182250976563,
+            336.753112792969,
+            0.217301160097122
+          ],
+          [
+            453.024627685547,
+            357.015655517578,
+            0.00004816011278308
+          ],
+          [
+            517.03369140625,
+            357.031005859375,
+            -0.00000460063438367797
+          ],
+          [
+            700.34765625,
+            343.312225341797,
+            0.0162515044212341
+          ],
+          [
+            703.570678710938,
+            333.367370605469,
+            0.0162706691771746
+          ],
+          [
+            342.64111328125,
+            328.647033691406,
+            -0.0233717076480389
+          ],
+          [
+            372.760162353516,
+            331.846069335938,
+            -0.0355912558734417
+          ]
+        ],
+        "rapier_ms": 0.081,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 10200,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38726248,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.117,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1242,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 232,
+        "material_totals": {
+          "blocked": 23,
+          "collected": 0,
+          "moved": 260,
+          "released": 0,
+          "unsupported": 0
+        },
+        "native_ms": 0.3452,
+        "native_tick": 10440,
+        "positions": [
+          [
+            75.8758087158203,
+            338.490844726563,
+            0.0170934684574604
+          ],
+          [
+            105.005065917969,
+            328.936553955078,
+            -0.632785320281982
+          ],
+          [
+            120.141357421875,
+            328.588653564453,
+            0.666763007640839
+          ],
+          [
+            129.711273193359,
+            336.755035400391,
+            0.217551186680794
+          ],
+          [
+            43.5545654296875,
+            357.015808105469,
+            -7.24638084648177e-7
+          ],
+          [
+            107.56364440918,
+            357.031036376953,
+            0.00000229550391850353
+          ],
+          [
+            485.344970703125,
+            338.49072265625,
+            0.017083715647459
+          ],
+          [
+            514.474792480469,
+            328.93701171875,
+            -0.632687568664551
+          ],
+          [
+            529.61083984375,
+            328.590942382813,
+            0.666911959648132
+          ],
+          [
+            539.179809570313,
+            336.758514404297,
+            0.217602983117104
+          ],
+          [
+            453.02392578125,
+            357.015655517578,
+            0.000056768210924929
+          ],
+          [
+            517.033020019531,
+            357.031005859375,
+            -0.00000310798350255936
+          ],
+          [
+            700.721069335938,
+            343.615020751953,
+            0.0170884095132351
+          ],
+          [
+            703.976379394531,
+            333.672973632813,
+            0.0170993283390999
+          ],
+          [
+            340.623138427734,
+            328.398406982422,
+            -0.0180968437343836
+          ],
+          [
+            370.721740722656,
+            331.765472412109,
+            -0.0291753150522709
+          ]
+        ],
+        "rapier_ms": 0.072,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 10800,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38768728,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.155,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1254,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 23,
+          "collected": 20,
+          "moved": 260,
+          "released": 20,
+          "unsupported": 0
+        },
+        "native_ms": 0.3594,
+        "native_tick": 11040,
+        "positions": [
+          [
+            74.3219375610352,
+            338.493530273438,
+            0.0171024333685637
+          ],
+          [
+            103.507263183594,
+            329.016540527344,
+            -0.623253107070923
+          ],
+          [
+            118.564750671387,
+            328.912963867188,
+            0.690623641014099
+          ],
+          [
+            127.914733886719,
+            337.32568359375,
+            0.249787271022797
+          ],
+          [
+            42.0006828308105,
+            357.015838623047,
+            -0.0000463168034912087
+          ],
+          [
+            106.009666442871,
+            357.031097412109,
+            0.0000420207870774902
+          ],
+          [
+            485.344970703125,
+            338.490783691406,
+            0.0170839000493288
+          ],
+          [
+            514.474731445313,
+            328.936950683594,
+            -0.632696032524109
+          ],
+          [
+            529.610717773438,
+            328.590850830078,
+            0.666911423206329
+          ],
+          [
+            539.1796875,
+            336.758392333984,
+            0.217593893408775
+          ],
+          [
+            453.02392578125,
+            357.015655517578,
+            0.0000550595359527506
+          ],
+          [
+            517.033020019531,
+            357.031005859375,
+            -0.00000487871011500829
+          ],
+          [
+            701.014038085938,
+            343.615020751953,
+            0.0170884057879448
+          ],
+          [
+            704.269348144531,
+            333.672973632813,
+            0.0170990638434887
+          ],
+          [
+            340.971466064453,
+            328.895385742188,
+            -0.0113583412021399
+          ],
+          [
+            371.048889160156,
+            332.458953857422,
+            -0.0232140701264143
+          ]
+        ],
+        "rapier_ms": 0.096,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 11400,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38785256,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.044,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1266,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 23,
+          "collected": 26,
+          "moved": 260,
+          "released": 26,
+          "unsupported": 0
+        },
+        "native_ms": 0.3508,
+        "native_tick": 11640,
+        "positions": [
+          [
+            74.3209533691406,
+            338.490753173828,
+            0.0170768909156322
+          ],
+          [
+            103.44945526123,
+            328.935150146484,
+            -0.632902562618256
+          ],
+          [
+            118.58617401123,
+            328.584899902344,
+            0.666561007499695
+          ],
+          [
+            128.15788269043,
+            336.749206542969,
+            0.217298105359077
+          ],
+          [
+            42.0001335144043,
+            357.015808105469,
+            -0.0000426741353294346
+          ],
+          [
+            106.009086608887,
+            357.031036376953,
+            0.0000418651543441229
+          ],
+          [
+            484.900848388672,
+            338.498779296875,
+            0.0173027347773314
+          ],
+          [
+            514.179748535156,
+            329.157409667969,
+            -0.607162237167358
+          ],
+          [
+            529.116333007813,
+            329.434539794922,
+            0.727120578289032
+          ],
+          [
+            538.121520996094,
+            338.208953857422,
+            0.297664821147919
+          ],
+          [
+            452.575805664063,
+            357.015594482422,
+            0.0000171560877788579
+          ],
+          [
+            516.585021972656,
+            357.031219482422,
+            0.0000317148369504139
+          ],
+          [
+            701.1884765625,
+            343.615020751953,
+            0.0170884057879448
+          ],
+          [
+            704.479675292969,
+            333.672973632813,
+            0.0170997697860003
+          ],
+          [
+            340.915832519531,
+            328.894439697266,
+            -0.0121244098991156
+          ],
+          [
+            370.996978759766,
+            332.432006835938,
+            -0.0243448000401258
+          ]
+        ],
+        "rapier_ms": 0.087,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 12000,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38791148,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.014,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1266,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 23,
+          "collected": 26,
+          "moved": 260,
+          "released": 26,
+          "unsupported": 0
+        },
+        "native_ms": 0.3444,
+        "native_tick": 12240,
+        "positions": [
+          [
+            74.3208160400391,
+            338.490783691406,
+            0.0170778203755617
+          ],
+          [
+            103.449775695801,
+            328.935852050781,
+            -0.632826626300812
+          ],
+          [
+            118.585990905762,
+            328.58740234375,
+            0.666731655597687
+          ],
+          [
+            128.156188964844,
+            336.753448486328,
+            0.217509374022484
+          ],
+          [
+            41.9999809265137,
+            357.015808105469,
+            -0.0000433811292168684
+          ],
+          [
+            106.008941650391,
+            357.031036376953,
+            0.0000439243922301102
+          ],
+          [
+            484.895568847656,
+            338.49072265625,
+            0.0170705430209637
+          ],
+          [
+            514.024658203125,
+            328.935791015625,
+            -0.632799565792084
+          ],
+          [
+            529.161499023438,
+            328.587036132813,
+            0.666655838489532
+          ],
+          [
+            538.732788085938,
+            336.751922607422,
+            0.217256516218185
+          ],
+          [
+            452.574798583984,
+            357.015655517578,
+            0.0000318721322400961
+          ],
+          [
+            516.583801269531,
+            357.031036376953,
+            0.0000224889972741948
+          ],
+          [
+            700.365600585938,
+            344.137390136719,
+            0.0162891801446676
+          ],
+          [
+            703.77392578125,
+            333.407135009766,
+            0.0163002535700798
+          ],
+          [
+            340.663055419922,
+            328.892944335938,
+            -0.013099430128932
+          ],
+          [
+            370.748748779297,
+            332.398010253906,
+            -0.025712039321661
+          ]
+        ],
+        "rapier_ms": 0.071,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 12600,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38959712,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.027,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1509,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 23,
+          "collected": 26,
+          "moved": 631,
+          "released": 26,
+          "unsupported": 0
+        },
+        "native_ms": 0.362,
+        "native_tick": 12840,
+        "positions": [
+          [
+            74.3207855224609,
+            338.490783691406,
+            0.0170773826539516
+          ],
+          [
+            103.449722290039,
+            328.935821533203,
+            -0.632829666137695
+          ],
+          [
+            118.585914611816,
+            328.587371826172,
+            0.666734755039215
+          ],
+          [
+            128.15608215332,
+            336.753448486328,
+            0.217516824603081
+          ],
+          [
+            41.9999580383301,
+            357.015808105469,
+            -0.0000432184169767424
+          ],
+          [
+            106.008911132813,
+            357.031036376953,
+            0.0000432044871558901
+          ],
+          [
+            484.892425537109,
+            338.490753173828,
+            0.0170726142823696
+          ],
+          [
+            514.022155761719,
+            328.936706542969,
+            -0.632696092128754
+          ],
+          [
+            529.158325195313,
+            328.590393066406,
+            0.666883945465088
+          ],
+          [
+            538.727478027344,
+            336.757720947266,
+            0.217588871717453
+          ],
+          [
+            452.571624755859,
+            357.015655517578,
+            0.0000317919948429335
+          ],
+          [
+            516.580627441406,
+            357.031036376953,
+            0.0000206434069696115
+          ],
+          [
+            700.581848144531,
+            344.436309814453,
+            0.0191275756806135
+          ],
+          [
+            704.06494140625,
+            333.714965820313,
+            0.0191370621323586
+          ],
+          [
+            339.083404541016,
+            328.399200439453,
+            -0.0180788077414036
+          ],
+          [
+            369.181945800781,
+            331.766815185547,
+            -0.0291596539318562
+          ]
+        ],
+        "rapier_ms": 0.071,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 13200,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38975372,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.005,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1521,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 23,
+          "collected": 42,
+          "moved": 631,
+          "released": 42,
+          "unsupported": 0
+        },
+        "native_ms": 0.3429,
+        "native_tick": 13440,
+        "positions": [
+          [
+            72.954833984375,
+            338.497619628906,
+            0.0172691736370325
+          ],
+          [
+            102.189628601074,
+            329.0927734375,
+            -0.614830374717712
+          ],
+          [
+            117.186332702637,
+            329.187927246094,
+            0.70953369140625
+          ],
+          [
+            126.359443664551,
+            337.789794921875,
+            0.274603992700577
+          ],
+          [
+            40.6304702758789,
+            357.015838623047,
+            -0.0000508769153384492
+          ],
+          [
+            104.639625549316,
+            357.031219482422,
+            0.0000466592209704686
+          ],
+          [
+            484.889343261719,
+            338.490753173828,
+            0.0170740708708763
+          ],
+          [
+            514.019104003906,
+            328.936798095703,
+            -0.632688403129578
+          ],
+          [
+            529.155212402344,
+            328.590759277344,
+            0.666912019252777
+          ],
+          [
+            538.72412109375,
+            336.758392333984,
+            0.217623710632324
+          ],
+          [
+            452.568542480469,
+            357.015655517578,
+            0.0000393810296372976
+          ],
+          [
+            516.577575683594,
+            357.031036376953,
+            0.0000219606190512422
+          ],
+          [
+            700.728332519531,
+            344.436309814453,
+            0.0191275794059038
+          ],
+          [
+            704.21142578125,
+            333.714965820313,
+            0.0191364288330078
+          ],
+          [
+            338.169647216797,
+            328.894470214844,
+            -0.0121455751359463
+          ],
+          [
+            368.250946044922,
+            332.431182861328,
+            -0.0243940651416779
+          ]
+        ],
+        "rapier_ms": 0.068,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 13800,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38990408,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.016,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1533,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 23,
+          "collected": 50,
+          "moved": 631,
+          "released": 50,
+          "unsupported": 0
+        },
+        "native_ms": 0.3416,
+        "native_tick": 14040,
+        "positions": [
+          [
+            72.9509124755859,
+            338.490814208984,
+            0.0170777440071106
+          ],
+          [
+            102.079528808594,
+            328.935363769531,
+            -0.632884919643402
+          ],
+          [
+            117.216102600098,
+            328.585601806641,
+            0.666607260704041
+          ],
+          [
+            126.787406921387,
+            336.750366210938,
+            0.217349514365196
+          ],
+          [
+            40.630069732666,
+            357.015808105469,
+            -0.0000407346378779039
+          ],
+          [
+            104.639038085938,
+            357.031036376953,
+            0.0000412545959989075
+          ],
+          [
+            484.588958740234,
+            338.465515136719,
+            0.0177830401808023
+          ],
+          [
+            513.883728027344,
+            329.154449462891,
+            -0.604692459106445
+          ],
+          [
+            528.810913085938,
+            329.478118896484,
+            0.731026709079742
+          ],
+          [
+            537.781127929688,
+            338.288208007813,
+            0.301776885986328
+          ],
+          [
+            452.254180908203,
+            357.014770507813,
+            0.0000762279523769394
+          ],
+          [
+            516.263977050781,
+            357.031005859375,
+            0.0000296475773211569
+          ],
+          [
+            700.874816894531,
+            344.436309814453,
+            0.0191275794059038
+          ],
+          [
+            704.35791015625,
+            333.714965820313,
+            0.0191367547959089
+          ],
+          [
+            338.318359375,
+            328.894470214844,
+            -0.0121202589944005
+          ],
+          [
+            368.399475097656,
+            332.432281494141,
+            -0.0243249554187059
+          ]
+        ],
+        "rapier_ms": 0.083,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 14400,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 38995156,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.109,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1533,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 23,
+          "collected": 50,
+          "moved": 631,
+          "released": 50,
+          "unsupported": 0
+        },
+        "native_ms": 0.3461,
+        "native_tick": 14640,
+        "positions": [
+          [
+            72.9506912231445,
+            338.490844726563,
+            0.0170786585658789
+          ],
+          [
+            102.079650878906,
+            328.935913085938,
+            -0.632828116416931
+          ],
+          [
+            117.215850830078,
+            328.587493896484,
+            0.66673481464386
+          ],
+          [
+            126.785995483398,
+            336.753601074219,
+            0.217521294951439
+          ],
+          [
+            40.6298332214355,
+            357.015808105469,
+            -0.0000419830066675786
+          ],
+          [
+            104.638793945313,
+            357.031036376953,
+            0.0000415172507928219
+          ],
+          [
+            484.578704833984,
+            338.48193359375,
+            0.0172290988266468
+          ],
+          [
+            513.710205078125,
+            328.932769775391,
+            -0.632497370243073
+          ],
+          [
+            528.846496582031,
+            328.589324951172,
+            0.667064249515533
+          ],
+          [
+            538.414978027344,
+            336.757598876953,
+            0.21743132174015
+          ],
+          [
+            452.254730224609,
+            357.015441894531,
+            0.0000675128176226281
+          ],
+          [
+            516.263977050781,
+            357.031005859375,
+            0.0000115032480607624
+          ],
+          [
+            700.72216796875,
+            340.857238769531,
+            0.014182198792696
+          ],
+          [
+            704.215454101563,
+            330.911651611328,
+            0.014214982278645
+          ],
+          [
+            338.424682617188,
+            328.894470214844,
+            -0.0121202589944005
+          ],
+          [
+            368.505767822266,
+            332.432281494141,
+            -0.0243242066353559
+          ]
+        ],
+        "rapier_ms": 0.07,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 15000,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 39015152,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.083,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1757,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 99,
+          "collected": 50,
+          "moved": 914,
+          "released": 50,
+          "unsupported": 0
+        },
+        "native_ms": 0.3434,
+        "native_tick": 15240,
+        "positions": [
+          [
+            72.950439453125,
+            338.490814208984,
+            0.0170782878994942
+          ],
+          [
+            102.079399108887,
+            328.935852050781,
+            -0.632826924324036
+          ],
+          [
+            117.215560913086,
+            328.587463378906,
+            0.666740655899048
+          ],
+          [
+            126.785682678223,
+            336.753601074219,
+            0.217518925666809
+          ],
+          [
+            40.6295928955078,
+            357.015808105469,
+            -0.0000416571892856155
+          ],
+          [
+            104.638549804688,
+            357.031036376953,
+            0.000041870338463923
+          ],
+          [
+            484.579986572266,
+            338.481994628906,
+            0.0172335766255856
+          ],
+          [
+            513.712219238281,
+            328.933837890625,
+            -0.632379293441772
+          ],
+          [
+            528.847717285156,
+            328.593170166016,
+            0.667319238185883
+          ],
+          [
+            538.413879394531,
+            336.764190673828,
+            0.217791616916656
+          ],
+          [
+            452.255920410156,
+            357.015441894531,
+            0.0000730423198547214
+          ],
+          [
+            516.26513671875,
+            357.031005859375,
+            0.0000057649563132145
+          ],
+          [
+            700.868896484375,
+            341.151763916016,
+            0.0141653651371598
+          ],
+          [
+            704.333068847656,
+            331.205993652344,
+            0.014198592863977
+          ],
+          [
+            340.419708251953,
+            328.133636474609,
+            0.0156532935798168
+          ],
+          [
+            370.387023925781,
+            332.515777587891,
+            0.00474277278408408
+          ]
+        ],
+        "rapier_ms": 0.072,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 15600,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 39032268,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.028,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1769,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 99,
+          "collected": 57,
+          "moved": 914,
+          "released": 57,
+          "unsupported": 0
+        },
+        "native_ms": 0.3531,
+        "native_tick": 15840,
+        "positions": [
+          [
+            71.3789215087891,
+            338.498657226563,
+            0.0173029582947493
+          ],
+          [
+            100.630081176758,
+            329.117584228516,
+            -0.612005889415741
+          ],
+          [
+            115.603660583496,
+            329.281402587891,
+            0.716226518154144
+          ],
+          [
+            124.712913513184,
+            337.949615478516,
+            0.283504635095596
+          ],
+          [
+            39.0539512634277,
+            357.015808105469,
+            -0.000052294726629043
+          ],
+          [
+            103.063125610352,
+            357.031219482422,
+            0.0000484687079733703
+          ],
+          [
+            484.579895019531,
+            338.482025146484,
+            0.0172292571514845
+          ],
+          [
+            513.711975097656,
+            328.933685302734,
+            -0.632392346858978
+          ],
+          [
+            528.847534179688,
+            328.592803955078,
+            0.66730660200119
+          ],
+          [
+            538.413818359375,
+            336.763702392578,
+            0.217789739370346
+          ],
+          [
+            452.255920410156,
+            357.015441894531,
+            0.0000657364653307013
+          ],
+          [
+            516.26513671875,
+            357.031005859375,
+            0.000012435091775842
+          ],
+          [
+            700.98876953125,
+            341.151763916016,
+            0.01416624058038
+          ],
+          [
+            704.442932128906,
+            331.205841064453,
+            0.0141981169581413
+          ],
+          [
+            340.253112792969,
+            328.646270751953,
+            0.0209843087941408
+          ],
+          [
+            370.200439453125,
+            333.178344726563,
+            0.00884879752993584
+          ]
+        ],
+        "rapier_ms": 0.082,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 16200,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 39047672,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.116,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1781,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 99,
+          "collected": 65,
+          "moved": 914,
+          "released": 65,
+          "unsupported": 0
+        },
+        "native_ms": 0.4278,
+        "native_tick": 16440,
+        "positions": [
+          [
+            71.3743743896484,
+            338.490783691406,
+            0.017077149823308
+          ],
+          [
+            100.502960205078,
+            328.935272216797,
+            -0.632889807224274
+          ],
+          [
+            115.639595031738,
+            328.585357666016,
+            0.666589856147766
+          ],
+          [
+            125.211044311523,
+            336.75,
+            0.217333883047104
+          ],
+          [
+            39.0535507202148,
+            357.015808105469,
+            -0.0000417690207541455
+          ],
+          [
+            103.062507629395,
+            357.031036376953,
+            0.0000417957162426319
+          ],
+          [
+            484.265899658203,
+            338.465423583984,
+            0.01777726970613
+          ],
+          [
+            513.559692382813,
+            329.152923583984,
+            -0.604855835437775
+          ],
+          [
+            528.488037109375,
+            329.472930908203,
+            0.730685591697693
+          ],
+          [
+            537.461547851563,
+            338.279724121094,
+            0.301364809274673
+          ],
+          [
+            451.931243896484,
+            357.014770507813,
+            0.0000666096966597252
+          ],
+          [
+            515.940979003906,
+            357.031005859375,
+            0.0000372828035324346
+          ],
+          [
+            701.036499023438,
+            341.151763916016,
+            0.0141648212447762
+          ],
+          [
+            704.511413574219,
+            331.205841064453,
+            0.0141984885558486
+          ],
+          [
+            340.572570800781,
+            328.646331787109,
+            0.0209859535098076
+          ],
+          [
+            370.519927978516,
+            333.178375244141,
+            0.00884118862450123
+          ]
+        ],
+        "rapier_ms": 0.086,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 16800,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 39053092,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.134,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 1781,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 99,
+          "collected": 65,
+          "moved": 914,
+          "released": 65,
+          "unsupported": 0
+        },
+        "native_ms": 0.4438,
+        "native_tick": 17040,
+        "positions": [
+          [
+            71.3740844726563,
+            338.490783691406,
+            0.0170784723013639
+          ],
+          [
+            100.503044128418,
+            328.935821533203,
+            -0.632827699184418
+          ],
+          [
+            115.639213562012,
+            328.587432861328,
+            0.666739881038666
+          ],
+          [
+            125.209335327148,
+            336.753570556641,
+            0.217517331242561
+          ],
+          [
+            39.0532341003418,
+            357.015808105469,
+            -0.0000419591269746888
+          ],
+          [
+            103.062187194824,
+            357.031036376953,
+            0.0000421353506681044
+          ],
+          [
+            484.255798339844,
+            338.48193359375,
+            0.0172341056168079
+          ],
+          [
+            513.387329101563,
+            328.932861328125,
+            -0.632489681243896
+          ],
+          [
+            528.523681640625,
+            328.589447021484,
+            0.667056024074554
+          ],
+          [
+            538.092224121094,
+            336.757690429688,
+            0.217432826757431
+          ],
+          [
+            451.931701660156,
+            357.015472412109,
+            0.0000748216189094819
+          ],
+          [
+            515.940979003906,
+            357.031005859375,
+            -0.00000394127891922835
+          ],
+          [
+            701.054748535156,
+            341.668090820313,
+            0.0154873197898269
+          ],
+          [
+            705.235534667969,
+            331.735473632813,
+            0.017245389521122
+          ],
+          [
+            340.058868408203,
+            328.646301269531,
+            0.0209843069314957
+          ],
+          [
+            370.006225585938,
+            333.178314208984,
+            0.00884118117392063
+          ]
+        ],
+        "rapier_ms": 0.069,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 17400,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 39074544,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.472,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 2013,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 183,
+          "collected": 65,
+          "moved": 1535,
+          "released": 65,
+          "unsupported": 0
+        },
+        "native_ms": 0.4701,
+        "native_tick": 17640,
+        "positions": [
+          [
+            71.3740081787109,
+            338.490814208984,
+            0.0170782208442688
+          ],
+          [
+            100.502952575684,
+            328.935821533203,
+            -0.632829070091248
+          ],
+          [
+            115.63916015625,
+            328.587371826172,
+            0.666731476783752
+          ],
+          [
+            125.209335327148,
+            336.753448486328,
+            0.217521205544472
+          ],
+          [
+            39.0531692504883,
+            357.015808105469,
+            -0.0000439992872998118
+          ],
+          [
+            103.062118530273,
+            357.031036376953,
+            0.0000443528479081579
+          ],
+          [
+            484.255981445313,
+            338.482025146484,
+            0.017236664891243
+          ],
+          [
+            513.388061523438,
+            328.933776855469,
+            -0.632397472858429
+          ],
+          [
+            528.523559570313,
+            328.592926025391,
+            0.667318820953369
+          ],
+          [
+            538.089782714844,
+            336.763854980469,
+            0.217776417732239
+          ],
+          [
+            451.931823730469,
+            357.015472412109,
+            0.0000748003949411213
+          ],
+          [
+            515.941040039063,
+            357.031005859375,
+            -0.00000276549326372333
+          ],
+          [
+            701.30078125,
+            341.971374511719,
+            0.0156173668801785
+          ],
+          [
+            706.315612792969,
+            332.053863525391,
+            0.0173655226826668
+          ],
+          [
+            336.397552490234,
+            327.17236328125,
+            0.0824266895651817
+          ],
+          [
+            366.0048828125,
+            333.546112060547,
+            0.0717498064041138
+          ]
+        ],
+        "rapier_ms": 0.093,
+        "runtime_children": 1,
+        "unique_rids": 16
+      },
+      {
+        "body_count": 16,
+        "control_ticks": 18000,
+        "fleet_count": 4,
+        "godot_static_memory_bytes": 39091660,
+        "hard_collider_count": 63,
+        "history_count": 600,
+        "joint_count": 15,
+        "last_step_ms": 3.143,
+        "ledger": {
+          "buckets": [
+            {
+              "bucket_id": 0,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 2,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 3,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 4,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 5,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 6,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            },
+            {
+              "bucket_id": 7,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "remaining": 0
+            }
+          ],
+          "held_sand": 0,
+          "native_request_id": 2025,
+          "total_sand": 7051,
+          "world_sand": 7051
+        },
+        "material_history_count": 240,
+        "material_totals": {
+          "blocked": 183,
+          "collected": 68,
+          "moved": 1535,
+          "released": 68,
+          "unsupported": 0
+        },
+        "native_ms": 0.4212,
+        "native_tick": 18240,
+        "positions": [
+          [
+            69.8893127441406,
+            338.500823974609,
+            0.0173969082534313
+          ],
+          [
+            99.1539535522461,
+            329.140533447266,
+            -0.609715402126312
+          ],
+          [
+            114.113739013672,
+            329.353912353516,
+            0.72077089548111
+          ],
+          [
+            123.180290222168,
+            338.066101074219,
+            0.28920778632164
+          ],
+          [
+            37.5625915527344,
+            357.015808105469,
+            -0.0000582385800953489
+          ],
+          [
+            101.57186126709,
+            357.031280517578,
+            0.0000528644850419369
+          ],
+          [
+            484.256439208984,
+            338.482055664063,
+            0.0172377768903971
+          ],
+          [
+            513.388610839844,
+            328.933959960938,
+            -0.632384240627289
+          ],
+          [
+            528.524169921875,
+            328.593231201172,
+            0.667320847511292
+          ],
+          [
+            538.090393066406,
+            336.764190673828,
+            0.217778474092484
+          ],
+          [
+            451.932250976563,
+            357.015472412109,
+            0.0000763632342568599
+          ],
+          [
+            515.941528320313,
+            357.031005859375,
+            -0.00000521265474162647
+          ],
+          [
+            701.427978515625,
+            341.971374511719,
+            0.0156173855066299
+          ],
+          [
+            707.306274414063,
+            332.069122314453,
+            0.017358023673296
+          ],
+          [
+            340.988128662109,
+            328.825012207031,
+            0.0283852964639664
+          ],
+          [
+            370.998016357422,
+            333.320220947266,
+            -0.0160496942698956
+          ]
+        ],
+        "rapier_ms": 0.096,
+        "runtime_children": 1,
+        "unique_rids": 16
+      }
+    ],
+    "checks": 400,
+    "controlled_ticks": 18000,
+    "deliberate_payload_release_control_tick": 1980,
+    "extent": [
+      1024,
+      512
+    ],
+    "failures": [],
+    "material_full_canvas_scans": 33,
+    "memory": {
+      "delta_bytes": 3171744,
+      "first_bytes": 35919916,
+      "last_bytes": 39091660,
+      "maximum_bytes": 39091660,
+      "minimum_bytes": 35919916,
+      "performance_pass_threshold": null,
+      "samples": 31,
+      "scope": "Godot tracked static allocations; excludes complete native allocator, process RSS and GPU"
+    },
+    "midpoint": {
+      "body_count": 16,
+      "cargo_tuples_equal": true,
+      "fleet_count": 4,
+      "native_bytes": 3814692,
+      "native_bytes_equal": true,
+      "native_request_id": 1010,
+      "native_tick": 9240,
+      "retired_body_count": 16,
+      "save_and_reopen_ms": 168.174,
+      "saved_payload_bytes": 3829944,
+      "saved_sha256": "a5e1718c212b3e5dc41a6352daef50338978d4d7de60adab7ce5da0f18e8b9e3"
+    },
+    "owner_physically_qualified": false,
+    "population": [
+      "excavator",
+      "excavator",
+      "mammoth",
+      "terraformer"
+    ],
+    "render_fps": null,
+    "requested_controlled_ticks": 18000,
+    "schema": 1,
+    "scope": "actual production runtime; all machines remain physical while parked or offscreen; rendering excluded",
+    "semantic_ticks": 18240,
+    "step_time": {
+      "maximum_ms": 7.134,
+      "p50_ms": 3.06,
+      "p95_ms": 3.289,
+      "p99_ms": 3.52,
+      "samples": 18000,
+      "semantic_steps_per_measured_step_second": 325.352191035529,
+      "total_measured_step_ms": 55324.6619999997
+    },
+    "transfer_events": {
+      "collected": 200,
+      "moved": 3884,
+      "released": 200
+    },
+    "vehicle_selection_order": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "wall_seconds": 59.03267,
+    "warmup_ticks": 240,
+    "world_and_all_bank_sand_baseline": 7051
+  },
+  "windows_external_process_observation": {
+    "name": "pixeltanks_longrun",
+    "status": "passed",
+    "seconds": 59.824,
+    "resources": {
+      "available": true,
+      "scope": "sampled_descendant_processes",
+      "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+      "peak_rss_bytes": 182611968,
+      "working_set_bytes": 107900928,
+      "cpu_seconds": 59.8125,
+      "samples": 583,
+      "process_count": 2,
+      "process_history_cap": 256,
+      "engine_child_observed": true,
+      "processes": [
+        {
+          "pid": 6184,
+          "created": 134405621035781010,
+          "cpu_seconds": 0,
+          "peak_working_set_bytes": 4935680,
+          "working_set_bytes": 4894720,
+          "peak_commit_bytes": 1265664,
+          "name": "Godot_v4.7-stable_win64_console.exe"
+        },
+        {
+          "pid": 1508,
+          "created": 134405621035838110,
+          "cpu_seconds": 59.8125,
+          "peak_working_set_bytes": 231239680,
+          "working_set_bytes": 103006208,
+          "peak_commit_bytes": 193544192,
+          "name": "Godot_v4.7-stable_win64.exe"
+        }
+      ],
+      "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+    },
+    "completion_error": null
+  },
+  "source7_windows_worker_comparison": {
+    "checks": 27,
+    "default_workers": 1,
+    "failures": [
+      "reopen preserves worker budget and exact native physical state",
+      "reopen preserves worker budget and exact native physical state"
+    ],
+    "owner_physically_qualified": false,
+    "rows": [
+      {
+        "distance": 243.653411865234,
+        "extent": "8192 wide x1024 high",
+        "final_native_hash": "4991ac69bf92c6ef",
+        "initial_native_hash": "3ad072d2fc5636c2",
+        "measured_ticks": 480,
+        "native_active_blocks": 56,
+        "native_parallel_phases": 0,
+        "native_scanned_cells": 31978,
+        "native_scheduler_jobs": 56,
+        "native_time": {
+          "maximum_ms": 11.1911,
+          "mean_ms": 8.02949208333333,
+          "p50_ms": 8.0121,
+          "p95_ms": 8.3345,
+          "p99_ms": 8.7234,
+          "samples": 480,
+          "total_ms": 3854.1562
+        },
+        "position": "(327.6534, 703.2538)",
+        "scope": "matched actual runtime, no rendering; fixed1or4 native workers; no owner-hardware speed claim",
+        "seconds": 4.431168,
+        "semantic_steps_per_second": 108.323584210754,
+        "step_time": {
+          "maximum_ms": 13.748,
+          "mean_ms": 9.10772500000001,
+          "p50_ms": 8.969,
+          "p95_ms": 10.35,
+          "p99_ms": 10.605,
+          "samples": 480,
+          "total_ms": 4371.708
+        },
+        "workers": 1
+      },
+      {
+        "distance": 243.653411865234,
+        "extent": "8192 wide x1024 high",
+        "final_native_hash": "4991ac69bf92c6ef",
+        "initial_native_hash": "3ad072d2fc5636c2",
+        "measured_ticks": 480,
+        "native_active_blocks": 56,
+        "native_parallel_phases": 4,
+        "native_scanned_cells": 31978,
+        "native_scheduler_jobs": 56,
+        "native_time": {
+          "maximum_ms": 7.6896,
+          "mean_ms": 4.903969375,
+          "p50_ms": 4.8287,
+          "p95_ms": 5.5358,
+          "p99_ms": 5.7154,
+          "samples": 480,
+          "total_ms": 2353.9053
+        },
+        "position": "(327.6534, 703.2538)",
+        "scope": "matched actual runtime, no rendering; fixed1or4 native workers; no owner-hardware speed claim",
+        "seconds": 2.887848,
+        "semantic_steps_per_second": 166.21373424086,
+        "step_time": {
+          "maximum_ms": 9.76,
+          "mean_ms": 5.90801041666668,
+          "p50_ms": 5.805,
+          "p95_ms": 7.059,
+          "p99_ms": 7.648,
+          "samples": 480,
+          "total_ms": 2835.845
+        },
+        "workers": 4
+      }
+    ],
+    "schema": 1,
+    "scope": "bounded source-bound worker comparison and continuation; no performance acceptance threshold",
+    "semantic_ticks": 1380,
+    "wall_seconds": 14.089909
+  }
 }

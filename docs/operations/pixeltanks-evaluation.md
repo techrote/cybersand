@@ -123,8 +123,7 @@ automatic bridge placement are not implemented.
 | K — Physics Lab | Parameters, overlays, telemetry, experiments and logs |
 
 Middle-drag pans. The strip map inspects distant regions. Camera position does not
-disable offscreen simulation. Large-world construction and short automated runs
-are distinct from qualification of full-world traversal.
+disable offscreen simulation. Large-world construction and automated initial-route runs are distinct from qualification of full-world traversal. The 7,200-tick unassisted drives stop near x=1,480 at the Traverse's first eight-cell hard block and near x=977 at the Ascent's steeper grade transition. Bodies remain finite and supported. Loading, ride height, winching and terrain engineering are available for owner experiments; successful full-route recovery is not yet established.
 
 ## Physics Lab
 

@@ -1,11 +1,49 @@
 # PixelTanks terrain, custody and observer review
 
-This review concerns the native/material slice executed at
+This review began with the native/material slice executed at
 [797d72b4341bec2b1a8e122191d004664a9aba5e](https://github.com/techrote/cybersand/commit/797d72b4341bec2b1a8e122191d004664a9aba5e).
 It supports PIXELTANKS-GENESIS-001, epic #817 and Draft PR #818. It does not
 qualify unexecuted later source or replace owner physical Windows evaluation.
 
-## Evidence and disposition
+
+## Final executed checkpoint
+
+The final reviewed native/material checkpoint,
+[0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8](https://github.com/techrote/cybersand/commit/0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8),
+passes its [native](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142324160122),
+[Linux](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142324160507)
+and [Windows application/sealing](https://github.com/techrote/cybersand/actions/runs/46553340580/job/142336135941)
+gates. The earlier source797/source7 failures below remain historical evidence.
+The [final record](../../evidence/pixeltanks/genesis-terrain-final-0d33fd5.json)
+retains the exact source, test blobs, conservation checkpoints, worker comparisons
+and platform-specific results.
+
+Both platforms pass 123 terrain-binding checks, 400 longrun checks over 18,240
+actual ticks, 74 loaded-fleet custody checks, 81 loading/rut checks and 29 worker-
+continuation checks. The native release and sanitizer suites each pass 4,328
+assertions, alongside 192 retained core tests and 117 pure hydro checks.
+
+The longrun retains every grain in its own initial ledger: 7,058 Sand on Linux,
+7,051 on Windows. Collection/release events are 196/196 and 200/200; relocation
+events are 5,187 and 3,884. All 31 checkpoints, bounded histories, deliberate
+15-to-16 body transition, midpoint native/cargo equality and teardown pass.
+Separate loaded-fleet trials cover nonempty bucket continuation.
+
+Both worker budgets preserve the full 50,455,172-byte horizontal-world CYPS
+payload and cargo on reopen. Matching-phase live hashes and chassis poses are
+also equal. This repairs the source7 test's comparison of different transient-
+occupancy phases without dropping serialized native authority from the gate.
+Both principal world geometries reconstruct complete saves and continue with
+a remote machine; their extended ordinary drives still stall before completing
+the routes. The Ascent test does not separately assert whole-world byte equality.
+
+No native material-custody, observer, bounded-query or worker-equivalence defect
+remains in this executed scope. Tool momentum/cutting energy, calibrated soils,
+total fluid/rigid momentum, complete routes and owner physical qualification
+remain explicit limitations. Evaluator extraction is tracked separately by the
+programme. Draft/HOLD still applies.
+
+## Historical evidence and disposition
 
 [Native job 142265942473](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142265942473)
 passes 4,328 focused terrain assertions in both release and ASan/UBSan, 192
@@ -130,3 +168,10 @@ workload with 196 collect events, 196 releases and 5,187 relocations while
 preserving 7,058 Sand cells. Its only broader Linux failures are the two
 worker-reopen hash-phase comparisons described above. Physical Windows
 evaluation remains separate.
+
+The same source7 longrun passes all 400 assertions on hosted Windows: 18,240
+ticks, 200 collected/released cells, 3,884 relocation events and exactly 7,051
+Sand cells retained. Platform-specific fixture poses explain the differing
+ledger baseline. Native/cargo bytes, body ownership and teardown remain exact
+within each run. Windows repeats only the worker-reopen hash-phase assertion
+failures outside this passing material workload; package sealing is skipped.

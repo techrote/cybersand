@@ -63,7 +63,7 @@ experimental vehicle even when its automated course passes.
 
 Use 1920×1080 and record both **rendered FPS** and **semantic steps/s**. They
 measure different work. Record the canvas, architecture, machine count, equipment,
-material activity and whether the camera is moving. A quiet compact laboratory
+material activity, selected native worker budget and whether the camera is moving. Compare one and four workers in separately rebuilt copies of the same environment; changing the control rebuilds the world, so save changes first. A quiet compact laboratory
 does not establish large-world fleet performance.
 
 Observe at least a few minutes of normal driving and equipment use. Note pauses,
