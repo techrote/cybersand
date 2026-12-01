@@ -415,6 +415,35 @@ class OriginalEvidenceReplayTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "artifact changed"):
                 evidence_report.read_summary(path, SOURCE, TREE)
 
+    def test_original_json_bytes_inventory_and_bounds(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = self.write_evidence(root)
+            name = runner.HEADLESS[0]
+            payload = b'{"scope":"tooling fixture, not native evidence","count":3}'
+            document = root / name / "metrics.json"
+            document.write_bytes(payload)
+            value = json.loads(path.read_text())
+            value["cases"][0]["artifacts_sha256"][document.name] = digest(payload)
+            path.write_text(json.dumps(value), encoding="utf-8")
+            report, _ = evidence_report.read_summary(path, SOURCE, TREE)
+            selector = name + "/" + document.name
+            records = evidence_report.json_records(path, report, [selector])
+            self.assertEqual(records[0]["utf8"].encode("utf-8"), payload)
+            self.assertEqual(records[0]["sha256"], digest(payload))
+            self.assertEqual(records[0]["source_commit"], SOURCE)
+            for selection in ([selector, selector], ["missing/metrics.json"],
+                              [name + "/../outside.json"], [name + "/not-recorded.json"],
+                              [name + "/process.log"]):
+                with self.assertRaises(ValueError):
+                    evidence_report.json_records(path, report, selection)
+            with patch.object(evidence_report, "MAX_JSON_BYTES", 4):
+                with self.assertRaisesRegex(ValueError, "bounded"):
+                    evidence_report.json_records(path, report, [selector])
+            document.write_bytes(payload + b" ")
+            with self.assertRaisesRegex(ValueError, "JSON changed"):
+                evidence_report.json_records(path, report, [selector])
+
     def test_original_frame_bytes_identity_and_bounds(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

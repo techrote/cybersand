@@ -19,6 +19,8 @@ MAX_SUMMARY_BYTES = 8 * 1024 * 1024
 MAX_LOG_BYTES = 2 * 1024 * 1024
 MAX_FRAME_BYTES = 2 * 1024 * 1024
 MAX_FRAMES = 8
+MAX_JSON_BYTES = 2 * 1024 * 1024
+MAX_JSON_FILES = 8
 
 
 def digest(data: bytes) -> str:
@@ -166,12 +168,39 @@ def frame_records(path: Path, report: dict, cases: list[str], limit: int,
     return results
 
 
+def json_records(path: Path, report: dict, files: list[str]) -> list[dict]:
+    if len(files) > MAX_JSON_FILES or len(set(files)) != len(files):
+        raise ValueError("Original JSON selection exceeds its bound or repeats a file")
+    inventory = {case["name"]: case for case in report["cases"]}
+    result = []
+    for item in files:
+        name, separator, relative = item.partition("/")
+        if not separator or name not in inventory:
+            raise ValueError("Requested JSON case did not execute")
+        target = contained(contained(path.parent, name), relative)
+        expected = inventory[name]["artifacts_sha256"].get(relative)
+        if not relative.endswith(".json") or expected is None:
+            raise ValueError("Original JSON was not recorded in the campaign")
+        raw = bounded_read(target, MAX_JSON_BYTES)
+        if digest(raw) != expected:
+            raise ValueError("Original JSON changed after campaign verification")
+        original = raw.decode("utf-8")
+        json.loads(original)
+        result.append({"case": name, "file": relative, "sha256": expected,
+                       "source_commit": report["source"]["commit"],
+                       "platform": report["platform"], "graphical": report["graphical"],
+                       "utf8": original})
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary", type=Path, action="append", required=True)
     parser.add_argument("--source", required=True)
     parser.add_argument("--tree", required=True, help="Expected tree resolved independently from the selected Git source")
     parser.add_argument("--include-logs", action="store_true")
+    parser.add_argument("--json-file", action="append", default=[],
+                        help="Exact recorded case/relative.json, at most eight bounded original files")
     parser.add_argument("--frame-case", action="append", default=[])
     parser.add_argument("--frame-limit", type=int, default=0)
     parser.add_argument("--frame-file", action="append", default=[],
@@ -187,6 +216,8 @@ def main() -> None:
         if args.include_logs:
             for log in logs:
                 print("WORKFLOW_ORIGINAL_LOG " + json.dumps(log, sort_keys=True), flush=True)
+        for original in json_records(path, report, args.json_file):
+            print("WORKFLOW_ORIGINAL_JSON " + json.dumps(original, sort_keys=True), flush=True)
         for frame in frame_records(path, report, args.frame_case, args.frame_limit, args.frame_file):
             print("WORKFLOW_ORIGINAL_FRAME " + json.dumps(frame, sort_keys=True), flush=True)
 

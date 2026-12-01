@@ -107,7 +107,7 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then
             extra=(--include-logs --frame-limit 8 --frame-file test_art_workflow_extension/02-art-finite-plan-review.png --frame-file test_art_workflow_extension/03-art-finite-plan-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png)
           fi
-          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}"
+          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json
       - name: Checkout pristine packaging source
         if: runner.os == 'Windows'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -253,7 +253,7 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then
             extra=(--include-logs --frame-limit 8 --frame-file test_art_workflow_extension/02-art-finite-plan-review.png --frame-file test_art_workflow_extension/03-art-finite-plan-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png)
           fi
-          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}"
+          python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json
       - name: Checkout pristine packaging source
         if: runner.os == 'Windows'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -358,7 +358,7 @@ jobs:
         shell: pwsh
         run: |
           Set-Location $env:PACKAGE
-          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/headless/summary.json" --summary "$env:EVIDENCE/displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --include-logs --frame-limit 8 --frame-file test_art_workflow_extension/02-art-finite-plan-review.png --frame-file test_art_workflow_extension/03-art-finite-plan-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png
+          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/headless/summary.json" --summary "$env:EVIDENCE/displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --json-file test_architecture_assembly_workflow/architecture-assembly-workflow.json --json-file test_architecture_workflow_003/architecture-workflow-003.json --include-logs --frame-limit 8 --frame-file test_art_workflow_extension/02-art-finite-plan-review.png --frame-file test_art_workflow_extension/03-art-finite-plan-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png
           if ($LASTEXITCODE -ne 0) { throw 'Independent original evidence replay failed' }
       - name: Retain independent original receipts and screenshots
         if: always()
