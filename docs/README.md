@@ -10,6 +10,10 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## Cellular terramechanics laboratory · Research / Draft-HOLD
+
+[TERRAMECHANICS-LAB-001 contact, material and bounded-work contract](systems/terramechanics-lab.md) and [native specimen/evaluation guide](operations/terramechanics-lab-evaluation.md) cover ground pressure, conservative ruts/berms, slip, compaction and local recovery. This opt-in native laboratory changes no production defaults and is not a vehicle or physically accepted Windows feature.
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Persistent authored areas · GEN-006

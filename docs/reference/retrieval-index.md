@@ -10,6 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Cellular ground pressure, ruts and compaction
+
+Use the [terramechanics contact/material contract](../systems/terramechanics-lab.md) for units, existing-material aliases, exact relocation accounting, bounded active history, recovery and TRACK-LAB/MACHINERY-LAB seams. The [evaluation guide](../operations/terramechanics-lab-evaluation.md) owns source-bound specimens and cloud qualification; physical Windows acceptance remains unavailable. [Focused questions](retrieval-questions-terramechanics.json) are additive development checks.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)
