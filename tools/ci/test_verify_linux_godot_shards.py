@@ -94,6 +94,25 @@ class LinuxCoverageTests(unittest.TestCase):
     def verify(self):
         return subject.verify(self.root, **self.options)
 
+    def test_selected_mixed_attempt_reports_keep_strict_source_and_artifact_binding(self):
+        receipt = {"shards": {}}
+        for index, path in enumerate(self.reports):
+            attempt = "1" if index == 0 else "2"
+            name = f"linux-godot-shard-{index}-123-{attempt}"
+            self.change(lambda report: report["identity"].update(run_attempt=attempt), index)
+            destination = self.root / name
+            path.parent.rename(destination)
+            self.reports[index] = destination / path.name
+            receipt["shards"][str(index)] = {"name": name, "producer_attempt": attempt}
+        self.options.update(attempt="2", custody=receipt)
+        self.assertEqual(self.verify()["case_count"], 2)
+        self.change(lambda report: report["identity"].update(run_attempt="2"), 0)
+        with self.assertRaisesRegex(ValueError, "run_attempt"):
+            self.verify()
+        self.change(lambda report: report["identity"].update(run_attempt="1", source_sha="f" * 40), 0)
+        with self.assertRaisesRegex(ValueError, "source_sha"):
+            self.verify()
+
     def test_stock_submission_exact_linux_receipt_command_and_watchdog(self):
         name = "test_workbench_presentation_submission"
         case = runner.Case(name, ("--script", "res://tests/" + name + ".gd"), 1200, 1, True)

@@ -1,6 +1,5 @@
 """Exercise actual workflow selectors and bounded download retry behavior."""
 
-from fnmatch import fnmatchcase
 import os
 from pathlib import Path
 import re
@@ -15,6 +14,7 @@ import threading
 import unittest
 
 import execution_policy
+import godot_attempt_custody as custody
 
 
 SOURCE = (execution_policy.ROOT / ".github/workflows/gdextension.yml").read_text(encoding="utf-8")
@@ -33,79 +33,117 @@ def workflow_steps():
             yield job[1], step[1], body
 
 
-def artifact_steps():
-    result = []
-    for job, label, body in workflow_steps():
-        action = re.search(r"^        uses: actions/(upload|download)-artifact@", body, re.M)
-        if action:
-            selector = re.search(r"^          (name|pattern): (.+)$", body, re.M)
-            if not selector:
-                raise ValueError(f"Artifact action has no explicit selector: {job}/{label}")
-            result.append({"job": job, "label": label, "action": action[1],
-                           "field": selector[1], "template": selector[2].strip("'\"")})
-    return result
-
-
-def expand(template, attempt, shard=11):
-    values = {"github.run_id": RUN_ID, "github.run_attempt": str(attempt), "matrix.shard": str(shard)}
-    return re.sub(r"\$\{\{\s*(.*?)\s*\}\}", lambda match: values[match[1]], template)
-
-
-def latest_then_match(rows, selector):
-    # Model the pinned artifact client's ordering, including the observed bad
-    # ordering across attempts. The workflow must not depend on increasing IDs.
-    latest = {}
-    for row in sorted(rows, key=lambda row: row["id"], reverse=True):
-        latest.setdefault(row["name"], row)
-    return [row for name, row in latest.items() if fnmatchcase(name, selector)]
-
-
 class ArtifactAttemptTests(unittest.TestCase):
-    def test_observed_reversed_ids_reproduce_old_bug_and_current_scope_is_exact(self):
-        steps = artifact_steps()
-        producer = next(row for row in steps if row["job"] == "linux-regression" and row["action"] == "upload")
-        consumer = next(row for row in steps if row["job"] == "linux-regression-gate" and row["field"] == "pattern")
-        for legacy in (True, False):
-            upload, download = producer["template"], consumer["template"]
-            if legacy:
-                upload = upload.replace("-${{ github.run_attempt }}", "")
-                download = download.replace("-${{ github.run_attempt }}", "")
-            rows = [{"id": artifact_id, "name": expand(upload, attempt), "attempt": attempt}
-                    for artifact_id, attempt in ((OLD_ID, 1), (CURRENT_ID, 2))]
-            selected = latest_then_match(rows, expand(download, 2))
-            self.assertEqual(len(selected), 1)
-            self.assertEqual(selected[0]["id"], OLD_ID if legacy else CURRENT_ID)
-            self.assertEqual(selected[0]["attempt"], 1 if legacy else 2)
+    def setUp(self):
+        self.jobs = []
+        self.artifacts = []
+        self.source = "a" * 40
+        self.head = "b" * 40  # API PR head is not the checked-out merge source.
+        self.count = 3
+        self.add("complete execution budgets", "godot-execution-plan", 1, 101)
+        self.add("linux build x86_64", "linux-runtime", 1, 102)
+        self.add("windows x86_64", "native-candidate-windows", 1, 103)
+        for platform, prefix in (("linux", "linux-godot-shard"), ("windows", "windows-godot-headless")):
+            for index in range(self.count):
+                self.add(f"{platform} regression shard {index}", f"{prefix}-{index}", 1,
+                         200 + index + (10 if platform == "windows" else 0),
+                         conclusion="failure" if index == 1 else "success")
 
-    def test_every_producer_and_consumer_isolated_from_previous_attempt(self):
-        steps = artifact_steps()
-        rows = []
-        for producer in (row for row in steps if row["action"] == "upload"):
-            for shard in ([0, 11] if "matrix.shard" in producer["template"] else [0]):
-                old_name, current_name = (expand(producer["template"], attempt, shard) for attempt in (1, 2))
-                self.assertNotEqual(old_name, current_name, producer["label"])
-                for attempt, name in ((1, old_name), (2, current_name)):
-                    rows.append({"id": (20_000_000_000 if attempt == 1 else 10_000_000_000) + len(rows),
-                                 "name": name, "attempt": attempt, "producer": producer["job"]})
-        self.assertEqual(len({row["name"] for row in rows}), len(rows))
-        for consumer in (row for row in steps if row["action"] == "download"):
-            with self.subTest(job=consumer["job"], step=consumer["label"]):
-                selector = expand(consumer["template"], 2)
-                expected = [row for row in rows if row["attempt"] == 2 and fnmatchcase(row["name"], selector)]
-                selected = latest_then_match(rows, selector)
-                self.assertTrue(expected, "Consumer must match an actual current-attempt producer")
-                self.assertEqual({row["id"] for row in selected}, {row["id"] for row in expected})
-                self.assertTrue(all(row["attempt"] == 2 for row in selected))
-                if consumer["label"] == "Fetch existing per-platform Godot test evidence":
-                    self.assertEqual({row["producer"] for row in selected}, {"linux-regression", "windows-regression"})
+    def add(self, name, prefix, attempt, artifact_id, conclusion="success", artifact=True):
+        job = {"name": name, "id": 1000 + len(self.jobs), "run_id": int(RUN_ID),
+               "run_attempt": attempt, "head_sha": self.head, "status": "completed",
+               "conclusion": conclusion, "runner_name": f"runner-{len(self.jobs)}",
+               "started_at": f"2026-12-0{attempt}T00:00:00Z",
+               "completed_at": f"2026-12-0{attempt}T00:01:00Z"}
+        self.jobs.append(job)
+        if artifact:
+            self.artifacts.append({"id": artifact_id, "name": f"{prefix}-{RUN_ID}-{attempt}",
+                "expired": False, "size_in_bytes": 50, "workflow_run": {"id": int(RUN_ID), "head_sha": self.head}})
+        return job
 
-    def test_missing_current_artifact_never_falls_back_to_an_older_attempt(self):
-        steps = artifact_steps()
-        old_rows = [{"id": OLD_ID + index, "name": expand(row["template"], 1)}
-                    for index, row in enumerate(steps) if row["action"] == "upload"]
-        for consumer in (row for row in steps if row["action"] == "download"):
-            with self.subTest(step=consumer["label"]):
-                self.assertEqual(latest_then_match(old_rows, expand(consumer["template"], 2)), [])
+    def retained(self, attempt=2):
+        for job in list(self.jobs):
+            if job["run_attempt"] == 1 and job["conclusion"] == "success":
+                self.jobs.append({**job, "id": 1000 + len(self.jobs), "run_attempt": attempt})
+
+    def select(self, platform="linux", attempt=2):
+        return custody.select_coverage(self.jobs, self.artifacts, platform=platform,
+                run_id=RUN_ID, attempt=attempt, source=self.source, shard_count=self.count)
+
+    def test_partial_rerun_reconstructs_actual_producers_and_mixed_shards(self):
+        self.retained()
+        self.add("linux regression shard 1", "linux-godot-shard-1", 2, 50)
+        self.add("windows regression shard 1", "windows-godot-headless-1", 2, 51)
+        for platform in ("linux", "windows"):
+            with self.subTest(platform=platform):
+                result = self.select(platform)
+                self.assertEqual(result["runtime"]["producer_attempt"], "1")
+                self.assertEqual(result["plan"]["producer_attempt"], "1")
+                self.assertEqual([result["shards"][str(i)]["producer_attempt"] for i in range(3)], ["1", "2", "1"])
+                self.assertLess(result["shards"]["1"]["artifact_id"], 201)
+        self.assertTrue(any(row["name"] == f"linux-godot-shard-1-{RUN_ID}-1" for row in self.artifacts))
+
+    def test_failed_latest_execution_cannot_be_replaced_with_old_success(self):
+        self.add("linux regression shard 1", "linux-godot-shard-1", 2, 50)
+        self.add("linux regression shard 1", "linux-godot-shard-1", 3, 49, conclusion="failure", artifact=False)
+        with self.assertRaisesRegex(ValueError, "not successful"):
+            self.select(attempt=3)
+
+    def test_missing_latest_artifact_never_falls_back(self):
+        self.retained()
+        self.add("linux regression shard 1", "linux-godot-shard-1", 2, 50, artifact=False)
+        with self.assertRaisesRegex(ValueError, "Missing or ambiguous artifact"):
+            self.select()
+
+    def test_missing_expired_wrong_run_wrong_head_and_duplicate_are_rejected(self):
+        self.retained()
+        self.add("linux regression shard 1", "linux-godot-shard-1", 2, 50)
+        original = dict(self.artifacts[-1])
+        for change in ({"expired": True}, {"workflow_run": {"id": 1, "head_sha": self.head}},
+                       {"workflow_run": {"id": int(RUN_ID), "head_sha": "c" * 40}}):
+            with self.subTest(change=change):
+                self.artifacts[-1] = {**original, **change}
+                with self.assertRaisesRegex(ValueError, "Unavailable or foreign"):
+                    self.select()
+        self.artifacts[-1] = original
+        self.artifacts.append({**original, "id": 99})
+        with self.assertRaisesRegex(ValueError, "Missing or ambiguous"):
+            self.select()
+
+    def test_full_rerun_selects_only_new_executions_even_with_lower_ids(self):
+        self.add("complete execution budgets", "godot-execution-plan", 2, 10)
+        self.add("linux build x86_64", "linux-runtime", 2, 11)
+        for index in range(3):
+            self.add(f"linux regression shard {index}", f"linux-godot-shard-{index}", 2, 20 + index)
+        result = self.select()
+        self.assertTrue(all(row["producer_attempt"] == "2" for row in
+                        [result["runtime"], result["plan"], *result["shards"].values()]))
+
+    def test_first_attempt_requires_every_shard(self):
+        self.jobs = [job for job in self.jobs if job["name"] != "linux regression shard 1"]
+        with self.assertRaisesRegex(ValueError, "job matrix"):
+            self.select(attempt=1)
+
+    def test_workflow_keeps_immutable_uploads_and_uses_explicit_custody(self):
+        downloads = []
+        for job, label, body in workflow_steps():
+            if "uses: actions/upload-artifact@" in body:
+                self.assertIn("github.run_attempt", body, label)
+                self.assertNotIn("overwrite: true", body, label)
+            if "uses: actions/download-artifact@" in body:
+                downloads.append((job, label))
+                self.assertIn("github-token: ", body, label)
+                if job == "physical-timing":
+                    self.assertIn("github.run_id }}-*", body, label)
+                    self.assertNotIn("github.run_attempt", body, label)
+                else:
+                    self.assertIn("artifact-ids: ", body, label)
+                    self.assertIn(" || '0'", body, label)
+                    self.assertNotIn("          pattern:", body, label)
+        self.assertEqual(len(downloads), 12)
+        self.assertIn("needs.windows-build.outputs.producer_attempt", SOURCE)
+        self.assertEqual(SOURCE.count("--custody build/"), 2)
+        self.assertEqual(SOURCE.count("godot_attempt_custody.py --platform"), 2)
 
 
 class ResetHandler(socketserver.BaseRequestHandler):
