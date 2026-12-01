@@ -1,0 +1,382 @@
+{
+  "schema": "cybersand-workflow-003-extension-prior-attempts-v1",
+  "programme": "ART-WORKBENCH-WORKFLOW-003",
+  "date": "2026-12-01",
+  "status": "Historical failed and cancelled extension attempts; none qualifies the final evaluator",
+  "records": [
+    {
+      "source_commit": "2214b9737a99dfe4fdaf1d5a655f755bca571878",
+      "source_tree": "1de159ea97b7f5701a8ae7e5bcfdbaf22472315d",
+      "run_id": 46564444710,
+      "job_id": 142361004447,
+      "platform": "linux",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46564444710",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46564444710/job/142361004447",
+      "original_job_log_utf8_sha256": "6e6ded6b5a147adbf0229adc6d960479ee2698185ac933003c81e0b00c81bd25",
+      "positive_case_records": 29,
+      "failed_controls": [
+        {
+          "case": "test_art_workflow_mode_comparison",
+          "reason": "New mode callback parser error and three Architecture stale-suggestion/history recovery assertions; corrected without removing their guards.",
+          "correction": null
+        },
+        {
+          "case": "test_architecture_assembly_workflow",
+          "reason": "New mode callback parser error and three Architecture stale-suggestion/history recovery assertions; corrected without removing their guards.",
+          "correction": null
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "Failed candidate; no displayed or extracted qualification. Original failure tails retained from complete GitHub job log."
+    },
+    {
+      "source_commit": "2214b9737a99dfe4fdaf1d5a655f755bca571878",
+      "source_tree": "1de159ea97b7f5701a8ae7e5bcfdbaf22472315d",
+      "run_id": 46564444710,
+      "job_id": 142361004805,
+      "platform": "windows",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46564444710",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46564444710/job/142361004805",
+      "original_job_log_utf8_sha256": "c2e197adce7c1a8b97c4af3a1cec6732657e2d5a0a58fc4a164a0f6203e6793d",
+      "positive_case_records": 29,
+      "failed_controls": [
+        {
+          "case": "test_art_workflow_mode_comparison",
+          "reason": "New mode callback parser error and three Architecture stale-suggestion/history recovery assertions; corrected without removing their guards.",
+          "correction": null
+        },
+        {
+          "case": "test_architecture_assembly_workflow",
+          "reason": "New mode callback parser error and three Architecture stale-suggestion/history recovery assertions; corrected without removing their guards.",
+          "correction": null
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "Failed candidate; no displayed or extracted qualification."
+    },
+    {
+      "source_commit": "ea2e6fcb77b8e405667822bf98f7485d85add2d5",
+      "source_tree": "9154fc72044ee82d1726169f3ac05f78607fa7c0",
+      "run_id": 46567035998,
+      "job_id": 142368489763,
+      "platform": "linux",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46567035998",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46567035998/job/142368489763",
+      "original_job_log_utf8_sha256": "56988ca1687b59de63fd2105ab8fa7e7e5222e4c47962f55095e732e2f20a8c7",
+      "positive_case_records": 29,
+      "failed_controls": [
+        {
+          "case": "test_architecture_workflow_003",
+          "reason": "Incorrect retained Architecture history next action, two new fixture type errors, and Windows delayed Art stale-status publication after correctly refused native continuation.",
+          "correction": null
+        },
+        {
+          "case": "test_architecture_assembly_workflow",
+          "reason": "Incorrect retained Architecture history next action, two new fixture type errors, and Windows delayed Art stale-status publication after correctly refused native continuation.",
+          "correction": null
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "Failed candidate; no displayed or extracted qualification."
+    },
+    {
+      "source_commit": "ea2e6fcb77b8e405667822bf98f7485d85add2d5",
+      "source_tree": "9154fc72044ee82d1726169f3ac05f78607fa7c0",
+      "run_id": 46567035998,
+      "job_id": 142368489436,
+      "platform": "windows",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46567035998",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46567035998/job/142368489436",
+      "original_job_log_utf8_sha256": "48ea7d5b6bf3ccda572b8f74be4f902996bec4214e1ea92397e464a7cadc7a51",
+      "positive_case_records": 28,
+      "failed_controls": [
+        {
+          "case": "test_art_workflow_extension",
+          "reason": "Incorrect retained Architecture history next action, two new fixture type errors, and Windows delayed Art stale-status publication after correctly refused native continuation.",
+          "correction": null
+        },
+        {
+          "case": "test_architecture_workflow_003",
+          "reason": "Incorrect retained Architecture history next action, two new fixture type errors, and Windows delayed Art stale-status publication after correctly refused native continuation.",
+          "correction": null
+        },
+        {
+          "case": "test_architecture_assembly_workflow",
+          "reason": "Incorrect retained Architecture history next action, two new fixture type errors, and Windows delayed Art stale-status publication after correctly refused native continuation.",
+          "correction": null
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "Failed candidate; no displayed or extracted qualification."
+    },
+    {
+      "source_commit": "9287cd9440deefd2b804d7020062390f5b66a388",
+      "source_tree": "57ae7435cfa7e8287ced662e7ee2c07f8cc22cf4",
+      "run_id": 46570939543,
+      "job_id": 142382097116,
+      "platform": "linux",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46570939543",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46570939543/job/142382097116",
+      "original_job_log_utf8_sha256": "42709783c2e86cf10c1a1a8e318d60ba09113fa1aacf5f83e12125b2fa4c43fc",
+      "positive_case_records": 0,
+      "failed_controls": [
+        {
+          "case": "retained session-log source gate",
+          "reason": "Godot parser cannot infer type of review_changed; downstream dependent scripts do not compile. A positive 35-check marker does not override script errors.",
+          "correction": "Explicit bool annotation, no changed predicate or authority."
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "Retained source gate failed; no runtime qualification claimed."
+    },
+    {
+      "source_commit": "9287cd9440deefd2b804d7020062390f5b66a388",
+      "source_tree": "57ae7435cfa7e8287ced662e7ee2c07f8cc22cf4",
+      "run_id": 46570939543,
+      "job_id": 142382097136,
+      "platform": "windows",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46570939543",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46570939543/job/142382097136",
+      "original_job_log_utf8_sha256": "8c86bcec13b156df95e7c13482e6d5c6183a6a01aa91e5dc3b3be68da0533992",
+      "positive_case_records": 0,
+      "failed_controls": [
+        {
+          "case": "retained session-log source gate",
+          "reason": "Godot parser cannot infer type of review_changed; downstream dependent scripts do not compile. A positive 35-check marker does not override script errors.",
+          "correction": "Explicit bool annotation, no changed predicate or authority."
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "Retained source gate failed; no runtime qualification claimed."
+    },
+    {
+      "source_commit": "9287cd9440deefd2b804d7020062390f5b66a388",
+      "source_tree": "57ae7435cfa7e8287ced662e7ee2c07f8cc22cf4",
+      "run_id": 46570931571,
+      "job_id": 142381599971,
+      "platform": "windows",
+      "conclusion": "cancelled",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46570931571",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46570931571/job/142381599971",
+      "original_job_log_utf8_sha256": "42fe30b2eb78c5d69ed57818803f2b1d5731850d924309a1e8daa04eeb5cbed3",
+      "positive_case_records": 5,
+      "failed_controls": [
+        {
+          "case": "test_art_collaboration_authority",
+          "reason": "Approval recheck expression needed an explicit bool annotation; dependent scripts could not compile. The predicate itself was retained.",
+          "correction": null
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "Cancelled obsolete candidate after independent retained suite proved the same source's Godot parse failure; partial evidence only. No qualified evaluator."
+    },
+    {
+      "source_commit": "9287cd9440deefd2b804d7020062390f5b66a388",
+      "source_tree": "57ae7435cfa7e8287ced662e7ee2c07f8cc22cf4",
+      "run_id": 46570931571,
+      "job_id": 142381600444,
+      "platform": "linux",
+      "conclusion": "cancelled",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46570931571",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46570931571/job/142381600444",
+      "original_job_log_utf8_sha256": "3efc29cab2c060e1b63be5ca8495f9c3310466c4c1c2e833f675953e6b168af3",
+      "positive_case_records": 5,
+      "failed_controls": [
+        {
+          "case": "test_art_collaboration_authority",
+          "reason": "Approval recheck expression needed an explicit bool annotation; dependent scripts could not compile. The predicate itself was retained.",
+          "correction": null
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "Cancelled obsolete candidate after independent retained suite proved the same source's Godot parse failure; partial evidence only. No qualified evaluator."
+    },
+    {
+      "source_commit": "e7fefa08276bb18df1b86aad245840cecfefa820",
+      "source_tree": "0f63b85b42354664ce1a209d5d4c1f703166449e",
+      "run_id": 46571887635,
+      "job_id": 142384890203,
+      "platform": "linux",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46571887635",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46571887635/job/142384890203",
+      "original_job_log_utf8_sha256": "b43a4f41902bb0e620a99bd3d24d2ca0a8743a6e4ee42f6705c837a6ab5036d4",
+      "positive_case_records": 30,
+      "failed_controls": [
+        {
+          "case": "test_art_workflow_extension",
+          "reason": "Actual offline Arcology construction/readback/history passed, but notebook Save/re-discovery failed because JSON numeric representation changed primitive content identities; canonical validation and durable reload corrected this.",
+          "correction": null
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "30/31 headless cases passed; actual-menu notebook save/re-discovery assertions failed. Displayed and extracted campaigns did not run; no qualified evaluator."
+    },
+    {
+      "source_commit": "e7fefa08276bb18df1b86aad245840cecfefa820",
+      "source_tree": "0f63b85b42354664ce1a209d5d4c1f703166449e",
+      "run_id": 46571887635,
+      "job_id": 142384890734,
+      "platform": "windows",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46571887635",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46571887635/job/142384890734",
+      "original_job_log_utf8_sha256": "333d77a35bfac25729e12d66764d469b7b156a23368f8223f6cd244becd5289c",
+      "positive_case_records": 30,
+      "failed_controls": [
+        {
+          "case": "test_art_workflow_extension",
+          "reason": "Actual offline Arcology construction/readback/history passed, but notebook Save/re-discovery failed because JSON numeric representation changed primitive content identities; canonical validation and durable reload corrected this.",
+          "correction": null
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "30/31 headless cases passed; actual-menu notebook save/re-discovery assertions failed. Displayed and extracted campaigns did not run; no qualified evaluator."
+    },
+    {
+      "source_commit": "2dfe28734b08ac5b757d6b7024e5e1aef99f5518",
+      "source_tree": "f10a5f6a1bb435ff94551e1bb0653778433e8d1a",
+      "run_id": 46575357009,
+      "job_id": 142396357811,
+      "platform": "windows",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46575357009",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46575357009/job/142396357811",
+      "original_job_log_utf8_sha256": "0e6340cdb00362c60e3ddc929e1d8d1d4a7c19a39942e07691e09452e3962aa9",
+      "positive_case_records": 42,
+      "failed_controls": [
+        {
+          "case": "test_architecture_collaborative_ui",
+          "reason": "The actual harvested catalogue was unavailable to Godot because the checked fixture directory was passed as a relative path.",
+          "correction": "Resolve the checked fixture directory to an absolute path before child launch, with a relative-summary and project-path regression."
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "All 32 headless and 10 displayed cases pass individually. The complete candidate5 campaign failed; packaging and extracted qualification did not run."
+    },
+    {
+      "source_commit": "2dfe28734b08ac5b757d6b7024e5e1aef99f5518",
+      "source_tree": "f10a5f6a1bb435ff94551e1bb0653778433e8d1a",
+      "run_id": 46575357009,
+      "job_id": 142396358271,
+      "platform": "linux",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46575357009",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46575357009/job/142396358271",
+      "original_job_log_utf8_sha256": "e50c425da8bee5308bde0b69741386eb30beef4e09d230bbccf68c96d23e22c9",
+      "positive_case_records": 42,
+      "failed_controls": [
+        {
+          "case": "test_architecture_collaborative_ui",
+          "reason": "The actual harvested catalogue was unavailable to Godot because the checked fixture directory was passed as a relative path.",
+          "correction": "Resolve the checked fixture directory to an absolute path before child launch, with a relative-summary and project-path regression."
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "All 32 headless and 10 displayed cases pass individually. The complete candidate5 campaign failed; packaging and extracted qualification did not run."
+    },
+    {
+      "source_commit": "084193a27bb8f38ebdc97d63b144c3bca9267c2c",
+      "source_tree": "a8d6f526800e211a9522f4937c56773588f16be4",
+      "run_id": 46578240506,
+      "job_id": 142406024188,
+      "platform": "linux",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46578240506",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46578240506/job/142406024188",
+      "original_job_log_utf8_sha256": "824e32f923cc4aeccf06b8ad929dbf1565542d970719f0baf877c18d79d24506",
+      "positive_case_records": 31,
+      "failed_controls": [
+        {
+          "case": "test_architecture_assembly_workflow",
+          "reason": "209 checks, 1 failed: the new selected-stage visibility assertion expected draw-time scrolling during a headless run.",
+          "correction": "Retain headless selection checks and assert row/page geometry after actual drawing. Also preserve identical selection across queued refresh so it cannot cancel the explicit ItemList reveal."
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "31 headless cases passed individually; the new assembly case failed. Displayed and extracted qualification did not run."
+    },
+    {
+      "source_commit": "084193a27bb8f38ebdc97d63b144c3bca9267c2c",
+      "source_tree": "a8d6f526800e211a9522f4937c56773588f16be4",
+      "run_id": 46578240506,
+      "job_id": 142406023852,
+      "platform": "windows",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46578240506",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46578240506/job/142406023852",
+      "original_job_log_utf8_sha256": "1f154f6528ab0c6db8c02f2d3a50c076c84d18d331b2edd47746176c82abe61c",
+      "positive_case_records": 0,
+      "failed_controls": [
+        {
+          "case": "test_creative_workflow_003.py",
+          "reason": "Two expected directory comparisons used a Windows short temporary-directory alias instead of its equivalent resolved canonical path.",
+          "correction": "Resolve the expected directories, retaining the absolute-path, child-project file access, source, runtime and original-hash predicates."
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "Tooling setup failed before any native case. No Windows native or displayed qualification is claimed."
+    },
+    {
+      "source_commit": "d66e80efb9fb06f71e192e5e5ba57f91465aa18d",
+      "source_tree": "3271bfa67ea52e23673fdf5cea75fc49e8459f32",
+      "run_id": 46579745047,
+      "job_id": 142411016279,
+      "platform": "linux",
+      "conclusion": "failure",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46579745047",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46579745047/job/142411016279",
+      "original_job_log_utf8_sha256": "e0879a090f179f5651fbb74a544fec2f8b56b03ddb056ea1761d21271a5aaa8c",
+      "positive_case_records": 42,
+      "failed_controls": [
+        {
+          "case": "test_architecture_collaborative_ui",
+          "reason": "61 checks,1 failure: the snap-list/proposal-button containment predicate sampled before the requested layout and drawing had settled.",
+          "correction": "Wait one process frame and the actual frame_post_draw before the unchanged containment/enablement predicate. Independently reviewed original settled screenshot shows both controls fully visible."
+        }
+      ],
+      "uncompleted_cases": [],
+      "scope": "32 headless/4490 checks and10 displayed/1771 checks passed individually. The complete campaign failed; no final installed qualification."
+    },
+    {
+      "source_commit": "d66e80efb9fb06f71e192e5e5ba57f91465aa18d",
+      "source_tree": "3271bfa67ea52e23673fdf5cea75fc49e8459f32",
+      "run_id": 46579745047,
+      "job_id": 142411016631,
+      "platform": "windows",
+      "conclusion": "cancelled",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46579745047",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46579745047/job/142411016631",
+      "original_job_log_utf8_sha256": "c54d2d1cb408f04310d7e7a543a084d5d5526310fe23e93fa3a74703e719e358",
+      "positive_case_records": 42,
+      "failed_controls": [],
+      "uncompleted_cases": [
+        "test_architecture_collaborative_ui"
+      ],
+      "scope": "Superseded by source8 after32 headless and10 displayed cases passed; Advanced began but did not complete. Extracted job cancelled without execution. No complete qualification.",
+      "artifact": {
+        "id": 15454853210,
+        "bytes": 10839868,
+        "sha256": "f1bae85ce6ba2d14db851c4d643caf8ade34b86f231d893e1b72a8d497bd15b0"
+      }
+    }
+  ],
+  "additional_documentation_failure": {
+    "source_commit": "e7fefa08276bb18df1b86aad245840cecfefa820",
+    "run_id": 46571893479,
+    "job_id": 142384897503,
+    "reason": "Unchanged scheduling checker rejected unconditional cancellation of possible manual requests.",
+    "correction": "Every manual run has an independent non-cancelling group; only same-branch push runs may supersede each other. The checker was not weakened."
+  },
+  "interpretation": [
+    "Positive case records are observations, not a complete campaign pass.",
+    "Cancelled jobs and skipped or unexecuted cases are not counted as successful.",
+    "Original process logs and archives remain in Actions evidence; this record contains neither raw logs nor evaluator archives."
+  ]
+}

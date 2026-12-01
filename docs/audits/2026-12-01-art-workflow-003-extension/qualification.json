@@ -1,0 +1,2083 @@
+{
+  "source": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+  "tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c",
+  "source_campaigns": [
+    {
+      "platform": "linux",
+      "job_id": 142419815884,
+      "artifact_id": 15455239468,
+      "artifact_bytes": 11678719,
+      "artifact_sha256": "16bf663858db9e2cdff759e6bad28644da0a1685b919720410bd3df6583601d5",
+      "status": "passed",
+      "modes": [
+        {
+          "mode": "headless",
+          "summary_sha256": "184592383aa6ec892b2b4837f64c34dd4d5973524d5812b7a3a87a841c749fa1",
+          "case_count": 32,
+          "checks": 4490,
+          "declared_artifacts": 319,
+          "cases": [
+            {
+              "name": "test_creative_workflow_policy",
+              "status": "passed",
+              "checks": 66,
+              "log_sha256": "04f5d6631af57c4eef427955440d7bba582103688600d6f2df0ae823213198bb",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_creative_plan_review",
+              "status": "passed",
+              "checks": 258,
+              "log_sha256": "0c4bbd0fd46b2027a86d3d984cabb2e4488e2ff11fcebac5b4672b9c7eaaadce",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_authoring_proposal",
+              "status": "passed",
+              "checks": 107,
+              "log_sha256": "927576cd24aad6352329a2c862f586a4edbd59a2026137d07af54e91b7f49604",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_creative_cohort",
+              "status": "passed",
+              "checks": 254,
+              "log_sha256": "48f09482fc4d82261276fd68a7b992e5d70b739fec14a5ef9a3618ae2f1996b6",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_owned_transport",
+              "status": "passed",
+              "checks": 155,
+              "log_sha256": "3714b281dfe503387ff67c071043b7897dc75c712cc23bf6c57ec535694f33cb",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_collaboration_authority",
+              "status": "passed",
+              "checks": 39,
+              "log_sha256": "2de764734251a72d4a5bc3af8b0d2a5f93aa63971992b7e5fb9c45dfc06227f4",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_collaboration_session",
+              "status": "passed",
+              "checks": 184,
+              "log_sha256": "30feb18540717a54fb63cbed2c8819b7b760b79b4493b9d0f947b233f10c4bf7",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_collaboration_workspace",
+              "status": "passed",
+              "checks": 114,
+              "log_sha256": "bd5b44bb8612bebcbf3e066977b2d97d1d814586cc66ab47373188ac5cb69482",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_panel_ui",
+              "status": "passed",
+              "checks": 307,
+              "log_sha256": "0d1dbd5637a64440c047c4f8b18a4c3af58d8f07db2b54dd11400da110a663a1",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_architecture_workbench",
+              "status": "passed",
+              "checks": 85,
+              "log_sha256": "03702012a4a525d7118621835dd3ac35785f46e31ea8b7ed0053028866913bf2",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_workflow_recovery",
+              "status": "passed",
+              "checks": 101,
+              "log_sha256": "70ec918eaa297eb42624bb3d230c825239d2eed9dee4dfee16dd02c3915ef1ba",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_workflow_reentrancy",
+              "status": "passed",
+              "checks": 35,
+              "log_sha256": "41fbdd8b41248e857d6266a150c1d5cc81f3d285a0bc14428dd6823eaaeb64e7",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_workflow_extension",
+              "status": "passed",
+              "checks": 274,
+              "log_sha256": "b58b4f97d20180e26fd960cd732093418ca8e6e02fcb2b9fb75e15637920e528",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_workflow_mode_comparison",
+              "status": "passed",
+              "checks": 225,
+              "log_sha256": "5dd793678731bfc73cf2bf8530713b2494c5df1b464cb83d61d03515341eaddc",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_architecture_controls",
+              "status": "passed",
+              "checks": 40,
+              "log_sha256": "82ecd8e1382888333e379d7078e6db4c4b6b4d632f87c3d966d8b669d656dbee",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_workflow_controls",
+              "status": "passed",
+              "checks": 32,
+              "log_sha256": "4544e2bc6eebf28639f33ec46ab0414956efc99de59df8eba2661d295b61b572",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_stage_plan",
+              "status": "passed",
+              "checks": 64,
+              "log_sha256": "035d958ef5a70e313d3b45d1888c40fe47a4edd52432f3955be5f0659d6bc57f",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_stage_modules",
+              "status": "passed",
+              "checks": 101,
+              "log_sha256": "1bc71266214c62e6e1d09f815fa54ffb0b4b40de4714206649e31ed4f50037d0",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_connections",
+              "status": "passed",
+              "checks": 25,
+              "log_sha256": "b4007128417123a19cbe6eb1299a74610841c7deeda59d58dee7042f3102da2e",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_workflow",
+              "status": "passed",
+              "checks": 60,
+              "log_sha256": "9ce442408e9c54c127a734d752bb1e6797c5f2f775deb7ba6324cb59ee69db64",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_session_views",
+              "status": "passed",
+              "checks": 21,
+              "log_sha256": "4b7f59870087ca145c1a1dea99bf4d2f5ccc70bc2d9ea2099116ea07e2f71d31",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_proposal_bridge",
+              "status": "passed",
+              "checks": 41,
+              "log_sha256": "a73644ffa407bde927369798c6df8f2f6497eda4b3e00d2b9f2b23d648c8241b",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_stored_material",
+              "status": "passed",
+              "checks": 88,
+              "log_sha256": "89e6a48a154b1f35a0d71c27dfc5a752e4675c650a38765c98d82c5dd71f1f02",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_undo",
+              "status": "passed",
+              "checks": 260,
+              "log_sha256": "fe39d857655a0f320cda1f2323d969274b752c5b5ad65ca4396aed3eafafa266",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_workflow_003",
+              "status": "passed",
+              "checks": 178,
+              "log_sha256": "0ce9c75969f584517448e6afeb0a1a2ea37be1d88df080e7a28d953fdaf579ef",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_request_admission",
+              "status": "passed",
+              "checks": 30,
+              "log_sha256": "40c098bf6ea900ade9886d9e085bb67ac7f82eb641ea3a4ebdc0df5af1704c91",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_session_log",
+              "status": "passed",
+              "checks": 35,
+              "log_sha256": "271ccedb2b4b0e57bb52b945fc799136937fad196c48e428d05638b58fb3022d",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_history_receipt_identity",
+              "status": "passed",
+              "checks": 122,
+              "log_sha256": "3176b0b9397a811f6155e0b4a8cd53c78711cba6a7681feb9d858aaaa82b8b30",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_provider_failure_lifecycle",
+              "status": "passed",
+              "checks": 106,
+              "log_sha256": "7cc899ffbcd6fe684c9f948d9600b0f4749ba49f485de88a6cf8998a07bc57c4",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_assembly_recipes",
+              "status": "passed",
+              "checks": 73,
+              "log_sha256": "284dc146514c665ac11b7aa92bdb7fb36b54d54f2e22d30a929c6414ad788f79",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_assembly_workflow",
+              "status": "passed",
+              "checks": 209,
+              "log_sha256": "edd5987323bc57d3ffa331808585b7541adfb44edb32a587ed1b48fe08082d19",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_native_module_catalogue_native",
+              "status": "passed",
+              "checks": 801,
+              "log_sha256": "630b5c0b49da205600aebe46b10d59cf4bbf6c5669299e3e694d24f8b5b41cac",
+              "artifact_count": 283
+            }
+          ],
+          "prerequisites": []
+        },
+        {
+          "mode": "displayed",
+          "summary_sha256": "2cf014b04585a7cc041ac675c537ef1a281f5ec4e2a108957656a43164dd53d0",
+          "case_count": 11,
+          "checks": 1834,
+          "declared_artifacts": 57,
+          "cases": [
+            {
+              "name": "test_art_collaboration_workspace",
+              "status": "passed",
+              "checks": 115,
+              "log_sha256": "2217544f2ec2de029bbe75019d99f41f43cc3f0677706195c154a48d8fd7920b",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_collaboration_session",
+              "status": "passed",
+              "checks": 204,
+              "log_sha256": "f8764165556caee635be4701ee1e3a24e02614c756bdbb388a058831539e0707",
+              "artifact_count": 5
+            },
+            {
+              "name": "test_art_panel_ui",
+              "status": "passed",
+              "checks": 312,
+              "log_sha256": "e0f869705f9fad2696ca8c7ed01561967d8701dca45e78f50fcbc16035db9098",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_workflow_recovery",
+              "status": "passed",
+              "checks": 104,
+              "log_sha256": "f31843d95a05973d071ebdb545f66dd682c7ecc86e0f926c2ea2deea47407da6",
+              "artifact_count": 4
+            },
+            {
+              "name": "test_architecture_controls",
+              "status": "passed",
+              "checks": 40,
+              "log_sha256": "748ef965ea20f9c960de1875918e38ee5030820a2fe29b1ef4c1b9de307e07a4",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_workflow_003",
+              "status": "passed",
+              "checks": 185,
+              "log_sha256": "54251c473767f05c77328a037436a0fd46e19db6d7a7521bdeb3a196032e7d6d",
+              "artifact_count": 9
+            },
+            {
+              "name": "test_art_architecture_workbench",
+              "status": "passed",
+              "checks": 85,
+              "log_sha256": "93996ba30ebc04a17489f99029862c1d8e5bed50bb54c5cb16367db0f65a5ae8",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_workflow_extension",
+              "status": "passed",
+              "checks": 283,
+              "log_sha256": "7a11aaffd7377021a00803f07ebbed4efcaa51e75ba127d1e40bdbeb73c2b898",
+              "artifact_count": 8
+            },
+            {
+              "name": "test_art_workflow_mode_comparison",
+              "status": "passed",
+              "checks": 228,
+              "log_sha256": "e1221b16adf8db73d2e6b05e510d6af1f6072ec692232d61a99efb47a1f12c83",
+              "artifact_count": 5
+            },
+            {
+              "name": "test_architecture_assembly_workflow",
+              "status": "passed",
+              "checks": 217,
+              "log_sha256": "84b9c49bdc3d6166739e152307bee51c5c6e562bb66a11f4514743ef64a54ef1",
+              "artifact_count": 9
+            },
+            {
+              "name": "test_architecture_collaborative_ui",
+              "status": "passed",
+              "checks": 61,
+              "log_sha256": "fb2c2dc48a6883915c5b0704cecb34e984ff1df106cfb7612b1d8c2b73cee4e6",
+              "artifact_count": 11
+            }
+          ],
+          "prerequisites": [
+            {
+              "case": "test_native_module_catalogue_native",
+              "library_sha256": "bfaea26e8327ad32c1434f663a2fa8c19228acac46b8711d53ae8b3133c17a88",
+              "platform": "linux",
+              "report_sha256": "c8fba574d52d82e7f64f15361db69f3aefd990893d4448f610a7b7d0d0dece24",
+              "scope": "Actual native catalogue fixture; imported geometry is historical, never current authority",
+              "source_commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+              "source_tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c",
+              "summary_sha256": "184592383aa6ec892b2b4837f64c34dd4d5973524d5812b7a3a87a841c749fa1"
+            }
+          ]
+        }
+      ],
+      "runtime": {
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+        },
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "independent_reader": {
+        "exit_code": 0,
+        "sha256": "077950e9474729ed51fd08e83b95cdf1cf1677ce04fba56fea71894482be9de4",
+        "original_logs": 43,
+        "declared_artifacts_rehashed": 376
+      },
+      "original_job_log": {
+        "job_id": 142419815884,
+        "bytes": 443375,
+        "sha256": "24696a5fd037c81546f797a289554edb05398c3cbf28b0f53932a4c7f8ef90ba"
+      },
+      "run_id": 46582335518,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/job/142419815884",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468"
+    },
+    {
+      "platform": "windows",
+      "job_id": 142419816225,
+      "artifact_id": 15457166192,
+      "artifact_bytes": 12028488,
+      "artifact_sha256": "0e7ec86e58992c6822be1eebb074efe710bce7fc993fcfb22c8dcda4d7571050",
+      "status": "passed",
+      "modes": [
+        {
+          "mode": "headless",
+          "summary_sha256": "1fa966565b6ff837517eca52ffab6eb385461fd83b20ce57bbd65a66b6d2d051",
+          "case_count": 32,
+          "checks": 4490,
+          "declared_artifacts": 319,
+          "cases": [
+            {
+              "name": "test_creative_workflow_policy",
+              "status": "passed",
+              "checks": 66,
+              "log_sha256": "ac5520ac4bc8f7f2d4cc16c52778b0b9471f2d40ff06536f825820f27ef85bc8",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_creative_plan_review",
+              "status": "passed",
+              "checks": 258,
+              "log_sha256": "396010a0faa74fb17d7002a9e88f900fd00fb9b5addf54b094552137b7af15b8",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_authoring_proposal",
+              "status": "passed",
+              "checks": 107,
+              "log_sha256": "ec12ae5bc3d202757768b56d7d0f8ba3da8211a9f5c9f2bb3f7f724405702a97",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_creative_cohort",
+              "status": "passed",
+              "checks": 254,
+              "log_sha256": "a5815fc0ec2906fac483f619f2b166d3cf10914150451e0b8501dbbb5ee29e23",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_owned_transport",
+              "status": "passed",
+              "checks": 155,
+              "log_sha256": "92491dd6489ac963957220bbbe480b88cb7ed10fa170bc19512c1879fb2f6b8a",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_collaboration_authority",
+              "status": "passed",
+              "checks": 39,
+              "log_sha256": "84d73afc50eb365714d6773841ca785d404e2be186699ebab20c349cbce10319",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_collaboration_session",
+              "status": "passed",
+              "checks": 184,
+              "log_sha256": "8786e4a6296eac550cde83e699947ec056b07562392446abe4cbca6cc888681b",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_collaboration_workspace",
+              "status": "passed",
+              "checks": 114,
+              "log_sha256": "8793181dec0b94bc5cc77a8ae31f87dd9cfd280109f939500a93199b76563a9e",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_panel_ui",
+              "status": "passed",
+              "checks": 307,
+              "log_sha256": "920fbe1818c8277aa0e5a8dad1fd67d2bc289385f638b7b30cad4c0a20e20931",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_architecture_workbench",
+              "status": "passed",
+              "checks": 85,
+              "log_sha256": "4006b798d38815d2916869f64ac72ebd5c8867e4acecd51aea2b273eb064e873",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_workflow_recovery",
+              "status": "passed",
+              "checks": 101,
+              "log_sha256": "a5cd14992c06a6a8554eb608f4b06c6855a891dda2c685b69ec7d54ec48e8008",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_workflow_reentrancy",
+              "status": "passed",
+              "checks": 35,
+              "log_sha256": "41aabdf79d8aae711c02e27caf4b177df53b5b94338cf9a083562be3a91de03e",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_workflow_extension",
+              "status": "passed",
+              "checks": 274,
+              "log_sha256": "1e3753c3aee729f069aa62fac5295a479a17750e75a1cedb4d60f73da56a6a04",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_workflow_mode_comparison",
+              "status": "passed",
+              "checks": 225,
+              "log_sha256": "7c98879f84cba0837a689a263618c0aa16ad240468b5bbdab9431a72bf217b1b",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_architecture_controls",
+              "status": "passed",
+              "checks": 40,
+              "log_sha256": "3922fa01c2ead4d5e05301c0fdbd109c6c7eeb7ffa2c4b3c72e3c1cc2380a89e",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_workflow_controls",
+              "status": "passed",
+              "checks": 32,
+              "log_sha256": "fa33884fabb1f463535b4566b4459aecf72081252f67bf5016e410988eb6ddea",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_stage_plan",
+              "status": "passed",
+              "checks": 64,
+              "log_sha256": "64f75ae64056aea99e340ef70b0715d7ca8030b56bbdd43543032b5c22310b56",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_stage_modules",
+              "status": "passed",
+              "checks": 101,
+              "log_sha256": "1edd479161206e218e38b41d2680cf04f030bb5e08a046d57e3a37c4612f4f6e",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_connections",
+              "status": "passed",
+              "checks": 25,
+              "log_sha256": "25fa5b6f0fbc5f61749af0f06e9ff0d1c082e6941b65d6fdc196ff9fd0d78704",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_workflow",
+              "status": "passed",
+              "checks": 60,
+              "log_sha256": "e156e2e747a47ea47251973c53ce4fc068678bf7726ae10c9993e95fbb51bae9",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_session_views",
+              "status": "passed",
+              "checks": 21,
+              "log_sha256": "280a4ed92177e133aeb70dd311a9a4db7f1bbbaae6b5107db774f179862af897",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_proposal_bridge",
+              "status": "passed",
+              "checks": 41,
+              "log_sha256": "ef5078cbe49658573ffa5a7508ca03ed77cf82c47fa00002978a1e1456633f11",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_stored_material",
+              "status": "passed",
+              "checks": 88,
+              "log_sha256": "ac4ad5386d1fc13bd04c129f6eb0e0f13ab5c62522e7436ee0f45c9235fb1367",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_undo",
+              "status": "passed",
+              "checks": 260,
+              "log_sha256": "c0094c5322ad07bd7943e54c0a1f6e0ef7c862fc28e9cd91f25516ce20de2b5b",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_workflow_003",
+              "status": "passed",
+              "checks": 178,
+              "log_sha256": "1ed3c3cffe52fe819a847395ee63e35c5de46faa6e9999efa8670cc21d812cea",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_request_admission",
+              "status": "passed",
+              "checks": 30,
+              "log_sha256": "7fa4285c1e343383a4f2b20f60cfc61deb8e0016b2ed3ff22f9155a4ffc52d60",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_session_log",
+              "status": "passed",
+              "checks": 35,
+              "log_sha256": "b320bb7cc46834b2b4a9992df5d87bb68061326bc340e63e8160fff9615e88de",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_history_receipt_identity",
+              "status": "passed",
+              "checks": 122,
+              "log_sha256": "ae21537c026d6deea04cacc53c629e3b72751486df6d555851e1ad04a64b999c",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_provider_failure_lifecycle",
+              "status": "passed",
+              "checks": 106,
+              "log_sha256": "bcdceb7e888f7ffc24c7bfd56f056a3d021459e37c03ea3d77a0e7ecf0428a52",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_assembly_recipes",
+              "status": "passed",
+              "checks": 73,
+              "log_sha256": "8404192e3ad7f02ef62150d95280e1163417a8f88046fdfa985159d4d00ccd2c",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_assembly_workflow",
+              "status": "passed",
+              "checks": 209,
+              "log_sha256": "6d3a0d8698883c32d9d2965ecf933d151b456b61c9588843956c6315fd49dab7",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_native_module_catalogue_native",
+              "status": "passed",
+              "checks": 801,
+              "log_sha256": "94564d00107f03422335e6ba4e4f42eec586c57cdccdb97242d283c72c62ce6d",
+              "artifact_count": 283
+            }
+          ],
+          "prerequisites": []
+        },
+        {
+          "mode": "displayed",
+          "summary_sha256": "d1ce35e1260ec35a468feb6c53b43ee96b353d096cbd95b3572c956cc7d5b045",
+          "case_count": 11,
+          "checks": 1834,
+          "declared_artifacts": 57,
+          "cases": [
+            {
+              "name": "test_art_collaboration_workspace",
+              "status": "passed",
+              "checks": 115,
+              "log_sha256": "f669ff63ebb53e428818bf9c1eece58d684ca5f91b93aad0ab74598e695d97c0",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_collaboration_session",
+              "status": "passed",
+              "checks": 204,
+              "log_sha256": "f78ea45920383cd73174467e6ad32132a5a4a1225b0a98a5682afc1f2476e460",
+              "artifact_count": 5
+            },
+            {
+              "name": "test_art_panel_ui",
+              "status": "passed",
+              "checks": 312,
+              "log_sha256": "1b0c50b308556eea101f5f3a513e7db9d301e328bdbfb9cd2a72e385721bbdfa",
+              "artifact_count": 2
+            },
+            {
+              "name": "test_art_workflow_recovery",
+              "status": "passed",
+              "checks": 104,
+              "log_sha256": "e4f7464e73c7acf4314db229dfe2e0f18d130b1b1bdf6a9f13ac32436c0b8f2a",
+              "artifact_count": 4
+            },
+            {
+              "name": "test_architecture_controls",
+              "status": "passed",
+              "checks": 40,
+              "log_sha256": "112c10877415fbe723493199a1ae02046e01277f749ab28e30b9dbbc109499e0",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_architecture_workflow_003",
+              "status": "passed",
+              "checks": 185,
+              "log_sha256": "39e3dd54ef76af52af24faa6bdced3a895abd2d33fe6a291a10b2106d3b98964",
+              "artifact_count": 9
+            },
+            {
+              "name": "test_art_architecture_workbench",
+              "status": "passed",
+              "checks": 85,
+              "log_sha256": "60f95d8dfae920bede396866bb930694c84fbca83826c4764ad9c58d41badc5b",
+              "artifact_count": 1
+            },
+            {
+              "name": "test_art_workflow_extension",
+              "status": "passed",
+              "checks": 283,
+              "log_sha256": "51dd379ac30d92b42b7621ee707be7770f43e0c08e10ae4156c3bc991eb08221",
+              "artifact_count": 8
+            },
+            {
+              "name": "test_art_workflow_mode_comparison",
+              "status": "passed",
+              "checks": 228,
+              "log_sha256": "c07a3640827555c2179aed172bebdd73c4816aed499e7f2a4698db231ea96b6f",
+              "artifact_count": 5
+            },
+            {
+              "name": "test_architecture_assembly_workflow",
+              "status": "passed",
+              "checks": 217,
+              "log_sha256": "09149b5b289c26e6abd7f688bd7c64685f1954a66dd7b6a2d793ad0e739b3639",
+              "artifact_count": 9
+            },
+            {
+              "name": "test_architecture_collaborative_ui",
+              "status": "passed",
+              "checks": 61,
+              "log_sha256": "11b87c89befb221b2f6d0a0d7d602f999eb2bf9d05d6cc41ece4dc25c4e256ae",
+              "artifact_count": 11
+            }
+          ],
+          "prerequisites": [
+            {
+              "case": "test_native_module_catalogue_native",
+              "library_sha256": "aef7dbd25dd32bb79efc5f7abf4c24f415ae4ab13cdbaab692896c320eac0e76",
+              "platform": "windows",
+              "report_sha256": "51af9599b924857ec16210abeceaec3ead82a66f36ed9342ae90815906d0913e",
+              "scope": "Actual native catalogue fixture; imported geometry is historical, never current authority",
+              "source_commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+              "source_tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c",
+              "summary_sha256": "1fa966565b6ff837517eca52ffab6eb385461fd83b20ce57bbd65a66b6d2d051"
+            }
+          ]
+        }
+      ],
+      "runtime": {
+        "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "payloads": {
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        },
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "independent_reader": {
+        "exit_code": 0,
+        "sha256": "016827f1dc854c1c03ad3b2bfe3b90c0448be0df95e6584914d45417c3caf23f",
+        "original_logs": 43,
+        "declared_artifacts_rehashed": 376
+      },
+      "original_job_log": {
+        "job_id": 142419816225,
+        "bytes": 2449159,
+        "sha256": "31f9f05d910f08985297d565233adf69ec793e0b092e3a7803f8482c33782c7f"
+      },
+      "run_id": 46582335518,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/job/142419816225",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192"
+    }
+  ],
+  "package": {
+    "outer_artifact_id": 15456447200,
+    "outer_bytes": 97325634,
+    "outer_sha256": "921b66929109a519f0a9088a7b51d40e25ab4e2566de4177112335512251617b",
+    "inner_file": "CyberSand-Creative-Workflow-003-Windows.zip",
+    "inner_bytes": 97325131,
+    "inner_sha256": "ec766ac76278ebfc9f4a0f4275a4785438d046eaab90e174c69a45e05e0f6d44",
+    "manifest_sha256": "42fb16bdd46ff1d7c722d8a0b32b57b5987658a4a8e8be2070aa921cb691992c",
+    "immutable_payload_files": 1634,
+    "root_verifier_exit_code": 0,
+    "root_verifier_log_sha256": "9a74ecbb2e8f2760fdb3a4e92b9ee10d0c56eee1a827bd1a5f430a4249b9743b",
+    "packaged_summaries": [
+      {
+        "path": "qualification/headless.json",
+        "sha256": "1fa966565b6ff837517eca52ffab6eb385461fd83b20ce57bbd65a66b6d2d051",
+        "identical_to_original_source_bytes": true
+      },
+      {
+        "path": "qualification/displayed.json",
+        "sha256": "d1ce35e1260ec35a468feb6c53b43ee96b353d096cbd95b3572c956cc7d5b045",
+        "identical_to_original_source_bytes": true
+      }
+    ],
+    "extracted_runtime_execution": "passed",
+    "extracted_job_id": 142429280416
+  },
+  "documentation": {
+    "run_id": 46582340617,
+    "job_id": 142419731938,
+    "status": "success",
+    "workflow_head": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+    "actual_checkout": "f719a95378759692f6ab1276ca1e48e42cc14d08",
+    "checkout_kind": "GitHub synthetic pull-request merge",
+    "checkout_tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c",
+    "tree_identical_to_qualified_application": true,
+    "companion_checkout": "6a58311982941b75f46e22109a0829e5acb83c7e",
+    "original_job_log": {
+      "job_id": 142419731938,
+      "bytes": 327457,
+      "sha256": "ffb0e41946f14bc97101cb0dda9c1b240966fe82ee0d51a76e9b3b37b4f759e7"
+    },
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Check out pinned companion workspace documentation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Check out current source and complete audited history",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Validate active CI provider policy",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Test CI provider policy checker",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Validate Actions syntax with pinned actionlint",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Audit workflow inventory and scheduling policies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Retain machine-readable workflow inventory",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Validate current documentation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Validate dependency pins and published runtime provenance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 10
+      },
+      {
+        "name": "Verify read-only CI coordination and publication custody contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Verify soliding object reuse and original compiler contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Retain soliding build contract evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Check LCB capability matrix is source-derived",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Check LCB policy wire/hash contract vectors",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Check native LCB setup and run receipt canonical vectors",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Check material catalogue shadow compatibility",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Check LCB scenario definitions and registry are source-derived",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Verify retained M11 records against their audited Git revision",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Test validation failure contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Test soliding evidence integrity contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      },
+      {
+        "name": "Test coupled-lockstep evidence reducer contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Evaluate current retrieval routes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23
+      },
+      {
+        "name": "Validate Git LFS objects and whitespace",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24
+      },
+      {
+        "name": "Retain retrieval evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25
+      },
+      {
+        "name": "Retain material catalogue parity evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26
+      },
+      {
+        "name": "Post Check out current source and complete audited history",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 51
+      },
+      {
+        "name": "Post Check out pinned companion workspace documentation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 52
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 53
+      }
+    ],
+    "caveat": "Validate dependency pins and published runtime provenance is intentionally skipped for Draft. Focused source and package runtime custody are checked separately; skipped rebuild/provenance gates are not passed executions."
+  },
+  "local_tooling": {
+    "tests": 28,
+    "result": "passed",
+    "scope": "Python tooling only; no local native execution claimed",
+    "inputs": 16,
+    "receipt_sha256": "9024290d47b122d4bb7c63adb9297019f74f5456630283f021bd49c79e904268",
+    "log_sha256": "c8c7b9f9757d11f356a2053b611ce994d4612c1dbd888b82ec02109726e4c992",
+    "test_blob": "bbb70ae9cf9487886bc230c96bae5440c1ae0f7a",
+    "runner_blob": "1e3891d9621912c50220565a3131200df0521e21",
+    "same_inputs_as_qualified_application": true
+  },
+  "source_scope": {
+    "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "merge_commit": "cc556a5a6e3c7b7cf73efa0027bdc7fbc0360a9d",
+    "ahead_by": 44,
+    "behind_by": 0,
+    "changed_files": 60,
+    "native_addon_third_party_delta": false,
+    "generic_camera_numeric_toolbar_delta": false,
+    "original_native_module_catalogue_delta": false
+  },
+  "independent_extracted_campaign": {
+    "platform": "windows",
+    "execution": "independent_extracted_package",
+    "job_id": 142429280416,
+    "artifact_id": 15457752805,
+    "artifact_bytes": 12020646,
+    "artifact_sha256": "477ba72985fdefa881f2473e93debeeaf2a4f4dd11f4b618ce0e87ada2afcb58",
+    "status": "passed",
+    "modes": [
+      {
+        "mode": "headless",
+        "summary_sha256": "97dffd6b009e6faaa939aaa8cdac83162d533484dbd18d53357286f8bf425967",
+        "case_count": 32,
+        "checks": 4490,
+        "declared_artifacts": 319,
+        "cases": [
+          {
+            "name": "test_creative_workflow_policy",
+            "status": "passed",
+            "checks": 66,
+            "log_sha256": "ac5520ac4bc8f7f2d4cc16c52778b0b9471f2d40ff06536f825820f27ef85bc8",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_creative_plan_review",
+            "status": "passed",
+            "checks": 258,
+            "log_sha256": "396010a0faa74fb17d7002a9e88f900fd00fb9b5addf54b094552137b7af15b8",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_authoring_proposal",
+            "status": "passed",
+            "checks": 107,
+            "log_sha256": "d1140ffbcadacc14c9b1c331f80813cacb6b62905d641a3b916d96da9a0e11a3",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_creative_cohort",
+            "status": "passed",
+            "checks": 254,
+            "log_sha256": "a5815fc0ec2906fac483f619f2b166d3cf10914150451e0b8501dbbb5ee29e23",
+            "artifact_count": 2
+          },
+          {
+            "name": "test_art_owned_transport",
+            "status": "passed",
+            "checks": 155,
+            "log_sha256": "3cb16f2dea240257e64db4b1a7380cb1ca695fa20a69adf84f7c4c803d5f11d5",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_collaboration_authority",
+            "status": "passed",
+            "checks": 39,
+            "log_sha256": "84d73afc50eb365714d6773841ca785d404e2be186699ebab20c349cbce10319",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_collaboration_session",
+            "status": "passed",
+            "checks": 184,
+            "log_sha256": "8786e4a6296eac550cde83e699947ec056b07562392446abe4cbca6cc888681b",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_collaboration_workspace",
+            "status": "passed",
+            "checks": 114,
+            "log_sha256": "8793181dec0b94bc5cc77a8ae31f87dd9cfd280109f939500a93199b76563a9e",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_panel_ui",
+            "status": "passed",
+            "checks": 307,
+            "log_sha256": "447e7fa06b96d7517b27d3561d26b692397082df01240c59bc0f8b35f3adb058",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_architecture_workbench",
+            "status": "passed",
+            "checks": 85,
+            "log_sha256": "4006b798d38815d2916869f64ac72ebd5c8867e4acecd51aea2b273eb064e873",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_workflow_recovery",
+            "status": "passed",
+            "checks": 101,
+            "log_sha256": "a5cd14992c06a6a8554eb608f4b06c6855a891dda2c685b69ec7d54ec48e8008",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_workflow_reentrancy",
+            "status": "passed",
+            "checks": 35,
+            "log_sha256": "41aabdf79d8aae711c02e27caf4b177df53b5b94338cf9a083562be3a91de03e",
+            "artifact_count": 2
+          },
+          {
+            "name": "test_art_workflow_extension",
+            "status": "passed",
+            "checks": 274,
+            "log_sha256": "1e3753c3aee729f069aa62fac5295a479a17750e75a1cedb4d60f73da56a6a04",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_workflow_mode_comparison",
+            "status": "passed",
+            "checks": 225,
+            "log_sha256": "7c98879f84cba0837a689a263618c0aa16ad240468b5bbdab9431a72bf217b1b",
+            "artifact_count": 2
+          },
+          {
+            "name": "test_architecture_controls",
+            "status": "passed",
+            "checks": 40,
+            "log_sha256": "3922fa01c2ead4d5e05301c0fdbd109c6c7eeb7ffa2c4b3c72e3c1cc2380a89e",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_workflow_controls",
+            "status": "passed",
+            "checks": 32,
+            "log_sha256": "fa33884fabb1f463535b4566b4459aecf72081252f67bf5016e410988eb6ddea",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_stage_plan",
+            "status": "passed",
+            "checks": 64,
+            "log_sha256": "64f75ae64056aea99e340ef70b0715d7ca8030b56bbdd43543032b5c22310b56",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_stage_modules",
+            "status": "passed",
+            "checks": 101,
+            "log_sha256": "1edd479161206e218e38b41d2680cf04f030bb5e08a046d57e3a37c4612f4f6e",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_connections",
+            "status": "passed",
+            "checks": 25,
+            "log_sha256": "25fa5b6f0fbc5f61749af0f06e9ff0d1c082e6941b65d6fdc196ff9fd0d78704",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_workflow",
+            "status": "passed",
+            "checks": 60,
+            "log_sha256": "e156e2e747a47ea47251973c53ce4fc068678bf7726ae10c9993e95fbb51bae9",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_session_views",
+            "status": "passed",
+            "checks": 21,
+            "log_sha256": "280a4ed92177e133aeb70dd311a9a4db7f1bbbaae6b5107db774f179862af897",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_proposal_bridge",
+            "status": "passed",
+            "checks": 41,
+            "log_sha256": "ef5078cbe49658573ffa5a7508ca03ed77cf82c47fa00002978a1e1456633f11",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_stored_material",
+            "status": "passed",
+            "checks": 88,
+            "log_sha256": "ac4ad5386d1fc13bd04c129f6eb0e0f13ab5c62522e7436ee0f45c9235fb1367",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_undo",
+            "status": "passed",
+            "checks": 260,
+            "log_sha256": "2c72f053f12770c8ee1429a52527c63a359c28e7de030e25fb8c44c86a651a1a",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_workflow_003",
+            "status": "passed",
+            "checks": 178,
+            "log_sha256": "1ed3c3cffe52fe819a847395ee63e35c5de46faa6e9999efa8670cc21d812cea",
+            "artifact_count": 2
+          },
+          {
+            "name": "test_art_request_admission",
+            "status": "passed",
+            "checks": 30,
+            "log_sha256": "7fa4285c1e343383a4f2b20f60cfc61deb8e0016b2ed3ff22f9155a4ffc52d60",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_session_log",
+            "status": "passed",
+            "checks": 35,
+            "log_sha256": "391fd0038eefbead012a3c92da888aa2ee57a4972ab3d2342943933418793356",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_history_receipt_identity",
+            "status": "passed",
+            "checks": 122,
+            "log_sha256": "ae21537c026d6deea04cacc53c629e3b72751486df6d555851e1ad04a64b999c",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_provider_failure_lifecycle",
+            "status": "passed",
+            "checks": 106,
+            "log_sha256": "885c93b750eabab5d7379b44106a2a5f50ead79ab4569a014db3adc979aa27dc",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_assembly_recipes",
+            "status": "passed",
+            "checks": 73,
+            "log_sha256": "8404192e3ad7f02ef62150d95280e1163417a8f88046fdfa985159d4d00ccd2c",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_assembly_workflow",
+            "status": "passed",
+            "checks": 209,
+            "log_sha256": "6d3a0d8698883c32d9d2965ecf933d151b456b61c9588843956c6315fd49dab7",
+            "artifact_count": 2
+          },
+          {
+            "name": "test_native_module_catalogue_native",
+            "status": "passed",
+            "checks": 801,
+            "log_sha256": "94564d00107f03422335e6ba4e4f42eec586c57cdccdb97242d283c72c62ce6d",
+            "artifact_count": 283
+          }
+        ],
+        "prerequisites": []
+      },
+      {
+        "mode": "displayed",
+        "summary_sha256": "8e0ae85a510248c430d8c7b99ba277abe84d8801b3e6faa136c06355ffb93f64",
+        "case_count": 11,
+        "checks": 1834,
+        "declared_artifacts": 57,
+        "cases": [
+          {
+            "name": "test_art_collaboration_workspace",
+            "status": "passed",
+            "checks": 115,
+            "log_sha256": "f669ff63ebb53e428818bf9c1eece58d684ca5f91b93aad0ab74598e695d97c0",
+            "artifact_count": 2
+          },
+          {
+            "name": "test_art_collaboration_session",
+            "status": "passed",
+            "checks": 204,
+            "log_sha256": "9a2741d581d2e0075ef05b609f4c21e203a8c7ede0c9d02831f0f609dbb12ee3",
+            "artifact_count": 5
+          },
+          {
+            "name": "test_art_panel_ui",
+            "status": "passed",
+            "checks": 312,
+            "log_sha256": "fddd9ae5516444e160f6d7b3055bd022a6d1847a48f526768aa1af0d8b1c8812",
+            "artifact_count": 2
+          },
+          {
+            "name": "test_art_workflow_recovery",
+            "status": "passed",
+            "checks": 104,
+            "log_sha256": "e4f7464e73c7acf4314db229dfe2e0f18d130b1b1bdf6a9f13ac32436c0b8f2a",
+            "artifact_count": 4
+          },
+          {
+            "name": "test_architecture_controls",
+            "status": "passed",
+            "checks": 40,
+            "log_sha256": "112c10877415fbe723493199a1ae02046e01277f749ab28e30b9dbbc109499e0",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_architecture_workflow_003",
+            "status": "passed",
+            "checks": 185,
+            "log_sha256": "39e3dd54ef76af52af24faa6bdced3a895abd2d33fe6a291a10b2106d3b98964",
+            "artifact_count": 9
+          },
+          {
+            "name": "test_art_architecture_workbench",
+            "status": "passed",
+            "checks": 85,
+            "log_sha256": "60f95d8dfae920bede396866bb930694c84fbca83826c4764ad9c58d41badc5b",
+            "artifact_count": 1
+          },
+          {
+            "name": "test_art_workflow_extension",
+            "status": "passed",
+            "checks": 283,
+            "log_sha256": "51dd379ac30d92b42b7621ee707be7770f43e0c08e10ae4156c3bc991eb08221",
+            "artifact_count": 8
+          },
+          {
+            "name": "test_art_workflow_mode_comparison",
+            "status": "passed",
+            "checks": 228,
+            "log_sha256": "c07a3640827555c2179aed172bebdd73c4816aed499e7f2a4698db231ea96b6f",
+            "artifact_count": 5
+          },
+          {
+            "name": "test_architecture_assembly_workflow",
+            "status": "passed",
+            "checks": 217,
+            "log_sha256": "09149b5b289c26e6abd7f688bd7c64685f1954a66dd7b6a2d793ad0e739b3639",
+            "artifact_count": 9
+          },
+          {
+            "name": "test_architecture_collaborative_ui",
+            "status": "passed",
+            "checks": 61,
+            "log_sha256": "11b87c89befb221b2f6d0a0d7d602f999eb2bf9d05d6cc41ece4dc25c4e256ae",
+            "artifact_count": 11
+          }
+        ],
+        "prerequisites": [
+          {
+            "case": "test_native_module_catalogue_native",
+            "library_sha256": "acfe4e7f718998c538560944bea63bcffd6e3a27d2a7c614a1ec16575e083a81",
+            "platform": "windows",
+            "report_sha256": "6565178a6838bf24864f089e1d285485ef7f17b6d93731fab23058b8a4da9e0b",
+            "scope": "Actual native catalogue fixture; imported geometry is historical, never current authority",
+            "source_commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+            "source_tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c",
+            "summary_sha256": "97dffd6b009e6faaa939aaa8cdac83162d533484dbd18d53357286f8bf425967"
+          }
+        ]
+      }
+    ],
+    "runtime": {
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "payloads": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      },
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "source": {
+      "clean": true,
+      "commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+      "inventory_sha256": "42fb16bdd46ff1d7c722d8a0b32b57b5987658a4a8e8be2070aa921cb691992c",
+      "kind": "extracted-package",
+      "tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c"
+    },
+    "independent_reader": {
+      "exit_code": 0,
+      "sha256": "b997062f1dafc1aa4eec53b3fce72cbd9c8261c194ccbe5d9533bf7dd9c49497",
+      "original_logs": 43,
+      "declared_artifacts_rehashed": 376
+    },
+    "launcher": {
+      "installed-execution.json": {
+        "sha256": "73f69b81b61969020a948e93cb8355e2a837ff3c91cd4f1939091e8206b584e0",
+        "source_commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+        "timed_out": false,
+        "exit_code": 0,
+        "watchdog_seconds": 240
+      },
+      "installed-result.json": {
+        "sha256": "668fda737b5125e46b7bc329a965d2b63634d2601964211d5042e2114afa5553",
+        "status": "passed",
+        "source_commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+        "actual_launcher": true,
+        "display": "Windows",
+        "automatic_model_requests": false
+      },
+      "art-responsiveness.json": {
+        "sha256": "bb1c628067decbc72372e5393ed47a1e898fe5a072c0635c888c9bcfac800c78",
+        "automatic_requests": false,
+        "teardown_completed": true,
+        "window_size": [
+          1028,
+          720
+        ],
+        "screen_dpi": 96,
+        "scope": "Adjacent main-loop gaps include Workbench rendering and native activity. This is diagnostic evidence, not proof of physical playability or a fixed no-server freeze.",
+        "events": [
+          "workbench_ready",
+          "art_shown",
+          "before_teardown",
+          "teardown_completed"
+        ]
+      },
+      "installed-import-descriptors.json": {
+        "sha256": "9f92063c15cfdcbfd07e0cf267c5327261b2d4e77206cb5b9dd3da918cb2bdff",
+        "before_equals_after": true,
+        "count": 4
+      },
+      "installed-launcher.log": {
+        "sha256": "d4b0b0a8710850ac2278edb47f88f5531210a1d49871e7449d1465b4438d8f47",
+        "bytes": 45
+      }
+    },
+    "original_job_log": {
+      "job_id": 142429280416,
+      "bytes": 2008989,
+      "sha256": "d20770c63f108ff6a4bd8592ecc189546ee7925242863b2011707ce9e3962616"
+    },
+    "job_steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Verify actual archive and extract to a fresh path containing spaces",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Verify all immutable bytes and execute the shipped CMD",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Exercise extracted native and displayed workflows",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Recheck independent original evidence and frames",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Retain independent original receipts and screenshots",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ],
+    "inventory_checks": {
+      "files": 1634,
+      "before_execution": "2026-12-01T05:45:02.4665958Z",
+      "after_full_campaign": "2026-12-01T06:07:37.0870402Z",
+      "passed": true,
+      "archive_and_source_match": true
+    },
+    "run_id": 46582335518,
+    "job_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/job/142429280416",
+    "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805"
+  },
+  "schema": "creative-workflow-003-extension-qualification-v1",
+  "programme": "ART-WORKBENCH-WORKFLOW-003",
+  "date": "2026-12-01",
+  "status": "passed_scoped_keyless_automation_owner_acceptance_pending",
+  "owner_acceptance": {
+    "genuine_models": "pending",
+    "visual_preference": "pending",
+    "physical_windows_input": "pending",
+    "physical_structure_and_traversal": "pending",
+    "merge": "not authorized; Draft/HOLD"
+  },
+  "request": {
+    "continuation_started_utc": "2026-12-01T02:21:15Z",
+    "minimum_work_until_utc": "2026-12-01T06:21:15Z",
+    "specialists": [
+      "Art collaboration and proposal lifecycle",
+      "Architecture workspace and construction",
+      "Workflow modes and independent qualification"
+    ],
+    "note": "The application source was frozen after functional qualification fixes; subsequent delivery changes add dated evidence only."
+  },
+  "retained_art_campaign": {
+    "run_id": 46582340447,
+    "status": "passed",
+    "scope": "Retained original Workbench and collaborative Art regression workflow; no genuine inference. Detailed counts below cover its nine-case collaborative suites; broader Workbench steps passed separately.",
+    "platforms": [
+      {
+        "platform": "linux",
+        "job_id": 142422244730,
+        "artifact_id": 15456118754,
+        "artifact_bytes": 17797747,
+        "artifact_sha256": "91c4ee4c2aa5abbbd4695683fa26e08856fce1f305de9d627ca6b1306f3c2040",
+        "status": "passed",
+        "modes": [
+          {
+            "mode": "headless",
+            "summary_sha256": "30943e0ed80f88c8b4bbe4e8c33cc34cf6b34393d43ea8168a2e6d6660ab2a25",
+            "case_count": 9,
+            "checks": 1812,
+            "artifact_hashes_verified": 56,
+            "original_case_logs_reparsed": 9,
+            "source": {
+              "commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+              "tracked_source_clean": true,
+              "tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c"
+            },
+            "cases": [
+              {
+                "name": "test_art_owned_transport",
+                "checks": 155,
+                "log_sha256": "06be6ce077357630d4f0385cb891c0499f1654a0c3a54f71da2016d5c6e9a159",
+                "marker": "ART_OWNED_TRANSPORT_RESULT"
+              },
+              {
+                "name": "test_art_conversation_preparation",
+                "checks": 66,
+                "log_sha256": "fb0634054f5799f8902afe29dd254d6228599fefdae35ab3614ae923122c059d",
+                "marker": "ART_CONVERSATION_PREPARATION_RESULT"
+              },
+              {
+                "name": "test_art_conversation_apply_preparation",
+                "checks": 154,
+                "log_sha256": "2673287e56c9ae0e2265937d4bc61e4f90d4f7e996ee3e142cdc975afb3f78c1",
+                "marker": "ART_CONVERSATION_APPLY_RESULT"
+              },
+              {
+                "name": "test_art_authoring_proposal",
+                "checks": 107,
+                "log_sha256": "e3f899a22505241e8aaa0ab676d69909671b326f3666aba3e963fd7a4875d3bb",
+                "marker": "ART_PROPOSAL_RESULT"
+              },
+              {
+                "name": "test_art_creative_cohort",
+                "checks": 254,
+                "log_sha256": "48f09482fc4d82261276fd68a7b992e5d70b739fec14a5ef9a3618ae2f1996b6",
+                "marker": "ART_CREATIVE_COHORT_RESULT"
+              },
+              {
+                "name": "test_art_collaborative_native",
+                "checks": 739,
+                "log_sha256": "af35e8ec5ab4019ecb7664ce230aea05d7cd7bc5860c587583731d4351d1ab4e",
+                "marker": "ART_COLLABORATIVE_NATIVE_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_authority",
+                "checks": 39,
+                "log_sha256": "2de764734251a72d4a5bc3af8b0d2a5f93aa63971992b7e5fb9c45dfc06227f4",
+                "marker": "ART_COLLABORATION_AUTHORITY_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_session",
+                "checks": 184,
+                "log_sha256": "30feb18540717a54fb63cbed2c8819b7b760b79b4493b9d0f947b233f10c4bf7",
+                "marker": "ART_COLLABORATION_SESSION_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_workspace",
+                "checks": 114,
+                "log_sha256": "bd5b44bb8612bebcbf3e066977b2d97d1d814586cc66ab47373188ac5cb69482",
+                "marker": "ART_COLLABORATION_UI_RESULT"
+              }
+            ]
+          },
+          {
+            "mode": "displayed",
+            "summary_sha256": "0534eba425e3a596a1dfb7120812d0e3ec1d7b682b8ec6b8450f420d5600593b",
+            "case_count": 9,
+            "checks": 1856,
+            "artifact_hashes_verified": 79,
+            "original_case_logs_reparsed": 9,
+            "source": {
+              "commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+              "tracked_source_clean": true,
+              "tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c"
+            },
+            "cases": [
+              {
+                "name": "test_art_owned_transport",
+                "checks": 155,
+                "log_sha256": "672125cfcdbee0c467d6843f66a1ab2d59c92d8ee0572c82a2a523ba68b44e2d",
+                "marker": "ART_OWNED_TRANSPORT_RESULT"
+              },
+              {
+                "name": "test_art_conversation_preparation",
+                "checks": 66,
+                "log_sha256": "34b493d4542b39d74db8fe0968e9d8fa522634511a6372a6cb1c65bcb222e550",
+                "marker": "ART_CONVERSATION_PREPARATION_RESULT"
+              },
+              {
+                "name": "test_art_conversation_apply_preparation",
+                "checks": 154,
+                "log_sha256": "2d3b2a8138e34acc2895ca0a530b1552cd11ba8619dd2fa10a9374b1a23e11f1",
+                "marker": "ART_CONVERSATION_APPLY_RESULT"
+              },
+              {
+                "name": "test_art_authoring_proposal",
+                "checks": 107,
+                "log_sha256": "f486eacfa6828d5e28ddb1113e1b452a63c3e562d30060fd437396ffde860e3f",
+                "marker": "ART_PROPOSAL_RESULT"
+              },
+              {
+                "name": "test_art_creative_cohort",
+                "checks": 254,
+                "log_sha256": "4e199dd6c64a910a259528bc03b18acf88bd443914c60457cfa0e859fe546930",
+                "marker": "ART_CREATIVE_COHORT_RESULT"
+              },
+              {
+                "name": "test_art_collaborative_native",
+                "checks": 762,
+                "log_sha256": "1ee5e9c2a8abcae121611b512983533fba2fc13dca09e21cbe87d6b8ae5a6674",
+                "marker": "ART_COLLABORATIVE_NATIVE_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_authority",
+                "checks": 39,
+                "log_sha256": "53f415c7cb9ec3530f2793d2d0e0f3785848bff0d9cedb37eb24d40d98e95ff5",
+                "marker": "ART_COLLABORATION_AUTHORITY_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_session",
+                "checks": 204,
+                "log_sha256": "f8764165556caee635be4701ee1e3a24e02614c756bdbb388a058831539e0707",
+                "marker": "ART_COLLABORATION_SESSION_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_workspace",
+                "checks": 115,
+                "log_sha256": "2217544f2ec2de029bbe75019d99f41f43cc3f0677706195c154a48d8fd7920b",
+                "marker": "ART_COLLABORATION_UI_RESULT"
+              }
+            ]
+          }
+        ],
+        "runtime": {
+          "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+          "godot_version": "4.7.stable.official.5b4e0cb0f",
+          "payloads": {
+            "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+            "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+          },
+          "provenance_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575"
+        },
+        "run_id": 46582340447,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/46582340447/job/142422244730",
+        "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582340447/artifacts/15456118754"
+      },
+      {
+        "platform": "windows",
+        "job_id": 142422244508,
+        "artifact_id": 15457931428,
+        "artifact_bytes": 13100469,
+        "artifact_sha256": "5538b38d858222bb62a2d4ced67049b97f6fa49571cc5528b4c7d1a22ab83abd",
+        "status": "passed",
+        "modes": [
+          {
+            "mode": "headless",
+            "summary_sha256": "c58f9c5a94feb6c8b5d296ecda3a7a2473dc98ea3854f71c10141303e93b8db5",
+            "case_count": 9,
+            "checks": 1812,
+            "artifact_hashes_verified": 56,
+            "original_case_logs_reparsed": 9,
+            "source": {
+              "commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+              "tracked_source_clean": true,
+              "tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c"
+            },
+            "cases": [
+              {
+                "name": "test_art_owned_transport",
+                "checks": 155,
+                "log_sha256": "ac11cb270d0300453a181083c7ad6b9403fb5523bda117b8a033752b44d36d72",
+                "marker": "ART_OWNED_TRANSPORT_RESULT"
+              },
+              {
+                "name": "test_art_conversation_preparation",
+                "checks": 66,
+                "log_sha256": "e9821f71ede55fb7007ac6b11238e7308b45127999b13f85d5b0e996122ea367",
+                "marker": "ART_CONVERSATION_PREPARATION_RESULT"
+              },
+              {
+                "name": "test_art_conversation_apply_preparation",
+                "checks": 154,
+                "log_sha256": "e522a7cd762e1667439347fc833583bca951f8ecac9dd5c0ee69372fddbce573",
+                "marker": "ART_CONVERSATION_APPLY_RESULT"
+              },
+              {
+                "name": "test_art_authoring_proposal",
+                "checks": 107,
+                "log_sha256": "a2b6e76ce5ea7193af0b137d53c710035575a87f6d97b56fca39047f82a8acd7",
+                "marker": "ART_PROPOSAL_RESULT"
+              },
+              {
+                "name": "test_art_creative_cohort",
+                "checks": 254,
+                "log_sha256": "a5815fc0ec2906fac483f619f2b166d3cf10914150451e0b8501dbbb5ee29e23",
+                "marker": "ART_CREATIVE_COHORT_RESULT"
+              },
+              {
+                "name": "test_art_collaborative_native",
+                "checks": 739,
+                "log_sha256": "5dd1a102f31e4f388e330a05552e0a089491c20adb96a4e6028227fe6ae4ce65",
+                "marker": "ART_COLLABORATIVE_NATIVE_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_authority",
+                "checks": 39,
+                "log_sha256": "84d73afc50eb365714d6773841ca785d404e2be186699ebab20c349cbce10319",
+                "marker": "ART_COLLABORATION_AUTHORITY_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_session",
+                "checks": 184,
+                "log_sha256": "8786e4a6296eac550cde83e699947ec056b07562392446abe4cbca6cc888681b",
+                "marker": "ART_COLLABORATION_SESSION_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_workspace",
+                "checks": 114,
+                "log_sha256": "8793181dec0b94bc5cc77a8ae31f87dd9cfd280109f939500a93199b76563a9e",
+                "marker": "ART_COLLABORATION_UI_RESULT"
+              }
+            ]
+          },
+          {
+            "mode": "displayed",
+            "summary_sha256": "a245d56e7cc684469e96a006f90ea7e259a9207d110fa7da382269121fdab992",
+            "case_count": 9,
+            "checks": 1880,
+            "artifact_hashes_verified": 79,
+            "original_case_logs_reparsed": 9,
+            "source": {
+              "commit": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+              "tracked_source_clean": true,
+              "tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c"
+            },
+            "cases": [
+              {
+                "name": "test_art_owned_transport",
+                "checks": 155,
+                "log_sha256": "12ae746b902a946e6d33274d7673d1954587a4e285102cb96b5a49743f7d9f77",
+                "marker": "ART_OWNED_TRANSPORT_RESULT"
+              },
+              {
+                "name": "test_art_conversation_preparation",
+                "checks": 66,
+                "log_sha256": "052fc2ffeac656a9151c22a68d89ecf4ac7d55b505c453a2cf0a8490d7eefe5a",
+                "marker": "ART_CONVERSATION_PREPARATION_RESULT"
+              },
+              {
+                "name": "test_art_conversation_apply_preparation",
+                "checks": 154,
+                "log_sha256": "332107b3e19555809ce35e859dd825a863c5cf484d89080b10abb19c1cd6b5d8",
+                "marker": "ART_CONVERSATION_APPLY_RESULT"
+              },
+              {
+                "name": "test_art_authoring_proposal",
+                "checks": 107,
+                "log_sha256": "e0d3d0ca9e7e0a6e4a56a9a4a40cff84436fd5416d0fb0d00d54c19ce4fce6ef",
+                "marker": "ART_PROPOSAL_RESULT"
+              },
+              {
+                "name": "test_art_creative_cohort",
+                "checks": 254,
+                "log_sha256": "b9606f79adbeed0e0cf00ae11f4eaba4c177c9d047df1c8a30c747b5f0bdedcf",
+                "marker": "ART_CREATIVE_COHORT_RESULT"
+              },
+              {
+                "name": "test_art_collaborative_native",
+                "checks": 786,
+                "log_sha256": "f82055677792accf03af314f855fbd01fa11047be9a57947a4619d9a3d4fc6c9",
+                "marker": "ART_COLLABORATIVE_NATIVE_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_authority",
+                "checks": 39,
+                "log_sha256": "3c0dacf3406b10ff5e5035994455629fb37b3174744d26cf028e2818422cff07",
+                "marker": "ART_COLLABORATION_AUTHORITY_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_session",
+                "checks": 204,
+                "log_sha256": "9a2741d581d2e0075ef05b609f4c21e203a8c7ede0c9d02831f0f609dbb12ee3",
+                "marker": "ART_COLLABORATION_SESSION_RESULT"
+              },
+              {
+                "name": "test_art_collaboration_workspace",
+                "checks": 115,
+                "log_sha256": "f669ff63ebb53e428818bf9c1eece58d684ca5f91b93aad0ab74598e695d97c0",
+                "marker": "ART_COLLABORATION_UI_RESULT"
+              }
+            ]
+          }
+        ],
+        "runtime": {
+          "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+          "godot_version": "4.7.stable.official.5b4e0cb0f",
+          "payloads": {
+            "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+            "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+          },
+          "provenance_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575"
+        },
+        "run_id": 46582340447,
+        "job_url": "https://github.com/techrote/cybersand/actions/runs/46582340447/job/142422244508",
+        "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582340447/artifacts/15457931428"
+      }
+    ],
+    "job_gates": [
+      {
+        "id": 142421777664,
+        "name": "Identify separately registered mergedown campaign",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Keep ordinary qualification for any application change",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      },
+      {
+        "id": 142422017744,
+        "name": "Verify application qualification source",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout exact source and qualification ancestry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Test application evidence boundaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Prove reuse or require full application qualification",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Retain application qualification decision",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Checkout exact source and qualification ancestry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 142422244508,
+        "name": "Windows 4.7 collaborative Art and installed evaluator",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout exact source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Materialize source-matched native runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Authenticate official Godot 4.7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Import and execute fresh user-data Workbench tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Execute fresh collaborative native and displayed owner-control gates",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Download verified application qualification decision",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Checkout fresh committed packaging inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Materialize and check fresh packaging inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Package exact source with retained Windows runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Exercise actual delivered launcher from an extracted installation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Retain qualified Windows evaluator",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Retain evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Checkout fresh committed packaging inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          },
+          {
+            "name": "Post Checkout exact source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          }
+        ]
+      },
+      {
+        "id": 142422244730,
+        "name": "Linux 4.7 native and displayed collaborative Art",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout exact source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Materialize source-matched native runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Authenticate official Godot 4.7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Import exact project",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Execute session isolation and native regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Execute fresh collaborative native and owner-control gates",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Exercise displayed Godot UI and native authoring",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Retain evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Checkout exact source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      }
+    ]
+  },
+  "independent_review": {
+    "specialist_c_retained_receipt_sha256": "b81ef897ea7fbb739d4e182f68af50d678fdf9a53959116738fbb00b9b604de9",
+    "specialist_c_linux_receipt_sha256": "58e5e568e42b8fe660c62740f570d42eec03769e80ea2f709ed27d23a474d76c",
+    "specialist_c_windows_receipt_sha256": "d4aeff7827304725bb698e8fdaecf7bd2cab50ead5dd5daf67af10feff228eae",
+    "mode_comparison_sha256": "acf3878d0cbe8e11c52005c9f0c5c18342307d9fb6eb65b82c8c8ba27c8b094e",
+    "mode_record_count": 36,
+    "note": "These hashes identify derived independent reviews; the original run/artifact/report identities in this record and mode-comparison.json are the reproducible primary evidence."
+  },
+  "evidence_boundary": "This audit describes application commit 50374724d6deca8ddcefa7c1a3bd15d715286494. Its introducing commit adds only dated audit files. Subsequent delivery-head CI is recorded in PR798; it does not relabel the immutable evaluator."
+}

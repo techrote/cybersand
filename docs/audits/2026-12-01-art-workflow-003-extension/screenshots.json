@@ -1,0 +1,138 @@
+{
+  "schema": "creative-workflow-003-original-screenshots-v1",
+  "qualified_application_source": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+  "source_tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c",
+  "capture_scope": "Unmodified original Windows source and independent extracted-package fixture screenshots; graphical regression evidence, not human usability or physical evaluation.",
+  "original_evidence": {
+    "run_id": 46582335518,
+    "job_id": 142419816225,
+    "artifact_id": 15457166192,
+    "artifact_sha256": "0e7ec86e58992c6822be1eebb074efe710bce7fc993fcfb22c8dcda4d7571050",
+    "displayed_summary_sha256": "d1ce35e1260ec35a468feb6c53b43ee96b353d096cbd95b3572c956cc7d5b045"
+  },
+  "extraction": "Base64 frames from the original completed job log were rehashed and matched to the original ZIP entries and displayed summary. No crop, resize, composite or repaint.",
+  "frames": [
+    {
+      "path": "images/art-remaining-plan-review.png",
+      "source_case": "test_art_workflow_extension",
+      "source_file": "05-art-menu-arcology-review.png",
+      "sha256": "7bc7dad75033777ce6ff0f8af11532893f70ebfe55fae93a527f3cdf813b4643",
+      "git_blob": "02669d67b4ab371f39b7c16f292d2b1061299443",
+      "width": 1280,
+      "height": 720,
+      "execution": "source",
+      "artifact_id": 15457166192
+    },
+    {
+      "path": "images/art-native-arcology.png",
+      "source_case": "test_art_workflow_extension",
+      "source_file": "06-art-menu-arcology-verified.png",
+      "sha256": "21cc7cae95945d28f19dfce7f4a9590d02c010b04869c8acadac95444d1c1221",
+      "git_blob": "1f8d3c45ed9054dd1c84e22d4c72e3da0a6089c4",
+      "width": 1280,
+      "height": 720,
+      "caption": "The fixture temporarily moves the real Art window right to expose its constructed geometry, asserts unchanged native source/camera/view/region, captures this frame and restores the original window pose. This is not a new product layout default.",
+      "execution": "source",
+      "artifact_id": 15457166192
+    },
+    {
+      "path": "images/art-notebook-compact.png",
+      "source_case": "test_art_workflow_extension",
+      "source_file": "04-art-notebook-compact.png",
+      "sha256": "ed39248a0ac2d81cf32533e76b19ded08eb3f6a624fb8ad17d002122dac6a71a",
+      "git_blob": "da2152555f81ff1b2a2decfcfc8698da5687065b",
+      "width": 1280,
+      "height": 720,
+      "execution": "source",
+      "artifact_id": 15457166192
+    },
+    {
+      "path": "images/architecture-default-region.png",
+      "source_case": "test_architecture_assembly_workflow",
+      "source_file": "00-default-region-recipe.png",
+      "sha256": "0075934d22b8cb4678b0858442597182985fefddea8afdb8cf908ee44eb845b8",
+      "git_blob": "b2d599f12bfb8f044cb575b202c0f1c25f551a58",
+      "width": 683,
+      "height": 480,
+      "execution": "source",
+      "artifact_id": 15457166192
+    },
+    {
+      "path": "images/art-structured-verified.png",
+      "source_case": "test_art_workflow_mode_comparison",
+      "source_file": "art-mode-structured-verified.png",
+      "sha256": "f0d820a2ed48ba39010946db37326f98d7fc4e001d13aa618b0e5953689a2ecc",
+      "git_blob": "c3d11efc94971e38f67dabcde70c6373b7ac13a2",
+      "width": 1280,
+      "height": 720,
+      "execution": "source",
+      "artifact_id": 15457166192
+    },
+    {
+      "path": "images/architecture-next-part.png",
+      "source_case": "test_architecture_assembly_workflow",
+      "source_file": "04-compatible-next-part.png",
+      "sha256": "f610bc645d79e365a1c551d2d18b7e045d446fb94c59b712d93b10ecce82d8a4",
+      "git_blob": "bb036748ff80cfe7fc2789c8b1287164fc7721e0",
+      "width": 774,
+      "height": 520,
+      "execution": "source",
+      "artifact_id": 15457166192
+    },
+    {
+      "path": "images/architecture-twin-bearing-span.png",
+      "source_case": "test_architecture_assembly_workflow",
+      "source_file": "05-native-twin-bearing-span.png",
+      "sha256": "c6b8288f67f3dc15592d21c15aaffa57ad07a3623954b417a208aea629b5dd0f",
+      "git_blob": "5ac879372ae52da7e429947b848765e3ba9159e8",
+      "width": 774,
+      "height": 520,
+      "execution": "source",
+      "artifact_id": 15457166192
+    },
+    {
+      "path": "images/architecture-twin-bearing-compact.png",
+      "source_case": "test_architecture_assembly_workflow",
+      "source_file": "06-native-twin-bearing-compact.png",
+      "sha256": "ea22240be91919c1e443be5993a613a060c72eafdb25dec6a7f4ba08e913e7b4",
+      "git_blob": "f3bb0e56191824bf1addef949bb6b89840e6ed9f",
+      "width": 600,
+      "height": 414,
+      "execution": "source",
+      "artifact_id": 15457166192
+    },
+    {
+      "path": "images/architecture-advanced-extracted.png",
+      "source_case": "test_architecture_collaborative_ui",
+      "source_file": "collaborative-module-semantics.png",
+      "sha256": "6379a0dad5bc85188d79e1f4a8a67ba02e213c32a579294b34ace90f87a1a697",
+      "git_blob": "a2a0c0934a9afb293cacf4ba4f33623abecfa1a9",
+      "width": 640,
+      "height": 440,
+      "execution": "extracted-package",
+      "artifact_id": 15457752805,
+      "caption": "Retained Advanced metadata editor exercised from the independently extracted Windows package; authored meanings remain separate from native evidence."
+    }
+  ],
+  "before_extension": [
+    {
+      "source_commit": "872b0e5e4c4f84abc6385048ad9412a26a8eccab",
+      "path": "../2026-11-29-art-workflow-003/images/art-relay-verified.png",
+      "sha256": "b84199f641aff28cf8b17c6f972052607fa90cf9e41632fa5300f8a025e5767d"
+    },
+    {
+      "source_commit": "872b0e5e4c4f84abc6385048ad9412a26a8eccab",
+      "path": "../2026-11-29-art-workflow-003/images/architecture-modules-after.png",
+      "sha256": "5328ca1309ccb968739a42924b188c646185b105a36300773f2fbdb60a2f9c6e"
+    }
+  ],
+  "baseline_scope": "29 November evaluator before this extension; not before all ART-WORKBENCH-WORKFLOW-003 work. The original dated audit is unchanged.",
+  "additional_original_evidence": {
+    "execution": "independent_extracted_package",
+    "run_id": 46582335518,
+    "job_id": 142429280416,
+    "artifact_id": 15457752805,
+    "artifact_sha256": "477ba72985fdefa881f2473e93debeeaf2a4f4dd11f4b618ce0e87ada2afcb58",
+    "displayed_summary_sha256": "8e0ae85a510248c430d8c7b99ba277abe84d8801b3e6faa136c06355ffb93f64"
+  }
+}
