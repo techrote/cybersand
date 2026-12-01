@@ -70,16 +70,20 @@ func click(button: Button) -> void:
 		return
 	await click_at(button.get_viewport(),point)
 
-# Canvas space is live: a native preflight sample can yield across frames in
-# which the Workbench layout or the display's aspect-fit rectangle changes.
-# Never reuse a screen coordinate calculated before that asynchronous sample.
+# Input.parse_input_event takes window pixels. Aim at the submitted terrain
+# cell even when the toolbar has already moved the live WorldView control.
 func world_click_point(pos: Vector2i) -> Vector2:
-	var content: Rect2 = host.view_content_rect()
-	var local: Vector2 = content.position+(Vector2(pos)+Vector2(0.5,0.5)-host.presentation_camera_origin())*content.size/Vector2(host.current_view_size)
-	return host.world_view.get_global_transform()*local
+	var mapping: Transform2D = host.workbench_presentation_frame.camera_mapping
+	return mapping * (Vector2(pos) + Vector2(0.5, 0.5))
 
-func click_world_cell(pos: Vector2i) -> bool:
-	var viewport: Viewport = host.world_view.get_viewport()
+func click_world_cell(pos: Vector2i, reflow_on_release: bool) -> bool:
+	var view: Control = host.world_view
+	var viewport := view.get_viewport()
+	if not await until(func() -> bool:
+		if not host.workbench_presentation_frame.has("camera_mapping"): return false
+		var local: Vector2 = host._world_view_screen_transform().affine_inverse() * world_click_point(pos)
+		return Rect2(Vector2.ZERO, view.size).has_point(local) and host.world_cell_from_local_point(local, true) == pos,
+		"target cell visible in the presented canvas " + str(pos)): return false
 	var motion := InputEventMouseMotion.new()
 	motion.position = world_click_point(pos)
 	motion.global_position = motion.position
@@ -88,11 +92,21 @@ func click_world_cell(pos: Vector2i) -> bool:
 	Input.flush_buffered_events()
 	await process_frame
 	for down: bool in [true,false]:
-		# Recalculate after each awaited frame, immediately before dispatch.
+		if reflow_on_release and not down:
+			# Reproduce the first 2048 edit's one-line toolbar reflow between
+			# presentation and input. The parent resumes normal layout next frame.
+			var layout: Container = view.get_parent()
+			var rect := view.get_rect()
+			var row := Vector2(0, 21)
+			layout.fit_child_in_rect(view, Rect2(rect.position - row, rect.size + row))
+			layout.queue_sort()
+			if not require(view.get_rect() != rect, "live canvas reflowed before brush release"): return false
 		var point: Vector2 = world_click_point(pos)
-		var local: Vector2 = host.world_view.get_global_transform().affine_inverse()*point
-		var mapped: Vector2i = host.world_cell_from_local_point(local)
-		if not require(mapped==pos,"live window-to-world brush target "+str(pos)+" mapped "+str(mapped)): return false
+		var delivered: Array[Vector2i] = []
+		var observe := func(input: InputEvent) -> void:
+			if input is InputEventMouseButton and input.button_index == MOUSE_BUTTON_LEFT and input.pressed == down:
+				delivered.append(host.world_cell_from_local_point(input.position, true))
+		view.gui_input.connect(observe)
 		var event := InputEventMouseButton.new()
 		event.position = point
 		event.global_position = point
@@ -103,6 +117,8 @@ func click_world_cell(pos: Vector2i) -> bool:
 		Input.parse_input_event(event)
 		Input.flush_buffered_events()
 		await process_frame
+		view.gui_input.disconnect(observe)
+		if not require(delivered == [pos], "%s at %s delivered to %s" % ["press" if down else "release", pos, delivered]): return false
 		if down and not require(panel.paint_editor.dragging and panel.paint_editor.anchor==pos,
 			"native brush press reached the exact intended world cell "+str(pos)): return false
 	return true
@@ -152,7 +168,7 @@ func capture(region: Rect2i) -> PackedInt32Array:
 	if not require(result.status=="completed","native brush sample completed"): return PackedInt32Array()
 	return result.get("materials",PackedInt32Array())
 
-func paint(pos: Vector2i, material: int) -> bool:
+func paint(pos: Vector2i, material: int, reflow_on_release: bool = false) -> bool:
 	if not await pick(panel._material,panel._material.get_item_index(material)): return false
 	if not require(panel.paint_editor.material_id==material,"native material picker selection"): return false
 	panel._set_view(Vector2(pos)-Vector2(host.current_view_size)*0.5,host.current_view_size)
@@ -163,7 +179,7 @@ func paint(pos: Vector2i, material: int) -> bool:
 	if not require(expected.size()==region.size.x*region.size.y,"complete pre-brush native sample"): return false
 	var before_edits: Array = panel.applied.edits.duplicate(true)
 	var count: int = panel.paint_editor.completed_actions
-	if not await click_world_cell(pos): return false
+	if not await click_world_cell(pos, reflow_on_release): return false
 	if not await until(func()->bool: return not panel.paint_editor.busy() and not host.simulation_worker.paint_state().busy,
 		"real canvas brush acknowledged"): return false
 	var completed: Dictionary = panel.paint_editor.last_receipt
@@ -218,7 +234,7 @@ func edge_case(side: int, negative: bool) -> void:
 	# inventory therefore witnesses transport, never a direct out-of-bounds write.
 	var rim := Vector2i(12,96) if negative else Vector2i(side-24,side-13)
 	var rock := Vector2i(64,60)
-	if not await paint(rock,58) or not await paint(rim,3): return
+	if not await paint(rock,58,side==2048) or not await paint(rim,3): return
 	# Left-edge Water spreads left from the top of a shelf, bottom-edge Water
 	# falls through the last visible row. The production worker moves each.
 	if negative:
