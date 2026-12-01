@@ -88,6 +88,12 @@ var _sample_scene_id := -1
 var _started_usec := 0
 var _test_mode := false
 var _first_runtime_usec := 0
+var _input_window: Window
+var _held_keys: Dictionary = {}
+var _held_mouse_buttons: Dictionary = {}
+var _focus_release_count := 0
+var _focus_released_keys := 0
+var _focus_released_buttons := 0
 
 
 static func ensure(tree: SceneTree) -> Node:
@@ -109,6 +115,7 @@ func _ready() -> void:
 		return
 	_started_usec = Time.get_ticks_usec()
 	_observation_clock.start(_started_usec)
+	_install_focus_input_tracking(get_tree().root)
 	get_tree().remove_meta("cybersand_web_platform_pending")
 	JavaScriptBridge.eval(BRIDGE_SCRIPT, true)
 	_bridge = JavaScriptBridge.get_interface("CyberSandPlatform")
@@ -120,6 +127,86 @@ func _ready() -> void:
 	_refresh_capabilities()
 	_publish_snapshot()
 	if _test_mode: _run_qualification_probes.call_deferred()
+
+
+func _install_focus_input_tracking(window: Window) -> void:
+	if _input_window == window: return
+	_disconnect_focus_input_tracking()
+	_input_window = window
+	# Window emits this before push_input/GUI handling, so text fields and
+	# consumed shortcuts cannot hide the actual presses from the adapter.
+	window.window_input.connect(_observe_window_input)
+	# Pinned Godot emits focus_exited after propagating FOCUS_OUT to scenes.
+	window.focus_exited.connect(_on_window_focus_exited)
+
+
+func _disconnect_focus_input_tracking() -> void:
+	if is_instance_valid(_input_window):
+		_input_window.window_input.disconnect(_observe_window_input)
+		_input_window.focus_exited.disconnect(_on_window_focus_exited)
+	_input_window = null
+	_held_keys.clear()
+	_held_mouse_buttons.clear()
+
+
+func _exit_tree() -> void:
+	_disconnect_focus_input_tracking()
+
+
+func _observe_window_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		var key := event as InputEventKey
+		if key.echo: return
+		var code: int = key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
+		if code == KEY_NONE: return
+		var identity := Vector2i(code,key.location)
+		if key.pressed:
+			_held_keys[identity] = key.duplicate()
+		else:
+			_held_keys.erase(identity)
+	elif event is InputEventMouseButton:
+		var button := event as InputEventMouseButton
+		# Wheel impulses do not own a held pointer gesture.
+		if button.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT,
+			MOUSE_BUTTON_MIDDLE,MOUSE_BUTTON_XBUTTON1,MOUSE_BUTTON_XBUTTON2]: return
+		if button.pressed:
+			_held_mouse_buttons[button.button_index] = button.duplicate()
+		else:
+			_held_mouse_buttons.erase(button.button_index)
+
+
+func _on_window_focus_exited() -> void:
+	# Web canvas blur does not run Godot's internal window-blur Input clear.
+	# Input.release_pressed_events is not a script API. Recreate releases only
+	# for actual observed presses through the supported public event API.
+	Input.flush_buffered_events()
+	var scene := get_tree().current_scene
+	if scene != null and scene.has_method("cancel_playable_course_input"):
+		# A key/mouse event may have been buffered before blur. Drain it, then
+		# let its existing owner cancel gestures and leases before any releases.
+		scene.cancel_playable_course_input()
+	var keys := _held_keys.values()
+	var buttons := _held_mouse_buttons.values()
+	_held_keys.clear()
+	_held_mouse_buttons.clear()
+	_focus_release_count += 1
+	for value in keys:
+		var key := value as InputEventKey
+		if not (Input.is_physical_key_pressed(key.physical_keycode)
+			or Input.is_key_pressed(key.keycode) or Input.is_key_label_pressed(key.key_label)): continue
+		key.pressed = false
+		key.echo = false
+		Input.parse_input_event(key)
+		_focus_released_keys += 1
+	for value in buttons:
+		var button := value as InputEventMouseButton
+		if not Input.is_mouse_button_pressed(button.button_index): continue
+		button.pressed = false
+		button.canceled = true
+		button.double_click = false
+		Input.parse_input_event(button)
+		_focus_released_buttons += 1
+	Input.flush_buffered_events()
 
 
 func _run_qualification_probes() -> void:
