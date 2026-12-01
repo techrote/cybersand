@@ -165,6 +165,11 @@ func _owner_change_cases(host: HostStub, workbench: WorkbenchStub) -> void:
 		check(retired.completion_reason == "owner_changed" \
 			and retired.owner_identity[kind] != retired.observed_owner_identity[kind],
 			"cancellation retains both owner identities: "+kind)
+		var decoded: Dictionary = JSON.parse_string(JSON.stringify(retired))
+		check(retired.owner_identity.actor_session_id is String \
+			and decoded.owner_identity.actor_session_id == retired.owner_identity.actor_session_id \
+			and decoded.observed_owner_identity.actor_session_id == retired.observed_owner_identity.actor_session_id,
+			"actor-session identity survives JavaScript/JSON integer limits: "+kind)
 		check("World or actor session changed" in lab._status.text,
 			"owner replacement is explained in the Lab: "+kind)
 	lab.start_pose_trace(true)

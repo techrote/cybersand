@@ -46,7 +46,9 @@ func _capture_owner_identity() -> Dictionary:
 	var session: Variant = host.get("physical_actor_session")
 	var session_valid: bool = is_instance_valid(session)
 	return {"world_generation":int(snapshot.render_world_generation) if snapshot != null else -1,
-		"actor_session_id":session.get_instance_id() if session_valid else 0,
+		# Godot ObjectIDs can exceed JSON/JavaScript's exact integer range.
+		# Keep the diagnostic identity lossless across the browser observer.
+		"actor_session_id":str(session.get_instance_id()) if session_valid else "",
 		"actor_epoch":int(session.epoch) if session_valid else -1}
 
 func _begin_capture(before: Dictionary, kind: String) -> void:
