@@ -585,7 +585,24 @@ func run() -> void:
 			check(passage.materials.count(0)==passage.materials.size(),"actual menu construction leaves its declared protected passage empty")
 	check(checked_passages>0,"actual owner-menu proposal supplies at least one in-region protected passage for readback")
 	owner_menu_result.protected_regions_checked = checked_passages
-	await frame("06-art-menu-arcology-verified")
+	if DisplayServer.get_name() != "headless":
+		# Move only the existing floating window for the evidence portrait.
+		# The prior review frame keeps its ordinary workflow presentation.
+		var verified_pose: Vector2i = panel.position
+		var verified_camera: Vector2 = main.camera_origin
+		var verified_view: Vector2i = main.current_view_size
+		var verified_region: Rect2i = panel.rectangle(panel.fields)
+		var verified_source := source()
+		var frame_bounds := Rect2i(Vector2i.ZERO,Vector2i(root.get_visible_rect().size))
+		panel.position = Vector2i(maxi(0,frame_bounds.size.x-panel.size.x-16),clampi(verified_pose.y,0,maxi(0,frame_bounds.size.y-panel.size.y)))
+		await process_frame
+		check(frame_bounds.encloses(Rect2i(panel.position,panel.size)),"verified evidence window stays inside the current root bounds")
+		await frame("06-art-menu-arcology-verified")
+		panel.position = verified_pose
+		await process_frame
+		check(panel.position==verified_pose and main.camera_origin==verified_camera and main.current_view_size==verified_view and panel.rectangle(panel.fields)==verified_region and source()==verified_source,"verified evidence window pose restores without changing camera, authorization region or native source")
+		if captured_frames.has("06-art-menu-arcology-verified.png"):
+			owner_menu_result.verified_frame_caption = "Art window repositioned to the right to expose verified native geometry, then restored; camera, authorization region and native source unchanged."
 	view.undo_button.pressed.emit()
 	await until(settled,"owner-menu final-stage Undo retires")
 	var menu_undo := await observe(menu_region)
