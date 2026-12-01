@@ -547,6 +547,22 @@ runpy.run_path({str(script)!r},run_name='__main__')
         self.assertEqual(result["receipt"]["observed"]["candidate_material"]["id"], 186)
         self.assertTrue(result["receipt"]["observed"]["production_registry_unchanged"])
 
+    def test_native_megaflora_endpoints_retain_role_projection_and_explicit_capabilities(self):
+        for material, hard in ((167, True), (185, False)):
+            with self.subTest(material=material):
+                result = lab.compile_test(lab.create_candidate(material))
+                observed = result["receipt"]["observed"]
+                row = observed["candidate_material"]
+                self.assertEqual(result["state"], "compiled_tested")
+                self.assertEqual(row["id"], material)
+                self.assertEqual(row["kernel"], 33)
+                self.assertEqual(row["visual_state_source"], 2)
+                self.assertEqual(row["hard_surface"], hard)
+                self.assertFalse(row["granular_support"])
+                self.assertTrue(observed["production_registry_unchanged"])
+                self.assertFalse(observed["world_simulation"])
+                self.assertFalse(observed["runtime_active"])
+
     def test_native_generated_powder186_consumes_appearance_and_explicit_capabilities(self):
         candidate = lab.create_candidate(2, synthetic=True)
         candidate["descriptor"]["density"] = 1337

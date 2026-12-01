@@ -56,7 +56,7 @@ Local diagnostic objects and hosted qualification remain distinct. The replaceme
 
 The local erosion diagnostic subsequently passed 96 woody checks and 481 fungal checks. Six woody specimens in 256 by 768 worlds reached above-ground heights of 114, 569, 265, 73, 69 and 193 pixels after 4,096 ticks. All six then reported zero visited cells and zero active blocks. Complete soil excavation reached zero live roots, zero aerial tissue and zero active blocks. These results use the locally rebuilt shared World object and retained supporting objects; the next hosted source build must reproduce them.
 
-The scale harness supplies 24 specimen bays (64, 128, 256 and 512 pixels of available growth space), seven 1024-high landscape cases up to 8192 wide, and long-run, dense-front and cut/recovery cases. It records actual extents rather than assuming the bay size was achieved. Initial diagnostic forest workloads were expensive: the 2048-wide and 8192-wide forests exceeded their 20-second native budgets at 975 and 318 of 2,048 requested ticks. Those truncated outcomes remain incomplete, not passes. A later campaign uses an explicit 180-second budget per case to observe the full window. Per-cell dormancy and wakeup counts are unavailable and remain null; scheduler blocks, visits, geometric frontier estimates, storage estimates and exact replay have separately stated meanings.
+The scale harness supplies 24 specimen bays (nominal 64, 128, 256 and 512 tiers with a 32-row ground placement margin), seven 1024-high landscape cases up to 8192 wide, and long-run, dense-front and cut/recovery cases. It records actual extents rather than assuming the bay size was achieved. Initial diagnostic forest workloads were expensive: the 2048-wide and 8192-wide forests exceeded their 20-second native budgets at 975 and 318 of 2,048 requested ticks. Those truncated outcomes remain incomplete, not passes. A later campaign uses an explicit 180-second budget per case to observe the full window. Per-cell dormancy and wakeup counts are unavailable and remain null; scheduler blocks, visits, geometric frontier estimates, storage estimates and exact replay have separately stated meanings.
 
 ## First complete hosted checkpoint
 
@@ -64,7 +64,7 @@ Source `c2b78668d196ebfd0642aa8580b5dee4524131c9` passed both native jobs in
 [run 46558750861](https://github.com/techrote/cybersand/actions/runs/46558750861).
 Linux completed all 34 scale cases, including the 8192×1024 forest and 8,192-tick
 long run. Windows completed all native suites and the 24 specimen bays. The 24
-shared specimen final physical hashes match across GCC/Linux and MSVC/Windows.
+shared specimen final cellular-content hashes match across GCC/Linux and MSVC/Windows.
 The 8192-wide forest remained expensive: 16.33 semantic ticks/s, p95 79.45ms,
 355,666 flora cells and 155,578,896 bytes of owned-storage estimate. Its final
 512 ticks still had 97,207,433 cell visits. The 2048-wide forest reached 68.20
@@ -91,6 +91,25 @@ failed actionlint because a conditionally skipped Windows `cmd` step was also
 present in the Linux job. The workflow now keeps only each platform's applicable
 step; runner-policy and workflow-inventory checks pass locally. Catalogue
 schema-4 admission remains fail-closed until the final native source is pinned.
+
+## Refined cloud checkpoint
+
+Runtime `3fe916bd` passes clean Linux and Windows native suites in
+[run 46563934533](https://github.com/techrote/cybersand/actions/runs/46563934533),
+including all 35 Linux scale cases and 24 Windows specimen cases. Its actual
+[graphical run 46563934638](https://github.com/techrote/cybersand/actions/runs/46563934638)
+passes 949 application checks, 2,484 recipe checks and twenty mature before/after
+frames. All ten windows complete. The [cloud qualification and cost record](cloud-qualification.md)
+owns exact counts, content-hash versus physical-continuation scope, active/rest
+timings, block wakeups, memory accounting and graphical limitations. The
+8192-wide active forest records 19.43 native ticks/s and p95 65.96ms before
+rendering. The 91,682-cell long-run forest rests. Actual software-rendered
+Workbench frame cadence remains poor, with forest p95 178.43ms.
+
+The [catalogue closure](catalogue-closure.md) records the strict runtime pin and
+current Materials Lab/receipt successor. The earlier full documentation run
+passed docs/actionlint but exposed a stale predecessor receipt route; a separate
+new receipt artifact preserves all six earlier files.
 
 ## Retained experimental decisions
 
@@ -134,7 +153,7 @@ local-read verification build; 176 woody checks; 102 colony checks; and 4,191
 fungal checks. The three pure planners pass 256,429, 85,287 and 197,870 checks.
 These are scoped native diagnostics. The World object was rebuilt from the
 frozen inputs; its supporting objects were retained from the prior cloud build.
-A clean hosted build and mature application captures remain the next gate.
+The later clean hosted build and mature application captures are recorded above; these local observations retain their narrower scope.
 
 The [woody evidence](woody-morphology.md) records six differentiated silhouettes,
 including a 521px Spire and 169px conifer, all fully asleep at the measured
@@ -151,7 +170,7 @@ the forest is asleep; removing 1,411 cells directly wakes 49 activity blocks.
 The four-worker observer records 5,395 block wakes and 5,769 sleeps over the
 whole growth/damage window, excluding setup. It ends with 34,530 flora cells,
 zero active blocks and zero visits over the last 4,096 ticks. One and four
-workers produce the same physical hash `a41f1e8dcbd6bed6`, 141,787,427 cell visits
+workers produce the same cellular-content hash `a41f1e8dcbd6bed6`, 141,787,427 cell visits
 and 6,965,888 moves. These are block events and visited-cell work, not invented
 per-cell wake or dormancy counters. The 35-case hosted campaign includes this
 new sleeping-world damage witness.

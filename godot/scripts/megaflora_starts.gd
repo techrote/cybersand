@@ -7,7 +7,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const SCENES := [
 	{"id":"megaflora-young-woodland","label":"Megaflora · Young woodland · 1024×512",
 		"help":"Oak, spire and blue conifer seeds share finite topsoil with meadow grass. Play to watch the real roots and crowns grow. Cut a branch with Erase; surviving paid roots may coppice. The isolated lower-left tray retains the six original living-material controls.","selected_material":167,"brush":0,"width":1024,"height":512},
-	{"id":"megaflora-forest-succession","label":"Megaflora · Forest succession · 2048×1024",
+	{"id":"megaflora-forest-succession","label":"Megaflora · Mixed woodland · 2048×1024",
 		"help":"A large seedling landscape with several tree families, grass clearings and bramble understory. It starts young: substantial crowns must grow from finite soil and feed. Observe active fronts, then mature rest. Dense planting competes for the same space and resources.","selected_material":169,"brush":0,"width":2048,"height":1024},
 	{"id":"megaflora-scrubland","label":"Megaflora · Scrubland · 1024×512",
 		"help":"Drywood trees, low bramble and grass occupy separated terraced soil beds. Clear a strip to compare root-supported recovery with an entirely excavated gap. The bare rock between beds provides a real expansion boundary.","selected_material":175,"brush":0,"width":1024,"height":512},
@@ -22,7 +22,7 @@ const SCENES := [
 	{"id":"megaflora-alien-garden","label":"Megaflora · Alien garden · 1024×1024",
 		"help":"Lattice trees, fan coral, prism flora, self-weaving growth and lantern blooms share a large gallery of finite soil and feed. All displayed forms begin as seeds. The lower beds retain Morph Gel, Nano Feed and old Lumen Coral as neighboring material experiments.","selected_material":184,"brush":0,"width":1024,"height":1024},
 	{"id":"megaflora-burned-landscape","label":"Megaflora · Burn-and-recover nursery · 1024×512",
-		"help":"The left ash bed receives a finite Fire dose beside real seedlings; the separated right bed is a matched unburned control. Wet and dry margins differ. Let the fire finish, add new seeds or feed, and compare surviving roots with destroyed ground.","selected_material":173,"brush":0,"width":1024,"height":512},
+		"help":"The left ash bed receives a finite Fire dose beside real seedlings; the separated right bed has an additional Water basin for comparison. These habitats differ. Let the fire finish, add new seeds or feed, and compare surviving roots with destroyed ground.","selected_material":173,"brush":0,"width":1024,"height":512},
 	{"id":"megaflora-recovering-landscape","label":"Megaflora · Recovery ravine · 1024×512",
 		"help":"A broken timber crossing and patchy soil invite climbing, creeping, hanging vines, moss, bramble and grass. The gaps are real obstacles. Feed is finite; there are no timed spawners. Cut a connector, excavate a root patch, then paint fresh seed to explore different recovery paths.","selected_material":176,"brush":0,"width":1024,"height":512},
 ]

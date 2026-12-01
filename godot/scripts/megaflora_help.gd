@@ -60,13 +60,13 @@ const RECIPES: Dictionary = {
 	],
 	178: [
 		"Plant Giant Kelp on soil below a small, finite Water reservoir with narrow outlets.",
-		"Water-fed tips raise tall stipes and side fronds; a stipe can cross at most two dry cells.",
+		"Wet tips raise tall stipes and side fronds; growth can bridge short dry gaps.",
 		"Fronds need wet contact. Water needs a nearby Empty cell; a sealed, fully filled pool blocks growth.",
 	],
 	179: [
 		"Dab Floating Fern directly above a Water surface.",
 		"A low surface mat spreads sideways, with small raised fans and short hanging roots.",
-		"Sideways spread needs Water beneath it. This is a growing mat, not a rigid floating raft.",
+		"Sideways spread needs Water beneath it. The growing tissue stays in place; it does not drift with currents.",
 	],
 	180: [
 		"Dab Myco Network along a soil shelf beside Wood, Driftwood or Charred Timber.",

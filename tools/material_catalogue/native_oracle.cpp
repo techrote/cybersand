@@ -281,9 +281,9 @@ unsigned projection(unsigned id, unsigned state_a, unsigned state_b, unsigned wa
                              std::to_string(a) + "," + std::to_string(b) + "," + std::to_string(roll));
 }
 void run_parity(std::ostream& out) {
-    if (c::kProductionAuthority || c::kScope != "current-shadow" || c::kSourceSchemaVersion != 3U)
-        throw std::runtime_error("parity: candidate must remain schema-3 current-shadow metadata");
-    if (c::kMaterialDefinitions.size() != 167U || c::kPairInteractionRules.size() != 56U ||
+    if (c::kProductionAuthority || c::kScope != "current-shadow" || c::kSourceSchemaVersion != 4U)
+        throw std::runtime_error("parity: candidate must remain schema-4 current-shadow metadata");
+    if (c::kMaterialDefinitions.size() != 186U || c::kPairInteractionRules.size() != 56U ||
         c::kCapabilities.size() != 256U || c::kVisualStateSources.size() != 256U)
         throw std::runtime_error("parity: candidate dimensions differ from retained oracle");
     for (std::size_t i = 0; i < c::kPairInteractionRules.size(); ++i)

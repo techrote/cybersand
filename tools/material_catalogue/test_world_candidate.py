@@ -312,7 +312,9 @@ class NativeWorldCandidateTests(unittest.TestCase):
         self.assertTrue(receipt["comparison"]["equal"])
         for side in ("reference", "candidate"):
             self.assertEqual(receipt[side]["descriptor_readback"]["id"], 185)
-            self.assertEqual(len(receipt[side]["final"]["material_cells"]), 186)
+            # Census retains the complete byte domain so unallocated residue
+            # remains observable; the separately checked palette has 186 rows.
+            self.assertEqual(len(receipt[side]["final"]["material_cells"]), 256)
             self.assertGreater(receipt[side]["initial"]["material_cells"][185], 0)
 
     def test_short_static_persistence_uses_complete_physical_owner(self):

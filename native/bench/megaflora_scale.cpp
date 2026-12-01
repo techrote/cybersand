@@ -97,8 +97,9 @@ Options parse(int argc,char**argv){
 }
 std::vector<Case> cases(){
  std::vector<Case> out;
- // Scale is available vertical space, not an asserted organism size or a
- // changed physiology parameter. Actual species extents are measured.
+ // Scale is a nominal tier, not literal vertical clearance, an asserted
+ // organism size or a changed physiology parameter. Placement includes a
+ // 32-row ground margin; exact clearance and species extents are reported.
  for(const auto m:{Material::BroadOak,Material::SpireTree,Material::BrambleShrub,
                     Material::MarshReed,Material::TowerFungus,Material::WeaveFlora})
   for(const int s:{64,128,256,512})
@@ -346,7 +347,12 @@ bool run(const Options&o,const Case&c){
  std::ofstream summary(dir/"summary.json");
  auto write=[&](std::ostream&out){
   out<<std::setprecision(12)<<"{\"case\":\""<<c.name<<"\",\"source_label\":\""<<o.source_label
-   <<"\",\"width\":"<<c.width<<",\"height\":"<<c.height<<",\"available_vertical_growth_space\":"<<c.scale
+   <<"\",\"width\":"<<c.width<<",\"height\":"<<c.height<<",\"nominal_scale_tier\":"<<c.scale
+   <<",\"specimen_seed_x\":"<<(c.kind=="specimen"?std::to_string(c.width/2):"null")
+   <<",\"specimen_seed_y\":"<<(c.kind=="specimen"?std::to_string(c.scale+31):"null")
+   <<",\"specimen_ground_y\":"<<(c.kind=="specimen"?std::to_string(c.scale+32):"null")
+   <<",\"specimen_empty_rows_above_seed\":"<<(c.kind=="specimen"?std::to_string(c.scale+30):"null")
+   <<",\"specimen_seed_inclusive_upward_span\":"<<(c.kind=="specimen"?std::to_string(c.scale+31):"null")
    <<",\"planned_ticks\":"<<c.ticks<<",\"completed_ticks\":"<<completed<<",\"completed_window\":"<<(!budget?"true":"false")
    <<",\"native_budget_seconds\":"<<o.seconds<<",\"native_seconds\":"<<static_cast<double>(native_ns)/1e9
    <<",\"semantic_ticks_per_second\":"<<(native_ns?static_cast<double>(completed)*1e9/static_cast<double>(native_ns):0)
@@ -378,7 +384,9 @@ void metadata(const Options&o){
  std::ofstream out(o.output/"measurement-contract.txt");
  out<<"MEGAFLORA-001 native scale workload; Draft/HOLD; no owner physical acceptance.\n"
   <<"Source label supplied by caller: "<<o.source_label<<". Retain binary/source SHA externally.\n"
-  <<"Scale means available vertical growth space. Actual organism extent is measured, never assumed.\n"
+  <<"Scale is a nominal tier, not literal clearance or an asserted organism size; physiology does not change with the tier. Actual organism extent is measured.\n"
+  <<"Specimen ground is tier+32, seed is (width/2,tier+31), and the top interior row is y=1. Empty rows above the seed are tier+30; the seed-inclusive upward span is tier+31.\n"
+  <<"Landscape cases have nominal tier 0 and null specimen placement/clearance fields.\n"
   <<"All initial flora placements are single-cell ordinary painted seeds. Exact rows: seed-recipe.rects.\n"
   <<"Native tick timing excludes setup, CSV, census, captures, save/reload and hashes.\n"
   <<"Native time budget can truncate a case; completed_window=false is not qualification.\n"
