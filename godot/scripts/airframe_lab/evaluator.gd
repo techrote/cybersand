@@ -346,7 +346,7 @@ func _capture(path: String) -> void:
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
 	var result := image.save_png(path)
-	var capture_ok := result == OK and PhysicsServer2D.get_class() == "RapierPhysicsServer2D" and int(host.structure.ledger.cell_error) == 0 and host.fragments.size() == 1
+	var capture_ok: bool = result == OK and PhysicsServer2D.get_class() == "RapierPhysicsServer2D" and int(host.structure.ledger.cell_error) == 0 and host.fragments.size() == 1
 	print("AIRFRAME_RENDER_RESULT=" + JSON.stringify({"status": "passed" if capture_ok else "failed",
 		"width": image.get_width(), "height": image.get_height(), "path": path,
 		"actual_server": PhysicsServer2D.get_class(), "renderer": RenderingServer.get_current_rendering_method(),

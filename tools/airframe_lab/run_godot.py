@@ -2,6 +2,7 @@
 """Run actual isolated Godot/Rapier witnesses; retain errors and exact identities."""
 import argparse, hashlib, json, os, platform, re, subprocess, time
 from pathlib import Path
+from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parents[2]
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def reported_pass(value):
@@ -38,7 +39,12 @@ def main():
         else:
             command=[str(engine),"--headless","--path",str(project),"--script","res://tests/airframe_lab/test_"+suite+".gd"]
         start=time.perf_counter()
-        result=subprocess.run(command,cwd=project,capture_output=True,text=True,timeout=300)
+        try:
+            result=subprocess.run(command,cwd=project,capture_output=True,text=True,timeout=60 if suite=="capture" else 300)
+        except subprocess.TimeoutExpired as exc:
+            def decoded(value):
+                return value if isinstance(value,str) else (value or b"").decode("utf-8",errors="replace")
+            result=SimpleNamespace(returncode=124,stdout=decoded(exc.stdout),stderr=decoded(exc.stderr)+"\nERROR: test process exceeded its deadline\n")
         output=result.stdout+result.stderr
         (out/(suite+".log")).write_text(output,encoding="utf-8")
         lines=re.findall(r"^AIRFRAME_[A-Z_]+_RESULT=(.*)$",output,re.M)
