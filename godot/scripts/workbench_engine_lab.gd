@@ -431,6 +431,10 @@ func open() -> void:
 	if not WindowPolicy.open(self):
 		workbench.refuse("Engine Lab needs a 740×520 client plus borders inside the game window. Enlarge the window to open it.")
 		return
+	# Reopening a still-visible embedded Lab must return focus after a root
+	# toolbar action. Godot routes wheel input to the focused subwindow; merely
+	# showing an already-visible Window does not restore that ownership.
+	grab_focus()
 	_refresh()
 
 func _sample() -> Dictionary:
