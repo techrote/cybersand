@@ -1,0 +1,24 @@
+{
+  "schema": "cybersand-rapier-synthesis-principal-gallery-check/v1",
+  "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+  "artifact": 15443622639,
+  "scope": "Principal independently viewed two exact locally extracted originals after executor recovery.",
+  "images": [
+    {
+      "specimen": "vehicle",
+      "path": "gallery/workshop-vehicle.png",
+      "sha256": "b29084c098482971c5c0771360714c306a26841523081df39081045dc9e44002",
+      "finding": "Vehicle inset and controls are clear."
+    },
+    {
+      "specimen": "terrain",
+      "path": "gallery/workshop-terrain.png",
+      "sha256": "afb2657a2bb1893a3621e7230f4108f442edcd1c541d306272dbc9958411e75c",
+      "finding": "Terrain support outcome is discernible although the bodies are small."
+    }
+  ],
+  "blockers": [],
+  "frame_timing_scope": "Snapshot frame0.00 is a capture-driver artifact, not timing evidence.",
+  "owner_physical_acceptance": false,
+  "review_attribution": "Reported by the principal in the mission on2026-12-01; supplements the independent six-original-image review."
+}

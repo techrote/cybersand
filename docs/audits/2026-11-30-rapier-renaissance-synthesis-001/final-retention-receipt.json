@@ -1,0 +1,194 @@
+{
+  "all_six_qualification_jobs_passed": true,
+  "disposition": "Draft/HOLD pending owner physical Windows evaluation; no mainline merge",
+  "files": [
+    {
+      "backing_file_id": "file_00000000c13481f58a911dd361dc16ef",
+      "bytes": 97344885,
+      "filename": "CyberSand-Rapier-Synthesis-98e8-Windows-Evaluator.zip",
+      "kind": "windows_evaluator",
+      "library_file_id": "libfile_c210241039408191b2e88b35a03cb41e",
+      "local_identity_applied": true,
+      "save_status": "succeeded",
+      "sha256": "5fb36b0c54c8065e450cc1bd57c07df69113cd1476c4691bf4a5bb96020977ae",
+      "url": "https://chatgpt.com/library?file_id=libfile_c210241039408191b2e88b35a03cb41e&account_id=personal",
+      "version": 0
+    },
+    {
+      "backing_file_id": "file_00000000470881f5bf2c799d220287da",
+      "bytes": 201771621,
+      "filename": "CyberSand-Rapier-Synthesis-98e8-Complete-Evidence.zip",
+      "kind": "complete_raw_evidence",
+      "library_file_id": "libfile_37d3e8ae5170819192d07425f18399f5",
+      "local_identity_applied": true,
+      "save_status": "succeeded",
+      "sha256": "1b98b301591cb9d04cfe8e65dd30a6f87e972bed95f4ba1b9f7b92359c8ea2e7",
+      "url": "https://chatgpt.com/library?file_id=libfile_37d3e8ae5170819192d07425f18399f5&account_id=personal",
+      "version": 0
+    }
+  ],
+  "historical_2266": {
+    "bytes": 100127040,
+    "library_file_id": "libfile_910012d29d648191a47d157d2189d9ec",
+    "scope": "Complete original 2266 owner Linux and Windows artifacts, inventory and comparison review.",
+    "sha256": "c1dfd2f6c103c9feb4f644070de85a217029510b0d9f6a7a0dd76037558d6877",
+    "source": "2266f547aa4e299e34c94ff17c723428b4b3c691",
+    "url": "https://chatgpt.com/library?file_id=libfile_910012d29d648191a47d157d2189d9ec&account_id=personal",
+    "version": 0
+  },
+  "inventory": {
+    "bytes": 426270,
+    "name": "raw-corpus.inventory.json",
+    "sha256": "efcdb1c6c8c5b967047a953dad93bfd4c2dc43c837d5303b75607be312471238"
+  },
+  "original_windows_member_name": "rapier-synthesis-windows.zip",
+  "owner_physical_acceptance": false,
+  "raw_corpus": {
+    "all_archive_sha256_and_zip_crc_verified": true,
+    "artifacts": [
+      {
+        "archive_bytes": 35075,
+        "archive_sha256": "3e6e872b852b53ec510ac7a6bc7b6c6172aea6f4da01046bbd09af119c1b304f",
+        "artifact_id": 15444275040,
+        "counts_by_kind": {
+          "receipt": 2
+        },
+        "file_count": 2,
+        "role": "scheduler-linux-baseline",
+        "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+        "workflow_run": 46555902066
+      },
+      {
+        "archive_bytes": 32013,
+        "archive_sha256": "d38aff3102f5e61d40bf54894fb2c88a5e96b6756f98a41acb5606285a3aa15f",
+        "artifact_id": 15443967657,
+        "counts_by_kind": {
+          "receipt": 2
+        },
+        "file_count": 2,
+        "role": "scheduler-windows-modern",
+        "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+        "workflow_run": 46555902066
+      },
+      {
+        "archive_bytes": 35007,
+        "archive_sha256": "6615abddd188e41298a713d13a21a6224a6a3bc9e443a0f184996066411f86cd",
+        "artifact_id": 15443803450,
+        "counts_by_kind": {
+          "receipt": 2
+        },
+        "file_count": 2,
+        "role": "scheduler-linux-modern",
+        "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+        "workflow_run": 46555902066
+      },
+      {
+        "archive_bytes": 2221899,
+        "archive_sha256": "17deded9137e3de6ff8278af4a230ec255180692f382c41b462d1ac516a07389",
+        "artifact_id": 15443622639,
+        "counts_by_kind": {
+          "capture-image": 6,
+          "log": 161,
+          "process-receipt": 69,
+          "receipt": 5,
+          "reconstruction-level": 20,
+          "reconstruction-result": 34,
+          "source-custody-and-qualification": 1,
+          "summary": 4,
+          "workload-config": 56,
+          "workload-result": 56
+        },
+        "file_count": 412,
+        "role": "owner-linux",
+        "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+        "workflow_run": 46555902066
+      },
+      {
+        "archive_bytes": 32002,
+        "archive_sha256": "1dc4d5295281d6e848c4181936cf87d71c555000099b079110738bba961f96fc",
+        "artifact_id": 15443173725,
+        "counts_by_kind": {
+          "receipt": 2
+        },
+        "file_count": 2,
+        "role": "scheduler-windows-baseline",
+        "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+        "workflow_run": 46555902066
+      },
+      {
+        "archive_bytes": 98620206,
+        "archive_sha256": "ccfdd380bdfd639bb8ec796318a8e2477346d0fcbb77d00433eba745442beee2",
+        "artifact_id": 15443139425,
+        "counts_by_kind": {
+          "log": 177,
+          "nested-archive": 1,
+          "process-receipt": 85,
+          "receipt": 6,
+          "reconstruction-level": 20,
+          "reconstruction-result": 34,
+          "source-custody-and-qualification": 1,
+          "summary": 4,
+          "workload-config": 56,
+          "workload-result": 56
+        },
+        "file_count": 440,
+        "role": "owner-windows",
+        "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+        "workflow_run": 46555902066
+      },
+      {
+        "archive_bytes": 1518683,
+        "archive_sha256": "2c5e046416cfc653e08a920a5770c0bed8ac5b9ac97cd3d2050663a62719edbf",
+        "artifact_id": 15439949011,
+        "counts_by_kind": {
+          "log": 162,
+          "process-receipt": 70,
+          "receipt": 4,
+          "reconstruction-level": 20,
+          "reconstruction-result": 34,
+          "source-custody-and-qualification": 1,
+          "summary": 4,
+          "workload-config": 56,
+          "workload-result": 56
+        },
+        "file_count": 407,
+        "role": "negative-windows-58424",
+        "source_commit": "58424f003a6dafe03332914237cdbe8320539eee",
+        "workflow_run": 46547619695
+      },
+      {
+        "archive_bytes": 98583359,
+        "archive_sha256": "f7bbabbe84b3750f3761dca0213367bfcb27aaac3c60a4a9c564fe467ca92f21",
+        "artifact_id": 15442697072,
+        "counts_by_kind": {
+          "log": 177,
+          "nested-archive": 1,
+          "process-receipt": 85,
+          "receipt": 5,
+          "reconstruction-level": 20,
+          "reconstruction-result": 34,
+          "source-custody-and-qualification": 1,
+          "summary": 4,
+          "workload-config": 56,
+          "workload-result": 56
+        },
+        "file_count": 439,
+        "role": "negative-windows-e4a9",
+        "source_commit": "e4a9b6e901f546a441ef5fa258e95a06e4571261",
+        "workflow_run": 46553187333
+      }
+    ],
+    "complete_final_artifacts": 6,
+    "complete_prior_windows_negative_artifacts": 2,
+    "every_raw_member_sha256_recorded": true,
+    "final_windows_payload_file_count": 1492,
+    "final_windows_payload_manifest_and_seal_verified": true,
+    "original_archive_count": 8,
+    "original_file_count": 1706
+  },
+  "repository": "techrote/cybersand",
+  "retention_note": "Complete original raw archives are retained in the evidence bundle independently of GitHub Actions artifact expiry. Historical2266 bundle is linked without duplicating its contents. No archive or log is repository source.",
+  "schema": "cybersand-rapier-synthesis-final-retention/v1",
+  "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+  "workflow_run": 46555902066
+}

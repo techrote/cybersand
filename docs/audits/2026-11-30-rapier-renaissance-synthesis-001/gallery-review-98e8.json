@@ -1,0 +1,131 @@
+{
+  "schema": "cybersand-rapier-synthesis-gallery-review/v1",
+  "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+  "original_capture": {
+    "source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+    "artifact": 15443622639,
+    "run": 46555902066,
+    "artifact_sha256": "17deded9137e3de6ff8278af4a230ec255180692f382c41b462d1ac516a07389",
+    "artifact_bytes": 2221899,
+    "capture_json_sha256": "14e69a0eddeea1df22f9d6cc047a3ac9dd24706e9b4eeb24690f4803e6a321e3",
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "scope": "Exact retained Linux software-renderer layout bytes; no physics rerun or owner acceptance",
+    "owner_physical_acceptance": false
+  },
+  "retrieval": {
+    "branch": "diagnostic/rapier-synthesis-gallery-98e8",
+    "commit": "83efab261bc0bd908e30debf08b5d03af921ddd9",
+    "workflow_path": ".github/workflows/rapier-synthesis-gallery-98e8.yml",
+    "workflow_blob": "7a16ac004fcb97bd6f909f74333741abc46dfee1",
+    "run": 46557487114,
+    "job": 142336126433,
+    "conclusion": "success",
+    "scope": "Read-only retrieval from the exact retained artifact. No physics or screenshot rerun, no PR, no main or mission branch mutation.",
+    "token_boundary": "Authorization was used only for api.github.com metadata/redirect requests. The HTTPS storage download was a separate unauthenticated request."
+  },
+  "verification": {
+    "artifact_size_sha256": true,
+    "artifact_source_run_identity": true,
+    "zip_crc_integrity": true,
+    "capture_source_before_after": true,
+    "qualified_workshop_and_fixture_sha256": true,
+    "six_distinct_specimens": true,
+    "png_dimensions_1920x1080": true,
+    "png_sizes_sha256": true,
+    "log_chunk_completeness": true,
+    "independent_transport_sha256": true,
+    "transport_digest_note": "The reassembled base64 bytes were decoded in functions V8 and hashed with a SHA256 implementation checked against the empty-string and abc standard vectors; all six hashes matched the capture receipt."
+  },
+  "images": [
+    {
+      "specimen": "bodies",
+      "original_path": "layout/workshop.png",
+      "path": "workshop.png",
+      "sha256": "5de6462b015dcc52df8c99bdbf384857b2e886102f56bbfd57b7b1c89fea16f2",
+      "bytes": 92432,
+      "width": 1920,
+      "height": 1080,
+      "transport_sha256_verified": true,
+      "git_blob": "a5c5dc2aef207bcbdb2cffda8c5fca47b0ae92d1",
+      "visually_reviewed": true,
+      "finding": "All controls and counters fit. The body row, support platform and native sand pile are clearly visible; sleeping and active body colors remain distinct."
+    },
+    {
+      "specimen": "terrain",
+      "original_path": "layout/workshop-terrain.png",
+      "path": "workshop-terrain.png",
+      "sha256": "afb2657a2bb1893a3621e7230f4108f442edcd1c541d306272dbc9958411e75c",
+      "bytes": 90873,
+      "width": 1920,
+      "height": 1080,
+      "transport_sha256_verified": true,
+      "git_blob": "0c5403b3aa300e908fdf8454821114258bb0acba",
+      "visually_reviewed": true,
+      "finding": "The left body is visible on the lower floor while the right body remains above on its retained support. These two bodies are small at full-world scale, but the vertical result is distinguishable and the case instruction remains readable."
+    },
+    {
+      "specimen": "fragments",
+      "original_path": "layout/workshop-fragments.png",
+      "path": "workshop-fragments.png",
+      "sha256": "c060c7cfad3ecd4a71570940a18699e2ae25887e5e23464cece5080ae8135573",
+      "bytes": 90829,
+      "width": 1920,
+      "height": 1080,
+      "transport_sha256_verified": true,
+      "git_blob": "b5aa4bfbaeb53014982596109b63b56e95be57c0",
+      "visually_reviewed": true,
+      "finding": "The settled rectangular fragment pile is visible with separate block boundaries. The 64-body and sleeping counters fit without clipping."
+    },
+    {
+      "specimen": "mechanism",
+      "original_path": "layout/workshop-mechanism.png",
+      "path": "workshop-mechanism.png",
+      "sha256": "85f65caac86b892335385403bd41a8ef11c1ebadc857b8eff5e025f565cc6848",
+      "bytes": 98060,
+      "width": 1920,
+      "height": 1080,
+      "transport_sha256_verified": true,
+      "git_blob": "c5dacc722628f52f91d6f6cd7c97ba43e158a5b7",
+      "visually_reviewed": true,
+      "finding": "The eight-link articulated chain and pin markers are visible. The enlarged observation inset makes individual links legible and stays clear of controls."
+    },
+    {
+      "specimen": "vehicle",
+      "original_path": "layout/workshop-vehicle.png",
+      "path": "workshop-vehicle.png",
+      "sha256": "b29084c098482971c5c0771360714c306a26841523081df39081045dc9e44002",
+      "bytes": 97915,
+      "width": 1920,
+      "height": 1080,
+      "transport_sha256_verified": true,
+      "git_blob": "bc1a01203da8876609ab60174f72f876f4fe3fca",
+      "visually_reviewed": true,
+      "finding": "The hull and two circular wheels are visible both in the main view and enlarged inset; the two-joint counter and case instruction are readable. This still image alone does not establish movement."
+    },
+    {
+      "specimen": "breakup",
+      "original_path": "layout/workshop-breakup.png",
+      "path": "workshop-breakup.png",
+      "sha256": "014d9386126e244202fc9ddac85478aab39ad82b81ac6eeb19f6c12fd1c7ff70",
+      "bytes": 96656,
+      "width": 1920,
+      "height": 1080,
+      "transport_sha256_verified": true,
+      "git_blob": "528fafb972660eff6e79483d90ffda462452b9d1",
+      "visually_reviewed": true,
+      "finding": "Eight separated pieces are visible on the floor and in the enlarged inset; the zero-joint counter distinguishes the released state. The inset does not obscure controls."
+    }
+  ],
+  "review": {
+    "status": "PASS for static 1920x1080 evaluator layout review",
+    "blockers": [],
+    "findings": [
+      "All six originals were rendered and visually inspected; title, Draft/HOLD notice, specimen/count controls, actions, notes/report controls, status and goals fit the requested viewport.",
+      "Body/native geometry and the three enlarged articulated/breakup observations are visible with useful contrast.",
+      "The terrain fixture uses small bodies, but the removed-versus-retained support outcome is visibly distinct. This is not a blocker for the bounded evaluator.",
+      "The captured frame p95/max labels show zero because capture drives bounded manual steps before rendered snapshots. They must not be presented as zero-cost frame timing or performance acceptance."
+    ],
+    "scope": "Static Linux software compatibility-renderer layout only. Motion, physical Windows usability and GPU/frame-tail acceptance remain separate.",
+    "owner_physical_acceptance": false
+  }
+}

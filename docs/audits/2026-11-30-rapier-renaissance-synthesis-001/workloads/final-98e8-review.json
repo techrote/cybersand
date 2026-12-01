@@ -1,0 +1,284 @@
+{
+  "source_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+  "aggregation": "median of two process medians; 180 measured steps per process after 60 warmup steps; milliseconds",
+  "platforms": {
+    "linux": {
+      "verified_processes": 56,
+      "verified_raw_files": 168,
+      "qualification_sha256": "abf1c064092a684e17dd3ea52799e5c82436514d65d6ef57ede1d891639c238c",
+      "host": {
+        "logical_cpus": 4,
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      },
+      "trace_comparisons": {
+        "cross_worker_exact": true,
+        "legacy_owned_exact": true,
+        "ok": true,
+        "repeated_exact": true,
+        "scope": "Selected sampled body states on this platform; not complete native state"
+      },
+      "cases": [
+        {
+          "case": "articulated_mechanism",
+          "bodies": 8,
+          "owned_w1_ms": 0.91875,
+          "owned_w4_ms": 0.921,
+          "worst_w1_process_p95_ms": 1.0641999999999998
+        },
+        {
+          "case": "bodies_256",
+          "bodies": 256,
+          "owned_w1_ms": 4.05375,
+          "owned_w4_ms": 3.79725,
+          "worst_w1_process_p95_ms": 4.169149999999999
+        },
+        {
+          "case": "bodies_32",
+          "bodies": 32,
+          "owned_w1_ms": 1.37625,
+          "owned_w4_ms": 1.31275,
+          "worst_w1_process_p95_ms": 1.5291
+        },
+        {
+          "case": "bodies_64",
+          "bodies": 64,
+          "owned_w1_ms": 1.61775,
+          "owned_w4_ms": 1.59225,
+          "worst_w1_process_p95_ms": 1.77815
+        },
+        {
+          "case": "breakup_proxy",
+          "bodies": 8,
+          "owned_w1_ms": 0.92475,
+          "owned_w4_ms": 0.951,
+          "worst_w1_process_p95_ms": 1.0777499999999998
+        },
+        {
+          "case": "coupled_sand",
+          "bodies": 32,
+          "owned_w1_ms": 2.24175,
+          "owned_w4_ms": 1.98725,
+          "worst_w1_process_p95_ms": 2.4381
+        },
+        {
+          "case": "empty",
+          "bodies": 0,
+          "owned_w1_ms": 0.70225,
+          "owned_w4_ms": 0.71275,
+          "worst_w1_process_p95_ms": 0.726
+        },
+        {
+          "case": "moving_vehicle",
+          "bodies": 3,
+          "owned_w1_ms": 0.876,
+          "owned_w4_ms": 0.877,
+          "worst_w1_process_p95_ms": 0.9100999999999999
+        },
+        {
+          "case": "one_body",
+          "bodies": 1,
+          "owned_w1_ms": 0.767,
+          "owned_w4_ms": 0.782,
+          "worst_w1_process_p95_ms": 0.7930499999999999
+        },
+        {
+          "case": "resting_fragments",
+          "bodies": 64,
+          "owned_w1_ms": 1.3565,
+          "owned_w4_ms": 1.394,
+          "worst_w1_process_p95_ms": 1.5815499999999996
+        },
+        {
+          "case": "small_group",
+          "bodies": 8,
+          "owned_w1_ms": 0.938,
+          "owned_w4_ms": 0.97,
+          "worst_w1_process_p95_ms": 1.067
+        },
+        {
+          "case": "terrain_anchor_removal",
+          "bodies": 2,
+          "owned_w1_ms": 0.78375,
+          "owned_w4_ms": 0.786,
+          "worst_w1_process_p95_ms": 0.8704499999999998
+        },
+        {
+          "case": "wide_terrain",
+          "bodies": 32,
+          "owned_w1_ms": 1.23625,
+          "owned_w4_ms": 1.2095,
+          "worst_w1_process_p95_ms": 1.4334999999999998
+        }
+      ],
+      "comparisons": [
+        {
+          "case": "bodies_32",
+          "legacy_transaction_ms": 1.29025,
+          "owned_transaction_ms": 1.37625,
+          "overhead_pct": 6.665374927339673,
+          "legacy_bridge_ms": 0.1205,
+          "owned_bridge_ms": 0.2135
+        },
+        {
+          "case": "bodies_256",
+          "legacy_transaction_ms": 3.66325,
+          "owned_transaction_ms": 4.05375,
+          "overhead_pct": 10.659933119497712,
+          "legacy_bridge_ms": 0.47925,
+          "owned_bridge_ms": 0.8835
+        }
+      ],
+      "maximum_anchor_error_pixels": 0.496677160263062,
+      "space_step_phase_nonzero_processes": 52
+    },
+    "windows": {
+      "verified_processes": 56,
+      "verified_raw_files": 168,
+      "qualification_sha256": "8e88211a9209c7028f059819a7fc7ea060eda50c6405767fc607c848ad7e6906",
+      "host": {
+        "logical_cpus": 4,
+        "platform": "Windows-2022Server-10.0.20348-SP0"
+      },
+      "trace_comparisons": {
+        "cross_worker_exact": true,
+        "legacy_owned_exact": true,
+        "ok": true,
+        "repeated_exact": true,
+        "scope": "Selected sampled body states on this platform; not complete native state"
+      },
+      "cases": [
+        {
+          "case": "articulated_mechanism",
+          "bodies": 8,
+          "owned_w1_ms": 0.69025,
+          "owned_w4_ms": 0.65725,
+          "worst_w1_process_p95_ms": 0.861
+        },
+        {
+          "case": "bodies_256",
+          "bodies": 256,
+          "owned_w1_ms": 4.65325,
+          "owned_w4_ms": 4.43875,
+          "worst_w1_process_p95_ms": 5.344849999999999
+        },
+        {
+          "case": "bodies_32",
+          "bodies": 32,
+          "owned_w1_ms": 1.226,
+          "owned_w4_ms": 1.1655,
+          "worst_w1_process_p95_ms": 1.5014999999999998
+        },
+        {
+          "case": "bodies_64",
+          "bodies": 64,
+          "owned_w1_ms": 1.73725,
+          "owned_w4_ms": 1.642,
+          "worst_w1_process_p95_ms": 2.106
+        },
+        {
+          "case": "breakup_proxy",
+          "bodies": 8,
+          "owned_w1_ms": 0.68175,
+          "owned_w4_ms": 0.6685,
+          "worst_w1_process_p95_ms": 0.891
+        },
+        {
+          "case": "coupled_sand",
+          "bodies": 32,
+          "owned_w1_ms": 2.27325,
+          "owned_w4_ms": 2.01925,
+          "worst_w1_process_p95_ms": 2.72205
+        },
+        {
+          "case": "empty",
+          "bodies": 0,
+          "owned_w1_ms": 0.46325,
+          "owned_w4_ms": 0.42425,
+          "worst_w1_process_p95_ms": 0.57
+        },
+        {
+          "case": "moving_vehicle",
+          "bodies": 3,
+          "owned_w1_ms": 0.6525,
+          "owned_w4_ms": 0.66625,
+          "worst_w1_process_p95_ms": 0.8228499999999996
+        },
+        {
+          "case": "one_body",
+          "bodies": 1,
+          "owned_w1_ms": 0.57775,
+          "owned_w4_ms": 0.58525,
+          "worst_w1_process_p95_ms": 0.7624999999999997
+        },
+        {
+          "case": "resting_fragments",
+          "bodies": 64,
+          "owned_w1_ms": 1.24325,
+          "owned_w4_ms": 1.3015,
+          "worst_w1_process_p95_ms": 1.3931
+        },
+        {
+          "case": "small_group",
+          "bodies": 8,
+          "owned_w1_ms": 0.73075,
+          "owned_w4_ms": 0.7845,
+          "worst_w1_process_p95_ms": 0.9223499999999999
+        },
+        {
+          "case": "terrain_anchor_removal",
+          "bodies": 2,
+          "owned_w1_ms": 0.55925,
+          "owned_w4_ms": 0.5715,
+          "worst_w1_process_p95_ms": 0.7753999999999999
+        },
+        {
+          "case": "wide_terrain",
+          "bodies": 32,
+          "owned_w1_ms": 1.089,
+          "owned_w4_ms": 1.106,
+          "worst_w1_process_p95_ms": 1.2410999999999999
+        }
+      ],
+      "comparisons": [
+        {
+          "case": "bodies_32",
+          "legacy_transaction_ms": 1.0905,
+          "owned_transaction_ms": 1.226,
+          "overhead_pct": 12.425492893168277,
+          "legacy_bridge_ms": 0.16975,
+          "owned_bridge_ms": 0.252
+        },
+        {
+          "case": "bodies_256",
+          "legacy_transaction_ms": 4.08875,
+          "owned_transaction_ms": 4.65325,
+          "overhead_pct": 13.806175481504113,
+          "legacy_bridge_ms": 0.736,
+          "owned_bridge_ms": 1.2045
+        }
+      ],
+      "maximum_anchor_error_pixels": 0.496677160263062,
+      "space_step_phase_nonzero_processes": 52
+    }
+  },
+  "schema": "cybersand-rapier-synthesis-final-workload-review/v1",
+  "execution_scope": "Read-only analysis of retained, digest-verified hosted artifacts; no application rerun or source mutation.",
+  "inputs": {
+    "linux": {
+      "artifact_id": 15443622639,
+      "artifact_sha256": "17deded9137e3de6ff8278af4a230ec255180692f382c41b462d1ac516a07389"
+    },
+    "windows": {
+      "artifact_id": 15443139425,
+      "artifact_sha256": "ccfdd380bdfd639bb8ec796318a8e2477346d0fcbb77d00433eba745442beee2"
+    },
+    "workflow_run": 46555902066
+  },
+  "limitations": [
+    "Selected sampled body traces on each platform, not complete native-state or cross-platform bitwise determinism.",
+    "Headless hosted transaction measurements, not rendered frame time or the owner's Windows 11 hardware.",
+    "One/four worker labels refer to native workers, not solver thread counts.",
+    "P95 columns are the larger of the two individual process P95 values, not a pooled percentile.",
+    "The owned session's correctness and publication contract has measured overhead; no solver-speedup claim."
+  ]
+}

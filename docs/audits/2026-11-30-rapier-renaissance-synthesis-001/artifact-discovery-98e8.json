@@ -1,0 +1,557 @@
+{
+  "schema": "cybersand-final-artifact-discovery-v1",
+  "repository": "techrote/cybersand",
+  "source": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+  "run_id": 46555902066,
+  "all_six_jobs_success": true,
+  "jobs": [
+    {
+      "id": 142330743110,
+      "name": "scheduler-linux (baseline)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46555902066,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install exact Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Execute real Rapier BVH and retained R01 positive/negative controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 142330743403,
+      "name": "scheduler-windows (baseline)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46555902066,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install exact Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Execute real Rapier BVH and retained R01 positive/negative controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 142330743440,
+      "name": "scheduler-windows (modern)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46555902066,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install exact Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Execute real Rapier BVH and retained R01 positive/negative controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 142330743501,
+      "name": "owner-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46555902066,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Verify provider and materialize selected Linux runtimes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Qualify owner, reconstruction, workload and retained application controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare headed compatibility renderer capture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Capture and verify the actual 1920x1080 workshop layout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 142330743584,
+      "name": "scheduler-linux (modern)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46555902066,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install exact Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Execute real Rapier BVH and retained R01 positive/negative controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 142330743625,
+      "name": "owner-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46555902066,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Verify provider and materialize selected Windows runtimes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Qualify owner, reconstruction, workload and retained application controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build and smoke the portable Windows physics workshop",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "verification": "GitHub metadata and connector download receipts accepted. Local byte/ZIP verification, raw file inventory and final Library retention pending executor recovery; do not claim those operations yet.",
+  "artifacts": [
+    {
+      "id": 15444275040,
+      "name": "rapier-synthesis-scheduler-linux-baseline-98e8bd06eca11b4ef47d6bad99cc9492c37f1d15-1",
+      "size_in_bytes": 35075,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15444275040",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15444275040/zip",
+      "expired": false,
+      "created_at": "2026-12-01T01:49:07Z",
+      "expires_at": "2027-03-01T01:45:48Z",
+      "updated_at": "2026-12-01T01:49:07Z",
+      "digest": "sha256:3e6e872b852b53ec510ac7a6bc7b6c6172aea6f4da01046bbd09af119c1b304f",
+      "workflow_run": {
+        "id": 46555902066,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-renaissance-synthesis-001",
+        "head_sha": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "connector_file_id": "file_00000000cf1481f4bc33de9f5481c698"
+    },
+    {
+      "id": 15443967657,
+      "name": "rapier-synthesis-scheduler-windows-modern-98e8bd06eca11b4ef47d6bad99cc9492c37f1d15-1",
+      "size_in_bytes": 32013,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443967657",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443967657/zip",
+      "expired": false,
+      "created_at": "2026-12-01T01:56:12Z",
+      "expires_at": "2027-03-01T01:45:48Z",
+      "updated_at": "2026-12-01T01:56:12Z",
+      "digest": "sha256:d38aff3102f5e61d40bf54894fb2c88a5e96b6756f98a41acb5606285a3aa15f",
+      "workflow_run": {
+        "id": 46555902066,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-renaissance-synthesis-001",
+        "head_sha": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "connector_file_id": "file_00000000746c81f486546869e99244c5"
+    },
+    {
+      "id": 15443803450,
+      "name": "rapier-synthesis-scheduler-linux-modern-98e8bd06eca11b4ef47d6bad99cc9492c37f1d15-1",
+      "size_in_bytes": 35007,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443803450",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443803450/zip",
+      "expired": false,
+      "created_at": "2026-12-01T02:00:09Z",
+      "expires_at": "2027-03-01T01:45:48Z",
+      "updated_at": "2026-12-01T02:00:09Z",
+      "digest": "sha256:6615abddd188e41298a713d13a21a6224a6a3bc9e443a0f184996066411f86cd",
+      "workflow_run": {
+        "id": 46555902066,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-renaissance-synthesis-001",
+        "head_sha": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "connector_file_id": "file_00000000274c81f494753330ee3cd319"
+    },
+    {
+      "id": 15443622639,
+      "name": "rapier-synthesis-linux-98e8bd06eca11b4ef47d6bad99cc9492c37f1d15-1",
+      "size_in_bytes": 2221899,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443622639",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443622639/zip",
+      "expired": false,
+      "created_at": "2026-12-01T01:53:32Z",
+      "expires_at": "2027-03-01T01:45:48Z",
+      "updated_at": "2026-12-01T01:53:32Z",
+      "digest": "sha256:17deded9137e3de6ff8278af4a230ec255180692f382c41b462d1ac516a07389",
+      "workflow_run": {
+        "id": 46555902066,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-renaissance-synthesis-001",
+        "head_sha": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "connector_file_id": "file_00000000298881f487bcf92c5ad29a30"
+    },
+    {
+      "id": 15443173725,
+      "name": "rapier-synthesis-scheduler-windows-baseline-98e8bd06eca11b4ef47d6bad99cc9492c37f1d15-1",
+      "size_in_bytes": 32002,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443173725",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443173725/zip",
+      "expired": false,
+      "created_at": "2026-12-01T01:58:07Z",
+      "expires_at": "2027-03-01T01:45:48Z",
+      "updated_at": "2026-12-01T01:58:07Z",
+      "digest": "sha256:1dc4d5295281d6e848c4181936cf87d71c555000099b079110738bba961f96fc",
+      "workflow_run": {
+        "id": 46555902066,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-renaissance-synthesis-001",
+        "head_sha": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "connector_file_id": "file_00000000316c81f49be0dafe4013bfed"
+    },
+    {
+      "id": 15443139425,
+      "name": "rapier-synthesis-windows-98e8bd06eca11b4ef47d6bad99cc9492c37f1d15-1",
+      "size_in_bytes": 98620206,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443139425",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15443139425/zip",
+      "expired": false,
+      "created_at": "2026-12-01T02:03:04Z",
+      "expires_at": "2027-03-01T01:45:48Z",
+      "updated_at": "2026-12-01T02:03:04Z",
+      "digest": "sha256:ccfdd380bdfd639bb8ec796318a8e2477346d0fcbb77d00433eba745442beee2",
+      "workflow_run": {
+        "id": 46555902066,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/rapier-renaissance-synthesis-001",
+        "head_sha": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      },
+      "connector_file_id": "file_000000002a1c81f4a854d1b401c2be49"
+    }
+  ],
+  "negative_sources": [
+    {
+      "source": "58424f003a6dafe03332914237cdbe8320539eee",
+      "run_id": 46547619695,
+      "artifact_id": 15439949011,
+      "bytes": 1518683,
+      "sha256": "2c5e046416cfc653e08a920a5770c0bed8ac5b9ac97cd3d2050663a62719edbf"
+    },
+    {
+      "source": "e4a9b6e901f546a441ef5fa258e95a06e4571261",
+      "run_id": 46553187333,
+      "artifact_id": 15442697072,
+      "bytes": 98583359,
+      "sha256": "f7bbabbe84b3750f3761dca0213367bfcb27aaac3c60a4a9c564fe467ca92f21",
+      "metadata_blob": "083b83dc9c2fb987837873e90d065ab32787c5d8"
+    }
+  ],
+  "historical_2266": {
+    "library_file_id": "libfile_910012d29d648191a47d157d2189d9ec",
+    "version": 0,
+    "bytes": 100127040,
+    "sha256": "c1dfd2f6c103c9feb4f644070de85a217029510b0d9f6a7a0dd76037558d6877"
+  }
+}
