@@ -808,7 +808,7 @@ func run() -> void:
 		"paint_editor_busy":editor.busy(),"worker_failed":worker.has_failed(),
 		"paint":worker.paint_state(),"art":worker.art_state(),"workbench_message":bench.message,"host_error":host.microscenario_error}))
 	if initial_ready:
-		check(bench._material.item_count==131 and editor.get_parent()==bench,"complete PAINT palette and toolbar mounted with art panel")
+		check(bench._material.item_count==164 and editor.get_parent()==bench,"complete PAINT palette and toolbar mounted with art panel")
 		if reopening: await reopen()
 		else: await author()
 	if reopening:

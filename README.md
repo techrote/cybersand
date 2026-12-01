@@ -20,6 +20,22 @@ item. Sampled rigs and the original physical hull trials remain reference choice
 
 New sandbox and Shared Workbench sessions start with Wave Flow, waterfall spill and ballistic release. Open **Water Lab** to tune the flat-ground surge or select an earlier Water law. [Water controls](docs/operations/workbench-water-lab.md)
 
+## Material Renaissance — Draft/HOLD
+
+[MATERIAL-RENAISSANCE-001](docs/systems/material-renaissance.md) adds 29 candidate
+materials to the existing engine: gas and resin chemistry, finite programmable
+growth and repair, excitable circuits, six contrasting plants, spores and four
+material critters. The four ordinary Workbench starts cover an industrial bench,
+programmable garden, living terrarium and mixed playground. Material-menu
+tooltips and Materials Lab Inspect notes explain their recipes and limits.
+
+Start with the [physical evaluation guide](docs/operations/material-renaissance/owner-evaluation.md),
+then the [exotic recipes](docs/operations/material-renaissance/exotic-materials.md)
+and [living-pixel contract](docs/systems/material-renaissance-living.md).
+[PR #813](https://github.com/techrote/cybersand/pull/813) remains Draft/HOLD:
+integrated hosted Windows and performance qualification are pending at this
+checkpoint, and physical owner acceptance is required before merging.
+
 ## Player playground
 
 Choose **Player playground** in the launcher or pass **`--player-playground`**

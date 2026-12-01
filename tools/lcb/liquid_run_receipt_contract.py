@@ -1,7 +1,7 @@
 """Independent full-byte oracle for native LCB run and construction receipts.
 
 Only struct/hashlib and explicit fixture inputs construct expected bytes. The
-four physical hashes are measured native facts, not independent physics proof.
+four physical hashes per source generation are measured native facts, not independent physics proof.
 No C++ parsing, native invocation or native receipt decoding supplies encoding
 expectations. --native-dir compares independently constructed complete bytes.
 """
@@ -17,6 +17,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 VECTORS = ROOT / "docs/reference/liquid-run-receipt-vectors.json"
 NATIVE = ROOT / "native/tests/liquid_run_receipt_vectors.inc"
+CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance-vectors.json"
+CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance_vectors.inc"
 CASES = ("controlled_native_scope", "exploratory", "caller_claims", "selected_region",
          "pressure_state_extension", "normalized_bound", "refused_attempt")
 LIQUIDS = ((3, 1), (8, 2), (12, 2), (16, 2), (20, 2), (21, 2), (24, 2),
@@ -53,6 +55,39 @@ DEFAULT_CONFIG = {
     "transport": {"version": 1, "configured": False, "materials": 81,
                   "horizontal": 2, "cadence": 1, "pair": [0, 0, 64, 8, 0, 1]},
 }
+
+# Frozen archive identity. The dated Windows facts and both historical artifacts
+# remain byte-identical; they are not regenerated against a later catalogue.
+HISTORICAL_IDENTITY = {'catalogue_digest': '82b5ab9a6e87ae817072390105052f8a5ac6d0ee22b3301cd973efdfc7fdbad3',
+ 'capability_matrix_digest': '33c608f875e3d8b5730f1d3b81a54dbeff9579b433e061535610a8bfa276e237',
+ 'catalogue_source_sha256': {'native/include/cybersand/material.hpp': '3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375',
+                             'native/include/cybersand/interaction_rules.hpp': 'aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5'},
+ 'matrix_file_sha256': '3d7a471391ffa551d8580fd83625bdf3b40954adfa8f683045dd1e168abdcddb'}
+HISTORICAL_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-vectors.json': '5c07d0fe8d79bcbfbc76bfc3b7675926ebc3860cb3a062147559e4487cb6c0a8',
+ 'native/tests/liquid_run_receipt_vectors.inc': 'e0b7c9ccedb6ae299cf1ec50090075722f48b750b2351c653b14f62a13dde538'}
+
+# Explicit append-only successor inputs; this independent encoder does not parse
+# the native descriptors to discover them. Transport schema v1 remains 81 entries.
+CURRENT_LIQUIDS = LIQUIDS + ((135, 2), (142, 2), (144, 2), (149, 2))
+CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-11-30',
+ 'platform': 'Linux x86_64',
+ 'compiler': 'GCC 14.2.0 (Debian 14.2.0-19), -O1 C++20',
+ 'binary_sha256': 'aec2d24512b3f06f24a5f705b93d3a853533a66d6f5ad10d34cce0515054b9f3',
+ 'capture_receipt_sha256': '4dd2886c4904054440dfd0eecfba59836e72a8317a3dcfea9f18fa16a5003b18',
+ 'capture_facts_sha256': '5d242a094c86d92be075d169263a251431fdb82f3e4f73c7e6cd7a1ec5d14804',
+ 'source_base': '40cdf8e5fa12a57cd729460798ee4f44710a6c00',
+ 'local_integration_head': '8e73501872a4a6edbf8c6217441ec17f14c09a43',
+ 'native_input_manifest_sha256': '0426e24cbd7c691e2a239d9d2ed4553d9900e1f566c61f4c5e110eb8e379659f',
+ 'fixture_source_path': 'native/tests/liquid_run_receipt_facts_probe.cpp',
+ 'fixture_source_sha256': 'f63b41909babf1eb95e248762e1af93d8883774b2a50eac2ed4e3db610e84482',
+ 'qualification': 'Four freshly measured native physical hashes; source-qualified Linux capture, not Windows '
+                  'or published-runtime proof. Explicit cell/a/b/temperature and quantity tuple assertions '
+                  'passed. Native receipt bytes do not supply Python encoding expectations.',
+ 'hash_version': 2,
+ 'hashes': {'empty': 13301273069652934230,
+            'selected': 13033569700842941085,
+            'pressure': 11846805113611583107,
+            'normalized': 7776153657418781720}}
 
 
 def p(fmt, *values):
@@ -91,25 +126,25 @@ def current_identities():
             "catalogue_source_sha256": source_hashes, "matrix_file_sha256": hashlib.sha256(matrix).hexdigest()}
 
 
-def assignments(pressure=False):
-    return [(material, 3 if pressure and material == 3 else family, 0) for material, family in LIQUIDS]
+def assignments(pressure=False, liquids=LIQUIDS):
+    return [(material, 3 if pressure and material == 3 else family, 0) for material, family in liquids]
 
 
-def policy_hash(identity, pressure=False):
+def policy_hash(identity, pressure=False, liquids=LIQUIDS):
     result = b"lcb-liquid-policy\0" + p("H", 1)
     result += bytes.fromhex(identity["catalogue_digest"]) + bytes.fromhex(identity["capability_matrix_digest"])
-    applied = assignments(pressure)
+    applied = assignments(pressure, liquids)
     result += p("H", len(applied)) + b"".join(p("HBB", *item) for item in applied)
     return sha(result + p("BH", 0, 0))
 
 
-def policy_request(identity, pressure=False):
+def policy_request(identity, pressure=False, liquids=LIQUIDS):
     result = [0x4C435057, 1, 1]
     for name in ("catalogue_digest", "capability_matrix_digest"):
         for value in struct.unpack(">8I", bytes.fromhex(identity[name])):
             result.append(value if value < 2**31 else value - 2**32)
-    result.append(len(LIQUIDS))
-    for item in assignments(pressure):
+    result.append(len(liquids))
+    for item in assignments(pressure, liquids):
         result.extend(item)
     return result + [0, 0]
 
@@ -179,14 +214,14 @@ def quantity_facts(normalized=False):
     return result
 
 
-def native(case, identity):
+def native(case, identity, liquids=LIQUIDS, physical_facts=PHYSICAL_FACTS):
     selected = case == "selected_region"
     normalized = case == "normalized_bound"
     pressure = case == "pressure_state_extension"
     config = DEFAULT_CONFIG
-    result = p("B", 1) + policy_hash(identity, pressure)
+    result = p("B", 1) + policy_hash(identity, pressure, liquids)
     result += bytes.fromhex(identity["catalogue_digest"]) + bytes.fromhex(identity["capability_matrix_digest"])
-    result += words(policy_request(identity, pressure)) + p("BBBB", *config["water_semantics"]) + transport_hash()
+    result += words(policy_request(identity, pressure, liquids)) + p("BBBB", *config["water_semantics"]) + transport_hash()
     result += p("IBBI", *config["interaction"])
     result += p("iiiiIhBI", *config["geometry"], config["sleep_after_quiet_ticks"], config["ambient_temperature"],
                 config["backend"], config["workers"])
@@ -200,9 +235,9 @@ def native(case, identity):
     if selected:
         result += p("qqqq", 0, 0, 0, 0)
     result += p("B", 1)  # no applied range latched before first tick
-    measured = PHYSICAL_FACTS["hashes"]["pressure" if pressure else "selected" if selected else
+    measured = physical_facts["hashes"]["pressure" if pressure else "selected" if selected else
                                          "normalized" if normalized else "empty"]
-    result += p("QQBIQB", 0, 0, 1, PHYSICAL_FACTS["hash_version"], measured, pressure)
+    result += p("QQBIQB", 0, 0, 1, physical_facts["hash_version"], measured, pressure)
     if pressure:
         result += p("BHHB", 3, 1, 0, 0)
     result += p("B", pressure)
@@ -224,39 +259,39 @@ def claims(case):
         p("BB", 1, 1) + bytes([0x33]) * 32 + p("BB", 2, 1) + text("4.7.stable.official.5b4e0cb0f")
 
 
-def canonical(case, identity):
+def canonical(case, identity, liquids=LIQUIDS, physical_facts=PHYSICAL_FACTS):
     if case == "refused_attempt":
-        request = policy_request(identity)
+        request = policy_request(identity, liquids=liquids)
         request[21] = 4
         request[22] = 1
         request_hash = sha(text("cybersand-construction-request-v1") + p("HB", 1, 1) + words(request))
         payload = sha(payload_bytes([]))
         return text("cybersand-construction-attempt-v1") + p("HQBB", 1, 5, 1, 1) + request_hash + words(request) + \
             p("BBBH", 1, 7, 1, 3) + text("cached for inertial_cellular_v1") + text("") + \
-            native(case, identity) + descriptor() + payload + setup_hash(payload)
+            native(case, identity, liquids, physical_facts) + descriptor() + payload + setup_hash(payload)
     normalized = case == "normalized_bound"
     payload = sha(payload_bytes(normalization_values()["after_cells"] if normalized else []))
     result = text("cybersand-run-receipt-v1") + p("HBBIQQ", 1, 2 if case == "exploratory" else 1, 1, 15, 1, 0)
-    result += words(policy_request(identity, case == "pressure_state_extension")) + native(case, identity)
+    result += words(policy_request(identity, case == "pressure_state_extension", liquids)) + native(case, identity, liquids, physical_facts)
     result += descriptor() + payload + setup_hash(payload) + p("B", normalized)
     if normalized:
         result += normalization_binding()
     return result + p("BBBII", 1, case == "selected_region", 0, 60, 1) + claims(case)
 
 
-def render(identity):
+def render(identity, liquids=LIQUIDS, physical_facts=PHYSICAL_FACTS):
     vectors = []
     native_text = "// Generated by tools/lcb/liquid_run_receipt_contract.py; do not edit.\n"
     native_text += "// Complete independent bytes/inputs: docs/reference/liquid-run-receipt-vectors.json\n"
     for name in CASES:
-        value = canonical(name, identity)
+        value = canonical(name, identity, liquids, physical_facts)
         digest = hashlib.sha256(value).hexdigest()
         vectors.append({"name": name, "byte_length": len(value), "sha256": digest, "canonical_hex": value.hex()})
         native_text += "{" + json.dumps(name) + ", " + json.dumps(digest) + "},\n"
     document = {"schema": 1, "status": "Native value receipts; host setup/execution and source/runtime provenance remain unverified",
                 "oracle": "Independent Python struct/hashlib expected bytes; native tests compare frozen SHA256 identities",
-                "current_identity_facts": identity, "measured_physical_facts": PHYSICAL_FACTS,
-                "fixture_inputs": {"liquids": LIQUIDS, "setup": SETUP, "config": DEFAULT_CONFIG,
+                "current_identity_facts": identity, "measured_physical_facts": physical_facts,
+                "fixture_inputs": {"liquids": liquids, "setup": SETUP, "config": DEFAULT_CONFIG,
                                    "normalization_before_cells": normalization_values()["before_cells"],
                                    "normalization_after_cells": normalization_values()["after_cells"],
                                    "normalization_totals": normalization_values()["totals"],
@@ -270,34 +305,84 @@ def render(identity):
     return json.dumps(document, indent=1) + "\n", native_text
 
 
+def render_current(identity):
+    document_text, pairs = render(identity, CURRENT_LIQUIDS, CURRENT_PHYSICAL_FACTS)
+    document = json.loads(document_text)
+    document["schema"] = 2  # Oracle envelope only; native receipt encoding stays v1.
+    document["generation"] = "MATERIAL-RENAISSANCE-001"
+    document["historical_artifact_sha256"] = HISTORICAL_ARTIFACT_SHA256
+    native_text = "// Generated by tools/lcb/liquid_run_receipt_contract.py --write; do not edit.\n"
+    native_text += "// Current-source oracle: docs/reference/liquid-run-receipt-renaissance-vectors.json\n"
+    native_text += "static constexpr std::pair<std::string_view,std::string_view> kRenaissanceReceiptVectors[]{\n"
+    native_text += "\n".join(pairs.splitlines()[2:]) + "\n};\n"
+    native_text += "// Historical source request is a refusal control, not a current default.\n"
+    native_text += "static constexpr std::int32_t kHistoricalReceiptDefaultRequest[]{\n"
+    request = policy_request(HISTORICAL_IDENTITY)
+    for start in range(0, len(request), 8):
+        native_text += "    " + ", ".join(str(value) for value in request[start:start + 8]) + ",\n"
+    native_text += "};\n"
+    return json.dumps(document, indent=1) + "\n", native_text
+
+
+def historical_errors():
+    errors = []
+    for relative, digest in HISTORICAL_ARTIFACT_SHA256.items():
+        path = ROOT / relative
+        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            errors.append(f"frozen historical receipt artifact changed: {relative}")
+    for path, expected in zip((VECTORS, NATIVE), render(HISTORICAL_IDENTITY)):
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            errors.append(f"historical independent encoding differs: {path.relative_to(ROOT)}")
+    return errors
+
+
+def native_directory_error(directory, identity, liquids, physical_facts):
+    actual_names = {path.stem for path in directory.glob("*.bin")}
+    if actual_names != set(CASES):
+        return "native receipt fixture inventory mismatch"
+    for name in CASES:
+        expected = canonical(name, identity, liquids, physical_facts)
+        actual = (directory / (name + ".bin")).read_bytes()
+        if expected != actual:
+            first = next((i for i, (left, right) in enumerate(zip(expected, actual)) if left != right),
+                         min(len(expected), len(actual)))
+            return f"{name}: complete bytes differ at {first}; expected {len(expected)}, actual {len(actual)}"
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
-    parser.add_argument("--native-dir", type=Path, help="compare seven independently encoded complete native fixture files")
+    parser.add_argument("--scope", choices=("both", "historical", "current"), default="both",
+                        help="default checks the frozen archive and explicit current successor")
+    parser.add_argument("--native-dir", type=Path,
+                        help="compare seven current native fixture files; --scope historical selects the archive")
     args = parser.parse_args()
+    if args.write and args.scope == "historical":
+        parser.error("historical receipt artifacts are frozen; --write only publishes the explicit current successor")
+    errors = historical_errors()
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
     identity = current_identities()
     if args.native_dir:
-        actual_names = {path.stem for path in args.native_dir.glob("*.bin")}
-        if actual_names != set(CASES):
-            print("native receipt fixture inventory mismatch", file=sys.stderr)
+        selected = (HISTORICAL_IDENTITY, LIQUIDS, PHYSICAL_FACTS) if args.scope == "historical" else \
+                   (identity, CURRENT_LIQUIDS, CURRENT_PHYSICAL_FACTS)
+        error = native_directory_error(args.native_dir, *selected)
+        if error:
+            print(error, file=sys.stderr)
             return 1
-        for name in CASES:
-            expected = canonical(name, identity)
-            actual = (args.native_dir / (name + ".bin")).read_bytes()
-            if expected != actual:
-                first = next((i for i, (left, right) in enumerate(zip(expected, actual)) if left != right),
-                             min(len(expected), len(actual)))
-                print(f"{name}: complete bytes differ at {first}; expected {len(expected)}, actual {len(actual)}", file=sys.stderr)
+    if args.scope != "historical":
+        for path, value in zip((CURRENT_VECTORS, CURRENT_NATIVE), render_current(identity)):
+            if args.write:
+                path.write_text(value, encoding="utf-8", newline="\n")
+            elif not path.exists() or path.read_text(encoding="utf-8") != value:
+                print(f"stale current receipt artifact: {path.relative_to(ROOT)}", file=sys.stderr)
                 return 1
-    for path, value in zip((VECTORS, NATIVE), render(identity)):
-        if args.write:
-            path.write_text(value, encoding="utf-8", newline="\n")
-        elif not path.exists() or path.read_text(encoding="utf-8") != value:
-            print(f"stale receipt artifact: {path.relative_to(ROOT)}", file=sys.stderr)
-            return 1
-    print(f"liquid run receipts: {len(CASES)} independent complete vectors {'written' if args.write else 'match'}" +
+    print(f"liquid run receipts: {len(CASES)} frozen historical vectors match" +
+          (f"; {len(CASES)} current vectors {'written' if args.write else 'match'}" if args.scope != "historical" else "") +
           ("; native bytes match" if args.native_dir else ""))
     return 0
 

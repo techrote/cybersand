@@ -20,11 +20,13 @@ func _run() -> void:
 		CyberMaterialAppearanceLut.VALUE_VARIATION.size() == CyberMaterialAppearanceLut.MATERIAL_COUNT,
 		"variation table and material count diverged"
 	)
-	_expect(CyberMaterialAppearanceLut.MATERIAL_COUNT == 132, "building material extent changed")
+	_expect(CyberMaterialAppearanceLut.MATERIAL_COUNT == 161, "building material extent changed")
 	_expect(
 		CyberMaterialAppearanceLut.MATERIAL_COUNT == CyberCellWorld.LAST_MATERIAL + 1 and
 			CyberCellWorld.BUILDING_MATERIAL_NAMES.size() ==
-			CyberCellWorld.LAST_MATERIAL - CyberCellWorld.FIRST_BUILDING_MATERIAL + 1,
+			CyberCellWorld.LAST_BUILDING_MATERIAL - CyberCellWorld.FIRST_BUILDING_MATERIAL + 1 and
+			CyberCellWorld.RENAISSANCE_MATERIAL_NAMES.size() ==
+			CyberCellWorld.LAST_MATERIAL - CyberCellWorld.FIRST_RENAISSANCE_MATERIAL + 1,
 		"fallback catalogue and appearance extent diverged"
 	)
 	_expect(
@@ -166,13 +168,39 @@ func _run() -> void:
 	for living_id: int in living:
 		_expect(roundi(programs.get_pixel(3, living_id).a) == int(living[living_id]),
 			"material %d did not compile to its living/firework flair" % living_id)
-	for building_id: int in range(CyberCellWorld.FIRST_BUILDING_MATERIAL, CyberCellWorld.LAST_MATERIAL + 1):
+	for building_id: int in range(CyberCellWorld.FIRST_BUILDING_MATERIAL, CyberCellWorld.LAST_BUILDING_MATERIAL + 1):
 		_expect(roundi(programs.get_pixel(3, building_id).a) == CyberMaterialAppearanceLut.FLAIR_BUILDING,
 			"building material %d did not compile to the building flair" % building_id)
 		_expect(atlas.get_pixel(32, building_id).to_rgba32() != Color(1.0, 0.0, 1.0, 1.0).to_rgba32(),
 			"building material %d has no palette row" % building_id)
 		_expect(CyberCellWorld.new().is_character_solid(building_id),
 			"fallback collision does not recognize building material %d" % building_id)
+	# Living flora project morphology, not a scalar growth/burn condition. A
+	# direction-bit flip must not alter their value, opacity or emission curve.
+	for flora_id: int in range(150,156):
+		var flora_curve: Color = programs.get_pixel(1,flora_id)
+		var flora_response: Color = programs.get_pixel(2,flora_id)
+		_expect(programs.get_pixel(0,flora_id).a == 0.0 and
+			flora_curve.b == flora_curve.a and flora_response.r == flora_response.g and
+			flora_response.b == flora_response.a,
+			"flora %d treats morphology as heat, growth or charge" % flora_id)
+	for critter_id: int in range(157,161):
+		var life_curve: Color = programs.get_pixel(1,critter_id)
+		_expect(life_curve.a > life_curve.b and programs.get_pixel(2,critter_id).r == 1.0,
+			"critter %d lacks a readable remaining-life range" % critter_id)
+	# Condition zero is a complete persistent state for this cohort. It cannot
+	# borrow Smoke/Foam/MorphGel lifetime opacity or make an idle signal emit.
+	for persistent_id: int in [132,134,137,139,140,141,144,145,148]:
+		_expect(programs.get_pixel(2,persistent_id).r == 1.0 and
+			programs.get_pixel(1,persistent_id).b > 0.5,
+			"persistent material %d is treated as expired" % persistent_id)
+	var pulse_curve: Color = programs.get_pixel(1,147)
+	var pulse_emission: Color = programs.get_pixel(2,147)
+	for phase: int in [0,1,12,22,23,24]:
+		var intensity: float = lerpf(pulse_emission.b,pulse_emission.a,
+			smoothstep(pulse_curve.r,pulse_curve.g,float(phase)/255.0))
+		_expect(intensity > 0.54 if phase >= 23 else intensity == 0.0,
+			"PulseCell phase %d does not match native firing authority" % phase)
 	# An idle Rocket emits nothing; any flight state (byte >= 1) blooms.
 	_expect(programs.get_pixel(2, CyberCellWorld.ROCKET).b == 0.0 and
 		programs.get_pixel(2, CyberCellWorld.ROCKET).a > 1.0 and
@@ -214,7 +242,7 @@ func _run() -> void:
 		)
 
 	if _failures == 0:
-		print("Material appearance LUT regression passed; all 132 ID slots, 256 palette/program rows, 50 flair classes")
+		print("Material appearance LUT regression passed; all 161 ID slots, 256 palette/program rows, 50 flair classes")
 	quit(_failures)
 
 

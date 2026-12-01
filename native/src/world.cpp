@@ -1928,6 +1928,10 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
         case RuleKernel::Spark:
         case RuleKernel::MoltenGlass:
         case RuleKernel::Foam:
+        case RuleKernel::RenaissanceExotic:
+        case RuleKernel::LivingPlant:
+        case RuleKernel::LivingSpore:
+        case RuleKernel::LivingCritter:
             return true;
     }
     return false;
@@ -3691,6 +3695,8 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
     };
 
     switch (kernel) {
+#include "material_renaissance_exotic.inc"
+#include "world_living_kernels.inc"
         case RuleKernel::None:
             return false;
 
@@ -4359,11 +4365,13 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
                                            std::int64_t y, JobEffects* effects, const KernelReadCursor& cursor) noexcept {
     const bool has_pair_reactions = MaterialRules::has_pair_reactions(material);
     const bool is_ice = material == Material::Ice;
-    if (!has_pair_reactions && !is_ice) return;
+    const bool is_molten_glass = material == Material::MoltenGlass;
+    if (!has_pair_reactions && !is_ice && !is_molten_glass) return;
 
     bool pair_pending = false;
     bool melt_pending = false;
     bool freeze_pending = false;
+    bool molten_heat = false;
     for (const auto offset : kMooreNeighbours) {
         // The visible neighbour is the contact authority, including body masks.
         const auto target = cursor.visible(x + offset.x, y + offset.y);
@@ -4372,10 +4380,16 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
             pair_pending = may_pair_react(material, target) &&
                            MaterialRules::pair_reaction(material, target, 0U).has_value();
         }
+        if (is_molten_glass) {
+            // Match the existing MoltenGlass law exactly: Spark and stored
+            // temperature are not heat sources for this countdown.
+            molten_heat = molten_heat || target == Material::Fire ||
+                          target == Material::Lava || target == Material::MoltenGlass;
+        }
         if (is_ice) {
             melt_pending = melt_pending || is_hot(target);
             freeze_pending = freeze_pending || target == Material::Water;
-        } else if (pair_pending) {
+        } else if (pair_pending && !is_molten_glass) {
             break;
         }
     }
@@ -4392,6 +4406,13 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
         schedule_next_lane(4U, 192U);
     } else if (freeze_pending) {
         schedule_next_lane(16U, 192U);
+    }
+    // A cold countdown (including zero awaiting conversion), or a hot value
+    // not yet reset to 180, has a pending semantic change. Retain only its
+    // existing four-tick lane using the coalesced block deadline. Hot-180 fixed
+    // points still rest; ordinary edits/unmasking/re-entry already wake them.
+    if (is_molten_glass && (!molten_heat || state_a(x, y) != 180U)) {
+        schedule_next_lane(4U, 192U);
     }
 }
 

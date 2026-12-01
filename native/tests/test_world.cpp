@@ -1999,7 +1999,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 132, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 161, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2007,6 +2007,13 @@ void test_sandspiel_material_catalog() {
             "C API material status is incorrect");
     require(cybersand_material_get_info(10, &info) == 0,
             "C API accepted the reserved material identifier");
+    for (std::uint16_t id = 132; id <= 160; ++id) {
+        require(cybersand_material_get_info(id, &info) == 1 && info.id == id &&
+                    info.current_rule_available == 1,
+                "C API failed to preserve an appended Renaissance identity");
+    }
+    require(cybersand_material_get_info(161, &info) == 0,
+            "C API admitted the isolated authoring identity into production");
 }
 
 void test_themed_static_material_catalog() {
@@ -2067,7 +2074,7 @@ void test_themed_combustibles_reuse_bounded_kernel() {
 
 void test_building_material_catalog() {
     for (std::uint16_t id = static_cast<std::uint16_t>(cybersand::kFirstBuildingMaterial);
-         id < cybersand::kMaterialDefinitions.size(); ++id) {
+         id <= static_cast<std::uint16_t>(Material::HeatShieldTile); ++id) {
         const auto material = static_cast<Material>(id);
         const auto& definition = cybersand::material_definition(material);
         require(cybersand::valid_material(id) && definition.valid && !definition.name.empty(),
@@ -2235,22 +2242,22 @@ void test_building_inert_controls_stay_inert() {
 
 void test_building_level_snapshot_round_trip() {
     // Exercise the actual CYSD1 constructor and payload boundary. In particular,
-    // the new IDs cross both the old maximum of 80 and the signed-byte boundary.
+    // the building and Renaissance IDs cross the old maxima 80/131 and signed-byte boundary.
     std::vector<std::int32_t> rectangles;
-    for (std::int32_t id = 81; id <= 131; ++id) {
+    for (std::int32_t id = 81; id <= 160; ++id) {
         rectangles.insert(rectangles.end(), {id - 81, 8, 1, 1, id});
     }
     WorldConfig config;
     auto original = cybersand::demo::construct(config, rectangles);
-    for (std::int32_t id = 81; id <= 131; ++id) {
+    for (std::int32_t id = 81; id <= 160; ++id) {
         const auto material = static_cast<Material>(id);
         const auto x = id - 81;
         require(original->stored_material(x, 8) == material,
-                "CYSD1 constructor rejected or truncated a building material");
+                "CYSD1 constructor rejected or truncated an appended material");
         // Compact burn/condition bytes and negative/positive temperature must
         // survive saving even when a material's presentation ignores them.
         require(original->set_cell_state(x, 8, material, 7U, 91U),
-                "building snapshot fixture could not set compact condition");
+                "extended catalogue snapshot fixture could not set compact condition");
         original->set_temperature(x, 8, static_cast<std::int16_t>(id % 2 ? -321 : 654));
     }
     std::vector<std::uint8_t> bytes(cybersand::demo::kPayloadBytes);
@@ -2259,18 +2266,18 @@ void test_building_level_snapshot_round_trip() {
     auto restored = cybersand::demo::reconstruct(config, bytes);
     std::vector<std::uint8_t> copied(cybersand::demo::kPayloadBytes);
     cybersand::demo::copy_level(*restored, copied);
-    require(copied == bytes, "CYSD1 building level did not round-trip byte-exactly");
-    for (std::int32_t id = 81; id <= 131; ++id) {
+    require(copied == bytes, "CYSD1 extended catalogue level did not round-trip byte-exactly");
+    for (std::int32_t id = 81; id <= 160; ++id) {
         const auto x = id - 81;
         require(restored->stored_material(x, 8) == static_cast<Material>(id) &&
                     restored->stored_state_a(x, 8) == 7U &&
                     restored->stored_state_b(x, 8) == 91U &&
                     restored->temperature(x, 8) == (id % 2 ? -321 : 654),
-                "CYSD1 building level lost material, condition or temperature");
+                "CYSD1 extended catalogue level lost material, condition or temperature");
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 132, 255, 256, 65536,
+             -1, 10, 161, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2287,7 +2294,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 132U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 161U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {

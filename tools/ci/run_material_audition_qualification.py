@@ -84,6 +84,85 @@ def git(root: Path, *args: str) -> bytes:
                                    timeout=120, env=environment)
 
 
+# These six tracked fixtures receive Godot 4.7's default texture metadata during
+# first import. The PNG bytes remain ordinary hashed source inputs. Only the
+# generated UID may vary; importer parameters, source and derived destination
+# must match the pinned engine's exact defaults. This is not a *.import ignore.
+DEFAULT_TEXTURE_IMPORT_SOURCES = frozenset((
+    "godot/data/strata2/imports/alpha-cutout.png",
+    "godot/data/strata2/imports/left-half-mask.png",
+    "godot/data/strata2/reference-imports/asteroid-service-gallery.mask.png",
+    "godot/data/strata2/reference-imports/asteroid-service-gallery.png",
+    "godot/data/strata2/reference-imports/rocket-hangar-frame.mask.png",
+    "godot/data/strata2/reference-imports/rocket-hangar-frame.png",
+))
+_DEFAULT_TEXTURE_IMPORT = '''[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="@UID@"
+path="@DEST@"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="@SOURCE@"
+dest_files=["@DEST@"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
+'''
+
+
+def generated_default_texture_import(root: Path, name: str, tracked: set[str]) -> bool:
+    if not name.endswith(".png.import"):
+        return False
+    companion = name[:-7]
+    if companion not in DEFAULT_TEXTURE_IMPORT_SOURCES or companion not in tracked:
+        return False
+    path, source_path = root / name, root / companion
+    if any(item.is_symlink() or not item.is_file() for item in (path, source_path)):
+        return False
+    try:
+        text = path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+    except (OSError, UnicodeError):
+        return False
+    uids = re.findall(r'^uid="(uid://[a-z0-9]{1,13})"$', text, re.M)
+    if len(uids) != 1:
+        return False
+    source = "res://" + companion.removeprefix("godot/")
+    destination = "res://.godot/imported/" + Path(companion).name + "-" + hashlib.md5(
+        source.encode("utf-8"), usedforsecurity=False).hexdigest() + ".ctex"
+    expected = (_DEFAULT_TEXTURE_IMPORT.replace("@UID@", uids[0]).replace("@SOURCE@", source)
+                .replace("@DEST@", destination))
+    return text == expected
+
+
 def source_identity(root: Path) -> dict:
     """Require clean tracked implementation and retain its exact input bytes."""
     commit = git(root,"rev-parse","HEAD").decode().strip()
@@ -103,14 +182,15 @@ def source_identity(root: Path) -> dict:
                      and Path(name).suffix in NATIVE_SUFFIXES}
     require(bool(native_inputs),"Missing native candidate inputs")
     # Godot's first editor import creates resource UID sidecars. Admit only the
-    # known generated suffixes with a tracked real companion; an orphan sidecar,
-    # arbitrary .uid file, untracked script or native input still refuses.
+    # known generated suffixes with a tracked real companion, plus the exact
+    # six default texture imports checked above. Orphans, changed importer
+    # settings, arbitrary sidecars, scripts and native inputs still refuse.
     tracked = set(names)
     def generated_uid(name: str) -> bool:
         return name.endswith((".gd.uid", ".gdshader.uid", ".gdextension.uid")) and name[:-4] in tracked
     untracked = [name for name in git(root, "ls-files", "--others", "--exclude-standard",
                                     "--", *paths_to_check).decode().splitlines()
-                 if not generated_uid(name)]
+                 if not generated_uid(name) and not generated_default_texture_import(root, name, tracked)]
     require(not untracked, "Untracked implementation cannot receive an exact-source receipt: " + ", ".join(untracked))
     return {"source_commit": commit, "source_tree": tree, "native_inputs": native_inputs,
             "execution_inputs": inputs}

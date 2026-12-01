@@ -1,10 +1,10 @@
 {
   "schema_id": "cybersand.material-catalogue.shadow",
-  "schema_version": 1,
+  "schema_version": 2,
   "scope": "current-shadow",
   "native": {
     "identity": {
-      "allocated_slots": 132,
+      "allocated_slots": 161,
       "reserved_ids": [
         10
       ],
@@ -3052,6 +3052,673 @@
         "accepts_density_exchange": false,
         "lateral_flow": 0,
         "viscosity_index": 0
+      },
+      {
+        "id": 132,
+        "name": "fuel-gas",
+        "state": 4,
+        "density": 8,
+        "rgba": [
+          240,
+          204,
+          117,
+          175
+        ],
+        "movable": true,
+        "kernel": 27,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 2,
+        "accepts_density_exchange": true,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 133,
+        "name": "flammable-vapour",
+        "state": 4,
+        "density": 34,
+        "rgba": [
+          186,
+          122,
+          183,
+          190
+        ],
+        "movable": true,
+        "kernel": 27,
+        "initial_state_a": 160,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 134,
+        "name": "ash",
+        "state": 2,
+        "density": 420,
+        "rgba": [
+          143,
+          145,
+          145,
+          255
+        ],
+        "movable": true,
+        "kernel": 1,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 135,
+        "name": "resin",
+        "state": 3,
+        "density": 1120,
+        "rgba": [
+          211,
+          138,
+          52,
+          242
+        ],
+        "movable": true,
+        "kernel": 27,
+        "initial_state_a": 64,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 2,
+        "viscosity_index": 232,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 136,
+        "name": "cured-resin",
+        "state": 1,
+        "density": 1120,
+        "rgba": [
+          171,
+          105,
+          39,
+          235
+        ],
+        "movable": false,
+        "kernel": 6,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 137,
+        "name": "aerogel",
+        "state": 1,
+        "density": 80,
+        "rgba": [
+          181,
+          228,
+          233,
+          205
+        ],
+        "movable": false,
+        "kernel": 27,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 138,
+        "name": "conductive-granules",
+        "state": 2,
+        "density": 5500,
+        "rgba": [
+          166,
+          175,
+          186,
+          255
+        ],
+        "movable": true,
+        "kernel": 27,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 139,
+        "name": "nano-feed",
+        "state": 2,
+        "density": 1300,
+        "rgba": [
+          224,
+          198,
+          105,
+          255
+        ],
+        "movable": true,
+        "kernel": 1,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 140,
+        "name": "nano-waste",
+        "state": 2,
+        "density": 1250,
+        "rgba": [
+          79,
+          93,
+          100,
+          255
+        ],
+        "movable": true,
+        "kernel": 1,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 141,
+        "name": "nano-seed",
+        "state": 1,
+        "density": 1100,
+        "rgba": [
+          176,
+          235,
+          171,
+          255
+        ],
+        "movable": false,
+        "kernel": 27,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 142,
+        "name": "morph-gel",
+        "state": 3,
+        "density": 1150,
+        "rgba": [
+          68,
+          179,
+          151,
+          240
+        ],
+        "movable": true,
+        "kernel": 27,
+        "initial_state_a": 128,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 2,
+        "viscosity_index": 216,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 143,
+        "name": "branchite",
+        "state": 1,
+        "density": 1250,
+        "rgba": [
+          87,
+          200,
+          156,
+          255
+        ],
+        "movable": false,
+        "kernel": 27,
+        "initial_state_a": 32,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 144,
+        "name": "repair-gel",
+        "state": 3,
+        "density": 1400,
+        "rgba": [
+          90,
+          205,
+          215,
+          240
+        ],
+        "movable": true,
+        "kernel": 27,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 2,
+        "viscosity_index": 208,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 145,
+        "name": "scar-tissue",
+        "state": 1,
+        "density": 1600,
+        "rgba": [
+          103,
+          177,
+          187,
+          255
+        ],
+        "movable": false,
+        "kernel": 0,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 0,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 146,
+        "name": "synaptech",
+        "state": 1,
+        "density": 2400,
+        "rgba": [
+          86,
+          124,
+          168,
+          255
+        ],
+        "movable": false,
+        "kernel": 27,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 147,
+        "name": "pulse-cell",
+        "state": 1,
+        "density": 2500,
+        "rgba": [
+          239,
+          180,
+          78,
+          255
+        ],
+        "movable": false,
+        "kernel": 27,
+        "initial_state_a": 24,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 148,
+        "name": "inhibitor-cell",
+        "state": 1,
+        "density": 2600,
+        "rgba": [
+          177,
+          86,
+          120,
+          255
+        ],
+        "movable": false,
+        "kernel": 0,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 0,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 149,
+        "name": "grey-goo",
+        "state": 3,
+        "density": 1180,
+        "rgba": [
+          133,
+          122,
+          157,
+          245
+        ],
+        "movable": true,
+        "kernel": 27,
+        "initial_state_a": 96,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 2,
+        "viscosity_index": 196,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 150,
+        "name": "branch-vine",
+        "state": 1,
+        "density": 540,
+        "rgba": [
+          69,
+          173,
+          100,
+          255
+        ],
+        "movable": false,
+        "kernel": 28,
+        "initial_state_a": 96,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 151,
+        "name": "tide-kelp",
+        "state": 1,
+        "density": 540,
+        "rgba": [
+          43,
+          181,
+          168,
+          255
+        ],
+        "movable": false,
+        "kernel": 28,
+        "initial_state_a": 96,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 152,
+        "name": "shore-creeper",
+        "state": 1,
+        "density": 540,
+        "rgba": [
+          148,
+          186,
+          82,
+          255
+        ],
+        "movable": false,
+        "kernel": 28,
+        "initial_state_a": 96,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 153,
+        "name": "bloom-climber",
+        "state": 1,
+        "density": 540,
+        "rgba": [
+          207,
+          94,
+          162,
+          255
+        ],
+        "movable": false,
+        "kernel": 28,
+        "initial_state_a": 96,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 154,
+        "name": "lumen-coral",
+        "state": 1,
+        "density": 540,
+        "rgba": [
+          112,
+          225,
+          222,
+          255
+        ],
+        "movable": false,
+        "kernel": 28,
+        "initial_state_a": 112,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 155,
+        "name": "mycelium",
+        "state": 1,
+        "density": 540,
+        "rgba": [
+          186,
+          143,
+          218,
+          255
+        ],
+        "movable": false,
+        "kernel": 28,
+        "initial_state_a": 80,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 156,
+        "name": "living-spore",
+        "state": 2,
+        "density": 360,
+        "rgba": [
+          238,
+          185,
+          228,
+          255
+        ],
+        "movable": true,
+        "kernel": 29,
+        "initial_state_a": 48,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 157,
+        "name": "nibblebyte",
+        "state": 5,
+        "density": 620,
+        "rgba": [
+          221,
+          184,
+          68,
+          255
+        ],
+        "movable": true,
+        "kernel": 30,
+        "initial_state_a": 240,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 158,
+        "name": "bloomboing",
+        "state": 5,
+        "density": 620,
+        "rgba": [
+          255,
+          157,
+          208,
+          255
+        ],
+        "movable": true,
+        "kernel": 30,
+        "initial_state_a": 240,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 159,
+        "name": "lanternsnail",
+        "state": 5,
+        "density": 620,
+        "rgba": [
+          240,
+          180,
+          78,
+          255
+        ],
+        "movable": true,
+        "kernel": 30,
+        "initial_state_a": 240,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
+      },
+      {
+        "id": 160,
+        "name": "coilviper",
+        "state": 5,
+        "density": 620,
+        "rgba": [
+          153,
+          131,
+          242,
+          255
+        ],
+        "movable": true,
+        "kernel": 30,
+        "initial_state_a": 240,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0,
+        "valid": true,
+        "current_rule_available": true
       }
     ],
     "capabilities": [
@@ -4245,8 +4912,8 @@
       },
       {
         "id": 132,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4254,8 +4921,8 @@
       },
       {
         "id": 133,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4263,17 +4930,17 @@
       },
       {
         "id": 134,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
-        "granular_support": false,
+        "granular_support": true,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 135,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4281,62 +4948,62 @@
       },
       {
         "id": 136,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 137,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 138,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
-        "granular_support": false,
+        "granular_support": true,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 139,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
-        "granular_support": false,
+        "granular_support": true,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 140,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
-        "granular_support": false,
+        "granular_support": true,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 141,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 142,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4344,17 +5011,17 @@
       },
       {
         "id": 143,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 144,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4362,44 +5029,44 @@
       },
       {
         "id": 145,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 146,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 147,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 148,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 149,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4407,62 +5074,62 @@
       },
       {
         "id": 150,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 151,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 152,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 153,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 154,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 155,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 156,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4470,8 +5137,8 @@
       },
       {
         "id": 157,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4479,8 +5146,8 @@
       },
       {
         "id": 158,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4488,8 +5155,8 @@
       },
       {
         "id": 159,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -4497,8 +5164,8 @@
       },
       {
         "id": 160,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5895,7 +6562,7 @@
       },
       {
         "id": 133,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 134,
@@ -5903,11 +6570,11 @@
       },
       {
         "id": 135,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 136,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 137,
@@ -5915,7 +6582,7 @@
       },
       {
         "id": 138,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 139,
@@ -5931,11 +6598,11 @@
       },
       {
         "id": 142,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 143,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 144,
@@ -5947,11 +6614,11 @@
       },
       {
         "id": 146,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 147,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 148,
@@ -5959,51 +6626,51 @@
       },
       {
         "id": 149,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 150,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 151,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 152,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 153,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 154,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 155,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 156,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 157,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 158,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 159,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 160,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 161,

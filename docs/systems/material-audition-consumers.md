@@ -4,11 +4,17 @@ status: Current
 document-kind: contract
 scope: Draft MAT-AUDITION-LIVE-001 native property applicability, transaction authority, reversibility and reconciliation boundaries
 canonical-for: [scene-local-material-audition-consumers, scene-local-material-profile-native-contract]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-11-30
 related-documents: [materials-and-rule-kernels.md, intermaterial-interactions.md, ../operations/materials-lab-authoring.md, ../architecture/material-authoring-catalogue-plan.md, ../architecture/data-ownership-and-lifetimes.md]
 ---
 
 # Scene-local material audition consumers
+
+The [Material Renaissance successor](material-renaissance.md) extends the
+accepted #768 foundation with appended IDs and four more viscosity consumers.
+Its source/runtime identity differs deliberately. The historical audition
+intake and qualification below retain their original scope; current counts and
+applicability in the capability map describe this Draft/HOLD successor.
 
 ## Current candidate and authority
 
@@ -51,11 +57,11 @@ and **descriptive metadata** remain inspectable without a live slider.
 
 | Declared property | Actual native consumer and cadence | Applicability and derived state | Candidate mode |
 |---|---|---|---|
-| Density | `World::try_move` calls the World-owned density comparison before a cell swap, per movement operation | Numeric exchange rank for the 24 admitted movable materials below. Source direction, target permission, Oil/powder veto, powder/powder veto and exchange policy stay canonical. A changed value wakes relevant activity blocks once. | **Live audition** for this named consumer, integer 1..65535 |
+| Density | `World::try_move` calls the World-owned density comparison before a cell swap, per movement operation | Numeric exchange rank for the 35 admitted movable materials below. Source direction, target permission, Oil/powder veto, powder/powder veto and exchange policy stay canonical. A changed value wakes relevant activity blocks once. | **Live audition** for this named consumer, integer 1..65535 |
 | Density in inertial movement | `World::update_inertial`, in `world_inertial.inc`, calls the canonical `MaterialRules::can_density_exchange` directly | IN has a separate direct movement consumer. The generic exchange overlay does not retune its own motion. Generic cells can still compare against an IN material as their target. | **Unsupported current-scene** for the IN-owned consumer; explicit reconciliation seam |
 | Density in PressureFlow top boundaries | `compute_pressure_heads` sums known non-Water liquid descriptor density in `world_pressure.inc` | Pressure head caches and their invalidation remain owned by PressureFlow; the exchange overlay does not change these values. Water quantity is the Water weight in that computation. | **Unsupported current-scene** for pressure boundary weight |
 | Density in body reaction | `record_transient_contact` clamps the descriptor value; Wave body press also reads canonical Water density | Rapier/body impulse and Wave push values remain unchanged. No body mass or force promise is attached to exchange density. | **Unsupported current-scene** for body response |
-| Viscosity index, generic liquid | `flow_as_yielding_liquid` reads `material_audition_effective_viscosity` per lateral attempt, after vertical/diagonal attempts | Paste, Slush, Brine, Cement, Toxic Sludge, Mercury and Molten Glass only; no derived numeric cache. It controls the byte mobility gate `(256-index)/256`, not gravity or arbitrary fluid viscosity. | **Live audition**, integer 0..255, subject to current solver admission |
+| Viscosity index, generic liquid | `flow_as_yielding_liquid` reads `material_audition_effective_viscosity` per lateral attempt, after vertical/diagonal attempts | Paste, Slush, Brine, Cement, Toxic Sludge, Mercury, Molten Glass, Resin, Morph Gel, Repair Gel and Grey Goo; no derived numeric cache. It controls the byte mobility gate `(256-index)/256`, not gravity or arbitrary fluid viscosity. | **Live audition**, integer 0..255, subject to current solver admission |
 | Viscosity index under IN | IN uses its own immutable policy damping and bypasses the generic gate | `material_audition_viscosity_available` is false for an IN-assigned material. An otherwise valid Brine descriptor edit is refused in that World. | **Unsupported current-scene**; existing solver-policy reconstruction remains separate |
 | Mercury diagnostic viscosity | Existing `WorldConfig::physics_diagnostics.mercury_viscosity`, fixed at construction, precedes the generic descriptor | The new profile refuses a Mercury viscosity entry while that diagnostic owns the consumer, including an entry equal to the diagnostic value. Readback reports the diagnostic value. | **Rebuild/restart** to change diagnostic owner; no competing live authority |
 | Water descriptor viscosity | `MaterialRules::apply_lateral_viscosity` scales FreeMass transfer; Water-CY has its own policy parameter; Wave and IN own different motion | These solver families are not interchangeable. The generic descriptor profile does not alter Water viscosity. | **Unsupported current-scene** here; existing Water policy selection is **rebuild/restart** |
@@ -73,20 +79,24 @@ and **descriptive metadata** remain inspectable without a live slider.
 | Valid/current-rule-available | ID validation, writes and `rule_is_active` | Reserved slot10 remains invalid; source/generator/parser compatibility stays protected. | **Unsupported current-scene** |
 | Movable | Declared descriptor metadata and authoring admission, not a generic dispatch instruction | Native motion remains kernel-specific. Flipping a descriptor flag is not a new movement implementation. | **Descriptive metadata** for this mission |
 | Name, category and browse tags | Catalogue inspection, search and presentation | Names and grouping do not grant thermal/chemical family membership or physics. Stable native declaration bytes remain compatibility inputs. | **Descriptive metadata**; candidate labels are not production renames |
-| Material ID | Byte cell identity, serializers, policy arrays, products, palette and compatibility digests | Allocated0..131 with invalid10; no new allocation or remapping. | **Unsupported** |
+| Material ID | Byte cell identity, serializers, policy arrays, products, palette and compatibility digests | Allocated0..160 with invalid10; the profile itself cannot allocate or remap IDs. | **Unsupported** |
 
 The admitted generic exchange IDs are **2, 3, 4, 6, 8, 12, 13, 14, 16, 19,
-20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 32, 33, 36, 37**. These are Sand,
+20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 32, 33, 36, 37, 132, 133, 134,
+135, 138, 139, 140, 142, 144, 149, 156**. These are Sand,
 Water, Smoke, Fire, Lava, Acid, Stone, Dust, Oil, Seed, Paste, Slush, Steam, Salt,
 Brine, Sodium, Gunpowder, Coal, Rust, Cement, Toxic Sludge, Mercury, Molten Glass
-and Foam. The capability is derived by `material_audition_supports_density` from
+and Foam, followed by Fuel Gas, Flammable Vapour, Ash, Resin, Conductive
+Granules, Nano Feed, Nano Waste, Morph Gel, Repair Gel, Grey Goo and Living
+Spore. The capability is derived by `material_audition_supports_density` from
 valid, current, movable, exchange-accepting descriptors with a density direction.
 
-The generic viscosity IDs are **20, 21, 24, 30, 32, 33, 36**. Admission is
+The generic viscosity IDs are **20, 21, 24, 30, 32, 33, 36, 135, 142, 144, 149**. Admission is
 World-specific, using `material_audition_viscosity_available`, rather than merely
 copying this list into the UI. Existing generic liquid rest after failed rolls
-is preserved. This feature does not repair the separate #354 thermal/sleep
-programme or make all liquids perpetually active.
+is preserved. The original audition feature did not repair #354. Renaissance separately
+repairs only the isolated Molten Glass cold deadline; it does not make all
+liquids perpetually active.
 
 ### Reaction consumers and witnesses
 
@@ -197,7 +207,10 @@ guards in `world_pressure.inc`. New configuration code is isolated in
 `world_material_audition.inc`. PUBPRES owns scheduling and publication, ObjectShard
 owns occupancy/material bodies, and Water families retain their solver code.
 Any reconciliation with their active branches must preserve those ownerships.
-The immutable compatibility lock and descriptor/pair bytes are unchanged.
+The immutable historical compatibility lock and original 132 descriptor /
+56 pair rows remain unchanged. The separately pinned Renaissance successor
+adds descriptors and extends protected native consumers; its source and policy
+identities are deliberately different.
 Protected-source review/transition authentication is recorded separately after
 the source is frozen and independently reviewed; a green check is not obtained
 by refreshing the lock.
@@ -218,6 +231,9 @@ in the same96 enclosed horizontal bays for one tick, repeated with1 and4 native
 workers. Gravity and diagonal paths are blocked; curing/cooling lifetimes do
 not expire in that one-tick window. This witnesses lateral movement through
 the viscosity consumer rather than inferring its effect from readback alone.
+Renaissance adds the same actual 96-bay 0/128/255 exercise for Resin, Morph Gel,
+Repair Gel and Grey Goo, including one/four-worker and unchanged vertical-motion
+controls, in `native/tests/test_material_renaissance_exotic.cpp`.
 
 For every56 authored pair slots, resolver checks cover both endpoint
 orientations and all256 rolls at thresholds0,31,255, including role-specific

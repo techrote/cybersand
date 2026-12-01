@@ -305,10 +305,11 @@ func _run() -> void:
 	_expect(invalid.r > 0.6 and invalid.b > 0.6 and invalid.g < 0.35, "reserved ID 10 is not visibly invalid")
 
 	await _check_fidelity_pass_two(full)
+	await _check_renaissance_animation()
 	await _check_spatial_ambient()
 
 	if failures == 0:
-		print("MATERIAL_PRESENTATION_RENDER: actual pixels passed (time override, still scenery, anchoring, crossfade endpoints, conditions, all 132 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks)")
+		print("MATERIAL_PRESENTATION_RENDER: actual pixels passed (time override, still scenery, anchoring, crossfade endpoints, conditions, all %d ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks)" % (CyberCellWorld.LAST_MATERIAL + 1))
 	quit(failures)
 
 
@@ -461,7 +462,7 @@ func _check_fidelity_pass_two(full: Rect2i) -> void:
 	var animated_ids: Array[int] = [CyberCellWorld.PACKED_SNOW, CyberCellWorld.ALUMINIUM_PANEL,
 		CyberCellWorld.GOLD_LEAF, CyberCellWorld.BRASS_PANEL, CyberCellWorld.PHOSPHOR_PANEL]
 	var static_ids: Array[int] = []
-	for id: int in range(CyberCellWorld.FIRST_BUILDING_MATERIAL, CyberCellWorld.LAST_MATERIAL + 1):
+	for id: int in range(CyberCellWorld.FIRST_BUILDING_MATERIAL, CyberCellWorld.LAST_BUILDING_MATERIAL + 1):
 		if not id in animated_ids:
 			static_ids.append(id)
 	var offset: int = 0
@@ -609,12 +610,36 @@ func _check_single_cell_emission() -> void:
 		"single-cell Spark missed its downsampled bloom source")
 
 
+# These new gas, gel and critter finishes explicitly use presentation_time().
+# They are outside the building catalogue's stillness contract. The same time
+# must reproduce their pixels, while a changed time must animate each finish.
+func _check_renaissance_animation() -> void:
+	var ids: Array[int] = [CyberCellWorld.FUEL_GAS, CyberCellWorld.FLAMMABLE_VAPOUR,
+		CyberCellWorld.MORPH_GEL, CyberCellWorld.REPAIR_GEL, CyberCellWorld.GREY_GOO,
+		CyberCellWorld.NIBBLEBYTE, CyberCellWorld.BLOOMBOING, CyberCellWorld.COILVIPER]
+	var moving: Image = _blank()
+	var rects: Array[Rect2i] = []
+	for index: int in range(ids.size()):
+		var rect: Rect2i = Rect2i(index * 6, 0, 6, SIDE.y)
+		_block(moving, rect, ids[index])
+		rects.append(rect)
+	var early: Image = await _render(moving, moving, 0.0)
+	var repeat: Image = await _render(moving, moving, 0.0)
+	var later: Image = await _render(moving, moving, 11.7)
+	for index: int in range(ids.size()):
+		_expect(_difference(early, repeat, rects[index]) <= TOLERANCE,
+			"Renaissance material %d ignored fixed presentation time" % ids[index])
+		_expect(_difference(early, later, rects[index]) > TOLERANCE,
+			"Renaissance material %d lost its authored animation" % ids[index])
+
+
 # Every defined row reaches the real palette shader, including the animated
 # building exceptions omitted by the stillness test. Reserved/unknown IDs are
 # tested as negative controls at both ends of the unused byte range.
 func _check_catalogue_rendering() -> void:
 	var empty_render: Image = await _render(_blank(), _blank(), 1.0)
-	var atlas := Image.create_empty(SIDE.x * 12, SIDE.y * 11, false, Image.FORMAT_RGBA8)
+	var atlas_rows: int = ceili(float(CyberCellWorld.LAST_MATERIAL + 1) / 12.0)
+	var atlas := Image.create_empty(SIDE.x * 12, SIDE.y * atlas_rows, false, Image.FORMAT_RGBA8)
 	atlas.blit_rect(empty_render, Rect2i(Vector2i.ZERO, SIDE), Vector2i.ZERO)
 	for material_id: int in range(1, CyberCellWorld.LAST_MATERIAL + 1):
 		if material_id == 10:
@@ -646,7 +671,7 @@ func _check_catalogue_rendering() -> void:
 	if not evidence.is_empty():
 		_expect(DirAccess.make_dir_recursive_absolute(evidence) == OK,
 			"could not create the presentation evidence directory")
-		_expect(atlas.save_png(evidence.path_join("material-id-slots-000-131.png")) == OK,
+		_expect(atlas.save_png(evidence.path_join("material-id-slots-000-%03d.png" % CyberCellWorld.LAST_MATERIAL)) == OK,
 			"could not retain the rendered catalogue evidence")
 
 

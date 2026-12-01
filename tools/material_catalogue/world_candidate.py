@@ -40,9 +40,9 @@ BUILD_TIMEOUT = 180
 EXECUTE_TIMEOUT = 60
 
 _MATERIAL_ADAPTER = """// EXTERNAL MATERIALS LAB TEST ONLY: generated definitions own this fixture.
-inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions = [] {
-    static_assert(material_catalogue_shadow::kMaterialDefinitions.size() == 132);
-    std::array<MaterialDefinition, 132> out{};
+inline constexpr std::array<MaterialDefinition, 161> kMaterialDefinitions = [] {
+    static_assert(material_catalogue_shadow::kMaterialDefinitions.size() == 161);
+    std::array<MaterialDefinition, 161> out{};
     for (std::size_t index = 0; index < out.size(); ++index) {
         const auto& row = material_catalogue_shadow::kMaterialDefinitions[index];
         out[index] = {row.name, static_cast<MaterialState>(row.state), row.density,
@@ -86,8 +86,8 @@ def _source_changes(before: dict, after: dict) -> str:
 def admit(candidate: Any, scenario: Any = None) -> tuple[dict, dict, dict]:
     """Reject unsupported consumers before invoking a compiler."""
     normalized, catalogue, _changes = lab.expand_candidate(candidate)
-    if normalized["target_id"] == 132:
-        lab.fail("/target_id", "World tests retain the 132 allocated native slots. Synthetic 132 is supported by Compile descriptor test only; it is not admitted to a World.")
+    if normalized["target_id"] == 161:
+        lab.fail("/target_id", "World tests retain the 161 allocated native slots. Synthetic 161 is supported by Compile descriptor test only; it is not admitted to a World.")
     native = lab.baseline()["native"]
     material_id = normalized["target_id"]
     for key in ("hard_surface", "granular_support"):
@@ -99,7 +99,7 @@ def admit(candidate: Any, scenario: Any = None) -> tuple[dict, dict, dict]:
         scenario = {"first": material_id, "second": 3, "seed": 2, "ticks": 120, "workers": 1}
     lab.fields(scenario, SCENARIO_FIELDS, "/scenario")
     for key in ("first", "second"):
-        selected = lab.integer(scenario[key], 0, 131, "/scenario/" + key)
+        selected = lab.integer(scenario[key], 0, 160, "/scenario/" + key)
         if selected == 10:
             lab.fail("/scenario/" + key, "reserved invalid ID 10 cannot be placed")
     if material_id not in (scenario["first"], scenario["second"]):
@@ -151,7 +151,7 @@ def _stage(directory: Path, source: dict[str, bytes], catalogue: dict, *, candid
     if candidate:
         for name, declaration, replacement in (
             ("native/include/cybersand/material.hpp",
-             "inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions{{", _MATERIAL_ADAPTER),
+             "inline constexpr std::array<MaterialDefinition, 161> kMaterialDefinitions{{", _MATERIAL_ADAPTER),
             ("native/include/cybersand/interaction_rules.hpp",
              "inline constexpr std::array<PairInteractionRule, 56> kPairInteractionRules{{", _PAIR_ADAPTER),
         ):
