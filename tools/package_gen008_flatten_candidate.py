@@ -88,6 +88,9 @@ def smoke(package: Path, evidence: Path) -> dict:
             environment = workbench.lab.dependency_environment(candidate)
             old_environment = dict(os.environ)
             try:
+                # Apply removals as well as bundled paths before the runner
+                # copies this environment into its installed child processes.
+                os.environ.clear()
                 os.environ.update(environment)
                 output = evidence / "flatten"
                 storage_faults = flatten_runner.flatten(argparse.Namespace(

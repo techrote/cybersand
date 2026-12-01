@@ -130,6 +130,8 @@ def inventory(root: Path) -> dict[str, Any]:
 
 def check(report: dict[str, Any]) -> list[str]:
     errors = []
+    if not report["workflows"]:
+        errors.append("no Actions workflows discovered under .github/workflows; check --root")
     for workflow in report["workflows"]:
         filename = Path(workflow["file"]).name
         concurrency = workflow["concurrency"] or {}

@@ -2,16 +2,100 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import tarfile
 import unittest
 from unittest.mock import patch
+import zipfile
 
 import package_evaluator as package
 
 
 class PackageGuards(unittest.TestCase):
+    def test_platform_copy_keeps_lfs_acquisition_explicit_and_verifier_portable(self):
+        try:
+            subprocess.run(["git", "lfs", "version"], check=True, capture_output=True, timeout=30)
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            self.skipTest("Git LFS is unavailable; hosted packaging explicitly installs it")
+        pins = package.windows_pin()
+        tools = {name: (package.ROOT / "tools/gip014" / name).read_bytes() for name in
+                 ("package_evaluator.py", "replay_identity.py", "corpus_io.py", "verify_transcript.py", "vocabulary.py")}
+        with tempfile.TemporaryDirectory() as directory:
+            temporary = Path(directory)
+            source = temporary / "source"
+            source.mkdir()
+
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(source), *args],
+                                               stderr=subprocess.PIPE, timeout=30)
+
+            def write(name, data):
+                path = source / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+
+            git("init", "-q")
+            git("lfs", "install", "--local")
+            write(".gitattributes", b"* -text\n*.dll filter=lfs diff=lfs merge=lfs -text\n*.so filter=lfs diff=lfs merge=lfs -text\n")
+            required = {package.NATIVE: b"synthetic native Windows bytes", package.RAPIER: b"synthetic Rapier Windows bytes"}
+            excluded = {"godot/" + name: b"unavailable Linux bytes" for name in package.replay_identity.RUNTIME_FILES["linux"]}
+            for name, data in {**required, **excluded}.items():
+                write(name, ("version https://git-lfs.github.com/spec/v1\noid sha256:"
+                             + hashlib.sha256(data).hexdigest() + "\nsize " + str(len(data)) + "\n").encode())
+            for name in pins["RAPIER_IMPORT_DESCRIPTORS"]:
+                write(name, b"[params]\r\ncompress/mode=0\r\n")
+            for name, data in tools.items():
+                write("tools/gip014/" + name, data)
+            write("tools/ci/run_windows_godot_regressions.py", (
+                "GODOT_SHA512 = " + repr(pins["GODOT_SHA512"]) + "\nGODOT_VERSION = " + repr(pins["GODOT_VERSION"])
+                + "\nRAPIER_IMPORT_DESCRIPTORS = frozenset(" + repr(sorted(pins["RAPIER_IMPORT_DESCRIPTORS"])) + ")\n").encode())
+            git("add", ".")
+            git("-c", "user.name=Goblin package regression", "-c", "user.email=fixture@invalid",
+                "commit", "-qm", "Committed pointers with Windows-only materialized inputs")
+            for name, data in required.items():
+                write(name, data)
+            self.assertEqual(git("remote").strip(), b"")
+            objects = source / ".git/lfs/objects"
+            self.assertFalse(any(path.is_file() for path in objects.rglob("*")))
+            staged = temporary / "staged"
+            with patch.object(package, "ROOT", source), patch.dict(os.environ, {"GIT_LFS_SKIP_SMUDGE": "0"}):
+                receipt = package.copy_committed_source(staged, {})
+                write(package.NATIVE, b"changed required Windows payload")
+                with self.assertRaisesRegex(ValueError, "Unmaterialized or changed committed LFS payload"):
+                    package.copy_committed_source(temporary / "rejected", {})
+                self.assertEqual(os.environ["GIT_LFS_SKIP_SMUDGE"], "0")
+            self.assertFalse(any(path.is_file() for path in objects.rglob("*")))
+            for name, data in required.items():
+                self.assertEqual((staged / name).read_bytes(), data)
+            self.assertFalse(any((staged / name).exists() for name in excluded))
+            self.assertEqual(set(receipt["files"]), pins["RAPIER_IMPORT_DESCRIPTORS"])
+            self.assertTrue(all(row["crlf_pairs_removed"] == 2 for row in receipt["files"].values()))
+            manifest = {"schema": package.SCHEMA, "source_commit": "1" * 40, "source_tree": "2" * 40,
+                        "files_sha256": {path.relative_to(staged).as_posix(): package.sha(path)
+                                         for path in staged.rglob("*") if path.is_file()}, "provenance": {}}
+            (staged / package.MANIFEST).write_text(json.dumps(manifest))
+            archive = temporary / "fixture.zip"
+            with zipfile.ZipFile(archive, "w") as bundle:
+                for path in staged.rglob("*"):
+                    if path.is_file():
+                        bundle.write(path, path.relative_to(staged).as_posix())
+            extracted = temporary / "fresh extraction"
+            with zipfile.ZipFile(archive) as bundle:
+                bundle.extractall(extracted)
+            source.rename(temporary / "unavailable-source")
+            staged.rename(temporary / "unavailable-stage")
+            result = subprocess.run([sys.executable, "-E", "-s", "-B",
+                                     str(extracted / "tools/gip014/package_evaluator.py"),
+                                     "--verify-extracted", str(extracted)], cwd=temporary,
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertTrue(json.loads(result.stdout)["payload_verified"])
+            self.assertFalse(json.loads(result.stdout)["qualified"])
+
     def make_payload(self, directory):
         root = Path(directory)
         (root / "godot").mkdir()
