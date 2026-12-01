@@ -95,8 +95,8 @@ jobs:
         run: |
           set -euo pipefail
           timeout 120 "$GODOT_BIN" --headless --path godot --editor --quit > evidence/early-import.log 2>&1
-          for script in godot/tests/test_pixelboats_*.gd; do
-            timeout 60 "$GODOT_BIN" --headless --path godot --check-only --script "res://tests/$(basename "$script")" >> evidence/early-parse.log 2>&1
+          for script in godot/scripts/pixelboat*.gd godot/tests/test_pixelboats_*.gd; do
+            timeout 60 "$GODOT_BIN" --headless --path godot --check-only --script "res://${script#godot/}" >> evidence/early-parse.log 2>&1
           done
           if rg 'SCRIPT ERROR:|^ERROR:' evidence/early-import.log evidence/early-parse.log; then exit 1; fi
       - name: Build and attest Windows from identical source
@@ -315,6 +315,10 @@ jobs:
             build/CyberSand-Pixelboats-Windows.json
           if-no-files-found: error
           retention-days: 90
+      - name: Surface bounded original diagnostics
+        if: always()
+        shell: pwsh
+        run: python tools/pixelboats/summarize_evidence.py evidence
       - name: Retain Windows source execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -370,7 +374,7 @@ jobs:
           $execution = Join-Path $env:RUNNER_TEMP 'Pixelboats Execution'
           Copy-Item -LiteralPath $env:PIXELBOATS_PACKAGE -Destination $execution -Recurse
           $engine = Join-Path $execution 'Godot_v4.7-stable_win64_console.exe'
-          python tools/pixelboats/qualify.py --godot $engine --candidate build/candidate-windows --package $execution --output evidence/extracted --graphical --regressions
+          python tools/pixelboats/qualify.py --godot $engine --candidate build/candidate-windows --package $execution --output evidence/extracted --graphical --regressions --package-application
           if ($LASTEXITCODE -ne 0) { throw 'Independently extracted application failed' }
           ./tools/ci/check_windows_package_modules.ps1 -Package $execution -Evidence evidence/runtime-modules.json
       - name: Prove owner launcher refuses altered application source
@@ -393,6 +397,10 @@ jobs:
         run: |
           $logs = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('CyberSand-Pixelboats-'+$env:GITHUB_SHA.Substring(0,12)+'/Logs')
           if (Test-Path -LiteralPath $logs) { Copy-Item -LiteralPath $logs -Destination evidence/owner-process-logs -Recurse }
+      - name: Surface bounded original diagnostics
+        if: always()
+        shell: pwsh
+        run: python tools/pixelboats/summarize_evidence.py evidence
       - name: Retain independent extracted execution and failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

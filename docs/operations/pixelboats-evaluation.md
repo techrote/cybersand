@@ -135,6 +135,24 @@ selects an unused `<name>-renaissance` name. Inspect the result, then choose
 strict identity checks. This action imports authored starting conditions;
 live voyage capsules and unknown definition hashes are refused.
 
+## Automated qualification scope
+
+The complete source matrix requires an actual end-to-end Long Coast journey
+through the ordinary native/Rapier owners, driven by normal keyboard input in
+headless execution. A separate mandatory graphical test pilots the principal
+world, captures ten rendered landmark views, checks native material against the
+presented image, continues simulation with the camera far from the vessel and
+verifies teardown. This separates a long mechanical journey from hosted software
+rendering. It does not qualify a complete graphical journey on the owner's GPU.
+
+The sealed Windows package can be built only after the complete Windows source
+matrix passes. Independent extraction reruns the application, controls, mechanics,
+graphical principal-world and separate-process voyage tests plus every inherited
+Workbench regression. It skips only the repeated all-canvas native campaign and
+full physical coast journey on identical sealed source/runtime bytes; those
+remain mandatory before packaging. Reports label these scopes explicitly and
+retain the upstream full qualification identity.
+
 ## Evidence, diagnostics and acceptance
 
 Retain the exact package commit, qualification JSON, original process logs and

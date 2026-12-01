@@ -38,7 +38,7 @@ func run() -> void:
 	var original := JSON.stringify(authored,"",true,true)
 	check(Import.predecessor_hash()!=Catalog.definition_hash("pixelboat_motor"),"predecessor identity differs from current rig")
 	check(not Setup.validate(authored).is_empty(),"ordinary load still refuses old identity")
-	var result := Import.convert(authored)
+	var result := Import.convert_authored_start(authored)
 	if not check(not result.has("error"),"known predecessor imports / "+str(result.get("error",""))):
 		quit(1)
 		return
@@ -50,22 +50,22 @@ func run() -> void:
 	check(Catalog.part_count("pixelboat_motor")==5 and Catalog.proxy_count("pixelboat_motor")==10,"current five-body ten-proxy model selected")
 	var unknown: Dictionary = authored.duplicate(true)
 	unknown.actors[0].hash = "wb-physical-v1:"+("0".repeat(64))
-	check(Import.convert(unknown).has("error"),"unknown hash refused")
+	check(Import.convert_authored_start(unknown).has("error"),"unknown hash refused")
 	var bad_model: Dictionary = authored.duplicate(true)
 	bad_model.actors[0].model = "unknown_historical_boat"
-	check(Import.convert(bad_model).has("error"),"unknown model refused")
-	check(Import.convert({"version":1,"capsule":{},"actors":authored.actors}).has("error"),"live snapshot shape refused")
+	check(Import.convert_authored_start(bad_model).has("error"),"unknown model refused")
+	check(Import.convert_authored_start({"version":1,"capsule":{},"actors":authored.actors}).has("error"),"live snapshot shape refused")
 	var mixed: Dictionary = authored.duplicate(true)
 	mixed["capsule"] = {}
-	check(Import.convert(mixed).has("error"),"live snapshot fields rejected")
+	check(Import.convert_authored_start(mixed).has("error"),"live snapshot fields rejected")
 	var outside: Dictionary = authored.duplicate(true)
 	outside.actors[0].spawn = [1,1]
-	check(Import.convert(outside).has("error"),"current geometry bounds enforced")
+	check(Import.convert_authored_start(outside).has("error"),"current geometry bounds enforced")
 	var capacity: Dictionary = authored.duplicate(true)
 	capacity.sandbox_capacity = Setup.SandboxCapacity.defaults()
 	capacity.sandbox_capacity.body_limit = 1
-	check(Import.convert(capacity).has("error"),"old one-body budget cannot admit five bodies")
-	check(Import.convert(expected).has("error"),"current setup is not mislabeled as imported")
+	check(Import.convert_authored_start(capacity).has("error"),"old one-body budget cannot admit five bodies")
+	check(Import.convert_authored_start(expected).has("error"),"current setup is not mislabeled as imported")
 
 	var label := "legacy-witness-"+Crypto.new().generate_random_bytes(6).hex_encode()
 	var source := Setup._path(label)

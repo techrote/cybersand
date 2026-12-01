@@ -11,7 +11,7 @@ const PREDECESSOR_COMMIT := "99a28299703b94bb4403b27c2cfcd88852e134f1"
 static func predecessor_hash() -> String:
 	return "wb-physical-v1:" + JSON.stringify(Catalog._json_value(Predecessor.definition()),"",true,true).sha256_text()
 
-static func convert(value: Variant) -> Dictionary:
+static func convert_authored_start(value: Variant) -> Dictionary:
 	if not value is Dictionary or not value.get("actors") is Array:
 		return {"error":"Import accepts an ordinary authored starting setup, never a live voyage."}
 	var setup: Dictionary = value.duplicate(true)
@@ -62,7 +62,7 @@ static func read_named(label: String) -> Dictionary:
 	var parser := JSON.new()
 	if parser.parse(bytes.get_string_from_utf8()) != OK:
 		return {"error":"Invalid authored setup JSON; live voyage capsules are not imported."}
-	var result := convert(parser.data)
+	var result: Dictionary = convert_authored_start(parser.data)
 	if result.has("error"): return result
 	# Import never writes. Also choose a distinct, unused Save-start label so
 	# the normal next Save cannot replace the source or an existing import.

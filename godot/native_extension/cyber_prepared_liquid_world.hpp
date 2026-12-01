@@ -379,8 +379,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Every admitted scheduling core may be physically active. The
             // principal finite canvas exceeds the historical 1024-job pool.
             const auto per_chunk=static_cast<std::size_t>(config->chunk_size/config->scheduling_core_size);
-            config->active_core_capacity=std::max(config->active_core_capacity,
-                static_cast<std::size_t>(halo_columns)*halo_rows*per_chunk*per_chunk);
+            // The constructor's explicit sub-default diagnostic capacity
+            // must survive preparation so genuine native failure/recovery
+            // witnesses remain meaningful. Only ordinary capacity grows.
+            if (config->active_core_capacity >= 1024)
+                config->active_core_capacity=std::max(config->active_core_capacity,
+                    static_cast<std::size_t>(halo_columns)*halo_rows*per_chunk*per_chunk);
         } else if (adapter->workbench_) {
             config->maximum_chunk_count = 128;
             config->active_chunk_capacity = 128;

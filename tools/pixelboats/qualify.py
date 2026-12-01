@@ -29,12 +29,20 @@ FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver",
            "test_pixelboats_renaissance_mechanics", "test_pixelboats_legacy_import", "test_pixelboats_cruise", "test_pixelboats_rectangle_sweep",
            "test_pixelboats_hydro_geometry", "test_pixelboats_actor_canvas",
            "test_pixelboats_large_world_native", "test_pixelboats_flooding_workbench",
-           "test_pixelboats_voyage", "test_pixelboats_voyage_principal", "test_pixelboats_large_world")
+           "test_pixelboats_voyage", "test_pixelboats_voyage_principal", "test_pixelboats_large_world_display", "test_pixelboats_large_world")
 REGRESSIONS = ("test_workbench_actor_catalog", "test_workbench_input",
                "test_workbench_physics_play", "test_workbench_wave",
                "test_workbench_wave_spill", "test_workbench_water_composition_native",
                "test_workbench_actor_composition_native")
 
+
+# The sealed package is built only after the complete Windows source matrix.
+# Re-extraction reruns every inherited application regression and all boating
+# witnesses except the two long native/physical campaigns on identical bytes.
+# Principal graphical operation and separate-process principal persistence remain
+# mandatory here; the full source matrix still requires the complete journey.
+PACKAGED_FOCUSED = tuple(name for name in FOCUSED if name not in
+                        ("test_pixelboats_large_world_native", "test_pixelboats_large_world"))
 
 VOYAGE_CASES = ("test_pixelboats_voyage", "test_pixelboats_voyage_principal")
 
@@ -64,8 +72,14 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Missing complete measured cruise receipt")
         row = rows[0]
         if row.get("passed") is not True or type(row.get("failures")) is not int or row["failures"] != 0 \
-                or row.get("checks", 0) <= 0 or row.get("world_width") != 1024 or row.get("world_height") != 256:
+                or type(row.get("checks")) is not int or row["checks"] < 37 \
+                or row.get("world_width") != 1024 or row.get("world_height") != 256:
             raise ValueError("Incomplete actual-runtime cruise trials")
+        delta = row.get("semantic_delta")
+        if row.get("suite") != "pixelboats_cruise" or type(delta) not in (int, float) \
+                or not math.isfinite(delta) or not math.isclose(delta, 1.0 / 60.0, rel_tol=0.0, abs_tol=1e-12) \
+                or type(row.get("settling_steps_per_trial")) is not int or row["settling_steps_per_trial"] != 180:
+            raise ValueError("Cruise suite or semantic timestep contract differs")
         trials = row.get("trials", [])
         if len(trials) != 3 or [trial.get("trial") for trial in trials] != ["normal_W", "principal_pilot_60Hz", "principal_pilot_15Hz"] \
                 or [trial.get("cadence_ticks") for trial in trials] != [1, 1, 4]:
@@ -166,6 +180,28 @@ def completion(name: str, output: str) -> dict:
         if name == "test_pixelboats_flooding" and rows[0].get("semantic_ticks", 0) < 1000:
             raise ValueError("Flooding receipt lacks completed material-transfer ticks")
         return rows[0]
+    if name == "test_pixelboats_large_world_display":
+        prefix = "PIXELBOATS_LARGE_WORLD_DISPLAY_RESULT "
+        rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows) != 1:
+            raise ValueError("Missing actual principal-world graphical receipt")
+        row = rows[0]
+        if row.get("suite") != "pixelboats_principal_graphical_display" or row.get("passed") is not True or row.get("failures") != [] or row.get("checks", 0) < 70 or row.get("extent") != [8192,1024] or row.get("headless") is not False:
+            raise ValueError("Principal graphical fixture did not complete on an actual renderer")
+        for field in ("neutral_input_rearmed", "pilot_control_acknowledged", "far_edge_paint_acknowledged", "counts_stable", "owners_retired"):
+            if row.get(field) is not True:
+                raise ValueError("Principal graphical ownership or control proof missing: " + field)
+        if row.get("physical_ticks", 0) < 180 or row.get("semantic_ticks", 0) < 179 or row.get("offscreen_native_ticks", 0) < 11 or row.get("offscreen_physical_ticks", 0) < 12:
+            raise ValueError("Principal graphical operation lacks completed on/offscreen simulation")
+        views = row.get("views", [])
+        if len(views) != 10 or row.get("distinct_view_hashes", 0) < 8:
+            raise ValueError("Principal graphical coverage is incomplete")
+        for view in views:
+            if view.get("native_probe_confirmed") is not True or view.get("probe_in_view") is not True or not re.fullmatch(r"[0-9a-f]{64}", str(view.get("screenshot_sha256", ""))):
+                raise ValueError("Principal graphical view lacks native probe or rendered image identity")
+        if len({view["screenshot_sha256"] for view in views}) < 8:
+            raise ValueError("Principal graphical view identities do not establish distinct captures")
+        return row
     if name == "test_pixelboats_large_world":
         prefix = "PIXELBOATS_LARGE_WORLD_RESULT "
         rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
@@ -174,7 +210,8 @@ def completion(name: str, output: str) -> dict:
         row = rows[0]
         if row.get("passed") is not True or row.get("failures") != [] or row.get("extent") != [8192, 1024] \
                 or row.get("semantic_ticks", 0) < 4000 or row.get("physical_ticks", 0) < 4000 \
-                or row.get("furthest_x", 0) < 7984 or row.get("far_edge_paint_acknowledged") is not True:
+                or row.get("furthest_x", 0) < 7984 or row.get("far_edge_paint_acknowledged") is not True \
+                or row.get("neutral_input_rearmed") is not True or row.get("pilot_control_acknowledged") is not True:
             raise ValueError("Principal traversal or live far-edge authoring incomplete")
         return row
     if name == "test_pixelboats_worker":
@@ -248,14 +285,20 @@ def verify_report(path: Path, *, require_graphical: bool = False, required: tupl
             raise ValueError("Original process log contains runtime diagnostics")
         if completion(row["name"],output) != row.get("completion",{}):
             raise ValueError("Assertion receipt differs from original process log")
+        if row["name"] in ("test_pixelboats_cruise", "test_pixelboats_large_world", "test_pixelboats_large_world_display"):
+            source = row["completion"].get("source_revision")
+            if not isinstance(source, str) or not re.fullmatch(r"[0-9a-f]{40}", source) \
+                    or source != report.get("source_commit"):
+                raise ValueError("Measured source differs from the qualification campaign")
     for family in VOYAGE_CASES:
         if family in required: verify_voyage_chain(report, path.parent, family)
     if require_graphical:
-        boat = next(row for row in rows if row["name"] == "test_pixelboats_workbench")
-        if not boat.get("requires_display") or "--headless" in boat.get("command",[]):
-            raise ValueError("Actual graphical boating witness was not executed")
-        if boat["completion"].get("headless") is not False:
-            raise ValueError("The boating fixture did not observe a graphical renderer")
+        for name in ("test_pixelboats_workbench", "test_pixelboats_large_world_display"):
+            boat = next(row for row in rows if row["name"] == name)
+            if not boat.get("requires_display") or "--headless" in boat.get("command",[]):
+                raise ValueError("Actual graphical boating witness was not executed: " + name)
+            if boat["completion"].get("headless") is not False:
+                raise ValueError("The boating fixture did not observe a graphical renderer: " + name)
     return report
 
 
@@ -266,10 +309,14 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--package", type=Path)
     parser.add_argument("--graphical", action="store_true")
+    parser.add_argument("--package-application", action="store_true",
+                        help="Run the explicit extracted-application matrix after complete source qualification")
     parser.add_argument("--regressions", action="store_true")
     parser.add_argument("--case", action="append", choices=FOCUSED + REGRESSIONS)
     parser.add_argument("--development", action="store_true")
     args = parser.parse_args()
+    if args.package_application and (args.package is None or not args.graphical or args.case or args.development):
+        raise ValueError("Packaged application qualification requires a sealed package, graphical execution and the complete application matrix")
     platform = "windows" if sys.platform == "win32" else "linux"
     source = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     project = args.package.resolve() if args.package else ROOT
@@ -293,7 +340,8 @@ def main() -> int:
     version = subprocess.check_output([str(engine),"--version"],text=True,timeout=30).strip()
     if version != custody.VERSION:
         raise ValueError("Godot version differs from the repository pin")
-    requested = args.case or list(FOCUSED) + (list(REGRESSIONS) if args.regressions else [])
+    requested = (list(PACKAGED_FOCUSED) + list(REGRESSIONS)) if args.package_application else \
+        (args.case or list(FOCUSED) + (list(REGRESSIONS) if args.regressions else []))
     if len(requested) != len(set(requested)):
         raise ValueError("Duplicate test request")
     available = {case.name:case for case in runner.discover_cases()}
@@ -306,7 +354,13 @@ def main() -> int:
               "development":args.development,"platform":platform,"source_commit":source,
               "candidate":candidate,"driver_inputs":driver,"godot_version":version,
               "godot_sha256":sha(engine),"native_sha256":sha(runtime),"rapier_sha256":rapier["sha256"],
-              "package":package_manifest,"results":[]}
+              "package":package_manifest,"results":[],"requested_cases":list(requested),
+              "qualification_scope":"packaged_application" if args.package_application else ("selected_cases" if args.case else "complete_source")}
+    if args.package_application:
+        upstream = package_manifest.get("qualification_report_sha256", "")
+        if not re.fullmatch(r"[0-9a-f]{64}", str(upstream)):
+            raise ValueError("Extracted application has no sealed upstream full qualification identity")
+        report["upstream_full_qualification_sha256"] = upstream
     report_path = args.output / "qualification.json"
     write(report_path,report)
     previous_root = runner.ROOT
@@ -317,10 +371,11 @@ def main() -> int:
         voyage_files = {}
         for name in requested:
             case = available[name]
-            graphical = args.graphical and name in ("test_pixelboats_workbench", "test_pixelboats_large_world")
+            graphical = args.graphical and name in ("test_pixelboats_workbench", "test_pixelboats_large_world_display")
             flags = case.flags
             if graphical and platform == "windows": flags += ("--rendering-driver","opengl3_angle")
-            timeout = max(case.timeout, 1200) if name in ("test_pixelboats_large_world", "test_pixelboats_voyage_principal") else case.timeout
+            timeout = max(case.timeout, 2100) if name == "test_pixelboats_large_world" else \
+                (max(case.timeout, 1200) if name == "test_pixelboats_voyage_principal" else case.timeout)
             if name in VOYAGE_CASES:
                 voyage_path = (args.output / (name+"_create-data") / "wet-voyage.cyboat").resolve()
                 voyage_files[name+"_create"] = voyage_path
@@ -360,6 +415,9 @@ def main() -> int:
         if args.package and custody.verify_package(project,candidate) != package_manifest:
             raise ValueError("Extracted evaluator payload changed while engine processes ran")
         report.update(status="failed" if failed else "passed",completed=True)
+        if args.package_application and not failed:
+            write(report_path,report)
+            verify_report(report_path,require_graphical=True,required=PACKAGED_FOCUSED+REGRESSIONS)
     except BaseException as error:
         report.update(status="failed",error=f"{type(error).__name__}: {error}")
         raise

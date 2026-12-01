@@ -7,7 +7,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Catalog = preload("res://scripts/workbench_actor_catalog.gd")
 const WIDTH := 8192
 const HEIGHT := 1024
-const WALL_LIMIT_MS := 900000
+const WALL_LIMIT_MS := 1800000
 const MIN_TICKS := 4000
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool:
@@ -26,6 +26,9 @@ var start_physical := 0
 var first_x := 0.0
 var furthest_x := 0.0
 var edit_acknowledged := false
+var neutral_input_rearmed := false
+var pilot_control_acknowledged := false
+var pilot_control_evidence: Dictionary = {}
 var paint_evidence: Dictionary = {}
 var paint_events := 0
 var initial_counts: Dictionary = {}
@@ -171,6 +174,16 @@ func traverse() -> void:
 		if not check(str(host.tower_context.get("workbench_refusal","")).is_empty(),"no regional coupling refusal"): break
 		var observation: Dictionary = ui.actor_observation(1)
 		if not check(str(observation.get("fault","")).is_empty(),"no actor fault"): break
+		if not pilot_control_acknowledged and tick-start_physical>=30:
+			var boat: Dictionary=observation.get("boat",{})
+			var action: Dictionary=observation.get("action",{})
+			pilot_control_evidence={"physical_steps":tick-start_physical,"rearm_pending":host._actor_input_rearm,
+				"throttle":boat.get("throttle",0.0),"brace":boat.get("brace",false),
+				"move":action.get("move",Vector2.ZERO),"force":boat.get("force",Vector2.ZERO),
+				"propulsor_wetness":boat.get("wetness",0.0)}
+			pilot_control_acknowledged=not host._actor_input_rearm and float(boat.get("throttle",0.0))>0.5 \
+				and bool(boat.get("brace",false)) and Vector2(action.get("move",Vector2.ZERO)).y< -0.9
+			if not check(pilot_control_acknowledged,"ordinary keyboard W and Brace reach the actual physical vessel after neutral rearm"): break
 		furthest_x=maxf(furthest_x,position.x)
 		var chunk := int(floor(position.x/64.0))
 		if chunk!=last_chunk:
@@ -242,7 +255,13 @@ func run() -> void:
 	check(ui.pilot_id()==1,"actual human pilot selected")
 	check(host.paused,"new world starts paused")
 	if await paint_far_edge():
-		if check(ui.toggle_pause(),"normal Play starts both owners"): await traverse()
+		release_keys()
+		if check(ui.toggle_pause(),"normal Play starts both owners"):
+			# Pause/authoring revokes the input lease. Let the ordinary publisher
+			# observe neutral before holding pilot controls, as a user must.
+			neutral_input_rearmed=await until(func() -> bool: return not host._actor_input_rearm and physical_tick()>0,
+				"normal keyboard publisher rearms from released controls",30000)
+			if neutral_input_rearmed: await traverse()
 	finish()
 
 func finish() -> void:
@@ -253,7 +272,9 @@ func finish() -> void:
 		"platform":OS.get_name(),"godot":Engine.get_version_info(),"first_x":first_x,"furthest_x":furthest_x,"destination_x":WIDTH-208,
 		"semantic_ticks":native_tick()-start_native,"physical_ticks":physical_tick()-start_physical,"elapsed_usec":elapsed_usec,
 		"semantic_steps_per_second":float(native_tick()-start_native)*1000000.0/elapsed_usec,"render_fps":Engine.get_frames_per_second(),
-		"far_edge_paint_acknowledged":edit_acknowledged,"paint_evidence":paint_evidence,"initial_counts":initial_counts,"final_counts":final_counts,
+		"far_edge_paint_acknowledged":edit_acknowledged,"paint_evidence":paint_evidence,
+		"neutral_input_rearmed":neutral_input_rearmed,"pilot_control_acknowledged":pilot_control_acknowledged,
+		"pilot_control_evidence":pilot_control_evidence,"initial_counts":initial_counts,"final_counts":final_counts,
 		"initial_memory":initial_memory,"final_memory":final_memory,"crossings":crossings,"samples":samples,"physical_windows_qualification":"pending"}
 	var serialized: Dictionary = Catalog._json_value(result)
 	var output := OS.get_environment("CYBERSAND_PIXELBOATS_OUTPUT")

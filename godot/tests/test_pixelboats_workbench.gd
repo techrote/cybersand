@@ -124,12 +124,16 @@ func phase(label: String, ticks: int) -> bool:
 	check(str(host.tower_context.get("workbench_refusal","")).is_empty(),label+": no native coupling refusal")
 	return true
 
-func capture(label: String) -> void:
+func capture(label: String, surface: Viewport = null) -> void:
 	if output.is_empty() or DisplayServer.get_name() == "headless": return
+	var viewport: Viewport = root if surface == null else surface
 	await RenderingServer.frame_post_draw
+	var captured: Image = viewport.get_texture().get_image()
+	if not check(not captured.is_empty() and captured.get_width()>0 and captured.get_height()>0,"rendered viewport "+label): return
 	var path := output.path_join(label+".png")
-	if check(root.get_texture().get_image().save_png(path)==OK,"graphical framebuffer "+label):
-		screenshots.append({"path":path,"native_tick":native_tick(),"physical_tick":physical_tick()})
+	if check(captured.save_png(path)==OK,"graphical framebuffer "+label):
+		screenshots.append({"path":path,"native_tick":native_tick(),"physical_tick":physical_tick(),
+			"surface":"main" if surface==null else "Physics Lab window","width":captured.get_width(),"height":captured.get_height()})
 
 func _static_contracts() -> void:
 	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
@@ -320,7 +324,7 @@ func _physics_lab() -> bool:
 	var exported := FileAccess.get_file_as_string(export_path)
 	check(exported.begins_with("physics_tick,native_tick,") and exported.count("\n")>=2,"CSV contains schema and measured rows")
 	if output.is_empty(): DirAccess.remove_absolute(export_path)
-	await capture("02b-physics-lab")
+	await capture("02b-physics-lab",lab.window)
 	lab.close()
 	return await _physics_lab_selection()
 
