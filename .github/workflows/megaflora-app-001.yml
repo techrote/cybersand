@@ -16,8 +16,6 @@ jobs:
     timeout-minutes: 90
     env:
       GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
-      GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
-      SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
       SCONS_JOBS: '2'
       CYBERSAND_REAL_CXX: /usr/bin/g++-13
       LINUX_CXX: /usr/bin/g++-13
@@ -30,6 +28,10 @@ jobs:
           persist-credentials: false
       - name: Prepare exact engine, bindings and existing Rapier runtime
         run: |
+          export GODOT_CPP_ROOT="$RUNNER_TEMP/godot-cpp"
+          export SCONS_PYTHON="$RUNNER_TEMP/scons/bin/python"
+          echo "GODOT_CPP_ROOT=$GODOT_CPP_ROOT" >> "$GITHUB_ENV"
+          echo "SCONS_PYTHON=$SCONS_PYTHON" >> "$GITHUB_ENV"
           mkdir -p evidence/megaflora-app/runtime
           git rev-parse HEAD > evidence/megaflora-app/runtime/source-sha.txt
           python3 tools/ci/materialize_lfs.py --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --expected-source "$(git rev-parse HEAD)" --output evidence/megaflora-app/lfs

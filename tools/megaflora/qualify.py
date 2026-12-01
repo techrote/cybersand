@@ -6,6 +6,8 @@ import hashlib
 import json
 import platform
 import subprocess
+import struct
+import zlib
 import time
 from pathlib import Path
 
@@ -15,6 +17,28 @@ TESTS = ['test_megaflora_woody_planner', 'test_megaflora_colony_plans',
          'test_megaflora_fungal_planner', 'test_megaflora', 'test_megaflora_woody',
          'test_megaflora_fungal', 'test_material_renaissance_living',
          'material_renaissance002_living_tests']
+
+
+def retain_pngs(directory):
+    """Losslessly encode the native RGB captures without an image dependency."""
+    records = {}
+    for source in sorted(directory.rglob('*.ppm')):
+        raw = source.read_bytes()
+        magic, extent, maximum, pixels = raw.split(b'\n', 3)
+        width, height = map(int, extent.split())
+        if magic != b'P6' or maximum != b'255' or len(pixels) != width * height * 3:
+            raise ValueError('invalid native capture: ' + str(source))
+        def chunk(kind, content):
+            return (struct.pack('>I', len(content)) + kind + content +
+                    struct.pack('>I', zlib.crc32(kind + content) & 0xffffffff))
+        rows = b''.join(b'\0' + pixels[y*width*3:(y+1)*width*3] for y in range(height))
+        png = (b'\x89PNG\r\n\x1a\n' +
+               chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)) +
+               chunk(b'IDAT', zlib.compress(rows)) + chunk(b'IEND', b''))
+        output = source.with_suffix('.png')
+        output.write_bytes(png)
+        records[str(output.relative_to(directory))] = hashlib.sha256(png).hexdigest()
+    return records
 
 
 def main():
@@ -102,6 +126,7 @@ def main():
         receipt.update(status='FAIL', error=str(error))
         raise
     finally:
+        receipt['native_capture_png_sha256'] = retain_pngs(args.evidence)
         save()
 
 
