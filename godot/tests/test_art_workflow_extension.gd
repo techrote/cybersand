@@ -5,6 +5,7 @@ const Notebook = preload("res://scripts/art_proposal_notebook.gd")
 var captured_frames: Array[String] = []
 var final_material_hash := ""
 var dispatches := 0
+var owner_menu_result: Dictionary = {}
 
 func frame(name: String) -> void:
 	var directory := OS.get_environment("WB_ART_WORKFLOW_EXTENSION_EVIDENCE")
@@ -424,13 +425,97 @@ func run() -> void:
 	check(untouched.materials.count(0)==64,"interrupted first stage never begins the later finite stage")
 	view.set_workflow_mode("structured")
 	check(not view.plan_review_button.visible,"Structured retains deliberate per-stage presentation")
+	# Owner first-use route through the real Offline examples control, not
+	# manual fixture admission: example -> save -> review -> approve -> verify.
+	view.workflow_picker.select(1)
+	view.workflow_picker.item_selected.emit(1)
+	var menu_region := Rect2i(512,0,192,160)
+	var world_extent: Vector2i = wb.paint_editor.art_context_state().extent
+	if not check(Rect2i(Vector2i.ZERO,world_extent).encloses(menu_region),"owner-menu fixture fits a fresh bounded native region"): finish(); return
+	panel.focus_selection(menu_region)
+	var menu_index := -1
+	for index: int in view.examples.item_count:
+		if str(view.examples.get_item_metadata(index))=="revised_arcology": menu_index = index
+	if not check(menu_index>0 and view.examples.get_item_text(menu_index)=="Terraced arcology study","owner-menu route discovers the shipped Terraced arcology example"): finish(); return
+	var menu_source := source()
+	var menu_generation: int = session.proposal_generation
+	view.examples.select(menu_index)
+	view.examples.item_selected.emit(menu_index)
+	await until(func() -> bool: return not session.busy(),"actual Offline examples control captures and previews the arcology")
+	if not check(session.compiled.proposal.title=="Terraced arcology study" and session.proposal_generation==menu_generation+1 and session.preview_result.ok,"actual menu selection admits its own three-stage zero-write proposal"): finish(); return
+	check(session.compiled.stages.size()==3 and session.compiled.proposal.region==[512,0,192,160],"menu proposal retains its selected native region and ordered three-stage plan")
+	check(source()==menu_source and dispatches==0 and not server.is_connection_available(),"example discovery, capture and preview create zero native writes and zero model traffic")
+	view.notebook_button.pressed.emit()
+	view.notebook_name.text = "Terraced arcology owner-route geometry"
+	view.notebook_save.pressed.emit()
+	var menu_saved: Dictionary = session.notebook.read()
+	var menu_entry := ""
+	for entry: Dictionary in menu_saved.get("entries",[]):
+		if str(entry.label)=="Terraced arcology owner-route geometry": menu_entry = str(entry.id)
+	check(menu_saved.ok and not menu_entry.is_empty() and source()==menu_source,"actual Save displayed proposal control stores reusable arcology geometry before construction")
+	view.notebook_dialog.get_ok_button().pressed.emit()
+	view.plan_review_button.pressed.emit()
+	check(view.plan_dialog.visible and session.plan_sequence.snapshot().state=="reviewed" and source()==menu_source,"actual remaining-plan review presents the example without native authority")
+	check(view.plan_review_text.text.contains("Build three receding terraces") and view.plan_review_text.text.contains("Connect terraces with visible supports") and view.plan_review_text.text.contains("Give the upper tier a distinct profile"),"first-use finite review shows all three meaningful arcology stage titles")
+	await frame("05-art-menu-arcology-review")
+	var menu_receipts: int = session.receipts.size()
+	view.plan_dialog.get_ok_button().pressed.emit()
+	check(session.plan_sequence.snapshot().active and session.running_batch<0,"actual finite-dialog confirmation grants only its bounded remaining arcology plan")
+	await until(settled,"actual-menu arcology completes three guarded stages and native readbacks")
+	check(session.stage_index==3 and session.plan_sequence.snapshot().state=="completed" and session.receipts.size()==menu_receipts+3,"actual first-use route retains three separate completed native receipts")
+	var menu_stage_ids: Array[String] = []
+	for index: int in range(menu_receipts,session.receipts.size()):
+		var receipt: Dictionary = session.receipts[index]
+		menu_stage_ids.append(str(receipt.stage))
+		check(receipt.verified and int(receipt.get("excluded",-1))==0 and int(receipt.get("refused",-1))==0,"each actual-menu arcology stage has independent native verification")
+	check(menu_stage_ids==["terraces","supports","crown"],"native receipts preserve the menu proposal's actual ordered stage identities")
+	var menu_installed := await observe(menu_region)
+	var menu_hash := Context.hash_materials(menu_installed.materials)
+	check(menu_hash==session.preview_result.predicted_materials_sha256 and view.notice.text.contains("Readback: verified"),"actual menu geometry matches the complete preview and reports current-source verification")
+	var menu_changes: Array[int] = []
+	var menu_total_changed := 0
+	for index: int in range(menu_receipts,session.receipts.size()):
+		menu_changes.append(int(session.receipts[index].changed))
+		menu_total_changed += int(session.receipts[index].changed)
+	owner_menu_result = {"menu_label":"Terraced arcology study","id":"revised_arcology","region":[512,0,192,160],
+		"stage_ids":menu_stage_ids.duplicate(),"verified_receipts":session.receipts.size()-menu_receipts,"material_sha256":menu_hash,
+		"changed_by_stage":menu_changes,"total_acknowledged_changed":menu_total_changed,"model_requests":dispatches,
+		"evidence_kind":"actual shipped control signals, native capture, native admissions and per-stage readback; no model inference"}
+	for guard: Rect2i in session.proposal_policy.protected:
+		var inside := menu_region.intersection(guard)
+		if inside.has_area():
+			var passage := await observe(inside)
+			check(passage.materials.count(0)==passage.materials.size(),"actual menu construction leaves its declared protected passage empty")
+	await frame("06-art-menu-arcology-verified")
+	view.undo_button.pressed.emit()
+	await until(settled,"owner-menu final-stage Undo retires")
+	var menu_undo := await observe(menu_region)
+	check(Context.hash_materials(menu_undo.materials)==session.preview_result.stages[2].before_materials_sha256,"owner-menu Undo restores the actual plane preceding the crown stage")
+	view.redo_button.pressed.emit()
+	await until(settled,"owner-menu final-stage Redo retires")
+	var menu_redo := await observe(menu_region)
+	check(Context.hash_materials(menu_redo.materials)==menu_hash,"owner-menu Redo restores the exact arcology material plane")
+	view.notebook_button.pressed.emit()
+	var saved_index := -1
+	for index: int in view._notebook_entries.size():
+		if str(view._notebook_entries[index].id)==menu_entry: saved_index = index
+	if not check(saved_index>=0,"owner-menu saved arcology remains discoverable beside other notebook entries"): finish(); return
+	view.notebook_list.select(saved_index)
+	view.notebook_list.item_selected.emit(saved_index)
+	view.notebook_alignment.select(0)
+	var menu_reuse_source := source()
+	view.notebook_reuse.pressed.emit()
+	await until(func() -> bool: return not session.busy(),"actual notebook Reuse control observes and previews the installed arcology")
+	check(session.stage_index==0 and session.preview_result.ok and session.preview_result.predicted_changed==0 and source()==menu_reuse_source,"owner-menu saved reuse is a fresh zero-change proposal with no native write")
+	check(view._proposal.native_results.is_empty() and not session.plan_sequence.snapshot().active and view.notice.text.contains("Readback: not verified"),"actual notebook control restores neither former receipt proof nor native approval")
+	view.notebook_dialog.get_ok_button().pressed.emit()
 	check(dispatches==0 and session.model_request_count==0 and not server.is_connection_available(),"all notebook and sequence recovery paths used zero model requests and zero HTTP")
 	server.stop()
 	finish()
 
 func finish() -> void:
 	print("ART_WORKFLOW_EXTENSION_RESULT ",JSON.stringify({"checks":checks,"failures":failures,
-		"model_requests":dispatches,"final_material_sha256":final_material_hash,
+		"model_requests":dispatches,"final_material_sha256":final_material_hash,"owner_first_use":owner_menu_result,
 		"final_material_scope":"Relay Nine finite-plan completion, before independent history/reuse/cancellation/mutation controls",
 		"frames":captured_frames,"display":DisplayServer.get_name(),"evidence_kind":"actual native Workbench; deterministic local typed proposals; no model transport"}))
 	if main!=null: main.queue_free(); await process_frame

@@ -115,12 +115,31 @@ result. A mode switch to Structured/Advanced retires the finite sequence as well
 Do not infer rollback or atomic completion from a single approval. Native
 Undo/Redo still operates through the existing authoring history.
 
-For an offline first use, prepare Relay Nine or another deterministic multipart
-example, save it, review and approve its finite plan, inspect the three separate
-native receipts, and undo/redo the final stage. Then reuse the saved geometry
-under a fresh observation; the earlier receipts must not appear as completion of
-the newly admitted proposal. Genuine-model quality and physical Windows
-appearance/interaction remain separate owner evaluation gates.
+For a complete offline first use, pause the World and choose **Guided**. Select
+an empty authorization region at least 128 by 128 and no more than 262,144 cells,
+with **Hard Wall (58)** in the owner palette. Keep the current destructive and
+protected-region constraints. The qualification fixture uses the explicit region
+x=512, y=0, width=192, height=160; this is a fixture placement, not a universal
+default for an owner's World.
+
+Choose **Offline examples… → Terraced arcology study**. This actual menu action
+captures the selected native region and prepares three local proposal stages:
+terraces, supports and crown. It does not send a model request or install a
+hidden baseline. Open **Saved proposals…**, name it, click **Save displayed
+proposal**, and close the notebook. Select **Review remaining plan…** and inspect
+all three stage titles, cell counts, material and region bounds. Click the separate
+**Approve 3 remaining stages** action and wait for three individual native
+receipts and **Readback: verified**.
+
+Use **Undo** and **Redo** to inspect the final crown stage through ordinary native
+history. Open **Saved proposals…** again, select the saved arcology, retain
+**Use original coordinates**, and click **Reuse with fresh preview**. Installed
+matching geometry should predict zero changed cells. It is a fresh admission:
+old receipts and approvals must not appear as its verification. The actual
+acknowledged cell counts vary with the selected region and native starting
+materials; compare them with that proposal's displayed prediction rather than
+assuming the fixture's count for a different size. Genuine-model quality and
+physical Windows appearance/interaction remain separate owner evaluation gates.
 
 
 ### Recover after a changed source or local correction

@@ -780,7 +780,7 @@ func approve_next(from_plan: bool = false) -> void:
 		# immutable executable plan after callbacks, immediately before admission.
 		var final_review := _live_plan_review()
 		var final_clock: Dictionary = plan_sequence.check_deadline(get_instance_id(),Time.get_ticks_msec())
-		var review_changed := not final_review.get("ok",false) \
+		var review_changed: bool = not final_review.get("ok",false) \
 			or final_review.get("plan_fingerprint","") != plan_sequence.snapshot().get("plan_fingerprint","") \
 			or str(final_review.get("fingerprint","")) != admission_fingerprint or stage_index != admission_stage
 		if not final_clock.get("ok",false) or review_changed:

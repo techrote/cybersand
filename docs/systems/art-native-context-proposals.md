@@ -385,6 +385,14 @@ facts without asserting present occupancy. The regression also exercises first-
 admission and individual-stage audit mutation, explicit safe recompilation,
 benign disclosure reinspection, preview-audit Stop/replacement, and current-source
 verification after history changes.
+The same regression selects **Terraced arcology study** through the actual
+Offline examples control, then captures, previews, saves, reviews, approves and
+verifies its three stages through shipped controls. It independently checks the
+protected passage, final-stage Undo/Redo and notebook reuse. The result records
+the explicit fixture region, ordered native stage IDs, acknowledged change counts
+and complete observed material hash; it does not call fixture admission directly
+for that owner route.
+
 Runtime/platform results belong to the source-specific workflow qualification
 record; the test's presence alone is not a passing or owner-acceptance claim.
 
