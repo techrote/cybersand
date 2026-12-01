@@ -122,7 +122,8 @@ export async function runBrowserUXScenario({page,report,output,deadline,
   const paintPoint = await pointInWorld();
   await gesture(paintPoint, {x:paintPoint.x+32,y:paintPoint.y+12});
   await page.waitForFunction(({generation,revision}) => window.cybersand.native.generation===generation &&
-    window.cybersand.native.simulation_revision>revision && window.cybersand.input_focus?.left_pressed===false,
+    window.cybersand.native.simulation_revision>revision && window.cybersand.input_focus?.left_pressed===false &&
+    window.cybersand.workbench?.ready===true,
     {generation:touchBefore.native.generation,revision:touchBefore.native.simulation_revision}, limit(60000));
   const painted = await snapshot('ux-native-touch-painted');
   check('ux-touch-adapter-paints-real-native-world-and-releases', painted.native.simulation_revision>touchBefore.native.simulation_revision &&

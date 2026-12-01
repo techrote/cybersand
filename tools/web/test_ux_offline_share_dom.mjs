@@ -44,8 +44,9 @@ const assets = new Map([
 ]);
 const report = {schema:'cybersand-web-ux-offline-share-dom-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},module_sha256:sha(script),
+  harness_sha256:sha(readFileSync(new URL(import.meta.url))),
   scope:'Actual Chromium/Firefox DOM, download, clipboard attempt, reload, HTTP connectivity and service-worker lifecycle with synthetic application/identity bytes. No Godot, native simulation, actual browser profile durability, genuine PWA or owner-device acceptance.',
-  checks:[],page_errors:[],console_errors:[]};
+  checks:[],page_errors:[],console_errors:[],page_crashes:[]};
 const save = () => writeFileSync(join(output,'report.json'),JSON.stringify(report,null,2)+'\n');
 const check = (name,ok,detail={}) => {
   report.checks.push({name,ok:!!ok,...detail}); save();
@@ -68,9 +69,14 @@ try {
   const requests=[];
   context.on('request',request=>requests.push(request.url()));
   await context.route('**/*',route=>new URL(route.request().url()).origin===origin ? route.continue() : route.abort());
-  page=await context.newPage();
-  page.on('pageerror',error=>report.page_errors.push(String(error)));
-  page.on('console',message=>{if(message.type()==='error')report.console_errors.push(message.text());});
+  const newObservedPage=async label=>{
+    const target=await context.newPage();
+    target.on('pageerror',error=>report.page_errors.push(String(error)));
+    target.on('console',message=>{if(message.type()==='error')report.console_errors.push(message.text());});
+    target.on('crash',()=>report.page_crashes.push(label));
+    return target;
+  };
+  page=await newObservedPage('sharing-and-offline-reload');
   const secretURL=`${origin}/app/?web_ux=1&profile=fixture-private-name&token=fixture-secret#private-world`;
   await page.goto(secretURL,{waitUntil:'load'});
   await page.waitForFunction(()=>window.uxShareFixture);
@@ -117,9 +123,23 @@ try {
   // local server, not merely disconnecting the computer from the Internet.
   await context.setOffline(true);
   let reloadRefused=false;
-  try {await page.reload({timeout:10000});} catch {reloadRefused=true;}
-  check('no-cache-does-not-promise-reload-when-local-server-unreachable',reloadRefused);
+  try {await page.reload({timeout:10000});} catch(error) {
+    reloadRefused=true;
+    report.offline_reload_rejection={page:'sharing-and-offline-reload',message:String(error),
+      scope:'Expected failed navigation while the browser context blocks the local server; separate from the cache-controller scenario.'};
+  }
+  check('no-cache-does-not-promise-reload-when-local-server-unreachable',
+    reloadRefused&&!page.isClosed()&&report.page_crashes.length===0,
+    {rejection:report.offline_reload_rejection});
+  // Firefox may still be committing its internal network-error document after
+  // reload rejects. The following independent service-worker case needs a fresh
+  // page, not a second navigation racing that failed document's lifecycle.
+  await page.close();
   await context.setOffline(false);
+  page=await newObservedPage('cache-controller');
+  report.cache_controller_scope={page:'cache-controller',fresh_page:true,same_browser_context:true,
+    same_origin:true,previous_page_closed:true,
+    scope:'Independent service-worker identity fixture; no claim of recovering the failed navigation page.'};
   await page.goto(`${origin}/app/?web_ux=1`);
   await page.waitForFunction(()=>window.uxShareFixture);
   const clean=await page.evaluate(async()=>await(await fetch('/app/identity-sentinel.wasm')).text());
@@ -136,7 +156,8 @@ try {
   await page.evaluate(()=>window.uxShareFixture.destroy());
   check('destroy-removes-controls-but-does-not-unregister-host-worker',await page.evaluate(async()=>
     !document.querySelector('.cybersand-ux-offline-share') && (await navigator.serviceWorker.getRegistrations()).length===1));
-  check('no-application-script-errors',report.page_errors.length===0,{errors:report.page_errors});
+  check('no-application-script-errors',report.page_errors.length===0&&report.page_crashes.length===0,
+    {errors:report.page_errors,crashed_pages:report.page_crashes});
   check('no-console-errors',report.console_errors.length===0,{errors:report.console_errors});
   report.status='passed';
 } catch(error) {
