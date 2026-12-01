@@ -1,2 +1,0 @@
-# Versioned prompt identity must survive Windows autocrlf checkouts and TextEdit.
-*.txt text eol=lf

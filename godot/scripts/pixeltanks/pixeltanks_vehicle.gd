@@ -7,6 +7,7 @@ extends Node2D
 signal topology_changed
 const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 const LinkedTrack = preload("res://scripts/pixeltanks/pixeltanks_linked_track.gd")
+const RaycastTrack = preload("res://track_lab/models/raycast_track.gd")
 const MAX_DELTA: float = 1.0 / 30.0
 const MAX_RELEASED_PAYLOADS: int = 4
 const MAX_HISTORY: int = 360
@@ -21,6 +22,8 @@ var trim: float = 0.0
 var ride_offset: float = 0.0
 var effective_gravity_multiplier: float = 1.0
 var _linked_track: RefCounted
+var _raycast_track: RefCounted
+var _raycast_rows: Array[Dictionary] = []
 var _space: RID
 var _chassis: RigidBody2D
 var _bodies: Array[RigidBody2D] = []
@@ -98,6 +101,8 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 			fault = "linked track construction failed"
 			shutdown()
 			return link_error
+	if str(definition.track_architecture) == "raycast_virtual":
+		_configure_raycast_track()
 	configured = true
 	_apply_loading(1.0)
 	refresh_observation()
@@ -269,6 +274,8 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	_ray_queries = 0
 	if str(definition.track_architecture) in ["suspended_wheels", "linked_tracks"]:
 		_physical_wheel_tick(drive, brake, delta, material_probe)
+	elif _raycast_track != null:
+		_raycast_track_tick(drive, brake, delta, material_probe)
 	else:
 		_sampled_track_tick(drive, brake, delta, material_probe)
 	_belt_phase = fposmod(_belt_phase + _belt_omega * delta, TAU)
@@ -354,6 +361,7 @@ func _contact(from: Vector2, to: Vector2, material_probe: Callable) -> Dictionar
 			chosen = {"hit": true, "position": Vector2(hit.position), "normal": Vector2(hit.normal),
 				"friction": 1.0, "material_id": -1, "support": 1.0, "source": "rapier", "velocity": Vector2.ZERO}
 			var collider: Variant = hit.get("collider")
+			chosen["collider"] = collider
 			if collider is RigidBody2D:
 				chosen["velocity"] = _point_velocity(collider, Vector2(hit.position))
 				if not collider.freeze: chosen["reaction_body"] = collider
@@ -387,6 +395,70 @@ func _desired_motor_torque(drive: float, brake: bool, omega: float, count: int =
 	if brake:
 		torque = clampf(-omega * float(definition.track_inertia) * 12.0 / float(count), -maximum * 1.6, maximum * 1.6)
 	return torque
+
+# Opt-in Track Lab winner. Genesis still owns the chassis, native/Rapier
+# arbitration, equipment and the sole bridge step. Only the donor applies
+# impulses; consolidated rows below are observations for UI/native exchange.
+func _configure_raycast_track() -> void:
+	if _raycast_track != null: _raycast_track.shutdown()
+	_raycast_track = RaycastTrack.new()
+	_raycast_rows.clear()
+	_raycast_track.configure(self, _chassis, {
+		"wheel_count": int(definition.wheel_count),
+		"mount_span": Vector2(definition.chassis_size).x * 0.72,
+		"chassis_size": Vector2(definition.chassis_size),
+		"radius": float(definition.wheel_radius),
+		"travel": float(definition.suspension_travel),
+		"max_speed": float(definition.target_speed),
+		"spring_rate": float(definition.spring_stiffness),
+		"terrain_mu": float(definition.traction),
+		"track_width": 3.0})
+
+func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe: Callable) -> void:
+	var pose: Transform2D = _pose(_chassis)
+	var radius: float = float(definition.wheel_radius)
+	var travel: float = float(definition.suspension_travel)
+	var maximum_force: float = float(definition.drive_torque) / radius * (1.8 if _kick_time > 0.0 else 1.0)
+	var operating: Dictionary = {
+		"mass_total": _assembly_mass(),
+		"gravity": float(definition.gravity) * effective_gravity_multiplier,
+		"rest_length": clampf(float(definition.suspension_rest) + ride_offset, 1.0, travel),
+		"damping": float(definition.spring_damping) * (3.0 if _brace else 1.0),
+		"max_force": maximum_force,
+		"max_power": maximum_force * float(definition.target_speed)}
+	_raycast_rows = _raycast_track.step(delta, {"left": drive, "right": drive, "brake": 1.0 if brake else 0.0}, Callable(self, "_contact").bind(material_probe), operating)
+	var diagnostics: Dictionary = _raycast_track.diagnostics()
+	if not str(diagnostics.get("fault", "")).is_empty() or _raycast_rows.size() != _mounts.size() * 2:
+		fault = "Track Lab raycast step refused: " + str(diagnostics.get("fault", "incomplete rows"))
+		return
+	var belt_speed: float = 0.0
+	for index: int in range(_mounts.size()):
+		var a: Dictionary = _raycast_rows[index * 2]
+		var b: Dictionary = _raycast_rows[index * 2 + 1]
+		var load: float = float(a.normal_load) + float(b.normal_load)
+		var traction: float = float(a.traction_applied) + float(b.traction_applied)
+		var point: Vector2 = a.position
+		var normal: Vector2 = a.normal
+		var mount: Vector2 = pose * _mounts[index]
+		_wheel_rows[index] = {
+			"mount": mount, "point": point, "normal": normal,
+			"center": point + normal * radius if bool(a.geometric_contact) else mount + pose.y.normalized() * travel,
+			"contact": bool(a.contact), "normal_load": load,
+			"spring_force": float(a.spring_force) + float(b.spring_force),
+			"damping_force": float(a.damping_force) + float(b.damping_force),
+			"compression": float(a.compression), "extension": float(a.extension),
+			"traction_force": traction, "slip_ratio": float(a.slip),
+			"material_id": int(a.material_id), "source": str(a.source),
+			"pressure_estimate": load / maxf(1.0, Vector2(a.footprint).x),
+			"displaceable": bool(a.displaceable), "native_bearing_suppressed": bool(a.native_bearing_suppressed),
+			"dynamic_support": bool(a.dynamic_support)}
+		_applied_traction += traction
+		belt_speed += float(a.belt_speed)
+	_belt_omega = belt_speed / float(_mounts.size()) / radius
+	_motor_torque = _applied_traction * radius
+
+func raycast_contact_rows() -> Array[Dictionary]:
+	return _raycast_rows.duplicate(true)
 
 func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe: Callable) -> void:
 	var pose: Transform2D = _pose(_chassis)
@@ -562,7 +634,7 @@ func refresh_observation() -> Dictionary:
 		"chassis_speed": velocity.dot(pose.x), "slip_ratio": slip / float(maxi(1, contacts)),
 		"contact_count": contacts, "normal_load_estimate": load, "traction_force_model": _applied_traction,
 		"body_count": _physical_body_count(), "joint_count": _joints.size() + (_linked_track.joint_count() if _linked_track != null else 0),
-		"track_lab": _linked_track.observation() if _linked_track != null else {},
+		"track_lab": _linked_track.observation() if _linked_track != null else (_raycast_track.diagnostics() if _raycast_track != null else {}),
 		"ray_queries": _ray_queries, "mechanics_usec": _last_step_usec,
 		"wheels": _wheel_rows.duplicate(true), "fault": fault,
 		"water": _water_observation.duplicate(true),
@@ -695,6 +767,7 @@ func restore_state(value: Dictionary) -> bool:
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(float(row.state[3]), float(row.state[4])))
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, float(row.state[5]))
 	clear_actions()
+	if _raycast_track != null: _configure_raycast_track()
 	_tick = 0
 	_completed_tick = 0
 	_previous_velocity = _velocity(_chassis)
@@ -709,6 +782,10 @@ func export_state() -> Dictionary:
 func shutdown() -> void:
 	clear_actions()
 	register_equipment_bodies([])
+	if _raycast_track != null:
+		_raycast_track.shutdown()
+		_raycast_track = null
+	_raycast_rows.clear()
 	if _linked_track != null:
 		_linked_track.shutdown()
 		_linked_track = null

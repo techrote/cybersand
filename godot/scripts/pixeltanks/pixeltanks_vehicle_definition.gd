@@ -6,7 +6,7 @@ extends RefCounted
 # PixelTanksEquipment before the shared Rapier bridge is admitted.
 const VERSION: int = 1
 const IDS: Array[String] = ["scout", "mammoth", "terraformer", "excavator", "atlas", "proteus", "centipede", "amphibian"]
-const ARCHITECTURES: Array[String] = ["sampled", "suspended_wheels", "linked_tracks"]
+const ARCHITECTURES: Array[String] = ["sampled", "suspended_wheels", "linked_tracks", "raycast_virtual"]
 const BOUNDS: Dictionary = {
 	"chassis_mass": Vector2(0.25, 80.0),
 	"section_gap": Vector2(4.0, 16.0),
@@ -130,6 +130,8 @@ static func validate(value: Variant) -> String:
 		return "wheel count outside 2..6"
 	if typeof(definition.get("section_count", 1)) != TYPE_INT or int(definition.get("section_count", 1)) not in [1, 2]:
 		return "section count outside 1..2"
+	if str(definition.track_architecture) == "raycast_virtual" and int(definition.get("section_count", 1)) != 1:
+		return "raycast_virtual currently admits one chassis section"
 	for key: String in BOUNDS:
 		var number: Variant = definition.get(key)
 		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)):

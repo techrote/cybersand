@@ -1,3 +1,0 @@
-# Preserve immutable receipt and original process-log bytes on every platform.
-* -text
-*.log -diff -merge
