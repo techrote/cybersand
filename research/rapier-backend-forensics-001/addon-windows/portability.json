@@ -1,0 +1,88 @@
+{
+  "schema": "rapier-addon-windows-apparatus/v1",
+  "base_commit": "1dc8c449fdd8842bbc40a5545bae8a57db5e02f1",
+  "upstream_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+  "scope": "Platform apparatus only. GDScript, cases, product oracles and upstream source patches remain unchanged.",
+  "replacements": {
+    "build_and_run.py": [
+      [
+        "pinned Godot 4.7 Linux",
+        "pinned Godot 4.7 Windows"
+      ],
+      [
+        "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+      ],
+      [
+        "platform.system() != \"Linux\"",
+        "platform.system() != \"Windows\""
+      ],
+      [
+        "currently supports Linux x86_64 only",
+        "requires Windows x64"
+      ],
+      [
+        "recorded Godot 4.7 Linux binary",
+        "recorded Godot 4.7 Windows console binary"
+      ],
+      [
+        "(\"libgodot_rapier-\" + variant + \".so\")",
+        "(\"godot_rapier-\" + variant + \".dll\")"
+      ],
+      [
+        "target/release/libgodot_rapier.so",
+        "target/release/godot_rapier.dll"
+      ]
+    ],
+    "run.py": [
+      [
+        "Linux addon controls with separately recorded binary origin",
+        "Windows addon controls with separately recorded binary origin"
+      ],
+      [
+        "project / \"libgodot_rapier.so\"",
+        "project / \"godot_rapier.dll\""
+      ],
+      [
+        "[str(a.godot), \"--headless\", \"--path\", str(project),",
+        "[str(a.godot), \"--headless\", \"--audio-driver\", \"Dummy\", \"--path\", str(project),"
+      ]
+    ],
+    "backend.gdextension": [
+      [
+        "linux.debug.x86_64 = \"res://libgodot_rapier.so\"",
+        "windows.debug.x86_64 = \"res://godot_rapier.dll\""
+      ],
+      [
+        "linux.release.x86_64 = \"res://libgodot_rapier.so\"",
+        "windows.release.x86_64 = \"res://godot_rapier.dll\""
+      ]
+    ]
+  },
+  "godot": {
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip",
+    "zip_sha256": "02a5312236f4e0209c78bcb2f52135b1963e6b8888c873c9cee81459e60bcd71",
+    "zip_bytes": 83764371,
+    "console": "Godot_v4.7-stable_win64_console.exe",
+    "members": {
+      "Godot_v4.7-stable_win64.exe": {
+        "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "bytes": 178485256
+      },
+      "Godot_v4.7-stable_win64_console.exe": {
+        "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "bytes": 198152
+      }
+    }
+  },
+  "base_sha256": {
+    "build_and_run.py": "c7f369413d9a43e2baf0e0dc7dd7fd7992526086168fa986c7657345be5bc9b4",
+    "run.py": "f5459958653b67516f792644aa97185188110d666526d478d59ffc7c5507e073",
+    "probe.gd": "aff702fac5f227ead9bc5a614dcb439498d1b9d9a757cc9be82df70a11f5ad6a",
+    "project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+    "backend.gdextension": "cc1973748a6048dd871cf079de5dfe551c9826df0eb7eb4b7cc59bfa40fc280f",
+    "anchor-lifetime.patch": "b1fc58172ef49ff98512008a0b676a6aceaca1d7d97ec0c55fa44619ddacec3d",
+    "anchor-and-placement.patch": "639575e94383a10c6cacb7c5ac2135a543d1ef390fae3952e370b17f973acd62",
+    "anchor-placement-refresh.patch": "1c58d46eb0c943d0120fcada67088ab715ada90b836481641d77a6a89f36ab0c"
+  }
+}
