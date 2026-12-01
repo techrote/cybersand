@@ -1,7 +1,11 @@
 ---
+title: Megaflora catalogue and authoring closure
 status: Current
-date: 2026-12-01
+document-kind: evidence
 scope: MEGAFLORA-001 source, catalogue and receipt qualification; Draft/HOLD
+canonical-for: [megaflora-catalogue-closure]
+last-reviewed: 2026-12-01
+related-documents: [mission.md, cloud-qualification.md]
 ---
 
 # Megaflora catalogue and authoring closure
