@@ -10,6 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Machinery laboratory, excavation and recovery
+
+For bounded arms, buckets, blades, material accounting, stabilisers, anchors, winches, cranes, ballast and tool reconstruction, use the [machinery contract](../systems/machinery-lab.md), [operator and qualification guide](../operations/machinery-lab.md), and [decision packet](../research/machinery-lab-001/README.md). These are MACHINERY-LAB-001 Draft/HOLD prototypes; Terramechanics retains soil ownership.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

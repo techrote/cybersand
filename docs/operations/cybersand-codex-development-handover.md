@@ -10,6 +10,10 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## MACHINERY-LAB-001 — 2026-12-01
+
+Use the [decision packet](../research/machinery-lab-001/README.md), [contracts](../systems/machinery-lab.md), and [laboratory guide](machinery-lab.md) for the machinery research handoff. The branch consumes frozen GENESIS170a962f and the selected repaired Rapier0.35.2 owner. No mainline merge, competing soil/track architecture or physical Windows acceptance is authorised by cloud qualification.
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.
