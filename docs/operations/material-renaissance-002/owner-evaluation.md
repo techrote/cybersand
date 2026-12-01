@@ -2,10 +2,10 @@
 title: Material Renaissance 002 experimental gallery owner evaluation
 status: Current
 document-kind: runbook
-scope: Physical Windows tour of six experimental material compositions, with explicit candidate limits and predecessor performance HOLD
+scope: Source-76d Windows evaluator, six built-in experimental compositions, optional native-observed valve starts and physical owner acceptance
 canonical-for: [material-renaissance-002-owner-evaluation]
-last-reviewed: 2026-11-30
-related-documents: [artistic-lab.md, living-lab.md, performance-closure.md, ../material-renaissance/owner-evaluation.md]
+last-reviewed: 2026-12-01
+related-documents: [mission.md, experimental-ledger.md, qualification-closure.md, artistic-lab.md, living-lab.md, crystal-valve-experiment.md, performance-closure.md, ../material-renaissance/owner-evaluation.md]
 ---
 
 # Paint, disturb, grow and remember
@@ -18,11 +18,28 @@ clear that failure or promote these experiments to main.
 
 ## Open the gallery
 
-Use the source-matched `CyberSand-Material-Renaissance-002-Windows.zip` attached
-to the successful successor evaluation run, if available. Extract the entire
-archive into a writable folder and run **Open Workbench.cmd**. Keep the source,
-dependencies and evidence together. The package's manifest and performance
-status identify its exact source, DLL and remaining HOLD reasons.
+Download the [source-76d Windows evaluator](https://github.com/techrote/cybersand/actions/runs/46552888724/artifacts/15445999094)
+from successful run 46552888724. GitHub provides an outer artifact download
+of about 1.42 GB containing `CyberSand-Material-Renaissance-002-Windows.zip`.
+Open that outer container, then extract the complete inner evaluator ZIP.
+Both fresh-extraction execution records and a read-only archive audit passed.
+
+The executed source is `76d8433f4cb49c8ea0702c97638c51df51d185d1`.
+Its native Windows DLL SHA256 is
+`8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e`.
+The closing PR also contains later documentation and stricter receipt-audit
+code; those changes do not become a differently executed runtime.
+The inner evaluator ZIP is 1,431,624,528 bytes, with SHA256
+`3b35d561d97c3f674c14f1996a5ff3bbd8400f52fe3b573fc415b34092b0dbaf`.
+Its extracted payload is about 2.43 GB before filesystem overhead and later
+application caches. The [qualification record](qualification-closure.md)
+contains the outer-download, engine, native DLL and audit identities.
+
+Extract the entire `CyberSand-Material-Renaissance-002-Windows.zip` into a
+writable folder and run **Open Workbench.cmd**. Keep source, dependencies and
+evidence together. The package manifest and performance status retain exact
+source identity and the tail-review HOLD. Hosted Windows execution and independent
+ZIP extraction do not replace your physical Windows 11 / TITAN RTX evaluation.
 
 Open **Workbench → Materials Lab… → Current scene**. In **Demonstration scene**,
 choose an entry prefixed **Experimental ·**, then **Load demo…**. Loading replaces
@@ -73,6 +90,34 @@ Fire and destructive edits can interrupt the sequence. This is a useful
 industrial-material testbed; no PixelTanks, Pixelboats or PixelFlyers branch is
 required or imported.
 
+## Optional crystal-valve starts
+
+The [small authored-start ZIP](evidence/mr002-crystal-valve-authored-starts-1c4ca4.zip)
+contains five JSON starts and a load guide, not an engine or executable.
+Its SHA256 is
+`9165dfb3b18a33a52d22456616474ff68562753d40f713ac119cfcf4c07dcab7`.
+
+This is a separately observed **GALLERY** composition. One Quartz seed beside a
+three-cell or nine-cell throat grows a plug; matched unseeded controls keep
+delivering liquid. The native experiment was observed and repeated, but
+loading these five complete exported files through Workbench remains
+**NOT_OBSERVED**. Their material planes match the native starts exactly and
+their saved policy was copied from an authenticated ordinary source-76d Save.
+
+For a default Windows launch, copy the five `setup-*.json` files into
+`%APPDATA%\Godot\app_userdata\Cyber Sand Reference Sandbox\workbench`.
+Enter a label such as `mr002-valve-wide-seeded` in the starting-map name field
+beside **Load start**, without the `setup-` prefix or `.json` suffix.
+Load, play, then compare `mr002-valve-wide-unseeded`. A custom APPDATA or
+Godot user directory changes the destination. The files do not go into the
+application's source or engine folder.
+
+The [experiment record](crystal-valve-experiment.md) supplies the controls,
+native frames and counts. First sampled closure is tick 48 for the narrow throat
+and tick 96 for the wide one; sampling was every 16 ticks. Growth continues into
+remaining upstream solution after closure. This is a finite geometric
+obstruction, not a pressure-rated valve.
+
 ## Compare controls and record the result
 
 The intended physical target is **Windows 11, Ryzen 5 5600X, TITAN RTX,
@@ -94,6 +139,18 @@ legibility of the moving fronts and whether combining materials remains fun.
 Keep authored saves and runtime continuation distinct: normal Workbench save
 stores an editable start, while the separate native RAMCACHE apparatus tests
 continuation state.
+
+Same-source Save/reopen is qualified. Automatic reopening of old #813 starts
+with their old catalogue-bound liquid policy is not established; exact-source
+review predicts `stale_capability_matrix` refusal. Preserve the original file.
+No automatic migration or policy-rebinding bypass was added. The
+[compatibility scope](evidence/saved-start-policy-scope-review.json) explains this
+boundary without claiming a historical file was actually reopened.
+
+One frozen Orchard help sentence says wet fibres “brighten”; actual pore-state
+rendering darkens them. The darker occupied segments are the intended condition
+signal. Thin Weaver traces and early packet/signal motion benefit from zoom
+and single stepping.
 
 Known limits matter when interpreting a result. Wick inventory is not yet added
 to rigid-body density/mass. Crystal precipitation is stylised finite conversion,

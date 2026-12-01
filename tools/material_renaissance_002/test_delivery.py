@@ -86,8 +86,16 @@ class GalleryDeliveryGuards(unittest.TestCase):
         self.candidate = {"platform": "windows", "source_commit": "a" * 40, "source_tree": "b" * 40,
                           "native_sha256": "c" * 64,
                           "execution_inputs": {"godot/tests/material_renaissance_002_test.gd": "e" * 64}}
+        self.graphical = True
+        self.command = ["Godot.exe", "--audio-driver", "Dummy", "--path", "source/godot",
+                        "--rendering-method", "gl_compatibility", "--max-fps", "30",
+                        "--rendering-driver", "opengl3_angle",
+                        "--script", "res://tests/material_renaissance_002_test.gd"]
         self.value = {"checks": 80, "failures": [], "display": "windows", "native_backend": True,
-                      "owner_acceptance": "PENDING", "source_identity": {"native_sha256": "c" * 64},
+                      "godot": "4.7-stable (official)", "owner_acceptance": "PENDING",
+                      "source_identity": {"native_sha256": "c" * 64, "os": "Windows",
+                                          "godot": "4.7-stable (official)", "display": "windows",
+                                          "test_sha256": "f" * 64},
                       "test_sha256": "e" * 64, "frames": [], "comparison_frames": [],
                       "native_material_witnesses": [
                           {"scene": name, "ordinary_workbench": True, "native_ticks": 1024,
@@ -141,9 +149,10 @@ class GalleryDeliveryGuards(unittest.TestCase):
         write_synthetic_ramcache(self.root / "ramcache", self.candidate)
         log = self.root / "gallery.log"
         log.write_text(q.MARKER + " " + json.dumps(self.value) + "\n", encoding="utf-8")
-        process = {"status": "passed", "exit_code": 0, "log_sha256": q.custody.sha(log), "completion": self.value}
+        process = {"status": "passed", "exit_code": 0, "log_sha256": q.custody.sha(log),
+                   "completion": self.value, "command": self.command}
         q.custody.write(self.root / "gallery.receipt.json", process)
-        self.report = {"schema": q.SCHEMA, "status": "passed", "graphical": True,
+        self.report = {"schema": q.SCHEMA, "status": "passed", "graphical": self.graphical,
                        **{k: self.candidate[k] for k in ("platform", "source_commit", "source_tree", "native_sha256")},
                        "candidate_sha256": hashlib.sha256(q.custody.canonical(self.candidate)).hexdigest(),
                        "godot_version": q.custody.VERSION, "godot_sha256": "d" * 64, "process": process,
@@ -152,10 +161,79 @@ class GalleryDeliveryGuards(unittest.TestCase):
         q.custody.write(self.root / "execution.json", self.report)
 
     def verify(self):
-        return q.verify_gallery(self.root, self.candidate, True, "d" * 64)
+        return q.verify_gallery(self.root, self.candidate, self.graphical, "d" * 64)
 
     def test_complete_synthetic_record_is_structurally_valid(self):
+        # The inherited source_identity test hash differs from this successor's
+        # top-level test hash in the authentic native receipts.
+        self.assertNotEqual(self.value["source_identity"]["test_sha256"], self.value["test_sha256"])
         self.assertEqual(self.verify()["status"], "passed")
+
+    def test_registered_linux_graphical_and_both_headless_commands_are_valid(self):
+        original = copy.deepcopy(self.value)
+        for platform, display in (("linux", "X11"), ("linux", "headless"), ("windows", "headless")):
+            with self.subTest(platform=platform, display=display):
+                self.value = copy.deepcopy(original)
+                self.candidate["platform"] = platform
+                self.graphical = display != "headless"
+                self.value["display"] = display
+                self.value["source_identity"].update(
+                    os={"linux": "Linux", "windows": "Windows"}[platform], display=display)
+                self.command = ["Godot", "--audio-driver", "Dummy", "--path", "relocated/godot"]
+                self.command += (["--rendering-method", "gl_compatibility", "--max-fps", "30"]
+                                 if self.graphical else ["--headless"])
+                self.command += ["--script", "res://tests/material_renaissance_002_test.gd"]
+                self.save()
+                self.assertEqual(self.verify()["status"], "passed")
+
+    def test_process_command_is_required_after_receipt_inventory_resealing(self):
+        self.report["process"].pop("command")
+        q.custody.write(self.root / "gallery.receipt.json", self.report["process"])
+        self.report["files_sha256"] = q.legacy.inventory(self.root)
+        q.custody.write(self.root / "execution.json", self.report)
+        with self.assertRaisesRegex(ValueError, "Gallery original process omitted"):
+            self.verify()
+
+    def test_wrong_script_mode_driver_or_extra_arguments_are_refused(self):
+        original = list(self.command)
+        variants = (
+            None, [], "Godot.exe --headless",
+            [""] + original[1:],
+            original[:4] + [""] + original[5:],
+            original[:-1] + ["res://tests/material_renaissance_test.gd"],
+            original[:-2],
+            original + ["--script", original[-1]],
+            original[:5] + ["--headless", "--script", original[-1]],
+            [argument.replace("gl_compatibility", "forward_plus") for argument in original],
+            [argument.replace("opengl3_angle", "opengl3") for argument in original],
+            original + ["--headless"],
+        )
+        for index, command in enumerate(variants):
+            with self.subTest(index=index):
+                self.command = command
+                self.save()
+                with self.assertRaisesRegex(ValueError, "Gallery original process"):
+                    self.verify()
+
+    def test_actual_platform_engine_and_display_cannot_be_relabelled(self):
+        original = copy.deepcopy(self.value)
+        mutations = (
+            lambda value: value["source_identity"].pop("os"),
+            lambda value: value["source_identity"].update(os="Linux"),
+            lambda value: value.pop("godot"),
+            lambda value: value["source_identity"].pop("godot"),
+            lambda value: value.update(godot="4.7.2-stable (official)"),
+            lambda value: value["source_identity"].update(godot="4.7.2-stable (official)"),
+            lambda value: value["source_identity"].update(display="headless"),
+            lambda value: value.update(display=""),
+        )
+        for index, mutate in enumerate(mutations):
+            with self.subTest(index=index):
+                self.value = copy.deepcopy(original)
+                mutate(self.value)
+                self.save()
+                with self.assertRaisesRegex(ValueError, "Gallery native readback changed"):
+                    self.verify()
 
     def test_actual_native_owner_required(self):
         self.value["native_backend"] = False; self.save()
@@ -359,6 +437,34 @@ class RamcacheDeliveryGuards(unittest.TestCase):
         self.value = copy.deepcopy(original)
         self.value["events"][3]["samples"][0]["material"] = 162; self.save()
         with self.assertRaises(ValueError): self.verify()
+
+    def test_temperature_must_fit_native_signed_sixteen_bits(self):
+        original = copy.deepcopy(self.value)
+        for stage in (3, 4):
+            for temperature in (-32769, 32768, True, 200.0):
+                with self.subTest(stage=stage, temperature=temperature):
+                    self.value = copy.deepcopy(original)
+                    self.value["events"][stage]["samples"][0]["temperature"] = temperature
+                    if stage == 3:
+                        self.value["events"][4]["evolved_samples"] = copy.deepcopy(
+                            self.value["events"][3]["samples"])
+                    self.save()
+                    with self.assertRaisesRegex(ValueError, "outside its native bounds"):
+                        self.verify()
+
+    def test_signed_temperature_endpoints_are_structurally_valid(self):
+        # Synthetic compact-state shape checks, not observations of a hot or
+        # cold runtime. Both endpoints are valid int16 values.
+        original = copy.deepcopy(self.value)
+        for temperature in (-32768, 32767):
+            with self.subTest(temperature=temperature):
+                self.value = copy.deepcopy(original)
+                for event in self.value["events"][3:]:
+                    event["samples"][0]["temperature"] = temperature
+                self.value["events"][4]["evolved_samples"] = copy.deepcopy(
+                    self.value["events"][3]["samples"])
+                self.save()
+                self.assertEqual(self.verify()["status"], "passed")
 
     def test_continuation_requires_independent_uninterrupted_exact_control(self):
         original = copy.deepcopy(self.value)

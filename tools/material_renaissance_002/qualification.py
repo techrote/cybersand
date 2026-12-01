@@ -65,6 +65,7 @@ def _ramcache_samples(samples: object) -> dict[int, dict]:
                             ("material", "x", "y", "state_a", "state_b", "temperature", "count", "total_state_a")) and
                         0 <= row["x"] < 512 and 0 <= row["y"] < 512 and
                         0 <= row["state_a"] <= 65535 and 0 <= row["state_b"] <= 255 and
+                        -32768 <= row["temperature"] <= 32767 and
                         0 < row["count"] <= 512 * 512 and
                         row["state_a"] <= row["total_state_a"] <= row["count"] * 65535,
                         "RAMCACHE compact-state observation is missing or outside its native bounds")
@@ -241,8 +242,16 @@ def execute_ramcache(root: Path, candidate_directory: Path, godot: Path, evidenc
 def verify_gallery_completion(directory: Path, value: dict, candidate: dict, graphical: bool) -> None:
     custody.require(value.get("native_backend") is True and value.get("owner_acceptance") == "PENDING",
                     "Gallery requires actual native ownership and pending physical acceptance")
-    custody.require(value.get("source_identity", {}).get("native_sha256") == candidate["native_sha256"],
+    identity = value.get("source_identity")
+    custody.require(isinstance(identity, dict) and identity.get("native_sha256") == candidate["native_sha256"],
                     "Gallery native readback belongs to another runtime")
+    custody.require(candidate.get("platform") in ("linux", "windows") and
+                    identity.get("os") == {"linux": "Linux", "windows": "Windows"}[candidate["platform"]] and
+                    value.get("godot") == identity.get("godot") == "4.7-stable (official)" and
+                    isinstance(value.get("display"), str) and bool(value["display"]) and
+                    identity.get("display") == value["display"] and
+                    (value["display"] != "headless" if graphical else value["display"] == "headless"),
+                    "Gallery native readback changed its actual platform, engine or display mode")
     custody.require(value.get("test_sha256") == candidate["execution_inputs"]["godot/tests/material_renaissance_002_test.gd"],
                     "Gallery executed a different test source")
     witnesses = value.get("native_material_witnesses", [])
@@ -360,6 +369,17 @@ def verify_gallery(directory: Path, candidate: dict, graphical: bool, godot_dige
                     type(receipt.get("exit_code")) is int and receipt["exit_code"] == 0 and
                     receipt.get("log_sha256") == custody.sha(log) and not custody.ERRORS.search(text) and
                     not re.search(r"SHADER ERROR|Shader compilation failed", text), "Gallery process failed or changed")
+    command = receipt.get("command")
+    custody.require(isinstance(command, list) and len(command) >= 8 and
+                    all(isinstance(argument, str) and bool(argument) for argument in command),
+                    "Gallery original process omitted its executable, project or arguments")
+    mode = (["--rendering-method", "gl_compatibility", "--max-fps", "30"]
+            if graphical else ["--headless"])
+    if graphical and candidate["platform"] == "windows":
+        mode += ["--rendering-driver", "opengl3_angle"]
+    custody.require(command[1:] == ["--audio-driver", "Dummy", "--path", command[4]] + mode +
+                    ["--script", "res://tests/material_renaissance_002_test.gd"],
+                    "Gallery original process changed its registered script, renderer or display mode")
     value = custody.completion(text, MARKER)
     custody.require(value == receipt.get("completion"), "Gallery completion changed")
     verify_gallery_completion(directory, value, candidate, graphical)

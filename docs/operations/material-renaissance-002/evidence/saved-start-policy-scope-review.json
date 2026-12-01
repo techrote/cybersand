@@ -1,0 +1,70 @@
+{
+  "schema": "cybersand.material-renaissance-002.saved-start-policy-scope-review.v1",
+  "reviewed_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "predecessor_source": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+  "method": "Read-only exact Git blob and function-text comparison. No historical save was executed or migrated in this review.",
+  "unchanged": [
+    {
+      "path": "native/include/cybersand/liquid_solver_policy.hpp",
+      "git_blob": "052b6ea6ba7c18ca5997c310abb1951f6b56cd77",
+      "scope": "Entire file byte-identical. Decoder rejects short envelopes, unknown versions and catalogue/capability digest mismatch before interpreting material-dependent sections."
+    },
+    {
+      "path": "godot/scripts/workbench_setup.gd",
+      "git_blob": "fc71f383b283bd228315d181832d533b821488b2",
+      "scope": "Entire file byte-identical. read_named validates JSON and canonicalizes integer transport types; it does not rebind or migrate liquid_policy."
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "predecessor_git_blob": "e2be68a66584fbb1e9f48a653b867673d70f4009",
+      "reviewed_git_blob": "94887976bfe2f1115745233c244f39c2b807e5da",
+      "byte_identical_functions": [
+        "load_setup (1935 characters)",
+        "apply (7067 characters)"
+      ],
+      "scope": "load_setup forwards the saved policy through apply. Fresh built-in defaults are chosen only when no saved file exists. apply supplies candidate.liquid_policy to native workbench_apply."
+    }
+  ],
+  "generated_identity": {
+    "predecessor": {
+      "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+      "git_blob": "4726ce3291a78047ec64ae3f3f47b59c2ee34c5e",
+      "descriptor_count": 161,
+      "digests": {
+        "Catalogue": "e841ef5cf527d3069711b6931473833451502383dc2524c036b49022ecb263d6",
+        "CapabilityMatrix": "9b2ad93f8963b43e788004c6161db8795f624d9eba56bca75d93e75f0ddca9f6"
+      }
+    },
+    "reviewed": {
+      "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+      "git_blob": "cc7c3d00b854430f61652f5a01fed1fe52db7248",
+      "descriptor_count": 167,
+      "digests": {
+        "Catalogue": "762f1f670e865afb14fbe1bb3d39a6d2a3935b66c4748f5845ee124d576de9b8",
+        "CapabilityMatrix": "ed3dfdf861a2ab721bb329851eac2dbd1a9f88b0d2097b87beeaeab2e7368c14"
+      }
+    }
+  },
+  "actual_current_saved_start": {
+    "artifact_id": 15443153742,
+    "artifact_sha256": "3fdf2c688c217ee12dafc6aa371bd417a4a169398ca285de2114b5b8e74b93db",
+    "member": "evidence/headless/renaissance/laboratory/userdata/godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-material-renaissance-002-native-start.json",
+    "git_blob": "10103404f109827544e579efe5721723bc9ab099",
+    "sha256": "f3f20ac715c991325b558e853cb3ff315e2d34a539cd444f7860a422e12ca427",
+    "bytes": 611,
+    "policy_words": 70,
+    "scope": "Native-generated ordinary Setup from same-source qualification. Graphical sibling bytes match. This is evidence of current envelope shape, not cross-version policy migration."
+  },
+  "conclusion": {
+    "admission_contract_preserved": true,
+    "automatic_legacy_policy_migration_found": false,
+    "predecessor_saved_policy_expected_result": "An unchanged predecessor catalogue-bound policy is expected to be refused as stale_capability_matrix by the current build because the catalogue digest differs. This is a source-derived consequence; a historical save was not executed.",
+    "claim_boundaries": [
+      "Authored same-source Save/reopen is a separate executed qualification claim.",
+      "Append-only material IDs preserve numeric identity and meaning; that does not bypass catalogue-bound policy admission.",
+      "RAMCACHE evidence covers exact-source continuation with the authenticated runtime; it does not establish cross-version or cross-runtime restoration.",
+      "Do not claim all historical saved starts reopen across the catalogue change. Retained strict refusal protects against silently interpreting an old reviewed policy under a different catalogue."
+    ],
+    "changes_made": "None. No codec, migration, policy admission or source edit."
+  }
+}
