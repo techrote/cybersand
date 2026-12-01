@@ -5,6 +5,7 @@
 #include <iostream>
 #include <limits>
 #include <stdexcept>
+#include <string>
 
 namespace terrain = cybersand::terramechanics;
 using terrain::TrackContactRow;
