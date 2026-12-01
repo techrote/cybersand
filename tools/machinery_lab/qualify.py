@@ -26,7 +26,8 @@ import run_workbench_actor_qualification as custody
 
 DEFAULT_SUITES = ("contracts", "runtime", "excavation", "crane_tools",
                   "test_recovery", "test_recovery_scenarios", "coupled_custody",
-                  "ballast_stability_soak")
+                  "ballast_stability_soak", "bucket_collision", "inherited_support",
+                  "inherited_native_terrain", "inherited_excavation")
 # Minimum corpus sizes supplement each fixture's own completeness assertions.
 SUITES = {
     "contracts": ("MACHINERY_CONTRACTS ", 21),
@@ -37,13 +38,18 @@ SUITES = {
     "test_recovery_scenarios": ("MACHINERY_RECOVERY_SCENARIOS_RESULT ", 50),
     "coupled_custody": ("MACHINERY_COUPLED_CUSTODY ", 12),
     "ballast_stability_soak": ("MACHINERY_BALLAST_STABILITY_SOAK_RESULT ", 50),
+    "bucket_collision": ("MACHINERY_BUCKET_COLLISION ", 39),
+    "inherited_support": ("PIXELTANKS_EQUIPMENT_OUTRIGGERS_RESULT ", 47),
+    "inherited_native_terrain": ("PIXELTANKS_EQUIPMENT_NATIVE_RESULT ", 53),
+    "inherited_excavation": ("PIXELTANKS_EQUIPMENT_RUNTIME_EXCAVATION_RESULT ", 14),
     "soak": ("MACHINERY_SOAK ", 1),
     "graphical": ("MACHINERY_GRAPHICAL ", 1),
     "native_o2": ("MACHINERY_EXCAVATION_NATIVE_RESULT ", 10000),
     "native_sanitize": ("MACHINERY_EXCAVATION_NATIVE_RESULT ", 10000),
 }
 EMITTED_REPORTS = {"excavation", "crane_tools", "test_recovery", "test_recovery_scenarios",
-                   "ballast_stability_soak"}
+                   "ballast_stability_soak", "bucket_collision", "inherited_support",
+                   "inherited_native_terrain", "inherited_excavation"}
 SOURCE_PATHS = (".github/workflows/machinery-lab.yml", "Makefile", "godot", "native",
                 "tools", "materials/catalogue", "examples/worldgen", "third_party")
 SOURCE_SUFFIXES = {".gd", ".gdshader", ".tscn", ".tres", ".godot", ".gdextension",
@@ -149,6 +155,38 @@ def completion(name: str, output: str) -> dict:
     if name in expected_rows and (not isinstance(result.get("rows"), list)
                                   or len(result["rows"]) < expected_rows[name]):
         raise ValueError("Incomplete scenario corpus: " + name)
+    if name == "bucket_collision":
+        rows = result.get("rows", [])
+        if (not isinstance(rows, list) or len(rows) != 2
+                or not all(isinstance(row, dict) for row in rows)
+                or {row.get("case") for row in rows} != {"free", "blocked_then_released"}
+                or any(type(row.get("semantic_ticks")) is not int
+                       or row["semantic_ticks"] < 960 for row in rows)):
+            raise ValueError("Incomplete free, blocked and obstacle-removal collision controls")
+    if name == "inherited_support":
+        rows = result.get("rows", [])
+        if (not isinstance(rows, list) or len(rows) != 3
+                or not all(isinstance(row, dict) for row in rows)
+                or {(row.get("deployed"), row.get("support_removed")) for row in rows}
+                != {(False, False), (True, False), (True, True)}
+                or any(type(row.get("ticks")) is not int or row["ticks"] < 720 for row in rows)):
+            raise ValueError("Incomplete inherited loaded-support and support-removal comparison")
+    if name == "inherited_native_terrain":
+        records = result.get("records", [])
+        if (not isinstance(records, list) or len(records) != 2
+                or not all(isinstance(row, dict) for row in records)
+                or {row.get("kind") for row in records} != {"blade", "excavator"}
+                or any(type(row.get("physical_steps")) is not int
+                       or row["physical_steps"] < {"blade": 20, "excavator": 350}[row["kind"]]
+                       for row in records)):
+            raise ValueError("Incomplete inherited blade and bucket native-custody witness")
+    if name == "inherited_excavation":
+        data = result.get("data", {})
+        if (not isinstance(data, dict) or type(data.get("unload_ticks")) is not int
+                or not 1 <= data["unload_ticks"] <= 360
+                or type(result.get("actual_native_rapier_ticks")) is not int
+                or result["actual_native_rapier_ticks"] != 540 + data["unload_ticks"]):
+            raise ValueError("Incomplete inherited live native/Rapier excavation witness")
     if name == "soak":
         if (type(result.get("semantic_ticks")) is not int or result["semantic_ticks"] < 120000
                 or type(result.get("lifetimes")) is not int or result["lifetimes"] < 20
@@ -349,7 +387,8 @@ def godot_run(args, report: dict, platform: str) -> bool:
         flags = ("--script", "res://tests/machinery_lab/" + script.name)
         if name == "graphical":
             flags += ("--rendering-driver", "opengl3", "--resolution", "1280x800")
-        flags += ("--", "--machinery-output=" + str(artifacts / "result.json"),
+        report_flag = "--pixeltanks-output=" if name.startswith("inherited_") else "--machinery-output="
+        flags += ("--", report_flag + str(artifacts / "result.json"),
                   "--machinery-output-dir=" + str(artifacts))
         cases.append(runner.Case(name, flags, max(args.timeout, 1800) if name == "soak"
                                  else args.timeout, 1, name == "graphical"))
