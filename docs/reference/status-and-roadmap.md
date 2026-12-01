@@ -12,13 +12,17 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 ## WEB-RENAISSANCE-002 — 2026-12-01
 
-**Implemented successor under qualification; Draft/HOLD:** [PR #824](https://github.com/techrote/cybersand/pull/824)
-continues #805 over unchanged accepted main. Monotonic diagnostic clocks,
-source-bound browser controls, canvas focus release, portable payload validation
-and stronger composed routes are implemented. The [successor handover](../../WEB-RENAISSANCE-002-HANDOVER.md)
+**Owner evaluator delivered; Draft/HOLD:** [PR #824](https://github.com/techrote/cybersand/pull/824)
+continues #805 over unchanged accepted main. Final application
+`38bb6136fba15f0a1d6bd796cbce94f6b8c4c208` passed all 28 jobs in
+[run 46569061728](https://github.com/techrote/cybersand/actions/runs/46569061728).
+Monotonic captures, browser controls/focus, standard-user portable Windows launch,
+payload validation and full composed browser routes are qualified at that source.
+The [successor handover](../../WEB-RENAISSANCE-002-HANDOVER.md)
 keeps exact runtime/evidence gates separate; the [performance record](../audits/2026-12-01-web-renaissance-002-performance.md)
 does not claim owner-hardware speed or native-worker occupancy. Fixed semantics,
 persistence compatibility and unrelated held programme boundaries remain.
+Physical Windows Firefox acceptance is still required before any merge.
 
 ## WEB-RENAISSANCE-001 — 2026-11-30
 

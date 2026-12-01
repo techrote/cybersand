@@ -2,7 +2,7 @@
 title: WEB-RENAISSANCE-002 source-bound browser performance and qualification
 status: Current
 document-kind: evidence
-scope: Source-bound hosted costs at e3b76fd and deb9c71c; all-profile performance and large-world evidence at afe40da; no owner-hardware acceptance
+scope: Source-bound hosted costs through final application 38bb6136; all-profile performance and composed-envelope qualification; no owner-hardware acceptance
 canonical-for: []
 last-reviewed: 2026-12-01
 related-documents: [../operations/documentation-maintenance.md, 2026-11-30-web-renaissance/runtime-delivery-dd352.json]
@@ -750,3 +750,192 @@ Both ZIPs were independently downloaded and SHA256-verified before analysis.
 |---|---:|---|---|
 | Firefox compatibility [15443124666](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15443124666) | 8,171,236 | `090924b513d8b8ff40d0d477300a002534ebc39495988580a67d26f9c56b34d6` | `47aae3f2fc9b53112fa82fa2b2fb5e4e9b9c74f1e44300e79aa5ef6666a791f9` |
 | Chromium threaded [15444662724](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15444662724) | 5,787,491 | `178d919b7cf770aa040e51f01714e9a365225f2fb97c00212e64f66a459e7661` | `86d97b49596e437ed11673d8f1440a3c54434bdfa239adef66c5e1d5f853171e` |
+
+## Final application 38bb6136: performance and composed-envelope closure
+
+[Run 46569061728](https://github.com/techrote/cybersand/actions/runs/46569061728)
+qualifies application source
+[`38bb6136fba15f0a1d6bd796cbce94f6b8c4c208`](https://github.com/techrote/cybersand/commit/38bb6136fba15f0a1d6bd796cbce94f6b8c4c208),
+tree `c71e0961b92046783b4ed3a7b932abdd225673f1`.
+Both dedicated performance jobs pass both profiles: 27/27 compatibility and
+35/35 threaded checks in each browser. Both complete 1024/2048 envelope routes
+pass 19/19, including native generation, installation, exact material selection,
+pointer painting, progression, normal navigation, warm identity and console gates.
+The earlier failures above remain original historical evidence.
+
+These are new hosted executions with explicit identities. Windows Firefox uses
+Microsoft Basic Render Driver; Linux Chromium uses SwiftShader. They do not
+qualify the owner's Windows 11 / TITAN RTX experience. No worker default, semantic
+native/Rapier quantum, whole-route budget or assertion was relaxed. Browser
+versions remain Firefox 142.0.1 and Chromium 141.0.7390.37 with pinned Godot 4.7.
+
+### Final runtime identities and bounded native reference
+
+| Profile | Application-input SHA256 | Packaged native SHA256 |
+|---|---|---|
+| compat | `5893d28041e6394427223b6388e5720740a84ebd3d05a6187a9e8bfc42997c02` | `586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34` |
+| threaded | `cb78ffaf9e836a97c42a0f3d3a646e7f1d7e5f6fd8a658f2fc5b3aacb48dbe22` | `f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4` |
+
+The complete declared native-input inventories and Godot C++ library hashes
+match `afe40da`. Compatibility native bytes also match; threaded native bytes
+differ, so byte-identical threaded reproduction is not established. Both module
+identities remain recorded separately. Neither the shared source inventory nor
+the reference fixtures authorize silently treating different runtime hashes as
+compatible checkpoints.
+
+All 24 reference rows retain the same per-side terminal hash as the preceding
+runs: 480 `806a1656d139cbebdf89b6a5a6279d6fe135a6b18b358388512535f54eeff945`,
+960 `34edc53243d4edb2e01699c568053dcf4608edfb67f05b3ae4ff969323435750`.
+Here 480 and 960 are native World side lengths: 480×480 and 960×960 cells,
+not tick counts. Each fresh private Sand/Water World completes ten warmup and
+120 measured native turns. Global settings remain unchanged. Full distributions
+and every per-turn sample are retained in the original reference files.
+
+| Browser/profile | Requested / actual workers | 480×480 mean ms/turn | 960×960 mean ms/turn | 960×960 completed wall turns/s |
+|---|---|---:|---:|---:|
+| Chromium compat | 1 / 1 | 17.917 | 60.030 | 9.666 |
+| Chromium threaded | 1 / 1 | 17.131 | 57.414 | 10.554 |
+| Chromium threaded | 2 / 2 | 19.100 | 50.255 | 9.608 |
+| Chromium threaded | 4 / 4 | 19.009 | 43.029 | 9.883 |
+| Chromium threaded | 6 / 4 | 18.417 | 43.068 | 9.839 |
+| Chromium threaded | Auto / 4 | 17.665 | 43.901 | 9.846 |
+| Firefox compat | 1 / 1 | 100.901 | 377.010 | 2.535 |
+| Firefox threaded | 1 / 1 | 105.464 | 394.619 | 2.424 |
+| Firefox threaded | 2 / 2 | 73.904 | 254.485 | 3.648 |
+| Firefox threaded | 4 / 4 | 59.516 | 192.022 | 4.809 |
+| Firefox threaded | 6 / 4 | 59.144 | 191.479 | 4.774 |
+| Firefox threaded | Auto / 4 | 58.956 | 192.969 | 4.773 |
+
+The Chromium 960 native call becomes shorter with four workers, while its
+completed wall rate falls from 10.554 to 9.883 turns/s. Firefox's corresponding
+wall rate rises from 2.424 to 4.809. Requests for six and Auto again resolve to
+four on these hosts. Recorded task claimants show actual participation, not
+continuous occupancy or simultaneous useful work; spare prewarmed pthreads are
+not native simulation workers. A smaller or larger owner pool is not justified
+by this single fixed-order sweep. The global policy stays unchanged.
+
+### Presentation cadence, game-time progress and observer scope
+
+The ordinary UI imports the same 475-byte blank 512 authored start for each
+visible pacing condition (SHA256
+`f456d08154e8a0886e7dfc6aae357ae8ff6d46d7e8b2f5da287a9765028098c0`).
+There are no active sources or actors. Every entry below is native turns/s /
+process callbacks/s, not GPU-completed FPS or physical input latency.
+
+| Browser/profile | 2 steps/callback | 1 step/callback | Up to 8 steps/callback |
+|---|---:|---:|---:|
+| Chromium compat | 7.333 / 3.667 | 3.681 / 3.681 | 29.255 / 3.657 |
+| Chromium threaded | 7.157 / 3.579 | 3.599 / 3.599 | 27.661 / 3.534 |
+| Firefox compat | 26.992 / 13.496 | 14.412 / 14.412 | 59.875 / 11.515 |
+| Firefox threaded | 26.273 / 13.137 | 14.021 / 14.021 | 59.899 / 11.084 |
+
+The visible trade remains explicit: one-step pacing slows wall-clock simulation
+progress while allowing somewhat more callbacks in Firefox; Chromium's callback
+floor changes little. Eight-step mode lets the blank Firefox scene approach its
+unchanged semantic 60 Hz. These are not large-world or owner-GPU promises.
+
+Matched Responsive observation windows put synchronous-owner elapsed cost at
+2.54%/2.35% of Chromium compatibility/threaded wall time and 44.42%/39.16% in
+Firefox. Corresponding observer costs are 2.29%/1.84% and 10.41%/10.63%, including
+67 test-mode control entries. As before, these elapsed sections do not uniquely
+attribute the remaining time to GPU work or CPU utilization.
+
+The final pinned native observer fixture passes 217/217. Its 48 alternating pairs
+measure original/new mean collection cost of 2,322.771/2,148.354 microseconds,
+**7.51% lower in this fixture**. That is a bounded instrumentation reduction,
+separate from menu navigation, native throughput and physical interaction latency.
+Its original log SHA256 is
+`b9ec2e637c2e53fe4682b7276daf64a7e9b85a11c6cd33d414132509d6c0c09d`.
+The original build-evidence ZIP is artifact
+[15450365039](https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15450365039),
+15,633 bytes, SHA256
+`a55676fdaff010392425b178b81f57fa6cc41567566921aa44ade5fe9c41559f`.
+The same pinned gate retains passed focus 21/21, observation-clock 21/21 and
+profile-selection 6/6 controls; the actual OptionButton traversal fixture passes
+20/20 under the project's real canvas transform.
+
+### A9 closes the complete Chromium envelope within its existing budget
+
+Chromium's original `afe40da` route failed at 1,201.032 seconds before 2048
+progression. The final complete composition passes in **482.446 seconds**, within
+the unchanged 1,200-second route budget. Firefox passes in **246.951 seconds**.
+Both use the same accepted 1024/2048 authored-world hashes recorded above.
+Every material journal retains target index 130 of 131 (Heat Shield Tile, native
+material 131), using one real ArrowUp followed by Enter and exact-index
+acknowledgement. No live application setter bypasses the popup.
+
+Two timing scopes remain separate: matched installed-to-before-brush observations
+cover opening/selecting/acknowledging the material, while the new key journal
+starts after the popup has opened and its next frame is observed.
+
+| Browser / side | afe installed-to-before-brush s | Final same interval s | Final key + acknowledgement s |
+|---|---:|---:|---:|
+| Chromium / 1024 | 139.362 | 4.753 | 1.657 |
+| Chromium / 2048 | 148.407 | 5.427 | 2.282 |
+| Firefox / 1024 | 12.242 | 1.445 | 0.548 |
+| Firefox / 2048 | 12.234 | 1.652 | 0.563 |
+
+The reduction from 131 redundant ArrowDown presses to one ArrowUp is an actual
+harness scheduling improvement. The complete route still exercises both Worlds
+and all original downstream checks. It is not a simulation optimization. Preview
+and individual native-turn costs also differ between the independently hosted
+runs, so the entire end-to-end duration reduction is not attributed to A9.
+
+### Final large-world costs remain explicit
+
+These are the same paused painted-to-paused progression endpoint pairs used
+above. They include ordinary Play/Pause and observation acknowledgement rather
+than isolating steady active throughput. Chromium and Firefox are different
+hosts and profiles, so the table is not a controlled 2048 threading comparison.
+
+| Browser/profile / side | App wall ms | Native ticks / callbacks | Owner ms (% wall) | Last native turn ms | Allocated WASM capacity bytes |
+|---|---:|---:|---:|---:|---:|
+| Chromium threaded / 1024 | 15,106.080 | 42 / 52 | 1,439.155 (9.53%) | 19.340 | 360,185,856 |
+| Chromium threaded / 2048 | 21,116.315 | 44 / 54 | 10,507.972 (49.76%) | 197.405 | 889,323,520 |
+| Firefox compat / 1024 | 6,579.600 | 52 / 72 | 3,931.080 (59.75%) | 48.060 | 300,154,880 |
+| Firefox compat / 2048 | 45,426.520 | 52 / 74 | 42,287.980 (93.09%) | 741.100 | 864,157,696 |
+
+The final Firefox dense-2048 interval remains 93.09% native-owner elapsed work;
+its last retained native turn takes 741.100 ms and the owner maximum reaches
+10,602.100 ms during installation. Chromium's 2048 owner maximum reaches
+3,985.136 ms. These are real admission/turn stalls despite passing correctness.
+Main process/observer cumulative costs for the final 2048 windows are respectively
+175.420/762.800 ms in Firefox and 113.392/391.840 ms in Chromium. Allocated WASM
+capacity remains a capacity measure, not live native allocation, process RSS or
+a leak diagnosis. Sparse/resting-2048 practicality and physical owner latency
+are not established by these dense specimens.
+
+### Final-source original artifact and report receipts
+
+Every archive below was downloaded and SHA256-verified against GitHub metadata
+before analysis. Original JSON bytes and screenshots remain in those archives;
+local analysis retained unmodified reports and lossless JSON compression.
+
+| Artifact | ZIP bytes | ZIP SHA256 |
+|---|---:|---|
+| Chromium performance [15450151580](https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15450151580) | 16,826,183 | `a45a5361579cc02afff0c8da35f4b9ba5439f937d846c65b9a0cdbd71baba245` |
+| Firefox performance [15449797517](https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15449797517) | 24,086,685 | `f9987b21ec3a03d21109cc89161ba3ca905002b41bb4cd13ca28fc30f6de4cbe` |
+| Chromium envelopes [15449752117](https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15449752117) | 7,183,192 | `d94f9783336474069e28d0316f2f8243f55f2844692d46dfcbad5ccb18666f64` |
+| Firefox envelopes [15450340938](https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15450340938) | 6,941,015 | `45b078c1eab805b0b57e60ec0b7992005f5a8314af51db82a1f183a55c9f6cb7` |
+
+| Original file | SHA256 |
+|---|---|
+| `performance-chromium-compat/report.json` | `168b7a1d5edd252c715d297891ea4b724ff2c0a33219b84e44a7c18a3c6bb005` |
+| `performance-chromium-compat/reference-performance.json` | `7783c306237f51f9630b17293f3031bd18db190182206189ef6b95fd1847de27` |
+| `performance-chromium-compat/application-performance.json` | `b2f473961953749dd780a502712ebba6823a0a7139d5a6ae630f5bb7cf090846` |
+| `performance-chromium-threaded/report.json` | `cad24a7809580d750fba5b23f46e6a36ac0afe7e35bbaef7c510a21cdf0f5e9c` |
+| `performance-chromium-threaded/reference-performance.json` | `06cdd0139fe8ca9214ffec00cd93d05ac7bdf3b34c05bbfbfe60b78af8bc8bf3` |
+| `performance-chromium-threaded/application-performance.json` | `0d6a32c5dfec28d458d88b463c120f454c6e576bf6d6fd8e0868b587dcf4c1ab` |
+| `performance-firefox-compat/report.json` | `132b6e293e327c407967a074562a22afadf3aa6f3c39aeb5d2dfce87d6046a87` |
+| `performance-firefox-compat/reference-performance.json` | `5e66c41ca69456d90bebca21944e1f5995686fdb78106b4fd0c9cadfd5747b61` |
+| `performance-firefox-compat/application-performance.json` | `06f36db31d4c0ebf4c665d14f05a5e475ac564a29c597759b312d73603454837` |
+| `performance-firefox-threaded/report.json` | `435a1f5586397098a3ce9d0bd30c99494e9648f6c31ea479ee2de82b70a44414` |
+| `performance-firefox-threaded/reference-performance.json` | `c8aadb1d2c62e4e3631841247625151f2210168c0d9afb4232d345a0a6aa20b0` |
+| `performance-firefox-threaded/application-performance.json` | `24f32f38d0b7b85c1c090dafb404cebab794b1d4da1750e23f3c5e5949200fcd` |
+| `extended-chromium-threaded-envelopes/report.json` | `2b018a53d2167ee94d45537c024ece42ff761a1c9c670eba470df65871444dad` |
+| `extended-firefox-compat-envelopes/report.json` | `1279d5831fe17502de5ee6a06a6038a4f8763b0775d28f6872b30e0565c7109e` |
+
+The final source passes these qualification routes; disposition remains
+**Draft/HOLD pending physical Windows/Firefox owner evaluation**. Earlier source
+failures, incompatible-runtime refusals and the limits of hosted rendering remain
+part of the delivery record.
