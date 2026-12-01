@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "run_id": 46552888724,
+  "artifacts": {
+    "linux": {
+      "id": 15443153742,
+      "bytes": 14578980,
+      "sha256": "3fdf2c688c217ee12dafc6aa371bd417a4a169398ca285de2114b5b8e74b93db"
+    },
+    "windows_candidate": {
+      "id": 15442486563,
+      "bytes": 11008890,
+      "sha256": "027d97859fbaa697f839fcee707ad51629538f4855440a239062f7a692f49924"
+    },
+    "windows_evidence": {
+      "id": 15446412173,
+      "bytes": 25517786,
+      "sha256": "f75c4fe10d14d7860bc729553ba81f03aea38e509a33b5726389ae00c7e9efff"
+    }
+  },
+  "owner_artifact": {
+    "id": 15445999094,
+    "bytes": 1424790138,
+    "sha256": "90292799713279a8c866662914036dced4ab084623c2e07c337effbe71d62854"
+  }
+}

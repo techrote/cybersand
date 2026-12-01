@@ -1,0 +1,62 @@
+name: MATERIAL-RENAISSANCE-002 read-only original receipt audit
+on:
+  push:
+    branches: [audit/material-renaissance-002-receipts]
+    paths:
+      - '.github/material-renaissance-002-receipt-audit.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: material-renaissance-002-receipt-audit-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  receipts:
+    name: Hardened guards against original 76d receipts
+    if: github.ref == 'refs/heads/audit/material-renaissance-002-receipts'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GH_HOST: github.com
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out isolated audit source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: audit
+          persist-credentials: false
+      - name: Check out the unchanged executed source and Python dependencies
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 76d8433f4cb49c8ea0702c97638c51df51d185d1
+          path: original
+          persist-credentials: false
+      - name: Run 39 Python guard tests and replay original artifact receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 audit/tools/material_renaissance_002/replay_receipt_guards.py \
+            --request audit/.github/material-renaissance-002-receipt-audit.json \
+            --original-source original \
+            --output evidence/receipt-guard-replay.json
+      - name: Authenticate original Windows native evidence and delivered owner ZIP
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 audit/tools/material_renaissance_002/audit_living_custody.py \
+            --request audit/.github/material-renaissance-002-receipt-audit.json \
+            --original-source original \
+            --output evidence/living-custody.json
+      - name: Preserve original identities, failures and read-only replay results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-renaissance-002-receipt-audit-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
