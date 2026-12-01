@@ -15,6 +15,19 @@ function Get-PayloadFile([string]$Name) {
     }
     return $path
 }
+function Get-PayloadSha256([string]$Path) {
+    # Avoid module auto-loading differences when Windows PowerShell is launched
+    # by PowerShell 7. The evaluator only needs the built-in .NET stream API.
+    $hasher = [Security.Cryptography.SHA256]::Create()
+    $stream = $null
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        return [BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-','').ToLowerInvariant()
+    } finally {
+        if ($null -ne $stream) { $stream.Dispose() }
+        $hasher.Dispose()
+    }
+}
 function Read-PayloadObject([string]$Name) {
     $value = Get-Content -LiteralPath (Get-PayloadFile $Name) -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($null -eq $value -or $value -isnot [PSCustomObject]) { throw "$Name must be a JSON object" }
@@ -64,7 +77,7 @@ try {
         if ($line -cnotmatch '^([0-9a-f]{64})  (.+)$') { throw 'Invalid checksum manifest line' }
         $expected, $name = $Matches[1], $Matches[2]
         if ($name -ceq 'SHA256SUMS' -or -not $windowsNames.Add($name)) { throw "Duplicate payload path: $name" }
-        $actual = (Get-FileHash -LiteralPath (Get-PayloadFile $name) -Algorithm SHA256).Hash.ToLowerInvariant()
+        $actual = Get-PayloadSha256 (Get-PayloadFile $name)
         if ($actual -cne $expected) { throw "Export checksum failed: $name" }
         $sealed.Add($name, $expected)
     }
