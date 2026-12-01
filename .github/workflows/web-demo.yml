@@ -275,7 +275,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/web/test_windows_preview.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --output "evidence/windows-preview-$env:WEB_PROFILE.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --output "evidence/firefox-$env:WEB_PROFILE" --timeout-seconds 600 --headed
+          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --output "evidence/firefox-$env:WEB_PROFILE" --timeout-seconds 600 --headed --windows-preview
       - name: Verify browser storage ownership and atomic publication
         env:
           WEB_PROFILE: ${{ matrix.profile }}
