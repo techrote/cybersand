@@ -534,6 +534,35 @@ thread-sanitize: $(BUILD_DIR)/tests_tsan
 clean:
 	rm -f $(BUILD_DIR)/test_material_baseline $(BUILD_DIR)/test_material_baseline_sanitized
 	rm -f $(BUILD_DIR)/settled_discovery $(BUILD_DIR)/stage3_cost $(BUILD_DIR)/test_soliding_lifecycle_sanitized $(BUILD_DIR)/test_settled_discovery_sanitized $(BUILD_DIR)/test_settled_regions_sanitized $(BUILD_DIR)/test_settled_world_discovery_sanitized $(BUILD_DIR)/test_stage3b_runtime_storage_sanitized $(BUILD_DIR)/test_stage3b_bounded_spatial_index_sanitized $(BUILD_DIR)/test_stage3b_sparse_mutation_witness_sanitized $(BUILD_DIR)/test_stage3b_sparse_activity_deadline_sanitized $(BUILD_DIR)/test_soliding_lifecycle $(BUILD_DIR)/test_settled_discovery $(BUILD_DIR)/test_settled_regions $(BUILD_DIR)/test_settled_world_discovery $(BUILD_DIR)/test_stage3b_runtime_storage $(BUILD_DIR)/test_stage3b_bounded_spatial_index $(BUILD_DIR)/test_stage3b_sparse_mutation_witness $(BUILD_DIR)/test_stage3b_sparse_activity_deadline $(BUILD_DIR)/tests $(BUILD_DIR)/tests_sanitized $(BUILD_DIR)/tests_tsan $(BUILD_DIR)/benchmark $(BUILD_DIR)/libcybersand.so
+	rm -f $(addprefix $(BUILD_DIR)/, \
+		render_copy_benchmark physics_characterisation physics_characterisation_sanitized \
+		test_persistent_worker_pool test_persistent_worker_pool_sanitized test_persistent_worker_pool_tsan \
+		test_task_completion_world test_task_completion_world_sanitized \
+		test_wave_flow test_wave_flow_sanitized test_wave_flow_tsan wave_mt_matrix \
+		test_wave_empty_derived test_wave_empty_derived_sanitized \
+		test_wave_spill test_wave_spill_sanitized test_wave_spill_tsan wave_waterwall \
+		test_wave_body_boundary test_wave_body_boundary_sanitized test_wave_body_boundary_tsan \
+		test_persistent_area_continuation test_persistent_area_continuation_sanitized \
+		test_persistent_area_residency_lifetime test_persistent_area_residency_lifetime_sanitized \
+		test_material_audition test_material_audition_sanitized test_material_audition_tsan \
+		test_workbench_authoring_patch test_workbench_authoring_patch_sanitized \
+		workbench_process_fixture test_workbench_actor_capacity test_workbench_actor_capacity_sanitized \
+		test_world_generation test_world_generation_sanitized \
+		test_world_generation_install test_world_generation_install_sanitized \
+		test_generation_fields test_generation_fields_sanitized \
+		test_generation_modifiers test_generation_modifiers_sanitized worldgen_demo \
+		test_generation_typed test_generation_typed_sanitized \
+		test_generation_spatial test_generation_spatial_sanitized \
+		test_generation_typed_integration test_generation_typed_integration_sanitized \
+		test_generation_grammar test_generation_grammar_sanitized \
+		test_generation_planes test_generation_planes_sanitized test_paint_fill_planner)
+	rm -f $(GENTEK_SHOWCASE_TEST_BINS) $(GENTEK_SHOWCASE_SANITIZED_BINS)
+	rm -f $(addprefix $(BUILD_DIR)/, \
+		world_lifecycle test_persistent_area_continuation_tsan test_persistent_area_residency_lifetime_tsan \
+		test_worker_poll_wait test_worker_poll_wait_win32 test_worker_poll_wait_sanitized \
+		test_worker_poll_wait_win32_sanitized test_worker_poll_wait_tsan test_worker_poll_wait_win32_tsan \
+		worker_poll_wait_benchmark test_epoch_wrap test_epoch_wrap_sanitized test_epoch_wrap_tsan \
+		test_wave_mask_extremes test_wave_mask_extremes_sanitized test_wave_mask_extremes_tsan)
 	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects
 
 $(BUILD_DIR)/test_generation_typed: $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o $(CORE_HEADERS) native/tests/test_generation_typed.cpp | $(BUILD_DIR)
