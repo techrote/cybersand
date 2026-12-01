@@ -111,6 +111,12 @@ current Materials Lab/receipt successor. The earlier full documentation run
 passed docs/actionlint but exposed a stale predecessor receipt route; a separate
 new receipt artifact preserves all six earlier files.
 
+## Final implementation qualification
+
+Published implementation `b40ed58eab69654ae8f977d2833c9e1729be5eb5` passes both native platforms and the complete source-matched graphical/application workflow. The latter includes thirteen current scripts in eighteen processes, with full Workbench and PAINT fresh-process reopen coverage. The [final closure receipt](cloud-closure-evidence.json) and [qualification record](cloud-qualification.md) bind those outcomes to source, artifacts and their actual scope. All protected flora inputs remain the qualified `3fe916bd` bytes.
+
+The documentation/provenance workflow passes on its ordinary PR-merge checkout, `c0e295395a3784023d3c180ce124353dcc40c462`. Its later #823 base contributes an orchard-recipe refinement and qualification/docs changes; it contributes no native code difference. The runtime/application builds explicitly use `b40ed58e`, so these source scopes remain separate. Earlier failed attempts remain retained. The disposition stays Draft/HOLD, and the predecessor's sparse-rest failure remains unresolved.
+
 ## Retained experimental decisions
 
 The [MycoNetwork paired experiment](myco-soil-experiment.md) admits the initial

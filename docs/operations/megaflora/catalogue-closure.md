@@ -16,6 +16,11 @@ The catalogue guard admits the published runtime source
 release approval. MEGAFLORA-001 remains **Draft/HOLD**, with no owner physical
 Windows evaluation in this mission.
 
+The implementation checkpoint `b40ed58eab69654ae8f977d2833c9e1729be5eb5` now has
+completed hosted application and catalogue qualification. The documentation
+workflow used the separately identified PR merge checkout recorded below.
+Earlier failed attempts retain their original outcomes.
+
 ## Preserved admission chain
 
 The exact predecessor is #823 source
@@ -147,7 +152,7 @@ The original logs and receipts are retained, including failures.
 | Material Renaissance | The current PAINT owner was incorrectly required to expose 166 valid IDs. Its live-roster assertion now requires 185, while the original 29-material authoring and growth controls remain unchanged. |
 | Material Renaissance 002 | The same obsolete live-roster count failed before the scene campaign. The current count is corrected to 185; the six-material authoring and predecessor-scoped census assertions remain intact. |
 | Material audition profile | The blanket input-count limit of fewer than 512 rejected the retained 894-rectangle capillary orchard. That recipe is byte-identical to #823. The corrected fixture checks input stamps against `Setup.MAX_STAMPS` and actual `Setup.rectangles` output against both `MAX_RUNS` and the compiled native rectangle capacity. |
-| PAINT native, four workers | The reported failure was `Stop reports truthful partial prefix`. The actual Stop receipt was not printed, so a completion-before-observation race remains a hypothesis. The one-worker process passed all 120 checks. Investigation and any correction must preserve truthful cancellation and complete recovery checks. |
+| PAINT native, four workers | The reported failure was `Stop reports truthful partial prefix`. The actual Stop receipt was not printed, so a completion-before-observation race remains a hypothesis. The one-worker process passed all 120 checks. The correction and its separate hosted qualification are recorded below. |
 
 A separate local diagnostic did observe completion before Stop when main-thread
 observation was deliberately limited to five frames per second. It used the
@@ -167,11 +172,114 @@ one-worker/60-fps run passed 138 checks and observed a partial 8192-cell receipt
 the four-worker/delayed-5-fps run passed 139 checks and observed a completed
 16384-cell receipt. Both deterministic cancellations reported exactly 4096
 applied cells. These are local diagnostic results with retained source/library
-hashes and logs; clean hosted Godot 4.7 graphical qualification remains required.
+hashes and logs. They preceded the clean hosted Godot 4.7 graphical qualification
+recorded below.
 
-The passed processes include all four Workbench author/reopen cases, both PAINT
+The thirteen passed processes in the first attempt include all four Workbench author/reopen cases, both PAINT
 history cases, and the complete catalogue, appearance, Lab experiment, diagnostics,
 World and shapes fixtures. The corrections above do not change any of the 41
-pinned runtime inputs. Replacement hosted verification is pending; neither the
-first attempt nor local dependency-blocked Godot checks are recorded as a final
-application pass.
+pinned runtime inputs. Neither that failed attempt nor local dependency-blocked
+Godot checks are recorded as the final application pass.
+
+## Final hosted closure
+
+### Exact application checkpoint
+
+[Run 46570109878](https://github.com/techrote/cybersand/actions/runs/46570109878),
+job `142378868665`, passed on the explicit implementation checkout
+`b40ed58eab69654ae8f977d2833c9e1729be5eb5`, tree
+`b02d53b155612e09d78965493c81d93ccbeece51`. Artifact `15451715484`,
+`megaflora-app-Linux-1`, has verified ZIP SHA-256
+`0175bdc9c5373e0f6acc37702a19cea32798b250b75b35ba5cba400a800342d3`.
+
+All **18 processes passed naturally**, without parent timeouts or script/shader
+errors, in 768.207 seconds. Independent artifact review matched all 1,545 source
+input hashes to that Git commit, verified both retained native libraries, all
+18 original process logs, 15 userdata archives and all 20 landscape frame hashes.
+The source receipt remained unchanged throughout. Execution used official Godot
+`4.7.stable.official.5b4e0cb0f` under X11/Xvfb; the native library SHA-256 is
+`1e06b74887dfc6135d417429d6f8593d4e738263ab5534aa74bb5ef0af26a421`.
+
+| Process | Checks or reported coverage | Result |
+| --- | --- | --- |
+| Workbench, worker 1, author | 102 | PASS |
+| Workbench, worker 1, reopen | 37 | PASS |
+| Workbench, worker 4, author | 102 | PASS |
+| Workbench, worker 4, reopen | 37 | PASS |
+| Materials Lab UI | 286 | PASS |
+| Material appearance LUT | 186 ID slots, 256 palette/program rows, 50 flair classes | PASS |
+| Materials Lab catalogue | 1,685 | PASS |
+| Material Renaissance | 207 | PASS |
+| Material Renaissance 002 | 234 | PASS |
+| Materials Lab experiment | 141 | PASS |
+| PAINT history, author | 1,884 | PASS |
+| PAINT history, reopen | 1,920 | PASS |
+| Material audition profile | 150 | PASS |
+| Native PAINT, worker 1 | 138 | PASS |
+| Native PAINT, worker 4 | 138 | PASS |
+| Materials Lab diagnostics | 200 | PASS |
+| Materials Lab World | 209 | PASS |
+| PAINT shapes | 166 | PASS |
+
+The numeric fixtures report 7,636 checks in total, alongside the appearance
+coverage. Renaissance 002 completed its full six-scene campaign, retaining six
+before and six after frames. The final worker-1 Stop receipt was a cancelled
+12,288-cell prefix. Worker 4 completed all 16,384 cells after the observation of
+12,288 cells while its last slice was in flight. Both cases separately exercised
+deterministic 4,096-cell native cancellation, exact readback and restoration.
+The earlier missing receipt remains unknown.
+
+The separate Megaflora evaluator passed 949 checks across ten landscapes and
+twenty captured frames; authored recipe export passed 2,484 checks. The four
+Workbench compatibility processes retain their documented one-fps cap. These
+authoring checks do not supply performance or owner physical acceptance.
+
+### Retained intermediate application attempts
+
+The two runs between the first failure and the final correction both completed
+all eighteen processes with unchanged source receipts: **15 passed, 3 failed**.
+Their only failures were the two stale live-roster predicates and the capillary
+orchard input-count predicate. Both PAINT worker modes and the full Materials
+Lab UI passed in those attempts.
+
+| Source and run | Original artifact | Verified ZIP SHA-256 |
+| --- | --- | --- |
+| `275029dcfe2e23a2c214de2cfc56d573b6d7f6af`; [run 46567166826](https://github.com/techrote/cybersand/actions/runs/46567166826), job `142368922464` | `15449966767` | `7eaefcd3a26e2a4d02fddb88741150671b4050ce903b11e97d616927471041f4` |
+| `0902d9e86d05b1faadd399a7e6b628f8d0e76027`; [run 46567907053](https://github.com/techrote/cybersand/actions/runs/46567907053), job `142371418322` | `15449902605` | `113c1fce6a472aac21ff1825977cc0632c6e915791bb9e8388fa06c25c4d1e4d` |
+
+### Documentation merge provenance
+
+[Documentation run 46570109710](https://github.com/techrote/cybersand/actions/runs/46570109710),
+job `142378868025`, passed all stages. It checked out the synthetic PR merge
+`c0e295395a3784023d3c180ce124353dcc40c462`, tree
+`66b253d0b354004897445640f754c78e4663901f`. Its parents are the moving #823 base
+`6df788283e98d18387032015e60dbcfba8e381a3` and the implementation checkpoint
+`b40ed58eab69654ae8f977d2833c9e1729be5eb5`.
+
+Explicit object comparison confirms all 41 pinned runtime inputs are identical
+at the application head, that merge and the admitted runtime source. There are
+no native source differences. All eight reported parity inputs/tools, the
+complete catalogue test directory and the documentation workflow match the
+application head. Outside that protected scope, the merge contains the #823
+orchard refinement from 894 to 486 input edits, stricter
+`tools/material_renaissance_002/qualification.py` custody checks and their
+`test_delivery.py` regressions, plus predecessor documentation, fixtures and
+registration changes. None was silently substituted into the direct-head
+native or application qualification.
+
+The hosted catalogue aggregate passed **338 tests in 748.510 seconds**, followed
+by compiled metadata parity, registry, retained-history, validation, retrieval
+and LFS/whitespace gates. Parity artifact `15449464480` has verified ZIP SHA-256
+`a5a7dce64a5cf2f26ddcec696201545594d9680ff2a5324826da05aa414d3bfe`;
+its `native-parity.json` SHA-256 is
+`c0530c8bb2631544252b37152081cbfb7868fd7a172bffba0d84d866e933c987`.
+That report's existing top-level `source_commit` field denotes the historical
+catalogue baseline `0fd4af5987e77db4da3e37c757cf2c0917ae9e15`; its authenticated
+identity-successor record names the current runtime `3fe916bd53f6bb1dd14254d8f9583be878498e06`.
+The actual hosted checkout is the merge identified above.
+
+The full original documentation log has SHA-256
+`2c5da8b4d2d717b917143ffbe0ca79e1c6d49a6e2c1487f05d0e2ab7deddbacc`
+and backup Git blob `e1144d762c85e816b717f34c0b53526ecfb49a4f`.
+This closure preserves **Draft/HOLD**, the separately recorded performance
+limitations and the absence of owner physical Windows evaluation.

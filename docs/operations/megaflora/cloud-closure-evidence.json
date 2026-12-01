@@ -1,0 +1,785 @@
+{
+  "schema": 1,
+  "disposition": "Draft/HOLD",
+  "cloud_only": true,
+  "owner_physical_windows_acceptance": false,
+  "primary_runtime_commit": "3fe916bd53f6bb1dd14254d8f9583be878498e06",
+  "implementation_commit": "b40ed58eab69654ae8f977d2833c9e1729be5eb5",
+  "implementation_tree": "b02d53b155612e09d78965493c81d93ccbeece51",
+  "quantitative_performance_source": "docs/operations/megaflora/cloud-native-evidence.json",
+  "native": {
+    "workflow_run": 46570109738,
+    "linux_job": 142378868605,
+    "windows_job": 142378868310,
+    "status": "PASS",
+    "dirty": false,
+    "linux_processes": 29,
+    "windows_processes": 25,
+    "linux_cases": 35,
+    "windows_cases": 24,
+    "production_native_input_count": 95,
+    "production_differences_from_runtime": [],
+    "cross_platform_input_count": 223,
+    "cross_platform_input_differences": [],
+    "incomplete_cases": [],
+    "cross_platform_content_hash_differences": [],
+    "content_hash_differences_from_runtime": [],
+    "wake_observer": {
+      "content_hash": "a41f1e8dcbd6bed6",
+      "observed_content_hash": "a41f1e8dcbd6bed6",
+      "content_hash_equal": true,
+      "observed_workers": 4,
+      "block_wakes": 5395,
+      "block_sleeps": 5769,
+      "hash_scope": "Benchmark cellular-content fingerprint; physical-state API and continuation are separately asserted by the native suites."
+    },
+    "artifacts": [
+      {
+        "platform": "linux",
+        "artifact": 15451055241,
+        "digest": "1bb04b19f9bcd0a49a8eba3637aba4b4f96006498bc55db26cc288441f7d3fb7"
+      },
+      {
+        "platform": "windows",
+        "artifact": 15449398844,
+        "digest": "6adcff22b3623662736b4ca9a3ec1ba946c684b029a8b4f9a132d2517189f696"
+      }
+    ],
+    "selected_review_sha256": "9afae6c5a7c701f40366597aa16642da92e9ee4c37cf862004c0ebe6186a38fb"
+  },
+  "intermediate_application_attempt": {
+    "source": "275029dcfe2e23a2c214de2cfc56d573b6d7f6af",
+    "run": 46567166826,
+    "job": 142368922464,
+    "artifact": 15449966767,
+    "artifact_sha256": "7eaefcd3a26e2a4d02fddb88741150671b4050ce903b11e97d616927471041f4",
+    "passed": 15,
+    "failed": 3,
+    "complete": true,
+    "source_unchanged": true,
+    "elapsed_seconds": 737.969356,
+    "failures": [
+      {
+        "label": "material_renaissance_test",
+        "checks": 207,
+        "failures": [
+          "ordinary native PAINT exposes all166 valid slots, including eraser"
+        ]
+      },
+      {
+        "label": "material_renaissance_002_test",
+        "checks": 49,
+        "failures": [
+          "all six laboratory IDs admitted by actual PAINT owner"
+        ]
+      },
+      {
+        "label": "test_material_audition_profile",
+        "checks": 126,
+        "failures": [
+          "demo construction stays finite and bounded: mr002-capillary-orchard"
+        ]
+      }
+    ]
+  },
+  "final_application": {
+    "schema": "megaflora-final-app-review-v1",
+    "status": "PASS",
+    "source_commit": "b40ed58eab69654ae8f977d2833c9e1729be5eb5",
+    "source_tree": "b02d53b155612e09d78965493c81d93ccbeece51",
+    "run_id": 46570109878,
+    "job_id": 142378868665,
+    "artifact_id": 15451715484,
+    "artifact_name": "megaflora-app-Linux-1",
+    "artifact_bytes": 41237858,
+    "artifact_sha256": "0175bdc9c5373e0f6acc37702a19cea32798b250b75b35ba5cba400a800342d3",
+    "runtime_pin": "3fe916bd53f6bb1dd14254d8f9583be878498e06",
+    "godot": {
+      "path": "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "native_libraries": {
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+        "bytes": 5714784,
+        "sha256": "1e06b74887dfc6135d417429d6f8593d4e738263ab5534aa74bb5ef0af26a421"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+        "bytes": 117275416,
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      }
+    },
+    "source_unchanged": true,
+    "source_inputs_verified_against_commit": 1545,
+    "source_input_mismatches": [],
+    "source_input_manifest_sha256": "0284ce81d73d6d11e72fb206d6c77f6909af1e355380c2fdbeca3ca81a0f7343",
+    "fixture_count": 13,
+    "process_count": 18,
+    "all_natural_completions": true,
+    "all_log_digests_verified": true,
+    "script_or_shader_errors": [],
+    "started_utc": "2026-12-01T03:54:39.828218+00:00",
+    "ended_utc": "2026-12-01T04:07:28.035254+00:00",
+    "elapsed_seconds": 768.207036,
+    "numeric_checks_total": 7636,
+    "cases": [
+      {
+        "label": "workbench-1-author",
+        "status": "PASS",
+        "checks": 102,
+        "max_fps": 1,
+        "elapsed_seconds": 86.47008491300005,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "e5a615450ae080a7da00bb7cbe5e88259f1bc26cb683acebef7204718d6b6add",
+        "workers": 1,
+        "phase": "author"
+      },
+      {
+        "label": "workbench-1-reopen",
+        "status": "PASS",
+        "checks": 37,
+        "max_fps": 1,
+        "elapsed_seconds": 23.77467414499995,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "0063b6d47bf0ac55a8c7b26cd2f4b4d9086b9465d8ed936fc5ca99911f75c6e5",
+        "workers": 1,
+        "phase": "reopen"
+      },
+      {
+        "label": "workbench-4-author",
+        "status": "PASS",
+        "checks": 102,
+        "max_fps": 1,
+        "elapsed_seconds": 80.85454092700002,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "b4199a99f84483c34d288178f99c210633acc9dcac393f9e80b8b53020f059ab",
+        "workers": 4,
+        "phase": "author"
+      },
+      {
+        "label": "workbench-4-reopen",
+        "status": "PASS",
+        "checks": 37,
+        "max_fps": 1,
+        "elapsed_seconds": 23.66669561599997,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "9de00d51cd3069f6d4c37a78d7cc2b51b99af469e2102296f26ed0e875d51fed",
+        "workers": 4,
+        "phase": "reopen"
+      },
+      {
+        "label": "test_material_lab_ui",
+        "status": "PASS",
+        "checks": 286,
+        "max_fps": null,
+        "elapsed_seconds": 147.31123266999998,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "565cc8fb8e6c7ec6383643400bd0e51aaf98d70dadd11393d0a654a4e64ac193"
+      },
+      {
+        "label": "test_material_appearance_lut",
+        "status": "PASS",
+        "checks": null,
+        "max_fps": null,
+        "elapsed_seconds": 44.740644203999864,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "8b90c7c35b52152ccac0a69fe1cb20e3761ded8628dd18e6fbd72939b72611fa",
+        "coverage": {
+          "flair_classes": 50,
+          "marker": "Material appearance LUT regression passed; all 186 ID slots, 256 palette/program rows, 50 flair classes",
+          "material_slots": 186,
+          "palette_rows": 256
+        }
+      },
+      {
+        "label": "test_material_lab_catalogue",
+        "status": "PASS",
+        "checks": 1685,
+        "max_fps": null,
+        "elapsed_seconds": 0.9875580840000566,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "1628e7b6acace3e54752c249070efd211cae37438b17a8283295e3d90a5c27c0"
+      },
+      {
+        "label": "material_renaissance_test",
+        "status": "PASS",
+        "checks": 207,
+        "max_fps": null,
+        "elapsed_seconds": 76.39952743399999,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "167e4b0aaa223938a25b0d8311769aa44a649704dea2e291b2fbd98dd3f5bed1",
+        "native_backend": true,
+        "grown_frames": 4,
+        "comparison_frames": 7,
+        "native_material_witnesses": 8
+      },
+      {
+        "label": "material_renaissance_002_test",
+        "status": "PASS",
+        "checks": 234,
+        "max_fps": null,
+        "elapsed_seconds": 123.04157951399998,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "98bc16631dfa39facd340a6c09ce9dd92627df9da6a1cb3ed8b4f7a74f495430",
+        "native_backend": true,
+        "grown_frames": 6,
+        "comparison_frames": 6,
+        "native_material_witnesses": 6
+      },
+      {
+        "label": "test_material_lab_experiment",
+        "status": "PASS",
+        "checks": 141,
+        "max_fps": null,
+        "elapsed_seconds": 8.184124829999973,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "1bcc0bcce92b1111b3649aff86fc6a52a1d7d31b8ce10bb476233358050d4da6"
+      },
+      {
+        "label": "paint-history-author",
+        "status": "PASS",
+        "checks": 1884,
+        "max_fps": null,
+        "elapsed_seconds": 2.0008709830001408,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "1926b16f4fe7310e2140790ab90eb5b7e668b86b3c321631cdbe9772b7193bf5"
+      },
+      {
+        "label": "paint-history-reopen",
+        "status": "PASS",
+        "checks": 1920,
+        "max_fps": null,
+        "elapsed_seconds": 1.5881479869999566,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "6117ee431a58913c99b24fb46cf1c51f8ce60012ab1266ecd08aafd4257d85f5"
+      },
+      {
+        "label": "test_material_audition_profile",
+        "status": "PASS",
+        "checks": 150,
+        "max_fps": null,
+        "elapsed_seconds": 1.3324146469999505,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "a4389048f824e48a53bc90dd7ad1b23703f4684fdab883b20356ea5e070f348e"
+      },
+      {
+        "label": "paint-native-1",
+        "status": "PASS",
+        "checks": 138,
+        "max_fps": null,
+        "elapsed_seconds": 18.135322421999945,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "e54e54b19a9be1dc76a8ecf6f2fcd6594a3867859f5dfa35551355000d837bc5",
+        "workers": 1,
+        "stop_receipts": [
+          {
+            "status": "partial",
+            "termination": "cancelled",
+            "applied": 12288,
+            "requested_cells": 16384,
+            "recovery_possible": true
+          }
+        ],
+        "deterministic_cancellation": {
+          "after_size": 4096,
+          "applied": 4096,
+          "authoring_generation": 1,
+          "backend": "CyberNativeCellWorld",
+          "before_size": 4096,
+          "cells_size": 12288,
+          "changed": 4096,
+          "checked": 16384,
+          "elapsed_usec": 25504,
+          "generation": 1,
+          "kind": "edit",
+          "maximum_slice_usec": 6305,
+          "observed_generation": 1,
+          "operation_id": 1,
+          "reason": "Operation cancelled.",
+          "recovery_possible": true,
+          "requested_cells": 16384,
+          "revision": 4098,
+          "slices": 6,
+          "status": "partial",
+          "termination": "cancelled",
+          "tick": 0
+        }
+      },
+      {
+        "label": "paint-native-4",
+        "status": "PASS",
+        "checks": 138,
+        "max_fps": null,
+        "elapsed_seconds": 18.46185883599992,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "3d242b92d5bb14f2436f3ea319598b990b8ff632cb0c47a1a441a098671148e5",
+        "workers": 4,
+        "stop_receipts": [
+          {
+            "status": "completed",
+            "termination": "completed",
+            "applied": 16384,
+            "requested_cells": 16384,
+            "recovery_possible": true
+          }
+        ],
+        "deterministic_cancellation": {
+          "after_size": 4096,
+          "applied": 4096,
+          "authoring_generation": 1,
+          "backend": "CyberNativeCellWorld",
+          "before_size": 4096,
+          "cells_size": 12288,
+          "changed": 4096,
+          "checked": 16384,
+          "elapsed_usec": 24181,
+          "generation": 1,
+          "kind": "edit",
+          "maximum_slice_usec": 6208,
+          "observed_generation": 1,
+          "operation_id": 1,
+          "reason": "Operation cancelled.",
+          "recovery_possible": true,
+          "requested_cells": 16384,
+          "revision": 4098,
+          "slices": 6,
+          "status": "partial",
+          "termination": "cancelled",
+          "tick": 0
+        }
+      },
+      {
+        "label": "test_material_lab_diagnostics",
+        "status": "PASS",
+        "checks": 200,
+        "max_fps": null,
+        "elapsed_seconds": 4.63586326199993,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "0085879c32ce5714f5139405209658ac9faf7a184d1feb0b943a95ad3904f155"
+      },
+      {
+        "label": "test_material_lab_world",
+        "status": "PASS",
+        "checks": 209,
+        "max_fps": null,
+        "elapsed_seconds": 96.99484455900006,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "2582de812b2b46df9d2bc102c1493f11ec7d4b3db8c6534ba3ec5e300f29d01e"
+      },
+      {
+        "label": "test_paint_editor_shapes",
+        "status": "PASS",
+        "checks": 166,
+        "max_fps": null,
+        "elapsed_seconds": 2.202338763999933,
+        "returncode": 0,
+        "natural_completion": true,
+        "timed_out": false,
+        "log_sha256": "783f1c18396641b34d2ec501da5fc9d4430c78ffd082800e96649c0b162b6e94"
+      }
+    ],
+    "userdata_archive_count": 15,
+    "all_userdata_archive_digests_verified": true,
+    "gallery": {
+      "checks": 949,
+      "landscapes": 10,
+      "grown_frames": 10,
+      "before_frames": 10,
+      "all_frame_digests_verified": true,
+      "display": "X11",
+      "native_backend": true,
+      "physical_owner_acceptance": false
+    },
+    "recipes": {
+      "checks": 2484,
+      "failures": [],
+      "ok": true
+    },
+    "owner_physical_acceptance": "NOT_EVALUATED",
+    "complete_runner_receipt_sha256": "e49b128ed6e009a0ac926f1916f70ff41b6e4837137cce09fd4168c6b9ff148e",
+    "complete_results_sha256": "35d12b8aafe0297310022f8ec2df6e7aa5d4cc65633aa6a28193fc6245000dac",
+    "graphical_readback_sha256": "59de6c0137b1d017fd18d39c7a0aa44acab35c03beb2fcce959cae0dd6d2610b",
+    "scope": "Required hosted source-matched graphical and catalogue consumers; compatibility fixtures are not performance qualification.",
+    "independent_review_sha256": "06a8dc3d59edc6913761d3e167842803b523153fddd73ae6c7965c31088f156d"
+  },
+  "final_documentation": {
+    "workflow_run": 46570109710,
+    "job": 142378868025,
+    "status": "PASS",
+    "trigger_head": "b40ed58eab69654ae8f977d2833c9e1729be5eb5",
+    "checkout_commit": "c0e295395a3784023d3c180ce124353dcc40c462",
+    "checkout_kind": "GitHub pull-request merge",
+    "base_branch": "integration/material-renaissance-002",
+    "observed_live_base": "6df788283e98d18387032015e60dbcfba8e381a3",
+    "aggregate_tests": 338,
+    "aggregate_elapsed_seconds": 748.51,
+    "parity_artifact": 15449464480,
+    "parity_artifact_sha256": "a5a7dce64a5cf2f26ddcec696201545594d9680ff2a5324826da05aa414d3bfe",
+    "original_job_log_sha256": "2c5da8b4d2d717b917143ffbe0ca79e1c6d49a6e2c1487f05d0e2ab7deddbacc",
+    "source_guard_authenticated_inputs": 41,
+    "parity_report_source_field_scope": "Historical BASELINE field defined by the parity tool; not execution checkout identity.",
+    "checkout_provenance": {
+      "schema": "megaflora-docs-merge-custody-v1",
+      "workflow_run": 46570109710,
+      "job": 142378868025,
+      "workflow_head": "b40ed58eab69654ae8f977d2833c9e1729be5eb5",
+      "actual_checkout": "c0e295395a3784023d3c180ce124353dcc40c462",
+      "checkout_tree": "66b253d0b354004897445640f754c78e4663901f",
+      "parents": [
+        "6df788283e98d18387032015e60dbcfba8e381a3",
+        "b40ed58eab69654ae8f977d2833c9e1729be5eb5"
+      ],
+      "base": "6df788283e98d18387032015e60dbcfba8e381a3",
+      "protected_runtime_source": "3fe916bd53f6bb1dd14254d8f9583be878498e06",
+      "protected_input_count": 41,
+      "all_head_merge_and_pins_equal": true,
+      "protected_inputs_lf_sha256": {
+        "docs/reference/liquid-policy-wire-vectors.json": "8cd4582fa9a2f36838cc3ffdeba8fb8dd449b0bf125d50b5b941e87095042e4a",
+        "docs/reference/liquid-run-receipt-vectors.json": "5c07d0fe8d79bcbfbc76bfc3b7675926ebc3860cb3a062147559e4487cb6c0a8",
+        "docs/reference/liquid-solver-capability-matrix.json": "4982f8058cc36b18d20ce55b7c39da904c392e87af35c6c8ec55f8533fc8ab89",
+        "docs/reference/water-normalization-vectors.json": "ec6541c726b534a016dba5fd9d5eb22bf2a2ff07d9da9ed4ca802fbb9f1d8c17",
+        "godot/scripts/cell_world.gd": "930673e6f89d994ed6d1e1700384866278c64912f106bcf254c75aba6cfd7fdc",
+        "godot/scripts/interaction_policy.gd": "7f5da5e4f7f850c6899d1208a7d4d4ac1b53aa8fe63703970b6c2cbb3ee9bd47",
+        "godot/scripts/material_appearance_lut.gd": "8041dfc96051b683c511a04e7f7c483220e08bc113f19d923a1b428639cda2c2",
+        "godot/scripts/transport_profiles.gd": "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21",
+        "godot/shaders/material_palette.gdshader": "94609ee65d43013daac1e2fdee7112c2c36fafb706c6d8cdba615eed76a76fd0",
+        "materials/catalogue/catalogue.json": "061841b962bc01b2c454014f678c1975bf6d18e92da254d901377ba038744c4c",
+        "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+        "native/include/cybersand/liquid_policy_catalogue.hpp": "3c40a44516e4edb890d5df9aa2a6fe7cde40ceb02fc41ee5b261ef16e4591e48",
+        "native/include/cybersand/liquid_solver_policy.hpp": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+        "native/include/cybersand/material.hpp": "5f0de8fa930ff70fc5fd8bf80c35156b23657ae4ba5fd123e2e90f61e53b24f3",
+        "native/include/cybersand/material_appearance.hpp": "e5c3da57b36e51a97c23324d549a0c0cef5f66ec1306db31d6e8e2c7ae3df697",
+        "native/include/cybersand/material_audition.hpp": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3",
+        "native/include/cybersand/material_capabilities.hpp": "d08f9d3da90bd2e9dbf903ee6409264aa3bad0f4d2ffdcd89587541be5e3aef4",
+        "native/include/cybersand/material_rules.hpp": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+        "native/include/cybersand/megaflora.hpp": "2e6ead9d3e929c9b68c72321af65fd7e8a26d397d912c68f11ea4e8d523dad33",
+        "native/include/cybersand/megaflora_colonies.hpp": "ed561c221bbeb0773adf618333620b81b61c6fdea5463887074ce8971fc99153",
+        "native/include/cybersand/megaflora_fungal.hpp": "67d751363274e44e67df482e9ca396613139b503c783b1dc2005ec3d1e1b87a0",
+        "native/include/cybersand/megaflora_woody.hpp": "cbd186948d80dcaaf694792123685a07fe53d3b89543d2595b92f5fd3038568b",
+        "native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+        "native/include/cybersand/quantity_ledger.hpp": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+        "native/include/cybersand/transport_policy.hpp": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+        "native/include/cybersand/water_experiment_policy.hpp": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+        "native/src/material_renaissance002_artistic.inc": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a",
+        "native/src/material_renaissance002_living.inc": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+        "native/src/material_renaissance_exotic.inc": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8",
+        "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+        "native/src/world.cpp": "8852947a8894a3df5c09807229a45bdf03e7d2c6ee46bee33641c6538c1cdcb6",
+        "native/src/world_inertial.inc": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491",
+        "native/src/world_living_kernels.inc": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a",
+        "native/src/world_megaflora.inc": "1507b42b0895e0e016a3553f2f2457a4da89112d819b0e054f9c4e2823f07a1d",
+        "native/src/world_pressure.inc": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+        "native/src/world_quantity.inc": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+        "tools/lcb/derive_capability_matrix.py": "8ccea6c3bca94116e1714fd4a2ae0b3bbef046e604c4ffe734bca46c54b5d5ea",
+        "tools/lcb/native_policy_artifacts.py": "1eba32bb3e3e80a4d6cb62219287421abee454b32865cde183bd2d451523c230",
+        "tools/lcb/policy_contract.py": "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
+        "tools/material_catalogue/compiler.py": "8b4763eac3cc8d6de1f45a2d965dc3f181b0683ad3dab91201222f11e413d9ba",
+        "tools/material_catalogue/native_capabilities.py": "18d4853268653a6fb5cb1e86e275c5e1276c0bd34ca9677bd7aeb8076bbefdaf"
+      },
+      "changed_file_count": 76,
+      "changed_paths": [
+        ".github/material-renaissance-002-run.json",
+        "docs/operations/material-renaissance-002/artistic-lab.md",
+        "docs/operations/material-renaissance-002/crystal-valve-experiment.md",
+        "docs/operations/material-renaissance-002/evidence/76d-art-retained-runtime-refusal-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d-linux-ramcache-independent-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d-native-independent-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d-native-saved-policy-reference.json",
+        "docs/operations/material-renaissance-002/evidence/76d-windows-build-independent-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d-windows-living-continuation-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d-windows-owner-independent-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d8433-artistic-native-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d8433-linux-gallery-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d8433-windows-gallery-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d8433f-gallery-independent-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d8433f-hosted-guard-replay.json",
+        "docs/operations/material-renaissance-002/evidence/76d8433f-linux-guard-replay.json",
+        "docs/operations/material-renaissance-002/evidence/76d8433f-performance-independent-review.json",
+        "docs/operations/material-renaissance-002/evidence/76d8433f-receipt-audit-independent-review.json",
+        "docs/operations/material-renaissance-002/evidence/artistic-closing-delivery.json",
+        "docs/operations/material-renaissance-002/evidence/closing-documentation-registration-failure.json",
+        "docs/operations/material-renaissance-002/evidence/crystal-valve-delivery.json",
+        "docs/operations/material-renaissance-002/evidence/crystal-valve-independent-observations.json",
+        "docs/operations/material-renaissance-002/evidence/crystal-valve-native-frames.json",
+        "docs/operations/material-renaissance-002/evidence/crystal-valve-owner-zip.json",
+        "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-seeded-0000-native.png",
+        "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-seeded-1024-native.png",
+        "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-unseeded-1024-native.png",
+        "docs/operations/material-renaissance-002/evidence/f0b-art-cancelled-review.json",
+        "docs/operations/material-renaissance-002/evidence/f0b-native-independent-review.json",
+        "docs/operations/material-renaissance-002/evidence/f0b331c7-performance-independent-review.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-76d8433f/campaign-manifest.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-76d8433f/gallery/campaign/registration.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-76d8433f/gallery/campaign/runs.jsonl",
+        "docs/operations/material-renaissance-002/evidence/hosted-76d8433f/gallery/campaign/summary.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-76d8433f/gallery/execution-context.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-76d8433f/registered/performance.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-76d8433f/registered/performance.runs.jsonl",
+        "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/campaign-manifest.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/gallery/campaign/registration.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/gallery/campaign/runs.jsonl",
+        "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/gallery/campaign/summary.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/gallery/execution-context.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/registered/performance.json",
+        "docs/operations/material-renaissance-002/evidence/hosted-f0b331c7/registered/performance.runs.jsonl",
+        "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-crystal-garden-before.png",
+        "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-crystal-garden.png",
+        "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-foam-foundry-before.png",
+        "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-foam-foundry.png",
+        "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-remembering-arbor-before.png",
+        "docs/operations/material-renaissance-002/evidence/linux-76d8433-mr002-remembering-arbor.png",
+        "docs/operations/material-renaissance-002/evidence/mr002-crystal-valve-authored-starts-1c4ca4.zip",
+        "docs/operations/material-renaissance-002/evidence/orchard-before-after.png",
+        "docs/operations/material-renaissance-002/evidence/orchard-bound-refinement.json",
+        "docs/operations/material-renaissance-002/evidence/orchard-original-linux-failure.json",
+        "docs/operations/material-renaissance-002/evidence/receipt-guard-tests.json",
+        "docs/operations/material-renaissance-002/evidence/saved-start-policy-scope-review.json",
+        "docs/operations/material-renaissance-002/evidence/windows-76d8433-mr002-remembering-arbor-before.png",
+        "docs/operations/material-renaissance-002/evidence/windows-76d8433-mr002-remembering-arbor.png",
+        "docs/operations/material-renaissance-002/experimental-ledger.md",
+        "docs/operations/material-renaissance-002/gallery-costs.md",
+        "docs/operations/material-renaissance-002/living-lab.md",
+        "docs/operations/material-renaissance-002/mission.md",
+        "docs/operations/material-renaissance-002/owner-evaluation.md",
+        "docs/operations/material-renaissance-002/performance-closure.md",
+        "docs/operations/material-renaissance-002/qualification-closure.md",
+        "docs/reference/retrieval-corpus.json",
+        "fixtures/material_renaissance002/artistic/crystal-valve/README.md",
+        "fixtures/material_renaissance002/artistic/crystal-valve/setup-validation.json",
+        "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-presealed.json",
+        "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-seeded.json",
+        "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-unseeded.json",
+        "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-seeded.json",
+        "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-unseeded.json",
+        "godot/data/material_renaissance002/artistic/mr002-capillary-orchard.json",
+        "tools/material_renaissance_002/qualification.py",
+        "tools/material_renaissance_002/test_delivery.py"
+      ],
+      "changed_native_tool_godot_files": [
+        {
+          "path": "godot/data/material_renaissance002/artistic/mr002-capillary-orchard.json",
+          "head_bytes": 56810,
+          "merge_bytes": 31178,
+          "head_sha256": "891c74aa6f580cd76a9f50cafc27f573c148ba73865fb66fdddab0bcfe3c42d6",
+          "merge_sha256": "3755656160a1abc152635b41ea1fe73099d8825e346e999393949dae92dc8d4d",
+          "is_guard_input": false
+        },
+        {
+          "path": "tools/material_renaissance_002/qualification.py",
+          "head_bytes": 34918,
+          "merge_bytes": 36483,
+          "head_sha256": "c6ab754c6fe8ffc7eaa7600548c4ce395ef64219a4fadb1a77070d345fa1fe6e",
+          "merge_sha256": "92c9fb8ef0e91620358a1110d88d452c592b7b2031e17e964b79a408c0a41c8e",
+          "is_guard_input": false
+        },
+        {
+          "path": "tools/material_renaissance_002/test_delivery.py",
+          "head_bytes": 24673,
+          "merge_bytes": 30692,
+          "head_sha256": "e5ad8e12d039ae2f1236d6893a7c988984eab70c6bf447062a94e7c41733a36e",
+          "merge_sha256": "cae24b61ddd43d0a2453d847692390df93b3149e0223c75f4a11d91c29cbf73c",
+          "is_guard_input": false
+        }
+      ],
+      "compiled_parity_inputs_and_tools_compared": 8,
+      "compiled_parity_input_and_tool_mismatches_vs_head": [],
+      "historical_report_source_commit_field": "0fd4af5987e77db4da3e37c757cf2c0917ae9e15"
+    },
+    "checkout_provenance_sha256": "30e6379a79564ffe82b3ce626573f9f67abdc4564b602fcb890f71e1adb7ec16"
+  },
+  "predecessor_sparse_rest": {
+    "observed_percent": 94.3084,
+    "required_percent": 95,
+    "status": "UNCHANGED FAILURE"
+  },
+  "native_images": {
+    "source": "b40ed58eab69654ae8f977d2833c9e1729be5eb5",
+    "artifact": 15451055241,
+    "images": [
+      {
+        "artifact_member": "scale/forest-2048x1024/tick-2048.png",
+        "sha256": "0366a570e3561b3e4b0030f3fc671bad13ed60623f98537a6d1d0ffeb8ddd611",
+        "identical_to_primary_runtime_image": true
+      },
+      {
+        "artifact_member": "scale/wide-forest-8192x1024/tick-2048.png",
+        "sha256": "d314584af40ed7fb6ccecd7722b6aba0d27fc6fa1b5be4c57aee02e0b4bba7cf",
+        "identical_to_primary_runtime_image": true
+      },
+      {
+        "artifact_member": "scale/rested-cut-recovery-2048x1024/tick-16384.png",
+        "sha256": "f2d3a754e13e49a754e94d0f7265c0a4fb4eddd995291fdf508320e382717a62",
+        "identical_to_primary_runtime_image": true
+      },
+      {
+        "artifact_member": "test_megaflora_fungal/myco-soil-2048.png",
+        "sha256": "af1e618128215058fb31e9639246d44899c8b4c6d5d1b81733b241fff4a95711",
+        "identical_to_primary_runtime_image": true
+      }
+    ]
+  },
+  "app_0902": {
+    "source": "0902d9e86d05b1faadd399a7e6b628f8d0e76027",
+    "run": 46567907053,
+    "job": 142371418322,
+    "artifact": 15449902605,
+    "artifact_sha256": "113c1fce6a472aac21ff1825977cc0632c6e915791bb9e8388fa06c25c4d1e4d",
+    "complete": true,
+    "source_unchanged": true,
+    "started_utc": "2026-12-01T03:35:07.757725+00:00",
+    "ended_utc": "2026-12-01T03:45:39.804330+00:00",
+    "passed": 15,
+    "failed": 3,
+    "failures": [
+      {
+        "label": "material_renaissance_test",
+        "assertion_lines": [
+          "ERROR: ART_UNDO ordinary native PAINT exposes all166 valid slots, including eraser"
+        ]
+      },
+      {
+        "label": "material_renaissance_002_test",
+        "assertion_lines": [
+          "ERROR: ART_UNDO all six laboratory IDs admitted by actual PAINT owner"
+        ]
+      },
+      {
+        "label": "test_material_audition_profile",
+        "assertion_lines": [
+          "ERROR: MAT_AUDITION_PROFILE: demo construction stays finite and bounded: mr002-capillary-orchard"
+        ]
+      }
+    ]
+  },
+  "native_visual_review": {
+    "reviewed": [
+      "forest-2048.png",
+      "rested-cut-recovery.png",
+      "myco-soil-2048.png",
+      "wide-forest-8192.png"
+    ],
+    "source": "b40ed58eab69654ae8f977d2833c9e1729be5eb5",
+    "observations": {
+      "forest": "Distinct woody forms, roots and ground cover; open mixed plantation, not closed canopy.",
+      "cut_recovery": "Dead upper wood remains among surviving or regrown lower tissue. Damage wakeup and eventual rest do not imply restoration of the original canopy or rigid-body collapse.",
+      "myco": "Distributed fruiting origins over a continuous soil network.",
+      "wide_forest": "The repeated native stress planting has recognizable tree/understory structure across the full width; this is a benchmark plantation layout, not a naturally generated ecosystem."
+    }
+  },
+  "quantitative_graphical_performance_source": "docs/operations/megaflora/cloud-app-evidence.json",
+  "application_visual_review": {
+    "source": "b40ed58eab69654ae8f977d2833c9e1729be5eb5",
+    "artifact": 15451715484,
+    "images": [
+      {
+        "artifact_member": "graphical/megaflora-forest-succession.png",
+        "retained_path": "docs/operations/megaflora/images/app-mixed-woodland-final.png",
+        "sha256": "89103731cddfac9685b6aec6509a73b7dd9e2f9995b2d4b421352cd830140e9f",
+        "observed_tick": 4099,
+        "native_revision": 4653,
+        "uploaded_revision": 4653,
+        "generation": 6,
+        "observation": "Current Mixed woodland label. Open mixed grove with broad crowns, conifers, tall sparse spires and grass understory."
+      },
+      {
+        "artifact_member": "graphical/megaflora-kelp-forest.png",
+        "sha256": "bf2b3e306702009130e45f896a78ebda3630a3df676ae9a92f744cc7ccc81e63",
+        "observed_tick": 2050,
+        "observation": "Stream-fed kelp: green stipes and fronds around retained blue Water columns; shallow and filled-pool controls remain limited."
+      },
+      {
+        "artifact_member": "graphical/megaflora-fungal-cavern.png",
+        "sha256": "acc323fe8180fc224de1f405bf4cc42a7dbe9a52fe03305944f4b57876c7ca92",
+        "observed_tick": 2048,
+        "observation": "Broad pink fruiting roofs and vertical supports over shelf-spanning growth."
+      },
+      {
+        "artifact_member": "graphical/megaflora-alien-garden.png",
+        "sha256": "70ef343bb4b44e6f5203d61f4e1c75925c42ab059690ad428b2ab34639dda16e",
+        "observed_tick": 512,
+        "observation": "Sparse, differentiated lattice, fan, weave, lantern and fungal forms."
+      }
+    ],
+    "additional_review": "Burn nursery help now identifies the beds' different Water habitats. Floating Fern help explicitly states stationary tissue and no current-driven drift.",
+    "independent_review": true,
+    "image_editing": false
+  },
+  "retained_documentation_failure": {
+    "source": "0902d9e86d05b1faadd399a7e6b628f8d0e76027",
+    "workflow_run": 46567907054,
+    "job": 142371418657,
+    "status": "FAILED",
+    "aggregate_tests": 338,
+    "errors": 1,
+    "original_log_sha256": "f5a3dcfb81fd4135fb66d7b7e389a29245c0994c762e79303e44e2db6d7a7d9c",
+    "cause": "Process-owner test helper read /proc stat after the process vanished between existence check and read.",
+    "correction": "Catch FileNotFoundError only around that helper read; preserve other failures and the non-/proc fallback. No production process-owner change."
+  },
+  "scope": {
+    "native_application_checkout": "Implementation head b40ed58eab69654ae8f977d2833c9e1729be5eb5.",
+    "documentation_checkout": "Separate PR merge c0e295395a3784023d3c180ce124353dcc40c462 with newer Material Renaissance base 6df788283e98d18387032015e60dbcfba8e381a3.",
+    "production_flora": "All 41 protected inputs and all 95 production native inputs retain the admitted 3fe916bd runtime.",
+    "delivery": "This receipt and its accompanying documentation/image are a later evidence-only change; they do not reattribute the original runs to their own commit.",
+    "owner_physical_evaluation": "Unavailable for this cloud-only mission.",
+    "limitations": [
+      "The predecessor sparse-rest gate remains failed.",
+      "No newly registered performance improvement.",
+      "Native benchmark content fingerprints are distinct from the separately tested physical-state hash API.",
+      "GUI Save start/reopen does not serialize a grown physical simulation.",
+      "No force-driven crushing, coherent branch physics, hydraulic erosion, botanical flood mortality or autonomous species succession is qualified.",
+      "Native exact physical continuation is unsupported with Wave Flow enabled or behavior-changing material audition. The pictured default Workbench uses Wave Flow; its Save start and Flatten operations are not that continuation API."
+    ]
+  },
+  "evidence_only_local_checks": {
+    "whitespace": "PASS",
+    "json_and_case_count": "PASS",
+    "retained_current_image_hash": "PASS",
+    "runtime_test_tool_workflow_delta_from_b40": "NONE",
+    "retrieval": {
+      "original_questions": 33,
+      "canonical_hits_at_k": 31,
+      "challenges": 167,
+      "challenge_canonical_hits_at_k": 164,
+      "scope": "Lexical route evaluation, not independent answer correctness."
+    },
+    "full_documentation": {
+      "status": "FAILED_MISSING_CHECKOUT_INPUTS",
+      "cause": "The intentionally sparse local checkout omits historical audits, retained images, companion workspace provenance/development files and the third-party lock. Documentation, M11 and repository commands therefore report missing inputs.",
+      "scope": "Not a source-matched final documentation pass. The separately recorded full hosted b40 documentation-merge pass remains authoritative; normal hosted CI is triggered by the later evidence-only publication."
+    }
+  }
+}
