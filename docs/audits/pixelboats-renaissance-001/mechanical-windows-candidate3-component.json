@@ -1,0 +1,94 @@
+{
+  "schema": "cybersand-pixelboats-windows-mechanical-component-v1",
+  "recorded_utc_date": "2026-12-01",
+  "workflow_run": 46543538823,
+  "job_id": 142294327868,
+  "artifact_id": 15442995762,
+  "artifact_sha256": "1d64acc985ac429a408f6f3740409548cc7b091b314609874d05a5e2e6a0f702",
+  "source_commit": "fb608a49e20fed1cc51f382b7a360f9c97a534c5",
+  "native_sha256": "2626f588866cba8e7784c77f1e88e2feb56663913afd466b95fe7f38b98d0870",
+  "report_sha256": "0b7f5aab56a4c5bba50789f60e94ab77dd3af7ec1c53a95878c208f106b2ec18",
+  "overall_status": "failed",
+  "component_cases": [
+    {
+      "name": "test_pixelboats_hydromechanics",
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 23.635,
+      "log_sha256": "8a119c846956d89833dc45cf37143292753b9cf055ac95e1a277f0409e51f0a2",
+      "diagnostic_error": false,
+      "checks": 123,
+      "failures": 0,
+      "semantic_steps": null
+    },
+    {
+      "name": "test_pixelboats_renaissance_mechanics",
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 50.21,
+      "log_sha256": "6034552aad2bcdbabfde659767e8d14101c8091b40cd428113918f61bbd4be24",
+      "diagnostic_error": false,
+      "checks": 435,
+      "failures": 0,
+      "semantic_steps": 7679,
+      "compound": {
+        "semantic_steps": 1800,
+        "duration_seconds": 30,
+        "initial_body_count": 5,
+        "final_body_count": 5,
+        "initial_joints": 6,
+        "final_joints": 2
+      },
+      "step_timing_us": {
+        "count": 7559,
+        "maximum": 11744,
+        "p50": 5535,
+        "p95": 6771
+      }
+    },
+    {
+      "name": "test_pixelboats_cruise",
+      "status": "passed",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 42.874,
+      "log_sha256": "01a543373215bcbcc6b881e6c77c55e40badfebb53bfd87b16b68509f1b1041a",
+      "diagnostic_error": false,
+      "checks": 37,
+      "failures": 0,
+      "semantic_steps": 5040,
+      "trials": [
+        {
+          "trial": "normal_W",
+          "steps": 1500,
+          "steady_progress_speed": 23.7856994628906,
+          "steady_vx_p10": 21.619945526123,
+          "steady_vx_p50": 24.6247425079346,
+          "steady_vx_p90": 25.4029426574707,
+          "steady_mean_propulsor_wetness": 0.952929920116194
+        },
+        {
+          "trial": "principal_pilot_60Hz",
+          "steps": 1500,
+          "steady_progress_speed": 26.3971374511719,
+          "steady_vx_p10": 24.4203758239746,
+          "steady_vx_p50": 26.3408145904541,
+          "steady_vx_p90": 29.1956233978271,
+          "steady_mean_propulsor_wetness": 0.963675744371823
+        },
+        {
+          "trial": "principal_pilot_15Hz",
+          "steps": 1500,
+          "steady_progress_speed": 26.293189239502,
+          "steady_vx_p10": 24.047384262085,
+          "steady_vx_p50": 26.1726722717285,
+          "steady_vx_p90": 29.58323097229,
+          "steady_mean_propulsor_wetness": 0.967697530864198
+        }
+      ]
+    }
+  ],
+  "scope": "Verified component results from the original completed GitHub-hosted Windows source campaign. Archive digest and all three original process-log hashes matched the qualification report; each process exited naturally with code0 and no runtime diagnostics. Overall campaign failed other cases. This is neither an extracted-package pass nor owner-hardware or rendered-throughput qualification."
+}

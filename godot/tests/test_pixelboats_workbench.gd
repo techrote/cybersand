@@ -304,12 +304,46 @@ func _physics_lab() -> bool:
 	host.test_focus = true
 	lab.open()
 	lab.preset.select(5)
+	var original_kick := float(rig.pixelboat_state().parameters.kick_impulse)
+	lab.fields.kick_impulse.value = original_kick+7.0
 	lab.start_experiment()
 	if not await phase("Lab ballast redistribution",280): return false
 	var redistributed: Dictionary = rig.pixelboat_state()
 	check(float(redistributed.hull_mass)>mass_before+1.0 and float(redistributed.parameters.trim)<-0.8,
 		"Lab ballast schedule changes actual inertial mass and longitudinal mass distribution")
+	lab.refresh(host.tower_context)
+	check(is_equal_approx(float(lab.fields.ballast.value),float(redistributed.parameters.ballast))
+		and is_equal_approx(float(lab.fields.trim.value),float(redistributed.parameters.trim)),
+		"accepted experiment ballast and trim appear in untouched parameter editors")
+	check(is_equal_approx(float(lab.fields.kick_impulse.value),original_kick+7.0)
+		and is_equal_approx(float(rig.pixelboat_state().parameters.kick_impulse),original_kick),
+		"passive parameter refresh preserves an unapplied numeric draft without applying it")
+	var pump_editor: LineEdit = lab.fields.pump_multiplier.get_line_edit()
+	pump_editor.grab_focus()
+	pump_editor.text = "3."
+	lab.refresh(host.tower_context)
+	check(pump_editor.text=="3." and is_equal_approx(float(rig.pixelboat_state().parameters.pump_multiplier),2.8),
+		"focused incomplete parameter text is neither overwritten nor applied")
+	pump_editor.release_focus()
+	lab.fields.pump_multiplier.set_value_no_signal(float(redistributed.parameters.pump_multiplier))
 	lab.stop_experiment()
+	lab.refresh(host.tower_context)
+	check(not lab.experiment_active and not lab.laboratory.is_running()
+		and lab.status.text.to_lower().contains("stopped"),
+		"Stop reports the actual stopped experiment state")
+	check(is_equal_approx(float(lab.fields.ballast.value),float(redistributed.parameters.ballast))
+		and is_equal_approx(float(lab.fields.trim.value),float(redistributed.parameters.trim))
+		and is_equal_approx(float(lab.fields.kick_impulse.value),original_kick+7.0),
+		"stopping retains current accepted settings and the unapplied draft")
+	lab.apply_fields()
+	if not await phase("Lab visible settings reapply",2): return false
+	var reapplied: Dictionary = rig.pixelboat_state()
+	check(is_equal_approx(float(reapplied.hull_mass),float(redistributed.hull_mass))
+		and is_equal_approx(float(reapplied.parameters.ballast),float(redistributed.parameters.ballast))
+		and is_equal_approx(float(reapplied.parameters.trim),float(redistributed.parameters.trim)),
+		"applying displayed settings after an experiment cannot revert its loading")
+	check(is_equal_approx(float(reapplied.parameters.kick_impulse),original_kick+7.0),
+		"only explicit Apply commits the preserved draft")
 	lab.refresh(host.tower_context)
 	var report: Dictionary = lab._last_report
 	check(int(report.get("body_count",0))==5 and int(report.get("collision_shapes",0))>=10 and int(report.get("joint_count",0))==8,

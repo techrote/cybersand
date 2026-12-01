@@ -1,0 +1,133 @@
+{
+  "schema": "pixelboats-candidate6-integration-v1",
+  "mission": "PIXELBOATS-RENAISSANCE-001",
+  "created_utc": "2026-12-01T02:19:00Z",
+  "base_commit": "c01e5b57193c87608dea96ecaa57b60e2fc2cd4f",
+  "disposition": "Draft/HOLD. Fresh pinned source and extracted-package qualification pending; physical owner Windows evaluation required.",
+  "changes": [
+    {
+      "path": "godot/scripts/pixelboats_lab_panel.gd",
+      "blob": "2f6c716e4c24c4e0c51f59093c7641b633c46d89",
+      "reason": "Actual candidate-four Lab image showed stopped experiment labelled Running and accepted ballast/trim absent from editors. Passive synchronization now refreshes untouched controls, preserves unapplied drafts and focused text/open dropdowns, and reports Stop truthfully. It does not apply parameters."
+    },
+    {
+      "path": "godot/tests/test_pixelboats_workbench.gd",
+      "blob": "f61a646657e2ac834a587454ebe685f0a5e7c547",
+      "reason": "Seven additional actual-runtime UI assertions cover accepted ballast/trim, numeric drafts, focused incomplete text, stopped status, and explicit Apply preserving loading while committing the intended draft."
+    }
+  ],
+  "review": {
+    "authors": [
+      "Subagent C flooding/lab"
+    ],
+    "independent_source_reviewers": [
+      "Subagent B hydromechanics",
+      "Principal commander"
+    ],
+    "local_pinned_engine_parse": "Updated full Workbench fixture parsed with official Godot 4.7; popup guard is the only subsequent two-line panel addition. Full graphical execution remains a fresh CI gate.",
+    "runtime_native_changes_from_base": false,
+    "qualification_assertions_removed": false
+  },
+  "candidate4": {
+    "source": "563142590f82148544493495420bd9a4d4e27981",
+    "run": 46549307404,
+    "overall_application_result": "FAIL on both platforms: only compact/principal strict paused native checkpoint identity. No evaluator sealed.",
+    "linux": {
+      "physical_coast": {
+        "passed": true,
+        "checks": 68129,
+        "native_ticks": 16996,
+        "physical_ticks": 16997,
+        "wall_seconds": 1431.525,
+        "furthest_x": 7984.1221,
+        "actual_forward_64_cell_crossings": 122
+      },
+      "principal_graphical": {
+        "passed": true,
+        "checks": 504,
+        "distinct_views": 10,
+        "render_fps": 2.956,
+        "renderer": "Mesa llvmpipe software"
+      },
+      "native_and_sanitizers": "PASS"
+    },
+    "windows": {
+      "source_job": 142319388129,
+      "evidence_artifact": 15443946743,
+      "evidence_zip_sha256": "1427f5318bcc0780bc9e8ae6d659580e3ac0f14473470fc288c599220bcf2a2a",
+      "physical_coast": {
+        "passed": true,
+        "checks": 67997,
+        "native_ticks": 16963,
+        "physical_ticks": 16964,
+        "wall_seconds": 889.152246,
+        "furthest_x": 7984.41650390625,
+        "actual_forward_64_cell_crossings": 122
+      },
+      "principal_graphical": {
+        "passed": true,
+        "checks": 310,
+        "distinct_views": 10,
+        "rendered_frames": 85,
+        "wall_seconds": 28.629769,
+        "render_fps": 2.96893768,
+        "renderer": "ANGLE / Microsoft Basic Render Driver software"
+      },
+      "workbench_checks": 252,
+      "moving_flooding_checks": 47
+    },
+    "boundary": "Headless full-coast rates are not rendered FPS. Graphical witnesses cover ten landmarks and active play, separately from full traversal. No physical owner-hardware qualification."
+  },
+  "candidate5_local_positive_diagnostic": {
+    "source": "c01e5b57193c87608dea96ecaa57b60e2fc2cd4f",
+    "compiler": "GCC 14.2, -O0; diagnostic only, differs from pinned release toolchain",
+    "godot_cpp_source": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "native_sha256": "31c42a239bd1354fcdbc985c3bd25e7c78778815d9cca0b78934d71b25e172d5",
+    "verified_build_wall_seconds": 57.124351,
+    "native_source_hashes_stable_before_after_build": true,
+    "checkpoint": {
+      "passed": true,
+      "checks": 501,
+      "failures": 0,
+      "returncode": 0,
+      "wall_seconds": 44.883711,
+      "log_sha256": "dce9120e6f9d34cfd4493103d58dc8ebbceb614e18783aa57cd6cd041dcacd3b",
+      "paused_publications": 33,
+      "physical_state_counterexamples": 3,
+      "resumed_material_interaction": true
+    },
+    "compact_fresh_process_voyage": {
+      "passed": true,
+      "creator_checks": 30,
+      "reopener_checks": 76,
+      "creator_wall_seconds": 26.232858,
+      "reopener_wall_seconds": 21.099753,
+      "both_returncodes": 0,
+      "engine_errors": [],
+      "saved_native_tick": 333,
+      "exact_native_bytes": 10061768,
+      "bytes_equal": true,
+      "physical_hash_equal": true,
+      "physical_hash": "2530a3392ae739ce",
+      "native_payload_sha256": "3c2691887feb27a94267bc291a3da4700a9b95960c5ada8f7938cda1f95f31cd",
+      "resumed_physical_ticks": 120
+    },
+    "boundary": "Diagnostic proof, not release-runtime attestation. No local principal voyage claim. Fresh pinned Linux/Windows source and actual extracted evaluator remain mandatory."
+  },
+  "release_gate_policy": {
+    "full_source_matrix_unchanged": true,
+    "headless_physical_full_coast_required": true,
+    "separate_actual_principal_graphical_required": true,
+    "compact_and_principal_fresh_process_voyages_required": true,
+    "sealed_evaluator_after_complete_windows_source_only": true,
+    "independent_windows_extraction_required": true,
+    "owner_physical_evaluation_required": true
+  },
+  "evidence_links": [
+    "performance-comparison.md",
+    "candidate4-large-world-linux-ci.json",
+    "candidate4-large-world-windows-ci.json",
+    "mechanical-windows-candidate4-component.json",
+    "paused-checkpoint-wake-fix.json"
+  ]
+}

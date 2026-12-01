@@ -42,6 +42,7 @@ var experiment_action: Dictionary = {}
 var _last_experiment_tick := -1
 var _last_observed_tick := -1
 var _displayed_actor := 0
+var _published_fields: Dictionary = {}
 var _last_report: Dictionary = {}
 var _message := "Live controls affect the selected vessel. Measurements use native cell units."
 var _prior_callback_hz := -1
@@ -215,19 +216,42 @@ func _restore_speed() -> void:
 		_prior_callback_hz = -1
 	if is_instance_valid(speed): speed.select(0)
 
-func _sync_fields() -> void:
+func _may_refresh_field(key: String,current: Variant,focused: bool,force: bool) -> bool:
+	if force: return true
+	if focused: return false
+	if not _published_fields.has(key): return true
+	var previous: Variant = _published_fields[key]
+	if current is float or current is int:
+		return is_equal_approx(float(current),float(previous))
+	return current == previous
+
+func _sync_fields(force: bool = true) -> void:
 	var rig: Variant = _rig()
 	if rig == null or not is_instance_valid(window): return
-	_displayed_actor = owner._first_boat()
+	var selected: int = owner._first_boat()
+	var replace_all: bool = force or _displayed_actor != selected
+	if replace_all: _published_fields.clear()
+	_displayed_actor = selected
 	var state: Dictionary = rig.pixelboat_state()
 	var values: Dictionary = state.get("parameters",state.get("settings",{}))
 	var flood: Dictionary = state.get("flood_settings",{})
 	for key: String in fields:
-		if values.has(key): fields[key].set_value_no_signal(float(values[key]))
-		elif flood.has(key): fields[key].set_value_no_signal(float(flood[key]))
-	anchor_mode.select(1 if str(values.get("anchor_mode","laboratory")) == "physical" else 0)
-	valve.select(clampi(int(flood.get("valve_mask",0)),0,3))
-	bilge.set_pressed_no_signal(bool(flood.get("bilge",false)))
+		if not values.has(key) and not flood.has(key): continue
+		var control: SpinBox = fields[key]
+		if not _may_refresh_field(key,control.value,control.get_line_edit().has_focus(),replace_all): continue
+		control.set_value_no_signal(float(values[key] if values.has(key) else flood[key]))
+		# Store the displayed, possibly quantized value, not the raw runtime
+		# number. Otherwise an untouched rounded control would look like a draft.
+		_published_fields[key] = control.value
+	if _may_refresh_field("anchor_mode",anchor_mode.selected,anchor_mode.has_focus() or anchor_mode.get_popup().visible,replace_all):
+		anchor_mode.select(1 if str(values.get("anchor_mode","laboratory")) == "physical" else 0)
+		_published_fields.anchor_mode = anchor_mode.selected
+	if _may_refresh_field("valve_mask",valve.selected,valve.has_focus() or valve.get_popup().visible,replace_all):
+		valve.select(clampi(int(flood.get("valve_mask",0)),0,3))
+		_published_fields.valve_mask = valve.selected
+	if _may_refresh_field("bilge",bilge.button_pressed,bilge.has_focus(),replace_all):
+		bilge.set_pressed_no_signal(bool(flood.get("bilge",false)))
+		_published_fields.bilge = bilge.button_pressed
 
 func apply_fields() -> void:
 	if owner.wb.busy():
@@ -276,12 +300,16 @@ func _show_preset_help(index: int) -> void:
 	preset.tooltip_text = preset_help.text
 
 func stop_experiment() -> void:
+	var was_active := experiment_active
 	experiment_active = false
 	experiment_action.clear()
 	laboratory.stop()
 	_last_experiment_tick = -1
 	if owner != null and owner.wb != null and owner.wb.host != null:
 		owner.wb.host.cancel_playable_course_input()
+	if was_active:
+		_sync_fields(false)
+		_message = "Experiment stopped; held inputs released. Measurements remain available."
 
 func experimental_action() -> Dictionary:
 	if not experiment_active or owner == null or owner.wb == null: return {}
@@ -324,7 +352,9 @@ func experimental_action() -> Dictionary:
 func refresh(context: Dictionary) -> void:
 	var rig: Variant = _rig()
 	if rig == null or owner == null or owner.wb == null: return
-	if is_instance_valid(window) and _displayed_actor != owner._first_boat(): _sync_fields()
+	if is_instance_valid(window):
+		if _displayed_actor != owner._first_boat(): _sync_fields()
+		elif window.visible: _sync_fields(false)
 	var host: Control = owner.wb.host
 	if not is_instance_valid(overlay):
 		overlay = Overlay.new()

@@ -1,0 +1,259 @@
+{
+  "schema": "pixelboats.mechanical.windows.component.v1",
+  "scope": "Candidate4 Windows source-runtime component evidence. Full campaign failed; this is not final-candidate, packaged-application or physical owner-hardware qualification.",
+  "date_utc": "2026-12-01",
+  "source_commit": "563142590f82148544493495420bd9a4d4e27981",
+  "workflow_run": 46549307404,
+  "workflow_job": 142319388129,
+  "artifact_id": 15443946743,
+  "archive_sha256": "1427f5318bcc0780bc9e8ae6d659580e3ac0f14473470fc288c599220bcf2a2a",
+  "report_sha256": "a71a8cae6d33feb2a8c725660e3e22defccea5244259b2c0931b0c5abbf43c77",
+  "native_sha256": "77714733482aa442897c20300010e5ace764b11d809516fd756e48d7e533ac81",
+  "custody": "Archive SHA verified after download; all original case log hashes match qualification.json. Every listed passing process completed naturally with exit0 and no diagnostic error.",
+  "overall_status": "failed",
+  "component_cases": [
+    {
+      "name": "test_pixelboats_hydromechanics",
+      "status": "passed",
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "log_sha256": "8a119c846956d89833dc45cf37143292753b9cf055ac95e1a277f0409e51f0a2",
+      "seconds": 12.262,
+      "completion": {
+        "checks": 123,
+        "failures": 0
+      }
+    },
+    {
+      "name": "test_pixelboats_renaissance_mechanics",
+      "status": "passed",
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "log_sha256": "ab775bec88236ade73f9dacd7d9a9d98b71f4bfc9139105513f47870a39981ea",
+      "seconds": 26.306,
+      "completion": {
+        "checks": 435,
+        "failures": 0,
+        "semantic_steps": 7679
+      }
+    },
+    {
+      "name": "test_pixelboats_cruise",
+      "status": "passed",
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "log_sha256": "86c2c69a0d86890ae9876951cd7931f99de9249834971076523a4c6941abc3ff",
+      "seconds": 22.762,
+      "completion": {
+        "checks": 37,
+        "failures": 0,
+        "semantic_steps": 5040
+      }
+    },
+    {
+      "name": "test_pixelboats_large_world_display",
+      "status": "passed",
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "log_sha256": "b20af2d2816177729331d89c0981ac62f5a44f96406a70cc82e8bd96c5de860e",
+      "seconds": 97.94,
+      "completion": {
+        "checks": 310,
+        "failures": [],
+        "physical_ticks": 197,
+        "semantic_ticks": 196,
+        "furthest_x": 228.174392700195,
+        "initial_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "final_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "headless": false,
+        "measured_play_render_fps": 2.96893768161385,
+        "distinct_view_hashes": 10,
+        "offscreen_native_ticks": 11,
+        "offscreen_physical_ticks": 15
+      }
+    },
+    {
+      "name": "test_pixelboats_large_world",
+      "status": "passed",
+      "returncode": 0,
+      "natural_completion": true,
+      "diagnostic_error": false,
+      "log_sha256": "a624464a5cd22c2b06bcbc3ba8dfcc3aac3c198833109147bd92ee5eb973d7b7",
+      "seconds": 897.026,
+      "completion": {
+        "checks": 67997,
+        "failures": [],
+        "physical_ticks": 16964,
+        "semantic_ticks": 16963,
+        "furthest_x": 7984.41650390625,
+        "initial_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "final_counts": {
+          "actors": 1,
+          "bodies": 5,
+          "joints": 8
+        },
+        "headless": true,
+        "semantic_steps_per_second": 19.0777227143168
+      }
+    }
+  ],
+  "mechanics": {
+    "total_semantic_steps": 7679,
+    "simulated_seconds": 127.983333333333,
+    "step_timing_us": {
+      "count": 7559,
+      "maximum": 12201,
+      "p50": 2783,
+      "p95": 3628
+    },
+    "compound": {
+      "duration_seconds": 30,
+      "final_body_count": 5,
+      "final_joints": 2,
+      "initial_body_count": 5,
+      "initial_joints": 6,
+      "semantic_steps": 1800
+    }
+  },
+  "cruise": {
+    "checks": 37,
+    "failures": 0,
+    "passed": true,
+    "pilot_400s_calm_budget_supported": true,
+    "pilot_budget_required": false,
+    "qualification_scope": "Headless calm-water mechanics and input-cadence witness. No rendered throughput or long-world traversal claim.",
+    "semantic_delta": 0.0166666666666667,
+    "semantic_steps": 5040,
+    "settling_steps_per_trial": 180,
+    "source_revision": "563142590f82148544493495420bd9a4d4e27981",
+    "suite": "pixelboats_cruise",
+    "world_height": 256,
+    "world_width": 1024,
+    "trials": [
+      {
+        "cadence_ticks": 1,
+        "calm_400s_budget_supported": true,
+        "elapsed_simulated_seconds": 25,
+        "end": [
+          679.273681640625,
+          96.1436309814453
+        ],
+        "mean_progress_speed": 22.938889465332,
+        "physical_steps": 1500,
+        "start": [
+          105.801445007324,
+          93.4897384643555
+        ],
+        "steady_mean_propulsor_wetness": 0.952929920116194,
+        "steady_progress_speed": 23.7856994628906,
+        "steady_seconds": 20,
+        "steady_vx_p10": 21.619945526123,
+        "steady_vx_p50": 24.6247425079346,
+        "steady_vx_p90": 25.4029426574707,
+        "steps": 1500,
+        "trial": "normal_W"
+      },
+      {
+        "cadence_ticks": 1,
+        "calm_400s_budget_supported": true,
+        "elapsed_simulated_seconds": 25,
+        "end": [
+          746.747924804688,
+          96.4795227050781
+        ],
+        "mean_progress_speed": 25.6378591918945,
+        "physical_steps": 1500,
+        "start": [
+          105.801445007324,
+          93.4897384643555
+        ],
+        "steady_mean_propulsor_wetness": 0.963675744371823,
+        "steady_progress_speed": 26.3971374511719,
+        "steady_seconds": 20,
+        "steady_vx_p10": 24.4203758239746,
+        "steady_vx_p50": 26.3408145904541,
+        "steady_vx_p90": 29.1956233978271,
+        "steps": 1500,
+        "trial": "principal_pilot_60Hz"
+      },
+      {
+        "cadence_ticks": 4,
+        "calm_400s_budget_supported": true,
+        "elapsed_simulated_seconds": 25,
+        "end": [
+          747.486145019531,
+          95.455322265625
+        ],
+        "mean_progress_speed": 25.6673880004883,
+        "physical_steps": 1500,
+        "start": [
+          105.801445007324,
+          93.4897384643555
+        ],
+        "steady_mean_propulsor_wetness": 0.967697530864198,
+        "steady_progress_speed": 26.293189239502,
+        "steady_seconds": 20,
+        "steady_vx_p10": 24.047384262085,
+        "steady_vx_p50": 26.1726722717285,
+        "steady_vx_p90": 29.58323097229,
+        "steps": 1500,
+        "trial": "principal_pilot_15Hz"
+      }
+    ]
+  },
+  "failed_cases": [
+    {
+      "case": "test_pixelboats_voyage",
+      "checks": 75,
+      "failures": [
+        "exact paused native checkpoint state retained"
+      ],
+      "natural_completion": true,
+      "returncode": 1,
+      "log_sha256": "e07aaf48e218215997c6ae6e399c1fc9c557b029cc849b642e36993ef3df1f3c",
+      "saved_extent": [
+        512,
+        512
+      ]
+    },
+    {
+      "case": "test_pixelboats_voyage_principal",
+      "checks": 78,
+      "failures": [
+        "exact paused native checkpoint state retained"
+      ],
+      "natural_completion": true,
+      "returncode": 1,
+      "log_sha256": "2a5ee3de24ea9952f0435835a54c49fa5ad7fd8f49a48a20594eb49ef626ce96",
+      "saved_extent": [
+        8192,
+        1024
+      ]
+    }
+  ],
+  "limits": [
+    "Full route is headless: its reported render_fps must not be used as graphical presentation evidence.",
+    "Separate principal graphical case measured 2.96893768161385 FPS on hosted Windows software rendering, with10 distinct view hashes. This is display correctness, not responsive owner-GPU performance.",
+    "Godot static-byte counters are not total process RSS.",
+    "Mechanics7679semanticsteps span resets; compound1800steps is30simulatedseconds, not a long soak.",
+    "Cruise has3trials with1500drivensteps each, plus180settlingsteps pertrial; steady statistics exclude first5drivenseconds.",
+    "Both fresh-process voyage cases fail only exact paused native checkpoint preservation. Candidate5 changes native paused preparation and must be independently rerun.",
+    "Source passing components do not qualify a sealed or independently extracted Windows evaluator."
+  ]
+}

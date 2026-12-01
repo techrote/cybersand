@@ -1,0 +1,2966 @@
+{
+  "schema": "pixelboats-large-world-windows-ci-v1",
+  "provenance": {
+    "source_revision": "563142590f82148544493495420bd9a4d4e27981",
+    "workflow_run": 46549307404,
+    "job_id": 142319388129,
+    "artifact_id": 15443946743,
+    "native_sha256": "77714733482aa442897c20300010e5ace764b11d809516fd756e48d7e533ac81",
+    "godot": "4.7-stable official",
+    "godot_source_hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "platform": "Windows CI",
+    "rendering_device": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+    "log_url": "https://github.com/techrote/cybersand/actions/runs/46549307404/job/142319388129",
+    "artifact_sha256": "1427f5318bcc0780bc9e8ae6d659580e3ac0f14473470fc288c599220bcf2a2a"
+  },
+  "campaign_disposition": "FAIL: compact and principal sequential voyages retain the known paused native exact-state mismatch. The individual native-canvas, physical-traversal and graphical-display cases below passed. Candidate5 repairs persistence and must qualify independently.",
+  "qualification_boundaries": [
+    "The physical journey uses the actual Main, native cellular World, Rapier actors and ordinary controls in a headless process. It is not a body teleport or raster-only traversal.",
+    "The separate graphical case runs the same principal world with a real display, real controls, bounded actual native/physical steps and ten post-draw camera captures. It deliberately does not claim a full graphical journey.",
+    "The raw route footer render_fps=140 is a headless engine loop counter, not rendered FPS. Do not use it as a presentation measurement.",
+    "The display's measured_play_render_fps is an actual presentation measurement on Microsoft's software rendering device, not the owner's TITAN RTX.",
+    "Native-canvas throughput excludes Rapier and GPU presentation. It uses the real Long Coast recipe and active finite Water forcing, but only128 measured ticks after64 warm-up ticks per canvas.",
+    "Memory fields report Godot static memory or named native components, not process peak RSS. Full external process/GPU memory measurement remains separate.",
+    "No physical owner evaluation or acceptance is claimed."
+  ],
+  "extracted_measurements": {
+    "physical_journey": {
+      "passed": true,
+      "checks": 67997,
+      "extent_height_width": [
+        1024,
+        8192
+      ],
+      "first_x": 168.000549316406,
+      "furthest_x": 7984.41650390625,
+      "destination_x": 7984,
+      "native_semantic_ticks": 16963,
+      "rapier_physical_ticks": 16964,
+      "simulated_seconds": 282.73333333333335,
+      "wall_seconds": 889.152246,
+      "semantic_steps_per_second": 19.0777227143168,
+      "maximum_sampled_crossing_speed": 40.523769571178924,
+      "initial_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "final_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "neutral_rearm_proven": true,
+      "pilot_control_proven": true,
+      "far_edit_receipt_confirmed": true,
+      "recorded_region_entries": 123,
+      "actual_forward_region_transitions": 122,
+      "contiguous_forward_regions": true,
+      "initial_region_entry_is_not_a_crossing": true,
+      "minimum_crossing_horizontal_velocity": 20.2733211517334,
+      "maximum_crossing_horizontal_velocity": 38.6779556274414
+    },
+    "graphical_principal": {
+      "passed": true,
+      "checks": 310,
+      "distinct_landmark_views": 10,
+      "rendered_frames_during_play": 85,
+      "play_wall_seconds": 28.629769,
+      "measured_rendered_frames_per_second": 2.96893768161385,
+      "total_native_ticks": 196,
+      "total_physical_ticks": 197,
+      "offscreen_native_ticks": 11,
+      "offscreen_physical_ticks": 15,
+      "counts_stable": true,
+      "owners_retired": true
+    },
+    "native_principal": {
+      "active_chunks": 21,
+      "authored_construction_usec": 12397,
+      "canvas_id": "long_coast",
+      "cellular_positions": 8388608,
+      "checkpoint_capture_usec": 1487741,
+      "checkpoint_captured_tick": 192,
+      "checkpoint_exact_continuation": true,
+      "checkpoint_file_bytes": 184081212,
+      "checkpoint_native_bytes": 184079314,
+      "checkpoint_read_usec": 98016,
+      "checkpoint_restore_usec": 2436819,
+      "checkpoint_resumed_ticks": 16,
+      "checkpoint_scope": "native World and driver; integrated owner witness covers vessel and UI",
+      "checkpoint_write_usec": 616633,
+      "elapsed_usec": 1229384,
+      "full_refresh_packets": 0,
+      "gpu_texture_transfer_usec": null,
+      "height": 1024,
+      "initial_terrain_full_mask_copies": 1,
+      "local_edit_witnesses": 127,
+      "maximum_dirty_patches": 19,
+      "measured_semantic_ticks": 128,
+      "native_initialization_usec": 1841085,
+      "native_step_max_usec": 11175,
+      "native_step_p50_usec": 9345,
+      "native_step_p95_usec": 10423,
+      "native_step_p99_usec": 11138,
+      "native_workers_observed": 4,
+      "native_workers_requested": 4,
+      "process_peak_rss_bytes": null,
+      "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+      "render_packet_bytes": 14064404,
+      "render_packet_p50_usec": 103,
+      "render_packet_p95_usec": 133,
+      "rendered_frames_per_second": null,
+      "resident_cell_bytes": 108303360,
+      "resident_chunks": 660,
+      "simulation_steps_per_second": 104.117183890469,
+      "warmup_ticks": 64,
+      "water_cells": 886509,
+      "water_quantity": "225278475",
+      "wave_side_storage_bytes": 99145128,
+      "width": 8192,
+      "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+    }
+  },
+  "original_physical_traversal_footer": {
+    "checks": 67997,
+    "crossings": [
+      {
+        "from": -1,
+        "native_tick": 1,
+        "physical_tick": 1,
+        "to": 2,
+        "velocity": [
+          0.0332809910178185,
+          2.31076002120972
+        ],
+        "x": 168.000549316406
+      },
+      {
+        "from": 2,
+        "native_tick": 85,
+        "physical_tick": 85,
+        "to": 3,
+        "velocity": [
+          23.1269493103027,
+          -4.69731473922729
+        ],
+        "x": 192.153411865234
+      },
+      {
+        "from": 3,
+        "native_tick": 227,
+        "physical_tick": 227,
+        "to": 4,
+        "velocity": [
+          27.1106815338135,
+          8.23080062866211
+        ],
+        "x": 256.104675292969
+      },
+      {
+        "from": 4,
+        "native_tick": 369,
+        "physical_tick": 370,
+        "to": 5,
+        "velocity": [
+          33.4727210998535,
+          5.77256155014038
+        ],
+        "x": 320.199859619141
+      },
+      {
+        "from": 5,
+        "native_tick": 510,
+        "physical_tick": 510,
+        "to": 6,
+        "velocity": [
+          27.4743194580078,
+          6.24049806594849
+        ],
+        "x": 384.3232421875
+      },
+      {
+        "from": 6,
+        "native_tick": 650,
+        "physical_tick": 650,
+        "to": 7,
+        "velocity": [
+          26.894380569458,
+          3.09428596496582
+        ],
+        "x": 448.377593994141
+      },
+      {
+        "from": 7,
+        "native_tick": 785,
+        "physical_tick": 785,
+        "to": 8,
+        "velocity": [
+          27.654224395752,
+          5.60437488555908
+        ],
+        "x": 512.420776367188
+      },
+      {
+        "from": 8,
+        "native_tick": 925,
+        "physical_tick": 925,
+        "to": 9,
+        "velocity": [
+          29.934814453125,
+          3.14457368850708
+        ],
+        "x": 576.4716796875
+      },
+      {
+        "from": 9,
+        "native_tick": 1062,
+        "physical_tick": 1063,
+        "to": 10,
+        "velocity": [
+          27.9216766357422,
+          2.07599782943726
+        ],
+        "x": 640.115295410156
+      },
+      {
+        "from": 10,
+        "native_tick": 1198,
+        "physical_tick": 1199,
+        "to": 11,
+        "velocity": [
+          26.5944728851318,
+          -6.60831689834595
+        ],
+        "x": 704.32275390625
+      },
+      {
+        "from": 11,
+        "native_tick": 1334,
+        "physical_tick": 1334,
+        "to": 12,
+        "velocity": [
+          27.9401931762695,
+          -2.81384325027466
+        ],
+        "x": 768.068786621094
+      },
+      {
+        "from": 12,
+        "native_tick": 1470,
+        "physical_tick": 1470,
+        "to": 13,
+        "velocity": [
+          29.0907421112061,
+          5.57586860656738
+        ],
+        "x": 832.368041992188
+      },
+      {
+        "from": 13,
+        "native_tick": 1610,
+        "physical_tick": 1610,
+        "to": 14,
+        "velocity": [
+          27.3339805603027,
+          6.82604503631592
+        ],
+        "x": 896.238403320313
+      },
+      {
+        "from": 14,
+        "native_tick": 1746,
+        "physical_tick": 1746,
+        "to": 15,
+        "velocity": [
+          28.2301712036133,
+          1.91012477874756
+        ],
+        "x": 960.453979492188
+      },
+      {
+        "from": 15,
+        "native_tick": 1877,
+        "physical_tick": 1878,
+        "to": 16,
+        "velocity": [
+          27.9313716888428,
+          0.482256978750229
+        ],
+        "x": 1024.28918457031
+      },
+      {
+        "from": 16,
+        "native_tick": 2010,
+        "physical_tick": 2011,
+        "to": 17,
+        "velocity": [
+          29.666524887085,
+          -5.05969047546387
+        ],
+        "x": 1088.34228515625
+      },
+      {
+        "from": 17,
+        "native_tick": 2149,
+        "physical_tick": 2149,
+        "to": 18,
+        "velocity": [
+          27.8406105041504,
+          -7.03036499023438
+        ],
+        "x": 1152.01916503906
+      },
+      {
+        "from": 18,
+        "native_tick": 2282,
+        "physical_tick": 2282,
+        "to": 19,
+        "velocity": [
+          27.7740325927734,
+          -2.34129548072815
+        ],
+        "x": 1216.00158691406
+      },
+      {
+        "from": 19,
+        "native_tick": 2416,
+        "physical_tick": 2416,
+        "to": 20,
+        "velocity": [
+          27.0771770477295,
+          -3.84284496307373
+        ],
+        "x": 1280.18762207031
+      },
+      {
+        "from": 20,
+        "native_tick": 2548,
+        "physical_tick": 2549,
+        "to": 21,
+        "velocity": [
+          29.0770473480225,
+          5.39902591705322
+        ],
+        "x": 1344.01416015625
+      },
+      {
+        "from": 21,
+        "native_tick": 2688,
+        "physical_tick": 2689,
+        "to": 22,
+        "velocity": [
+          28.2910022735596,
+          2.92082834243774
+        ],
+        "x": 1408.46337890625
+      },
+      {
+        "from": 22,
+        "native_tick": 2823,
+        "physical_tick": 2824,
+        "to": 23,
+        "velocity": [
+          26.8098297119141,
+          6.30623769760132
+        ],
+        "x": 1472.12902832031
+      },
+      {
+        "from": 23,
+        "native_tick": 2958,
+        "physical_tick": 2958,
+        "to": 24,
+        "velocity": [
+          27.2250061035156,
+          4.77611637115479
+        ],
+        "x": 1536.41674804688
+      },
+      {
+        "from": 24,
+        "native_tick": 3093,
+        "physical_tick": 3094,
+        "to": 25,
+        "velocity": [
+          29.5203819274902,
+          -6.34746932983398
+        ],
+        "x": 1600.20166015625
+      },
+      {
+        "from": 25,
+        "native_tick": 3232,
+        "physical_tick": 3232,
+        "to": 26,
+        "velocity": [
+          28.1528644561768,
+          -5.65218067169189
+        ],
+        "x": 1664.20874023438
+      },
+      {
+        "from": 26,
+        "native_tick": 3365,
+        "physical_tick": 3366,
+        "to": 27,
+        "velocity": [
+          28.5779323577881,
+          0.0308717079460621
+        ],
+        "x": 1728.05883789063
+      },
+      {
+        "from": 27,
+        "native_tick": 3499,
+        "physical_tick": 3500,
+        "to": 28,
+        "velocity": [
+          27.5708255767822,
+          9.89777565002441
+        ],
+        "x": 1792.42736816406
+      },
+      {
+        "from": 28,
+        "native_tick": 3633,
+        "physical_tick": 3634,
+        "to": 29,
+        "velocity": [
+          28.6821823120117,
+          3.13176202774048
+        ],
+        "x": 1856.2998046875
+      },
+      {
+        "from": 29,
+        "native_tick": 3772,
+        "physical_tick": 3773,
+        "to": 30,
+        "velocity": [
+          28.8162384033203,
+          -3.706378698349
+        ],
+        "x": 1920.40441894531
+      },
+      {
+        "from": 30,
+        "native_tick": 3907,
+        "physical_tick": 3907,
+        "to": 31,
+        "velocity": [
+          29.2898845672607,
+          -1.39574635028839
+        ],
+        "x": 1984.35119628906
+      },
+      {
+        "from": 31,
+        "native_tick": 4041,
+        "physical_tick": 4042,
+        "to": 32,
+        "velocity": [
+          28.676736831665,
+          -2.2907543182373
+        ],
+        "x": 2048.31958007813
+      },
+      {
+        "from": 32,
+        "native_tick": 4176,
+        "physical_tick": 4177,
+        "to": 33,
+        "velocity": [
+          27.638334274292,
+          6.02902317047119
+        ],
+        "x": 2112.232421875
+      },
+      {
+        "from": 33,
+        "native_tick": 4315,
+        "physical_tick": 4316,
+        "to": 34,
+        "velocity": [
+          27.8792572021484,
+          -0.849397659301758
+        ],
+        "x": 2176.14135742188
+      },
+      {
+        "from": 34,
+        "native_tick": 4451,
+        "physical_tick": 4452,
+        "to": 35,
+        "velocity": [
+          27.3845138549805,
+          7.23827743530273
+        ],
+        "x": 2240.23681640625
+      },
+      {
+        "from": 35,
+        "native_tick": 4584,
+        "physical_tick": 4585,
+        "to": 36,
+        "velocity": [
+          30.0083713531494,
+          0.878113687038422
+        ],
+        "x": 2304.14697265625
+      },
+      {
+        "from": 36,
+        "native_tick": 4719,
+        "physical_tick": 4719,
+        "to": 37,
+        "velocity": [
+          27.88844871521,
+          2.32544779777527
+        ],
+        "x": 2368.037109375
+      },
+      {
+        "from": 37,
+        "native_tick": 4861,
+        "physical_tick": 4862,
+        "to": 38,
+        "velocity": [
+          35.5737266540527,
+          0.140363946557045
+        ],
+        "x": 2432.5732421875
+      },
+      {
+        "from": 38,
+        "native_tick": 5000,
+        "physical_tick": 5000,
+        "to": 39,
+        "velocity": [
+          25.8959312438965,
+          2.79281783103943
+        ],
+        "x": 2496.3232421875
+      },
+      {
+        "from": 39,
+        "native_tick": 5135,
+        "physical_tick": 5136,
+        "to": 40,
+        "velocity": [
+          28.2823009490967,
+          -1.19702076911926
+        ],
+        "x": 2560.44213867188
+      },
+      {
+        "from": 40,
+        "native_tick": 5270,
+        "physical_tick": 5271,
+        "to": 41,
+        "velocity": [
+          28.8493614196777,
+          -5.94943857192993
+        ],
+        "x": 2624.45629882813
+      },
+      {
+        "from": 41,
+        "native_tick": 5409,
+        "physical_tick": 5409,
+        "to": 42,
+        "velocity": [
+          33.1242713928223,
+          2.65033650398254
+        ],
+        "x": 2688.40014648438
+      },
+      {
+        "from": 42,
+        "native_tick": 5544,
+        "physical_tick": 5545,
+        "to": 43,
+        "velocity": [
+          27.0342483520508,
+          5.89419651031494
+        ],
+        "x": 2752.29223632813
+      },
+      {
+        "from": 43,
+        "native_tick": 5679,
+        "physical_tick": 5680,
+        "to": 44,
+        "velocity": [
+          27.7595767974854,
+          0.234321013092995
+        ],
+        "x": 2816.2744140625
+      },
+      {
+        "from": 44,
+        "native_tick": 5812,
+        "physical_tick": 5813,
+        "to": 45,
+        "velocity": [
+          29.0537090301514,
+          -4.77821159362793
+        ],
+        "x": 2880.00415039063
+      },
+      {
+        "from": 45,
+        "native_tick": 5951,
+        "physical_tick": 5952,
+        "to": 46,
+        "velocity": [
+          32.7164840698242,
+          -0.824072062969208
+        ],
+        "x": 2944.36767578125
+      },
+      {
+        "from": 46,
+        "native_tick": 6090,
+        "physical_tick": 6090,
+        "to": 47,
+        "velocity": [
+          27.4760189056396,
+          -7.87546634674072
+        ],
+        "x": 3008.06860351563
+      },
+      {
+        "from": 47,
+        "native_tick": 6224,
+        "physical_tick": 6225,
+        "to": 48,
+        "velocity": [
+          28.5177536010742,
+          6.3960919380188
+        ],
+        "x": 3072.04028320313
+      },
+      {
+        "from": 48,
+        "native_tick": 6355,
+        "physical_tick": 6356,
+        "to": 49,
+        "velocity": [
+          29.561466217041,
+          -1.94083380699158
+        ],
+        "x": 3136.10107421875
+      },
+      {
+        "from": 49,
+        "native_tick": 6493,
+        "physical_tick": 6494,
+        "to": 50,
+        "velocity": [
+          31.7315826416016,
+          3.30736255645752
+        ],
+        "x": 3200.40161132813
+      },
+      {
+        "from": 50,
+        "native_tick": 6631,
+        "physical_tick": 6632,
+        "to": 51,
+        "velocity": [
+          28.0944156646729,
+          1.88597142696381
+        ],
+        "x": 3264.0751953125
+      },
+      {
+        "from": 51,
+        "native_tick": 6766,
+        "physical_tick": 6766,
+        "to": 52,
+        "velocity": [
+          28.7868385314941,
+          -3.58645558357239
+        ],
+        "x": 3328.4140625
+      },
+      {
+        "from": 52,
+        "native_tick": 6896,
+        "physical_tick": 6897,
+        "to": 53,
+        "velocity": [
+          29.4003295898438,
+          -0.547488391399384
+        ],
+        "x": 3392.01684570313
+      },
+      {
+        "from": 53,
+        "native_tick": 7034,
+        "physical_tick": 7035,
+        "to": 54,
+        "velocity": [
+          31.415002822876,
+          -0.352355062961578
+        ],
+        "x": 3456.35375976563
+      },
+      {
+        "from": 54,
+        "native_tick": 7173,
+        "physical_tick": 7174,
+        "to": 55,
+        "velocity": [
+          25.2800807952881,
+          0.586689889431
+        ],
+        "x": 3520.33349609375
+      },
+      {
+        "from": 55,
+        "native_tick": 7309,
+        "physical_tick": 7310,
+        "to": 56,
+        "velocity": [
+          28.7447128295898,
+          5.2629075050354
+        ],
+        "x": 3584.45532226563
+      },
+      {
+        "from": 56,
+        "native_tick": 7442,
+        "physical_tick": 7443,
+        "to": 57,
+        "velocity": [
+          27.3015308380127,
+          1.16995847225189
+        ],
+        "x": 3648.22094726563
+      },
+      {
+        "from": 57,
+        "native_tick": 7578,
+        "physical_tick": 7578,
+        "to": 58,
+        "velocity": [
+          32.1989860534668,
+          -1.16707968711853
+        ],
+        "x": 3712.3544921875
+      },
+      {
+        "from": 58,
+        "native_tick": 7717,
+        "physical_tick": 7717,
+        "to": 59,
+        "velocity": [
+          29.342960357666,
+          0.627204775810242
+        ],
+        "x": 3776.2666015625
+      },
+      {
+        "from": 59,
+        "native_tick": 7853,
+        "physical_tick": 7854,
+        "to": 60,
+        "velocity": [
+          29.0147933959961,
+          -0.814557790756226
+        ],
+        "x": 3840.15771484375
+      },
+      {
+        "from": 60,
+        "native_tick": 7986,
+        "physical_tick": 7987,
+        "to": 61,
+        "velocity": [
+          27.6597499847412,
+          6.48945188522339
+        ],
+        "x": 3904.35107421875
+      },
+      {
+        "from": 61,
+        "native_tick": 8122,
+        "physical_tick": 8123,
+        "to": 62,
+        "velocity": [
+          30.0002384185791,
+          0.600787758827209
+        ],
+        "x": 3968.27685546875
+      },
+      {
+        "from": 62,
+        "native_tick": 8260,
+        "physical_tick": 8261,
+        "to": 63,
+        "velocity": [
+          26.3274593353271,
+          8.04070568084717
+        ],
+        "x": 4032.09619140625
+      },
+      {
+        "from": 63,
+        "native_tick": 8398,
+        "physical_tick": 8399,
+        "to": 64,
+        "velocity": [
+          27.8037910461426,
+          0.251944780349731
+        ],
+        "x": 4096.31787109375
+      },
+      {
+        "from": 64,
+        "native_tick": 8535,
+        "physical_tick": 8536,
+        "to": 65,
+        "velocity": [
+          26.7754421234131,
+          -5.01892948150635
+        ],
+        "x": 4160.365234375
+      },
+      {
+        "from": 65,
+        "native_tick": 8671,
+        "physical_tick": 8671,
+        "to": 66,
+        "velocity": [
+          29.1657314300537,
+          8.72841835021973
+        ],
+        "x": 4224.16552734375
+      },
+      {
+        "from": 66,
+        "native_tick": 8809,
+        "physical_tick": 8810,
+        "to": 67,
+        "velocity": [
+          27.8306369781494,
+          9.23869132995605
+        ],
+        "x": 4288.1591796875
+      },
+      {
+        "from": 67,
+        "native_tick": 8943,
+        "physical_tick": 8944,
+        "to": 68,
+        "velocity": [
+          28.2594661712646,
+          -8.12952709197998
+        ],
+        "x": 4352.2626953125
+      },
+      {
+        "from": 68,
+        "native_tick": 9075,
+        "physical_tick": 9075,
+        "to": 69,
+        "velocity": [
+          27.539852142334,
+          5.79878377914429
+        ],
+        "x": 4416.08154296875
+      },
+      {
+        "from": 69,
+        "native_tick": 9210,
+        "physical_tick": 9211,
+        "to": 70,
+        "velocity": [
+          28.9127788543701,
+          4.03247404098511
+        ],
+        "x": 4480.27734375
+      },
+      {
+        "from": 70,
+        "native_tick": 9349,
+        "physical_tick": 9350,
+        "to": 71,
+        "velocity": [
+          27.5392875671387,
+          8.59678077697754
+        ],
+        "x": 4544.2509765625
+      },
+      {
+        "from": 71,
+        "native_tick": 9484,
+        "physical_tick": 9485,
+        "to": 72,
+        "velocity": [
+          28.4469451904297,
+          -2.2918107509613
+        ],
+        "x": 4608.26220703125
+      },
+      {
+        "from": 72,
+        "native_tick": 9619,
+        "physical_tick": 9619,
+        "to": 73,
+        "velocity": [
+          27.7728786468506,
+          -0.192141070961952
+        ],
+        "x": 4672.1943359375
+      },
+      {
+        "from": 73,
+        "native_tick": 9750,
+        "physical_tick": 9751,
+        "to": 74,
+        "velocity": [
+          29.5646724700928,
+          -3.56337928771973
+        ],
+        "x": 4736.158203125
+      },
+      {
+        "from": 74,
+        "native_tick": 9893,
+        "physical_tick": 9894,
+        "to": 75,
+        "velocity": [
+          24.9774646759033,
+          -6.77694892883301
+        ],
+        "x": 4800.27197265625
+      },
+      {
+        "from": 75,
+        "native_tick": 10039,
+        "physical_tick": 10039,
+        "to": 76,
+        "velocity": [
+          20.8190727233887,
+          -6.0539083480835
+        ],
+        "x": 4864.18017578125
+      },
+      {
+        "from": 76,
+        "native_tick": 10180,
+        "physical_tick": 10180,
+        "to": 77,
+        "velocity": [
+          25.5264434814453,
+          0.0646452382206917
+        ],
+        "x": 4928.00537109375
+      },
+      {
+        "from": 77,
+        "native_tick": 10322,
+        "physical_tick": 10323,
+        "to": 78,
+        "velocity": [
+          30.6841602325439,
+          18.0874290466309
+        ],
+        "x": 4992.27783203125
+      },
+      {
+        "from": 78,
+        "native_tick": 10462,
+        "physical_tick": 10462,
+        "to": 79,
+        "velocity": [
+          38.6779556274414,
+          12.0909738540649
+        ],
+        "x": 5056.20556640625
+      },
+      {
+        "from": 79,
+        "native_tick": 10600,
+        "physical_tick": 10600,
+        "to": 80,
+        "velocity": [
+          32.1821708679199,
+          15.5338973999023
+        ],
+        "x": 5120.19873046875
+      },
+      {
+        "from": 80,
+        "native_tick": 10740,
+        "physical_tick": 10741,
+        "to": 81,
+        "velocity": [
+          24.6293830871582,
+          -1.68610394001007
+        ],
+        "x": 5184.025390625
+      },
+      {
+        "from": 81,
+        "native_tick": 10886,
+        "physical_tick": 10887,
+        "to": 82,
+        "velocity": [
+          20.2733211517334,
+          -6.48068332672119
+        ],
+        "x": 5248.072265625
+      },
+      {
+        "from": 82,
+        "native_tick": 11041,
+        "physical_tick": 11041,
+        "to": 83,
+        "velocity": [
+          20.7871551513672,
+          -18.4955673217773
+        ],
+        "x": 5312.24609375
+      },
+      {
+        "from": 83,
+        "native_tick": 11189,
+        "physical_tick": 11189,
+        "to": 84,
+        "velocity": [
+          28.1391735076904,
+          -0.789298593997955
+        ],
+        "x": 5376.21240234375
+      },
+      {
+        "from": 84,
+        "native_tick": 11310,
+        "physical_tick": 11311,
+        "to": 85,
+        "velocity": [
+          34.226203918457,
+          16.5680446624756
+        ],
+        "x": 5440.02197265625
+      },
+      {
+        "from": 85,
+        "native_tick": 11453,
+        "physical_tick": 11454,
+        "to": 86,
+        "velocity": [
+          27.4675445556641,
+          -0.689151763916016
+        ],
+        "x": 5504.26123046875
+      },
+      {
+        "from": 86,
+        "native_tick": 11626,
+        "physical_tick": 11626,
+        "to": 87,
+        "velocity": [
+          21.0003967285156,
+          -16.400426864624
+        ],
+        "x": 5568.23291015625
+      },
+      {
+        "from": 87,
+        "native_tick": 11760,
+        "physical_tick": 11760,
+        "to": 88,
+        "velocity": [
+          26.5925045013428,
+          -6.37882137298584
+        ],
+        "x": 5632.3017578125
+      },
+      {
+        "from": 88,
+        "native_tick": 11936,
+        "physical_tick": 11936,
+        "to": 89,
+        "velocity": [
+          23.2055721282959,
+          -8.61862564086914
+        ],
+        "x": 5696.25537109375
+      },
+      {
+        "from": 89,
+        "native_tick": 12073,
+        "physical_tick": 12073,
+        "to": 90,
+        "velocity": [
+          30.6265487670898,
+          2.43558311462402
+        ],
+        "x": 5760.18408203125
+      },
+      {
+        "from": 90,
+        "native_tick": 12210,
+        "physical_tick": 12211,
+        "to": 91,
+        "velocity": [
+          23.8959732055664,
+          -4.58395528793335
+        ],
+        "x": 5824.20068359375
+      },
+      {
+        "from": 91,
+        "native_tick": 12352,
+        "physical_tick": 12352,
+        "to": 92,
+        "velocity": [
+          27.5552463531494,
+          -4.01481008529663
+        ],
+        "x": 5888.14892578125
+      },
+      {
+        "from": 92,
+        "native_tick": 12482,
+        "physical_tick": 12483,
+        "to": 93,
+        "velocity": [
+          21.4692859649658,
+          8.75190162658691
+        ],
+        "x": 5952.234375
+      },
+      {
+        "from": 93,
+        "native_tick": 12643,
+        "physical_tick": 12644,
+        "to": 94,
+        "velocity": [
+          29.1466979980469,
+          -4.6214656829834
+        ],
+        "x": 6016.00244140625
+      },
+      {
+        "from": 94,
+        "native_tick": 12784,
+        "physical_tick": 12785,
+        "to": 95,
+        "velocity": [
+          26.3638248443604,
+          10.4134168624878
+        ],
+        "x": 6080.19580078125
+      },
+      {
+        "from": 95,
+        "native_tick": 12938,
+        "physical_tick": 12939,
+        "to": 96,
+        "velocity": [
+          28.4302463531494,
+          7.92496252059937
+        ],
+        "x": 6144.37109375
+      },
+      {
+        "from": 96,
+        "native_tick": 13070,
+        "physical_tick": 13071,
+        "to": 97,
+        "velocity": [
+          27.1858158111572,
+          -3.1537926197052
+        ],
+        "x": 6208.26171875
+      },
+      {
+        "from": 97,
+        "native_tick": 13242,
+        "physical_tick": 13242,
+        "to": 98,
+        "velocity": [
+          27.534646987915,
+          -2.61393475532532
+        ],
+        "x": 6272.09375
+      },
+      {
+        "from": 98,
+        "native_tick": 13371,
+        "physical_tick": 13372,
+        "to": 99,
+        "velocity": [
+          26.8706836700439,
+          -1.69732737541199
+        ],
+        "x": 6336.19287109375
+      },
+      {
+        "from": 99,
+        "native_tick": 13541,
+        "physical_tick": 13542,
+        "to": 100,
+        "velocity": [
+          28.3015270233154,
+          -0.802108943462372
+        ],
+        "x": 6400.09326171875
+      },
+      {
+        "from": 100,
+        "native_tick": 13676,
+        "physical_tick": 13676,
+        "to": 101,
+        "velocity": [
+          29.9018230438232,
+          1.79281187057495
+        ],
+        "x": 6464.1240234375
+      },
+      {
+        "from": 101,
+        "native_tick": 13819,
+        "physical_tick": 13820,
+        "to": 102,
+        "velocity": [
+          23.7457504272461,
+          -2.93673801422119
+        ],
+        "x": 6528.1826171875
+      },
+      {
+        "from": 102,
+        "native_tick": 13956,
+        "physical_tick": 13957,
+        "to": 103,
+        "velocity": [
+          26.5792026519775,
+          -5.63083362579346
+        ],
+        "x": 6592.21435546875
+      },
+      {
+        "from": 103,
+        "native_tick": 14104,
+        "physical_tick": 14105,
+        "to": 104,
+        "velocity": [
+          24.4876499176025,
+          2.64957547187805
+        ],
+        "x": 6656.099609375
+      },
+      {
+        "from": 104,
+        "native_tick": 14245,
+        "physical_tick": 14245,
+        "to": 105,
+        "velocity": [
+          30.7931232452393,
+          1.83918452262878
+        ],
+        "x": 6720.1455078125
+      },
+      {
+        "from": 105,
+        "native_tick": 14399,
+        "physical_tick": 14400,
+        "to": 106,
+        "velocity": [
+          21.952579498291,
+          14.2882041931152
+        ],
+        "x": 6784.2431640625
+      },
+      {
+        "from": 106,
+        "native_tick": 14547,
+        "physical_tick": 14548,
+        "to": 107,
+        "velocity": [
+          29.9185276031494,
+          -2.50256395339966
+        ],
+        "x": 6848.0615234375
+      },
+      {
+        "from": 107,
+        "native_tick": 14676,
+        "physical_tick": 14677,
+        "to": 108,
+        "velocity": [
+          30.807186126709,
+          12.5206708908081
+        ],
+        "x": 6912.22900390625
+      },
+      {
+        "from": 108,
+        "native_tick": 14818,
+        "physical_tick": 14818,
+        "to": 109,
+        "velocity": [
+          25.487268447876,
+          4.2110013961792
+        ],
+        "x": 6976.07177734375
+      },
+      {
+        "from": 109,
+        "native_tick": 14957,
+        "physical_tick": 14957,
+        "to": 110,
+        "velocity": [
+          28.8869247436523,
+          -2.75109648704529
+        ],
+        "x": 7040.11572265625
+      },
+      {
+        "from": 110,
+        "native_tick": 15099,
+        "physical_tick": 15099,
+        "to": 111,
+        "velocity": [
+          24.3922367095947,
+          -6.87439775466919
+        ],
+        "x": 7104.16552734375
+      },
+      {
+        "from": 111,
+        "native_tick": 15235,
+        "physical_tick": 15236,
+        "to": 112,
+        "velocity": [
+          28.459659576416,
+          -1.81156086921692
+        ],
+        "x": 7168.2880859375
+      },
+      {
+        "from": 112,
+        "native_tick": 15360,
+        "physical_tick": 15361,
+        "to": 113,
+        "velocity": [
+          27.760461807251,
+          2.69442462921143
+        ],
+        "x": 7232.1513671875
+      },
+      {
+        "from": 113,
+        "native_tick": 15501,
+        "physical_tick": 15502,
+        "to": 114,
+        "velocity": [
+          28.7998371124268,
+          3.76102757453918
+        ],
+        "x": 7296.01708984375
+      },
+      {
+        "from": 114,
+        "native_tick": 15636,
+        "physical_tick": 15637,
+        "to": 115,
+        "velocity": [
+          27.5789737701416,
+          -0.716140389442444
+        ],
+        "x": 7360.04443359375
+      },
+      {
+        "from": 115,
+        "native_tick": 15770,
+        "physical_tick": 15771,
+        "to": 116,
+        "velocity": [
+          26.9586410522461,
+          -1.00438916683197
+        ],
+        "x": 7424.16259765625
+      },
+      {
+        "from": 116,
+        "native_tick": 15908,
+        "physical_tick": 15909,
+        "to": 117,
+        "velocity": [
+          27.6528911590576,
+          -7.83142185211182
+        ],
+        "x": 7488.18701171875
+      },
+      {
+        "from": 117,
+        "native_tick": 16046,
+        "physical_tick": 16046,
+        "to": 118,
+        "velocity": [
+          31.072961807251,
+          10.5524559020996
+        ],
+        "x": 7552.23388671875
+      },
+      {
+        "from": 118,
+        "native_tick": 16188,
+        "physical_tick": 16188,
+        "to": 119,
+        "velocity": [
+          28.2764892578125,
+          8.29755973815918
+        ],
+        "x": 7616.29443359375
+      },
+      {
+        "from": 119,
+        "native_tick": 16317,
+        "physical_tick": 16318,
+        "to": 120,
+        "velocity": [
+          27.5423278808594,
+          0.701088964939117
+        ],
+        "x": 7680.0986328125
+      },
+      {
+        "from": 120,
+        "native_tick": 16462,
+        "physical_tick": 16462,
+        "to": 121,
+        "velocity": [
+          25.4962406158447,
+          -5.11010837554932
+        ],
+        "x": 7744.38525390625
+      },
+      {
+        "from": 121,
+        "native_tick": 16597,
+        "physical_tick": 16598,
+        "to": 122,
+        "velocity": [
+          30.2973003387451,
+          2.29631614685059
+        ],
+        "x": 7808.18017578125
+      },
+      {
+        "from": 122,
+        "native_tick": 16738,
+        "physical_tick": 16738,
+        "to": 123,
+        "velocity": [
+          29.2973976135254,
+          2.8658013343811
+        ],
+        "x": 7872.08544921875
+      },
+      {
+        "from": 123,
+        "native_tick": 16871,
+        "physical_tick": 16872,
+        "to": 124,
+        "velocity": [
+          27.2737674713135,
+          -2.5674192905426
+        ],
+        "x": 7936.16943359375
+      }
+    ],
+    "destination_x": 7984,
+    "elapsed_usec": 889152246,
+    "extent": [
+      8192,
+      1024
+    ],
+    "failures": [],
+    "far_edge_paint_acknowledged": true,
+    "final_counts": {
+      "actors": 1,
+      "bodies": 5,
+      "joints": 8
+    },
+    "final_memory": {
+      "godot_static_bytes": 219456763
+    },
+    "first_x": 168.000549316406,
+    "furthest_x": 7984.41650390625,
+    "godot": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "headless": true,
+    "initial_counts": {
+      "actors": 1,
+      "bodies": 5,
+      "joints": 8
+    },
+    "initial_memory": {
+      "godot_static_bytes": 202721319
+    },
+    "neutral_input_rearmed": true,
+    "paint_evidence": {
+      "completed_actions_after": 1,
+      "completed_actions_before": 0,
+      "editor_busy": false,
+      "exact_target_cell_confirmed": true,
+      "native_applied": 113,
+      "native_generation": 3,
+      "native_requested": 113,
+      "native_status": "completed",
+      "recipe_changed": true,
+      "recipe_rectangles_after": 460,
+      "recipe_rectangles_before": 544,
+      "recovery_required": false,
+      "save_block_reason": ""
+    },
+    "passed": true,
+    "physical_ticks": 16964,
+    "physical_windows_qualification": "pending",
+    "pilot_control_acknowledged": true,
+    "pilot_control_evidence": {
+      "brace": true,
+      "force": [
+        218.437042236328,
+        7.39239168167114
+      ],
+      "move": [
+        -1,
+        -1
+      ],
+      "physical_steps": 30,
+      "propulsor_wetness": 0.993464052287582,
+      "rearm_pending": false,
+      "throttle": 1
+    },
+    "platform": "Windows",
+    "render_fps": 140,
+    "semantic_steps_per_second": 19.0777227143168,
+    "semantic_ticks": 16963,
+    "source_revision": "563142590f82148544493495420bd9a4d4e27981",
+    "suite": "pixelboats_principal_physical_traversal"
+  },
+  "original_graphical_display_footer": {
+    "checks": 310,
+    "counts_stable": true,
+    "distinct_view_hashes": 10,
+    "extent": [
+      8192,
+      1024
+    ],
+    "failures": [],
+    "far_edge_paint_acknowledged": true,
+    "final_counts": {
+      "actors": 1,
+      "bodies": 5,
+      "joints": 8
+    },
+    "final_memory": {
+      "godot_static_bytes": 290788643
+    },
+    "first_x": 168.000839233398,
+    "full_route_qualified_by_this_fixture": false,
+    "furthest_x": 228.174392700195,
+    "headless": false,
+    "initial_counts": {
+      "actors": 1,
+      "bodies": 5,
+      "joints": 8
+    },
+    "initial_memory": {
+      "godot_static_bytes": 269079211
+    },
+    "measured_play_render_fps": 2.96893768161385,
+    "motion_samples": [
+      {
+        "frame_ms": 130.757666666667,
+        "native_ms": 0,
+        "native_tick": 0,
+        "physical_tick": 2,
+        "position": [
+          168.000839233398,
+          584.084167480469
+        ],
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 174,
+          "atlas_capacity": 1,
+          "backend": "blit",
+          "backend_submit_usec": 988,
+          "blit_pixels": 8454144,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "coalesced_gpu_blit_calls_saved": 0,
+          "content_cache_usec": 648,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 1,
+          "current_texture_rid": 103439992357002,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_history_read_bytes": 33554432,
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 33816576,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 2,
+          "gpu_blit_submit_usec": 943,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": true,
+          "history_copy_usec": 445,
+          "history_staging": true,
+          "image_patch_usec": 1962,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103444287324471,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 16908544,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 256,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103397042684041,
+          "staging_slot": 1,
+          "staging_slots": 3,
+          "staging_upload_usec": 45,
+          "staging_width": 256,
+          "submitted_bytes": 131072,
+          "tile_assembly_usec": 174,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 8454144,
+          "uncoalesced_gpu_blit_calls": 2,
+          "updated_tiles": 1,
+          "whole_gpu_copy": false
+        },
+        "throttle": 0,
+        "upload_ms": 4.689,
+        "velocity": [
+          0.0176981743425131,
+          4.68594217300415
+        ],
+        "wetness": 0
+      },
+      {
+        "frame_ms": 128.004666666664,
+        "native_ms": 75.6273,
+        "native_tick": 31,
+        "physical_tick": 32,
+        "position": [
+          169.933029174805,
+          594.525756835938
+        ],
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 691,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 393,
+          "blit_pixels": 458752,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 7,
+          "coalesced_gpu_blit_calls_saved": 1,
+          "content_cache_usec": 1121,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 6,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 1835008,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 6,
+          "gpu_blit_submit_usec": 285,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2037,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2097408,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103293963468949,
+          "staging_slot": 1,
+          "staging_slots": 3,
+          "staging_upload_usec": 108,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 691,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 458752,
+          "uncoalesced_gpu_blit_calls": 7,
+          "updated_tiles": 7,
+          "whole_gpu_copy": false
+        },
+        "throttle": 1,
+        "upload_ms": 4.706,
+        "velocity": [
+          11.2793502807617,
+          18.2581558227539
+        ],
+        "wetness": 0.988671023965142
+      },
+      {
+        "frame_ms": 121.027,
+        "native_ms": 71.6112,
+        "native_tick": 59,
+        "physical_tick": 62,
+        "position": [
+          178.375839233398,
+          599.514892578125
+        ],
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 797,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 381,
+          "blit_pixels": 524288,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 8,
+          "coalesced_gpu_blit_calls_saved": 3,
+          "content_cache_usec": 1174,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 5,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2097152,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 5,
+          "gpu_blit_submit_usec": 269,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2696,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2359552,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103302553403540,
+          "staging_slot": 2,
+          "staging_slots": 3,
+          "staging_upload_usec": 112,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 797,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 524288,
+          "uncoalesced_gpu_blit_calls": 8,
+          "updated_tiles": 8,
+          "whole_gpu_copy": false
+        },
+        "throttle": 1,
+        "upload_ms": 5.579,
+        "velocity": [
+          20.3238983154297,
+          -3.09823966026306
+        ],
+        "wetness": 0.98082788671024
+      }
+    ],
+    "neutral_input_rearmed": true,
+    "offscreen_native_ticks": 11,
+    "offscreen_physical_ticks": 15,
+    "owners_retired": true,
+    "paint_evidence": {
+      "completed_actions_after": 1,
+      "completed_actions_before": 0,
+      "editor_busy": false,
+      "exact_target_cell_confirmed": true,
+      "native_applied": 113,
+      "native_generation": 3,
+      "native_requested": 113,
+      "native_status": "completed",
+      "recipe_changed": true,
+      "recipe_rectangles_after": 460,
+      "recipe_rectangles_before": 544,
+      "recovery_required": false,
+      "save_block_reason": ""
+    },
+    "passed": true,
+    "physical_ticks": 197,
+    "physical_windows_qualification": "pending",
+    "pilot_control_acknowledged": true,
+    "platform": "Windows",
+    "play_elapsed_usec": 28629769,
+    "play_rendered_frames": 85,
+    "rendering_driver": "opengl3_angle",
+    "semantic_ticks": 196,
+    "source_revision": "563142590f82148544493495420bd9a4d4e27981",
+    "suite": "pixelboats_principal_graphical_display",
+    "views": [
+      {
+        "camera_origin": [
+          0,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_0",
+        "label": "Start Harbour",
+        "native_material": 58,
+        "native_probe": [
+          327,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 97,
+        "screenshot": "principal-view-00.png",
+        "screenshot_sha256": "8d3e8dc88aa2630aad785c1581731b8d7d68a92532047e7363d405885f236756",
+        "view_size": [
+          960,
+          540
+        ]
+      },
+      {
+        "camera_origin": [
+          685.08447265625,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_1",
+        "label": "Calm Reach",
+        "native_material": 58,
+        "native_probe": [
+          1165,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 133,
+        "screenshot": "principal-view-01.png",
+        "screenshot_sha256": "35c31cdebdfcd482b1d38655e80f675d8bb75f2baaebf7e20963cb17bf56f0c1",
+        "view_size": [
+          960,
+          540
+        ]
+      },
+      {
+        "camera_origin": [
+          1522.48889160156,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_2",
+        "label": "Needle Channel",
+        "native_material": 58,
+        "native_probe": [
+          2002,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 149,
+        "screenshot": "principal-view-02.png",
+        "screenshot_sha256": "a3c2a004f185dc2b8296b045d3858a1d7619df9d9562227e3e35d55e37b125c0",
+        "view_size": [
+          960,
+          540
+        ]
+      },
+      {
+        "camera_origin": [
+          2359.89331054688,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_3",
+        "label": "Shoal Bank",
+        "native_material": 58,
+        "native_probe": [
+          2839,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 79,
+        "screenshot": "principal-view-03.png",
+        "screenshot_sha256": "33003708d3c54d857f0daaba902e8ee668fd96c2b32fbf43109773f5ee8fac85",
+        "view_size": [
+          960,
+          540
+        ]
+      },
+      {
+        "camera_origin": [
+          3197.2978515625,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_4",
+        "label": "Outer Sound",
+        "native_material": 58,
+        "native_probe": [
+          3677,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 150,
+        "screenshot": "principal-view-04.png",
+        "screenshot_sha256": "73ac88177c553da5ffeff9bd0f72d6549161d13fc162e1d42ae8659005335d30",
+        "view_size": [
+          960,
+          540
+        ]
+      },
+      {
+        "camera_origin": [
+          4034.7021484375,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_5",
+        "label": "Skerry Passage",
+        "native_material": 58,
+        "native_probe": [
+          4514,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 115,
+        "screenshot": "principal-view-05.png",
+        "screenshot_sha256": "0acfcb6db7c5346cb2701e9bb1b667143e34503d6d04a47dc6a05e45f037467e",
+        "view_size": [
+          960,
+          540
+        ]
+      },
+      {
+        "camera_origin": [
+          4872.1064453125,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_6",
+        "label": "Rough Reach",
+        "native_material": 58,
+        "native_probe": [
+          5352,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 124,
+        "screenshot": "principal-view-06.png",
+        "screenshot_sha256": "90fe91b55a090c06afe1afc3a548dca7bac3ae43f76befcb96519d30f295f363",
+        "view_size": [
+          960,
+          540
+        ]
+      },
+      {
+        "camera_origin": [
+          5709.51123046875,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_7",
+        "label": "Old Waterworks",
+        "native_material": 58,
+        "native_probe": [
+          6189,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 145,
+        "screenshot": "principal-view-07.png",
+        "screenshot_sha256": "19d8764bb29d23875072661ceeca3a05d8849e007520c5c240fbcb6efec45bcb",
+        "view_size": [
+          960,
+          540
+        ]
+      },
+      {
+        "camera_origin": [
+          6546.91552734375,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_8",
+        "label": "Stone Narrows",
+        "native_material": 58,
+        "native_probe": [
+          7026,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 137,
+        "screenshot": "principal-view-08.png",
+        "screenshot_sha256": "024dcd16b2ffbfe29906794127d3ed7f5c1fea1baeba13a91b9bf40db7e3ebc8",
+        "view_size": [
+          960,
+          540
+        ]
+      },
+      {
+        "camera_origin": [
+          7232,
+          484
+        ],
+        "framebuffer_size": [
+          1713,
+          964
+        ],
+        "id": "landmark_9",
+        "label": "Far Harbour",
+        "native_material": 58,
+        "native_probe": [
+          7864,
+          1016
+        ],
+        "native_probe_confirmed": true,
+        "native_tick": 185,
+        "physical_tick": 184,
+        "probe_in_view": true,
+        "publication": {
+          "allocated_gpu_bytes": 203161605,
+          "atlas_assembly_usec": 806,
+          "atlas_capacity": 16,
+          "backend": "blit",
+          "backend_submit_usec": 275,
+          "blit_pixels": 655360,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 10,
+          "coalesced_gpu_blit_calls_saved": 6,
+          "content_cache_usec": 1233,
+          "copy_destinations": 1,
+          "copy_mode": "runs",
+          "copy_run_count": 4,
+          "current_texture_rid": 103444287324471,
+          "direct_whole": false,
+          "driver": "opengl3_angle",
+          "estimated_retirement_write_bytes": 4,
+          "estimated_target_write_bytes": 2621440,
+          "fallback_reason": "",
+          "full_image_slots": 0,
+          "full_image_slots_requested": "",
+          "gpu_blit_calls": 4,
+          "gpu_blit_submit_usec": 175,
+          "gpu_storage_format": "RGBA8_LINEAR",
+          "history_copy": false,
+          "history_staging": false,
+          "image_patch_usec": 2555,
+          "logical_source_format": "RG8",
+          "mode": "blit",
+          "policy": "",
+          "previous_texture_rid": 103439992357002,
+          "requested_mode": "auto",
+          "retained_cpu_picture_bytes": 2883840,
+          "retirement_blit_calls": 1,
+          "retirement_source": "stage",
+          "staging_backend": "texture2d_array",
+          "staging_height": 1024,
+          "staging_layer": 0,
+          "staging_pool_policy": "eager",
+          "staging_resource_layers": 1,
+          "staging_resource_rid": 103285373534352,
+          "staging_slot": 0,
+          "staging_slots": 3,
+          "staging_upload_usec": 100,
+          "staging_width": 1024,
+          "submitted_bytes": 2097152,
+          "tile_assembly_usec": 806,
+          "tile_count": 128,
+          "tile_side": 256,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "uncoalesced_blit_pixels": 655360,
+          "uncoalesced_gpu_blit_calls": 10,
+          "updated_tiles": 10,
+          "whole_gpu_copy": false
+        },
+        "sampled_colours": 116,
+        "screenshot": "principal-view-09.png",
+        "screenshot_sha256": "d5e87f82c366be636f8eb67dcf766d50cd78887609925e08524ca72f9f354343",
+        "view_size": [
+          960,
+          540
+        ]
+      }
+    ]
+  },
+  "original_native_canvas_rows": [
+    {
+      "active_chunks": 7,
+      "authored_construction_usec": 708,
+      "canvas_id": "compact",
+      "cellular_positions": 262144,
+      "elapsed_usec": 329967,
+      "full_refresh_packets": 0,
+      "gpu_texture_transfer_usec": null,
+      "height": 512,
+      "initial_terrain_full_mask_copies": 1,
+      "local_edit_witnesses": 7,
+      "maximum_dirty_patches": 6,
+      "measured_semantic_ticks": 128,
+      "native_initialization_usec": 96489,
+      "native_step_max_usec": 2895,
+      "native_step_p50_usec": 2506,
+      "native_step_p95_usec": 2748,
+      "native_step_p99_usec": 2818,
+      "native_workers_observed": 4,
+      "native_workers_requested": 4,
+      "process_peak_rss_bytes": null,
+      "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+      "render_packet_bytes": 10308310,
+      "render_packet_p50_usec": 71,
+      "render_packet_p95_usec": 111,
+      "rendered_frames_per_second": null,
+      "resident_cell_bytes": 5907456,
+      "resident_chunks": 36,
+      "simulation_steps_per_second": 387.917579636752,
+      "warmup_ticks": 64,
+      "water_cells": 44180,
+      "water_quantity": "10917825",
+      "wave_side_storage_bytes": 5410216,
+      "width": 512,
+      "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+    },
+    {
+      "active_chunks": 9,
+      "authored_construction_usec": 963,
+      "canvas_id": "legacy",
+      "cellular_positions": 393216,
+      "elapsed_usec": 439760,
+      "full_refresh_packets": 0,
+      "gpu_texture_transfer_usec": null,
+      "height": 512,
+      "initial_terrain_full_mask_copies": 1,
+      "local_edit_witnesses": 11,
+      "maximum_dirty_patches": 9,
+      "measured_semantic_ticks": 128,
+      "native_initialization_usec": 121997,
+      "native_step_max_usec": 3753,
+      "native_step_p50_usec": 3350,
+      "native_step_p95_usec": 3600,
+      "native_step_p99_usec": 3711,
+      "native_workers_observed": 4,
+      "native_workers_requested": 4,
+      "process_peak_rss_bytes": null,
+      "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+      "render_packet_bytes": 9590104,
+      "render_packet_p50_usec": 68,
+      "render_packet_p95_usec": 85,
+      "rendered_frames_per_second": null,
+      "resident_cell_bytes": 7876608,
+      "resident_chunks": 48,
+      "simulation_steps_per_second": 291.067855193742,
+      "warmup_ticks": 64,
+      "water_cells": 68497,
+      "water_quantity": "17290785",
+      "wave_side_storage_bytes": 7205992,
+      "width": 768,
+      "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+    },
+    {
+      "active_chunks": 15,
+      "authored_construction_usec": 2431,
+      "canvas_id": "light_channel",
+      "cellular_positions": 1048576,
+      "elapsed_usec": 758513,
+      "full_refresh_packets": 0,
+      "gpu_texture_transfer_usec": null,
+      "height": 512,
+      "initial_terrain_full_mask_copies": 1,
+      "local_edit_witnesses": 31,
+      "maximum_dirty_patches": 14,
+      "measured_semantic_ticks": 128,
+      "native_initialization_usec": 263193,
+      "native_step_max_usec": 6657,
+      "native_step_p50_usec": 5764,
+      "native_step_p95_usec": 6480,
+      "native_step_p99_usec": 6583,
+      "native_workers_observed": 4,
+      "native_workers_requested": 4,
+      "process_peak_rss_bytes": null,
+      "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+      "render_packet_bytes": 14496728,
+      "render_packet_p50_usec": 105,
+      "render_packet_p95_usec": 129,
+      "rendered_frames_per_second": null,
+      "resident_cell_bytes": 17722368,
+      "resident_chunks": 108,
+      "simulation_steps_per_second": 168.7512277311,
+      "warmup_ticks": 64,
+      "water_cells": 193464,
+      "water_quantity": "48589740",
+      "wave_side_storage_bytes": 16184872,
+      "width": 2048,
+      "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+    },
+    {
+      "active_chunks": 16,
+      "authored_construction_usec": 1269,
+      "canvas_id": "deep_lab",
+      "cellular_positions": 1048576,
+      "elapsed_usec": 651918,
+      "full_refresh_packets": 0,
+      "gpu_texture_transfer_usec": null,
+      "height": 1024,
+      "initial_terrain_full_mask_copies": 1,
+      "local_edit_witnesses": 15,
+      "maximum_dirty_patches": 13,
+      "measured_semantic_ticks": 128,
+      "native_initialization_usec": 269530,
+      "native_step_max_usec": 5589,
+      "native_step_p50_usec": 4909,
+      "native_step_p95_usec": 5390,
+      "native_step_p99_usec": 5527,
+      "native_workers_observed": 4,
+      "native_workers_requested": 4,
+      "process_peak_rss_bytes": null,
+      "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+      "render_packet_bytes": 12391992,
+      "render_packet_p50_usec": 85,
+      "render_packet_p95_usec": 109,
+      "rendered_frames_per_second": null,
+      "resident_cell_bytes": 16409600,
+      "resident_chunks": 100,
+      "simulation_steps_per_second": 196.343711939232,
+      "warmup_ticks": 64,
+      "water_cells": 117298,
+      "water_quantity": "29638650",
+      "wave_side_storage_bytes": 14999976,
+      "width": 1024,
+      "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+    },
+    {
+      "active_chunks": 18,
+      "authored_construction_usec": 3038,
+      "canvas_id": "small_exploration",
+      "cellular_positions": 2097152,
+      "elapsed_usec": 916845,
+      "full_refresh_packets": 0,
+      "gpu_texture_transfer_usec": null,
+      "height": 1024,
+      "initial_terrain_full_mask_copies": 1,
+      "local_edit_witnesses": 31,
+      "maximum_dirty_patches": 16,
+      "measured_semantic_ticks": 128,
+      "native_initialization_usec": 520834,
+      "native_step_max_usec": 8904,
+      "native_step_p50_usec": 6848,
+      "native_step_p95_usec": 7763,
+      "native_step_p99_usec": 8560,
+      "native_workers_observed": 4,
+      "native_workers_requested": 4,
+      "process_peak_rss_bytes": null,
+      "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+      "render_packet_bytes": 13766060,
+      "render_packet_p50_usec": 107,
+      "render_packet_p95_usec": 146,
+      "rendered_frames_per_second": null,
+      "resident_cell_bytes": 29537280,
+      "resident_chunks": 180,
+      "simulation_steps_per_second": 139.609203300449,
+      "warmup_ticks": 64,
+      "water_cells": 218915,
+      "water_quantity": "55076940",
+      "wave_side_storage_bytes": 27013032,
+      "width": 2048,
+      "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+    },
+    {
+      "active_chunks": 20,
+      "authored_construction_usec": 6209,
+      "canvas_id": "coast",
+      "cellular_positions": 4194304,
+      "elapsed_usec": 1097153,
+      "full_refresh_packets": 0,
+      "gpu_texture_transfer_usec": null,
+      "height": 1024,
+      "initial_terrain_full_mask_copies": 1,
+      "local_edit_witnesses": 63,
+      "maximum_dirty_patches": 18,
+      "measured_semantic_ticks": 128,
+      "native_initialization_usec": 991328,
+      "native_step_max_usec": 11563,
+      "native_step_p50_usec": 8084,
+      "native_step_p95_usec": 10953,
+      "native_step_p99_usec": 11411,
+      "native_workers_observed": 4,
+      "native_workers_requested": 4,
+      "process_peak_rss_bytes": null,
+      "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+      "render_packet_bytes": 14087772,
+      "render_packet_p50_usec": 100,
+      "render_packet_p95_usec": 146,
+      "rendered_frames_per_second": null,
+      "resident_cell_bytes": 55792640,
+      "resident_chunks": 340,
+      "simulation_steps_per_second": 116.66558811761,
+      "warmup_ticks": 64,
+      "water_cells": 454645,
+      "water_quantity": "115163100",
+      "wave_side_storage_bytes": 51057064,
+      "width": 4096,
+      "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+    },
+    {
+      "active_chunks": 21,
+      "authored_construction_usec": 12397,
+      "canvas_id": "long_coast",
+      "cellular_positions": 8388608,
+      "checkpoint_capture_usec": 1487741,
+      "checkpoint_captured_tick": 192,
+      "checkpoint_exact_continuation": true,
+      "checkpoint_file_bytes": 184081212,
+      "checkpoint_native_bytes": 184079314,
+      "checkpoint_read_usec": 98016,
+      "checkpoint_restore_usec": 2436819,
+      "checkpoint_resumed_ticks": 16,
+      "checkpoint_scope": "native World and driver; integrated owner witness covers vessel and UI",
+      "checkpoint_write_usec": 616633,
+      "elapsed_usec": 1229384,
+      "full_refresh_packets": 0,
+      "gpu_texture_transfer_usec": null,
+      "height": 1024,
+      "initial_terrain_full_mask_copies": 1,
+      "local_edit_witnesses": 127,
+      "maximum_dirty_patches": 19,
+      "measured_semantic_ticks": 128,
+      "native_initialization_usec": 1841085,
+      "native_step_max_usec": 11175,
+      "native_step_p50_usec": 9345,
+      "native_step_p95_usec": 10423,
+      "native_step_p99_usec": 11138,
+      "native_workers_observed": 4,
+      "native_workers_requested": 4,
+      "process_peak_rss_bytes": null,
+      "qualification_scope": "native CPU measurement; GPU, Rapier navigation and Windows hardware require separate witnesses",
+      "render_packet_bytes": 14064404,
+      "render_packet_p50_usec": 103,
+      "render_packet_p95_usec": 133,
+      "rendered_frames_per_second": null,
+      "resident_cell_bytes": 108303360,
+      "resident_chunks": 660,
+      "simulation_steps_per_second": 104.117183890469,
+      "warmup_ticks": 64,
+      "water_cells": 886509,
+      "water_quantity": "225278475",
+      "wave_side_storage_bytes": 99145128,
+      "width": 8192,
+      "workload": "actual Long Coast terrain, finite Water, active driver; no rigid bodies"
+    }
+  ],
+  "native_campaign_footer": "PIXELBOATS_LARGE_WORLD_NATIVE PASS checks=4074 canvases=7 warmup_per_canvas=64 measured_per_canvas=128 no_gpu_fps_claim=true"
+}
