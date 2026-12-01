@@ -8,17 +8,19 @@ source baseline inspected is `2e8d81dd9510657e537e52a6e9e493e9576bf89c`.
 
 `main.cpp` links the real native World and emits JSONL. The common lab runner
 records compiler, exact source inputs, executable hashes and repeated results.
-The executable accepts `--benchmark` and `--trace`. No graphical application,
+The executable benchmarks by default and accepts `--no-benchmark` and `--trace`.
+The trace is 300 actual reference-trajectory samples, suitable for plotting.
+No graphical application,
 Rapier simulation or physical Windows test is implied by its timings.
 
 | Arm | What it actually exercises | Boundary |
 |---|---|---|
 | Interior occupancy, 4/16/64 points | Authoritative native Water samples under a rectangle | A retained negative buoyancy control: overlap is not immersion |
-| Exterior columns + clipped envelope | At most 128 local native reads, two observed surface heights, constant-size polygon clipping, buoyancy and point drag | A connected, vented, column-supported surface is an explicit fixture premise |
+| Exterior columns + clipped envelope | At most 128 local native reads, two observed surface heights, constant-size polygon clipping, buoyancy and 1/4/16-site drag | A connected, vented, column-supported surface is an explicit fixture premise |
 | Cleared native footprint | 80 complete Water cells moved to a separate collection pocket; 24 native ticks; quantity ledger and authority scan | Controlled owner relocation tests accounting, not a physical ejection path |
 | Container/breach roundtrip | Serialized native FreeMass debit/credit plus exact finite container ledger | Public native writes are booked as ExternalEdit; this is not a hidden production sidecar |
 | Neutral float / flooded mass | Semi-implicit reference body, explicit prescribed plane, 60/30/15/7.5 Hz coupling | No Rapier, no dynamically coupled native free surface, no SI calibration |
-| Current and drag | Explicit imposed current, body point velocity and effective-mass drag clamp | Current is not fabricated from Water quantity or viscosity |
+| Current and drag | Explicit imposed current, body point velocities and aggregate translation/rotation energy stop clamp | Current is not fabricated from Water quantity or viscosity |
 
 The buoyancy arm computes a force from displaced envelope area and its centroid.
 The area is exact for the sampled plane and one rectangle; those representations
@@ -77,9 +79,52 @@ and a timestep/budget. It returns immersed area, centre of buoyancy, a bounded
 wrench, observation counters and refusal/cap outcomes. It reads no whole-world
 copy and creates no cellular collider.
 
+**Rejected control:** concentrating drag only at the submerged centroid. A fully
+submerged symmetric rotating body has its centroid at its centre of mass, so that
+one point has no rotational velocity and returns zero drag torque. Four clipped
+subareas recover a negative torque using the same native surface observation;
+sixteen are retained as a cost/convergence arm. The unclamped full-rectangle
+linear-drag moment oracle checks 25% torque underestimation with four sites and
+6.25% with sixteen; one centroid underestimates it by 100%. Fifty drag-only combined-motion
+cases check that the aggregate clamp does not increase kinetic energy in the
+uniform-current reference frame. Independently stopping each drag site can
+over-damp their combined body response, so the clamp acts on the summed wrench.
+
 Fluid occupancy, fluid quantity and displaced volume must remain different
 fields. A container transition needs capacity, a serialized transfer result,
 source/destination ownership and an exact pending/refused quantity. The synthesis
 mission should decide whether production already exposes an adequate local
 surface/head field and how its freshness is tied to body samples. These
 experiments establish requirements and negative controls, not that decision.
+
+The native reads cannot establish global water support or hydraulic connectivity.
+Flooding's trajectory is specifically a ballast-mass proxy: it does not model
+open-cavity hydrodynamics, internal centre of mass or a sloshing fluid inertia.
+Adding more drag sites does not fix a bad external-surface premise.
+This prototype assumes the rectangle's geometric centre is its centre of mass
+and derives uniform-rectangle inertia from mass and extent. Asymmetric payload
+inertia is another future input, not something these specimens have qualified.
+
+### Development qualification and retained interruption
+
+On 1 December 2026, `coupling-fluid-development-001` completed two native-linked
+runs with equal semantic output. During subsequent changes the workspace filled
+and an edit was briefly truncated; the header was restored. The retained
+`coupling-fluid-development-002` attempt failed at compilation with
+`g++: fatal error: Killed signal terminated program cc1plus`, followed by executor
+unavailability. It is not a passing run or an adjudicated source failure.
+
+After recovery, `coupling-fluid-development-003` passed both executions with
+13,047 checks and equal semantic rows, including distributed drag. The benchmark
+subsequently gained nonzero linear/angular velocities; use the final aggregate
+receipt's exact inputs for delivery qualification and timing, not this earlier
+development result. CPU figures exclude native stepping, rigid integration,
+rendering, global discovery, container transactions and solver scheduling.
+
+`coupling-fluid-development-004` then passed two executions with 13,049 checks
+and equal semantic rows, including the moving-body benchmark inputs and analytic
+rotational-drag oracle. Its 64-body, four-site arm measured 96.953 microseconds
+p50 and 152.705 microseconds p95 for the batch; the sixteen-site arm measured
+175.258/245.452 microseconds. These are development host observations, not a
+frame budget or target-machine claim. The final aggregate receipt remains the
+delivery authority.

@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 15442777723,
+      "node_id": "MDg6QXJ0aWZhY3QxNTQ0Mjc3NzcyMw==",
+      "name": "physics-coupling-sanitized-46553804916-1",
+      "size_in_bytes": 100947,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15442777723",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15442777723/zip",
+      "expired": false,
+      "digest": "sha256:ed2fb65005d8113460b1dbd734bb4f4ec580ab3730732fd28ea6222035c35a67",
+      "created_at": "2026-12-01T01:35:31Z",
+      "updated_at": "2026-12-01T01:35:31Z",
+      "expires_at": "2027-03-01T01:30:00Z",
+      "workflow_run": {
+        "id": 46553804916,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "research/physics-coupling-lab-001",
+        "head_sha": "f7edae56aafc2d4d7094738a46a1e80f3cbba7b9"
+      }
+    },
+    {
+      "id": 15441719287,
+      "node_id": "MDg6QXJ0aWZhY3QxNTQ0MTcxOTI4Nw==",
+      "name": "physics-coupling-optimized-46553804916-1",
+      "size_in_bytes": 100483,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15441719287",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15441719287/zip",
+      "expired": false,
+      "digest": "sha256:69d298a354885f7db19b106c1d0840a8646de505ea961aa626e41a1f2ec4d43c",
+      "created_at": "2026-12-01T01:33:28Z",
+      "updated_at": "2026-12-01T01:33:28Z",
+      "expires_at": "2027-03-01T01:30:00Z",
+      "workflow_run": {
+        "id": 46553804916,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "research/physics-coupling-lab-001",
+        "head_sha": "f7edae56aafc2d4d7094738a46a1e80f3cbba7b9"
+      }
+    }
+  ]
+}

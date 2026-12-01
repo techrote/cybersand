@@ -1,0 +1,782 @@
+{
+  "development_failures": [
+    {
+      "classification": "experimental_model_failure",
+      "created_utc": "2026-12-01T00:57:11.699977+00:00",
+      "disposition": "Retain the matched point-only control; the contact-band candidate includes the immediately external row and admits response only at <=0.5-cell gap.",
+      "id": "granular_first_support",
+      "lanes": {
+        "granular": {
+          "build_exit_code": 0,
+          "runs": [
+            {
+              "exit_code": 1,
+              "summary": [
+                {
+                  "cases": 8,
+                  "checks": 365,
+                  "failures": 1,
+                  "lane": "granular_solid",
+                  "pass": false,
+                  "type": "summary"
+                }
+              ]
+            }
+          ],
+          "same_host_semantics_equal": null
+        }
+      },
+      "metadata_provenance": "Selected directly from original receipt during evidence assembly.",
+      "observation": "The point-only bottom-row candidate let the ordinary proxy traverse too much of the packed bed.",
+      "observed_diagnostics": [],
+      "pass": false,
+      "raw_copy_byte_identity_verified": true,
+      "raw_receipt_retained_as": "granular-original-support-failure.json",
+      "receipt_sha256": "80f7509d259cc4531d485b0432e63370dc28e12bf7671fad63d9b62cebe29d03",
+      "sanitizers": false,
+      "schema": "physics-coupling-lab-v1",
+      "source_head": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "source_input_digest": "7bdb2762868a1d056a92361682b23bf7ce1f279724cc8f63d538db75aca6300d",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "granular-dev-01"
+    },
+    {
+      "classification": "invalid_test_oracle",
+      "created_utc": "2026-12-01T00:50:26.782804+00:00",
+      "disposition": "Use exact total energy and initial temperature envelope; retain cooling transients.",
+      "id": "reactive_monotone_temperature",
+      "lanes": {
+        "reactive": {
+          "build_exit_code": 0,
+          "runs": [
+            {
+              "exit_code": 1,
+              "summary": [
+                {
+                  "assertions": 23,
+                  "cases": 0,
+                  "kind": "summary",
+                  "lane": "reactive",
+                  "passed": false
+                }
+              ]
+            }
+          ],
+          "same_host_semantics_equal": null
+        }
+      },
+      "metadata_provenance": "Selected directly from original receipt during evidence assembly.",
+      "observation": "Monotone body-temperature assertion failed during sequential finite-reservoir exchange.",
+      "observed_diagnostics": [
+        {
+          "source_log_basename": "reactive-1.log",
+          "text": "reactive failure: monotone bounded body heat"
+        }
+      ],
+      "pass": false,
+      "receipt_sha256": "c0ccbbdb2ee4554ac6f89528d930b42d47257d5e5aaa49ce4c30a811c12de4bc",
+      "sanitizers": false,
+      "schema": "physics-coupling-lab-v1",
+      "source_head": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "source_input_digest": "f191caa21b406c5f4e4d01d63670016cbb0cc08f612ae40040f1c48db99eb680",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "reactive-attempt-1"
+    },
+    {
+      "classification": "experimental_accounting_bug",
+      "created_utc": "2026-12-01T00:51:56.356623+00:00",
+      "disposition": "Use acknowledged set_cell_state and deferred masked contacts; recapture after mask removal.",
+      "id": "reactive_masked_write_acknowledgement",
+      "lanes": {
+        "reactive": {
+          "build_exit_code": 0,
+          "runs": [
+            {
+              "exit_code": 1,
+              "summary": [
+                {
+                  "assertions": 467,
+                  "cases": 4,
+                  "kind": "summary",
+                  "lane": "reactive",
+                  "passed": false
+                }
+              ]
+            }
+          ],
+          "same_host_semantics_equal": null
+        }
+      },
+      "metadata_provenance": "Selected directly from original receipt during evidence assembly.",
+      "observation": "Attempted nonempty World::set under occupancy was counted despite the native write being refused.",
+      "observed_diagnostics": [
+        {
+          "source_log_basename": "reactive-1.log",
+          "text": "reactive failure: crushed foliage material quantity"
+        }
+      ],
+      "pass": false,
+      "receipt_sha256": "cb8463cfe903e8a7d9a0ceb5cd9fed732ba1428a060f1089f41703ee95ab8400",
+      "sanitizers": false,
+      "schema": "physics-coupling-lab-v1",
+      "source_head": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "source_input_digest": "50516ab5bbdc65c4874ff9e475e5827c0bcbb0588a9d635ac0d69dc4f801d56c",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "reactive-attempt-2"
+    },
+    {
+      "classification": "infrastructure_compile_failure",
+      "created_utc": "2026-12-01T00:52:46.291567+00:00",
+      "disposition": "No cause inferred and no executable or physics result claimed; later fresh builds qualify later inputs.",
+      "id": "reactive_attempt_3_build",
+      "lanes": {
+        "reactive": {
+          "build_exit_code": 1,
+          "runs": [],
+          "same_host_semantics_equal": null
+        }
+      },
+      "metadata_provenance": "Selected directly from original receipt during evidence assembly.",
+      "observation": "Result was initially unavailable during executor disconnect; recovered receipt shows compiler killed before lane execution.",
+      "observed_diagnostics": [
+        {
+          "source_log_basename": "reactive-link.log",
+          "text": "g++: fatal error: Killed signal terminated program cc1plus"
+        }
+      ],
+      "pass": false,
+      "receipt_sha256": "c9e8ff1fc31ecca0914c5ea2d92b97d505dee7c3e52e35047c0c1c09b055d4f0",
+      "sanitizers": false,
+      "schema": "physics-coupling-lab-v1",
+      "source_head": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "source_input_digest": "cb03a804f5cc622d9ce5d8196b1fddd48403546495e320d3e77c6c490d45e2f0",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "reactive-attempt-3"
+    },
+    {
+      "classification": "insufficient_fixture_contact",
+      "created_utc": "2026-12-01T00:56:06.861433+00:00",
+      "disposition": "Retain negative; a separate 1024-tick retained-contact fixture monitors ignition and transformation without changing native rules.",
+      "id": "reactive_free_fire",
+      "lanes": {
+        "reactive": {
+          "build_exit_code": 0,
+          "runs": [
+            {
+              "exit_code": 1,
+              "summary": [
+                {
+                  "assertions": 476,
+                  "cases": 6,
+                  "kind": "summary",
+                  "lane": "reactive",
+                  "passed": false
+                }
+              ]
+            },
+            {
+              "exit_code": 1,
+              "summary": [
+                {
+                  "assertions": 476,
+                  "cases": 6,
+                  "kind": "summary",
+                  "lane": "reactive",
+                  "passed": false
+                }
+              ]
+            }
+          ],
+          "same_host_semantics_equal": true
+        }
+      },
+      "metadata_provenance": "Selected directly from original receipt during evidence assembly.",
+      "observation": "Free Fire changed zero of sixteen Wood sites during 256 native ticks, failing the transformation witness.",
+      "observed_diagnostics": [
+        {
+          "source_log_basename": "reactive-1.log",
+          "text": "reactive failure: actual native fire propagates through cell growth carrier"
+        },
+        {
+          "source_log_basename": "reactive-2.log",
+          "text": "reactive failure: actual native fire propagates through cell growth carrier"
+        }
+      ],
+      "pass": false,
+      "receipt_sha256": "42327db8d709daf5af66484f269a5f43f4338fe06e8066d3d4c069eb60cb5f0e",
+      "sanitizers": false,
+      "schema": "physics-coupling-lab-v1",
+      "source_head": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "source_input_digest": "cb03a804f5cc622d9ce5d8196b1fddd48403546495e320d3e77c6c490d45e2f0",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "reactive-recovery-1"
+    },
+    {
+      "classification": "infrastructure_compile_failure",
+      "created_utc": "2026-12-01T00:57:44.571183+00:00",
+      "disposition": "No lane execution; rebuild after resource recovery.",
+      "id": "reactive_recovery_2_build",
+      "lanes": {
+        "reactive": {
+          "build_exit_code": 1,
+          "runs": [],
+          "same_host_semantics_equal": null
+        }
+      },
+      "metadata_provenance": "Selected directly from original receipt during evidence assembly.",
+      "observation": "Compiler assembly output failed because the filesystem reported no space.",
+      "observed_diagnostics": [
+        {
+          "source_log_basename": "reactive-link.log",
+          "text": "/workspace/scratch/dfe1180ee14f/cybersand/native/experiments/physics_coupling_lab/reactive/main.cpp:450:1: fatal error: error writing to /tmp/cc7nxs1k.s: No space left on device"
+        }
+      ],
+      "pass": false,
+      "receipt_sha256": "31abc03d2113cc631044290b7c9c9cee8b4cb1754e169ce088be080cea844c00",
+      "sanitizers": false,
+      "schema": "physics-coupling-lab-v1",
+      "source_head": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "source_input_digest": "d10b445173cf267dfbb0ca2ab0fb47d07ec9b4f3da92f57c01c772c7f34039f1",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "reactive-recovery-2"
+    },
+    {
+      "classification": "infrastructure_compile_failure",
+      "disposition": "No cause inferred and no physics result claimed; later serial build has a separate receipt.",
+      "id": "reactive_recovery_3_build",
+      "lanes": {
+        "reactive": {
+          "build_exit_code": 1,
+          "runs": [],
+          "same_host_semantics_equal": null
+        }
+      },
+      "metadata_provenance": "Selected from tool-returned receipt data read before executor replacement; original temporary receipt file is now unavailable.",
+      "observation": "Compiler killed before lane execution.",
+      "observed_diagnostics": [
+        {
+          "provenance": "Exact prior tool-returned diagnostic.",
+          "source_log_basename": "reactive-link.log",
+          "text": "g++: fatal error: Killed signal terminated program cc1plus"
+        }
+      ],
+      "pass": false,
+      "receipt_sha256": "1260fdb3d7c1061b11382dd9945ea049755c3862d58e96ba14ff3a8fd8bcface",
+      "source_input_digest": "2909f48874be59a081a43389b57cfba459003d3cfd8bd9364f3971594ebb2560",
+      "source_receipt_label": "reactive-recovery-3"
+    },
+    {
+      "classification": "infrastructure_compile_failure",
+      "created_utc": "2026-12-01T00:52:35.408881+00:00",
+      "disposition": "No cause inferred and no physics result claimed; later fresh build has a separate receipt.",
+      "id": "fluids_development_2_build",
+      "lanes": {
+        "fluids": {
+          "build_exit_code": 1,
+          "runs": [],
+          "same_host_semantics_equal": null
+        }
+      },
+      "metadata_provenance": "Selected directly from original receipt during evidence assembly.",
+      "observation": "Compiler killed before lane execution.",
+      "observed_diagnostics": [
+        {
+          "source_log_basename": "fluids-link.log",
+          "text": "g++: fatal error: Killed signal terminated program cc1plus"
+        }
+      ],
+      "pass": false,
+      "receipt_sha256": "c8a3a7e9af1c3547a013258d680d52e89d17876641927395048419b520a5e900",
+      "sanitizers": false,
+      "schema": "physics-coupling-lab-v1",
+      "source_head": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "source_input_digest": "85893b66fdca428cdbac909cf050ce08e263c65f1e21538f59178f9181822e30",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "coupling-fluid-development-002"
+    },
+    {
+      "classification": "receipt_normalization_failure",
+      "disposition": "Explicitly strip this declared timing field while retaining work counters; fresh two-process run passed.",
+      "id": "crash_timing_classification",
+      "lanes": {
+        "granular": {
+          "build_exit_code": 0,
+          "checks_per_execution": 762,
+          "execution_exit_codes": [
+            0,
+            0
+          ],
+          "executions": 2,
+          "failures_per_execution": 0,
+          "same_host_semantics_equal": false
+        }
+      },
+      "metadata_provenance": "Selected from tool-returned receipt data read before executor replacement; original temporary receipt file is now unavailable.",
+      "observation": "Both executions passed 762 native checks; only coupling_us differed in normalized output (76.953 versus 79.457).",
+      "observed_diagnostics": [],
+      "pass": false,
+      "receipt_sha256": "c63a9e0b2fae932b60bf5848a2c4fda370dea1447c9fbf1ec4dd517c8d14c11e",
+      "sanitizers": false,
+      "source_head": "58cb6aae5e60f29f68ebd1760a5d21d30ea1dd3b",
+      "source_input_digest": "a6adfce2158d555b207a2e09981ee0b64de528fd05d088cb9e483302e4dd51d0",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "granular-impact-qualified-01"
+    },
+    {
+      "classification": "infrastructure_compile_failure",
+      "core_build_exit_codes": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "disposition": "This receipt does not qualify runtime sanitizer behavior. Hosted sanitizer qualification is independent.",
+      "id": "local_sanitizer_build",
+      "lanes": {},
+      "metadata_provenance": "Selected from tool-returned receipt data read before executor replacement; original temporary receipt file is now unavailable.",
+      "observation": "Three native core translation units were killed during compilation; two core objects compiled; no lane executed.",
+      "observed_diagnostics": [
+        {
+          "provenance": "Exact prior tool-returned diagnostic.",
+          "source_log_basename": "world-compile.log",
+          "text": "g++: fatal error: Killed signal terminated program cc1plus"
+        },
+        {
+          "provenance": "Exact prior tool-returned diagnostic.",
+          "source_log_basename": "settled_world_discovery-compile.log",
+          "text": "g++: fatal error: Killed signal terminated program cc1plus"
+        },
+        {
+          "provenance": "Exact prior tool-returned diagnostic.",
+          "source_log_basename": "render_snapshot-compile.log",
+          "text": "g++: fatal error: Killed signal terminated program cc1plus"
+        }
+      ],
+      "pass": false,
+      "raw_receipt_availability": "Unavailable after executor replacement; byte-preserving copy failed because original /tmp file no longer existed. Only previously read metadata and diagnostics retained.",
+      "receipt_sha256": "c0c269639f37d454f2512f8a665efa05ab22d7b302a2d579860c6d66f46e7d73",
+      "sanitizers": true,
+      "source_head": "58cb6aae5e60f29f68ebd1760a5d21d30ea1dd3b",
+      "source_input_digest": "42e75fcada8db39be50a56123da6a1faa3180384e72511eb7893e1e27a97f31f",
+      "source_inputs_unchanged": null,
+      "source_receipt_label": "coupling-contract-sanitizer-001"
+    }
+  ],
+  "development_qualifications": [
+    {
+      "label": "contract",
+      "lanes": {
+        "contract": {
+          "build_exit_code": 0,
+          "checks_per_execution": 47,
+          "execution_exit_codes": [
+            0,
+            0
+          ],
+          "executions": 2,
+          "same_host_semantics_equal": true
+        }
+      },
+      "metadata_provenance": "Selected from tool-returned receipt data read before executor replacement; original temporary receipt file is now unavailable.",
+      "pass": true,
+      "receipt_sha256": "788b8075dc8d3ca03c62b2acc4c12e0d902e085e9f0e985924dc23c0fa1f4b74",
+      "repeat_comparison_scope": "functional rows only; entire benchmark rows excluded by that runner",
+      "sanitizers": false,
+      "source_head": "58cb6aae5e60f29f68ebd1760a5d21d30ea1dd3b",
+      "source_input_digest": "60f71c7bc904b33afa9b7d0e6ccc31a789dd5917f2ec18ff26ae2f611a26e66a",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "coupling-contract-motion-review"
+    },
+    {
+      "label": "granular_before_connected_crash",
+      "lanes": {
+        "granular": {
+          "build_exit_code": 0,
+          "checks_per_execution": 720,
+          "execution_exit_codes": [
+            0,
+            0
+          ],
+          "executions": 2,
+          "same_host_semantics_equal": true
+        }
+      },
+      "metadata_provenance": "Selected from tool-returned receipt data read before executor replacement; original temporary receipt file is now unavailable.",
+      "pass": true,
+      "receipt_sha256": "58258d0c47728ef8daaa468073539e8d1437fdc8d28bc31e4340d2c46bee168b",
+      "repeat_comparison_scope": "functional rows only; entire benchmark rows excluded by that runner",
+      "sanitizers": false,
+      "source_head": "58cb6aae5e60f29f68ebd1760a5d21d30ea1dd3b",
+      "source_input_digest": "a140a3dfbd8c76ec4b2aebfce6ec7f84fbe7fd158f8a2a0e5afd25a8114e9991",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "granular-qualified-03"
+    },
+    {
+      "created_utc": "2026-12-01T01:04:06.553274+00:00",
+      "label": "fluids",
+      "lanes": {
+        "fluids": {
+          "build_exit_code": 0,
+          "runs": [
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "checks": 13049,
+                  "pass": true,
+                  "scope": "fluid_research_only",
+                  "status": "pass",
+                  "type": "summary"
+                }
+              ]
+            },
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "checks": 13049,
+                  "pass": true,
+                  "scope": "fluid_research_only",
+                  "status": "pass",
+                  "type": "summary"
+                }
+              ]
+            }
+          ],
+          "same_host_semantics_equal": true
+        }
+      },
+      "metadata_provenance": "Selected directly from original receipt during evidence assembly.",
+      "pass": true,
+      "receipt_sha256": "e7e9b9001a3d7dd3686196c9dc5e8031e4aa06840000ea541ec05bc089974d75",
+      "repeat_comparison_scope": "functional rows only; entire benchmark rows excluded by that runner",
+      "sanitizers": false,
+      "schema": "physics-coupling-lab-v1",
+      "source_head": "1a1e4257c5a359e5d7094b6b5a77f30a66b35ade",
+      "source_input_digest": "445ccf0366913a6684cce5457b35f731cb94e7e2a1decb856383fcb9180eb8a7",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "coupling-fluid-development-004"
+    },
+    {
+      "label": "reactive",
+      "lanes": {
+        "reactive": {
+          "build_exit_code": 0,
+          "checks_per_execution": 1137,
+          "execution_exit_codes": [
+            0,
+            0
+          ],
+          "executions": 2,
+          "same_host_semantics_equal": true
+        }
+      },
+      "metadata_provenance": "Selected from tool-returned receipt data read before executor replacement; original temporary receipt file is now unavailable.",
+      "pass": true,
+      "receipt_sha256": "8de0d1c268e801755ee9ad697bf35ba7005b65273a5acd056974cacc88c290fc",
+      "repeat_comparison_scope": "functional rows only; entire benchmark rows excluded by that runner",
+      "sanitizers": false,
+      "source_head": "1a1e4257c5a359e5d7094b6b5a77f30a66b35ade",
+      "source_input_digest": "158a3476868b5f2aee56c51b5c8ac5e8396f2ebbb9aacff54dabe7b752ca3c67",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "reactive-qualified-1"
+    },
+    {
+      "label": "granular_connected_crash",
+      "lanes": {
+        "granular": {
+          "build_exit_code": 0,
+          "checks_per_execution": 762,
+          "execution_exit_codes": [
+            0,
+            0
+          ],
+          "executions": 2,
+          "same_host_semantics_equal": true
+        }
+      },
+      "metadata_provenance": "Selected from tool-returned receipt data read before executor replacement; original temporary receipt file is now unavailable.",
+      "pass": true,
+      "receipt_sha256": null,
+      "repeat_comparison_scope": "all emitted semantic rows including benchmark work counters; only declared timing fields removed",
+      "sanitizers": false,
+      "source_head": "58cb6aae5e60f29f68ebd1760a5d21d30ea1dd3b",
+      "source_input_digest": "a4359cc285c19759e5dbc32c274903845e2966b86de310988af0aa3779396456",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "granular-impact-qualified-02"
+    },
+    {
+      "created_utc": "2026-12-01T01:12:30.830601+00:00",
+      "label": "aggregate_before_connected_crash",
+      "lanes": {
+        "contract": {
+          "build_exit_code": 0,
+          "runs": [
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "checks": 47,
+                  "lane": "contract",
+                  "pass": true,
+                  "type": "summary"
+                }
+              ]
+            },
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "checks": 47,
+                  "lane": "contract",
+                  "pass": true,
+                  "type": "summary"
+                }
+              ]
+            },
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "checks": 47,
+                  "lane": "contract",
+                  "pass": true,
+                  "type": "summary"
+                }
+              ]
+            }
+          ],
+          "same_host_semantics_equal": true
+        },
+        "fluids": {
+          "build_exit_code": 0,
+          "runs": [
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "checks": 13049,
+                  "pass": true,
+                  "scope": "fluid_research_only",
+                  "status": "pass",
+                  "type": "summary"
+                }
+              ]
+            },
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "checks": 13049,
+                  "pass": true,
+                  "scope": "fluid_research_only",
+                  "status": "pass",
+                  "type": "summary"
+                }
+              ]
+            },
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "checks": 13049,
+                  "pass": true,
+                  "scope": "fluid_research_only",
+                  "status": "pass",
+                  "type": "summary"
+                }
+              ]
+            }
+          ],
+          "same_host_semantics_equal": true
+        },
+        "granular": {
+          "build_exit_code": 0,
+          "runs": [
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "cases": 8,
+                  "checks": 720,
+                  "failures": 0,
+                  "lane": "granular_solid",
+                  "pass": true,
+                  "type": "summary"
+                }
+              ]
+            },
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "cases": 8,
+                  "checks": 720,
+                  "failures": 0,
+                  "lane": "granular_solid",
+                  "pass": true,
+                  "type": "summary"
+                }
+              ]
+            },
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "cases": 8,
+                  "checks": 720,
+                  "failures": 0,
+                  "lane": "granular_solid",
+                  "pass": true,
+                  "type": "summary"
+                }
+              ]
+            }
+          ],
+          "same_host_semantics_equal": true
+        },
+        "reactive": {
+          "build_exit_code": 0,
+          "runs": [
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "assertions": 1137,
+                  "cases": 8,
+                  "kind": "summary",
+                  "lane": "reactive",
+                  "passed": true,
+                  "production_changes": false,
+                  "real_rapier_executed": false
+                }
+              ]
+            },
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "assertions": 1137,
+                  "cases": 8,
+                  "kind": "summary",
+                  "lane": "reactive",
+                  "passed": true,
+                  "production_changes": false,
+                  "real_rapier_executed": false
+                }
+              ]
+            },
+            {
+              "exit_code": 0,
+              "summary": [
+                {
+                  "assertions": 1137,
+                  "cases": 8,
+                  "kind": "summary",
+                  "lane": "reactive",
+                  "passed": true,
+                  "production_changes": false,
+                  "real_rapier_executed": false
+                }
+              ]
+            }
+          ],
+          "same_host_semantics_equal": true
+        }
+      },
+      "metadata_provenance": "Selected directly from original receipt during evidence assembly.",
+      "pass": true,
+      "receipt_sha256": "2a0aad755643ac1639e4554824dba3cb2617f2a4cb2b0eefff5b676978b11158",
+      "repeat_comparison_scope": "functional rows only; entire benchmark rows excluded by that runner",
+      "sanitizers": false,
+      "schema": "physics-coupling-lab-v1",
+      "source_head": "58cb6aae5e60f29f68ebd1760a5d21d30ea1dd3b",
+      "source_input_digest": "ab8d3cf881538ff27aefafd359490d6ef189a6f28a179aad7f4ad4b4d7db7de7",
+      "source_inputs_unchanged": true,
+      "source_receipt_label": "coupling-aggregate-development"
+    }
+  ],
+  "disposition": "Research/Draft-HOLD",
+  "retained_negative_controls": [
+    {
+      "id": "sparse_support_alias",
+      "observation": "8 probes miss a three-cell pillar; 64 probes find one packed support point.",
+      "required_outcome": "Sparse no-hit cannot certify full-shape clearance."
+    },
+    {
+      "id": "local_packing_not_grounded",
+      "observation": "Floating packed island yields 16 support hits initially and zero at its old height after 12 native ticks.",
+      "required_outcome": "Fresh observations; packing is not an anchored load path."
+    },
+    {
+      "id": "endpoint_only_tunnelling",
+      "observation": "Crossed-wall endpoint sees zero hits while local sweep sees four; connected 48-cell crash likewise requires sweep.",
+      "required_outcome": "Bounded motion coverage and explicit TooFast refusal."
+    },
+    {
+      "id": "sparse_sweep_alias",
+      "observation": "Contract lane retains a hard obstacle between sampled sweep paths.",
+      "required_outcome": "Probe paths cannot certify whole-shape continuous collision coverage."
+    },
+    {
+      "id": "tiny_raster_gap",
+      "observation": "One-cell square rotated 45 degrees can cover zero cell centres.",
+      "required_outcome": "Explicit NoCoverage refusal, not false successful occupancy."
+    },
+    {
+      "id": "noninjective_debris",
+      "observation": "Four rotated members can quantize to duplicate native destinations.",
+      "required_outcome": "Preflight refusal preserving coherent ownership and quantity."
+    },
+    {
+      "id": "buried_capacity",
+      "observation": "One-source budget in buried fixture gives zero moves, one unresolved encounter and 63 deferred sources.",
+      "required_outcome": "Retain material; distinguish unresolved from deferred."
+    },
+    {
+      "id": "water_overlap_not_displaced_volume",
+      "observation": "Relocation clears body interior overlap to zero while exterior sampled plane still gives 80-cell immersed envelope.",
+      "required_outcome": "Separate occupancy, quantity and displaced volume."
+    },
+    {
+      "id": "water_overfill_not_volume",
+      "observation": "Four full-cell Water quanta do not create four geometric cells.",
+      "required_outcome": "Cap geometric occupancy and keep quantity with native owner."
+    },
+    {
+      "id": "centroid_drag_zero_torque",
+      "observation": "Centroid-only symmetric rotation returns zero drag torque; four sites underestimate analytic linear-drag moment by 25%, sixteen by 6.25%.",
+      "required_outcome": "Distributed application points or an explicit equivalent torque."
+    },
+    {
+      "id": "unadmitted_fluid_geometry",
+      "observation": "Missing dry boundary, fragmented/blocked columns, steep slope and read-budget exhaustion are explicit refusals.",
+      "required_outcome": "Do not silently enlarge local-plane premise or scan."
+    },
+    {
+      "id": "masked_cell_conversion",
+      "observation": "Native masks reject nonempty writes; attempted edits cannot be booked as mutations.",
+      "required_outcome": "Acknowledged edits and fresh recapture."
+    }
+  ],
+  "reviewed_utc_date": "2026-12-01",
+  "schema": "physics-coupling-lab-development-evidence-v1",
+  "scope": "Selected development receipt manifest and retained failure ledger; not a raw receipt or final hosted campaign result. No Rapier, application, Windows or physical acceptance is claimed.",
+  "unqualified_measurements": [
+    "Live Rapier coupled integration, solver cost and multibody stability",
+    "Cross-platform or multithread determinism",
+    "Detrended support jitter spectrum, zero settling drift or calibrated soil response",
+    "Dynamic native Water free-surface response, equal/opposite native momentum, sloshing and hydraulic topology",
+    "Exact whole-shape continuous collision coverage and post-crash subsequent steps",
+    "Arbitrary fracture connectivity, production ownership acknowledgement, allocation-failure atomicity and persistent identity registry",
+    "Megaflora structural load paths, branch topology and large-world workload",
+    "Material/Rapier/Godot end-to-end frame cost or owner-machine playfeel"
+  ],
+  "unreceipted_infrastructure_notes": [
+    {
+      "observation": "A disk-full write truncated a fluid header; detected and restored before development-002. No standalone file-write receipt or executed result exists.",
+      "source": "fluid specialist report"
+    }
+  ]
+}

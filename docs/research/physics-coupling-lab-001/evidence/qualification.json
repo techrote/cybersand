@@ -1,0 +1,158 @@
+{
+  "ci_provider_policy": {
+    "provider": "GitHub-hosted Actions",
+    "status": "passed"
+  },
+  "date": "2026-12-01",
+  "disposition": "Research/Draft-HOLD",
+  "file_hashes": {
+    "docs/reference/retrieval-corpus.json": "314a6c6e5c15b5ebadf8ef54bbe24f515bbf811857976ee2088b6c33047179fd",
+    "docs/reference/retrieval-questions-physics-coupling-lab.json": "502dcaa29d2a1331ffabf4fd79c8aaad882dd23179509b614532cc4fb0fabcee",
+    "docs/research/physics-coupling-lab-001.md": "6b5d2af9a7dffbd051b7c8d16e116c13a70731555835f2f75108b8984b8022aa",
+    "docs/research/physics-coupling-lab-001/evidence/development-failures.json": "d8cbc47700b12290b2d3ae3e1fc8960dbbec1b7fd4dd5583ccce96057fad9311",
+    "docs/research/physics-coupling-lab-001/evidence/granular-original-support-failure.json": "80f7509d259cc4531d485b0432e63370dc28e12bf7671fad63d9b62cebe29d03",
+    "docs/research/physics-coupling-lab-001/evidence/specimens.metadata.json": "51753d686f28e4691f93f4215bd6231cae2cb6fabee53c30f9e0875124f42688",
+    "docs/research/physics-coupling-lab-001/evidence/specimens.png": "303f16109bf22c6ea3195675f88212f31c8af44b70b33c342c43fd93d9a2cea4",
+    "docs/research/physics-coupling-lab-001/evidence/specimens.svg": "a3058995b45b9f9faf3440064b6c052ebdc1930d138fb690057cfa105f4557f7",
+    "native/experiments/physics_coupling_lab/render.py": "2366c592c6a993c7c4f290dff0b2ec8b6e72484a5b063d61930c6b13c2a29d31",
+    "native/experiments/physics_coupling_lab/test_runner.py": "3547806b93a12e8e8a6c16d7c15e0ecf99257f02c7d49283af120cfcfa67face"
+  },
+  "hosted_jobs": {
+    "optimized": 142323672505,
+    "sanitized": 142323672774
+  },
+  "hosted_run": 46553804916,
+  "limits": [
+    "No production Rapier or Godot bridge execution",
+    "No Windows/browser/owner playfeel qualification",
+    "No whole-shape continuous collision or subsequent crash-step stability",
+    "No global granular load-path proof or detrended jitter measurement",
+    "No dynamically coupled native Water surface, internal sloshing or native momentum reaction",
+    "No general fracture topology, allocation-failure atomicity or persistent identity service",
+    "No cross-platform/multithread determinism or megaflora-scale performance claim"
+  ],
+  "m11_integrity": {
+    "compare_working_tree": false,
+    "errors": [],
+    "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+    "records_checked": 18,
+    "scope": "historical M11 integrity; no current runtime acceptance",
+    "source_hashes_checked": 28,
+    "status": "passed",
+    "working_tree_differences": []
+  },
+  "packaging_correction": "Initial documentation validation reported missing corpus/exclusion routing for evidence README; an explicit supporting-evidence exclusion fixed it. Earlier failed record retained separately in the working bundle.",
+  "per_process_checks": {
+    "contract": 47,
+    "fluids": 13049,
+    "granular": 762,
+    "reactive": 1137
+  },
+  "processes_per_lane_per_mode": 3,
+  "qualification_scope": "Actual native World plus neutral rigid integration and experimental coupling laws; no Rapier runtime or application execution",
+  "qualified_source": "f7edae56aafc2d4d7094738a46a1e80f3cbba7b9",
+  "receipt_export": "Original JSON numeric tokens retained from complete workflow log receipt output; compact formatting, not the original artifact file bytes",
+  "receipt_files": {
+    "optimized": {
+      "path": "optimized-receipt.json",
+      "sha256": "3e15dd4dfff8f8e30f1d0e468fa1dc4ed29a9ae0ecfdacbd236b35b036994dc5"
+    },
+    "sanitized": {
+      "path": "sanitized-receipt.json",
+      "sha256": "cfa4ed781a5456945c965cfe98414c451267b72309c4e719a2cade7d5adf4e9e"
+    }
+  },
+  "repeat_scope": "same hosted worker and compiler mode; all semantic rows including benchmark work counters; only declared timing keys removed",
+  "repository_validation": {
+    "documentation": {
+      "canonical_claims": 356,
+      "documents": 200,
+      "errors": [],
+      "heading_anchors": 828,
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ],
+      "local_links": 4697,
+      "navigation_link_documents": 8,
+      "questions": 33,
+      "status": "passed",
+      "warnings": []
+    },
+    "errors": [],
+    "limitations": [
+      "Identity is not execution evidence; read the dated runtime acceptance report",
+      "Retained vendor binaries and platform execution have separate dated provenance",
+      "Historical M11 integrity is checked separately by check_m11_consistency.py"
+    ],
+    "materialized_runtime_files": [],
+    "scope": "current source/documentation and artifact identity",
+    "status": "passed",
+    "unmaterialized_runtime_files": [
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+      "godot/tools/gentek_reciprocal",
+      "godot/tools/gentek_reciprocal.exe"
+    ]
+  },
+  "retrieval": {
+    "claim": "lexical route quality only; expected facts reviewed against source; no answer-correctness metric inferred",
+    "focused": {
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+      "canonical_hit_at_1": 2,
+      "canonical_hit_at_k": 3,
+      "mrr_at_k": 0.7778,
+      "questions": 3
+    },
+    "focused_canonical_ranks": {
+      "PCL01": 3,
+      "PCL02": 1,
+      "PCL03": 1
+    },
+    "frozen_baseline": {
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7222,
+      "questions": 33
+    },
+    "frozen_baseline_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "frozen_final": {
+      "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+      "canonical_hit_at_1": 19,
+      "canonical_hit_at_k": 31,
+      "mrr_at_k": 0.7222,
+      "questions": 33
+    }
+  },
+  "runner_acceptance_regressions_per_mode": 13,
+  "sanitizers": {
+    "address": true,
+    "all_process_exits_zero": true,
+    "all_process_stderr_empty": true,
+    "non_recovering": true,
+    "undefined": true
+  },
+  "schema": "physics-coupling-lab-qualification-v1",
+  "source_input_digest": "16214ca87ad907281c8882d8822518e18822a07dd0344ce8a13a480b5194c6db",
+  "source_inputs_match_delivery_checkout": true,
+  "total_check_executions": 89970
+}

@@ -216,6 +216,10 @@
   ],
   "excluded": [
     {
+      "path": "research/physics-coupling-lab-001/evidence/README.md",
+      "reason": "Source-bound receipt provenance, original failed attempts and scope limits supporting the canonical Physics Coupling Lab handoff. Read directly for evidence custody; it does not select production architecture or qualify a Rapier application."
+    },
+    {
       "path": "audits/swarm006-finisher-native-review.md",
       "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
     },

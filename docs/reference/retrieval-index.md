@@ -14,7 +14,9 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 For granular/fluid/reactive specimens, accounting and failed approximations,
 read the [Physics Coupling Lab handoff](../research/physics-coupling-lab-001.md).
-This research does not own production architecture.
+This research does not own production architecture. The [focused laboratory
+questions](retrieval-questions-physics-coupling-lab.json) are additive to the
+unchanged frozen evaluation set.
 
 ## PUBPRES mainline convergence and ordinary Workbench
 
