@@ -109,7 +109,12 @@ test('bounded rings disclose truncation and preserve all-sample maximum separate
 });
 
 test('timer probe measures lateness without a catch-up burst after blockage', () => {
-  const env = environment(); env.api.start();
+  const env = environment();
+  env.context.cybersand.observation_phase_costs = {
+    inspection_ms: 12.375, control_collection_ms: 0,
+    serialization_ms: 1.125, bridge_publication_ms: 2.5,
+  };
+  env.api.start();
   assert.equal(env.timer(1016), 1);
   assert.equal(env.timer(1100), 1);
   assert.equal(env.timer(1100), 0);
@@ -118,6 +123,20 @@ test('timer probe measures lateness without a catch-up burst after blockage', ()
   assert.deepEqual(result.timer_interval_ms.samples_ms, [84]);
   assert.equal(result.pool_samples[0].running_entries, 3);
   assert.match(result.scopes.workers, /not executing workers/);
+  const completed = result.subsampled_completed_phases.samples[0];
+  assert.equal(completed.previous_observer_inspection_ms, 12.375);
+  assert.equal(completed.previous_observer_control_collection_ms, 0);
+  assert.equal(completed.previous_observer_serialization_ms, 1.125);
+  assert.equal(completed.previous_observer_bridge_publication_ms, 2.5);
+  assert.match(result.subsampled_completed_phases.scope, /previous completed application observation/);
+  env.context.cybersand.observation_phase_costs = {
+    inspection_ms: '12.375', serialization_ms: Infinity,
+  };
+  env.api.start('missing-or-invalid-observer-phases'); env.timer(1116);
+  const absent = env.stop().subsampled_completed_phases.samples[0];
+  for (const name of ['inspection', 'control_collection', 'serialization', 'bridge_publication']) {
+    assert.equal(absent['previous_observer_' + name + '_ms'], null);
+  }
 });
 
 test('Long Tasks support absence is unavailable, while boundary tasks retain clipped overlap', () => {

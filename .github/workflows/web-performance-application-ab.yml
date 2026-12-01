@@ -1,0 +1,632 @@
+name: Web performance application A/B
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/web-performance-lab-001]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  BASELINE_SOURCE: 7aa12f4393c093304c96c2404069780439c3de67
+
+# This exact-source follow-up tests the selected provenance cache and
+# compatibility typed-array admission fix. It does not rerun the standalone
+# native corpus or compiler sweep and does not accept a mainline merge.
+jobs:
+  build-compat:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-app]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SCONS_JOBS: '2'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/cybersand-web-toolchain
+          key: cybersand-web-v3-${{ runner.os }}-compat-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Check provider policy and prepare pinned build inputs
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
+          python3 -m venv "$RUNNER_TEMP/web-python"
+          "$RUNNER_TEMP/web-python/bin/pip" install --require-hashes -r tools/requirements-build.txt
+      - name: Materialize source-pinned editor and selected Rapier inputs
+        run: |
+          python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" \
+            --output "$RUNNER_TEMP/web-lfs" --allowance-seconds 1200 \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/godot-rapier2d/bin/godot_rapier.wasm \
+            --include godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm
+      - name: Compile fresh compatibility native module and sealed application
+        run: |
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile compat
+          python3 tools/package_web.py --directory build/web --output build/evaluators/CyberSand-Web-compat.zip
+      - name: Confirm freshly compiled source identity
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,sys
+          sys.path.insert(0,str(pathlib.Path("tools").resolve()))
+          from package_web import verify_export
+          identity=verify_export(pathlib.Path("build/web"))
+          assert identity["source_commit"]==os.environ["GITHUB_SHA"]
+          assert identity["profile"]=="compat"
+          assert identity["water_runtime"]["compiled_source_commit"]==os.environ["GITHUB_SHA"]
+          print(json.dumps({"source_commit":identity["source_commit"],"profile":identity["profile"],
+              "native_wasm_sha256":identity["water_runtime"]["sha256"],
+              "compiled_source_commit":identity["water_runtime"]["compiled_source_commit"]}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-app-build-compat-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/evaluators/
+          retention-days: 90
+          if-no-files-found: error
+
+  firefox-ab:
+    needs: build-compat
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      LAB_BROWSER: firefox
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser and external observation contracts
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps "firefox"
+          node --test tools/web/test_performance_lab_browser.mjs
+          python -m py_compile tools/web/run_performance_lab.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-app-build-compat-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/candidate-download
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15445712990'
+          run-id: 46559615117
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/baseline-download
+      - name: Verify both sealed exports and actual module file hashes
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, sys, zipfile
+          sys.path.insert(0, str(pathlib.Path("tools").resolve()))
+          from package_web import verify_export
+          out = pathlib.Path("build/application-ab")
+          out.mkdir(parents=True, exist_ok=True)
+          receipt = {"schema":"cybersand-application-ab-seals-v1",
+              "harness_source_commit":os.environ["GITHUB_SHA"],
+              "workflow_sha256":hashlib.sha256(pathlib.Path(".github/workflows/web-performance-application-ab.yml").read_bytes()).hexdigest(),
+              "baseline_artifact":{"id":15445712990,"run_id":46559615117,
+                  "source_commit":os.environ["BASELINE_SOURCE"],
+                  "digest":"sha256:c96eca4ce29d5d0c711eb40d32fb9665740245d48103161c6b0f730027007ec1"},
+              "exports":{}, "scope":"Exact sealed applications with one separately identified current harness. Actual file equality is observed below; source-only changes do not imply identical native binaries."}
+          for arm, expected in (("baseline",os.environ["BASELINE_SOURCE"]),("candidate",os.environ["GITHUB_SHA"])):
+              archives = list(pathlib.Path("build/"+arm+"-download").rglob("CyberSand-Web-compat.zip"))
+              if len(archives) != 1:
+                  raise SystemExit("Expected exactly one "+arm+" compatibility package")
+              archive = archives[0]
+              destination = pathlib.Path("build/ab-exports")/arm
+              with zipfile.ZipFile(archive) as package:
+                  package.extractall(destination)
+              directory = destination/"CyberSand-Web-compat"
+              identity = verify_export(directory)
+              if identity.get("source_commit") != expected or identity.get("profile") != "compat":
+                  raise SystemExit(arm+" application seal/source mismatch")
+              runtime = identity.get("water_runtime",{})
+              if runtime.get("compiled_source_commit") != expected:
+                  raise SystemExit(arm+" native module was not compiled from its declared source")
+              manifest = json.loads((directory/"web-application-source.json").read_text(encoding="utf-8"))
+              if manifest.get("source_commit") != expected:
+                  raise SystemExit(arm+" application manifest source mismatch")
+              hashes = {p.relative_to(directory).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in sorted(directory.rglob("*")) if p.is_file()}
+              receipt["exports"][arm] = {"directory":str(directory),"build_info":identity,
+                  "package_sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),
+                  "file_sha256":hashes}
+          a = receipt["exports"]["baseline"]["file_sha256"]
+          b = receipt["exports"]["candidate"]["file_sha256"]
+          receipt["observed_file_comparison"] = {name:{"baseline":a.get(name),"candidate":b.get(name),
+              "identical":a.get(name)==b.get(name) if name in a and name in b else False}
+              for name in sorted(set(a)|set(b))}
+          (out/"seals.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"scope":receipt["scope"],"sources":{k:v["build_info"]["source_commit"] for k,v in receipt["exports"].items()},
+              "modules_and_pck":{k:v for k,v in receipt["observed_file_comparison"].items() if k.endswith((".wasm",".pck"))}}))
+          PY
+      - name: Measure four fresh paused ordinary Workbench arms
+        run: |
+          python - <<'PY'
+          import hashlib, json, math, os, pathlib, subprocess, sys
+          out = pathlib.Path("build/application-ab")
+          seals = json.loads((out/"seals.json").read_text(encoding="utf-8"))
+          summary = {"schema":"cybersand-paused-application-ab-v1","status":"running",
+              "harness_source_commit":os.environ["GITHUB_SHA"],"browser":os.environ["LAB_BROWSER"],
+              "order":["baseline","candidate","candidate","baseline"],"arms":[],
+              "scope":"Paused ordinary Workbench observer-effect experiment. Native authority is held stable. Callback, drawn-frame and RAF rates are separate; no dynamic equal-work simulation-throughput or owner-hardware claim.",
+              "comparison_policy":"Descriptive complete ABBA block. No narrow performance threshold."}
+          def save():
+              (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          def finite(value):
+              return isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value)
+          def compact_distribution(value):
+              return {k:v for k,v in value.items() if k not in ("samples_ms","sample_elapsed_ms")} if isinstance(value,dict) else None
+          shader_keys = ("quality","variant","source_path","source_sha256","source_file_sha256",
+              "variant_sha256","source_bound","source_file_bound","procedural_finishes")
+          observer_keys = ("previous_observer_cost_ms","previous_observer_inspection_ms",
+              "previous_observer_control_collection_ms","previous_observer_serialization_ms",
+              "previous_observer_bridge_publication_ms")
+          expected_extent = expected_shader = expected_harness = expected_browser = expected_render = None
+          save()
+          for number, arm in enumerate(summary["order"],1):
+              arm_out = out/(str(number)+"-"+arm)
+              command = [sys.executable,"tools/web/run_performance_lab.py",
+                  "--directory",seals["exports"][arm]["directory"],"--output",str(arm_out),
+                  "--browser",os.environ["LAB_BROWSER"],"--entry","workbench","--workload","default",
+                  "--modes","paused","--viewports","1280x800","--window-ms","12000",
+                  "--warmup-ticks","0","--no-input-probe","--render-quality","efficient",
+                  "--render-backend","software","--timeout-seconds","240"]
+              row = {"ordinal":number,"arm":arm,"command":command,"checks":[]}
+              summary["arms"].append(row); save()
+              result = subprocess.run(command,check=False)
+              row["returncode"] = result.returncode
+              def check(name,ok):
+                  row["checks"].append({"name":name,"ok":bool(ok)})
+              try:
+                  path = arm_out/"report.json"
+                  r = json.loads(path.read_text(encoding="utf-8"))
+                  wrapper = json.loads((arm_out/"runner-wrapper.json").read_text(encoding="utf-8"))
+                  harness_code = {k:v for k,v in r.get("harness_sources",{}).items() if k.endswith((".mjs",".py"))}
+                  row["harness_code_sha256"] = harness_code
+                  check("harness-code-identities-present",bool(harness_code))
+                  row.update(status=r.get("status"),error=r.get("error"),report_sha256=digest(path),
+                      wrapper_sha256=digest(arm_out/"runner-wrapper.json"),browser_version=r.get("browser_version"),
+                      source_commit=r.get("build_info",{}).get("source_commit"),harness_sources=r.get("harness_sources"),
+                      host_start=r.get("host_start"),host_end=r.get("host_end"))
+                  check("fresh-arm-completed",result.returncode==0 and r.get("status")=="completed"
+                      and wrapper.get("status")=="completed")
+                  check("sealed-source-and-native-module-match",r.get("build_info")==seals["exports"][arm]["build_info"]
+                      and wrapper.get("snapshot_verified") is True
+                      and wrapper.get("measured_application_identity_matches_verified_export") is True)
+                  check("one-paused-window",len(r.get("conditions",[]))==1)
+                  check("fixed-observation-options",r["options"].get("modes")==["paused"]
+                      and r["options"].get("window_ms")==12000 and r["options"].get("warmup_ticks")==0
+                      and r["options"].get("input_probe") is False
+                      and r["options"].get("render_backend_request")=="software")
+                  check("original-runner-checks",bool(r.get("checks")) and all(x.get("ok") for x in r["checks"]))
+                  c = r["conditions"][0]; sch = c["scheduling"]
+                  before, after = c["before"]["application"], c["after"]["application"]
+                  nb, na = before["native"], after["native"]
+                  check("same-paused-native-owner",sch.get("same_world") is True
+                      and before.get("main_paused") is True and after.get("main_paused") is True
+                      and nb.get("paused") is True and na.get("paused") is True
+                      and nb.get("generation") is not None and nb["generation"]==na.get("generation")
+                      and nb.get("tick") is not None and nb["tick"]==na.get("tick")
+                      and nb.get("simulation_revision") is not None
+                      and nb["simulation_revision"]==na.get("simulation_revision")
+                      and sch["application_rates"]["native_ticks"]["completed"]==0)
+                  extent = before.get("extent")
+                  shader = {k:before.get("palette_shader",{}).get(k) for k in shader_keys}
+                  shader_after = {k:after.get("palette_shader",{}).get(k) for k in shader_keys}
+                  check("extent-and-shader-stable",isinstance(extent,list) and len(extent)==2
+                      and extent==after.get("extent") and shader==shader_after)
+                  check("explicit-efficient-bound-shader",before.get("material_presentation_quality")=="efficient"
+                      and after.get("material_presentation_quality")=="efficient" and shader["quality"]=="efficient"
+                      and shader["source_bound"] is True and shader["source_file_bound"] is True
+                      and all(isinstance(shader[k],str) and len(shader[k])==64
+                          for k in ("source_sha256","source_file_sha256","variant_sha256")))
+                  if expected_extent is None:
+                      expected_extent,expected_shader = extent,shader
+                      expected_harness,expected_browser = harness_code,r.get("browser_version")
+                  check("same-extent-shader-and-harness-across-arms",extent==expected_extent
+                      and shader==expected_shader and harness_code==expected_harness
+                      and r.get("browser_version")==expected_browser)
+                  rates = sch["application_rates"]
+                  check("rate-counters-available",all(finite(rates[k].get("per_second"))
+                      for k in ("process_callbacks","engine_frames_drawn","native_ticks"))
+                      and finite(sch.get("raf_callback_hz")))
+                  phase_summary = c.get("subsampled_phase_summary",{})
+                  check("observer-phase-distributions-available",all(isinstance(phase_summary.get(k),dict)
+                      and phase_summary[k].get("count",0)>0
+                      and all(finite(phase_summary[k].get(q)) for q in ("p50","p95","p99","max"))
+                      for k in observer_keys))
+                  render_keys = ("renderer","canvas_pixels","canvas_css","device_pixel_ratio","visibility","isolated")
+                  render_before = {k:c["before"]["browser"].get(k) for k in render_keys}
+                  render_after = {k:c["after"]["browser"].get(k) for k in render_keys}
+                  check("observed-render-conditions-stable",render_before==render_after
+                      and isinstance(render_before["renderer"],str) and bool(render_before["renderer"])
+                      and render_before["canvas_pixels"]==[1280,800]
+                      and render_before["canvas_css"]==[1280,800]
+                      and render_before["device_pixel_ratio"]==1
+                      and render_before["visibility"]=="visible" and render_before["isolated"] is True)
+                  if expected_render is None: expected_render=render_before
+                  check("same-observed-render-conditions-across-arms",render_before==expected_render)
+                  row["render_condition"] = render_before
+                  row.update(extent=extent,palette_shader=shader,native_before={k:nb.get(k) for k in ("generation","tick","simulation_revision")},
+                      native_after={k:na.get(k) for k in ("generation","tick","simulation_revision")},
+                      application_rates=rates,raf_callback_hz=sch.get("raf_callback_hz"),
+                      wall_ms=sch.get("wall_ms"),application_observation_interval_ms=sch.get("application_observation_interval_ms"),
+                      raf_interval_ms=compact_distribution(sch.get("raf_interval_ms")),
+                      timer_lateness_ms=compact_distribution(sch.get("timer_lateness_ms")),
+                      observer_phase_distributions={k:phase_summary.get(k) for k in observer_keys},
+                      observer_endpoint_sections={"before":before.get("observation_phase_costs"),"after":after.get("observation_phase_costs")},
+                      phase_scope="Subsampled previous completed observation section costs in milliseconds; publications can repeat and sections have age. Missing remains null. These are not full callback distributions.",
+                      browser_observations=c["after"].get("browser"))
+              except Exception as error:
+                  row["inspection_error"] = str(error)
+                  check("complete-arm-receipt",False)
+              row["ok"] = bool(row["checks"]) and all(x["ok"] for x in row["checks"])
+              save()
+              print(json.dumps(row))
+          summary["status"] = "passed" if len(summary["arms"])==4 and all(x["ok"] for x in summary["arms"]) else "failed"
+          save()
+          print(json.dumps({"status":summary["status"],"order":summary["order"],
+              "complete_arms":sum(x["ok"] for x in summary["arms"]),"scope":summary["scope"]}))
+          raise SystemExit(0 if summary["status"]=="passed" else 1)
+          PY
+      - name: Print concise original outcomes
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path("build/application-ab")
+          path=root/"summary.json"
+          if path.is_file():
+              r=json.loads(path.read_text(encoding="utf-8"))
+              print(json.dumps({"status":r.get("status"),"scope":r.get("scope"),"order":r.get("order")}))
+              for arm in r.get("arms",[]):
+                  print(json.dumps({k:arm.get(k) for k in ("ordinal","arm","status","ok","source_commit","browser_version",
+                      "application_rates","raf_callback_hz","observer_phase_distributions","phase_scope","error","inspection_error","checks")}))
+          else:
+              print(json.dumps({"status":"no-summary","scope":"No application measurement claimed; inspect original job logs."}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-app-ab-firefox-windows-2025-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/application-ab/
+          retention-days: 90
+          if-no-files-found: error
+
+  chromium-ab:
+    needs: build-compat
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LAB_BROWSER: chromium
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser and external observation contracts
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps "chromium"
+          node --test tools/web/test_performance_lab_browser.mjs
+          python -m py_compile tools/web/run_performance_lab.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-app-build-compat-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/candidate-download
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15445712990'
+          run-id: 46559615117
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/baseline-download
+      - name: Verify both sealed exports and actual module file hashes
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, sys, zipfile
+          sys.path.insert(0, str(pathlib.Path("tools").resolve()))
+          from package_web import verify_export
+          out = pathlib.Path("build/application-ab")
+          out.mkdir(parents=True, exist_ok=True)
+          receipt = {"schema":"cybersand-application-ab-seals-v1",
+              "harness_source_commit":os.environ["GITHUB_SHA"],
+              "workflow_sha256":hashlib.sha256(pathlib.Path(".github/workflows/web-performance-application-ab.yml").read_bytes()).hexdigest(),
+              "baseline_artifact":{"id":15445712990,"run_id":46559615117,
+                  "source_commit":os.environ["BASELINE_SOURCE"],
+                  "digest":"sha256:c96eca4ce29d5d0c711eb40d32fb9665740245d48103161c6b0f730027007ec1"},
+              "exports":{}, "scope":"Exact sealed applications with one separately identified current harness. Actual file equality is observed below; source-only changes do not imply identical native binaries."}
+          for arm, expected in (("baseline",os.environ["BASELINE_SOURCE"]),("candidate",os.environ["GITHUB_SHA"])):
+              archives = list(pathlib.Path("build/"+arm+"-download").rglob("CyberSand-Web-compat.zip"))
+              if len(archives) != 1:
+                  raise SystemExit("Expected exactly one "+arm+" compatibility package")
+              archive = archives[0]
+              destination = pathlib.Path("build/ab-exports")/arm
+              with zipfile.ZipFile(archive) as package:
+                  package.extractall(destination)
+              directory = destination/"CyberSand-Web-compat"
+              identity = verify_export(directory)
+              if identity.get("source_commit") != expected or identity.get("profile") != "compat":
+                  raise SystemExit(arm+" application seal/source mismatch")
+              runtime = identity.get("water_runtime",{})
+              if runtime.get("compiled_source_commit") != expected:
+                  raise SystemExit(arm+" native module was not compiled from its declared source")
+              manifest = json.loads((directory/"web-application-source.json").read_text(encoding="utf-8"))
+              if manifest.get("source_commit") != expected:
+                  raise SystemExit(arm+" application manifest source mismatch")
+              hashes = {p.relative_to(directory).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in sorted(directory.rglob("*")) if p.is_file()}
+              receipt["exports"][arm] = {"directory":str(directory),"build_info":identity,
+                  "package_sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),
+                  "file_sha256":hashes}
+          a = receipt["exports"]["baseline"]["file_sha256"]
+          b = receipt["exports"]["candidate"]["file_sha256"]
+          receipt["observed_file_comparison"] = {name:{"baseline":a.get(name),"candidate":b.get(name),
+              "identical":a.get(name)==b.get(name) if name in a and name in b else False}
+              for name in sorted(set(a)|set(b))}
+          (out/"seals.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"scope":receipt["scope"],"sources":{k:v["build_info"]["source_commit"] for k,v in receipt["exports"].items()},
+              "modules_and_pck":{k:v for k,v in receipt["observed_file_comparison"].items() if k.endswith((".wasm",".pck"))}}))
+          PY
+      - name: Measure four fresh paused ordinary Workbench arms
+        run: |
+          python - <<'PY'
+          import hashlib, json, math, os, pathlib, subprocess, sys
+          out = pathlib.Path("build/application-ab")
+          seals = json.loads((out/"seals.json").read_text(encoding="utf-8"))
+          summary = {"schema":"cybersand-paused-application-ab-v1","status":"running",
+              "harness_source_commit":os.environ["GITHUB_SHA"],"browser":os.environ["LAB_BROWSER"],
+              "order":["baseline","candidate","candidate","baseline"],"arms":[],
+              "scope":"Paused ordinary Workbench observer-effect experiment. Native authority is held stable. Callback, drawn-frame and RAF rates are separate; no dynamic equal-work simulation-throughput or owner-hardware claim.",
+              "comparison_policy":"Descriptive complete ABBA block. No narrow performance threshold."}
+          def save():
+              (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          def finite(value):
+              return isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value)
+          def compact_distribution(value):
+              return {k:v for k,v in value.items() if k not in ("samples_ms","sample_elapsed_ms")} if isinstance(value,dict) else None
+          shader_keys = ("quality","variant","source_path","source_sha256","source_file_sha256",
+              "variant_sha256","source_bound","source_file_bound","procedural_finishes")
+          observer_keys = ("previous_observer_cost_ms","previous_observer_inspection_ms",
+              "previous_observer_control_collection_ms","previous_observer_serialization_ms",
+              "previous_observer_bridge_publication_ms")
+          expected_extent = expected_shader = expected_harness = expected_browser = expected_render = None
+          save()
+          for number, arm in enumerate(summary["order"],1):
+              arm_out = out/(str(number)+"-"+arm)
+              command = [sys.executable,"tools/web/run_performance_lab.py",
+                  "--directory",seals["exports"][arm]["directory"],"--output",str(arm_out),
+                  "--browser",os.environ["LAB_BROWSER"],"--entry","workbench","--workload","default",
+                  "--modes","paused","--viewports","1280x800","--window-ms","12000",
+                  "--warmup-ticks","0","--no-input-probe","--render-quality","efficient",
+                  "--render-backend","software","--timeout-seconds","240"]
+              row = {"ordinal":number,"arm":arm,"command":command,"checks":[]}
+              summary["arms"].append(row); save()
+              result = subprocess.run(command,check=False)
+              row["returncode"] = result.returncode
+              def check(name,ok):
+                  row["checks"].append({"name":name,"ok":bool(ok)})
+              try:
+                  path = arm_out/"report.json"
+                  r = json.loads(path.read_text(encoding="utf-8"))
+                  wrapper = json.loads((arm_out/"runner-wrapper.json").read_text(encoding="utf-8"))
+                  harness_code = {k:v for k,v in r.get("harness_sources",{}).items() if k.endswith((".mjs",".py"))}
+                  row["harness_code_sha256"] = harness_code
+                  check("harness-code-identities-present",bool(harness_code))
+                  row.update(status=r.get("status"),error=r.get("error"),report_sha256=digest(path),
+                      wrapper_sha256=digest(arm_out/"runner-wrapper.json"),browser_version=r.get("browser_version"),
+                      source_commit=r.get("build_info",{}).get("source_commit"),harness_sources=r.get("harness_sources"),
+                      host_start=r.get("host_start"),host_end=r.get("host_end"))
+                  check("fresh-arm-completed",result.returncode==0 and r.get("status")=="completed"
+                      and wrapper.get("status")=="completed")
+                  check("sealed-source-and-native-module-match",r.get("build_info")==seals["exports"][arm]["build_info"]
+                      and wrapper.get("snapshot_verified") is True
+                      and wrapper.get("measured_application_identity_matches_verified_export") is True)
+                  check("one-paused-window",len(r.get("conditions",[]))==1)
+                  check("fixed-observation-options",r["options"].get("modes")==["paused"]
+                      and r["options"].get("window_ms")==12000 and r["options"].get("warmup_ticks")==0
+                      and r["options"].get("input_probe") is False
+                      and r["options"].get("render_backend_request")=="software")
+                  check("original-runner-checks",bool(r.get("checks")) and all(x.get("ok") for x in r["checks"]))
+                  c = r["conditions"][0]; sch = c["scheduling"]
+                  before, after = c["before"]["application"], c["after"]["application"]
+                  nb, na = before["native"], after["native"]
+                  check("same-paused-native-owner",sch.get("same_world") is True
+                      and before.get("main_paused") is True and after.get("main_paused") is True
+                      and nb.get("paused") is True and na.get("paused") is True
+                      and nb.get("generation") is not None and nb["generation"]==na.get("generation")
+                      and nb.get("tick") is not None and nb["tick"]==na.get("tick")
+                      and nb.get("simulation_revision") is not None
+                      and nb["simulation_revision"]==na.get("simulation_revision")
+                      and sch["application_rates"]["native_ticks"]["completed"]==0)
+                  extent = before.get("extent")
+                  shader = {k:before.get("palette_shader",{}).get(k) for k in shader_keys}
+                  shader_after = {k:after.get("palette_shader",{}).get(k) for k in shader_keys}
+                  check("extent-and-shader-stable",isinstance(extent,list) and len(extent)==2
+                      and extent==after.get("extent") and shader==shader_after)
+                  check("explicit-efficient-bound-shader",before.get("material_presentation_quality")=="efficient"
+                      and after.get("material_presentation_quality")=="efficient" and shader["quality"]=="efficient"
+                      and shader["source_bound"] is True and shader["source_file_bound"] is True
+                      and all(isinstance(shader[k],str) and len(shader[k])==64
+                          for k in ("source_sha256","source_file_sha256","variant_sha256")))
+                  if expected_extent is None:
+                      expected_extent,expected_shader = extent,shader
+                      expected_harness,expected_browser = harness_code,r.get("browser_version")
+                  check("same-extent-shader-and-harness-across-arms",extent==expected_extent
+                      and shader==expected_shader and harness_code==expected_harness
+                      and r.get("browser_version")==expected_browser)
+                  rates = sch["application_rates"]
+                  check("rate-counters-available",all(finite(rates[k].get("per_second"))
+                      for k in ("process_callbacks","engine_frames_drawn","native_ticks"))
+                      and finite(sch.get("raf_callback_hz")))
+                  phase_summary = c.get("subsampled_phase_summary",{})
+                  check("observer-phase-distributions-available",all(isinstance(phase_summary.get(k),dict)
+                      and phase_summary[k].get("count",0)>0
+                      and all(finite(phase_summary[k].get(q)) for q in ("p50","p95","p99","max"))
+                      for k in observer_keys))
+                  render_keys = ("renderer","canvas_pixels","canvas_css","device_pixel_ratio","visibility","isolated")
+                  render_before = {k:c["before"]["browser"].get(k) for k in render_keys}
+                  render_after = {k:c["after"]["browser"].get(k) for k in render_keys}
+                  check("observed-render-conditions-stable",render_before==render_after
+                      and isinstance(render_before["renderer"],str) and bool(render_before["renderer"])
+                      and render_before["canvas_pixels"]==[1280,800]
+                      and render_before["canvas_css"]==[1280,800]
+                      and render_before["device_pixel_ratio"]==1
+                      and render_before["visibility"]=="visible" and render_before["isolated"] is True)
+                  if expected_render is None: expected_render=render_before
+                  check("same-observed-render-conditions-across-arms",render_before==expected_render)
+                  row["render_condition"] = render_before
+                  row.update(extent=extent,palette_shader=shader,native_before={k:nb.get(k) for k in ("generation","tick","simulation_revision")},
+                      native_after={k:na.get(k) for k in ("generation","tick","simulation_revision")},
+                      application_rates=rates,raf_callback_hz=sch.get("raf_callback_hz"),
+                      wall_ms=sch.get("wall_ms"),application_observation_interval_ms=sch.get("application_observation_interval_ms"),
+                      raf_interval_ms=compact_distribution(sch.get("raf_interval_ms")),
+                      timer_lateness_ms=compact_distribution(sch.get("timer_lateness_ms")),
+                      observer_phase_distributions={k:phase_summary.get(k) for k in observer_keys},
+                      observer_endpoint_sections={"before":before.get("observation_phase_costs"),"after":after.get("observation_phase_costs")},
+                      phase_scope="Subsampled previous completed observation section costs in milliseconds; publications can repeat and sections have age. Missing remains null. These are not full callback distributions.",
+                      browser_observations=c["after"].get("browser"))
+              except Exception as error:
+                  row["inspection_error"] = str(error)
+                  check("complete-arm-receipt",False)
+              row["ok"] = bool(row["checks"]) and all(x["ok"] for x in row["checks"])
+              save()
+              print(json.dumps(row))
+          summary["status"] = "passed" if len(summary["arms"])==4 and all(x["ok"] for x in summary["arms"]) else "failed"
+          save()
+          print(json.dumps({"status":summary["status"],"order":summary["order"],
+              "complete_arms":sum(x["ok"] for x in summary["arms"]),"scope":summary["scope"]}))
+          raise SystemExit(0 if summary["status"]=="passed" else 1)
+          PY
+      - name: Print concise original outcomes
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path("build/application-ab")
+          path=root/"summary.json"
+          if path.is_file():
+              r=json.loads(path.read_text(encoding="utf-8"))
+              print(json.dumps({"status":r.get("status"),"scope":r.get("scope"),"order":r.get("order")}))
+              for arm in r.get("arms",[]):
+                  print(json.dumps({k:arm.get(k) for k in ("ordinal","arm","status","ok","source_commit","browser_version",
+                      "application_rates","raf_callback_hz","observer_phase_distributions","phase_scope","error","inspection_error","checks")}))
+          else:
+              print(json.dumps({"status":"no-summary","scope":"No application measurement claimed; inspect original job logs."}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-app-ab-chromium-ubuntu-24.04-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/application-ab/
+          retention-days: 90
+          if-no-files-found: error
+
+  reference-compat:
+    needs: build-compat
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Firefox for the compatibility reference regression
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-app-build-compat-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/candidate-download
+      - name: Verify the exact fresh compatibility export
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,sys,zipfile
+          sys.path.insert(0,str(pathlib.Path("tools").resolve()))
+          from package_web import verify_export
+          out=pathlib.Path("build/reference-identity");out.mkdir(parents=True,exist_ok=True)
+          archives=list(pathlib.Path("build/candidate-download").rglob("CyberSand-Web-compat.zip"))
+          assert len(archives)==1
+          with zipfile.ZipFile(archives[0]) as archive: archive.extractall("build/reference-export")
+          directory=pathlib.Path("build/reference-export/CyberSand-Web-compat")
+          identity=verify_export(directory)
+          assert identity["source_commit"]==os.environ["GITHUB_SHA"] and identity["profile"]=="compat"
+          assert identity["water_runtime"]["compiled_source_commit"]==os.environ["GITHUB_SHA"]
+          receipt={"source_commit":identity["source_commit"],"build_info":identity,
+              "package_sha256":hashlib.sha256(archives[0].read_bytes()).hexdigest(),
+              "harness_source_commit":os.environ["GITHUB_SHA"],
+              "file_sha256":{p.relative_to(directory).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in sorted(directory.rglob("*")) if p.is_file()},
+              "scope":"Fresh source-bound compatibility application. Regression of the real private performance route; no inherited baseline pass."}
+          (out/"identity.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"source":identity["source_commit"],"native_wasm_sha256":identity["water_runtime"]["sha256"]}))
+          PY
+      - name: Run real compatibility performance reference and typed-array admission
+        run: |
+          python tools/web_browser_smoke.py --directory build/reference-export/CyberSand-Web-compat --output build/reference-compat --browser firefox --scenario performance --skip-core-interaction --render-quality efficient --timeout-seconds 1200
+      - name: Print original compatibility reference outcome
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("build/reference-compat/report.json")
+          if p.is_file():
+              r=json.loads(p.read_text(encoding="utf-8"))
+              print(json.dumps({"status":r.get("status"),"browser":r.get("browser_version"),
+                  "source":r.get("build_info",{}).get("source_commit"),"error":r.get("error"),
+                  "checks_count":len(r.get("checks",[])),
+                  "failed_checks":[x for x in r.get("checks",[]) if not x.get("ok")],
+                  "performance_fields":{k:{field:v.get(field) for field in
+                      ("schema","status","ok","terminal","completed_rows","expected_rows","failures","error")}
+                      for k,v in r.items() if "performance" in k and isinstance(v,dict)},
+                  "scope":"Original fresh-candidate scenario result; partial or refused runs remain failures."}))
+          else:
+              print(json.dumps({"status":"no-report","scope":"No compatibility qualification claimed; inspect process logs."}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-app-reference-compat-firefox-windows-2025-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/reference-compat/
+            build/reference-identity/
+          retention-days: 90
+          if-no-files-found: error

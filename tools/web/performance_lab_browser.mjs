@@ -122,6 +122,7 @@ export function browserSchedulingProbeBootstrap(options = {}) {
     const state = root.cybersand;
     if (!state) return {available: false};
     const costs = state.host_costs ?? {}, native = state.native ?? {};
+    const observer = state.observation_phase_costs ?? {};
     return {
       available: true, observation_sequence: finite(state.observation_clock?.sequence),
       observation_uptime_ms: finite(state.uptime_ms), world_generation: native.generation ?? null,
@@ -138,6 +139,10 @@ export function browserSchedulingProbeBootstrap(options = {}) {
       rapier_step_ms: finite(costs.rapier_step_last_ms), rapier_flush_ms: finite(costs.rapier_flush_last_ms),
       collider_build_ms: finite(costs.collider_build_last_ms),
       previous_observer_cost_ms: finite(state.observation_clock?.previous_sample_cost_ms),
+      previous_observer_inspection_ms: finite(observer.inspection_ms),
+      previous_observer_control_collection_ms: finite(observer.control_collection_ms),
+      previous_observer_serialization_ms: finite(observer.serialization_ms),
+      previous_observer_bridge_publication_ms: finite(observer.bridge_publication_ms),
       actor_physics: state.actors?.physics_observation ? {
         available: state.actors.physics_observation.available === true,
         total_bodies: finite(state.actors.physics_observation.total_bodies),
@@ -311,7 +316,7 @@ export function browserSchedulingProbeBootstrap(options = {}) {
       pool_samples: current.pool_samples.slice(), pool_samples_dropped: current.pool_samples_dropped,
       subsampled_completed_phases: {nominal_sample_interval_ms: poolPeriodMs,
         samples: current.phase_samples.slice(), samples_dropped: current.phase_samples_dropped,
-        scope: 'Latest copied completed phases sampled on a timer, not a census of every native tick or callback. Samples may repeat a publication and phases overlap or have different ages. Do not sum them into frame time.'},
+        scope: 'Latest copied completed phases sampled on a timer, not a census of every native tick or callback. Samples may repeat a publication and phases overlap or have different ages. Previous-observer fields are already milliseconds from the previous completed application observation; observation_sequence identifies the carrying publication, not that phase execution. Do not sum them into frame time.'},
       input_events: current.input_events.map(row => ({...row})),
       input_events_dropped: current.input_events_dropped,
       armed_input_at_end: current.armed_input_at_end ?? null,

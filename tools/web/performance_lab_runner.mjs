@@ -170,7 +170,9 @@ async function setPaused(wanted) {
 const phaseSummary = receipt => {
   const keys = ['native_tick_ms', 'worker_step_ms', 'owner_turn_ms', 'process_elapsed_ms',
     'material_consumption_ms', 'render_exchange_ms', 'snapshot_copy_ms', 'upload_ms',
-    'rapier_step_ms', 'rapier_flush_ms', 'collider_build_ms', 'previous_observer_cost_ms'];
+    'rapier_step_ms', 'rapier_flush_ms', 'collider_build_ms', 'previous_observer_cost_ms',
+    'previous_observer_inspection_ms', 'previous_observer_control_collection_ms',
+    'previous_observer_serialization_ms', 'previous_observer_bridge_publication_ms'];
   const samples = receipt.subsampled_completed_phases.samples;
   return Object.fromEntries(keys.map(key => {
     const sorted = samples.map(row => row[key]).filter(value => typeof value === 'number' && Number.isFinite(value))
