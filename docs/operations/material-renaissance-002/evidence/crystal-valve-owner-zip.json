@@ -1,0 +1,71 @@
+{
+  "schema": "mr002-crystal-valve-owner-zip/v1",
+  "source_commit": "1c4ca4fb299b6a1a0fa34f5fb50450fc9b498dd5",
+  "source_tree": "d01d59d4a4e04bc7768fa59747c7fe6d35285049",
+  "original_native_experiment_commit": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+  "native_runtime_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "experimental_gallery": true,
+  "production_promotion": false,
+  "runtime_publication_eligible": false,
+  "owner_physical_windows_acceptance": "PENDING",
+  "full_preset_workbench_load": "NOT_OBSERVED",
+  "contents": "Five corrected Setup-v2 JSON files, their unmodified README and validation receipt. No engine or executable.",
+  "source_path": "fixtures/material_renaissance002/artistic/crystal-valve",
+  "zip_name": "mr002-crystal-valve-authored-starts-1c4ca4.zip",
+  "zip_bytes": 8613,
+  "zip_sha256": "9165dfb3b18a33a52d22456616474ff68562753d40f713ac119cfcf4c07dcab7",
+  "zip_crc_test": "PASS",
+  "member_bytes_unchanged": true,
+  "members": [
+    {
+      "path": "README.md",
+      "source_git_blob": "94ef66431be04feb9c4c920b17b7201adff50e29",
+      "bytes": 6231,
+      "sha256": "32baf0c54173ed194b579723b1bd195495bbb494f5d2d80139cc1545afa35ae0",
+      "crc32": "f4cb0383"
+    },
+    {
+      "path": "setup-validation.json",
+      "source_git_blob": "91307a4edf13c42945b91b6fd8e03d599a55b638",
+      "bytes": 8836,
+      "sha256": "4721843c780734ca973fa0ea187c0c51eafd1d8941a87b05bb0c8823d79593e3",
+      "crc32": "f3e5931f"
+    },
+    {
+      "path": "setups/setup-mr002-valve-narrow-unseeded.json",
+      "source_git_blob": "5fea6527bcb1c8d68d5d85ebc4d52c6a14f4caef",
+      "bytes": 1623,
+      "sha256": "f88fde97b4c5eff0612289c83d0a5a31f999c983f31f49d762c0d81fdb1fdc02",
+      "crc32": "3778e9c5"
+    },
+    {
+      "path": "setups/setup-mr002-valve-narrow-seeded.json",
+      "source_git_blob": "7f4b678e3ba7ffdcb981d226f0acad69acec935a",
+      "bytes": 1686,
+      "sha256": "c39f2e4b0a6283b50e0b07ed0875cf73478cec335a64896b41f6972f5cef1385",
+      "crc32": "91edbab3"
+    },
+    {
+      "path": "setups/setup-mr002-valve-wide-unseeded.json",
+      "source_git_blob": "2d5c7e49cbf5674bccfccbac54cd383a7cd38860",
+      "bytes": 1623,
+      "sha256": "7eeda1845374fc9cfaf537732da4aaebab4ce16e7c517fd7fb16ee221e3552f6",
+      "crc32": "92029e1c"
+    },
+    {
+      "path": "setups/setup-mr002-valve-wide-seeded.json",
+      "source_git_blob": "1d4dd5e0a21934287e1f0a19c4afa1cfcfbe1f25",
+      "bytes": 1686,
+      "sha256": "25640ad5c7d4f999a002a6a6b52ff1b6a478a8c35f46bbc00da23db908e280d3",
+      "crc32": "62c862bf"
+    },
+    {
+      "path": "setups/setup-mr002-valve-narrow-presealed.json",
+      "source_git_blob": "76131c1176923e7b099611c8c3a9c3fe18f21fea",
+      "bytes": 1686,
+      "sha256": "3d081cb515fe829261314dd902a8069c182f8bf942a7c716f9553aba5c993b8b",
+      "crc32": "52713bc8"
+    }
+  ],
+  "zip_git_blob": "9db68b735c81ee5d476a354e76a91f630e4031bd"
+}

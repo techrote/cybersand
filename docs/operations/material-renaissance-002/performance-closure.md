@@ -13,9 +13,9 @@ related-documents: [../material-renaissance/performance-results.md, ../material-
 **Disposition: HOLD remains.** The failed #813 result is substantially better
 localized, and a separately owned engine optimization has a useful measured
 interaction. The diagnostic investigation does not replace the registered campaign, dismiss
-its failure as noise or change its 95% threshold. The first corrected-source
-MR002 campaign below passes all 12 median/identity gates but retains its separate
-**HOLD_FOR_TAIL_REVIEW** disposition.
+its failure as noise or change its 95% threshold. Both source-matched
+MR002 campaigns below pass all 12 median/identity gates and retain their separate
+**HOLD_FOR_TAIL_REVIEW** dispositions.
 
 ## Protected source and original observation
 
@@ -271,6 +271,72 @@ It leaves native laws and the registered apparatus unchanged, but receives a
 new full source-matched campaign for evaluator custody. This f0b campaign remains
 separate and must not be relabelled or substituted for that later source.
 
+
+## Current authored-geometry registered campaign
+
+The source-matched campaign for `76d8433f4cb49c8ea0702c97638c51df51d185d1`
+ran in [run 46552888724](https://github.com/techrote/cybersand/actions/runs/46552888724),
+attempt 1, job 142320530989, from 2026-12-01 01:25:37.238850 to
+01:50:47.551196 UTC. Its **108 processes and 156,672 measured ticks** are
+complete. Every original median/identity gate passes again, and the original
+overall disposition again remains **HOLD_FOR_TAIL_REVIEW**.
+
+This runner reports an AMD EPYC 9V74 80-Core Processor with four logical CPUs
+and Linux 7.0.0-1020-azure. The earlier f0b campaign used Intel Xeon/AWS.
+**Both baseline and candidate executable hashes are exactly the same in the two
+campaigns.** The compiler/apparatus and complete registered matrix remain
+unchanged. The gallery geometry revision does not alter these registered scenes.
+
+| Workload | Side | Requested workers | Baseline min / median / max (ticks/s) | Candidate min / median / max (ticks/s) | Retention |
+|---|---:|---:|---:|---:|---:|
+| sparse_rest | 512 | 1 | 977519.91 / 980241.53 / 982090.99 | 885365.49 / 968522.77 / 988453.96 | 98.804503% |
+| sparse_rest | 512 | 4 | 802530.64 / 942939.93 / 949117.70 | 925750.97 / 937767.80 / 944779.31 | 99.451488% |
+| sparse_rest | 1024 | 1 | 256931.65 / 257740.67 / 258274.95 | 256488.68 / 256726.76 / 258348.83 | 99.606618% |
+| sparse_rest | 1024 | 4 | 254792.98 / 254811.29 / 255394.48 | 253545.18 / 254779.72 / 255087.79 | 99.987609% |
+| sparse_rest | 2048 | 1 | 53260.00 / 54686.37 / 55070.22 | 53417.72 / 54210.04 / 54509.16 | 99.128973% |
+| sparse_rest | 2048 | 4 | 53794.51 / 54166.96 / 55065.74 | 53775.12 / 54093.87 / 54175.29 | 99.865056% |
+| active_liquids | 512 | 1 | 69.21717 / 75.14673 / 75.88217 | 73.95195 / 74.24411 / 74.57312 | 98.798850% |
+| active_liquids | 512 | 4 | 151.51500 / 151.86530 / 154.14565 | 153.65549 / 156.01576 / 157.67838 | 102.732984% |
+| active_liquids | 1024 | 1 | 16.91770 / 16.92957 / 18.47144 | 18.39984 / 18.42516 / 18.45466 | 108.834174% |
+| active_liquids | 1024 | 4 | 40.58978 / 40.77765 / 40.81688 | 40.35927 / 40.47132 / 40.47503 | 99.248795% |
+| active_liquids | 2048 | 1 | 4.42279 / 4.57756 / 4.79804 | 4.36878 / 4.69957 / 4.71673 | 102.665553% |
+| active_liquids | 2048 | 4 | 10.09392 / 10.10816 / 10.11164 | 9.96051 / 9.98906 / 9.99490 | 98.821796% |
+
+The original 2048²/four-requested-worker blocker row retains **99.865056%**.
+All sparse processes still report zero material workers, visits and scheduled
+cores throughout their 4,096 measured ticks. Active-liquid processes observe
+exactly one or four workers as requested. All 24 group reductions, deterministic
+repeat identities and 12 candidate worker-parity comparisons reproduce.
+
+The two new tail flags are:
+
+| Sparse workload | Baseline process p99 values (microseconds) | Candidate process p99 values (microseconds) | Ratio of medians | Absolute median increase |
+|---|---|---|---:|---:|
+| 512², one requested worker | 0.791 / 0.791 / 0.792 | 3.325 / 1.302 / 0.782 | **1.646018** | 0.511 microseconds |
+| 512², four requested workers | 0.811 / 0.791 / 1.543 | 1.292 / 0.791 / 1.162 | **1.432799** | 0.351 microseconds |
+
+The earlier 1024²/four-worker flag is not raised in this run (p99 ratio 1.067705),
+but its original 1.366525 observation remains retained and is not retrospectively
+waived. The new small absolute increases likewise do not justify changing the
+registered 1.10 review policy. Both original reports retain their HOLD disposition.
+
+The same executable bytes produce different row/tail outcomes on different
+hosted hardware. This supports context dependence and preserves the practical
+uncertainty already identified; it does not establish statistical significance,
+a noise-only explanation, or a production engine optimization. No row or campaign
+was chosen to clear another result.
+
+The original 201,632-byte registered ZIP is artifact 15442334059, SHA256
+`2f839a134c458cd3da81e8bd37ccaf7ca506ce4a6059b839a3b67d0b66071cf7`.
+Its complete original `performance.json` and `performance.runs.jsonl` are
+preserved under `evidence/hosted-76d8433f/registered/`.
+The [source-specific independent review](evidence/76d8433f-performance-independent-review.json)
+retains full-precision distributions, original latency/resource counts, binary
+comparison, every observed topology, exact identities and both campaigns' flags.
+The [custody manifest](evidence/hosted-76d8433f/campaign-manifest.json) also binds
+the separate 36-process current-gallery measurements. No executable payload was
+read or run by this independent review.
+
 ## Reproduction and retained gaps
 
 The attribution tool is
@@ -300,9 +366,9 @@ summaries and every process partition remain; hashes do not reconstruct missing
 raw intervals. Historical hosted artifacts listed above retain their own original
 intervals while available. The local diagnostic alone grants no publication claim.
 
-For the new f0b hosted campaign, original registered and gallery JSON/JSONL files
-are stored byte-for-byte in Git under `evidence/hosted-f0b331c7/`, alongside their
-original artifact identities and custody manifest. This durable record does not
+For both source-matched hosted campaigns, original registered and gallery
+JSON/JSONL files are stored byte-for-byte in Git under `evidence/hosted-f0b331c7/`
+and `evidence/hosted-76d8433f/`, alongside original identities and custody manifests. This durable record does not
 depend on the transient executor or 90-day Actions artifact lifetime. No missing
 historical raw data has been fabricated or silently replaced.
 

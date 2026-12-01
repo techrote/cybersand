@@ -5,7 +5,7 @@ document-kind: evidence
 scope: Implemented artistic experiments, native observations, authored gallery recipes and explicit limitations
 canonical-for: [material-renaissance-002-artistic-experiments]
 last-reviewed: 2026-12-01
-related-documents: [../material-renaissance/owner-evaluation.md, ../../systems/material-renaissance.md]
+related-documents: [../material-renaissance/owner-evaluation.md, ../../systems/material-renaissance.md, crystal-valve-experiment.md]
 ---
 
 # Artistic Material Laboratory
@@ -27,6 +27,7 @@ are unchanged evidence.
 | Foaming resin | Reactive Foam, ID 163, splits finite expansion credit between local daughters, then cures into existing Aerogel. Water contact accelerates cure without consuming Water. | One initial cell with 48 credits produced 42 cells, below its bound of 49. All foam cured; a confined pocket also cured. | **CANDIDATE** — useful expansion/cure/sorption composition; no fluid pressure or buoyancy law is claimed. |
 | Eight-heading precipitation | A separately compiled native variant changed the four crystal facet directions to all eight Moore directions. All other local rules, inputs and fixture clocks were retained. | It passed the same native assertions, but filled the bath faster and reduced the recognisable fingers to dense stippling. The observation is an artistic judgement supported by retained state frames, not a correctness failure. | **REJECT** for this crystal material. Diagonal growth could be reconsidered for a separate frost or snow study. |
 | Three interactive compositions | Crystal garden, Capillary orchard and Foam foundry are ordinary 512² authored rectangle recipes. | Native replays show crystal fronts, conserved Oil packets, severed/dry controls, finite foam structures and a multi-stage sorption/cure chain. | **GALLERY** — playable authored experiments; their visual quality and feel still require the owner's actual Workbench evaluation. |
+| Crystal valve composition | A finite Crystal Solution reservoir flows through a three- or nine-cell throat; one Quartz cell replaces Wall beside the channel. Existing crystal growth constructs an obstruction. | Both seeded throats closed, retained upstream solution and reached a downstream plateau; unseeded controls kept flowing. Five arms, two independent processes, plus a retained automatic replay gave identical physical states. | **GALLERY** — observed native construction/flow coupling, with five source-reviewed optional authored starts; full exported-file Workbench loading remains unobserved. |
 
 The kernel is
 [`material_renaissance002_artistic.inc`](../../../native/src/material_renaissance002_artistic.inc).
@@ -235,8 +236,8 @@ the Linux executables themselves are included in that source artifact.
 
 This native success does not turn the failed companion Linux audition into a
 pass. It also does not supply Windows execution, the revised 486-edit Orchard,
-or a source-matched Workbench framebuffer. The new campaign at the revised
-source must establish those results separately.
+or a source-matched Workbench framebuffer. The revised-source results below establish the later native and Linux
+application evidence separately; they do not relabel this failed audition.
 
 Execution backend resets made the unarchived local temporary logs and full
 raster sequences unavailable. The repository retains the compact local
@@ -290,6 +291,154 @@ The campaign retains the distributions and actual participating-worker counts;
 it remains advisory Linux evidence and leaves the registered gate unchanged.
 It must not be relabelled as cost evidence for the 486-edit Orchard or a later
 corrected-source execution.
+
+## Revised-source native and actual Linux Workbench evidence
+
+The revised 486-edit Orchard and final capability metadata were executed at
+`76d8433f4cb49c8ea0702c97638c51df51d185d1`, tree
+`af08632cf8cbc760dea72b4b1861e58dbe1800e1`.
+[Run 46552888724](https://github.com/techrote/cybersand/actions/runs/46552888724)
+retains the new source-bound campaign independently of the original f0b331c7
+attempt.
+
+The [source job](https://github.com/techrote/cybersand/actions/runs/46552888724/job/142320531369)
+passed all six ordinary native executables and all six ASan/UBSan variants.
+The artistic executable again passed ten groups and 2,067 assertions in each
+mode. Its normal and sanitized executable hashes and log hashes are identical
+to the earlier hosted native results above. Independent review checked all
+twelve execution receipts, their build links and log digests, and the equal
+119-file native input manifests. GCC 13.3 used O1 in both modes; the sanitizer
+mode used debug symbols, frame pointers, AddressSanitizer, UndefinedBehaviorSanitizer
+and enabled leak detection. This is actual hosted sanitizer execution for
+the revised source, not substitution of the earlier local nine-group result.
+
+[Source artifact 15443193022](https://github.com/techrote/cybersand/actions/runs/46552888724/artifacts/15443193022)
+has ZIP SHA256
+`00632131f31bbb5f270abe440345ed84dea96e4df81420e671be4a9ad5ef7afd`.
+The [independent native review](evidence/76d8433-artistic-native-review.json)
+records the exact custody. The artifact contains receipts and logs, rather
+than the standalone native executables.
+
+The
+[Linux application job](https://github.com/techrote/cybersand/actions/runs/46552888724/job/142320531425)
+then executed all six ordinary Workbench gallery starts. The successor probe
+passed 186 checks headless and 234 with an actual X11 display. Both processes
+used native library SHA256
+`50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50`
+and pinned Godot 4.7. Each application execution retained seven completed
+authored transitions with a newer world generation and matching requested/
+applied serial. Every scene advanced at least 1,024 native semantic ticks.
+All twelve graphical before/after frames bound the correct generation,
+native tick and uploaded revision; their original PNG digests match the
+execution's evidence manifest.
+
+The [Linux artifact](https://github.com/techrote/cybersand/actions/runs/46552888724/artifacts/15443153742)
+has ZIP SHA256
+`3fdf2c688c217ee12dafc6aa371bd417a4a169398ca285de2114b5b8e74b93db`.
+The
+[gallery review and selected-frame manifest](evidence/76d8433-linux-gallery-review.json)
+retains both complete native witness records, all publication fences and the
+six selected original PNG identities. Its exact graphical observations include:
+
+| Recipe and region | Initial native census | Final graphical native census | Actual paused final tick |
+|---|---|---|---:|
+| Crystal Garden, seeded bath | 1 Quartz + 29,039 Crystal Solution | 13,575 Quartz + 15,465 solution | 1,035 |
+| Crystal Garden, unseeded bath | 0 Quartz + 29,040 solution | Unchanged | 1,035 |
+| Foam Foundry, Oil bowl | 8,904 Oil + 60 Reactive Foam; no Resin/Cured Resin/Aerogel | 7,449 Oil + 1,455 Cured Resin; no remaining Foam, Resin or Aerogel | 1,034 |
+| Nutrient Conservatory, fed row | One each Vine/Coral/Mycelium + 3 Nano Feed | 129 Vine + 104 Coral + 80 Mycelium; feed consumed into 3 Waste | 1,033 |
+| Nutrient Conservatory, unfed row | One each Vine/Coral/Mycelium; no Feed | 97 Vine + 101 Coral + 63 Mycelium; no Feed/Waste | 1,033 |
+
+The seeded crystal bath preserves all 29,040 tracked cells. The Foam bowl
+preserves 8,904 visible Oil/Resin/Cured Resin cells through its ordinary
+sorption-and-cure chain. These are independent material-ID censuses, separate
+from image-colour interpretation. The living row results demonstrate an
+observable composition with finite resource transport; the underlying living
+mechanisms and state-register/RAMCACHE evidence belong to the living lane.
+
+All twelve original 1600×900 Workbench images were visually inspected.
+Crystal's white directional lattice and unchanged cyan control are immediately
+legible; Foam's amber Cured Resin deposit makes its causal chain visible;
+Memory Mesh's purple arbor becomes an amber history. Orchard's pore-state
+contrast and Boundary Atelier's narrow perimeter are subtler at overview
+scale and benefit from zoom. Nutrient Conservatory shows recognisable
+contrasting growth forms, although the fed/unfed magnitude is more clearly
+supported by the native counts than by a quick glance.
+
+The selected before/after pairs are actual Workbench framebuffers:
+
+- [Crystal before](evidence/linux-76d8433-mr002-crystal-garden-before.png)
+  and [after](evidence/linux-76d8433-mr002-crystal-garden.png).
+- [Foam before](evidence/linux-76d8433-mr002-foam-foundry-before.png)
+  and [after](evidence/linux-76d8433-mr002-foam-foundry.png).
+- [Remembering Arbor before](evidence/linux-76d8433-mr002-remembering-arbor-before.png)
+  and [after](evidence/linux-76d8433-mr002-remembering-arbor.png).
+
+The images are unmodified PNGs. They were captured with Godot Compatibility
+on hosted Mesa llvmpipe software rendering, not the owner's TITAN RTX and
+1920×1080 display. Frame timing from this capped hosted run is advisory.
+Before/after pictures also do not establish comfortable manual painting,
+smooth animation or physical Windows acceptance. No new production
+promotion follows from this graphical pass.
+
+### Revised-source authored-gallery costs
+
+The same source's
+[advisory job 142320531392](https://github.com/techrote/cybersand/actions/runs/46552888724/job/142320531392)
+ran all six exact recipes in 36 retained processes: one and four requested
+workers, three repeats each, measuring complete 256-tick windows at ticks
+1–256 and 2,049–2,304. Lane A independently reproduced all 24 group reductions
+and all twelve cross-worker state comparisons from the original raw rows.
+
+These are medians of the three complete-window mean milliseconds per native
+tick, using GCC 13.3 and O2 with recorded affinity [0, 1, 2, 3]:
+
+| Artistic recipe | Early, 1 worker | Early, 4 requested | Later, 1 worker | Later, 4 requested |
+|---|---:|---:|---:|---:|
+| Crystal Garden | 6.071829 | 3.398058 | 2.746423 | 1.810291 |
+| Capillary Orchard, revised 486 edits | 2.322586 | 2.305784 | 2.251923 | 2.250589 |
+| Foam Foundry | 2.645452 | 1.966921 | 1.400287 | 1.396331 |
+
+The later Crystal scene actually observed three or four workers. Orchard
+and Foam observed one worker on every later tick even when four were
+requested. Their still-active mixed materials explain why these are not
+dormant-scene costs.
+
+[Artifact 15441713393](https://github.com/techrote/cybersand/actions/runs/46552888724/artifacts/15441713393)
+has ZIP SHA256
+`6dac1ec4b0b16188ea14601a1f4b3a58160b4196144b8e0a9e5bce871d01d675`.
+The measured executable SHA256 is
+`f39adff02dd63412a5bbd4cee2888ebbda0c5c8299a991ca61c40eef69ddd276`,
+identical to the f0b campaign's advisory binary. Five unchanged recipes
+retain identical initial/final state tuples, material counts and Water
+accounting across those campaigns. Orchard alone has the disclosed 816 fewer
+Wick cells and 136 more visible Oil cells at tick 2,304; Water accounting is
+unchanged. This reflects the authored pore-capacity change. It is not an
+engine regression fix, an across-runner speedup or a registered gate result.
+
+## Additional composition discovery: a finite crystal valve
+
+While the six-scene source remained frozen, an isolated native composition
+used the existing Crystal Solution and Quartz rules to close a flow channel.
+One side seed closed a three-cell throat by the first sampled tick 48 and a
+nine-cell throat by sampled tick 96. The downstream receivers then reached
+plateaus of 209 and 793 cells while thousands of solution cells remained
+upstream. Same-width unseeded controls remained open and had delivered 2,325
+and 6,975 cells by tick 1,024. A presealed control separated initial downstream
+drainage from continuing transport.
+
+All five arms ran twice. An automatic replay was also retained; all physical
+metric records and full material planes matched, while timing distributions
+remained separate. The isolated experiment changes no native law or material
+identity. Its [write-up](crystal-valve-experiment.md) includes actual descriptor
+frames, exact counts, controls, all raw timing values and the correction of a
+source-reviewed optional export. It is **GALLERY**, with five corrected
+ordinary Setup-v2 starts supplied separately; actual Workbench loading of those
+five exported files remains unobserved.
+
+This is a stronger discovery than a colour variation: growth becomes a
+persistent change in flow geometry using the same cell rules. It gives a
+concrete next direction for construction, transport and reaction compositions
+without expanding the palette.
 
 ## Practical limits and next investigations
 
