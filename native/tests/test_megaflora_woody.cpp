@@ -88,6 +88,92 @@ TickStats advance(World& w,int count) {
     return stats;
 }
 
+void enclosed_fixture(World& w) {
+    w.reserve_region({0,0,128,128});
+    w.set_simulation_region(RectI64{0,0,128,128});
+    rect(w,60,60,12,12,Material::Wall);
+}
+
+void resource_backpressure_and_dormancy() {
+    World w(configuration()); enclosed_fixture(w);
+    require(w.set_cell_state(64,65,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+        "resource fixture anchor");
+    require(w.set_cell_state(64,64,Material::BroadOak,200U,mf::encode(mf::Role::Stem,4U,0U)),
+        "resource fixture source");
+    require(w.set_cell_state(64,63,Material::BroadOak,5U,mf::encode(mf::Role::Stem,4U,0U)),
+        "resource fixture blocked receiver");
+    advance(w,32);
+    require(w.stored_state_a(64,63)==5U&&w.stored_state_a(64,64)==200U,
+        "blocked positive receiver siphoned more resource from its parent");
+    require(w.set_cell_state(64,63,Material::BroadOak,0U,mf::encode(mf::Role::Stem,4U,0U)),
+        "resource fixture empty receiver");
+    const auto stats=advance(w,256);
+    const auto received=w.stored_state_a(64,63);
+    require(received>0U&&received<=16U,"empty receiver did not get one bounded packet");
+    require(w.stored_state_a(64,64)+received==200U,"routing minted or discarded packet resource");
+    require(stats.active_blocks_after==0U,"blocked finite packet remained continuously active");
+}
+
+void wood_differentiation_prevents_canopy_overrun() {
+    for (bool competing:{false,true}) {
+        World w(configuration()); enclosed_fixture(w);
+        const auto canopy=competing?Material::BlueConifer:Material::BroadOak;
+        require(w.set_cell_state(64,65,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "differentiation anchor");
+        require(w.set_cell_state(64,64,Material::BroadOak,32U,mf::encode(mf::Role::Stem,4U,0U)),
+            "differentiation leader");
+        // This canopy belongs to a side twig, not the leader's forward path.
+        require(w.set_cell_state(65,63,canopy,0U,mf::encode(mf::Role::Twig,5U,3U)),
+            "differentiation side twig");
+        require(w.set_cell_state(64,63,canopy,7U,mf::encode(mf::Role::Foliage,2U,3U)),
+            "differentiation overrun canopy");
+        advance(w,1);
+        if (competing) {
+            require(w.stored_material(64,63)==Material::BlueConifer&&
+                mf::role(w.stored_state_b(64,63))==mf::Role::Foliage,
+                "wood differentiated through another species");
+        } else {
+            require(w.stored_material(64,63)==Material::BroadOak&&
+                mf::role(w.stored_state_b(64,63))==mf::Role::Stem,
+                "own foliage permanently blocked its woody leader");
+            require(mf::parent(w.stored_state_b(64,63))==4U,
+                "differentiated wood did not point back to the actual leader");
+            require(w.stored_state_a(64,63)==7U&&w.stored_state_a(64,64)==31U,
+                "differentiation failed to preserve target resource and pay one source credit");
+        }
+    }
+    {
+        World w(configuration()); enclosed_fixture(w);
+        require(w.set_cell_state(66,63,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "branch differentiation anchor");
+        require(w.set_cell_state(63,65,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "branch differentiation root anchor");
+        require(w.set_cell_state(64,64,Material::BroadOak,32U,mf::encode(mf::Role::Branch,5U,0U)),
+            "branch differentiation parent");
+        require(w.set_cell_state(65,63,Material::BroadOak,7U,mf::encode(mf::Role::Twig,2U,3U)),
+            "branch differentiation target");
+        advance(w,1);
+        require(mf::role(w.stored_state_b(65,63))==mf::Role::Branch&&
+            mf::parent(w.stored_state_b(65,63))==5U,
+            "major branch failed to differentiate an overrun twig");
+        require(w.stored_state_a(65,63)==7U&&w.stored_state_a(64,64)==31U,
+            "branch differentiation did not conserve the paid resource ledger");
+    }
+    {
+        World w(configuration()); enclosed_fixture(w);
+        require(w.set_cell_state(65,63,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "parent exclusion root");
+        require(w.set_cell_state(64,63,Material::BroadOak,7U,mf::encode(mf::Role::Foliage,2U,3U)),
+            "parent exclusion parent");
+        require(w.set_cell_state(64,64,Material::BroadOak,32U,mf::encode(mf::Role::Stem,0U,0U)),
+            "parent exclusion child");
+        advance(w,1);
+        require(mf::role(w.stored_state_b(64,63))==mf::Role::Foliage&&
+            w.stored_state_a(64,63)==7U,
+            "differentiation rewrote its own parent and introduced a support cycle");
+    }
+}
+
 void growth_and_continuation(int steps) {
     std::array<std::uint64_t,trees.size()> shapes{};
     for (unsigned i=0;i<trees.size();++i) {
@@ -180,6 +266,8 @@ int main(int argc,char** argv) {
         if (argc>1) output=argv[1];
         const int steps=argc>2?std::stoi(argv[2]):4096;
         if (steps<1||steps>32768) throw std::runtime_error("ticks must be 1..32768");
+        resource_backpressure_and_dormancy();
+        wood_differentiation_prevents_canopy_overrun();
         growth_and_continuation(steps);
         depleted_residue_does_not_refuel();
         std::cout<<"MEGAFLORA_WOODY checks="<<checks<<" PASS\n";
