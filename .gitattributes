@@ -30,6 +30,7 @@
 docs/audits/play-auto002-2026-10-28/windows-campaign.json -text whitespace=cr-at-eol
 docs/audits/play-auto002-2026-10-28/linux-campaign.json -text
 docs/audits/2026-11-24-pubpres-playability-final/final03-evaluator-manifest.json -text whitespace=cr-at-eol
+docs/research/machinery-lab-001/evidence/final/windows-qualification.json -text whitespace=cr-at-eol
 tools/swarm45/fixtures/ui_process_q5/* -text whitespace=cr-at-eol
 *.md text eol=lf
 *.yml text eol=lf

@@ -10,6 +10,19 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Cellular ground pressure, ruts and compaction
+
+Use the [terramechanics contact/material contract](../systems/terramechanics-lab.md) for units, existing-material aliases, exact relocation accounting, bounded active history, recovery and TRACK-LAB/MACHINERY-LAB seams. The [evaluation guide](../operations/terramechanics-lab-evaluation.md) owns source-bound specimens and cloud qualification; physical Windows acceptance remains unavailable. [Focused questions](retrieval-questions-terramechanics.json) are additive development checks.
+
+## Machinery laboratory, excavation and recovery
+
+For bounded arms, buckets, blades, material accounting, stabilisers, anchors, winches, cranes, ballast and tool reconstruction, use the [machinery contract](../systems/machinery-lab.md), [operator and qualification guide](../operations/machinery-lab.md), and [decision packet](../research/machinery-lab-001/README.md). These are MACHINERY-LAB-001 Draft/HOLD prototypes; Terramechanics retains soil ownership.
+
+## Tracked locomotion comparison
+
+[TRACK-LAB-001](../systems/pixeltanks-track-lab.md) owns matched conditions, contact observability and the experimental ranking route.
+
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

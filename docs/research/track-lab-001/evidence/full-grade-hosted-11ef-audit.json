@@ -1,0 +1,964 @@
+{
+  "schema": "cybersand-track-full-grade-audit-v1",
+  "source_sha": "11efb435483335635d628b2d35f7be038dc5001e",
+  "workflow_run_id": 46568520262,
+  "workflow_url": "https://github.com/techrote/cybersand/actions/runs/46568520262",
+  "physical_owner_qualification": false,
+  "cross_platform_lockstep_claim": false,
+  "hosted_experiments_per_architecture_per_platform": 1,
+  "source_files_sha256": {
+    "scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+    "track_lab/fixture.gd": "e053958b2e092431eefef28e20efd0ce5a65ce09625d8de41b3644c2e437e172",
+    "track_lab/models/articulated_track.gd": "c0e132ca6d444c5f99a201ce4aa3df61064e5b06ef8ded780070d7fb9bfc6a79",
+    "track_lab/models/bogie_track.gd": "05fe1f828704616974e2f6970155ae0433f3750acc8fe9077f5cea0004e1a62b",
+    "track_lab/models/continuous_track.gd": "f0118e69b7c2e233ecca8e736e3d482ecf431588848511588edb37a1dd5b33af",
+    "track_lab/models/raycast_track.gd": "7efe8d055407a56b7810362d2f77b7946d7535c4844e913d6d344e88fcd7f34b",
+    "track_lab/models/wheel_track.gd": "15d8b29c8be0d9d82ac2bed9fbdf0d9fa7de6da5db60a518d7807866b8101c67",
+    "track_lab/terrain.gd": "91ebf4680f93b2c9fd6fad353bfc861a0f2a8b13b8e5865b4085e0a98070da46",
+    "track_lab/tests/test_full_grade_control.gd": "71596ebe9098d985b16f8a3dcb9673c61edd3fee2a7cab4ed477ce89fa9052d6"
+  },
+  "fixture": {
+    "grade": 0.1,
+    "plane_size_cells": [
+      3600,
+      24
+    ],
+    "plane_center": [
+      100,
+      192
+    ],
+    "spawn": [
+      100,
+      140
+    ],
+    "terrain_mu": 0.9,
+    "face_tolerance_cells": 0.5,
+    "normal_alignment_minimum": 0.995,
+    "ticks_per_architecture": 1260
+  },
+  "dt_seconds": 0.016666666666666666,
+  "phases": [
+    {
+      "brake": 1,
+      "left": 0,
+      "name": "settle_braked",
+      "right": 0,
+      "ticks": 360
+    },
+    {
+      "brake": 1,
+      "left": 0,
+      "name": "hold",
+      "right": 0,
+      "ticks": 300
+    },
+    {
+      "brake": 0,
+      "left": -0.05,
+      "name": "controlled_descent",
+      "right": -0.05,
+      "ticks": 180
+    },
+    {
+      "brake": 1,
+      "left": 0,
+      "name": "stop",
+      "right": 0,
+      "ticks": 180
+    },
+    {
+      "brake": 0,
+      "left": 0,
+      "name": "neutral_release",
+      "right": 0,
+      "ticks": 120
+    },
+    {
+      "brake": 1,
+      "left": 0,
+      "name": "final_stop",
+      "right": 0,
+      "ticks": 120
+    }
+  ],
+  "criteria": {
+    "controlled_descent_relative_band": 0.25,
+    "controlled_descent_target_cells_s": 2.3,
+    "hold_max_displacement_cells": 0.5,
+    "neutral_release_min_displacement_cells": 0.5,
+    "stop_tail_mean_abs_speed_cells_s": 0.05
+  },
+  "post_settle_phase_rows_only": true,
+  "platforms": [
+    {
+      "platform": "linux",
+      "qualification_status": "passed",
+      "checks": 61,
+      "failures": [],
+      "report_sha256": "bb0e55b7ed30dc193120c10e5454e28c72167087c14ca8608a6bd39415febb92",
+      "test_source_sha256": "71596ebe9098d985b16f8a3dcb9673c61edd3fee2a7cab4ed477ce89fa9052d6",
+      "source_sha": "11efb435483335635d628b2d35f7be038dc5001e",
+      "workflow_source_sha": "4406b6d03c053deb170d4ae69aafa3d414664607",
+      "rows": [
+        {
+          "architecture": "raycast",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": true,
+            "command_stop_tail_mean_abs_speed_below_0_05": true,
+            "downhill_command_moves_downhill": true,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": true,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": true,
+            "hold_tail_speed_below_0_05": true,
+            "neutral_allows_gravity_descent": true
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 0,
+              "tail_mean_abs_speed_cells_s": 0,
+              "tail_mean_downhill_speed_cells_s": 0,
+              "final_pose_speed_cells_s": 0,
+              "final_pose_downhill_speed_cells_s": 0,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": 10.8000001907349,
+              "tail_mean_abs_speed_cells_s": 3.70871966704726,
+              "tail_mean_downhill_speed_cells_s": 3.70871949568391,
+              "final_pose_speed_cells_s": 3.70797716081142,
+              "final_pose_downhill_speed_cells_s": 3.70797716081142,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": 0.311755329370499,
+              "tail_mean_abs_speed_cells_s": 0.00271951728791464,
+              "tail_mean_downhill_speed_cells_s": -0.00266918224951951,
+              "final_pose_speed_cells_s": 0.0018310546875,
+              "final_pose_downhill_speed_cells_s": -0.00182196741661755,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": 28.3938903808594,
+              "tail_mean_abs_speed_cells_s": 20.8847071230412,
+              "tail_mean_downhill_speed_cells_s": 20.884706184268,
+              "final_pose_speed_cells_s": 26.8335717916489,
+              "final_pose_downhill_speed_cells_s": 26.8335717916489,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": 14.508885383606,
+              "tail_mean_abs_speed_cells_s": 0.673157649871428,
+              "tail_mean_downhill_speed_cells_s": -0.133518329297658,
+              "final_pose_speed_cells_s": 0.03662109375,
+              "final_pose_downhill_speed_cells_s": -0.0364393496420234,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        },
+        {
+          "architecture": "wheels",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": false,
+            "command_stop_tail_mean_abs_speed_below_0_05": false,
+            "downhill_command_moves_downhill": true,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": false,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": false,
+            "hold_tail_speed_below_0_05": false,
+            "neutral_allows_gravity_descent": true
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 14.1847991943359,
+              "tail_mean_abs_speed_cells_s": 2.83689299970865,
+              "tail_mean_downhill_speed_cells_s": 2.83689286187291,
+              "final_pose_speed_cells_s": 2.83707663416862,
+              "final_pose_downhill_speed_cells_s": 2.83707663416862,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": 14.8185300827026,
+              "tail_mean_abs_speed_cells_s": 5.0804623439908,
+              "tail_mean_downhill_speed_cells_s": 5.08046215027571,
+              "final_pose_speed_cells_s": 5.0812853872776,
+              "final_pose_downhill_speed_cells_s": 5.08128494024277,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": 8.94119262695312,
+              "tail_mean_abs_speed_cells_s": 2.83785411715508,
+              "tail_mean_downhill_speed_cells_s": 2.83785396069288,
+              "final_pose_speed_cells_s": 2.83684909343719,
+              "final_pose_downhill_speed_cells_s": 2.83684886991978,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": 31.9132862091064,
+              "tail_mean_abs_speed_cells_s": 22.2124866843224,
+              "tail_mean_downhill_speed_cells_s": 22.211903244257,
+              "final_pose_speed_cells_s": 27.8981190919876,
+              "final_pose_downhill_speed_cells_s": 27.8980332612991,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": 19.8820610046387,
+              "tail_mean_abs_speed_cells_s": 3.1330006942153,
+              "tail_mean_downhill_speed_cells_s": 3.1329716257751,
+              "final_pose_speed_cells_s": 2.69238486886024,
+              "final_pose_downhill_speed_cells_s": 2.69238375127316,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        },
+        {
+          "architecture": "bogie",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": false,
+            "command_stop_tail_mean_abs_speed_below_0_05": false,
+            "downhill_command_moves_downhill": true,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": false,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": false,
+            "hold_tail_speed_below_0_05": false,
+            "neutral_allows_gravity_descent": true
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 15.8786630630493,
+              "tail_mean_abs_speed_cells_s": 3.17558163404465,
+              "tail_mean_downhill_speed_cells_s": 3.17558137699962,
+              "final_pose_speed_cells_s": 3.17532509565353,
+              "final_pose_downhill_speed_cells_s": 3.1753246486187,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": 15.8255252838135,
+              "tail_mean_abs_speed_cells_s": 5.42453312128782,
+              "tail_mean_downhill_speed_cells_s": 5.42453289031982,
+              "final_pose_speed_cells_s": 5.42468056082726,
+              "final_pose_downhill_speed_cells_s": 5.42468011379242,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": 9.97868251800537,
+              "tail_mean_abs_speed_cells_s": 3.17509118840098,
+              "tail_mean_downhill_speed_cells_s": 3.17509104683995,
+              "final_pose_speed_cells_s": 3.17546166479588,
+              "final_pose_downhill_speed_cells_s": 3.17546144127846,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": 32.6269607543945,
+              "tail_mean_abs_speed_cells_s": 22.5925421416759,
+              "tail_mean_downhill_speed_cells_s": 22.5925339460373,
+              "final_pose_speed_cells_s": 28.3234030008316,
+              "final_pose_downhill_speed_cells_s": 28.3233994245529,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": 20.9407634735107,
+              "tail_mean_abs_speed_cells_s": 3.72268217429519,
+              "tail_mean_downhill_speed_cells_s": 3.72267573326826,
+              "final_pose_speed_cells_s": 3.14204022288322,
+              "final_pose_downhill_speed_cells_s": 3.14203977584839,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        },
+        {
+          "architecture": "continuous",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": true,
+            "command_stop_tail_mean_abs_speed_below_0_05": true,
+            "downhill_command_moves_downhill": true,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": true,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": true,
+            "hold_tail_speed_below_0_05": true,
+            "neutral_allows_gravity_descent": true
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 0,
+              "tail_mean_abs_speed_cells_s": 0,
+              "tail_mean_downhill_speed_cells_s": 0,
+              "final_pose_speed_cells_s": 0,
+              "final_pose_downhill_speed_cells_s": 0,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": 10.8006153106689,
+              "tail_mean_abs_speed_cells_s": 3.70875154435635,
+              "tail_mean_downhill_speed_cells_s": 3.70875139161944,
+              "final_pose_speed_cells_s": 3.70797716081142,
+              "final_pose_downhill_speed_cells_s": 3.70797716081142,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": 0.311966359615326,
+              "tail_mean_abs_speed_cells_s": 0.00262670169468038,
+              "tail_mean_downhill_speed_cells_s": -0.00254923606257762,
+              "final_pose_speed_cells_s": 0.00091552734375,
+              "final_pose_downhill_speed_cells_s": -0.0000910983749236038,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": 28.3944454193115,
+              "tail_mean_abs_speed_cells_s": 20.8849857449532,
+              "tail_mean_downhill_speed_cells_s": 20.8849847763777,
+              "final_pose_speed_cells_s": 26.8335717916489,
+              "final_pose_downhill_speed_cells_s": 26.8335717916489,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": 14.4750137329102,
+              "tail_mean_abs_speed_cells_s": 0.705282620794605,
+              "tail_mean_downhill_speed_cells_s": -0.167528380989097,
+              "final_pose_speed_cells_s": 0.0357173010706902,
+              "final_pose_downhill_speed_cells_s": -0.0356194633059204,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        },
+        {
+          "architecture": "articulated",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": false,
+            "command_stop_tail_mean_abs_speed_below_0_05": false,
+            "downhill_command_moves_downhill": true,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": false,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": false,
+            "hold_tail_speed_below_0_05": false,
+            "neutral_allows_gravity_descent": true
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 18.6285247802734,
+              "tail_mean_abs_speed_cells_s": 4.68715742602944,
+              "tail_mean_downhill_speed_cells_s": 4.674161773175,
+              "final_pose_speed_cells_s": 5.03359436988831,
+              "final_pose_downhill_speed_cells_s": 5.03354966640472,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": 14.788779258728,
+              "tail_mean_abs_speed_cells_s": 5.50526718050241,
+              "tail_mean_downhill_speed_cells_s": 5.49924048781395,
+              "final_pose_speed_cells_s": 6.01748138666153,
+              "final_pose_downhill_speed_cells_s": 6.00871190428734,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": 17.1282730102539,
+              "tail_mean_abs_speed_cells_s": 4.46734941378236,
+              "tail_mean_downhill_speed_cells_s": 4.45535712316632,
+              "final_pose_speed_cells_s": 3.19472752511501,
+              "final_pose_downhill_speed_cells_s": 3.1945239007473,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": 10.2974452972412,
+              "tail_mean_abs_speed_cells_s": 4.73645186051726,
+              "tail_mean_downhill_speed_cells_s": 4.72602825239301,
+              "final_pose_speed_cells_s": 4.63868156075478,
+              "final_pose_downhill_speed_cells_s": 4.63257998228073,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": 8.14466762542725,
+              "tail_mean_abs_speed_cells_s": 4.0063853636384,
+              "tail_mean_downhill_speed_cells_s": 4.00447826460004,
+              "final_pose_speed_cells_s": 5.01382872462273,
+              "final_pose_downhill_speed_cells_s": 5.01267626881599,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        }
+      ],
+      "qualification_sha256": "e5fbf0a689980c335fedf99a4fd54e4c1f3bce2c9163ad4e950bac8e854bb695",
+      "source_manifest_sha256": "ab8585dd8253e27342b9f42d7bb0c13b4f5c4423c02e46c3fde3ee1582f44739",
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      }
+    },
+    {
+      "platform": "windows",
+      "qualification_status": "passed",
+      "checks": 61,
+      "failures": [],
+      "report_sha256": "632c71abdf065608e51fc1cc68634b77fa9abcbd1352832f3e209b2a3aae2c52",
+      "test_source_sha256": "71596ebe9098d985b16f8a3dcb9673c61edd3fee2a7cab4ed477ce89fa9052d6",
+      "source_sha": "11efb435483335635d628b2d35f7be038dc5001e",
+      "workflow_source_sha": "4406b6d03c053deb170d4ae69aafa3d414664607",
+      "rows": [
+        {
+          "architecture": "raycast",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": true,
+            "command_stop_tail_mean_abs_speed_below_0_05": true,
+            "downhill_command_moves_downhill": true,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": true,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": true,
+            "hold_tail_speed_below_0_05": true,
+            "neutral_allows_gravity_descent": true
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 0,
+              "tail_mean_abs_speed_cells_s": 0,
+              "tail_mean_downhill_speed_cells_s": 0,
+              "final_pose_speed_cells_s": 0,
+              "final_pose_downhill_speed_cells_s": 0,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": 10.800030708313,
+              "tail_mean_abs_speed_cells_s": 3.70875003561378,
+              "tail_mean_downhill_speed_cells_s": 3.70874985679984,
+              "final_pose_speed_cells_s": 3.70797716081142,
+              "final_pose_downhill_speed_cells_s": 3.70797716081142,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": 0.311755329370499,
+              "tail_mean_abs_speed_cells_s": 0.00272401372421882,
+              "tail_mean_downhill_speed_cells_s": -0.00266918225077006,
+              "final_pose_speed_cells_s": 0.0018310546875,
+              "final_pose_downhill_speed_cells_s": -0.00182196741661755,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": 28.3939666748047,
+              "tail_mean_abs_speed_cells_s": 20.8847542405128,
+              "tail_mean_downhill_speed_cells_s": 20.8847532719374,
+              "final_pose_speed_cells_s": 26.8335717916489,
+              "final_pose_downhill_speed_cells_s": 26.8335717916489,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": 14.5088996887207,
+              "tail_mean_abs_speed_cells_s": 0.673147415975109,
+              "tail_mean_downhill_speed_cells_s": -0.133506182290148,
+              "final_pose_speed_cells_s": 0.03662109375,
+              "final_pose_downhill_speed_cells_s": -0.0364393496420234,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        },
+        {
+          "architecture": "wheels",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": false,
+            "command_stop_tail_mean_abs_speed_below_0_05": false,
+            "downhill_command_moves_downhill": true,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": false,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": false,
+            "hold_tail_speed_below_0_05": false,
+            "neutral_allows_gravity_descent": true
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 14.1847991943359,
+              "tail_mean_abs_speed_cells_s": 2.83689299970865,
+              "tail_mean_downhill_speed_cells_s": 2.83689286187291,
+              "final_pose_speed_cells_s": 2.83707663416862,
+              "final_pose_downhill_speed_cells_s": 2.83707663416862,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": 14.8185300827026,
+              "tail_mean_abs_speed_cells_s": 5.0804623439908,
+              "tail_mean_downhill_speed_cells_s": 5.08046215027571,
+              "final_pose_speed_cells_s": 5.0812853872776,
+              "final_pose_downhill_speed_cells_s": 5.08128494024277,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": 8.94119262695313,
+              "tail_mean_abs_speed_cells_s": 2.83785411715508,
+              "tail_mean_downhill_speed_cells_s": 2.83785396069288,
+              "final_pose_speed_cells_s": 2.83684909343719,
+              "final_pose_downhill_speed_cells_s": 2.83684886991978,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": 31.9132862091064,
+              "tail_mean_abs_speed_cells_s": 22.2124866843224,
+              "tail_mean_downhill_speed_cells_s": 22.211903244257,
+              "final_pose_speed_cells_s": 27.8981190919876,
+              "final_pose_downhill_speed_cells_s": 27.8980332612991,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": 19.8820610046387,
+              "tail_mean_abs_speed_cells_s": 3.1330006942153,
+              "tail_mean_downhill_speed_cells_s": 3.1329716257751,
+              "final_pose_speed_cells_s": 2.69238486886024,
+              "final_pose_downhill_speed_cells_s": 2.69238375127316,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        },
+        {
+          "architecture": "bogie",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": false,
+            "command_stop_tail_mean_abs_speed_below_0_05": false,
+            "downhill_command_moves_downhill": true,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": false,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": false,
+            "hold_tail_speed_below_0_05": false,
+            "neutral_allows_gravity_descent": true
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 15.8776340484619,
+              "tail_mean_abs_speed_cells_s": 3.17551178485155,
+              "tail_mean_downhill_speed_cells_s": 3.17551153153181,
+              "final_pose_speed_cells_s": 3.17523390054703,
+              "final_pose_downhill_speed_cells_s": 3.17523367702961,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": 15.8254623413086,
+              "tail_mean_abs_speed_cells_s": 5.42450425028801,
+              "tail_mean_downhill_speed_cells_s": 5.42450401186943,
+              "final_pose_speed_cells_s": 5.42458936572075,
+              "final_pose_downhill_speed_cells_s": 5.42458936572075,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": 9.97874164581299,
+              "tail_mean_abs_speed_cells_s": 3.17506309971213,
+              "tail_mean_downhill_speed_cells_s": 3.17506296187639,
+              "final_pose_speed_cells_s": 3.17568942904472,
+              "final_pose_downhill_speed_cells_s": 3.17568920552731,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": 32.6269569396973,
+              "tail_mean_abs_speed_cells_s": 22.5925191938877,
+              "tail_mean_downhill_speed_cells_s": 22.592511087656,
+              "final_pose_speed_cells_s": 28.3233743906021,
+              "final_pose_downhill_speed_cells_s": 28.3233708143234,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": 20.9407272338867,
+              "tail_mean_abs_speed_cells_s": 3.72264286130667,
+              "tail_mean_downhill_speed_cells_s": 3.72263641282916,
+              "final_pose_speed_cells_s": 3.14232476055622,
+              "final_pose_downhill_speed_cells_s": 3.1423245370388,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        },
+        {
+          "architecture": "continuous",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": true,
+            "command_stop_tail_mean_abs_speed_below_0_05": true,
+            "downhill_command_moves_downhill": true,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": true,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": true,
+            "hold_tail_speed_below_0_05": true,
+            "neutral_allows_gravity_descent": true
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 0,
+              "tail_mean_abs_speed_cells_s": 0,
+              "tail_mean_downhill_speed_cells_s": 0,
+              "final_pose_speed_cells_s": 0,
+              "final_pose_downhill_speed_cells_s": 0,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": 10.8006153106689,
+              "tail_mean_abs_speed_cells_s": 3.70875155553222,
+              "tail_mean_downhill_speed_cells_s": 3.70875138416886,
+              "final_pose_speed_cells_s": 3.70797716081142,
+              "final_pose_downhill_speed_cells_s": 3.70797716081142,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": 0.311966359615326,
+              "tail_mean_abs_speed_cells_s": 0.00259566431122948,
+              "tail_mean_downhill_speed_cells_s": -0.00254771776542384,
+              "final_pose_speed_cells_s": 0,
+              "final_pose_downhill_speed_cells_s": 0,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": 28.3944473266602,
+              "tail_mean_abs_speed_cells_s": 20.8849857151508,
+              "tail_mean_downhill_speed_cells_s": 20.8849847763777,
+              "final_pose_speed_cells_s": 26.8335717916489,
+              "final_pose_downhill_speed_cells_s": 26.8335717916489,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": 14.4750442504883,
+              "tail_mean_abs_speed_cells_s": 0.705286735494155,
+              "tail_mean_downhill_speed_cells_s": -0.167526863398962,
+              "final_pose_speed_cells_s": 0.03570556640625,
+              "final_pose_downhill_speed_cells_s": -0.0355283659882843,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        },
+        {
+          "architecture": "articulated",
+          "behavior": {
+            "command_stop_endpoint_speed_below_0_05": false,
+            "command_stop_tail_mean_abs_speed_below_0_05": false,
+            "downhill_command_moves_downhill": false,
+            "downhill_tail_speed_within_25_percent_of_2_3": false,
+            "final_stop_endpoint_speed_below_0_05": false,
+            "final_stop_tail_mean_abs_speed_below_0_05": false,
+            "held_within_half_cell": false,
+            "hold_tail_speed_below_0_05": false,
+            "neutral_allows_gravity_descent": false
+          },
+          "completed_ticks": 1260,
+          "survivors": [
+            0,
+            0
+          ],
+          "phases": [
+            {
+              "name": "hold",
+              "downhill_displacement_cells": 4.44140529632568,
+              "tail_mean_abs_speed_cells_s": 0.534928730281536,
+              "tail_mean_downhill_speed_cells_s": -0.448516756441677,
+              "final_pose_speed_cells_s": 0.206889426335692,
+              "final_pose_downhill_speed_cells_s": -0.178643907420337,
+              "full_grade_supported_ticks": 300,
+              "completed_ticks": 300,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "controlled_descent",
+              "downhill_displacement_cells": -2.53385424613953,
+              "tail_mean_abs_speed_cells_s": 0.470668998546898,
+              "tail_mean_downhill_speed_cells_s": -0.414991036406718,
+              "final_pose_speed_cells_s": 0.854979492723942,
+              "final_pose_downhill_speed_cells_s": -0.843662023544312,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "stop",
+              "downhill_displacement_cells": -1.63048481941223,
+              "tail_mean_abs_speed_cells_s": 0.311545393400593,
+              "tail_mean_downhill_speed_cells_s": -0.160261773111415,
+              "final_pose_speed_cells_s": 0.227117221802473,
+              "final_pose_downhill_speed_cells_s": -0.00674127833917737,
+              "full_grade_supported_ticks": 180,
+              "completed_ticks": 180,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "neutral_release",
+              "downhill_displacement_cells": -1.30880582332611,
+              "tail_mean_abs_speed_cells_s": 0.745998260099441,
+              "tail_mean_downhill_speed_cells_s": -0.705083174281754,
+              "final_pose_speed_cells_s": 0.961560532450676,
+              "final_pose_downhill_speed_cells_s": -0.934851542115211,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            },
+            {
+              "name": "final_stop",
+              "downhill_displacement_cells": -0.222650498151779,
+              "tail_mean_abs_speed_cells_s": 0.25465215195436,
+              "tail_mean_downhill_speed_cells_s": 0.0660964202252217,
+              "final_pose_speed_cells_s": 0.478223729878664,
+              "final_pose_downhill_speed_cells_s": 0.47790203243494,
+              "full_grade_supported_ticks": 120,
+              "completed_ticks": 120,
+              "footprint_occupancy_violations": 0,
+              "solver_occupancy_violations": 0
+            }
+          ]
+        }
+      ],
+      "qualification_sha256": "05482f9f32d99a0419245433b5a5a3fb68082789e1d1790e8f8bf94fb8bb0236",
+      "source_manifest_sha256": "231c1aa8193480eff630a87f0e0f81cb001663db30c4e6dc2781eb56ab793132",
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      }
+    }
+  ],
+  "findings": [
+    "Both hosted qualifications pass; all five architectures complete 1260 ticks with zero surviving bodies/joints and zero occupancy violations.",
+    "All 900 post-settle ticks per architecture have reported full-grade support; this resolves the earlier common ramp-toe exposure limit.",
+    "Raycast and continuous hold without displacement. Their downhill tail speed is approximately 3.7087 cells/s for a 2.3 target, outside the declared 25% tracking band.",
+    "Raycast and continuous meet the final 0.05 cells/s endpoint threshold, while their final one-second absolute-speed means miss that threshold. The window includes braking and overshoot; this is not failure to reach the endpoint threshold.",
+    "Physical wheels and bogie roll downhill under full brake on both platforms.",
+    "Articulated behavior differs materially: Linux hold 18.628525 cells and descent tail +5.499240 downhill; Windows hold 4.441405 and descent tail −0.414991 uphill. Source/configuration match; no causal attribution or cross-platform lockstep claim follows.",
+    "CI qualification establishes bounded execution and teardown, not successful behavioral thresholds. Architecture ranking remains unchanged."
+  ],
+  "workflow_source_scope": "GitHub pull-request merge context; source_sha identifies the explicitly tested branch source."
+}

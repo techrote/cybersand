@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "programme": "PIXELTANKS-GENESIS-001",
+  "recorded_at_utc": "2026-12-01T02:44:00Z",
+  "purpose": "Correct the tracked Godot global-script cache after adding nine actual PixelTanks class_name declarations; retain strict collaborative qualification source admission.",
+  "application_source_sha": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",
+  "cache_correction_commit": "b2248812eded0a5d0ae187f489af35ab1cd524ed",
+  "failed_qualification": {
+    "workflow": "Art Workbench collaborative qualification",
+    "run_id": 46553349657,
+    "source_sha": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",
+    "windows_job_id": 142324164493,
+    "linux_job_id": 142324164572,
+    "gate": "tools/ci/run_art_collaborative_gates.py: source_identity",
+    "error": "ValueError: Commit tracked source changes before this qualification campaign; rejected status rows:\\nM godot/.godot/global_script_class_cache.cfg",
+    "attribution": "PixelTanks added global script classes but omitted the tracked generated-cache update. Godot import correctly rewrote the stale cache; the strict clean-source admission correctly refused.",
+    "executed_predecessors": "Source-matched native materialization, project import, native/session/undo/headless Art suites passed; Windows displayed predecessor cases also passed. New collaborative cases did not begin because source admission refused.",
+    "repeat_observation": {
+      "run_id": 46561951553,
+      "linux_job_id": 142351980235,
+      "result": "same single tracked-cache source-admission refusal"
+    }
+  },
+  "cache": {
+    "path": "godot/.godot/global_script_class_cache.cfg",
+    "old_git_blob_sha": "28fc395b2a4587b76edac5f4a350952920f85410",
+    "generated_git_blob_sha": "c1ea158babe852c8ae7a6bec2aaeffbe5928432f",
+    "generated_sha256": "06fbcb838c62bd0dc774645eadadbca220b857ed3590b9a2004a38c24e26f144",
+    "bytes": 26398,
+    "inherited_entries": 127,
+    "final_entries": 136,
+    "added_classes": [
+      "CyberPixelTanksAmphibiousCourse",
+      "CyberPixelTanksEquipment",
+      "CyberPixelTanksExperiments",
+      "CyberPixelTanksObjects",
+      "CyberPixelTanksRuntime",
+      "CyberPixelTanksTerrain",
+      "CyberPixelTanksVehicle",
+      "CyberPixelTanksVehicleDefinition",
+      "CyberPixelTanksWorlds"
+    ],
+    "change": "Add only the nine sorted records with actual declared base classes and res:// source paths. Preserve every inherited record."
+  },
+  "local_engine_witness": {
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "platform": "Linux x86_64",
+    "source_artifact": {
+      "run_id": 46553340580,
+      "artifact_id": 15444652200,
+      "name": "pixeltanks-windows-evaluator-0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8-46553340580-1",
+      "artifact_container_sha256": "e0fdaaea63cf05060235423f68bead3615e324eb63674bd972f0d476b284c114",
+      "inner_archive": "CyberSand-PixelTanks-Windows.zip"
+    },
+    "extracted_godot_files": 1491,
+    "archive_contains_generated_class_cache": false,
+    "command": "Godot_v4.7-stable_linux.x86_64 --headless --editor --path <extracted-source8-godot> --import --quit",
+    "first_import": {
+      "exit_code": 0,
+      "cache_matches_proposed_git_blob": true,
+      "log_sha256": "a36efcbec1255a9e00809fc1ffc53d7cd0da89e837a3fd3dd0b6e59ff9491b67",
+      "log_bytes": 74297,
+      "missing_linux_extension_error_lines": 8
+    },
+    "second_import": {
+      "exit_code": 0,
+      "cache_unchanged": true,
+      "log_sha256": "3f02eb0f4eea54b2d36cdcf1330f63fe3743d1d953f4f0410fd82fd074672d14",
+      "log_bytes": 3651,
+      "missing_linux_extension_error_lines": 14
+    },
+    "scope": "Actual editor global-class scanning and cache serialization only. Extracted package contains Windows native libraries, so Linux CyberSand/Rapier extensions are unavailable and reported as errors. No native or application-runtime qualification is claimed by this witness. Source-matched hosted CI owns that qualification."
+  },
+  "invariants": {
+    "source_admission_checker_unchanged": true,
+    "tests_unchanged": true,
+    "application_scripts_unchanged": true,
+    "native_libraries_unchanged": true,
+    "owner_payload_unchanged": true,
+    "rationale": "stage_project_archive excludes the entire godot/.godot directory; the corrected tracked cache is not distributed in the sealed owner package."
+  },
+  "corrected_full_art_qualification": "Rerun required on b2248812eded0a5d0ae187f489af35ab1cd524ed or descendant; this record does not substitute cache verification for the full Art collaborative gates."
+}

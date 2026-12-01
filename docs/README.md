@@ -10,6 +10,17 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## Cellular terramechanics laboratory · Research / Draft-HOLD
+
+[TERRAMECHANICS-LAB-001 contact, material and bounded-work contract](systems/terramechanics-lab.md) and [native specimen/evaluation guide](operations/terramechanics-lab-evaluation.md) cover ground pressure, conservative ruts/berms, slip, compaction and local recovery. This opt-in native laboratory changes no production defaults and is not a vehicle or physically accepted Windows feature.
+
+**MACHINERY-LAB-001 — Research / Draft-HOLD:** [mechanical contracts](systems/machinery-lab.md), [graphical laboratory and controls](operations/machinery-lab.md), and [measured dispositions](research/machinery-lab-001/README.md). Native material custody, bounded actuation, real supports and honest anchors remain separate from final PixelTanks integration and physical owner acceptance.
+
+## Comparative tracked locomotion
+
+[TRACK-LAB-001](systems/pixeltanks-track-lab.md) compares matched locomotion models and exposes a neutral footprint interface. Draft/HOLD; owner Windows feel remains separate.
+
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Persistent authored areas · GEN-006

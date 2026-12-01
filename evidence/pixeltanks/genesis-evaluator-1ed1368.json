@@ -1,0 +1,1467 @@
+{
+  "schema": "cybersand-pixeltanks-independent-evaluator-v1",
+  "application_source_commit": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",
+  "launcher_source_commit": "1ed1368d6423bff1a1f5d0aeee7d26766a871707",
+  "qualification_run": 46561020220,
+  "sealing_job": 142348211019,
+  "independent_extraction_job": 142349789932,
+  "status": "passed",
+  "owner_physically_qualified": false,
+  "integration_disposition": "Draft/HOLD pending owner physical Windows evaluation",
+  "receipt_scope": "The embedded archive receipt records extracted_execution=pending at sealing time. This separate result records subsequent independently extracted execution; neither sealed receipt nor native build identity is rewritten.",
+  "sealed_archive_receipt": {
+    "archive": "CyberSand-PixelTanks-Windows.zip",
+    "archive_bytes": 97145469,
+    "archive_sha256": "c921ab35703795b2207592ef1089ded58ffa5c35e0cdde2bbc23e1b1b3bcdcd9",
+    "extracted_execution": "pending",
+    "manifest_sha256": "9f564585f886f7deb9dede626d57a4a886029d084371a643b502e1785b55c9de",
+    "native_sha256": "44e80261df9f19260308cb53ed0ccdb064ddf75927fa59d7f7b9400af002e2db",
+    "owner_accepted": false,
+    "packaging_revision": {
+      "base_archive_sha256": "13fea1d785eba3c111b9697e45b96d92d9ee31d6260cfd969caf9bc5f66bb5f1",
+      "base_manifest_sha256": "32cce4284c8fb02f450ca4db448bd9b4e61d53d0531c59871d2000f35446ed63",
+      "changed_payloads": {
+        "tools/pixeltanks/launch.ps1": {
+          "after_sha256": "293d2e46a099e56b5523ecf4328c3b160d14142532507cb5bf506f0ae9504f8b",
+          "before_sha256": "94a83c35bc271d97a8bb4b5fcdaea1cd9247e57bbfd13426f004a3559c58c854"
+        }
+      },
+      "kind": "launcher-only-package-revision",
+      "native_and_application_bytes_unchanged": true,
+      "owner_accepted": false,
+      "reason": "Replace unavailable Windows PowerShell Get-FileHash with the verifier's equivalent streaming .NET SHA256 calculation",
+      "runtime_source_commit": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",
+      "runtime_source_tree": "bb0602b929c822899c419b13124d0cac15f177f6",
+      "source_commit": "1ed1368d6423bff1a1f5d0aeee7d26766a871707",
+      "source_tree": "142bd59635695ddd5f2d939b4ea7d740e0c9938c",
+      "unchanged_payload_files": 1631
+    },
+    "qualification_sha256": "4dcf3580b51f75257ee2ac85b8b4508c6606482655c2e1f005e9a2b69cae1718",
+    "schema": "cybersand-pixeltanks-package-v1",
+    "source_commit": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",
+    "source_tree": "bb0602b929c822899c419b13124d0cac15f177f6"
+  },
+  "artifacts": [
+    {
+      "id": 15447065855,
+      "name": "pixeltanks-revised-extracted-1ed1368d6423bff1a1f5d0aeee7d26766a871707-46561020220-1",
+      "size_in_bytes": 5779653,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15447065855",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15447065855/zip",
+      "expired": false,
+      "created_at": "2026-12-01T02:41:08Z",
+      "expires_at": "2027-03-01T02:26:03Z",
+      "updated_at": "2026-12-01T02:41:08Z",
+      "digest": "sha256:211c8e5c47f1acb524ae3792aa7f3861ca7cab2e5dbb103e4145a266a959abba",
+      "workflow_run": {
+        "id": 46561020220,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/pixeltanks-genesis-001",
+        "head_sha": "1ed1368d6423bff1a1f5d0aeee7d26766a871707"
+      }
+    },
+    {
+      "id": 15446150531,
+      "name": "pixeltanks-windows-evaluator-revised-1ed1368d6423bff1a1f5d0aeee7d26766a871707-46561020220-1",
+      "size_in_bytes": 96741988,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15446150531",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15446150531/zip",
+      "expired": false,
+      "created_at": "2026-12-01T02:29:39Z",
+      "expires_at": "2027-03-01T02:26:03Z",
+      "updated_at": "2026-12-01T02:29:39Z",
+      "digest": "sha256:e1efa112fa9d0ba91bb2d951dafc8e386fb76d43167dd9c08f6f84a5b05c1245",
+      "workflow_run": {
+        "id": 46561020220,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/pixeltanks-genesis-001",
+        "head_sha": "1ed1368d6423bff1a1f5d0aeee7d26766a871707"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "import",
+      "status": "passed",
+      "seconds": 9.234,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 753418240,
+        "working_set_bytes": 321236992,
+        "cpu_seconds": 10.6875,
+        "samples": 90,
+        "process_count": 4,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 984,
+            "created": 134405660685360160,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4935680,
+            "working_set_bytes": 4935680,
+            "peak_commit_bytes": 1265664,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 8096,
+            "created": 134405660685421150,
+            "cpu_seconds": 10.046875,
+            "peak_working_set_bytes": 768831488,
+            "working_set_bytes": 316301312,
+            "peak_commit_bytes": 703057920,
+            "name": "Godot_v4.7-stable_win64.exe"
+          },
+          {
+            "pid": 6736,
+            "created": 134405660687714320,
+            "cpu_seconds": 0.609375,
+            "peak_working_set_bytes": 37814272,
+            "working_set_bytes": 37814272,
+            "peak_commit_bytes": 195534848,
+            "name": "keytool.exe"
+          },
+          {
+            "pid": 6540,
+            "created": 134405660687735120,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 11177984,
+            "working_set_bytes": 11177984,
+            "peak_commit_bytes": 6537216,
+            "name": "conhost.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_tracks",
+      "status": "passed",
+      "seconds": 13.293,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 124162048,
+        "working_set_bytes": 107876352,
+        "cpu_seconds": 13.625,
+        "samples": 130,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 5648,
+            "created": 134405660778674480,
+            "cpu_seconds": 0.046875,
+            "peak_working_set_bytes": 4931584,
+            "working_set_bytes": 4931584,
+            "peak_commit_bytes": 1261568,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 2264,
+            "created": 134405660778742580,
+            "cpu_seconds": 13.578125,
+            "peak_working_set_bytes": 125460480,
+            "working_set_bytes": 102944768,
+            "peak_commit_bytes": 77287424,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_equipment",
+      "status": "passed",
+      "seconds": 1.117,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 111464448,
+        "working_set_bytes": 104161280,
+        "cpu_seconds": 1.046875,
+        "samples": 11,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 5152,
+            "created": 134405660911835820,
+            "cpu_seconds": 0,
+            "peak_working_set_bytes": 4935680,
+            "working_set_bytes": 4935680,
+            "peak_commit_bytes": 1265664,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 3808,
+            "created": 134405660911895920,
+            "cpu_seconds": 1.046875,
+            "peak_working_set_bytes": 115654656,
+            "working_set_bytes": 99225600,
+            "peak_commit_bytes": 67375104,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_terrain",
+      "status": "passed",
+      "seconds": 0.751,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 478679040,
+        "working_set_bytes": 103124992,
+        "cpu_seconds": 0.671875,
+        "samples": 8,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 2192,
+            "created": 134405660923154720,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4939776,
+            "working_set_bytes": 4939776,
+            "peak_commit_bytes": 1269760,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 4600,
+            "created": 134405660923216600,
+            "cpu_seconds": 0.65625,
+            "peak_working_set_bytes": 497840128,
+            "working_set_bytes": 98185216,
+            "peak_commit_bytes": 618741760,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_runtime",
+      "status": "passed",
+      "seconds": 108.861,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 692846592,
+        "working_set_bytes": 312520704,
+        "cpu_seconds": 108.859375,
+        "samples": 1061,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 5256,
+            "created": 134405660930772000,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4927488,
+            "working_set_bytes": 4886528,
+            "peak_commit_bytes": 1257472,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 8148,
+            "created": 134405660930830620,
+            "cpu_seconds": 108.84375,
+            "peak_working_set_bytes": 753111040,
+            "working_set_bytes": 307634176,
+            "peak_commit_bytes": 905125888,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_workshop",
+      "status": "passed",
+      "seconds": 7.642,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 382214144,
+        "working_set_bytes": 238931968,
+        "cpu_seconds": 8.828125,
+        "samples": 74,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 5416,
+            "created": 134405662019933840,
+            "cpu_seconds": 0,
+            "peak_working_set_bytes": 4927488,
+            "working_set_bytes": 4927488,
+            "peak_commit_bytes": 1261568,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 4868,
+            "created": 134405662020001650,
+            "cpu_seconds": 8.828125,
+            "peak_working_set_bytes": 398491648,
+            "working_set_bytes": 234004480,
+            "peak_commit_bytes": 373321728,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_equipment_native",
+      "status": "passed",
+      "seconds": 0.562,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 226115584,
+        "working_set_bytes": 105132032,
+        "cpu_seconds": 0.484375,
+        "samples": 6,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 4048,
+            "created": 134405662096842780,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4931584,
+            "working_set_bytes": 4931584,
+            "peak_commit_bytes": 1253376,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 5184,
+            "created": 134405662096912700,
+            "cpu_seconds": 0.46875,
+            "peak_working_set_bytes": 230121472,
+            "working_set_bytes": 100200448,
+            "peak_commit_bytes": 185282560,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_equipment_loaded",
+      "status": "passed",
+      "seconds": 1.118,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 111140864,
+        "working_set_bytes": 111140864,
+        "cpu_seconds": 0.984375,
+        "samples": 11,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 1396,
+            "created": 134405662102757440,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4927488,
+            "working_set_bytes": 4927488,
+            "peak_commit_bytes": 1249280,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 4312,
+            "created": 134405662102818620,
+            "cpu_seconds": 0.96875,
+            "peak_working_set_bytes": 115314688,
+            "working_set_bytes": 106213376,
+            "peak_commit_bytes": 67076096,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_recovery",
+      "status": "passed",
+      "seconds": 0.468,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 115142656,
+        "working_set_bytes": 104951808,
+        "cpu_seconds": 0.4375,
+        "samples": 5,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 5892,
+            "created": 134405662114399330,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4939776,
+            "working_set_bytes": 4939776,
+            "peak_commit_bytes": 1265664,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 3536,
+            "created": 134405662114461180,
+            "cpu_seconds": 0.421875,
+            "peak_working_set_bytes": 115822592,
+            "working_set_bytes": 100012032,
+            "peak_commit_bytes": 67608576,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_population",
+      "status": "passed",
+      "seconds": 4.184,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 172720128,
+        "working_set_bytes": 107761664,
+        "cpu_seconds": 4.125,
+        "samples": 41,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 1140,
+            "created": 134405662119332560,
+            "cpu_seconds": 0,
+            "peak_working_set_bytes": 4935680,
+            "working_set_bytes": 4935680,
+            "peak_commit_bytes": 1269760,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 7368,
+            "created": 134405662119393660,
+            "cpu_seconds": 4.125,
+            "peak_working_set_bytes": 200732672,
+            "working_set_bytes": 102825984,
+            "peak_commit_bytes": 162115584,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_outriggers",
+      "status": "passed",
+      "seconds": 1.584,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 119508992,
+        "working_set_bytes": 104464384,
+        "cpu_seconds": 1.5625,
+        "samples": 16,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 736,
+            "created": 134405662161629800,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4935680,
+            "working_set_bytes": 4935680,
+            "peak_commit_bytes": 1273856,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 6548,
+            "created": 134405662161691380,
+            "cpu_seconds": 1.546875,
+            "peak_working_set_bytes": 119320576,
+            "working_set_bytes": 99528704,
+            "peak_commit_bytes": 70995968,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_excavation",
+      "status": "passed",
+      "seconds": 1.676,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 171266048,
+        "working_set_bytes": 107089920,
+        "cpu_seconds": 1.578125,
+        "samples": 17,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 2376,
+            "created": 134405662178043600,
+            "cpu_seconds": 0,
+            "peak_working_set_bytes": 4927488,
+            "working_set_bytes": 4927488,
+            "peak_commit_bytes": 1257472,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 3772,
+            "created": 134405662178104140,
+            "cpu_seconds": 1.578125,
+            "peak_working_set_bytes": 204242944,
+            "working_set_bytes": 102162432,
+            "peak_commit_bytes": 159404032,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_fleet",
+      "status": "passed",
+      "seconds": 4.277,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 206733312,
+        "working_set_bytes": 108470272,
+        "cpu_seconds": 4.203125,
+        "samples": 42,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 6964,
+            "created": 134405662195112600,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4935680,
+            "working_set_bytes": 4935680,
+            "peak_commit_bytes": 1261568,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 2336,
+            "created": 134405662195172050,
+            "cpu_seconds": 4.1875,
+            "peak_working_set_bytes": 226816000,
+            "working_set_bytes": 103534592,
+            "peak_commit_bytes": 189509632,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_experiments",
+      "status": "passed",
+      "seconds": 25.269,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 172539904,
+        "working_set_bytes": 108105728,
+        "cpu_seconds": 25.390625,
+        "samples": 246,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 4968,
+            "created": 134405662238271330,
+            "cpu_seconds": 0,
+            "peak_working_set_bytes": 4931584,
+            "working_set_bytes": 4931584,
+            "peak_commit_bytes": 1253376,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 3844,
+            "created": 134405662238333400,
+            "cpu_seconds": 25.390625,
+            "peak_working_set_bytes": 179429376,
+            "working_set_bytes": 103174144,
+            "peak_commit_bytes": 138113024,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_amphibian",
+      "status": "passed",
+      "seconds": 10.034,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 165916672,
+        "working_set_bytes": 165916672,
+        "cpu_seconds": 9.96875,
+        "samples": 98,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 4756,
+            "created": 134405662491359970,
+            "cpu_seconds": 0,
+            "peak_working_set_bytes": 4935680,
+            "working_set_bytes": 4935680,
+            "peak_commit_bytes": 1265664,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 3264,
+            "created": 134405662491419470,
+            "cpu_seconds": 9.96875,
+            "peak_working_set_bytes": 220368896,
+            "working_set_bytes": 160980992,
+            "peak_commit_bytes": 183398400,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_crane",
+      "status": "passed",
+      "seconds": 2.697,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 160407552,
+        "working_set_bytes": 95322112,
+        "cpu_seconds": 2.65625,
+        "samples": 27,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 2304,
+            "created": 134405662592025760,
+            "cpu_seconds": 0.03125,
+            "peak_working_set_bytes": 4939776,
+            "working_set_bytes": 4939776,
+            "peak_commit_bytes": 1265664,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 7200,
+            "created": 134405662592085460,
+            "cpu_seconds": 2.625,
+            "peak_working_set_bytes": 173146112,
+            "working_set_bytes": 90382336,
+            "peak_commit_bytes": 130809856,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_fleet_cargo",
+      "status": "passed",
+      "seconds": 2.792,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 174510080,
+        "working_set_bytes": 96391168,
+        "cpu_seconds": 2.734375,
+        "samples": 28,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 1136,
+            "created": 134405662619365380,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4931584,
+            "working_set_bytes": 4931584,
+            "peak_commit_bytes": 1257472,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 4684,
+            "created": 134405662619427420,
+            "cpu_seconds": 2.71875,
+            "peak_working_set_bytes": 221159424,
+            "working_set_bytes": 91459584,
+            "peak_commit_bytes": 181739520,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_terramechanics",
+      "status": "passed",
+      "seconds": 3.629,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 181272576,
+        "working_set_bytes": 96124928,
+        "cpu_seconds": 3.640625,
+        "samples": 36,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 6672,
+            "created": 134405662647629460,
+            "cpu_seconds": 0,
+            "peak_working_set_bytes": 4935680,
+            "working_set_bytes": 4935680,
+            "peak_commit_bytes": 1269760,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 7636,
+            "created": 134405662647689200,
+            "cpu_seconds": 3.640625,
+            "peak_working_set_bytes": 177176576,
+            "working_set_bytes": 91189248,
+            "peak_commit_bytes": 129634304,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_presentation",
+      "status": "passed",
+      "seconds": 29.643,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 669696000,
+        "working_set_bytes": 216911872,
+        "cpu_seconds": 67.5625,
+        "samples": 275,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 5724,
+            "created": 134405662684512700,
+            "cpu_seconds": 0,
+            "peak_working_set_bytes": 4939776,
+            "working_set_bytes": 4939776,
+            "peak_commit_bytes": 1277952,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 2200,
+            "created": 134405662684570880,
+            "cpu_seconds": 67.5625,
+            "peak_working_set_bytes": 677687296,
+            "working_set_bytes": 211972096,
+            "peak_commit_bytes": 827207680,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_longrun",
+      "status": "passed",
+      "seconds": 61.868,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 175386624,
+        "working_set_bytes": 107761664,
+        "cpu_seconds": 61.921875,
+        "samples": 603,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 5996,
+            "created": 134405662981412660,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4927488,
+            "working_set_bytes": 4886528,
+            "peak_commit_bytes": 1253376,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 5152,
+            "created": 134405662981472540,
+            "cpu_seconds": 61.90625,
+            "peak_working_set_bytes": 229568512,
+            "working_set_bytes": 102875136,
+            "peak_commit_bytes": 192077824,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "pixeltanks_workers",
+      "status": "passed",
+      "seconds": 15.895,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 744632320,
+        "working_set_bytes": 114991104,
+        "cpu_seconds": 20.671875,
+        "samples": 155,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 5964,
+            "created": 134405663600875000,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4931584,
+            "working_set_bytes": 4931584,
+            "peak_commit_bytes": 1261568,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 7156,
+            "created": 134405663600934600,
+            "cpu_seconds": 20.65625,
+            "peak_working_set_bytes": 796295168,
+            "working_set_bytes": 110059520,
+            "peak_commit_bytes": 951984128,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "test_workbench_actor_catalog",
+      "status": "passed",
+      "seconds": 0.934,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 126795776,
+        "working_set_bytes": 103501824,
+        "cpu_seconds": 0.84375,
+        "samples": 9,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 7256,
+            "created": 134405663760291400,
+            "cpu_seconds": 0.03125,
+            "peak_working_set_bytes": 4931584,
+            "working_set_bytes": 4931584,
+            "peak_commit_bytes": 1261568,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 4512,
+            "created": 134405663760353810,
+            "cpu_seconds": 0.8125,
+            "peak_working_set_bytes": 127488000,
+            "working_set_bytes": 98570240,
+            "peak_commit_bytes": 79409152,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "test_workbench_input",
+      "status": "passed",
+      "seconds": 7.532,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 577339392,
+        "working_set_bytes": 113459200,
+        "cpu_seconds": 7.453125,
+        "samples": 74,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 4448,
+            "created": 134405663770085980,
+            "cpu_seconds": 0,
+            "peak_working_set_bytes": 4939776,
+            "working_set_bytes": 4939776,
+            "peak_commit_bytes": 1269760,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 6800,
+            "created": 134405663770147550,
+            "cpu_seconds": 7.453125,
+            "peak_working_set_bytes": 572403712,
+            "working_set_bytes": 108519424,
+            "peak_commit_bytes": 656494592,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "test_workbench_physics_play",
+      "status": "passed",
+      "seconds": 24.144,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 579121152,
+        "working_set_bytes": 138563584,
+        "cpu_seconds": 23.625,
+        "samples": 234,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 2000,
+            "created": 134405663845861660,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4935680,
+            "working_set_bytes": 4935680,
+            "peak_commit_bytes": 1269760,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 1520,
+            "created": 134405663845921780,
+            "cpu_seconds": 23.609375,
+            "peak_working_set_bytes": 574185472,
+            "working_set_bytes": 133627904,
+            "peak_commit_bytes": 658051072,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    },
+    {
+      "name": "test_workbench_actor_composition_native",
+      "status": "passed",
+      "seconds": 2.975,
+      "resources": {
+        "available": true,
+        "scope": "sampled_descendant_processes",
+        "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+        "peak_rss_bytes": 217604096,
+        "working_set_bytes": 111353856,
+        "cpu_seconds": 2.921875,
+        "samples": 29,
+        "process_count": 2,
+        "process_history_cap": 256,
+        "engine_child_observed": true,
+        "processes": [
+          {
+            "pid": 5736,
+            "created": 134405664087785280,
+            "cpu_seconds": 0.015625,
+            "peak_working_set_bytes": 4931584,
+            "working_set_bytes": 4931584,
+            "peak_commit_bytes": 1261568,
+            "name": "Godot_v4.7-stable_win64_console.exe"
+          },
+          {
+            "pid": 6104,
+            "created": 134405664087843920,
+            "cpu_seconds": 2.90625,
+            "peak_working_set_bytes": 214917120,
+            "working_set_bytes": 106422272,
+            "peak_commit_bytes": 170860544,
+            "name": "Godot_v4.7-stable_win64.exe"
+          }
+        ],
+        "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+      },
+      "completion_error": null
+    }
+  ],
+  "cold_launch_proof": [
+    {
+      "path": "owner-process-logs/146ed798de074c64814d93b61d9cee50/game.stdout.log",
+      "line": "PIXELTANKS_WORKSHOP_READY"
+    },
+    {
+      "path": "owner-process-logs/146ed798de074c64814d93b61d9cee50/game.stdout.log",
+      "line": "PIXELTANKS_USER_DATA_DIR: C:/Users/runneradmin/AppData/Local/CyberSand-PixelTanks-0d33fd5cf9f9/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox"
+    },
+    {
+      "path": "owner-process-logs/146ed798de074c64814d93b61d9cee50/game.stdout.log",
+      "line": "PIXELTANKS_COLD_REOPEN_VERIFIED: {\"body_count\":2.0,\"native_sha256\":\"ee2e467a0a6b5a909ec58a232f5ce14ebdd4f09558af463362aaec08917b5c63\",\"payload_sha256\":\"bb8530510b21baff170c61f4942cc5ac73524c80e59be72d5b616f71e156d3d2\",\"position\":[95.5384674072266,346.100891113281],\"source\":\"0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8\",\"tick\":120.0,\"user_data\":\"C:/Users/runneradmin/AppData/Local/CyberSand-PixelTanks-0d33fd5cf9f9/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox\"}"
+    },
+    {
+      "path": "owner-process-logs/146ed798de074c64814d93b61d9cee50/game.stdout.log",
+      "line": "PIXELTANKS_OWNER_LAUNCH_COMPLETE: 240"
+    },
+    {
+      "path": "owner-process-logs/7494c698d36946608413d54350e428b4/game.stdout.log",
+      "line": "PIXELTANKS_WORKSHOP_READY"
+    },
+    {
+      "path": "owner-process-logs/7494c698d36946608413d54350e428b4/game.stdout.log",
+      "line": "PIXELTANKS_USER_DATA_DIR: C:/Users/runneradmin/AppData/Local/CyberSand-PixelTanks-0d33fd5cf9f9/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox"
+    },
+    {
+      "path": "owner-process-logs/7494c698d36946608413d54350e428b4/game.stdout.log",
+      "line": "PIXELTANKS_COLD_SAVE_COMPLETE: {\"body_count\":2,\"native_sha256\":\"ee2e467a0a6b5a909ec58a232f5ce14ebdd4f09558af463362aaec08917b5c63\",\"payload_sha256\":\"bb8530510b21baff170c61f4942cc5ac73524c80e59be72d5b616f71e156d3d2\",\"position\":[95.5384674072266,346.100891113281],\"source\":\"0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8\",\"tick\":120,\"user_data\":\"C:/Users/runneradmin/AppData/Local/CyberSand-PixelTanks-0d33fd5cf9f9/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox\"}"
+    },
+    {
+      "path": "owner-process-logs/7494c698d36946608413d54350e428b4/game.stdout.log",
+      "line": "PIXELTANKS_OWNER_LAUNCH_COMPLETE: 120"
+    }
+  ],
+  "runtime_module_probe": {
+    "schema": 1,
+    "purpose": "Actual copied-installation Windows module resolution",
+    "status": "passed",
+    "requested_package": "D:\\a\\_temp\\PixelTanks Execution",
+    "package": "D:\\a\\_temp\\PixelTanks Execution",
+    "source_commit": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",
+    "source_tree": "bb0602b929c822899c419b13124d0cac15f177f6",
+    "started_utc": "2026-12-01T02:40:57.7938087Z",
+    "finished_utc": "2026-12-01T02:40:58.6040119Z",
+    "startup_deadline_seconds": 60,
+    "elapsed_seconds": 0.811,
+    "pid": 2348,
+    "executable": {
+      "name": "Godot_v4.7-stable_win64.exe",
+      "relative_path": "Godot_v4.7-stable_win64.exe",
+      "expected_path": "D:\\a\\_temp\\PixelTanks Execution\\Godot_v4.7-stable_win64.exe",
+      "expected_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "packaged_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "observed_path": "D:\\a\\_temp\\PixelTanks Execution\\Godot_v4.7-stable_win64.exe",
+      "observed_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "status": "verified"
+    },
+    "modules": [
+      {
+        "name": "vcruntime140.dll",
+        "relative_path": "vcruntime140.dll",
+        "expected_path": "D:\\a\\_temp\\PixelTanks Execution\\vcruntime140.dll",
+        "expected_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "packaged_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "observed_path": "D:\\a\\_temp\\PixelTanks Execution\\VCRUNTIME140.dll",
+        "observed_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "status": "verified"
+      },
+      {
+        "name": "cybersand_native.windows.x86_64.dll",
+        "relative_path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "expected_path": "D:\\a\\_temp\\PixelTanks Execution\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "expected_sha256": "44e80261df9f19260308cb53ed0ccdb064ddf75927fa59d7f7b9400af002e2db",
+        "packaged_sha256": "44e80261df9f19260308cb53ed0ccdb064ddf75927fa59d7f7b9400af002e2db",
+        "observed_path": "D:\\a\\_temp\\PixelTanks Execution\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "observed_sha256": "44e80261df9f19260308cb53ed0ccdb064ddf75927fa59d7f7b9400af002e2db",
+        "status": "verified"
+      },
+      {
+        "name": "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "relative_path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "expected_path": "D:\\a\\_temp\\PixelTanks Execution\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "expected_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "packaged_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "observed_path": "D:\\a\\_temp\\PixelTanks Execution\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "observed_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "status": "verified"
+      }
+    ],
+    "observed_module_inventory": [
+      {
+        "name": "Godot_v4.7-stable_win64.exe",
+        "path": "D:\\a\\_temp\\PixelTanks Execution\\Godot_v4.7-stable_win64.exe"
+      },
+      {
+        "name": "ntdll.dll",
+        "path": "C:\\Windows\\SYSTEM32\\ntdll.dll"
+      },
+      {
+        "name": "KERNEL32.DLL",
+        "path": "C:\\Windows\\System32\\KERNEL32.DLL"
+      },
+      {
+        "name": "KERNELBASE.dll",
+        "path": "C:\\Windows\\System32\\KERNELBASE.dll"
+      },
+      {
+        "name": "oleaut32.dll",
+        "path": "C:\\Windows\\System32\\oleaut32.dll"
+      },
+      {
+        "name": "msvcp_win.dll",
+        "path": "C:\\Windows\\System32\\msvcp_win.dll"
+      },
+      {
+        "name": "ucrtbase.dll",
+        "path": "C:\\Windows\\System32\\ucrtbase.dll"
+      },
+      {
+        "name": "combase.dll",
+        "path": "C:\\Windows\\System32\\combase.dll"
+      },
+      {
+        "name": "RPCRT4.dll",
+        "path": "C:\\Windows\\System32\\RPCRT4.dll"
+      },
+      {
+        "name": "user32.dll",
+        "path": "C:\\Windows\\System32\\user32.dll"
+      },
+      {
+        "name": "win32u.dll",
+        "path": "C:\\Windows\\System32\\win32u.dll"
+      },
+      {
+        "name": "GDI32.dll",
+        "path": "C:\\Windows\\System32\\GDI32.dll"
+      },
+      {
+        "name": "uiautomationcore.dll",
+        "path": "C:\\Windows\\SYSTEM32\\uiautomationcore.dll"
+      },
+      {
+        "name": "gdi32full.dll",
+        "path": "C:\\Windows\\System32\\gdi32full.dll"
+      },
+      {
+        "name": "ADVAPI32.dll",
+        "path": "C:\\Windows\\System32\\ADVAPI32.dll"
+      },
+      {
+        "name": "msvcrt.dll",
+        "path": "C:\\Windows\\System32\\msvcrt.dll"
+      },
+      {
+        "name": "sechost.dll",
+        "path": "C:\\Windows\\System32\\sechost.dll"
+      },
+      {
+        "name": "bcrypt.dll",
+        "path": "C:\\Windows\\System32\\bcrypt.dll"
+      },
+      {
+        "name": "CRYPT32.dll",
+        "path": "C:\\Windows\\System32\\CRYPT32.dll"
+      },
+      {
+        "name": "AVRT.dll",
+        "path": "C:\\Windows\\SYSTEM32\\AVRT.dll"
+      },
+      {
+        "name": "IMM32.dll",
+        "path": "C:\\Windows\\System32\\IMM32.dll"
+      },
+      {
+        "name": "ole32.dll",
+        "path": "C:\\Windows\\System32\\ole32.dll"
+      },
+      {
+        "name": "dbghelp.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dbghelp.dll"
+      },
+      {
+        "name": "SHCORE.dll",
+        "path": "C:\\Windows\\System32\\SHCORE.dll"
+      },
+      {
+        "name": "dwmapi.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dwmapi.dll"
+      },
+      {
+        "name": "DWrite.dll",
+        "path": "C:\\Windows\\SYSTEM32\\DWrite.dll"
+      },
+      {
+        "name": "SHELL32.dll",
+        "path": "C:\\Windows\\System32\\SHELL32.dll"
+      },
+      {
+        "name": "dxgi.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dxgi.dll"
+      },
+      {
+        "name": "HID.DLL",
+        "path": "C:\\Windows\\SYSTEM32\\HID.DLL"
+      },
+      {
+        "name": "SHLWAPI.dll",
+        "path": "C:\\Windows\\System32\\SHLWAPI.dll"
+      },
+      {
+        "name": "WS2_32.dll",
+        "path": "C:\\Windows\\System32\\WS2_32.dll"
+      },
+      {
+        "name": "IPHLPAPI.DLL",
+        "path": "C:\\Windows\\SYSTEM32\\IPHLPAPI.DLL"
+      },
+      {
+        "name": "WINMM.dll",
+        "path": "C:\\Windows\\SYSTEM32\\WINMM.dll"
+      },
+      {
+        "name": "WSOCK32.dll",
+        "path": "C:\\Windows\\SYSTEM32\\WSOCK32.dll"
+      },
+      {
+        "name": "bcryptPrimitives.dll",
+        "path": "C:\\Windows\\System32\\bcryptPrimitives.dll"
+      },
+      {
+        "name": "dinput8.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dinput8.dll"
+      },
+      {
+        "name": "inputhost.dll",
+        "path": "C:\\Windows\\SYSTEM32\\inputhost.dll"
+      },
+      {
+        "name": "CoreMessaging.dll",
+        "path": "C:\\Windows\\SYSTEM32\\CoreMessaging.dll"
+      },
+      {
+        "name": "kernel.appcore.dll",
+        "path": "C:\\Windows\\SYSTEM32\\kernel.appcore.dll"
+      },
+      {
+        "name": "uxtheme.dll",
+        "path": "C:\\Windows\\system32\\uxtheme.dll"
+      },
+      {
+        "name": "cybersand_native.windows.x86_64.dll",
+        "path": "D:\\a\\_temp\\PixelTanks Execution\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll"
+      },
+      {
+        "name": "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "path": "D:\\a\\_temp\\PixelTanks Execution\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+      },
+      {
+        "name": "VCRUNTIME140.dll",
+        "path": "D:\\a\\_temp\\PixelTanks Execution\\VCRUNTIME140.dll"
+      },
+      {
+        "name": "clbcatq.dll",
+        "path": "C:\\Windows\\System32\\clbcatq.dll"
+      },
+      {
+        "name": "sxs.dll",
+        "path": "C:\\Windows\\SYSTEM32\\sxs.dll"
+      },
+      {
+        "name": "MSCTF.dll",
+        "path": "C:\\Windows\\System32\\MSCTF.dll"
+      },
+      {
+        "name": "WinTypes.dll",
+        "path": "C:\\Windows\\System32\\WinTypes.dll"
+      },
+      {
+        "name": "Windows.Graphics.dll",
+        "path": "C:\\Windows\\System32\\Windows.Graphics.dll"
+      },
+      {
+        "name": "cfgmgr32.dll",
+        "path": "C:\\Windows\\SYSTEM32\\cfgmgr32.dll"
+      },
+      {
+        "name": "PROPSYS.dll",
+        "path": "C:\\Windows\\SYSTEM32\\PROPSYS.dll"
+      },
+      {
+        "name": "directxdatabasehelper.dll",
+        "path": "C:\\Windows\\SYSTEM32\\directxdatabasehelper.dll"
+      },
+      {
+        "name": "d3d11.dll",
+        "path": "C:\\Windows\\SYSTEM32\\d3d11.dll"
+      },
+      {
+        "name": "dcomp.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dcomp.dll"
+      },
+      {
+        "name": "d3d10warp.dll",
+        "path": "C:\\Windows\\SYSTEM32\\d3d10warp.dll"
+      },
+      {
+        "name": "dxcore.dll",
+        "path": "C:\\Windows\\SYSTEM32\\dxcore.dll"
+      },
+      {
+        "name": "XInput1_4.dll",
+        "path": "C:\\Windows\\SYSTEM32\\XInput1_4.dll"
+      },
+      {
+        "name": "DEVOBJ.dll",
+        "path": "C:\\Windows\\SYSTEM32\\DEVOBJ.dll"
+      },
+      {
+        "name": "SETUPAPI.DLL",
+        "path": "C:\\Windows\\System32\\SETUPAPI.DLL"
+      },
+      {
+        "name": "WINTRUST.dll",
+        "path": "C:\\Windows\\System32\\WINTRUST.dll"
+      },
+      {
+        "name": "MSASN1.dll",
+        "path": "C:\\Windows\\SYSTEM32\\MSASN1.dll"
+      },
+      {
+        "name": "textinputframework.dll",
+        "path": "C:\\Windows\\SYSTEM32\\textinputframework.dll"
+      },
+      {
+        "name": "d3dcompiler_47.dll",
+        "path": "C:\\Windows\\SYSTEM32\\d3dcompiler_47.dll"
+      },
+      {
+        "name": "CRYPTSP.dll",
+        "path": "C:\\Windows\\SYSTEM32\\CRYPTSP.dll"
+      }
+    ],
+    "arguments": [
+      "--audio-driver",
+      "Dummy",
+      "--rendering-method",
+      "gl_compatibility",
+      "--rendering-driver",
+      "opengl3_angle",
+      "--path",
+      "D:\\a\\_temp\\PixelTanks Execution\\godot",
+      "--",
+      "--workbench"
+    ],
+    "stdout_path": "D:\\a\\cybersand\\cybersand\\evidence\\runtime-modules.stdout.log",
+    "stderr_path": "D:\\a\\cybersand\\cybersand\\evidence\\runtime-modules.stderr.log",
+    "userdata_directory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cybersand-package-modules-4f66474d32d14715990e11d05f597b5f",
+    "enumeration_error_count": 0,
+    "last_enumeration_error": null,
+    "error": null,
+    "cleanup": {
+      "terminated_owned_process": true,
+      "exit_code": -1,
+      "environment_restored": true,
+      "error": null
+    }
+  },
+  "tamper_refusal": {
+    "changed_file": "godot/scripts/pixeltanks/pixeltanks_runtime.gd",
+    "refused": true,
+    "restored_original_verified": true,
+    "proof_files": [
+      "launcher-tamper-refusal.log",
+      "launcher-restored.log"
+    ]
+  },
+  "original_archive_failure": {
+    "run": 46553340580,
+    "job": 142341781340,
+    "diagnostic_run": 46560061656,
+    "reason": "Ordinary Windows PowerShell could not resolve Get-FileHash in launcher before Godot; revised launcher uses streaming .NET SHA256.",
+    "original_archive_sha256": "13fea1d785eba3c111b9697e45b96d92d9ee31d6260cfd969caf9bc5f66bb5f1"
+  },
+  "generated_class_cache": {
+    "shipped": false,
+    "scope": "Entire godot/.godot/ directory is excluded; owner launcher imports a fresh disposable copy. Tracked development-cache correction does not alter the sealed payload."
+  }
+}
