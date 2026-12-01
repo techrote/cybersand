@@ -1,0 +1,144 @@
+{
+  "checks": 52,
+  "engine": {
+    "build": "official",
+    "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "hex": 263936,
+    "major": 4,
+    "minor": 7,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.7-stable (official)",
+    "timestamp": 0
+  },
+  "failures": [
+    "wheels settles vertical speed",
+    "bogie settles vertical speed"
+  ],
+  "rows": [
+    {
+      "angular_momentum_residual": 0.00476808173698373,
+      "architecture": "wheels",
+      "brake_final_speed": 0.0141615001484752,
+      "contact_ticks_of_360": 360,
+      "forward_distance_6s": 238.018188476562,
+      "forward_speed": 44.7174835205078,
+      "initial_assembly": {
+        "body_count": 5,
+        "com": "(80.0, 140.0)",
+        "com_offset_from_spawn": "(0.0, 0.0)",
+        "explicit_assembly_inertia": 850.000011754894,
+        "inertia_scope": "configured values; zero means solver computes shape inertia",
+        "joint_count": 4,
+        "mass": 5.99999994039536,
+        "parts": [
+          {
+            "center": "(80.0, 138.1905)",
+            "inertia_property": 617.137145996094,
+            "mass": 5.03999996185303
+          },
+          {
+            "center": "(65.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(75.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(85.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(95.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          }
+        ]
+      },
+      "linear_momentum_residual": 1.43051147460938e-06,
+      "max_body_speed": 87.615837097168,
+      "max_engine_power": 8000.0,
+      "max_motor_torque": 990.0,
+      "max_pitch_rad": 0.0551261678338051,
+      "measured_friction_force_available": false,
+      "reverse_distance_4s": -148.354354858398,
+      "saturated_ticks": 0,
+      "semantic_ticks": 1140,
+      "settled_normal_load_over_weight": 1.03921379798498,
+      "wall_seconds": 0.3981
+    },
+    {
+      "angular_momentum_residual": 0.00857634451676859,
+      "architecture": "bogie",
+      "brake_final_speed": -0.196135804057121,
+      "contact_ticks_of_360": 360,
+      "forward_distance_6s": 236.390731811523,
+      "forward_speed": 44.4817810058594,
+      "initial_assembly": {
+        "body_count": 7,
+        "com": "(79.99999, 140.0)",
+        "com_offset_from_spawn": "(-0.000008, 0.000015)",
+        "explicit_assembly_inertia": 850.000007834307,
+        "inertia_scope": "configured values; zero means solver computes shape inertia",
+        "joint_count": 6,
+        "mass": 6.00000016391277,
+        "parts": [
+          {
+            "center": "(80.0, 137.625)",
+            "inertia_property": 558.879699707031,
+            "mass": 4.80000019073486
+          },
+          {
+            "center": "(65.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(75.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(85.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(95.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(70.0, 149.5)",
+            "inertia_property": 1.01265621185303,
+            "mass": 0.119999997317791
+          },
+          {
+            "center": "(90.0, 149.5)",
+            "inertia_property": 1.01265621185303,
+            "mass": 0.119999997317791
+          }
+        ]
+      },
+      "linear_momentum_residual": 4.76837158203125e-07,
+      "max_body_speed": 87.7621765136719,
+      "max_engine_power": 8000.0,
+      "max_motor_torque": 990.0,
+      "max_pitch_rad": 0.0386319272220135,
+      "measured_friction_force_available": false,
+      "reverse_distance_4s": -148.890853881836,
+      "saturated_ticks": 0,
+      "semantic_ticks": 1140,
+      "settled_normal_load_over_weight": 1.00255439755244,
+      "wall_seconds": 0.310884
+    }
+  ],
+  "schema": "track-lab-wheels-v1",
+  "scope": "cloud Linux real Rapier2D; no owner physical judgment",
+  "source_custody": "Initial uncommitted implementation; complete source digest was not retained. This negative result does not qualify current source.",
+  "adjudication": "Both failures used a velocity-only rest gate. Direct endpoint vy was about +0.97 while actual wheel-model chassis pose remained fixed. Subsequent pose-excursion gates retain raw endpoint velocities and do not change forces."
+}

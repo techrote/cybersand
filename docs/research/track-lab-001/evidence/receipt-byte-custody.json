@@ -1,0 +1,20 @@
+{
+  "schema": "track-lab-receipt-normalization-v1",
+  "purpose": "Follow repository LF convention for compact evidence without claiming byte identity with Windows-generated originals. Original bytes remain in the referenced Git revision and the source artifact.",
+  "records": [
+    {
+      "path": "docs/research/track-lab-001/evidence/hosted-7f36-windows.json",
+      "original_source_commit": "11efb435483335635d628b2d35f7be038dc5001e",
+      "original_sha256": "6d0d076bfbc77d567f4cae94ebcadbed9560df2d1d3a6a3597dd70192e8dda69",
+      "normalized_sha256": "ea8e8e7b351d92b0f0867b7e791624467fb55f626dd3cb4bc7889a2e19b2f077",
+      "transformation": "CRLF to LF where present; one final LF; JSON values unchanged"
+    },
+    {
+      "path": "docs/research/track-lab-001/package-832e0f0a-qualified.json",
+      "original_source_commit": "11efb435483335635d628b2d35f7be038dc5001e",
+      "original_sha256": "4bb81cae9f327d57ab3308bb9fe7ca91180337d7102ed4828736a6f1dfa4df23",
+      "normalized_sha256": "852697066d738df6ecc97843c491f98ff78d4db88125c415edadcaa2406fdda8",
+      "transformation": "CRLF to LF where present; one final LF; JSON values unchanged"
+    }
+  ]
+}

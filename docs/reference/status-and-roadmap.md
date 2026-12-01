@@ -4,11 +4,16 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-01
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## TRACK-LAB-001 — 1 December 2026
+
+**Experimental / Draft-HOLD:** the [track laboratory](../systems/pixeltanks-track-lab.md) has implemented and compared five locomotion families on one chassis. Raycast suspension with virtual traction is the production candidate; continuous footprint and physical wheels are specialists, the current bogie tune is rejected for precision locomotion, and articulated links remain a lab/reference. The [dated mission record](../research/track-lab-001/mission.md) retains the common terrain failures, exact cloud evidence and remaining delivery/integration gates. PixelTanks integration, terramechanics, physics architecture and owner physical judgement remain separately owned.
+
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

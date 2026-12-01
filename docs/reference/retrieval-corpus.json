@@ -1,8 +1,9 @@
 {
   "version": 1,
-  "reviewed": "2026-11-28",
+  "reviewed": "2026-12-01",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "systems/pixeltanks-track-lab.md",
     "operations/ramcache-strata-integration.md",
     "architecture/experimental-workbench-authoring-patch.md",
     "operations/swarm004-workbench-playtest.md",
@@ -214,6 +215,26 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "research/track-lab-001/articulated-repeatability-audit.md",
+      "reason": "Dated TRACK-LAB-001 local-versus-hosted repeatability discrepancy audit; explicitly linked from the mission evidence record, with sampled repeatability and unresolved cross-host cause kept separate."
+    },
+    {
+      "path": "research/track-lab-001/mission.md",
+      "reason": "Dated TRACK-LAB-001 Draft/HOLD experiment and delivery record; explicitly linked from the canonical track laboratory, with source/platform evidence and owner acceptance kept separate."
+    },
+    {
+      "path": "research/track-lab-001/raycast.md",
+      "reason": "Dated TRACK-LAB-001 raycast mechanism evidence; explicitly linked from the canonical track laboratory and mission record, not accepted production authority."
+    },
+    {
+      "path": "research/track-lab-001/wheels.md",
+      "reason": "Dated TRACK-LAB-001 wheel and bogie mechanism evidence; explicitly linked from the canonical track laboratory and mission record, not accepted production authority."
+    },
+    {
+      "path": "research/track-lab-001/continuous-articulated.md",
+      "reason": "Dated TRACK-LAB-001 continuous and articulated mechanism evidence, including negative reference specimens; explicitly linked from the canonical track laboratory and mission record."
+    },
     {
       "path": "audits/swarm006-finisher-native-review.md",
       "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
