@@ -355,6 +355,17 @@ from image-colour interpretation. The living row results demonstrate an
 observable composition with finite resource transport; the underlying living
 mechanisms and state-register/RAMCACHE evidence belong to the living lane.
 
+**Known source-76d help-text mismatch:** Capillary Orchard's on-screen
+instructions say “Wet fibres brighten.” The final appearance LUT actually
+darkens an occupied pore: the projected state rises from 0 to 1, its
+condition range is 0 to 1/255, and the value multiplier falls from 1.0 to
+0.64 with a brown tint. The actual frames show that darker wet condition.
+The transport law and displayed state agree; the single help-text adjective
+is stale. Read it as **“Wet fibres darken.”** The frozen qualified recipe
+is retained unchanged, with this limitation disclosed for owner evaluation.
+The exact program is in
+[material_appearance_lut.gd at source 76d](https://github.com/techrote/cybersand/blob/76d8433f4cb49c8ea0702c97638c51df51d185d1/godot/scripts/material_appearance_lut.gd).
+
 All twelve original 1600×900 Workbench images were visually inspected.
 Crystal's white directional lattice and unchanged cyan control are immediately
 legible; Foam's amber Cured Resin deposit makes its causal chain visible;
