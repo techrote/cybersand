@@ -91,6 +91,18 @@ try {
     $account = $env:COMPUTERNAME + '\' + $userName
     $sid = ([Security.Principal.NTAccount]::new($account)).Translate([Security.Principal.SecurityIdentifier]).Value
     $receipt.account_sid = $sid
+    $phase = 'verify owned standard-account membership'
+    $usersGroup = ([Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')).Translate([Security.Principal.NTAccount]).Value.Split('\')[-1]
+    $usersEntry = [ADSI]('WinNT://' + $env:COMPUTERNAME + '/' + $usersGroup + ',group')
+    $memberPath = 'WinNT://' + $env:COMPUTERNAME + '/' + $userName
+    try {
+        $receipt.account_users_member_before = [bool]$usersEntry.psbase.Invoke('IsMember',[object[]]@($memberPath))
+        if (-not $receipt.account_users_member_before) {
+            [void]$usersEntry.psbase.Invoke('Add',[object[]]@($memberPath))
+        }
+        $receipt.account_users_member = [bool]$usersEntry.psbase.Invoke('IsMember',[object[]]@($memberPath))
+        if (-not $receipt.account_users_member) { throw 'Owned account was not added to builtin Users.' }
+    } finally { $usersEntry.Dispose() }
     $entry = [ADSI]('WinNT://' + $env:COMPUTERNAME + '/' + $userName + ',user')
     $groups = @($entry.psbase.Invoke('Groups') | ForEach-Object {
         $_.GetType().InvokeMember('Name',[Reflection.BindingFlags]::GetProperty,$null,$_,$null)
@@ -98,6 +110,9 @@ try {
     $entry.Dispose()
     $adminGroup = ([Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')).Translate([Security.Principal.NTAccount]).Value.Split('\')[-1]
     $usersGroup = ([Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')).Translate([Security.Principal.NTAccount]).Value.Split('\')[-1]
+    $receipt.account_group_names = @($groups)
+    $receipt.expected_users_group = $usersGroup
+    $receipt.expected_administrators_group = $adminGroup
     if ($groups -contains $adminGroup -or $groups -notcontains $usersGroup) {
         throw 'Temporary account is not an ordinary Users member outside Administrators.'
     }
