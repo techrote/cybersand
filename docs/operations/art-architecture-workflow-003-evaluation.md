@@ -56,39 +56,59 @@ stage separately; a finite approval does not make construction atomic.
 
 ## Art first-use route
 
-1. In **Collaborate**, choose **Focus 256 × 256** or an existing native selection.
-   In **Creative brief**, set the goal, allowed materials and any protected
-   rectangles, then **Apply brief**. Hard Wall (58) is a useful first material.
-2. For an offline trial, choose an offline example. It uses the same proposal,
-   preview, native approval and verification path, with no model request.
-3. For a model trial, configure your provider yourself, write the prompt and
-   choose **Review context**. Inspect the endpoint/model, region, material
-   observations, knowledge, session decisions and optional selected-region image.
-   Pagination is one disclosure. Inspection itself sends no HTTP request.
-4. Select **Approve and send** once. That consumes one external disclosure
-   authorisation. Stop is available while work is pending; another request
-   cannot be dispatched by repeatedly pressing the action.
-5. An admitted proposal becomes conspicuous in **Proposal**. Read its complete
-   composition, host-computed operation/cell bounds and the zero-write preview.
-   The current execution stage is distinct from whichever stage you inspect.
-6. In Rapid or Guided, choose **Review remaining plan…** and inspect the ordered
-   remaining stages, region, allowed materials, protection and execution bounds.
-   **Approve N remaining stages** authorizes exactly that reviewed suffix for at
-   most 120 seconds. Each stage must match its predicted native result before
-   the next is admitted. A changed source, conflict, cancellation or expired
-   limit retires the unexecuted remainder. Alternatively use **Approve next
-   stage** for each stage; Structured and Advanced use this route.
-7. Inspect the verified native result. **Undo / Redo** uses the ordinary native
-   stage history even after one finite-plan approval. Stop reports the actual
-   acknowledged prefix; it does not promise rollback. A construction approval
-   never authorizes another model request.
+Start offline in a paused **New blank** World. This route needs no provider
+configuration or API key.
+
+1. Open **Art → Collaborate**, keep **Guided**, and choose **Focus 256 × 256**
+   within the clear World or an existing clear native selection. The example
+   needs at least 128 × 128 cells; captures remain bounded to 262,144 cells.
+   In **Creative brief**, allow **Hard Wall (58)** and choose **Apply brief**.
+   Existing protected regions and material permissions remain authoritative.
+2. In **Offline examples**, choose **Terraced arcology study**. The host captures
+   the selected native region, admits three ordered stages and prepares the
+   complete zero-write preview. The example adds its protected passage; it
+   never clears material or constructs a baseline merely because it is selected.
+   Look for the admitted proposal in **Proposal** and the current next action.
+3. Inspect the proposed terraces, supports and crown. **Review remaining plan…**
+   opens their complete ordered review, with region, allowed materials, protection
+   and finite execution bounds. Optional stage inspection changes only the
+   displayed prediction. Native material is still unchanged.
+4. Choose **Approve 3 remaining stages** once. This authorizes exactly the
+   reviewed suffix for at most 120 seconds. The existing native executor admits
+   each stage separately and verifies its actual material plane before the next.
+   Stop, source drift, conflicts or expiry retire the unexecuted remainder.
+   **Approve next stage** remains available for individual-stage construction.
+5. Inspect **Readback: verified** and the actual per-stage receipts. **Undo / Redo**
+   uses ordinary native stage history even after one finite-plan approval. Stop
+   retains the acknowledged prefix and does not promise rollback. A construction
+   approval never authorizes a model request.
+
+**Saved proposals… → Save displayed proposal** can retain this geometry for later
+reuse. Reuse always captures current native material and prepares a fresh preview;
+previous receipts and approvals are never restored. The notebook route is
+described below. **Structured collaborative** and **Advanced** use explicit
+individual-stage approvals instead of the finite-plan confirmation.
+
+### Optional owner-operated model route
+
+Configure your provider yourself, write the prompt and choose **Review context**.
+Inspect the endpoint/model, selected region, material observations, knowledge,
+session decisions and optional selected-region image. Pagination is one
+disclosure; inspection itself sends no HTTP request.
+
+Choose **Approve and send** once to consume that external disclosure authorization.
+Stop is available while work is pending; repeating the action cannot dispatch a
+duplicate request. A conversation reply alone is not an admitted proposal. When a
+valid proposal and preview appear, use the same construction review and approval
+steps as the offline route.
 
 A short genuine-model brief is: “Create a three-level stepped research outpost
 inside the selected region using Hard Wall only, with open interior spaces and
 three finite construction stages. Treat decorative choices as assumptions and
 identify any decision you need from me.” The scripted Relay Nine fixture is a
-redacted representative pattern, not a replay of private API traffic or proof
-of artistic quality. Genuine-model testing is deliberately left to the owner.
+redacted representative pattern, not an Offline examples menu entry, a replay of
+private API traffic or proof of artistic quality. Genuine-model testing is
+deliberately left to the owner.
 
 Native observations are recommended for construction. Omitting them omits those
 observations from the disclosed model context; the host still captures private
@@ -166,16 +186,18 @@ the preview or require a different placement.
    actual native receipts determine the changed counts. Both joins require
    complete compatible 24-cell native bearing contacts.
 5. Inspect the result and use **Undo / Redo**. Each stage remains a separate
-   ordinary native history entry. **Choose next part** returns to the library;
-   **Continue from native part** inspects available contacts for bounded fitting
-   suggestions. Choosing a suggestion fills the existing source/target/pose
-   controls, then still requires proposal, native preview and approval.
+   ordinary native history entry. **Inspect installed parts for continuation** captures available contacts and
+   offers bounded fitting suggestions. Select a suggestion and choose **Review
+   selected library match** to recapture native material and fill the existing
+   source/target/pose controls. Continue with proposal, native preview and approval.
+   **Choose next part** in the lower action row returns to ordinary library browsing.
 
 For a larger exercise, start another blank World and choose **Twin-pier crossing
 · 5 stages**. Its declared footprint is 144 × 120 cells. If the selected region
 is too small, review the dimensions and explicitly choose **Set region to W… × H…**
-or edit the allowed region yourself. This adjusts the displayed region and
-anchor; it does not authorize construction. The recipe places two foundations,
+or edit the allowed region yourself and choose **Fit anchor inside selected
+region**. The size action adjusts the displayed region and anchor; manual region
+edits need the separate fit action. Neither action authorizes construction. The recipe places two foundations,
 two piers and a lattice span across both required bearings. Approve and verify each stage separately. A missing
 second pier cannot satisfy the span's second bearing.
 

@@ -29,6 +29,8 @@ EXTRA = (
     "tools/docs/retrieval_policy.py", "tools/docs/engineering_history.py",
     "docs/systems/art-native-context-proposals.md",
     "docs/systems/architecture-staged-construction.md",
+    "docs/operations/world-steer-collaborative-architecture.md",
+    "docs/operations/art-workbench-collaborative-evaluation.md",
 )
 
 
