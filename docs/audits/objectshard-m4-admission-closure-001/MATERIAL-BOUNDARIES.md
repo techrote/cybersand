@@ -1,0 +1,106 @@
+# ObjectShard M4: Oil contact and protected material boundaries
+
+2 December 2026. Draft/HOLD. These additional witnesses use the frozen cumulative
+development runtime from principal source
+`143efa63636497039c700d6c4a7782abddd123c4`, SHA-256
+`95eba2fd7d8e3ff609dfa920ef8d4cd0f0ee1f6b42a2404a3d7c64ed511d2081`.
+They change no production native source, material identity or reaction law.
+Linux/GCC 14.2 development results remain separate from pinned hosted,
+graphical, Windows-package and physical owner acceptance.
+
+## Actual Oil contact
+
+`test_object_shard_m4_oil_contact.gd` is a standalone existing-law witness.
+It leaves the fixed twenty dry/Water/Sand/Lava performance cases unchanged.
+The ordinary editor paints 15,040 native Oil cells around the existing twelve
+grounded planks, preserving every true Wall support and every Wood cell. One
+or three ordinary support cuts then admit actual Main Rapier bodies.
+
+| Actual body population | Checks | Native Oil retained | Committed Oil relocations | Result |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 112 | 15,040 | 627 | Natural sleep, continued geometry change and exact inventory |
+| 3 | 156 | 15,040 | 1,911 | Natural sleep, continued geometry changes and exact inventory |
+
+Both final runs have zero failures and exit naturally. The relocation counters
+count committed cell moves, not necessarily distinct Oil cells. All Oil remains
+in native World custody, no Fire appears, and the independent raw resident
+census agrees with the material ledger and displayed geometry. Each body's
+subsequent one-cell edit retains its actual body RID and installs a newer
+geometry revision without advancing simulation time. The complete sleeping
+window retains the exact requested population.
+
+The process observer records the actual loaded native and selected Rapier
+modules. Each witness also records its own script, parent apparatus, fixture,
+cut helper and Workbench setup hashes. The one-body final original log is
+`a5811383878ec97ae98eb35728f2f0a87a6baa95e82d8185d59a59da70a9589c`;
+the three-body final log is
+`2a4f9f8a0db91d4bcafda7575b0b5b93a4cc60e67109bbf0af95348833799618`.
+
+This demonstrates exclusion/displacement, continued physical integration,
+sleep/wake and geometry continuity. It does not add or qualify buoyancy,
+Oil-to-structural chemical exchange, general heat transport, energy conservation
+or momentum conservation.
+
+## Exact native state and protected-law controls
+
+[material-boundary-reference.cpp](evidence/material-boundary-reference.cpp)
+links to that exact native runtime using headers checked against its successful
+build receipt. It uses public attached-owner APIs and actual World ticks, with
+native value-pose acknowledgements. Its pose inputs do not create Rapier RIDs;
+the separate Oil application witness above supplies actual-engine evidence.
+
+The 1,160 checks pass with zero failures:
+
+| Boundary | Executed cases | Required result |
+| --- | ---: | --- |
+| Water, Oil, Sand, Acid, Lava and Fire displacement | Six materials × serial/phased native configuration | Nine distinct payload tuples retained per case; three real cell relocations; unchanged material/state/temperature multiset and structural owner; no semantic tick consumed |
+| Acid against true Wall | Native/coherent ownership × serial/phased execution | Real selected Acid lane at tick 5; Wall tuple and quantity unchanged; source strength stays 48 |
+| Lava against true Wall | Native/coherent ownership × serial/phased execution | Real selected Lava lane at tick 30; no ignition, transformation or source debit |
+| Water against unburning Wood | Native/coherent ownership × serial/phased execution | Wood tuple unchanged; no ignition or new reaction; exact native Water units retained |
+| Invalid Water coherence state | Serial/phased configuration | Explicit refusal before any material change; empty destination and exact inventory retained |
+
+The displacement cases intentionally do not advance a chemical lane between
+authoring and movement. They prove that a mechanical move preserves a valid
+tuple; they do not claim Acid or Fire subsequently ceases to react. Temperature
+preservation in this existing exact relocation path likewise does not establish
+general native temperature advection.
+
+True Wall protection concerns its existing material laws. A detached Wall
+carrier is valid coherent architecture and retains its actual Wall identity;
+protection does not imply permanent attachment to the World boundary. Neither
+the Acid nor Lava adapter treats every collision-mask cell as reactive Wood.
+Water's existing burning-Wood extinction and native fluid authority remain
+covered by the retained contact/chemistry suites; this added unburning-Wood
+negative control introduces no new Water law.
+
+The native control's confirmed raw output SHA-256 is
+`138c0582af97946527fa7f5d4aef72b49b9ad03abb4ab7853b2ab2e077f84b2b`.
+The actual loader trace confirms initialization of the selected runtime.
+The original exploratory fixture supplied Water coherence state 73–81, outside
+the configured policy. The existing production guard correctly refused it,
+causing 42 apparatus failures. That source and raw output remain preserved.
+The corrected positive input uses the admitted range and separately tests
+the forbidden value as a required refusal. No guard was weakened.
+
+## Reproduction and custody
+
+For the actual application, use the selected runtime and ordinary Godot test
+entry point. Default population is one; the second bounded case is selected
+explicitly:
+
+```sh
+Godot --headless --path godot --audio-driver Dummy \
+  --script res://tests/test_object_shard_m4_oil_contact.gd \
+  -- --bodies=3 --seconds=3
+```
+
+For the native engineering control, the exact compiler invocation, matched
+header identities, runtime receipt and loader trace are retained in
+[material-boundary-summary.json](evidence/material-boundary-summary.json).
+All original application/native logs, raw inventories, replay drivers and the
+invalid-Water apparatus evidence are retained in
+[material-boundary-originals.tar.gz](evidence/material-boundary-originals.tar.gz).
+Every archive member was independently reread and verified against
+[material-boundary-originals.json](evidence/material-boundary-originals.json).
+Owner evaluation uses the ordinary portable application; these engineering
+reproduction steps are not owner installation requirements.

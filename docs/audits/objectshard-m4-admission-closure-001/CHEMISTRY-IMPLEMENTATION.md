@@ -68,8 +68,8 @@ Population/application cost still needs source-matched measurement.
 | Fire / detached Wood | Existing selected non-consuming external Fire ignition; real products | Existing `test_object_shard_external_fire` and Workbench combustion cases remain required |
 | Water / burning detached Wood | Existing contact history and native extinction; displacement remains mechanically owned | Existing coordinator/contact and Workbench Water suites remain required; no buoyancy law added |
 | Sand / coherent structures | Existing bounded mechanical exclusion and eligible pocket ingress | Existing coordinator/contact/admission suites; no silent quantity discard |
-| Oil / coherent structures | Existing native liquid transport and conservative displacement | No new coherent Oil chemistry adapter; general buoyancy and heat transfer remain unsupported |
-| Any reactive source / true Wall or protected actor | Existing protected occupancy and unchanged native material laws | Existing Acid protected-mask controls plus Lava one-shot/immutable-ID controls; no globally reactive collision sentinel |
+| Oil / coherent structures | Existing native liquid transport and conservative displacement | Standalone actual Main Rapier Oil witness passes for one/three bodies, exact 15,040 native Oil cells; no new Oil chemistry adapter, buoyancy or heat-transfer claim |
+| Any reactive source / true Wall or protected actor | Existing protected occupancy and unchanged native material laws | Explicit native/coherent Wall Acid/Lava controls plus existing protected-mask/immutable-ID fences; no globally reactive collision sentinel |
 
 This matrix names behavior and executable witnesses. A native value-pose test
 does not by itself establish rendered contact, energy conservation or momentum
@@ -236,6 +236,17 @@ with hashes in
 [acid-application-originals.json](evidence/acid-application-originals.json).
 These are headless Linux/GCC 14.2 development results. They do not establish
 rendered usability, pinned hosted acceptance or physical Windows feel.
+
+## Additional material boundary witnesses
+
+[MATERIAL-BOUNDARIES.md](MATERIAL-BOUNDARIES.md) records a standalone actual
+Oil application witness and runtime-linked native material controls. One and
+three actual bodies preserve all 15,040 native Oil cells while committing 627
+and 1,911 displacement moves, reaching natural sleep and accepting subsequent
+geometry changes. The 1,160 native checks cover complete relocation tuples for
+six representative materials, actual Acid/Lava opportunities against native
+and coherent true Wall, unburning Wood/Water neutrality and explicit invalid
+Water refusal. No production native source or reaction law changed.
 
 ## Thermodynamics handoff
 
