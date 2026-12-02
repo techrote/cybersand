@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import struct
@@ -17,6 +18,7 @@ import zlib
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import run_material_audition_qualification as subject
 import package_material_audition_candidate as package
+from material_renaissance_002.audition_contract import AUDITION_SCENES
 
 
 class EvidenceTests(unittest.TestCase):
@@ -309,6 +311,37 @@ class EvidenceTests(unittest.TestCase):
     def test_structurally_complete_fixture_validates_without_execution_claim(self):
         directory,manifest,report=self.evidence_fixture()
         self.assertEqual(package.verified_execution(directory,manifest,graphical=True),report)
+
+    def test_cumulative_registry_matches_all_registered_demonstrations(self):
+        root = Path(__file__).resolve().parents[2]
+        names = []
+        for path in (
+            "workbench_material_audition_scenes.gd", "megaflora_starts.gd",
+            "megaflora002_woody_starts.gd", "megaflora002_colony_starts.gd",
+            "megaflora002_fungal_starts.gd", "megaflora002_starts.gd",
+        ):
+            source = (root / "godot/scripts" / path).read_text(encoding="utf-8")
+            names.extend(re.findall(r'\{\s*"id"\s*:\s*"([^"]+)"', source))
+        for family in ("artistic", "living"):
+            for recipe in sorted((root / "godot/data/material_renaissance002" / family).glob("*.json")):
+                names.append(json.loads(recipe.read_text(encoding="utf-8"))["id"])
+        legacy = {"density-sorter", "viscosity-channel", "reaction-contact", "industrial-loop"}
+        self.assertEqual(len(names), 37)
+        self.assertEqual(len(set(names)), 37)
+        self.assertEqual(len(AUDITION_SCENES), 33)
+        self.assertEqual(set(names), legacy | set(AUDITION_SCENES))
+
+    def test_cumulative_package_frame_contract_is_exact(self):
+        directory, manifest, report = self.evidence_fixture(AUDITION_SCENES)
+        # Reproduce the stale inherited 17-frame contract before admitting 40.
+        for extension in (AUDITION_SCENES[:10], AUDITION_SCENES[:-1],
+                          AUDITION_SCENES + ("unregistered-scene",)):
+            with self.subTest(extension=len(extension)), self.assertRaisesRegex(
+                    ValueError, "framebuffer evidence is incomplete"):
+                package.verified_execution(directory, manifest, graphical=True,
+                                           additional_frames=extension)
+        self.assertEqual(package.verified_execution(directory, manifest, graphical=True,
+                                                    additional_frames=AUDITION_SCENES), report)
 
     def test_successor_frames_require_an_explicit_exact_extension(self):
         additions=("material-industrial-bench","material-programmable-garden",

@@ -16,6 +16,7 @@ import tempfile
 import zipfile
 import qualification as renaissance
 import performance_status
+from audition_contract import AUDITION_SCENES
 
 base = renaissance.audition_package
 custody = renaissance.custody
@@ -108,7 +109,7 @@ def verify_profile_copies(package: Path, qualified: dict) -> None:
 
 
 def verify(package: Path) -> dict:
-    identity = base.verify(package, additional_frames=renaissance.SCENES)
+    identity = base.verify(package, additional_frames=AUDITION_SCENES)
     mission = identity.get("material_renaissance", {})
     custody.require(mission.get("mission") == "MATERIAL-RENAISSANCE-002" and
                     mission.get("scenes") == list(renaissance.SCENES) and
@@ -146,7 +147,7 @@ def build(args: argparse.Namespace) -> Path:
     profiles = qualified_profiles(args.evidence / "renaissance", report, candidate)
     inherited = argparse.Namespace(**vars(args))
     inherited.evidence = args.evidence / "audition"
-    base.build(inherited, additional_frames=renaissance.SCENES)
+    base.build(inherited, additional_frames=AUDITION_SCENES)
     package = args.output
     shutil.copytree(args.evidence / "renaissance", package / "qualification/renaissance-source-execution",
                     ignore=shutil.ignore_patterns("userdata"))
@@ -215,10 +216,10 @@ def verify_archive_execution(evidence: Path, archive: Path, candidate: dict,
     if source_execution is not None:
         base.verified_execution(source_execution / "audition", candidate, graphical=True,
                                  candidate_digest=candidate_digest, godot_digest=engine,
-                                 additional_frames=renaissance.SCENES)
+                                 additional_frames=AUDITION_SCENES)
         renaissance.verify_execution(source_execution / "renaissance", candidate, True, engine)
     base.verify_extracted_execution(evidence / "audition", candidate, archive,
-        candidate_digest=candidate_digest, godot_digest=engine, additional_frames=renaissance.SCENES)
+        candidate_digest=candidate_digest, godot_digest=engine, additional_frames=AUDITION_SCENES)
     renaissance.verify_execution(evidence / "renaissance", candidate, True, engine)
     report = json.loads((evidence / "package-execution.json").read_text(encoding="utf-8"))
     custody.require(report.get("schema") == "cybersand.material-renaissance.package-execution" and
@@ -249,7 +250,7 @@ def smoke(package: Path, evidence: Path, archive: Path) -> dict:
     identity = verify(package)
     custody.require(not evidence.exists(), "Choose new immutable package evidence")
     evidence.mkdir(parents=True)
-    base.smoke(package, evidence / "audition", archive, additional_frames=renaissance.SCENES)
+    base.smoke(package, evidence / "audition", archive, additional_frames=AUDITION_SCENES)
     with tempfile.TemporaryDirectory(prefix="CyberSand Renaissance Relocated ") as temporary:
         copied = Path(temporary) / "writable evaluation"
         copied.mkdir()

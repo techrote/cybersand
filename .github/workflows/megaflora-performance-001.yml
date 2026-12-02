@@ -1,7 +1,7 @@
 name: MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation
 on:
   push:
-    branches: [research/megaflora-performance-001]
+    branches: [research/megaflora-performance-001, scouting/material-megaflora-convergence-002]
     paths:
       - '.github/megaflora-performance-001-run.json'
   workflow_dispatch:
@@ -28,7 +28,7 @@ env:
 jobs:
   registration:
     name: Authenticate campaign scope and unchanged native timing inputs
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -55,7 +55,7 @@ jobs:
   source:
     name: Integrated botanical and retained material invariants
     needs: registration
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
@@ -130,7 +130,7 @@ jobs:
   performance:
     name: Registered baseline and candidate material performance
     needs: registration
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
@@ -180,7 +180,7 @@ jobs:
   linux:
     name: Native parity, sanitizers and Linux current-scene audition
     needs: registration
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     outputs:
@@ -290,7 +290,7 @@ jobs:
   windows-build:
     name: Pinned Windows native cross-build
     needs: registration
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     outputs:
@@ -361,7 +361,7 @@ jobs:
   windows-app:
     name: Windows source-bound botanical application qualification
     needs: [registration, windows-build]
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
     runs-on: windows-2022
     timeout-minutes: 150
     outputs:
@@ -458,7 +458,7 @@ jobs:
     # Preserve real graphical/ZIP evidence during a separate performance HOLD.
     # The failed gate travels in the evaluator and still blocks publication.
     if: >-
-      ${{ always() && !cancelled() && github.ref == 'refs/heads/research/megaflora-performance-001'
+      ${{ always() && !cancelled() && (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
           && needs.source.result == 'success' && needs.exact-optimizations.result == 'success'
           && needs.windows-native.result == 'success'
           && needs.windows-build.result == 'success' && needs.linux.result == 'success'
@@ -579,7 +579,7 @@ jobs:
   windows-native:
     name: MSVC native botanical and material regressions
     needs: registration
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
     runs-on: windows-2022
     timeout-minutes: 75
     outputs:
@@ -638,7 +638,7 @@ jobs:
   botanical-costs:
     name: Botanical active growth, maturity and predecessor comparison
     needs: registration
-    if: github.ref == 'refs/heads/research/megaflora-performance-001' && needs.registration.outputs.run_native_timing == 'true'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002') && needs.registration.outputs.run_native_timing == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
@@ -665,7 +665,7 @@ jobs:
   exact-optimizations:
     name: Exact botanical trajectories, worker parity and sanitizers
     needs: registration
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -699,7 +699,7 @@ jobs:
   matched-timing:
     name: Matched ABBA ${{ matrix.case }}
     needs: registration
-    if: github.ref == 'refs/heads/research/megaflora-performance-001' && needs.registration.outputs.run_native_timing == 'true'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002') && needs.registration.outputs.run_native_timing == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     strategy:
@@ -745,7 +745,7 @@ jobs:
   independent-windows:
     name: Independently downloaded Windows archive and shipped commands
     needs: [windows]
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
     runs-on: windows-2022
     timeout-minutes: 150
     steps:
