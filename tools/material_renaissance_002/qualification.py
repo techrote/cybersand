@@ -42,9 +42,9 @@ RAMCACHE_SOURCES = (
     "godot/tests/material_renaissance_ramcache_test.gd", RAMCACHE_TEST,
 )
 legacy.NATIVE_TESTS += ("material_renaissance002_artistic_tests", "material_renaissance002_living_tests")
-legacy.PRESENTATION_ATLAS = "material-id-slots-000-166.png"
+legacy.PRESENTATION_ATLAS = "material-id-slots-000-197.png"
 legacy.PRESENTATION_MARKER = re.compile(
-    r"^MATERIAL_PRESENTATION_RENDER: actual pixels passed \([^\n]*all 167 ID slots,[^\n]*\)$", re.M)
+    r"^MATERIAL_PRESENTATION_RENDER: actual pixels passed \([^\n]*all 198 ID slots,[^\n]*\)$", re.M)
 native_build = legacy.native_build
 native_run = legacy.native_run
 execute_presentation = legacy.execute_presentation

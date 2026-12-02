@@ -1799,7 +1799,10 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
     authored = root / "materials/catalogue/catalogue.json"
     if authored.is_file():
         schema = _catalogue_json(authored.read_bytes()).get("schema_version")
-        if schema == 4:
+        if schema == 5:
+            import botanical_successor
+            successor = botanical_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
+        elif schema == 4:
             successor = megaflora_catalogue_successor(root, actual_lock, targets, baseline_repository)
         elif schema == 3:
             successor = laboratory_catalogue_successor(root, actual_lock, targets, baseline_repository)
@@ -1843,7 +1846,7 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
                             "input_count": len(NATIVE_CAPABILITY_INPUTS), "identity_transition": True,
                             "record": successor["record"], "issue": 807, "disposition": "Draft/HOLD"}
     return {"status": "PASS", "baseline": BASELINE,
-            "protected_sources": (len(MEGAFLORA_SOURCE_ROLES) if successor and successor["to_schema"] == 4
+            "protected_sources": (len(MEGAFLORA_SOURCE_ROLES) if successor and successor["to_schema"] in (4, 5)
                                   else len(LABORATORY_SOURCE_ROLES) if successor and successor["to_schema"] == 3
                                   else len(SOURCE_ROLES) if successor else len(LEGACY_SOURCE_ROLES)),
             "catalogue_digest": catalogue_digest(current),

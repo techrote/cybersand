@@ -1,6 +1,14 @@
-# Botanical Renaissance — MEGAFLORA-002
+---
+title: Botanical Renaissance expedition
+status: Current
+document-kind: guide
+scope: MEGAFLORA-002 Draft/HOLD development and qualification
+canonical-for: [megaflora002-mission]
+last-reviewed: 2026-12-02
+related-documents: [mission.md, botanical-renaissance-colonies.md]
+---
 
-<!-- canonical-for: megaflora002-mission -->
+# Botanical Renaissance — MEGAFLORA-002
 
 ## Disposition
 

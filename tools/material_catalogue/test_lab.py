@@ -37,7 +37,7 @@ class LabTests(unittest.TestCase):
 
     def test_all_existing_valid_templates_expand_without_native_identity_changes(self):
         native = lab.baseline()["native"]
-        for material_id in range(1, 186):
+        for material_id in range(1, 198):
             if material_id == 10:
                 continue
             with self.subTest(material=material_id):
@@ -48,11 +48,11 @@ class LabTests(unittest.TestCase):
                 self.assertEqual(changes, [])
 
     def test_invalid_template_identity_is_not_coerced(self):
-        for material_id in (0, 10, -1, 186, 255, True, 2.0, "2", None):
+        for material_id in (0, 10, -1, 198, 255, True, 2.0, "2", None):
             with self.subTest(material=repr(material_id)), self.assertRaises(lab.LabError):
                 lab.create_candidate(material_id)
 
-    def test_synthetic186_has_explicit_nonhard_capability_and_native_shape(self):
+    def test_synthetic198_has_explicit_nonhard_capability_and_native_shape(self):
         candidate = lab.create_candidate(2, synthetic=True)
         candidate["descriptor"]["density"] = 1337
         candidate["descriptor"]["rgba"] = [17, 91, 203, 255]
@@ -60,11 +60,11 @@ class LabTests(unittest.TestCase):
         candidate["appearance"]["visual_state_source"] = 2
         _, full, changes = lab.expand_candidate(candidate)
         self.assertEqual(len(full["native"]["materials"]), 187)
-        self.assertEqual(full["native"]["materials"][186]["name"], "synthetic-powder")
-        self.assertFalse(full["native"]["capabilities"][186]["hard_surface"])
-        self.assertFalse(full["native"]["capabilities"][186]["granular_support"])
-        self.assertFalse(full["native"]["capabilities"][186]["pair_participant"])
-        self.assertEqual(full["native"]["appearance"][186]["visual_state_source"], 2)
+        self.assertEqual(full["native"]["materials"][198]["name"], "synthetic-powder")
+        self.assertFalse(full["native"]["capabilities"][198]["hard_surface"])
+        self.assertFalse(full["native"]["capabilities"][198]["granular_support"])
+        self.assertFalse(full["native"]["capabilities"][198]["pair_participant"])
+        self.assertEqual(full["native"]["appearance"][198]["visual_state_source"], 2)
         self.assertEqual(len(changes), 4)
 
     def test_synthetic_identity_and_hard_surface_are_rejected(self):
@@ -160,7 +160,7 @@ class LabTests(unittest.TestCase):
 
     def test_rule_partners_products_probability_and_state_effects_are_strict(self):
         for field in ("first", "second", "first_product", "second_product"):
-            for value in (-1, 10, 186, True, 3.0):
+            for value in (-1, 10, 198, True, 3.0):
                 candidate = lab.create_candidate(3)
                 candidate["reactions"][0][field] = value
                 self.refuse(candidate, "/reactions/0/" + field)
@@ -283,7 +283,7 @@ class LabTests(unittest.TestCase):
         fixtures = lab.ROOT / "materials/catalogue/fixtures/megaflora-001"
         powder = lab.import_candidate(fixtures / "lab-synthetic-powder-v1.json")
         quench = lab.import_candidate(fixtures / "lab-zero-threshold-quench-v1.json")
-        self.assertEqual(powder["candidate"]["target_id"], 186)
+        self.assertEqual(powder["candidate"]["target_id"], 198)
         self.assertFalse(powder["candidate"]["capabilities"]["hard_surface"])
         self.assertEqual(quench["candidate"]["reactions"][0]["probability"], 0)
         self.assertEqual(powder["candidate"]["source_catalogue_sha256"], quench["candidate"]["source_catalogue_sha256"])
@@ -544,7 +544,7 @@ runpy.run_path({str(script)!r},run_name='__main__')
         with mock.patch.dict(os.environ, {"CYBERSAND_LAB_CXX": "missing-environment-compiler"}):
             result = lab.request({"op": "compile_test", "candidate": candidate, "cxx": str(selected)})
         self.assertEqual(result["state"], "compiled_tested")
-        self.assertEqual(result["receipt"]["observed"]["candidate_material"]["id"], 186)
+        self.assertEqual(result["receipt"]["observed"]["candidate_material"]["id"], 198)
         self.assertTrue(result["receipt"]["observed"]["production_registry_unchanged"])
 
     def test_native_megaflora_endpoints_retain_role_projection_and_explicit_capabilities(self):
@@ -563,7 +563,7 @@ runpy.run_path({str(script)!r},run_name='__main__')
                 self.assertFalse(observed["world_simulation"])
                 self.assertFalse(observed["runtime_active"])
 
-    def test_native_generated_powder186_consumes_appearance_and_explicit_capabilities(self):
+    def test_native_generated_powder198_consumes_appearance_and_explicit_capabilities(self):
         candidate = lab.create_candidate(2, synthetic=True)
         candidate["descriptor"]["density"] = 1337
         candidate["descriptor"]["rgba"] = [11, 71, 211, 255]
@@ -571,7 +571,7 @@ runpy.run_path({str(script)!r},run_name='__main__')
         result = lab.compile_test(candidate, output_dir=self.directory / "compiled-powder")
         observed = result["receipt"]["observed"]
         self.assertEqual(result["state"], "compiled_tested")
-        self.assertEqual(observed["candidate_material"]["id"], 186)
+        self.assertEqual(observed["candidate_material"]["id"], 198)
         self.assertEqual(observed["candidate_material"]["density"], 1337)
         self.assertEqual(observed["candidate_material"]["rgba"], [11, 71, 211, 255])
         self.assertFalse(observed["candidate_material"]["hard_surface"])

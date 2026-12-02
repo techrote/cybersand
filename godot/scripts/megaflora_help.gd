@@ -10,7 +10,7 @@ const RECIPES: Dictionary = {
 	],
 	168: [
 		"Plant Spire Tree in a tall open bay with a generous soil bed.",
-		"A long clear trunk rises toward sparse, high branches and narrow leaf clusters.",
+		"A substantial tapered trunk rises through layered branches and irregular foliage masses.",
 		"Its height costs real resources; a tiny seed on a bare shelf cannot fund a giant tree.",
 	],
 	169: [
@@ -80,7 +80,7 @@ const RECIPES: Dictionary = {
 	],
 	182: [
 		"Plant Fan Coral on a bank, or beside Water with local open space.",
-		"Coral-colored antlers diverge from an upright spine, with pale small tips.",
+		"Broad coral-colored fans diverge from a paid upright spine into branching terminal tissue.",
 		"Its branching is stylized and resource-limited; underwater growth still preserves Water.",
 	],
 	183: [
@@ -98,6 +98,18 @@ const RECIPES: Dictionary = {
 		"A dark upright stem carries short shoulders and closed golden pendant lobes.",
 		"The pendants are real finite tissue; cutting their shoulder removes their living support.",
 	],
+	186: ["Plant Giant Redwood above a deep, broad Packed Earth bed with a tall clear bay.", "Paid cambium builds a massive tapered bole, layered branches and irregular needle clusters.", "Large crowns take thousands of native ticks and compete for finite soil and open space."],
+	187: ["Give Banyan Tree deep soil and broad open ground on both sides.", "Spreading limbs, substantial collars and secondary axes build a wide multi-layer crown.", "Every root and branch consumes finite resources; a drawn mature trunk is not required."],
+	188: ["Plant Weeping Willow on a generous soil bank with open space beneath its branches.", "Wide limbs carry long drooping sprays and overlapping green leaf lobes.", "Hanging growth depends on its exact supporting branch; severed tissue loses viability."],
+	189: ["Place Umbrella Acacia above soil in a broad, unobstructed bay.", "Tapered woody limbs spread into an elevated, flatter umbrella crown.", "Location and obstacles vary the crown; the dry appearance is not a climate simulation."],
+	190: ["Dab Fern Bracken on deep soil with room for a low colony.", "Rhizomes feed pinnate fronds, broad leaf fans and a layered prehistoric understory.", "Frond length, soil and occupied space bound growth; roots do not replenish food."],
+	191: ["Plant Bamboo Reed on a deep broad soil bed with tall clear space.", "Thick canes, distinct nodes and leafy branches form a substantial grove.", "This is a dry-land bamboo form; its name does not impose the Marsh Reed wet-contact rule."],
+	192: ["Dab Water Lily directly above a real free Water surface.", "Paid surface runners raise shallow pads and flowers above short hanging roots.", "Plants remain stationary; growth preserves Water and a sealed filled pool can block it."],
+	193: ["Dab Hanging Epiphyte directly below stone or deadwood, or beside living woody skeleton.", "Finite supplied credit extends a hanging axis with branching leaf fans.", "The host is never consumed. Cutting the supporting lineage removes the dependent drape."],
+	194: ["Place Shelf Fungus beside a woody ledge, deadwood or a finite soil face.", "Substantial amber shelves overlap around a locally attached fruiting axis.", "It consumes only admitted finite food; detached shelves do not regain support from appearance alone."],
+	195: ["Plant Puffball Colony on soil with space for rounded fruits.", "Low networks raise broad pale lobes and irregular clusters of substantial fungal tissue.", "Each cell is paid; crowded or depleted patches stop without an automatic refill."],
+	196: ["Dab Spiral Coral above substrate beside Water and nearby open space.", "Bounded curling arms and fine terminal branches form a strange coral silhouette.", "Underwater displacement needs capacity; neither Water nor nutrient is invented."],
+	197: ["Plant Living Lattice above soil with a tall open bay and small finite Feed deposits.", "Separated leaders support interwoven-looking meshes of real structural and luminous tissue.", "Crossings do not create new support or credit; repair requires a surviving funded connection."],
 }
 
 

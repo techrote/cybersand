@@ -37,7 +37,7 @@ SOURCE_ROOTS = (
     "native/include", "native/src", "godot/native_extension", "godot/scripts",
     "godot/tests", "godot/shaders", "godot/scenes", "godot/project.godot",
     "godot/addons/cybersand_native/cybersand_native.gdextension",
-    "tools/material_catalogue", "tools/megaflora", "tools/ci",
+    "tools/material_catalogue", "tools/megaflora", "tools/megaflora002", "tools/ci",
 )
 SOURCE_SUFFIXES = {".py", ".gd", ".json", ".cpp", ".hpp", ".h", ".inc",
                    ".gdshader", ".tscn", ".tres", ".godot", ".gdextension"}
@@ -51,7 +51,7 @@ CASE_VARS = (
 # Preserve mat_workbench_runtime_publication.py's existing software-rendered
 # compatibility fixture cap; these four processes are not performance probes.
 COMBINED_GRAPHICAL_MAX_FPS = 1
-LUT_MARKER = ("Material appearance LUT regression passed; all 186 ID slots, "
+LUT_MARKER = ("Material appearance LUT regression passed; all 198 ID slots, "
               "256 palette/program rows, 50 flair classes")
 
 

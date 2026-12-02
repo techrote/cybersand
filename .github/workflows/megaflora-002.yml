@@ -1,0 +1,500 @@
+name: MEGAFLORA-002 Botanical Renaissance Draft HOLD evaluation
+on:
+  push:
+    branches: [renaissance/megaflora-002]
+    paths:
+      - '.github/megaflora-002-run.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  # Complete each source-bound attempt so a harness correction cannot cancel
+  # the original native/performance evidence still being recorded.
+  group: megaflora-002-${{ github.event_name }}-${{ github.sha }}
+  cancel-in-progress: false
+
+# Draft/HOLD evaluator only. Source gates and target builds may run concurrently.
+# Owner artifacts still require successful source gates, actual target-OS and
+# delivered-ZIP graphical execution; a failed gate cannot be bypassed by a build.
+# Experimental gallery only: no runtime publisher, Ready promotion or main merge.
+# A failed performance gate remains visible in the independently extracted ZIP.
+env:
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+
+jobs:
+  source:
+    name: Integrated botanical and retained material invariants
+    if: github.ref == 'refs/heads/renaissance/megaflora-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record source artifact attempt
+        id: identity
+        shell: bash
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Validate source and delivery contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 tools/material_catalogue/compatibility.py --check > evidence/compatibility.json
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_compatibility.py' -q > evidence/legacy-guard-tests.log 2>&1
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_native_capability_guard.py' -q > evidence/capability-guard-tests.log 2>&1
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_catalogue_successor.py' -q > evidence/successor-guard-tests.log 2>&1
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_laboratory_successor.py' -q > evidence/laboratory-successor-guards.log 2>&1
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_fallback_successor.py' -q > evidence/fallback-successor-guards.log 2>&1
+          python3 tools/material_renaissance_002/test_delivery.py > evidence/gallery-delivery-guards.log 2>&1
+          python3 tools/material_renaissance_002/test_performance_status.py > evidence/gallery-performance-custody.log 2>&1
+          python3 tools/lcb/inertial_parameter_contract.py --check > evidence/inertial-parameter-vectors.log 2>&1
+          python3 -m unittest discover -s tools/lcb -p 'test_inertial_parameter_contract.py' -q > evidence/inertial-parameter-tests.log 2>&1
+          python3 tools/lcb/liquid_run_receipt_contract.py --check > evidence/liquid-receipt-generations.log 2>&1
+          python3 tools/lcb/test_liquid_run_receipt_contract.py > evidence/liquid-receipt-guards.log 2>&1
+          python3 tools/material_renaissance/test_benchmark.py > evidence/performance-guard-tests.log 2>&1
+          python3 tools/material_renaissance/test_delivery.py > evidence/delivery-guards.log 2>&1
+          python3 tools/ci/test_materials_lab_package.py > evidence/portable-clone-guards.log 2>&1
+          python3 tools/ci/test_material_audition_texture_imports.py > evidence/texture-import-guards.log 2>&1
+          python3 tools/material_renaissance/test_publication.py > evidence/publication-guards.log 2>&1
+          CYBERSAND_LAB_CXX=/usr/bin/g++-13 python3 -m unittest discover -s tools/material_catalogue -p 'test_lab.py' -q > evidence/materials-lab-source.log 2>&1
+          make -j2 CXX=g++-13 build/tests > evidence/core-build.log 2>&1
+          CYBERSAND_LCB_RECEIPT_VECTOR_OUTPUT="$PWD/evidence/liquid-receipts" timeout 15m ./build/tests > evidence/core-execution.log 2>&1
+          python3 tools/lcb/liquid_run_receipt_contract.py --check --native-dir evidence/liquid-receipts > evidence/liquid-receipt-native-bytes.log 2>&1
+          python3 tools/material_renaissance_002/qualification.py native-build --platform linux --compiler /usr/bin/g++-13 --output build/renaissance-native
+          python3 tools/material_renaissance_002/qualification.py native-run --suite build/renaissance-native --evidence evidence/native
+          python3 tools/material_renaissance_002/qualification.py native-build --platform linux --compiler /usr/bin/g++-13 --output build/renaissance-sanitized --sanitizers
+          python3 tools/material_renaissance_002/qualification.py native-run --suite build/renaissance-sanitized --evidence evidence/sanitized
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_*.py' -q > evidence/current-catalogue-tests.log 2>&1
+          python3 tools/megaflora002/test_qualification.py > evidence/botanical-delivery-guards.log 2>&1
+          python3 tools/megaflora002/qualify.py --compiler g++-13 --verify-local-reads --output build/botanical-native --evidence evidence/botanical-native
+      - name: Retain all native build and execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-002-source-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            build/renaissance-native/*.json
+            build/renaissance-native/*.log
+            build/renaissance-sanitized/*.json
+            build/renaissance-sanitized/*.log
+          if-no-files-found: error
+          retention-days: 90
+
+  performance:
+    name: Registered baseline and candidate material performance
+    if: github.ref == 'refs/heads/renaissance/megaflora-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record performance artifact attempt
+        id: identity
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Build identical apparatus against accepted and candidate sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          accepted=2e8d81dd9510657e537e52a6e9e493e9576bf89c
+          mkdir -p "$RUNNER_TEMP/material-accepted" evidence
+          git archive "$accepted" native/include native/src | tar -xf - -C "$RUNNER_TEMP/material-accepted"
+          sources=(world.cpp material_rules.cpp scheduler_geometry.cpp settled_world_discovery.cpp)
+          baseline_sources=()
+          candidate_sources=()
+          for source in "${sources[@]}"; do
+            baseline_sources+=("$RUNNER_TEMP/material-accepted/native/src/$source")
+            candidate_sources+=("native/src/$source")
+          done
+          g++-13 -std=c++20 -O2 -pthread -I "$RUNNER_TEMP/material-accepted/native/include" "${baseline_sources[@]}" native/bench/material_renaissance.cpp -o "$RUNNER_TEMP/material-baseline" > evidence/baseline-build.log 2>&1
+          g++-13 -std=c++20 -O2 -pthread -I native/include "${candidate_sources[@]}" native/bench/material_renaissance.cpp -o "$RUNNER_TEMP/material-candidate" > evidence/candidate-build.log 2>&1
+          printf '%s\n' "$accepted" > evidence/accepted-source.txt
+          git rev-parse HEAD > evidence/candidate-source.txt
+          sha256sum native/bench/material_renaissance.cpp "$RUNNER_TEMP/material-baseline" "$RUNNER_TEMP/material-candidate" > evidence/probe-binaries.sha256
+      - name: Enforce registered unchanged-workload throughput gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/material_renaissance/benchmark.py --baseline "$RUNNER_TEMP/material-baseline" --candidate "$RUNNER_TEMP/material-candidate" --candidate-source "$GITHUB_SHA" --compiler-description "g++-13 -std=c++20 -O2 -pthread; identical apparatus and accepted/candidate sources" --output evidence/performance.json --sizes 512 1024 2048 --workers 1 4 --repeats 3 --ticks 128 --warmup 32 --mature-warmup 1024 --enforce
+      - name: Retain original comparisons including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-002-performance-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux:
+    name: Native parity, sanitizers and Linux current-scene audition
+    if: github.ref == 'refs/heads/renaissance/megaflora-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    env:
+      CYBERSAND_LAB_CXX: /usr/bin/g++-13
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record source artifact attempt
+        id: identity
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Validate evidence guards and native profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 tools/ci/test_material_audition_evidence.py > evidence/evidence-guards.log 2>&1
+          python3 tools/ci/test_material_audition_publication.py > evidence/publication-guards.log 2>&1
+          make -j2 CXX=g++-13 material-audition-test > evidence/native-profile.log 2>&1
+          make -j2 CXX=g++-13 material-audition-sanitize > evidence/native-profile-sanitized.log 2>&1
+      - name: Prepare pinned Linux inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libegl1 libvulkan1
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 600 git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          curl -fL --retry 3 --max-time 600 -o "$RUNNER_TEMP/godot-linux.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot-linux.zip" | sha256sum -c --strict
+          mkdir "$RUNNER_TEMP/godot47"
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot47"
+          chmod +x "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64"
+      - name: Build the source-matched Linux runtime
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 45m tools/build_pinned_godot_cpp.sh linux > evidence/godot-cpp-linux.log 2>&1
+          timeout 30m tools/build_native_extension.sh > evidence/extension-linux.log 2>&1
+          g++-13 --version > evidence/linux-toolchain.txt
+          ld --version >> evidence/linux-toolchain.txt
+          sha256sum "$GODOT_CPP_ROOT/bin/libgodot-cpp.linux.template_debug.x86_64.a" >> evidence/linux-toolchain.txt
+          python3 tools/material_renaissance_002/qualification.py record --platform linux --runtime "$CYBERSAND_NATIVE_OUTPUT" --candidate build/renaissance-linux --toolchain evidence/linux-toolchain.txt
+          cp "$CYBERSAND_NATIVE_OUTPUT" godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          tools/check_linux_runtime_floor.sh > evidence/linux-runtime-floor.log 2>&1
+      - name: Execute Linux native and graphical current-scene evidence
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/material_renaissance_002/qualification.py run --candidate build/renaissance-linux --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/headless
+          xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/material_renaissance_002/qualification.py run --candidate build/renaissance-linux --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/graphical --graphical
+      - name: Exercise all thirteen native botanical landscapes on Linux
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/megaflora002/qualification.py run --candidate build/renaissance-linux --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/botanical
+          MEGAFLORA_STARTS_OUTPUT="$PWD/evidence/botanical-recipes" "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/test_megaflora002_starts.gd > evidence/botanical-recipes.log 2>&1
+          xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/megaflora/qualify_catalogue_app.py --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/catalogue-app --expected-source "$GITHUB_SHA"
+      - name: Exercise all 198 material slots on a real Linux display
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        shell: bash
+        run: xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/material_renaissance_002/qualification.py presentation --candidate build/renaissance-linux --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/graphical/presentation
+      - name: Retain original Linux evidence and candidate
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-002-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            build/renaissance-linux/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-build:
+    name: Pinned Windows native cross-build
+    if: github.ref == 'refs/heads/renaissance/megaflora-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare pinned Windows build inputs
+        id: identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          mkdir -p evidence
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 600 git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          curl -fL --retry 3 --max-time 600 -o "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum -c --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          test -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar" || ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+      - name: Build and attest the Windows candidate
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
+          CYBERSAND_AUDITION_WINDOWS_PROBE: ${{ runner.temp }}/test_material_audition.exe
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 45m tools/build_pinned_godot_cpp.sh windows > evidence/godot-cpp-windows.log 2>&1
+          timeout 30m tools/build_native_extension_windows.sh > evidence/extension-windows.log 2>&1
+          timeout 15m tools/ci/build_material_audition_windows_probe.sh > evidence/native-probe-windows-build.log 2>&1
+          "$WINDOWS_CXX" --version > evidence/windows-toolchain.txt
+          "$LLVM_MINGW_ROOT/bin/ld.lld" --version >> evidence/windows-toolchain.txt
+          sha256sum "$GODOT_CPP_ROOT/bin/libgodot-cpp.windows.template_debug.x86_64.a" >> evidence/windows-toolchain.txt
+          python3 tools/material_renaissance_002/qualification.py record --platform windows --runtime "$CYBERSAND_NATIVE_OUTPUT" --candidate build/renaissance-windows --toolchain evidence/windows-toolchain.txt
+          cp "$CYBERSAND_AUDITION_WINDOWS_PROBE" "${CYBERSAND_AUDITION_WINDOWS_PROBE%.exe}.build.json" build/renaissance-windows/
+          python3 tools/material_renaissance_002/qualification.py native-build --platform windows --compiler "$WINDOWS_CXX" --output build/renaissance-windows/native
+          "$LLVM_MINGW_ROOT/bin/llvm-objdump" -p "$CYBERSAND_NATIVE_OUTPUT" > evidence/windows-imports.txt
+      - name: Retain candidate for actual target-OS execution
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-002-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/renaissance-windows/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain original Windows build logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-002-windows-build-logs-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows:
+    name: Windows native, graphical and relocated offline evaluator
+    needs: [source, windows-native, windows-build, linux, performance]
+    # Preserve real graphical/ZIP evidence during a separate performance HOLD.
+    # The failed gate travels in the evaluator and still blocks publication.
+    if: >-
+      ${{ always() && !cancelled() && github.ref == 'refs/heads/renaissance/megaflora-002'
+          && needs.source.result == 'success' && needs.windows-native.result == 'success'
+          && needs.windows-build.result == 'success' && needs.linux.result == 'success' }}
+    runs-on: windows-2022
+    timeout-minutes: 150
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    env:
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        # Keep automatic text checkout byte-identical to the Linux build.
+        # Explicit .bat/.ps1 eol=crlf attributes still take precedence. The
+        # source verifier remains strict, including other text fixture types.
+        env:
+          GIT_CONFIG_COUNT: '2'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_CONFIG_KEY_1: core.eol
+          GIT_CONFIG_VALUE_1: lf
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record target-OS artifact attempt
+        id: identity
+        shell: pwsh
+        run: '"attempt=$env:GITHUB_RUN_ATTEMPT" | Out-File -Append $env:GITHUB_OUTPUT'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: megaflora-002-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows-build.outputs.artifact_attempt }}
+          path: build/renaissance-windows
+      - name: Retain performance evidence even when its gate failed
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: megaflora-002-performance-${{ github.sha }}-${{ github.run_id }}-${{ needs.performance.outputs.artifact_attempt || github.run_attempt }}
+          path: evidence/performance
+      - name: Record explicit evaluator performance disposition
+        shell: pwsh
+        run: |
+          python tools/material_renaissance_002/performance_status.py --source-sha $env:GITHUB_SHA --job-result '${{ needs.performance.result }}' --performance evidence/performance --output evidence/material-performance-status.json
+          if ($LASTEXITCODE -ne 0) { throw 'Performance status custody failed' }
+      - name: Authenticate Windows engine and install the source candidate
+        shell: pwsh
+        run: |
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Rapier materialization failed' }
+          python tools/material_renaissance_002/qualification.py verify --candidate build/renaissance-windows --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Source candidate identity failed' }
+          Copy-Item build/renaissance-windows/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll
+          $archive = Join-Path $env:RUNNER_TEMP 'godot47.zip'
+          curl.exe -fL --retry 3 -o $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $archive -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Godot archive identity failed' }
+          Expand-Archive $archive (Join-Path $env:RUNNER_TEMP 'godot47')
+          'GODOT=' + (Join-Path $env:RUNNER_TEMP 'godot47/Godot_v4.7-stable_win64_console.exe') | Out-File -Append $env:GITHUB_ENV
+      - name: Execute target-OS native and graphical current-scene tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          python tools/ci/test_material_audition_evidence.py > evidence/evidence-guards.log 2>&1
+          if ($LASTEXITCODE -ne 0) { throw 'Evidence guards failed' }
+          python tools/ci/test_materials_lab_package.py > evidence/portable-clone-guards.log 2>&1
+          if ($LASTEXITCODE -ne 0) { throw 'Portable clone guards failed' }
+          python tools/ci/material_audition_publication.py run-windows-probe --source-sha $env:GITHUB_SHA --windows-candidate build/renaissance-windows --windows-evidence evidence/windows-native
+          if ($LASTEXITCODE -ne 0) { throw 'Expanded native Windows consumer suite failed' }
+          python tools/material_renaissance_002/qualification.py native-run --suite build/renaissance-windows/native --evidence evidence/windows-renaissance-native
+          if ($LASTEXITCODE -ne 0) { throw 'Renaissance native Windows suite failed' }
+          python tools/material_renaissance_002/qualification.py run --candidate build/renaissance-windows --godot $env:GODOT --evidence evidence/windows --graphical
+          if ($LASTEXITCODE -ne 0) { throw 'Windows current-scene qualification failed' }
+      - name: Exercise all thirteen native botanical landscapes on Windows
+        shell: pwsh
+        run: |
+          python tools/megaflora002/qualification.py run --candidate build/renaissance-windows --godot $env:GODOT --evidence evidence/windows-botanical
+          if ($LASTEXITCODE -ne 0) { throw 'Botanical Windows graphical qualification failed' }
+      - name: Exercise all 198 material slots on the Windows renderer
+        shell: pwsh
+        run: |
+          python tools/material_renaissance_002/qualification.py presentation --candidate build/renaissance-windows --godot $env:GODOT --evidence evidence/windows/presentation
+          if ($LASTEXITCODE -ne 0) { throw 'Windows full-catalogue actual-pixel qualification failed' }
+      - name: Stage engine notices and signed release redistributable
+        shell: pwsh
+        run: |
+          $notices = Join-Path $env:RUNNER_TEMP 'notices'
+          New-Item -ItemType Directory $notices | Out-Null
+          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+            curl.exe -fL --retry 3 -o (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+            if ($LASTEXITCODE -ne 0) { throw 'Godot notices download failed' }
+          }
+          $runtimeLicense = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          curl.exe -fL --retry 3 -o $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Microsoft runtime licence download failed' }
+          curl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Microsoft redistribution licence download failed' }
+          ./tools/ci/stage_windows_vc_runtime.ps1 -Output (Join-Path $env:RUNNER_TEMP 'vc-runtime') -License $runtimeLicense -DeveloperLicense $developerLicense
+      - name: Build and execute the delivered offline evaluator
+        shell: pwsh
+        run: |
+          $package = Join-Path $env:RUNNER_TEMP 'megaflora-002-evaluator'
+          $engine = Join-Path $env:RUNNER_TEMP 'godot47/Godot_v4.7-stable_win64.exe'
+          python tools/megaflora002/package.py build --candidate build/renaissance-windows --evidence evidence/windows --botanical-evidence evidence/windows-botanical --engine $engine --engine-notices (Join-Path $env:RUNNER_TEMP 'notices') --vc-runtime (Join-Path $env:RUNNER_TEMP 'vc-runtime') --performance-status evidence/material-performance-status.json --performance-evidence evidence/performance --output $package
+          if ($LASTEXITCODE -ne 0) { throw 'Evaluator assembly failed' }
+          python tools/megaflora002/package.py smoke --output $package --evidence evidence/relocated-package --archive delivery/CyberSand-Megaflora-002-Windows.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Relocated evaluator execution failed' }
+          python tools/megaflora002/package.py verify --output $package
+          if ($LASTEXITCODE -ne 0) { throw 'Pristine evaluator verification failed' }
+      - name: Retain owner-ready interactive evaluator
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-002-owner-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: delivery/CyberSand-Megaflora-002-Windows.zip
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain original target-OS and extracted-package evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-002-windows-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+
+  windows-native:
+    name: MSVC native botanical and material regressions
+    if: github.ref == 'refs/heads/renaissance/megaflora-002'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compile and execute with the actual Windows compiler
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          python tools/megaflora002/qualify.py --compiler cl --output build/botanical-native --evidence evidence/botanical-native
+      - name: Retain original native results and captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-002-msvc-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/botanical-native
+          if-no-files-found: error
+          retention-days: 90
+
+  botanical-costs:
+    name: Botanical active growth, maturity and predecessor comparison
+    if: github.ref == 'refs/heads/renaissance/megaflora-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build source-keyed native apparatus
+        run: |
+          python3 tools/megaflora002/build.py --compiler g++-13 --target native/bench/megaflora_scale.cpp
+      - name: Exercise all six required extents and controlled predecessor worlds
+        run: |
+          python3 tools/megaflora002/performance.py --binary build/megaflora002-objects/megaflora_scale --compiler g++-13 --evidence evidence/botanical-performance
+      - name: Retain every active, resting and failed window
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-002-botanical-costs-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/botanical-performance
+          if-no-files-found: error
+          retention-days: 90

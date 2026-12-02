@@ -5,8 +5,8 @@ extends "res://tests/material_renaissance_002_test.gd"
 const MegafloraStarts = preload("res://scripts/megaflora_starts.gd")
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const FIRST_FLORA := 167
-const LAST_FLORA := 185
-const ALLOCATED_SLOTS := 186
+const LAST_FLORA := 197
+const ALLOCATED_SLOTS := 198
 const DEFAULT_PLAY_TICKS := 512
 var direct_native_smoke: Dictionary = {}
 var expected_native_sha256 := ""
@@ -32,7 +32,7 @@ func identity() -> Dictionary:
 func native_endpoint_smoke(bridge: Variant,policy: PackedInt32Array) -> bool:
 	var packet: Dictionary = bridge.inspect_material_catalogue()
 	if not check(int(packet.get("allocated_slots",-1)) == ALLOCATED_SLOTS \
-		and packet.get("materials",[]).size() == ALLOCATED_SLOTS,"actual native catalogue has186 slots"):
+		and packet.get("materials",[]).size() == ALLOCATED_SLOTS,"actual native catalogue has198 slots"):
 		return false
 	var palette: Image = Appearance.create_texture().get_image()
 	var program: Image = Appearance.create_program_image()
@@ -57,11 +57,16 @@ func native_endpoint_smoke(bridge: Variant,policy: PackedInt32Array) -> bool:
 	native.set_simulation_window(Vector2i.ZERO,Vector2i(512,256),0,0)
 	check(native.diagnostic_fill_rect(Vector2i(1,210),Vector2i(510,20),56),"finite endpoint soil admitted")
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1):
-		var x := 22+(id-FIRST_FLORA)*25
+		var x := 22+(id-FIRST_FLORA)*15
 		check(native.diagnostic_fill_rect(Vector2i(x,209),Vector2i.ONE,id),"actual native seed admitted "+str(id))
-		if id in [174,178,179,182]:
+		if id in [174,178,179,182,192,196]:
 			check(native.diagnostic_fill_rect(Vector2i(x+1,209),Vector2i.ONE,3) \
 				and native.diagnostic_fill_rect(Vector2i(x+2,209),Vector2i.ONE,100),"real wet endpoint cup "+str(id))
+	# Hanging epiphyte establishes below an actual overhead host, not in soil.
+	var epiphyte_x := 22+(193-FIRST_FLORA)*15
+	check(native.diagnostic_fill_rect(Vector2i(epiphyte_x,209),Vector2i.ONE,0),"remove misplaced drape seed")
+	check(native.diagnostic_fill_rect(Vector2i(epiphyte_x-2,78),Vector2i(5,2),100),"real overhead drape support")
+	check(native.diagnostic_fill_rect(Vector2i(epiphyte_x,80),Vector2i.ONE,193),"actual hanging epiphyte seed")
 	var first: Dictionary = native.diagnostic_snapshot(Vector2i.ZERO,Vector2i(512,256))
 	if not check(first.get("counts",[]).size() == ALLOCATED_SLOTS,"full native endpoint census"): return false
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1):
@@ -73,7 +78,7 @@ func native_endpoint_smoke(bridge: Variant,policy: PackedInt32Array) -> bool:
 		"96 actual source-native growth ticks"): return false
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1):
 		check(int(after.counts[id]) > int(first.counts[id]),"native adapter evolves species "+str(id))
-	check(first.water_mass == after.water_mass,"all19 native species preserve exact shared Water quantity")
+	check(first.water_mass == after.water_mass,"all31 native species preserve exact shared Water quantity")
 	direct_native_smoke = {"ticks":96,"before":first.counts,"after":after.counts,
 		"water_before":first.water_mass,"water_after":after.water_mass,"hash":after.hash,
 		"active_chunks":after.active_chunks,"native_backend":"CyberNativeCellWorld"}
@@ -82,20 +87,20 @@ func native_endpoint_smoke(bridge: Variant,policy: PackedInt32Array) -> bool:
 func megaflora_authoring() -> bool:
 	if not await fresh(): return false
 	var ids: PackedInt32Array = worker.paint_materials()
-	check(ids.size()==185 and 0 in ids and LAST_FLORA in ids and 10 not in ids,
-		"actual PAINT owner exposes185 valid slots including eraser")
+	check(ids.size()==197 and 0 in ids and LAST_FLORA in ids and 10 not in ids,
+		"actual PAINT owner exposes197 valid slots including eraser")
 	var points := PackedInt32Array()
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1): points.append_array(PackedInt32Array([32+(id-FIRST_FLORA)*5,80,id]))
-	if not check(editor.commit_cells(points,"Megaflora species palette"),"ordinary PAINT admits all19 species"): return false
+	if not check(editor.commit_cells(points,"Megaflora species palette"),"ordinary PAINT admits all31 species"): return false
 	if not await until(settled,"new flora PAINT receipt"): return false
-	var region := Rect2i(32,80,91,1)
+	var region := Rect2i(32,80,151,1)
 	var painted := await capture(region)
-	if not check(painted.size()==91,"complete independently captured species row"): return false
+	if not check(painted.size()==151,"complete independently captured species row"): return false
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1): check(painted[(id-FIRST_FLORA)*5]==id,"stored native species "+str(id))
 	if not await reverse("undo"): return false
-	check(uniform(await capture(region),91,0),"Undo removes all19 species exactly")
+	check(uniform(await capture(region),151,0),"Undo removes all31 species exactly")
 	if not await reverse("redo"): return false
-	check(await capture(region)==painted,"Redo restores all19 species exactly")
+	check(await capture(region)==painted,"Redo restores all31 species exactly")
 	if not await human(Vector2i(42,104),LAST_FLORA): return false
 	if not await reverse("undo"): return false
 	check(await capture(Rect2i(42,104,1,1))==PackedInt32Array([0]),"one-cell brush Undo restores its empty source")
@@ -105,12 +110,12 @@ func megaflora_authoring() -> bool:
 	if not check(bench.load_setup(),"flora authored start reopens: "+str(bench.message)): return false
 	var request := int(host.pending_microscenario_apply.get("serial",0))
 	if not await laboratory_installed("megaflora-authored-reopen",generation,request): return false
-	check(await capture(region)==painted,"authored save/reopen preserves all19 exact native identities")
+	check(await capture(region)==painted,"authored save/reopen preserves all31 exact native identities")
 	bench.open_materials_lab()
 	await process_frame
 	var lab: Variant = bench._materials_lab_panel
 	check(lab.catalogue.native_available and lab.catalogue.materials.size()==ALLOCATED_SLOTS,
-		"mounted Materials Lab reads the186-slot source-native catalogue")
+		"mounted Materials Lab reads the198-slot source-native catalogue")
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1):
 		lab.select_material(id)
 		check(lab.catalogue.inspect(id).get("ok",false),"mounted native Inspect flora "+str(id))
@@ -202,14 +207,20 @@ func megaflora_gallery(entries: Array) -> bool:
 			"ordinary_workbench":true,"native_backend":"CyberNativeCellWorld","counts_before":before,"counts_after":after})
 	return failures.is_empty()
 
+func scene_entries() -> Array:
+	return MegafloraStarts.descriptions()
+
+func expected_scene_count() -> int:
+	return 10
+
 func run() -> void:
 	root.size = Vector2i(1600,1000)
 	source_identity = identity()
 	check(ClassDB.class_exists(&"CyberNativeCellWorld") and ClassDB.class_exists(&"CyberDemoBridge"),"source-native extension is required; no fallback acceptance")
 	check(expected_native_sha256.length()==64 and expected_native_sha256.is_valid_hex_number(false),"qualification supplies an external native SHA256 pin")
 	check(source_identity.get("native_sha256","")==expected_native_sha256,"loaded native file matches the qualification pin")
-	var entries: Array = MegafloraStarts.descriptions()
-	check(entries.size()==10,"ten real ecological starts exposed")
+	var entries: Array = scene_entries()
+	check(entries.size()==expected_scene_count(),"expected real ecological starts exposed")
 	if failures.is_empty():
 		var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 		var policy: PackedInt32Array = bridge.default_liquid_policy()
@@ -228,9 +239,9 @@ func run() -> void:
 				native_backend = int(worker.paint_state().generation)>0
 				if await megaflora_authoring(): await megaflora_gallery(entries)
 	var landscapes: Array = witnesses.filter(func(row: Dictionary) -> bool: return row.has("scene"))
-	check(native_backend and landscapes.size()==10,"all ten landscapes exercised through actual native Workbench")
+	check(native_backend and landscapes.size()==entries.size(),"all selected landscapes exercised through actual native Workbench")
 	if DisplayServer.get_name()!="headless":
-		check(not evidence.is_empty() and frames.size()==10 and comparison_frames.size()==10,"twenty real before/after graphical frames retained")
+		check(not evidence.is_empty() and frames.size()==entries.size() and comparison_frames.size()==entries.size(),"real before/after graphical frames retained for each selected landscape")
 	if host!=null:
 		host.queue_free()
 		await process_frame

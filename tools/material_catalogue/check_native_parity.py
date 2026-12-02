@@ -199,11 +199,11 @@ def _current_fallback_facts(root: Path, count: int) -> dict:
         cell.split("const FIRST_BUILDING_MATERIAL:", 1)[0], re.M)
         if name not in {"WORLD_WIDTH", "WORLD_HEIGHT", "LAST_BUILDING_MATERIAL",
                         "FIRST_RENAISSANCE_MATERIAL", "FIRST_LABORATORY_MATERIAL", "FIRST_MEGAFLORA_MATERIAL"})
-    if (count not in (167, 186)
+    if (count not in (167, 186, 198)
             or len(identities) != count - 1 or set(identities.values()) != set(range(count)) - {10}
             or constants.get("LAST_MATERIAL") != count - 1 or constants.get("LAST_BUILDING_MATERIAL") != 131
             or constants.get("FIRST_RENAISSANCE_MATERIAL") != 132 or constants.get("FIRST_LABORATORY_MATERIAL") != 161
-            or constants.get("FIRST_MEGAFLORA_MATERIAL") != (167 if count == 186 else None)):
+            or constants.get("FIRST_MEGAFLORA_MATERIAL") != (167 if count >= 186 else None)):
         raise ParityError("current fallback: identities must retain Invalid10 and exact append-only bounds")
     density = [0] * 256
     body = compatibility._function(cell, "_material_density")
