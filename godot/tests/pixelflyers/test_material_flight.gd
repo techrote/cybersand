@@ -4,6 +4,7 @@ const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
 const MassSync = preload("res://scripts/pixelflyers/mass_properties_sync.gd")
+const Catalogue = preload("res://scripts/pixelflyers/catalogue.gd")
 const DT: float = 1.0 / 60.0
 var failures: Array[String] = []
 var assertions: int = 0
@@ -300,6 +301,154 @@ func live_geometry_change(compound: bool = false, lab_wind: bool = false) -> Dic
 	body.free()
 	return result
 
+func replace_native_geometry(body: RigidBody2D, geometry: Dictionary) -> Dictionary:
+	var before: Dictionary = observe(body)
+	var corrected: Vector2 = Structure.velocity_after_com_shift(before.velocity, float(before.angular_velocity),
+		float(before.angle), before.center_of_mass, geometry.center_of_mass)
+	for collider: Node in body.get_children():
+		body.remove_child(collider)
+		collider.free()
+	for rectangle: Dictionary in geometry.collision_rects:
+		var shape := RectangleShape2D.new()
+		shape.size = rectangle.size
+		var collider := CollisionShape2D.new()
+		collider.shape = shape
+		collider.position = rectangle.center
+		body.add_child(collider)
+	body.mass = geometry.mass
+	body.inertia = geometry.inertia
+	body.center_of_mass = geometry.center_of_mass
+	check(MassSync.synchronize(body), "topology mutation publishes current mass/inertia before first force")
+	PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, corrected)
+	return observe(body)
+
+
+func step_native_flight(body: RigidBody2D, forces: Dictionary) -> Dictionary:
+	var before: Dictionary = observe(body)
+	var expected_velocity: Vector2 = Vector2(before.velocity) + (Vector2(forces.total_force) / float(before.mass) + Vector2(0.0,156.0)) * DT
+	var expected_omega: float = float(before.angular_velocity) + float(forces.total_torque) / float(before.inertia) * DT
+	PhysicsServer2D.body_set_constant_force(body.get_rid(), forces.total_force)
+	PhysicsServer2D.body_set_constant_torque(body.get_rid(), forces.total_torque)
+	ClassDB.class_call_static(&"RapierPhysicsServer2D", &"space_step", root_owner.get_world_2d().space, DT)
+	ClassDB.class_call_static(&"RapierPhysicsServer2D", &"space_flush_queries", root_owner.get_world_2d().space)
+	PhysicsServer2D.body_set_constant_force(body.get_rid(), Vector2.ZERO)
+	PhysicsServer2D.body_set_constant_torque(body.get_rid(), 0.0)
+	var after: Dictionary = observe(body)
+	check(Vector2(after.position).is_finite() and Vector2(after.velocity).is_finite() and is_finite(float(after.angular_velocity)),
+		"native functional damage retains finite actual Rapier motion")
+	check(Vector2(after.velocity).distance_to(expected_velocity) < 0.002 and absf(float(after.angular_velocity) - expected_omega) < 0.001,
+		"native topology force uses current actual inverse mass/inertia on first step")
+	return after
+
+
+func topology_flight_case(label: String, cut: Rect2i) -> Dictionary:
+	var authored: Dictionary = Catalogue.initial_state("pxf_albatross")
+	var structure := Structure.new()
+	check(structure.restore(authored.structure).accepted, "catalogue topology restores for " + label)
+	var intact: Dictionary = structure.snapshot()
+	check(bool(intact.get("support_topology", false)), "catalogue has actual authored native topology")
+	var body: RigidBody2D = body_fixture(intact)
+	var model := Flight.new()
+	check(model.configure(authored.flight), "retained catalogue flight profile for " + label)
+	var controls: Dictionary = {"thrust": 0.7, "torque": 0.4, "trim": -0.2}
+	var field: Dictionary = {"valid": true, "wind": Vector2(12.0, -8.0), "density": 1.0}
+	var before: Dictionary = observe(body)
+	var before_force: Dictionary = model.advance(before, controls, field, DT, structure.mechanical_state())
+	var mutation: Dictionary = structure.remove_rect(cut)
+	check(mutation.accepted and int(mutation.changed_cells) > 0, "controlled edit removes actual native cells for " + label)
+	var geometry: Dictionary = structure.snapshot()
+	var mechanical: Dictionary = structure.mechanical_state()
+	var current: Dictionary = replace_native_geometry(body, geometry)
+	check(float(current.mass) < float(before.mass) and float(current.inertia) != float(before.inertia),
+		"topology edit changes actual physical mass and inertia for " + label)
+	check(mechanical.control_authority_source == "native_support_topology", "forces consume native support observations")
+	# Diagnostic reset supplies equal actuator state for the matched pre/post
+	# edit comparison without advancing the actual body twice.
+	model.configure(authored.flight)
+	var after_force: Dictionary = model.advance(current, controls, field, DT, mechanical)
+	check(before_force.valid and after_force.valid, "actual support values form an admitted flight packet")
+	match label:
+		"linkage_cut":
+			check(mechanical.aerodynamic_surfaces[1].area_fraction == 1.0 and mechanical.aerodynamic_surfaces[1].root_connected
+				and float(mechanical.aerodynamic_surfaces[1].supported_fraction) > 0.0,
+				"cut linkage leaves all tail material, structural root and passive supported area")
+			check(mechanical.control_authority == 0.0 and before_force.steering_torque != 0.0 and after_force.steering_torque == 0.0,
+				"native linkage cut removes actual commanded torque without deleting the tail")
+		"tail_spar_cut":
+			check(mechanical.aerodynamic_surfaces[1].area_fraction == 1.0 and mechanical.aerodynamic_surfaces[1].attached_fraction == 1.0,
+				"skin bridge keeps visibly complete tail attached after spar cut")
+			check(not mechanical.aerodynamic_surfaces[1].root_connected and after_force.surfaces[1].lift == Vector2.ZERO
+				and Vector2(after_force.surfaces[1].drag).length() > 0.0, "unsupported attached tail loses lift but retains actual drag")
+		"engine_support_cut":
+			check(mechanical.propulsion_fraction == 0.0 and Vector2(before_force.thrust).length() > 0.0
+				and after_force.thrust == Vector2.ZERO and not after_force.powered, "disconnected native engine loses actual propulsion")
+		"partial_engine_loss":
+			check(float(mechanical.propulsion_fraction) > 0.0 and float(mechanical.propulsion_fraction) < 1.0,
+				"partial native engine loss retains intermediate supported propulsion")
+			check(Vector2(after_force.thrust).length() > 0.0 and Vector2(after_force.thrust).length() < Vector2(before_force.thrust).length(),
+				"partial engine loss produces intermediate actual thrust")
+	var after: Dictionary = step_native_flight(body, after_force)
+	var replay := Structure.new()
+	check(replay.restore(structure.export_state()).accepted, "damaged native topology reconstructs for " + label)
+	check(replay.mechanical_state().aerodynamic_surfaces == mechanical.aerodynamic_surfaces
+		and replay.mechanical_state().control_authority == mechanical.control_authority
+		and replay.mechanical_state().propulsion_fraction == mechanical.propulsion_fraction,
+		"semantic reconstruction preserves actual functional damage without healing")
+	check(int(geometry.cell_balance_error) == 0 and absf(float(geometry.mass_balance_error)) < 0.000001
+		and int(geometry.pending_material_cells) == int(mutation.changed_cells), "functional damage retains exclusive native matter custody")
+	var result: Dictionary = {"case": label, "removed_cells": mutation.changed_cells, "before": before, "after": after,
+		"forces_before": before_force, "forces_after": after_force, "mechanical": mechanical,
+		"scope": "actual native catalogue topology, same authored force profile and real Rapier step; no cellular World or fragment adoption"}
+	body.free()
+	return result
+
+
+func recoverable_native_damage() -> Dictionary:
+	var authored: Dictionary = Catalogue.initial_state("pxf_albatross")
+	var structure := Structure.new()
+	check(structure.restore(authored.structure).accepted, "recoverable aircraft restores real structure")
+	var body: RigidBody2D = body_fixture(structure.snapshot())
+	var model := Flight.new()
+	check(model.configure(authored.flight), "recoverable aircraft retains stock authored flight coefficients")
+	var field: Dictionary = {"valid": true, "wind": Vector2(8.0, -6.0), "density": 1.0}
+	var trace: Array = []
+	var edits: Array = []
+	var peak_angle: float = 0.0
+	var peak_omega: float = 0.0
+	var current: Dictionary = observe(body)
+	for tick: int in range(900):
+		if tick in [120, 240]:
+			var before: Dictionary = structure.snapshot()
+			var cut := Rect2i(29 if tick == 120 else 33, 8, 3, 1)
+			var mutation: Dictionary = structure.remove_rect(cut)
+			check(mutation.accepted and int(mutation.changed_cells) == 3, "progressive damage removes three real wing skin cells")
+			var after: Dictionary = structure.snapshot()
+			current = replace_native_geometry(body, after)
+			edits.append({"tick": tick, "before_mass": before.mass, "after_mass": after.mass,
+				"wing_supported_fraction": structure.mechanical_state().aerodynamic_surfaces[0].supported_fraction})
+		var controls: Dictionary = {"thrust": 0.5, "assistance": "attitude", "trim": -0.1}
+		var forces: Dictionary = model.advance(current, controls, field, DT, structure.mechanical_state())
+		check(forces.valid and forces.control_authority > 0.0, "partially damaged airframe retains real controllable flight")
+		current = step_native_flight(body, forces)
+		peak_angle = maxf(peak_angle, absf(wrapf(float(current.angle) + 0.1, -PI, PI)))
+		peak_omega = maxf(peak_omega, absf(float(current.angular_velocity)))
+		if tick % 120 == 119:
+			trace.append({"tick": tick + 1, "state": current.duplicate(true), "forces": forces.duplicate(true)})
+	var final: Dictionary = structure.mechanical_state()
+	check(Vector2(current.position).x > 1000.0 and peak_angle < 0.6 and peak_omega < 2.0,
+		"damaged aircraft sustains substantial controlled forward flight using bounded assistance forces")
+	check(edits.size() == 2 and float(edits[1].wing_supported_fraction) < float(edits[0].wing_supported_fraction)
+		and float(edits[0].wing_supported_fraction) < 1.0, "progressive native surface loss produces distinct intermediate aerodynamic states")
+	check(int(final.pending_material_cells) == 6 and absf(float(final.mass_balance_error)) < 0.000001,
+		"recoverable flight retains all six removed material cells")
+	var result: Dictionary = {"case": "recoverable_progressive_wing_damage", "steps": 900, "semantic_seconds": 15.0,
+		"edits": edits, "end": current, "peak_target_angle_error": peak_angle, "peak_angular_speed": peak_omega,
+		"trace": trace, "mechanical": final,
+		"scope": "actual stock ALBATROSS coefficients, two native edits, bounded attitude-assistance forces; no orientation/velocity override, landing or owner flight-feel claim"}
+	body.free()
+	return result
+
+
 func test_native_control_proxy() -> void:
 	var structure: RefCounted = structure_fixture()
 	var before: Dictionary = structure.mechanical_state()
@@ -356,6 +505,15 @@ func run() -> void:
 	await process_frame
 	var lab_compound := live_geometry_change(true, true)
 	cases = [intact, damaged, live, compound, lab_compound]
+	for specimen: Dictionary in [
+		{"id": "linkage_cut", "cut": Rect2i(12,13,1,1)},
+		{"id": "tail_spar_cut", "cut": Rect2i(8,12,1,1)},
+		{"id": "engine_support_cut", "cut": Rect2i(36,11,1,4)},
+		{"id": "partial_engine_loss", "cut": Rect2i(41,11,3,1)}]:
+		await process_frame
+		cases.append(topology_flight_case(specimen.id, specimen.cut))
+	await process_frame
+	cases.append(recoverable_native_damage())
 	root_owner.free()
 	var report: Dictionary = {"suite": "pixelflyers_native_material_flight", "engine": Engine.get_version_info().string,
 		"physics_engine": "Rapier2D", "assertions": assertions, "failures": failures, "passed": failures.is_empty(), "cases": cases,

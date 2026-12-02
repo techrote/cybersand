@@ -283,6 +283,8 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		var area: float = float(surface.area) * fraction
 		var regional: Dictionary = material_surfaces.get(id, {})
 		var surface_authority: float = float(regional.get("control_authority", 1.0))
+		if not bool(regional.get("root_connected", true)) or not bool(regional.get("linkage_connected", true)):
+			surface_authority = 0.0
 		var drag_area: float = float(surface.area) * float(regional.get("attached_fraction", fraction))
 		var drag_multiplier: float = float(regional.get("drag_multiplier", 1.0))
 		var incidence: float = float(surface.incidence) + trim * float(_profile.trim_angle) * surface_authority
@@ -503,6 +505,9 @@ func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictio
 			return "invalid regional control authority"
 		if surface.has("drag_multiplier") and (not _number(surface.drag_multiplier) or float(surface.drag_multiplier) < 1.0 or float(surface.drag_multiplier) > 4.0):
 			return "invalid regional drag multiplier"
+		for field: String in ["root_connected", "linkage_connected"]:
+			if surface.has(field) and not surface[field] is bool:
+				return "invalid regional connectivity observation"
 	var availability: Variant = material.get("surface_availability", {})
 	if not availability is Dictionary or availability.size() > MAX_SURFACES:
 		return "invalid surface availability"
@@ -539,6 +544,10 @@ func _surface_geometry(surface: Dictionary, motion: Dictionary, material: Dictio
 		retained_fraction = float(regions[id].area_fraction)
 		# Occupied matter and structurally supported lifting matter are separate.
 		fraction = float(regions[id].get("supported_fraction", retained_fraction))
+		# A surviving supported control cable cannot replace a failed structural
+		# root. Keep native counts observable, but remove functional wing lift.
+		if not bool(regions[id].get("root_connected", true)):
+			fraction = 0.0
 		center = regions[id].center
 	var material_center: Vector2 = center
 	if _profile.model == "lumped" and bool(_profile.lumped_at_center_of_mass):

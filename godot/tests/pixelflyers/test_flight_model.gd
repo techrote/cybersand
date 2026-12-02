@@ -297,13 +297,20 @@ func test_regional_control_and_drag() -> void:
 	var detached: Dictionary = flight.advance(motion(), {}, air(), DT, unsupported)
 	check(detached.surfaces[0].lift == Vector2.ZERO and detached.surfaces[0].drag == Vector2.ZERO,
 		"detached pending-custody matter contributes no parent surface force")
+	var root_lost: Dictionary = intact.duplicate(true)
+	root_lost.aerodynamic_surfaces[1].supported_fraction = 0.275
+	root_lost.aerodynamic_surfaces[1].root_connected = false
+	var cable: Dictionary = flight.advance(motion(), {"trim": -0.5, "flaps": true}, air(), DT, root_lost)
+	check(cable.surfaces[1].lift == Vector2.ZERO and cable.surfaces[1].control_authority == 0.0
+		and Vector2(cable.surfaces[1].drag).length() > 0.0,
+		"supported control cable cannot replace disconnected structural root; attached skin still drags")
 	var rough: Dictionary = intact.duplicate(true)
 	rough.aerodynamic_surfaces[0].drag_multiplier = 2.0
 	var damaged: Dictionary = flight.advance(motion(), {}, air(), DT, rough)
 	check(damaged.surfaces[0].lift == passive.surfaces[0].lift
 		and Vector2(damaged.surfaces[0].drag).distance_to(Vector2(passive.surfaces[0].drag) * 2.0) < 0.001,
 		"bounded roughness changes regional drag without inventing lift loss")
-	for mutation: Dictionary in [{"control_authority": -0.1}, {"control_authority": NAN}, {"attached_fraction": 0.5}, {"attached_fraction": 1.1}, {"drag_multiplier": 4.1}, {"drag_multiplier": INF}]:
+	for mutation: Dictionary in [{"control_authority": -0.1}, {"control_authority": NAN}, {"attached_fraction": 0.5}, {"attached_fraction": 1.1}, {"drag_multiplier": 4.1}, {"drag_multiplier": INF}, {"root_connected": 1}, {"linkage_connected": "false"}]:
 		var invalid: Dictionary = intact.duplicate(true)
 		invalid.aerodynamic_surfaces[0].merge(mutation, true)
 		check(not flight.advance(motion(), {}, air(), DT, invalid).valid, "invalid regional function/drag observation refuses whole step")

@@ -106,10 +106,14 @@ disconnected matter awaiting custody transfer. They obey
 `0 <= supported_fraction <= attached_fraction <= area_fraction <= 1`.
 Without support metadata, the original occupied-area behavior remains.
 
-Supported area supplies lift and lift-associated drag. Attached unsupported skin
+Supported area with a connected regional structural root supplies lift and
+lift-associated drag. An independently supported control cable cannot replace a
+failed wing/tail root; raw native supported-cell counts remain observable even
+when functional lifting area becomes zero. Attached unsupported skin
 retains parasite and separated-flow drag; disconnected matter contributes neither
 parent lift nor parent surface drag. A regional `control_authority` in 0–1 scales
-active trim, flap lift/drag and surface airbraking, leaving passive supported
+active trim, flap lift/drag and surface airbraking, with disconnected root or
+linkage explicitly disabling those active effects, leaving passive supported
 aerodynamics intact. The global `control_authority` separately scales the manual
 steering and stabilisation torques. An optional bounded `drag_multiplier` in 1–4
 models authored roughness in the regional observation; it is not a fracture law.
