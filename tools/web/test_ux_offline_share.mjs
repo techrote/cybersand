@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseViewLink, buildViewLink, presentationDocument, localAddress, offlineStatus} from './ux_offline_share.mjs';
+import {parseViewLink, buildViewLink, presentationDocument, parsePresentationDocument,
+  MAX_VIEW_DOCUMENT_BYTES, localAddress, offlineStatus} from './ux_offline_share.mjs';
 
 test('presentation sharing reconstructs an exact small allowlist', () => {
   const url = new URL(buildViewLink('https://owner:secret@example.org/build-a/index.html?profile=private-name&file=private-map&token=secret&web_test=1&ux_view=wrong#private-world',
@@ -28,6 +29,70 @@ test('sharing refuses unsupported origins and oversized addresses', () => {
     assert.throws(() => buildViewLink(href, {view: 'focus', scale: 'fit'}), /preview server/);
   assert.throws(() => buildViewLink('https://example.org/' + 'a'.repeat(2048), {view: 'focus', scale: 'fit'}), /too long/);
   assert.throws(() => buildViewLink('https://example.org/', {view: 'unknown', scale: 'fit'}), /available presentation/);
+});
+
+test('view documents round-trip every supported presentation without private or touch state', () => {
+  for (const view of ['standard', 'focus', 'exhibition']) {
+    for (const scale of ['fit', 'integer', 'readable']) {
+      const document = presentationDocument({view, scale, touch: 'paint', profile: 'private-name', world: 'private-world'});
+      assert.deepEqual(Object.keys(document), ['schema', 'view', 'scale']);
+      assert.deepEqual(parsePresentationDocument(JSON.stringify(document)),
+        {ok: true, settings: {view, scale}, reason: null, error: null});
+      assert.deepEqual(parseViewLink(new URL(buildViewLink('https://example.org/v1/?private=secret', {view, scale})).search).settings,
+        {view, scale});
+    }
+  }
+});
+
+test('view documents refuse duplicate decoded keys rather than taking the last value', () => {
+  for (const text of [
+    '{"schema":"cybersand-web-view-v1","view":"standard","view":"focus","scale":"fit"}',
+    '{"schema":"cybersand-web-view-v1","view":"standard","v\\u0069ew":"focus","scale":"fit"}',
+    '{"schema":"cybersand-web-view-v1","view":"focus","scale":"fit","\\u0073cale":"readable"}',
+    '{"schema":"cybersand-web-view-v2","\\u0073chema":"cybersand-web-view-v1","view":"focus","scale":"fit"}',
+  ]) {
+    const result = parsePresentationDocument(text);
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'duplicate-field');
+    assert.equal(result.settings, null);
+  }
+});
+
+test('view documents require one exact schema and refuse extra, nested and unsupported fields', () => {
+  const valid = {schema: 'cybersand-web-view-v1', view: 'focus', scale: 'integer'};
+  for (const value of [null, [], 0, true, 'view', {view: 'focus', scale: 'fit'},
+    {...valid, schema: 'cybersand-web-view-v2'}, {...valid, profile: 'fixture-private-profile'},
+    {...valid, touch: 'paint'}, {...valid, view: ['focus']}, {...valid, scale: 2},
+    {...valid, scale: 'future-scale'}, {...valid, view: 'future-view'},
+    {...valid, settings: {view: 'focus'}}, {...valid, ['__proto__']: {polluted: true}},
+  ]) {
+    const result = parsePresentationDocument(JSON.stringify(value));
+    assert.equal(result.ok, false);
+    assert.equal(result.settings, null);
+    assert.doesNotMatch(result.error, /fixture-private-profile/);
+  }
+  assert.equal({}.polluted, undefined);
+  assert.equal(parsePresentationDocument('{"schema":"cybersand-web-view-v1","view":{},"view":"focus","scale":"fit"}').ok, false);
+});
+
+test('view documents accept ordinary formatting, a UTF-8 BOM and unique escaped keys', () => {
+  const text = '\ufeff{\n "scale": "readable",\n "v\\u0069ew": "focus",\n "schema": "cybersand-web-view-v1"\n}\n';
+  assert.deepEqual(parsePresentationDocument(text).settings, {view: 'focus', scale: 'readable'});
+  for (const invalid of ['{"schema":', '{"schema":"cybersand-web-view-v1",}',
+    '{"schema":"cybersand-web-view-v1","view":"focus","scale":"fit"} {}',
+    '{"schema":"cybersand-web-view-v1","view":"focus","scale":"fit"}//comment']) {
+    assert.equal(parsePresentationDocument(invalid).reason, 'invalid-json');
+  }
+});
+
+test('view document limit is measured in UTF-8 bytes and applies before parsing', () => {
+  const text = JSON.stringify(presentationDocument({view: 'standard', scale: 'fit'}));
+  const exact = text + ' '.repeat(MAX_VIEW_DOCUMENT_BYTES - text.length);
+  assert.equal(parsePresentationDocument(exact).ok, true);
+  assert.equal(parsePresentationDocument(exact + ' ').reason, 'too-large');
+  assert.equal(parsePresentationDocument('\ufeff' + exact).reason, 'too-large');
+  assert.equal(parsePresentationDocument('€'.repeat(1400)).reason, 'too-large');
+  for (const value of ['', null, undefined, 123]) assert.equal(parsePresentationDocument(value).ok, false);
 });
 
 test('cache controller observation wins over offline, local and isolation assumptions', () => {

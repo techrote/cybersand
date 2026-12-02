@@ -27,9 +27,12 @@ import {mountOfflineShareLab} from '/ux_offline_share.mjs';
 window.CyberSandBrowserIdentity = {schema:'synthetic-browser-fixture',profile:'compat'};
 const state = {view:'standard',scale:'fit',touch:'off',privateProfile:'fixture-private-name'};
 const applied = [];
+const controls = {refusal:null};
 const mounted = mountOfflineShareLab({win:window,doc:document,host:document.querySelector('#host'),
-getSettings:()=>({...state}),applySettings:settings=>{applied.push(settings);Object.assign(state,settings)}});
-window.uxShareFixture = {state,applied,snapshot:mounted.snapshot,destroy:mounted.destroy};
+getSettings:()=>({...state}),applySettings:settings=>{
+if(controls.refusal)return {ok:false,error:controls.refusal};
+applied.push(settings);Object.assign(state,settings);return {ok:true,settings:{...state}}}});
+window.uxShareFixture = {state,applied,controls,snapshot:mounted.snapshot,destroy:mounted.destroy};
 </script></body></html>`;
 // Deliberate stale-cache control on a disposable test origin. It touches only
 // a synthetic sentinel file and never imports or executes application bytes.
@@ -52,6 +55,21 @@ const check = (name,ok,detail={}) => {
   report.checks.push({name,ok:!!ok,...detail}); save();
   if(!ok) throw new Error(name);
 };
+const holdViewReads = target => target.evaluate(() => {
+  window.heldViewReads = [];
+  window.originalViewFileReader = window.FileReader;
+  window.FileReader = class {
+    constructor() { this.readyState=0;this.result=null;window.heldViewReads.push(this); }
+    readAsArrayBuffer(file) {
+      this.readyState=1;
+      const callback=this.onload;
+      // Deliberately deliver the captured callback even after abort/detach, to
+      // qualify the generation fence. File bytes still come from a real File.
+      this.deliver=async()=>{this.result=await file.arrayBuffer();this.readyState=2;callback?.({target:this});};
+    }
+    abort() { this.readyState=2;this.aborted=true; }
+  };
+});
 const server = createServer((request,response) => {
   const pathname = new URL(request.url,'http://localhost').pathname;
   if(pathname==='/favicon.ico'){response.writeHead(204).end();return;}
@@ -101,6 +119,86 @@ try {
   check('download-original-contains-only-view-schema-and-scale',JSON.stringify(value)===JSON.stringify({schema:'cybersand-web-view-v1',view:'standard',scale:'fit'}));
   check('download-language-does-not-claim-durable-world-save',(await page.locator('#cybersand-ux-share-status').textContent()).includes('download requested'));
   check('snapshot-does-not-include-private-url-or-profile',!/(fixture-private|fixture-secret|private-world)/.test(await page.evaluate(()=>JSON.stringify(window.uxShareFixture.snapshot()))));
+  // Presentation files have their own explicit picker, separate from the
+  // synthetic/native design inbox. An ordinary file read never applies itself.
+  await page.evaluate(()=>Object.assign(window.uxShareFixture.state,{view:'focus',scale:'readable',touch:'paint'}));
+  const chooserPending=page.waitForEvent('filechooser');
+  await page.locator('#cybersand-ux-view-load').click();
+  await (await chooserPending).setFiles(downloadedPath);
+  await page.waitForFunction(()=>window.uxShareFixture.snapshot().document_import.status==='ready');
+  check('original-downloaded-view-file-previews-without-applying',await page.evaluate(()=>
+    window.uxShareFixture.state.view==='focus'&&window.uxShareFixture.state.scale==='readable'&&
+    window.uxShareFixture.applied.length===0&&
+    window.uxShareFixture.snapshot().document_import.settings.view==='standard'));
+  await page.locator('#cybersand-ux-view-apply').click();
+  check('view-file-apply-round-trips-only-view-and-scale',await page.evaluate(()=>
+    window.uxShareFixture.state.view==='standard'&&window.uxShareFixture.state.scale==='fit'&&
+    window.uxShareFixture.state.touch==='paint'&&window.uxShareFixture.state.privateProfile==='fixture-private-name'&&
+    window.uxShareFixture.snapshot().document_import.status==='applied'));
+  const stageView=async(text,name='fixture-view.cyview.json')=>{
+    await page.locator('#cybersand-ux-view-file').setInputFiles({name,mimeType:'application/json',buffer:Buffer.from(text)});
+  };
+  const invalidDocuments=[
+    {name:'private-field-document',reason:'fields',text:'{"schema":"cybersand-web-view-v1","view":"focus","scale":"fit","profile":"fixture-private-document"}'},
+    {name:'duplicate-decoded-key-document',reason:'duplicate-field',text:'{"schema":"cybersand-web-view-v1","view":"standard","v\\u0069ew":"focus","scale":"fit"}'},
+    {name:'invalid-utf8-document',reason:'utf8',text:Buffer.from([0xc3,0x28])},
+  ];
+  for(const item of invalidDocuments){
+    await stageView(item.text,'fixture-private-filename.cyview.json');
+    await page.waitForFunction(reason=>window.uxShareFixture.snapshot().document_import.reason===reason,item.reason);
+    check(item.name+'-refuses-without-apply-or-private-filename',await page.evaluate(()=>
+      window.uxShareFixture.applied.length===1&&window.uxShareFixture.state.view==='standard'&&
+      window.uxShareFixture.state.scale==='fit'&&!/fixture-private-(document|filename)/.test(JSON.stringify(window.uxShareFixture.snapshot()))));
+  }
+  await page.evaluate(()=>{
+    window.viewReadCalls=0;window.originalReadViewBuffer=FileReader.prototype.readAsArrayBuffer;
+    FileReader.prototype.readAsArrayBuffer=function(...args){window.viewReadCalls++;return window.originalReadViewBuffer.apply(this,args);};
+  });
+  await stageView('x'.repeat(4097));
+  await page.waitForFunction(()=>window.uxShareFixture.snapshot().document_import.reason==='size');
+  check('oversized-view-file-refused-before-reading-bytes',await page.evaluate(()=>window.viewReadCalls===0));
+  await page.evaluate(()=>{FileReader.prototype.readAsArrayBuffer=window.originalReadViewBuffer;});
+  await stageView(JSON.stringify({schema:'cybersand-web-view-v1',view:'exhibition',scale:'readable'}));
+  await page.waitForFunction(()=>window.uxShareFixture.snapshot().document_import.status==='ready');
+  await page.evaluate(()=>{window.uxShareFixture.controls.refusal='Readable display needs a scroll viewport from the browser shell.';});
+  await page.locator('#cybersand-ux-view-apply').click();
+  check('display-provider-refusal-preserves-preview-and-existing-settings',await page.evaluate(()=>
+    window.uxShareFixture.snapshot().document_import.status==='apply-refused'&&
+    !document.querySelector('#cybersand-ux-view-preview').hidden&&
+    document.querySelector('#cybersand-ux-view-import-status').textContent.includes('needs a scroll viewport')&&
+    window.uxShareFixture.state.view==='standard'&&window.uxShareFixture.state.scale==='fit'&&window.uxShareFixture.applied.length===1));
+  await page.evaluate(()=>{window.uxShareFixture.controls.refusal=null;});
+  await page.locator('#cybersand-ux-view-apply').click();
+  check('readable-view-document-applies-after-explicit-provider-acceptance',await page.evaluate(()=>
+    window.uxShareFixture.state.view==='exhibition'&&window.uxShareFixture.state.scale==='readable'&&
+    window.uxShareFixture.state.touch==='paint'&&window.uxShareFixture.applied.length===2));
+  await stageView(JSON.stringify({schema:'cybersand-web-view-v1',view:'focus',scale:'integer'}));
+  await page.waitForFunction(()=>window.uxShareFixture.snapshot().document_import.status==='ready');
+  await page.locator('#cybersand-ux-view-cancel').click();
+  check('cancelled-view-preview-does-not-apply',await page.evaluate(()=>
+    window.uxShareFixture.snapshot().document_import.status==='cancelled'&&
+    document.querySelector('#cybersand-ux-view-preview').hidden&&window.uxShareFixture.applied.length===2));
+  await holdViewReads(page);
+  await stageView(JSON.stringify({schema:'cybersand-web-view-v1',view:'focus',scale:'fit'}));
+  await page.waitForFunction(()=>window.uxShareFixture.snapshot().document_import.status==='reading');
+  await page.locator('#cybersand-ux-view-cancel').click();
+  await page.evaluate(()=>window.heldViewReads[0].deliver());
+  check('cancel-aborts-owned-read-and-ignores-late-callback',await page.evaluate(()=>
+    window.heldViewReads[0].aborted&&window.uxShareFixture.snapshot().document_import.status==='cancelled'&&
+    window.uxShareFixture.applied.length===2),{provider:'held FileReader fixture with real browser File bytes'});
+  await stageView(JSON.stringify({schema:'cybersand-web-view-v1',view:'standard',scale:'fit'}));
+  await stageView(JSON.stringify({schema:'cybersand-web-view-v1',view:'focus',scale:'integer'}));
+  await page.evaluate(()=>window.heldViewReads[1].deliver());
+  check('superseded-file-read-cannot-replace-new-pending-view',await page.evaluate(()=>
+    window.heldViewReads[1].aborted&&window.uxShareFixture.snapshot().document_import.status==='reading'&&
+    window.uxShareFixture.snapshot().document_import.settings===null));
+  await page.evaluate(()=>window.heldViewReads[2].deliver());
+  check('latest-view-file-alone-becomes-applicable',await page.evaluate(()=>
+    window.uxShareFixture.snapshot().document_import.status==='ready'&&
+    window.uxShareFixture.snapshot().document_import.settings.view==='focus'&&
+    window.uxShareFixture.snapshot().document_import.settings.scale==='integer'));
+  await page.locator('#cybersand-ux-view-cancel').click();
+  await page.evaluate(()=>{window.FileReader=window.originalViewFileReader;});
   await page.setViewportSize({width:360,height:740});
   const rect=await page.locator('#cybersand-ux-share-link').boundingBox();
   check('share-address-fits-narrow-window',rect.x>=0&&rect.x+rect.width<=360,{rect});
@@ -153,7 +251,15 @@ try {
   const stale=await page.evaluate(async()=>await(await fetch('/app/identity-sentinel.wasm')).text());
   check('real-stale-worker-control-is-visible-and-not-mislabelled-safe',stale==='old-fixture-runtime');
   check('worker-warning-opens-without-auto-clearing-site-data',await page.locator('#cybersand-ux-offline-details').evaluate(element=>element.open));
+  await holdViewReads(page);
+  await page.locator('#cybersand-ux-view-file').setInputFiles({name:'fixture-view.cyview.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({schema:'cybersand-web-view-v1',view:'focus',scale:'fit'}))});
+  await page.waitForFunction(()=>window.uxShareFixture.snapshot().document_import.status==='reading');
   await page.evaluate(()=>window.uxShareFixture.destroy());
+  await page.evaluate(()=>window.heldViewReads[0].deliver());
+  check('destroy-aborts-owned-view-read-and-rejects-late-result',await page.evaluate(()=>
+    window.heldViewReads[0].aborted&&window.uxShareFixture.snapshot().document_import.status==='destroyed'&&
+    window.uxShareFixture.applied.length===0));
   check('destroy-removes-controls-but-does-not-unregister-host-worker',await page.evaluate(async()=>
     !document.querySelector('.cybersand-ux-offline-share') && (await navigator.serviceWorker.getRegistrations()).length===1));
   check('no-application-script-errors',report.page_errors.length===0&&report.page_crashes.length===0,
