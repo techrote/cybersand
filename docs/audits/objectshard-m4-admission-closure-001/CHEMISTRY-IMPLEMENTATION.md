@@ -168,6 +168,36 @@ by Acid. Duplicate owner completion is refused and exact inventory balances.
 The expanded coordinator suite passes 16,205 checks with zero failures, input
 digest `83d6faa58f8b562662b221867db37d2bfae8fe3cd91250f0442a60735636768e`.
 No production ordering, fencing or chemical rule was relaxed for this control.
+The expanded coordinator also passes ASan/UBSan, 16,205 checks and zero failures,
+input digest `8a7dc58dc0a78eb75de6c3be64e720cf4bdd4aeea4fb9a4f0e78a3a7495e3ff2`.
+
+## Repeated actual detached corrosion
+
+`test_object_shard_m4_repeated_corrosion.gd` reuses the two natural native Acid
+neck releases and then applies three successive ordinary native Acid rounds.
+It never calls authored Cut or writes an owned payload or pose. Every paused
+semantic step checks actual Main Rapier body/geometry identity, enabled collision
+layers/masks, nonempty shapes, and matching native position and rotation.
+
+The fresh cumulative runtime above passes 3,258 checks with zero failures.
+The first damage ticks are 258, 357 and 407. Each round consumes exactly one
+owned Wood in its first observed damage step, without authored Wood destruction,
+and publishes a new installed geometry. Each then runs 48 further native ticks
+with actual continued terrain/body contact. Continued natural corrosion produces
+additional fragments: the two released owners become six surviving installed
+owners by tick 455, with seven distinct body identities observed during the run.
+Across the three rounds there are 204 semantic ticks and exactly 816 physical
+substeps. Both terrain and body-to-body contacts are observed, together with
+measured movement after geometry changes. Raw resident/owned inventory agrees
+with the displayed projection with no mismatches.
+
+Original development output SHA-256:
+`c35747f2b82598eb1b647a43e88b0dd1d3d9d35baa6ceaab60d222f02ca8ecfd`.
+The new schema is `objectshard-m4-repeated-corrosion-v1`; no special environment
+flag selects its success criteria. Both new chemistry witnesses also retain
+original application PNGs at paused milestones when executed with a graphical
+renderer and `CYBERSAND_TEST_ARTIFACT_DIR`. Those hooks are skipped in headless
+execution, and only actual graphical runs can qualify the resulting captures.
 
 ## Thermodynamics handoff
 

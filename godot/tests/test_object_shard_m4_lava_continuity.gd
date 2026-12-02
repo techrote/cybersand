@@ -119,6 +119,7 @@ func _lava_exposure() -> bool:
 	for witness: Dictionary in first_ignition:
 		if not f.expect(int(witness.burn)>0 and int(witness.burn)<=64,
 			"first detached ignition uses ordinary Lava burn strength, not the authored Ignite tool"): return false
+	await _capture_chemistry("lava-first-native-detached-ignition")
 	var first_tick: int = f.tick()
 	var first_steps: int = int(f.runtime().physical_steps)
 	var progressed_burn: bool = false
@@ -130,6 +131,7 @@ func _lava_exposure() -> bool:
 				and int(state.get("state_b",0))>0 and int(state.state_b)<int(witness.burn): progressed_burn=true
 	evidence.post_lava={"ticks":f.tick()-first_tick,"physical_steps":int(f.runtime().physical_steps)-first_steps,
 		"original_owned_burn_progressed":progressed_burn,"burning":_burning_owned(),"lava_inventory":f.material_count(Setup.LAVA)}
+	await _capture_chemistry("lava-continued-native-combustion")
 	return f.expect(progressed_burn and f.tick()-first_tick==48 and int(f.runtime().physical_steps)-first_steps==192 \
 		and f.material_count(Setup.LAVA)==admitted,"native combustion and actual four-substep Rapier intervals continue after Lava ignition")
 
@@ -138,10 +140,13 @@ func _run() -> void:
 	evidence={"trace":[],"releases":[],"acid_stamps":[],"lava_stamps":[],"inventory":{},
 		"scope":"source-bound actual Workbench detached Lava ownership continuity; no general thermal-energy or physical owner acceptance claim"}
 	if await f.open("tower") and await _install():
+		await _capture_chemistry("lava-grounded-native-structure")
 		if await _release(Vector2i(250,442),"native_acid_release"):
 			for interval: int in range(120):
 				if not await _step("released_body_fall_and_contact"): break
-			if f.failures.is_empty(): await _lava_exposure()
+			if f.failures.is_empty():
+				await _capture_chemistry("lava-released-body-before-exposure")
+				await _lava_exposure()
 		if f.runtime()!=null and str(f.runtime().held_reason).is_empty():
 			f.validate_physics()
 			evidence.inventory.after=await f.validate_quantity_ledger()

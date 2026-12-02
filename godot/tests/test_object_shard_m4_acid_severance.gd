@@ -31,6 +31,24 @@ func _accounted(name: String, material: int) -> int:
 	var values: PackedInt64Array = f.frame().get("accounting",{}).get(name,PackedInt64Array())
 	return int(values[material]) if values.size()>material else -1
 
+func _capture_chemistry(label: String) -> void:
+	if DisplayServer.get_name()=="headless": return
+	var output: String = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
+	if output.is_empty(): return
+	var tick_before: int = f.tick()
+	await RenderingServer.frame_post_draw
+	DirAccess.make_dir_recursive_absolute(output)
+	var path: String = output.path_join(label+".png")
+	var image: Image = root.get_texture().get_image()
+	if not f.expect(image!=null and not image.is_empty() and image.save_png(path)==OK,
+		label+": original graphical application frame retained"): return
+	if not evidence.has("captures"): evidence.captures=[]
+	evidence.captures.append({"label":label,"path":path,"sha256":FileAccess.get_sha256(path),
+		"width":image.get_width(),"height":image.get_height(),"tick":f.tick(),
+		"world_generation":f.frame().get("world_generation"),
+		"publication_sequence":f.frame().get("publication_sequence"),"body_count":f.body_count()})
+	f.expect(f.tick()==tick_before,"graphical capture does not advance the paused semantic owner")
+
 func _install() -> bool:
 	var generation: int = int(f.frame().world_generation)
 	var data: Dictionary = Setup.fresh(PackedInt32Array(f.bench.applied.liquid_policy),Vector2i(512,512))
