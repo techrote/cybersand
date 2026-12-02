@@ -290,6 +290,13 @@ the machine. The last attachment should reach beyond the bank rather than
 directly below it: a short downward line can pull a chassis into loose matter.
 At the receiving point, release the cable and deploy the supports before N.
 
+The bucket now shows a restrained cargo fill inside its actual physical pose.
+The amount follows acknowledged native custody and the existing bucket capacity;
+the dominant material uses the accepted appearance palette. A small payload has
+a subpixel visibility floor. This display adds no cells, masses or native queries
+during drawing. `tether_mount_point()` exposes the actual current cable origin
+so ordinary mouse aiming can use the same attachment point as the physical ray.
+
 ## Attachments and unusual manoeuvres
 
 The small socket contract requires sockets within two cells, a live independent

@@ -45,6 +45,7 @@ var _last_tether_reason: String = "not_deployed"
 var _gravity: float = 156.0
 var _half_width: float = 12.0
 var _carrier_dry_mass: float = 1.0
+var _cargo_draw_color := Color("#deae4c")
 var _shutting_down: bool = false
 
 
@@ -956,6 +957,30 @@ static func _velocity_at(body: RigidBody2D, point: Vector2) -> Vector2:
 func _tether_origin() -> Vector2:
 	return _pose(_chassis) * Vector2(_half_width * 0.6, -2.0)
 
+func tether_mount_point() -> Vector2:
+	return _tether_origin() if configured and is_instance_valid(_chassis) else Vector2.ZERO
+
+func _cargo_visual_capacity() -> int:
+	# Presentation fallback matches the existing native MechanicalTerrain bank.
+	return 512
+
+func _draw_bucket_cargo(pose: Transform2D, half: Vector2) -> void:
+	var inner: Vector2 = (half-Vector2(0.9,0.9)).max(Vector2(0.5,0.5))
+	var cavity := PackedVector2Array()
+	for corner: Vector2 in [Vector2(-inner.x,-inner.y),Vector2(inner.x,-inner.y),inner,Vector2(-inner.x,inner.y)]:
+		cavity.append(to_local(pose*corner))
+	draw_colored_polygon(cavity,Color("#34444b"))
+	if _bucket_count<=0: return
+	# A subpixel minimum makes a small real payload visible. This is a copied
+	# quantity indicator inside the physical bucket, never another cell owner.
+	var fraction: float = clampf(float(_bucket_count)/maxi(1,_cargo_visual_capacity()),0.0,1.0)
+	var top: float = inner.y-maxf(0.8,inner.y*2.0*fraction)
+	var fill := PackedVector2Array()
+	for corner: Vector2 in [Vector2(-inner.x,top),Vector2(inner.x,top),inner,Vector2(-inner.x,inner.y)]:
+		fill.append(to_local(pose*corner))
+	draw_colored_polygon(fill,_cargo_draw_color)
+	draw_line(fill[0],fill[1],_cargo_draw_color.lightened(0.25),0.5)
+
 
 func _draw() -> void:
 	if not configured:
@@ -972,6 +997,8 @@ func _draw() -> void:
 		draw_colored_polygon(points, color)
 		points.append(points[0])
 		draw_polyline(points, Color("#202e35"), 1.0)
+		if index==_bucket_index and str(_spec.kind)=="excavator":
+			_draw_bucket_cargo(pose,half)
 	for joint: Dictionary in _rotary:
 		var point: Vector2 = _pose(joint.a) * Vector2(joint.anchor_a)
 		draw_circle(to_local(point), 1.8, Color("#edf2c6"))

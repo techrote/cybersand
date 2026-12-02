@@ -1,5 +1,6 @@
 extends "res://scripts/machinery_lab/recovery.gd"
 const Excavation = preload("res://scripts/machinery_lab/excavation.gd")
+const Appearance = preload("res://scripts/material_appearance_lut.gd")
 var excavation: RefCounted
 var grade_enabled: bool = false
 var _profile := PackedVector2Array()
@@ -305,6 +306,19 @@ func refresh_observation() -> Dictionary:
 	var result: Dictionary = super.refresh_observation()
 	result["grade_enabled"] = grade_enabled
 	result["excavation"] = excavation.telemetry() if excavation != null else {}
+	# Reuse the already copied native custody observation; drawing performs no
+	# additional World query and stores neither parcels nor a material inventory.
+	var amounts: Dictionary = result.excavation.get("cargo",{}).get("by_material",{})
+	var dominant: int = -1
+	var largest: int = 0
+	for key: Variant in amounts:
+		var material: int = int(key)
+		var count: int = int(amounts[key])
+		if count>largest or (count==largest and material<dominant):
+			dominant = material
+			largest = count
+	if dominant>=0 and dominant<Appearance.BASE_RGBA8.size():
+		_cargo_draw_color = Color.hex(Appearance.BASE_RGBA8[dominant])
 	result["actuator_work"] = _actuator_work.duplicate(true)
 	result["support_work"] = _support_work.duplicate(true)
 	result["hook_rating"] = {"max_mass": _hook_max_mass, "reason": _hook_reason}
@@ -313,6 +327,9 @@ func refresh_observation() -> Dictionary:
 		result.actuators[index]["power_limited"] = bool(_rotary[index].get("power_limited", false))
 		result.actuators[index]["stalled"] = float(_rotary[index].get("stall_seconds", 0.0)) >= 0.4
 	return result
+
+func _cargo_visual_capacity() -> int:
+	return Excavation.BUCKET_CAPACITY
 
 func export_state() -> Dictionary:
 	var result: Dictionary = super.export_state()
