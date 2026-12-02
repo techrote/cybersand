@@ -1,0 +1,123 @@
+"""Adversarial evidence tests; synthetic receipts never claim app execution."""
+from copy import deepcopy
+import hashlib
+from pathlib import Path
+import struct
+import tempfile
+import unittest
+
+import app
+
+
+class ApplicationEvidence(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="synthetic botanical app evidence ")
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name)
+        self.authored = app.fixture(app.ROOT)
+        self.candidate = {"source_commit": "a" * 40, "native_sha256": "b" * 64, "platform": "linux",
+                          "execution_inputs": {path: "c" * 64 for path in app.SCRIPT_INPUTS.values()}}
+        identity = {"source_sha": "a" * 40, "native_sha256": "b" * 64, "expected_native_sha256": "b" * 64,
+                    "godot": "4.7-stable (official)", "display": "X11", "os": "Linux",
+                    **{key: "c" * 64 for key in app.SCRIPT_INPUTS}}
+        def census(population):
+            counts = [0] * 198; counts[0] = 2048 * 1024 - population; counts[186] = population
+            return {"counts": counts, "extent": [2048, 1024], "megaflora_cells": population}
+        def sample(phase, tick, visited=0):
+            return {"phase": phase, "tick": tick, "visited_cells": visited, "scheduled_jobs": int(visited > 0),
+                    "eligible_cores": int(visited > 0), "moves": 0, "world_generation": 2,
+                    "native_ms": .1, "acknowledgement_ms": 1.0}
+        samples = [sample("growth", 32768)]
+        samples += [sample("mature-before-cut", tick) for tick in range(32769, 33026)]
+        samples += [sample("damage-response", tick, 100 if tick == 33026 else 0) for tick in range(33026, 33059)]
+        samples += [sample("mature-after-cut", tick) for tick in range(33059, 33316)]
+        transitions = [{"scene": name, "previous_generation": previous, "world_generation": generation,
+                        "request_serial": generation, "applied_request_serial": generation,
+                        "request_applied": True, "native_tick": 0}
+                       for name, previous, generation in (("performance-rested-cut", 1, 2),
+                                                          ("performance-authored-reopen", 2, 3))]
+        performance = {"recipe": self.authored, "natural_shutdown": True, "generation": 2,
+                       "seed_census": census(10), "mature_census": census(1000),
+                       "recovered_census": census(990), "reopened_census": census(10),
+                       "cut_tick": 33025, "response_steps": 33, "local_wake_observed": True,
+                       "cut_before_materials": [186] * 10 + [0] * 4598,
+                       "cut_erased_materials": [0] * 4608, "cut_recovered_materials": [0] * 4608,
+                       "cut_cells": 10, "regrown_cut_cells": 0, "live_edit_tick": 33380}
+        frames = []
+        for index, (name, generation, tick) in enumerate((
+                ("performance-settled", 2, 33025), ("performance-cut", 2, 33025),
+                ("performance-recovered", 2, 33315), ("performance-live-edit", 2, 33380),
+                ("performance-reopened", 3, 0))):
+            # Minimal parser fixture, deliberately not represented as a rendered image.
+            raw = b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", 800, 600) + bytes(1100)
+            (self.directory / (name + ".png")).write_bytes(raw)
+            frames.append({"name": name, "file": name + ".png", "sha256": hashlib.sha256(raw).hexdigest(),
+                           "width": 800, "height": 600, "publication_witness": {
+                               "world_generation": generation, "uploaded_world_generation": generation,
+                               "native_tick": tick, "native_revision": 20 + index,
+                               "uploaded_revision": 20 + index, "render_serial": index + 1}})
+        self.value = {"schema": "cybersand.megaflora-performance.app.v1", "ok": True, "checks": 100,
+                      "failures": [], "native_backend": True, "physical_owner_acceptance": False,
+                      "disposition": "Draft/HOLD", "source_identity": identity, "performance": performance,
+                      "samples": samples, "frames": frames, "authored_transitions": transitions,
+                      "play_windows": [{"phase": "growth", "requested_ticks": 32768, "completed_ticks": 32768,
+                                        "timeout_seconds": 1800, "elapsed_seconds": 600,
+                                        "first_tick": 0, "last_tick": 32768, "frames": 18000}]}
+
+    def validate(self, value=None):
+        app.validate(self.directory, self.value if value is None else value, self.candidate, self.authored)
+
+    def test_complete_receipt_retains_zero_cut_plane_regrowth(self):
+        self.validate()
+        self.assertEqual(self.value["performance"]["regrown_cut_cells"], 0)
+
+    def test_missing_rest_tick_active_rest_or_duplicate_tick_is_refused(self):
+        for mutation in ("missing", "active", "duplicate"):
+            value = deepcopy(self.value)
+            if mutation == "missing": del value["samples"][1]
+            elif mutation == "active": value["samples"][1]["visited_cells"] = 1
+            else: value["samples"][2]["tick"] = value["samples"][1]["tick"]
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.validate(value)
+
+    def test_other_world_other_frame_phase_or_unacknowledged_reopen_is_refused(self):
+        for mutation in ("world", "frame", "reopen"):
+            value = deepcopy(self.value)
+            if mutation == "world": value["samples"][1]["world_generation"] = 3
+            elif mutation == "frame": value["frames"][2]["publication_witness"]["native_tick"] -= 1
+            else: value["authored_transitions"][1]["request_applied"] = False
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.validate(value)
+
+    def test_false_regrowth_unremoved_tissue_and_wrong_census_are_refused(self):
+        for mutation in ("regrowth", "erasure", "census"):
+            value = deepcopy(self.value)
+            if mutation == "regrowth": value["performance"]["regrown_cut_cells"] = 1
+            elif mutation == "erasure": value["performance"]["cut_erased_materials"][0] = 186
+            else: value["performance"]["reopened_census"]["counts"][186] += 1
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.validate(value)
+
+    def test_headless_other_source_and_changed_executed_script_are_refused(self):
+        for key, replacement in (("display", "headless"), ("source_sha", "d" * 40),
+                                 ("performance_app_sha256", "e" * 64)):
+            value = deepcopy(self.value); value["source_identity"][key] = replacement
+            with self.subTest(key=key), self.assertRaises(ValueError): self.validate(value)
+
+    def test_same_revision_after_cut_and_truncated_growth_are_refused(self):
+        value = deepcopy(self.value)
+        value["frames"][1]["publication_witness"]["native_revision"] = 20
+        with self.assertRaises(ValueError): self.validate(value)
+        value = deepcopy(self.value); value["play_windows"][0]["completed_ticks"] -= 1
+        with self.assertRaises(ValueError): self.validate(value)
+
+    def test_nonfinite_or_cross_phase_native_observation_is_refused(self):
+        value = deepcopy(self.value); value["samples"][0]["native_ms"] = float("nan")
+        with self.assertRaises(ValueError): self.validate(value)
+        value = deepcopy(self.value); value["samples"][258]["tick"] += 1
+        with self.assertRaises(ValueError): self.validate(value)
+
+    def test_changed_frame_bytes_are_refused(self):
+        (self.directory / "performance-cut.png").write_bytes(b"changed")
+        with self.assertRaises(ValueError): self.validate()
+
+
+if __name__ == "__main__":
+    unittest.main()
