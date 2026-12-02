@@ -37,6 +37,16 @@ func run() -> void:
 	if not await until(installed,"initial native owner"):
 		await finish()
 		return
+	var ready_path: String = "user://production-launch-ready-%d.json" % Time.get_ticks_usec()
+	host._launcher_ready_receipt = ready_path
+	if await until(func() -> bool: return FileAccess.file_exists(ready_path),"actual Workbench readiness receipt"):
+		var ready: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ready_path))
+		check(ready.get("ok",false) and ready.get("workbench_installed",false),"readiness explicitly affirms completed admission")
+		check(ready.get("production_owned_requested") == owned and ready.get("scene_path")=="res://main.tscn",
+			"readiness binds the actual scene and requested route")
+		check(ready.get("executable_path")==OS.get_executable_path() and ready.get("project_path")==ProjectSettings.globalize_path("res://"),
+			"readiness binds the actual engine and project")
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ready_path))
 	var recorded_native: Dictionary = host.recording_runtime_identity().get("native_runtime",{})
 	check(str(recorded_native.get("platform","")).to_lower().get_slice(" ",0) == OS.get_name().to_lower(),"recorded native platform matches actual OS")
 	check(ui.load_mixed_actor_workshop(),"ordinary mixed actor workshop requested")

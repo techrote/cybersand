@@ -41,6 +41,7 @@ CASES = [
     ('native-property-frontier', 'test_rapier_native_property_frontier.gd', 'RAPIER_NATIVE_PROPERTY_FRONTIER', False),
     ('mass-publication', 'test_rapier_mass_publication.gd', 'RAPIER_MASS_PUBLICATION', False),
     ('production-evaluator', 'test_rapier_production_evaluator.gd', 'RAPIER_PRODUCTION_EVALUATOR_TEST', False),
+    ('collision-evaluator', 'test_rapier_collision_bench.gd', 'RAPIER_COLLISION_BENCH', False),
     ('evaluator-retirement', 'test_rapier_evaluator_retirement.gd', 'RAPIER_EVALUATOR_RETIREMENT_TEST', False),
     ('native-application-points', 'test_rapier_native_application_points.gd', 'RAPIER_NATIVE_APPLICATION_POINTS', True),
     ('native-geometry-admission', 'test_rapier_native_geometry_admission.gd', 'RAPIER_NATIVE_GEOMETRY_ADMISSION', True),

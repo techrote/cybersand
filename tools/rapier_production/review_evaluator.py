@@ -155,11 +155,68 @@ def main():
             save()
             admission.require(graphical['ok'] or (graphical['unsupported_renderer_reported'] and graphical['joined']),
                 'Fresh no-argument Workbench launcher failed READY/window-close: ' + label)
+        # Exercise the actual new entry point and its complete four-specimen
+        # functional script in this separately downloaded extraction.
+        capture_key = 'CYBERSAND_PRODUCTION_CAPTURE'
+        previous_capture = os.environ.get(capture_key)
+        collision_images = evidence / 'collision-images'
+        os.environ[capture_key] = str(collision_images)
+        try:
+            for graphical_mode in (False, True):
+                label = 'fresh-zip-collision-' + ('graphical' if graphical_mode else 'headless')
+                command = [os.environ.get('COMSPEC', 'cmd.exe'), '/d', '/c',
+                           str(extracted / 'Open Collision Bench.cmd'), '-Smoke']
+                if graphical_mode:
+                    command.append('-GraphicalSmoke')
+                result = qualify.execute(label, command, evidence, 180, 'RAPIER_COLLISION_BENCH',
+                                         cwd=Path(review['unrelated_cwd']))
+                log = (evidence / (label + '.log')).read_text(errors='replace')
+                unsupported = (graphical_mode and window_close.unsupported_renderer(log)
+                    and result.get('joined') and not result.get('timed_out')
+                    and 'RAPIER_PACKAGE_ENGINE_START' in log and 'SCRIPT ERROR:' not in log)
+                record[label] = {'process': result, 'qualified': result['status'] == 'pass',
+                                 'unsupported_renderer_reported': bool(unsupported)}
+                if result['status'] == 'pass':
+                    terminal = qualify.terminal_report(log, 'RAPIER_COLLISION_BENCH')
+                    record[label]['terminal_report'] = terminal
+                    if graphical_mode:
+                        admission.require(terminal.get('display') != 'headless'
+                            and len(terminal.get('captures', [])) == 4, 'Extracted collision bench omitted graphical specimens')
+                        record[label]['captures_sha256'] = {
+                            path.name: admission.digest(path) for path in sorted(collision_images.glob('*.png'))}
+                        admission.require(len(record[label]['captures_sha256']) == 4, 'Missing actual collision images')
+                save()
+                admission.require(result['status'] == 'pass' or unsupported,
+                    'Extracted collision bench command failed: ' + label)
+                packaging.clean_generated_products(extracted, manifest['files_sha256'])
+        finally:
+            if previous_capture is None:
+                os.environ.pop(capture_key, None)
+            else:
+                os.environ[capture_key] = previous_capture
+        collision_owner = window_close.run(extracted, Path(review['unrelated_cwd']),
+            'Godot_v4.7-stable_win64.exe', 'res://rapier_collision_bench.tscn', evidence,
+            launcher='Open Collision Bench.cmd', ready_marker='RAPIER_COLLISION_BENCH_READY',
+            label='fresh-zip-collision-default')
+        record['collision_default'] = {'qualified': collision_owner['ok'], 'process': collision_owner,
+            'unsupported_renderer_reported': collision_owner['unsupported_renderer_reported']}
+        save()
+        admission.require(collision_owner['ok'] or (collision_owner['unsupported_renderer_reported'] and collision_owner['joined']),
+            'Fresh no-argument collision bench failed READY/window-close')
         packaging.clean_generated_products(extracted, manifest['files_sha256'])
         admission.require(all(admission.digest(extracted / name) == digest
             for name, digest in review['extracted_file_sha256'].items()), 'Fresh extracted package changed after ordinary Workbench')
         admission.require(admission.digest(archive) == record['archive_sha256'], 'Original downloaded archive changed')
-        record.update(ok=True, restored_pristine=True, graphical_scope=review['graphical_scope'])
+        graphical_routes = {'workshop_smoke': review['graphical']['qualified'],
+            'workshop_default': review['default_owner']['qualified'],
+            'ordinary_workbench': record['ordinary_workbench_graphical']['qualified'],
+            'compatibility_workbench': record['compatibility_workbench_graphical']['qualified'],
+            'collision_smoke': record['fresh-zip-collision-graphical']['qualified'],
+            'collision_default': record['collision_default']['qualified']}
+        record.update(ok=True, restored_pristine=True, graphical_routes=graphical_routes,
+            all_graphical_routes_qualified=all(graphical_routes.values()),
+            graphical_scope='All hosted graphical entry points qualified; physical owner acceptance pending'
+                if all(graphical_routes.values()) else 'See individual qualified and unsupported graphical routes; physical owner acceptance pending')
     except (OSError, ValueError, RuntimeError, KeyError, zipfile.BadZipFile) as error:
         record['error'] = type(error).__name__ + ': ' + str(error)
     finally:

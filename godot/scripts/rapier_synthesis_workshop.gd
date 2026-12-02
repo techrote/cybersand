@@ -204,6 +204,7 @@ func _make_ui() -> void:
 	_button(diagnostics, "Query current bodies", query_current_bodies)
 	_button(diagnostics, "Capture frontier", inspect_capture_frontier)
 	_button(diagnostics, "Reconstruction bench", func() -> void: get_tree().change_scene_to_file("res://rapier_continuity.tscn"))
+	_button(diagnostics, "Collision bench", func() -> void: get_tree().change_scene_to_file("res://rapier_collision_bench.tscn"))
 	_button(diagnostics, "Ordinary Workbench", func() -> void:
 		get_tree().set_meta("cybersand_feature", "shared_workbench")
 		get_tree().change_scene_to_file("res://main.tscn"))

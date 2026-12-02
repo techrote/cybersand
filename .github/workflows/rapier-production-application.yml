@@ -92,11 +92,15 @@ jobs:
             --output build/rapier-production-app/published-checkout
       - name: Fetch exact original backend and native archives
         id: candidates
+        # A changed backend intentionally invalidates old published bytes. Keep
+        # that gate failed while still qualifying their proposed replacement.
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python tools/rapier_production/fetch_builds.py --selection tools/rapier_production/runtime-selection.json --platform linux --output build/rapier-production-app/candidates
       - name: Run complete cumulative actual-engine application registry
         id: application
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
         run: |
           python tools/rapier_production/qualify_application.py --godot "$GODOT_BIN" \
             --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
@@ -131,7 +135,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           xvfb-run -a -s '-screen 0 1920x1080x24' python tools/rapier_production/qualify_application.py \
-            --godot "$GODOT_BIN" --graphical --cases evaluator,production-evaluator,evaluator-retirement,workbench-owned,application-retirement-owned \
+            --godot "$GODOT_BIN" --graphical --cases evaluator,production-evaluator,collision-evaluator,evaluator-retirement,workbench-owned,application-retirement-owned \
             --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
@@ -212,11 +216,14 @@ jobs:
             --output build/rapier-production-app/published-checkout
       - name: Fetch exact original backend and native archives
         id: candidates
+        # The publication gate stays strict; candidate evidence remains separate.
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python tools/rapier_production/fetch_builds.py --selection tools/rapier_production/runtime-selection.json --platform windows --output build/rapier-production-app/candidates
       - name: Run complete cumulative actual-engine application registry
         id: application
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
         run: |
           python tools/rapier_production/qualify_application.py --godot "$GODOT_BIN" \
             --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
@@ -249,7 +256,7 @@ jobs:
         if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
         run: |
           python tools/rapier_production/qualify_application.py --godot "$GODOT_BIN" \
-            --graphical --cases evaluator,production-evaluator,evaluator-retirement,workbench-owned,application-retirement-owned \
+            --graphical --cases evaluator,production-evaluator,collision-evaluator,evaluator-retirement,workbench-owned,application-retirement-owned \
             --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \

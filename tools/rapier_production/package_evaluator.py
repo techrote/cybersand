@@ -25,7 +25,7 @@ def owner_guide(source):
 
 **Draft/HOLD — physical owner acceptance remains outstanding.**
 
-Extract the entire archive into a new folder. Double-click **Open Physics Workshop.cmd** or **Open Ordinary Workbench.cmd**. Use **Open Compatibility Workbench.cmd** to compare the retained compatibility route with the same source, engine and libraries. All three entry points verify every delivered file before importing and opening the packaged project. No installed Godot or source checkout is needed. The intended owner machine is Windows 11, Ryzen 5 5600X, TITAN RTX, at 1920×1080. Hosted execution does not establish acceptance on that machine.
+Extract the entire archive into a new folder. Double-click **Open Physics Workshop.cmd**, **Open Ordinary Workbench.cmd** or **Open Collision Bench.cmd**. Use **Open Compatibility Workbench.cmd** to compare the retained compatibility route with the same source, engine and libraries. All entry points verify every delivered file before importing and opening the packaged project. No installed Godot or source checkout is needed. The intended owner machine is Windows 11, Ryzen 5 5600X, TITAN RTX, at 1920×1080. Hosted execution does not establish acceptance on that machine.
 
 Source commit: `{source}`. `physics-package.json` records the exact source tree, engine, selected corrected Rapier backend, native candidate, qualification receipt and file hashes. The package uses Godot 4.7, addon 0.35.2 and Rapier2D 0.35.1. Historical retained-library manifests are labelled reference files; the candidate manifests describe the delivered libraries.
 
@@ -42,6 +42,14 @@ Try populations 1, 3, 6, 12, 32, 64, 128 and 256. The native-worker selector con
 For terrain removal, press **Remove support** and watch only the unsupported body fall. For breakup, press **Release joints** and check that released bodies preserve motion and continue colliding. Inspect pinned links for stretching, unstable corrections or broken attachment. Watch fast bodies and thin terrain for missed collisions; known thin-wall and moving-target CCD limitations remain in the qualification ledger.
 
 **Query current bodies** checks immediate spatial visibility without advancing physical time. **Capture frontier** reports whether the completed host state is currently capturable. Refusal with a pending native response or incomplete turn is intentional; it must preserve the pending work. Telemetry separates semantic step rate and latency percentiles from frame presentation. It is diagnostic evidence from this run, not a universal body limit.
+
+Enable **Live diagnostics** for optional contact reports and phase timings. The display refreshes at most four times per second; the saved report retains the most recent 360 step/frame samples. Native ticks/s counts actual completed native turns per elapsed wall second. Graphical FPS is reported separately. Observation timing includes the work of flattening and copying completed state.
+
+## Collision bench
+
+Open **Collision bench** from the workshop. Compare a fast circle and box against a one-pixel static wall, then compare a crossing moving target with a true near miss. Each **Single step** executes exactly one physical turn of 1/60 second. **Slow replay** displays five unchanged turns per wall second and stops after eight. Reset for another attempt. The faint shapes show the initial positions; lines connect completed positions and do not depict internal solver substeps.
+
+The result distinguishes changes in displacement from changes in velocity. A static-target CCD stop can limit displacement before the next contact solve changes velocity. The thin-wall observation also reports maximum measured penetration against its unchanged 0.25-pixel bound. An orange limitation remains a failed physical predicate even when the bench itself is functioning correctly. **Save observation** writes the bounded completed trajectory, actual engine/rendering identity and your note into the ordinary reports folder. These specimens make numerical boundaries visible; they do not establish universal CCD or physical owner acceptance.
 
 ## Mechanical reconstruction bench
 
@@ -68,13 +76,25 @@ def write_launchers(output, source, console):
     (output/'Open Ordinary Workbench.cmd').write_text(ordinary, encoding='utf-8', newline='\r\n')
     (output/'Open Compatibility Workbench.cmd').write_text(
         ordinary.replace('-Workbench %*', '-Workbench -Compatibility %*'), encoding='utf-8', newline='\r\n')
+    (output/'Open Collision Bench.cmd').write_text(
+        ordinary.replace('-Workbench %*', '-CollisionBench %*'), encoding='utf-8', newline='\r\n')
     artifact.write_launchers(output, source, console, 'res://rapier_synthesis.tscn')
     path = output/'Start Physics Workshop.ps1'
     script = path.read_text()
     script = script.replace('param([switch]$Smoke, [switch]$GraphicalSmoke)',
-                            'param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Workbench, [switch]$Compatibility)')
+                            'param([switch]$Smoke, [switch]$GraphicalSmoke, [switch]$Workbench, [switch]$Compatibility, [switch]$CollisionBench)')
     original = '    if ($Smoke) {\n'
-    branch = '''    if ($Workbench) {
+    branch = '''    if ($CollisionBench) {
+        if ($Smoke) {
+            if ($GraphicalSmoke) {
+                & $engine --audio-driver Dummy --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 --script res://tests/test_rapier_collision_bench.gd -- --rapier-production-owned
+            } else {
+                & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') --script res://tests/test_rapier_collision_bench.gd -- --rapier-production-owned
+            }
+        } else {
+            & $engine --audio-driver Dummy --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 'res://rapier_collision_bench.tscn' -- --rapier-production-owned
+        }
+    } elseif ($Workbench) {
         $ownerArguments = @()
         if (-not $Compatibility) { $ownerArguments = @('--rapier-production-owned') }
         if ($Smoke) {
@@ -151,7 +171,7 @@ def main():
     base = [str(output/console.name),'--headless','--audio-driver','Dummy','--path',str(output/'godot')]
     smoke = [retained.checked(base+['--editor','--quit'],smoke_dir/'import.log')]
     for label,script,marker,owned in application.CASES:
-        if label not in {'owned-contract','production-evaluator','native-application-points','semantic','evaluator','workbench-owned'}:
+        if label not in {'owned-contract','production-evaluator','collision-evaluator','native-application-points','semantic','evaluator','workbench-owned'}:
             continue
         command = base+['--script','res://tests/'+script]
         if owned: command += ['--','--rapier-production-owned']
@@ -169,7 +189,9 @@ def main():
                 ('ordinary-workbench-launcher',[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',
                     str(output/'Open Ordinary Workbench.cmd'),'-Smoke'],'RAPIER_PRODUCTION_WORKBENCH_TEST'),
                 ('compatibility-workbench-launcher',[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',
-                    str(output/'Open Compatibility Workbench.cmd'),'-Smoke'],'RAPIER_PRODUCTION_WORKBENCH_TEST')]
+                    str(output/'Open Compatibility Workbench.cmd'),'-Smoke'],'RAPIER_PRODUCTION_WORKBENCH_TEST'),
+                ('collision-bench-launcher',[os.environ.get('COMSPEC','cmd.exe'),'/d','/c',
+                    str(output/'Open Collision Bench.cmd'),'-Smoke'],'RAPIER_COLLISION_BENCH')]
     launcher_rows = []
     for label,command,marker in launches:
         row = qualify.execute(label,command,smoke_dir,600,marker)
