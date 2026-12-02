@@ -70,6 +70,110 @@ func _settled_other(parent: int) -> Dictionary:
 			return shard
 	return {}
 
+func _child_physical_snapshot(id: int) -> Dictionary:
+	var native: Dictionary = _shard(id)
+	var body: Dictionary = f.runtime().bridge.bodies.get(id,{})
+	if native.is_empty() or body.is_empty(): return {"valid":false,"reason":"native or installed child absent"}
+	var rid: RID = body.rid
+	if not rid.is_valid(): return {"valid":false,"reason":"child RID absent"}
+	var displayed: Dictionary = {}
+	for row: Dictionary in f.runtime().publication.get("shards",[]):
+		if int(row.get("id",0))==id: displayed=row
+	var pose: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var shapes: Array[int] = []
+	var installed_shapes: Array[int] = []
+	for index: int in range(PhysicsServer2D.body_get_shape_count(rid)):
+		shapes.append(PhysicsServer2D.body_get_shape(rid,index).get_id())
+	for shape: RID in body.shapes: installed_shapes.append(shape.get_id())
+	var mass: float = PhysicsServer2D.body_get_param(rid,PhysicsServer2D.BODY_PARAM_MASS)
+	var inertia: float = PhysicsServer2D.body_get_param(rid,PhysicsServer2D.BODY_PARAM_INERTIA)
+	var center: Vector2 = PhysicsServer2D.body_get_param(rid,PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)
+	var valid: bool = bool(native.get("has_body",false)) and bool(body.get("active",false)) \
+		and not shapes.is_empty() and shapes==installed_shapes and shapes.size()*4==native.rectangles.size() \
+		and PhysicsServer2D.body_get_space(rid)==f.runtime().bridge.space \
+		and PhysicsServer2D.body_get_mode(rid)==PhysicsServer2D.BODY_MODE_RIGID \
+		and PhysicsServer2D.body_get_collision_layer(rid)==1 and PhysicsServer2D.body_get_collision_mask(rid)==1 \
+		and body.body_generation==native.body_generation and body.generation==native.generation \
+		and body.geometry_revision==native.geometry_revision and native.applied_physics_revision==native.geometry_revision \
+		and body.geometry_digest==native.shape_digest \
+		and displayed.get("body_generation")==native.body_generation \
+		and displayed.get("geometry_revision")==native.geometry_revision \
+		and displayed.get("material_revision")==native.material_revision \
+		and displayed.get("pose_serial")==native.pose_serial \
+		and absf(mass-float(native.mass))<0.001 \
+		and center.distance_to(Vector2(float(native.com_x),float(native.com_y)))<0.001 \
+		and absf(inertia-float(native.inertia))<=maxf(0.001,float(native.inertia)*0.00001) \
+		and pose.origin.distance_to(Vector2(float(native.position_x),float(native.position_y)))<0.001 \
+		and absf(wrapf(pose.get_rotation()-float(native.rotation),-PI,PI))<0.0001
+	var velocity: Vector2 = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	return {"valid":valid,"id":id,"rid":rid.get_id(),"shape_rids":shapes,
+		"body_generation":native.body_generation,"geometry_revision":native.geometry_revision,
+		"material_revision":native.material_revision,"pose_serial":native.pose_serial,
+		"mass":mass,"inertia":inertia,"center_of_mass":[center.x,center.y],
+		"publication_sequence":f.runtime().publication.get("publication_sequence"),
+		"pose":[pose.origin.x,pose.origin.y,pose.get_rotation()],"velocity":[velocity.x,velocity.y],
+		"sleeping":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING)}
+
+func _continue_recovered_child(id: int) -> bool:
+	var before: Dictionary = _child_physical_snapshot(id)
+	if not f.expect(before.valid,"newly admitted child has exact enabled native and actual backend geometry"): return false
+	var rid: RID = f.runtime().bridge.bodies[id].rid
+	var shapes: Array[RID] = []
+	var transforms: Array[Transform2D] = []
+	for index: int in range(PhysicsServer2D.body_get_shape_count(rid)):
+		shapes.append(PhysicsServer2D.body_get_shape(rid,index))
+		transforms.append(PhysicsServer2D.body_get_shape_transform(rid,index))
+	# Deliberately remove the actual collider while paused. No callback or
+	# physical step occurs before restoring the same resource/transform list.
+	PhysicsServer2D.body_clear_shapes(rid)
+	var missing_collider: Dictionary = _child_physical_snapshot(id)
+	for index: int in range(shapes.size()):
+		PhysicsServer2D.body_add_shape(rid,shapes[index],transforms[index])
+	var restored: Dictionary = _child_physical_snapshot(id)
+	if not f.expect(not missing_collider.valid and missing_collider.shape_rids.is_empty() \
+		and restored.valid and restored.shape_rids==before.shape_rids and restored.rid==before.rid,
+		"real missing-collider negative is rejected and original child resources restore before any step"): return false
+	var before_tick: int = f.tick()
+	var before_intervals: int = f.runtime().physical_intervals
+	var before_steps: int = f.runtime().physical_steps
+	if not f.play() or not await f.advance(24,"recovered child continues through twenty-four genuine native intervals") \
+		or not await f.pause(): return false
+	var after: Dictionary = _child_physical_snapshot(id)
+	if not f.expect(after.valid and after.rid==before.rid and after.shape_rids==before.shape_rids \
+		and after.body_generation==before.body_generation and after.geometry_revision==before.geometry_revision \
+		and after.material_revision==before.material_revision and int(after.pose_serial)>int(before.pose_serial) \
+		and int(after.publication_sequence)>int(before.publication_sequence),
+		"same recovered child collider survives with newer acknowledged native pose and displayed publication"): return false
+	f.expect(f.tick()>=before_tick+24 and f.runtime().physical_intervals>=before_intervals+24 \
+		and f.runtime().physical_steps>before_steps and f.runtime().held_reason.is_empty() \
+		and f.body_count()==16 and f.material_count(7)==1088,
+		"post-return native and physical clocks advance without a hold or inventory change")
+	var query := PhysicsTestMotionParameters2D.new()
+	query.from=PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	query.motion=Vector2(0,0.1)
+	query.margin=0.001
+	query.recovery_as_collision=true
+	var contact := PhysicsTestMotionResult2D.new()
+	var hit: bool = PhysicsServer2D.body_test_motion(rid,query,contact)
+	var kind: String = "none"
+	if hit:
+		for terrain: Dictionary in f.runtime().bridge.terrain.values():
+			if terrain.rid==contact.get_collider_rid(): kind="terrain"
+		for other: Dictionary in f.runtime().bridge.bodies.values():
+			if other.rid!=rid and other.rid==contact.get_collider_rid(): kind="coherent body"
+	var distance: float = Vector2(before.pose[0],before.pose[1]).distance_to(Vector2(after.pose[0],after.pose[1]))
+	var angle: float = absf(wrapf(float(after.pose[2])-float(before.pose[2]),-PI,PI))
+	var moved: bool = distance>0.01 or angle>0.0001
+	var supported: bool = hit and kind!="none" and contact.get_collision_normal().y < -0.5
+	f.expect(moved or supported,"continued recovered child has observed motion or actual supported stationary contact")
+	evidence.post_return_motion={"before":before,"after":after,"missing_collider_control":missing_collider,
+		"restored":restored,"native_intervals":f.tick()-before_tick,
+		"physical_intervals":f.runtime().physical_intervals-before_intervals,"physical_steps":f.runtime().physical_steps-before_steps,
+		"distance":distance,"angle_change":angle,"observed_motion":moved,"supported_contact":supported,
+		"contact_kind":kind,"contact_normal":contact.get_collision_normal() if hit else Vector2.ZERO,
+		"scope":"actual continued integration; an already settled child is not forced to move"}
+	return f.failures.is_empty()
+
 func _install_saturated_start() -> bool:
 	if not await f.pause(): return false
 	var authored: Dictionary = Setup.fresh(PackedInt32Array(f.bench.applied.liquid_policy),Vector2i(512,512))
@@ -262,6 +366,9 @@ func _run() -> void:
 		"reabsorption and delayed fragmentation preserve every surviving Wood cell")
 	evidence.recovered = {"body_count":f.body_count(),"parent":_shard(parent_id).duplicate(true),
 		"child":child.duplicate(true),"material_count":f.material_count(7)}
+	if not await _continue_recovered_child(int(child.id)):
+		await _finish()
+		return
 	await f.validate_quantity_ledger()
 	if not f.failures.is_empty():
 		await _finish()
