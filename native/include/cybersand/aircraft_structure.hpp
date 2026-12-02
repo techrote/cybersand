@@ -4,6 +4,7 @@
 #include "cybersand/material_rules.hpp"
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -97,6 +98,7 @@ struct State {
     double released_mass = 0, detached_mass = 0, converted_mass_delta = 0;
     SupportTopology support;
 };
+struct FragmentStamp { std::uint64_t generation = 0, revision = 0, signature = 0; };
 
 class Structure final {
 public:
@@ -107,6 +109,38 @@ public:
     [[nodiscard]] std::uint64_t geometry_rebuilds() const noexcept { return geometry_rebuilds_; }
     [[nodiscard]] double last_update_microseconds() const noexcept { return last_update_us_; }
     [[nodiscard]] double initial_mass() const noexcept { return original_mass_; }
+    // Content identity detects stale transactions; it is not a security
+    // primitive. Canonical integer-byte order avoids host endianness.
+    [[nodiscard]] std::uint64_t signature() const noexcept {
+        std::uint64_t hash = 14695981039346656037ULL;
+        const auto add = [&](std::uint64_t value) {
+            for (unsigned byte = 0; byte < 8; ++byte) { hash ^= (value >> (byte*8)) & 255U; hash *= 1099511628211ULL; }
+        };
+        add(configured_); add(state_.version); add(state_.width); add(state_.height);
+        add(std::bit_cast<std::uint64_t>(state_.mass_scale)); add(state_.revision); add(state_.next_serial);
+        add(state_.released_cells); add(state_.detached_cells); add(state_.converted_void_cells);
+        add(std::bit_cast<std::uint64_t>(state_.released_mass)); add(std::bit_cast<std::uint64_t>(state_.detached_mass));
+        add(std::bit_cast<std::uint64_t>(state_.converted_mass_delta));
+        for (const auto* bytes : {&state_.cells, &state_.original_cells, &state_.support.roles}) {
+            add(bytes->size()); for (const auto value : *bytes) add(value);
+        }
+        for (const auto* values : {&state_.support.bindings, &state_.support.anchors}) {
+            add(values->size()); for (const auto value : *values) add(value);
+        }
+        add(state_.regions.size());
+        for (const auto& region : state_.regions) {
+            add(region.id.size()); for (const unsigned char value : region.id) add(value);
+            add(static_cast<std::uint8_t>(region.kind)); add(region.bounds.x); add(region.bounds.y);
+            add(region.bounds.width); add(region.bounds.height); add(region.authored_cells); add(region.root); add(region.linkage);
+        }
+        add(state_.pending.size());
+        for (const auto& parcel : state_.pending) { add(parcel.serial); add(parcel.index); add(static_cast<std::uint8_t>(parcel.material)); }
+        return hash;
+    }
+    [[nodiscard]] FragmentStamp fragment_stamp(std::uint64_t generation) const noexcept {
+        return configured_ && generation > 0 && generation <= kMaximumSerial ?
+            FragmentStamp{generation, state_.revision, signature()} : FragmentStamp{};
+    }
     [[nodiscard]] std::uint32_t initial_cells() const noexcept { return original_count_; }
     [[nodiscard]] double pending_mass() const noexcept {
         double total = 0;
@@ -210,6 +244,29 @@ public:
         });
     }
 
+    // An impact adapter supplies a bounded local removal budget derived from
+    // an observed contact. This is explicit game damage, not a fracture law.
+    // Nearest-cell selection is deterministic, followed by one ordinary
+    // ownership/geometry transaction that retains every removed native cell.
+    Result damage_disc(Point point, double radius, std::size_t maximum_cells,
+                       std::uint64_t expected_revision, std::uint64_t expected_signature) {
+        if (!configured_ || !finite(point) || !std::isfinite(radius) || radius < 0 || radius > 16 ||
+            maximum_cells < 1 || maximum_cells > 64) return refuse("invalid_bounded_damage");
+        if (expected_revision != state_.revision || expected_signature != signature()) return refuse("stale_damage_source");
+        std::vector<std::pair<double,std::uint16_t>> candidates;
+        for (std::size_t i = 0; i < state_.cells.size(); ++i) if (state_.cells[i]) {
+            const double dx = double(i % state_.width) + .5 - point.x;
+            const double dy = double(i / state_.width) + .5 - point.y;
+            const double distance = dx*dx + dy*dy;
+            if (distance <= radius*radius) candidates.emplace_back(distance,static_cast<std::uint16_t>(i));
+        }
+        std::sort(candidates.begin(),candidates.end());
+        if (candidates.size() > maximum_cells) candidates.resize(maximum_cells);
+        std::vector<std::uint8_t> selected(state_.cells.size(),0);
+        for (const auto& candidate : candidates) selected[candidate.second]=1;
+        return remove_matching([&](int x, int y) { return selected[std::size_t(y)*state_.width+x] != 0; });
+    }
+
     // Only existing native pair reactions that preserve the source are
     // admitted. A consuming source needs an atomic two-owner World transfer.
     // No substitute combustion/temperature law is implemented here.
@@ -277,6 +334,12 @@ public:
 
     // Reserve physical capacity first; retain returned owners until admission.
     // Tiny/capped components remain source-owned with their exact collision.
+    std::vector<Structure> extract_fragments_reserved(FragmentStamp stamp, std::uint64_t current_generation,
+        std::size_t maximum, std::size_t minimum_cells = 4) {
+        if (!configured_ || !current_generation || current_generation > kMaximumSerial ||
+            stamp.generation != current_generation || stamp.revision != state_.revision || stamp.signature != signature()) return {};
+        return extract_fragments(maximum,minimum_cells);
+    }
     std::vector<Structure> extract_fragments(std::size_t maximum, std::size_t minimum_cells = 4) {
         std::vector<Structure> fragments;
         if (!configured_ || maximum > kMaximumFragments || minimum_cells == 0 ||

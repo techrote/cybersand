@@ -73,7 +73,7 @@ func mechanical_state() -> Dictionary:
 	# revision changes and never scanned by the flight force calculation.
 	_refresh()
 	var result: Dictionary = {}
-	for key: String in ["configured", "revision", "mass", "center_of_mass", "inertia",
+	for key: String in ["configured", "revision", "signature", "mass", "center_of_mass", "inertia",
 		"occupied_cells", "initial_cells", "occupancy_fraction", "component_count",
 		"aerodynamic_surfaces", "propulsion_fraction", "compartments",
 		"pending_material_cells", "pending_material_mass", "detached_material_mass",
@@ -103,6 +103,16 @@ func remove_disc(center_cell: Vector2, radius: float) -> Dictionary:
 	if _native == null:
 		return _unconfigured()
 	return _native.call("remove_disc", center_cell, radius)
+
+
+func damage_disc(center_cell: Vector2, radius: float, maximum_cells: int,
+		expected_revision: int = -1, expected_signature: String = "") -> Dictionary:
+	if _native == null: return _unconfigured()
+	if not _native.has_method(&"damage_disc"):
+		return {"accepted":false,"reason":"native_bounded_damage_unavailable"}
+	if expected_revision<0: expected_revision = revision()
+	if expected_signature.is_empty(): expected_signature = str(snapshot().get("signature",""))
+	return _native.call("damage_disc",center_cell,radius,maximum_cells,expected_revision,expected_signature)
 
 
 func react_contact(cell: Vector2i, environmental_material: int, probability_roll: int) -> Dictionary:
@@ -150,6 +160,28 @@ func extract_fragments(maximum: int, minimum_cells: int = 4) -> Array:
 		adapter._native = handle
 		result.append(adapter)
 	return result
+
+
+func prepare_fragments(generation: int, maximum: int, minimum_cells: int = 4) -> Dictionary:
+	if _native == null: return _unconfigured()
+	if not _native.has_method(&"prepare_fragments"):
+		return {"accepted":false,"reason":"native_fragment_reservation_unavailable"}
+	return _native.call("prepare_fragments",generation,maximum,minimum_cells)
+
+
+func adopt_fragments(plan: Dictionary, generation: int) -> Dictionary:
+	if _native == null: return _unconfigured()
+	if not _native.has_method(&"adopt_fragments"):
+		return {"accepted":false,"reason":"native_fragment_reservation_unavailable"}
+	var receipt: Dictionary = _native.call("adopt_fragments",plan,generation)
+	if not bool(receipt.get("accepted",false)): return receipt
+	var owners: Array = []
+	for handle: RefCounted in receipt.get("fragments",[]):
+		var adapter: RefCounted = get_script().new()
+		adapter._native = handle
+		owners.append(adapter)
+	receipt.fragments = owners
+	return receipt
 
 
 func _refresh() -> void:

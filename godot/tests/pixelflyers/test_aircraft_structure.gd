@@ -221,6 +221,54 @@ func test_native_support_topology() -> void:
 			absf(float(material.snapshot().mass_balance_error))<0.000001,"native fragment and parent ledgers remain balanced")
 	metrics["native_support_topology"] = {"catalogue_count":Aircraft.ids().size(),"linkage_cut_cells":1,"spar_cut_cells":1,"spar_cut_supported_cells":tail.supported_cells,"spar_cut_authored_cells":tail.authored_cells}
 
+func test_reserved_breakup_and_damage() -> void:
+	var state: Dictionary = Aircraft.initial_state("pxf_kestrel")
+	if state.is_empty(): return
+	var material: RefCounted = Structure.new()
+	expect(material.restore(state.structure).accepted and material.remove_rect(Rect2i(36,11,1,4)).accepted,
+		"reserve native engine fragment after actual seam cut")
+	var before: Dictionary = material.export_state()
+	var source: Dictionary = material.snapshot()
+	var plan: Dictionary = material.prepare_fragments(37,1,4)
+	expect(bool(plan.get("accepted",false)) and plan.fragment_states.size()==1,"native reserves one copied fragment state")
+	expect(material.export_state()==before,"preparation leaves actual parent matter and ledger untouched")
+	expect(plan.revision==source.revision and plan.signature==source.signature and plan.generation==37,
+		"plan binds host generation, native revision and exact source signature")
+	var staged_parent: RefCounted = Structure.new()
+	var staged_child: RefCounted = Structure.new()
+	expect(staged_parent.restore(plan.parent_state).accepted and staged_child.restore(plan.fragment_states[0]).accepted,
+		"physical owner can validate exact planned parent and child geometry before adoption")
+	expect(Aircraft.mechanical_admission_error(staged_child.snapshot(),{
+		"valid":true,"mass":staged_child.snapshot().mass,"center_of_mass":staged_child.snapshot().center_of_mass,
+		"inertia":staged_child.snapshot().inertia}).is_empty(),"planned fragment satisfies actual mass/collider admission")
+	expect(not material.adopt_fragments(plan,38).accepted and material.export_state()==before,
+		"replacement host generation cannot adopt old material reservation")
+	var modified: Dictionary = plan.duplicate(true)
+	modified.fragment_states[0].mass_scale *= 2.0
+	expect(not material.adopt_fragments(modified,37).accepted and material.export_state()==before,
+		"modified physically inspected child bytes refuse atomically")
+	modified = plan.duplicate(true)
+	modified.parent_state.cells[12*48+24] = 0
+	expect(not material.adopt_fragments(modified,37).accepted and material.export_state()==before,
+		"modified retained parent candidate refuses atomically")
+	var accepted: Dictionary = material.adopt_fragments(plan,37)
+	expect(accepted.accepted and accepted.fragments.size()==1,"matching reserved breakup adopts one child owner")
+	if not bool(accepted.get("accepted",false)) or accepted.fragments.size()!=1: return
+	var child: RefCounted = accepted.fragments[0]
+	expect(material.export_state()==plan.parent_state and child.export_state()==plan.fragment_states[0],
+		"adopted material matches prevalidated candidates exactly")
+	expect(not material.adopt_fragments(plan,37).accepted,"committed reservation cannot replay")
+	var child_before: Dictionary = child.snapshot()
+	var impact: Dictionary = child.damage_disc(Vector2(40.5,12.5),1.5,2,child_before.revision,child_before.signature)
+	expect(impact.accepted and impact.changed_cells==2,"child accepts bounded actual second-impact damage")
+	expect(child.snapshot().occupied_cells==child_before.occupied_cells-2 and child.pending_parcels(64).size()==2,
+		"second-impact material remains in the child's explicit native outbox")
+	expect(not child.damage_disc(Vector2(40.5,12.5),1.5,2,child_before.revision,child_before.signature).accepted,
+		"stale contact cannot reapply after structural revision changes")
+	expect(absf(float(child.snapshot().mass_balance_error))<0.000001,"second-impact child ledger remains balanced")
+	metrics["reserved_breakup"] = {"generation":37,"children":1,"second_impact_cells":2,"source_signature":source.signature}
+
+
 func test_fragment_momentum() -> void:
 	var structure: RefCounted = fixture()
 	expect(structure.remove_rect(Rect2i(10, 0, 1, 20)).accepted, "cut structural connection")
@@ -334,6 +382,7 @@ func run() -> void:
 	root.add_child(host)
 	test_value_lifecycle()
 	test_native_support_topology()
+	test_reserved_breakup_and_damage()
 	test_actual_physics()
 	test_fragment_momentum()
 	test_material_flight_consequence()

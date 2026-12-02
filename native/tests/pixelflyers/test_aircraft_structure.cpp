@@ -263,6 +263,64 @@ void authored_support_and_functional_loss() {
         "legacy configure and restore retain original occupancy contract");
 }
 
+void source_bound_damage_and_breakup() {
+    auto body=supported_fixture();
+    Structure reconstructed;
+    require(reconstructed.restore(body.state()).accepted && reconstructed.signature()==body.signature(),
+        "content signature survives semantic reconstruction");
+    const auto initial=body.state(); const auto initial_hash=body.signature();
+    require(body.damage_disc({5.5,4.5},1.,1,body.revision()-1,body.signature()).reason=="stale_damage_source",
+        "stale structural revision cannot apply impact damage");
+    require(body.damage_disc({5.5,4.5},1.,1,body.revision(),body.signature()^1U).reason=="stale_damage_source",
+        "wrong source signature cannot apply impact damage");
+    require(!body.damage_disc({5.5,4.5},1.,65,body.revision(),body.signature()).accepted &&
+        !body.damage_disc({5.5,4.5},17.,1,body.revision(),body.signature()).accepted &&
+        !body.damage_disc({std::numeric_limits<double>::quiet_NaN(),4.5},1.,1,body.revision(),body.signature()).accepted,
+        "bounded contact damage rejects invalid input and excess work");
+    require(body.signature()==initial_hash && body.state().cells==initial.cells,"refused impacts preserve source and custody");
+    auto changed=body.damage_disc({5.5,4.5},1.,1,body.revision(),body.signature());
+    require(changed.accepted && changed.changed_cells==1 && body.state().cells[4*12+5]==0,
+        "bounded impact removes nearest actual native cell only");
+    require(body.geometry().regions[0].area_fraction==1. && body.geometry().regions[0].supported_fraction==0.,
+        "actual bounded spar impact changes support while surface remains present");
+    require(body.signature()!=initial_hash && body.state().pending.size()==1,"impact advances content identity and retains parcel");
+    check_exact(body);
+    require(body.restore(initial).accepted && body.remove_rect({7,1,1,6}).accepted,"prepare coherent engine breakup");
+    const auto stamp=body.fragment_stamp(17); const auto source_hash=body.signature();
+    require(body.fragment_stamp(0).generation==0,"unowned generation cannot reserve native breakup");
+    require(body.extract_fragments_reserved(stamp,18,1,4).empty() && body.signature()==source_hash,
+        "replacement generation refuses old fragment reservation");
+    auto wrong=stamp; ++wrong.revision;
+    require(body.extract_fragments_reserved(wrong,17,1,4).empty() && body.signature()==source_hash,
+        "stale revision refuses native breakup");
+    wrong=stamp; wrong.signature^=1U;
+    require(body.extract_fragments_reserved(wrong,17,1,4).empty() && body.signature()==source_hash,
+        "modified content signature refuses native breakup");
+    require(body.extract_fragments_reserved(stamp,17,0,4).empty() && body.signature()==source_hash,
+        "refused physical capacity cannot detach material");
+    auto altered=body.state(); altered.mass_scale*=1.5;
+    require(reconstructed.restore(altered).accepted && reconstructed.revision()==stamp.revision && reconstructed.signature()!=stamp.signature,
+        "equal revision with different physical source does not alias");
+    require(reconstructed.extract_fragments_reserved(stamp,17,1,4).empty(),"same-revision different-source reservation refuses");
+    auto children=body.extract_fragments_reserved(stamp,17,1,4);
+    require(children.size()==1 && body.signature()!=source_hash,"matching source-bound native breakup commits");
+    check_exact(body); check_exact(children[0]);
+    require(body.extract_fragments_reserved(stamp,17,1,4).empty(),"old breakup reservation cannot replay after adoption");
+    require(children[0].damage_disc({9.5,3.5},2.,2,children[0].revision(),children[0].signature()).changed_cells==2,
+        "moving child owner remains eligible for bounded second-impact material damage");
+    check_exact(children[0]);
+    auto damage=initial;
+    require(body.restore(damage).accepted,"restore local impact endurance fixture");
+    std::size_t removed=0;
+    for (int i=0;i<25;++i) {
+        const auto result=body.damage_disc({6,4},16.,3,body.revision(),body.signature());
+        require(result.accepted && result.changed_cells<=3,"every repeated impact obeys finite cell budget");
+        removed+=result.changed_cells; check_exact(body);
+    }
+    require(removed==60 && body.geometry().occupied_cells==0 && body.state().pending.size()==60,
+        "complete local erosion retains every cell until acknowledged native return");
+}
+
 void malformed_and_random_edits() {
     auto cells = blank(48, 20); fill(cells, 48, {4, 6, 40, 8}, Material::AluminiumPanel);
     Structure body;
@@ -298,7 +356,7 @@ void malformed_and_random_edits() {
 
 int main() {
     try {
-        exact_mass_properties(); mass_and_surface_changes(); connectivity_and_capacity(); compartment_and_native_reactions(); cached_contacts_and_preview(); authored_support_and_functional_loss(); malformed_and_random_edits();
+        exact_mass_properties(); mass_and_surface_changes(); connectivity_and_capacity(); compartment_and_native_reactions(); cached_contacts_and_preview(); authored_support_and_functional_loss(); source_bound_damage_and_breakup(); malformed_and_random_edits();
         std::cout << "{\"suite\":\"aircraft_structure\",\"passed\":true,\"assertions\":" << checks << "}\n";
         return 0;
     } catch (const std::exception& error) {

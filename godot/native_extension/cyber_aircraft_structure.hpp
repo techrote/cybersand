@@ -62,6 +62,13 @@ public:
     Dictionary remove_disc(Vector2 center, double radius) {
         return receipt(owner_.remove_disc({center.x, center.y}, radius));
     }
+    Dictionary damage_disc(Vector2 center, double radius, std::int64_t maximum_cells,
+        std::int64_t expected_revision, const String& expected_signature) {
+        if (maximum_cells < 1 || maximum_cells > 64 || expected_revision < 1 ||
+            expected_signature != String::num_uint64(owner_.signature(),16).lpad(16,"0")) return refusal("stale_or_invalid_damage_source");
+        return receipt(owner_.damage_disc({center.x,center.y},radius,static_cast<std::size_t>(maximum_cells),
+            static_cast<std::uint64_t>(expected_revision),owner_.signature()));
+    }
     Dictionary react_contact(Vector2i cell, std::int64_t source, std::int64_t roll) {
         if (source < 0 || source > 255 || roll < 0 || roll > 255) return refusal("invalid_contact");
         return receipt(owner_.react_contact(cell.x, cell.y, static_cast<cybersand::Material>(source),
@@ -113,6 +120,52 @@ public:
         }
         return result;
     }
+    Dictionary prepare_fragments(std::int64_t generation, std::int64_t maximum, std::int64_t minimum_cells) const {
+        if (!owner_.configured() || generation < 1 || generation > static_cast<std::int64_t>(cybersand::aircraft::kMaximumSerial) ||
+            maximum < 0 || maximum > 8 || minimum_cells < 1 || minimum_cells > 4096) return refusal("invalid_fragment_reservation");
+        Ref<CyberAircraftStructure> staged; staged.instantiate(); staged->owner_ = owner_;
+        const Array children = staged->extract_fragments(maximum,minimum_cells);
+        Array states;
+        for (std::int64_t i=0; i<children.size(); ++i) {
+            const Ref<CyberAircraftStructure> child = children[i];
+            states.append(child->export_state());
+        }
+        Dictionary result;
+        result["accepted"] = true; result["version"] = 1;
+        result["generation"] = generation; result["revision"] = static_cast<std::int64_t>(owner_.revision());
+        result["signature"] = String::num_uint64(owner_.signature(),16).lpad(16,"0");
+        result["maximum"] = maximum; result["minimum_cells"] = minimum_cells;
+        result["parent_state"] = staged->export_state(); result["fragment_states"] = states;
+        return result;
+    }
+    Dictionary adopt_fragments(const Dictionary& plan, std::int64_t current_generation) {
+        std::int64_t maximum=0, minimum=0, generation=0;
+        if (!integer(plan.get("maximum",Variant()),0,8,maximum) ||
+            !integer(plan.get("minimum_cells",Variant()),1,4096,minimum) ||
+            !integer(plan.get("generation",Variant()),1,cybersand::aircraft::kMaximumSerial,generation) ||
+            generation != current_generation) return refusal("stale_fragment_generation");
+        // The complete freshly derived plan is compared, including every
+        // candidate parent/child material byte. A caller may inspect copies for
+        // physical admission, but editing one cannot change what gets adopted.
+        const Dictionary expected = prepare_fragments(generation,maximum,minimum);
+        if (!bool(expected.get("accepted",false)) || !expected.recursive_equal(plan,0))
+            return refusal("stale_or_modified_fragment_plan");
+        Core candidate = owner_;
+        auto fragments = candidate.extract_fragments_reserved(owner_.fragment_stamp(generation),generation,
+            static_cast<std::size_t>(maximum),static_cast<std::size_t>(minimum));
+        const Array planned = expected["fragment_states"];
+        if (fragments.size() != static_cast<std::size_t>(planned.size())) return refusal("fragment_preparation_changed");
+        Array handles;
+        for (auto& fragment : fragments) {
+            Ref<CyberAircraftStructure> handle; handle.instantiate(); handle->owner_=std::move(fragment);
+            handles.append(handle);
+        }
+        owner_ = std::move(candidate);
+        Dictionary result; result["accepted"]=true; result["fragments"]=handles;
+        result["revision"]=static_cast<std::int64_t>(owner_.revision());
+        result["signature"]=String::num_uint64(owner_.signature(),16).lpad(16,"0");
+        return result;
+    }
     Array pending_parcels(std::int64_t maximum) const {
         Array answer;
         if (!owner_.configured() || maximum < 0 || maximum > static_cast<std::int64_t>(cybersand::aircraft::kMaximumPending)) return answer;
@@ -138,6 +191,7 @@ public:
         const auto& state = owner_.state();
         const auto& geometry = owner_.geometry();
         answer["revision"] = static_cast<std::int64_t>(state.revision);
+        answer["signature"] = String::num_uint64(owner_.signature(),16).lpad(16,"0");
         answer["size"] = Vector2i(state.width, state.height);
         answer["cells"] = bytes(state.cells);
         answer["mass"] = geometry.mass;
@@ -335,12 +389,15 @@ protected:
         ClassDB::bind_method(D_METHOD("restore_state", "state"), &CyberAircraftStructure::restore_state);
         ClassDB::bind_method(D_METHOD("remove_rect", "rect"), &CyberAircraftStructure::remove_rect);
         ClassDB::bind_method(D_METHOD("remove_disc", "center", "radius"), &CyberAircraftStructure::remove_disc);
+        ClassDB::bind_method(D_METHOD("damage_disc", "center", "radius", "maximum_cells", "expected_revision", "expected_signature"), &CyberAircraftStructure::damage_disc);
         ClassDB::bind_method(D_METHOD("react_contact", "cell", "material", "roll"), &CyberAircraftStructure::react_contact);
         ClassDB::bind_method(D_METHOD("preview_contact", "cell", "material", "roll"), &CyberAircraftStructure::preview_contact);
         ClassDB::bind_method(D_METHOD("contact_candidates", "maximum", "cursor"), &CyberAircraftStructure::contact_candidates);
         ClassDB::bind_method(D_METHOD("pending_parcels", "maximum"), &CyberAircraftStructure::pending_parcels);
         ClassDB::bind_method(D_METHOD("acknowledge_materials", "serials"), &CyberAircraftStructure::acknowledge_materials);
         ClassDB::bind_method(D_METHOD("extract_fragments", "maximum", "minimum_cells"), &CyberAircraftStructure::extract_fragments);
+        ClassDB::bind_method(D_METHOD("prepare_fragments", "generation", "maximum", "minimum_cells"), &CyberAircraftStructure::prepare_fragments);
+        ClassDB::bind_method(D_METHOD("adopt_fragments", "plan", "generation"), &CyberAircraftStructure::adopt_fragments);
     }
 private:
     static std::uint16_t support_index(std::int64_t value) {

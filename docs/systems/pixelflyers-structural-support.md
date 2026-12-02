@@ -73,6 +73,34 @@ components remain owned and collision represented, but no longer contribute
 parent supported lift or functional propulsion. Existing body and proxy capacity,
 preparation, native World placement and ownership contracts still apply.
 
+## Reserved breakup and contact damage
+
+`prepare_fragments(generation, maximum, minimum_cells)` derives copied candidate
+parent/child states without mutating the live owner. The host must reserve its
+body/shape resources and validate those exact candidate material geometries before
+calling `adopt_fragments(plan, current_generation)`. Adoption compares the complete
+freshly recomputed plan, including candidate state bytes, generation, revision and
+source signature. Modified candidates, replacement generations and stale/replayed
+plans refuse with live ownership unchanged. Successful adoption returns exclusive
+native child owners. Empty or capacity-limited selections leave unselected matter
+with the parent. The original extraction API remains available for legacy callers;
+ordinary Aerogenesis II integration uses the reserved seam.
+
+The source signature covers material, original roster, mass scale, region/support
+metadata, revision and every custody counter/parcel. It is a deterministic stale
+transaction check, not a security guarantee. The physical generation remains
+host-owned and is not stored as opaque physics state in the native structure.
+
+`damage_disc` admits a finite nearest-cell removal event: at most 64 cells within
+radius 16, bound to the observed revision and source signature. The host derives
+the event's point and budget from actual admitted contact observations. Native
+selection and removal are deterministic and atomic under existing geometry and
+outbox limits. Removed matter remains explicitly owned. This is an authored game
+damage operator, not calibrated fracture, fatigue or a claim that solver impulse
+is conserved by the cellular representation. Child owners remain eligible for
+subsequent admitted impacts. Body retirement, repeated fragments, physical contact
+and acknowledged native placement remain ordinary host responsibilities.
+
 ## Capacity and limitations
 
 The existing 4,096-cell, 64-cell-side, 16-region, 128-rectangle and eight-fragment
