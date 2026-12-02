@@ -82,3 +82,93 @@ This first receipt establishes scoped Linux development correctness. Combined
 candidate, ordinary native/material suites, current-source Windows/MSVC execution,
 matched production performance and owner acceptance remain separate gates. The
 original failed botanical campaigns remain unchanged in the predecessor report.
+
+## Optional phase and work profile
+
+`make build/megaflora_work_profile` builds the existing scale workload with
+`CYBERSAND_NATIVE_WORK_PROFILE`. Ordinary native builds contain none of these
+fields, timers or counters. This standalone diagnostic appends `work_` columns
+to the unchanged per-tick CSV and declares the extra work in its measurement
+contract. Every translation unit sharing `TickStats` must use the same define;
+this is not a runtime or ordinary Workbench setting.
+
+The profile separates tick entry, epoch clearing, queued events and ballistic
+Water, pressure preparation, bulk Wave, active-core gathering, job preparation,
+phase execution/barriers, effect merging and tick finish. Epoch/event/pressure/
+Wave intervals are nested inside entry and must not be added to it again.
+The remaining difference from the external native timer includes function and
+clock overhead, completion bookkeeping, and optional post-tick settled-discovery
+or pressure-certificate work. The profile does not claim complete CPU accounting.
+
+Job-local counters report scanned cells and botanical kernel admissions; the
+coordinator reduces these at the existing barriers. A scan count includes cells
+rejected by epoch or material activity checks. Botanical admissions include
+sources subsequently rejected by an obstacle mask. Epoch counters distinguish
+cell arrays actually cleared from certified chunks skipped; metadata counters
+name chunk visits in the two entry loops and finish loop. No scan is added merely
+to count population. The separate optional botanical census owns planner,
+proposal, nutrient and structural events.
+
+Execution times include dispatch and waiting. Per-job elapsed sums overlap when
+workers run concurrently, and are neither elapsed tick time nor measured CPU
+utilization. `job_max_ns` identifies the longest observed individual job; it does
+not assign work to particular workers. Existing `observed_workers` continues to
+report actual pool participation. No hardware cache, branch or bandwidth counters
+were available from this instrumentation.
+
+The diagnostic adds 176 bytes to each `TickStats` on this GCC platform, including
+its fixed four-phase array. With the unchanged scale reserve of 8,192 results,
+that is 1,441,792 additional reserved bytes, already included by native owned
+storage estimates. It adds no persistent cell bytes, unbounded event stream,
+allocation during scanning or worker-shared counter increments.
+
+`make native-work-profile-test` checks accounting over quiet wraps, ordinary
+edits, active mixed botanical/material work, one/four workers and serial mode.
+The local build passed 19,603 assertions. The existing eleven 1,024-tick epoch
+trajectories also passed 15,924 assertions with instrumentation enabled, producing
+the same complete output SHA256 as the unchanged control. These are semantic
+checks, not tests of a minimum clock duration.
+
+### Development profile and measured diagnostic cost
+
+The [source/binary receipt](evidence/performance-native/native-profile-first.json)
+and [complete compressed raw file map](evidence/performance-native/native-profile-runs.json.gz)
+retain the exact recipes, per-tick CSVs, snapshots, summaries, compile inputs and
+process outputs. This profile uses B1 plus the original #862 botanical kernel,
+not the later combined botanical optimisations. It ran on the same shared Linux
+AMD EPYC host as the exploratory activity-table measurements; other development
+work was present. One-worker observations used CPU 8, and the four-worker
+observation allowed CPUs 0–7. These are causal diagnostics, not a hosted acceptance
+campaign or a qualified worker speedup claim.
+
+| Full diagnostic workload | Native seconds | Scan cells | Botanical admissions | Execution / native time |
+| --- | ---: | ---: | ---: | ---: |
+| Fungal 512×512, 8,192 ticks, one worker, profile repeat 1 | 3.3094 | 68,722,688 | 8,595,461 | 96.72% |
+| Fungal 512×512, 8,192 ticks, one worker, profile repeat 2 | 3.1886 | 68,722,688 | 8,595,461 | 97.06% |
+| Retained forest 2048×1024, 2,048 ticks, one worker | 55.4261 | 690,987,008 | 109,677,361 | 98.65% |
+| Same retained forest, four workers | 20.3351 | 690,987,008 | 109,677,361 | 96.18% |
+
+The two forest executions have identical content hash, 111,266,935 visits,
+2,945,823 reported changed updates and 94,437 final botanical cells. The fungal
+ABBA observation retained all 8,192 ticks, 8,614,610 visits, 233,839 changed
+updates, 8,323 final botanical cells and identical content hash in both builds.
+Full trajectory equivalence comes from the independent fixture, not those totals.
+
+The fungal plain/profile/profile/plain native totals were 3.6392, 3.3094, 3.1886
+and 2.9577 seconds. Their broad overlap does not establish a reliable active-work
+instrumentation overhead. The raw receipt separately reports active and rest
+cost; the timer overhead is material when the underlying tick is already nearly
+idle. Production timing must continue to use the ordinary diagnostics-off build.
+The concentrated execution share supports continued local kernel/read reduction:
+metadata sorting or parallel orchestration alone cannot explain most active
+botanical cost in these samples.
+
+## Retained activity-classification experiment
+
+The separate [research packet](../../../tools/megaflora_performance/experiments/native-activity/README.md)
+retains the unapplied compact activity-table patch, exhaustive predicate oracle,
+full matched-work exploratory receipts and the adverse **88.365%** one-worker
+heavy-growth retention observation. All 36,306,944 predicate comparisons passed,
+but timing results were inconsistent across interleaved runs. The classifier is
+not selected into the ordinary candidate; exact predicates alone are insufficient
+performance justification. No threshold or workload was changed to select it.

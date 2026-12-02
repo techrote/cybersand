@@ -32,6 +32,20 @@
 namespace cybersand {
 namespace {
 
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+using NativeProfileClock = std::chrono::steady_clock;
+[[nodiscard]] std::uint64_t native_profile_elapsed(NativeProfileClock::time_point started) noexcept {
+    return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        NativeProfileClock::now() - started).count());
+}
+struct NativePhaseTimer {
+    std::uint64_t& total;
+    NativeProfileClock::time_point started = NativeProfileClock::now();
+    explicit NativePhaseTimer(std::uint64_t& destination) noexcept : total(destination) {}
+    ~NativePhaseTimer() { total += native_profile_elapsed(started); }
+};
+#endif
+
 std::uint16_t quantity_kernel_rule(RuleKernel kernel) noexcept;
 std::uint64_t allocate_material_audition_world_id();
 
@@ -4457,10 +4471,16 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 }
 
 void World::begin_tick(TickStats& stats) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativePhaseTimer begin_timer(stats.native_work.begin_ns);
+#endif
     ++tick_index_;
     update_epoch_ = static_cast<std::uint8_t>(update_epoch_ + 1U);
     const bool epoch_wrapped = update_epoch_ == 0;
     if (epoch_wrapped) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer epoch_timer(stats.native_work.epoch_clear_ns);
+#endif
         for (auto& [coord, chunk] : chunks_) {
             (void)coord;
             // A chunk that has stayed untouched since its last full reset is
@@ -4469,7 +4489,14 @@ void World::begin_tick(TickStats& stats) {
             if (chunk->epochs_may_be_nonzero || chunk->changed_this_tick) {
                 for (auto& cell : chunk->cells) cell.set_epoch(0);
                 chunk->epochs_may_be_nonzero = false;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                ++stats.native_work.epoch_clear_chunks;
+                stats.native_work.epoch_clear_cells += chunk->cells.size();
+#endif
             }
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+            else ++stats.native_work.epoch_skip_chunks;
+#endif
 #if defined(CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE)
             // Qualification-only oracle: no skipped nonzero stamp may survive
             // a wrap, including on Empty or excluded-region cells.
@@ -4500,6 +4527,9 @@ void World::begin_tick(TickStats& stats) {
     }
     // Reuse the existing metadata pass, with no cell scan or region-sized
     // allocation. Coalesced/equivalent windows do not repeatedly wake blocks.
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    stats.native_work.metadata_chunks += chunks_.size();
+#endif
     for (auto& [coord, chunk] : chunks_) {
         // All admitted epoch-writing paths publish changed_this_tick directly
         // or through their phase barrier. Harvest it before reset, including
@@ -4553,16 +4583,34 @@ void World::begin_tick(TickStats& stats) {
     // dirty-region, and sleep accounting for this tick. Event-written cells
     // carry the current epoch and therefore begin material simulation on the
     // following tick instead of receiving an accidental double update.
-    apply_pending_explosions(stats);
-    // BW-001 parcels advance serially at the same boundary: deposits are
-    // visible to pressure preparation and simulate from the next tick.
-    advance_ballistic_water();
+    {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer event_timer(stats.native_work.events_ns);
+#endif
+        apply_pending_explosions(stats);
+        // BW-001 parcels advance serially at the same boundary: deposits are
+        // visible to pressure preparation and simulate from the next tick.
+        advance_ballistic_water();
+    }
     // Serial, deterministic gas topology and head preparation. It may wake
     // sleeping blocks, so it precedes the active-chunk list for this tick.
-    if (pressure_ != nullptr) prepare_pressure_tick();
+    if (pressure_ != nullptr) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer pressure_timer(stats.native_work.pressure_ns);
+#endif
+        prepare_pressure_tick();
+    }
     // Bulk strip-parallel Water rounds; they may wake blocks for other materials.
-    if (wave_ != nullptr) advance_wave_flow(stats);
+    if (wave_ != nullptr) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer wave_timer(stats.native_work.wave_ns);
+#endif
+        advance_wave_flow(stats);
+    }
 
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    stats.native_work.metadata_chunks += chunks_.size();
+#endif
     for (const auto& [coord, chunk] : chunks_) {
         if (chunk->active) {
             if (active_chunk_scratch_.size() >= config_.active_chunk_capacity) {
@@ -4594,6 +4642,10 @@ World::CoreRange World::clip_core_range(CoreRange block, std::optional<CoreRange
 }
 
 void World::finish_tick(TickStats& stats) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativePhaseTimer finish_timer(stats.native_work.finish_ns);
+    stats.native_work.metadata_chunks += chunks_.size();
+#endif
     for (auto& [coord, chunk] : chunks_) {
         bool any_active_block = false;
         for (std::size_t index = 0; index < chunk->activity_blocks.size(); ++index) {
@@ -4628,6 +4680,9 @@ void World::finish_tick(TickStats& stats) {
 TickStats World::tick_serial() {
     TickStats stats{};
     begin_tick(stats);
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    const auto execute_started = NativeProfileClock::now();
+#endif
     std::sort(active_chunk_scratch_.begin(), active_chunk_scratch_.end(),
               [this](const ChunkCoord& left, const ChunkCoord& right) {
         if (left.y != right.y) return left.y > right.y;
@@ -4645,11 +4700,17 @@ TickStats World::tick_serial() {
                 const auto index = static_cast<std::size_t>(local_y) * static_cast<std::size_t>(config_.chunk_size) +
                                    static_cast<std::size_t>(local_x);
                 const auto& cell = chunk->cells[index];
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                ++stats.native_work.scanned_cells;
+#endif
                 if (cell.epoch_value() == update_epoch_ ||
                     !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                     continue;
                 }
                 ++stats.visited_cells;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+#endif
                 const auto world_x = coord.x * config_.chunk_size + local_x;
                 const auto world_y = coord.y * config_.chunk_size + local_y;
                 if (update_cell(world_x, world_y)) {
@@ -4659,6 +4720,11 @@ TickStats World::tick_serial() {
         }
     }
 
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    stats.native_work.execute_ns = native_profile_elapsed(execute_started);
+    stats.native_work.job_sum_ns = stats.native_work.execute_ns;
+    stats.native_work.job_max_ns = stats.native_work.execute_ns;
+#endif
     finish_tick(stats);
     return stats;
 }
@@ -4720,6 +4786,9 @@ void World::gather_active_cores() {
 }
 
 void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativePhaseTimer job_timer(stats.native_work.job_sum_ns);
+#endif
     const auto end_x = rect.x + rect.width;
     const auto end_y = rect.y + rect.height;
     const auto first_address = address(rect.x, rect.y);
@@ -4738,11 +4807,17 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
                     static_cast<std::size_t>(local_y) * static_cast<std::size_t>(config_.chunk_size) +
                     static_cast<std::size_t>(local_x);
                 const auto& cell = chunk->cells[index];
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                ++stats.native_work.scanned_cells;
+#endif
                 if (cell.epoch_value() == update_epoch_ ||
                     !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                     continue;
                 }
                 ++stats.visited_cells;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+#endif
                 const auto world_x = first_address.chunk.x * config_.chunk_size + local_x;
                 if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
             }
@@ -4759,11 +4834,17 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
             auto* chunk = find_chunk(source.chunk);
             if (chunk == nullptr || !chunk->active) continue;
             const auto& cell = chunk->cells[source.index];
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+            ++stats.native_work.scanned_cells;
+#endif
             if (cell.epoch_value() == update_epoch_ ||
                 !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                 continue;
             }
             ++stats.visited_cells;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+            stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
+#endif
             if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
         }
     }
@@ -5118,7 +5199,12 @@ void World::merge_job_effects(const JobEffects& effects) {
 TickStats World::tick_phased() {
     TickStats stats{};
     begin_tick(stats);
-    gather_active_cores();
+    {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        NativePhaseTimer gather_timer(stats.native_work.gather_ns);
+#endif
+        gather_active_cores();
+    }
     stats.scheduled_cores = active_core_scratch_.size();
     if (parallel_ == nullptr || parallel_->results.size() < active_core_scratch_.size()) {
         throw std::logic_error("phased scheduler scratch capacity is unavailable");
@@ -5128,6 +5214,9 @@ TickStats World::tick_phased() {
     for (std::uint8_t pass = 0; pass < SchedulerGeometry::kPhaseCount; ++pass) {
         const auto phase = static_cast<std::uint8_t>(
             (first_phase + pass) % SchedulerGeometry::kPhaseCount);
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        const auto prepare_started = NativeProfileClock::now();
+#endif
         parallel_->phase_job_indices.clear();
         for (std::size_t core_index = 0; core_index < active_core_scratch_.size(); ++core_index) {
             const auto core = active_core_scratch_[core_index];
@@ -5141,6 +5230,10 @@ TickStats World::tick_phased() {
             ++stats.phase_jobs[phase];
         }
 
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        stats.native_work.prepare_ns += native_profile_elapsed(prepare_started);
+        const auto execute_started = NativeProfileClock::now();
+#endif
         struct DispatchContext {
             World* world;
             ParallelState* parallel;
@@ -5167,12 +5260,28 @@ TickStats World::tick_phased() {
             }
         }
 
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        const auto phase_elapsed = native_profile_elapsed(execute_started);
+        stats.native_work.execute_ns += phase_elapsed;
+        stats.native_work.phase_execute_ns[phase] += phase_elapsed;
+        const auto merge_started = NativeProfileClock::now();
+#endif
         for (const auto core_index : parallel_->phase_job_indices) {
             const auto& result = parallel_->results[core_index];
             stats.visited_cells += result.stats.visited_cells;
             stats.moved_cells += result.stats.moved_cells;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+            stats.native_work.scanned_cells += result.stats.native_work.scanned_cells;
+            stats.native_work.botanical_visits += result.stats.native_work.botanical_visits;
+            stats.native_work.job_sum_ns += result.stats.native_work.job_sum_ns;
+            stats.native_work.job_max_ns = std::max(stats.native_work.job_max_ns,
+                result.stats.native_work.job_sum_ns);
+#endif
             merge_job_effects(result.effects);
         }
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+        stats.native_work.merge_ns += native_profile_elapsed(merge_started);
+#endif
     }
 
     finish_tick(stats);

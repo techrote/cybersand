@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/material.hpp"
+#include "cybersand/native_work_profile.hpp"
 #include "cybersand/physics_diagnostics.hpp"
 #include "cybersand/interaction_policy.hpp"
 #include "cybersand/liquid_solver_policy.hpp"
@@ -147,6 +148,9 @@ struct TickStats {
     // Maximum distinct pool workers that executed tasks in one tick dispatch;
     // configured workers and actual participation are separate observations.
     std::uint32_t worker_threads_observed = 0;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativeWorkProfile native_work{};
+#endif
 };
 
 struct DirtyChunk {

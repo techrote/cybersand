@@ -65,6 +65,18 @@ epoch-clear-certificate-test: $(BUILD_DIR)/test_epoch_clear_certificate
 epoch-clear-certificate-sanitize: $(BUILD_DIR)/test_epoch_clear_certificate_sanitized
 	./$(BUILD_DIR)/test_epoch_clear_certificate_sanitized
 
+# Optional native phase/work observations; never enabled by ordinary builds.
+# Every translation unit uses the same define because TickStats gains fields.
+$(BUILD_DIR)/megaflora_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/megaflora_scale.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -DNDEBUG -pthread -DCYBERSAND_NATIVE_WORK_PROFILE $(SIMULATION_SOURCES) native/bench/megaflora_scale.cpp -o $@
+
+$(BUILD_DIR)/test_native_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_native_work_profile.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -DCYBERSAND_NATIVE_WORK_PROFILE $(SIMULATION_SOURCES) native/tests/test_native_work_profile.cpp -o $@
+
+.PHONY: native-work-profile-test
+native-work-profile-test: $(BUILD_DIR)/test_native_work_profile
+	./$(BUILD_DIR)/test_native_work_profile
+
 # WAVE-MT-001 wave_flow_v1: standalone regressions (own main; not part of TEST_SOURCES).
 # PUBPRES actual-task context retirement uses the production private pool class.
 # Test-only delayed-worker hooks are absent from native application builds.
