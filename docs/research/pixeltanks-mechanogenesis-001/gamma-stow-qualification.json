@@ -1,0 +1,115 @@
+{
+  "mission": "PIXELTANKS-MECHANOGENESIS-001",
+  "specialist": "Gamma",
+  "date": "2026-12-02T02:39:18.678768+00:00",
+  "source_base": "37ff67ecaeec60044fa3818ae482bc648c7a946d",
+  "source_delta_sha256": {
+    "godot/scripts/machinery_lab/equipment.gd": "fe7309a4b1c0a945d5dfa17511b33d191862180c8283b4169159f02b1692c500",
+    "godot/scripts/pixeltanks/pixeltanks_equipment.gd": "b8d3b84f5aa1c6529b6b30ecbd484887bf17109c1ed0a85643141bbada98d039",
+    "godot/tests/machinery_lab/mechanogenesis_equipment.gd": "9ac06e0384f61b0494b0498c3c7e33ac901c4859825de23a439858d72b3d96c5"
+  },
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "e7705091ee42eeb29f0fab226631edbda6be8a43a0564e31bad2d9b83f4cd09a",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "scope": "Linux x86_64 actual native/Rapier coupled and finite-effort witnesses. Windows physical owner acceptance outstanding.",
+  "mechanism": "Construct 26-cell support guides before attachment; finite reciprocal impulse actuators stow to -8 rather than original zero relative extension. Legacy equipment keeps zero; authored stow bounded 0..12. No operational body transform edits.",
+  "focused": {
+    "checks": 56,
+    "failures": [],
+    "godot": "4.7-stable (official)",
+    "owner_physically_qualified": false,
+    "rows": [
+      {
+        "boom_motion": 0.904682720412779,
+        "budget": 3.33333333333333,
+        "case": "coupled_rotary_energy",
+        "limited_steps": 201,
+        "maximum_spin_work": 3.33334350585938,
+        "momentum_error": 3.0517578125e-05,
+        "scope": "zero-gravity dynamic reaction frame; impulse energy before solver",
+        "steps": 240
+      },
+      {
+        "budget": 0.0166666666666667,
+        "case": "support_energy",
+        "final_extension": 2.89678955078125,
+        "limited_steps": 479,
+        "maximum_extension": 9.048583984375,
+        "maximum_work": 0.0166671276092529,
+        "momentum_error": 4.76837158203125e-07,
+        "steps": 480
+      },
+      {
+        "attached_mass": 1.0,
+        "capacity": 2.0,
+        "case": "rated_hook",
+        "rejected_mass": 4.0,
+        "released_mass": 3.0
+      },
+      {
+        "authored": "[(36.5, 1928.0), (196.5, 1928.0)]",
+        "case": "vertical_grade_continuity",
+        "extent": "(4096, 2048)",
+        "native_ticks": 24,
+        "original": "[(52.5, 1931.0), (180.5, 1931.0)]"
+      },
+      {
+        "boom_socket_x": 21.0,
+        "case": "beveled_chassis_mounts",
+        "chassis_width": 48.0,
+        "half_width": 24.0,
+        "native_ticks": 60,
+        "support_span": 64.0
+      }
+    ],
+    "suite": "mechanogenesis-equipment-v1",
+    "wall_ms": 5203.913
+  },
+  "combined": {
+    "checks": 26,
+    "failures": [],
+    "actual_native_rapier_ticks": 657,
+    "track_relocated": 222,
+    "maximum_examined": 10823,
+    "wall_ms": 3480.989
+  },
+  "matched_supports": {
+    "checks": 47,
+    "failures": [],
+    "suite": "pixeltanks-equipment-outriggers-v1",
+    "wall_ms": 2272.698
+  },
+  "log_sha256": {
+    "/tmp/gamma-stow-final-equipment.log": "c9f4978cbfdf9383490033cff7f4fbd436838a1cc4a963f01476dd2ecc7abf81",
+    "/tmp/gamma-stow-final-combined.log": "80cbfa58c124c31105eeeff80214c5d0b7461df8b8ee6098d148d351d80de181",
+    "/tmp/gamma-stow-final-supports.log": "bd76e4de5bdfd4eedad69422fbb0f8b8cfaafd07811f6a6fc89aca38d82f7808"
+  },
+  "additional_pre_surface_frame_regressions": {
+    "base": "f58f116b82e969df72ede314d58aefa3218a41ed",
+    "same_support_source": true,
+    "fleet": {
+      "checks": 120,
+      "failures": [],
+      "log_sha256": "7813382ebdd2f10586e940bde3746f199efea81c062ec48d86cb989845d7bd28"
+    },
+    "cargo_custody": {
+      "checks": 19,
+      "failures": [],
+      "log_sha256": "a5cb8c0c633f4b5031599a3247f860cf4fca3f383ebdffc41c1cbb5874978c2e"
+    }
+  },
+  "retained_negative_results": [
+    {
+      "case": "post_attachment_guide_edit",
+      "observation": "Changing GrooveJoint2D properties after attachment left actual feet blocked near -2 despite target -8 and saturated force. Correct construction sets geometry before attaching joints.",
+      "log_sha256": "bf377ad82281f654802ed5be12ae0f35720e48ddb3557fe526b25d0d60c14966"
+    },
+    {
+      "case": "loaded_Quarry_slope",
+      "observation": "Actual feet stow about eight cells but the loaded 12.5 percent Quarry return remains unstable, including the finite-footprint-normal correction. This commit does not claim that delivery passed.",
+      "log_sha256": "cf4030cc2d756b7c7f5903e2b8f8882891bf1ed211502c97ac50472b61cf04a0"
+    }
+  ]
+}

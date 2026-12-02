@@ -1,0 +1,1270 @@
+{
+  "schema_version": 1,
+  "checks": 85,
+  "failures": [],
+  "godot": {
+    "build": "official",
+    "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "hex": 263936,
+    "major": 4,
+    "minor": 7,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.7-stable (official)",
+    "timestamp": 0
+  },
+  "platform": "Linux",
+  "source_files_sha256": {
+    "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "58799de03d030e523e02a6389b691c31ce6fc39e8869961486220c4714b71aa8",
+    "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "scripts/machinery_lab/equipment.gd": "fe7309a4b1c0a945d5dfa17511b33d191862180c8283b4169159f02b1692c500",
+    "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+    "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "4ba8f7378dcf45c349fc66455cea3a290cc2479a84f41627ac35e63166c450d6",
+    "scripts/pixeltanks/pixeltanks_equipment.gd": "b8d3b84f5aa1c6529b6b30ecbd484887bf17109c1ed0a85643141bbada98d039",
+    "scripts/pixeltanks/pixeltanks_runtime.gd": "4223ff5c5b3d67d838501dc61b11711ba68429aa4f65e6efb0d45be1c5647746",
+    "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+    "scripts/pixeltanks/pixeltanks_vehicle.gd": "d98ca1bf0828664cb87f4203060b88c95af5c7c721714b668c21e8e7a9a1e573",
+    "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "eeee933c65dcefff787e0af07a656c5ae1ff700a1441ebd1ebbfdf6f65e15c8b",
+    "tests/pixeltanks/test_mechanogenesis_catalogue.gd": "44cb0a6aef9eebfcf93c9f11cf877c14d818e4d6ae143b9f7648d438eb126d69",
+    "track_lab/models/raycast_track.gd": "51cafeb083e76bc0bd9d70e47ef03d0ac9342e48a2f6dfda0052010e26acc8d8"
+  },
+  "source_stable": true,
+  "coupled_steps": 8640,
+  "all_scene_owners_retired": true,
+  "physical_owner_acceptance": false,
+  "scope": "Actual ordinary factory equipment, fitted stock, finite Carry target for Excavator, shared native/Rapier steps on original Proving Ground apron; no cargo or teleport. Development sample before optional Excavator rear-counterweight/dry-carrier profile.",
+  "cases": [
+    {
+      "vehicle": "scout",
+      "definition": {
+        "articulation_limit": 0.65,
+        "ballast_capacity": 4.0,
+        "chassis_mass": 3.0,
+        "chassis_size": [
+          40.0,
+          10.0
+        ],
+        "description": "Light exploration crawler",
+        "drive_response": 14.0,
+        "drive_slew": 92.0,
+        "drive_torque": 1100.0,
+        "equipment": {
+          "kind": "none"
+        },
+        "fidelity": "selected virtual traction",
+        "gravity": 156.0,
+        "id": "scout",
+        "name": "SCOUT",
+        "pump_multiplier": 2.0,
+        "schema_version": 1,
+        "section_count": 1,
+        "section_gap": 8.0,
+        "spring_damping": 10.0,
+        "spring_stiffness": 70.0,
+        "suspension_rest": 7.0,
+        "suspension_travel": 10.0,
+        "target_speed": 46.0,
+        "tint": [
+          0.400000005960464,
+          0.779999971389771,
+          0.670000016689301,
+          1.0
+        ],
+        "track_architecture": "raycast_virtual",
+        "track_inertia": 32.0,
+        "traction": 0.95,
+        "traction_stiffness": 14.0,
+        "unweight_multiplier": 0.2,
+        "wheel_count": 4,
+        "wheel_mass": 0.28,
+        "wheel_radius": 4.5
+      },
+      "actual_mass": 3.0,
+      "body_count": 1,
+      "equipment_kind": "none",
+      "equipment_joint_count": 0,
+      "fitted_stock": 0.0,
+      "phases": {
+        "final_stop": {
+          "distance": -1.50823974609375,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0139770496908265,
+          "peak_normal_load": 476.632996797562,
+          "peak_pitch": 0.0876522734761238,
+          "pose_speeds": [
+            -20.7128887176514,
+            2.73193335533142,
+            0.168457016348839,
+            -0.205078110098839,
+            0.0476074181497097,
+            0.0
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 64.9068603515625,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 22.9631328582764,
+          "peak_normal_load": 477.622688487172,
+          "peak_pitch": 0.0788099244236946,
+          "pose_speeds": [
+            0.358886688947678,
+            23.9428691864014,
+            23.7927227020264,
+            22.6904277801514,
+            22.9650859832764,
+            22.9614238739014
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": 0.0,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0,
+          "peak_normal_load": 2030.07934570312,
+          "peak_pitch": 7.82310838332023e-09,
+          "pose_speeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 360,
+          "supported_turns": 332,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -64.9093017578125,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 22.9631328582764,
+          "peak_normal_load": 475.271633565426,
+          "peak_pitch": 0.0786288157105446,
+          "pose_speeds": [
+            -0.355224579572678,
+            -23.9465312957764,
+            -23.7927227020264,
+            -22.6940898895264,
+            -22.9650859832764,
+            -22.9614238739014
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 1.50823974609375,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0139770496908265,
+          "peak_normal_load": 476.632925868034,
+          "peak_pitch": 0.0876519829034805,
+          "pose_speeds": [
+            20.7128887176514,
+            -2.73193335533142,
+            -0.168457016348839,
+            0.205078110098839,
+            -0.0439453087747097,
+            0.0
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      },
+      "fully_settled_stop": true,
+      "fully_settled_final_stop": true,
+      "all_bodies_retired": true
+    },
+    {
+      "vehicle": "mammoth",
+      "definition": {
+        "articulation_limit": 0.65,
+        "ballast_capacity": 16.0,
+        "chassis_mass": 12.0,
+        "chassis_size": [
+          60.0,
+          16.0
+        ],
+        "description": "Heavy transport and loading experiments",
+        "drive_response": 8.0,
+        "drive_slew": 35.0,
+        "drive_torque": 4600.0,
+        "equipment": {
+          "kind": "none"
+        },
+        "fidelity": "selected virtual traction",
+        "gravity": 156.0,
+        "id": "mammoth",
+        "initial_ballast_mass": 4.0,
+        "name": "MAMMOTH",
+        "pump_multiplier": 2.0,
+        "schema_version": 1,
+        "section_count": 1,
+        "section_gap": 8.0,
+        "spring_damping": 26.0,
+        "spring_stiffness": 190.0,
+        "suspension_rest": 10.0,
+        "suspension_travel": 14.0,
+        "target_speed": 29.0,
+        "tint": [
+          0.800000011920929,
+          0.579999983310699,
+          0.319999992847443,
+          1.0
+        ],
+        "track_architecture": "raycast_virtual",
+        "track_inertia": 180.0,
+        "traction": 0.95,
+        "traction_stiffness": 34.0,
+        "unweight_multiplier": 0.2,
+        "wheel_count": 4,
+        "wheel_mass": 0.8,
+        "wheel_radius": 6.0
+      },
+      "actual_mass": 16.0,
+      "body_count": 1,
+      "equipment_kind": "none",
+      "equipment_joint_count": 0,
+      "fitted_stock": 4.0,
+      "phases": {
+        "final_stop": {
+          "distance": -0.854888916015625,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0845534242282156,
+          "peak_normal_load": 2516.13125404202,
+          "peak_pitch": 0.0621103458106518,
+          "pose_speeds": [
+            -12.5299062728882,
+            0.924682557582855,
+            1.50970447063446,
+            -0.234374985098839,
+            -0.26458740234375,
+            0.0549316368997097
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 38.8739013671875,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 14.3354941209157,
+          "peak_normal_load": 2518.46255748192,
+          "peak_pitch": 0.0519507117569447,
+          "pose_speeds": [
+            0.0924682542681694,
+            10.9680166244507,
+            15.7781972885132,
+            15.1025381088257,
+            14.2794790267944,
+            14.3252553939819
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": 0.0,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0,
+          "peak_normal_load": 5844.22186389213,
+          "peak_pitch": 1.25418484486772e-08,
+          "pose_speeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 360,
+          "supported_turns": 338,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -38.8803405761719,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 14.3359518527985,
+          "peak_normal_load": 2508.02269947905,
+          "peak_pitch": 0.0516043603420258,
+          "pose_speeds": [
+            -0.14190673828125,
+            -10.9689321517944,
+            -15.7653799057007,
+            -15.0988759994507,
+            -14.2794790267944,
+            -14.3298330307007
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 0.854888916015625,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0845839520237253,
+          "peak_normal_load": 2516.11480882504,
+          "peak_pitch": 0.062108937650919,
+          "pose_speeds": [
+            12.5308218002319,
+            -0.928344666957855,
+            -1.50970447063446,
+            0.234374985098839,
+            0.26458740234375,
+            -0.0540161095559597
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      },
+      "fully_settled_stop": true,
+      "fully_settled_final_stop": true,
+      "all_bodies_retired": true
+    },
+    {
+      "vehicle": "terraformer",
+      "definition": {
+        "articulation_limit": 0.65,
+        "ballast_capacity": 8.0,
+        "chassis_mass": 7.0,
+        "chassis_size": [
+          48.0,
+          13.0
+        ],
+        "description": "Low-speed material-moving blade platform",
+        "drive_response": 12.0,
+        "drive_slew": 30.0,
+        "drive_torque": 3300.0,
+        "equipment": {
+          "kind": "blade"
+        },
+        "fidelity": "selected virtual traction",
+        "gravity": 156.0,
+        "id": "terraformer",
+        "name": "TERRAFORMER",
+        "pump_multiplier": 2.0,
+        "schema_version": 1,
+        "section_count": 1,
+        "section_gap": 8.0,
+        "spring_damping": 20.0,
+        "spring_stiffness": 140.0,
+        "suspension_rest": 7.0,
+        "suspension_travel": 10.0,
+        "target_speed": 24.0,
+        "tint": [
+          0.920000016689301,
+          0.670000016689301,
+          0.230000004172325,
+          1.0
+        ],
+        "track_architecture": "raycast_virtual",
+        "track_inertia": 95.0,
+        "traction": 0.95,
+        "traction_stiffness": 25.0,
+        "unweight_multiplier": 0.2,
+        "wheel_count": 4,
+        "wheel_mass": 0.5,
+        "wheel_radius": 5.0
+      },
+      "actual_mass": 7.98000001907349,
+      "body_count": 2,
+      "equipment_kind": "blade",
+      "equipment_joint_count": 1,
+      "fitted_stock": 0.0,
+      "phases": {
+        "final_stop": {
+          "distance": -0.546371459960938,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0198135127720889,
+          "peak_normal_load": 1299.05029262191,
+          "peak_pitch": 0.0657130777835846,
+          "pose_speeds": [
+            -9.64324855804443,
+            0.955810487270355,
+            0.333251923322678,
+            -0.175781235098839,
+            0.0265502911061049,
+            0.0146484365686774
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 32.8111419677734,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 11.9716340223948,
+          "peak_normal_load": 1259.28537005221,
+          "peak_pitch": 0.0639677122235298,
+          "pose_speeds": [
+            0.102539055049419,
+            10.9204092025757,
+            12.7716054916382,
+            11.9055166244507,
+            11.8881216049194,
+            11.9961538314819
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": 0.20867919921875,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 1.52587880923723e-05,
+          "peak_normal_load": 4514.47893044017,
+          "peak_pitch": 0.0642386227846146,
+          "pose_speeds": [
+            -0.117187492549419,
+            0.372619599103928,
+            0.827636659145355,
+            0.344238251447678,
+            -0.161132797598839,
+            0.0,
+            0.0219726543873549,
+            -0.00549316359683871,
+            -0.00183105457108468,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 360,
+          "supported_turns": 333,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -32.7421264648438,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 11.9713891983032,
+          "peak_normal_load": 1253.61250472044,
+          "peak_pitch": 0.0838002786040306,
+          "pose_speeds": [
+            -0.102539055049419,
+            -11.1007680892944,
+            -12.4365224838257,
+            -11.9146718978882,
+            -11.9302358627319,
+            -11.9833364486694
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 0.475540161132812,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.00925717253703624,
+          "peak_normal_load": 1263.92941373998,
+          "peak_pitch": 0.0819678530097008,
+          "pose_speeds": [
+            9.64691066741943,
+            -0.685729920864105,
+            -0.0219726543873549,
+            0.0732421800494194,
+            -0.0183105450123549,
+            -0.00366210914216936
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      },
+      "fully_settled_stop": true,
+      "fully_settled_final_stop": true,
+      "all_bodies_retired": true
+    },
+    {
+      "vehicle": "excavator",
+      "definition": {
+        "articulation_limit": 0.65,
+        "ballast_capacity": 10.0,
+        "chassis_mass": 9.0,
+        "chassis_size": [
+          48.0,
+          14.0
+        ],
+        "description": "Powered boom, stick and material bucket",
+        "drive_response": 10.0,
+        "drive_slew": 22.0,
+        "drive_torque": 3600.0,
+        "equipment": {
+          "kind": "excavator"
+        },
+        "fidelity": "selected virtual traction",
+        "gravity": 156.0,
+        "id": "excavator",
+        "name": "EXCAVATOR",
+        "pump_multiplier": 2.0,
+        "schema_version": 1,
+        "section_count": 1,
+        "section_gap": 8.0,
+        "spring_damping": 25.0,
+        "spring_stiffness": 190.0,
+        "suspension_rest": 7.0,
+        "suspension_travel": 10.0,
+        "target_speed": 20.0,
+        "tint": [
+          0.920000016689301,
+          0.75,
+          0.25,
+          1.0
+        ],
+        "track_architecture": "raycast_virtual",
+        "track_inertia": 125.0,
+        "traction": 0.95,
+        "traction_stiffness": 28.0,
+        "unweight_multiplier": 0.2,
+        "wheel_count": 4,
+        "wheel_mass": 0.6,
+        "wheel_radius": 5.5
+      },
+      "actual_mass": 13.5000001192093,
+      "body_count": 6,
+      "equipment_kind": "excavator",
+      "equipment_joint_count": 7,
+      "fitted_stock": 0.0,
+      "phases": {
+        "final_stop": {
+          "distance": -0.269485473632812,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.165883811268335,
+          "peak_normal_load": 2263.58062705506,
+          "peak_pitch": 0.150656074285507,
+          "pose_speeds": [
+            -8.40728759765625,
+            -0.843200623989105,
+            1.16455066204071,
+            0.669250428676605,
+            0.304870575666428,
+            0.162963852286339
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 26.6621551513672,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 10.2711898167928,
+          "peak_normal_load": 2153.80057491874,
+          "peak_pitch": 0.156330719590187,
+          "pose_speeds": [
+            0.2801513671875,
+            8.1463623046875,
+            8.8458251953125,
+            10.3408803939819,
+            10.4196157455444,
+            10.2502431869507
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": -1.16059875488281,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.453575005879005,
+          "peak_normal_load": 6246.8687250061,
+          "peak_pitch": 0.61752724647522,
+          "pose_speeds": [
+            0.385436981916428,
+            3.19885230064392,
+            3.13201880455017,
+            6.17248487472534,
+            2.2796630859375,
+            -4.76165723800659,
+            -6.07177686691284,
+            -4.55841064453125,
+            -1.45202624797821,
+            1.62414538860321,
+            1.01348876953125,
+            0.360717743635178
+          ],
+          "steps": 360,
+          "supported_turns": 337,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -26.5228576660156,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 10.5996698856354,
+          "peak_normal_load": 2141.37806785921,
+          "peak_pitch": 0.183752030134201,
+          "pose_speeds": [
+            -0.233459457755089,
+            -8.01727294921875,
+            -9.41802883148193,
+            -9.38506984710693,
+            -10.1852407455444,
+            -10.7473745346069
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 0.106338500976562,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.644140097498894,
+          "peak_normal_load": 2202.13172272337,
+          "peak_pitch": 0.199946865439415,
+          "pose_speeds": [
+            8.1060791015625,
+            0.631713807582855,
+            -0.103454582393169,
+            -0.436706513166428,
+            -0.888061463832855,
+            -0.586852967739105
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      },
+      "fully_settled_stop": false,
+      "fully_settled_final_stop": false,
+      "all_bodies_retired": true
+    },
+    {
+      "vehicle": "atlas",
+      "definition": {
+        "articulation_limit": 0.65,
+        "ballast_capacity": 14.0,
+        "chassis_mass": 12.0,
+        "chassis_size": [
+          56.0,
+          15.0
+        ],
+        "description": "Recovery, powered lifting and stabilisation",
+        "drive_response": 9.0,
+        "drive_slew": 24.0,
+        "drive_torque": 4400.0,
+        "equipment": {
+          "kind": "crane",
+          "outriggers": true
+        },
+        "fidelity": "selected virtual traction",
+        "gravity": 156.0,
+        "id": "atlas",
+        "initial_ballast_mass": 4.0,
+        "name": "ATLAS",
+        "pump_multiplier": 2.0,
+        "schema_version": 1,
+        "section_count": 1,
+        "section_gap": 8.0,
+        "spring_damping": 28.0,
+        "spring_stiffness": 240.0,
+        "suspension_rest": 9.0,
+        "suspension_travel": 13.0,
+        "target_speed": 22.0,
+        "tint": [
+          0.529999971389771,
+          0.670000016689301,
+          0.899999976158142,
+          1.0
+        ],
+        "track_architecture": "raycast_virtual",
+        "track_inertia": 180.0,
+        "traction": 0.95,
+        "traction_stiffness": 32.0,
+        "unweight_multiplier": 0.2,
+        "wheel_count": 4,
+        "wheel_mass": 0.8,
+        "wheel_radius": 6.0
+      },
+      "actual_mass": 23.9999998807907,
+      "body_count": 6,
+      "equipment_kind": "crane",
+      "equipment_joint_count": 7,
+      "fitted_stock": 4.0,
+      "phases": {
+        "final_stop": {
+          "distance": -3.04380798339844,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.03006663347284,
+          "peak_normal_load": 3784.46448763752,
+          "peak_pitch": 0.535486876964569,
+          "pose_speeds": [
+            -8.95477294921875,
+            -2.42248511314392,
+            -0.879821717739105,
+            -0.160217270255089,
+            0.0119018545374274,
+            0.000915527285542339
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 28.2050170898438,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 10.9482877890269,
+          "peak_normal_load": 3864.86419144958,
+          "peak_pitch": 0.368990063667297,
+          "pose_speeds": [
+            0.0119018545374274,
+            6.95892286300659,
+            9.94628810882568,
+            11.7572011947632,
+            11.5960683822632,
+            11.1602773666382
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": 3.11494445800781,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0610293335591753,
+          "peak_normal_load": 8008.27698370621,
+          "peak_pitch": 0.409963965415955,
+          "pose_speeds": [
+            0.13458251953125,
+            2.79327368736267,
+            5.37689161300659,
+            1.69280993938446,
+            -0.2581787109375,
+            -0.758056581020355,
+            -0.468749970197678,
+            -0.100708000361919,
+            0.0366210900247097,
+            0.00915527250617743,
+            -0.0366210900247097,
+            -0.0613403283059597
+          ],
+          "steps": 360,
+          "supported_turns": 341,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -24.7721405029297,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 10.6803685665131,
+          "peak_normal_load": 3736.98037942976,
+          "peak_pitch": 0.567713141441345,
+          "pose_speeds": [
+            0.03570556640625,
+            -6.39495801925659,
+            -6.70989942550659,
+            -9.55352687835693,
+            -11.1163320541382,
+            -10.6704702377319
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 1.69851684570312,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.276451481319964,
+          "peak_normal_load": 4000.10367425738,
+          "peak_pitch": 0.426629096269608,
+          "pose_speeds": [
+            9.19830226898193,
+            2.30804419517517,
+            0.07049560546875,
+            -0.870666444301605,
+            -0.623474061489105,
+            -0.12908935546875
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      },
+      "fully_settled_stop": false,
+      "fully_settled_final_stop": true,
+      "all_bodies_retired": true
+    },
+    {
+      "vehicle": "proteus",
+      "definition": {
+        "articulation_limit": 0.65,
+        "ballast_capacity": 8.0,
+        "chassis_mass": 4.5,
+        "chassis_size": [
+          44.0,
+          11.0
+        ],
+        "description": "Long-travel active-suspension laboratory crawler",
+        "drive_response": 14.0,
+        "drive_slew": 76.0,
+        "drive_torque": 2000.0,
+        "equipment": {
+          "kind": "none"
+        },
+        "fidelity": "selected virtual traction",
+        "gravity": 156.0,
+        "id": "proteus",
+        "initial_ballast_mass": 2.0,
+        "name": "PROTEUS",
+        "pump_multiplier": 2.0,
+        "schema_version": 1,
+        "section_count": 1,
+        "section_gap": 8.0,
+        "spring_damping": 14.0,
+        "spring_stiffness": 80.0,
+        "suspension_rest": 10.0,
+        "suspension_travel": 16.0,
+        "target_speed": 38.0,
+        "tint": [
+          0.769999980926514,
+          0.490000009536743,
+          0.889999985694885,
+          1.0
+        ],
+        "track_architecture": "raycast_virtual",
+        "track_inertia": 70.0,
+        "traction": 0.95,
+        "traction_stiffness": 20.0,
+        "unweight_multiplier": 0.2,
+        "wheel_count": 4,
+        "wheel_mass": 0.28,
+        "wheel_radius": 4.5
+      },
+      "actual_mass": 6.5,
+      "body_count": 1,
+      "equipment_kind": "none",
+      "equipment_joint_count": 0,
+      "fitted_stock": 2.0,
+      "phases": {
+        "final_stop": {
+          "distance": -1.06341552734375,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.13585471783299,
+          "peak_normal_load": 1031.53651432396,
+          "peak_pitch": 0.11129742115736,
+          "pose_speeds": [
+            -15.9613027572632,
+            0.54656982421875,
+            2.13043212890625,
+            0.495300263166428,
+            -0.213317856192589,
+            -0.13916015625
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 53.5836791992188,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 18.8150768280029,
+          "peak_normal_load": 1033.28336429985,
+          "peak_pitch": 0.10934990644455,
+          "pose_speeds": [
+            0.392761200666428,
+            17.3593139648438,
+            21.1550884246826,
+            19.8788433074951,
+            18.8708477020264,
+            18.7792949676514
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": 0.0,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0,
+          "peak_normal_load": 2408.85450420176,
+          "peak_pitch": 1.34111193261788e-08,
+          "pose_speeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 360,
+          "supported_turns": 337,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -53.6035766601562,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 18.8149242401123,
+          "peak_normal_load": 1030.50419437719,
+          "peak_pitch": 0.109453238546848,
+          "pose_speeds": [
+            -0.387268036603928,
+            -17.3968505859375,
+            -21.1560039520264,
+            -19.8696880340576,
+            -18.8681011199951,
+            -18.7783794403076
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 1.0633544921875,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.13574680632446,
+          "peak_normal_load": 1031.55771419159,
+          "peak_pitch": 0.111301586031914,
+          "pose_speeds": [
+            15.9603872299194,
+            -0.54931640625,
+            -2.13134765625,
+            -0.497131317853928,
+            0.213317856192589,
+            0.142822265625
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      },
+      "fully_settled_stop": true,
+      "fully_settled_final_stop": true,
+      "all_bodies_retired": true
+    },
+    {
+      "vehicle": "centipede",
+      "definition": {
+        "articulation_limit": 0.65,
+        "ballast_capacity": 5.0,
+        "chassis_mass": 3.3,
+        "chassis_size": [
+          36.0,
+          10.0
+        ],
+        "description": "Two driven suspended chassis sections with a limited mechanical hinge",
+        "drive_response": 10.0,
+        "drive_slew": 45.0,
+        "drive_torque": 1600.0,
+        "equipment": {
+          "kind": "none"
+        },
+        "fidelity": "selected virtual traction",
+        "gravity": 156.0,
+        "id": "centipede",
+        "name": "CENTIPEDE",
+        "pump_multiplier": 2.0,
+        "schema_version": 1,
+        "section_count": 2,
+        "section_gap": 8.0,
+        "spring_damping": 12.0,
+        "spring_stiffness": 80.0,
+        "suspension_rest": 8.0,
+        "suspension_travel": 12.0,
+        "target_speed": 35.0,
+        "tint": [
+          0.479999989271164,
+          0.730000019073486,
+          0.319999992847443,
+          1.0
+        ],
+        "track_architecture": "raycast_virtual",
+        "track_inertia": 48.0,
+        "traction": 0.95,
+        "traction_stiffness": 18.0,
+        "unweight_multiplier": 0.2,
+        "wheel_count": 3,
+        "wheel_mass": 0.25,
+        "wheel_radius": 4.5
+      },
+      "actual_mass": 6.59999990463257,
+      "body_count": 2,
+      "equipment_kind": "none",
+      "equipment_joint_count": 0,
+      "fitted_stock": 0.0,
+      "phases": {
+        "final_stop": {
+          "distance": -1.09710693359375,
+          "maximum_queries": 6,
+          "mean_tail_abs_speed": 0.000208387042706211,
+          "peak_normal_load": 1030.71905374527,
+          "peak_pitch": 0.014188907109201,
+          "pose_speeds": [
+            -15.2407827377319,
+            0.695800721645355,
+            -0.0576782189309597,
+            0.00366210914216936,
+            0.0,
+            0.0
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 47.6435089111328,
+          "maximum_queries": 6,
+          "mean_tail_abs_speed": 17.4479370117188,
+          "peak_normal_load": 1029.92413258553,
+          "peak_pitch": 0.0132769588381052,
+          "pose_speeds": [
+            0.124511711299419,
+            16.5921020507812,
+            17.596435546875,
+            17.4380493164062,
+            17.4462890625,
+            17.4462890625
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": 0.0,
+          "maximum_queries": 6,
+          "mean_tail_abs_speed": 0.0,
+          "peak_normal_load": 3507.8903503418,
+          "peak_pitch": 1.19089270356199e-06,
+          "pose_speeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 360,
+          "supported_turns": 333,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -47.6434020996094,
+          "maximum_queries": 6,
+          "mean_tail_abs_speed": 17.4480285644531,
+          "peak_normal_load": 1029.92881339788,
+          "peak_pitch": 0.0125264022499323,
+          "pose_speeds": [
+            -0.121765129268169,
+            -16.3485717773438,
+            -17.5927734375,
+            -17.431640625,
+            -17.449951171875,
+            -17.4462890625
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 1.10028076171875,
+          "maximum_queries": 6,
+          "mean_tail_abs_speed": 0.000152587880923723,
+          "peak_normal_load": 1030.67952513695,
+          "peak_pitch": 0.0223782192915678,
+          "pose_speeds": [
+            14.3426504135132,
+            -0.677490174770355,
+            0.0604248009622097,
+            -0.00457763625308871,
+            0.0,
+            0.0
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      },
+      "fully_settled_stop": true,
+      "fully_settled_final_stop": true,
+      "all_bodies_retired": true
+    },
+    {
+      "vehicle": "amphibian",
+      "definition": {
+        "articulation_limit": 0.65,
+        "ballast_capacity": 8.0,
+        "chassis_mass": 5.0,
+        "chassis_size": [
+          48.0,
+          14.0
+        ],
+        "description": "Experimental native-buoyancy crawler with water-gated stern propulsion",
+        "drive_response": 12.0,
+        "drive_slew": 60.0,
+        "drive_torque": 2200.0,
+        "equipment": {
+          "kind": "none"
+        },
+        "fidelity": "selected virtual traction",
+        "gravity": 156.0,
+        "hydromechanics": {
+          "density": 0.02,
+          "drag": 1.0,
+          "slam": 1.0
+        },
+        "id": "amphibian",
+        "name": "AMPHIBIAN",
+        "pump_multiplier": 2.0,
+        "schema_version": 1,
+        "section_count": 1,
+        "section_gap": 8.0,
+        "spring_damping": 16.0,
+        "spring_stiffness": 115.0,
+        "suspension_rest": 8.0,
+        "suspension_travel": 12.0,
+        "target_speed": 36.0,
+        "tint": [
+          0.259999990463257,
+          0.670000016689301,
+          0.779999971389771,
+          1.0
+        ],
+        "track_architecture": "raycast_virtual",
+        "track_inertia": 80.0,
+        "traction": 0.95,
+        "traction_stiffness": 24.0,
+        "unweight_multiplier": 0.2,
+        "water_propulsor": {
+          "gain": 30.0,
+          "local_x": -16.8,
+          "local_y": 8.5,
+          "maximum_force": 250.0,
+          "target_speed": 22.0
+        },
+        "wheel_count": 4,
+        "wheel_mass": 0.5,
+        "wheel_radius": 5.0
+      },
+      "actual_mass": 5.0,
+      "body_count": 1,
+      "equipment_kind": "none",
+      "equipment_joint_count": 0,
+      "fitted_stock": 0.0,
+      "phases": {
+        "final_stop": {
+          "distance": -1.01165771484375,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0123300534013348,
+          "peak_normal_load": 788.162108898163,
+          "peak_pitch": 0.0566631890833378,
+          "pose_speeds": [
+            -15.7214345932007,
+            2.215576171875,
+            0.0402831993997097,
+            -0.153808578848839,
+            0.0439453087747097,
+            -0.00366210914216936
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 50.1182250976562,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 17.9654541015625,
+          "peak_normal_load": 788.751780748367,
+          "peak_pitch": 0.049237534403801,
+          "pose_speeds": [
+            0.201416000723839,
+            17.87841796875,
+            18.8122539520264,
+            17.74658203125,
+            17.955322265625,
+            17.96630859375
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": 0.0,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0,
+          "peak_normal_load": 2471.7392578125,
+          "peak_pitch": 1.24175816296201e-08,
+          "pose_speeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 360,
+          "supported_turns": 335,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -50.119873046875,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 17.9653930664062,
+          "peak_normal_load": 785.450498104095,
+          "peak_pitch": 0.0491430014371872,
+          "pose_speeds": [
+            -0.197753891348839,
+            -17.882080078125,
+            -18.8085918426514,
+            -17.74658203125,
+            -17.955322265625,
+            -17.96630859375
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 1.01165771484375,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0123303700199661,
+          "peak_normal_load": 788.165344238281,
+          "peak_pitch": 0.0566614679992199,
+          "pose_speeds": [
+            15.7214345932007,
+            -2.2119140625,
+            -0.0439453087747097,
+            0.153808578848839,
+            -0.0439453087747097,
+            0.00366210914216936
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      },
+      "fully_settled_stop": true,
+      "fully_settled_final_stop": true,
+      "all_bodies_retired": true
+    }
+  ]
+}

@@ -1,0 +1,1087 @@
+{
+  "checks": 60,
+  "engine": {
+    "build": "official",
+    "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "hex": 263936,
+    "major": 4,
+    "minor": 7,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.7-stable (official)",
+    "timestamp": 0
+  },
+  "failures": [],
+  "rows": [
+    {
+      "angular_momentum_residual": 0.00476808173698373,
+      "architecture": "wheels",
+      "brake_final_speed": 0.0141615001484752,
+      "contact_ticks_of_360": 360,
+      "forward_distance_6s": 238.018188476562,
+      "forward_speed": 44.7174835205078,
+      "initial_assembly": {
+        "body_count": 5,
+        "com": "(80.0, 140.0)",
+        "com_offset_from_spawn": "(0.0, 0.0)",
+        "explicit_assembly_inertia": 850.000011754894,
+        "inertia_scope": "configured values; zero means solver computes shape inertia",
+        "joint_count": 4,
+        "mass": 5.99999994039536,
+        "parts": [
+          {
+            "center": "(80.0, 138.1905)",
+            "inertia_property": 617.137145996094,
+            "mass": 5.03999996185303
+          },
+          {
+            "center": "(65.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(75.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(85.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(95.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          }
+        ]
+      },
+      "linear_momentum_residual": 0.00000143051147460938,
+      "max_body_speed": 87.615837097168,
+      "max_engine_power": 8000.0,
+      "max_motor_torque": 990.0,
+      "max_pitch_rad": 0.0551261678338051,
+      "measured_friction_force_available": false,
+      "reverse_distance_4s": -148.354354858398,
+      "saturated_ticks": 0,
+      "semantic_ticks": 1140,
+      "settle_trace": [
+        {
+          "sleeping": 0,
+          "springs": [
+            {},
+            {},
+            {},
+            {}
+          ],
+          "tick": 1,
+          "vy": 2.59351634979248,
+          "y": 140.027069091797
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 0.0027313232421875,
+              "damping_force": -1.84197998046875,
+              "extension": 6.99726867675781,
+              "saturation": false,
+              "spring_force": 0.300445556640625,
+              "suspension_force": -1.54153442382812,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 0.0027313232421875,
+              "damping_force": -1.84197998046875,
+              "extension": 6.99726867675781,
+              "saturation": false,
+              "spring_force": 0.300445556640625,
+              "suspension_force": -1.54153442382812,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 0.0027313232421875,
+              "damping_force": -1.84197998046875,
+              "extension": 6.99726867675781,
+              "saturation": false,
+              "spring_force": 0.300445556640625,
+              "suspension_force": -1.54153442382812,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 0.0027313232421875,
+              "damping_force": -1.84197998046875,
+              "extension": 6.99726867675781,
+              "saturation": false,
+              "spring_force": 0.300445556640625,
+              "suspension_force": -1.54153442382812,
+              "travel": 10.0
+            }
+          ],
+          "tick": 21,
+          "vy": 53.3398857116699,
+          "y": 149.530807495117
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 3.82420349121094,
+              "damping_force": 378.332061767578,
+              "extension": 3.17579650878906,
+              "saturation": false,
+              "spring_force": 420.662384033203,
+              "suspension_force": 798.994445800781,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 3.82420349121094,
+              "damping_force": 378.331970214844,
+              "extension": 3.17579650878906,
+              "saturation": false,
+              "spring_force": 420.662384033203,
+              "suspension_force": 798.994354248047,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 3.82421875,
+              "damping_force": 378.331848144531,
+              "extension": 3.17578125,
+              "saturation": false,
+              "spring_force": 420.6640625,
+              "suspension_force": 798.995910644531,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 3.82420349121094,
+              "damping_force": 378.331756591797,
+              "extension": 3.17579650878906,
+              "saturation": false,
+              "spring_force": 420.662384033203,
+              "suspension_force": 798.994140625,
+              "travel": 10.0
+            }
+          ],
+          "tick": 41,
+          "vy": 15.6379337310791,
+          "y": 170.091918945312
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.86898803710938,
+              "damping_force": -64.895881652832,
+              "extension": 5.13101196289062,
+              "saturation": false,
+              "spring_force": 205.588684082031,
+              "suspension_force": 140.692802429199,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.86898803710938,
+              "damping_force": -64.8960418701172,
+              "extension": 5.13101196289062,
+              "saturation": false,
+              "spring_force": 205.588684082031,
+              "suspension_force": 140.692642211914,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.86900329589844,
+              "damping_force": -64.8961944580078,
+              "extension": 5.13099670410156,
+              "saturation": false,
+              "spring_force": 205.590362548828,
+              "suspension_force": 140.69416809082,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.86898803710938,
+              "damping_force": -64.896354675293,
+              "extension": 5.13101196289062,
+              "saturation": false,
+              "spring_force": 205.588684082031,
+              "suspension_force": 140.692329406738,
+              "travel": 10.0
+            }
+          ],
+          "tick": 61,
+          "vy": -3.30875325202942,
+          "y": 167.802490234375
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.59928894042969,
+              "damping_force": 21.9593467712402,
+              "extension": 5.40071105957031,
+              "saturation": false,
+              "spring_force": 175.921783447266,
+              "suspension_force": 197.881130218506,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.59928894042969,
+              "damping_force": 21.9591827392578,
+              "extension": 5.40071105957031,
+              "saturation": false,
+              "spring_force": 175.921783447266,
+              "suspension_force": 197.880966186523,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.59930419921875,
+              "damping_force": 21.9590187072754,
+              "extension": 5.40069580078125,
+              "saturation": false,
+              "spring_force": 175.923461914062,
+              "suspension_force": 197.882480621338,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.59928894042969,
+              "damping_force": 21.958854675293,
+              "extension": 5.40071105957031,
+              "saturation": false,
+              "spring_force": 175.921783447266,
+              "suspension_force": 197.880638122559,
+              "travel": 10.0
+            }
+          ],
+          "tick": 81,
+          "vy": 1.35158717632294,
+          "y": 167.611801147461
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64706420898438,
+              "damping_force": 15.4845294952393,
+              "extension": 5.35293579101562,
+              "saturation": false,
+              "spring_force": 181.177062988281,
+              "suspension_force": 196.661592483521,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64706420898438,
+              "damping_force": 15.4843645095825,
+              "extension": 5.35293579101562,
+              "saturation": false,
+              "spring_force": 181.177062988281,
+              "suspension_force": 196.661427497864,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64707946777344,
+              "damping_force": 15.4841985702515,
+              "extension": 5.35292053222656,
+              "saturation": false,
+              "spring_force": 181.178741455078,
+              "suspension_force": 196.66294002533,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64706420898438,
+              "damping_force": 15.4840335845947,
+              "extension": 5.35293579101562,
+              "saturation": false,
+              "spring_force": 181.177062988281,
+              "suspension_force": 196.661096572876,
+              "travel": 10.0
+            }
+          ],
+          "tick": 101,
+          "vy": 0.964011549949646,
+          "y": 167.653121948242
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64375305175781,
+              "damping_force": 15.5176496505737,
+              "extension": 5.35624694824219,
+              "saturation": false,
+              "spring_force": 180.812835693359,
+              "suspension_force": 196.330485343933,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64375305175781,
+              "damping_force": 15.5174837112427,
+              "extension": 5.35624694824219,
+              "saturation": false,
+              "spring_force": 180.812835693359,
+              "suspension_force": 196.330319404602,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64376831054688,
+              "damping_force": 15.5173177719116,
+              "extension": 5.35623168945312,
+              "saturation": false,
+              "spring_force": 180.814514160156,
+              "suspension_force": 196.331831932068,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64375305175781,
+              "damping_force": 15.5171518325806,
+              "extension": 5.35624694824219,
+              "saturation": false,
+              "spring_force": 180.812835693359,
+              "suspension_force": 196.32998752594,
+              "travel": 10.0
+            }
+          ],
+          "tick": 121,
+          "vy": 0.970444917678833,
+          "y": 167.649932861328
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5725955963135,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375360488892,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5724325180054,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375197410583,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.6436767578125,
+              "damping_force": 15.5722684860229,
+              "extension": 5.3563232421875,
+              "saturation": false,
+              "spring_force": 180.804443359375,
+              "suspension_force": 196.376711845398,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5721054077148,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.374870300293,
+              "travel": 10.0
+            }
+          ],
+          "tick": 141,
+          "vy": 0.9732785820961,
+          "y": 167.649871826172
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5730924606323,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.37585735321,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5729303359985,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375695228577,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.6436767578125,
+              "damping_force": 15.5727682113647,
+              "extension": 5.3563232421875,
+              "saturation": false,
+              "spring_force": 180.804443359375,
+              "suspension_force": 196.37721157074,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.572606086731,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375370979309,
+              "travel": 10.0
+            }
+          ],
+          "tick": 161,
+          "vy": 0.973303079605103,
+          "y": 167.649871826172
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5730924606323,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.37585735321,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5729303359985,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375695228577,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.6436767578125,
+              "damping_force": 15.5727682113647,
+              "extension": 5.3563232421875,
+              "saturation": false,
+              "spring_force": 180.804443359375,
+              "suspension_force": 196.37721157074,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.572606086731,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375370979309,
+              "travel": 10.0
+            }
+          ],
+          "tick": 181,
+          "vy": 0.973303079605103,
+          "y": 167.649871826172
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5730924606323,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.37585735321,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5729303359985,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375695228577,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.6436767578125,
+              "damping_force": 15.5727682113647,
+              "extension": 5.3563232421875,
+              "saturation": false,
+              "spring_force": 180.804443359375,
+              "suspension_force": 196.37721157074,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.572606086731,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375370979309,
+              "travel": 10.0
+            }
+          ],
+          "tick": 201,
+          "vy": 0.973303079605103,
+          "y": 167.649871826172
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5730924606323,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.37585735321,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5729303359985,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375695228577,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.6436767578125,
+              "damping_force": 15.5727682113647,
+              "extension": 5.3563232421875,
+              "saturation": false,
+              "spring_force": 180.804443359375,
+              "suspension_force": 196.37721157074,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.572606086731,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375370979309,
+              "travel": 10.0
+            }
+          ],
+          "tick": 221,
+          "vy": 0.973303079605103,
+          "y": 167.649871826172
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5730924606323,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.37585735321,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.5729303359985,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375695228577,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.6436767578125,
+              "damping_force": 15.5727682113647,
+              "extension": 5.3563232421875,
+              "saturation": false,
+              "spring_force": 180.804443359375,
+              "suspension_force": 196.37721157074,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.64366149902344,
+              "damping_force": 15.572606086731,
+              "extension": 5.35633850097656,
+              "saturation": false,
+              "spring_force": 180.802764892578,
+              "suspension_force": 196.375370979309,
+              "travel": 10.0
+            }
+          ],
+          "tick": 240,
+          "vy": 0.973303079605103,
+          "y": 167.649871826172
+        }
+      ],
+      "settled_normal_load_over_weight": 1.03921379798498,
+      "settled_y_excursion": 0.0,
+      "wall_seconds": 0.732799
+    },
+    {
+      "angular_momentum_residual": 0.00857634451676859,
+      "architecture": "bogie",
+      "brake_final_speed": -0.196135804057121,
+      "contact_ticks_of_360": 360,
+      "forward_distance_6s": 236.390731811523,
+      "forward_speed": 44.4817810058594,
+      "initial_assembly": {
+        "body_count": 7,
+        "com": "(79.99999, 140.0)",
+        "com_offset_from_spawn": "(-0.000008, 0.000015)",
+        "explicit_assembly_inertia": 850.000007834307,
+        "inertia_scope": "configured values; zero means solver computes shape inertia",
+        "joint_count": 6,
+        "mass": 6.00000016391277,
+        "parts": [
+          {
+            "center": "(80.0, 137.625)",
+            "inertia_property": 558.879699707031,
+            "mass": 4.80000019073486
+          },
+          {
+            "center": "(65.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(75.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(85.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(95.0, 149.5)",
+            "inertia_property": 2.4300000667572,
+            "mass": 0.239999994635582
+          },
+          {
+            "center": "(70.0, 149.5)",
+            "inertia_property": 1.01265621185303,
+            "mass": 0.119999997317791
+          },
+          {
+            "center": "(90.0, 149.5)",
+            "inertia_property": 1.01265621185303,
+            "mass": 0.119999997317791
+          }
+        ]
+      },
+      "linear_momentum_residual": 0.000000476837158203125,
+      "max_body_speed": 87.7621765136719,
+      "max_engine_power": 8000.0,
+      "max_motor_torque": 990.0,
+      "max_pitch_rad": 0.0386319272220135,
+      "measured_friction_force_available": false,
+      "reverse_distance_4s": -148.890853881836,
+      "saturated_ticks": 0,
+      "semantic_ticks": 1140,
+      "settle_trace": [
+        {
+          "sleeping": 0,
+          "springs": [
+            {},
+            {}
+          ],
+          "tick": 1,
+          "vy": 2.59351634979248,
+          "y": 140.027069091797
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 0.0011444091796875,
+              "damping_force": -3.956298828125,
+              "extension": 6.99885559082031,
+              "saturation": false,
+              "spring_force": 0.25177001953125,
+              "suspension_force": -3.70452880859375,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 0.0011444091796875,
+              "damping_force": -3.955810546875,
+              "extension": 6.99885559082031,
+              "saturation": false,
+              "spring_force": 0.25177001953125,
+              "suspension_force": -3.70404052734375,
+              "travel": 10.0
+            }
+          ],
+          "tick": 21,
+          "vy": 53.3920707702637,
+          "y": 149.537109375
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 4.35787749290466,
+              "damping_force": 809.544982910156,
+              "extension": 2.64212250709534,
+              "saturation": false,
+              "spring_force": 958.733048439026,
+              "suspension_force": 1768.27803134918,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 4.34469366073608,
+              "damping_force": 800.422729492188,
+              "extension": 2.65530633926392,
+              "saturation": false,
+              "spring_force": 955.832605361938,
+              "suspension_force": 1756.25533485413,
+              "travel": 10.0
+            }
+          ],
+          "tick": 41,
+          "vy": 12.6956634521484,
+          "y": 170.488098144531
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.76513481140137,
+              "damping_force": -120.910614013672,
+              "extension": 5.23486518859863,
+              "saturation": false,
+              "spring_force": 388.329658508301,
+              "suspension_force": 267.419044494629,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.74972343444824,
+              "damping_force": -118.809272766113,
+              "extension": 5.25027656555176,
+              "saturation": false,
+              "spring_force": 384.939155578613,
+              "suspension_force": 266.1298828125,
+              "travel": 10.0
+            }
+          ],
+          "tick": 61,
+          "vy": -2.63868093490601,
+          "y": 167.696792602539
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.5809473991394,
+              "damping_force": 30.2097988128662,
+              "extension": 5.4190526008606,
+              "saturation": false,
+              "spring_force": 347.808427810669,
+              "suspension_force": 378.018226623535,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.57522535324097,
+              "damping_force": 30.7160243988037,
+              "extension": 5.42477464675903,
+              "saturation": false,
+              "spring_force": 346.549577713013,
+              "suspension_force": 377.265602111816,
+              "travel": 10.0
+            }
+          ],
+          "tick": 81,
+          "vy": 1.25303423404694,
+          "y": 167.577896118164
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.6102442741394,
+              "damping_force": 20.2711086273193,
+              "extension": 5.3897557258606,
+              "saturation": false,
+              "spring_force": 354.253740310669,
+              "suspension_force": 374.524848937988,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60510206222534,
+              "damping_force": 20.35959815979,
+              "extension": 5.39489793777466,
+              "saturation": false,
+              "spring_force": 353.122453689575,
+              "suspension_force": 373.482051849365,
+              "travel": 10.0
+            }
+          ],
+          "tick": 101,
+          "vy": 0.965189635753632,
+          "y": 167.602676391602
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60903882980347,
+              "damping_force": 20.8734874725342,
+              "extension": 5.39096117019653,
+              "saturation": false,
+              "spring_force": 353.988542556763,
+              "suspension_force": 374.862030029297,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60313367843628,
+              "damping_force": 20.6251964569092,
+              "extension": 5.39686632156372,
+              "saturation": false,
+              "spring_force": 352.689409255981,
+              "suspension_force": 373.314605712891,
+              "travel": 10.0
+            }
+          ],
+          "tick": 121,
+          "vy": 0.973062098026276,
+          "y": 167.600997924805
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60882520675659,
+              "damping_force": 20.5076961517334,
+              "extension": 5.39117479324341,
+              "saturation": false,
+              "spring_force": 353.94154548645,
+              "suspension_force": 374.449241638184,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60406446456909,
+              "damping_force": 20.6080799102783,
+              "extension": 5.39593553543091,
+              "saturation": false,
+              "spring_force": 352.8941822052,
+              "suspension_force": 373.502262115479,
+              "travel": 10.0
+            }
+          ],
+          "tick": 141,
+          "vy": 0.972950756549835,
+          "y": 167.601593017578
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60932874679565,
+              "damping_force": 21.046911239624,
+              "extension": 5.39067125320435,
+              "saturation": false,
+              "spring_force": 354.052324295044,
+              "suspension_force": 375.099235534668,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60412549972534,
+              "damping_force": 20.5889339447021,
+              "extension": 5.39587450027466,
+              "saturation": false,
+              "spring_force": 352.907609939575,
+              "suspension_force": 373.496543884277,
+              "travel": 10.0
+            }
+          ],
+          "tick": 161,
+          "vy": 0.972290813922882,
+          "y": 167.601623535156
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60832166671753,
+              "damping_force": 20.3423614501953,
+              "extension": 5.39167833328247,
+              "saturation": false,
+              "spring_force": 353.830766677856,
+              "suspension_force": 374.173128128052,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.6035304069519,
+              "damping_force": 20.4322166442871,
+              "extension": 5.3964695930481,
+              "saturation": false,
+              "spring_force": 352.776689529419,
+              "suspension_force": 373.208906173706,
+              "travel": 10.0
+            }
+          ],
+          "tick": 181,
+          "vy": 0.972284495830536,
+          "y": 167.601104736328
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60913038253784,
+              "damping_force": 20.8620548248291,
+              "extension": 5.39086961746216,
+              "saturation": false,
+              "spring_force": 354.008684158325,
+              "suspension_force": 374.870738983154,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60325574874878,
+              "damping_force": 20.608980178833,
+              "extension": 5.39674425125122,
+              "saturation": false,
+              "spring_force": 352.716264724731,
+              "suspension_force": 373.325244903564,
+              "travel": 10.0
+            }
+          ],
+          "tick": 201,
+          "vy": 0.972730457782745,
+          "y": 167.601104736328
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60823011398315,
+              "damping_force": 20.2311611175537,
+              "extension": 5.39176988601685,
+              "saturation": false,
+              "spring_force": 353.810625076294,
+              "suspension_force": 374.041786193848,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60375928878784,
+              "damping_force": 20.6687755584717,
+              "extension": 5.39624071121216,
+              "saturation": false,
+              "spring_force": 352.827043533325,
+              "suspension_force": 373.495819091797,
+              "travel": 10.0
+            }
+          ],
+          "tick": 221,
+          "vy": 0.967662811279297,
+          "y": 167.600830078125
+        },
+        {
+          "sleeping": 0,
+          "springs": [
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60867261886597,
+              "damping_force": 20.9193687438965,
+              "extension": 5.39132738113403,
+              "saturation": false,
+              "spring_force": 353.907976150513,
+              "suspension_force": 374.827344894409,
+              "travel": 10.0
+            },
+            {
+              "bump_stop_force": 0.0,
+              "compression": 1.60337781906128,
+              "damping_force": 20.3424339294434,
+              "extension": 5.39662218093872,
+              "saturation": false,
+              "spring_force": 352.743120193481,
+              "suspension_force": 373.085554122925,
+              "travel": 10.0
+            }
+          ],
+          "tick": 240,
+          "vy": 0.970885872840881,
+          "y": 167.60090637207
+        }
+      ],
+      "settled_normal_load_over_weight": 1.00255439755244,
+      "settled_y_excursion": 0.0008544921875,
+      "wall_seconds": 0.761856
+    }
+  ],
+  "schema": "track-lab-wheels-v1",
+  "scope": "cloud Linux real Rapier2D; no owner physical judgment",
+  "source_sha256": {
+    "res://scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+    "res://track_lab/fixture.gd": "875504d4d4dfe409c860f838939495b355f2241192bb44419048ba6fabb80ce7",
+    "res://track_lab/models/bogie_track.gd": "05fe1f828704616974e2f6970155ae0433f3750acc8fe9077f5cea0004e1a62b",
+    "res://track_lab/models/wheel_track.gd": "15d8b29c8be0d9d82ac2bed9fbdf0d9fa7de6da5db60a518d7807866b8101c67",
+    "res://track_lab/terrain.gd": "79fb90d6970c750615555dfb5c187be3e731bcc27587decf2f7d077b6f135448",
+    "res://track_lab/tests/test_wheel_track.gd": "26c5cf9c9263fc46579cfc85532c0d53bab55b8cef30a30eae17a96fe83825d2"
+  }
+}

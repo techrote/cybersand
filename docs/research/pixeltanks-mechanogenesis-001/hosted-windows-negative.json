@@ -1,0 +1,36 @@
+{
+  "schema": "mechanogenesis-hosted-windows-negative-v1",
+  "source": "ba30caa8ef3dabe0792f20afed63d0058f63e6b2",
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46802688807",
+  "artifact_id": 15568782632,
+  "artifact_sha256": "8dd3cbbbd3099a947b7152599d7dda2055d6bc03c03bece36951462723120232",
+  "application_cases": 45,
+  "passed": 43,
+  "archive_produced": false,
+  "independent_extraction": "skipped",
+  "frame_restoration": {
+    "checks": 423,
+    "assertion_failures": 0,
+    "exit_code": 3221225477,
+    "hex_exit": "0xC0000005",
+    "classification": "failed: natural process exit required",
+    "cause": "unresolved; no stack in original log",
+    "successor": "observe all retired owners before and after a real physics/process boundary, then repeat on Windows; no runtime shutdown hypothesis adopted"
+  },
+  "graphical_quarry": {
+    "checks": 36,
+    "failures": [
+      "ordinary mouse aim originates at the actual recovery socket"
+    ],
+    "captured_cells": 48,
+    "lift_cells": 66.9163818359375,
+    "transport_cells": 213.014778137207,
+    "native_sand_before": 39943,
+    "native_sand_after": 39943,
+    "winch_length_before": 35.501,
+    "winch_length_after": 11.501,
+    "classification": "failed: material work passing does not waive input mapping failure",
+    "successor": "consume actual viewport mouse events for aiming; retain unchanged one-cell socket aim tolerance"
+  },
+  "physical_owner_acceptance": false
+}

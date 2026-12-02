@@ -1,0 +1,6 @@
+{
+  "mission": "PIXELTANKS-MECHANOGENESIS-PREFLIGHT-002",
+  "campaign": 4,
+  "scope": "Exact-source native and combined Linux/Windows qualification; repair duplicate workflow job key from campaign 3 without altering any test criteria.",
+  "source": "github.sha"
+}

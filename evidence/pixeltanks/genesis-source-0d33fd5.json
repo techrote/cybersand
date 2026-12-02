@@ -1,0 +1,3881 @@
+{
+  "schema": "cybersand-pixeltanks-genesis-source-v1",
+  "application_source_commit": "0d33fd5cf9f9712f3e9b56de972a3df4680d7bb8",
+  "application_source_tree": "bb0602b929c822899c419b13124d0cac15f177f6",
+  "source_run": 46553340580,
+  "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "owner_physically_qualified": false,
+  "native": {
+    "job": 142324160122,
+    "core_tests": 192,
+    "mechanical_terrain_release_checks": 4328,
+    "mechanical_terrain_sanitizer_checks": 4328,
+    "hydro_checks": 117,
+    "retained_pressure_head_checks": 14405631
+  },
+  "platforms": {
+    "windows": {
+      "job": 142336135941,
+      "cases": [
+        {
+          "name": "import",
+          "status": "passed",
+          "seconds": 11.649,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 679727104,
+            "working_set_bytes": 310112256,
+            "cpu_seconds": 10.15625,
+            "samples": 113,
+            "process_count": 4,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 1468,
+                "created": 134405642241794880,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4935680,
+                "working_set_bytes": 4935680,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 8156,
+                "created": 134405642241854030,
+                "cpu_seconds": 8.8125,
+                "peak_working_set_bytes": 676192256,
+                "working_set_bytes": 305176576,
+                "peak_commit_bytes": 608276480,
+                "name": "Godot_v4.7-stable_win64.exe"
+              },
+              {
+                "pid": 988,
+                "created": 134405642245632240,
+                "cpu_seconds": 1.34375,
+                "peak_working_set_bytes": 41185280,
+                "working_set_bytes": 40103936,
+                "peak_commit_bytes": 200437760,
+                "name": "keytool.exe"
+              },
+              {
+                "pid": 6744,
+                "created": 134405642245726080,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 11223040,
+                "working_set_bytes": 11223040,
+                "peak_commit_bytes": 6631424,
+                "name": "conhost.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_tracks",
+          "status": "passed",
+          "seconds": 13.479,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 125202432,
+            "working_set_bytes": 81506304,
+            "cpu_seconds": 13.8125,
+            "samples": 132,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 6564,
+                "created": 134405642361915580,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4931584,
+                "working_set_bytes": 4931584,
+                "peak_commit_bytes": 1269760,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 5372,
+                "created": 134405642361976720,
+                "cpu_seconds": 13.8125,
+                "peak_working_set_bytes": 125251584,
+                "working_set_bytes": 76574720,
+                "peak_commit_bytes": 77131776,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_equipment",
+          "status": "passed",
+          "seconds": 1.018,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 110948352,
+            "working_set_bytes": 110948352,
+            "cpu_seconds": 0.953125,
+            "samples": 10,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 6272,
+                "created": 134405642496899150,
+                "cpu_seconds": 0.015625,
+                "peak_working_set_bytes": 4931584,
+                "working_set_bytes": 4931584,
+                "peak_commit_bytes": 1269760,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 1520,
+                "created": 134405642496956500,
+                "cpu_seconds": 0.9375,
+                "peak_working_set_bytes": 115154944,
+                "working_set_bytes": 106016768,
+                "peak_commit_bytes": 66801664,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_terrain",
+          "status": "passed",
+          "seconds": 0.646,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 315940864,
+            "working_set_bytes": 100061184,
+            "cpu_seconds": 0.640625,
+            "samples": 7,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 4028,
+                "created": 134405642507227840,
+                "cpu_seconds": 0.015625,
+                "peak_working_set_bytes": 4935680,
+                "working_set_bytes": 4935680,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 5332,
+                "created": 134405642507284700,
+                "cpu_seconds": 0.625,
+                "peak_working_set_bytes": 497790976,
+                "working_set_bytes": 95125504,
+                "peak_commit_bytes": 618500096,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_runtime",
+          "status": "passed",
+          "seconds": 102.243,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 630153216,
+            "working_set_bytes": 116215808,
+            "cpu_seconds": 102.125,
+            "samples": 995,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 5436,
+                "created": 134405642513770190,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4939776,
+                "working_set_bytes": 4890624,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 6376,
+                "created": 134405642513826450,
+                "cpu_seconds": 102.125,
+                "peak_working_set_bytes": 754749440,
+                "working_set_bytes": 111325184,
+                "peak_commit_bytes": 907673600,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_workshop",
+          "status": "passed",
+          "seconds": 7.876,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 355524608,
+            "working_set_bytes": 213041152,
+            "cpu_seconds": 8.546875,
+            "samples": 77,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 3016,
+                "created": 134405643536650190,
+                "cpu_seconds": 0.015625,
+                "peak_working_set_bytes": 4927488,
+                "working_set_bytes": 4927488,
+                "peak_commit_bytes": 1232896,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 2668,
+                "created": 134405643536717400,
+                "cpu_seconds": 8.53125,
+                "peak_working_set_bytes": 401731584,
+                "working_set_bytes": 208113664,
+                "peak_commit_bytes": 377380864,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_equipment_native",
+          "status": "passed",
+          "seconds": 0.563,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 214298624,
+            "working_set_bytes": 105779200,
+            "cpu_seconds": 0.453125,
+            "samples": 6,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 6428,
+                "created": 134405643615770160,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4947968,
+                "working_set_bytes": 4947968,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 4224,
+                "created": 134405643615835490,
+                "cpu_seconds": 0.453125,
+                "peak_working_set_bytes": 230764544,
+                "working_set_bytes": 100831232,
+                "peak_commit_bytes": 186867712,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_equipment_loaded",
+          "status": "passed",
+          "seconds": 1.116,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 110694400,
+            "working_set_bytes": 110694400,
+            "cpu_seconds": 1.078125,
+            "samples": 11,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 3272,
+                "created": 134405643621638080,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4947968,
+                "working_set_bytes": 4947968,
+                "peak_commit_bytes": 1277952,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 1296,
+                "created": 134405643621695060,
+                "cpu_seconds": 1.078125,
+                "peak_working_set_bytes": 115273728,
+                "working_set_bytes": 105746432,
+                "peak_commit_bytes": 66973696,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_recovery",
+          "status": "passed",
+          "seconds": 0.463,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 109744128,
+            "working_set_bytes": 103960576,
+            "cpu_seconds": 0.40625,
+            "samples": 5,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 1652,
+                "created": 134405643633200900,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4943872,
+                "working_set_bytes": 4943872,
+                "peak_commit_bytes": 1261568,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 3872,
+                "created": 134405643633259100,
+                "cpu_seconds": 0.40625,
+                "peak_working_set_bytes": 115580928,
+                "working_set_bytes": 99016704,
+                "peak_commit_bytes": 67203072,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_population",
+          "status": "passed",
+          "seconds": 4.084,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 185348096,
+            "working_set_bytes": 107626496,
+            "cpu_seconds": 4.109375,
+            "samples": 40,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 7880,
+                "created": 134405643638056700,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4939776,
+                "working_set_bytes": 4939776,
+                "peak_commit_bytes": 1265664,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 7824,
+                "created": 134405643638115760,
+                "cpu_seconds": 4.109375,
+                "peak_working_set_bytes": 201965568,
+                "working_set_bytes": 102686720,
+                "peak_commit_bytes": 163590144,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_outriggers",
+          "status": "passed",
+          "seconds": 1.575,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 119005184,
+            "working_set_bytes": 104714240,
+            "cpu_seconds": 1.484375,
+            "samples": 16,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 6620,
+                "created": 134405643679264380,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4943872,
+                "working_set_bytes": 4943872,
+                "peak_commit_bytes": 1265664,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 1236,
+                "created": 134405643679322130,
+                "cpu_seconds": 1.484375,
+                "peak_working_set_bytes": 119812096,
+                "working_set_bytes": 99770368,
+                "peak_commit_bytes": 71544832,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_excavation",
+          "status": "passed",
+          "seconds": 1.578,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 192299008,
+            "working_set_bytes": 105316352,
+            "cpu_seconds": 1.546875,
+            "samples": 16,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 1216,
+                "created": 134405643695658850,
+                "cpu_seconds": 0.015625,
+                "peak_working_set_bytes": 4943872,
+                "working_set_bytes": 4943872,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 7324,
+                "created": 134405643695718370,
+                "cpu_seconds": 1.53125,
+                "peak_working_set_bytes": 203616256,
+                "working_set_bytes": 100372480,
+                "peak_commit_bytes": 158486528,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_fleet",
+          "status": "passed",
+          "seconds": 3.997,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 212971520,
+            "working_set_bytes": 163479552,
+            "cpu_seconds": 3.90625,
+            "samples": 39,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 2876,
+                "created": 134405643711689440,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4947968,
+                "working_set_bytes": 4947968,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 3140,
+                "created": 134405643711746850,
+                "cpu_seconds": 3.90625,
+                "peak_working_set_bytes": 226066432,
+                "working_set_bytes": 158531584,
+                "peak_commit_bytes": 188502016,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_experiments",
+          "status": "passed",
+          "seconds": 24.816,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 181219328,
+            "working_set_bytes": 97259520,
+            "cpu_seconds": 24.765625,
+            "samples": 242,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 7360,
+                "created": 134405643751996930,
+                "cpu_seconds": 0.015625,
+                "peak_working_set_bytes": 4935680,
+                "working_set_bytes": 4935680,
+                "peak_commit_bytes": 1265664,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 6540,
+                "created": 134405643752055340,
+                "cpu_seconds": 24.75,
+                "peak_working_set_bytes": 180408320,
+                "working_set_bytes": 92323840,
+                "peak_commit_bytes": 137420800,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_amphibian",
+          "status": "passed",
+          "seconds": 9.763,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 213295104,
+            "working_set_bytes": 213295104,
+            "cpu_seconds": 9.640625,
+            "samples": 95,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 2028,
+                "created": 134405644000525780,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4947968,
+                "working_set_bytes": 4947968,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 3560,
+                "created": 134405644000583330,
+                "cpu_seconds": 9.640625,
+                "peak_working_set_bytes": 216821760,
+                "working_set_bytes": 208347136,
+                "peak_commit_bytes": 179879936,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_crane",
+          "status": "passed",
+          "seconds": 2.692,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 161464320,
+            "working_set_bytes": 105287680,
+            "cpu_seconds": 2.703125,
+            "samples": 27,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 2904,
+                "created": 134405644098427600,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4952064,
+                "working_set_bytes": 4952064,
+                "peak_commit_bytes": 1269760,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 4284,
+                "created": 134405644098486780,
+                "cpu_seconds": 2.703125,
+                "peak_working_set_bytes": 173559808,
+                "working_set_bytes": 100335616,
+                "peak_commit_bytes": 131112960,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_fleet_cargo",
+          "status": "passed",
+          "seconds": 2.693,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 200015872,
+            "working_set_bytes": 106733568,
+            "cpu_seconds": 2.578125,
+            "samples": 27,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 7548,
+                "created": 134405644125665300,
+                "cpu_seconds": 0.015625,
+                "peak_working_set_bytes": 4943872,
+                "working_set_bytes": 4943872,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 6576,
+                "created": 134405644125724380,
+                "cpu_seconds": 2.5625,
+                "peak_working_set_bytes": 221392896,
+                "working_set_bytes": 101789696,
+                "peak_commit_bytes": 182820864,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_terramechanics",
+          "status": "passed",
+          "seconds": 3.623,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 161374208,
+            "working_set_bytes": 94244864,
+            "cpu_seconds": 3.515625,
+            "samples": 36,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 2520,
+                "created": 134405644152882900,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4939776,
+                "working_set_bytes": 4939776,
+                "peak_commit_bytes": 1261568,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 1484,
+                "created": 134405644152940620,
+                "cpu_seconds": 3.515625,
+                "peak_working_set_bytes": 177635328,
+                "working_set_bytes": 89305088,
+                "peak_commit_bytes": 130326528,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_presentation",
+          "status": "passed",
+          "seconds": 29.574,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 679391232,
+            "working_set_bytes": 259121152,
+            "cpu_seconds": 68.421875,
+            "samples": 271,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 7320,
+                "created": 134405644189644850,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4943872,
+                "working_set_bytes": 4943872,
+                "peak_commit_bytes": 1269760,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 4236,
+                "created": 134405644189701800,
+                "cpu_seconds": 68.421875,
+                "peak_working_set_bytes": 687390720,
+                "working_set_bytes": 254177280,
+                "peak_commit_bytes": 836247552,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_longrun",
+          "status": "passed",
+          "seconds": 59.278,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 206757888,
+            "working_set_bytes": 119185408,
+            "cpu_seconds": 59.390625,
+            "samples": 578,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 6100,
+                "created": 134405644485780670,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4947968,
+                "working_set_bytes": 4898816,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 3420,
+                "created": 134405644485838770,
+                "cpu_seconds": 59.390625,
+                "peak_working_set_bytes": 229429248,
+                "working_set_bytes": 114286592,
+                "peak_commit_bytes": 191737856,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_workers",
+          "status": "passed",
+          "seconds": 15.152,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 739405824,
+            "working_set_bytes": 100175872,
+            "cpu_seconds": 20.859375,
+            "samples": 148,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 2640,
+                "created": 134405645079320100,
+                "cpu_seconds": 0.015625,
+                "peak_working_set_bytes": 4935680,
+                "working_set_bytes": 4935680,
+                "peak_commit_bytes": 1265664,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 7336,
+                "created": 134405645079378240,
+                "cpu_seconds": 20.84375,
+                "peak_working_set_bytes": 796061696,
+                "working_set_bytes": 95240192,
+                "peak_commit_bytes": 954494976,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "test_workbench_actor_catalog",
+          "status": "passed",
+          "seconds": 0.837,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 128569344,
+            "working_set_bytes": 95047680,
+            "cpu_seconds": 0.84375,
+            "samples": 9,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 7028,
+                "created": 134405645231225800,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4935680,
+                "working_set_bytes": 4935680,
+                "peak_commit_bytes": 1269760,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 2104,
+                "created": 134405645231290140,
+                "cpu_seconds": 0.84375,
+                "peak_working_set_bytes": 128028672,
+                "working_set_bytes": 90112000,
+                "peak_commit_bytes": 79949824,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "test_workbench_input",
+          "status": "passed",
+          "seconds": 7.336,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 577691648,
+            "working_set_bytes": 130265088,
+            "cpu_seconds": 7.265625,
+            "samples": 72,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 7880,
+                "created": 134405645239971280,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4931584,
+                "working_set_bytes": 4931584,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 3808,
+                "created": 134405645240029860,
+                "cpu_seconds": 7.265625,
+                "peak_working_set_bytes": 572760064,
+                "working_set_bytes": 125333504,
+                "peak_commit_bytes": 657391616,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "test_workbench_physics_play",
+          "status": "passed",
+          "seconds": 23.753,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 580104192,
+            "working_set_bytes": 116920320,
+            "cpu_seconds": 21.703125,
+            "samples": 231,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 4032,
+                "created": 134405645313702500,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4939776,
+                "working_set_bytes": 4939776,
+                "peak_commit_bytes": 1273856,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 5680,
+                "created": 134405645313758780,
+                "cpu_seconds": 21.703125,
+                "peak_working_set_bytes": 575193088,
+                "working_set_bytes": 111980544,
+                "peak_commit_bytes": 659333120,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        },
+        {
+          "name": "test_workbench_actor_composition_native",
+          "status": "passed",
+          "seconds": 2.788,
+          "resources": {
+            "available": true,
+            "scope": "sampled_descendant_processes",
+            "method": "Toolhelp ancestry + creation-time identity; GetProcessMemoryInfo/GetProcessTimes",
+            "peak_rss_bytes": 210923520,
+            "working_set_bytes": 101093376,
+            "cpu_seconds": 2.75,
+            "samples": 28,
+            "process_count": 2,
+            "process_history_cap": 256,
+            "engine_child_observed": true,
+            "processes": [
+              {
+                "pid": 816,
+                "created": 134405645551615000,
+                "cpu_seconds": 0,
+                "peak_working_set_bytes": 4927488,
+                "working_set_bytes": 4927488,
+                "peak_commit_bytes": 1265664,
+                "name": "Godot_v4.7-stable_win64_console.exe"
+              },
+              {
+                "pid": 2236,
+                "created": 134405645551673170,
+                "cpu_seconds": 2.75,
+                "peak_working_set_bytes": 214913024,
+                "working_set_bytes": 96165888,
+                "peak_commit_bytes": 170414080,
+                "name": "Godot_v4.7-stable_win64.exe"
+              }
+            ],
+            "limits": "peak sampled aggregate; shared pages may count twice; short children/final interval may be missed"
+          },
+          "completion_error": null
+        }
+      ],
+      "assertion_summaries": [
+        {
+          "marker": "PIXELTANKS_TRACK_REPORT",
+          "rows": [
+            {
+              "checks": 365,
+              "failures": [],
+              "schema_version": 1,
+              "semantic_ticks": 29917,
+              "wall_seconds": 12.92729
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_RESULT",
+          "rows": [
+            {
+              "checks": 126,
+              "failures": [],
+              "suite": "pixeltanks-equipment-v1",
+              "wall_ms": 662.757
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_RUNTIME_RESULT",
+          "rows": [
+            {
+              "checks": 190,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 23048,
+              "wall_seconds": 101.442276
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_WORKSHOP_RESULT",
+          "rows": [
+            {
+              "checks": 39,
+              "failures": [],
+              "schema": 1
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_NATIVE_RESULT",
+          "rows": [
+            {
+              "checks": 53,
+              "failures": [],
+              "suite": "pixeltanks-equipment-native-v1"
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_LOADED_RESULT",
+          "rows": [
+            {
+              "checks": 50,
+              "failures": [],
+              "suite": "pixeltanks-equipment-loaded-v1",
+              "wall_ms": 711.209
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_RECOVERY_RESULT",
+          "rows": [
+            {
+              "checks": 71,
+              "failures": [],
+              "suite": "pixeltanks-equipment-recovery-v1",
+              "wall_ms": 50.167
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_POPULATION_RESULT",
+          "rows": [
+            {
+              "checks": 44,
+              "failures": [],
+              "schema": 1,
+              "wall_seconds": 3.59299
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_OUTRIGGERS_RESULT",
+          "rows": [
+            {
+              "checks": 47,
+              "failures": [],
+              "suite": "pixeltanks-equipment-outriggers-v1",
+              "wall_ms": 1092.592
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_RUNTIME_EXCAVATION_RESULT",
+          "rows": [
+            {
+              "actual_native_rapier_ticks": 545,
+              "checks": 14,
+              "failures": [],
+              "suite": "pixeltanks-equipment-runtime-excavation-v1",
+              "wall_ms": 831.753
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_FLEET_RESULT",
+          "rows": [
+            {
+              "checks": 49,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 1201,
+              "wall_ms": 3300.82
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EXPERIMENTS_RESULT",
+          "rows": [
+            {
+              "checks": 81,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 16080,
+              "wall_ms": 24075.678
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_AMPHIBIAN_RESULT",
+          "rows": [
+            {
+              "checks": 33,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 2534,
+              "wall_seconds": 9.019666
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_RUNTIME_CRANE_RESULT",
+          "rows": [
+            {
+              "checks": 19,
+              "failures": [],
+              "suite": "pixeltanks-equipment-runtime-crane-v1",
+              "wall_ms": 1925.398
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_FLEET_CARGO_RESULT",
+          "rows": [
+            {
+              "checks": 74,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 720,
+              "wall_seconds": 1.931118
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_TERRAMECHANICS_RESULT",
+          "rows": [
+            {
+              "checks": 81,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 3540,
+              "wall_seconds": 3.12326
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_PRESENTATION_RESULT",
+          "rows": [
+            {
+              "checks": 17,
+              "failures": [],
+              "schema": 1
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_LONGRUN_RESULT",
+          "rows": [
+            {
+              "checks": 400,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 18240,
+              "wall_seconds": 58.568547
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_WORKERS_RESULT",
+          "rows": [
+            {
+              "checks": 29,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 1380,
+              "wall_seconds": 14.419839
+            }
+          ]
+        }
+      ],
+      "terrain_binding_checks": 123,
+      "architecture_rows": [
+        {
+          "architecture": "sampled",
+          "body_count": 1,
+          "braked_speed": 0.000110988912638277,
+          "fixture": "flat",
+          "forward_distance": 160.908233642578,
+          "forward_speed": 45.5565147399902,
+          "joint_count": 0,
+          "last_mechanics_usec": 88,
+          "last_step_ms": 0.037,
+          "pump_sag": 1.53179931640625,
+          "reverse_distance": -160.908309936523,
+          "settled_angle": 5.65001734287307e-9,
+          "settled_x_drift": 0,
+          "unweight_rise": 2.75743103027344,
+          "wall_seconds": 1.276628
+        },
+        {
+          "architecture": "sampled",
+          "body_count": 1,
+          "clearance_target_x": 330,
+          "cleared": true,
+          "distance": 364.019104003906,
+          "final_angle": -0.00145100965164602,
+          "final_x": 464.019104003906,
+          "final_y": 143.531829833984,
+          "fixture": "stairs",
+          "joint_count": 0,
+          "last_step_ms": 0.049,
+          "motor_torque": 23.5715548157048,
+          "qualification_role": "production_clearance_gate",
+          "slip": 0.00160475878560103,
+          "speed": 34.1674118041992,
+          "wheel_observations": [
+            {
+              "center": "(449.0674, 151.5)",
+              "compression": 1.55270862579346,
+              "contact": true,
+              "damping_force": 9.75110054016113,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.44729137420654,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(449.0529, 146.0527)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 118.440704345703,
+              "point": "(449.0674, 156.0)",
+              "pressure_estimate": 16.4500978257921,
+              "slip_ratio": 0.00160475878560103,
+              "source": "rapier",
+              "spring_force": 108.689603805542,
+              "traction_force": 0.768892557091419
+            },
+            {
+              "center": "(458.6674, 151.5)",
+              "compression": 1.53877735137939,
+              "contact": true,
+              "damping_force": 9.75111663341522,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.46122264862061,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(458.6529, 146.0388)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 117.465531229973,
+              "point": "(458.6674, 156.0)",
+              "pressure_estimate": 16.314657115274,
+              "slip_ratio": 0.00160475878560103,
+              "source": "rapier",
+              "spring_force": 107.714414596558,
+              "traction_force": 0.768892557091419
+            },
+            {
+              "center": "(468.2674, 151.5)",
+              "compression": 1.52484607696533,
+              "contact": true,
+              "damping_force": 9.75113332271576,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.47515392303467,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(468.2529, 146.0249)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 116.490358710289,
+              "point": "(468.2674, 156.0)",
+              "pressure_estimate": 16.1792164875401,
+              "slip_ratio": 0.00160475878560103,
+              "source": "rapier",
+              "spring_force": 106.739225387573,
+              "traction_force": 0.768892557091419
+            },
+            {
+              "center": "(477.8674, 151.5)",
+              "compression": 1.51093006134033,
+              "contact": true,
+              "damping_force": 9.75114941596985,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.48906993865967,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(477.8529, 146.0109)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 115.516253709793,
+              "point": "(477.8674, 156.0)",
+              "pressure_estimate": 16.0439241263602,
+              "slip_ratio": 0.00160475878560103,
+              "source": "rapier",
+              "spring_force": 105.765104293823,
+              "traction_force": 0.768892557091419
+            }
+          ]
+        },
+        {
+          "architecture": "sampled",
+          "body_count": 1,
+          "clearance_target_x": 375,
+          "cleared": true,
+          "distance": 336.86572265625,
+          "final_angle": -0.00147975445725024,
+          "final_x": 436.86572265625,
+          "final_y": 127.531913757324,
+          "fixture": "slope",
+          "joint_count": 0,
+          "last_step_ms": 0.049,
+          "motor_torque": 23.7442096518521,
+          "qualification_role": "production_clearance_gate",
+          "slip": 0.00161673684730596,
+          "speed": 34.1669998168945,
+          "wheel_observations": [
+            {
+              "center": "(421.9145, 135.5)",
+              "compression": 1.55324268341064,
+              "contact": true,
+              "damping_force": 9.72308993339539,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.44675731658936,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(421.8997, 130.0533)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 118.450077772141,
+              "point": "(421.9145, 140.0)",
+              "pressure_estimate": 16.4513996905751,
+              "slip_ratio": 0.00161673684730596,
+              "source": "rapier",
+              "spring_force": 108.726987838745,
+              "traction_force": 0.774585843250804
+            },
+            {
+              "center": "(431.5145, 135.5)",
+              "compression": 1.53902053833008,
+              "contact": true,
+              "damping_force": 9.73785519599915,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.46097946166992,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(431.4997, 130.039)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 117.469292879105,
+              "point": "(431.5145, 140.0)",
+              "pressure_estimate": 16.3151795665423,
+              "slip_ratio": 0.00161673684730596,
+              "source": "rapier",
+              "spring_force": 107.731437683105,
+              "traction_force": 0.774585843250804
+            },
+            {
+              "center": "(441.1145, 135.5)",
+              "compression": 1.52478408813477,
+              "contact": true,
+              "damping_force": 9.75261986255646,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.47521591186523,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(441.0997, 130.0248)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 116.48750603199,
+              "point": "(441.1145, 140.0)",
+              "pressure_estimate": 16.1788202822208,
+              "slip_ratio": 0.00161673684730596,
+              "source": "rapier",
+              "spring_force": 106.734886169434,
+              "traction_force": 0.774585843250804
+            },
+            {
+              "center": "(450.7145, 135.5)",
+              "compression": 1.51056289672852,
+              "contact": true,
+              "damping_force": 9.76738512516022,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.48943710327148,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(450.6997, 130.0106)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 115.506787896156,
+              "point": "(450.7145, 140.0)",
+              "pressure_estimate": 16.0426094300217,
+              "slip_ratio": 0.00161673684730596,
+              "source": "rapier",
+              "spring_force": 105.739402770996,
+              "traction_force": 0.774585843250804
+            }
+          ]
+        },
+        {
+          "architecture": "suspended_wheels",
+          "body_count": 5,
+          "braked_speed": -0.0000647104097879492,
+          "fixture": "flat",
+          "forward_distance": 161.574981689453,
+          "forward_speed": 45.4276809692383,
+          "joint_count": 4,
+          "last_mechanics_usec": 96,
+          "last_step_ms": 0.047,
+          "pump_sag": 1.53562927246094,
+          "reverse_distance": -161.571159362793,
+          "settled_angle": -2.32167760572111e-8,
+          "settled_x_drift": 0,
+          "unweight_rise": 2.76420593261719,
+          "wall_seconds": 1.410393
+        },
+        {
+          "architecture": "suspended_wheels",
+          "body_count": 5,
+          "clearance_target_x": 330,
+          "cleared": false,
+          "distance": 50.8260040283203,
+          "final_angle": -0.0372007191181183,
+          "final_x": 150.82600402832,
+          "final_y": 167.525360107422,
+          "fixture": "stairs",
+          "joint_count": 4,
+          "last_step_ms": 0.042,
+          "motor_torque": 1100,
+          "qualification_role": "experimental_obstacle_characterization",
+          "slip": 0.507181512719631,
+          "speed": 0.0634144991636276,
+          "wheel_observations": [
+            {
+              "center": "(136.711, 175.5046)",
+              "compression": 2.04856777191162,
+              "contact": true,
+              "damping_force": 4.71790194511414,
+              "displaceable": false,
+              "extension": 4.95143222808838,
+              "material_id": -1,
+              "motor_torque": 277.990712902774,
+              "mount": "(136.5271, 170.5566)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 148.117645978928,
+              "point": "(136.711, 180.0046)",
+              "pressure_estimate": 16.4575162198808,
+              "slip_ratio": -0.213587682364999,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 143.399744033813,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(146.3181, 175.5041)",
+              "compression": 1.69436264038086,
+              "contact": true,
+              "damping_force": 7.94457495212555,
+              "displaceable": false,
+              "extension": 5.30563735961914,
+              "material_id": -1,
+              "motor_torque": 278.291570923752,
+              "mount": "(146.1205, 170.2021)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 126.549959778786,
+              "point": "(146.3181, 180.0041)",
+              "pressure_estimate": 14.0611066420873,
+              "slip_ratio": -0.236231851903774,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 118.60538482666,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(155.9252, 175.5035)",
+              "compression": 1.34014415740967,
+              "contact": true,
+              "damping_force": 11.1663627624512,
+              "displaceable": false,
+              "extension": 5.65985584259033,
+              "material_id": -1,
+              "motor_torque": 278.497657215718,
+              "mount": "(155.714, 169.8476)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 104.976453781128,
+              "point": "(155.9252, 180.0035)",
+              "pressure_estimate": 11.6640504201253,
+              "slip_ratio": -0.251009345900849,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 93.8100910186768,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(165.536, 175.4823)",
+              "compression": 1.00646162033081,
+              "contact": true,
+              "damping_force": 18.7553584575653,
+              "displaceable": false,
+              "extension": 5.99353837966919,
+              "material_id": -1,
+              "motor_torque": 265.220058957756,
+              "mount": "(165.3074, 169.4931)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 89.207671880722,
+              "point": "(165.536, 179.9823)",
+              "pressure_estimate": 9.91196354230245,
+              "slip_ratio": 1.3278971707089,
+              "solver_contact_count": 2,
+              "source": "physical_wheel",
+              "spring_force": 70.4523134231567,
+              "traction_force": 0,
+              "traction_measured": false
+            }
+          ]
+        },
+        {
+          "architecture": "suspended_wheels",
+          "body_count": 5,
+          "clearance_target_x": 375,
+          "cleared": false,
+          "distance": 266.490814208984,
+          "final_angle": -0.0951656848192215,
+          "final_x": 366.490814208984,
+          "final_y": 127.975639343262,
+          "fixture": "slope",
+          "joint_count": 4,
+          "last_step_ms": 0.057,
+          "motor_torque": 512.485437393189,
+          "qualification_role": "experimental_obstacle_characterization",
+          "slip": 0.0407949378736562,
+          "speed": 29.0115375518799,
+          "wheel_observations": [
+            {
+              "center": "(352.4615, 137.2658)",
+              "compression": 1.61406850814819,
+              "contact": true,
+              "damping_force": 181.011714935303,
+              "displaceable": false,
+              "extension": 5.38593149185181,
+              "material_id": -1,
+              "motor_torque": 51.2766633033753,
+              "mount": "(351.9238, 131.9068)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 293.996510505676,
+              "point": "(352.4615, 141.7658)",
+              "pressure_estimate": 32.6662789450751,
+              "slip_ratio": 0.157471202873032,
+              "solver_contact_count": 3,
+              "source": "physical_wheel",
+              "spring_force": 112.984795570374,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(361.9298, 135.5147)",
+              "compression": 2.42010068893433,
+              "contact": true,
+              "damping_force": -7.8374320268631,
+              "displaceable": false,
+              "extension": 4.57989931106567,
+              "material_id": -1,
+              "motor_torque": 155.277868747711,
+              "mount": "(361.4767, 130.9573)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 161.56961619854,
+              "point": "(361.9298, 140.0147)",
+              "pressure_estimate": 17.9521795776155,
+              "slip_ratio": -0.00222920456693657,
+              "solver_contact_count": 2,
+              "source": "physical_wheel",
+              "spring_force": 169.407048225403,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(371.5771, 135.5146)",
+              "compression": 1.46596956253052,
+              "contact": true,
+              "damping_force": 4.51944380998611,
+              "displaceable": false,
+              "extension": 5.53403043746948,
+              "material_id": -1,
+              "motor_torque": 153.369635105133,
+              "mount": "(371.0297, 130.0077)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 107.137313187122,
+              "point": "(371.5771, 140.0146)",
+              "pressure_estimate": 11.9041459096803,
+              "slip_ratio": 0.00104791794407754,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 102.617869377136,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(381.2245, 135.5145)",
+              "compression": 0.51185417175293,
+              "contact": true,
+              "damping_force": 17.0610404014587,
+              "displaceable": false,
+              "extension": 6.48814582824707,
+              "material_id": -1,
+              "motor_torque": 152.561270236969,
+              "mount": "(380.5826, 129.0582)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 52.8908324241638,
+              "point": "(381.2245, 140.0145)",
+              "pressure_estimate": 5.87675915824042,
+              "slip_ratio": 0.00243142611057836,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 35.8297920227051,
+              "traction_force": 0,
+              "traction_measured": false
+            }
+          ]
+        },
+        {
+          "architecture": "linked_tracks",
+          "body_count": 29,
+          "braked_speed": 0.777914524078369,
+          "fixture": "flat",
+          "forward_distance": 79.5206604003906,
+          "forward_speed": 32.9245681762695,
+          "joint_count": 28,
+          "last_mechanics_usec": 123,
+          "last_step_ms": 0.1,
+          "pump_sag": 1.3909912109375,
+          "reverse_distance": -85.34619140625,
+          "settled_angle": -0.00926642119884491,
+          "settled_x_drift": -0.0019073486328125,
+          "unweight_rise": 2.70115661621094,
+          "wall_seconds": 2.569335
+        },
+        {
+          "architecture": "linked_tracks",
+          "body_count": 29,
+          "clearance_target_x": 330,
+          "cleared": false,
+          "distance": 67.3183059692383,
+          "final_angle": -0.187884569168091,
+          "final_x": 167.709228515625,
+          "final_y": 163.501617431641,
+          "fixture": "stairs",
+          "joint_count": 28,
+          "last_step_ms": 0.109,
+          "motor_torque": 1100,
+          "qualification_role": "experimental_obstacle_characterization",
+          "slip": 0.64608461656175,
+          "speed": -0.122713819146156,
+          "wheel_observations": [
+            {
+              "center": "(155.0923, 174.2408)",
+              "compression": 1.30960655212402,
+              "contact": true,
+              "damping_force": 25.219132900238,
+              "displaceable": false,
+              "extension": 5.69039344787598,
+              "material_id": -1,
+              "motor_torque": 285.126495418724,
+              "mount": "(154.0294, 168.6505)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 116.89159154892,
+              "point": "(155.0923, 178.7408)",
+              "pressure_estimate": 12.9879546165466,
+              "slip_ratio": -1.22535141060152,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 91.6724586486816,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(164.3866, 171.7337)",
+              "compression": 2.03486776351929,
+              "contact": true,
+              "damping_force": 38.4302830696106,
+              "displaceable": false,
+              "extension": 4.96513223648071,
+              "material_id": -1,
+              "motor_torque": 319.03378960618,
+              "mount": "(163.4602, 166.8557)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 180.871026515961,
+              "point": "(164.3866, 176.2337)",
+              "pressure_estimate": 20.0967807239956,
+              "slip_ratio": -1.10156324498464,
+              "solver_contact_count": 7,
+              "source": "physical_wheel",
+              "spring_force": 142.44074344635,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(173.8862, 170.2893)",
+              "compression": 1.67778968811035,
+              "contact": true,
+              "damping_force": 11.6638255119324,
+              "displaceable": false,
+              "extension": 5.32221031188965,
+              "material_id": -1,
+              "motor_torque": 246.955183592795,
+              "mount": "(172.8909, 165.0609)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 129.109103679657,
+              "point": "(173.8862, 174.7893)",
+              "pressure_estimate": 14.3454559644063,
+              "slip_ratio": 0.0816014148294926,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 117.445278167725,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(183.6162, 170.0816)",
+              "compression": 0.0627098083496094,
+              "contact": true,
+              "damping_force": 8.70252192020416,
+              "displaceable": false,
+              "extension": 6.93729019165039,
+              "material_id": -1,
+              "motor_torque": 248.884531382301,
+              "mount": "(182.3216, 163.2662)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 13.0922085046768,
+              "point": "(183.6162, 174.5816)",
+              "pressure_estimate": 1.45468983385298,
+              "slip_ratio": -0.175822395831347,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 4.38968658447266,
+              "traction_force": 0,
+              "traction_measured": false
+            }
+          ]
+        },
+        {
+          "architecture": "linked_tracks",
+          "body_count": 29,
+          "clearance_target_x": 375,
+          "cleared": false,
+          "distance": 80.3042984008789,
+          "final_angle": -0.166445627808571,
+          "final_x": 180.695220947266,
+          "final_y": 161.285736083984,
+          "fixture": "slope",
+          "joint_count": 28,
+          "last_step_ms": 0.116,
+          "motor_torque": 1100,
+          "qualification_role": "experimental_obstacle_characterization",
+          "slip": 0.932609220776202,
+          "speed": -0.477848917245865,
+          "wheel_observations": [
+            {
+              "center": "(167.6672, 170.6133)",
+              "compression": 2.45612859725952,
+              "contact": true,
+              "damping_force": 28.9062213897705,
+              "displaceable": false,
+              "extension": 4.54387140274048,
+              "material_id": -1,
+              "motor_torque": 256.108089554382,
+              "mount": "(166.9142, 166.1322)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 200.835223197937,
+              "point": "(167.6672, 175.1133)",
+              "pressure_estimate": 22.3150247997708,
+              "slip_ratio": 0.727801487781107,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 171.929001808167,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(177.4182, 170.716)",
+              "compression": 0.740659713745117,
+              "contact": true,
+              "damping_force": 21.5729355812073,
+              "displaceable": false,
+              "extension": 6.25934028625488,
+              "material_id": -1,
+              "motor_torque": 279.576029818516,
+              "mount": "(176.3817, 164.5431)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 73.4191155433655,
+              "point": "(177.4182, 175.216)",
+              "pressure_estimate": 8.15767950481839,
+              "slip_ratio": -1.0186449674614,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 51.8461799621582,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(186.8532, 168.9196)",
+              "compression": 0.950465679168701,
+              "contact": true,
+              "damping_force": 24.0467357635498,
+              "displaceable": false,
+              "extension": 6.0495343208313,
+              "material_id": -1,
+              "motor_torque": 283.026392507636,
+              "mount": "(185.8493, 162.954)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 90.5793333053589,
+              "point": "(186.8532, 173.4196)",
+              "pressure_estimate": 10.0643703672621,
+              "slip_ratio": -1.00000920885076,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 66.5325975418091,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(196.3029, 167.2242)",
+              "compression": 1.05825233459473,
+              "contact": true,
+              "damping_force": -3.38301062583923,
+              "displaceable": false,
+              "extension": 5.94174766540527,
+              "material_id": -1,
+              "motor_torque": 281.289488119466,
+              "mount": "(195.3169, 161.3648)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 70.6946527957916,
+              "point": "(196.3029, 171.7242)",
+              "pressure_estimate": 7.85496142175463,
+              "slip_ratio": -0.983981219011542,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 74.0776634216309,
+              "traction_force": 0,
+              "traction_measured": false
+            }
+          ]
+        }
+      ],
+      "principal_worlds": [
+        {
+          "case": "principal_world",
+          "construction_and_drive_ms": 76354.493,
+          "distance": 1396.34338378906,
+          "exploration": {
+            "end": "(1479.827, 703.4346)",
+            "extension_distance": 578.989562988281,
+            "final_velocity": "(-0.164335, 0.976789)",
+            "furthest_x": 1480.01245117188,
+            "last_600_tick_distance": 0,
+            "scope": "same uninterrupted unassisted runtime; unfinished routes and terminal stalls are recorded",
+            "start": "(900.837, 683.1324)",
+            "step_p50_ms": 10.1,
+            "step_p95_ms": 10.85,
+            "step_p99_ms": 12.723,
+            "steps": 4800
+          },
+          "extent": "(8192, 1024)",
+          "scope": "construction, 7440 actual coupled ticks, 7200 uninterrupted drive ticks, remote support, distant crop and complete continuation; not complete traversal",
+          "timings": {
+            "continuation_bytes": 51249188,
+            "p50_ms": 9.332,
+            "p95_ms": 9.958,
+            "p99_ms": 10.93,
+            "restore_ms": 775.181,
+            "samples": 2400,
+            "save_ms": 925.147
+          },
+          "controls": "sampled SCOUT drive=0.8 with Brace held; no Pump/Unweight/ride-height/winch sequence",
+          "remote_supported_tail_ticks": 60
+        },
+        {
+          "case": "principal_world",
+          "construction_and_drive_ms": 13426.247,
+          "distance": 891.099182128906,
+          "exploration": {
+            "end": "(977.3658, 1779.617)",
+            "extension_distance": 120.461181640625,
+            "final_velocity": "(-0.703301, 1.548688)",
+            "furthest_x": 979.329895019531,
+            "last_600_tick_distance": -0.0076904296875,
+            "scope": "same uninterrupted unassisted runtime; unfinished routes and terminal stalls are recorded",
+            "start": "(856.9046, 1806.114)",
+            "step_p50_ms": 1.302,
+            "step_p95_ms": 1.42,
+            "step_p99_ms": 1.945,
+            "steps": 4800
+          },
+          "extent": "(4096, 2048)",
+          "scope": "construction, 7440 actual coupled ticks, 7200 uninterrupted drive ticks, remote support, distant crop and complete continuation; not complete traversal",
+          "timings": {
+            "continuation_bytes": 50462756,
+            "p50_ms": 1.337,
+            "p95_ms": 2.173,
+            "p99_ms": 4.296,
+            "restore_ms": 810.638,
+            "samples": 2400,
+            "save_ms": 972.59
+          },
+          "controls": "sampled SCOUT drive=0.8 with Brace held; no Pump/Unweight/ride-height/winch sequence",
+          "remote_supported_tail_ticks": 60
+        }
+      ],
+      "endurance": {
+        "authored_tool_fixtures": [
+          {
+            "cutting_mouth": [
+              136.826843261719,
+              344.221099853516
+            ],
+            "fleet_index": 0,
+            "sand_origin": [
+              128,
+              341
+            ],
+            "sand_size": [
+              16,
+              8
+            ],
+            "semantics": "native authored fixture before conservation baseline; no later reseeding",
+            "shelf_origin": [
+              124,
+              349
+            ],
+            "shelf_size": [
+              32,
+              2
+            ]
+          },
+          {
+            "cutting_mouth": [
+              540.729248046875,
+              346.944122314453
+            ],
+            "fleet_index": 1,
+            "sand_origin": [
+              532,
+              343
+            ],
+            "sand_size": [
+              16,
+              8
+            ],
+            "semantics": "native authored fixture before conservation baseline; no later reseeding",
+            "shelf_origin": [
+              528,
+              351
+            ],
+            "shelf_size": [
+              32,
+              2
+            ]
+          }
+        ],
+        "checks": 400,
+        "controlled_ticks": 18000,
+        "deliberate_payload_release_control_tick": 1980,
+        "extent": [
+          1024,
+          512
+        ],
+        "failures": [],
+        "material_full_canvas_scans": 33,
+        "memory": {
+          "delta_bytes": 3171744,
+          "first_bytes": 35919916,
+          "last_bytes": 39091660,
+          "maximum_bytes": 39091660,
+          "minimum_bytes": 35919916,
+          "performance_pass_threshold": null,
+          "samples": 31,
+          "scope": "Godot tracked static allocations; excludes complete native allocator, process RSS and GPU"
+        },
+        "midpoint": {
+          "body_count": 16,
+          "cargo_tuples_equal": true,
+          "fleet_count": 4,
+          "native_bytes": 3814692,
+          "native_bytes_equal": true,
+          "native_request_id": 1010,
+          "native_tick": 9240,
+          "retired_body_count": 16,
+          "save_and_reopen_ms": 168.197,
+          "saved_payload_bytes": 3829944,
+          "saved_sha256": "a5e1718c212b3e5dc41a6352daef50338978d4d7de60adab7ce5da0f18e8b9e3"
+        },
+        "owner_physically_qualified": false,
+        "population": [
+          "excavator",
+          "excavator",
+          "mammoth",
+          "terraformer"
+        ],
+        "render_fps": null,
+        "requested_controlled_ticks": 18000,
+        "schema": 1,
+        "scope": "actual production runtime; all machines remain physical while parked or offscreen; rendering excluded",
+        "semantic_ticks": 18240,
+        "step_time": {
+          "maximum_ms": 6.329,
+          "p50_ms": 3.038,
+          "p95_ms": 3.26,
+          "p99_ms": 3.426,
+          "samples": 18000,
+          "semantic_steps_per_measured_step_second": 327.877858648649,
+          "total_measured_step_ms": 54898.492
+        },
+        "transfer_events": {
+          "collected": 200,
+          "moved": 3884,
+          "released": 200
+        },
+        "vehicle_selection_order": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "wall_seconds": 58.568547,
+        "warmup_ticks": 240,
+        "world_and_all_bank_sand_baseline": 7051,
+        "retained_checkpoint_count": 31,
+        "checkpoint_cargo_scope": "scheduled dumps leave midpoint cargo empty; separate loaded fleet and excavation cases cover loaded continuation",
+        "transfer_count_semantics": "cell-transfer events, not unique grains or API batches"
+      },
+      "workers": {
+        "checks": 29,
+        "default_workers": 1,
+        "failures": [],
+        "owner_physically_qualified": false,
+        "rows": [
+          {
+            "continuation": {
+              "cargo_equal": true,
+              "native_bytes": 50455172,
+              "native_bytes_equal": true,
+              "scope": "exact CYPS and cargo; transient rigid occupancy is intentionally reconstructed",
+              "workers": 1
+            },
+            "distance": 243.653411865234,
+            "extent": "8192 wide x1024 high",
+            "final_native_hash": "4991ac69bf92c6ef",
+            "initial_native_hash": "3ad072d2fc5636c2",
+            "measured_ticks": 480,
+            "native_active_blocks": 56,
+            "native_parallel_phases": 0,
+            "native_scanned_cells": 31978,
+            "native_scheduler_jobs": 56,
+            "native_time": {
+              "maximum_ms": 11.0323,
+              "mean_ms": 7.994775625,
+              "p50_ms": 7.9924,
+              "p95_ms": 8.2762,
+              "p99_ms": 8.481,
+              "samples": 480,
+              "total_ms": 3837.4923
+            },
+            "position": "(327.6534, 703.2538)",
+            "scope": "matched actual runtime, no rendering; fixed1or4 native workers; no owner-hardware speed claim",
+            "seconds": 4.388706,
+            "semantic_steps_per_second": 109.371646221005,
+            "step_time": {
+              "maximum_ms": 13.449,
+              "mean_ms": 9.02828958333333,
+              "p50_ms": 8.894,
+              "p95_ms": 10.262,
+              "p99_ms": 10.512,
+              "samples": 480,
+              "total_ms": 4333.579
+            },
+            "workers": 1
+          },
+          {
+            "continuation": {
+              "cargo_equal": true,
+              "native_bytes": 50455172,
+              "native_bytes_equal": true,
+              "scope": "exact CYPS and cargo; transient rigid occupancy is intentionally reconstructed",
+              "workers": 4
+            },
+            "distance": 243.653411865234,
+            "extent": "8192 wide x1024 high",
+            "final_native_hash": "4991ac69bf92c6ef",
+            "initial_native_hash": "3ad072d2fc5636c2",
+            "measured_ticks": 480,
+            "native_active_blocks": 56,
+            "native_parallel_phases": 4,
+            "native_scanned_cells": 31978,
+            "native_scheduler_jobs": 56,
+            "native_time": {
+              "maximum_ms": 7.9405,
+              "mean_ms": 4.91386666666667,
+              "p50_ms": 4.8517,
+              "p95_ms": 5.5524,
+              "p99_ms": 5.7322,
+              "samples": 480,
+              "total_ms": 2358.656
+            },
+            "position": "(327.6534, 703.2538)",
+            "scope": "matched actual runtime, no rendering; fixed1or4 native workers; no owner-hardware speed claim",
+            "seconds": 2.899097,
+            "semantic_steps_per_second": 165.568796076847,
+            "step_time": {
+              "maximum_ms": 10.622,
+              "mean_ms": 5.9292125,
+              "p50_ms": 5.821,
+              "p95_ms": 7.061,
+              "p99_ms": 7.746,
+              "samples": 480,
+              "total_ms": 2846.022
+            },
+            "workers": 4
+          }
+        ],
+        "schema": 1,
+        "scope": "bounded source-bound worker comparison and continuation; no performance acceptance threshold",
+        "semantic_ticks": 1380,
+        "wall_seconds": 14.419839
+      },
+      "rendering": {
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "scope": "ordinary rendered application callbacks with real held input; hosted cohort, no owner-hardware FPS claim",
+        "rows": [
+          {
+            "distance": 280.891021728516,
+            "extent": "(1024, 512)",
+            "frame_interval_ms": {
+              "maximum": 46.134,
+              "p50": 31.931,
+              "p95": 43.538,
+              "p99": 45.642,
+              "samples": 250
+            },
+            "id": "compact",
+            "render_frames": 250,
+            "render_frames_per_second": 31.1256530162003,
+            "seconds": 8.03196,
+            "semantic_step_ms": {
+              "maximum": 10.974,
+              "p50": 1.905,
+              "p95": 10.534,
+              "p99": 10.9,
+              "samples": 482
+            },
+            "semantic_steps_per_second": 60.0102590152341,
+            "semantic_ticks": 482,
+            "window_size": "(1920, 1080)"
+          },
+          {
+            "distance": 336.065673828125,
+            "extent": "(8192, 1024)",
+            "frame_interval_ms": {
+              "maximum": 115.434,
+              "p50": 49.704,
+              "p95": 68.129,
+              "p99": 95.99,
+              "samples": 156
+            },
+            "id": "traverse",
+            "render_frames": 156,
+            "render_frames_per_second": 19.4139380127893,
+            "seconds": 8.035464,
+            "semantic_step_ms": {
+              "maximum": 46.538,
+              "p50": 11.438,
+              "p95": 18.44,
+              "p99": 19.699,
+              "samples": 481
+            },
+            "semantic_steps_per_second": 59.8596422061004,
+            "semantic_ticks": 481,
+            "window_size": "(1920, 1080)"
+          },
+          {
+            "distance": 270.037719726563,
+            "extent": "(4096, 2048)",
+            "frame_interval_ms": {
+              "maximum": 102.107,
+              "p50": 32.017,
+              "p95": 43.458,
+              "p99": 45.599,
+              "samples": 248
+            },
+            "id": "ascent",
+            "render_frames": 248,
+            "render_frames_per_second": 30.883926622281,
+            "seconds": 8.030067,
+            "semantic_step_ms": {
+              "maximum": 42.324,
+              "p50": 2.311,
+              "p95": 10.839,
+              "p99": 14.38,
+              "samples": 481
+            },
+            "semantic_steps_per_second": 59.8998738117627,
+            "semantic_ticks": 481,
+            "window_size": "(1920, 1080)"
+          }
+        ]
+      },
+      "excavation": {
+        "checks": 14,
+        "actual_native_rapier_ticks": 545,
+        "collected": 15,
+        "after_reopen_cargo": 15,
+        "final_cargo": 0,
+        "initial_sand": 1250,
+        "final_sand": 1250,
+        "initial_mouth": "(141.4591, 334.7776)",
+        "raised_mouth": "(135.0203, 322.7006)",
+        "unload_ticks": 5
+      },
+      "crane": {
+        "checks": 19,
+        "ticks": 1080,
+        "payload_lift_cells": 16.1796875,
+        "max_hook_gap": 0.0274713672697544,
+        "max_chassis_tilt": 0.149344399571419,
+        "released_load_reacquired": true,
+        "scope": "actual interactive preset with evolving native World, authored independent heavy crate and unfrozen vehicle"
+      }
+    },
+    "linux": {
+      "job": 142324160507,
+      "cases": [
+        {
+          "name": "import",
+          "status": "passed",
+          "seconds": 7.744,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 7.28,
+            "peak_rss_bytes": null
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_tracks",
+          "status": "passed",
+          "seconds": 15.809,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 18.02,
+            "peak_rss_bytes": 152612864
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_equipment",
+          "status": "passed",
+          "seconds": 1.105,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 1.32,
+            "peak_rss_bytes": 141791232
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_terrain",
+          "status": "passed",
+          "seconds": 0.836,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 0.71,
+            "peak_rss_bytes": 518377472
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_runtime",
+          "status": "passed",
+          "seconds": 160.012,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 161.59,
+            "peak_rss_bytes": null
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_workshop",
+          "status": "passed",
+          "seconds": 8.904,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 8.98,
+            "peak_rss_bytes": 548630528
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_equipment_native",
+          "status": "passed",
+          "seconds": 0.567,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 0.45,
+            "peak_rss_bytes": 263569408
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_equipment_loaded",
+          "status": "passed",
+          "seconds": 1.107,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 1.32,
+            "peak_rss_bytes": 140603392
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_recovery",
+          "status": "passed",
+          "seconds": 0.366,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 0.31,
+            "peak_rss_bytes": 141201408
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_population",
+          "status": "passed",
+          "seconds": 5.591,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 5.66,
+            "peak_rss_bytes": 239222784
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_outriggers",
+          "status": "passed",
+          "seconds": 1.773,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 1.86,
+            "peak_rss_bytes": 145801216
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_excavation",
+          "status": "passed",
+          "seconds": 1.873,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 1.82,
+            "peak_rss_bytes": 256155648
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_fleet",
+          "status": "passed",
+          "seconds": 5.227,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 5.2,
+            "peak_rss_bytes": 273166336
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_experiments",
+          "status": "passed",
+          "seconds": 34.323,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 35.35,
+            "peak_rss_bytes": 226779136
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_amphibian",
+          "status": "passed",
+          "seconds": 15.176,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 15.25,
+            "peak_rss_bytes": 264114176
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_crane",
+          "status": "passed",
+          "seconds": 3.348,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 3.35,
+            "peak_rss_bytes": 219066368
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_fleet_cargo",
+          "status": "passed",
+          "seconds": 3.348,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 3.34,
+            "peak_rss_bytes": 272789504
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_terramechanics",
+          "status": "passed",
+          "seconds": 4.738,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 4.86,
+            "peak_rss_bytes": 201715712
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_presentation",
+          "status": "passed",
+          "seconds": 28.248,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 44.07,
+            "peak_rss_bytes": 761044992
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_longrun",
+          "status": "passed",
+          "seconds": 84.615,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 85.79,
+            "peak_rss_bytes": 275017728
+          },
+          "completion_error": null
+        },
+        {
+          "name": "pixeltanks_workers",
+          "status": "passed",
+          "seconds": 23.722,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 31.44,
+            "peak_rss_bytes": 833843200
+          },
+          "completion_error": null
+        },
+        {
+          "name": "test_workbench_actor_catalog",
+          "status": "passed",
+          "seconds": 0.836,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 0.76,
+            "peak_rss_bytes": 152203264
+          },
+          "completion_error": null
+        },
+        {
+          "name": "test_workbench_input",
+          "status": "passed",
+          "seconds": 7.199,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 7.22,
+            "peak_rss_bytes": 641146880
+          },
+          "completion_error": null
+        },
+        {
+          "name": "test_workbench_physics_play",
+          "status": "passed",
+          "seconds": 23.647,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 23.34,
+            "peak_rss_bytes": null
+          },
+          "completion_error": null
+        },
+        {
+          "name": "test_workbench_actor_composition_native",
+          "status": "passed",
+          "seconds": 3.18,
+          "resources": {
+            "scope": "direct_process_only",
+            "available": true,
+            "cpu_seconds": 3.08,
+            "peak_rss_bytes": 246575104
+          },
+          "completion_error": null
+        }
+      ],
+      "assertion_summaries": [
+        {
+          "marker": "PIXELTANKS_TRACK_REPORT",
+          "rows": [
+            {
+              "checks": 365,
+              "failures": [],
+              "schema_version": 1,
+              "semantic_ticks": 29917,
+              "wall_seconds": 15.381974
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_RESULT",
+          "rows": [
+            {
+              "checks": 126,
+              "failures": [],
+              "suite": "pixeltanks-equipment-v1",
+              "wall_ms": 738.74
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_RUNTIME_RESULT",
+          "rows": [
+            {
+              "checks": 190,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 23048,
+              "wall_seconds": 159.331631
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_WORKSHOP_RESULT",
+          "rows": [
+            {
+              "checks": 39,
+              "failures": [],
+              "schema": 1
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_NATIVE_RESULT",
+          "rows": [
+            {
+              "checks": 53,
+              "failures": [],
+              "suite": "pixeltanks-equipment-native-v1"
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_LOADED_RESULT",
+          "rows": [
+            {
+              "checks": 50,
+              "failures": [],
+              "suite": "pixeltanks-equipment-loaded-v1",
+              "wall_ms": 788.036
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_RECOVERY_RESULT",
+          "rows": [
+            {
+              "checks": 71,
+              "failures": [],
+              "suite": "pixeltanks-equipment-recovery-v1",
+              "wall_ms": 52.355
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_POPULATION_RESULT",
+          "rows": [
+            {
+              "checks": 44,
+              "failures": [],
+              "schema": 1,
+              "wall_seconds": 5.11103
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_OUTRIGGERS_RESULT",
+          "rows": [
+            {
+              "checks": 47,
+              "failures": [],
+              "suite": "pixeltanks-equipment-outriggers-v1",
+              "wall_ms": 1358.693
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_RUNTIME_EXCAVATION_RESULT",
+          "rows": [
+            {
+              "actual_native_rapier_ticks": 545,
+              "checks": 14,
+              "failures": [],
+              "suite": "pixeltanks-equipment-runtime-excavation-v1",
+              "wall_ms": 1191.607
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_FLEET_RESULT",
+          "rows": [
+            {
+              "checks": 49,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 1201,
+              "wall_ms": 4535.203
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EXPERIMENTS_RESULT",
+          "rows": [
+            {
+              "checks": 81,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 16080,
+              "wall_ms": 33615.686
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_AMPHIBIAN_RESULT",
+          "rows": [
+            {
+              "checks": 33,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 2547,
+              "wall_seconds": 14.507431
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_EQUIPMENT_RUNTIME_CRANE_RESULT",
+          "rows": [
+            {
+              "checks": 19,
+              "failures": [],
+              "suite": "pixeltanks-equipment-runtime-crane-v1",
+              "wall_ms": 2685.089
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_FLEET_CARGO_RESULT",
+          "rows": [
+            {
+              "checks": 74,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 720,
+              "wall_seconds": 2.706561
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_TERRAMECHANICS_RESULT",
+          "rows": [
+            {
+              "checks": 81,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 3540,
+              "wall_seconds": 4.243522
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_PRESENTATION_RESULT",
+          "rows": [
+            {
+              "checks": 17,
+              "failures": [],
+              "schema": 1
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_LONGRUN_RESULT",
+          "rows": [
+            {
+              "checks": 400,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 18240,
+              "wall_seconds": 83.882521
+            }
+          ]
+        },
+        {
+          "marker": "PIXELTANKS_WORKERS_RESULT",
+          "rows": [
+            {
+              "checks": 29,
+              "failures": [],
+              "schema": 1,
+              "semantic_ticks": 1380,
+              "wall_seconds": 22.98748
+            }
+          ]
+        }
+      ],
+      "terrain_binding_checks": 123,
+      "architecture_rows": [
+        {
+          "architecture": "sampled",
+          "body_count": 1,
+          "braked_speed": 0.000110988912638277,
+          "fixture": "flat",
+          "forward_distance": 160.908233642578,
+          "forward_speed": 45.5565147399902,
+          "joint_count": 0,
+          "last_mechanics_usec": 102,
+          "last_step_ms": 0.041,
+          "pump_sag": 1.53179931640625,
+          "reverse_distance": -160.908309936523,
+          "settled_angle": 5.65001734287307e-9,
+          "settled_x_drift": 0,
+          "unweight_rise": 2.75743103027344,
+          "wall_seconds": 1.436293
+        },
+        {
+          "architecture": "sampled",
+          "body_count": 1,
+          "clearance_target_x": 330,
+          "cleared": true,
+          "distance": 364.019104003906,
+          "final_angle": -0.00145100965164602,
+          "final_x": 464.019104003906,
+          "final_y": 143.531829833984,
+          "fixture": "stairs",
+          "joint_count": 0,
+          "last_step_ms": 0.047,
+          "motor_torque": 23.5715548157048,
+          "qualification_role": "production_clearance_gate",
+          "slip": 0.00160475878560103,
+          "speed": 34.1674118041992,
+          "wheel_observations": [
+            {
+              "center": "(449.0674, 151.5)",
+              "compression": 1.55270862579346,
+              "contact": true,
+              "damping_force": 9.75110054016113,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.44729137420654,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(449.0529, 146.0527)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 118.440704345703,
+              "point": "(449.0674, 156.0)",
+              "pressure_estimate": 16.4500978257921,
+              "slip_ratio": 0.00160475878560103,
+              "source": "rapier",
+              "spring_force": 108.689603805542,
+              "traction_force": 0.768892557091419
+            },
+            {
+              "center": "(458.6674, 151.5)",
+              "compression": 1.53877735137939,
+              "contact": true,
+              "damping_force": 9.75111663341522,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.46122264862061,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(458.6529, 146.0388)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 117.465531229973,
+              "point": "(458.6674, 156.0)",
+              "pressure_estimate": 16.314657115274,
+              "slip_ratio": 0.00160475878560103,
+              "source": "rapier",
+              "spring_force": 107.714414596558,
+              "traction_force": 0.768892557091419
+            },
+            {
+              "center": "(468.2674, 151.5)",
+              "compression": 1.52484607696533,
+              "contact": true,
+              "damping_force": 9.75113332271576,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.47515392303467,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(468.2529, 146.0249)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 116.490358710289,
+              "point": "(468.2674, 156.0)",
+              "pressure_estimate": 16.1792164875401,
+              "slip_ratio": 0.00160475878560103,
+              "source": "rapier",
+              "spring_force": 106.739225387573,
+              "traction_force": 0.768892557091419
+            },
+            {
+              "center": "(477.8674, 151.5)",
+              "compression": 1.51093006134033,
+              "contact": true,
+              "damping_force": 9.75114941596985,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.48906993865967,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(477.8529, 146.0109)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 115.516253709793,
+              "point": "(477.8674, 156.0)",
+              "pressure_estimate": 16.0439241263602,
+              "slip_ratio": 0.00160475878560103,
+              "source": "rapier",
+              "spring_force": 105.765104293823,
+              "traction_force": 0.768892557091419
+            }
+          ]
+        },
+        {
+          "architecture": "sampled",
+          "body_count": 1,
+          "clearance_target_x": 375,
+          "cleared": true,
+          "distance": 336.86572265625,
+          "final_angle": -0.00147975445725024,
+          "final_x": 436.86572265625,
+          "final_y": 127.531913757324,
+          "fixture": "slope",
+          "joint_count": 0,
+          "last_step_ms": 0.047,
+          "motor_torque": 23.7442096518521,
+          "qualification_role": "production_clearance_gate",
+          "slip": 0.00161673684730596,
+          "speed": 34.1669998168945,
+          "wheel_observations": [
+            {
+              "center": "(421.9145, 135.5)",
+              "compression": 1.55324268341064,
+              "contact": true,
+              "damping_force": 9.72308993339539,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.44675731658936,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(421.8997, 130.0533)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 118.450077772141,
+              "point": "(421.9145, 140.0)",
+              "pressure_estimate": 16.4513996905751,
+              "slip_ratio": 0.00161673684730596,
+              "source": "rapier",
+              "spring_force": 108.726987838745,
+              "traction_force": 0.774585843250804
+            },
+            {
+              "center": "(431.5145, 135.5)",
+              "compression": 1.53902053833008,
+              "contact": true,
+              "damping_force": 9.73785519599915,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.46097946166992,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(431.4997, 130.039)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 117.469292879105,
+              "point": "(431.5145, 140.0)",
+              "pressure_estimate": 16.3151795665423,
+              "slip_ratio": 0.00161673684730596,
+              "source": "rapier",
+              "spring_force": 107.731437683105,
+              "traction_force": 0.774585843250804
+            },
+            {
+              "center": "(441.1145, 135.5)",
+              "compression": 1.52478408813477,
+              "contact": true,
+              "damping_force": 9.75261986255646,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.47521591186523,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(441.0997, 130.0248)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 116.48750603199,
+              "point": "(441.1145, 140.0)",
+              "pressure_estimate": 16.1788202822208,
+              "slip_ratio": 0.00161673684730596,
+              "source": "rapier",
+              "spring_force": 106.734886169434,
+              "traction_force": 0.774585843250804
+            },
+            {
+              "center": "(450.7145, 135.5)",
+              "compression": 1.51056289672852,
+              "contact": true,
+              "damping_force": 9.76738512516022,
+              "displaceable": false,
+              "dynamic_support": false,
+              "extension": 5.48943710327148,
+              "hull_penetration": false,
+              "material_id": -1,
+              "mount": "(450.6997, 130.0106)",
+              "native_bearing_suppressed": false,
+              "native_granular_bearing": false,
+              "normal": "(0.0, -1.0)",
+              "normal_load": 115.506787896156,
+              "point": "(450.7145, 140.0)",
+              "pressure_estimate": 16.0426094300217,
+              "slip_ratio": 0.00161673684730596,
+              "source": "rapier",
+              "spring_force": 105.739402770996,
+              "traction_force": 0.774585843250804
+            }
+          ]
+        },
+        {
+          "architecture": "suspended_wheels",
+          "body_count": 5,
+          "braked_speed": -0.0000647104097879492,
+          "fixture": "flat",
+          "forward_distance": 161.574981689453,
+          "forward_speed": 45.4276809692383,
+          "joint_count": 4,
+          "last_mechanics_usec": 121,
+          "last_step_ms": 0.07,
+          "pump_sag": 1.53562927246094,
+          "reverse_distance": -161.571159362793,
+          "settled_angle": -2.32167760572111e-8,
+          "settled_x_drift": 0,
+          "unweight_rise": 2.76420593261719,
+          "wall_seconds": 1.658781
+        },
+        {
+          "architecture": "suspended_wheels",
+          "body_count": 5,
+          "clearance_target_x": 330,
+          "cleared": false,
+          "distance": 50.8260040283203,
+          "final_angle": -0.0372007191181183,
+          "final_x": 150.82600402832,
+          "final_y": 167.525360107422,
+          "fixture": "stairs",
+          "joint_count": 4,
+          "last_step_ms": 0.064,
+          "motor_torque": 1100,
+          "qualification_role": "experimental_obstacle_characterization",
+          "slip": 0.507181512719631,
+          "speed": 0.0634144991636276,
+          "wheel_observations": [
+            {
+              "center": "(136.711, 175.5046)",
+              "compression": 2.04856777191162,
+              "contact": true,
+              "damping_force": 4.71790194511414,
+              "displaceable": false,
+              "extension": 4.95143222808838,
+              "material_id": -1,
+              "motor_torque": 277.990712902774,
+              "mount": "(136.5271, 170.5566)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 148.117645978928,
+              "point": "(136.711, 180.0046)",
+              "pressure_estimate": 16.4575162198808,
+              "slip_ratio": -0.213587682364999,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 143.399744033813,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(146.3181, 175.5041)",
+              "compression": 1.69436264038086,
+              "contact": true,
+              "damping_force": 7.94457495212555,
+              "displaceable": false,
+              "extension": 5.30563735961914,
+              "material_id": -1,
+              "motor_torque": 278.291570923752,
+              "mount": "(146.1205, 170.2021)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 126.549959778786,
+              "point": "(146.3181, 180.0041)",
+              "pressure_estimate": 14.0611066420873,
+              "slip_ratio": -0.236231851903774,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 118.60538482666,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(155.9252, 175.5035)",
+              "compression": 1.34014415740967,
+              "contact": true,
+              "damping_force": 11.1663627624512,
+              "displaceable": false,
+              "extension": 5.65985584259033,
+              "material_id": -1,
+              "motor_torque": 278.497657215718,
+              "mount": "(155.714, 169.8476)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 104.976453781128,
+              "point": "(155.9252, 180.0035)",
+              "pressure_estimate": 11.6640504201253,
+              "slip_ratio": -0.251009345900849,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 93.8100910186768,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(165.536, 175.4823)",
+              "compression": 1.00646162033081,
+              "contact": true,
+              "damping_force": 18.7553584575653,
+              "displaceable": false,
+              "extension": 5.99353837966919,
+              "material_id": -1,
+              "motor_torque": 265.220058957756,
+              "mount": "(165.3074, 169.4931)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 89.207671880722,
+              "point": "(165.536, 179.9823)",
+              "pressure_estimate": 9.91196354230245,
+              "slip_ratio": 1.3278971707089,
+              "solver_contact_count": 2,
+              "source": "physical_wheel",
+              "spring_force": 70.4523134231567,
+              "traction_force": 0,
+              "traction_measured": false
+            }
+          ]
+        },
+        {
+          "architecture": "suspended_wheels",
+          "body_count": 5,
+          "clearance_target_x": 375,
+          "cleared": false,
+          "distance": 266.490814208984,
+          "final_angle": -0.0951656848192215,
+          "final_x": 366.490814208984,
+          "final_y": 127.975639343262,
+          "fixture": "slope",
+          "joint_count": 4,
+          "last_step_ms": 0.068,
+          "motor_torque": 512.485437393189,
+          "qualification_role": "experimental_obstacle_characterization",
+          "slip": 0.0407949378736562,
+          "speed": 29.0115375518799,
+          "wheel_observations": [
+            {
+              "center": "(352.4615, 137.2658)",
+              "compression": 1.61406850814819,
+              "contact": true,
+              "damping_force": 181.011714935303,
+              "displaceable": false,
+              "extension": 5.38593149185181,
+              "material_id": -1,
+              "motor_torque": 51.2766633033753,
+              "mount": "(351.9238, 131.9068)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 293.996510505676,
+              "point": "(352.4615, 141.7658)",
+              "pressure_estimate": 32.6662789450751,
+              "slip_ratio": 0.157471202873032,
+              "solver_contact_count": 3,
+              "source": "physical_wheel",
+              "spring_force": 112.984795570374,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(361.9298, 135.5147)",
+              "compression": 2.42010068893433,
+              "contact": true,
+              "damping_force": -7.8374320268631,
+              "displaceable": false,
+              "extension": 4.57989931106567,
+              "material_id": -1,
+              "motor_torque": 155.277868747711,
+              "mount": "(361.4767, 130.9573)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 161.56961619854,
+              "point": "(361.9298, 140.0147)",
+              "pressure_estimate": 17.9521795776155,
+              "slip_ratio": -0.00222920456693657,
+              "solver_contact_count": 2,
+              "source": "physical_wheel",
+              "spring_force": 169.407048225403,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(371.5771, 135.5146)",
+              "compression": 1.46596956253052,
+              "contact": true,
+              "damping_force": 4.51944380998611,
+              "displaceable": false,
+              "extension": 5.53403043746948,
+              "material_id": -1,
+              "motor_torque": 153.369635105133,
+              "mount": "(371.0297, 130.0077)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 107.137313187122,
+              "point": "(371.5771, 140.0146)",
+              "pressure_estimate": 11.9041459096803,
+              "slip_ratio": 0.00104791794407754,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 102.617869377136,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(381.2245, 135.5145)",
+              "compression": 0.51185417175293,
+              "contact": true,
+              "damping_force": 17.0610404014587,
+              "displaceable": false,
+              "extension": 6.48814582824707,
+              "material_id": -1,
+              "motor_torque": 152.561270236969,
+              "mount": "(380.5826, 129.0582)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 52.8908324241638,
+              "point": "(381.2245, 140.0145)",
+              "pressure_estimate": 5.87675915824042,
+              "slip_ratio": 0.00243142611057836,
+              "solver_contact_count": 1,
+              "source": "physical_wheel",
+              "spring_force": 35.8297920227051,
+              "traction_force": 0,
+              "traction_measured": false
+            }
+          ]
+        },
+        {
+          "architecture": "linked_tracks",
+          "body_count": 29,
+          "braked_speed": 0.777914524078369,
+          "fixture": "flat",
+          "forward_distance": 79.5206604003906,
+          "forward_speed": 32.9245681762695,
+          "joint_count": 28,
+          "last_mechanics_usec": 169,
+          "last_step_ms": 0.119,
+          "pump_sag": 1.3909912109375,
+          "reverse_distance": -85.34619140625,
+          "settled_angle": -0.00926642119884491,
+          "settled_x_drift": -0.0019073486328125,
+          "unweight_rise": 2.70115661621094,
+          "wall_seconds": 3.020719
+        },
+        {
+          "architecture": "linked_tracks",
+          "body_count": 29,
+          "clearance_target_x": 330,
+          "cleared": false,
+          "distance": 67.3183059692383,
+          "final_angle": -0.187884569168091,
+          "final_x": 167.709228515625,
+          "final_y": 163.501617431641,
+          "fixture": "stairs",
+          "joint_count": 28,
+          "last_step_ms": 0.128,
+          "motor_torque": 1100,
+          "qualification_role": "experimental_obstacle_characterization",
+          "slip": 0.64608461656175,
+          "speed": -0.122713819146156,
+          "wheel_observations": [
+            {
+              "center": "(155.0923, 174.2408)",
+              "compression": 1.30960655212402,
+              "contact": true,
+              "damping_force": 25.219132900238,
+              "displaceable": false,
+              "extension": 5.69039344787598,
+              "material_id": -1,
+              "motor_torque": 285.126495418724,
+              "mount": "(154.0294, 168.6505)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 116.89159154892,
+              "point": "(155.0923, 178.7408)",
+              "pressure_estimate": 12.9879546165466,
+              "slip_ratio": -1.22535141060152,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 91.6724586486816,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(164.3866, 171.7337)",
+              "compression": 2.03486776351929,
+              "contact": true,
+              "damping_force": 38.4302830696106,
+              "displaceable": false,
+              "extension": 4.96513223648071,
+              "material_id": -1,
+              "motor_torque": 319.03378960618,
+              "mount": "(163.4602, 166.8557)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 180.871026515961,
+              "point": "(164.3866, 176.2337)",
+              "pressure_estimate": 20.0967807239956,
+              "slip_ratio": -1.10156324498464,
+              "solver_contact_count": 7,
+              "source": "physical_wheel",
+              "spring_force": 142.44074344635,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(173.8862, 170.2893)",
+              "compression": 1.67778968811035,
+              "contact": true,
+              "damping_force": 11.6638255119324,
+              "displaceable": false,
+              "extension": 5.32221031188965,
+              "material_id": -1,
+              "motor_torque": 246.955183592795,
+              "mount": "(172.8909, 165.0609)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 129.109103679657,
+              "point": "(173.8862, 174.7893)",
+              "pressure_estimate": 14.3454559644063,
+              "slip_ratio": 0.0816014148294926,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 117.445278167725,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(183.6162, 170.0816)",
+              "compression": 0.0627098083496094,
+              "contact": true,
+              "damping_force": 8.70252192020416,
+              "displaceable": false,
+              "extension": 6.93729019165039,
+              "material_id": -1,
+              "motor_torque": 248.884531382301,
+              "mount": "(182.3216, 163.2662)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 13.0922085046768,
+              "point": "(183.6162, 174.5816)",
+              "pressure_estimate": 1.45468983385298,
+              "slip_ratio": -0.175822395831347,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 4.38968658447266,
+              "traction_force": 0,
+              "traction_measured": false
+            }
+          ]
+        },
+        {
+          "architecture": "linked_tracks",
+          "body_count": 29,
+          "clearance_target_x": 375,
+          "cleared": false,
+          "distance": 80.3042984008789,
+          "final_angle": -0.166445627808571,
+          "final_x": 180.695220947266,
+          "final_y": 161.285736083984,
+          "fixture": "slope",
+          "joint_count": 28,
+          "last_step_ms": 0.164,
+          "motor_torque": 1100,
+          "qualification_role": "experimental_obstacle_characterization",
+          "slip": 0.932609220776202,
+          "speed": -0.477848917245865,
+          "wheel_observations": [
+            {
+              "center": "(167.6672, 170.6133)",
+              "compression": 2.45612859725952,
+              "contact": true,
+              "damping_force": 28.9062213897705,
+              "displaceable": false,
+              "extension": 4.54387140274048,
+              "material_id": -1,
+              "motor_torque": 256.108089554382,
+              "mount": "(166.9142, 166.1322)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 200.835223197937,
+              "point": "(167.6672, 175.1133)",
+              "pressure_estimate": 22.3150247997708,
+              "slip_ratio": 0.727801487781107,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 171.929001808167,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(177.4182, 170.716)",
+              "compression": 0.740659713745117,
+              "contact": true,
+              "damping_force": 21.5729355812073,
+              "displaceable": false,
+              "extension": 6.25934028625488,
+              "material_id": -1,
+              "motor_torque": 279.576029818516,
+              "mount": "(176.3817, 164.5431)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 73.4191155433655,
+              "point": "(177.4182, 175.216)",
+              "pressure_estimate": 8.15767950481839,
+              "slip_ratio": -1.0186449674614,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 51.8461799621582,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(186.8532, 168.9196)",
+              "compression": 0.950465679168701,
+              "contact": true,
+              "damping_force": 24.0467357635498,
+              "displaceable": false,
+              "extension": 6.0495343208313,
+              "material_id": -1,
+              "motor_torque": 283.026392507636,
+              "mount": "(185.8493, 162.954)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 90.5793333053589,
+              "point": "(186.8532, 173.4196)",
+              "pressure_estimate": 10.0643703672621,
+              "slip_ratio": -1.00000920885076,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 66.5325975418091,
+              "traction_force": 0,
+              "traction_measured": false
+            },
+            {
+              "center": "(196.3029, 167.2242)",
+              "compression": 1.05825233459473,
+              "contact": true,
+              "damping_force": -3.38301062583923,
+              "displaceable": false,
+              "extension": 5.94174766540527,
+              "material_id": -1,
+              "motor_torque": 281.289488119466,
+              "mount": "(195.3169, 161.3648)",
+              "normal": "(0.0, -1.0)",
+              "normal_load": 70.6946527957916,
+              "point": "(196.3029, 171.7242)",
+              "pressure_estimate": 7.85496142175463,
+              "slip_ratio": -0.983981219011542,
+              "solver_contact_count": 8,
+              "source": "physical_wheel",
+              "spring_force": 74.0776634216309,
+              "traction_force": 0,
+              "traction_measured": false
+            }
+          ]
+        }
+      ],
+      "principal_worlds": [
+        {
+          "case": "principal_world",
+          "construction_and_drive_ms": 126469.27,
+          "distance": 1396.35314941406,
+          "exploration": {
+            "end": "(1479.823, 703.4352)",
+            "extension_distance": 576.133605957031,
+            "final_velocity": "(-0.161226, 0.97624)",
+            "furthest_x": 1480.05834960938,
+            "last_600_tick_distance": -0.0001220703125,
+            "scope": "same uninterrupted unassisted runtime; unfinished routes and terminal stalls are recorded",
+            "start": "(903.6895, 683.1696)",
+            "step_p50_ms": 16.678,
+            "step_p95_ms": 18.168,
+            "step_p99_ms": 19.55,
+            "steps": 4800
+          },
+          "extent": "(8192, 1024)",
+          "scope": "construction, 7440 actual coupled ticks, 7200 uninterrupted drive ticks, remote support, distant crop and complete continuation; not complete traversal",
+          "timings": {
+            "continuation_bytes": 51249188,
+            "p50_ms": 15.706,
+            "p95_ms": 17.411,
+            "p99_ms": 19.708,
+            "restore_ms": 1057.145,
+            "samples": 2400,
+            "save_ms": 1140.724
+          },
+          "controls": "sampled SCOUT drive=0.8 with Brace held; no Pump/Unweight/ride-height/winch sequence",
+          "remote_supported_tail_ticks": 60
+        },
+        {
+          "case": "principal_world",
+          "construction_and_drive_ms": 17418.061,
+          "distance": 891.099182128906,
+          "exploration": {
+            "end": "(977.3658, 1779.617)",
+            "extension_distance": 120.461181640625,
+            "final_velocity": "(-0.703301, 1.548688)",
+            "furthest_x": 979.329895019531,
+            "last_600_tick_distance": -0.0076904296875,
+            "scope": "same uninterrupted unassisted runtime; unfinished routes and terminal stalls are recorded",
+            "start": "(856.9046, 1806.114)",
+            "step_p50_ms": 1.819,
+            "step_p95_ms": 1.957,
+            "step_p99_ms": 2.517,
+            "steps": 4800
+          },
+          "extent": "(4096, 2048)",
+          "scope": "construction, 7440 actual coupled ticks, 7200 uninterrupted drive ticks, remote support, distant crop and complete continuation; not complete traversal",
+          "timings": {
+            "continuation_bytes": 50462756,
+            "p50_ms": 1.802,
+            "p95_ms": 1.911,
+            "p99_ms": 2.571,
+            "restore_ms": 1114.817,
+            "samples": 2400,
+            "save_ms": 1111.298
+          },
+          "controls": "sampled SCOUT drive=0.8 with Brace held; no Pump/Unweight/ride-height/winch sequence",
+          "remote_supported_tail_ticks": 60
+        }
+      ],
+      "endurance": {
+        "authored_tool_fixtures": [
+          {
+            "cutting_mouth": [
+              136.809783935547,
+              344.2216796875
+            ],
+            "fleet_index": 0,
+            "sand_origin": [
+              128,
+              341
+            ],
+            "sand_size": [
+              16,
+              8
+            ],
+            "semantics": "native authored fixture before conservation baseline; no later reseeding",
+            "shelf_origin": [
+              124,
+              349
+            ],
+            "shelf_size": [
+              32,
+              2
+            ]
+          },
+          {
+            "cutting_mouth": [
+              541.410583496094,
+              347.217498779297
+            ],
+            "fleet_index": 1,
+            "sand_origin": [
+              533,
+              344
+            ],
+            "sand_size": [
+              16,
+              8
+            ],
+            "semantics": "native authored fixture before conservation baseline; no later reseeding",
+            "shelf_origin": [
+              529,
+              352
+            ],
+            "shelf_size": [
+              32,
+              2
+            ]
+          }
+        ],
+        "checks": 400,
+        "controlled_ticks": 18000,
+        "deliberate_payload_release_control_tick": 1980,
+        "extent": [
+          1024,
+          512
+        ],
+        "failures": [],
+        "material_full_canvas_scans": 33,
+        "memory": {
+          "delta_bytes": 3170920,
+          "first_bytes": 35805576,
+          "last_bytes": 38976496,
+          "maximum_bytes": 38976496,
+          "minimum_bytes": 35805576,
+          "performance_pass_threshold": null,
+          "samples": 31,
+          "scope": "Godot tracked static allocations; excludes complete native allocator, process RSS and GPU"
+        },
+        "midpoint": {
+          "body_count": 16,
+          "cargo_tuples_equal": true,
+          "fleet_count": 4,
+          "native_bytes": 3814692,
+          "native_bytes_equal": true,
+          "native_request_id": 1032,
+          "native_tick": 9240,
+          "retired_body_count": 16,
+          "save_and_reopen_ms": 212.046,
+          "saved_payload_bytes": 3829944,
+          "saved_sha256": "7b614af7e04b0b1006774042d7b393d770c513445d051ac2481fc8c028eb5a41"
+        },
+        "owner_physically_qualified": false,
+        "population": [
+          "excavator",
+          "excavator",
+          "mammoth",
+          "terraformer"
+        ],
+        "render_fps": null,
+        "requested_controlled_ticks": 18000,
+        "schema": 1,
+        "scope": "actual production runtime; all machines remain physical while parked or offscreen; rendering excluded",
+        "semantic_ticks": 18240,
+        "step_time": {
+          "maximum_ms": 10.616,
+          "p50_ms": 4.316,
+          "p95_ms": 4.889,
+          "p99_ms": 5.674,
+          "samples": 18000,
+          "semantic_steps_per_measured_step_second": 227.781257558304,
+          "total_measured_step_ms": 79023.1830000001
+        },
+        "transfer_events": {
+          "collected": 196,
+          "moved": 5187,
+          "released": 196
+        },
+        "vehicle_selection_order": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "wall_seconds": 83.882521,
+        "warmup_ticks": 240,
+        "world_and_all_bank_sand_baseline": 7058,
+        "retained_checkpoint_count": 31,
+        "checkpoint_cargo_scope": "scheduled dumps leave midpoint cargo empty; separate loaded fleet and excavation cases cover loaded continuation",
+        "transfer_count_semantics": "cell-transfer events, not unique grains or API batches"
+      },
+      "workers": {
+        "checks": 29,
+        "default_workers": 1,
+        "failures": [],
+        "owner_physically_qualified": false,
+        "rows": [
+          {
+            "continuation": {
+              "cargo_equal": true,
+              "native_bytes": 50455172,
+              "native_bytes_equal": true,
+              "scope": "exact CYPS and cargo; transient rigid occupancy is intentionally reconstructed",
+              "workers": 1
+            },
+            "distance": 243.653411865234,
+            "extent": "8192 wide x1024 high",
+            "final_native_hash": "4991ac69bf92c6ef",
+            "initial_native_hash": "3ad072d2fc5636c2",
+            "measured_ticks": 480,
+            "native_active_blocks": 56,
+            "native_parallel_phases": 0,
+            "native_scanned_cells": 31978,
+            "native_scheduler_jobs": 56,
+            "native_time": {
+              "maximum_ms": 19.446851,
+              "mean_ms": 13.7090952979166,
+              "p50_ms": 13.668256,
+              "p95_ms": 14.345562,
+              "p99_ms": 15.024211,
+              "samples": 480,
+              "total_ms": 6580.36574299999
+            },
+            "position": "(327.6534, 703.2538)",
+            "scope": "matched actual runtime, no rendering; fixed1or4 native workers; no owner-hardware speed claim",
+            "seconds": 7.341828,
+            "semantic_steps_per_second": 65.3788130149603,
+            "step_time": {
+              "maximum_ms": 21.318,
+              "mean_ms": 15.1525583333333,
+              "p50_ms": 15.008,
+              "p95_ms": 16.755,
+              "p99_ms": 17.64,
+              "samples": 480,
+              "total_ms": 7273.228
+            },
+            "workers": 1
+          },
+          {
+            "continuation": {
+              "cargo_equal": true,
+              "native_bytes": 50455172,
+              "native_bytes_equal": true,
+              "scope": "exact CYPS and cargo; transient rigid occupancy is intentionally reconstructed",
+              "workers": 4
+            },
+            "distance": 243.653411865234,
+            "extent": "8192 wide x1024 high",
+            "final_native_hash": "4991ac69bf92c6ef",
+            "initial_native_hash": "3ad072d2fc5636c2",
+            "measured_ticks": 480,
+            "native_active_blocks": 56,
+            "native_parallel_phases": 4,
+            "native_scanned_cells": 31978,
+            "native_scheduler_jobs": 56,
+            "native_time": {
+              "maximum_ms": 12.800489,
+              "mean_ms": 8.59720589583333,
+              "p50_ms": 8.538754,
+              "p95_ms": 9.227722,
+              "p99_ms": 10.483877,
+              "samples": 480,
+              "total_ms": 4126.65883
+            },
+            "position": "(327.6534, 703.2538)",
+            "scope": "matched actual runtime, no rendering; fixed1or4 native workers; no owner-hardware speed claim",
+            "seconds": 4.984084,
+            "semantic_steps_per_second": 96.3065630515055,
+            "step_time": {
+              "maximum_ms": 16.33,
+              "mean_ms": 10.2141458333333,
+              "p50_ms": 10.005,
+              "p95_ms": 11.706,
+              "p99_ms": 12.647,
+              "samples": 480,
+              "total_ms": 4902.79
+            },
+            "workers": 4
+          }
+        ],
+        "schema": 1,
+        "scope": "bounded source-bound worker comparison and continuation; no performance acceptance threshold",
+        "semantic_ticks": 1380,
+        "wall_seconds": 22.98748
+      },
+      "rendering": {
+        "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "scope": "ordinary rendered application callbacks with real held input; hosted cohort, no owner-hardware FPS claim",
+        "rows": [
+          {
+            "distance": 280.021270751953,
+            "extent": "(1024, 512)",
+            "frame_interval_ms": {
+              "maximum": 68.773,
+              "p50": 52.366,
+              "p95": 55.565,
+              "p99": 58.669,
+              "samples": 153
+            },
+            "id": "compact",
+            "render_frames": 153,
+            "render_frames_per_second": 19.0937649872016,
+            "seconds": 8.013087,
+            "semantic_step_ms": {
+              "maximum": 3.525,
+              "p50": 1.257,
+              "p95": 1.77,
+              "p99": 2.572,
+              "samples": 481
+            },
+            "semantic_steps_per_second": 60.0268036525748,
+            "semantic_ticks": 481,
+            "window_size": "(1920, 1080)"
+          },
+          {
+            "distance": 228.1962890625,
+            "extent": "(8192, 1024)",
+            "frame_interval_ms": {
+              "maximum": 204.24,
+              "p50": 188.447,
+              "p95": 198.692,
+              "p99": 202.392,
+              "samples": 43
+            },
+            "id": "traverse",
+            "render_frames": 43,
+            "render_frames_per_second": 5.32495210639007,
+            "seconds": 8.07519,
+            "semantic_step_ms": {
+              "maximum": 50.482,
+              "p50": 16.607,
+              "p95": 19.024,
+              "p99": 20.596,
+              "samples": 339
+            },
+            "semantic_steps_per_second": 41.9804363736333,
+            "semantic_ticks": 339,
+            "window_size": "(1920, 1080)"
+          },
+          {
+            "distance": 270.621337890625,
+            "extent": "(4096, 2048)",
+            "frame_interval_ms": {
+              "maximum": 150.516,
+              "p50": 53.413,
+              "p95": 61.041,
+              "p99": 83.813,
+              "samples": 147
+            },
+            "id": "ascent",
+            "render_frames": 147,
+            "render_frames_per_second": 18.2885727771982,
+            "seconds": 8.037806,
+            "semantic_step_ms": {
+              "maximum": 39.35,
+              "p50": 1.34,
+              "p95": 2.843,
+              "p99": 7.167,
+              "samples": 482
+            },
+            "semantic_steps_per_second": 59.9666127796565,
+            "semantic_ticks": 482,
+            "window_size": "(1920, 1080)"
+          }
+        ]
+      },
+      "excavation": {
+        "checks": 14,
+        "actual_native_rapier_ticks": 545,
+        "collected": 15,
+        "after_reopen_cargo": 15,
+        "final_cargo": 0,
+        "initial_sand": 1250,
+        "final_sand": 1250,
+        "initial_mouth": "(141.4594, 334.7783)",
+        "raised_mouth": "(135.0207, 322.7005)",
+        "unload_ticks": 5
+      },
+      "crane": {
+        "checks": 19,
+        "ticks": 1080,
+        "payload_lift_cells": 16.1700439453125,
+        "max_hook_gap": 0.0274427905678749,
+        "max_chassis_tilt": 0.149356529116631,
+        "released_load_reacquired": true,
+        "scope": "actual interactive preset with evolving native World, authored independent heavy crate and unfrozen vehicle"
+      }
+    }
+  }
+}

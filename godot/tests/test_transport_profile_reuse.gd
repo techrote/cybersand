@@ -38,6 +38,14 @@ func thread_calls(offset: int) -> Array[String]:
 	return errors
 
 func _initialize() -> void:
+	# A worker may be the first caller before the main loop installs its cache.
+	# It must still compile exactly and must not publish a competing slot.
+	var cold_worker := Thread.new()
+	check(cold_worker.start(func() -> bool:
+		var cold := Profiles.resolve(Profiles.preset(0))
+		return cold.ok and cold.hash==GOLDEN[0] and digest(cold.packed)==GOLDEN[0])==OK,
+		"A cold worker can compile before cache publication")
+	check(bool(cold_worker.wait_to_finish()),"Cold worker retains exact production bytes")
 	for preset in range(3):
 		var profile := Profiles.preset(preset)
 		var first := Profiles.resolve(profile)

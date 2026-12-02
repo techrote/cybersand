@@ -1,0 +1,69 @@
+{
+  "schema": "mechanogenesis-source-review-checks-v1",
+  "source_before_final_docs_commit": "53c280eb9394e231bbdf7ed263ba1f8f26f69d96",
+  "checks": {
+    "docs": {
+      "status": "failed",
+      "scope": "documentation structure",
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "log_sha256": "2c4737e817bf81d2b97aee9a1b4c8cc71847302d1759579db67c1ee38598e8fe"
+    },
+    "repository": {
+      "status": "failed",
+      "scope": "current source/documentation and artifact identity",
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_demo_bridge.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.cpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/workbench_granular_coupling.inc",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/world.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_pressure.inc",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_demo_bridge.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.cpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_prepared_liquid_world.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/workbench_granular_coupling.inc",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/world.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_pressure.inc",
+        "linux x86_64; native and hosted graphical qualification passed bytes differ from published provenance",
+        "runtime differs from committed LFS identity: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+      ],
+      "log_sha256": "9a6e11cd160032a5b1ca55795d647feca4285a247f32dd9e9ce76d31744ebde4"
+    },
+    "m11": {
+      "status": "passed",
+      "scope": "historical M11 integrity; no current runtime acceptance",
+      "errors": [],
+      "log_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d"
+    },
+    "retrieval": {
+      "execution": "completed",
+      "summary": {
+        "questions": 33,
+        "canonical_hit_at_1": 18,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7146,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "receipt_sha256": "bb99824529107d8d5186b9fbe6e876ebf1ead7dca525c6e98799154b05d9a785",
+      "fixture_sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+      "authority": "current documentation; no historical cache"
+    }
+  },
+  "disposition": "Draft/HOLD; source review failures retained, no general production-runtime promotion",
+  "interpretation": "Six frozen expected-fact links reference absent external snapshots. General repository identity also compares the retained published native-extension binaries/provenance, which are not promoted by this Draft mission. The separate mission workflow rebuilds and attests both candidate extensions and qualifies actual packaged bytes; that does not erase the general repository failures. M11 remains a historical-integrity pass only."
+}

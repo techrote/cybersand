@@ -1,0 +1,92 @@
+{
+  "mission": "PIXELTANKS-MECHANOGENESIS-001",
+  "specialist": "Gamma",
+  "date": "2026-12-02T03:03:16.787715+00:00",
+  "source_base": "8c7eb5032de4e174123645e0faacb3ed2b28cd22",
+  "source_delta_sha256": {
+    "godot/scripts/pixeltanks/pixeltanks_equipment.gd": "d481a6ac9cd122cdca0232bd86a74cae3b7f80bb81991d1ba9aeb6d9af01252d",
+    "godot/scripts/machinery_lab/equipment.gd": "2f4e11c4ffdee66560a2a494f72e7b424e25f8d912aaa9476684e4ad853807cb",
+    "godot/tests/machinery_lab/mechanogenesis_equipment.gd": "2de76ce2b9ce27f091bc0d16e855d94df9d2cdec682ad8a8000f050b7e4b149d"
+  },
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "e7705091ee42eeb29f0fab226631edbda6be8a43a0564e31bad2d9b83f4cd09a",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "scope": "Actual hosted Linux native/Rapier. Owner Windows acceptance and sloped counterweight usefulness are outstanding.",
+  "contract": "Optional equipment.carrier_dry_mass rates fixed hardware independent of constructor ballast. Default inherited actual chassis mass; new captured frames refuse a contradictory reconstructed rating. Existing live configure refuses before changing support stow.",
+  "qualified": {
+    "checks": 69,
+    "failures": [],
+    "godot": "4.7-stable (official)",
+    "owner_physically_qualified": false,
+    "rows": [
+      {
+        "boom_motion": 0.904682720412779,
+        "budget": 3.33333333333333,
+        "case": "coupled_rotary_energy",
+        "limited_steps": 201,
+        "maximum_spin_work": 3.33334350585938,
+        "momentum_error": 3.0517578125e-05,
+        "scope": "zero-gravity dynamic reaction frame; impulse energy before solver",
+        "steps": 240
+      },
+      {
+        "budget": 0.0166666666666667,
+        "case": "support_energy",
+        "final_extension": 2.89678955078125,
+        "limited_steps": 479,
+        "maximum_extension": 9.048583984375,
+        "maximum_work": 0.0166671276092529,
+        "momentum_error": 4.76837158203125e-07,
+        "steps": 480
+      },
+      {
+        "attached_mass": 1.0,
+        "capacity": 2.0,
+        "case": "rated_hook",
+        "rejected_mass": 4.0,
+        "released_mass": 3.0
+      },
+      {
+        "authored": "[(36.5, 1928.0), (196.5, 1928.0)]",
+        "case": "vertical_grade_continuity",
+        "extent": "(4096, 2048)",
+        "native_ticks": 24,
+        "original": "[(52.5, 1931.0), (180.5, 1931.0)]"
+      },
+      {
+        "boom_socket_x": 21.0,
+        "case": "beveled_chassis_mounts",
+        "chassis_width": 48.0,
+        "half_width": 24.0,
+        "native_ticks": 60,
+        "support_span": 64.0
+      },
+      {
+        "case": "fixed_stock_equipment_rating",
+        "dry_carrier_mass": 9.0,
+        "equipment_mass": 4.50000011920929,
+        "fitted_stock_mass": 4.0,
+        "fitted_stock_mount_x": -18.0,
+        "native_ticks": 91,
+        "total_after_release": 17.5000001192093,
+        "total_before_release": 17.5000001192093
+      }
+    ],
+    "suite": "mechanogenesis-equipment-v1",
+    "wall_ms": 14220.517
+  },
+  "combined": {
+    "checks": 26,
+    "failures": [],
+    "actual_native_rapier_ticks": 657,
+    "track_relocated": 194,
+    "maximum_examined": 12603
+  },
+  "log_sha256": {
+    "/tmp/gamma-dry-carrier-final.log": "ebbe8c323f3e08b05cfee6d2ad230de1e41848f518d50e613ede61221a1315b1",
+    "/tmp/gamma-dry-carrier-combined.log": "be7c9d7c91aceb3fef5f823c3b7c7c567a2131e742daf8a8ab4aa3db9f7c9fe9"
+  },
+  "adoption": "Author carrier_dry_mass into new vehicle equipment definitions when fitting stock. This keeps the rating in existing semantic definition persistence, while an older definition with no rating retains its inherited construction rule."
+}

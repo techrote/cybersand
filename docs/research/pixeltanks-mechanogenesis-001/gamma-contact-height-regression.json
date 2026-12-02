@@ -1,0 +1,556 @@
+{
+  "schema": "cybersand-mechanogenesis-machinery-contact-regression-v1",
+  "recorded_utc": "2026-12-02T04:20:22.884796+00:00",
+  "application_basis_commit": "ba30caa8ef3dabe0792f20afed63d0058f63e6b2",
+  "implements_fixture_commit": "234f569282f89317f7dd26a05a857cbca0394fe7",
+  "mechanical_correction_commit": "1b970b6ed6d8a3efc6d334993dcec9dcb16ad449",
+  "mechanical_files_exactly_match_commit": true,
+  "source_files_sha256": {
+    "godot/scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+    "godot/scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "d9afd79ae693ad653a6a14b11b2269d8ef12cd07e9cbc25502292a4476cfb229",
+    "godot/track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b",
+    "godot/scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+    "godot/scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+    "godot/scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+    "godot/scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+    "godot/scripts/pixeltanks/pixeltanks_objects.gd": "6bb26ec3f80220875169e677bb044ae7d052f7210b57520776c43840011abee5",
+    "godot/scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
+    "godot/scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+    "godot/scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+    "godot/scripts/machinery_lab/recovery.gd": "3b86e37f55076ca650319a966eda1d11d6596ba11ef727bb86373ef065f872c5",
+    "godot/scripts/machinery_lab/excavation.gd": "14b8a12f3b07357831d188ac21f9b53214bfaa06e1074be2f310f64a9f5acde4",
+    "godot/tests/machinery_lab/mechanogenesis_implements.gd": "07439d6ee3da7e961a924f0048dd9c7c09f334858a911ac0a5b1680de88ef04c",
+    "godot/tests/machinery_lab/mechanogenesis_quarry.gd": "5ed3c9a46a627916a3720d391d12d01b733351310a0478f587ad02fe133f7a74"
+  },
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "scope": "Actual ordinary native/Rapier machinery after the bounded native support-height correction; unchanged brake, drive, equipment and support ratings. Existing owner control routes, native cargo, continuation, independent-object ownership and teardown assertions remain unchanged.",
+  "limitations": [
+    "Hosted Linux component integration only; this does not waive full candidate Linux/Windows or actual extracted-evaluator gates.",
+    "The three final processes overlapped on the shared host. Wall-clock durations are omitted; these runs make no comparative performance claim.",
+    "Full-demand Scout departure is a separately retained locomotion negative; this machinery record does not claim unrestricted route traversal.",
+    "Physical owner Windows acceptance remains outstanding."
+  ],
+  "runs": {
+    "implements": {
+      "actual_native_rapier_ticks": 3411,
+      "checks": 69,
+      "control_envelope": "full keyboard axes -1/0/1; full drive or existing quarter-demand Precision drive; ordinary M/N/O/L actions",
+      "failures": [],
+      "godot": "4.7-stable (official)",
+      "limited_turns": 0,
+      "maximum_actuator_positive_work_ratio": 0.123216900795036,
+      "maximum_hook_error_cells": 0.00103804632090032,
+      "maximum_soil_examinations": 14164,
+      "maximum_torque_ratio": 0.71319759872905,
+      "native_soil_relocations": 456,
+      "owner_physically_qualified": false,
+      "suite": "mechanogenesis-ordinary-implements-v1",
+      "exit_code": 0,
+      "log_diagnostics": [],
+      "raw_receipt_sha256": "eba54f0ebcc7c0efd88aa0a930344deb72972329b0ccf6325827d9a4e674c5e6",
+      "raw_log_sha256": "123c9a2aa4b1cfe6abcf72449daa66d0f0c2ec1b41c81986a6f893df884cd9d3",
+      "command": "godot --headless --path godot --script res://tests/machinery_lab/mechanogenesis_implements.gd",
+      "cases": [
+        {
+          "case": "ordinary_terraformer_grade",
+          "grade": "[(324.185, 652.4809), (452.185, 652.4809)]",
+          "inventory": {
+            "2": 39943,
+            "39": 480232,
+            "40": 551576,
+            "57": 232,
+            "58": 3226,
+            "62": 1320,
+            "64": 224,
+            "76": 440,
+            "77": 60
+          },
+          "new_native_pushes": 193,
+          "travel_during_work": 87.7964477539062,
+          "phases": [
+            {
+              "focus": "(254.7897, 642.9602)",
+              "objects": {
+                "entries": [],
+                "next_id": 1,
+                "schema": 1
+              },
+              "phase": "blade_departure",
+              "position": "(219.7553, 641.9951)",
+              "tick": 180
+            },
+            {
+              "focus": "(388.185, 652.4809)",
+              "objects": {
+                "entries": [],
+                "next_id": 1,
+                "schema": 1
+              },
+              "phase": "blade_lowered",
+              "position": "(357.2739, 641.7021)",
+              "tick": 727
+            },
+            {
+              "focus": "(470.8921, 655.7626)",
+              "objects": {
+                "entries": [],
+                "next_id": 1,
+                "schema": 1
+              },
+              "phase": "blade_graded",
+              "position": "(445.0703, 639.842)",
+              "tick": 2028
+            }
+          ]
+        },
+        {
+          "case": "ordinary_atlas_crate",
+          "lift_cells": 28.4840393066406,
+          "maximum_hook_error_cells": 0.00103804632090032,
+          "payload_mass": 2.0,
+          "phases": [
+            {
+              "focus": "(223.0937, 351.2883)",
+              "objects": {
+                "entries": [
+                  {
+                    "angle": 1.92374094432068e-09,
+                    "angular_velocity": 0.0,
+                    "id": 1,
+                    "kind": "crate",
+                    "position": "(219.9317, 364.0012)",
+                    "velocity": "(0.0, 0.0)"
+                  }
+                ],
+                "next_id": 2,
+                "schema": 1
+              },
+              "phase": "atlas_before_hook",
+              "position": "(158.1079, 349.4968)",
+              "tick": 360
+            },
+            {
+              "focus": "(223.0943, 351.2892)",
+              "objects": {
+                "entries": [
+                  {
+                    "angle": 2.23335027840221e-05,
+                    "angular_velocity": 0.0120815178379416,
+                    "id": 1,
+                    "kind": "crate",
+                    "position": "(219.9323, 364.0016)",
+                    "velocity": "(0.060581, 0.0)"
+                  }
+                ],
+                "next_id": 2,
+                "schema": 1
+              },
+              "phase": "atlas_hook_attempt",
+              "position": "(158.1075, 349.4969)",
+              "tick": 361
+            },
+            {
+              "focus": "(220.3666, 324.1866)",
+              "objects": {
+                "entries": [
+                  {
+                    "angle": -0.178380951285362,
+                    "angular_velocity": 1.5008487701416,
+                    "id": 1,
+                    "kind": "crate",
+                    "position": "(225.2068, 335.5171)",
+                    "velocity": "(-4.184766, 11.31546)"
+                  }
+                ],
+                "next_id": 2,
+                "schema": 1
+              },
+              "phase": "atlas_lifted",
+              "position": "(157.8833, 349.6837)",
+              "tick": 661
+            },
+            {
+              "focus": "(217.5131, 316.8956)",
+              "objects": {
+                "entries": [
+                  {
+                    "angle": 9.62952412919549e-07,
+                    "angular_velocity": 0.0,
+                    "id": 1,
+                    "kind": "crate",
+                    "position": "(219.1404, 364.0012)",
+                    "velocity": "(0.0, 0.0)"
+                  }
+                ],
+                "next_id": 2,
+                "schema": 1
+              },
+              "phase": "atlas_manual_release",
+              "position": "(157.756, 349.5077)",
+              "tick": 842
+            },
+            {
+              "focus": "(217.4512, 316.7391)",
+              "objects": {
+                "entries": [
+                  {
+                    "angle": -3.34236140986377e-08,
+                    "angular_velocity": 0.0,
+                    "id": 1,
+                    "kind": "crate",
+                    "position": "(219.1407, 364.0012)",
+                    "velocity": "(0.0, 0.0)"
+                  }
+                ],
+                "next_id": 2,
+                "schema": 1
+              },
+              "phase": "atlas_released",
+              "position": "(157.7632, 349.5074)",
+              "tick": 841
+            }
+          ]
+        },
+        {
+          "case": "atlas_hook_overload_refusal",
+          "hook_rating": 2.0,
+          "payload_mass": 6.0,
+          "phases": [
+            {
+              "focus": "(223.0937, 351.2883)",
+              "objects": {
+                "entries": [
+                  {
+                    "angle": 1.99053301619401e-10,
+                    "angular_velocity": 0.0,
+                    "id": 1,
+                    "kind": "heavy_crate",
+                    "position": "(219.9317, 364.0014)",
+                    "velocity": "(0.0, 0.0)"
+                  }
+                ],
+                "next_id": 2,
+                "schema": 1
+              },
+              "phase": "atlas_before_hook",
+              "position": "(158.1079, 349.4968)",
+              "tick": 360
+            },
+            {
+              "focus": "(223.0807, 351.3161)",
+              "objects": {
+                "entries": [
+                  {
+                    "angle": 1.99053301619401e-10,
+                    "angular_velocity": 0.0,
+                    "id": 1,
+                    "kind": "heavy_crate",
+                    "position": "(219.9317, 364.0014)",
+                    "velocity": "(0.0, 0.0)"
+                  }
+                ],
+                "next_id": 2,
+                "schema": 1
+              },
+              "phase": "atlas_hook_attempt",
+              "position": "(158.1076, 349.4968)",
+              "tick": 361
+            }
+          ]
+        }
+      ],
+      "execution_environment": {
+        "CYBERSAND_IMPLEMENTS_CASE": "unset",
+        "CYBERSAND_MECHANOGENESIS_IMPLEMENTS_REPORT": "enabled; adds one output-open assertion"
+      }
+    },
+    "quarry-level": {
+      "actual_native_rapier_ticks": 4848,
+      "assisted_grade": false,
+      "checks": 42,
+      "counterweight_mass": 0.0,
+      "extent": "(4096, 1024)",
+      "failures": [],
+      "grade_case": false,
+      "grade_recovery": [],
+      "material_witness": {
+        "after_cut_native_sand": 39895,
+        "after_deposit_native_sand": 39943,
+        "after_recovery_native_sand": 39943,
+        "captured": 48,
+        "cargo_tuples": {
+          "2/0/0/200": 48
+        },
+        "initial_native_sand": 39943
+      },
+      "maximum_examined": 952,
+      "maximum_rotary_work_ratio": 0.210186091758952,
+      "maximum_tool_scan": 49,
+      "owner_physical_acceptance": false,
+      "recovery": {
+        "peak_motor_power": 2208.2152976706,
+        "peak_tension": 138.013456104413,
+        "separation_after": 84.9720077514648,
+        "separation_before": 125.217887878418
+      },
+      "requested_cargo": 48,
+      "saved_stages": {},
+      "scope": "actual authored landscape with no painted sources, body pose edits or alternate physics steps",
+      "support_speed": 14.0,
+      "terrain_relocations": 2,
+      "tool_collected": 48,
+      "tool_deposited": 48,
+      "exit_code": 0,
+      "log_diagnostics": [],
+      "raw_receipt_sha256": "bf3efc1cbe9f8b9e13549a010ac720ce240d841ba46ec68afa523514cb88c6bd",
+      "raw_log_sha256": "04b4068a3a54348c828584ea9e175a9bdefdd69b08b7f2bdc2778823bbffb679",
+      "command": "godot --headless --path godot --script res://tests/machinery_lab/mechanogenesis_quarry.gd",
+      "phases": [
+        {
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(247.3067, 594.7579)",
+          "phase": "depot_ready",
+          "position": "(219.1319, 641.9288)",
+          "rotation": 0.148785814642906,
+          "support_deployed": false,
+          "tick": 420
+        },
+        {
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(364.8531, 594.015)",
+          "phase": "approach",
+          "position": "(340.1286, 641.8819)",
+          "rotation": 0.12917086482048,
+          "support_deployed": false,
+          "tick": 932
+        },
+        {
+          "bucket_mass": 1.2,
+          "cargo": 48,
+          "mouth": "(397.4897, 651.272)",
+          "phase": "captured",
+          "position": "(339.8498, 635.621)",
+          "rotation": 0.0248507522046566,
+          "support_deployed": true,
+          "tick": 1282
+        },
+        {
+          "bucket_mass": 1.2,
+          "cargo": 48,
+          "mouth": "(363.4069, 585.2079)",
+          "phase": "lifted",
+          "position": "(338.3405, 635.6334)",
+          "rotation": 0.0141838267445564,
+          "support_deployed": true,
+          "tick": 1582
+        },
+        {
+          "bucket_mass": 1.2,
+          "cargo": 48,
+          "mouth": "(373.1722, 596.5997)",
+          "phase": "transport_ready",
+          "position": "(341.1309, 641.7255)",
+          "rotation": 0.21280825138092,
+          "support_deployed": false,
+          "tick": 1762
+        },
+        {
+          "bucket_mass": 1.2,
+          "cargo": 48,
+          "mouth": "(157.8163, 595.6368)",
+          "phase": "hauled",
+          "position": "(129.968, 641.9078)",
+          "rotation": 0.190614968538284,
+          "support_deployed": false,
+          "tick": 4314
+        },
+        {
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(146.1919, 585.1452)",
+          "phase": "deposited",
+          "position": "(127.6089, 635.543)",
+          "rotation": 0.00943491514772177,
+          "support_deployed": true,
+          "tick": 4516
+        }
+      ],
+      "execution_environment": {
+        "CYBERSAND_QUARRY_WORK_FACE": "unset",
+        "CYBERSAND_QUARRY_ASSISTED": "unset",
+        "counterweight_cargo_support_and_optional_file_save_overrides": "unset; defaults retained"
+      },
+      "environment": "quarry_works"
+    },
+    "quarry-grade": {
+      "actual_native_rapier_ticks": 4114,
+      "assisted_grade": true,
+      "checks": 49,
+      "counterweight_mass": 0.0,
+      "extent": "(4096, 1024)",
+      "failures": [],
+      "grade_case": true,
+      "grade_recovery": [
+        {
+          "anchor_point": "(516.0, 668.0382)",
+          "cargo": 58,
+          "peak_motor_power": 21747.4465118598,
+          "peak_tension": 1359.21540699124,
+          "position_after": "(507.5116, 651.4187)",
+          "position_before": "(623.8282, 664.5964)",
+          "power_limited_steps": 0,
+          "stage": 0
+        },
+        {
+          "anchor_point": "(436.0, 658.8569)",
+          "cargo": 58,
+          "peak_motor_power": 51079.7143125184,
+          "peak_tension": 3213.7584530966,
+          "position_after": "(441.9828, 639.7735)",
+          "position_before": "(507.5663, 651.3739)",
+          "power_limited_steps": 0,
+          "stage": 1
+        },
+        {
+          "anchor_point": "(352.438, 655.0)",
+          "cargo": 58,
+          "peak_motor_power": 59999.8290061413,
+          "peak_tension": 4549.69116851909,
+          "position_after": "(399.5572, 628.6308)",
+          "position_before": "(442.0466, 639.7337)",
+          "power_limited_steps": 68,
+          "stage": 2
+        }
+      ],
+      "material_witness": {
+        "after_cut_native_sand": 39885,
+        "after_deposit_native_sand": 39943,
+        "after_recovery_native_sand": 39943,
+        "captured": 58,
+        "cargo_tuples": {
+          "2/0/0/200": 58
+        },
+        "initial_native_sand": 39943
+      },
+      "maximum_examined": 12810,
+      "maximum_rotary_work_ratio": 0.23241791547959,
+      "maximum_tool_scan": 49,
+      "owner_physical_acceptance": false,
+      "recovery": {
+        "peak_motor_power": 6954.89111074782,
+        "peak_tension": 434.680694421717,
+        "separation_after": 137.762344360352,
+        "separation_before": 174.205200195312
+      },
+      "requested_cargo": 48,
+      "saved_stages": {},
+      "scope": "actual authored landscape with no painted sources, body pose edits or alternate physics steps",
+      "support_speed": 14.0,
+      "terrain_relocations": 1254,
+      "tool_collected": 58,
+      "tool_deposited": 58,
+      "exit_code": 0,
+      "log_diagnostics": [],
+      "raw_receipt_sha256": "827a5b7b6545556796a3fcbfb11fbb4ea92c31a86fa94e75d9fdff5e7cf3cfd0",
+      "raw_log_sha256": "62c65c7278c68b07d778e1634125e9de76963510a751060c6b517368b45f2491",
+      "command": "godot --headless --path godot --script res://tests/machinery_lab/mechanogenesis_quarry.gd",
+      "phases": [
+        {
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(557.3376, 624.8185)",
+          "phase": "depot_ready",
+          "position": "(507.9096, 651.2148)",
+          "rotation": 0.64472770690918,
+          "support_deployed": false,
+          "tick": 420
+        },
+        {
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(653.351, 625.9961)",
+          "phase": "approach",
+          "position": "(620.013, 667.8065)",
+          "rotation": 0.342575430870056,
+          "support_deployed": false,
+          "tick": 903
+        },
+        {
+          "bucket_mass": 1.45,
+          "cargo": 58,
+          "mouth": "(661.8156, 689.2418)",
+          "phase": "captured",
+          "position": "(619.33, 661.84)",
+          "rotation": 0.152473226189613,
+          "support_deployed": true,
+          "tick": 1268
+        },
+        {
+          "bucket_mass": 1.45,
+          "cargo": 58,
+          "mouth": "(652.7151, 615.8373)",
+          "phase": "lifted",
+          "position": "(618.4681, 661.8484)",
+          "rotation": 0.147852346301079,
+          "support_deployed": true,
+          "tick": 1568
+        },
+        {
+          "bucket_mass": 1.45,
+          "cargo": 58,
+          "mouth": "(675.9683, 640.1194)",
+          "phase": "transport_ready",
+          "position": "(626.7647, 663.9399)",
+          "rotation": 0.742350161075592,
+          "support_deployed": false,
+          "tick": 1748
+        },
+        {
+          "bucket_mass": 1.45,
+          "cargo": 58,
+          "mouth": "(670.2801, 637.7425)",
+          "phase": "unassisted_attempt",
+          "position": "(623.8437, 664.5794)",
+          "rotation": 0.706722736358643,
+          "support_deployed": false,
+          "tick": 1928
+        },
+        {
+          "bucket_mass": 1.45,
+          "cargo": 58,
+          "mouth": "(456.0362, 605.636)",
+          "phase": "hauled",
+          "position": "(398.9156, 628.7729)",
+          "rotation": 0.482382953166962,
+          "support_deployed": false,
+          "tick": 3573
+        },
+        {
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(409.3008, 585.6001)",
+          "phase": "deposited",
+          "position": "(384.6971, 635.772)",
+          "rotation": 0.0265705585479736,
+          "support_deployed": true,
+          "tick": 3782
+        }
+      ],
+      "execution_environment": {
+        "CYBERSAND_QUARRY_WORK_FACE": "grade",
+        "CYBERSAND_QUARRY_ASSISTED": "1",
+        "counterweight_cargo_support_and_optional_file_save_overrides": "unset; defaults retained"
+      },
+      "environment": "quarry_works"
+    }
+  },
+  "physical_owner_acceptance": false,
+  "remaining_listed_source_files_exactly_match_application_basis": true
+}

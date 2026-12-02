@@ -21,10 +21,10 @@ def source(root):
     def git(*args):
         return subprocess.check_output(["git", "-C", str(root), *args], timeout=60).decode().strip()
     suffixes = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inc", ".inl", ".tpp"}
-    git("diff", "--exit-code", "HEAD", "--", "native/include", "native/src", "godot/native_extension")
-    tracked = set(git("ls-files", "--", "native/include", "native/src", "godot/native_extension").splitlines())
+    git("diff", "--exit-code", "HEAD", "--", "native/include", "native/src", "godot/native_extension", "native/experiments/terramechanics")
+    tracked = set(git("ls-files", "--", "native/include", "native/src", "godot/native_extension", "native/experiments/terramechanics").splitlines())
     inputs = {}
-    for directory in ("native/include", "native/src", "godot/native_extension"):
+    for directory in ("native/include", "native/src", "godot/native_extension", "native/experiments/terramechanics"):
         for path in sorted((root / directory).rglob("*")):
             if path.is_file() and path.suffix in suffixes:
                 if path.relative_to(root).as_posix() not in tracked:

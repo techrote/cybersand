@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "disposition": "retained unsuccessful development evidence; later brake rating is separately qualified",
+  "source_files_sha256": {
+    "scripts/pixeltanks/pixeltanks_vehicle.gd": "52453248e1f05eecc4b860bdaf9aa9e73f8824a482c01a0e14ee8af69f233fad",
+    "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c91a6900d7a557d390de49f0bd1ccd586aadc0ec31807609bd1cdcc6f960ba32",
+    "track_lab/models/raycast_track.gd": "e62b098360ebeb98996cf56950abff6ca910b82c55bfed4690e590ea7eb3fdcc"
+  },
+  "godot": {
+    "build": "official",
+    "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "hex": 263936,
+    "major": 4,
+    "minor": 7,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.7-stable (official)",
+    "timestamp": 0
+  },
+  "original_checks": 115,
+  "original_failures": [
+    "grade_transport mass 12 friction 0.90 neutral descent then finite braking settles",
+    "grade_transport mass 12 friction 0.28 neutral descent then finite braking settles"
+  ],
+  "finding": "At mass 12 on a 10% grade, the 220-force shared engine/brake limit leaves only about 2.81 cells/s\u00b2 net deceleration after gravity. The 3 s stopping deadline is physically under-rated; controller gain cannot solve a force deficit. Candidate introduces separately finite 440-force brakes, retaining the 220-force case as an expected negative.",
+  "observations": [
+    {
+      "case": "matched_full_grade",
+      "controller": "grade_transport",
+      "friction": 0.9,
+      "mass": 12.0,
+      "phases": {
+        "descent": {
+          "budgets": true,
+          "distance": 8.84435272216797,
+          "finite": true,
+          "peak_pitch": 0.124998353421688,
+          "peak_power": 449.692249345581,
+          "peak_traction": 187.343288464397,
+          "steps": 240,
+          "supported_steps": 240,
+          "tail_absolute_speed": 2.26459643046061,
+          "tail_speed": 2.26459619204203
+        },
+        "final_stop": {
+          "budgets": true,
+          "distance": 53.6839904785156,
+          "finite": true,
+          "peak_pitch": 0.130136519670486,
+          "peak_power": 0.0,
+          "peak_traction": 220.0,
+          "steps": 180,
+          "supported_steps": 180,
+          "tail_absolute_speed": 12.5422969818115,
+          "tail_speed": 12.5422963619232
+        },
+        "hold": {
+          "budgets": true,
+          "distance": 0.0,
+          "finite": true,
+          "peak_pitch": 0.124809011816978,
+          "peak_power": 0.0,
+          "peak_traction": 0.0,
+          "steps": 120,
+          "supported_steps": 120,
+          "tail_absolute_speed": 0.0,
+          "tail_speed": 0.0
+        },
+        "release": {
+          "budgets": true,
+          "distance": 28.3934955596924,
+          "finite": true,
+          "peak_pitch": 0.12444431334734,
+          "peak_power": 0.0,
+          "peak_traction": 0.0,
+          "steps": 120,
+          "supported_steps": 120,
+          "tail_absolute_speed": 20.88458665212,
+          "tail_speed": 20.8845854123433
+        },
+        "settle": {
+          "budgets": true,
+          "distance": 11.8850317001343,
+          "finite": true,
+          "peak_pitch": 0.129940256476402,
+          "peak_power": 0.0,
+          "peak_traction": 220.0,
+          "steps": 360,
+          "supported_steps": 328,
+          "tail_absolute_speed": 0.000817888231055501,
+          "tail_speed": -0.000772817799709931
+        },
+        "stop": {
+          "budgets": true,
+          "distance": 0.766823530197144,
+          "finite": true,
+          "peak_pitch": 0.1295106112957,
+          "peak_power": 0.0,
+          "peak_traction": 220.0,
+          "steps": 180,
+          "supported_steps": 180,
+          "tail_absolute_speed": 0.00257801484743444,
+          "tail_speed": 9.41349620309969e-05
+        }
+      },
+      "target_speed": 2.3
+    },
+    {
+      "case": "matched_full_grade",
+      "controller": "grade_transport",
+      "friction": 0.28,
+      "mass": 12.0,
+      "phases": {
+        "descent": {
+          "budgets": true,
+          "distance": 8.84435272216797,
+          "finite": true,
+          "peak_pitch": 0.124998353421688,
+          "peak_power": 449.692249345581,
+          "peak_traction": 187.343288464397,
+          "steps": 240,
+          "supported_steps": 240,
+          "tail_absolute_speed": 2.26459643046061,
+          "tail_speed": 2.26459619204203
+        },
+        "final_stop": {
+          "budgets": true,
+          "distance": 53.6839904785156,
+          "finite": true,
+          "peak_pitch": 0.130136519670486,
+          "peak_power": 0.0,
+          "peak_traction": 220.0,
+          "steps": 180,
+          "supported_steps": 180,
+          "tail_absolute_speed": 12.5422969818115,
+          "tail_speed": 12.5422963619232
+        },
+        "hold": {
+          "budgets": true,
+          "distance": 0.0,
+          "finite": true,
+          "peak_pitch": 0.124809011816978,
+          "peak_power": 0.0,
+          "peak_traction": 0.0,
+          "steps": 120,
+          "supported_steps": 120,
+          "tail_absolute_speed": 0.0,
+          "tail_speed": 0.0
+        },
+        "release": {
+          "budgets": true,
+          "distance": 28.3934955596924,
+          "finite": true,
+          "peak_pitch": 0.12444431334734,
+          "peak_power": 0.0,
+          "peak_traction": 0.0,
+          "steps": 120,
+          "supported_steps": 120,
+          "tail_absolute_speed": 20.88458665212,
+          "tail_speed": 20.8845854123433
+        },
+        "settle": {
+          "budgets": true,
+          "distance": 11.8850317001343,
+          "finite": true,
+          "peak_pitch": 0.129940256476402,
+          "peak_power": 0.0,
+          "peak_traction": 220.0,
+          "steps": 360,
+          "supported_steps": 328,
+          "tail_absolute_speed": 0.000817888231055501,
+          "tail_speed": -0.000772817799709931
+        },
+        "stop": {
+          "budgets": true,
+          "distance": 0.766823530197144,
+          "finite": true,
+          "peak_pitch": 0.1295106112957,
+          "peak_power": 0.0,
+          "peak_traction": 220.0,
+          "steps": 180,
+          "supported_steps": 180,
+          "tail_absolute_speed": 0.00257801484743444,
+          "tail_speed": 9.41349620309969e-05
+        }
+      },
+      "target_speed": 2.3
+    }
+  ]
+}

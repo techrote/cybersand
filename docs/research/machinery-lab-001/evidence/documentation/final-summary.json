@@ -1,0 +1,402 @@
+{
+  "scope": "Local documentation validation and lexical retrieval, with manual focused top-five context review. Not runtime qualification or held-out model evaluation.",
+  "inputs_unchanged_during_final_checks": true,
+  "checks_receipt": "final-checks-receipt.json",
+  "preexisting_failure_proof": {
+    "scope": "Read-only proof from unchanged frozen baseline fixture/checker bytes and path resolution, not a full frozen-worktree validation run",
+    "frozen_commit": "170a962f5f89a31f16fed8eb39b0db1f69643926",
+    "files": [
+      {
+        "path": "docs/reference/retrieval-questions.json",
+        "frozen_sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+        "working_sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+        "unchanged": true
+      },
+      {
+        "path": "docs/reference/retrieval-challenges.json",
+        "frozen_sha256": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+        "working_sha256": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+        "unchanged": true
+      },
+      {
+        "path": "tools/ci/check_docs.py",
+        "frozen_sha256": "69cec3189b81770c26b368884f37c6351a5a2a150ac0c57aa06cfec9e5e55e5e",
+        "working_sha256": "69cec3189b81770c26b368884f37c6351a5a2a150ac0c57aa06cfec9e5e55e5e",
+        "unchanged": true
+      },
+      {
+        "path": "tools/ci/check_repository.py",
+        "frozen_sha256": "e4ebfd2e6faca4ea9a12785be8afb60a5c5479edcd555ddf436c3081a4302e03",
+        "working_sha256": "e4ebfd2e6faca4ea9a12785be8afb60a5c5479edcd555ddf436c3081a4302e03",
+        "unchanged": true
+      },
+      {
+        "path": "godot/native_extension/cyber_demo_bridge.hpp",
+        "frozen_sha256": "e761472fa8a0be9b3cbaabc3c0db8536cbcc9d2608ec2a40f2a842be20d1c31a",
+        "working_sha256": "e761472fa8a0be9b3cbaabc3c0db8536cbcc9d2608ec2a40f2a842be20d1c31a",
+        "unchanged": true
+      },
+      {
+        "path": "godot/native_extension/cyber_native_cell_world.cpp",
+        "frozen_sha256": "f008323a30201d85558a6103c4b84f583ef07c3f0b690b994e624239d9235d9a",
+        "working_sha256": "f008323a30201d85558a6103c4b84f583ef07c3f0b690b994e624239d9235d9a",
+        "unchanged": true
+      },
+      {
+        "path": "godot/native_extension/cyber_native_cell_world.hpp",
+        "frozen_sha256": "7709cf0255b765cdc47180c6f84def9aae1778c87d9da1d44361e98578625427",
+        "working_sha256": "7709cf0255b765cdc47180c6f84def9aae1778c87d9da1d44361e98578625427",
+        "unchanged": true
+      },
+      {
+        "path": "godot/native_extension/workbench_granular_coupling.inc",
+        "frozen_sha256": "a7a34098b420b65fa81f2622262ad7f94c1e791267a5818c4244649377545ebb",
+        "working_sha256": "a7a34098b420b65fa81f2622262ad7f94c1e791267a5818c4244649377545ebb",
+        "unchanged": true
+      },
+      {
+        "path": "native/include/cybersand/world.hpp",
+        "frozen_sha256": "b5253dbcdb8c21ea7418dbcabee6b6dba4f549d24067d4e8a30cbfde480b6f8e",
+        "working_sha256": "b5253dbcdb8c21ea7418dbcabee6b6dba4f549d24067d4e8a30cbfde480b6f8e",
+        "unchanged": true
+      },
+      {
+        "path": "native/src/world_pressure.inc",
+        "frozen_sha256": "ef7a2685ab689b2068b1110eedef2a40bb9a68a8e655368b7202e18bc267c8dc",
+        "working_sha256": "ef7a2685ab689b2068b1110eedef2a40bb9a68a8e655368b7202e18bc267c8dc",
+        "unchanged": true
+      },
+      {
+        "path": "godot/addons/cybersand_native/runtime-provenance.json",
+        "frozen_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "working_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "unchanged": true
+      },
+      {
+        "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "frozen_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "working_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "unchanged": true
+      }
+    ],
+    "frozen_reference_errors": [
+      {
+        "id": "Q01",
+        "frozen_source": "../../SOURCE-PROVENANCE.json",
+        "actual_resolved_path": "/workspace/scratch/14fa72afadf7/SOURCE-PROVENANCE.json",
+        "escapes_repository": true,
+        "same_suffix_exists_inside_frozen_repository": false,
+        "inside_repository_path": "SOURCE-PROVENANCE.json"
+      },
+      {
+        "id": "Q04",
+        "frozen_source": "../../docs/WEB_THREADING.md",
+        "actual_resolved_path": "/workspace/scratch/14fa72afadf7/docs/WEB_THREADING.md",
+        "escapes_repository": true,
+        "same_suffix_exists_inside_frozen_repository": false,
+        "inside_repository_path": "docs/WEB_THREADING.md"
+      },
+      {
+        "id": "Q28",
+        "frozen_source": "../../tools/dev.py",
+        "actual_resolved_path": "/workspace/scratch/14fa72afadf7/tools/dev.py",
+        "escapes_repository": true,
+        "same_suffix_exists_inside_frozen_repository": false,
+        "inside_repository_path": "tools/dev.py"
+      },
+      {
+        "id": "Q28",
+        "frozen_source": "../../docs/LOCAL_DEVELOPMENT.md",
+        "actual_resolved_path": "/workspace/scratch/14fa72afadf7/docs/LOCAL_DEVELOPMENT.md",
+        "escapes_repository": true,
+        "same_suffix_exists_inside_frozen_repository": false,
+        "inside_repository_path": "docs/LOCAL_DEVELOPMENT.md"
+      },
+      {
+        "id": "Q29",
+        "frozen_source": "../../tools/dev.py",
+        "actual_resolved_path": "/workspace/scratch/14fa72afadf7/tools/dev.py",
+        "escapes_repository": true,
+        "same_suffix_exists_inside_frozen_repository": false,
+        "inside_repository_path": "tools/dev.py"
+      },
+      {
+        "id": "Q30",
+        "frozen_source": "../../validation/browser-results.json",
+        "actual_resolved_path": "/workspace/scratch/14fa72afadf7/validation/browser-results.json",
+        "escapes_repository": true,
+        "same_suffix_exists_inside_frozen_repository": false,
+        "inside_repository_path": "validation/browser-results.json"
+      }
+    ],
+    "native_provenance_scope": "Both published manifests and all six mismatch source inputs are byte-identical to frozen source170a. These twelve stale source-input errors precede this mission. Installed Linux candidate-byte/LFS mismatches are separate development materialization differences, not attributed to the frozen artifact."
+  },
+  "checks": {
+    "documentation": {
+      "status": "failed",
+      "documents": 213,
+      "navigation_link_documents": 8,
+      "canonical_claims": 368,
+      "local_links": 4774,
+      "heading_anchors": 827,
+      "questions": 33,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    },
+    "repository": {
+      "status": "failed",
+      "scope": "current source/documentation and artifact identity",
+      "documentation": {
+        "status": "failed",
+        "documents": 213,
+        "navigation_link_documents": 8,
+        "canonical_claims": 368,
+        "local_links": 4774,
+        "heading_anchors": 827,
+        "questions": 33,
+        "errors": [
+          "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+          "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+          "Q28: missing expected-fact source ../../tools/dev.py",
+          "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+          "Q29: missing expected-fact source ../../tools/dev.py",
+          "Q30: missing expected-fact source ../../validation/browser-results.json"
+        ],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      },
+      "materialized_runtime_files": [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+      ],
+      "unmaterialized_runtime_files": [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "godot/tools/gentek_reciprocal",
+        "godot/tools/gentek_reciprocal.exe"
+      ],
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_demo_bridge.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.cpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/workbench_granular_coupling.inc",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/world.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_pressure.inc",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_demo_bridge.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.cpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/workbench_granular_coupling.inc",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/world.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_pressure.inc",
+        "linux x86_64; native and hosted graphical qualification passed bytes differ from published provenance",
+        "runtime differs from committed LFS identity: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+      ],
+      "limitations": [
+        "Identity is not execution evidence; read the dated runtime acceptance report",
+        "Retained vendor binaries and platform execution have separate dated provenance",
+        "Historical M11 integrity is checked separately by check_m11_consistency.py"
+      ]
+    },
+    "historical_m11": {
+      "status": "passed",
+      "scope": "historical M11 integrity; no current runtime acceptance",
+      "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+      "records_checked": 18,
+      "source_hashes_checked": 28,
+      "compare_working_tree": false,
+      "working_tree_differences": [],
+      "errors": []
+    },
+    "historical_isolation_unit_tests": {
+      "passed": 16,
+      "log": "historical-isolation.log"
+    },
+    "git_diff_check": {
+      "exit_code": 0,
+      "empty_stdout_expected": true
+    }
+  },
+  "retrieval": {
+    "frozen": {
+      "summary": {
+        "questions": 33,
+        "canonical_hit_at_1": 19,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7298,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "report_sha256": "b8a4e80b0327663b1c932ba496941d25fabcfd6fa17aefdc5ba2115909edab0a",
+      "question_sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+      "corpus_manifest_sha256": "9b20195538b2272e31f9e59216aaa8956a917a1b148afa3bab32282688d3e986",
+      "misses": [
+        "Q19",
+        "Q32"
+      ]
+    },
+    "challenges": {
+      "summary": {
+        "questions": 165,
+        "canonical_hit_at_1": 126,
+        "canonical_hit_at_k": 162,
+        "mrr_at_k": 0.86,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "report_sha256": "9a9d53112201bffd1eb2f6412748621783281cc2e62410d81d98fc0b1e7d1e95",
+      "question_sha256": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+      "corpus_manifest_sha256": "9b20195538b2272e31f9e59216aaa8956a917a1b148afa3bab32282688d3e986",
+      "misses": [
+        "USABLE02",
+        "PLAY03",
+        "LCB03"
+      ]
+    },
+    "focused": {
+      "summary": {
+        "questions": 15,
+        "canonical_hit_at_1": 13,
+        "canonical_hit_at_k": 14,
+        "mrr_at_k": 0.9,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "report_sha256": "f9ca3d540972b8362cbae65c21f6ef5f31b4f30604532bf8d2a0e5216207a8be",
+      "question_sha256": "b788a44c726b9c7cd8f94896afca2ebe8123454dba8b1955957a2987506d5cfb",
+      "corpus_manifest_sha256": "9b20195538b2272e31f9e59216aaa8956a917a1b148afa3bab32282688d3e986",
+      "misses": [
+        "MACHINERY-LAB-02"
+      ]
+    }
+  },
+  "focused_context_review": [
+    {
+      "id": "MACHINERY-LAB-01",
+      "canonical_rank": 1,
+      "sufficiency": "partial",
+      "note": "Ownership and Draft-HOLD limits are retrieved; the full enumerated primitive list is not in the top-five chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-02",
+      "canonical_rank": null,
+      "sufficiency": "partial",
+      "note": "Native material/state/temperature, capacity and conservative transfer are retrieved through inherited PixelTanks owners. The new initial-carried custody equation and unavailable-audit qualifier are missing; none of the two declared machinery canonical routes reaches top five. Query and expectations remain unchanged after scoring."
+    },
+    {
+      "id": "MACHINERY-LAB-03",
+      "canonical_rank": 1,
+      "sufficiency": "sufficient_for_expected_facts",
+      "note": "Expected claims and material status/qualification limits are available across returned chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-04",
+      "canonical_rank": 1,
+      "sufficiency": "sufficient_for_expected_facts",
+      "note": "Expected claims and material status/qualification limits are available across returned chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-05",
+      "canonical_rank": 1,
+      "sufficiency": "partial",
+      "note": "Bounds and representations are retrieved, but the calibrated-SI caveat and explicit requested-demand versus solver-reaction wording are incomplete."
+    },
+    {
+      "id": "MACHINERY-LAB-06",
+      "canonical_rank": 2,
+      "sufficiency": "partial",
+      "note": "Numeric support effects and footing limits are retrieved. The 400-word comparison chunk ends at Neither, omitting the full solver-reaction qualification."
+    },
+    {
+      "id": "MACHINERY-LAB-07",
+      "canonical_rank": 1,
+      "sufficiency": "sufficient_for_expected_facts",
+      "note": "Expected claims and material status/qualification limits are available across returned chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-08",
+      "canonical_rank": 1,
+      "sufficiency": "sufficient_for_expected_facts",
+      "note": "Expected claims and material status/qualification limits are available across returned chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-09",
+      "canonical_rank": 1,
+      "sufficiency": "sufficient_for_expected_facts",
+      "note": "Expected claims and material status/qualification limits are available across returned chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-10",
+      "canonical_rank": 1,
+      "sufficiency": "sufficient_for_expected_facts",
+      "note": "Expected claims and material status/qualification limits are available across returned chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-11",
+      "canonical_rank": 1,
+      "sufficiency": "partial",
+      "note": "Launch, modes and bindings are retrieved; focus-loss pause/clear lives in a different section absent from top five."
+    },
+    {
+      "id": "MACHINERY-LAB-12",
+      "canonical_rank": 1,
+      "sufficiency": "sufficient_for_expected_facts",
+      "note": "Expected claims and material status/qualification limits are available across returned chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-13",
+      "canonical_rank": 1,
+      "sufficiency": "sufficient_for_expected_facts",
+      "note": "Expected claims and material status/qualification limits are available across returned chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-14",
+      "canonical_rank": 1,
+      "sufficiency": "partial",
+      "note": "Timing phases, cohorts and percentile limitations are retrieved; the comparison.json provenance pointer/hash description is outside the top-five chunks."
+    },
+    {
+      "id": "MACHINERY-LAB-15",
+      "canonical_rank": 1,
+      "sufficiency": "sufficient_for_expected_facts",
+      "note": "Expected claims and material status/qualification limits are available across returned chunks."
+    }
+  ],
+  "focused_sufficiency_counts": {
+    "sufficient": 9,
+    "partial": 6
+  }
+}

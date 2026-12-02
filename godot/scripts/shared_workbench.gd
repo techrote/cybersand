@@ -279,6 +279,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Materials Lab…",open_materials_lab)
 	_button(row,"Strata Theatre…",open_strata)
 	_button(row,"Water Lab…",water_lab.open)
+	_button(row,"PixelTanks…",func() -> void: get_tree().change_scene_to_file("res://pixeltanks.tscn"))
 	engine_lab = preload("res://scripts/workbench_engine_lab.gd").new()
 	engine_lab.name = "EngineLab"
 	# Window nodes default visible. Keep it hidden *before* entering

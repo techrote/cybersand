@@ -1,0 +1,78 @@
+{
+  "status": "failed_local_development_job",
+  "original_log_sha256": "298b3828dd2b037ff3e4b111453876f6826df66fc973959c3941c3cd1826b0b3",
+  "original_completion": {
+    "checks": 27,
+    "failures": [
+      "ordinary precision driving transports the actual payload",
+      "ordinary release deposits entire native payload",
+      "delivery restores exact native terrain quantity without a material sink"
+    ],
+    "headless": false,
+    "job": {
+      "captured": 63,
+      "cut_chassis": "(618.6232, 661.8776)",
+      "cut_mouth": "(660.3006, 689.8007)",
+      "lift_cells": 74.518310546875,
+      "lifted_mouth": "(650.539, 615.2823)",
+      "metrics": {
+        "activation_ms": 0.0,
+        "capacity": 600,
+        "contacts": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "coupled_steps": 0,
+        "coupled_steps_per_second": 0.0,
+        "distribution_as_of_coupled_step": 0,
+        "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+        "geometry": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "machinery": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "native": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "native_ticks": 0,
+        "native_ticks_per_second": 0.0,
+        "rapier": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "rapier_steps": 0,
+        "rapier_steps_per_second": 0.0,
+        "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+        "samples": 0,
+        "step": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "window_seconds": 0.573806
+      },
+      "native_sand_after": 39880,
+      "native_sand_before": 39943,
+      "transport_cells": 57.3785400390625
+    },
+    "owner_physically_qualified": false,
+    "screenshots": [
+      "/workspace/scratch/8b7c80486279/evidence/graphical-job/quarry-approach.png",
+      "/workspace/scratch/8b7c80486279/evidence/graphical-job/quarry-native-excavation.png",
+      "/workspace/scratch/8b7c80486279/evidence/graphical-job/quarry-powered-lift.png",
+      "/workspace/scratch/8b7c80486279/evidence/graphical-job/quarry-native-delivery.png"
+    ],
+    "semantic_steps": 4519,
+    "wall_ms": 264954.226
+  },
+  "scope": "ordinary input-driven deep working-face job;63 captured and74.5cell lift passed, loaded downhill transport stopped57.4cells later and deposition remained blocked; no material loss"
+}

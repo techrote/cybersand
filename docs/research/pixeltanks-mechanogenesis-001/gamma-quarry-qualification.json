@@ -1,0 +1,528 @@
+{
+  "mission": "PIXELTANKS-MECHANOGENESIS-001",
+  "specialist": "Gamma",
+  "date": "2026-12-02T02:57:22.949411+00:00",
+  "source_base": "002aa1edd3be68c2c297c28dd3ce4264420d4639",
+  "source_delta_sha256": {
+    "godot/tests/machinery_lab/mechanogenesis_quarry.gd": "34bfd9a06d5c06742b3edf956b3781721a818ed40e7ddf8b2f7ce3598ffd4832"
+  },
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "e7705091ee42eeb29f0fab226631edbda6be8a43a0564e31bad2d9b83f4cd09a",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "command": "CYBERSAND_QUARRY_SAVE_PREFIX=<writable-prefix> Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/machinery_lab/mechanogenesis_quarry.gd",
+  "qualification": {
+    "checks": 44,
+    "failures": [],
+    "actual_native_rapier_ticks": 4848,
+    "material_witness": {
+      "after_cut_native_sand": 39895,
+      "after_deposit_native_sand": 39943,
+      "after_recovery_native_sand": 39943,
+      "captured": 48,
+      "cargo_tuples": {
+        "2/0/0/200": 48
+      },
+      "initial_native_sand": 39943
+    },
+    "tool_collected": 48,
+    "tool_deposited": 48,
+    "maximum_tool_scan": 49,
+    "maximum_rotary_work_ratio": 0.210186091758952,
+    "terrain_relocations": 0,
+    "maximum_examined": 0,
+    "step_ms": {
+      "median": 2.943,
+      "p95": 5.254,
+      "p99": 9.359
+    },
+    "recovery": {
+      "peak_motor_power": 2208.26358827942,
+      "peak_tension": 138.016474267464,
+      "separation_after": 84.9720153808594,
+      "separation_before": 125.218292236328
+    },
+    "saved_stages": {
+      "deposited": {
+        "bytes": 33626256,
+        "note": "Native continuation and mechanical poses; live tether released on reopen.",
+        "ok": true,
+        "path": "/workspace/scratch/8b7c80486279/evidence/quarry/gamma-deposited.pxt",
+        "sha256": "1bb16d9c5f6acc39a996d0f4e538927d3a5275e131a0baa0206d63f90c707e09",
+        "tick": 4516
+      },
+      "lifted": {
+        "bytes": 33627224,
+        "note": "Native continuation and mechanical poses; live tether released on reopen.",
+        "ok": true,
+        "path": "/workspace/scratch/8b7c80486279/evidence/quarry/gamma-lifted.pxt",
+        "sha256": "3cfa7b5d6ad49ab2d52c9d28cfad7355dfff7891197aabeeb9da8c10b963c801",
+        "tick": 1582
+      }
+    },
+    "wall_ms": 22900.633,
+    "grade_case": false,
+    "requested_cargo": 48,
+    "support_speed": 14.0,
+    "scope": "actual authored landscape with no painted sources, body pose edits or alternate physics steps",
+    "owner_physical_acceptance": false
+  },
+  "stages": [
+    {
+      "assembly_center": "(225.7233, 635.5448)",
+      "bucket_mass": 0.0,
+      "cargo": 0,
+      "mouth": "(247.3067, 594.7579)",
+      "phase": "depot_ready",
+      "position": "(219.1319, 641.9288)",
+      "rotation": 0.148785814642906,
+      "tick": 420
+    },
+    {
+      "assembly_center": "(346.3293, 635.3375)",
+      "bucket_mass": 0.0,
+      "cargo": 0,
+      "mouth": "(364.8531, 594.015)",
+      "phase": "approach",
+      "position": "(340.1286, 641.8819)",
+      "rotation": 0.12917086482048,
+      "tick": 932
+    },
+    {
+      "assembly_center": "(354.1781, 638.0757)",
+      "bucket_mass": 1.2,
+      "cargo": 48,
+      "mouth": "(397.4897, 651.272)",
+      "phase": "captured",
+      "position": "(339.8498, 635.621)",
+      "rotation": 0.0248507522046566,
+      "tick": 1282
+    },
+    {
+      "assembly_center": "(345.9353, 626.9005)",
+      "bucket_mass": 1.2,
+      "cargo": 48,
+      "mouth": "(363.4069, 585.2079)",
+      "phase": "lifted",
+      "position": "(338.3405, 635.6334)",
+      "rotation": 0.0141838267445564,
+      "tick": 1582
+    },
+    {
+      "assembly_center": "(350.1589, 633.063)",
+      "bucket_mass": 1.2,
+      "cargo": 48,
+      "mouth": "(373.1722, 596.5997)",
+      "phase": "transport_ready",
+      "position": "(341.1309, 641.7255)",
+      "rotation": 0.21280825138092,
+      "tick": 1762
+    },
+    {
+      "assembly_center": "(138.2867, 632.9554)",
+      "bucket_mass": 1.2,
+      "cargo": 48,
+      "mouth": "(157.8163, 595.6368)",
+      "phase": "hauled",
+      "position": "(129.968, 641.9078)",
+      "rotation": 0.190614968538284,
+      "tick": 4314
+    },
+    {
+      "assembly_center": "(132.9744, 629.952)",
+      "bucket_mass": 0.0,
+      "cargo": 0,
+      "mouth": "(146.1919, 585.1453)",
+      "phase": "deposited",
+      "position": "(127.609, 635.543)",
+      "rotation": 0.00943659618496895,
+      "tick": 4516
+    }
+  ],
+  "log_sha256": "f98b197ec29179b1e52b912f66b191f5aacc0b855e17226dbd12d750dafbbee4",
+  "operator_recipe": {
+    "landscape": "quarry_works, width4096 height1024, original native geometry",
+    "placement": [
+      220,
+      "authored surface height minus30"
+    ],
+    "carry_targets": [
+      -1.5,
+      -0.05,
+      -1.2
+    ],
+    "borrow_cut_targets": [
+      0,
+      0.9,
+      -0.8
+    ],
+    "approach_x": 340,
+    "receiving_x": 130,
+    "axes": "existing equipment_axis target increments, each component bounded to0.4",
+    "initial_settle": "brake, deploy supports240 turns; brake, stow180 turns",
+    "approach": "drive+0.75, Carry untilx340; brake and deploy180 turns",
+    "cut": "brake, M and Cut until at least48 native cells",
+    "lift": "brake, Carry300 turns",
+    "transport": "stow supports180 turns with brake+Shift; reverse0.25+Shift with Carry to x130",
+    "deposit": "deploy supports180 turns, continuation roundtrip, holdN in clear air until empty",
+    "recovery": "spawn Scout125 cells right; settle; aim C at actual body, reelV150 turns; releaseC; retire empty peer"
+  },
+  "scope_notes": [
+    "Only occasional tiled native censuses inspect all4M cells; normal physical turns retain local bounded transactions.",
+    "Zero soil-footprint relocations in this upper-lane case because tracks stand on firm structure. The48 excavated/deposited cells are separately witnessed native cargo transactions.",
+    "Hosted whole-step timing is neither physical Windows acceptance nor renderer performance.",
+    "Grade mode is an investigation option, not a passing operating envelope."
+  ],
+  "retained_negative_results": [
+    {
+      "case": "57-cell grade return with initial carry",
+      "source_note": "Retained development sequence; grade cases precede root catalogue control-profile commit a388ba8a3. Later source is not claimed to reproduce identical trajectories.",
+      "failures": [
+        "loaded tracks haul native material uphill through the actual Quarry grade"
+      ],
+      "actual_native_rapier_ticks": 4748,
+      "stages": [
+        {
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(566.2146, 650.6786)",
+          "phase": "depot_ready",
+          "position": "(508.1393, 651.2253)",
+          "rotation": 0.648025274276733,
+          "tick": 420
+        },
+        {
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(676.7401, 655.0884)",
+          "phase": "approach",
+          "position": "(620.0013, 664.1513)",
+          "rotation": 0.636054396629333,
+          "tick": 895
+        },
+        {
+          "bucket_mass": 1.425,
+          "cargo": 57,
+          "mouth": "(660.5537, 689.2042)",
+          "phase": "captured",
+          "position": "(618.5754, 661.8514)",
+          "rotation": 0.152747273445129,
+          "tick": 1268
+        },
+        {
+          "bucket_mass": 1.425,
+          "cargo": 57,
+          "mouth": "(669.8234, 633.6071)",
+          "phase": "lifted",
+          "position": "(618.5582, 661.8626)",
+          "rotation": 0.153150409460068,
+          "tick": 1568
+        },
+        {
+          "bucket_mass": 1.425,
+          "cargo": 57,
+          "mouth": "(682.0977, 687.1592)",
+          "phase": "transport_trim",
+          "position": "(630.0581, 660.536)",
+          "rotation": 0.890518426895142,
+          "tick": 1748
+        },
+        {
+          "bucket_mass": 1.425,
+          "cargo": 57,
+          "mouth": "(685.0808, 666.9783)",
+          "phase": "hauled",
+          "position": "(627.3038, 661.3642)",
+          "rotation": 0.854628086090088,
+          "tick": 4748
+        }
+      ],
+      "log_sha256": "cf4030cc2d756b7c7f5903e2b8f8882891bf1ed211502c97ac50472b61cf04a0"
+    },
+    {
+      "case": "26-cell grade return",
+      "source_note": "Retained development sequence; grade cases precede root catalogue control-profile commit a388ba8a3. Later source is not claimed to reproduce identical trajectories.",
+      "failures": [
+        "loaded tracks haul native material uphill through the actual Quarry grade"
+      ],
+      "actual_native_rapier_ticks": 4726,
+      "stages": [
+        {
+          "assembly_center": "(521.519, 647.7887)",
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(557.3376, 624.8185)",
+          "phase": "depot_ready",
+          "position": "(507.9096, 651.2148)",
+          "rotation": 0.64472770690918,
+          "tick": 420
+        },
+        {
+          "assembly_center": "(631.2454, 660.1632)",
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(653.9993, 626.0031)",
+          "phase": "approach",
+          "position": "(620.1979, 667.893)",
+          "rotation": 0.335541784763336,
+          "tick": 895
+        },
+        {
+          "assembly_center": "(636.4155, 667.819)",
+          "bucket_mass": 0.65,
+          "cargo": 26,
+          "mouth": "(665.0984, 687.5242)",
+          "phase": "captured",
+          "position": "(619.533, 661.7356)",
+          "rotation": 0.148602172732353,
+          "tick": 1246
+        },
+        {
+          "assembly_center": "(629.7523, 652.3361)",
+          "bucket_mass": 0.65,
+          "cargo": 26,
+          "mouth": "(648.9058, 614.7836)",
+          "phase": "lifted",
+          "position": "(618.4946, 661.7373)",
+          "rotation": 0.142919674515724,
+          "tick": 1546
+        },
+        {
+          "assembly_center": "(641.4096, 659.9488)",
+          "bucket_mass": 0.65,
+          "cargo": 26,
+          "mouth": "(672.0551, 637.2924)",
+          "phase": "transport_ready",
+          "position": "(626.3718, 664.3886)",
+          "rotation": 0.713891088962555,
+          "tick": 1726
+        },
+        {
+          "assembly_center": "(633.0068, 660.0892)",
+          "bucket_mass": 0.65,
+          "cargo": 26,
+          "mouth": "(662.6573, 634.5623)",
+          "phase": "hauled",
+          "position": "(618.2047, 666.2245)",
+          "rotation": 0.577041506767273,
+          "tick": 4726
+        }
+      ],
+      "log_sha256": "00f1e7ae038586546b1098e091c84b0eb3042b1e4ac1ed44d3a37006439c2afe"
+    },
+    {
+      "case": "60-cell grade return with slower hydraulic target",
+      "source_note": "Retained development sequence; grade cases precede root catalogue control-profile commit a388ba8a3. Later source is not claimed to reproduce identical trajectories.",
+      "failures": [
+        "loaded tracks haul native material uphill through the actual Quarry grade"
+      ],
+      "actual_native_rapier_ticks": 4950,
+      "stages": [
+        {
+          "assembly_center": "(512.3171, 645.9573)",
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(531.8024, 608.7872)",
+          "phase": "depot_ready",
+          "position": "(502.3119, 653.4432)",
+          "rotation": 0.24904178082943,
+          "tick": 420
+        },
+        {
+          "assembly_center": "(631.3191, 660.2898)",
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(655.1425, 626.7094)",
+          "phase": "approach",
+          "position": "(620.0456, 667.762)",
+          "rotation": 0.356760114431381,
+          "tick": 889
+        },
+        {
+          "assembly_center": "(638.7877, 669.8169)",
+          "bucket_mass": 1.5,
+          "cargo": 60,
+          "mouth": "(661.6457, 689.3962)",
+          "phase": "captured",
+          "position": "(620.3806, 661.8161)",
+          "rotation": 0.152622744441032,
+          "tick": 1260
+        },
+        {
+          "assembly_center": "(632.1222, 649.9808)",
+          "bucket_mass": 1.5,
+          "cargo": 60,
+          "mouth": "(650.8124, 615.2362)",
+          "phase": "lifted",
+          "position": "(619.0202, 661.8488)",
+          "rotation": 0.146755859255791,
+          "tick": 1560
+        },
+        {
+          "assembly_center": "(645.9797, 661.2783)",
+          "bucket_mass": 1.5,
+          "cargo": 60,
+          "mouth": "(682.3934, 647.9554)",
+          "phase": "transport_ready",
+          "position": "(626.1182, 664.2012)",
+          "rotation": 0.742473900318146,
+          "tick": 1950
+        },
+        {
+          "assembly_center": "(636.5101, 658.6243)",
+          "bucket_mass": 1.5,
+          "cargo": 60,
+          "mouth": "(664.9601, 636.0526)",
+          "phase": "hauled",
+          "position": "(619.2067, 665.5936)",
+          "rotation": 0.627394556999207,
+          "tick": 4950
+        }
+      ],
+      "log_sha256": "c35d6ccccd2d6b4ff6c9d66b615c7ef295c7cc159668c36753748812604b6432"
+    },
+    {
+      "case": "57-cell grade return with compact carry and quarter drive",
+      "source_note": "Retained development sequence; grade cases precede root catalogue control-profile commit a388ba8a3. Later source is not claimed to reproduce identical trajectories.",
+      "failures": [
+        "loaded tracks haul native material uphill through the actual Quarry grade"
+      ],
+      "actual_native_rapier_ticks": 7740,
+      "stages": [
+        {
+          "assembly_center": "(516.9825, 648.9307)",
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(557.3376, 624.8185)",
+          "phase": "depot_ready",
+          "position": "(507.9096, 651.2148)",
+          "rotation": 0.64472770690918,
+          "tick": 420
+        },
+        {
+          "assembly_center": "(627.5629, 662.7398)",
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(653.9993, 626.0031)",
+          "phase": "approach",
+          "position": "(620.1979, 667.893)",
+          "rotation": 0.335541784763336,
+          "tick": 895
+        },
+        {
+          "assembly_center": "(632.4587, 667.2866)",
+          "bucket_mass": 1.425,
+          "cargo": 57,
+          "mouth": "(661.8959, 689.2739)",
+          "phase": "captured",
+          "position": "(619.5809, 661.8332)",
+          "rotation": 0.152292162179947,
+          "tick": 1260
+        },
+        {
+          "assembly_center": "(627.6172, 653.7262)",
+          "bucket_mass": 1.425,
+          "cargo": 57,
+          "mouth": "(650.8857, 615.3688)",
+          "phase": "lifted",
+          "position": "(618.4412, 661.842)",
+          "rotation": 0.146790593862534,
+          "tick": 1560
+        },
+        {
+          "assembly_center": "(639.3987, 660.58)",
+          "bucket_mass": 1.425,
+          "cargo": 57,
+          "mouth": "(676.2446, 640.3539)",
+          "phase": "transport_ready",
+          "position": "(626.8792, 663.839)",
+          "rotation": 0.748696267604828,
+          "tick": 1740
+        },
+        {
+          "assembly_center": "(631.101, 660.826)",
+          "bucket_mass": 1.425,
+          "cargo": 57,
+          "mouth": "(664.8608, 635.9745)",
+          "phase": "hauled",
+          "position": "(619.1482, 665.6393)",
+          "rotation": 0.623637676239014,
+          "tick": 7740
+        }
+      ],
+      "log_sha256": "ef73b3f1207e31b8871b1e1973049f8da1869f5b6a41a90d64ebba5898e7619f"
+    },
+    {
+      "case": "receiving target intersects original depot shed",
+      "source_note": "Retained development sequence; grade cases precede root catalogue control-profile commit a388ba8a3. Later source is not claimed to reproduce identical trajectories.",
+      "failures": [
+        "loaded tracks transport native material to the distinct Quarry receiving area"
+      ],
+      "actual_native_rapier_ticks": 9762,
+      "stages": [
+        {
+          "assembly_center": "(225.7233, 635.5448)",
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(247.3067, 594.7579)",
+          "phase": "depot_ready",
+          "position": "(219.1319, 641.9288)",
+          "rotation": 0.148785814642906,
+          "tick": 420
+        },
+        {
+          "assembly_center": "(346.3293, 635.3375)",
+          "bucket_mass": 0.0,
+          "cargo": 0,
+          "mouth": "(364.8531, 594.015)",
+          "phase": "approach",
+          "position": "(340.1286, 641.8819)",
+          "rotation": 0.12917086482048,
+          "tick": 932
+        },
+        {
+          "assembly_center": "(354.1781, 638.0757)",
+          "bucket_mass": 1.2,
+          "cargo": 48,
+          "mouth": "(397.4897, 651.272)",
+          "phase": "captured",
+          "position": "(339.8498, 635.621)",
+          "rotation": 0.0248507522046566,
+          "tick": 1282
+        },
+        {
+          "assembly_center": "(345.9353, 626.9005)",
+          "bucket_mass": 1.2,
+          "cargo": 48,
+          "mouth": "(363.4069, 585.2079)",
+          "phase": "lifted",
+          "position": "(338.3405, 635.6334)",
+          "rotation": 0.0141838267445564,
+          "tick": 1582
+        },
+        {
+          "assembly_center": "(350.1589, 633.063)",
+          "bucket_mass": 1.2,
+          "cargo": 48,
+          "mouth": "(373.1722, 596.5997)",
+          "phase": "transport_ready",
+          "position": "(341.1309, 641.7255)",
+          "rotation": 0.21280825138092,
+          "tick": 1762
+        },
+        {
+          "assembly_center": "(122.83, 633.0717)",
+          "bucket_mass": 1.2,
+          "cargo": 48,
+          "mouth": "(145.3784, 597.5326)",
+          "phase": "hauled",
+          "position": "(113.7822, 641.2833)",
+          "rotation": 0.27512463927269,
+          "tick": 9762
+        }
+      ],
+      "log_sha256": "c7b7be301f26574d1013560e57844ef084202136b706895a1a12d3ab63770177"
+    }
+  ]
+}

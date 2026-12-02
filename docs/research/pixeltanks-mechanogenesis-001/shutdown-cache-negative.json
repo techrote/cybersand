@@ -1,0 +1,25 @@
+{
+  "schema": "mechanogenesis-retained-negative-v1",
+  "source_commit": "de91b6a1fcf1630e8168ed3e2f3a05414c1018bd",
+  "campaign_run": 46795454334,
+  "scope": "Both hosted original Workshop processes pass all 39 assertions but fail the unchanged runtime diagnostic gate during shutdown.",
+  "resource": "res://scripts/transport_profiles.gd",
+  "diagnostics": [
+    "5 ObjectDB instances were leaked at exit",
+    "1 resources still in use at exit"
+  ],
+  "leaked_types": [
+    "GDScriptNativeClass",
+    "GDScript",
+    "Mutex"
+  ],
+  "linux_artifact": 15564747508,
+  "windows_artifact": 15565882010,
+  "evaluator_packaging": "skipped; never authorized by failed qualification",
+  "correction": "MainLoop owns one pure-value cache and Mutex; no static script variables, no engine annotation workaround, and no relaxed diagnostic filter.",
+  "local_verbose_log_sha256": "8f15af44f12f348c4eb67feecd7cbd69b3b0897c08284afa2c5010b15a12fd32",
+  "archives": {
+    "campaign2-linux": "6273bd1efdfbfdbfba7df086d9fd0efc444e9c38821b0575cd61cd56edf41fe8",
+    "campaign2-windows": "ac7de26c036c7e1868a5a136cb42bfe781a5d79ed16c4d9bbe35fea23877bfef"
+  }
+}

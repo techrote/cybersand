@@ -1,0 +1,1440 @@
+{
+  "schema": "machinery-documentation-handoff-v1",
+  "created_utc": "2026-12-01T03:54:07.882644+00:00",
+  "scope": "Documentation/tooling checks only; original per-check timestamps, hashes and scopes retained. Not runtime qualification or answer-correctness evaluation.",
+  "implementation_source": "b5c04e0796bda6ee32e15f26280cb69f90a448b4",
+  "repository_wide_status": "failed-known-preexisting-provenance-and-reference-gates",
+  "frozen_failure_proof": "preexisting-failures.json",
+  "documentation": {
+    "process": {
+      "returncode": 1,
+      "natural_completion": true,
+      "timeout": false,
+      "name": "docs",
+      "command": [
+        "python3",
+        "tools/ci/check_docs.py",
+        "--json",
+        "/workspace/scratch/14fa72afadf7/machinery-evidence/handoff-gates/docs.json"
+      ],
+      "started_utc": "2026-12-01T03:51:13.176509+00:00",
+      "seconds": 1.3561111890012398,
+      "timeout_seconds": 300,
+      "log_sha256": "260a29582860c8d8749be1c87e24c9748b502d6f9db188bab4521ce0487a6ab6",
+      "report_sha256": "260a29582860c8d8749be1c87e24c9748b502d6f9db188bab4521ce0487a6ab6"
+    },
+    "report": {
+      "status": "failed",
+      "documents": 213,
+      "navigation_link_documents": 8,
+      "canonical_claims": 368,
+      "local_links": 4790,
+      "heading_anchors": 829,
+      "questions": 33,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    }
+  },
+  "repository": {
+    "process": {
+      "returncode": 1,
+      "natural_completion": true,
+      "timeout": false,
+      "name": "repository",
+      "command": [
+        "python3",
+        "tools/ci/check_repository.py",
+        "--json",
+        "/workspace/scratch/14fa72afadf7/machinery-evidence/handoff-gates/repository.json"
+      ],
+      "started_utc": "2026-12-01T03:51:56.980851+00:00",
+      "seconds": 2.2515690959990025,
+      "timeout_seconds": 300,
+      "log_sha256": "2a28d4a4f82fecea3af281140b25bec1f1c05e812ed45d3e6a9285b504051d5f",
+      "report_sha256": "2a28d4a4f82fecea3af281140b25bec1f1c05e812ed45d3e6a9285b504051d5f"
+    },
+    "report": {
+      "status": "failed",
+      "scope": "current source/documentation and artifact identity",
+      "documentation": {
+        "status": "failed",
+        "documents": 213,
+        "navigation_link_documents": 8,
+        "canonical_claims": 368,
+        "local_links": 4790,
+        "heading_anchors": 829,
+        "questions": 33,
+        "errors": [
+          "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+          "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+          "Q28: missing expected-fact source ../../tools/dev.py",
+          "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+          "Q29: missing expected-fact source ../../tools/dev.py",
+          "Q30: missing expected-fact source ../../validation/browser-results.json"
+        ],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      },
+      "materialized_runtime_files": [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+      ],
+      "unmaterialized_runtime_files": [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "godot/tools/gentek_reciprocal",
+        "godot/tools/gentek_reciprocal.exe"
+      ],
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_demo_bridge.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.cpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/workbench_granular_coupling.inc",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/world.hpp",
+        "windows x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_pressure.inc",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_demo_bridge.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.cpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/cyber_native_cell_world.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: godot/native_extension/workbench_granular_coupling.inc",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/include/cybersand/world.hpp",
+        "linux x86_64; native and hosted graphical qualification passed requires rebuild for source input: native/src/world_pressure.inc",
+        "linux x86_64; native and hosted graphical qualification passed bytes differ from published provenance",
+        "runtime differs from committed LFS identity: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+      ],
+      "limitations": [
+        "Identity is not execution evidence; read the dated runtime acceptance report",
+        "Retained vendor binaries and platform execution have separate dated provenance",
+        "Historical M11 integrity is checked separately by check_m11_consistency.py"
+      ]
+    }
+  },
+  "m11": {
+    "process": {
+      "returncode": 0,
+      "natural_completion": true,
+      "timeout": false,
+      "name": "m11",
+      "command": [
+        "python3",
+        "tools/ci/check_m11_consistency.py",
+        "--json",
+        "/workspace/scratch/14fa72afadf7/machinery-evidence/handoff-gates/m11.json"
+      ],
+      "started_utc": "2026-12-01T03:45:18.121552+00:00",
+      "seconds": 8.11433510399911,
+      "timeout_seconds": 300,
+      "log_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "report_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d"
+    },
+    "report": {
+      "status": "passed",
+      "scope": "historical M11 integrity; no current runtime acceptance",
+      "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+      "records_checked": 18,
+      "source_hashes_checked": 28,
+      "compare_working_tree": false,
+      "working_tree_differences": [],
+      "errors": []
+    }
+  },
+  "historical_retrieval_unit": {
+    "process": {
+      "returncode": 0,
+      "natural_completion": true,
+      "timeout": false,
+      "name": "historical_unit",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/ci",
+        "-p",
+        "test_historical_retrieval.py"
+      ],
+      "started_utc": "2026-12-01T03:45:18.129486+00:00",
+      "seconds": 0.0623994550005591,
+      "timeout_seconds": 300,
+      "log_sha256": "15dbe03505bcc696bc21aaf450f7d6692c3aee41cbef16cf1db25819466a9ef8"
+    },
+    "tests": 16,
+    "result": "passed",
+    "output": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.013s\n\nOK\n"
+  },
+  "retrieval": {
+    "retrieval_baseline": {
+      "created_utc": "2026-12-01T03:45:19.283656+00:00",
+      "retrieval_policy": "historical-isolation-v1",
+      "authority": "current-documentation",
+      "historical_opt_in": false,
+      "link_expansion": false,
+      "cache_policy": "No persistent cache is read; external caches require rebuild with this policy and per-chunk authority.",
+      "fixture_sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+      "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "corpus_manifest_sha256": "9b20195538b2272e31f9e59216aaa8956a917a1b148afa3bab32282688d3e986",
+      "authority_policy_sha256": "4ef09f096a61ba30f6c16b3465537e0baca27dc6d8637680dc4c877503848203",
+      "document_count": 213,
+      "chunk_count": 2634,
+      "summary": {
+        "questions": 33,
+        "canonical_hit_at_1": 19,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7298,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "process": {
+        "returncode": 0,
+        "natural_completion": true,
+        "timeout": false,
+        "name": "retrieval_baseline",
+        "command": [
+          "python3",
+          "tools/docs/retrieval_eval.py",
+          "--output",
+          "/workspace/scratch/14fa72afadf7/machinery-evidence/handoff-gates/retrieval_baseline.json"
+        ],
+        "started_utc": "2026-12-01T03:45:18.128503+00:00",
+        "seconds": 1.2042450030003238,
+        "timeout_seconds": 300,
+        "log_sha256": "ad7b7a95053324693892fa09eec52cc8ca38cfb1fa38aa16d028570763b80807",
+        "report_sha256": "463677b062c580b5dc65cbc322cd81f5f8ef3a23b7f98592a57bb65452d970e5"
+      },
+      "query_ranks": [
+        {
+          "id": "Q01",
+          "canonical_rank": 2,
+          "first_path": "reference/configuration-reference.md"
+        },
+        {
+          "id": "Q02",
+          "canonical_rank": 2,
+          "first_path": "systems/native-detail-jobs.md"
+        },
+        {
+          "id": "Q03",
+          "canonical_rank": 3,
+          "first_path": "operations/gen008-flatten-qualification.md"
+        },
+        {
+          "id": "Q04",
+          "canonical_rank": 2,
+          "first_path": "reference/configuration-reference.md"
+        },
+        {
+          "id": "Q05",
+          "canonical_rank": 1,
+          "first_path": "architecture/simulation-tick-and-threading.md"
+        },
+        {
+          "id": "Q06",
+          "canonical_rank": 1,
+          "first_path": "architecture/simulation-tick-and-threading.md"
+        },
+        {
+          "id": "Q07",
+          "canonical_rank": 1,
+          "first_path": "operations/rapier-2d-migration-runbook.md"
+        },
+        {
+          "id": "Q08",
+          "canonical_rank": 2,
+          "first_path": "decisions/ADR-007-rigid-body-cellular-coupling.md"
+        },
+        {
+          "id": "Q09",
+          "canonical_rank": 1,
+          "first_path": "architecture/rigid-body-and-cellular-coupling.md"
+        },
+        {
+          "id": "Q10",
+          "canonical_rank": 2,
+          "first_path": "decisions/ADR-007-rigid-body-cellular-coupling.md"
+        },
+        {
+          "id": "Q11",
+          "canonical_rank": 1,
+          "first_path": "reference/level-saves-and-replay.md"
+        },
+        {
+          "id": "Q12",
+          "canonical_rank": 1,
+          "first_path": "reference/level-saves-and-replay.md"
+        },
+        {
+          "id": "Q13",
+          "canonical_rank": 1,
+          "first_path": "reference/level-saves-and-replay.md"
+        },
+        {
+          "id": "Q14",
+          "canonical_rank": 1,
+          "first_path": "architecture/determinism-and-boundary-transfers.md"
+        },
+        {
+          "id": "Q15",
+          "canonical_rank": 2,
+          "first_path": "systems/themed-construction-materials.md"
+        },
+        {
+          "id": "Q16",
+          "canonical_rank": 1,
+          "first_path": "architecture/rendering-and-gameplay-bridges.md"
+        },
+        {
+          "id": "Q17",
+          "canonical_rank": 3,
+          "first_path": "operations/profiling-observability-and-performance.md"
+        },
+        {
+          "id": "Q18",
+          "canonical_rank": 1,
+          "first_path": "architecture/chunk-tile-and-buffer-model.md"
+        },
+        {
+          "id": "Q19",
+          "canonical_rank": null,
+          "first_path": "tools/world-art-capture.md"
+        },
+        {
+          "id": "Q20",
+          "canonical_rank": 1,
+          "first_path": "operations/configuration-and-capacity-budgets.md"
+        },
+        {
+          "id": "Q21",
+          "canonical_rank": 4,
+          "first_path": "systems/material-audition-consumers.md"
+        },
+        {
+          "id": "Q22",
+          "canonical_rank": 1,
+          "first_path": "systems/water-design.md"
+        },
+        {
+          "id": "Q23",
+          "canonical_rank": 1,
+          "first_path": "systems/water-design.md"
+        },
+        {
+          "id": "Q24",
+          "canonical_rank": 3,
+          "first_path": "reference/invariants.md"
+        },
+        {
+          "id": "Q25",
+          "canonical_rank": 1,
+          "first_path": "architecture/principles-and-non-goals.md"
+        },
+        {
+          "id": "Q26",
+          "canonical_rank": 2,
+          "first_path": "architecture/overview.md"
+        },
+        {
+          "id": "Q27",
+          "canonical_rank": 1,
+          "first_path": "systems/smoke-heat-pressure-roadmap.md"
+        },
+        {
+          "id": "Q28",
+          "canonical_rank": 1,
+          "first_path": "operations/local-build-and-validation.md"
+        },
+        {
+          "id": "Q29",
+          "canonical_rank": 3,
+          "first_path": "operations/source-checkpoint-and-recovery.md"
+        },
+        {
+          "id": "Q30",
+          "canonical_rank": 1,
+          "first_path": "reference/validation-evidence.md"
+        },
+        {
+          "id": "Q31",
+          "canonical_rank": 1,
+          "first_path": "operations/current-and-historical-validation.md"
+        },
+        {
+          "id": "Q32",
+          "canonical_rank": null,
+          "first_path": "operations/microscenarios-programme.md"
+        },
+        {
+          "id": "CI-CLOSURE-001",
+          "canonical_rank": 1,
+          "first_path": "operations/ci-engineering-closure-001/FINAL-DECISION-PACKET.md"
+        }
+      ]
+    },
+    "retrieval_challenges": {
+      "created_utc": "2026-12-01T03:45:20.943913+00:00",
+      "retrieval_policy": "historical-isolation-v1",
+      "authority": "current-documentation",
+      "historical_opt_in": false,
+      "link_expansion": false,
+      "cache_policy": "No persistent cache is read; external caches require rebuild with this policy and per-chunk authority.",
+      "fixture_sha256": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+      "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "corpus_manifest_sha256": "9b20195538b2272e31f9e59216aaa8956a917a1b148afa3bab32282688d3e986",
+      "authority_policy_sha256": "4ef09f096a61ba30f6c16b3465537e0baca27dc6d8637680dc4c877503848203",
+      "document_count": 213,
+      "chunk_count": 2634,
+      "summary": {
+        "questions": 165,
+        "canonical_hit_at_1": 126,
+        "canonical_hit_at_k": 162,
+        "mrr_at_k": 0.86,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "process": {
+        "returncode": 0,
+        "natural_completion": true,
+        "timeout": false,
+        "name": "retrieval_challenges",
+        "command": [
+          "python3",
+          "tools/docs/retrieval_eval.py",
+          "--queries",
+          "docs/reference/retrieval-challenges.json",
+          "--output",
+          "/workspace/scratch/14fa72afadf7/machinery-evidence/handoff-gates/retrieval_challenges.json"
+        ],
+        "started_utc": "2026-12-01T03:45:18.115460+00:00",
+        "seconds": 2.900831285000095,
+        "timeout_seconds": 300,
+        "log_sha256": "836a1de7385a855f940ed5c795b0b17d6a811f4a111322712117783fb9ec8bbc",
+        "report_sha256": "b84613b86209f4fca1f42c860dbb73cacd7f02f0e20420cb5d2b15be7ab5648b"
+      },
+      "query_ranks": [
+        {
+          "id": "RENDER-COPY-01",
+          "canonical_rank": 3,
+          "first_path": "systems/material-appearance-and-rendering.md"
+        },
+        {
+          "id": "C05",
+          "canonical_rank": 3,
+          "first_path": "operations/physics-characterisation-plan.md"
+        },
+        {
+          "id": "C06",
+          "canonical_rank": 2,
+          "first_path": "operations/physics-characterisation-plan.md"
+        },
+        {
+          "id": "C01",
+          "canonical_rank": 1,
+          "first_path": "architecture/simulation-tick-and-threading.md"
+        },
+        {
+          "id": "C02",
+          "canonical_rank": 1,
+          "first_path": "systems/world-storage-and-interest-region.md"
+        },
+        {
+          "id": "C03",
+          "canonical_rank": 5,
+          "first_path": "systems/activity-dirty-regions-and-waking.md"
+        },
+        {
+          "id": "C04",
+          "canonical_rank": 1,
+          "first_path": "systems/activity-dirty-regions-and-waking.md"
+        },
+        {
+          "id": "C07",
+          "canonical_rank": 1,
+          "first_path": "operations/physics-characterisation.md"
+        },
+        {
+          "id": "C08",
+          "canonical_rank": 1,
+          "first_path": "operations/physics-characterisation.md"
+        },
+        {
+          "id": "C09",
+          "canonical_rank": 5,
+          "first_path": "operations/physics-characterisation-plan.md"
+        },
+        {
+          "id": "C10",
+          "canonical_rank": 1,
+          "first_path": "architecture/rigid-body-and-cellular-coupling.md"
+        },
+        {
+          "id": "C11",
+          "canonical_rank": 2,
+          "first_path": "operations/physics-characterisation-plan.md"
+        },
+        {
+          "id": "C12",
+          "canonical_rank": 1,
+          "first_path": "systems/granular-interaction-policy.md"
+        },
+        {
+          "id": "C13",
+          "canonical_rank": 1,
+          "first_path": "operations/experiment-tower.md"
+        },
+        {
+          "id": "C14",
+          "canonical_rank": 1,
+          "first_path": "systems/flow-transport-and-profiles.md"
+        },
+        {
+          "id": "C15",
+          "canonical_rank": 1,
+          "first_path": "systems/materials-and-rule-kernels.md"
+        },
+        {
+          "id": "C16",
+          "canonical_rank": 2,
+          "first_path": "operations/cybersand-codex-development-handover.md"
+        },
+        {
+          "id": "MS01",
+          "canonical_rank": 1,
+          "first_path": "operations/microscenarios.md"
+        },
+        {
+          "id": "MS02",
+          "canonical_rank": 3,
+          "first_path": "operations/source-checkpoint-and-recovery.md"
+        },
+        {
+          "id": "MS03",
+          "canonical_rank": 1,
+          "first_path": "operations/microscenarios.md"
+        },
+        {
+          "id": "MS04",
+          "canonical_rank": 2,
+          "first_path": "operations/development-claims-remediation-programme.md"
+        },
+        {
+          "id": "MS05",
+          "canonical_rank": 1,
+          "first_path": "operations/microscenario-reference-pack.md"
+        },
+        {
+          "id": "SOL01",
+          "canonical_rank": 2,
+          "first_path": "reference/status-and-roadmap.md"
+        },
+        {
+          "id": "SOL02",
+          "canonical_rank": 3,
+          "first_path": "systems/player-control-playground.md"
+        },
+        {
+          "id": "SOL03",
+          "canonical_rank": 1,
+          "first_path": "systems/settled-region-discovery.md"
+        },
+        {
+          "id": "MS06",
+          "canonical_rank": 1,
+          "first_path": "operations/microscenario-reference-pack.md"
+        },
+        {
+          "id": "REM01",
+          "canonical_rank": 1,
+          "first_path": "operations/development-claims-remediation-programme.md"
+        },
+        {
+          "id": "REM02",
+          "canonical_rank": 1,
+          "first_path": "operations/development-claims-remediation-programme.md"
+        },
+        {
+          "id": "WEX01",
+          "canonical_rank": 1,
+          "first_path": "operations/water-hybrid-pressure-extension-programme.md"
+        },
+        {
+          "id": "WEX02",
+          "canonical_rank": 1,
+          "first_path": "operations/water-hybrid-pressure-extension-programme.md"
+        },
+        {
+          "id": "WEX03",
+          "canonical_rank": 1,
+          "first_path": "operations/water-hybrid-pressure-extension-programme.md"
+        },
+        {
+          "id": "REC01",
+          "canonical_rank": 1,
+          "first_path": "operations/github-development-and-release.md"
+        },
+        {
+          "id": "REC02",
+          "canonical_rank": 2,
+          "first_path": "operations/development-claims-remediation-programme.md"
+        },
+        {
+          "id": "REC03",
+          "canonical_rank": 1,
+          "first_path": "reference/validation-evidence.md"
+        },
+        {
+          "id": "SOL04",
+          "canonical_rank": 1,
+          "first_path": "operations/soliding-stage3b-production-plan.md"
+        },
+        {
+          "id": "MAT01",
+          "canonical_rank": 1,
+          "first_path": "systems/materials-and-rule-kernels.md"
+        },
+        {
+          "id": "MAT02",
+          "canonical_rank": 1,
+          "first_path": "systems/activity-dirty-regions-and-waking.md"
+        },
+        {
+          "id": "SCENE01",
+          "canonical_rank": 1,
+          "first_path": "operations/neon-reliquary-demo.md"
+        },
+        {
+          "id": "SCENE02",
+          "canonical_rank": 1,
+          "first_path": "operations/neon-reliquary-demo.md"
+        },
+        {
+          "id": "ACT01",
+          "canonical_rank": 2,
+          "first_path": "reference/product-intent-and-priorities.md"
+        },
+        {
+          "id": "ACT02",
+          "canonical_rank": 1,
+          "first_path": "systems/actor-control-prototypes.md"
+        },
+        {
+          "id": "ACT03",
+          "canonical_rank": 1,
+          "first_path": "reference/configuration-reference.md"
+        },
+        {
+          "id": "ACT04",
+          "canonical_rank": 1,
+          "first_path": "systems/actor-rigs.md"
+        },
+        {
+          "id": "ACT05",
+          "canonical_rank": 1,
+          "first_path": "systems/actor-rigs.md"
+        },
+        {
+          "id": "ACT06",
+          "canonical_rank": 1,
+          "first_path": "systems/actor-rigs.md"
+        },
+        {
+          "id": "ACT07",
+          "canonical_rank": 1,
+          "first_path": "systems/actor-rigs.md"
+        },
+        {
+          "id": "ACT08",
+          "canonical_rank": 1,
+          "first_path": "systems/actor-rigs.md"
+        },
+        {
+          "id": "ACT09",
+          "canonical_rank": 1,
+          "first_path": "systems/actor-rigs.md"
+        },
+        {
+          "id": "SCENE03",
+          "canonical_rank": 1,
+          "first_path": "operations/blacksite-nine-demo.md"
+        },
+        {
+          "id": "GEN01",
+          "canonical_rank": 3,
+          "first_path": "reference/product-intent-and-priorities.md"
+        },
+        {
+          "id": "GEN02",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-world-generation.md"
+        },
+        {
+          "id": "GEN03",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-world-generation.md"
+        },
+        {
+          "id": "GEN04",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-world-generation.md"
+        },
+        {
+          "id": "GEN05",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-generation-fields-and-modifiers.md"
+        },
+        {
+          "id": "GEN06",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-generation-fields-and-modifiers.md"
+        },
+        {
+          "id": "GEN07",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-generation-fields-and-modifiers.md"
+        },
+        {
+          "id": "GEN08",
+          "canonical_rank": 1,
+          "first_path": "architecture/data-ownership-and-lifetimes.md"
+        },
+        {
+          "id": "THB01",
+          "canonical_rank": 1,
+          "first_path": "systems/thunderbowl-control-reference.md"
+        },
+        {
+          "id": "THB02",
+          "canonical_rank": 1,
+          "first_path": "systems/thunderbowl-control-reference.md"
+        },
+        {
+          "id": "THB03",
+          "canonical_rank": 1,
+          "first_path": "systems/thunderbowl-control-reference.md"
+        },
+        {
+          "id": "THB04",
+          "canonical_rank": 1,
+          "first_path": "systems/thunderbowl-control-reference.md"
+        },
+        {
+          "id": "THB05",
+          "canonical_rank": 1,
+          "first_path": "systems/thunderbowl-control-reference.md"
+        },
+        {
+          "id": "THB06",
+          "canonical_rank": 1,
+          "first_path": "systems/thunderbowl-control-reference.md"
+        },
+        {
+          "id": "ACT10",
+          "canonical_rank": 1,
+          "first_path": "operations/physical-actor-programme.md"
+        },
+        {
+          "id": "DEP01",
+          "canonical_rank": 1,
+          "first_path": "systems/depth-layers-and-parallax.md"
+        },
+        {
+          "id": "ACT11",
+          "canonical_rank": 1,
+          "first_path": "operations/physical-actor-programme.md"
+        },
+        {
+          "id": "ACT12",
+          "canonical_rank": 1,
+          "first_path": "operations/physical-actor-programme.md"
+        },
+        {
+          "id": "ACT13",
+          "canonical_rank": 2,
+          "first_path": "systems/workbench-actor-composition.md"
+        },
+        {
+          "id": "ACT14",
+          "canonical_rank": 1,
+          "first_path": "systems/actor-usables.md"
+        },
+        {
+          "id": "ACT15",
+          "canonical_rank": 1,
+          "first_path": "systems/thunderbowl-control-reference.md"
+        },
+        {
+          "id": "MAT03",
+          "canonical_rank": 1,
+          "first_path": "systems/building-material-catalogue.md"
+        },
+        {
+          "id": "TEST02",
+          "canonical_rank": 1,
+          "first_path": "operations/physics-characterisation.md"
+        },
+        {
+          "id": "TEST01",
+          "canonical_rank": 2,
+          "first_path": "systems/workbench-direct-art-batches.md"
+        },
+        {
+          "id": "USABLE01",
+          "canonical_rank": 2,
+          "first_path": "systems/thunderbowl-control-reference.md"
+        },
+        {
+          "id": "USABLE02",
+          "canonical_rank": null,
+          "first_path": "systems/pixeltanks-equipment.md"
+        },
+        {
+          "id": "USABLE03",
+          "canonical_rank": 2,
+          "first_path": "systems/physical-actor-rigs.md"
+        },
+        {
+          "id": "USABLE04",
+          "canonical_rank": 1,
+          "first_path": "systems/thunderbowl-control-reference.md"
+        },
+        {
+          "id": "TEST03",
+          "canonical_rank": 1,
+          "first_path": "operations/local-build-and-validation.md"
+        },
+        {
+          "id": "SCENE04",
+          "canonical_rank": 1,
+          "first_path": "operations/deepworks-exhibition.md"
+        },
+        {
+          "id": "DEP02",
+          "canonical_rank": 1,
+          "first_path": "systems/depth-layers-and-parallax.md"
+        },
+        {
+          "id": "PLAY01",
+          "canonical_rank": 1,
+          "first_path": "systems/player-control-playground.md"
+        },
+        {
+          "id": "PLAY02",
+          "canonical_rank": 1,
+          "first_path": "systems/player-control-playground.md"
+        },
+        {
+          "id": "PLAY03",
+          "canonical_rank": null,
+          "first_path": "architecture/pressure-flow-v1.md"
+        },
+        {
+          "id": "PLAY04",
+          "canonical_rank": 1,
+          "first_path": "systems/player-control-playground.md"
+        },
+        {
+          "id": "PLAY05",
+          "canonical_rank": 1,
+          "first_path": "architecture/rigid-body-and-cellular-coupling.md"
+        },
+        {
+          "id": "GEN09",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-typed-spatial-fields.md"
+        },
+        {
+          "id": "GEN10",
+          "canonical_rank": 2,
+          "first_path": "reference/procedural-spatial-operators.md"
+        },
+        {
+          "id": "GEN11",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-typed-spatial-fields.md"
+        },
+        {
+          "id": "GEN12",
+          "canonical_rank": 2,
+          "first_path": "reference/procedural-spatial-operators.md"
+        },
+        {
+          "id": "GEN13",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-typed-spatial-fields.md"
+        },
+        {
+          "id": "GEN14",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-typed-spatial-fields.md"
+        },
+        {
+          "id": "GEN15",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-typed-spatial-fields.md"
+        },
+        {
+          "id": "GEN16",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-typed-spatial-fields.md"
+        },
+        {
+          "id": "GEN17",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-typed-spatial-fields.md"
+        },
+        {
+          "id": "GEN18",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-typed-spatial-fields.md"
+        },
+        {
+          "id": "GEN19",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-hierarchical-generation.md"
+        },
+        {
+          "id": "GEN20",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-hierarchical-generation.md"
+        },
+        {
+          "id": "GEN21",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-hierarchical-generation.md"
+        },
+        {
+          "id": "GEN22",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-hierarchical-generation.md"
+        },
+        {
+          "id": "GEN23",
+          "canonical_rank": 2,
+          "first_path": "systems/procedural-typed-spatial-fields.md"
+        },
+        {
+          "id": "GEN24",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-hierarchical-generation.md"
+        },
+        {
+          "id": "GEN25",
+          "canonical_rank": 2,
+          "first_path": "reference/interfaces-and-message-contracts.md"
+        },
+        {
+          "id": "GEN26",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-hierarchical-generation.md"
+        },
+        {
+          "id": "GEN005-1",
+          "canonical_rank": 1,
+          "first_path": "operations/semantic-depth-authoring.md"
+        },
+        {
+          "id": "GEN005-2",
+          "canonical_rank": 1,
+          "first_path": "systems/procedural-semantic-planes.md"
+        },
+        {
+          "id": "GEN005-3",
+          "canonical_rank": 1,
+          "first_path": "operations/semantic-depth-authoring.md"
+        },
+        {
+          "id": "GEN007-1",
+          "canonical_rank": 1,
+          "first_path": "systems/generation-workbench-2.md"
+        },
+        {
+          "id": "GEN007-2",
+          "canonical_rank": 1,
+          "first_path": "systems/generation-workbench-2.md"
+        },
+        {
+          "id": "GEN007-3",
+          "canonical_rank": 1,
+          "first_path": "operations/procedural-qualification.md"
+        },
+        {
+          "id": "GEN007-4",
+          "canonical_rank": 2,
+          "first_path": "operations/procedural-qualification.md"
+        },
+        {
+          "id": "WATER-EXIT-01",
+          "canonical_rank": 1,
+          "first_path": "operations/experiment-tower.md"
+        },
+        {
+          "id": "4LY01",
+          "canonical_rank": 2,
+          "first_path": "systems/physical-actor-rigs.md"
+        },
+        {
+          "id": "4LY02",
+          "canonical_rank": 2,
+          "first_path": "reference/invariants.md"
+        },
+        {
+          "id": "4LY03",
+          "canonical_rank": 1,
+          "first_path": "systems/physical-free-flight.md"
+        },
+        {
+          "id": "4LY04",
+          "canonical_rank": 1,
+          "first_path": "systems/physical-free-flight.md"
+        },
+        {
+          "id": "4LY05",
+          "canonical_rank": 2,
+          "first_path": "systems/physical-flight-lab.md"
+        },
+        {
+          "id": "LCB01",
+          "canonical_rank": 1,
+          "first_path": "reference/status-and-roadmap.md"
+        },
+        {
+          "id": "TEST04",
+          "canonical_rank": 1,
+          "first_path": "operations/testing-validation-and-replay.md"
+        },
+        {
+          "id": "LCB02",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-solver-family-policy.md"
+        },
+        {
+          "id": "LCB03",
+          "canonical_rank": null,
+          "first_path": "architecture/liquid-solver-family-policy.md"
+        },
+        {
+          "id": "LCB04",
+          "canonical_rank": 1,
+          "first_path": "reference/level-saves-and-replay.md"
+        },
+        {
+          "id": "LCB05",
+          "canonical_rank": 2,
+          "first_path": "architecture/lcb-pressure-inertial-handoff.md"
+        },
+        {
+          "id": "LCB06",
+          "canonical_rank": 2,
+          "first_path": "operations/lcb-water-comparison-and-fixtures.md"
+        },
+        {
+          "id": "LCB07",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB08",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB09",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "CI-HANG-01",
+          "canonical_rank": 4,
+          "first_path": "reference/validation-evidence.md"
+        },
+        {
+          "id": "LCB10",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB11",
+          "canonical_rank": 1,
+          "first_path": "operations/lcb-manual-comparison-ux.md"
+        },
+        {
+          "id": "LCB12",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB13",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB14",
+          "canonical_rank": 1,
+          "first_path": "operations/lcb-manual-comparison-ux.md"
+        },
+        {
+          "id": "LCB15",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB16",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB17",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB18",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB-MAIN-ACCEPTANCE-01",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB-PRESSURE-OPT-01",
+          "canonical_rank": 1,
+          "first_path": "architecture/pressure-optimization.md"
+        },
+        {
+          "id": "LCB-IN-ADAPTER-01",
+          "canonical_rank": 2,
+          "first_path": "operations/cybersand-codex-development-handover.md"
+        },
+        {
+          "id": "LCB-HOST-WEB-01",
+          "canonical_rank": 2,
+          "first_path": "operations/local-build-and-validation.md"
+        },
+        {
+          "id": "LCB-CYSD-PREP-01",
+          "canonical_rank": 3,
+          "first_path": "operations/cybersand-codex-development-handover.md"
+        },
+        {
+          "id": "LCB-MASK-GAS-01",
+          "canonical_rank": 1,
+          "first_path": "architecture/pressure-flow-v1.md"
+        },
+        {
+          "id": "LCB-CYSD-HOST-01",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB-ORDINARY-DEMO-01",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB-SYNC-BODY-01",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB-SYNC-WATER-BODY-01",
+          "canonical_rank": 1,
+          "first_path": "operations/lcb-manual-comparison-ux.md"
+        },
+        {
+          "id": "LCB-DEFAULT-DEMO-01",
+          "canonical_rank": 4,
+          "first_path": "operations/lcb-manual-comparison-ux.md"
+        },
+        {
+          "id": "LCB-DEFAULT-HOST-02",
+          "canonical_rank": 1,
+          "first_path": "operations/lcb-manual-comparison-ux.md"
+        },
+        {
+          "id": "LCB-WATER-IN-01",
+          "canonical_rank": 1,
+          "first_path": "architecture/inertial-cellular-v1.md"
+        },
+        {
+          "id": "LCB-WATER-PUB-01",
+          "canonical_rank": 1,
+          "first_path": "operations/github-development-and-release.md"
+        },
+        {
+          "id": "LCB-WATER-PUB-02",
+          "canonical_rank": 1,
+          "first_path": "operations/github-development-and-release.md"
+        },
+        {
+          "id": "LCB-HOST-UNION-01",
+          "canonical_rank": 1,
+          "first_path": "architecture/liquid-prepared-setup-and-receipts.md"
+        },
+        {
+          "id": "LCB-TRIAL-BODY-01",
+          "canonical_rank": 1,
+          "first_path": "operations/lcb-manual-comparison-ux.md"
+        },
+        {
+          "id": "PLAY-MANUAL270-01",
+          "canonical_rank": 1,
+          "first_path": "operations/play-desktop-manual-qualification.md"
+        },
+        {
+          "id": "PLAY-UI007-01",
+          "canonical_rank": 2,
+          "first_path": "operations/play-desktop-manual-qualification.md"
+        },
+        {
+          "id": "CI-SCHEDULING-01",
+          "canonical_rank": 1,
+          "first_path": "operations/ci-execution-and-performance.md"
+        },
+        {
+          "id": "PLAY-RECOVERY-01",
+          "canonical_rank": 1,
+          "first_path": "systems/player-control-playground.md"
+        },
+        {
+          "id": "ATLAS-AGENT-01",
+          "canonical_rank": 1,
+          "first_path": "operations/atlas-agent-runner.md"
+        },
+        {
+          "id": "ATLAS-AGENT-02",
+          "canonical_rank": 1,
+          "first_path": "operations/atlas-agent-runner.md"
+        },
+        {
+          "id": "EXPLORE-001-PERSIST",
+          "canonical_rank": 1,
+          "first_path": "systems/explore001-generated-playable-maps.md"
+        },
+        {
+          "id": "EXPLORE-001-DESKTOP",
+          "canonical_rank": 1,
+          "first_path": "operations/explore001-desktop-playtest.md"
+        },
+        {
+          "id": "EXPLORE-001-CAPACITY",
+          "canonical_rank": 1,
+          "first_path": "systems/explore001-generated-playable-maps.md"
+        },
+        {
+          "id": "EXPLORE-001-LAYOUT",
+          "canonical_rank": 2,
+          "first_path": "operations/explore001-desktop-playtest.md"
+        },
+        {
+          "id": "WB-AUTHORING-CONVERGENCE",
+          "canonical_rank": 1,
+          "first_path": "architecture/shared-workbench-authoring-data.md"
+        },
+        {
+          "id": "STRATA-WB-01",
+          "canonical_rank": 2,
+          "first_path": "systems/depth-layers-and-parallax.md"
+        }
+      ]
+    },
+    "retrieval_focused": {
+      "created_utc": "2026-12-01T03:49:45.356385+00:00",
+      "retrieval_policy": "historical-isolation-v1",
+      "authority": "current-documentation",
+      "historical_opt_in": false,
+      "link_expansion": false,
+      "cache_policy": "No persistent cache is read; external caches require rebuild with this policy and per-chunk authority.",
+      "fixture_sha256": "b788a44c726b9c7cd8f94896afca2ebe8123454dba8b1955957a2987506d5cfb",
+      "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "corpus_manifest_sha256": "9b20195538b2272e31f9e59216aaa8956a917a1b148afa3bab32282688d3e986",
+      "authority_policy_sha256": "4ef09f096a61ba30f6c16b3465537e0baca27dc6d8637680dc4c877503848203",
+      "document_count": 213,
+      "chunk_count": 2634,
+      "summary": {
+        "questions": 15,
+        "canonical_hit_at_1": 13,
+        "canonical_hit_at_k": 15,
+        "mrr_at_k": 0.9333,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "process": {
+        "returncode": 0,
+        "natural_completion": true,
+        "timeout": false,
+        "name": "retrieval_focused",
+        "command": [
+          "python3",
+          "tools/docs/retrieval_eval.py",
+          "--queries",
+          "docs/reference/retrieval-questions-machinery-lab.json",
+          "--output",
+          "/workspace/scratch/14fa72afadf7/machinery-evidence/handoff-gates/retrieval_focused.json"
+        ],
+        "started_utc": "2026-12-01T03:49:44.451680+00:00",
+        "seconds": 0.9404718860005232,
+        "timeout_seconds": 300,
+        "log_sha256": "982804dc930ce670ae58121799456733b0c1e91d9ef3064198c9c77b9be683a4",
+        "report_sha256": "322de6530992dcdc35eb2477a71fbc235d17e9912bde4c3e95d3a619e20951e9"
+      },
+      "query_ranks": [
+        {
+          "id": "MACHINERY-LAB-01",
+          "canonical_rank": 2,
+          "first_path": "operations/machinery-lab.md"
+        },
+        {
+          "id": "MACHINERY-LAB-02",
+          "canonical_rank": 1,
+          "first_path": "systems/machinery-lab.md"
+        },
+        {
+          "id": "MACHINERY-LAB-03",
+          "canonical_rank": 1,
+          "first_path": "research/machinery-lab-001/excavation.md"
+        },
+        {
+          "id": "MACHINERY-LAB-04",
+          "canonical_rank": 1,
+          "first_path": "systems/machinery-lab.md"
+        },
+        {
+          "id": "MACHINERY-LAB-05",
+          "canonical_rank": 1,
+          "first_path": "research/machinery-lab-001/recovery.md"
+        },
+        {
+          "id": "MACHINERY-LAB-06",
+          "canonical_rank": 2,
+          "first_path": "research/machinery-lab-001/README.md"
+        },
+        {
+          "id": "MACHINERY-LAB-07",
+          "canonical_rank": 1,
+          "first_path": "research/machinery-lab-001/recovery.md"
+        },
+        {
+          "id": "MACHINERY-LAB-08",
+          "canonical_rank": 1,
+          "first_path": "research/machinery-lab-001/comparative-evaluator.md"
+        },
+        {
+          "id": "MACHINERY-LAB-09",
+          "canonical_rank": 1,
+          "first_path": "research/machinery-lab-001/cranes-and-articulated-tools.md"
+        },
+        {
+          "id": "MACHINERY-LAB-10",
+          "canonical_rank": 1,
+          "first_path": "systems/machinery-lab.md"
+        },
+        {
+          "id": "MACHINERY-LAB-11",
+          "canonical_rank": 1,
+          "first_path": "operations/machinery-lab.md"
+        },
+        {
+          "id": "MACHINERY-LAB-12",
+          "canonical_rank": 1,
+          "first_path": "operations/machinery-lab.md"
+        },
+        {
+          "id": "MACHINERY-LAB-13",
+          "canonical_rank": 1,
+          "first_path": "operations/machinery-lab.md"
+        },
+        {
+          "id": "MACHINERY-LAB-14",
+          "canonical_rank": 1,
+          "first_path": "research/machinery-lab-001/comparative-evaluator.md"
+        },
+        {
+          "id": "MACHINERY-LAB-15",
+          "canonical_rank": 1,
+          "first_path": "research/machinery-lab-001/cranes-and-articulated-tools.md"
+        }
+      ],
+      "corpus_manifest": "docs/reference/retrieval-corpus.json"
+    }
+  },
+  "handoff_registration_fix": {
+    "initial_process": {
+      "returncode": 1,
+      "natural_completion": true,
+      "timeout": false,
+      "name": "docs",
+      "command": [
+        "python3",
+        "tools/ci/check_docs.py",
+        "--json",
+        "/workspace/scratch/14fa72afadf7/machinery-evidence/handoff-gates/docs.json"
+      ],
+      "started_utc": "2026-12-01T03:49:44.451855+00:00",
+      "seconds": 1.7540688440003578,
+      "timeout_seconds": 300,
+      "log_sha256": "fcee0a7f803e6dc0430784ad54499d685f0656fb7b34e73de7e9335b9e797026",
+      "report_sha256": "fcee0a7f803e6dc0430784ad54499d685f0656fb7b34e73de7e9335b9e797026"
+    },
+    "initial_report": {
+      "status": "failed",
+      "documents": 213,
+      "navigation_link_documents": 8,
+      "canonical_claims": 368,
+      "local_links": 4790,
+      "heading_anchors": 829,
+      "questions": 33,
+      "errors": [
+        "Focused document has no corpus or explicit excluded entry: research/machinery-lab-001/final-qualification.md",
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    },
+    "disposition": "New exact-source evidence appendix explicitly registered as excluded and linked from indexed canonical documents. Follow-up documentation/repository checks have no remaining registration error."
+  },
+  "retrieval_scope_note": "Each retrieval report binds its own corpus snapshot. The final explicit exclusion changes manifest routing metadata but does not add, remove or change the213 indexed documents. Query fixtures were not rewritten. Canonical routing is not answer sufficiency."
+}

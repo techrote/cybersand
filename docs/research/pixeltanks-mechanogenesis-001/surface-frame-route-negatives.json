@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "purpose": "Retained actual full-World Expedition development negatives and successful approach-control comparisons; component operator evidence, not physical-owner acceptance.",
+  "extent": [
+    8192,
+    1024
+  ],
+  "runtime": "Godot 4.7 stable 5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88; repaired Godot Rapier 0.35.2",
+  "source_basis": "Alpha 77b30fc93 plus uncommitted finite-footprint frame correction and copied principal integration dependencies; exact relevant files below.",
+  "source_files_sha256": {
+    "godot/scripts/pixeltanks/pixeltanks_vehicle.gd": "c2aa61ed9c7206a170b5e3367c603201c4999b232a5a5ab4c3bccd68bf599a29",
+    "godot/scripts/pixeltanks/pixeltanks_runtime.gd": "20b2a9cbb84c127871fff9aa42461881aba31b58646447e29afe3badbab75997",
+    "godot/scripts/pixeltanks/pixeltanks_expedition.gd": "0f893b5991fee4219d67af52c347f2a3f7123f52f259ee7f9e6e7cf65918fca5",
+    "godot/scripts/pixeltanks/pixeltanks_terrain.gd": "ca3a1551d0b7f6b11cee279383a18bcedb350f1da7fb900ac44f527b4d48c2c4",
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "e7705091ee42eeb29f0fab226631edbda6be8a43a0564e31bad2d9b83f4cd09a",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "probes": [
+    {
+      "name": "controls",
+      "script_sha256": "8ca7f4a82d36a99cab70373f9ae46b9e3463a88f520008643eab2c251a67761f",
+      "script_source": "extends SceneTree\nconst Runtime = preload(\"res://scripts/machinery_lab/machinery_runtime.gd\")\nconst Definitions = preload(\"res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd\")\nfunc _initialize()->void: call_deferred(\"_run\")\nfunc _run()->void:\n\tvar cases:Array=[{\"name\":\"cell_normal_low_drive\",\"footprint\":false,\"drive\":0.3},{\"name\":\"footprint_low_drive\",\"footprint\":true,\"drive\":0.3},{\"name\":\"footprint_brace\",\"footprint\":true,\"drive\":0.5,\"brace\":true},{\"name\":\"footprint_crouch\",\"footprint\":true,\"drive\":0.5,\"pump\":true},{\"name\":\"footprint_nose_down\",\"footprint\":true,\"drive\":0.5,\"trim\":-1.0},{\"name\":\"footprint_high_ride_approach\",\"footprint\":true,\"drive\":0.5,\"ride\":1.0}]\n\tfor trial:Dictionary in cases:\n\t\tvar runtime:Node=Runtime.new()\n\t\troot.add_child(runtime)\n\t\tvar definition:Dictionary=Definitions.entry(\"scout\",\"raycast_virtual\")\n\t\tdefinition[\"footprint_normals\"]=trial.footprint\n\t\tif not runtime.configure({\"definition\":definition,\"environment\":\"expedition\",\"extent\":Vector2i(8192,1024),\"workers\":1}):\n\t\t\tprint(\"CONTROL_FAIL \"+runtime.last_error)\n\t\t\tquit(1)\n\t\t\treturn\n\t\tvar peak:float=0.0\n\t\tvar moved:int=0\n\t\tvar max_x:float=0.0\n\t\tfor i:int in range(1890):\n\t\t\tvar cmd:Dictionary=trial.duplicate()\n\t\t\tcmd.drive=trial.drive if i>=90 else 0.0\n\t\t\tcmd.brake=i<90\n\t\t\tvar state:Dictionary=runtime.step(cmd,true)\n\t\t\tif runtime.failed:\n\t\t\t\tprint(\"CONTROL_FAIL \"+runtime.last_error)\n\t\t\t\tbreak\n\t\t\tpeak=maxf(peak,absf(state.vehicle.rotation))\n\t\t\tmax_x=maxf(max_x,state.position.x)\n\t\t\tmoved+=int(state.material.terramechanics.removed_cells)\n\t\t\tif i%300==0:\n\t\t\t\tprint(\"CONTROL_PROGRESS \"+JSON.stringify({\"case\":trial.name,\"tick\":runtime.tick,\"position\":state.position,\"rotation\":state.vehicle.rotation}))\n\t\t\t\tawait process_frame\n\t\t\tif state.position.x>800.0: break\n\t\tprint(\"CONTROL_RESULT \"+JSON.stringify({\"case\":trial,\"position\":runtime.observation().position,\"ticks\":runtime.tick,\"peak_pitch\":peak,\"maximum_x\":max_x,\"moved\":moved,\"failed\":runtime.failed,\"error\":runtime.last_error}))\n\t\truntime.close()\n\t\truntime.free()\n\t\tawait process_frame\n\tquit(0)\n",
+      "observations": [
+        {
+          "case": {
+            "drive": 0.3,
+            "footprint": false,
+            "name": "cell_normal_low_drive"
+          },
+          "error": "",
+          "failed": false,
+          "maximum_x": 393.804077148438,
+          "moved": 29,
+          "peak_pitch": 0.877821207046509,
+          "position": "(392.2444, 720.9921)",
+          "ticks": 1890
+        },
+        {
+          "case": {
+            "drive": 0.3,
+            "footprint": true,
+            "name": "footprint_low_drive"
+          },
+          "error": "",
+          "failed": false,
+          "maximum_x": 404.367065429688,
+          "moved": 102,
+          "peak_pitch": 1.68561232089996,
+          "position": "(391.1939, 713.6181)",
+          "ticks": 1890
+        },
+        {
+          "case": {
+            "brace": true,
+            "drive": 0.5,
+            "footprint": true,
+            "name": "footprint_brace"
+          },
+          "error": "",
+          "failed": false,
+          "maximum_x": 417.113525390625,
+          "moved": 263,
+          "peak_pitch": 1.77522540092468,
+          "position": "(402.0265, 715.5233)",
+          "ticks": 1890
+        },
+        {
+          "case": {
+            "drive": 0.5,
+            "footprint": true,
+            "name": "footprint_crouch",
+            "pump": true
+          },
+          "error": "",
+          "failed": false,
+          "maximum_x": 800.126708984375,
+          "moved": 398,
+          "peak_pitch": 0.489145547151566,
+          "position": "(800.1267, 688.6779)",
+          "ticks": 1873
+        },
+        {
+          "case": {
+            "drive": 0.5,
+            "footprint": true,
+            "name": "footprint_nose_down",
+            "trim": -1.0
+          },
+          "error": "",
+          "failed": false,
+          "maximum_x": 408.771179199219,
+          "moved": 156,
+          "peak_pitch": 0.831348419189453,
+          "position": "(404.2892, 717.0368)",
+          "ticks": 1890
+        },
+        {
+          "case": {
+            "drive": 0.5,
+            "footprint": true,
+            "name": "footprint_high_ride_approach",
+            "ride": 1.0
+          },
+          "error": "",
+          "failed": false,
+          "maximum_x": 397.345764160156,
+          "moved": 82,
+          "peak_pitch": 3.11628270149231,
+          "position": "(358.288, 729.699)",
+          "ticks": 1890
+        }
+      ]
+    },
+    {
+      "name": "crouch",
+      "script_sha256": "01da3a8febfe80aab95be4082f214a817528623da52555e1c2f1980f19787392",
+      "script_source": "extends SceneTree\nconst Runtime = preload(\"res://scripts/machinery_lab/machinery_runtime.gd\")\nconst Definitions = preload(\"res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd\")\nfunc _initialize()->void: call_deferred(\"_run\")\nfunc _run()->void:\n\tvar cases:Array=[{\"name\":\"cell_normal_crouch\",\"footprint\":false,\"drive\":0.5,\"pump\":true},{\"name\":\"cell_normal_full_crouch\",\"footprint\":false,\"drive\":1.0,\"pump\":true},{\"name\":\"footprint_full_crouch\",\"footprint\":true,\"drive\":1.0,\"pump\":true}]\n\tfor trial:Dictionary in cases:\n\t\tvar runtime:Node=Runtime.new()\n\t\troot.add_child(runtime)\n\t\tvar definition:Dictionary=Definitions.entry(\"scout\",\"raycast_virtual\")\n\t\tdefinition[\"footprint_normals\"]=trial.footprint\n\t\tif not runtime.configure({\"definition\":definition,\"environment\":\"expedition\",\"extent\":Vector2i(8192,1024),\"workers\":1}):\n\t\t\tprint(\"CONTROL_FAIL \"+runtime.last_error)\n\t\t\tquit(1)\n\t\t\treturn\n\t\tvar peak:float=0.0\n\t\tvar moved:int=0\n\t\tvar max_x:float=0.0\n\t\tfor i:int in range(1890):\n\t\t\tvar cmd:Dictionary=trial.duplicate()\n\t\t\tcmd.drive=trial.drive if i>=90 else 0.0\n\t\t\tcmd.brake=i<90\n\t\t\tvar state:Dictionary=runtime.step(cmd,true)\n\t\t\tif runtime.failed:\n\t\t\t\tprint(\"CONTROL_FAIL \"+runtime.last_error)\n\t\t\t\tbreak\n\t\t\tpeak=maxf(peak,absf(state.vehicle.rotation))\n\t\t\tmax_x=maxf(max_x,state.position.x)\n\t\t\tmoved+=int(state.material.terramechanics.removed_cells)\n\t\t\tif i%300==0:\n\t\t\t\tprint(\"CONTROL_PROGRESS \"+JSON.stringify({\"case\":trial.name,\"tick\":runtime.tick,\"position\":state.position,\"rotation\":state.vehicle.rotation}))\n\t\t\t\tawait process_frame\n\t\t\tif state.position.x>800.0: break\n\t\tprint(\"CONTROL_RESULT \"+JSON.stringify({\"case\":trial,\"position\":runtime.observation().position,\"ticks\":runtime.tick,\"peak_pitch\":peak,\"maximum_x\":max_x,\"moved\":moved,\"failed\":runtime.failed,\"error\":runtime.last_error}))\n\t\truntime.close()\n\t\truntime.free()\n\t\tawait process_frame\n\tquit(0)\n",
+      "observations": [
+        {
+          "case": {
+            "drive": 0.5,
+            "footprint": false,
+            "name": "cell_normal_crouch",
+            "pump": true
+          },
+          "error": "",
+          "failed": false,
+          "maximum_x": 399.259338378906,
+          "moved": 45,
+          "peak_pitch": 0.690508842468262,
+          "position": "(398.1805, 719.9523)",
+          "ticks": 1890
+        },
+        {
+          "case": {
+            "drive": 1.0,
+            "footprint": false,
+            "name": "cell_normal_full_crouch",
+            "pump": true
+          },
+          "error": "",
+          "failed": false,
+          "maximum_x": 400.993408203125,
+          "moved": 60,
+          "peak_pitch": 0.659383475780487,
+          "position": "(399.724, 720.0916)",
+          "ticks": 1890
+        },
+        {
+          "case": {
+            "drive": 1.0,
+            "footprint": true,
+            "name": "footprint_full_crouch",
+            "pump": true
+          },
+          "error": "",
+          "failed": false,
+          "maximum_x": 800.23681640625,
+          "moved": 392,
+          "peak_pitch": 0.50188273191452,
+          "position": "(800.2368, 688.5445)",
+          "ticks": 1010
+        }
+      ]
+    }
+  ],
+  "physical_owner_acceptance": false
+}

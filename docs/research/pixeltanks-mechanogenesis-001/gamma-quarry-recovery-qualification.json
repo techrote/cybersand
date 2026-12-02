@@ -1,0 +1,872 @@
+{
+  "mission": "PIXELTANKS-MECHANOGENESIS-001",
+  "specialist": "Gamma",
+  "date": "2026-12-02T03:20:02.531311+00:00",
+  "source_base": "0e1e41b07aad6ecef68adb6500c783161a764ac2",
+  "source_delta_sha256": {
+    "godot/tests/machinery_lab/mechanogenesis_quarry.gd": "5ed3c9a46a627916a3720d391d12d01b733351310a0478f587ad02fe133f7a74"
+  },
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "e7705091ee42eeb29f0fab226631edbda6be8a43a0564e31bad2d9b83f4cd09a",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "command": "CYBERSAND_QUARRY_WORK_FACE=grade CYBERSAND_QUARRY_ASSISTED=1 Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/machinery_lab/mechanogenesis_quarry.gd",
+  "matched_stock": "same command plus CYBERSAND_QUARRY_COUNTERWEIGHT=4; authored equipment.carrier_dry_mass=9 and initial_ballast_offset_x=-18",
+  "qualified": [
+    {
+      "case": "gamma-quarry-recovery-final",
+      "report": {
+        "checks": 49,
+        "failures": [],
+        "actual_native_rapier_ticks": 4127,
+        "material_witness": {
+          "after_cut_native_sand": 39885,
+          "after_deposit_native_sand": 39943,
+          "after_recovery_native_sand": 39943,
+          "captured": 58,
+          "cargo_tuples": {
+            "2/0/0/200": 58
+          },
+          "initial_native_sand": 39943
+        },
+        "tool_collected": 58,
+        "tool_deposited": 58,
+        "maximum_tool_scan": 49,
+        "maximum_rotary_work_ratio": 0.23241791547959,
+        "terrain_relocations": 1208,
+        "maximum_examined": 14193,
+        "step_ms": {
+          "median": 2.969,
+          "p95": 5.184,
+          "p99": 7.985
+        },
+        "grade_recovery": [
+          {
+            "anchor_point": "(516.0, 668.0382)",
+            "cargo": 58,
+            "peak_motor_power": 21747.4465118598,
+            "peak_tension": 1359.21540699124,
+            "position_after": "(507.5116, 651.4187)",
+            "position_before": "(623.8282, 664.5964)",
+            "power_limited_steps": 0,
+            "stage": 0
+          },
+          {
+            "anchor_point": "(436.0, 658.8569)",
+            "cargo": 58,
+            "peak_motor_power": 59572.4235186268,
+            "peak_tension": 3723.27646991416,
+            "position_after": "(442.3023, 639.2202)",
+            "position_before": "(507.5663, 651.3739)",
+            "power_limited_steps": 0,
+            "stage": 1
+          },
+          {
+            "anchor_point": "(350.5535, 655.0)",
+            "cargo": 58,
+            "peak_motor_power": 59993.6209446349,
+            "peak_tension": 4841.0850761914,
+            "position_after": "(399.9403, 628.0528)",
+            "position_before": "(442.3737, 639.1791)",
+            "power_limited_steps": 95,
+            "stage": 2
+          }
+        ],
+        "recovery": {
+          "peak_motor_power": 3681.05993269433,
+          "peak_tension": 230.066245793396,
+          "separation_after": 89.9949111938477,
+          "separation_before": 126.378379821777
+        },
+        "counterweight_mass": 0.0,
+        "wall_ms": 17522.595,
+        "stages": [
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(557.3376, 624.8185)",
+            "phase": "depot_ready",
+            "position": "(507.9096, 651.2148)",
+            "rotation": 0.64472770690918,
+            "tick": 420
+          },
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(653.351, 625.9961)",
+            "phase": "approach",
+            "position": "(620.013, 667.8065)",
+            "rotation": 0.342575430870056,
+            "tick": 903
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(661.8156, 689.2418)",
+            "phase": "captured",
+            "position": "(619.33, 661.84)",
+            "rotation": 0.152473226189613,
+            "tick": 1268
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(652.7151, 615.8373)",
+            "phase": "lifted",
+            "position": "(618.4681, 661.8484)",
+            "rotation": 0.147852346301079,
+            "tick": 1568
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(675.9683, 640.1194)",
+            "phase": "transport_ready",
+            "position": "(626.7647, 663.9399)",
+            "rotation": 0.742350161075592,
+            "tick": 1748
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(670.2801, 637.7425)",
+            "phase": "unassisted_attempt",
+            "position": "(623.8437, 664.5794)",
+            "rotation": 0.706722736358643,
+            "tick": 1928
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(458.5107, 608.5139)",
+            "phase": "hauled",
+            "position": "(399.2206, 628.128)",
+            "rotation": 0.496162444353104,
+            "tick": 3586
+          },
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(404.1054, 584.9772)",
+            "phase": "deposited",
+            "position": "(383.2803, 635.4033)",
+            "rotation": 0.0152922738343477,
+            "tick": 3795
+          }
+        ]
+      },
+      "log_sha256": "f01e34e59fcfc81052fb1cb9f5f2ebf6eb5782503ec2e0cedd6924ea92b88d60"
+    },
+    {
+      "case": "gamma-quarry-recovery-stock-final",
+      "report": {
+        "checks": 49,
+        "failures": [],
+        "actual_native_rapier_ticks": 4125,
+        "material_witness": {
+          "after_cut_native_sand": 39888,
+          "after_deposit_native_sand": 39943,
+          "after_recovery_native_sand": 39943,
+          "captured": 55,
+          "cargo_tuples": {
+            "2/0/0/200": 55
+          },
+          "initial_native_sand": 39943
+        },
+        "tool_collected": 55,
+        "tool_deposited": 55,
+        "maximum_tool_scan": 49,
+        "maximum_rotary_work_ratio": 0.224941588604619,
+        "terrain_relocations": 752,
+        "maximum_examined": 14473,
+        "step_ms": {
+          "median": 2.794,
+          "p95": 4.826,
+          "p99": 7.582
+        },
+        "grade_recovery": [
+          {
+            "anchor_point": "(516.0, 668.6118)",
+            "cargo": 55,
+            "peak_motor_power": 31209.1670453143,
+            "peak_tension": 1950.57294033215,
+            "position_after": "(502.6751, 655.3173)",
+            "position_before": "(630.3922, 670.7361)",
+            "power_limited_steps": 0,
+            "stage": 0
+          },
+          {
+            "anchor_point": "(436.0, 658.9387)",
+            "cargo": 55,
+            "peak_motor_power": 56656.2222065922,
+            "peak_tension": 3541.013887912,
+            "position_after": "(440.3607, 639.4057)",
+            "position_before": "(502.6924, 655.3098)",
+            "power_limited_steps": 0,
+            "stage": 1
+          },
+          {
+            "anchor_point": "(347.4773, 655.0)",
+            "cargo": 55,
+            "peak_motor_power": 59996.1442106318,
+            "peak_tension": 5586.77359433495,
+            "position_after": "(399.6689, 631.6213)",
+            "position_before": "(440.386, 639.3563)",
+            "power_limited_steps": 123,
+            "stage": 2
+          }
+        ],
+        "recovery": {
+          "peak_motor_power": 7485.15398612703,
+          "peak_tension": 467.822124132916,
+          "separation_after": 133.692138671875,
+          "separation_before": 170.089797973633
+        },
+        "counterweight_mass": 4.0,
+        "wall_ms": 16533.863,
+        "stages": [
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(539.5461, 611.5741)",
+            "phase": "depot_ready",
+            "position": "(504.2355, 654.5389)",
+            "rotation": 0.27121040225029,
+            "tick": 420
+          },
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(650.2402, 623.9696)",
+            "phase": "approach",
+            "position": "(620.071, 668.9251)",
+            "rotation": 0.23189340531826,
+            "tick": 895
+          },
+          {
+            "bucket_mass": 1.375,
+            "cargo": 55,
+            "mouth": "(664.6182, 689.3405)",
+            "phase": "captured",
+            "position": "(622.1824, 662.2293)",
+            "rotation": 0.144166871905327,
+            "tick": 1260
+          },
+          {
+            "bucket_mass": 1.375,
+            "cargo": 55,
+            "mouth": "(664.9078, 623.3781)",
+            "phase": "lifted",
+            "position": "(633.3305, 667.3394)",
+            "rotation": 0.265642493963242,
+            "tick": 1560
+          },
+          {
+            "bucket_mass": 1.375,
+            "cargo": 55,
+            "mouth": "(665.6129, 626.9807)",
+            "phase": "transport_ready",
+            "position": "(633.9985, 670.921)",
+            "rotation": 0.267273724079132,
+            "tick": 1740
+          },
+          {
+            "bucket_mass": 1.375,
+            "cargo": 55,
+            "mouth": "(666.7195, 629.1218)",
+            "phase": "unassisted_attempt",
+            "position": "(630.392, 670.7263)",
+            "rotation": 0.314764499664307,
+            "tick": 1920
+          },
+          {
+            "bucket_mass": 1.375,
+            "cargo": 55,
+            "mouth": "(459.3332, 609.2839)",
+            "phase": "hauled",
+            "position": "(398.94, 631.774)",
+            "rotation": 0.307746410369873,
+            "tick": 3584
+          },
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(419.4095, 587.0325)",
+            "phase": "deposited",
+            "position": "(386.6874, 636.1254)",
+            "rotation": 0.022215336561203,
+            "tick": 3793
+          }
+        ]
+      },
+      "log_sha256": "3d279624b37caaf927f81ebae37ddfe2f3d7bc1574ed5a49687ff20241833508"
+    }
+  ],
+  "retained_negative_results": [
+    {
+      "case": "unassisted ordinary machine",
+      "source_note": "Earlier operator variants on the same frozen runtime and equipment baseline; exact later trajectories are not inferred.",
+      "report": {
+        "checks": 26,
+        "failures": [
+          "loaded tracks transport native material to the distinct Quarry receiving area",
+          "loaded tracks climb the actual Quarry grade"
+        ],
+        "actual_native_rapier_ticks": 9748,
+        "material_witness": {
+          "after_cut_native_sand": 39885,
+          "captured": 58,
+          "cargo_tuples": {
+            "2/0/0/200": 58
+          },
+          "initial_native_sand": 39943
+        },
+        "tool_collected": 58,
+        "tool_deposited": 0,
+        "maximum_tool_scan": 49,
+        "maximum_rotary_work_ratio": 0.23241791547959,
+        "terrain_relocations": 0,
+        "maximum_examined": 0,
+        "step_ms": {
+          "median": 3.703,
+          "p95": 11.947,
+          "p99": 22.963
+        },
+        "grade_recovery": [],
+        "recovery": {},
+        "counterweight_mass": 0.0,
+        "wall_ms": 53626.074,
+        "stages": [
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(557.3376, 624.8185)",
+            "phase": "depot_ready",
+            "position": "(507.9096, 651.2148)",
+            "rotation": 0.64472770690918,
+            "tick": 420
+          },
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(653.351, 625.9961)",
+            "phase": "approach",
+            "position": "(620.013, 667.8065)",
+            "rotation": 0.342575430870056,
+            "tick": 903
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(661.8156, 689.2418)",
+            "phase": "captured",
+            "position": "(619.33, 661.84)",
+            "rotation": 0.152473226189613,
+            "tick": 1268
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(652.7151, 615.8373)",
+            "phase": "lifted",
+            "position": "(618.4681, 661.8484)",
+            "rotation": 0.147852346301079,
+            "tick": 1568
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(675.9683, 640.1194)",
+            "phase": "transport_ready",
+            "position": "(626.7647, 663.9399)",
+            "rotation": 0.742350161075592,
+            "tick": 1748
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(664.9101, 636.0241)",
+            "phase": "hauled",
+            "position": "(619.1469, 665.6273)",
+            "rotation": 0.624664127826691,
+            "tick": 9748
+          }
+        ]
+      },
+      "log_sha256": "8945c6f997a5a2cf695a5238e32fa36547a437e3ad0e26c1c4dafa4a2541515f"
+    },
+    {
+      "case": "unassisted fixed rear stock",
+      "source_note": "Earlier operator variants on the same frozen runtime and equipment baseline; exact later trajectories are not inferred.",
+      "report": {
+        "checks": 26,
+        "failures": [
+          "loaded tracks transport native material to the distinct Quarry receiving area",
+          "loaded tracks climb the actual Quarry grade"
+        ],
+        "actual_native_rapier_ticks": 9740,
+        "material_witness": {
+          "after_cut_native_sand": 39888,
+          "captured": 55,
+          "cargo_tuples": {
+            "2/0/0/200": 55
+          },
+          "initial_native_sand": 39943
+        },
+        "tool_collected": 55,
+        "tool_deposited": 0,
+        "maximum_tool_scan": 49,
+        "maximum_rotary_work_ratio": 0.224941588604619,
+        "terrain_relocations": 0,
+        "maximum_examined": 0,
+        "step_ms": {
+          "median": 3.665,
+          "p95": 11.006,
+          "p99": 21.743
+        },
+        "grade_recovery": [],
+        "recovery": {},
+        "counterweight_mass": 4.0,
+        "wall_ms": 50592.733,
+        "stages": [
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(539.5461, 611.5741)",
+            "phase": "depot_ready",
+            "position": "(504.2355, 654.5389)",
+            "rotation": 0.27121040225029,
+            "tick": 420
+          },
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(650.2402, 623.9696)",
+            "phase": "approach",
+            "position": "(620.071, 668.9251)",
+            "rotation": 0.23189340531826,
+            "tick": 895
+          },
+          {
+            "bucket_mass": 1.375,
+            "cargo": 55,
+            "mouth": "(664.6182, 689.3405)",
+            "phase": "captured",
+            "position": "(622.1824, 662.2293)",
+            "rotation": 0.144166871905327,
+            "tick": 1260
+          },
+          {
+            "bucket_mass": 1.375,
+            "cargo": 55,
+            "mouth": "(664.9078, 623.3781)",
+            "phase": "lifted",
+            "position": "(633.3305, 667.3394)",
+            "rotation": 0.265642493963242,
+            "tick": 1560
+          },
+          {
+            "bucket_mass": 1.375,
+            "cargo": 55,
+            "mouth": "(665.6129, 626.9807)",
+            "phase": "transport_ready",
+            "position": "(633.9985, 670.921)",
+            "rotation": 0.267273724079132,
+            "tick": 1740
+          },
+          {
+            "bucket_mass": 1.375,
+            "cargo": 55,
+            "mouth": "(663.6804, 629.0668)",
+            "phase": "hauled",
+            "position": "(630.6731, 671.0867)",
+            "rotation": 0.335855752229691,
+            "tick": 9740
+          }
+        ]
+      },
+      "log_sha256": "184ae29dab2cd65e5998f702c783b0c418ccb096fb04d7df252bc8ef04c5850a"
+    },
+    {
+      "case": "operator selected passive X anchor; zero powered work as designed",
+      "source_note": "Earlier operator variants on the same frozen runtime and equipment baseline; exact later trajectories are not inferred.",
+      "report": {
+        "checks": 28,
+        "failures": [
+          "loaded tracks transport native material to the distinct Quarry receiving area",
+          "loaded tracks climb the actual Quarry grade"
+        ],
+        "actual_native_rapier_ticks": 2650,
+        "material_witness": {
+          "after_cut_native_sand": 39885,
+          "captured": 58,
+          "cargo_tuples": {
+            "2/0/0/200": 58
+          },
+          "initial_native_sand": 39943
+        },
+        "tool_collected": 58,
+        "tool_deposited": 0,
+        "maximum_tool_scan": 49,
+        "maximum_rotary_work_ratio": 0.23241791547959,
+        "terrain_relocations": 0,
+        "maximum_examined": 0,
+        "step_ms": {
+          "median": 3.594,
+          "p95": 18.585,
+          "p99": 28.786
+        },
+        "grade_recovery": [
+          {
+            "cargo": 58,
+            "peak_motor_power": 0.0,
+            "peak_tension": 0.0,
+            "position_after": "(619.5229, 665.4428)",
+            "position_before": "(623.8437, 664.5794)",
+            "stage": 0
+          }
+        ],
+        "recovery": {},
+        "counterweight_mass": 0.0,
+        "wall_ms": 18421.146,
+        "stages": [
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(557.3376, 624.8185)",
+            "phase": "depot_ready",
+            "position": "(507.9096, 651.2148)",
+            "rotation": 0.64472770690918,
+            "tick": 420
+          },
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(653.351, 625.9961)",
+            "phase": "approach",
+            "position": "(620.013, 667.8065)",
+            "rotation": 0.342575430870056,
+            "tick": 903
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(661.8156, 689.2418)",
+            "phase": "captured",
+            "position": "(619.33, 661.84)",
+            "rotation": 0.152473226189613,
+            "tick": 1268
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(652.7151, 615.8373)",
+            "phase": "lifted",
+            "position": "(618.4681, 661.8484)",
+            "rotation": 0.147852346301079,
+            "tick": 1568
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(675.9683, 640.1194)",
+            "phase": "transport_ready",
+            "position": "(626.7647, 663.9399)",
+            "rotation": 0.742350161075592,
+            "tick": 1748
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(670.2801, 637.7425)",
+            "phase": "unassisted_attempt",
+            "position": "(623.8437, 664.5794)",
+            "rotation": 0.706722736358643,
+            "tick": 1928
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(665.0016, 636.0892)",
+            "phase": "hauled",
+            "position": "(619.5048, 665.4551)",
+            "rotation": 0.639037430286407,
+            "tick": 2650
+          }
+        ]
+      },
+      "log_sha256": "0ea877170f98670095c0554e92f70c1ad86956e586c31d88cae4ff00d9b461be"
+    },
+    {
+      "case": "test failed to release C key edge before reattaching",
+      "source_note": "Earlier operator variants on the same frozen runtime and equipment baseline; exact later trajectories are not inferred.",
+      "report": {
+        "checks": 29,
+        "failures": [
+          "grade recovery: ordinary anchor ray finds actual static terrain",
+          "loaded tracks transport native material to the distinct Quarry receiving area",
+          "loaded tracks climb the actual Quarry grade"
+        ],
+        "actual_native_rapier_ticks": 2651,
+        "material_witness": {
+          "after_cut_native_sand": 39885,
+          "captured": 58,
+          "cargo_tuples": {
+            "2/0/0/200": 58
+          },
+          "initial_native_sand": 39943
+        },
+        "tool_collected": 58,
+        "tool_deposited": 0,
+        "maximum_tool_scan": 49,
+        "maximum_rotary_work_ratio": 0.23241791547959,
+        "terrain_relocations": 0,
+        "maximum_examined": 0,
+        "step_ms": {
+          "median": 2.886,
+          "p95": 4.562,
+          "p99": 8.167
+        },
+        "grade_recovery": [
+          {
+            "anchor_point": "(516.0, 668.0385)",
+            "cargo": 58,
+            "peak_motor_power": 24046.7750795182,
+            "peak_tension": 1502.92344246989,
+            "position_after": "(507.5446, 651.4251)",
+            "position_before": "(623.8437, 664.5794)",
+            "stage": 0
+          }
+        ],
+        "recovery": {},
+        "counterweight_mass": 0.0,
+        "wall_ms": 9402.12,
+        "stages": [
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(557.3376, 624.8185)",
+            "phase": "depot_ready",
+            "position": "(507.9096, 651.2148)",
+            "rotation": 0.64472770690918,
+            "tick": 420
+          },
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(653.351, 625.9961)",
+            "phase": "approach",
+            "position": "(620.013, 667.8065)",
+            "rotation": 0.342575430870056,
+            "tick": 903
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(661.8156, 689.2418)",
+            "phase": "captured",
+            "position": "(619.33, 661.84)",
+            "rotation": 0.152473226189613,
+            "tick": 1268
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(652.7151, 615.8373)",
+            "phase": "lifted",
+            "position": "(618.4681, 661.8484)",
+            "rotation": 0.147852346301079,
+            "tick": 1568
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(675.9683, 640.1194)",
+            "phase": "transport_ready",
+            "position": "(626.7647, 663.9399)",
+            "rotation": 0.742350161075592,
+            "tick": 1748
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(670.2801, 637.7425)",
+            "phase": "unassisted_attempt",
+            "position": "(623.8437, 664.5794)",
+            "rotation": 0.706722736358643,
+            "tick": 1928
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(554.1785, 622.8245)",
+            "phase": "hauled",
+            "position": "(507.5242, 651.4391)",
+            "rotation": 0.64039546251297,
+            "tick": 2651
+          }
+        ]
+      },
+      "log_sha256": "925fdbada83ec7300e9ce29628da7a91a448c4e66605b668f4582126a6b89685"
+    },
+    {
+      "case": "short late anchors pulled into bank; retained incomplete delivery",
+      "source_note": "Earlier operator variants on the same frozen runtime and equipment baseline; exact later trajectories are not inferred.",
+      "report": {
+        "checks": 34,
+        "failures": [
+          "loaded tracks transport native material to the distinct Quarry receiving area"
+        ],
+        "actual_native_rapier_ticks": 4820,
+        "material_witness": {
+          "after_cut_native_sand": 39885,
+          "captured": 58,
+          "cargo_tuples": {
+            "2/0/0/200": 58
+          },
+          "initial_native_sand": 39943
+        },
+        "tool_collected": 58,
+        "tool_deposited": 0,
+        "maximum_tool_scan": 49,
+        "maximum_rotary_work_ratio": 0.23241791547959,
+        "terrain_relocations": 545,
+        "maximum_examined": 13290,
+        "step_ms": {
+          "median": 2.607,
+          "p95": 3.969,
+          "p99": 6.623
+        },
+        "grade_recovery": [
+          {
+            "anchor_point": "(516.0, 668.0382)",
+            "cargo": 58,
+            "peak_motor_power": 21747.4465118598,
+            "peak_tension": 1359.21540699124,
+            "position_after": "(507.5116, 651.4187)",
+            "position_before": "(623.8282, 664.5964)",
+            "stage": 0
+          },
+          {
+            "anchor_point": "(436.0, 658.9851)",
+            "cargo": 58,
+            "peak_motor_power": 55311.8938054776,
+            "peak_tension": 3456.99336284234,
+            "position_after": "(441.1977, 639.5601)",
+            "position_before": "(507.5663, 651.3739)",
+            "stage": 1
+          },
+          {
+            "anchor_point": "(411.6059, 655.0)",
+            "cargo": 58,
+            "peak_motor_power": 59998.6378627488,
+            "peak_tension": 4960.84647172313,
+            "position_after": "(429.8665, 632.1732)",
+            "position_before": "(441.2684, 639.515)",
+            "stage": 2
+          },
+          {
+            "anchor_point": "(398.9583, 655.0)",
+            "cargo": 58,
+            "peak_motor_power": 59988.6856179175,
+            "peak_tension": 6296.21676705063,
+            "position_after": "(425.481, 629.848)",
+            "position_before": "(429.9381, 632.1252)",
+            "stage": 3
+          }
+        ],
+        "recovery": {},
+        "counterweight_mass": 0.0,
+        "wall_ms": 16272.379,
+        "stages": [
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(557.3376, 624.8185)",
+            "phase": "depot_ready",
+            "position": "(507.9096, 651.2148)",
+            "rotation": 0.64472770690918,
+            "tick": 420
+          },
+          {
+            "bucket_mass": 0.0,
+            "cargo": 0,
+            "mouth": "(653.351, 625.9961)",
+            "phase": "approach",
+            "position": "(620.013, 667.8065)",
+            "rotation": 0.342575430870056,
+            "tick": 903
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(661.8156, 689.2418)",
+            "phase": "captured",
+            "position": "(619.33, 661.84)",
+            "rotation": 0.152473226189613,
+            "tick": 1268
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(652.7151, 615.8373)",
+            "phase": "lifted",
+            "position": "(618.4681, 661.8484)",
+            "rotation": 0.147852346301079,
+            "tick": 1568
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(675.9683, 640.1194)",
+            "phase": "transport_ready",
+            "position": "(626.7647, 663.9399)",
+            "rotation": 0.742350161075592,
+            "tick": 1748
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(670.2801, 637.7425)",
+            "phase": "unassisted_attempt",
+            "position": "(623.8437, 664.5794)",
+            "rotation": 0.706722736358643,
+            "tick": 1928
+          },
+          {
+            "bucket_mass": 1.45,
+            "cargo": 58,
+            "mouth": "(479.9346, 625.0704)",
+            "phase": "hauled",
+            "position": "(425.5037, 629.8276)",
+            "rotation": 1.10476863384247,
+            "tick": 4820
+          }
+        ]
+      },
+      "log_sha256": "f60ae17c786bec03411bf87c781c83733fefab3733cdf5e1d3b0d3fe2e35f79d"
+    }
+  ],
+  "owner_procedure": {
+    "construction": "ordinary Excavator atx500, authored surface minus30; existing terrain unchanged",
+    "carry_targets": [
+      -1.5,
+      -0.05,
+      -1.2
+    ],
+    "grade_cut_targets": [
+      -0.1,
+      1.3,
+      -0.45
+    ],
+    "working_face": "approachx620; brake and deploy actual supports before collecting",
+    "after_capture": "brake and Carry300turns; stow supports180turns; cautiousreverse0.25 with suspensionBrace",
+    "winch": "C attaches firm terrain in powered mode, V retracts; X is passive and cannot reel",
+    "attachment_selection": "aim160cells uphill at native authored surface+4; actual first hits were(516,668.04),(436,658.86),(350.55,655)",
+    "stages": "reel with reverse0.25+Brace for up to720turns per anchor; stop when chassisx<=400; releaseC and let buttonup before re-aiming",
+    "final_anchor": "select farther uphill beyond the loose bank, not ground immediately beneath chassis",
+    "deposit": "releasewinch, deploysupports180turns, loadedsave/reopen, Carry andN until nativecargoempty"
+  },
+  "scope": "Actual4M-cell ordinary native/Rapier World, bounded cargo/soil receipts, existing finite endpoint winch. No pose edits, terrain repaint, new physics owner or force-rating increase. Physical Windows owner acceptance outstanding."
+}

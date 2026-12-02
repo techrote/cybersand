@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-02",
+  "scope": "Additive authored development questions; original frozen set unchanged.",
+  "questions": [
+    {
+      "id": "TERRA-01",
+      "query": "How does a neutral tank or stabiliser footprint deform CyberSand ground without per-cell Rapier contacts?",
+      "canonical": [
+        "systems/terramechanics-lab.md"
+      ],
+      "facts": [
+        "Native World cells are relocated conservatively through a bounded checked route. Input is footprint, normal load, body/relative slip speed and duration; outputs are explicitly timed proxies and actual cell receipts."
+      ],
+      "sources": [
+        "systems/terramechanics-lab.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "TERRA-02",
+      "query": "Does the terrain laboratory add native mud, gravel and loose snow materials or change ordinary gravity?",
+      "canonical": [
+        "systems/terramechanics-lab.md"
+      ],
+      "facts": [
+        "No new material identities or native kernels are added. Paste, granular Stone and PackedSnow have explicit opt-in laboratory profiles. Native gravity does not read compaction metadata."
+      ],
+      "sources": [
+        "systems/terramechanics-lab.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "TERRA-03",
+      "query": "Does an8192 by1024 terramechanics specimen scan the whole world and what happens when history fills?",
+      "canonical": [
+        "systems/terramechanics-lab.md"
+      ],
+      "facts": [
+        "Contact work and history probes are bounded. Laboratory default is 4096 sparse columns; Mechanogenesis configures 16384 across a full finite8192 by1024 or4096 by2048 landscape. The16-probe limit remains; no road history is silently evicted, and saturation reports incomplete metrics."
+      ],
+      "sources": [
+        "systems/terramechanics-lab.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "TERRA-04",
+      "query": "How can I reproduce and visually inspect the terramechanics laboratory and is it Windows physically accepted?",
+      "canonical": [
+        "operations/terramechanics-lab-evaluation.md"
+      ],
+      "facts": [
+        "run.py builds actual native specimens and a self-contained offline before/after viewer. Cloud source/runtime evidence does not establish physical Windows vehicle feel or owner acceptance."
+      ],
+      "sources": [
+        "operations/terramechanics-lab-evaluation.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "TERRA-05",
+      "query": "How does Mechanogenesis share native terramechanics work across several machines and avoid recovering loaded ground?",
+      "canonical": [
+        "systems/terramechanics-lab.md"
+      ],
+      "facts": [
+        "Up to four assembly identities with six paired stations each share24576 examinations and48 moves per native turn. Duplicate station identities refuse; distinct overlapping stations execute in deterministic assembly/generation/station order. Local recovery protects current footprints and exposes exact endpoints; tools defer recovery."
+      ],
+      "sources": [
+        "systems/terramechanics-lab.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "TERRA-06",
+      "query": "How can I compare original Genesis and Mechanogenesis full runtime performance with native and Rapier completion counts?",
+      "canonical": [
+        "operations/pixeltanks-runtime-comparison.md"
+      ],
+      "facts": [
+        "The neutral compare_runtime observer uses frozen projects, source-matching native receipts, identical repaired Rapier and pinned Godot. External full-call timing includes observation/history, all three completed-work clocks must advance exactly once, and stalled traversal remains an explicit limit rather than a gameplay pass."
+      ],
+      "sources": [
+        "operations/pixeltanks-runtime-comparison.md"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}

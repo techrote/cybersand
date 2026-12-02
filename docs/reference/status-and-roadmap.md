@@ -4,11 +4,27 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-01
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+**PIXELTANKS-MECHANOGENESIS-001 (#841, PR #860): Draft/HOLD.** The ordinary Workshop now integrates selected raycast locomotion, bounded shared soil history and powered native-cargo equipment across authored large landscapes. Source-qualified platform and final archive evidence remain tracked separately; physical owner Windows acceptance is outstanding. See the [operator guide](../operations/pixeltanks-mechanogenesis-evaluation.md).
+
+
+## TERRAMECHANICS-LAB-001 — 2026-12-01
+
+**Current native experiment / Research / Draft-HOLD:** the [cellular ground-response laboratory](../systems/terramechanics-lab.md) implements neutral contacts, bounded pressure/sinkage, conservative slip excavation, eight existing-material interpretations, retained compaction and explicit unloaded recovery. [Evaluation and qualification](../operations/terramechanics-lab-evaluation.md) distinguish actual cells, local work in 8192×1024 bounds, hosted evidence and physical acceptance. TRACK-LAB/MACHINERY-LAB/PixelTanks retain their respective ownership; no production default, GDExtension or merge is changed.
+
+## MACHINERY-LAB-001 — 2026-12-01
+
+[Research machinery](../research/machinery-lab-001/README.md) supplies bounded articulation, conserved native cargo, local grading, physical supports, endpoint recovery, small tool sockets and movable ballast to PixelTanks. [PR #831](https://github.com/techrote/cybersand/pull/831) remains Draft/HOLD. Source-bound cloud evidence, final integration and physical acceptance are distinct; durable soil geometry and unrestricted crane/recovery envelopes remain experimental.
+
+## TRACK-LAB-001 — 1 December 2026
+
+**Experimental / Draft-HOLD:** the [track laboratory](../systems/pixeltanks-track-lab.md) has implemented and compared five locomotion families on one chassis. Raycast suspension with virtual traction is the production candidate; continuous footprint and physical wheels are specialists, the current bogie tune is rejected for precision locomotion, and articulated links remain a lab/reference. The [dated mission record](../research/track-lab-001/mission.md) retains the common terrain failures, exact cloud evidence and remaining delivery/integration gates. PixelTanks integration, terramechanics, physics architecture and owner physical judgement remain separately owned.
+
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

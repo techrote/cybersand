@@ -1,0 +1,3471 @@
+{
+  "schema_version": 1,
+  "scope": "Retained development counterexamples and bounded support-height candidate; hosted and owner acceptance remain separate. Constructor position perturbations are explicit preparation, never production pose corrections. Final source-qualified runtime receipts supersede development identities only for their own executions.",
+  "retained": [
+    {
+      "decision": "Rejected: multiplier2 passive brake damping",
+      "receipt_sha256": "56d748d99506394b561024fe80364e1006e1f512bfe1634e2613a99e6ef0209e",
+      "checks": 151,
+      "steps": 5580,
+      "failures": [
+        "thin_packed_earth real completed-pose stopping window",
+        "thin_raw_clay real completed-pose stopping window",
+        "packed_snow real completed-pose stopping window",
+        "thin_rammed_earth real completed-pose stopping window"
+      ],
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "33ee1384fa725388acae8dcadbe120291987604dda2af6e5aa8b1483965e166c",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "d22690e054f2e281e7696d168d9fcba0df1864fbf5d6252db561b817f9a492aa",
+        "track_lab/models/raycast_track.gd": "51cafeb083e76bc0bd9d70e47ef03d0ac9342e48a2f6dfda0052010e26acc8d8"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 30.6300964355469,
+              "tail_speed": 16.3860123679042,
+              "moves": 25
+            },
+            "settle": {
+              "distance": 0.0260772705078125,
+              "tail_speed": 0.259487271425314,
+              "moves": 43
+            },
+            "stop": {
+              "distance": -0.46295166015625,
+              "tail_speed": 0.469663230091101,
+              "moves": 29
+            },
+            "warmup": {
+              "distance": 4.86701965332031,
+              "tail_speed": 10.2535738293082,
+              "moves": 10
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 30.6300964355469,
+              "tail_speed": 16.3860123679042,
+              "moves": 25
+            },
+            "settle": {
+              "distance": 0.0260772705078125,
+              "tail_speed": 0.259487271425314,
+              "moves": 43
+            },
+            "stop": {
+              "distance": -0.46295166015625,
+              "tail_speed": 0.469663230091101,
+              "moves": 29
+            },
+            "warmup": {
+              "distance": 4.86701965332031,
+              "tail_speed": 10.2535738293082,
+              "moves": 10
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 29.0460052490234,
+              "tail_speed": 15.3484258577228,
+              "moves": 78
+            },
+            "settle": {
+              "distance": 0.137008666992188,
+              "tail_speed": 0.292868037358858,
+              "moves": 44
+            },
+            "stop": {
+              "distance": 0.27532958984375,
+              "tail_speed": 1.34810520197789,
+              "moves": 65
+            },
+            "warmup": {
+              "distance": 2.61605834960938,
+              "tail_speed": 5.32696854509413,
+              "moves": 13
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 30.6300964355469,
+              "tail_speed": 16.3860123679042,
+              "moves": 25
+            },
+            "settle": {
+              "distance": 0.0260772705078125,
+              "tail_speed": 0.259487271425314,
+              "moves": 43
+            },
+            "stop": {
+              "distance": -0.46295166015625,
+              "tail_speed": 0.469663230091101,
+              "moves": 29
+            },
+            "warmup": {
+              "distance": 4.86701965332031,
+              "tail_speed": 10.2535738293082,
+              "moves": 10
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 38.7430114746094,
+              "tail_speed": 19.8827633857727,
+              "moves": 257
+            },
+            "settle": {
+              "distance": -0.416046142578125,
+              "tail_speed": 0.163079164747614,
+              "moves": 97
+            },
+            "stop": {
+              "distance": 0.25439453125,
+              "tail_speed": 0.14011026523076,
+              "moves": 105
+            },
+            "warmup": {
+              "distance": 3.84757995605469,
+              "tail_speed": 7.97687071934342,
+              "moves": 3
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 34.857666015625,
+              "tail_speed": 23.0955200195312,
+              "moves": 0
+            },
+            "settle": {
+              "distance": 0.0,
+              "tail_speed": 0.003814697265625,
+              "moves": 0
+            },
+            "stop": {
+              "distance": 32.3916625976562,
+              "tail_speed": 6.103515625e-05,
+              "moves": 0
+            },
+            "warmup": {
+              "distance": 1.523681640625,
+              "tail_speed": 3.04736756486818,
+              "moves": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "decision": "Rejected: multiplier3 passive brake damping",
+      "receipt_sha256": "3f76606488e73349737783a3c596ec3fa836332251dd22372bb10dab3af96fef",
+      "checks": 151,
+      "steps": 5580,
+      "failures": [
+        "packed_snow real completed-pose stopping window"
+      ],
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "1dcb86fb3cab8c6ed9215990f7dcaf6e293d835e1d9a7ade8da05e58b1c49f00",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "d22690e054f2e281e7696d168d9fcba0df1864fbf5d6252db561b817f9a492aa",
+        "track_lab/models/raycast_track.gd": "51cafeb083e76bc0bd9d70e47ef03d0ac9342e48a2f6dfda0052010e26acc8d8"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 32.0846099853516,
+              "tail_speed": 15.5114966481924,
+              "moves": 9
+            },
+            "settle": {
+              "distance": 0.0186767578125,
+              "tail_speed": 0.227768207201734,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 1.75399780273438,
+              "tail_speed": 0.00575498471152969,
+              "moves": 17
+            },
+            "warmup": {
+              "distance": 4.82908630371094,
+              "tail_speed": 10.0864572180435,
+              "moves": 12
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 32.0846099853516,
+              "tail_speed": 15.5114966481924,
+              "moves": 9
+            },
+            "settle": {
+              "distance": 0.0186767578125,
+              "tail_speed": 0.227768207201734,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 1.75399780273438,
+              "tail_speed": 0.00575498471152969,
+              "moves": 17
+            },
+            "warmup": {
+              "distance": 4.82908630371094,
+              "tail_speed": 10.0864572180435,
+              "moves": 12
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 38.0661163330078,
+              "tail_speed": 22.6394904255867,
+              "moves": 65
+            },
+            "settle": {
+              "distance": 0.126419067382812,
+              "tail_speed": 0.315171738388017,
+              "moves": 44
+            },
+            "stop": {
+              "distance": 0.836410522460938,
+              "tail_speed": 0.45225110067986,
+              "moves": 81
+            },
+            "warmup": {
+              "distance": 2.57255554199219,
+              "tail_speed": 5.18493793904781,
+              "moves": 13
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 32.0846099853516,
+              "tail_speed": 15.5114966481924,
+              "moves": 9
+            },
+            "settle": {
+              "distance": 0.0186767578125,
+              "tail_speed": 0.227768207201734,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 1.75399780273438,
+              "tail_speed": 0.00575498471152969,
+              "moves": 17
+            },
+            "warmup": {
+              "distance": 4.82908630371094,
+              "tail_speed": 10.0864572180435,
+              "moves": 12
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 36.4728393554688,
+              "tail_speed": 17.8354031741619,
+              "moves": 277
+            },
+            "settle": {
+              "distance": -0.47265625,
+              "tail_speed": 0.464187621371821,
+              "moves": 95
+            },
+            "stop": {
+              "distance": -0.582366943359375,
+              "tail_speed": 0.140036769211292,
+              "moves": 117
+            },
+            "warmup": {
+              "distance": 4.11375427246094,
+              "tail_speed": 8.38483819551766,
+              "moves": 0
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 34.859130859375,
+              "tail_speed": 23.0963745117188,
+              "moves": 0
+            },
+            "settle": {
+              "distance": 0.0,
+              "tail_speed": 0.0469970703125,
+              "moves": 0
+            },
+            "stop": {
+              "distance": 32.3984985351562,
+              "tail_speed": 0.00628662109375,
+              "moves": 0
+            },
+            "warmup": {
+              "distance": 1.52362060546875,
+              "tail_speed": 3.04735151445493,
+              "moves": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "decision": "Rejected: bounded parking preslip without damper change",
+      "receipt_sha256": "daa65746c1e7540b7d67730ed3ca72ec224dbcf328f92885fb21dc6e8d197bfe",
+      "checks": 151,
+      "steps": 5580,
+      "failures": [],
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "d98ca1bf0828664cb87f4203060b88c95af5c7c721714b668c21e8e7a9a1e573",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "d22690e054f2e281e7696d168d9fcba0df1864fbf5d6252db561b817f9a492aa",
+        "track_lab/models/raycast_track.gd": "4653272f45a456cd231bd1831d8c37a6cc73f8db566c5aa74da0d05886d8938a"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 44.1309814453125,
+              "tail_speed": 24.62237842381,
+              "moves": 28
+            },
+            "settle": {
+              "distance": 0.0590057373046875,
+              "tail_speed": 0.202813662705012,
+              "moves": 43
+            },
+            "stop": {
+              "distance": -0.7801513671875,
+              "tail_speed": 0.111871883054846,
+              "moves": 27
+            },
+            "warmup": {
+              "distance": 4.88691711425781,
+              "tail_speed": 10.1809644959867,
+              "moves": 12
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 44.1309814453125,
+              "tail_speed": 24.62237842381,
+              "moves": 28
+            },
+            "settle": {
+              "distance": 0.0590057373046875,
+              "tail_speed": 0.202813662705012,
+              "moves": 43
+            },
+            "stop": {
+              "distance": -0.7801513671875,
+              "tail_speed": 0.111871883054846,
+              "moves": 27
+            },
+            "warmup": {
+              "distance": 4.88691711425781,
+              "tail_speed": 10.1809644959867,
+              "moves": 12
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 28.4048004150391,
+              "tail_speed": 19.2942754626274,
+              "moves": 67
+            },
+            "settle": {
+              "distance": 0.272415161132812,
+              "tail_speed": 0.165789511927869,
+              "moves": 44
+            },
+            "stop": {
+              "distance": 3.27641296386719,
+              "tail_speed": 0.107537313102512,
+              "moves": 47
+            },
+            "warmup": {
+              "distance": 0.703781127929688,
+              "tail_speed": 1.52357147075236,
+              "moves": 9
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 44.1309814453125,
+              "tail_speed": 24.62237842381,
+              "moves": 28
+            },
+            "settle": {
+              "distance": 0.0590057373046875,
+              "tail_speed": 0.202813662705012,
+              "moves": 43
+            },
+            "stop": {
+              "distance": -0.7801513671875,
+              "tail_speed": 0.111871883054846,
+              "moves": 27
+            },
+            "warmup": {
+              "distance": 4.88691711425781,
+              "tail_speed": 10.1809644959867,
+              "moves": 12
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 45.6613006591797,
+              "tail_speed": 25.4509918987751,
+              "moves": 369
+            },
+            "settle": {
+              "distance": -0.0836181640625,
+              "tail_speed": 0.0147233763200347,
+              "moves": 77
+            },
+            "stop": {
+              "distance": 0.44677734375,
+              "tail_speed": 0.142496956250397,
+              "moves": 99
+            },
+            "warmup": {
+              "distance": 3.63258361816406,
+              "tail_speed": 7.57765858527273,
+              "moves": 6
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 34.857421875,
+              "tail_speed": 23.0952758789062,
+              "moves": 0
+            },
+            "settle": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "moves": 0
+            },
+            "stop": {
+              "distance": 32.3629760742188,
+              "tail_speed": 0.00701904296875,
+              "moves": 0
+            },
+            "warmup": {
+              "distance": 1.5235595703125,
+              "tail_speed": 3.04712295532227,
+              "moves": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "decision": "Rejected: bounded parking preslip with critical heave damping",
+      "receipt_sha256": "c38dd2782d94724716e196e6068d2bc46a272a46a0aebf9684bf6eac3c656bd3",
+      "checks": 151,
+      "steps": 5580,
+      "failures": [],
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "cc3abf46fe3bbfedad2e8b797c5b1fb57b83584e0f4f843a2cb5aa599a1b7064",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "d22690e054f2e281e7696d168d9fcba0df1864fbf5d6252db561b817f9a492aa",
+        "track_lab/models/raycast_track.gd": "4653272f45a456cd231bd1831d8c37a6cc73f8db566c5aa74da0d05886d8938a"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 32.1274108886719,
+              "tail_speed": 15.5126143842936,
+              "moves": 5
+            },
+            "settle": {
+              "distance": 0.0661773681640625,
+              "tail_speed": 0.224219285417348,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 2.6239013671875,
+              "tail_speed": 0.0001220703125,
+              "moves": 28
+            },
+            "warmup": {
+              "distance": 4.88626098632812,
+              "tail_speed": 10.1762445736676,
+              "moves": 13
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 32.1274108886719,
+              "tail_speed": 15.5126143842936,
+              "moves": 5
+            },
+            "settle": {
+              "distance": 0.0661773681640625,
+              "tail_speed": 0.224219285417348,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 2.6239013671875,
+              "tail_speed": 0.0001220703125,
+              "moves": 28
+            },
+            "warmup": {
+              "distance": 4.88626098632812,
+              "tail_speed": 10.1762445736676,
+              "moves": 13
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 27.3560791015625,
+              "tail_speed": 16.6007084697485,
+              "moves": 51
+            },
+            "settle": {
+              "distance": 0.30218505859375,
+              "tail_speed": 0.233821053407155,
+              "moves": 44
+            },
+            "stop": {
+              "distance": 2.59454345703125,
+              "tail_speed": 0.12658832926536,
+              "moves": 19
+            },
+            "warmup": {
+              "distance": 0.807449340820312,
+              "tail_speed": 1.6540101505816,
+              "moves": 7
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 32.1274108886719,
+              "tail_speed": 15.5126143842936,
+              "moves": 5
+            },
+            "settle": {
+              "distance": 0.0661773681640625,
+              "tail_speed": 0.224219285417348,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 2.6239013671875,
+              "tail_speed": 0.0001220703125,
+              "moves": 28
+            },
+            "warmup": {
+              "distance": 4.88626098632812,
+              "tail_speed": 10.1762445736676,
+              "moves": 13
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 28.1359100341797,
+              "tail_speed": 13.6889457702637,
+              "moves": 190
+            },
+            "settle": {
+              "distance": -0.131179809570312,
+              "tail_speed": 0.0375230124336667,
+              "moves": 96
+            },
+            "stop": {
+              "distance": -0.291976928710938,
+              "tail_speed": 0.0193698193324963,
+              "moves": 79
+            },
+            "warmup": {
+              "distance": 3.47969055175781,
+              "tail_speed": 7.27431099489331,
+              "moves": 0
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 34.857666015625,
+              "tail_speed": 23.0955200195312,
+              "moves": 0
+            },
+            "settle": {
+              "distance": 0.0,
+              "tail_speed": 3.0517578125e-05,
+              "moves": 0
+            },
+            "stop": {
+              "distance": 32.36328125,
+              "tail_speed": 0.00128173828125,
+              "moves": 0
+            },
+            "warmup": {
+              "distance": 1.523681640625,
+              "tail_speed": 3.04736706241965,
+              "moves": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "decision": "Rejected: preslip violates established grade stop criteria",
+      "receipt_sha256": "5b89dda33484baeb11fe27c71d9aa76dffbc5efca24aa3c67b87bb8a46cf6c24",
+      "checks": 129,
+      "steps": 10326,
+      "failures": [
+        "grade_transport mass 6 friction 0.28 brake 440 neutral descent then finite braking settles",
+        "grade_transport mass 12 friction 0.90 brake 440 neutral descent then finite braking settles",
+        "grade_transport mass 12 friction 0.28 brake 440 neutral descent then finite braking settles"
+      ],
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "c2e91a31bc1196ccf68e89de709c57e1c254ed1c2e89f730d405b8b70344510b",
+        "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c45eaede3d8d2fc156f7517416f9e7c49bdf01bce3449c82945c5468ad868799",
+        "track_lab/models/raycast_track.gd": "f6a771345d4deab1c45c7ded9f2f377f3c8a23d4c19bc8d4b66a474ed5b14093"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [
+        {
+          "case": "matched_full_grade",
+          "mass": 6.0,
+          "friction": 0.9,
+          "controller": "legacy_endpoint",
+          "phases": {
+            "descent": {
+              "distance": 14.5080089569092,
+              "tail_speed": 3.70797833601634,
+              "tail_absolute_speed": 3.7079786658287
+            },
+            "final_stop": {
+              "distance": 14.5458641052246,
+              "tail_speed": 0.036978344041078,
+              "tail_absolute_speed": 0.0394567143822011
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3939800262451,
+              "tail_speed": 20.8847342650096,
+              "tail_absolute_speed": 20.884735472997
+            },
+            "settle": {
+              "distance": 4.2474889755249,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": 0.311844915151596,
+              "tail_speed": -0.00267070041930613,
+              "tail_absolute_speed": 0.00272201115925175
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 12.0,
+          "friction": 0.9,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84438419342041,
+              "tail_speed": 2.26459619204203,
+              "tail_absolute_speed": 2.26459643046061
+            },
+            "final_stop": {
+              "distance": 53.6850852966309,
+              "tail_speed": 12.5425749937693,
+              "tail_absolute_speed": 12.5425755659739
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3944911956787,
+              "tail_speed": 20.8849984327952,
+              "tail_absolute_speed": 20.8849996089935
+            },
+            "settle": {
+              "distance": 11.8795709609985,
+              "tail_speed": -0.000188269957167601,
+              "tail_absolute_speed": 0.000518059242555561
+            },
+            "stop": {
+              "distance": 0.761670410633087,
+              "tail_speed": -2.42929130763514e-05,
+              "tail_absolute_speed": 0.00403251045014864
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 6.0,
+          "friction": 0.9,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84428977966309,
+              "tail_speed": 2.26462655862172,
+              "tail_absolute_speed": 2.2646267970403
+            },
+            "final_stop": {
+              "distance": 4.55667543411255,
+              "tail_speed": -0.0369646791252308,
+              "tail_absolute_speed": 0.0423245660398
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3974094390869,
+              "tail_speed": 20.8863747914632,
+              "tail_absolute_speed": 20.886376063029
+            },
+            "settle": {
+              "distance": 3.55441403388977,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": -0.0314562655985355,
+              "tail_speed": -0.00270713969172599,
+              "tail_absolute_speed": 0.0040032529796008
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 6.0,
+          "friction": 0.28,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84425926208496,
+              "tail_speed": 2.26459619204203,
+              "tail_absolute_speed": 2.26459643046061
+            },
+            "final_stop": {
+              "distance": 10.9653272628784,
+              "tail_speed": 0.0296039313776419,
+              "tail_absolute_speed": 0.0670950554000835
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3977470397949,
+              "tail_speed": 20.8864682038625,
+              "tail_absolute_speed": 20.8864693641663
+            },
+            "settle": {
+              "distance": 3.56263279914856,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": 0.00629945239052176,
+              "tail_speed": -0.00270713968008446,
+              "tail_absolute_speed": 0.00394547025789507
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 12.0,
+          "friction": 0.9,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84425926208496,
+              "tail_speed": 2.26462655862172,
+              "tail_absolute_speed": 2.2646267970403
+            },
+            "final_stop": {
+              "distance": 14.4608869552612,
+              "tail_speed": 0.0772271184134297,
+              "tail_absolute_speed": 0.0935948796871041
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3978385925293,
+              "tail_speed": 20.8865304152171,
+              "tail_absolute_speed": 20.88653160731
+            },
+            "settle": {
+              "distance": 3.83654403686523,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": 0.0321228019893169,
+              "tail_speed": -0.00277090853984798,
+              "tail_absolute_speed": 0.00402029286778998
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 12.0,
+          "friction": 0.28,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84425926208496,
+              "tail_speed": 2.26462655862172,
+              "tail_absolute_speed": 2.2646267970403
+            },
+            "final_stop": {
+              "distance": 14.4608869552612,
+              "tail_speed": 0.0772271184134297,
+              "tail_absolute_speed": 0.0935948796871041
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3978385925293,
+              "tail_speed": 20.8865304152171,
+              "tail_absolute_speed": 20.88653160731
+            },
+            "settle": {
+              "distance": 3.83654403686523,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": 0.0321228019893169,
+              "tail_speed": -0.00277090853984798,
+              "tail_absolute_speed": 0.00402029286778998
+            }
+          }
+        }
+      ]
+    },
+    {
+      "decision": "Rejected: low-speed preslip capture",
+      "receipt_sha256": "e268796172b10df135845c9915f83251f361ff001fda7e23bd2a0113a32a4989",
+      "checks": 151,
+      "steps": 5580,
+      "failures": [
+        "thin_packed_earth real completed-pose stopping window",
+        "thin_raw_clay real completed-pose stopping window",
+        "packed_snow real completed-pose stopping window",
+        "thin_rammed_earth real completed-pose stopping window"
+      ],
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "c2e91a31bc1196ccf68e89de709c57e1c254ed1c2e89f730d405b8b70344510b",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "d22690e054f2e281e7696d168d9fcba0df1864fbf5d6252db561b817f9a492aa",
+        "track_lab/models/raycast_track.gd": "1f6c56ef663af80ddf8fe7f675a0697d24b4d2e4bded71ad101f079876dc6e91"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 37.2832946777344,
+              "tail_speed": 20.1460951119661,
+              "moves": 8
+            },
+            "settle": {
+              "distance": 0.051239013671875,
+              "tail_speed": 0.21734698821092,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 1.3446044921875,
+              "tail_speed": 0.198518519056961,
+              "moves": 26
+            },
+            "warmup": {
+              "distance": 4.498779296875,
+              "tail_speed": 9.69764121621847,
+              "moves": 15
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 37.2832946777344,
+              "tail_speed": 20.1460951119661,
+              "moves": 8
+            },
+            "settle": {
+              "distance": 0.051239013671875,
+              "tail_speed": 0.21734698821092,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 1.3446044921875,
+              "tail_speed": 0.198518519056961,
+              "moves": 26
+            },
+            "warmup": {
+              "distance": 4.498779296875,
+              "tail_speed": 9.69764121621847,
+              "moves": 15
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 29.5850524902344,
+              "tail_speed": 16.1718454286456,
+              "moves": 84
+            },
+            "settle": {
+              "distance": 0.2244873046875,
+              "tail_speed": 0.185828228168248,
+              "moves": 44
+            },
+            "stop": {
+              "distance": 0.863021850585938,
+              "tail_speed": 0.209059108048677,
+              "moves": 58
+            },
+            "warmup": {
+              "distance": 2.83204650878906,
+              "tail_speed": 5.97589199896902,
+              "moves": 13
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 37.2832946777344,
+              "tail_speed": 20.1460951119661,
+              "moves": 8
+            },
+            "settle": {
+              "distance": 0.051239013671875,
+              "tail_speed": 0.21734698821092,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 1.3446044921875,
+              "tail_speed": 0.198518519056961,
+              "moves": 26
+            },
+            "warmup": {
+              "distance": 4.498779296875,
+              "tail_speed": 9.69764121621847,
+              "moves": 15
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 32.658203125,
+              "tail_speed": 15.9602364599705,
+              "moves": 249
+            },
+            "settle": {
+              "distance": 0.0776214599609375,
+              "tail_speed": 0.0557334186814842,
+              "moves": 90
+            },
+            "stop": {
+              "distance": 0.29083251953125,
+              "tail_speed": 0.025881261779432,
+              "moves": 98
+            },
+            "warmup": {
+              "distance": 3.71128845214844,
+              "tail_speed": 7.96289995033294,
+              "moves": 0
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 34.857666015625,
+              "tail_speed": 23.0955200195312,
+              "moves": 0
+            },
+            "settle": {
+              "distance": 0.0,
+              "tail_speed": 3.0517578125e-05,
+              "moves": 0
+            },
+            "stop": {
+              "distance": 32.36328125,
+              "tail_speed": 0.00128173828125,
+              "moves": 0
+            },
+            "warmup": {
+              "distance": 1.523681640625,
+              "tail_speed": 3.04736706241965,
+              "moves": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "decision": "Rejected: critical heave damping alone",
+      "receipt_sha256": "629c4da135323f56eda43bc54e4ebee32fc2c6b2bfafe9b46530a3edd41ee636",
+      "checks": 151,
+      "steps": 5580,
+      "failures": [
+        "thin_packed_earth real completed-pose stopping window",
+        "thin_raw_clay real completed-pose stopping window",
+        "packed_snow real completed-pose stopping window",
+        "thin_rammed_earth real completed-pose stopping window"
+      ],
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "c2e91a31bc1196ccf68e89de709c57e1c254ed1c2e89f730d405b8b70344510b",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "d22690e054f2e281e7696d168d9fcba0df1864fbf5d6252db561b817f9a492aa",
+        "track_lab/models/raycast_track.gd": "51cafeb083e76bc0bd9d70e47ef03d0ac9342e48a2f6dfda0052010e26acc8d8"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 29.4002227783203,
+              "tail_speed": 14.7260833270848,
+              "moves": 35
+            },
+            "settle": {
+              "distance": 0.0326080322265625,
+              "tail_speed": 0.212295340024866,
+              "moves": 43
+            },
+            "stop": {
+              "distance": -1.08563232421875,
+              "tail_speed": 0.647405774565414,
+              "moves": 21
+            },
+            "warmup": {
+              "distance": 4.48886108398438,
+              "tail_speed": 9.64015432307497,
+              "moves": 13
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 29.4002227783203,
+              "tail_speed": 14.7260833270848,
+              "moves": 35
+            },
+            "settle": {
+              "distance": 0.0326080322265625,
+              "tail_speed": 0.212295340024866,
+              "moves": 43
+            },
+            "stop": {
+              "distance": -1.08563232421875,
+              "tail_speed": 0.647405774565414,
+              "moves": 21
+            },
+            "warmup": {
+              "distance": 4.48886108398438,
+              "tail_speed": 9.64015432307497,
+              "moves": 13
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 21.7452087402344,
+              "tail_speed": 9.16273775883019,
+              "moves": 61
+            },
+            "settle": {
+              "distance": 0.114166259765625,
+              "tail_speed": 0.158825046019047,
+              "moves": 44
+            },
+            "stop": {
+              "distance": 1.54574584960938,
+              "tail_speed": 0.227668772349716,
+              "moves": 24
+            },
+            "warmup": {
+              "distance": 2.10810852050781,
+              "tail_speed": 4.32079667877406,
+              "moves": 14
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 29.4002227783203,
+              "tail_speed": 14.7260833270848,
+              "moves": 35
+            },
+            "settle": {
+              "distance": 0.0326080322265625,
+              "tail_speed": 0.212295340024866,
+              "moves": 43
+            },
+            "stop": {
+              "distance": -1.08563232421875,
+              "tail_speed": 0.647405774565414,
+              "moves": 21
+            },
+            "warmup": {
+              "distance": 4.48886108398438,
+              "tail_speed": 9.64015432307497,
+              "moves": 13
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 35.5220947265625,
+              "tail_speed": 17.6775742173195,
+              "moves": 282
+            },
+            "settle": {
+              "distance": -0.24871826171875,
+              "tail_speed": 0.0393557288552984,
+              "moves": 90
+            },
+            "stop": {
+              "distance": 0.380966186523438,
+              "tail_speed": 0.0564056575094583,
+              "moves": 101
+            },
+            "warmup": {
+              "distance": 4.210205078125,
+              "tail_speed": 8.76350790914148,
+              "moves": 0
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 34.8577270507812,
+              "tail_speed": 23.0955810546875,
+              "moves": 0
+            },
+            "settle": {
+              "distance": 0.0,
+              "tail_speed": 3.0517578125e-05,
+              "moves": 0
+            },
+            "stop": {
+              "distance": 32.3914794921875,
+              "tail_speed": 6.103515625e-05,
+              "moves": 0
+            },
+            "warmup": {
+              "distance": 1.523681640625,
+              "tail_speed": 3.04736706241965,
+              "moves": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "decision": "Candidate: adjacent-column support height, original controls and gains",
+      "receipt_sha256": "7b7cee801cc94a08239709d9c78d2d360f8c86456f00e761b088b3ea84959496",
+      "checks": 151,
+      "steps": 5580,
+      "failures": [],
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "18dee152c587da93245248a9921224350fdf06331fd9ac800ef582827fad9af1",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "b9bffa4c9785014d011149ee2d08c562c800bbb22da2cd5a75b093cd538a2a0d",
+        "track_lab/models/raycast_track.gd": "81b907236cbab8914a96c3c4110f4a24767a320915f5a741d568ef3b59bf6caa"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 33.3850708007812,
+              "tail_speed": 16.3976136147976,
+              "moves": 5
+            },
+            "settle": {
+              "distance": 0.0600433349609375,
+              "tail_speed": 0.223977087414823,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 3.27027893066406,
+              "tail_speed": 0.067554294175352,
+              "moves": 32
+            },
+            "warmup": {
+              "distance": 4.91426086425781,
+              "tail_speed": 10.2807641131803,
+              "moves": 16
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 33.3850708007812,
+              "tail_speed": 16.3976136147976,
+              "moves": 5
+            },
+            "settle": {
+              "distance": 0.0600433349609375,
+              "tail_speed": 0.223977087414823,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 3.27027893066406,
+              "tail_speed": 0.067554294175352,
+              "moves": 32
+            },
+            "warmup": {
+              "distance": 4.91426086425781,
+              "tail_speed": 10.2807641131803,
+              "moves": 16
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 28.3093109130859,
+              "tail_speed": 14.9877892360091,
+              "moves": 97
+            },
+            "settle": {
+              "distance": 0.11328125,
+              "tail_speed": 0.112032708289917,
+              "moves": 44
+            },
+            "stop": {
+              "distance": -1.97581481933594,
+              "tail_speed": 0.0639602404553443,
+              "moves": 31
+            },
+            "warmup": {
+              "distance": 2.15213012695312,
+              "tail_speed": 4.37261771317571,
+              "moves": 14
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 33.3850708007812,
+              "tail_speed": 16.3976136147976,
+              "moves": 5
+            },
+            "settle": {
+              "distance": 0.0600433349609375,
+              "tail_speed": 0.223977087414823,
+              "moves": 43
+            },
+            "stop": {
+              "distance": 3.27027893066406,
+              "tail_speed": 0.067554294175352,
+              "moves": 32
+            },
+            "warmup": {
+              "distance": 4.91426086425781,
+              "tail_speed": 10.2807641131803,
+              "moves": 16
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 36.9564208984375,
+              "tail_speed": 18.796432197094,
+              "moves": 278
+            },
+            "settle": {
+              "distance": -0.16253662109375,
+              "tail_speed": 0.15481746950536,
+              "moves": 87
+            },
+            "stop": {
+              "distance": 0.696197509765625,
+              "tail_speed": 0.068917675409466,
+              "moves": 109
+            },
+            "warmup": {
+              "distance": 3.42648315429688,
+              "tail_speed": 7.19024505652487,
+              "moves": 1
+            }
+          }
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "mass": null,
+          "friction": null,
+          "controller": null,
+          "phases": {
+            "drive": {
+              "distance": 34.8575439453125,
+              "tail_speed": 23.0953979492188,
+              "moves": 0
+            },
+            "settle": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "moves": 0
+            },
+            "stop": {
+              "distance": 32.3906860351562,
+              "tail_speed": 0.002716064453125,
+              "moves": 0
+            },
+            "warmup": {
+              "distance": 1.5235595703125,
+              "tail_speed": 3.04712306335568,
+              "moves": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "decision": "Candidate: established controller regression",
+      "receipt_sha256": "3cbae6341b06519c9bc2e51b019ce1ce88d373dea7cf087750a1cc8223c8aebe",
+      "checks": 129,
+      "steps": 10326,
+      "failures": [],
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "18dee152c587da93245248a9921224350fdf06331fd9ac800ef582827fad9af1",
+        "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c45eaede3d8d2fc156f7517416f9e7c49bdf01bce3449c82945c5468ad868799",
+        "track_lab/models/raycast_track.gd": "81b907236cbab8914a96c3c4110f4a24767a320915f5a741d568ef3b59bf6caa"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [
+        {
+          "case": "matched_full_grade",
+          "mass": 6.0,
+          "friction": 0.9,
+          "controller": "legacy_endpoint",
+          "phases": {
+            "descent": {
+              "distance": 14.5080089569092,
+              "tail_speed": 3.70797833601634,
+              "tail_absolute_speed": 3.7079786658287
+            },
+            "final_stop": {
+              "distance": 14.5458641052246,
+              "tail_speed": 0.036978344041078,
+              "tail_absolute_speed": 0.0394567143822011
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3939800262451,
+              "tail_speed": 20.8847342650096,
+              "tail_absolute_speed": 20.884735472997
+            },
+            "settle": {
+              "distance": 4.2474889755249,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": 0.311844915151596,
+              "tail_speed": -0.00267070041930613,
+              "tail_absolute_speed": 0.00272201115925175
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 12.0,
+          "friction": 0.9,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84435272216797,
+              "tail_speed": 2.26459619204203,
+              "tail_absolute_speed": 2.26459643046061
+            },
+            "final_stop": {
+              "distance": 53.6839904785156,
+              "tail_speed": 12.5422963619232,
+              "tail_absolute_speed": 12.5422969818115
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3934955596924,
+              "tail_speed": 20.8845854123433,
+              "tail_absolute_speed": 20.88458665212
+            },
+            "settle": {
+              "distance": 11.8850317001343,
+              "tail_speed": -0.000772817799709931,
+              "tail_absolute_speed": 0.000817888231055501
+            },
+            "stop": {
+              "distance": 0.766823530197144,
+              "tail_speed": 9.41349620309969e-05,
+              "tail_absolute_speed": 0.00257801484743444
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 6.0,
+          "friction": 0.9,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84432220458984,
+              "tail_speed": 2.26459619204203,
+              "tail_absolute_speed": 2.26459643046061
+            },
+            "final_stop": {
+              "distance": 4.82509803771973,
+              "tail_speed": -0.0135038141782085,
+              "tail_absolute_speed": 0.0152072120157148
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3942699432373,
+              "tail_speed": 20.8848663489024,
+              "tail_absolute_speed": 20.8848675409953
+            },
+            "settle": {
+              "distance": 4.00446128845215,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": 0.0911363288760185,
+              "tail_speed": -0.00190699245249561,
+              "tail_absolute_speed": 0.00196336943481583
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 6.0,
+          "friction": 0.28,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84432220458984,
+              "tail_speed": 2.26459619204203,
+              "tail_absolute_speed": 2.26459643046061
+            },
+            "final_stop": {
+              "distance": 11.0416650772095,
+              "tail_speed": 0.0256381167215295,
+              "tail_absolute_speed": 0.0389119103405392
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3944549560547,
+              "tail_speed": 20.8849923451742,
+              "tail_absolute_speed": 20.8849936008453
+            },
+            "settle": {
+              "distance": 4.02577686309814,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": 0.102912314236164,
+              "tail_speed": -0.00193735857440818,
+              "tail_absolute_speed": 0.00200554368590626
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 12.0,
+          "friction": 0.9,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84432220458984,
+              "tail_speed": 2.26459619204203,
+              "tail_absolute_speed": 2.26459643046061
+            },
+            "final_stop": {
+              "distance": 14.5100231170654,
+              "tail_speed": 0.0450101827348893,
+              "tail_absolute_speed": 0.0495477399769394
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3940525054932,
+              "tail_speed": 20.8847744941711,
+              "tail_absolute_speed": 20.8847756703695
+            },
+            "settle": {
+              "distance": 4.09147071838379,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": 0.115304723381996,
+              "tail_speed": -0.00193735857622717,
+              "tail_absolute_speed": 0.0019867267740968
+            }
+          }
+        },
+        {
+          "case": "matched_full_grade",
+          "mass": 12.0,
+          "friction": 0.28,
+          "controller": "grade_transport",
+          "phases": {
+            "descent": {
+              "distance": 8.84432220458984,
+              "tail_speed": 2.26459619204203,
+              "tail_absolute_speed": 2.26459643046061
+            },
+            "final_stop": {
+              "distance": 14.5100231170654,
+              "tail_speed": 0.0450101827348893,
+              "tail_absolute_speed": 0.0495477399769394
+            },
+            "hold": {
+              "distance": 0.0,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "release": {
+              "distance": 28.3940525054932,
+              "tail_speed": 20.8847744941711,
+              "tail_absolute_speed": 20.8847756703695
+            },
+            "settle": {
+              "distance": 4.09147071838379,
+              "tail_speed": 0.0,
+              "tail_absolute_speed": 0.0
+            },
+            "stop": {
+              "distance": 0.115304723381996,
+              "tail_speed": -0.00193735857622717,
+              "tail_absolute_speed": 0.0019867267740968
+            }
+          }
+        }
+      ]
+    },
+    {
+      "decision": "Candidate: full ordinary catalogue",
+      "receipt_sha256": "8c9f1d6dcff11e6816398a4448650f0012eba300bdf441040653df7edb67e6ca",
+      "checks": 85,
+      "steps": 8640,
+      "failures": [],
+      "source_files_sha256": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "d9afd79ae693ad653a6a14b11b2269d8ef12cd07e9cbc25502292a4476cfb229",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_catalogue.gd": "75298de7ed0cb4c0b5dd9d52d99500dbbc1308f367bda51090bd30fc9f09226f",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": []
+    },
+    {
+      "decision": "Retained current negative: full-drive departure tips",
+      "receipt_sha256": "b50160fa766a49fc4be71979dbab0a0bb280953d700d8070880ad58aad12f5e3",
+      "checks": 12,
+      "steps": 1384,
+      "failures": [
+        "continuous ordinary Scout traversal reaches the far rocky ridge",
+        "continuous traversal crosses at least thirteen former 256-cell region boundaries",
+        "long route retains bounded sparse soil history and actual conservative displacement",
+        "actual contacts encounter PackedEarth Sand Stone and sandstone bedrock",
+        "successive real terrain recoveries complete and release"
+      ],
+      "source_files_sha256": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+        "scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
+        "scripts/pixeltanks/pixeltanks_metrics.gd": "9a2cc2010e3b0d8ff8e08f0482d91491553d0de2f04b8b0f4e3ee81853df9e32",
+        "scripts/pixeltanks/pixeltanks_persistence.gd": "d2904742b9a73aa5f80e3981158e2bf65ef624d4cffcab6e6c7cda95d1752c53",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "scripts/pixeltanks/pixeltanks_worlds.gd": "db0558ae29816c50c86308a35e8840154ec29b67e64a4582d48c8c80dc8d02cd",
+        "tests/pixeltanks/test_mechanogenesis_journey.gd": "05e176d332bc73703b24007a9bd42e581dd1895729bac1665712e41485f009cd",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [],
+      "arrival": {
+        "furthest_x": 182.405792236328,
+        "position": "(175.7552, 719.0353)",
+        "tick": 1384
+      },
+      "finish": "(175.7552, 719.0353)",
+      "relocated_cells": 98,
+      "recoveries": [],
+      "continuity": {
+        "attempted": false
+      },
+      "maximum_queries": 20,
+      "maximum_pitch": 1.33935916423798
+    },
+    {
+      "decision": "Development positive: owner Precision departure then full Expedition controls",
+      "receipt_sha256": "249957bc8b8673801000ff11e73086a61692be1df0b7309325f1bb6631a5e714",
+      "checks": 26,
+      "steps": 6643,
+      "failures": [],
+      "source_files_sha256": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+        "scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
+        "scripts/pixeltanks/pixeltanks_metrics.gd": "9a2cc2010e3b0d8ff8e08f0482d91491553d0de2f04b8b0f4e3ee81853df9e32",
+        "scripts/pixeltanks/pixeltanks_persistence.gd": "d2904742b9a73aa5f80e3981158e2bf65ef624d4cffcab6e6c7cda95d1752c53",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "scripts/pixeltanks/pixeltanks_worlds.gd": "db0558ae29816c50c86308a35e8840154ec29b67e64a4582d48c8c80dc8d02cd",
+        "tests/pixeltanks/test_mechanogenesis_journey.gd": "05e176d332bc73703b24007a9bd42e581dd1895729bac1665712e41485f009cd",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "observations": [],
+      "arrival": {
+        "furthest_x": 3600.11865234375,
+        "position": "(3600.119, 641.7064)",
+        "tick": 6283
+      },
+      "finish": "(3672.653, 646.9269)",
+      "relocated_cells": 7374,
+      "recoveries": [
+        {
+          "aim": "(1.0, -0.25)",
+          "anchor": "(2900.0, 735.2139)",
+          "finish_position": "(2865.539, 741.147)",
+          "finish_tick": 5062,
+          "initial_length": 118.180931091309,
+          "limits": {
+            "break_force": 18000.0,
+            "damping": 8.0,
+            "max_force": 12000.0,
+            "max_motor_power": 60000.0,
+            "overload_steps": 3,
+            "reel_speed": 16.0,
+            "stiffness": 45.0,
+            "version": 1
+          },
+          "peak_force": 165.264656632594,
+          "peak_motor_power": 2644.2345061215,
+          "released": true,
+          "start_position": "(2779.429, 774.5055)",
+          "start_tick": 4702,
+          "turns": 361
+        },
+        {
+          "aim": "(1.0, -0.25)",
+          "anchor": "(3020.0, 690.064)",
+          "finish_position": "(2985.912, 694.2133)",
+          "finish_tick": 5466,
+          "initial_length": 150.035598754883,
+          "limits": {
+            "break_force": 18000.0,
+            "damping": 8.0,
+            "max_force": 12000.0,
+            "max_motor_power": 60000.0,
+            "overload_steps": 3,
+            "reel_speed": 16.0,
+            "stiffness": 45.0,
+            "version": 1
+          },
+          "peak_force": 123.841733821767,
+          "peak_motor_power": 1981.46774114838,
+          "released": true,
+          "start_position": "(2868.905, 737.2841)",
+          "start_tick": 5214,
+          "turns": 253
+        }
+      ],
+      "continuity": {
+        "attempted": true,
+        "first_step_distance": 0.00681437784805894,
+        "native_bytes": 67232388,
+        "native_equal": true,
+        "position_error": 0.0,
+        "post_frame_position_error": 0.0,
+        "post_frame_velocity_error": 0.0,
+        "restored": true,
+        "resumed_distance": 64.9892578125,
+        "saved_tick": 6463,
+        "soil_bytes": 174848,
+        "soil_equal": true,
+        "velocity_error": 0.0
+      },
+      "maximum_queries": 20,
+      "maximum_pitch": 0.937559008598328
+    }
+  ],
+  "fractional_constructor_positions": [
+    {
+      "variant": "alpha-brake-perturbations",
+      "receipt_sha256": "ad2eaf84fbd6aa5a0540a27154e428f0274a7ac9ec0745ba3c82e45146ab1cb0",
+      "failures": [
+        "snow real completed-pose stopping window",
+        "loaded_sand actual sustained native-bed locomotion",
+        "loaded-Sand residual motion stays bounded; strict settling is independently reported"
+      ],
+      "observations": [
+        {
+          "case": {
+            "constructor_offset": 0.03125,
+            "depth": 2,
+            "material": 56,
+            "name": "earth"
+          },
+          "drive_distance": 34.9860382080078,
+          "stop_distance": 2.78419494628906,
+          "stop_tail_speed": 0.000640869140625
+        },
+        {
+          "case": {
+            "constructor_offset": 0.03125,
+            "depth": 6,
+            "material": 105,
+            "name": "snow"
+          },
+          "drive_distance": 28.6855926513672,
+          "stop_distance": 3.13768005371094,
+          "stop_tail_speed": 0.176514311722713
+        },
+        {
+          "case": {
+            "constructor_offset": 0.03125,
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 42.7482299804688,
+          "stop_distance": 0.181076049804688,
+          "stop_tail_speed": 0.760139214340597
+        },
+        {
+          "case": {
+            "constructor_offset": 0.25,
+            "depth": 2,
+            "material": 56,
+            "name": "earth"
+          },
+          "drive_distance": 42.2608337402344,
+          "stop_distance": 2.56219482421875,
+          "stop_tail_speed": 0.000213623046875
+        },
+        {
+          "case": {
+            "constructor_offset": 0.25,
+            "depth": 6,
+            "material": 105,
+            "name": "snow"
+          },
+          "drive_distance": 22.7356414794922,
+          "stop_distance": 6.42045593261719,
+          "stop_tail_speed": 0.00138599878118839
+        },
+        {
+          "case": {
+            "constructor_offset": 0.25,
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 19.9576110839844,
+          "stop_distance": -3.07029724121094,
+          "stop_tail_speed": 0.123190120284562
+        },
+        {
+          "case": {
+            "constructor_offset": 0.5,
+            "depth": 2,
+            "material": 56,
+            "name": "earth"
+          },
+          "drive_distance": 45.8360900878906,
+          "stop_distance": -0.0811767578125,
+          "stop_tail_speed": 0.0003662109375
+        },
+        {
+          "case": {
+            "constructor_offset": 0.5,
+            "depth": 6,
+            "material": 105,
+            "name": "snow"
+          },
+          "drive_distance": 36.2608795166016,
+          "stop_distance": 2.78642272949219,
+          "stop_tail_speed": 0.00412267825595336
+        },
+        {
+          "case": {
+            "constructor_offset": 0.5,
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 26.1811065673828,
+          "stop_distance": -0.883956909179688,
+          "stop_tail_speed": 0.126161135965958
+        }
+      ]
+    },
+    {
+      "variant": "alpha-brake-critical-perturbations",
+      "receipt_sha256": "841ee95d989258a379414b05b50d5b028b7ea363f8cbb29332435eb1e47652b1",
+      "failures": [
+        "snow actual sustained native-bed locomotion",
+        "earth real completed-pose stopping window"
+      ],
+      "observations": [
+        {
+          "case": {
+            "constructor_offset": 0.03125,
+            "depth": 2,
+            "material": 56,
+            "name": "earth"
+          },
+          "drive_distance": 34.9804840087891,
+          "stop_distance": 2.14271545410156,
+          "stop_tail_speed": 0.0
+        },
+        {
+          "case": {
+            "constructor_offset": 0.03125,
+            "depth": 6,
+            "material": 105,
+            "name": "snow"
+          },
+          "drive_distance": 29.9724578857422,
+          "stop_distance": -2.77000427246094,
+          "stop_tail_speed": 0.000919129455724033
+        },
+        {
+          "case": {
+            "constructor_offset": 0.03125,
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 42.1573486328125,
+          "stop_distance": 0.287139892578125,
+          "stop_tail_speed": 0.0107688788848463
+        },
+        {
+          "case": {
+            "constructor_offset": 0.25,
+            "depth": 2,
+            "material": 56,
+            "name": "earth"
+          },
+          "drive_distance": 41.8280029296875,
+          "stop_distance": -0.272552490234375,
+          "stop_tail_speed": 0.000800661255198065
+        },
+        {
+          "case": {
+            "constructor_offset": 0.25,
+            "depth": 6,
+            "material": 105,
+            "name": "snow"
+          },
+          "drive_distance": 15.8013305664062,
+          "stop_distance": 5.79360961914062,
+          "stop_tail_speed": 0.0148990862508072
+        },
+        {
+          "case": {
+            "constructor_offset": 0.25,
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 31.4581146240234,
+          "stop_distance": -0.822235107421875,
+          "stop_tail_speed": 0.0820306297391653
+        },
+        {
+          "case": {
+            "constructor_offset": 0.5,
+            "depth": 2,
+            "material": 56,
+            "name": "earth"
+          },
+          "drive_distance": 35.2156829833984,
+          "stop_distance": 1.96243286132812,
+          "stop_tail_speed": 0.585008602123708
+        },
+        {
+          "case": {
+            "constructor_offset": 0.5,
+            "depth": 6,
+            "material": 105,
+            "name": "snow"
+          },
+          "drive_distance": 30.0607757568359,
+          "stop_distance": 2.22554016113281,
+          "stop_tail_speed": 0.019718816911336
+        },
+        {
+          "case": {
+            "constructor_offset": 0.5,
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 27.9241027832031,
+          "stop_distance": -1.2493896484375,
+          "stop_tail_speed": 0.0156208803964546
+        }
+      ]
+    },
+    {
+      "variant": "alpha-support-continuity-perturbations",
+      "receipt_sha256": "313b6e70dc41acc82b5af49387161dae682b7203ec1b5d169935d3acc7b17966",
+      "failures": [
+        "earth real completed-pose stopping window",
+        "snow real completed-pose stopping window",
+        "loaded_sand actual sustained native-bed locomotion",
+        "snow actual sustained native-bed locomotion",
+        "snow real completed-pose stopping window"
+      ],
+      "observations": [
+        {
+          "case": {
+            "constructor_offset": 0.03125,
+            "depth": 2,
+            "material": 56,
+            "name": "earth"
+          },
+          "drive_distance": 29.9779815673828,
+          "stop_distance": 2.14166259765625,
+          "stop_tail_speed": 0.599880083464086
+        },
+        {
+          "case": {
+            "constructor_offset": 0.03125,
+            "depth": 6,
+            "material": 105,
+            "name": "snow"
+          },
+          "drive_distance": 27.31591796875,
+          "stop_distance": -1.73930358886719,
+          "stop_tail_speed": 0.188168179476634
+        },
+        {
+          "case": {
+            "constructor_offset": 0.03125,
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 43.1221618652344,
+          "stop_distance": 0.664016723632812,
+          "stop_tail_speed": 0.00931952850805828
+        },
+        {
+          "case": {
+            "constructor_offset": 0.25,
+            "depth": 2,
+            "material": 56,
+            "name": "earth"
+          },
+          "drive_distance": 44.2613067626953,
+          "stop_distance": 0.8848876953125,
+          "stop_tail_speed": 0.004122074416955
+        },
+        {
+          "case": {
+            "constructor_offset": 0.25,
+            "depth": 6,
+            "material": 105,
+            "name": "snow"
+          },
+          "drive_distance": 26.5120391845703,
+          "stop_distance": 2.30998229980469,
+          "stop_tail_speed": 0.104269977658987
+        },
+        {
+          "case": {
+            "constructor_offset": 0.25,
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 19.7453765869141,
+          "stop_distance": -0.762359619140625,
+          "stop_tail_speed": 0.120147257694043
+        },
+        {
+          "case": {
+            "constructor_offset": 0.5,
+            "depth": 2,
+            "material": 56,
+            "name": "earth"
+          },
+          "drive_distance": 45.6340484619141,
+          "stop_distance": 1.28753662109375,
+          "stop_tail_speed": 0.0
+        },
+        {
+          "case": {
+            "constructor_offset": 0.5,
+            "depth": 6,
+            "material": 105,
+            "name": "snow"
+          },
+          "drive_distance": 5.0067138671875,
+          "stop_distance": -0.624771118164062,
+          "stop_tail_speed": 0.332109355833381
+        },
+        {
+          "case": {
+            "constructor_offset": 0.5,
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 23.4602661132812,
+          "stop_distance": -0.150772094726562,
+          "stop_tail_speed": 0.0604889872483909
+        }
+      ]
+    }
+  ],
+  "mechanism_trace": {
+    "receipt_sha256": "c8de0902b45e46189a9f25f54128fadcdbabbfd30f8c233022164cb3195fc9dd",
+    "tail_turns": 100,
+    "native_moves": 0,
+    "station_primary_samples": [
+      [
+        204.8956,
+        367
+      ],
+      [
+        205.0051,
+        366
+      ]
+    ],
+    "spring_jump_approximate": 70,
+    "interpretation": "Actual one-cell point-height switching sustains a vertical/roll limit cycle. Other causes or arbitrary-position robustness are not excluded."
+  },
+  "source_runtime_identity": {
+    "native_sha256": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "base_root_snapshot": "ba30caa8ef3dabe0792f20afed63d0058f63e6b2",
+    "scope": "Current root dependency snapshot with this specialist correction; source files are explicitly hashed. Hosted tests and owner physical acceptance remain separate."
+  },
+  "superseded_geometry_only_qualification": [
+    {
+      "specimen": "native_beds",
+      "receipt_sha256": "f9eb9fecc2ae3f751ccf934b5f4b33be3a69ed8585a7cab61874f7ddcc028ce1",
+      "checks": 151,
+      "failures": [],
+      "steps": 5580,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "b9bffa4c9785014d011149ee2d08c562c800bbb22da2cd5a75b093cd538a2a0d",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "stopping": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "drive_distance": 33.3850708007812,
+          "stop_tail_2d_speed": 0.067554294175352,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "drive_distance": 33.3850708007812,
+          "stop_tail_2d_speed": 0.067554294175352,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "drive_distance": 28.3093109130859,
+          "stop_tail_2d_speed": 0.0639602404553443,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "drive_distance": 33.3850708007812,
+          "stop_tail_2d_speed": 0.067554294175352,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 36.9564208984375,
+          "stop_tail_2d_speed": 0.068917675409466,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "drive_distance": 34.8575439453125,
+          "stop_tail_2d_speed": 0.002716064453125,
+          "strict_stop_passed": true
+        }
+      ]
+    },
+    {
+      "specimen": "controller_regression",
+      "receipt_sha256": "920757ed1753f1c89d54ef98159a14e2b0e67f1106cbd7b66af4858527b42e4b",
+      "checks": 129,
+      "failures": [],
+      "steps": 10326,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c45eaede3d8d2fc156f7517416f9e7c49bdf01bce3449c82945c5468ad868799",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      }
+    },
+    {
+      "specimen": "matched_surface_routes",
+      "receipt_sha256": "c69927d19d198682c6933064edb38b0729309252965df22877423a77cae04cc7",
+      "checks": 75,
+      "failures": [],
+      "steps": 6870,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "d9afd79ae693ad653a6a14b11b2269d8ef12cd07e9cbc25502292a4476cfb229",
+        "scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_surface_frames.gd": "894a927551fe780e2e42741963dc196290f90a21ad5f117cc551211e93330c8a",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "routes": [
+        {
+          "case": "cell_corner_negative",
+          "conservative": true,
+          "controls": "90 braked turns;25% Precision through x300 then full drive; Pump x320..500",
+          "finish": "(161.2402, 727.0595)",
+          "fitted_frames": 0,
+          "maximum_examined": 16497,
+          "maximum_queries": 4,
+          "maximum_x": 161.653518676758,
+          "moved": 51,
+          "original_full_drive_envelope_passed": false,
+          "peak_pitch": 0.131158739328384,
+          "ticks": 2490
+        },
+        {
+          "case": "finite_footprint",
+          "conservative": true,
+          "controls": "90 braked turns;25% Precision through x300 then full drive; Pump x320..500",
+          "finish": "(1397.252, 601.7311)",
+          "fitted_frames": 5818,
+          "maximum_examined": 16491,
+          "maximum_queries": 20,
+          "maximum_x": 1397.25219726562,
+          "moved": 1248,
+          "original_full_drive_envelope_passed": true,
+          "peak_pitch": 0.506457328796387,
+          "ticks": 2490
+        },
+        {
+          "case": "full_drive_departure_observation",
+          "conservative": true,
+          "controls": "90 braked turns;full drive;Pump x320..500; retained departure observation",
+          "finish": "(175.7101, 719.0696)",
+          "fitted_frames": 605,
+          "maximum_examined": 16491,
+          "maximum_queries": 20,
+          "maximum_x": 182.405792236328,
+          "moved": 98,
+          "original_full_drive_envelope_passed": false,
+          "peak_pitch": 1.33935916423798,
+          "ticks": 1890
+        }
+      ]
+    },
+    {
+      "specimen": "extensive_journey",
+      "receipt_sha256": "acfb635414e02c598e67dd6612f4a2a13aaf8032720be66cc39faef7cccb2d47",
+      "checks": 26,
+      "failures": [],
+      "steps": 6643,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+        "scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
+        "scripts/pixeltanks/pixeltanks_metrics.gd": "9a2cc2010e3b0d8ff8e08f0482d91491553d0de2f04b8b0f4e3ee81853df9e32",
+        "scripts/pixeltanks/pixeltanks_persistence.gd": "d2904742b9a73aa5f80e3981158e2bf65ef624d4cffcab6e6c7cda95d1752c53",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "scripts/pixeltanks/pixeltanks_worlds.gd": "db0558ae29816c50c86308a35e8840154ec29b67e64a4582d48c8c80dc8d02cd",
+        "tests/pixeltanks/test_mechanogenesis_journey.gd": "271d98c135372618401805263f8043ab753d3967bdc1c72e7882b3991ec94623",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "arrival": {
+        "furthest_x": 3600.11865234375,
+        "position": "(3600.119, 641.7064)",
+        "tick": 6283
+      },
+      "finish": "(3672.653, 646.9269)",
+      "relocated_cells": 7374,
+      "maximum_queries": 20,
+      "maximum_examined": 16491,
+      "maximum_pitch": 0.937559008598328,
+      "recoveries": [
+        {
+          "aim": "(1.0, -0.25)",
+          "anchor": "(2900.0, 735.2139)",
+          "finish_position": "(2865.539, 741.147)",
+          "finish_tick": 5062,
+          "initial_length": 118.180931091309,
+          "limits": {
+            "break_force": 18000.0,
+            "damping": 8.0,
+            "max_force": 12000.0,
+            "max_motor_power": 60000.0,
+            "overload_steps": 3,
+            "reel_speed": 16.0,
+            "stiffness": 45.0,
+            "version": 1
+          },
+          "peak_force": 165.264656632594,
+          "peak_motor_power": 2644.2345061215,
+          "released": true,
+          "start_position": "(2779.429, 774.5055)",
+          "start_tick": 4702,
+          "turns": 361
+        },
+        {
+          "aim": "(1.0, -0.25)",
+          "anchor": "(3020.0, 690.064)",
+          "finish_position": "(2985.912, 694.2133)",
+          "finish_tick": 5466,
+          "initial_length": 150.035598754883,
+          "limits": {
+            "break_force": 18000.0,
+            "damping": 8.0,
+            "max_force": 12000.0,
+            "max_motor_power": 60000.0,
+            "overload_steps": 3,
+            "reel_speed": 16.0,
+            "stiffness": 45.0,
+            "version": 1
+          },
+          "peak_force": 123.841733821767,
+          "peak_motor_power": 1981.46774114838,
+          "released": true,
+          "start_position": "(2868.905, 737.2841)",
+          "start_tick": 5214,
+          "turns": 253
+        }
+      ],
+      "continuity": {
+        "attempted": true,
+        "first_step_distance": 0.00681437784805894,
+        "native_bytes": 67232388,
+        "native_equal": true,
+        "position_error": 0.0,
+        "post_frame_position_error": 0.0,
+        "post_frame_velocity_error": 0.0,
+        "restored": true,
+        "resumed_distance": 64.9892578125,
+        "saved_tick": 6463,
+        "soil_bytes": 174848,
+        "soil_equal": true,
+        "velocity_error": 0.0
+      },
+      "source_stable": true
+    },
+    {
+      "specimen": "catalogue",
+      "receipt_sha256": "8c9f1d6dcff11e6816398a4448650f0012eba300bdf441040653df7edb67e6ca",
+      "checks": 85,
+      "failures": [],
+      "steps": 8640,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "d9afd79ae693ad653a6a14b11b2269d8ef12cd07e9cbc25502292a4476cfb229",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "0d0f20a0dd3b8975cb4dc37be558785376e3f6b56f1e9e40112f4019254e7ebf",
+        "tests/pixeltanks/test_mechanogenesis_catalogue.gd": "75298de7ed0cb4c0b5dd9d52d99500dbbc1308f367bda51090bd30fc9f09226f",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "source_stable": true,
+      "all_scene_owners_retired": true
+    }
+  ],
+  "principal_review": {
+    "rejected_premise": "Precision departure replaced the existing mandatory full-demand route assertion in the geometry-only candidate. This was rejected as weakening qualification despite a real Precision-controlled route.",
+    "required_correction": "Restore original1890turns, greater-than1150progress, below0.9pitch and full-demand journey inputs. Existing Scout drive_slew changes92to46, with unchanged controller gain, torque, power, friction, spring and damping limits.",
+    "independent_root_profile_commit": "5dc6606ca",
+    "profile_change": "One-second full-speed target demand rise instead of half-second; semantic drive-target continuity already exists."
+  },
+  "final_local_qualification": [
+    {
+      "specimen": "native_beds",
+      "receipt_sha256": "c449d97190d2c7e69a0b86e7936d40acdfaebc673f710c5156f34264caccd6d7",
+      "checks": 151,
+      "failures": [],
+      "steps": 5580,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "d2417932ef90b7c7eeb08d9d6800b16ff5b81d79d338a4a9fb2a2683baa18e0b",
+        "tests/pixeltanks/test_mechanogenesis_soil_mobility.gd": "b9bffa4c9785014d011149ee2d08c562c800bbb22da2cd5a75b093cd538a2a0d",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "stopping": [
+        {
+          "case": {
+            "depth": 2,
+            "material": 56,
+            "name": "thin_packed_earth"
+          },
+          "drive_distance": 35.6786193847656,
+          "stop_tail_2d_speed": 0.0264611997117754,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 103,
+            "name": "thin_raw_clay"
+          },
+          "drive_distance": 35.6786193847656,
+          "stop_tail_2d_speed": 0.0264611997117754,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 6,
+            "material": 105,
+            "name": "packed_snow"
+          },
+          "drive_distance": 26.4484100341797,
+          "stop_tail_2d_speed": 0.0876780598191544,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 2,
+            "material": 109,
+            "name": "thin_rammed_earth"
+          },
+          "drive_distance": 35.6786193847656,
+          "stop_tail_2d_speed": 0.0264611997117754,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 12,
+            "material": 2,
+            "name": "loaded_sand",
+            "settled_stop_expected": false,
+            "stock": 2.0
+          },
+          "drive_distance": 35.7062072753906,
+          "stop_tail_2d_speed": 0.072197654255433,
+          "strict_stop_passed": true
+        },
+        {
+          "case": {
+            "depth": 8,
+            "material": 9,
+            "name": "rigid_ice"
+          },
+          "drive_distance": 34.8217163085938,
+          "stop_tail_2d_speed": 0.00275378625519807,
+          "strict_stop_passed": true
+        }
+      ]
+    },
+    {
+      "specimen": "controller_regression",
+      "receipt_sha256": "920757ed1753f1c89d54ef98159a14e2b0e67f1106cbd7b66af4858527b42e4b",
+      "checks": 129,
+      "failures": [],
+      "steps": 10326,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c45eaede3d8d2fc156f7517416f9e7c49bdf01bce3449c82945c5468ad868799",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      }
+    },
+    {
+      "specimen": "loaded_obstacle_impact",
+      "receipt_sha256": "66024a9d005b3144eb29e622bfe0b036183b4493735b9f9f167b8903a9fb6f14",
+      "checks": 89,
+      "failures": [],
+      "steps": 11700,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c45eaede3d8d2fc156f7517416f9e7c49bdf01bce3449c82945c5468ad868799",
+        "tests/pixeltanks/test_mechanogenesis_traversal.gd": "9096a5a610a583715ebfee4e0ae58f86441a833383e1eb2c8f0b14f9322d9551",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      }
+    },
+    {
+      "specimen": "original_full_d_surface",
+      "receipt_sha256": "f41966cb64f6f799fc43522fd57655efd328b5188be27c03ae086e7c0ee06672",
+      "checks": 71,
+      "failures": [],
+      "steps": 3780,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "d9afd79ae693ad653a6a14b11b2269d8ef12cd07e9cbc25502292a4476cfb229",
+        "scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "d2417932ef90b7c7eeb08d9d6800b16ff5b81d79d338a4a9fb2a2683baa18e0b",
+        "tests/pixeltanks/test_mechanogenesis_surface_frames.gd": "b774da22cc4f22cb5a2aabb773a407ee5190c7a3d16455fd452dfbce53d59afe",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "routes": [
+        {
+          "case": "cell_corner_negative",
+          "conservative": true,
+          "controls": "90 braked turns;full drive;Pump x320..500; one-second finite Scout demand ramp; no paint or teleport",
+          "finish": "(161.2337, 726.7684)",
+          "fitted_frames": 0,
+          "maximum_examined": 16497,
+          "maximum_queries": 4,
+          "maximum_x": 161.734512329102,
+          "moved": 50,
+          "peak_pitch": 0.111225314438343,
+          "ticks": 1890
+        },
+        {
+          "case": "finite_footprint",
+          "conservative": true,
+          "controls": "90 braked turns;full drive;Pump x320..500; one-second finite Scout demand ramp; no paint or teleport",
+          "finish": "(1387.674, 600.545)",
+          "fitted_frames": 4517,
+          "maximum_examined": 16491,
+          "maximum_queries": 20,
+          "maximum_x": 1387.67419433594,
+          "moved": 545,
+          "peak_pitch": 0.705242037773132,
+          "ticks": 1890
+        }
+      ]
+    },
+    {
+      "specimen": "original_full_d_journey",
+      "receipt_sha256": "74699eec4fe535f4bc17f7dd7ea67f238c8e25a0352a73340917d9b4de88ea38",
+      "checks": 26,
+      "failures": [],
+      "steps": 6163,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+        "scripts/pixeltanks/pixeltanks_expedition.gd": "83c159710147e420559005498d9edcb008f58f6967e25a1e70202ff6d7b46407",
+        "scripts/pixeltanks/pixeltanks_metrics.gd": "9a2cc2010e3b0d8ff8e08f0482d91491553d0de2f04b8b0f4e3ee81853df9e32",
+        "scripts/pixeltanks/pixeltanks_persistence.gd": "d2904742b9a73aa5f80e3981158e2bf65ef624d4cffcab6e6c7cda95d1752c53",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "d2417932ef90b7c7eeb08d9d6800b16ff5b81d79d338a4a9fb2a2683baa18e0b",
+        "scripts/pixeltanks/pixeltanks_worlds.gd": "db0558ae29816c50c86308a35e8840154ec29b67e64a4582d48c8c80dc8d02cd",
+        "tests/pixeltanks/test_mechanogenesis_journey.gd": "404345377758650b10aaec7e7c25bc0b6e4957caa8bc01902721f299477208c2",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "arrival": {
+        "furthest_x": 3600.48364257812,
+        "position": "(3600.484, 641.7218)",
+        "tick": 5803
+      },
+      "finish": "(3670.126, 646.678)",
+      "relocated_cells": 6519,
+      "maximum_queries": 20,
+      "maximum_examined": 16491,
+      "maximum_pitch": 0.88556843996048,
+      "recoveries": [
+        {
+          "aim": "(1.0, -0.25)",
+          "anchor": "(2884.0, 741.707)",
+          "finish_position": "(2849.385, 747.0154)",
+          "finish_tick": 4519,
+          "initial_length": 118.833976745605,
+          "limits": {
+            "break_force": 18000.0,
+            "damping": 8.0,
+            "max_force": 12000.0,
+            "max_motor_power": 60000.0,
+            "overload_steps": 3,
+            "reel_speed": 16.0,
+            "stiffness": 45.0,
+            "version": 1
+          },
+          "peak_force": 128.551773245685,
+          "peak_motor_power": 2056.82837193096,
+          "released": true,
+          "start_position": "(2762.517, 780.9971)",
+          "start_tick": 4157,
+          "turns": 363
+        },
+        {
+          "aim": "(1.0, -0.25)",
+          "anchor": "(2964.0, 711.9136)",
+          "finish_position": "(2930.162, 715.4269)",
+          "finish_tick": 4895,
+          "initial_length": 112.678260803223,
+          "limits": {
+            "break_force": 18000.0,
+            "damping": 8.0,
+            "max_force": 12000.0,
+            "max_motor_power": 60000.0,
+            "overload_steps": 3,
+            "reel_speed": 16.0,
+            "stiffness": 45.0,
+            "version": 1
+          },
+          "peak_force": 215.972681479424,
+          "peak_motor_power": 3455.56290367077,
+          "released": true,
+          "start_position": "(2848.325, 749.6124)",
+          "start_tick": 4663,
+          "turns": 233
+        }
+      ],
+      "continuity": {
+        "attempted": true,
+        "first_step_distance": 0.00459509994834661,
+        "native_bytes": 67232388,
+        "native_equal": true,
+        "position_error": 0.0,
+        "post_frame_position_error": 0.0,
+        "post_frame_velocity_error": 0.0,
+        "restored": true,
+        "resumed_distance": 62.0830078125,
+        "saved_tick": 5983,
+        "soil_bytes": 174848,
+        "soil_equal": true,
+        "velocity_error": 0.0
+      },
+      "source_stable": true
+    },
+    {
+      "specimen": "catalogue",
+      "receipt_sha256": "fa619d5f5d76959cd96187477ba81825e4f23a645e5a4d49e7537d124ed2e484",
+      "checks": 85,
+      "failures": [],
+      "steps": 8640,
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "source_files_sha256": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "scripts/machinery_lab/equipment.gd": "7047a364f8fe935b657cd0ecdc483c4153a77367735409a4580687c4a095c442",
+        "scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+        "scripts/pixeltanks/pixeltanks_articulated_vehicle.gd": "d9afd79ae693ad653a6a14b11b2269d8ef12cd07e9cbc25502292a4476cfb229",
+        "scripts/pixeltanks/pixeltanks_equipment.gd": "c1a156b08fdd4da20c2e0b1f9e0a64a706d6f5da2ecf056eefb9aac9aaf535fa",
+        "scripts/pixeltanks/pixeltanks_runtime.gd": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+        "scripts/pixeltanks/pixeltanks_terrain.gd": "f8410421a16195e2df0b1ba4202ee1097c4cf1eb5d63e149c0207bd6e618af89",
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "f878f3db289ac45ba3f35e397f94a9ddc8f8253b4eb6f4563e0500b5b4e84c1d",
+        "scripts/pixeltanks/pixeltanks_vehicle_definition.gd": "d2417932ef90b7c7eeb08d9d6800b16ff5b81d79d338a4a9fb2a2683baa18e0b",
+        "tests/pixeltanks/test_mechanogenesis_catalogue.gd": "75298de7ed0cb4c0b5dd9d52d99500dbbc1308f367bda51090bd30fc9f09226f",
+        "track_lab/models/raycast_track.gd": "016d306feb2ea37fae64e210a62472aa48ac99ae760f38ce8a439a5ef476ee4b"
+      },
+      "source_stable": true,
+      "all_scene_owners_retired": true,
+      "scout": {
+        "final_stop": {
+          "distance": -1.5078125,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0140991200925782,
+          "peak_normal_load": 476.695281863213,
+          "peak_pitch": 0.0876641795039177,
+          "pose_speeds": [
+            -20.7128887176514,
+            2.72827124595642,
+            0.168457016348839,
+            -0.205078110098839,
+            0.0476074181497097,
+            0.0
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "forward": {
+          "distance": 62.0402221679688,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 22.9591655731201,
+          "peak_normal_load": 471.999497115612,
+          "peak_pitch": 0.0649481266736984,
+          "pose_speeds": [
+            0.179443344473839,
+            19.6874980926514,
+            24.4885234832764,
+            22.7600078582764,
+            22.9101543426514,
+            22.9724102020264
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "prepare": {
+          "distance": 0.0,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0,
+          "peak_normal_load": 2030.07934570312,
+          "peak_pitch": 7.82310838332023e-09,
+          "pose_speeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 360,
+          "supported_turns": 332,
+          "valid": true
+        },
+        "reverse": {
+          "distance": -62.0415649414062,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 22.9591655731201,
+          "peak_normal_load": 471.783055961132,
+          "peak_pitch": 0.0648446828126907,
+          "pose_speeds": [
+            -0.175781235098839,
+            -19.6911602020264,
+            -24.4848613739014,
+            -22.7600078582764,
+            -22.9101543426514,
+            -22.9724102020264
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        },
+        "stop": {
+          "distance": 1.5078125,
+          "maximum_queries": 4,
+          "mean_tail_abs_speed": 0.0140991200925782,
+          "peak_normal_load": 476.769513189793,
+          "peak_pitch": 0.0876649841666222,
+          "pose_speeds": [
+            20.7128887176514,
+            -2.73559546470642,
+            -0.164794906973839,
+            0.205078110098839,
+            -0.0476074181497097,
+            0.0
+          ],
+          "steps": 180,
+          "supported_turns": 180,
+          "valid": true
+        }
+      }
+    }
+  ],
+  "authored_slew_range": [
+    {
+      "slew": 46,
+      "receipt_sha256": "34a7bdaaf74925e2844e6665b52594b6e8afd35d83cf812919ea231ff0a14c0a",
+      "route": {
+        "authored_drive_slew": 46.0,
+        "case": "full_drive_slew_46.0",
+        "conservative": true,
+        "controls": "90 braked turns;full drive;Pump x320..500; authored finite demand slew",
+        "finish": "(1387.674, 600.545)",
+        "fitted_frames": 4517,
+        "maximum_examined": 16491,
+        "maximum_queries": 20,
+        "maximum_x": 1387.67419433594,
+        "moved": 545,
+        "original_full_drive_envelope_passed": true,
+        "peak_pitch": 0.705242037773132,
+        "ticks": 1890
+      }
+    },
+    {
+      "slew": 23,
+      "receipt_sha256": "212a82fc4d10de53cb0cf4ee467fbdbdb97d484aaa982933ab9ca09083d6cf87",
+      "route": {
+        "authored_drive_slew": 23.0,
+        "case": "full_drive_slew_23.0",
+        "conservative": true,
+        "controls": "90 braked turns;full drive;Pump x320..500; authored finite demand slew",
+        "finish": "(1381.303, 599.736)",
+        "fitted_frames": 4498,
+        "maximum_examined": 16491,
+        "maximum_queries": 20,
+        "maximum_x": 1381.30334472656,
+        "moved": 663,
+        "original_full_drive_envelope_passed": true,
+        "peak_pitch": 0.709794998168945,
+        "ticks": 1890
+      }
+    }
+  ]
+}

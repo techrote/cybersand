@@ -1,0 +1,95 @@
+{
+  "created_utc": "2026-12-01T03:12:56.032901+00:00",
+  "final_receipt_parser_sha256": "0f6532b612761d061594354b5d8a5b75ca4771bc29737dfc487f91bc6086b478",
+  "focused_results": [
+    {
+      "checks": 39,
+      "failures": [],
+      "json_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/bucket-collision-second.json",
+      "json_sha256": "d4cf4da3c56fafab4fe788092d76fa02f042f32ed1e0c5e64de6957dabb40a7a",
+      "name": "bucket_collision",
+      "raw_log_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/bucket-collision-second.log",
+      "raw_log_sha256": "59aef3f8dd17aba4a39aa03d50db0fc47f31abaf342bbcceddcab6fb2dbf5a57"
+    },
+    {
+      "checks": 47,
+      "failures": [],
+      "json_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/inherited_support-final.json",
+      "json_sha256": "7b39fbc1ee9f256ce9b706a70e3f37195b6534aa69845002773c84491c278be6",
+      "name": "inherited_support",
+      "raw_log_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/inherited_support-final.log",
+      "raw_log_sha256": "22a2488dd38f3e6f62e4679c6d355515745afe329054dfb8a7c203703c0ee780"
+    },
+    {
+      "checks": 53,
+      "failures": [],
+      "json_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/inherited_native_terrain-final.json",
+      "json_sha256": "e057aa1aa04adbaf7d9eb974af0c8f2aec1cc36fe0652621f0e73ff877d776e3",
+      "name": "inherited_native_terrain",
+      "raw_log_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/inherited_native_terrain-final.log",
+      "raw_log_sha256": "7cbccc7f842357089eb77161b9fb64eab2eb2f448cc1c021a1e56a47605b1d50"
+    },
+    {
+      "checks": 14,
+      "failures": [],
+      "json_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/inherited_excavation-final.json",
+      "json_sha256": "f121b0c0a053f660b70a3e3f61f0d6c7252f088b955675178d3add3848c0695c",
+      "name": "inherited_excavation",
+      "raw_log_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/inherited_excavation-final.log",
+      "raw_log_sha256": "efe6168e25cc3db17989d5dc3e85fa7693533ea8e932ab93105a4bc2f2ecd5fd"
+    }
+  ],
+  "native_runtime_mode": "development-source-equivalent-runtime",
+  "original_producer_source": "438711b69b45aa8b4804aa516784145c00028301",
+  "owner_physically_qualified": false,
+  "parser_followup": "Only completeness predicate changed after full local runner pass: require 540 fixed + 1..360 reported unload ticks, instead of freezing observed >=545. Actual receipt and 1/360 valid, 0/361 invalid boundaries checked. Fixture/source runtime unchanged. Final hosted runner qualification remains required.",
+  "preserved_precondition_failure": {
+    "checks": 39,
+    "classification": "fixture preconditioning failure; not a machinery solver failure",
+    "failures": [
+      "Impulse strikes an actual upper joint limit"
+    ],
+    "json_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/bucket-collision-first.json",
+    "json_sha256": "e719f3163a17ea86796e532222bb316e6f8815c1e624bb254e257d42b2ad5a9e",
+    "raw_log_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/bucket-collision-first.log",
+    "raw_log_sha256": "e73e4358f5325364156e75311b64d9ea859c3285743b1259839f15c4c4133b78",
+    "reproduction": "Use final bucket_collision.gd with BLOCKED_STEPS=360, RELEASE_STEPS=240, IMPACT_STEP=180. The free boom has not reached the existing 0.03-rad limit-gap precondition; measured gap 0.0407039821 rad. Final protocol waits 540 ticks before impact; all numerical gates unchanged."
+  },
+  "qualification_scope": "development-only source delta; hosted exact-source campaign required",
+  "runner_completed": true,
+  "runner_report_path": "/workspace/scratch/14fa72afadf7/machinery-evidence/collision-inherited-final/qualification.json",
+  "runner_report_sha256": "eae6cf90724746f838b498281cf3cf78054e87eac1c33741810d3632b60fde10",
+  "runner_source_sha256": "38e12d99188eb9a10a061490123e2b0fbc44f5569748d2b98bebe68a1df13ba6",
+  "runner_status": "passed",
+  "runner_wall_seconds": 20.038,
+  "runtime_hashes": {
+    "godot": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native": "a80f331cb444e6d4df1d66e6d26e4f18317fa1584894f4e7c3e22fb4db672a18",
+    "rapier": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "schema": "machinery-collision-inherited-coverage-local-v1",
+  "source_base": "552e1db13a90ba8bd766528e9c2e8c6f4b840a04",
+  "source_files": {
+    "godot/tests/machinery_lab/bucket_collision.gd": {
+      "bytes": 10736,
+      "sha256": "364d38d0e227403eab88c7bacc38736ebeb20834a4925be7b81657806917e195"
+    },
+    "godot/tests/machinery_lab/inherited_excavation.gd": {
+      "bytes": 220,
+      "sha256": "942b44857f4b4560b4258ddec2500d59c82fe79b820dd433415552b7d497f121"
+    },
+    "godot/tests/machinery_lab/inherited_native_terrain.gd": {
+      "bytes": 216,
+      "sha256": "89fed4b93d28114248913f05c5bf81b8bb948cf46a2467e0be5898da555feb90"
+    },
+    "godot/tests/machinery_lab/inherited_support.gd": {
+      "bytes": 212,
+      "sha256": "bb48c9b8df1de3dcc6e7dca71bf8820d4c69a5afede2d9cd1f24770168450e00"
+    },
+    "tools/machinery_lab/qualify.py": {
+      "bytes": 28307,
+      "sha256": "0f6532b612761d061594354b5d8a5b75ca4771bc29737dfc487f91bc6086b478"
+    }
+  },
+  "source_input_count": 2908
+}

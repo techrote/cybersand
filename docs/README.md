@@ -10,6 +10,23 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## PixelTanks Mechanogenesis · Draft/HOLD
+
+[Ordinary machinery, landscapes and operator controls](operations/pixeltanks-mechanogenesis-evaluation.md) advance the exact preflight into one Workshop: finite raycast traction, shared native soil, powered equipment and full landscape canvases. [Integration and qualification](research/pixeltanks-mechanogenesis-001/README.md) records source ownership, evidence and residual work. [Locomotion evidence](research/pixeltanks-mechanogenesis-001/locomotion.md) retains physical limits and negative cases. Hosted source qualification and the portable evaluator are separate from physical owner acceptance.
+
+The [frozen application delivery](research/pixeltanks-mechanogenesis-001/delivery.md) provides the portable Windows evaluator, final source and archive identities, hosted qualification and remaining owner acceptance work.
+
+## Cellular terramechanics laboratory · Research / Draft-HOLD
+
+[TERRAMECHANICS-LAB-001 contact, material and bounded-work contract](systems/terramechanics-lab.md) and [native specimen/evaluation guide](operations/terramechanics-lab-evaluation.md) cover ground pressure, conservative ruts/berms, slip, compaction and local recovery. This opt-in native laboratory changes no production defaults and is not a vehicle or physically accepted Windows feature.
+
+**MACHINERY-LAB-001 — Research / Draft-HOLD:** [mechanical contracts](systems/machinery-lab.md), [graphical laboratory and controls](operations/machinery-lab.md), and [measured dispositions](research/machinery-lab-001/README.md). Native material custody, bounded actuation, real supports and honest anchors remain separate from final PixelTanks integration and physical owner acceptance.
+
+## Comparative tracked locomotion
+
+[TRACK-LAB-001](systems/pixeltanks-track-lab.md) compares matched locomotion models and exposes a neutral footprint interface. Draft/HOLD; owner Windows feel remains separate.
+
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Persistent authored areas · GEN-006

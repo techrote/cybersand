@@ -21,6 +21,9 @@ func _ready() -> void:
 	# Keep existing direct-launch arguments compatible with the desktop wrapper.
 	var first_launch: bool = not get_tree().has_meta("cybersand_launch_args_consumed")
 	get_tree().set_meta("cybersand_launch_args_consumed", true)
+	if first_launch and "--pixeltanks" in OS.get_cmdline_user_args():
+		launch.call_deferred("pixeltanks")
+		return
 	if first_launch and "--wave-flow" in OS.get_cmdline_user_args():
 		launch.call_deferred("wave_flow")
 		return
@@ -72,6 +75,7 @@ func _ready() -> void:
 	scroll.add_child(column)
 	_label(column, "CYBERSAND / PLAY & EXPERIMENT", 30)
 	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
+	_button(column, "PixelTanks — tracked machinery, native terrain and Physics Lab", "pixeltanks")
 	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
 	_button(column, "Persistent areas — experimental three-area Workbench, saved dynamics and bounded catch-up", "persistent_areas")
 	_button(column, "Materials Lab — native inspector, candidate authoring and reproducible tests", "materials_lab")
@@ -112,7 +116,8 @@ func _button(parent: Node, text: String, destination: String) -> void:
 
 func launch(destination: String) -> void:
 	var scene: String = "res://main.tscn"
-	if destination == "materials_lab": scene = "res://materials_lab.tscn"
+	if destination == "pixeltanks": scene = "res://pixeltanks.tscn"
+	elif destination == "materials_lab": scene = "res://materials_lab.tscn"
 	elif destination == "persistent_areas": scene = "res://persistent_areas.tscn"
 	elif destination == "wave_flow": scene = "res://wave_flow_evaluation.tscn"
 	elif destination == "flight_lab": scene = "res://flight_lab.tscn"
