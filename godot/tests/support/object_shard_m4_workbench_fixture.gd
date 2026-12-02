@@ -15,6 +15,10 @@ var foreign_draw_callbacks: int = 0
 var incoherent_observations: int = 0
 var incoherent_examples: Array[Dictionary] = []
 var inventory_witnesses: Array[Dictionary] = []
+# Ordinary focused specimens retain the exact 512-square contract. A separate
+# large-canvas profile must explicitly name its complete expected extent;
+# quantity inspection still scans and reconciles every native resident cell.
+var expected_extent: Vector2i = Vector2i(512,512)
 
 func _init(value: SceneTree) -> void:
 	tree = value
@@ -179,17 +183,19 @@ func coherent() -> bool:
 		int(value.get("render_serial", -1)) == int(host.last_uploaded_render_snapshot_serial)
 
 func whole_canvas_coherent() -> bool:
-	return coherent() and host.image != null and host.image.get_size() == Vector2i(512,512)
+	return coherent() and host.image != null and host.image.get_size() == expected_extent
 
 func material_count(material: int) -> int:
 	# For structural materials the ordinary image is an independent inventory
 	# witness. Water presentation additionally projects native ballistic parcels;
 	# validate_quantity_ledger obtains raw grid and quantity witnesses for Water.
 	# Match the visible shard publication before counting both exclusive owners.
-	if not coherent() or host.image == null: return -1
+	if not coherent() or host.image == null or host.image.get_size()!=expected_extent: return -1
 	var bytes: PackedByteArray = host.image.get_data()
-	var channels: int = bytes.size() / (512 * 512)
-	if channels not in [1, 2, 4] or bytes.size() != 512 * 512 * channels: return -1
+	var area: int = expected_extent.x*expected_extent.y
+	if area<=0: return -1
+	var channels: int = bytes.size() / area
+	if channels not in [1, 2, 4] or bytes.size() != area*channels: return -1
 	var total: int = 0
 	for offset: int in range(0, bytes.size(), channels):
 		if int(bytes[offset]) == material: total += 1
@@ -245,7 +251,7 @@ func validate_quantity_ledger() -> Dictionary:
 	var snapshot: Dictionary = receipt.get("raw_snapshot",{})
 	var raw: PackedByteArray = snapshot.get("world_materials",PackedByteArray())
 	var extent: Vector2i = receipt.get("extent",Vector2i.ZERO)
-	if not expect(extent==Vector2i(512,512) and raw.size()==extent.x*extent.y,
+	if not expect(extent==expected_extent and raw.size()==extent.x*extent.y,
 		"owner diagnostic copies every actual stored cell in the complete ordinary canvas"): return report
 	var counts: PackedInt64Array = PackedInt64Array()
 	counts.resize(256)
