@@ -44,6 +44,8 @@ def main():
             if hashlib.sha256(committed).hexdigest() != expected:
                 raise ValueError("Uncommitted lifetime apparatus: " + name)
         report["apparatus_committed"] = True
+        for name in report["apparatus_sha256"]:
+            shutil.copy2(HERE / name, output / name)
         if (lock["crate_version"] != "0.35.1" or lock["addon_tag"] != "v0.35.2" or
             manifest["join_regression_exit"] != 0 or manifest["core_probe_exit"] != 0 or
             sha(godot) != manifest["godot_sha256"] or sha(source / "Cargo.lock") != manifest["resolved_cargo_lock_sha256"]):
@@ -91,6 +93,9 @@ def main():
         if sha(runtime) != runtime_before or sha(source / "Cargo.lock") != manifest["resolved_cargo_lock_sha256"]:
             raise ValueError("Probe changed the built runtime or dependency graph")
         executable = target / "release/examples" / ("cybersand_geometry_lifetime_probe.exe" if os.name == "nt" else "cybersand_geometry_lifetime_probe")
+        # Preserve the actual executable alongside its result so an independent
+        # archive reader can verify the identity, not only trust a claimed hash.
+        shutil.copy2(executable, output / executable.name)
         report.update(ok=True, executable_sha256=sha(executable), result_sha256=sha(output / "result.json"),
                       execution_log_sha256=sha(output / "execution.log"), runtime_sha256=runtime_before,
                       world_lifetimes=len(raw["rows"]), held_owner_controls=sum(r["hold_owner_control"] for r in raw["rows"]))
