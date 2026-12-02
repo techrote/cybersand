@@ -41,6 +41,8 @@ CASES = [
     ('membership', 'test_rapier_production_membership.gd', 'RAPIER_PRODUCTION_MEMBERSHIP', False),
     ('native-property-frontier', 'test_rapier_native_property_frontier.gd', 'RAPIER_NATIVE_PROPERTY_FRONTIER', False),
     ('native-body-roster-bounds', 'test_native_body_roster_bounds.gd', 'NATIVE_BODY_ROSTER_BOUNDS', False),
+    ('workbench-roster-bounds', 'test_workbench_pending_roster_bounds.gd', 'WORKBENCH_PENDING_ROSTER_BOUNDS', False),
+    ('prepared-roster-frontier', 'test_rapier_prepared_roster_frontier.gd', 'RAPIER_PREPARED_ROSTER_FRONTIER', False),
     ('native-roster-admission', 'test_rapier_native_roster_admission.gd', 'RAPIER_NATIVE_ROSTER_ADMISSION', False),
     ('native-roster-lifetime', 'test_rapier_native_roster_lifetime.gd', 'RAPIER_NATIVE_ROSTER_LIFETIME', False),
     ('native-space-authority', 'test_rapier_native_space_authority.gd', 'RAPIER_NATIVE_SPACE_AUTHORITY', False),
