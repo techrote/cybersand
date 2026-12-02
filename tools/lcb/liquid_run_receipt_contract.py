@@ -19,10 +19,12 @@ VECTORS = ROOT / "docs/reference/liquid-run-receipt-vectors.json"
 NATIVE = ROOT / "native/tests/liquid_run_receipt_vectors.inc"
 RENAISSANCE_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance-vectors.json"
 LABORATORY_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance002-vectors.json"
-CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-megaflora-vectors.json"
+MEGAFLORA_VECTORS = ROOT / "docs/reference/liquid-run-receipt-megaflora-vectors.json"
+CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-megaflora002-vectors.json"
 RENAISSANCE_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance_vectors.inc"
 LABORATORY_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance002_vectors.inc"
-CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_megaflora_vectors.inc"
+MEGAFLORA_NATIVE = ROOT / "native/tests/liquid_run_receipt_megaflora_vectors.inc"
+CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_megaflora002_vectors.inc"
 CASES = ("controlled_native_scope", "exploratory", "caller_claims", "selected_region",
          "pressure_state_extension", "normalized_bound", "refused_attempt")
 LIQUIDS = ((3, 1), (8, 2), (12, 2), (16, 2), (20, 2), (21, 2), (24, 2),
@@ -134,8 +136,8 @@ LABORATORY_IDENTITY = {'catalogue_digest': '762f1f670e865afb14fbe1bb3d39a6d2a393
  'matrix_file_sha256': 'ebd4657b54f42f56b8a25da6c6da6b53644ebb161583a53dc1100057b5ca8e58'}
 LABORATORY_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-renaissance002-vectors.json': '100828667411ac1beec44d6925ff7565df09074d241ab4e4552949e45ff3eec6',
  'native/tests/liquid_run_receipt_renaissance002_vectors.inc': '9dbe47456c8b565c048b74d8f619b6d6c78c2627811b9d82c8b6323ad89914df'}
-CURRENT_LIQUIDS = LABORATORY_LIQUIDS
-CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-01',
+MEGAFLORA_LIQUIDS = LABORATORY_LIQUIDS
+MEGAFLORA_PHYSICAL_FACTS = {'captured_date': '2026-12-01',
  'platform': 'Linux x86_64',
  'compiler': 'g++ (Debian 14.2.0-19) 14.2.0, -O2 C++20; source-matched final World and support objects',
  'binary_sha256': '1592cb07df2acddac9dc3a783fe607bd2281abd92c053bfcce96ca4ae85b8de1',
@@ -153,6 +155,37 @@ CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-01',
                   'quantity, transport and sixteen-liquid assertions. Local cloud Linux source capture, not '
                   'Windows, owner physical acceptance, or published-runtime proof. Native receipt bytes do not '
                   'supply Python encoding expectations.'}
+
+# MEGAFLORA-001 remains frozen; the second generation adds no liquid identity.
+MEGAFLORA_IDENTITY = {'catalogue_digest': '44002c6d34f00228158d7b20bf39b7770c460d1ece62ab598a2fc085ff746cfa',
+ 'capability_matrix_digest': '3b25b913130802fa005eb33db1cd9c8a15d1cddb7d14f995886b3bbf5f9c0216',
+ 'catalogue_source_sha256': {'native/include/cybersand/material.hpp': '5f0de8fa930ff70fc5fd8bf80c35156b23657ae4ba5fd123e2e90f61e53b24f3',
+                             'native/include/cybersand/interaction_rules.hpp': 'aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5'},
+ 'matrix_file_sha256': '4982f8058cc36b18d20ce55b7c39da904c392e87af35c6c8ec55f8533fc8ab89'}
+MEGAFLORA_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-megaflora-vectors.json': 'd277645d06e33fd90cc25e8116a7b75b1652d3a05070151bf603929c8f75bcb6',
+ 'native/tests/liquid_run_receipt_megaflora_vectors.inc': 'f8914706f4dfcb90fe4c7d51475a81c4880004b63a210e158ed7859c62cccfbf'}
+CURRENT_LIQUIDS = MEGAFLORA_LIQUIDS
+CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-02',
+ 'platform': 'Linux x86_64',
+ 'compiler': 'g++ (Debian 14.2.0-19) 14.2.0, -O2 C++20; source-matched World and support objects',
+ 'binary_sha256': '956d94a291afbc0762d339d4816e4a0ec53d5c797bf9ec2a6ea2d4433bfdefc4',
+ 'capture_facts_sha256': '5d7e9c6498d103c7dabc658ed77b9e808d5b412edff43a76f6ad3a37843231b0',
+ 'native_input_manifest_sha256': 'fae5a84bf10962261286446223fdf2c09383704b18557b9f8b9e15f01900540a',
+ 'fixture_source_path': 'native/tests/liquid_run_receipt_facts_probe.cpp',
+ 'fixture_source_sha256': 'd866b116365590d32b7751b33438a3392225f23efcf1b2dae2d4e871fdce5ea9',
+ 'source_commit': 'f15bf6dd008192678fbba2e34576e7acba4f19ab',
+ 'source_status': 'MEGAFLORA-002 committed native source; every native input matched source_commit before '
+                  'capture; receipt-generator and test changes are outside the measured native inputs',
+ 'hash_version': 2,
+ 'hashes': {'empty': 10701034715063548882,
+            'selected': 1238953197023182457,
+            'pressure': 921041759269793297,
+            'normalized': 5927652809069489044},
+ 'qualification': 'Four freshly measured native physical hashes with unchanged explicit '
+                  'cell/a/b/temperature, quantity, transport and sixteen-liquid assertions. Local cloud '
+                  'Linux source capture, not Windows, owner physical acceptance, or published-runtime proof. '
+                  'Native receipt bytes do not supply Python encoding expectations.'}
+
 
 def p(fmt, *values):
     return struct.pack("<" + fmt, *values)
@@ -412,8 +445,8 @@ def render_laboratory(identity):
     native_text += "};\n"
     return json.dumps(document, indent=1) + "\n", native_text
 
-def render_current(identity):
-    document_text, pairs = render(identity, CURRENT_LIQUIDS, CURRENT_PHYSICAL_FACTS)
+def render_megaflora(identity):
+    document_text, pairs = render(identity, MEGAFLORA_LIQUIDS, MEGAFLORA_PHYSICAL_FACTS)
     document = json.loads(document_text)
     document["schema"] = 4  # Oracle envelope only; native receipt encoding stays v1.
     document["generation"] = "MEGAFLORA-001"
@@ -429,6 +462,33 @@ def render_current(identity):
             ("Historical", HISTORICAL_IDENTITY, LIQUIDS),
             ("Renaissance", RENAISSANCE_IDENTITY, RENAISSANCE_LIQUIDS),
             ("Laboratory", LABORATORY_IDENTITY, LABORATORY_LIQUIDS)):
+        native_text += f"static constexpr std::int32_t k{name}ReceiptDefaultRequest[]{{\n"
+        request = policy_request(prior, liquids=liquids)
+        for start in range(0, len(request), 8):
+            native_text += "    " + ", ".join(str(value) for value in request[start:start + 8]) + ",\n"
+        native_text += "};\n"
+    return json.dumps(document, indent=1) + "\n", native_text
+
+
+def render_current(identity):
+    document_text, pairs = render(identity, CURRENT_LIQUIDS, CURRENT_PHYSICAL_FACTS)
+    document = json.loads(document_text)
+    document["schema"] = 5  # Oracle envelope only; native receipt encoding stays v1.
+    document["generation"] = "MEGAFLORA-002"
+    document["historical_artifact_sha256"] = HISTORICAL_ARTIFACT_SHA256
+    document["renaissance_artifact_sha256"] = RENAISSANCE_ARTIFACT_SHA256
+    document["laboratory_artifact_sha256"] = LABORATORY_ARTIFACT_SHA256
+    document["megaflora_artifact_sha256"] = MEGAFLORA_ARTIFACT_SHA256
+    native_text = "// Generated by tools/lcb/liquid_run_receipt_contract.py --write; do not edit.\n"
+    native_text += "// Current-source oracle: docs/reference/liquid-run-receipt-megaflora002-vectors.json\n"
+    native_text += "static constexpr std::pair<std::string_view,std::string_view> kMegaflora002ReceiptVectors[]{\n"
+    native_text += "\n".join(pairs.splitlines()[2:]) + "\n};\n"
+    native_text += "// Historical source requests are refusal controls, not current defaults.\n"
+    for name, prior, liquids in (
+            ("Historical", HISTORICAL_IDENTITY, LIQUIDS),
+            ("Renaissance", RENAISSANCE_IDENTITY, RENAISSANCE_LIQUIDS),
+            ("Laboratory", LABORATORY_IDENTITY, LABORATORY_LIQUIDS),
+            ("Megaflora", MEGAFLORA_IDENTITY, MEGAFLORA_LIQUIDS)):
         native_text += f"static constexpr std::int32_t k{name}ReceiptDefaultRequest[]{{\n"
         request = policy_request(prior, liquids=liquids)
         for start in range(0, len(request), 8):
@@ -461,6 +521,13 @@ def historical_errors():
     for path, expected in zip((LABORATORY_VECTORS, LABORATORY_NATIVE), render_laboratory(LABORATORY_IDENTITY)):
         if not path.exists() or path.read_text(encoding="utf-8") != expected:
             errors.append(f"#823 independent encoding differs: {path.relative_to(ROOT)}")
+    for relative, digest in MEGAFLORA_ARTIFACT_SHA256.items():
+        path = ROOT / relative
+        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            errors.append(f"frozen MEGAFLORA-001 receipt artifact changed: {relative}")
+    for path, expected in zip((MEGAFLORA_VECTORS, MEGAFLORA_NATIVE), render_megaflora(MEGAFLORA_IDENTITY)):
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            errors.append(f"MEGAFLORA-001 independent encoding differs: {path.relative_to(ROOT)}")
     return errors
 
 
@@ -509,7 +576,7 @@ def main():
             elif not path.exists() or path.read_text(encoding="utf-8") != value:
                 print(f"stale current receipt artifact: {path.relative_to(ROOT)}", file=sys.stderr)
                 return 1
-    print(f"liquid run receipts: {3 * len(CASES)} frozen historical vectors match" +
+    print(f"liquid run receipts: {4 * len(CASES)} frozen historical vectors match" +
           (f"; {len(CASES)} current vectors {'written' if args.write else 'match'}" if args.scope != "historical" else "") +
           ("; native bytes match" if args.native_dir else ""))
     return 0

@@ -1,7 +1,7 @@
 extends SceneTree
 
-# Recipe-domain test. This does not claim native material acceptance or evolved
-# graphics; those require the source-matched extension and graphical evaluator.
+# Authored setup test using the actual native bridge policy. Native growth
+# and evolved graphical appearance are qualified separately.
 const Starts = preload("res://scripts/megaflora002_colony_starts.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 var checks := 0
@@ -35,7 +35,7 @@ func _initialize() -> void:
 		check(validation_error.is_empty(),"actual setup validator accepts "+id+": "+validation_error)
 		check(start.brush == 2 and start.material == 2,"legacy setup envelope remains valid: "+id)
 		check(int(description.brush) == 0 and int(description.selected_material) >= 167,
-		    "demo descriptor retains botanical selection and one-cell brush: "+id)
+			"demo descriptor retains botanical selection and one-cell brush: "+id)
 		check(start.extent == [int(description.width),int(description.height)],"declared canvas: "+id)
 		check(start.actors.is_empty() and start.source.is_empty(),"no entity plants or free emitters: "+id)
 		check(start.edits.size() > 0 and start.edits.size() <= 32768,"bounded authored rectangles: "+id)

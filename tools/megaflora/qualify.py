@@ -17,6 +17,9 @@ TESTS = ['test_megaflora_woody_planner', 'test_megaflora_colony_plans',
          'test_megaflora_fungal_planner', 'test_megaflora', 'test_megaflora_woody',
          'test_megaflora_colonies', 'test_megaflora_fungal', 'test_material_renaissance_living',
          'material_renaissance002_living_tests']
+# White-box probes that include world.cpp must not link a second World object.
+# Successor entry points declare their additions without changing old probes.
+EMBEDDED_WORLD_TESTS = set()
 
 
 def retain_pngs(directory):
@@ -113,8 +116,9 @@ def main():
         passed = True
         for name in TESTS:
             exe = args.output / (name + ('.exe' if msvc else ''))
+            test_objects = objects[1:] if name in EMBEDDED_WORLD_TESTS else objects
             linked = run('link-' + name, [args.compiler, *flags, 'native/tests/' + name + '.cpp',
-                         *objects, *(['/Fe' + str(exe)] if msvc else ['-o', exe])])
+                         *test_objects, *(['/Fe' + str(exe)] if msvc else ['-o', exe])])
             if linked:
                 receipt['binaries'][name] = hashlib.sha256(exe.read_bytes()).hexdigest()
                 passed = run('run-' + name, [exe.resolve(), args.evidence / name], timeout=600) and passed

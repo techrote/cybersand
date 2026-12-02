@@ -43,6 +43,7 @@ RAMCACHE_SOURCES = (
 )
 legacy.NATIVE_TESTS += ("material_renaissance002_artistic_tests", "material_renaissance002_living_tests")
 legacy.PRESENTATION_ATLAS = "material-id-slots-000-197.png"
+legacy.PRESENTATION_SIZE = (576, 408)
 legacy.PRESENTATION_MARKER = re.compile(
     r"^MATERIAL_PRESENTATION_RENDER: actual pixels passed \([^\n]*all 198 ID slots,[^\n]*\)$", re.M)
 native_build = legacy.native_build

@@ -188,6 +188,7 @@ func megaflora_gallery(entries: Array) -> bool:
 				check(edit[2]==1 and edit[3]==1,"authored megaflora is a one-cell seed")
 				seed_edits += 1
 		var extent := Vector2i(bench.applied.extent[0],bench.applied.extent[1])
+		if not check(extent == Vector2i(int(entry.width),int(entry.height)),"installed native start retains declared world dimensions: "+id): return false
 		var before := await flora_census(extent)
 		if before.is_empty(): return false
 		check(before.megaflora_cells>0 and before.megaflora_cells<=seed_edits,"real native start contains only its authored seed population")

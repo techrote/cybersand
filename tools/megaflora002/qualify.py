@@ -14,6 +14,7 @@ spec.loader.exec_module(runner)
 runner.TESTS += ["test_megaflora002_state", "test_workbench_extent", "test_material_renaissance_quality",
                  "test_material_renaissance_exotic", "test_material_renaissance_persistence",
                  "material_renaissance002_artistic_tests"]
+runner.EMBEDDED_WORLD_TESTS.add("test_material_renaissance_quality")
 
 if __name__ == "__main__":
     runner.main()

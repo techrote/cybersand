@@ -135,8 +135,8 @@ def validate_completion(case: Case, text: str, native_sha: str) -> dict:
         raise ValueError("Script error or resource parse failure in original log")
     if case.marker == LUT_MARKER:
         if text.splitlines().count(LUT_MARKER) != 1:
-            raise ValueError("The complete 186-slot appearance marker is absent or duplicated")
-        return {"marker": LUT_MARKER, "material_slots": 186, "palette_rows": 256,
+            raise ValueError("The complete 198-slot appearance marker is absent or duplicated")
+        return {"marker": LUT_MARKER, "material_slots": 198, "palette_rows": 256,
                 "flair_classes": 50}
     lines = [line for line in text.splitlines() if line.startswith(case.marker + " ")]
     if len(lines) != 1:

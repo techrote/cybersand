@@ -2,6 +2,7 @@
 
 // Construction-time values only: deliberately no World or live-state converter.
 #include "cybersand/material.hpp"
+#include "cybersand/megaflora.hpp"
 #include "cybersand/sha256.hpp"
 #include "cybersand/prepared_setup_identity.hpp"
 
@@ -278,7 +279,10 @@ public:
                     cell.state_b > (wave_storage ? 0U : 12U))
                     return refuse(RefusalCode::MalformedPolicy, "final setup Water state is outside its declared domain", std::uint16_t{3});
                 fractional_water = fractional_water || cell.state_a != maximum;
-            } else if (cell.state_a > 255U) {
+            // Botanical state_a already carries finite low-byte resource and
+            // high-byte development. Retained preparation preserves both;
+            // other non-Water materials keep their existing byte contract.
+            } else if (cell.state_a > 255U && !megaflora::is_flora(cell.material)) {
                 return refuse(RefusalCode::MalformedPolicy, "final setup non-Water state_a exceeds byte domain", material);
             }
         }
