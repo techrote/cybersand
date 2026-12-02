@@ -47,8 +47,12 @@ not proof of a saved checkpoint. The header also shows observed unsaved,
 acknowledged, busy, locked, incompatible, unconfirmed-save or recovery state
 while Web tools is closed. These labels reuse the files lane's recovery result;
 other states retain the storage-capability label, without inferring a save.
-The launch panel names the existing specimen and **Development workbench**
-entries and gives keyboard-focus instructions without a modal tour.
+On the launcher, the panel names the existing specimen and **Development
+workbench** entries. Once a Workbench is observed ready, its guidance explains
+the current tool, pause/return shortcuts and portable authored-start download.
+Persistent areas instead direct the user to the existing profile status and
+**Save & Menu**. Unknown scenes retain general focus instructions. These messages
+use the existing observer and never infer a profile save from native readiness.
 
 Web tools has keyboard-reachable **Display**, **Files**, **Share** and **About**
 sections. On a sufficiently wide window it docks beside the canvas. Smaller

@@ -134,6 +134,19 @@ try {
   await page.evaluate(()=>fixturePublish());
   check('ready-observation-updates-launch-without-save-claim',await page.evaluate(()=>CyberSandUX.snapshot().launch==='ready'&&
     document.getElementById('cybersand-ux-launch-heading').textContent==='CyberSand is ready'&&CyberSandUXFiles.snapshot().recovery.code==='session'));
+  await page.evaluate(()=>CyberSandPlatform.publish(JSON.stringify({...window.cybersand,scene:'res://feature_launcher.tscn'})));
+  check('launcher-guidance-names-the-existing-feature-choices',await page.evaluate(()=>
+    document.getElementById('cybersand-ux-launch-heading').textContent==='Choose a feature'&&
+    /Choose a specimen, or open Development workbench/.test(document.getElementById('cybersand-ux-launch-detail').textContent)));
+  await page.evaluate(()=>CyberSandPlatform.publish(JSON.stringify({...window.cybersand,scene:'res://main.tscn',workbench:{ready:true}})));
+  check('workbench-guidance-follows-the-loaded-context',await page.evaluate(()=>
+    document.getElementById('cybersand-ux-launch-heading').textContent==='Workbench is ready'&&
+    /current tool.*portable authored start/.test(document.getElementById('cybersand-ux-launch-detail').textContent)));
+  await page.evaluate(()=>fixturePublish({ready:false,message:'Profile is open in another browser tab.'}));
+  check('persistent-guidance-defers-to-observed-profile-state',await page.evaluate(()=>
+    document.getElementById('cybersand-ux-launch-heading').textContent==='Persistent areas'&&
+    /Check Files.*Save & Menu/.test(document.getElementById('cybersand-ux-launch-detail').textContent)&&
+    CyberSandUXFiles.snapshot().recovery.code==='locked'));
   await page.evaluate(()=>fixturePublish(null,true,true));
   check('topbar-protected-storage-does-not-claim-profile-save',await page.evaluate(()=>CyberSandUXFiles.snapshot().recovery.code==='session'&&
     document.getElementById('cybersand-ux-storage').textContent==='Storage: protected'));

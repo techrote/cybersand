@@ -619,6 +619,10 @@ try {
     phase='warm-launcher';
     const reloadedIdentity=await page.evaluate(()=>fetch('build-info.json').then(response=>response.json()));
     check('warm-reload-source-identity-retained',JSON.stringify(reloadedIdentity)===JSON.stringify(report.build_info));
+    if(uxLab)check('ux-launcher-guidance-restored-after-reload',await page.evaluate(()=>
+      window.cybersand.scene==='res://feature_launcher.tscn'&&
+      document.getElementById('cybersand-ux-launch-heading')?.textContent==='Choose a feature'&&
+      /Choose a specimen, or open Development workbench/.test(document.getElementById('cybersand-ux-launch-detail')?.textContent)));
     check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
     // Firefox reports old-document callbacks rejected by deliberate navigation.
     // Preserve those messages with their phase; only this exact teardown text

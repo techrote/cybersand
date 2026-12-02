@@ -49,8 +49,9 @@ export async function runBrowserUXScenario({page,report,output,deadline,
     report.build_info.browser_shell?.ux_lab?.schema === 'cybersand-web-ux-assets-v1', {identity});
   check('ux-matches-staged-web-reference-buffer', await page.locator('canvas').evaluate(c => c.width === 1280 && c.height === 800));
   await open();
-  check('ux-launch-and-storage-readable', /CyberSand is ready/.test(await page.locator('#cybersand-ux-launch-heading').textContent()) &&
-    /Choose a specimen, or open Development workbench/.test(await page.locator('#cybersand-ux-launch-detail').textContent()) &&
+  check('ux-launch-and-storage-readable', before.workbench?.ready === true &&
+    (await page.locator('#cybersand-ux-launch-heading').textContent()) === 'Workbench is ready' &&
+    /current tool.*portable authored start/.test(await page.locator('#cybersand-ux-launch-detail').textContent()) &&
     /Storage:/.test(await page.locator('#cybersand-ux-storage').textContent()));
   await page.locator('#cybersand-ux-scale').selectOption('integer', limit());
   await page.setViewportSize({width:1920,height:1080});

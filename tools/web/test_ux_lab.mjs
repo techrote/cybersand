@@ -19,6 +19,19 @@ test('storage availability, protection and checkpoint saves remain distinct', ()
   assert.equal(storageBadge({capabilities:{...caps,storage:{available:true,persisted:true}}}), 'Storage: protected');
 });
 
+test('launch guidance follows observed application context without inferring a profile save', () => {
+  const ready = {capabilities:{native_available:true}};
+  assert.equal(launchSummary({}, {...ready,scene:'res://feature_launcher.tscn'}).heading, 'Choose a feature');
+  const workbench = launchSummary({}, {...ready,scene:'res://main.tscn',workbench:{ready:true}});
+  assert.equal(workbench.heading, 'Workbench is ready');
+  assert.match(workbench.detail, /current tool.*portable authored start/);
+  const profile = launchSummary({}, {...ready,persistent_areas:{ready:false,message:'Open in another tab.'},workbench:{ready:true}});
+  assert.equal(profile.heading, 'Persistent areas');
+  assert.match(profile.detail, /Check Files.*Save & Menu/);
+  assert.equal(launchSummary({}, {scene:'res://feature_launcher.tscn',workbench:{ready:true}}).kind, 'starting');
+  assert.equal(launchSummary({}, {...ready,scene:'res://unknown.tscn'}).heading, 'CyberSand is ready');
+});
+
 test('topbar uses the existing recovery code and never infers a save from protected storage', () => {
   const state = {capabilities:{secure_context:true,indexed_db:true,web_locks:true,
     storage:{available:true,persisted:true}},persistent_areas:{ready:true,durable_generation:7}};

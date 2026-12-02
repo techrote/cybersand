@@ -11,10 +11,19 @@ export function launchSummary(identity, state, bootstrap = {}) {
     heading: 'The simulation is unavailable',
     detail: 'Re-extract the complete matching evaluator and use its launcher. Open Browser tools for runtime details.'};
   const ready = state.capabilities?.native_available === true;
+  if (ready && state.scene === 'res://feature_launcher.tscn') return {kind: 'ready', profile,
+    heading: 'Choose a feature',
+    detail: 'Choose a specimen, or open Development workbench. Click the loaded simulation for keyboard control.'};
+  if (ready && state.persistent_areas) return {kind: 'ready', profile,
+    heading: 'Persistent areas',
+    detail: 'Check Files for the profile’s current save or recovery state. Click the canvas for keyboard control. Use Save & Menu when leaving this session.'};
+  if (ready && state.workbench?.ready === true) return {kind: 'ready', profile,
+    heading: 'Workbench is ready',
+    detail: 'Click the canvas to use the current tool. P pauses; F2 returns to the launcher. Use Download start for a portable authored start.'};
   return {kind: ready ? 'ready' : 'starting', profile,
     heading: ready ? 'CyberSand is ready' : 'Starting the simulation',
     detail: ready
-      ? 'Choose a specimen, or open Development workbench. Click the simulation for keyboard control. P pauses; F2 returns to the launcher.'
+      ? 'Click the simulation for keyboard control. P pauses; F2 returns to the launcher.'
       : 'Waiting for the application to report its capabilities. Loading does not imply that a profile is saved.'};
 }
 
