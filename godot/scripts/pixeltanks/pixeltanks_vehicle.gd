@@ -43,6 +43,13 @@ var _belt_omega: float = 0.0
 var _belt_phase: float = 0.0
 var _kick_time: float = 0.0
 var _kick_cooldown: float = 0.0
+var _kick_direction: float = 1.0
+var _unweight_time: float = 0.0
+var _unweight_cooldown: float = 0.0
+var _suspension_input_offset: float = 0.0
+var _suspension_input_pitch: float = 0.0
+var _manoeuvre: String = "neutral"
+var _ballast_refused: bool = false
 var _tick: int = 0
 var _completed_tick: int = 0
 var _motor_torque: float = 0.0
@@ -246,21 +253,24 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	var brake: bool = bool(input.get("brake", false))
 	var pump: bool = bool(input.get("pump", false))
 	var unweight: bool = bool(input.get("unweight", false))
+	var mechanogenesis: bool = _raycast_track != null
 	_brace = bool(input.get("brace", false))
 	var loading: float = 1.0
-	if pump and not unweight: loading = float(definition.pump_multiplier)
-	if unweight and not pump: loading = float(definition.unweight_multiplier)
+	if not mechanogenesis:
+		if pump and not unweight: loading = float(definition.pump_multiplier)
+		if unweight and not pump: loading = float(definition.unweight_multiplier)
 	_apply_loading(loading)
 	_chassis.angular_damp = 1.5 if _brace else 0.25
 	var changed_mass: bool = false
-	if _pressed(input, "ballast"):
+	_ballast_refused = mechanogenesis and _pressed(input, "ballast")
+	if _pressed(input, "ballast") and not mechanogenesis:
 		var capacity: float = float(definition.ballast_capacity)
 		ballast_mass = 0.0 if ballast_mass >= capacity - 0.001 else minf(capacity, ballast_mass + capacity * 0.25)
 		changed_mass = true
 	var new_trim: float = clampf(trim + _finite_axis(input.get("trim", 0.0)) * delta * 0.6, -1.0, 1.0)
 	if not is_equal_approx(new_trim, trim):
 		trim = new_trim
-		changed_mass = true
+		changed_mass = not mechanogenesis or ballast_mass > 0.0
 	if changed_mass: _set_mass_properties()
 	ride_offset = clampf(ride_offset + _finite_axis(input.get("ride", 0.0)) * delta * 5.0, -3.0, 4.0)
 	_kick_cooldown = maxf(0.0, _kick_cooldown - delta)
@@ -268,6 +278,8 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	if _pressed(input, "kick") and _kick_cooldown <= 0.0:
 		_kick_time = 0.18
 		_kick_cooldown = 0.85
+		_kick_direction = signf(drive) if absf(drive) > 0.001 else 1.0
+	if mechanogenesis: _advance_suspension_controls(input, pump, unweight, delta)
 	if _pressed(input, "drop_weight"): release_ballast()
 	_motor_torque = 0.0
 	_applied_traction = 0.0
@@ -283,6 +295,32 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	_tick += 1
 	_last_step_usec = Time.get_ticks_usec() - start
 	queue_redraw()
+
+func _advance_suspension_controls(input: Dictionary, pump: bool, unweight: bool, delta: float) -> void:
+	# Control only bounded strut rest targets. The model supplies contact
+	# reactions and accounts actuator work; air has no suspension reaction.
+	_unweight_cooldown = maxf(0.0, _unweight_cooldown - delta)
+	_unweight_time = maxf(0.0, _unweight_time - delta)
+	if _pressed(input, "unweight") and not pump and _unweight_cooldown <= 0.0:
+		_unweight_time = 0.44
+		_unweight_cooldown = 0.95
+	_suspension_input_offset = 0.0
+	_suspension_input_pitch = 0.0
+	_manoeuvre = "neutral"
+	var travel: float = float(definition.suspension_travel)
+	if pump and unweight:
+		_unweight_time = 0.0
+	elif pump:
+		_suspension_input_offset = -minf(2.5, travel * 0.25)
+		_manoeuvre = "pump_crouch"
+	elif _unweight_time > 0.0:
+		_suspension_input_offset = minf(3.0, travel * 0.30) if _unweight_time > 0.22 else -minf(1.5, travel * 0.15)
+		_manoeuvre = "unweight_extend" if _unweight_time > 0.22 else "unweight_retract"
+	if _kick_time > 0.0:
+		_suspension_input_offset = maxf(_suspension_input_offset, minf(1.5, travel * 0.15))
+		_suspension_input_pitch = _kick_direction * minf(1.5, travel * 0.15)
+		_manoeuvre = "leading_strut_kick"
+	if _brace and _manoeuvre == "neutral": _manoeuvre = "brace_damping"
 
 func _finite_axis(value: Variant) -> float:
 	if typeof(value) not in [TYPE_FLOAT, TYPE_INT] or not is_finite(float(value)): return 0.0
@@ -409,8 +447,16 @@ func _configure_raycast_track() -> void:
 		"chassis_size": Vector2(definition.chassis_size),
 		"radius": float(definition.wheel_radius),
 		"travel": float(definition.suspension_travel),
+		"rest_length": float(definition.suspension_rest),
+		"mass_total": _assembly_mass(),
+		"gravity": float(definition.gravity),
 		"max_speed": float(definition.target_speed),
 		"spring_rate": float(definition.spring_stiffness),
+		"drive_controller": "grade_transport",
+		"drive_response": definition.get("drive_response", 14.0),
+		"brake_response": definition.get("brake_response", 18.0),
+		"drive_slew": definition.get("drive_slew", float(definition.target_speed) * 2.0),
+		"active_suspension": true,
 		"terrain_mu": float(definition.traction),
 		"track_width": 3.0})
 
@@ -418,13 +464,20 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 	var pose: Transform2D = _pose(_chassis)
 	var radius: float = float(definition.wheel_radius)
 	var travel: float = float(definition.suspension_travel)
-	var maximum_force: float = float(definition.drive_torque) / radius * (1.8 if _kick_time > 0.0 else 1.0)
+	var maximum_force: float = float(definition.drive_torque) / radius
+	var weight: float = _assembly_mass() * float(definition.gravity)
 	var operating: Dictionary = {
 		"mass_total": _assembly_mass(),
-		"gravity": float(definition.gravity) * effective_gravity_multiplier,
-		"rest_length": clampf(float(definition.suspension_rest) + ride_offset, 1.0, travel),
+		"gravity": float(definition.gravity),
+		"rest_length": clampf(float(definition.suspension_rest) + ride_offset + _suspension_input_offset, 0.5, travel),
+		"rest_pitch": trim * minf(2.0, travel * 0.20) + _suspension_input_pitch,
+		"suspension_actuator_speed": definition.get("suspension_actuator_speed", 8.0),
+		"suspension_actuator_force": definition.get("suspension_actuator_force", weight * 2.0),
+		"suspension_actuator_power": definition.get("suspension_actuator_power", weight * 8.0),
 		"damping": float(definition.spring_damping) * (3.0 if _brace else 1.0),
 		"max_force": maximum_force,
+		"max_brake_force": definition.get("brake_force", maximum_force * 2.0),
+		"max_brake_power": definition.get("brake_power", maximum_force * float(definition.target_speed) * 2.0),
 		"max_power": maximum_force * float(definition.target_speed)}
 	_raycast_rows = _raycast_track.step(delta, {"left": drive, "right": drive, "brake": 1.0 if brake else 0.0}, Callable(self, "_contact").bind(material_probe), operating)
 	var diagnostics: Dictionary = _raycast_track.diagnostics()
@@ -629,6 +682,7 @@ func refresh_observation() -> Dictionary:
 		"chassis_mass": _chassis.mass, "center_of_mass": pose * _chassis.center_of_mass,
 		"chassis_inertia": _chassis.inertia, "ballast_mass": ballast_mass, "trim": trim,
 		"ride_offset": ride_offset, "effective_gravity_multiplier": effective_gravity_multiplier,
+		"manoeuvre": _manoeuvre if _raycast_track != null else "legacy_loading", "ballast_refused": _ballast_refused,
 		"effective_weight": _assembly_mass() * float(definition.gravity) * effective_gravity_multiplier,
 		"motor_torque": _motor_torque, "kick_active": _kick_time > 0.0, "track_speed": _belt_omega * float(definition.wheel_radius),
 		"chassis_speed": velocity.dot(pose.x), "slip_ratio": slip / float(maxi(1, contacts)),
@@ -672,6 +726,12 @@ func clear_actions() -> void:
 	_last_input.clear()
 	_kick_time = 0.0
 	_kick_cooldown = 0.0
+	_unweight_time = 0.0
+	_unweight_cooldown = 0.0
+	_suspension_input_offset = 0.0
+	_suspension_input_pitch = 0.0
+	_manoeuvre = "neutral"
+	_ballast_refused = false
 	_brace = false
 	if configured:
 		_apply_loading(1.0)
@@ -711,13 +771,16 @@ func capture_state() -> Dictionary:
 		var velocity: Vector2 = _velocity(body)
 		parts.append({"state": [pose.origin.x, pose.origin.y, pose.get_rotation(), velocity.x, velocity.y, _omega(body)],
 			"size": [_sizes[index].x, _sizes[index].y], "mass": body.mass, "released": body in _released})
-	return {"schema_version": 1, "definition": Definitions.portable(definition),
+	var result: Dictionary = {"schema_version": 1, "definition": Definitions.portable(definition),
 		"ballast_mass": ballast_mass, "trim": trim, "ride_offset": ride_offset,
 		"belt_omega": _belt_omega, "parts": parts}
+	if _raycast_track != null: result["raycast_actuation"] = _raycast_track.capture_actuation_state()
+	return result
 
 func can_restore_state(value: Dictionary) -> bool:
 	if not configured or value.get("schema_version") != 1 or not value.get("parts") is Array: return false
 	if not value.get("definition") is Dictionary or Definitions.from_portable(value.definition) != definition: return false
+	if value.has("raycast_actuation") and (_raycast_track == null or not _raycast_track.can_restore_actuation_state(value.raycast_actuation)): return false
 	var parts: Array = value.parts
 	var fixed_parts: int = _bodies.size() - _released.size()
 	# In-place restoration cannot remove live owned payloads; the runtime
@@ -767,7 +830,9 @@ func restore_state(value: Dictionary) -> bool:
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(float(row.state[3]), float(row.state[4])))
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, float(row.state[5]))
 	clear_actions()
-	if _raycast_track != null: _configure_raycast_track()
+	if _raycast_track != null:
+		_configure_raycast_track()
+		if value.has("raycast_actuation") and not _raycast_track.restore_actuation_state(value.raycast_actuation): return false
 	_tick = 0
 	_completed_tick = 0
 	_previous_velocity = _velocity(_chassis)

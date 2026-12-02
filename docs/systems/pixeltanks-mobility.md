@@ -2,19 +2,26 @@
 title: PixelTanks mobility, loading and track architectures
 status: Current
 document-kind: reference
-scope: PIXELTANKS-GENESIS-001 mechanics and retained qualification evidence
+scope: Mechanogenesis selected locomotion, bounded active suspension and retained Genesis comparison evidence
 canonical-for: [pixeltanks-mobility]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [pixeltanks.md, pixeltanks-terrain.md, pixeltanks-equipment.md]
 ---
 
 # PixelTanks mobility and mechanical loading
 
 PixelTanks uses actual Rapier rigid bodies and one explicit physics-step owner.
-The production crawler supports its chassis through bounded sampled suspension
-and transmits propulsion through contact traction. The alternative models use
+The Mechanogenesis candidate selects `raycast_virtual`: bounded ray suspension,
+finite virtual traction, completed-pose speed regulation and active strut rest
+actuation. The retained Genesis `sampled` law remains a comparison. Alternative models use
 physical suspended wheels, with an optional closed belt of physical links.
 All remain **Draft/HOLD pending owner Windows evaluation**.
+
+The [Mechanogenesis locomotion record](../research/pixeltanks-mechanogenesis-001/locomotion.md)
+owns the new controls, limits, matched negative specimens and current evidence.
+The tables below retain their original Genesis source and do not qualify the
+successor. The selected Track Lab ray model does not simulate physical belt links
+or the earlier Genesis belt flywheel.
 
 The implementation is [the vehicle owner](../../godot/scripts/pixeltanks/pixeltanks_vehicle.gd),
 the [versioned catalogue](../../godot/scripts/pixeltanks/pixeltanks_vehicle_definition.gd),
@@ -25,7 +32,7 @@ Equipment and native material conservation have separate owners and witnesses.
 
 ## Architecture selection
 
-**Use sampled suspension for exploration.** The advanced and laboratory models
+**Historical Genesis selection: sampled suspension.** The advanced and laboratory models
 are useful physical comparisons with measured obstacle limits. The table uses
 the same SCOUT chassis, four mount positions, 4.5-cell wheel radius, 1,100 shared
 torque budget and 46-cell/s commanded speed at source
@@ -137,6 +144,21 @@ remain real. Chord clearance avoids initial wheel penetration. No pose repair
 prevents folding or derailment.
 
 ## Loading, mass and manoeuvres
+
+For **Mechanogenesis `raycast_virtual`**, Pump crouches the active struts and
+release returns their rest targets; Unweight executes a bounded extend/retract
+stroke; Kick biases the leading struts. Trim offsets front/rear rest targets
+and also shifts existing authored ballast. Every rest change is limited by
+stroke, target rate, lifting force and charging/absorption work. Genuine contact
+reactions move the chassis. Gravity stays constant and unsupported controls
+cannot provide a movement bonus. Brake capacity is separately finite and
+defaults to twice the engine's maximum contact force; friction still limits it.
+Ordinary ballast cycling is refused without a material/physical custody source.
+Existing authored ballast can still be released with the original momentum
+contract. Actual rest lengths are included in semantic vehicle continuation.
+
+The following paragraphs describe the **retained Genesis comparison controls**;
+their gravity and implicit-reservoir mechanisms are not Mechanogenesis controls.
 
 Pump and Unweight alter effective gravitational acceleration for every retained
 assembly body, including articulated equipment and an attached recovered
