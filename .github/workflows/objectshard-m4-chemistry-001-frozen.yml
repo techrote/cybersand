@@ -1,0 +1,209 @@
+name: ObjectShard M4 Chemistry 001 - frozen exact-cell baseline
+'on':
+  push:
+    branches: [fix/objectshard-m4-chemistry-001]
+    paths: [.github/workflows/objectshard-m4-chemistry-001-frozen.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: objectshard-m4-chemistry-001-frozen
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+jobs:
+  acid:
+    name: Frozen Windows evaluator - independent Acid and real Rapier probe
+    runs-on: windows-2022
+    timeout-minutes: 75
+    defaults: {run: {shell: pwsh}}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: 86294ac0de4c20865a9faea40289db3f21e92c1e
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with: {python-version: '3.12'}
+    - name: Authenticate immutable artifact and new test-only source
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $source = '86294ac0de4c20865a9faea40289db3f21e92c1e'
+        $tree = 'e3f4ce2461317cbad89a30b7f14e20b412dc0a64'
+        if ((git rev-parse HEAD) -ne $source -or (git rev-parse 'HEAD^{tree}') -ne $tree) { throw 'Frozen source differs' }
+        git merge-base --is-ancestor ec1d939cbc1cdc317b80b6fad321be90d1f691ce $env:GITHUB_SHA
+        if ($LASTEXITCODE -ne 0) { throw 'Probe commit not in campaign ancestry' }
+        $output = Join-Path $env:RUNNER_TEMP 'objectshard-acid-evidence'
+        New-Item -ItemType Directory -Path $output | Out-Null
+        $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+        $api = 'https://api.github.com/repos/techrote/cybersand/actions'
+        $a = Invoke-RestMethod -Headers $headers -Uri "$api/artifacts/15370195935"
+        if ($a.id -ne 15370195935 -or $a.name -ne 'objectshard-resilience-windows-evaluator-46399185005-1' -or $a.expired -or $a.digest -ne 'sha256:1ba8c442c95096ef3afcb0a08be15dd4ffd5d064d77b77704c9385005f15471a' -or $a.workflow_run.id -ne 46399185005 -or $a.workflow_run.head_sha -ne $source -or $a.workflow_run.repository_id -ne 1350077435 -or $a.workflow_run.head_repository_id -ne 1350077435 -or $a.workflow_run.head_branch -ne 'integration/objectshard-m4-convergence-20261129') { throw 'Original artifact identity differs' }
+        $a | ConvertTo-Json -Depth 12 | Set-Content -Encoding utf8 (Join-Path $output 'artifact-identity.json')
+        foreach ($pin in @(
+          @{ id = 141780885015; name = 'Exact candidate runtime windows' },
+          @{ id = 141781229482; name = 'Focused Windows physics and complete portable package' }
+        )) {
+          $j = Invoke-RestMethod -Headers $headers -Uri "$api/jobs/$($pin.id)"
+          if ($j.id -ne $pin.id -or $j.name -ne $pin.name -or $j.run_id -ne 46399185005 -or $j.run_attempt -ne 1 -or $j.head_sha -ne $source -or $j.status -ne 'completed' -or $j.conclusion -ne 'success') { throw 'Original producer gate differs' }
+          $j | ConvertTo-Json -Depth 12 | Set-Content -Encoding utf8 (Join-Path $output "job-$($pin.id).json")
+        }
+    - name: Download exact sequence-7 complete evaluator
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: '46399185005'
+        artifact-ids: '15370195935'
+        merge-multiple: true
+        path: ${{ runner.temp }}/acid-archive
+    - name: Run only the new real-engine investigation in disposable extracted copy
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $nativeHome = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0'
+        $nativeModules = Join-Path $nativeHome 'Modules'
+        if (-not (Test-Path -LiteralPath (Join-Path $nativeHome 'powershell.exe') -PathType Leaf) -or -not (Test-Path -LiteralPath (Join-Path $nativeModules 'Microsoft.PowerShell.Utility') -PathType Container)) { throw 'Native Windows PowerShell utility module unavailable' }
+        $env:PSModulePath = $nativeModules
+        $env:PATH = "$nativeHome;$env:PATH"
+        $script = @'
+        import json, os, pathlib, subprocess, sys, traceback
+        sys.path.insert(0, 'tools/objectshard_resilience')
+        import package as evaluator
+        from support import common, lab, digest, require, write_json, focused_driver
+        run_focus = focused_driver()
+        temp = pathlib.Path(os.environ['RUNNER_TEMP'])
+        output = temp / 'objectshard-acid-evidence'
+        folder = temp / 'Acid investigation disposable copy'
+        source = folder / 'source'
+        runtime = folder / 'provenance/windows'
+        probe_rel = 'godot/tests/test_object_shard_m4_acid_severance.gd'
+        probe_commit = 'bcca91ead26649a9121eb2e888f9343066d1bd8d'
+        frozen = '86294ac0de4c20865a9faea40289db3f21e92c1e'
+        tree = 'e3f4ce2461317cbad89a30b7f14e20b412dc0a64'
+        archive_hash = 'd1f07d319eb61896a89d34d1cfdd9749807c6afaaa69cf24bfa3fd699648384c'
+        manifest_hash = 'b5eefcdd7b40c394356cc7bca429aab93df0ec5d6e505c4ce8617015e8ec7714'
+        archives = list((temp / 'acid-archive').glob('*.zip'))
+        report = {'schema':'objectshard-m4-acid-investigation-campaign-v1',
+                  'source_commit':frozen,'source_tree':tree,'probe_commit':probe_commit,
+                  'archive_sha256':archive_hash,'manifest_sha256':manifest_hash,
+                  'qualification_scope':'new probe only; no full standalone, production or owner admission',
+                  'status':'failed','physical_owner_accepted':False,'errors':[]}
+        probe_path = source / probe_rel
+        uid_path = probe_path.with_suffix('.gd.uid')
+        observed = executed = imports = None
+        probe_written = False
+        try:
+            require(len(archives)==1 and digest(archives[0])==archive_hash,'Wrong or ambiguous frozen inner archive')
+            manifest = evaluator.extract(archives[0],folder,archive_hash)
+            require(manifest['source_commit']==frozen and manifest['source_tree']==tree
+                    and digest(folder/evaluator.MANIFEST)==manifest_hash,'Frozen target manifest differs')
+            report['verified_payload_files'] = manifest['file_count']
+            probe_bytes = subprocess.check_output(['git','show',probe_commit+':'+probe_rel])
+            (output/'probe.gd').write_bytes(probe_bytes)
+            report['probe_sha256'] = digest(output/'probe.gd')
+            require(not probe_path.exists() and not uid_path.exists(),'Probe collides with frozen payload')
+            common.admit_source(source)
+            run_focus.source_custody.canonicalize_checkout(source)
+            common.install_runtime(source,runtime,source/'godot','windows')
+            observed = common.observed_runtime(source,runtime,source/'godot','windows')
+            executed = run_focus.source_custody.verify(source,observed)
+            report['runtime'] = observed
+            report['executed_source'] = executed
+            run_focus.source_custody.prepare_imports(source)
+            environment = common.selected_environment(lab.dependency_environment(folder))
+            inventory = output / 'inventory'
+            inventory.mkdir()
+            environment.update(PYTHONDONTWRITEBYTECODE='1',GODOT_SILENCE_ROOT_WARNING='1',
+                               CYBERSAND_SOURCE_REVISION=frozen,APPDATA=str(output/'userdata'),
+                               XDG_DATA_HOME=str(output/'userdata'),
+                               CYBERSAND_TEST_ARTIFACT_DIR=str(inventory))
+            engine = folder/evaluator.base.CONSOLE
+            require(digest(engine) in run_focus.ENGINE_SHA256['windows'],'Pinned engine differs')
+            flags = [str(engine),'--path',str(source/'godot'),'--render-thread','safe',
+                     '--audio-driver','Dummy','--rendering-method','gl_compatibility',
+                     '--rendering-driver','opengl3_angle','--headless']
+            case,_ = run_focus.execute(flags+['--editor','--quit'],source,environment,
+                                      output/'import.log',run_focus.watchdog_seconds('godot_import_seconds'))
+            report['import'] = case
+            require(case['natural_completion'] and not case['error_or_skip'],'Frozen project import failed')
+            imports = run_focus.source_custody.import_settings(source)
+            probe_path.write_bytes(probe_bytes)
+            probe_written = True
+            case,raw = run_focus.execute(flags+['--script','res://tests/test_object_shard_m4_acid_severance.gd'],
+                                       source,environment,output/'acid-probe.log',
+                                       run_focus.complex_process_seconds())
+            report['execution'] = case
+            rows = []
+            for line in raw.splitlines():
+                try: value = json.loads(line)
+                except json.JSONDecodeError: continue
+                if isinstance(value,dict) and value.get('schema')=='objectshard-m4-acid-severance-investigation-v1':
+                    rows.append(value)
+            require(len(rows)==1,'No unique completed Acid investigation receipt')
+            value = rows[0]
+            require(value.get('source_commit')==frozen and type(value.get('checks')) is int
+                    and value['checks']>0,'Incomplete actual probe receipt')
+            report['probe_receipt'] = value
+            report['raw_inventory'] = {p.name:{'bytes':p.stat().st_size,'sha256':digest(p)}
+                                       for p in sorted(inventory.iterdir()) if p.is_file() and not p.is_symlink()}
+            def check_raw(item):
+                if isinstance(item,dict):
+                    if item.get('retained') is True and 'path' in item:
+                        p = pathlib.Path(item['path'])
+                        require(p.parent.resolve()==inventory.resolve() and
+                                report['raw_inventory'].get(p.name)=={'bytes':item['bytes'],'sha256':item['sha256']},
+                                'Raw inventory receipt differs')
+                    for child in item.values(): check_raw(child)
+                elif isinstance(item,list):
+                    for child in item: check_raw(child)
+            check_raw(value)
+            report['status'] = 'passed' if case['natural_completion'] and not case['error_or_skip'] and not value['failures'] else 'investigation_not_passed'
+        except Exception as error:
+            report['errors'].append(str(error))
+            traceback.print_exc()
+        finally:
+            try:
+                if probe_written:
+                    require(digest(probe_path)==report['probe_sha256'],'Probe changed during execution')
+                    probe_path.unlink()
+                    if uid_path.exists(): uid_path.unlink()
+                if executed is not None:
+                    require(run_focus.source_custody.verify(source,common.observed_runtime(source,runtime,source/'godot','windows'))==executed,
+                            'Production source/runtime changed during investigation')
+                if imports is not None:
+                    run_focus.source_custody.verify_import_settings(source,imports,complete=True)
+                if folder.exists() and observed is not None:
+                    evaluator.verify(folder,pristine=False,execute_tools=True)
+                    report['unchanged_original_payload_verified'] = True
+                if len(archives)==1:
+                    require(digest(archives[0])==archive_hash,'Frozen archive changed')
+            except Exception as error:
+                report['errors'].append(str(error))
+                report['status']='failed'
+                traceback.print_exc()
+            write_json(output/'ACID-INVESTIGATION.json',report)
+            print(json.dumps({'status':report['status'],'errors':report['errors'],
+                              'probe_receipt_present':'probe_receipt' in report,
+                              'unchanged_original_payload_verified':report.get('unchanged_original_payload_verified',False)}),flush=True)
+        raise SystemExit(int(report['status']!='passed' or not report.get('unchanged_original_payload_verified',False)))
+        '@
+        $script | python -B -
+        if ($LASTEXITCODE -ne 0) { throw 'Acid investigation did not pass; retain original receipt, not a delivery failure' }
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-m4-chemistry-001-frozen-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/objectshard-acid-evidence/
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: error

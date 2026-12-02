@@ -1991,6 +1991,8 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
     // Any admitted non-transport write retires provenance, including no-op paint.
     if (chunk->granular_arrivals) (*chunk->granular_arrivals)[target.index] = 0;
     const auto before = cell.material_value();
+    if (object_shard_mutations_ && (before==Material::Acid || material==Material::Acid))
+        object_shard_mutations_->invalidate_acid(x,y);
     if (effects == nullptr && (external || reaction_product || before != material)) reset_wave_cell(x, y);
     const auto old_overfill = chunk->pressure == nullptr ? std::uint16_t{0}
         : chunk->pressure->cells[target.index].overfill;
@@ -2242,6 +2244,8 @@ void World::set_with_quantity_kind(std::int64_t x, std::int64_t y, Material mate
     reset_wave_cell(x, y);
     if (chunk.granular_arrivals) (*chunk.granular_arrivals)[target.index] = 0;
     const auto previous_material = chunk.cells[target.index].material_value();
+    if (object_shard_mutations_ && (previous_material==Material::Acid || material==Material::Acid))
+        object_shard_mutations_->invalidate_acid(x,y);
     const auto previous_overfill = chunk.pressure == nullptr ? std::uint16_t{0}
         : chunk.pressure->cells[target.index].overfill;
     const auto new_visible = previous_material == material ? chunk.cells[target.index].state_a_value()
@@ -2364,6 +2368,7 @@ std::size_t World::transient_occupancy_capacity() const noexcept {
 }
 
 void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy) {
+    if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
     require_healthy();
     if (region.width <= 0 || region.height <= 0) {
         throw std::invalid_argument("transient obstacle dimensions must be positive");
@@ -2394,6 +2399,7 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     TransientCompositionReceipt receipt{};
     // The one World owner must call this only between ticks, after collecting
     // *both* sources. Nothing is written during admission, including on overlap.
+    if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
     auto& state = *transient_obstacles_;
     receipt.world_token = state.world_token;
     receipt.revision = state.composition_revision;
@@ -2502,6 +2508,7 @@ bool World::transient_composition_current(
 
 void World::clear_transient_obstacles() {
     require_healthy();
+    if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
     auto& state = *transient_obstacles_;
     state.composition_live = false;
     const auto width = state.region.width;
@@ -2548,7 +2555,10 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
                                    std::uint16_t body_id) {
     if (tick_failed_) return false;
     auto& state = *transient_obstacles_;
-    if (!state.composing) state.composition_live = false;
+    if (!state.composing) {
+        state.composition_live = false;
+        if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
+    }
     if (body_id == 0U || body_id > kMaximumTransientBodies ||
         state.region.width <= 0 || state.region.height <= 0 ||
         x < state.region.x || y < state.region.y) {
@@ -3272,6 +3282,10 @@ void World::move_cell(std::int64_t from_x, std::int64_t from_y, std::int64_t to_
         std::swap(a,b);
         if (!inertial_family(source_material)) b = {};
         if (!inertial_family(swap ? destination_material : Material::Empty)) a = {};
+    }
+    if (object_shard_mutations_ && (source_material==Material::Acid || destination_material==Material::Acid)) {
+        object_shard_mutations_->invalidate_acid(from_x,from_y);
+        object_shard_mutations_->invalidate_acid(to_x,to_y);
     }
     destination.cells[destination_address.index] = source_cell;
     record_physics(!tick_in_progress_ ? PhysicsEvent::BodyDisplacement :
@@ -4166,15 +4180,18 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 
             if (!lifecycle_due) return false;
             const auto strength = state_a(x, y);
-            const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 40U));
+            const auto direction_index=static_cast<std::uint8_t>(deterministic_random(x,y,40U)%kMooreNeighbours.size());
+            const auto [target_x, target_y] = neighbour(direction_index);
             const auto target = cursor.visible(target_x, target_y);
-            if (target == Material::Empty || target == Material::Wall ||
-                target == Material::Acid) {
+            if (!material_lifecycle::acid_susceptible(target)) {
+                // Never expose shard material to ordinary World collision/transport.
+                // Only this consuming kernel can offer an owner-boundary transaction.
+                if (target==Material::Wall && object_shard_mutations_ &&
+                    object_shard_mutations_->acid_mask_candidate(transient_obstacle_at(target_x,target_y),tick_index_))
+                    object_shard_mutations_->stage_acid(x,y,tick_index_,direction_index);
                 return false;
             }
-            const auto remaining = strength > 24U
-                                       ? static_cast<std::uint8_t>(strength - 24U)
-                                       : std::uint8_t{0};
+            const auto remaining=material_lifecycle::acid_remaining(strength);
             bool changed = write_kernel_cell(target_x, target_y, Material::Empty, 0, 0, effects);
             changed = write_kernel_cell(x, y, remaining == 0U ? Material::Empty : Material::Acid,
                                  remaining, 0, effects) ||
@@ -4500,11 +4517,13 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
                                            std::int64_t y, JobEffects* effects, const KernelReadCursor& cursor) noexcept {
     const bool has_pair_reactions = MaterialRules::has_pair_reactions(material);
     const bool is_ice = material == Material::Ice;
-    if (!has_pair_reactions && !is_ice) return;
+    const bool is_acid = material == Material::Acid;
+    if (!has_pair_reactions && !is_ice && !is_acid) return;
 
     bool pair_pending = false;
     bool melt_pending = false;
     bool freeze_pending = false;
+    bool acid_pending = false;
     for (const auto offset : kMooreNeighbours) {
         // The visible neighbour is the contact authority, including body masks.
         const auto target = cursor.visible(x + offset.x, y + offset.y);
@@ -4513,10 +4532,20 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
             pair_pending = may_pair_react(material, target) &&
                            MaterialRules::pair_reaction(material, target, 0U).has_value();
         }
+        if (is_acid && !acid_pending) {
+            // A trapped source can miss several deterministic samples before
+            // selecting its susceptible neighbour. Keep the ordinary lifecycle
+            // deadline, not the whole block awake forever. Mutable shard masks
+            // may hide such a target; immutable actor masks/true World Wall do not.
+            acid_pending = material_lifecycle::acid_susceptible(target) ||
+                (target==Material::Wall && object_shard_mutations_ &&
+                 object_shard_mutations_->acid_mask_candidate(
+                     transient_obstacle_at(x+offset.x,y+offset.y),tick_index_));
+        }
         if (is_ice) {
             melt_pending = melt_pending || is_hot(target);
             freeze_pending = freeze_pending || target == Material::Water;
-        } else if (pair_pending) {
+        } else if (pair_pending && (!is_acid || acid_pending)) {
             break;
         }
     }
@@ -4529,6 +4558,7 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
         schedule_interaction_wake(x, y, tick_index_ + period - elapsed, effects);
     };
     if (pair_pending) schedule_next_lane(4U, 190U);
+    if (acid_pending) schedule_next_lane(2U, 191U);
     if (melt_pending) {
         schedule_next_lane(4U, 192U);
     } else if (freeze_pending) {

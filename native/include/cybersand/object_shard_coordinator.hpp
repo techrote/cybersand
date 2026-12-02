@@ -412,6 +412,8 @@ private:
     void refresh_ingress_fences();
     [[nodiscard]] bool pocket_fenced(Handle shard,std::uint32_t cell) const noexcept;
     [[nodiscard]] Outcome fence_invalid_entry(Handle shard,std::uint32_t cell);
+    void begin_acid_tick();
+    void advance_acid();
     void advance_chemistry();
     void advance_products_and_exchange();
     void record_transition(Payload before, Payload after, bool expiry = false) noexcept;

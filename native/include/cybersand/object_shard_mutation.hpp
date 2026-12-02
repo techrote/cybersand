@@ -21,7 +21,7 @@ public:
         : x_(x), y_(y), width_(width), height_(height),
           revisions_(checked_area(width, height)),
           materials_(revisions_.size(), Material::Empty),
-          queued_(revisions_.size()), queue_(revisions_.size()) {}
+          queued_(revisions_.size()), queue_(revisions_.size()), acid_(revisions_.size()) {}
 
     void observe(std::int64_t x, std::int64_t y, Material material) noexcept {
         if (!contains(x, y)) return;
@@ -69,6 +69,7 @@ public:
         ++count_;
     }
     void invalidate_all() noexcept {
+        end_acid_tick();
         // Destructive replacement/reset is a new source incarnation. It must
         // invalidate a prepared capture even when the new tuples are identical.
         if (incarnation_ == std::numeric_limits<std::uint64_t>::max()) exhausted_ = true;
@@ -119,10 +120,40 @@ public:
         return tick==fire_claim_tick_ && !fire_claims_.empty() && contains(x,y) &&
             (fire_claims_[index(x,y)]&0x80000000U)!=0;
     }
+    // One bounded slot per World coordinate, not per body. The ordinary kernel
+    // records its actual selected neighbour only after transport/pair precedence.
+    // Phased workers already have disjoint write footprints; these byte slots
+    // follow the same source/destination ownership and have no shared counter.
+    void begin_acid_tick(std::uint64_t tick,std::uint16_t first_mutable_id) noexcept {
+        std::fill(acid_.begin(), acid_.end(), 0);
+        acid_first_mutable_id_=first_mutable_id;
+        acid_tick_=tick;
+    }
+    [[nodiscard]] bool acid_mask_candidate(std::uint16_t id,std::uint64_t tick) const noexcept {
+        return acid_tick_current(tick) && id>=acid_first_mutable_id_;
+    }
+    void end_acid_tick() noexcept { acid_tick_=0; }
+    [[nodiscard]] bool acid_tick_current(std::uint64_t tick) const noexcept {
+        return acid_tick_!=0 && acid_tick_==tick;
+    }
+    void stage_acid(std::int64_t x,std::int64_t y,std::uint64_t tick,std::uint8_t direction) noexcept {
+        if (acid_tick_current(tick) && contains(x,y) && direction<8U)
+            acid_[index(x,y)]=static_cast<std::uint8_t>(direction+1U);
+    }
+    // Clear on actual source writes/moves, including ABA, rather than using the
+    // coarse merged dirty rectangle as a false per-cell identity witness.
+    void invalidate_acid(std::int64_t x,std::int64_t y) noexcept {
+        if (acid_tick_ && contains(x,y)) acid_[index(x,y)]=0;
+    }
+    [[nodiscard]] std::uint8_t take_acid(std::int64_t x,std::int64_t y,std::uint64_t tick) noexcept {
+        if (!acid_tick_current(tick) || !contains(x,y)) return 0;
+        auto& slot=acid_[index(x,y)];
+        const auto value=slot;slot=0;return value;
+    }
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return revisions_.capacity() * sizeof(std::uint64_t) +
             materials_.capacity() * sizeof(Material) + queued_.capacity() +
-            queue_.capacity() * sizeof(std::uint32_t);
+            queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity();
     }
 private:
     friend struct MutationJournalTestAccess;
@@ -157,6 +188,9 @@ private:
     std::vector<std::uint32_t> queue_;
     std::span<const std::uint32_t> fire_claims_{};
     std::uint64_t fire_claim_tick_{};
+    std::vector<std::uint8_t> acid_;
+    std::uint64_t acid_tick_{};
+    std::uint16_t acid_first_mutable_id_{1};
     std::size_t head_{}, count_{};
 };
 

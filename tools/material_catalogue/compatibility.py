@@ -634,6 +634,16 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world_quantity.inc",
     "issue": 803, "pr": 797},)
 
 
+# OBJECTSHARD-M4-CHEMISTRY-001: owner-authorized scoped source review. Bind
+# the actual published Acid correction and wake/fencing source, not a lock refresh.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "cac855c750df5cc1c6e7e00692f6b60183303ffdd6074ad98f7740066d02ea52",
+    "to_lf_sha256": "3a0042d9022424880e1d15d30dfb8cda91696cd089cbfe48c90e2d3454cb571a",
+    "source_commit": "111bea586d51bd6eaba57d783e731f55e97929a4",
+    "record": "docs/audits/objectshard-m4-chemistry-001/MATERIAL-SOURCE-TRANSITION.md",
+    "issue": 797, "pr": 850},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 
