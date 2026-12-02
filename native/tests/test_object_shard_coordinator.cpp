@@ -891,6 +891,85 @@ void lava_wood_ownership_continuity() {
     }
 }
 
+// A legitimate burn-state write must not stale a later Acid opportunity on
+// the same owner. Both offers below come from the actual selected World lanes;
+// isolated source pockets prevent Acid/Lava pair consumption or transport.
+void simultaneous_lava_and_acid_preserve_owner_transactions() {
+    namespace chemistry=material_lifecycle;
+    constexpr std::int64_t x=26,wood_bottom=31,lava_y=32;
+    for(const bool phased:{false,true}) for(const bool detached:{false,true})
+        for(const bool same_cell:{false,true}) {
+        WorldConfig wc;wc.chunk_size=32;wc.activity_block_size=16;wc.scheduling_core_size=32;
+        wc.backend=phased?SimulationBackend::PhasedInPlace:SimulationBackend::SerialInPlace;
+        wc.worker_threads=phased?4U:1U;wc.parallel_job_threshold=1;wc.maximum_chunk_count=128;
+        wc.wave_flow.enabled=phased;wc.wave_flow.substeps=2;
+        World world(wc);const RectI64 domain{0,0,128,96};
+        world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+        world.set_simulation_region(domain);world.configure_transient_obstacles(domain,true);(void)world.tick();
+        Coordinator c(world,small_config());
+        const auto wood_top=same_cell?wood_bottom:wood_bottom-2;
+        const auto acid_y=wood_top-1;
+        const Payload wood{Material::Wood,71,0,900},wall{Material::Wall,0,0,200};
+        for(auto y=wood_top;y<=wood_bottom;++y)CHECK(c.edit(x,y,wood).outcome==Outcome::Accepted);
+        Handle handle{};
+        if(detached) {
+            const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+            if(prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard))return;
+            handle=prepared.shard;
+        }
+        for(const auto sy:{acid_y,lava_y}) for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx) {
+            if(!dx && (!dy || (sy+dy>=wood_top && sy+dy<=wood_bottom)))continue;
+            CHECK(c.edit(x+dx,sy+dy,wall).outcome==Outcome::Accepted);
+        }
+        const auto step=[&] {
+            auto poses=next_poses(c);for(auto& pose:poses)pose.sleeping=true;
+            if(c.accept_motion(poses).outcome!=Outcome::Accepted ||
+                c.begin_owner_world_tick().outcome!=Outcome::Accepted)return false;
+            (void)world.tick();return c.after_owner_world_tick().outcome==Outcome::Accepted;
+        };
+        auto selected=world.completed_tick_index()+1;const auto end=selected+1024;
+        for(;selected<end;++selected) {
+            const auto acid=chemistry::kNeighbours[chemistry::random(selected,x,acid_y,40)%8];
+            const auto lava=chemistry::kNeighbours[chemistry::random(selected,x,lava_y,20)%8];
+            if(chemistry::lane_due(selected,x,acid_y,2,191) && acid.x==0 && acid.y==1 &&
+                chemistry::lane_due(selected,x,lava_y,4,190) && lava.x==0 && lava.y==-1)break;
+        }
+        CHECK(selected<end);if(selected==end)return;
+        while(world.completed_tick_index()+1<selected) {const auto progressed=step();CHECK(progressed);if(!progressed)return;}
+        CHECK(c.edit(x,acid_y,{Material::Acid,48,0,400}).outcome==Outcome::Accepted);
+        CHECK(c.edit(x,lava_y,{Material::Lava,0,0,1200}).outcome==Outcome::Accepted);
+        const auto before_wood=owned_population(c,Material::Wood);
+        const auto before_wall=owned_population(c,Material::Wall);
+        const auto authored=c.accounting().authored_destroyed;
+        CHECK(step());CHECK(world.completed_tick_index()==selected);
+        CHECK(owned_population(c,Material::Wood)==before_wood-1);
+        CHECK(c.inspect_world(x,acid_y)==Payload(Material::Acid,24,0,400));
+        CHECK(c.inspect_world(x,lava_y)==Payload(Material::Lava,0,0,1200));
+        CHECK(owned_population(c,Material::Lava)==1 && owned_population(c,Material::Acid)==1);
+        CHECK(owned_population(c,Material::Wall)==before_wall);
+        CHECK(c.accounting().authored_destroyed==authored);
+        if(!same_cell) {
+            auto survivor=c.inspect_world(x,wood_bottom);
+            if(detached) {
+                const auto* shard=c.registry().find(handle);CHECK(shard!=nullptr);if(!shard)return;
+                const auto bounds=shard->bounds();
+                const auto at=static_cast<std::size_t>(wood_bottom-bounds.y)*bounds.width+
+                    static_cast<std::size_t>(x-bounds.x);
+                survivor=shard->payload(at);
+            }
+            CHECK(survivor==Payload(Material::Wood,71,64,900));
+        }
+        if(detached)CHECK(c.accounting().external_ignitions==1);
+        CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
+        if(c.paused())install_geometry(c);
+        check_population_balance(c);
+        std::printf("MIXED_LAVA_ACID backend=%s ownership=%s target=%s tick=%llu wood=%llu->%llu acid_strength=48->24 lava=1\n",
+            phased?"phased-wave":"serial",detached?"detached":"grounded",same_cell?"same-cell":"same-owner-distinct-cells",
+            static_cast<unsigned long long>(selected),static_cast<unsigned long long>(before_wood),
+            static_cast<unsigned long long>(owned_population(c,Material::Wood)));
+    }
+}
+
 void acid_opportunity_slots_are_one_shot_and_generation_fenced() {
     MutationJournal journal(0,0,2,2);
     journal.begin_acid_tick(7,Coordinator::kFirstMutableBodyId);
@@ -3820,6 +3899,7 @@ int main() {
     acid_grounded_missed_lane_retains_native_deadline();
     acid_attached_owner_cuts_and_fragment_handoff();
     lava_wood_ownership_continuity();
+    simultaneous_lava_and_acid_preserve_owner_transactions();
     lava_observation_fences_and_inert_controls();
     acid_opportunity_slots_are_one_shot_and_generation_fenced();
     m4_matched_native_batch_performance();

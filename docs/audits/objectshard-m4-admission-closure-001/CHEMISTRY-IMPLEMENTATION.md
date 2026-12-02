@@ -127,9 +127,47 @@ It neither erases structural material nor weakens source conservation. The
 original exploratory output is retained with SHA-256
 `f0797e4eb51cf2b1830e43cff2aaf3ad65c8e48b970fdd89361ce9cbe62643f6`.
 
-Fresh candidate native bytes, pinned hosted qualification and rendered
-application results must be recorded separately when executed. Headless
-Godot execution does not establish graphical usability or owner-machine feel.
+The same isolated witness passes against fresh cumulative runtime SHA-256
+`ace8bda8dd874ce2c0318e966f829af345ff83e7fd51b7eb94356056786f2fd8`,
+built from `a7285e8a594f71c8efb3d3b89d418fbcdef1c134`: 1,401 checks, zero
+failures. Three ordinary Lava sources ignite detached Wood to burn 64 at tick
+208. During 48 subsequent semantic ticks and 192 actual Rapier substeps, the
+original Wood incarnation continues combustion to burn 54, two further Wood
+cells ignite, all three Lava cells remain, and authored Wood destruction stays
+zero. The natural Acid release still records genuine terrain contact and
+25.692 cells of body travel. Raw output SHA-256:
+`3466a6b52ebe101b3a897eb1f3865c6e912722f3e28a6ca3f21fc18d1dc8570c`.
+The test script is the isolated witness committed at `bb0a96ebf`; the receipt
+therefore distinguishes application harness identity from native build source.
+
+This is fresh-source development execution with pinned Godot/godot-cpp/Rapier
+and explicitly recorded GCC 14.2 toolchain drift. Pinned hosted and rendered
+application results remain separate. Headless Godot execution does not
+establish graphical usability or owner-machine feel.
+
+## Mixed-source ordering control
+
+Lava's burn-state change increments material revision but preserves geometry,
+structural role and cell incarnation. The existing Acid adapter resolves its
+currently installed exact structural target after Lava; it does not compare a
+pre-tick material revision. Therefore ordinary Lava ignition cannot stale or
+starve an otherwise valid same-owner Acid transaction.
+
+`simultaneous_lava_and_acid_preserve_owner_transactions` executes eight actual
+native cases: serial/phased, grounded/detached, and one shared target or distinct
+targets of one connected owner. The sources are trapped apart from each other
+so broad Acid/Lava consumption does not obscure the owner-ordering question.
+Every case uses genuine selected Lava and Acid kernel opportunities on the same
+tick: 57 for a shared target and 305 for distinct targets. Acid destroys exactly
+one Wood, its strength falls 48 to 24, Lava quantity remains one, Walls and
+source/remaining target temperatures persist, and authored destruction is
+unchanged. The separate surviving Wood reaches burn 64. Each detached case
+records one actual external ignition, including the cell subsequently consumed
+by Acid. Duplicate owner completion is refused and exact inventory balances.
+
+The expanded coordinator suite passes 16,205 checks with zero failures, input
+digest `83d6faa58f8b562662b221867db37d2bfae8fe3cd91250f0442a60735636768e`.
+No production ordering, fencing or chemical rule was relaxed for this control.
 
 ## Thermodynamics handoff
 
