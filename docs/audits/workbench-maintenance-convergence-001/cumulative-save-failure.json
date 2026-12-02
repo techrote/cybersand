@@ -1,0 +1,31 @@
+{
+  "source": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+  "run": 46975307055,
+  "attempt": 1,
+  "windows_job": 143800948342,
+  "linux": "PASS",
+  "windows": "FAIL",
+  "artifact": {
+    "id": 15656682508,
+    "sha256": "d1c5c27d9d77c82154b6c5fe390dc3686e000dd1ba3bc386975e2d083fe27e6f",
+    "bytes": 43721,
+    "checked": "downloaded CRC and SHA-256 verified"
+  },
+  "first": {
+    "pid": 5384,
+    "committed": true,
+    "sha256": "a0c007367a40af972cc524c69a640453afe0bd646795f04963197b18f77cfef6",
+    "bytes": 48
+  },
+  "second": {
+    "pid": 7692,
+    "committed": false,
+    "phase": "replace",
+    "error": "Atomic material baseline replacement failed (Windows error 5)",
+    "observed_value": "first",
+    "after_sha256": "a0c007367a40af972cc524c69a640453afe0bd646795f04963197b18f77cfef6",
+    "readable": true
+  },
+  "assertion": "Concurrent complete replacement refused",
+  "interpretation": "safe refusal, no observed corruption; registered two-success condition failed. Distinct staging paths. Same helper as original A, failure must govern. Brief reader/writer sharing is plausible, not proven; native error 5 can also reflect access denial."
+}

@@ -68,7 +68,8 @@
         "url": "https://github.com/techrote/cybersand/actions/runs/46971613753/artifacts/15655147932"
       }
     },
-    "checked": "Both exact-head producer archives downloaded, SHA-256 and CRC verified; completion/status/source/tree receipts checked. Documentation/provenance run 46971684430 pass. Separate historical donor run 46766202795."
+    "checked": "Both exact-head producer archives downloaded, SHA-256 and CRC verified; completion/status/source/tree receipts checked. Documentation/provenance run 46971684430 pass. Separate historical donor run 46766202795.",
+    "disposition": "Historical independent PASS at original A; superseded for admission by A2 pending correction qualification"
   },
   "B": {
     "source": {
@@ -213,10 +214,74 @@
       "docs": 46975357638,
       "architecture": 46975357628
     },
-    "status": "launched; completion not established"
+    "status": "HOLD — Windows concurrent replacement failure; Linux save, ergonomics and creative source passed; remaining Windows/other jobs incomplete at snapshot",
+    "save_failure": {
+      "source": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "run": 46975307055,
+      "attempt": 1,
+      "windows_job": 143800948342,
+      "linux": "PASS",
+      "windows": "FAIL",
+      "artifact": {
+        "id": 15656682508,
+        "sha256": "d1c5c27d9d77c82154b6c5fe390dc3686e000dd1ba3bc386975e2d083fe27e6f",
+        "bytes": 43721,
+        "checked": "downloaded CRC and SHA-256 verified"
+      },
+      "first": {
+        "pid": 5384,
+        "committed": true,
+        "sha256": "a0c007367a40af972cc524c69a640453afe0bd646795f04963197b18f77cfef6",
+        "bytes": 48
+      },
+      "second": {
+        "pid": 7692,
+        "committed": false,
+        "phase": "replace",
+        "error": "Atomic material baseline replacement failed (Windows error 5)",
+        "observed_value": "first",
+        "after_sha256": "a0c007367a40af972cc524c69a640453afe0bd646795f04963197b18f77cfef6",
+        "readable": true
+      },
+      "assertion": "Concurrent complete replacement refused",
+      "interpretation": "safe refusal, no observed corruption; registered two-success condition failed. Distinct staging paths. Same helper as original A, failure must govern. Brief reader/writer sharing is plausible, not proven; native error 5 can also reflect access denial."
+    }
   },
   "soak": "NOT RUN under valid registered precondition",
   "physical_owner": "HOLD",
   "web": "NOT RUN",
-  "native_and_feature_programme_union": "NOT RUN"
+  "native_and_feature_programme_union": "NOT RUN",
+  "A2": {
+    "source": {
+      "pr": 871,
+      "sha": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+      "tree": "9272cfe35298a191edec5d665da2b9308e6ad165",
+      "parent": "40784e1bd2086651d312ffad5cf56c6351ec679b",
+      "changed": [
+        "godot/scripts/workbench_file_transaction.gd",
+        "godot/tests/test_workbench_file_transaction.gd",
+        "tools/ci/run_workbench_save_qualification.py"
+      ]
+    },
+    "run": 46977152361,
+    "status": "Linux and Windows executing; no pass established at snapshot"
+  },
+  "E2": {
+    "source": {
+      "sha": "6f0d58228d17b1c316a888d559b0cdc7c574f0e5",
+      "tree": "14b24a376d2845e62c0cdf4d87a0cc44d093076a",
+      "branch": "integration/workbench-maintenance-cumulative-retry-001",
+      "parents": [
+        "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+        "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516"
+      ],
+      "scope": "exact three A2 blobs, three push trigger adaptations, preserve original E run"
+    },
+    "runs": {
+      "save": 46977283764,
+      "ergonomics": 46977283655,
+      "creative": 46977283687
+    },
+    "status": "queued at snapshot"
+  }
 }

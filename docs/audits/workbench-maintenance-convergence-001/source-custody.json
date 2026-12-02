@@ -60,5 +60,26 @@
       ".github/workflows/wb-maintenance-ergonomics.yml",
       ".github/workflows/art-workflow-003.yml"
     ]
+  },
+  "A2": {
+    "pr": 871,
+    "sha": "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516",
+    "tree": "9272cfe35298a191edec5d665da2b9308e6ad165",
+    "parent": "40784e1bd2086651d312ffad5cf56c6351ec679b",
+    "changed": [
+      "godot/scripts/workbench_file_transaction.gd",
+      "godot/tests/test_workbench_file_transaction.gd",
+      "tools/ci/run_workbench_save_qualification.py"
+    ]
+  },
+  "E2": {
+    "sha": "6f0d58228d17b1c316a888d559b0cdc7c574f0e5",
+    "tree": "14b24a376d2845e62c0cdf4d87a0cc44d093076a",
+    "branch": "integration/workbench-maintenance-cumulative-retry-001",
+    "parents": [
+      "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "a577739b32bc8e0c2bd9d61e61c75b5a0dcb6516"
+    ],
+    "scope": "exact three A2 blobs, three push trigger adaptations, preserve original E run"
   }
 }
