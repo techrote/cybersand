@@ -449,3 +449,24 @@ paused frames, requests preceding completion, genuine airborne zero traction,
 renewal on the next completed turn, rear-only reconstruction invalidating the
 Centipede aggregate, and full retirement. This is an observation contract;
 mechanical forces and semantic pose reconstruction are unchanged.
+
+### Hosted stopping variation and historical negative correction
+
+The principal's third hosted Linux campaign retained a source-identical stopping
+counterexample: the three two-cell hard-soil beds ended at 0.243543 cells/s in
+the unchanged final-second, two-dimensional completed-pose metric, above the
+0.15 requirement. A fresh local repeat reproduced the earlier 0.003436 result.
+Initial local and hosted states matched closely and diverged during actual
+cellular traversal; cross-host floating-point amplification through changing
+cell contacts is a plausible explanation, not a demonstrated backend diagnosis.
+The hosted failure remains a physical qualification failure until a corrected
+candidate passes that same gate.
+
+The same hosted campaign improved the loaded-Sand tail to 0.127376 cells/s,
+while the original local receipt had 0.600937. Its historical negative was
+incorrectly encoded as a requirement to keep failing the strict stop criterion.
+The fixture now retains the same bounded-motion admission (tail below 1 cells/s
+and absolute additional travel below 2 cells), records the independent strict
+0.15 result, and accepts an improvement. The historical failure receipts remain
+valid evidence of their exact executions; they are not a required future
+physical behavior. Expected hard-soil/Snow/Ice stopping thresholds are unchanged.

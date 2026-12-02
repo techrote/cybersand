@@ -104,7 +104,7 @@ func _bed(fixture: Dictionary) -> void:
 	if bool(fixture.get("settled_stop_expected", true)):
 		check(settled, str(fixture.name) + " real completed-pose stopping window")
 	else:
-		check(not settled and float(phases.stop.tail_speed) < 1.0 and absf(phases.stop.distance) < 2.0, "retained loaded-Sand residual motion stays bounded but misses settled-stop criterion")
+		check(float(phases.stop.tail_speed) < 1.0 and absf(phases.stop.distance) < 2.0, "loaded-Sand residual motion stays bounded; strict settling is independently reported")
 	if int(fixture.material) == 9:
 		check(int(phases.settle.moves) + int(phases.warmup.moves) + int(phases.drive.moves) + int(phases.stop.moves) == 0, "rigid Ice does not excavate or recover")
 	else:
