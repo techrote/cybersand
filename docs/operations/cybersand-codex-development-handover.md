@@ -10,6 +10,25 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## ART-WORKBENCH-WORKFLOW-003 — extended 2026-12-01
+
+The owner explicitly activated #789 after #780 integration and #784 verification.
+The dedicated `art/workflow-003-20261129` branch and Draft PR #798 continue under
+the owner's 1 December extension request, with accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c` reconciled. The extension adds a bounded
+local Art proposal notebook and ephemeral remaining-plan approval, plus compatible
+Architecture gallery/span recipes and source-bound next-part suggestions. Art
+finite execution remains incremental with native admission/readback at every
+stage; Architecture retains individual-stage approval. Read the
+[first-use guide](art-architecture-workflow-003-evaluation.md) and
+[presentation/approval contract](../systems/creative-workflow-modes.md).
+Keep one Draft/HOLD PR and independent Art, Architecture and workflow commits.
+The scoped campaign uses keyless fixtures and existing native owners; the
+separate Windows extraction job must execute the downloaded archive. Preserve
+the parallel #791/#792 ergonomics and Claude performance ownership. #790 and live
+AutoArt remain deferred; merge, genuine-model acceptance and physical input need
+the owner's later decision.
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.

@@ -2987,7 +2987,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
-		if event is InputEventKey and event.pressed and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit:
+		var focused: Control = get_viewport().gui_get_focus_owner()
+		if event is InputEventKey and event.pressed and not event.echo \
+				and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed or event.shift_pressed) \
+				and not (focused is LineEdit or focused is TextEdit) and not shared_workbench.modal_input_blocked():
 			match event.keycode:
 				KEY_P,KEY_ESCAPE: shared_workbench.toggle_pause()
 				KEY_R: shared_workbench.reset_selected()
