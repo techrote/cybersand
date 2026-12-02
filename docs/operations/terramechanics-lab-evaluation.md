@@ -16,6 +16,11 @@ for units, ownership, capacity and the difference between ordinary native kernel
 and opt-in laboratory profiles. The branch remains **Research / Draft-HOLD**.
 No production activation, mainline merge or physical Windows acceptance is implied.
 
+The [ordinary PixelTanks generation comparison](pixeltanks-runtime-comparison.md)
+adds full native/Rapier/runtime progress and call timing against the original
+Genesis source. Its fleet workloads and application costs are separate from the
+terrain-only native specimen measurements below.
+
 ## Reproduce the specimens
 
 To reproduce the qualified campaign, use an isolated checkout of

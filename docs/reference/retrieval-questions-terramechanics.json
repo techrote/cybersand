@@ -72,6 +72,20 @@
         "systems/terramechanics-lab.md"
       ],
       "revision_sensitive": true
+    },
+    {
+      "id": "TERRA-06",
+      "query": "How can I compare original Genesis and Mechanogenesis full runtime performance with native and Rapier completion counts?",
+      "canonical": [
+        "operations/pixeltanks-runtime-comparison.md"
+      ],
+      "facts": [
+        "The neutral compare_runtime observer uses frozen projects, source-matching native receipts, identical repaired Rapier and pinned Godot. External full-call timing includes observation/history, all three completed-work clocks must advance exactly once, and stalled traversal remains an explicit limit rather than a gameplay pass."
+      ],
+      "sources": [
+        "operations/pixeltanks-runtime-comparison.md"
+      ],
+      "revision_sensitive": true
     }
   ]
 }
