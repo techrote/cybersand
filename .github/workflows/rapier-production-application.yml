@@ -65,6 +65,11 @@ jobs:
             --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
             --include godot/tools/gentek_reciprocal
           chmod +x godot/tools/gentek_reciprocal
+      - name: Verify and execute committed cumulative runtimes without candidate overlays
+        run: |
+          python tools/ci/check_repository.py --json build/rapier-production-app/repository-identity.json
+          python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" \
+            --output build/rapier-production-app/published-checkout
       - name: Fetch exact original backend and native archives
         id: candidates
         env:
@@ -157,6 +162,11 @@ jobs:
               Where-Object { $_.Message -like '*cybersand*' } | Select-Object TimeCreated, Id, Message)
           } catch { $record.protection_query_error = "$($_.Exception.Message)" }
           $record | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 build/rapier-production-app/lfs/windows-diagnostics.json
+      - name: Verify and execute committed cumulative runtimes without candidate overlays
+        run: |
+          python tools/ci/check_repository.py --json build/rapier-production-app/repository-identity.json
+          python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" \
+            --output build/rapier-production-app/published-checkout
       - name: Fetch exact original backend and native archives
         id: candidates
         env:
