@@ -9,11 +9,13 @@
   },
   "patches": [
     "addon-0.35.2-authored-mass-readiness.patch",
-    "addon-0.35.2-query-view-reuse.patch"
+    "addon-0.35.2-query-view-reuse.patch",
+    "addon-0.35.2-solved-contact-publication.patch"
   ],
   "patch_sha256": {
     "addon-0.35.2-authored-mass-readiness.patch": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
-    "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e"
+    "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e",
+    "addon-0.35.2-solved-contact-publication.patch": "2cf5b6bf448f9f067c0d41d3d7e235d9ec8a9b4dc1a89cb0f19fd9d112d815b2"
   },
-  "scope": "Production convergence candidate; fully authored mass publication and unchanged query-view reuse. Exact-source runtime qualification required; Draft/HOLD."
+  "scope": "Production convergence candidate; fully authored mass publication, unchanged query-view reuse, and completed solved-contact publication. Exact-source runtime qualification required; Draft/HOLD."
 }

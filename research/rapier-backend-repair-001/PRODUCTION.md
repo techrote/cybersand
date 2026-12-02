@@ -51,6 +51,27 @@ Retirement must invalidate the view and remove the retired object from queries.
 Raw microsecond samples are retained; correctness has no performance threshold.
 Timing from concurrent correctness campaigns is not an isolated comparison.
 
+## Publishing completed solved contacts
+
+The retained adversarial machinery reduction distinguishes physical impact from
+point publication. The selected addon reevaluated approach using post-solve
+velocities and could drop a point with a real nonzero solver impulse once the
+solver had removed the closing velocity. At the configured distance boundary,
+translations of the same fixture produced different contact receipts while
+their physical momentum transfer remained valid.
+
+`addon-0.35.2-solved-contact-publication.patch` publishes a point with a positive
+normal impulse when that point belongs to the current manifold's solver contact
+list and impulse computation is enabled. Requiring current membership excludes
+cached impulses on points the solver did not select. Zero-impulse predictive
+points retain the original distance/approach filter. Contact reporting caps,
+collision filtering, and force-event thresholds are unchanged. This modifies
+completed-state observation, not integration, geometry, or solver tolerance.
+
+The frozen machinery positive and deliberate negative controls remain the
+authority for its actual-engine qualification. A physically successful impact
+alone does not qualify its required contact receipt.
+
 ## CCD applicability remains explicit
 
 The existing fixed-target cache invalidation correction is preserved. The
@@ -113,3 +134,8 @@ runner records engine/library and every tested apparatus file hash, complete
 stdout/stderr, raw query timings, and all physical observations. A source hash
 for a built backend is distinct from the source hash of a subsequently added
 qualification fixture.
+
+For repeated local source-exact builds, `build.py --target-cache PATH` can reuse
+Cargo's compilation cache. Source and final artifact directories must still be
+new; all source, dependency-lock, patch, engine, core and join checks still run.
+The cache is not a runtime artifact and cannot replace a build receipt.

@@ -36,6 +36,8 @@ def main():
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--godot", type=Path, required=True)
+    parser.add_argument("--target-cache", type=Path,
+                        help="Optional Cargo target cache; source and artifact directories remain new and independently verified")
     args = parser.parse_args()
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     patch = ROOT / lock["patch"]
@@ -165,6 +167,12 @@ def main():
     env.update(lock["release_overrides"])
     env["GDRUST_GODOT_BIN"] = str(args.godot.resolve())
     env["CARGO_BUILD_JOBS"] = "2"
+    target_cache = args.target_cache.resolve() if args.target_cache else source / "target"
+    if args.target_cache:
+        if (target_cache == ROOT or ROOT in target_cache.parents or target_cache == output
+                or output in target_cache.parents or target_cache in output.parents):
+            raise RuntimeError("Cargo target cache must be outside the checkout and artifact output")
+    env["CARGO_TARGET_DIR"] = str(target_cache)
     toolchain = "+" + lock["rust_toolchain"]
     run(["cargo", toolchain, "fetch", "--locked"], source, env)
     # Compile the exact helper and its regression tests in a minimal harness.
@@ -205,10 +213,10 @@ def main():
             raise RuntimeError("Core probe changed the dependency lock")
     windows = sys.platform == "win32"
     filename = "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if windows else "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
-    binary = source / "target/release" / ("godot_rapier.dll" if windows else "libgodot_rapier.so")
+    binary = target_cache / "release" / ("godot_rapier.dll" if windows else "libgodot_rapier.so")
     shutil.copy2(binary, output / filename)
     if windows:
-        shutil.copy2(source / "target/release/godot_rapier.pdb", output / "godot_rapier.pdb")
+        shutil.copy2(target_cache / "release/godot_rapier.pdb", output / "godot_rapier.pdb")
     shutil.copy2(source / "Cargo.lock", output / "Cargo.lock")
     shutil.copy2(addon_patch, output / addon_patch.name)
     shutil.copy2(retirement_patch, output / retirement_patch.name)
