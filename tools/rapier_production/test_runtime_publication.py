@@ -25,12 +25,13 @@ class PublicationControls(unittest.TestCase):
         self.native.setUp()
         self.addCleanup(self.native.doCleanups)
         self.root, self.git, self.record = self.native.root, self.native.git, self.native.record
-        self.plan = [['one', 'test_one.gd', 'ONE', False], ['two', 'test_two.gd', 'TWO', True]]
+        self.plan = [['one', 'test_one.gd', 'ONE', False], ['two', 'test_two.gd', 'TWO', True],
+                     ['scene', 'entry.tscn', 'SCENE_READY', True]]
         path = self.root / publication.APPLICATION
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text('CASES = ' + repr(self.plan) + '\n')
         for row in self.plan:
-            path = self.root / 'godot/tests' / row[1]
+            path = self.root / ('godot' if row[1].endswith('.tscn') else 'godot/tests') / row[1]
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('# Synthetic receipt control; never executed\n')
         self.runtime = self.root / publication.RUNTIMES['native']['linux']
@@ -44,19 +45,22 @@ class PublicationControls(unittest.TestCase):
         self.tree = self.git('rev-parse', 'HEAD^{tree}')
         self.runtime.write_bytes(self.native.library.read_bytes())
         rows, files = [], {}
-        for index, label in enumerate(['import', 'one', 'two']):
+        for index, label in enumerate(['import', 'one', 'two', 'scene']):
             command = ['synthetic-never-executed-engine', '--path', 'synthetic-project', '--audio-driver', 'Dummy', '--headless']
             if not index:
                 command += ['--editor', '--quit']
             else:
-                command += ['--script', 'res://tests/' + self.plan[index - 1][1]]
+                entry = self.plan[index - 1][1]
+                command += (['res://' + entry, '--quit-after', '6'] if entry.endswith('.tscn')
+                            else ['--script', 'res://tests/' + entry])
                 if self.plan[index - 1][3]: command += ['--', '--rapier-production-owned']
             row = {'label': label, 'command': command, 'status': 'pass', 'returncode': 0, 'joined': True,
                 'marker_present': True, 'diagnostics': [], 'log_sha256': 'a' * 64}
             artifact = {'process_sha256': 'b' * 64, 'log_sha256': row['log_sha256']}
             if index:
                 row['terminal_report'] = {'ok': True, 'failures': []}
-                artifact.update(script_sha256=publication.admission.digest(self.root / 'godot/tests' / self.plan[index - 1][1]),
+                artifact.update(script_sha256=publication.admission.digest(self.root /
+                    ('godot' if self.plan[index - 1][1].endswith('.tscn') else 'godot/tests') / self.plan[index - 1][1]),
                     terminal_sha256=publication.json_hash(row['terminal_report']))
             rows.append(row); files[label] = artifact
         self.qualified = {'schema': 'cybersand.rapier-production.application-publication-evidence.v1',
@@ -160,6 +164,30 @@ class PublicationControls(unittest.TestCase):
 
     def test_wrong_test_script_binding_is_refused(self):
         self.qualified['row_artifacts']['one']['script_sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'test source differs'): self.verify()
+
+    def test_wrong_scene_entry_is_refused(self):
+        row = self.qualified['rows'][3]
+        row['command'][row['command'].index('res://entry.tscn')] = 'res://other.tscn'
+        with self.assertRaisesRegex(ValueError, 'process or ownership route'): self.verify()
+
+    def test_scene_script_substitution_is_refused(self):
+        command = self.qualified['rows'][3]['command']
+        command.insert(command.index('res://entry.tscn'), '--script')
+        with self.assertRaisesRegex(ValueError, 'process or ownership route'): self.verify()
+
+    def test_scene_completed_frame_bound_is_not_shortened(self):
+        command = self.qualified['rows'][3]['command']
+        command[command.index('--quit-after') + 1] = '1'
+        with self.assertRaisesRegex(ValueError, 'process or ownership route'): self.verify()
+
+    def test_scene_cannot_hide_another_entry_before_its_tail(self):
+        command = self.qualified['rows'][3]['command']
+        command[1:1] = ['--script', 'res://tests/test_one.gd']
+        with self.assertRaisesRegex(ValueError, 'process or ownership route'): self.verify()
+
+    def test_scene_source_bytes_remain_bound(self):
+        self.qualified['row_artifacts']['scene']['script_sha256'] = '0' * 64
         with self.assertRaisesRegex(ValueError, 'test source differs'): self.verify()
 
     def test_wrong_artifact_repository_is_refused(self):

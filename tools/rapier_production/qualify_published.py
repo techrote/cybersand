@@ -20,7 +20,7 @@ ROOT = application.ROOT
 admission = application.admission
 qualify = application.qualify
 LABELS = ('owned-contract', 'consumed-origin-identity', 'workbench-owned',
-          'application-retirement-owned')
+          'application-retirement-owned', 'collision-entry')
 
 
 def main():
@@ -32,7 +32,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     report = {'schema': 'cybersand.rapier-production.published-checkout.v1',
               'ok': False, 'complete': False, 'candidate_overlay': False,
-              'scope': 'Actual committed checkout; explicit four-case subset',
+              'scope': 'Actual committed checkout; explicit five-case subset including actual collision scene entry',
               'owner_physical_acceptance': False, 'disposition': 'Draft/HOLD',
               'rows': [], 'runtimes': {}}
     deadline = time.monotonic() + 1800
@@ -80,9 +80,7 @@ def main():
         imported = execute('import', base + ['--editor', '--quit'])
         admission.require(imported['status'] == 'pass', 'Published checkout did not import')
         for label, script, marker, owned in plan:
-            command = base + ['--script', 'res://tests/' + script]
-            if owned:
-                command += ['--', '--rapier-production-owned']
+            command = base + application.application_cases.arguments(script, owned)
             execute(label, command, marker)
         report['custody_after'] = application.source_custody()
         admission.require(report['custody_after']['sha256'] == report['custody']['sha256'],

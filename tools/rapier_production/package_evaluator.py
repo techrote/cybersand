@@ -173,10 +173,9 @@ def main():
     base = [str(output/console.name),'--headless','--audio-driver','Dummy','--path',str(output/'godot')]
     smoke = [retained.checked(base+['--editor','--quit'],smoke_dir/'import.log')]
     for label,script,marker,owned in application.CASES:
-        if label not in {'owned-contract','production-evaluator','collision-evaluator','native-application-points','semantic','evaluator','workbench-owned'}:
+        if label not in {'owned-contract','production-evaluator','collision-evaluator','collision-entry','native-application-points','semantic','evaluator','workbench-owned'}:
             continue
-        command = base+['--script','res://tests/'+script]
-        if owned: command += ['--','--rapier-production-owned']
+        command = base + application.application_cases.arguments(script, owned)
         smoke.append(retained.checked(command,smoke_dir/(label+'.log'),marker,timeout=600))
     generated = retained.clean_generated_products(output,baseline)
     manifest = {'schema':artifact.SCHEMA,'production_schema':'cybersand.rapier-production.windows-evaluator.v1',

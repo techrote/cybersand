@@ -371,7 +371,7 @@ and closes the actual default graphical application. Its inner ZIP SHA-256 is
 These original full receipts authorize the four published desktop runtime
 identities. The [published-checkout gate](../../tools/rapier_production/qualify_published.py)
 additionally executes committed runtimes directly without overlays; its explicit
-four-case scope does not replace the complete application registry. The principal
+five-case scope does not replace the complete application registry. The principal
 PR identifies the final owner download and its separately qualified source. No
 hosted result substitutes for the requested physical Windows evaluation.
 
@@ -443,3 +443,9 @@ The passing ordinary launch took 79.734 seconds. Bounded startup diagnostics sho
 The native preparation correction retains the 4,097-slot identity capacity and exact sparse high IDs, but bounds hot clearing, copying and traversal by the highest admitted identity. Departed current, previous and observation ranges are explicitly cleared; construction and replacement retain full initialization. The [local comparison](../../tools/rapier_production/COMPLETION-NATIVE-PREPARE-LOCAL.md) records 192 passing processes, 34,560 measured ticks and 12 exact sampled/final-state profiles, plus the original failed longer-horizon experiment. Independent mechanical comparison covers 22 processes and 11 fixtures. These GCC 14.2 local builds, partly overlapping compiler activity, are diagnostic evidence; pinned Linux/Windows builds, unchanged native/MSVC gates and the additive 308-check sparse roster application fixture remain mandatory before runtime selection.
 
 The [Windows visual review](../../research/rapier-production-completion-003/windows-visual-review.json) verifies actual 1920-by-1080 Water, ordinary Workbench and collision captures from run 46977726467. The manual Water fixture now refreshes bounded UI status and asserts completed turn 180/180 before capture. These captures establish rendered layout at that source; they do not establish graphical FPS or owner-machine acceptance.
+
+### Actual scene invocation custody
+
+Application qualification, packaged smoke and post-publication checkout now share one exact invocation mapping: registered test scripts retain their script entry point, while the collision scene executes as a scene with the unchanged six-frame bounded test exit. Publication binds the exact registered scene bytes, command tail, ownership argument and original readiness report. It rejects scene/script substitution, another entry point hidden before the command tail, a shortened frame bound and changed entry bytes. The real local scene command exits naturally with a true readiness report; 36 publication and six evaluator-archive controls pass. Fresh Windows package execution remains required. The post-publication subset now contains five cases including the actual collision entry.
+
+The source candidate also carries the [late one-way hook correction](../../research/rapier-backend-repair-001/COMPLETION-ONE-WAY.md). Metadata mutation refreshes every installed collider hook on the body, preserving canonical authored one-way and solid trajectories. Its local 448-World differential and unchanged 162 controls are retained separately from fresh hosted source builds and final runtime selection.

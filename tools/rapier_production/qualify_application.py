@@ -20,6 +20,7 @@ import tempfile
 import time
 import run_candidate_adversarial as admission
 import native_runtime
+import application_cases
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/rapier_synthesis'))
 import qualify
@@ -175,9 +176,7 @@ def main():
                                          '--path', str(project), '--editor', '--quit'])
             admission.require(imported['status'] == 'pass', 'Tracked application project did not import')
             for label, script, marker, owned in plan:
-                command = (base + ['res://' + script, '--quit-after', '6'] if script.endswith('.tscn')
-                           else base + ['--script', 'res://tests/' + script])
-                if owned: command += ['--', '--rapier-production-owned']
+                command = base + application_cases.arguments(script, owned)
                 execute(label, command, marker)
             final = inventory(project)
             report['immutable_project_unchanged'] = all(final.get(path) == digest for path, digest in initial.items())

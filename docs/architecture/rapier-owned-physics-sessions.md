@@ -330,3 +330,7 @@ Before promotion: complete exact-candidate Windows/Linux and documentation/prove
 ## Bounded native preparation intervals
 
 Native coherent-body storage retains 4,097 slots and admits sparse IDs through 4,096. Current, previous and observation high-water marks bound per-turn clearing, copying and traversal without changing the body packet, material ownership, per-cell work or public save schemas. Replacement clears the union of departed and new intervals; full resets initialize storage and retain the old observation bound until it is cleared. The 308-check native roster fixture covers high-ID departure, replacement, reset and continuation. Source-exact pinned runtime qualification is distinct from the [local diagnostic comparison](../../tools/rapier_production/COMPLETION-NATIVE-PREPARE-LOCAL.md).
+
+## Live one-way collider metadata
+
+The completion source routes a body's one-way shape mutation through its body-owned setter and refreshes the existing filter/hook computation for every live collider on that body. Detached authored metadata still installs normally on attachment; invalid indices remain no-ops and area RIDs are not bodies. A shared child shape does not confer one-way behavior on another owner. The [controlled differential](../../research/rapier-backend-repair-001/COMPLETION-ONE-WAY.md) distinguishes genuine blocked rear-face motion from canonical contact timing changes and retains invalid apparatus attempts. This source correction requires fresh Linux/Windows runtime qualification before final publication.

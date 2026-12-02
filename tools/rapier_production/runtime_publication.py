@@ -23,6 +23,7 @@ import zipfile
 
 import run_candidate_adversarial as admission
 import native_runtime
+import application_cases
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = 'cybersand.rapier-production.runtime-provenance.v1'
@@ -254,10 +255,8 @@ def verify_application_record(root, qualified, platform):
             require('--editor' in command and '--quit' in command and '--headless' in command, 'Actual import process missing')
             continue
         _, script, marker, owned = plan[index - 1]
-        require('--script' in command and command.index('--script') + 1 < len(command)
-            and command[command.index('--script') + 1] == 'res://tests/' + script
-            and ('--rapier-production-owned' in command) is owned, 'Application process or ownership route differs')
-        require(files[label].get('script_sha256') == admission.sha(admission.blob(root, source, 'godot/tests/' + script)),
+        require(application_cases.matches(command, script, owned), 'Application process or ownership route differs')
+        require(files[label].get('script_sha256') == admission.sha(admission.blob(root, source, application_cases.source_path(script))),
                 'Qualified test source differs')
         if marker:
             terminal = row.get('terminal_report', {})
@@ -562,7 +561,7 @@ def application_from_archive(root, outer, metadata, member, platform):
         files = {'process_sha256': admission.sha(process_raw), 'log_sha256': admission.sha(log_raw)}
         if index:
             _, script, marker, _ = plan[index - 1]
-            files['script_sha256'] = admission.sha(admission.blob(root, q['source'], 'godot/tests/' + script))
+            files['script_sha256'] = admission.sha(admission.blob(root, q['source'], application_cases.source_path(script)))
             if marker:
                 lines = [line[len(marker) + 1:] for line in log.splitlines() if line.startswith(marker + ' ')]
                 require(len(lines) == 1 and payload(lines[0]) == row.get('terminal_report'),
