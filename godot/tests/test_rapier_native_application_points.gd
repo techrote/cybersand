@@ -150,6 +150,89 @@ func specimen(offset: int, displacement: bool, angle: float, treatment: String =
 	viewport.free()
 	return record
 
+
+func couple(gain: float) -> Dictionary:
+	# A deliberate diagnostic gain isolates the existing clipping boundary. The
+	# same ordinary Workbench native/physical paths execute; no packet is forged.
+	var label := "opposing_force_couple/gain%.2f" % gain
+	var viewport := SubViewport.new()
+	viewport.world_2d = World2D.new()
+	root.add_child(viewport)
+	var body := RigidBody2D.new()
+	body.position = CENTER
+	body.mass = MASS
+	body.inertia = INERTIA
+	body.center_of_mass_mode = RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM
+	body.center_of_mass = Vector2.ZERO
+	body.gravity_scale = 0.0
+	body.can_sleep = false
+	body.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.linear_damp = 0.0
+	body.angular_damp = 0.0
+	var shape := RectangleShape2D.new()
+	shape.size = SIZE
+	var collision := CollisionShape2D.new()
+	collision.shape = shape
+	body.add_child(collision)
+	viewport.add_child(body)
+	var owner = Bridge.new()
+	var bodies: Array[RigidBody2D] = [body]
+	check(owner.initialize(viewport.world_2d.space, bodies, PackedVector2Array([SIZE])) == OK, label + " physics owner initializes")
+	var rig := FixtureRig.new()
+	rig.body = body
+	check(owner.configure_instances([{"instance_id":42, "workbench_options":{"response":"LA-SELECTIVE", "budget":20.0}}],
+		[rig], 1) == OK, label + " Workbench roster initializes")
+	var native = ClassDB.instantiate(&"CyberNativeCellWorld")
+	check(native.diagnostic_reset({"workbench":true, "extent":Vector2i(128, 128), "workers":1,
+		"displacement":0.0, "boundary":gain, "contact":0.0, "cap":3.0}), label + " native diagnostic gain admits")
+	check(native.diagnostic_fill_rect(Vector2i(45, 47), Vector2i.ONE, 3, 7)
+		and native.diagnostic_fill_rect(Vector2i(55, 53), Vector2i.ONE, 3, 7), label + " mirrored material pair exists")
+	var sample: Dictionary = owner.pack_sample([false])
+	check(native.prepare_workbench_coupling(sample.states, sample.geometry, sample.bodies,
+		sample.session, sample.epoch, true), label + " native couple computes")
+	var packet: Dictionary = native.workbench_coupling_results()
+	if not check(packet.get("valid", false) and packet.get("rows", []).size() == 1, label + " native couple publishes"):
+		owner.shutdown()
+		viewport.free()
+		return {}
+	var row: Dictionary = packet.rows[0]
+	# Independent two-contact calculation. Native raster encounters the upper
+	# left contact first, then lower right; its historical intermediate cap is
+	# intentionally retained. Each contact has a three-cell moment arm.
+	var expected_linear := 0.0
+	var expected_torque := 0.0
+	for impulse: float in [gain, -gain]:
+		expected_linear += impulse
+		expected_torque += absf(impulse) * 3.0
+		if absf(expected_linear) > 3.0:
+			var scale: float = 3.0 / absf(expected_linear)
+			expected_linear *= scale
+			expected_torque *= scale
+	var radius: float = (SIZE * 0.5).length() + 2.0
+	var cost: float = maxf(absf(expected_linear), absf(expected_torque) / radius)
+	if cost > 3.0:
+		expected_linear *= 3.0 / cost
+		expected_torque *= 3.0 / cost
+	check(Vector2(row.impulse).distance_to(Vector2(expected_linear, 0)) < EPSILON
+		and absf(float(row.torque) - expected_torque) < EPSILON, label + " native coherent wrench matches independent clipping calculation")
+	check(Vector2(row.impulse).length() <= 3.0 + EPSILON and absf(float(row.torque)) / radius <= 3.0 + EPSILON,
+		label + " linear and angular reaction limits hold")
+	if gain < 3.0:
+		check(Vector2(row.impulse).length() < EPSILON and absf(float(row.torque)) > 1.0,
+			label + " zero resultant still carries nonzero angular impulse")
+	check(owner.apply_packet(1, packet) == 1, label + " real native wrench reaches physical bridge")
+	owner.step()
+	var linear: Vector2 = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var omega: float = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+	check(linear.distance_to(Vector2(expected_linear / MASS, 0)) < EPSILON
+		and absf(omega - expected_torque / INERTIA) < EPSILON, label + " actual linear/angular motion matches bounded wrench")
+	var result := {"label":label, "gain":gain, "linear_impulse":[row.impulse.x, row.impulse.y],
+		"torque":row.torque, "expected_torque":expected_torque, "actual_omega":omega, "radius":radius}
+	owner.shutdown()
+	viewport.free()
+	return result
+
 func run() -> void:
 	checked = Contract.validate(Contract.parse(FileAccess.get_file_as_string(DAM)).definition)
 	for displacement: bool in [false, true]:
@@ -168,8 +251,9 @@ func run() -> void:
 	for treatment: String in ["drop_torque", "mirror_torque"]:
 		var row: Dictionary = specimen(3, true, 0.0, treatment)
 		if not row.is_empty(): records.append(row)
+	var couple_records: Array[Dictionary] = [couple(0.19), couple(16.0)]
 	print("RAPIER_NATIVE_APPLICATION_POINTS ", JSON.stringify({"ok":failures.is_empty(),
-		"assertions":assertions, "failures":failures, "specimens":records,
+		"assertions":assertions, "failures":failures, "specimens":records, "couples":couple_records,
 		"engine":Engine.get_version_info(), "platform":OS.get_name(),
 		"test_sha256":FileAccess.get_sha256("res://tests/test_rapier_native_application_points.gd")}))
 	quit(0 if failures.is_empty() else 1)
