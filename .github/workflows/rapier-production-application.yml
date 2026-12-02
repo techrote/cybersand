@@ -6,6 +6,25 @@ on:
     paths:
       - 'tools/rapier_production/runtime-selection.json'
       - '.github/workflows/rapier-production-application.yml'
+      - 'tools/rapier_production/qualify_application.py'
+      - 'tools/rapier_production/qualify_published.py'
+      - 'tools/rapier_production/package_evaluator.py'
+      - 'tools/rapier_production/review_evaluator.py'
+      - 'tools/rapier_production/runtime_publication.py'
+      - 'tools/rapier_production/run_candidate_adversarial.py'
+      - 'tools/rapier_production/native_runtime.py'
+      - 'godot/scripts/main.gd'
+      - 'godot/scripts/rapier*.gd'
+      - 'godot/scripts/physical_*.gd'
+      - 'godot/scripts/workbench_physics_bridge.gd'
+      - 'godot/scripts/simulation_worker.gd'
+      - 'godot/tests/test_rapier*.gd'
+      - 'godot/addons/cybersand_native/runtime-provenance*.json'
+      - 'godot/addons/godot-rapier2d/runtime-provenance*.json'
+      - 'godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'
+      - 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
+      - 'godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
+      - 'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll'
   workflow_dispatch:
 
 permissions:
