@@ -67,6 +67,7 @@ jobs:
           chmod +x godot/tools/gentek_reciprocal
       - name: Verify and execute committed cumulative runtimes without candidate overlays
         run: |
+          python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
           python tools/ci/check_repository.py --json build/rapier-production-app/repository-identity.json
           python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" \
             --output build/rapier-production-app/published-checkout
@@ -164,6 +165,7 @@ jobs:
           $record | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 build/rapier-production-app/lfs/windows-diagnostics.json
       - name: Verify and execute committed cumulative runtimes without candidate overlays
         run: |
+          python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
           python tools/ci/check_repository.py --json build/rapier-production-app/repository-identity.json
           python tools/rapier_production/qualify_published.py --godot "$GODOT_BIN" \
             --output build/rapier-production-app/published-checkout
