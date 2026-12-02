@@ -53,6 +53,16 @@ struct CoordinatorTestAccess {
         previous.swap(coordinator.relocations_);
         return previous;
     }
+    static void force_dense_overlap_scratch(Coordinator& coordinator) {
+        coordinator.reserved_destinations_dense_=true;
+        coordinator.ingress_exclusion_dense_=true;
+    }
+    static void remove_overlap_scratch_tracking_capacity(Coordinator& coordinator) {
+        decltype(coordinator.reserved_destination_indices_) reserved;
+        decltype(coordinator.ingress_exclusion_indices_) ingress;
+        coordinator.reserved_destination_indices_.swap(reserved);
+        coordinator.ingress_exclusion_indices_.swap(ingress);
+    }
     template<class T> static void restore_relocation_capacity(Coordinator& coordinator, T& previous) {
         coordinator.relocations_.swap(previous);
     }
@@ -2051,6 +2061,89 @@ void m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses() {
     check_population_balance(attached);
 }
 
+void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
+    // The control explicitly clears both complete scratch fields before every
+    // attempted transaction, preserving the prior dense implementation. The
+    // same source samples and native material payloads exercise empty marks,
+    // rotated pocket exclusion, material relocation and a refused partial plan.
+    for (const bool exhausted:{false,true}) {
+        WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+        std::array<std::unique_ptr<World>,3> worlds;
+        std::array<std::unique_ptr<Coordinator>,3> coordinators;
+        auto config=small_config();
+        if (exhausted) config.relocation_probe_budget=7;
+        for (std::size_t index=0;index<coordinators.size();++index) {
+            worlds[index]=std::make_unique<World>(wc);
+            auto& world=*worlds[index];
+            world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+            world.set_simulation_region(RectI64{0,0,128,96});world.configure_transient_obstacles({0,0,128,96},true);
+            (void)world.tick();
+            coordinators[index]=std::make_unique<Coordinator>(world,config);
+            auto& coordinator=*coordinators[index];
+            // A bounded tracking list may be unavailable without becoming a
+            // new displacement-capacity failure: dense fallback must agree.
+            if (index==2) CoordinatorTestAccess::remove_overlap_scratch_tracking_capacity(coordinator);
+            if (exhausted) {
+                make_supported(coordinator);erase_support(coordinator);
+                const auto prepared=discover(coordinator);CHECK(prepared.outcome==Outcome::Accepted);
+                if (prepared.outcome!=Outcome::Accepted) return;
+                CHECK(activate(coordinator,prepared.shard));
+                for (int x=28;x<36;++x)
+                    CHECK(coordinator.edit(x,34,{Material::Sand,static_cast<std::uint16_t>(x),91,-471}).outcome==Outcome::Accepted);
+            } else {
+                CHECK(open_pocket(coordinator,3).id!=0);
+                for (int y=27;y<38;++y) for (int x=25;x<41;++x) {
+                    if (world.transient_obstacle_at(x,y) || (y==31 && x>=30 && x<=32)) continue;
+                    CHECK(coordinator.edit(x,y,{Material::Sand,static_cast<std::uint16_t>(x+y),217,-470}).outcome==Outcome::Accepted);
+                }
+            }
+        }
+        std::uint64_t refusals=0;
+        for (int step=0;step<24;++step) {
+            std::array<Outcome,3> outcomes{};
+            std::array<MotionDiagnostic,3> diagnostics{};
+            for (std::size_t index=0;index<coordinators.size();++index) {
+                auto& c=*coordinators[index];
+                if (index==1) CoordinatorTestAccess::force_dense_overlap_scratch(c);
+                const auto before=next_poses(c);
+                auto attempted=before;
+                attempted[0].x+=exhausted ? 0.0 : .16;
+                attempted[0].y+=exhausted ? 1.5 : .11;
+                attempted[0].rotation=exhausted ? 0.0 : .08*std::sin(step*.4);
+                outcomes[index]=c.accept_motion(attempted).outcome;
+                diagnostics[index]=c.motion_diagnostic();
+                if (diagnostics[index].recoverable) {
+                    auto corrected=before;
+                    ++corrected[0].pose_serial;
+                    corrected[0].vx=0;corrected[0].vy=0;corrected[0].angular_velocity=0;
+                    corrected[0].sleeping=false;
+                    if (index==1) CoordinatorTestAccess::force_dense_overlap_scratch(c);
+                    CHECK(c.constrain_motion(corrected).outcome==Outcome::Accepted);
+                    if (index==0) ++refusals;
+                } else CHECK(outcomes[index]==Outcome::Accepted);
+            }
+            CHECK(outcomes[0]==outcomes[1] && outcomes[0]==outcomes[2]);
+            for (std::size_t index=1;index<coordinators.size();++index) {
+                CHECK(diagnostics[index].relocation_probes==diagnostics[0].relocation_probes);
+                CHECK(diagnostics[index].planned_relocations==diagnostics[0].planned_relocations);
+                CHECK(diagnostics[index].destination_reserved==diagnostics[0].destination_reserved);
+                bool same=true;
+                for (int y=0;y<96;++y) for (int x=0;x<128;++x)
+                    same=same && coordinators[index]->inspect_world(x,y)==coordinators[0]->inspect_world(x,y)
+                        && worlds[index]->transient_obstacle_at(x,y)==worlds[0]->transient_obstacle_at(x,y);
+                CHECK(same);
+                CHECK(worlds[index]->quantity_ledger().material_cells==worlds[0]->quantity_ledger().material_cells);
+            }
+        }
+        if (exhausted) CHECK(refusals==24);
+        else CHECK(coordinators[0]->metrics().relocated_sand_cells>0);
+        CHECK(coordinators[0]->metrics().overlap_scratch_cleared_cells<coordinators[1]->metrics().overlap_scratch_cleared_cells);
+        CHECK(coordinators[0]->metrics().overlap_scratch_dense_fallbacks==0);
+        CHECK(coordinators[2]->metrics().overlap_scratch_dense_fallbacks>0);
+        for (auto& c:coordinators) check_population_balance(*c);
+    }
+}
+
 void m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory() {
     WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
     World owner(wc);
@@ -3574,6 +3667,7 @@ int main() {
     m4_batch_weathering_and_ignition_are_deterministic();
     m4_world_batch_is_witnessed_deduplicated_and_owner_protected();
     small_low_inertia_fragment_accepts_bounded_actual_segment();
+    m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans();
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();
     m4_dense_refusal_boundary_is_repeatable_and_conservative();

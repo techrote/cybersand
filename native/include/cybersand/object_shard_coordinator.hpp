@@ -143,6 +143,7 @@ struct Metrics {
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{};
+    std::uint64_t overlap_scratch_cleared_cells{}, overlap_scratch_dense_fallbacks{};
     std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
     std::uint64_t batch_edits{}, batch_requested_cells{}, batch_changed_cells{}, batch_geometry_rebuilds{};
@@ -335,6 +336,13 @@ private:
     std::vector<Relocation> relocations_;
     std::vector<std::uint8_t> reserved_destinations_;
     std::vector<std::uint8_t> ingress_exclusion_;
+    // Derived marks retire after every attempted plan, including a refused
+    // plan. These bounded touched lists avoid full-region writes for empty
+    // or sparse motion. A full list falls back to dense clearing next time;
+    // it never refuses otherwise valid material displacement.
+    std::vector<std::uint32_t> reserved_destination_indices_;
+    std::vector<std::uint32_t> ingress_exclusion_indices_;
+    bool reserved_destinations_dense_{}, ingress_exclusion_dense_{};
     std::vector<Exposure> exposures_;
     // One shared Lab contact field, never a World per shard. Low bits identify
     // the Fire carrier's pre-relocation lattice anchor for this semantic tick;

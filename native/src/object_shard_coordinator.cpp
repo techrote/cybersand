@@ -224,6 +224,8 @@ void Coordinator::initialize_attached_world(World& owner) {
     shard_occupancy_.reserve(std::min<std::size_t>(region.area(), config_.limits.max_total_area * 4U));
     proposed_indices_.reserve(shard_occupancy_.capacity());
     vacated_destinations_.reserve(shard_occupancy_.capacity());
+    reserved_destination_indices_.reserve(relocations_.capacity());
+    ingress_exclusion_indices_.reserve(shard_occupancy_.capacity());
     // This watch listens to the *existing* World and its real native tick.
     owner.enable_object_shard_mutation_watch({region.x, region.y, region.width, region.height});
     last_owner_tick_ = owner.completed_tick_index();
@@ -325,6 +327,7 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(batch_edits);CS_ADD_METRIC(batch_requested_cells);CS_ADD_METRIC(batch_changed_cells);CS_ADD_METRIC(batch_geometry_rebuilds);
     CS_ADD_METRIC(batch_target_ns);CS_ADD_METRIC(batch_mutation_ns);CS_ADD_METRIC(batch_geometry_ns);
     CS_ADD_METRIC(relocation_probes);CS_ADD_METRIC(relocation_probe_limit_hits);
+    CS_ADD_METRIC(overlap_scratch_cleared_cells);CS_ADD_METRIC(overlap_scratch_dense_fallbacks);
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
     CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);
@@ -1673,8 +1676,30 @@ Outcome Coordinator::reconcile_overlap() {
         }
         return outcome;
     };
-    relocations_.clear();std::fill(reserved_destinations_.begin(),reserved_destinations_.end(),0);
-    std::fill(ingress_exclusion_.begin(),ingress_exclusion_.end(),0);
+    const auto clear_marks=[&](auto& marks,auto& touched,bool& dense) {
+        if (!attached_ || dense) {
+            std::fill(marks.begin(),marks.end(),0);
+            metrics_.overlap_scratch_cleared_cells+=marks.size();
+            if (attached_) ++metrics_.overlap_scratch_dense_fallbacks;
+        } else {
+            for (const auto at:touched) marks[at]=0;
+            metrics_.overlap_scratch_cleared_cells+=touched.size();
+        }
+        touched.clear();dense=false;
+    };
+    const auto mark=[&](auto& marks,auto& touched,bool& dense,std::size_t at) {
+        if (marks[at]) return;
+        // Register before writing, so even an early refused plan cannot leave
+        // an unrecorded mark. Capacity fallback changes reset cost only.
+        if (attached_ && !dense) {
+            if (touched.size()<touched.capacity()) touched.push_back(static_cast<std::uint32_t>(at));
+            else dense=true;
+        }
+        marks[at]=1;
+    };
+    clear_marks(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_);
+    clear_marks(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_);
+    relocations_.clear();
     // Mechanical displacement is not a lodging authority. Never move World
     // material into a pocket's capture column: doing so could manufacture an
     // "already inside" witness after an otherwise correctly refused entry.
@@ -1694,7 +1719,8 @@ Outcome Coordinator::reconcile_overlap() {
                 if (!resident(x,y)) continue;
                 const auto local=contact::to_local(frame,{static_cast<double>(x)+.5,static_cast<double>(y)+.5});
                 if (local.x>=opening.min_x && local.x<opening.max_x && local.y>=0 && local.y<opening.row+1.0)
-                    ingress_exclusion_[static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x)]=1;
+                    mark(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_,
+                        static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x));
             }
         }
     }
@@ -1751,7 +1777,8 @@ Outcome Coordinator::reconcile_overlap() {
             if (std::abs(tx-x)>maximum_radius || std::abs(ty-y)>maximum_radius ||
                 proposed_mask_[dest] || reserved_destinations_[dest] || ingress_exclusion_[dest] ||
                 immutable_occupied(tx,ty) || world_->stored_material(tx,ty)!=Material::Empty) continue;
-            reserved_destinations_[dest]=1;relocations_.push_back({x,y,tx,ty,payload});found=true;
+            mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);
+            relocations_.push_back({x,y,tx,ty,payload});found=true;
             ++pooled_relocations;
         }
         for (int radius=1;radius<=maximum_radius && !found;++radius)
@@ -1771,7 +1798,8 @@ Outcome Coordinator::reconcile_overlap() {
                     if (ingress_exclusion_[dest]) {++motion_diagnostic_.destination_ingress;continue;}
                     if (attached_ && immutable_occupied(x+dx,y+dy)) {++motion_diagnostic_.destination_immutable;continue;}
                     if (world_->stored_material(x+dx,y+dy)!=Material::Empty) {++motion_diagnostic_.destination_occupied;continue;}
-                    reserved_destinations_[dest]=1;relocations_.push_back({x,y,x+dx,y+dy,payload});found=true;
+                    mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);
+                    relocations_.push_back({x,y,x+dx,y+dy,payload});found=true;
                 }
         if (!found) return reject(Outcome::DestinationUnavailable,"displacement_plan","no_destination_within_radius",at,true);
     }
@@ -2839,7 +2867,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     const auto memory=registry_.memory_usage();
     metrics_.world_bytes=world_->resident_cell_bytes();
     metrics_.coordinator_bytes=sizeof(Coordinator)+sizeof(Pending)+materials_.capacity()+proposed_mask_.capacity()*sizeof(std::uint16_t)+
-        proposed_indices_.capacity()*sizeof(std::uint32_t)+
+        (proposed_indices_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
         discovery_->storage_bytes()+
         component_.capacity()*sizeof(std::uint32_t)+exposures_.capacity()*sizeof(Exposure)+
         (ingress_fences_.capacity()+ingress_fences_backup_.capacity()+motion_contacts_.fences.capacity())*sizeof(PocketFence)+
