@@ -4,7 +4,7 @@ status: Current
 document-kind: evidence
 scope: Dated Linux and Windows flight, material and integrated-world evidence, with explicit runtime identities and separate owner physical acceptance
 canonical-for: [pixelflyers-flight-evidence]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../../../../systems/pixelflyers-flight.md]
 ---
 
@@ -16,6 +16,42 @@ commands, host and result hashes. The canonical runs use pinned Godot 4.7; the e
 in `prior-godot-4.7.2` and does not substitute for that pin. The test checkout's context commit is not
 substituted for the exact local source hashes. Root integration may produce a
 later commit without changing these tested files; if it changes them, rerun.
+
+## Aerogenesis II specialist development checkpoint — 2 December 2026
+
+The [Alpha development receipt](aerogenesis-002-alpha-development.json) binds
+`e6ebd4420675c7ee25c1ce52cd597447d53416b7` script/test sources to the pinned Godot
+4.7 engine, repaired Rapier runtime and the principal's compatible native
+development build. All four lanes pass: force helper 7,477 assertions, actual
+Rapier 100,720, native material flight 27,491 and the unchanged ten-aircraft
+catalogue regression 55,364. This totals 191,052 assertions. The native extension
+is explicitly a later principal integration build compiled with local GCC14;
+this receipt does not reattest tracked runtime provenance or replace the final
+hosted source-bound build.
+
+The new witnesses measure local surface airflow during rotation, native linkage
+and spar loss, partial propulsion loss, retained attached-skin drag, recoverable
+progressive wing damage, actuator continuation and unpowered glide assistance.
+The stock ZEPHYR's ten-second matched flights finish 319.88 cells higher in the
+thermal and 372.82 cells lower in the downdraft than the calm reference. Its
+finite propagated gust retires before the endpoint while leaving a 44.98-cell
+forward-travel difference. These are actual body trajectories with zero engine
+thrust and zero translational assistance. The same native aircraft and authored
+profile run each weather case.
+
+The stock ALBATROSS retains controllable bounded flight after two native wing
+cuts: supported wing fraction changes from 1 to 0.9091, mass from 2.8 to 2.7230,
+and six removed cells remain in the accounted outbox. Its peak attitude-target
+error is 0.0981 rad during the fifteen-second witness. This qualifies a specific
+recoverable damage case, not universal crash recovery or landing. Initial new
+test expectations about tail support were corrected against actual native
+topology; the original failure and reason are retained in the receipt. Existing
+acceptance thresholds and catalogue coefficients remain unchanged.
+
+The receipt keeps all catalogue endpoints and measured helper/physics timings.
+The tests do not include the main cellular World, rendered application pacing,
+Water or terrain landing, fragment adoption, Windows package execution or owner
+physical acceptance. Those remain separate combined-host and delivery gates.
 
 ## Helper invariants
 

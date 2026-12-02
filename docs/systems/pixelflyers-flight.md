@@ -258,6 +258,9 @@ aircraft in centre-sampled and spatially sampled shear, checks the resulting
 trajectory difference, and verifies each applied velocity/rotation increment
 against `F * dt / mass` and `torque * dt / inertia`. This is evidence of actual
 local-air force integration, not a calibrated flight-handling claim.
+The [2 December specialist receipt](../research/pixelflyers/evidence/flight/aerogenesis-002-alpha-development.json)
+records the exact source/runtime overlay, all four passing lane results, measured
+trajectories, unchanged catalogue regressions and retained negative findings.
 
 The native material-flight suite also flies the stock ZEPHYR airframe/profile
 through matched calm, finite propagated gust, coherent thermal and downdraft
