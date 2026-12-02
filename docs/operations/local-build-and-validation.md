@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Pinned source build entry points, Windows workspace wrappers, platform boundaries and freshness limits
 canonical-for: [build-entry-points, dependency-pins, build-freshness]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-11-30
 related-documents: [source-checkpoint-and-recovery.md, testing-validation-and-replay.md, web-threading.md, deepworks-exhibition.md, ../systems/depth-layers-and-parallax.md]
 ---
 
@@ -136,10 +136,11 @@ coverage reducer verify those bytes. The default retained-runtime mode keeps
 its original committed provenance checks. Candidate manifests do not rewrite
 published provenance or waive `check_repository.py`.
 Candidate download and verification each have a five-minute allowance. Rapier
-comes from its separate same-attempt producer artifact, with five minutes for
+comes from its separate immutable producer artifact, with five minutes for
 download and five for committed-pointer and byte verification. The complete setup remains within
-the existing 70-minute reserve. Use **rerun all jobs** when retrying this
-same-run/attempt artifact chain, so producer and consumers share an attempt.
+the existing 70-minute reserve. GDExtension consumers receive the exact
+artifact IDs and actual producer attempt from the successful build job, even
+when that job was retained by a failed-job-only rerun.
 
 GDExtension and Palette producers use
 [`materialize_lfs.py`](../../tools/ci/materialize_lfs.py) for exact committed LFS
@@ -165,7 +166,7 @@ artifact. Each consumer verifies the complete expected object inventory against
 its own committed LFS pointers, the actual bytes, original command receipts and
 sealed logs before installing its explicitly selected platform files. Palette
 requires all four objects even when installing only its platform pair. Consumers
-never fall back to the LFS service, a different attempt, or another runtime.
+never fall back to the LFS service, an unselected producer attempt, or another runtime.
 Final seal and receipt writes are part of the shared deadline; a late seal is
 retained as failed evidence and cannot authorize execution.
 
@@ -174,9 +175,18 @@ minutes for artifact download and five for verified installation. Palette
 retains its independent dependency clocks and adds the separately budgeted
 artifact-download step. Producer parents explicitly include moved acquisition
 and upload costs; case watchdogs, native inputs and concurrency are unchanged.
-Retry a complete source/attempt chain: GDE's common `ready_scope` ancestor or
-Palette's `plan`, including producers, all consumers and reducers. A failed-only
-consumer retry cannot satisfy same-attempt runtime custody.
+GDExtension retains immutable attempt-specific artifacts. Its coverage reducers
+resolve actual job executions and download exactly one original artifact per
+required shard, the exact source-built runtime, and the original execution
+plan. Retained successful shards remain admissible only if their original
+source, runtime, run and producer-attempt identities match; missing, expired,
+ambiguous or failed latest executions fail coverage. Timing collection retains
+available observations across attempts, with their actual producer attempt.
+The synthetic `ci-rerun-custody-control.yml` workflow can be dispatched with a
+deliberate first-attempt shard failure to exercise failed-job-only retry.
+It is not functional Godot qualification. Palette still requires retrying its
+complete same-attempt chain from `plan`, including producers, consumers and
+reducers.
 
 The [EXPLORE candidate](explore001-desktop-playtest.md) is assembled by
 `tools/package_explore001_candidate.py` from committed project/profile bytes,
@@ -588,7 +598,11 @@ for import, 180 s per Godot runner, and rejects Godot error output even with exi
 ### Repository-contained Windows desktop launcher
 
 **Current:** a source checkout can launch the retained desktop test project without
-the companion-workspace `dev.cmd`:
+the companion-workspace `dev.cmd`. Use a real Git clone with Git available on
+PATH; a downloaded GitHub source ZIP does not supply the required checkout identity.
+The native and Rapier Windows DLLs must contain materialized Git LFS bytes.
+If cloning skipped LFS downloads (as permitted for the standalone World Art
+viewer), install Git LFS and run `git lfs pull` from the source root before launch.
 
 ```powershell
 .\launch-desktop.cmd
@@ -605,7 +619,9 @@ Windows DLL/provenance file and Rapier Windows DLL are present, verifies the
 CyberSand DLL SHA-256 against `runtime-provenance.json`, and prints checkout,
 Godot and runtime identities before launch. The default action runs
 `godot/project.godot` through its configured `main.tscn`; `-Editor` opens the
-same project in the editor.
+same project in the editor. `-PrintIdentityOnly` runs these same dependency,
+Godot-version, Git-identity and native-hash checks, then exits without starting
+the application; it does not work around missing prerequisites.
 
 The launcher deliberately contains **no build step**. A missing, hash-mismatched or
 wrong-version runtime is an explicit failure; it never rebuilds, replaces or
@@ -621,12 +637,12 @@ validation build with this override is not bit-identical M11 reproduction.
 
 ## Repository-native build and test commands
 
-From the source root on a configured Linux host:
+From the source root on a configured Linux host, the direct developer targets are:
 
 ```sh
-timeout 120 make test
-timeout 300 make sanitize
-timeout 300 make thread-sanitize
+make test
+make sanitize
+make thread-sanitize
 # GODOT_CPP_ROOT and SCONS_PYTHON identify the pinned dependencies:
 timeout 3600 tools/build_pinned_godot_cpp.sh linux
 timeout 3600 tools/build_native_extension.sh
@@ -642,11 +658,34 @@ Windows cross-builds use `build_pinned_godot_cpp.sh windows` and
 with `LLVM_MINGW_ROOT`/`WINDOWS_CXX`. PE/import inspection alone cannot prove a
 Windows runtime launch.
 
-Each GitHub-hosted Native family job retains a 90-minute overall allowance;
-the separate policy job has 5 minutes and the `native` evidence aggregate has
-10 minutes. The original individual
-build, test and benchmark commands retain their separate deadlines; increasing
-the job allowance does not skip cases or relax sanitizer failures. The
+For bounded reproduction of a Native CI family, use the existing shared runner
+and its derived parent allowance. Choose `native-normal`, `asan-ubsan`, `tsan`,
+`worldgen`, `soliding-normal` or `soliding-asan`; use a fresh output directory for
+each execution:
+
+```sh
+native_suite=native-normal
+native_output="$PWD/build/native-local/$native_suite-001"
+native_seconds="$(python3 tools/ci/native_execution_policy.py family-seconds "$native_suite")"
+python3 tools/ci/run_timed_command.py \
+  --policy-key native_suite_seconds --label "native-family-$native_suite" \
+  --timeout-seconds "$native_seconds" --output-dir "$native_output/family" -- \
+  bash tools/ci/run_native_family.sh "$native_suite" "$native_output"
+```
+
+The family runner preserves each registered compile/test watchdog and original
+exit, including timeout failures. Its CI sanitizer commands explicitly disable
+leak detection; the direct `make sanitize` target above enables it. A single
+family is not the complete Native matrix, and local receipts do not establish
+hosted source/run qualification. Do not wrap these broad targets in the obsolete
+two- or five-minute deadlines.
+
+The [Native workflow](../../.github/workflows/native.yml) derives each family job's
+overall allowance from the complete command inventory through
+[`native_execution_policy.py`](../../tools/ci/native_execution_policy.py); the
+separate policy job and `native` evidence aggregate each have 180 minutes.
+The [shared policy](ci-execution-and-performance.md#owner-policy-and-acceptance-boundary)
+retains independent build/test watchdogs and all assertions. The historical
 [pressure-reference acceptance](../audits/2026-10-24-lcb001-pressure-reference-publication.md#exact-head-acceptance-and-merge)
 records the 45-minute aggregate cancellation and successful 50-minute rerun.
 The [MAT-002 completion audit](../audits/2026-10-19-mat002-review-and-validation.md#completion-resumed--2258-utc)
@@ -657,9 +696,11 @@ retains the earlier 35-minute cancellation and preceding successful durations.
 **Current:** the [GDExtension workflow](../../.github/workflows/gdextension.yml)
 builds the pinned Linux runtime once on GitHub-hosted `ubuntu-24.04`, verifies its
 ABI/runtime floor and publishes that exact extension plus the pinned Rapier Linux
-runtime as a short-lived artifact. Four isolated GitHub-hosted regression jobs
-restore the same source/runtime identity and run deterministic subsets of the
-Godot suite. Each shard performs its own clean headless import. Active external
+runtime as a short-lived artifact. The source-derived execution plan determines
+how many isolated regression jobs restore that source/runtime identity and run
+deterministic subsets of the Godot suite. Each shard performs its own clean
+headless import; the workflow permits up to eight Linux shards concurrently.
+The shard count and concurrency cap are separate values. Active external
 or self-hosted runner routing is rejected by the repository policy checker.
 
 The local/default invocation remains serial. Linux rendered-output tests need a
@@ -672,15 +713,23 @@ LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 GALLIVM_PERF=nopt xvfb-run -a \
   --output build/godot-regressions --keep-going
 ```
 
-CI uses `--shard-count 4 --shard-index 0..3`. The runner still discovers every
-`godot/tests/test_*.gd` automatically and explicitly includes
+CI passes the Linux plan's `shard_count` and each matrix `shard` index to the
+runner. Inspect the plan for the actual checkout before reproducing an assigned
+shard; a historical fixed count does not describe the current inventory:
+
+```sh
+python3 tools/ci/godot_job_plan.py --output build/execution-plan.json
+```
+
+The runner discovers every `godot/tests/test_*.gd` automatically and includes
 `profile_native_world.gd`, `profile_scheduler.gd` and scene startup. Approximate
 historical timings only influence deterministic scheduling; they are not test
 thresholds. Unknown/new tests receive a conservative default weight and must appear
 exactly once in the union of shards.
 
-`test_*_render.gd` cases automatically request the compatibility renderer; other
-cases and import remain headless. Explicit skips are required-case failures,
+`test_*_render.gd` and the explicitly registered graphical cases request the
+compatibility renderer; the remaining cases and import stay headless. Explicit
+skips are required-case failures,
 including the former headless pixel-test skip. `--keep-going` records the rest of
 the assigned cases after test failure, while import failure stops immediately.
 Read each record and the final completion/status fields in `timings.json` before
@@ -688,9 +737,14 @@ claiming a pass. The [test-selection guide](testing-validation-and-replay.md#ci-
 owns these acceptance rules.
 
 The initial migration PR proved exact serial/sharded coverage equivalence on the
-same source/runtime/Godot identity. That serial lane is now opt-in only via
-`GDEXT_SERIAL_EQUIVALENCE=1`; ordinary PRs use the sharded gate. The active workflow
-uses literal GitHub-hosted runner labels and pinned build inputs; source/runtime
+same source/runtime/Godot identity. That is historical evidence. The optional
+`GDEXT_SERIAL_EQUIVALENCE` workflow lane was retired; setting that variable no
+longer schedules a comparison. Current admitted runs require the
+[Linux coverage reader](../../tools/ci/verify_linux_godot_shards.py) to validate
+the complete planned inventory and original source-bound shard receipts. The
+local serial invocation above remains available for diagnostics. The active
+workflow uses literal GitHub-hosted runner labels and pinned build inputs;
+source/runtime
 identity and the required exact-head gates are independent of shard scheduling.
 Current build jobs set `SCONS_JOBS=2` directly; the
 [repository provider policy](github-development-and-release.md) owns the runner
@@ -1390,11 +1444,15 @@ runtime manifests; the current release gate remains separate from M11 integrity.
 For the standalone CLI's current material-admission and sampled-accounting gate:
 
 ```sh
-timeout 300 make physics-characterisation-test
+physics_seconds="$(python3 tools/ci/native_execution_policy.py command-seconds worldgen physics-characterisation-sanitize)"
+timeout "$physics_seconds" make physics-characterisation-test
 ASAN_OPTIONS=detect_leaks=1:strict_string_checks=1 \
   UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
-  timeout 300 make physics-characterisation-sanitize
+  timeout "$physics_seconds" make physics-characterisation-sanitize
 ```
+
+The derived allowance includes compilation and the complete CLI invocation
+inventory; a 300-second per-invocation budget is not a whole-target timeout.
 
 The sanitized command includes leak detection when the execution environment
 supports process inspection. Native CI uses its explicitly recorded ASan/UBSan

@@ -154,6 +154,7 @@ class PEInspectionTests(unittest.TestCase):
         self.assertEqual(inspected["resources"][key]["sha256"], candidate._sha_bytes(manifest))
         self.assertEqual([section["name"] for section in inspected["nonresource_sections"]], [".text"])
         self.assertTrue(inspected["nonresource_sections_sha256"])
+        self.assertEqual(candidate._all_resource_payloads(image), {key: manifest})
 
     def test_protected_toolchain_root_is_exact_and_ancestor_bounded(self):
         self.assertTrue(candidate._protected_source_root(__import__("pathlib").Path(r"C:\mingw64")))

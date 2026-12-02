@@ -14,6 +14,7 @@ from pathlib import Path
 import subprocess
 
 import execution_policy
+import godot_attempt_custody
 import verify_godot_shard_command
 import _architecture_campaign_context as architecture_context
 import run_godot_regressions as runner
@@ -241,7 +242,7 @@ def verify_source_report(report: dict, directory: Path, expected: dict, index: i
 
 
 def verify(root: Path, source_sha: str, run_id: str, attempt: str,
-           shard_count: int, *, expected: dict) -> dict:
+           shard_count: int, *, expected: dict, custody: dict | None = None) -> dict:
     require(shard_count >= 1, "shard count must be positive")
     require(same_json(expected.get("execution_policy"), execution_policy.identity()),
             "coverage source execution policy mismatch")
@@ -257,14 +258,14 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
         payload_bytes = path.read_bytes()
         report = json.loads(payload_bytes)
         require(report.get("source_commit") == source_sha, f"wrong source: {path}")
-        require(str(report.get("run_id")) == str(run_id)
-                and str(report.get("run_attempt")) == str(attempt),
-                f"wrong run/attempt: {path}")
+        require(str(report.get("run_id")) == str(run_id), f"wrong run/attempt: {path}")
         index = report.get("shard_index")
         require(report.get("shard_count") == shard_count
                 and isinstance(index, int) and not isinstance(index, bool)
                 and 0 <= index < shard_count and index not in seen_indices,
                 f"duplicate or invalid shard: {path}")
+        require(str(report.get("run_attempt")) == str(godot_attempt_custody.shard_attempt(custody, path, root, index, attempt)),
+                f"wrong run/attempt: {path}")
         seen_indices.add(index)
         verify_source_report(report, path.parent, expected, index)
         require(report.get("status") == "passed"
@@ -373,6 +374,7 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
         "raw_logs_verified": sum(x["raw_logs_verified"] for x in receipts),
         "shards": sorted(receipts, key=lambda r: r["shard_index"]),
         "status": "passed",
+        **({"artifact_custody": custody} if custody is not None else {}),
     }
 
 
@@ -385,10 +387,15 @@ def main() -> None:
     parser.add_argument("--shard-count", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--native-candidate", type=Path)
+    parser.add_argument("--custody", type=Path)
+    parser.add_argument("--execution-plan", type=Path)
     args = parser.parse_args()
     expected = source_contract(Path(__file__).resolve().parents[2], args.source_sha, args.shard_count, args.native_candidate)
+    require(bool(args.custody) == bool(args.execution_plan), "Custody and execution plan must be supplied together")
+    custody = godot_attempt_custody.verify_plan(args.custody, args.execution_plan, platform="windows",
+        source=args.source_sha, run_id=args.run_id, attempt=args.attempt, shard_count=args.shard_count) if args.custody else None
     result = verify(args.root, args.source_sha, args.run_id,
-                    args.attempt, args.shard_count, expected=expected)
+                    args.attempt, args.shard_count, expected=expected, custody=custody)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n",
                            encoding="utf-8")

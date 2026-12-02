@@ -4,15 +4,19 @@ status: Current
 document-kind: contract
 scope: Standalone World Art renderer ownership, art capacity, source provenance and native compatibility boundaries
 canonical-for: [world-art-pipeline, world-art-capacity-and-compatibility]
-last-reviewed: 2026-11-20
+last-reviewed: 2026-11-30
 related-documents: [world-art-preview.md, world-art-capture.md, world-art-evaluation.md]
 ---
 
 # ART-PIPELINE-UNIFICATION-001 — integrated World Art Preview and unattended capture
 
-**Status: Draft / HOLD. Not native gameplay, not an importer, not Ready to merge.**
+**Status: merged into `main` through [PR #685](https://github.com/techrote/cybersand/pull/685)
+on 21 November 2026, merge `d5b0371501eb7ccd32c261f738b4a2612218fbc1`.**
+The pipeline is presentation tooling; it does not provide native gameplay or
+an importer. [Physical Windows/NVIDIA acceptance](world-art-evaluation.md#physical-windowsnvidia-acceptance-owner-hardware)
+remains separate from the completed integration and hosted qualification.
 
-This branch contains the same **15 original world-design collections** (120 reusable
+The repository contains the same **15 original world-design collections** (120 reusable
 authored features) as the source atlas, plus one production-shader-backed
 **Godot 4.7 RG8 presentation renderer** consumed by the interactive viewer,
 the tiled full-composition exporter, and the unattended PNG/manifest runner.
