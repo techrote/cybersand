@@ -59,6 +59,18 @@ func run() -> void:
 	check(not view.diagnostics().active,"invalid camera is safely hidden")
 	view.present(weather,camera,content)
 	check(view.diagnostics().active,"valid camera recovers without weather reset")
+	var retained_builds: int = view.texture_rebuilds
+	check(weather.reconfigure(Air.preset("gusts")),"legacy analytical field admitted without transport")
+	var retained_legacy: Dictionary = weather.snapshot()
+	view.present(weather,camera,content)
+	check(view.diagnostics().active and not view.diagnostics().transport_active and view._vectors.size()==60,
+		"explicit wind-vector request remains available on analytical-only weather")
+	check(view.texture_rebuilds==retained_builds and view._particles.is_empty() and view._rain.is_empty(),
+		"analytical diagnostic vectors do not activate cloud textures or transported particles")
+	view.vectors_visible = false
+	view.present(weather,camera,content)
+	check(not view.diagnostics().active and weather.snapshot()==retained_legacy,
+		"closing legacy diagnostic overlay leaves weather and transport unchanged")
 	view.clear()
 	check(not view.diagnostics().active and view._particles.is_empty(),"clear drops presentation references and draw buffers")
 	var result: Dictionary = view.diagnostics()

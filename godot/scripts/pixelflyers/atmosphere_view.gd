@@ -27,6 +27,7 @@ var _rain: Array = []
 var _vectors: Array[Dictionary] = []
 var _seconds: float = 0.0
 var _active: bool = false
+var _transport_active: bool = false
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -35,7 +36,8 @@ func _ready() -> void:
 
 func present(weather: RefCounted, world_rect: Rect2, content_rect: Rect2) -> void:
 	var started: int = Time.get_ticks_usec()
-	if weather == null or not weather.configured or weather.quarantined or not weather.transport_enabled \
+	if weather == null or not weather.configured or weather.quarantined \
+		or (not weather.transport_enabled and not vectors_visible) \
 		or not world_rect.position.is_finite() or not world_rect.size.is_finite() \
 		or world_rect.size.x <= 0.0 or world_rect.size.y <= 0.0 \
 		or not content_rect.position.is_finite() or not content_rect.size.is_finite() \
@@ -50,9 +52,10 @@ func present(weather: RefCounted, world_rect: Rect2, content_rect: Rect2) -> voi
 	_content_rect = content_rect
 	_seconds = float(weather.seconds)
 	_active = true
+	_transport_active = bool(weather.transport_enabled)
 	var cloud_tick: int = int(weather.tick) / 3
 	var enclosed: bool = _texture_rect.encloses(world_rect)
-	if clouds_visible and (cloud_tick != _last_cloud_tick or not enclosed \
+	if _transport_active and clouds_visible and (cloud_tick != _last_cloud_tick or not enclosed \
 		or _texture_rect.size.distance_to(world_rect.size * 1.3) > 0.1):
 		var cloud_started: int = Time.get_ticks_usec()
 		_texture_rect = world_rect.grow_individual(world_rect.size.x * 0.15, world_rect.size.y * 0.15,
@@ -72,10 +75,15 @@ func present(weather: RefCounted, world_rect: Rect2, content_rect: Rect2) -> voi
 		_last_cloud_tick = cloud_tick
 		texture_rebuilds += 1
 		last_cloud_build_usec = Time.get_ticks_usec()-cloud_started
-	if int(weather.tick) != _last_particle_tick:
+	if _transport_active and int(weather.tick) != _last_particle_tick:
 		_particles = weather.plumes.snapshot_particles()
 		_rain = weather.clouds.snapshot_precipitation()
 		_last_particle_tick = int(weather.tick)
+	elif not _transport_active:
+		_particles.clear()
+		_rain.clear()
+		_last_cloud_tick = -1
+		_last_particle_tick = -1
 	_vectors.clear()
 	if vectors_visible:
 		for y: int in 6:
@@ -88,6 +96,7 @@ func present(weather: RefCounted, world_rect: Rect2, content_rect: Rect2) -> voi
 
 func clear() -> void:
 	_active = false
+	_transport_active = false
 	_weather = null
 	_particles.clear()
 	_rain.clear()
@@ -97,7 +106,8 @@ func clear() -> void:
 	queue_redraw()
 
 func diagnostics() -> Dictionary:
-	return {"active":_active,"texture_rebuilds":texture_rebuilds,"cloud_texture_samples":GRID_SIZE.x*GRID_SIZE.y,
+	return {"active":_active,"transport_active":_transport_active,"rendered_vectors":_vectors.size(),
+		"texture_rebuilds":texture_rebuilds,"cloud_texture_samples":GRID_SIZE.x*GRID_SIZE.y,
 		"rendered_puffs":rendered_puffs,"culled_puffs":culled_puffs,"last_present_usec":last_present_usec,
 		"last_cloud_build_usec":last_cloud_build_usec,"last_draw_submit_usec":last_draw_submit_usec,
 		"timing_scope":"CPU elapsed preparation/draw submission; not GPU completion or rendering FPS",
@@ -123,12 +133,12 @@ func _draw() -> void:
 		last_draw_submit_usec = 0
 		return
 	var effective_opacity: float = clampf(opacity, 0.0, 1.0)
-	if clouds_visible and _texture != null:
+	if _transport_active and clouds_visible and _texture != null:
 		# Crop retained halo texture to the real content rectangle. The halo
 		# avoids resampling during camera movement; it must not tint letterboxes.
 		draw_texture_rect_region(_texture,_content_rect,_cloud_source_rect(),Color(1,1,1,effective_opacity))
 	var scale: float = minf(_content_rect.size.x / _world_rect.size.x, _content_rect.size.y / _world_rect.size.y)
-	if particles_visible:
+	if _transport_active and particles_visible:
 		for puff: Dictionary in _particles:
 			var point: Vector2 = puff.position
 			var radius: float = float(puff.radius)

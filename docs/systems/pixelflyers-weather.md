@@ -82,8 +82,11 @@ motion during panning. Clouds, retained puffs and precipitation share that mappi
 
 Up to 512 visible puffs draw; excess presentation culling is counted separately
 from atmospheric retirement. Optional vectors sample sixty local points. Cloud,
-particle and vector visibility and opacity are presentation controls. Optional
-v1 `transport` settings control enabled state, cloud cover, humidity proxy,
+particle and vector visibility and opacity are presentation controls. Wind
+vectors remain available when transport is disabled: requesting them samples only
+the analytical field and never activates cloud textures or puff populations.
+Closing that diagnostic overlay returns to the inactive presentation path.
+The optional v1 `transport` settings control enabled state, cloud cover, humidity proxy,
 normalized cloud-layer height/depth and puff capacity. Scalars never replace
 native temperature or material rules.
 
@@ -263,3 +266,10 @@ Windows throughput difference or prove a final end-to-end performance recovery.
 
 The retained findings and post-correction semantic qualification are recorded in
 `../research/pixelflyers/evidence/weather/beta-transport-optin-2026-12-02.json`.
+The reproducible diagnostic is
+`godot/tests/pixelflyers/measure_legacy_weather.gd`; its receipt records the exact
+engine, fixture and sampled-module SHA-256 identities. Run it with the pinned
+engine and `--headless --path godot --script res://tests/pixelflyers/measure_legacy_weather.gd`.
+It compares the implicit legacy
+configuration with an explicitly disabled control; timings are measurements and
+are not pass/fail latency thresholds.
