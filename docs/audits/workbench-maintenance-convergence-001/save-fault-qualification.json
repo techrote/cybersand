@@ -1,0 +1,69 @@
+{
+  "candidate": {
+    "pr": 871,
+    "sha": "40784e1bd2086651d312ffad5cf56c6351ec679b",
+    "tree": "e73534ba89ba51bda9d7665db7ce3a3dea5ef582",
+    "donor": 848,
+    "donor_sha": "d3465c549d0e11ec964e4f7c627de77cbb4def62",
+    "changed": 14,
+    "exact_donor_blobs": 12
+  },
+  "run": 46971613753,
+  "attempt": 1,
+  "baseline_negative_control": {
+    "source": "7b991938a2b66e3d82e062873eac654eada02282",
+    "platform": "Linux",
+    "prior_bytes": 475,
+    "corrupted_bytes": 128,
+    "prior_sha256": "f456d08154e8a0886e7dfc6aae357ae8ff6d46d7e8b2f5da287a9765028098c0",
+    "after_sha256": "848dc86a94a4551f9594941a874fa696371895d4155734ee6f95fe0e541f2e45",
+    "returned_error": "",
+    "fresh_reopen": false,
+    "interpretation": "reproduced false success and data loss"
+  },
+  "linux": {
+    "workbench": [
+      13,
+      13
+    ],
+    "profiles": [
+      16,
+      16
+    ],
+    "additional_authored_invocations": [
+      9,
+      9
+    ],
+    "artifact": {
+      "run": 46971613753,
+      "attempt": 1,
+      "id": 15654948459,
+      "sha256": "76eeb75fc91553058856438937babb72d22c84073927a619764f013a83569283",
+      "bytes": 171361,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46971613753/artifacts/15654948459"
+    }
+  },
+  "windows": {
+    "workbench": [
+      10,
+      10
+    ],
+    "profiles": [
+      12,
+      12
+    ],
+    "additional_authored_invocations": [
+      9,
+      9
+    ],
+    "artifact": {
+      "run": 46971613753,
+      "attempt": 1,
+      "id": 15655147932,
+      "sha256": "7a08edfa008a59cc69f6838afc0fdefc292c7cbae92fc5557dcc950f61f937cd",
+      "bytes": 134205,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46971613753/artifacts/15655147932"
+    }
+  },
+  "checked": "Both exact-head producer archives downloaded, SHA-256 and CRC verified; completion/status/source/tree receipts checked. Documentation/provenance run 46971684430 pass. Separate historical donor run 46766202795."
+}

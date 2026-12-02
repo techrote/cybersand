@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-02",
+  "scope": "snapshot, not live dashboard",
+  "A": {
+    "candidate": {
+      "pr": 871,
+      "sha": "40784e1bd2086651d312ffad5cf56c6351ec679b",
+      "tree": "e73534ba89ba51bda9d7665db7ce3a3dea5ef582",
+      "donor": 848,
+      "donor_sha": "d3465c549d0e11ec964e4f7c627de77cbb4def62",
+      "changed": 14,
+      "exact_donor_blobs": 12
+    },
+    "run": 46971613753,
+    "attempt": 1,
+    "baseline_negative_control": {
+      "source": "7b991938a2b66e3d82e062873eac654eada02282",
+      "platform": "Linux",
+      "prior_bytes": 475,
+      "corrupted_bytes": 128,
+      "prior_sha256": "f456d08154e8a0886e7dfc6aae357ae8ff6d46d7e8b2f5da287a9765028098c0",
+      "after_sha256": "848dc86a94a4551f9594941a874fa696371895d4155734ee6f95fe0e541f2e45",
+      "returned_error": "",
+      "fresh_reopen": false,
+      "interpretation": "reproduced false success and data loss"
+    },
+    "linux": {
+      "workbench": [
+        13,
+        13
+      ],
+      "profiles": [
+        16,
+        16
+      ],
+      "additional_authored_invocations": [
+        9,
+        9
+      ],
+      "artifact": {
+        "run": 46971613753,
+        "attempt": 1,
+        "id": 15654948459,
+        "sha256": "76eeb75fc91553058856438937babb72d22c84073927a619764f013a83569283",
+        "bytes": 171361,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46971613753/artifacts/15654948459"
+      }
+    },
+    "windows": {
+      "workbench": [
+        10,
+        10
+      ],
+      "profiles": [
+        12,
+        12
+      ],
+      "additional_authored_invocations": [
+        9,
+        9
+      ],
+      "artifact": {
+        "run": 46971613753,
+        "attempt": 1,
+        "id": 15655147932,
+        "sha256": "7a08edfa008a59cc69f6838afc0fdefc292c7cbae92fc5557dcc950f61f937cd",
+        "bytes": 134205,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46971613753/artifacts/15655147932"
+      }
+    },
+    "checked": "Both exact-head producer archives downloaded, SHA-256 and CRC verified; completion/status/source/tree receipts checked. Documentation/provenance run 46971684430 pass. Separate historical donor run 46766202795."
+  },
+  "B": {
+    "source": {
+      "pr": 873,
+      "sha": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "tree": "7629063fc88f9902b2c45f479a139547a86529f3",
+      "donor": 796,
+      "donor_application_sha": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "donor_closing_sha": "16ec87059af34637e33e438fa556a6f6792d2689",
+      "changed": 30,
+      "exact_donor_blobs": 17
+    },
+    "run": 46973997921,
+    "attempt": 1,
+    "admission": "PASS",
+    "linux": {
+      "status": "PASS",
+      "populations": 21,
+      "checks": 4025,
+      "file_hashes": 78,
+      "mismatches": 0,
+      "artifact": {
+        "run": 46973997921,
+        "attempt": 1,
+        "id": 15656622409,
+        "sha256": "6ccd947a431f168b9b547b6cf5eea664b4c391ba45a95621c20e57acd3c9df73",
+        "bytes": 5931041,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46973997921/artifacts/15656622409"
+      }
+    },
+    "windows": "IN-PROGRESS at evidence snapshot",
+    "not_run": [
+      "matched performance/soak",
+      "physical owner acceptance",
+      "independent package execution"
+    ]
+  },
+  "C": {
+    "source": {
+      "pr": 872,
+      "sha": "9ff27f77ec79b737e53892b65569188dea961137",
+      "tree": "d829c4b321a8d9e6969043f877b95324e580b576",
+      "donor": 798,
+      "donor_application_sha": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+      "donor_closing_sha": "137db8046a5fc7a52c11683e78317c82051d6425",
+      "changed": 47,
+      "exact_donor_blobs": 46
+    },
+    "run": 46972219577,
+    "attempt": 1,
+    "linux": {
+      "status": "PASS",
+      "headless_cases": 32,
+      "headless_checks": 4490,
+      "displayed_cases": 11,
+      "displayed_checks": 1834,
+      "recorded_file_hashes": 376,
+      "mismatches": 0,
+      "artifact": {
+        "run": 46972219577,
+        "attempt": 1,
+        "id": 15655129307,
+        "sha256": "e94677bc080a959a0ad33fbcce78082c98d15dbfe1e87bbeda33131f9b386166",
+        "bytes": 11678173,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46972219577/artifacts/15655129307"
+      }
+    },
+    "windows": {
+      "status": "PASS",
+      "headless_cases": 32,
+      "headless_checks": 4490,
+      "displayed_cases": 11,
+      "displayed_checks": 1834,
+      "recorded_file_hashes": 376,
+      "mismatches": 0,
+      "artifact": {
+        "run": 46972219577,
+        "attempt": 1,
+        "id": 15655183380,
+        "sha256": "71d3ed6c81ec1ffb179c55c936e5e25ac13fe7e4a0a0c39e73092cb6a9de4ee1",
+        "bytes": 12034105,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46972219577/artifacts/15655183380"
+      }
+    },
+    "package": {
+      "producer": {
+        "run": 46972219577,
+        "attempt": 1,
+        "id": 15656462390,
+        "sha256": "aa63ca5992413262027116d37b77a82fe8635754584ac441b66173041462a2eb",
+        "bytes": 97327834,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46972219577/artifacts/15656462390"
+      },
+      "inner_name": "CyberSand-Creative-Workflow-003-Windows.zip",
+      "inner_bytes": 97327331,
+      "inner_sha256": "cb3c184655465177f8b650b8379f854c37277c0fee8a547816ea25c0faad61b5",
+      "manifest_sha256": "f7707003a04893416f68df7ade4a9293818f74b0e11bb95b87425f40b244bf8e",
+      "declared_files": 1634,
+      "actual_files": 1635,
+      "extra": "candidate-manifest.json (self-excluded)",
+      "hash_mismatches": 0,
+      "extracted_local": "PASS, fresh path containing spaces, file integrity only",
+      "hosted_extracted_job": 143802227141,
+      "execution_status": "IN-PROGRESS at evidence snapshot",
+      "physical_owner": "HOLD"
+    },
+    "historical_runs": [
+      46582335518,
+      46582340447,
+      46589077183
+    ]
+  },
+  "D": {
+    "run": 46767083098,
+    "status": "HOLD",
+    "detail": "observer-performance.json"
+  },
+  "E": {
+    "source": {
+      "pr": 874,
+      "sha": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+      "tree": "008712b0d33157574132ec404091a1215051506e",
+      "parents": [
+        "40784e1bd2086651d312ffad5cf56c6351ec679b",
+        "b874d8a306c251a7b442f966f5e1aee8906f932b",
+        "9ff27f77ec79b737e53892b65569188dea961137"
+      ],
+      "changed": 90,
+      "exact_parent_blobs": 86,
+      "reconciled": [
+        "godot/scripts/main.gd",
+        ".github/workflows/save-integrity-closure.yml",
+        ".github/workflows/wb-maintenance-ergonomics.yml",
+        ".github/workflows/art-workflow-003.yml"
+      ]
+    },
+    "runs": {
+      "save": 46975307055,
+      "ergonomics": 46975307060,
+      "creative": 46975307140,
+      "collaborative_pr": 46975357659,
+      "docs": 46975357638,
+      "architecture": 46975357628
+    },
+    "status": "launched; completion not established"
+  },
+  "soak": "NOT RUN under valid registered precondition",
+  "physical_owner": "HOLD",
+  "web": "NOT RUN",
+  "native_and_feature_programme_union": "NOT RUN"
+}

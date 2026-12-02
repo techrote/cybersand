@@ -1,0 +1,200 @@
+{
+  "source": {
+    "pr": 849,
+    "sha": "8f44c4fda235bdf9b845cc4792b37e524d078694",
+    "tree": "c62529bdf382bc23ceaf2f39f7815dea38ff8e24",
+    "disposition": "HOLD — performance qualification"
+  },
+  "run": 46767083098,
+  "attempt": 1,
+  "scope": "actual downloaded archive analysis; no new execution on 849. Budgets unchanged. Paired results not pooled across workloads/platforms. Wall observer regions are not OS CPU utilization.",
+  "original_negative_evidence": {
+    "run": 46286482159,
+    "windows_budget_violations": 9,
+    "windows_enabled_arms": 32,
+    "compact_actor_repeat_ms": 2.53716,
+    "micro_actor_ms": 4.73237,
+    "lab_actor_native_median_loss_percent": 9.18,
+    "continuous_use": "20-minute attempt refused before execution because memory precondition unsatisfied; no soak evidence"
+  },
+  "rows": [
+    {
+      "platform": "linux",
+      "mode": "micro",
+      "budget_ms": 0.1,
+      "max_arm_mean_ms_rounded": 0.069,
+      "artifact": {
+        "run": 46767083098,
+        "attempt": 1,
+        "id": 15553085130,
+        "sha256": "d59a8bcbba9c9334eae34a628b501cbb5d93a532594e81b80981f27c9dd61dac",
+        "bytes": 2474429,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46767083098/artifacts/15553085130"
+      },
+      "paired": 8,
+      "violations": 0
+    },
+    {
+      "platform": "linux",
+      "mode": "compact",
+      "budget_ms": 0.25,
+      "max_arm_mean_ms_rounded": 0.067457,
+      "artifact": {
+        "run": 46767083098,
+        "attempt": 1,
+        "id": 15553171052,
+        "sha256": "ec199f9025482d36cc338169572c359321bfe9b5bc739d3d0a22ad79ea4cc2af",
+        "bytes": 9782473,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46767083098/artifacts/15553171052"
+      },
+      "paired": 8,
+      "violations": 0
+    },
+    {
+      "platform": "linux",
+      "mode": "expanded",
+      "budget_ms": 0.5,
+      "max_arm_mean_ms_rounded": 0.146,
+      "artifact": {
+        "run": 46767083098,
+        "attempt": 1,
+        "id": 15551943220,
+        "sha256": "6356a0a6eb3737a5acfe3389199e45bc6e1ba675e3569b57490419b5b5d85d11",
+        "bytes": 2666307,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46767083098/artifacts/15551943220"
+      },
+      "paired": 8,
+      "violations": 0
+    },
+    {
+      "platform": "linux",
+      "mode": "laboratory",
+      "budget_ms": 0.75,
+      "max_arm_mean_ms_rounded": 0.177,
+      "artifact": {
+        "run": 46767083098,
+        "attempt": 1,
+        "id": 15553432113,
+        "sha256": "f5d0fcbe130343301a8ebf8ba18036773698e35c6a283d947fe161eb3e2c3705",
+        "bytes": 2744542,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46767083098/artifacts/15553432113"
+      },
+      "paired": 8,
+      "violations": 0
+    },
+    {
+      "platform": "windows",
+      "mode": "micro",
+      "budget_ms": 0.1,
+      "max_arm_mean_ms_rounded": null,
+      "artifact": {
+        "run": 46767083098,
+        "attempt": 1,
+        "id": 15549714519,
+        "sha256": "2db6958abd09417f803672c8aa30fe783fe3f827efcc47baa9ff5e10c6d05967",
+        "bytes": 1529,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46767083098/artifacts/15549714519"
+      },
+      "paired": 0,
+      "violations": 0
+    },
+    {
+      "platform": "windows",
+      "mode": "compact",
+      "budget_ms": 0.25,
+      "max_arm_mean_ms_rounded": 0.255255,
+      "artifact": {
+        "run": 46767083098,
+        "attempt": 1,
+        "id": 15554939953,
+        "sha256": "eff828fa779ced9fd3101b4a446e600150670b64d2af3b9ab8abb0608af69790",
+        "bytes": 11077732,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46767083098/artifacts/15554939953"
+      },
+      "paired": 8,
+      "violations": 2
+    },
+    {
+      "platform": "windows",
+      "mode": "expanded",
+      "budget_ms": 0.5,
+      "max_arm_mean_ms_rounded": 4.596268,
+      "artifact": {
+        "run": 46767083098,
+        "attempt": 1,
+        "id": 15553633248,
+        "sha256": "852e5c77c9bb6595b4172aa85632c46352c2c5af91c4593212b4b27f71b2d93e",
+        "bytes": 2660857,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46767083098/artifacts/15553633248"
+      },
+      "paired": 8,
+      "violations": 2
+    },
+    {
+      "platform": "windows",
+      "mode": "laboratory",
+      "budget_ms": 0.75,
+      "max_arm_mean_ms_rounded": 0.457,
+      "artifact": {
+        "run": 46767083098,
+        "attempt": 1,
+        "id": 15553274036,
+        "sha256": "d977ae51d5056f9b68716868262b32a0987f0178a4cc2aa49200134493ed7c3d",
+        "bytes": 2264760,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46767083098/artifacts/15553274036"
+      },
+      "paired": 7,
+      "violations": 0
+    }
+  ],
+  "targets": {
+    "median_frame_p50_overhead_percent": 5,
+    "median_native_throughput_loss_percent": 5
+  },
+  "windows_expanded_worst_arm": {
+    "callbacks": 71,
+    "draw_submission_elapsed_ms": 310.06,
+    "scheduled_processing_elapsed_ms": 16.28,
+    "maximum_region_ms": 305.947
+  },
+  "windows_median_frame_tails_percent": [
+    [
+      "Compact ordinary",
+      49.56,
+      5.86
+    ],
+    [
+      "Compact actors",
+      -13.23,
+      12.73
+    ],
+    [
+      "Expanded ordinary",
+      69.07,
+      74.87
+    ],
+    [
+      "Expanded actors",
+      -18.75,
+      8.84
+    ],
+    [
+      "Laboratory ordinary",
+      69.56,
+      25.47
+    ]
+  ],
+  "incomplete": [
+    "Windows Micro: LFS runtime acquisition failed before execution",
+    "Windows Laboratory: actors-pair4-off process failed or timed out, 7 complete pairs"
+  ],
+  "blueprint_pilot": {
+    "linux_p50_overhead_percent": 7.1442,
+    "linux_p95_overhead_percent": 6.622,
+    "linux_p99_overhead_percent": 7.1698,
+    "windows_p50_overhead_percent": 1.629,
+    "windows_p95_overhead_percent": 12.5364,
+    "windows_p99_overhead_percent": 3.3984,
+    "scope": "single pair descriptive only"
+  }
+}

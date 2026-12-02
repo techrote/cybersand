@@ -1,0 +1,3 @@
+# Exact cumulative reconciliation
+
+Complete recursive-tree comparison of accepted main versus A/B/C: 14/30/47 changed paths, only main.gd shared. E includes exactly 90 unique paths, all 86 other non-adapted blobs identical to their selected parent. Apply three A water-save hunks to B main.gd; validate by first applying to accepted main and comparing exact full text with A main.gd. Three active qualification branch triggers retargeted to E; no assertion or budget changed. E has three explicit Git parents, preserving independent review heads. Source-tree compatibility does not prove interaction semantics. Cumulative source 14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22; exact tree 008712b0d33157574132ec404091a1215051506e. No D or unrelated programme sources imported.

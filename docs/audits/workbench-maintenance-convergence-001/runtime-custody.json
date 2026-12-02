@@ -1,0 +1,20 @@
+{
+  "godot": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "linux_exe": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "windows_exe": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "windows_console": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+  },
+  "native": {
+    "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+    "linux": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "windows": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+    "unchanged_source_inputs": 115
+  },
+  "rapier": {
+    "linux": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "windows": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+    "unchanged_source_inputs": 4
+  },
+  "scope": "A/B/C/E recursive Git-tree comparison changes no native build input or runtime pointers; B Linux runtime manifest independently records 115/4 unchanged source inputs. A and C exact source campaigns authenticate retained binaries. E requires its own executed custody checks. No new native build claim."
+}

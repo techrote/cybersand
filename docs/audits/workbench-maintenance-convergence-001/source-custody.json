@@ -1,0 +1,64 @@
+{
+  "main": {
+    "sha": "7b991938a2b66e3d82e062873eac654eada02282",
+    "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+    "accepted": [
+      821,
+      822,
+      845
+    ]
+  },
+  "A": {
+    "pr": 871,
+    "sha": "40784e1bd2086651d312ffad5cf56c6351ec679b",
+    "tree": "e73534ba89ba51bda9d7665db7ce3a3dea5ef582",
+    "donor": 848,
+    "donor_sha": "d3465c549d0e11ec964e4f7c627de77cbb4def62",
+    "changed": 14,
+    "exact_donor_blobs": 12
+  },
+  "B": {
+    "pr": 873,
+    "sha": "b874d8a306c251a7b442f966f5e1aee8906f932b",
+    "tree": "7629063fc88f9902b2c45f479a139547a86529f3",
+    "donor": 796,
+    "donor_application_sha": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "donor_closing_sha": "16ec87059af34637e33e438fa556a6f6792d2689",
+    "changed": 30,
+    "exact_donor_blobs": 17
+  },
+  "C": {
+    "pr": 872,
+    "sha": "9ff27f77ec79b737e53892b65569188dea961137",
+    "tree": "d829c4b321a8d9e6969043f877b95324e580b576",
+    "donor": 798,
+    "donor_application_sha": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+    "donor_closing_sha": "137db8046a5fc7a52c11683e78317c82051d6425",
+    "changed": 47,
+    "exact_donor_blobs": 46
+  },
+  "D": {
+    "pr": 849,
+    "sha": "8f44c4fda235bdf9b845cc4792b37e524d078694",
+    "tree": "c62529bdf382bc23ceaf2f39f7815dea38ff8e24",
+    "disposition": "HOLD — performance qualification"
+  },
+  "E": {
+    "pr": 874,
+    "sha": "14f9a907b267b761c0c6d16ab4e4fd5a8aad9e22",
+    "tree": "008712b0d33157574132ec404091a1215051506e",
+    "parents": [
+      "40784e1bd2086651d312ffad5cf56c6351ec679b",
+      "b874d8a306c251a7b442f966f5e1aee8906f932b",
+      "9ff27f77ec79b737e53892b65569188dea961137"
+    ],
+    "changed": 90,
+    "exact_parent_blobs": 86,
+    "reconciled": [
+      "godot/scripts/main.gd",
+      ".github/workflows/save-integrity-closure.yml",
+      ".github/workflows/wb-maintenance-ergonomics.yml",
+      ".github/workflows/art-workflow-003.yml"
+    ]
+  }
+}

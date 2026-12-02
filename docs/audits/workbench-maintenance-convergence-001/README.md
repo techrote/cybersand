@@ -1,0 +1,3 @@
+# Workbench maintenance convergence — evidence snapshot
+
+2 December 2026. Draft/HOLD. This branch retains audit records separately from executable candidates, avoiding contamination of their exact-source qualification identity. Main unchanged. Read [INTEGRATION-HANDOVER.md](INTEGRATION-HANDOVER.md), [admission-blockers.md](admission-blockers.md), [qualification-register.json](qualification-register.json), and [source-custody.json](source-custody.json). Evidence is source-specific; all in-progress statuses reflect this snapshot, not completed success. No main merge, Ready promotion, paid inference, runtime publication or physical acceptance.
