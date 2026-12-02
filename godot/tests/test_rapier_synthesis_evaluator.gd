@@ -311,6 +311,11 @@ func _run() -> void:
 	for key: String in CASES:
 		_exercise_case(scene, key, int(CASES[key]))
 		if key=="water" and not OS.get_environment("CYBERSAND_PRODUCTION_CAPTURE").is_empty() and DisplayServer.get_name()!="headless":
+			# Manual qualification turns do not wait for the bounded UI cadence.
+			# Capture completed status beside the actual completed Water frame.
+			scene.call("_update_status", true)
+			_check("Physics / native ticks 180 / 180" in str(scene.get("_status").text),
+				"Water capture labels the actual completed coupled turn")
 			await process_frame
 			await RenderingServer.frame_post_draw
 			var water_capture: String = OS.get_environment("CYBERSAND_PRODUCTION_CAPTURE")
