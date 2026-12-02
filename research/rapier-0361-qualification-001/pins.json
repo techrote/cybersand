@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_source": "e122c28afa093c30a9c9e997123239f238b2971c",
+  "run_id": 46779690450,
+  "run_attempt": 1,
+  "lock_sha256": "850d04da6edc2c7aa349e65edb3d4ca2c77be580235d0514a9fc74e93ff4b9cf",
+  "windows_archive_sha256": "5f7df54f6b92d8e44fb9cdb30ded15baa8f005c28e408a4f95aa1927b3a09a3f",
+  "platforms": {
+    "linux": {
+      "ordinary": {
+        "artifact_id": 15556776039,
+        "archive_sha256": "061552a5dcce3bf5e0cb75707e6fb5786b3aece9a4da50a31acaad7ebd1e8bd5",
+        "binary_sha256": "773a81c6713fbd6bc6ffaa497a3081cda0b38209757842af2b07f3bba9a0ea74"
+      },
+      "profiling": {
+        "artifact_id": 15557640682,
+        "archive_sha256": "4c24e9ee3ac75a9e6ae0f3ed7e6676b06f3119a3aef95a4179027a83dd8a674c",
+        "binary_sha256": "8a734703dfe2299b419638d53935efd088fc0fccfaa032a0292f790b7cdfd0a7"
+      }
+    },
+    "windows": {
+      "ordinary": {
+        "artifact_id": 15557735522,
+        "archive_sha256": "2720898d4049902fcb455a173c52f4758c64b2ae3a92c8cb8041d9f91e657dd1",
+        "binary_sha256": "ffb94bed4e9dc3d3fed75ba31bf680fff9ee3c4c583f7e814e649a5c9ca58507"
+      },
+      "profiling": {
+        "artifact_id": 15556442285,
+        "archive_sha256": "a00eb727b1d65288b653b20754945342b899a79404e7b803ffa2294b080a5182",
+        "binary_sha256": "53c5c9ca144fa5c1f31585d482fc49aed536a3ecd4fc7cdb1866c27eef873f85"
+      }
+    }
+  },
+  "donor": {
+    "source": "fa3236fffa1688b6f087eba8373586bc7341ea79",
+    "probe_blob": "23f5b563a714d00d1590972cb51ce8cc4461c763",
+    "runner_blob": "a8f8b53294995b3387a5b8c84f39bd1631324d21"
+  }
+}
