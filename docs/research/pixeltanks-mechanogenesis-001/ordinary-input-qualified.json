@@ -1,0 +1,110 @@
+{
+  "checks": 36,
+  "failures": [],
+  "headless": false,
+  "job": {
+    "captured": 48,
+    "cut_chassis": "(338.7594, 635.6312)",
+    "cut_mouth": "(395.9997, 652.0121)",
+    "deposit_mouth": "(192.799, 619.8011)",
+    "lift_cells": 66.9163818359375,
+    "lifted_mouth": "(359.3597, 585.0957)",
+    "metrics": {
+      "activation_ms": 249.869,
+      "capacity": 600,
+      "contacts": {
+        "median": 0.129,
+        "p95": 0.244,
+        "p99": 0.558
+      },
+      "coupled_steps": 5191,
+      "coupled_steps_per_second": 114.698848614725,
+      "distribution_as_of_coupled_step": 5185,
+      "distribution_scope": "last at most 600 completed coupled steps; milliseconds",
+      "geometry": {
+        "median": 0.001,
+        "p95": 0.003,
+        "p99": 0.003
+      },
+      "machinery": {
+        "median": 0.154,
+        "p95": 0.281,
+        "p99": 0.526
+      },
+      "native": {
+        "median": 0.174934,
+        "p95": 0.426504,
+        "p99": 2.038317
+      },
+      "native_ticks": 5191,
+      "native_ticks_per_second": 114.698848614725,
+      "rapier": {
+        "median": 0.121,
+        "p95": 0.316,
+        "p99": 1.867
+      },
+      "rapier_steps": 5191,
+      "rapier_steps_per_second": 114.698848614725,
+      "rates": "completed stages per recent wall-clock second; separate from rendered FPS",
+      "samples": 600,
+      "step": {
+        "median": 2.411,
+        "p95": 4.868,
+        "p99": 9.407
+      },
+      "window_seconds": 1.046218
+    },
+    "native_sand_after": 39943,
+    "native_sand_before": 39943,
+    "native_workers": 4,
+    "ordinary_aim": {
+      "aim": "(125.5669, 21.745)",
+      "desktop_canvas_pointer": "(946.0, 406.0)",
+      "expected": "(125.5669, 21.745)",
+      "observed_canvas_pointer": "(1556.776, 614.7254)",
+      "view": "[P: (40, 547), S: (240, 135)]",
+      "viewport_pointer": "(1570.776, 748.7254)",
+      "world_target": "(267.7841, 655.481)"
+    },
+    "ordinary_winch": {
+      "final_length": 100.617156982422,
+      "initial_length": 124.617156982422,
+      "maximum_motor_power": 18569.6937324381,
+      "maximum_tension": 1160.60585827739
+    },
+    "transport_cells": 213.014778137207
+  },
+  "owner_physically_qualified": false,
+  "screenshots": [
+    {
+      "name": "quarry-approach.png",
+      "sha256": "4975c33b96c9c9c0ccf81af3d1160ddbbb52b3738419ee5982fca92a08c8b269"
+    },
+    {
+      "name": "quarry-native-excavation.png",
+      "sha256": "c4cf5e2e7f3bef9c3fcf0710feabe6e80c9d92bf9cf6521b9b3ce745b84920fb"
+    },
+    {
+      "name": "quarry-powered-lift.png",
+      "sha256": "25654a80f641f5d195dd738e6574a2c1d5605b2228fb9f472acc49da17198c74"
+    },
+    {
+      "name": "quarry-native-delivery.png",
+      "sha256": "f68acc30bad8ad6f6f502745c1996ef66e25102232c2d57a514f6ec3a8390d1d"
+    },
+    {
+      "name": "quarry-powered-winch.png",
+      "sha256": "f0f53bc6e1974f6b4cbdab1eda7d5daf0a11a0a28c180cec86addc5b8be40aef"
+    }
+  ],
+  "semantic_steps": 5191,
+  "wall_ms": 45009.131,
+  "log_sha256": "ab4e553a16117baceabb99120b622d88c5d57f0029fc1d7daa33662c9f7ea699",
+  "exit_code": 0,
+  "source_scope": "Development input and four-worker receipt before final support-height commit; successor hosted source qualification remains required.",
+  "script_sha256": {
+    "godot/scripts/pixeltanks/pixeltanks_workshop.gd": "e1c2737fd07da87becc9a1aa5b2cf9c3df206f755cb7434d68fc4b4e686a29f9",
+    "godot/tests/pixeltanks/test_mechanogenesis_workshop_job.gd": "d221f4140121091bd4f261b7ee7079871d38f42a0d980a705f995597b5c3edf4",
+    "godot/tests/pixeltanks/test_mechanogenesis_workshop.gd": "aca307ffc553dbe4aa1fa18ca3a1423f2f280c28bcb077d3a744a09bab358015"
+  }
+}

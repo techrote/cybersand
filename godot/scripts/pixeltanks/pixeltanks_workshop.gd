@@ -59,6 +59,8 @@ var _definition_dialog: Window
 var _definition_text: CodeEdit
 var _definition_status: Label
 var _definition_file: FileDialog
+var _pointer_viewport_position := Vector2.ZERO
+var _pointer_observed: bool = false
 
 func _ready() -> void:
 	_mechanogenesis = "--pixeltanks-mechanogenesis" in OS.get_cmdline_user_args()
@@ -438,7 +440,7 @@ func _input_state() -> Dictionary:
 		"reel":_axis(KEY_Z,KEY_V),"tool":Input.is_physical_key_pressed(KEY_M),
 		"dump":Input.is_physical_key_pressed(KEY_N)}
 	var content: Rect2 = _content_rect()
-	var mouse: Vector2 = _canvas.get_local_mouse_position()
+	var mouse: Vector2 = _canvas_pointer_position()
 	if content.has_point(mouse) and content.size.x > 0.0 and content.size.y > 0.0:
 		var target: Vector2 = Vector2(runtime.view.position)+(mouse-content.position)/content.size*Vector2(runtime.view.size)
 		action["aim"] = target-runtime.equipment.tether_mount_point()
@@ -512,11 +514,13 @@ func _process(delta: float) -> void:
 	for foot: Dictionary in feet:
 		if int(foot.get("contact_count",0))>0: contacting_feet += 1
 	var feet_label: String = "%d/%d%s" % [contacting_feet,feet.size()," deployed" if bool(e.get("outriggers_deployed",false)) else ""]
-	_telemetry.text = "[b]%s · %s[/b]\nstep %d | %.1f semantic/s\n%.1f rendered FPS\nposition %.1f, %.1f\nvelocity %.2f, %.2f\nmass %.2f | ballast %.2f\ngravity × %.2f | trim %.2f\nwheel contacts %d | slip %.2f\nfeet touching %s\nmotor %.1f | load model %.1f\nbodies %d | terrain shapes %d\nnative workers %d\nstep %.2f ms | native %.2f ms\nRapier %.2f ms | terrain %.2f ms\npushed %d | collected %d | released %d\n\n[font_size=12]Spring force, slip, pressure and traction are model estimates. Body poses and velocities come from Rapier. Cargo is native-owned.\n\nAim mouse + X anchor / C winch · Z/V cable\nO outriggers · P pause · . step\nMiddle drag free camera; strip map to inspect distant regions. Camera never sleeps the simulation.[/font_size]" % [
+	var track_readings: String = "wheel contacts %d | slip %.2f" % [int(v.get("contact_count",0)),float(v.get("slip_ratio",0.0))]
+	if not bool(v.get("contact_observation_valid",true)): track_readings="contacts / slip await completed physical turn"
+	_telemetry.text = "[b]%s · %s[/b]\nstep %d | %.1f semantic/s\n%.1f rendered FPS\nposition %.1f, %.1f\nvelocity %.2f, %.2f\nmass %.2f | ballast %.2f\ngravity × %.2f | trim %.2f\n%s\nfeet touching %s\nmotor %.1f | load model %.1f\nbodies %d | terrain shapes %d\nnative workers %d\nstep %.2f ms | native %.2f ms\nRapier %.2f ms | terrain %.2f ms\npushed %d | collected %d | released %d\n\n[font_size=12]Spring force, slip, pressure and traction are model estimates. Body poses and velocities come from Rapier. Cargo is native-owned.\n\nAim mouse + X anchor / C winch · Z/V cable\nO outriggers · P pause · . step\nMiddle drag free camera; strip map to inspect distant regions. Camera never sleeps the simulation.[/font_size]" % [
 		str(v.get("vehicle_id","")),str(v.get("architecture","")),state.tick,state.semantic_steps_per_second,
 		Engine.get_frames_per_second(),state.position.x,state.position.y,state.velocity.x,state.velocity.y,
 		float(v.get("mass",0.0)),float(v.get("ballast_mass",0.0)),float(v.get("effective_gravity_multiplier",1.0)),
-		float(v.get("trim",0.0)),int(v.get("contact_count",0)),float(v.get("slip_ratio",0.0)),feet_label,
+		float(v.get("trim",0.0)),track_readings,feet_label,
 		float(v.get("motor_torque",0.0)),float(v.get("normal_load_estimate",0.0)),
 		state.body_count,state.collider_count,int(runtime.world.get_worker_threads()),state.step_ms,state.native_ms,state.physics_ms,state.collider_ms,
 		int(totals.get("moved",0)),int(totals.get("collected",0)),int(totals.get("released",0))]
@@ -531,6 +535,20 @@ func _process(delta: float) -> void:
 		float(measured.get("window_seconds",0)),float(distribution.get("median",0)),float(distribution.get("p95",0)),float(distribution.get("p99",0)),
 		float(state.get("locomotion_ms",0)),float(state.get("machinery_ms",0)),float(state.get("contact_projection_ms",0)),
 		int(state.get("active_native_blocks",0)),int(state.get("sleeping_bodies",0)),float(measured.get("activation_ms",0))]
+	var soil: Dictionary=state.material.get("terramechanics",{})
+	if not soil.is_empty():
+		_telemetry.text += "\n\n[b]Native ground[/b]\nassemblies %d | stations %d / %d\nexamined %d / %d cells\nrelocated %d / %d cells | lost %d\nhistory %d / %d columns | %.2f MiB\nsoil metrics %s | work %s\nrecovery %s | %d columns / %d moved" % [
+			int(soil.get("assemblies",0)),int(soil.get("projected_contacts",0)),int(soil.get("contact_capacity",0)),
+			int(soil.get("examined_cells",0)),int(soil.get("examination_budget",0)),int(soil.get("removed_cells",0)),
+			int(soil.get("move_budget",0)),int(soil.get("lost_cells",0)),int(soil.get("history_count",0)),
+			int(soil.get("history_capacity",0)),float(soil.get("history_storage_bytes",0))/1048576.0,
+			"complete" if bool(soil.get("metrics_complete",false)) else "incomplete",
+			"limited / deferred" if bool(soil.get("work_limited",false)) else "admitted",
+			"visited" if bool(soil.get("recovery_applied",false)) else "deferred",
+			int(soil.get("recovery_columns",0)),int(soil.get("recovery_moved_cells",0))]
+		if bool(soil.get("history_limited",false)):
+			_telemetry.text += "\nHistory capacity reached; existing history remains owned."
+		_telemetry.text += "\nIncomplete soil metrics are not a full traction estimate."
 	_map.queue_redraw()
 	_trace.queue_redraw()
 
@@ -595,6 +613,14 @@ func _content_rect() -> Rect2:
 	var image_size := Vector2(960,540)*scale_factor
 	return Rect2((_canvas.size-image_size)*0.5,image_size)
 
+func _canvas_pointer_position() -> Vector2:
+	# Aim and editing consume the last mouse event delivered to this viewport.
+	# Polling the desktop cursor can disagree with that event on a clipped or
+	# unfocused hosted desktop. Recompute local coordinates after layout changes.
+	if _pointer_observed:
+		return _canvas.get_global_transform_with_canvas().affine_inverse()*_pointer_viewport_position
+	return _canvas.get_local_mouse_position()
+
 func _canvas_input(event: InputEvent) -> void:
 	if not runtime.active(): return
 	var content: Rect2 = _content_rect()
@@ -623,7 +649,7 @@ func _canvas_input(event: InputEvent) -> void:
 			else: _message = runtime.last_error
 		return
 	if not _painting: return
-	var local: Vector2 = _canvas.get_local_mouse_position()
+	var local: Vector2 = _canvas_pointer_position()
 	if not content.has_point(local): return
 	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT): return
 	var cell := Vector2i(Vector2(runtime.view.position)+(local-content.position)/content.size*Vector2(runtime.view.size))
@@ -668,6 +694,9 @@ func _map_input(event: InputEvent) -> void:
 				_camera_center.y = float(marker.position.y)-70.0
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		_pointer_viewport_position = event.position
+		_pointer_observed = true
 	if runtime == null: return
 	if is_instance_valid(_definition_dialog) and _definition_dialog.visible: return
 	if is_instance_valid(_help_dialog) and _help_dialog.visible: return
@@ -916,7 +945,13 @@ func _recommend_canvas(index: int) -> void:
 	if not is_instance_valid(_canvases): return
 	var id: String = Worlds.ENVIRONMENTS[index]
 	var recommended: int = Worlds.Expedition.IDS.find(id)
-	if recommended>=0: _canvases.select(Worlds.CANVASES.find(Worlds.Expedition.RECOMMENDED[recommended]))
+	if recommended>=0:
+		var extent: Vector2i=Worlds.Expedition.RECOMMENDED[recommended]
+		_canvases.select(Worlds.CANVASES.find(extent))
+		if _mechanogenesis and is_instance_valid(_native_workers):
+			# Matched 8M-cell workloads retain every turn and physical trace with
+			# four workers. Scenario defaults do not replace saved/F3 settings.
+			_native_workers.value=mini(4,maxi(1,OS.get_processor_count())) if extent.x*extent.y>=4096*1024 else 1
 
 func _toggle_diagnostics() -> void:
 	_diagnostics = not _sidebar.visible
@@ -934,9 +969,12 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	if bool(tether.get("active",false)):
 		winch = "line %s · load %.0f" % ["taut" if float(tether.get("tension",0))>0 else "slack",float(tether.get("tension",0))]
 	var mode: String = "PAUSED" if runtime.paused else "EQUIPMENT" if _equipment_mode else "DRIVING"
-	_hud.text = "%s  |  %s  |  %.1f cells/s  |  slip %.0f%%  |  support %d  |  %s · %d cargo cells  |  ballast %.1f  |  %s" % [
-		mode,str(runtime.config.definition.name),absf(float(vehicle_state.get("travel_speed",Vector2(state.velocity).length()))),100*float(vehicle_state.get("slip_ratio",0)),
-		int(vehicle_state.get("contact_count",0)),title,cargo,float(vehicle_state.get("ballast_mass",0)),winch]
+	var contact_valid: bool=bool(vehicle_state.get("contact_observation_valid",true))
+	var motion_text: String="%.1f cells/s  |  slip %.0f%%  |  support %d" % [
+		absf(float(vehicle_state.get("travel_speed",Vector2(state.velocity).length()))),100*float(vehicle_state.get("slip_ratio",0)),int(vehicle_state.get("contact_count",0))]
+	if not contact_valid: motion_text="track readings pending"
+	_hud.text = "%s  |  %s  |  %s  |  %s · %d cargo cells  |  ballast %.1f  |  %s" % [
+		mode,str(runtime.config.definition.name),motion_text,title,cargo,float(vehicle_state.get("ballast_mass",0)),winch]
 	for button: Button in _pose_controls: button.visible=str(equipment_state.get("kind","none"))=="excavator"
 	var details: Array[String] = []
 	if _precision_drive: details.append("Precision drive")
@@ -958,7 +996,8 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	elif limited>0: details.append("Actuator effort at its finite limit")
 	var manoeuvre: String=str(vehicle_state.get("manoeuvre",""))
 	if manoeuvre not in ["","neutral","legacy_loading"]: details.append(manoeuvre.capitalize())
-	if int(vehicle_state.get("contact_count",0))==0: details.append("No track contact")
+	if not contact_valid: details.append("Track readings refresh on the next physical turn")
+	elif int(vehicle_state.get("contact_count",0))==0: details.append("No track contact")
 	elif float(vehicle_state.get("slip_ratio",0))>.55: details.append("Tracks slipping")
 	if absf(float(vehicle_state.get("rotation",0)))>.85: details.append("High chassis pitch")
 	_operating_state.text="  |  ".join(details)

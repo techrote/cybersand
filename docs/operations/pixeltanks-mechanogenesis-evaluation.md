@@ -34,7 +34,7 @@ Use **Open Quarry Works.cmd**, or choose Quarry Works and Excavator, then Build 
 
 This procedure was exercised through the ordinary graphical Workshop's input/control paths, with actual native and Rapier steps. It does not substitute for physical owner evaluation of handling or GPU performance.
 
-For a Scout crossing the first loose Expedition bank, hold **Ctrl + D** on approach to crouch the real suspension, then release Ctrl once beyond the bank. Raising the ride height or driving without the manoeuvre can leave this lightweight chassis pitched against the face. The route remains a physical challenge.
+For the Scout Expedition route, enable **Precision drive** for departure from the depot through approximately x300, then disable it. Full-power departure currently tips this light chassis in the updated support model and remains a recorded regression. At the first loose bank, hold **Ctrl + D** from roughly x320 through x500 to crouch the real suspension, then release Ctrl once beyond the bank. Raising the ride height or driving without the manoeuvre can leave this lightweight chassis pitched against the face. The route remains a physical challenge.
 
 Actuator and support efforts are finite. Saturated equipment can stall; stability remains an operating constraint. The blade relocates admitted loose material and does not silently delete rock.
 
@@ -50,7 +50,7 @@ For powered recovery, aim at a reachable firm surface with a useful pulling dire
 
 The deeper Quarry route has a qualified supported cut around x620, followed by a loaded climb to the upper bank around x400 using three actual powered terrain attachments. Use the compact Carry pose, stow supports for travel, Precision reverse plus Shift, and aim roughly 160 cells uphill. The operation carried 58 native cells, preserved all 39,943 sand cells and reached the winch's finite power limit during the last pull. Its unassisted version remains outside the demonstrated envelope. Stop, deploy supports and position the mouth clear of the chassis before unloading.
 
-A Scout has also completed more than 3,440 cells of continuous Expedition travel, using Pump at the first borrow bank and three powered terrain attachments around the later dune and escarpment. Save/Reopen at the far position preserves it across subsequent scene frames, and actual driving continues from there. This demonstrates a sustained route through the large world; it is not a claim that every route or the entire map is traversable without engineering work.
+A Scout has also completed more than 3,440 cells of continuous Expedition travel, using the Precision departure above, Pump at the first borrow bank and two actual powered terrain attachments around the later dune and escarpment. The latest controlled run reached x3600 and resumed after reconstruction to beyond x3670; the earlier full-power departure receipt belongs to the previous suspension source. Save/Reopen at the far position preserves it across subsequent scene frames, and actual driving continues from there. This demonstrates a sustained route through the large world; it is not a claim that every route or the entire map is traversable without engineering work.
 
 ## Controls
 
@@ -108,7 +108,7 @@ The native terrain transaction admits at most four assemblies and six stations p
 
 Use F3 for native, physical and complete-step costs, contact/slip estimates, actuator states, cargo and traces. Rendered FPS is distinct from simulation progress. Hosted software rendering does not predict the owner's TITAN RTX performance. Pressure, torque and power are authored game-unit models, not SI-calibrated engineering predictions.
 
-The Native ground section identifies admitted stations, actual cell examinations and relocations, retained history storage, recovery work and incomplete soil metrics. Work marked limited or deferred has not completed every requested deformation. It does not imply lost matter. Contact readings after construction or reconstruction wait for the next completed physical turn instead of reporting an unmeasured zero as a support failure. Native workers can be adjusted in F3 and applied with the explicit rebuild button; save the current World before rebuilding.
+The Native ground section identifies admitted stations, actual cell examinations and relocations, retained history storage, recovery work and incomplete soil metrics. Work marked limited or deferred has not completed every requested deformation. It does not imply lost matter. Contact readings after construction or reconstruction wait for the next completed physical turn instead of reporting an unmeasured zero as a support failure. Large landscape selection defaults to up to four native workers (bounded by available processors); compact proving and sandbox canvases default to one. This follows matched local workloads, not an owner-machine optimum claim. Native workers can be adjusted in F3 and applied with the explicit rebuild button; save the current World before rebuilding. Loaded or restored settings retain their explicit worker count.
 
 ## Owner evaluation
 

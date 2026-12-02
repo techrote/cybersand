@@ -1,0 +1,35 @@
+{
+  "actual_coupled_turns": 842,
+  "checks": 17,
+  "details": {
+    "crate_mass": 2.0,
+    "lift_cells": 28.486572265625,
+    "placement": "(219.9317, 361.0)"
+  },
+  "failures": [],
+  "headless": false,
+  "observer_sha256": "fbbeb51ae6184182c87a664e8f14726d2cf0a49e66158f9c9c463457a98ec098",
+  "physical_owner_acceptance": false,
+  "scope": "ordinary graphical controls and object placement; no live pose injection",
+  "screenshots": [
+    {
+      "name": "atlas-independent-object.png",
+      "sha256": "5b6f27b37558364fe6738b6e43249cc9047548c350e6e6532f5f38590b1dd2a4"
+    },
+    {
+      "name": "atlas-powered-independent-lift.png",
+      "sha256": "3726b5c6d67622a89123664f6a0c7153f271f843edc529b9623431605989ad2e"
+    },
+    {
+      "name": "atlas-released-object.png",
+      "sha256": "f871948d0a29e7b25d60863e84c70139fca7160747b838e36ac15de2fa4e9832"
+    }
+  ],
+  "wall_ms": 8835.447,
+  "workshop_sha256": "e1c2737fd07da87becc9a1aa5b2cf9c3df206f755cb7434d68fc4b4e686a29f9",
+  "log_sha256": "1feb07841b692023f5f8369ead0a8c9a695e4e0ab8c82b00dd404536bbee5c57",
+  "log_exit_code": 0,
+  "runtime_sha256": "057bf0bdf99f6b119cbc03bafedfe68b7dff3549dd8f9766b5da07d54d2f6e62",
+  "native_sha256": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+  "source_scope": "Development receipt at ba30 plus listed successor script hashes; hosted final-source gates still required."
+}

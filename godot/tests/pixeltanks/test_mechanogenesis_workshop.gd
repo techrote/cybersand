@@ -15,6 +15,14 @@ func key(code: Key, pressed: bool) -> void:
 	event.pressed=pressed
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
+func pointer(position: Vector2) -> void:
+	# The same viewport event route as keyboard qualification. OS cursor warps
+	# can be clipped by the hosted Windows desktop or ignored without focus.
+	var event := InputEventMouseMotion.new()
+	event.position=position
+	event.global_position=position
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 func screenshot(name_value: String) -> void:
 	await process_frame
 	await RenderingServer.frame_post_draw

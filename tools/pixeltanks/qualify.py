@@ -47,6 +47,7 @@ MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
 # The ordinary Genesis corpus remains mandatory. Integrated cases add stronger
 # product evidence instead of substituting component-only success.
 MECHANOGENESIS = {
+    "mechanogenesis_observation": ("pixeltanks/test_mechanogenesis_observation.gd", "MECHANOGENESIS_OBSERVATION "),
     "mechanogenesis_implements": ("machinery_lab/mechanogenesis_implements.gd", "MECHANOGENESIS_IMPLEMENTS_RESULT "),
     "mechanogenesis_journey": ("pixeltanks/test_mechanogenesis_journey.gd", "MECHANOGENESIS_JOURNEY "),
     "mechanogenesis_frame_restore": ("pixeltanks/test_mechanogenesis_frame_restore.gd", "MECHANOGENESIS_FRAME_RESTORE "),
@@ -54,6 +55,7 @@ MECHANOGENESIS = {
     "mechanogenesis_quarry_recovery": ("machinery_lab/mechanogenesis_quarry.gd", "MECHANOGENESIS_QUARRY_RESULT "),
     "mechanogenesis_quarry": ("machinery_lab/mechanogenesis_quarry.gd", "MECHANOGENESIS_QUARRY_RESULT "),
     "mechanogenesis_workshop_job": ("pixeltanks/test_mechanogenesis_workshop_job.gd", "MECHANOGENESIS_WORKSHOP_JOB "),
+    "mechanogenesis_workshop_atlas": ("pixeltanks/test_mechanogenesis_workshop_atlas.gd", "MECHANOGENESIS_ATLAS_WORKSHOP "),
     "mechanogenesis_ballast": ("pixeltanks/test_mechanogenesis_ballast.gd", "MECHANOGENESIS_BALLAST "),
     "mechanogenesis_fleet": ("machinery_lab/mechanogenesis_fleet.gd", "MECHANOGENESIS_FLEET_RESULT "),
     "mechanogenesis_combined": ("pixeltanks/test_mechanogenesis.gd", "PIXELTANKS_MECHANOGENESIS "),
@@ -120,7 +122,7 @@ def verify_report(path: Path, *, require_graphical: bool = False,
         if completion(row["name"], output) != row.get("completion", {}):
             raise ValueError("Assertion receipt differs from original log")
     if require_graphical:
-        for name in ("pixeltanks_workshop", "mechanogenesis_workshop", "mechanogenesis_workshop_job"):
+        for name in ("pixeltanks_workshop", "mechanogenesis_workshop", "mechanogenesis_workshop_job", "mechanogenesis_workshop_atlas"):
             gui = next((row for row in report["results"] if row["name"] == name), {})
             if not gui.get("requires_display") or "--headless" in gui.get("command", []) or gui.get("completion", {}).get("headless") is not False:
                 raise ValueError("Actual graphical Workshop qualification is missing: " + name)
@@ -161,14 +163,15 @@ def main() -> int:
     cases = [runner.Case("import", ("--editor", "--quit"), 240, 3)]
     for name in requested:
         if name in SCRIPTS:
-            graphical = name in ("pixeltanks_workshop", "pixeltanks_presentation", "mechanogenesis_workshop", "mechanogenesis_workshop_job") and args.graphical
+            graphical = name in ("pixeltanks_workshop", "pixeltanks_presentation", "mechanogenesis_workshop", "mechanogenesis_workshop_job", "mechanogenesis_workshop_atlas") and args.graphical
             script = SCRIPTS[name] if SCRIPTS[name].startswith("res://") else "res://tests/pixeltanks/" + SCRIPTS[name]
             flags = ("--script", script)
             if graphical and platform == "windows":
                 flags += ("--rendering-driver", "opengl3_angle")
-            if name in ("mechanogenesis_workshop", "mechanogenesis_workshop_job"):
+            if name in ("mechanogenesis_workshop", "mechanogenesis_workshop_job", "mechanogenesis_workshop_atlas"):
                 flags += ("--", "--pixeltanks-mechanogenesis")
                 if name == "mechanogenesis_workshop_job": flags += ("--pixeltanks-world=quarry_works",)
+                if name == "mechanogenesis_workshop_atlas": flags += ("--pixeltanks-world=proving_ground",)
             cases.append(runner.Case(name, flags, 1500 if name == "pixeltanks_runtime" else 600, 1, graphical))
         else:
             cases.append(available[name])

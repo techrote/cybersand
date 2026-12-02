@@ -44,6 +44,7 @@ func _run()->void:
  var original:int=sand_count(runtime)
  check(original>0,"actual authored native material available")
  job["native_sand_before"]=original
+ job["native_workers"]=runtime.world.get_worker_threads()
  workshop._zoom=0;workshop._camera_mode.select(1)
  var untouched:Vector2=runtime.observation().position
  workshop._choose_equipment_pose("carry")
@@ -113,9 +114,10 @@ func _run()->void:
  var anchor_target:Vector2=runtime.observation().position+Vector2(140,20)
  var content:Rect2=workshop._content_rect()
  var mouse:Vector2=workshop._canvas.global_position+content.position+(anchor_target-Vector2(runtime.view.position))/Vector2(runtime.view.size)*content.size
- Input.warp_mouse(mouse);await process_frame
+ pointer(mouse);await process_frame
  workshop._rearm=false
  var aimed:Dictionary=workshop._input_state()
+ job["ordinary_aim"]={"world_target":anchor_target,"viewport_pointer":mouse,"observed_canvas_pointer":workshop._canvas_pointer_position(),"desktop_canvas_pointer":workshop._canvas.get_local_mouse_position(),"view":runtime.view,"aim":aimed.get("aim",Vector2.ZERO),"expected":anchor_target-runtime.equipment.tether_mount_point()}
  check(Vector2(aimed.get("aim",Vector2.ZERO)).distance_to(anchor_target-runtime.equipment.tether_mount_point())<1,"ordinary mouse aim originates at the actual recovery socket")
  await pulse(workshop,KEY_C)
  var tether:Dictionary=runtime.equipment.refresh_observation().tether

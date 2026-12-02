@@ -240,6 +240,29 @@ jobs:
           $output = Join-Path $env:RUNNER_TEMP 'godot-win47'
           Expand-Archive -Path $zip -DestinationPath $output
           'GODOT_EXE=' + (Join-Path $output 'Godot_v4.7-stable_win64_console.exe') | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Observe restored ownership retirement before full Windows qualification
+        shell: pwsh
+        run: |
+          # Capture an unhandled Windows failure if the retained post-report AV
+          # recurs. This runner-only setting is never shipped to the owner.
+          $dumps = Join-Path $env:GITHUB_WORKSPACE 'evidence/windows-crash-dumps'
+          New-Item -ItemType Directory -Force $dumps | Out-Null
+          foreach ($engineName in @('Godot_v4.7-stable_win64.exe','Godot_v4.7-stable_win64_console.exe')) {
+            $key = 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\' + $engineName
+            New-Item -Path $key -Force | Out-Null
+            New-ItemProperty -Path $key -Name DumpFolder -Value $dumps -PropertyType ExpandString -Force | Out-Null
+            New-ItemProperty -Path $key -Name DumpCount -Value 3 -PropertyType DWord -Force | Out-Null
+            New-ItemProperty -Path $key -Name DumpType -Value 1 -PropertyType DWord -Force | Out-Null
+          }
+          $retirementStart = Get-Date
+          try {
+            foreach ($repeat in 1,2) {
+              python tools/pixeltanks/qualify.py --godot $env:GODOT_EXE --candidate build/candidate-windows --output "evidence/windows-retirement-$repeat" --case mechanogenesis_frame_restore
+              if ($LASTEXITCODE -ne 0) { throw "Windows restored ownership retirement repeat $repeat failed" }
+            }
+          } finally {
+            @(Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000,1001; StartTime=$retirementStart} -ErrorAction SilentlyContinue | Select-Object TimeCreated,Id,ProviderName,Message) | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 evidence/windows-retirement-events.json
+          }
       - name: Execute Windows source-bound mechanical Workshop and regressions
         shell: pwsh
         run: |
