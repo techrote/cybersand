@@ -37,6 +37,8 @@ case RuleKernel::Megaflora: {
     };
     const bool needs_attachment=tissue==mf::Role::Anchor||tissue==mf::Role::Root;
     const bool fungus=mf::is_fungus(material);
+    const bool woody=mf::is_woody(material),colony=mf::is_colony(material);
+    const bool zero_credit_nonroot=energy==0U&&tissue!=mf::Role::Root;
     bool hot=false, chemical=false, moist=false, inhibited=false, anchored=false, rooted=false;
     bool resource_contact=false;
     for (const auto offset : kMooreNeighbours) {
@@ -47,10 +49,12 @@ case RuleKernel::Megaflora: {
         chemical=chemical||m==Material::Acid||m==Material::ToxicSludge;
         moist=moist||mf::wet(m); inhibited=inhibited||m==Material::InhibitorCell;
         const auto neighbour_bits=neighbour.state;
-        const auto neighbour_raw=mf::pack(neighbour.energy,neighbour.development);
-        resource_contact=resource_contact||m==Material::NanoFeed||
-            (m==Material::NutrientVein&&neighbour_raw!=0U)||
-            (fungus&&(m==Material::Wood||m==Material::CharredTimber||m==Material::Driftwood)&&neighbour_raw!=255U);
+        if(zero_credit_nonroot&&!resource_contact) {
+            const auto neighbour_raw=mf::pack(neighbour.energy,neighbour.development);
+            resource_contact=m==Material::NanoFeed||
+                (m==Material::NutrientVein&&neighbour_raw!=0U)||
+                (fungus&&(m==Material::Wood||m==Material::CharredTimber||m==Material::Driftwood)&&neighbour_raw!=255U);
+        }
         if(!needs_attachment) continue;
         rooted=rooted||(mf::is_flora(m)&&mf::role(neighbour_bits)==mf::Role::Root&&
             mf::parent(neighbour_bits)==mf::direction(-offset.x,-offset.y));
@@ -110,7 +114,7 @@ case RuleKernel::Megaflora: {
     // donor. Exact support and hazard checks above still execute, and roots
     // retain their outlet/retirement check. A seed's establishment marker is
     // the only possible source write here; preserve it before resting.
-    if(energy==0U&&tissue!=mf::Role::Root&&!resource_contact) {
+    if(zero_credit_nonroot&&!resource_contact) {
         CYBERSAND_BOTANICAL_COUNT(ZeroCreditNoDonor,1);
         return next_bits!=bits&&write_kernel_cell(x,y,material,raw_state,next_bits,effects);
     }
@@ -118,8 +122,8 @@ case RuleKernel::Megaflora: {
     ctx.state=tissue==mf::Role::Anchor?mf::encode(tissue,0,mf::phase(bits)):bits;
     CYBERSAND_BOTANICAL_COUNT(PlannerCalls,1);
     mf::Plan plan;
-    if(mf::is_woody(material)) plan=mf::woody_plan(ctx);
-    else if(mf::is_colony(material)) plan=mf::colony_plan(ctx);
+    if(woody) plan=mf::woody_plan(ctx);
+    else if(colony) plan=mf::colony_plan(ctx);
     else plan=mf::fungal_plan(ctx);
     CYBERSAND_BOTANICAL_COUNT(ProposedBuds,plan.count);
     if(tissue==mf::Role::Root&&!anchored&&!rooted&&!(aquatic&&moist)) {
@@ -198,28 +202,35 @@ case RuleKernel::Megaflora: {
         // Phase-three woody sleeves never generate active skeleton, and colony
         // Foliage/Dormant never parent it. Replacing only those terminal tissues
         // (and never the direct parent) preserves the generated dependency DAG.
-        const auto target_bits=target_cell.state;
-        const auto target_role=mf::role(target_bits);
-        const auto parent_direction=mf::parent(bits);
-        const bool forward=tissue==mf::Role::Anchor||
-            !(bud.dx==mf::kDx[parent_direction]&&bud.dy==mf::kDy[parent_direction]);
-        const bool active_source=tissue==mf::Role::Anchor||tissue==mf::Role::Stem||
-            tissue==mf::Role::Twig||(tissue==mf::Role::Branch&&mf::phase(bits)<3U);
-        const bool active_bud=bud.role==mf::Role::Stem||bud.role==mf::Role::Twig||
-            (bud.role==mf::Role::Branch&&bud.phase<3U);
-        const bool woody_terminal=target_role==mf::Role::Foliage||
-            (target_role==mf::Role::Twig&&bud.role!=mf::Role::Twig)||
-            (target_role==mf::Role::Branch&&mf::phase(target_bits)==3U);
-        const bool colony_terminal=target_role==mf::Role::Foliage||target_role==mf::Role::Dormant;
-        // Fungal phase-three branches are active caps/curls, unlike woody
-        // sleeves. Only fungal Foliage is terminal in every planner family.
-        const bool fungal_skeleton=!mf::is_woody(material)&&!mf::is_colony(material)&&
-            (tissue==mf::Role::Anchor||tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Twig)&&
-            (bud.role==mf::Role::Stem||bud.role==mf::Role::Branch||bud.role==mf::Role::Twig);
-        const bool own_young_canopy=target==material&&forward&&
-            ((active_source&&active_bud&&((mf::is_woody(material)&&woody_terminal)||
-               (mf::is_colony(material)&&colony_terminal)))||
-             (fungal_skeleton&&target_role==mf::Role::Foliage));
+        bool own_young_canopy=false;
+        if(target==material) {
+            const auto target_bits=target_cell.state;
+            const auto target_role=mf::role(target_bits);
+            const auto parent_direction=mf::parent(bits);
+            const bool forward=tissue==mf::Role::Anchor||
+                !(bud.dx==mf::kDx[parent_direction]&&bud.dy==mf::kDy[parent_direction]);
+            if(forward) {
+                if(woody||colony) {
+                    const bool active_source=tissue==mf::Role::Anchor||tissue==mf::Role::Stem||
+                        tissue==mf::Role::Twig||(tissue==mf::Role::Branch&&mf::phase(bits)<3U);
+                    const bool active_bud=bud.role==mf::Role::Stem||bud.role==mf::Role::Twig||
+                        (bud.role==mf::Role::Branch&&bud.phase<3U);
+                    const bool terminal=woody?
+                        (target_role==mf::Role::Foliage||
+                         (target_role==mf::Role::Twig&&bud.role!=mf::Role::Twig)||
+                         (target_role==mf::Role::Branch&&mf::phase(target_bits)==3U)):
+                        (target_role==mf::Role::Foliage||target_role==mf::Role::Dormant);
+                    own_young_canopy=active_source&&active_bud&&terminal;
+                } else {
+                    // Fungal phase-three branches are active caps/curls,
+                    // unlike woody sleeves; only fungal Foliage is terminal.
+                    const bool source_skeleton=tissue==mf::Role::Anchor||tissue==mf::Role::Stem||
+                        tissue==mf::Role::Branch||tissue==mf::Role::Twig;
+                    const bool bud_skeleton=bud.role==mf::Role::Stem||bud.role==mf::Role::Branch||bud.role==mf::Role::Twig;
+                    own_young_canopy=source_skeleton&&bud_skeleton&&target_role==mf::Role::Foliage;
+                }
+            }
+        }
         const unsigned carried=own_young_canopy?target_cell.energy:0U;
         if(target!=Material::Empty&&credit==0U&&!own_young_canopy) {
             CYBERSAND_BOTANICAL_COUNT(BlockedGrowth,1);
@@ -235,20 +246,23 @@ case RuleKernel::Megaflora: {
             if(tissue==mf::Role::Anchor) next_bits=mf::encode(tissue,1,mf::phase(bits));
         }
     }
+    // A zero available packet and an unfunded/root port cannot relay. Avoid
+    // fetching target tuples for those cases while retaining port order.
+    const auto available=tissue==mf::Role::Root?(energy>8U?(energy-8U)/2U:0U):energy;
     unsigned total_weight=0;
     std::array<bool,4> eligible{};
-    for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size();++i) {
+    for(std::uint8_t i=0;available!=0U&&i<plan.count&&i<plan.buds.size();++i) {
         const auto& bud=plan.buds[i];
+        if(bud.weight==0U||bud.max_packet==0U||bud.role==mf::Role::Root) continue;
         const auto target=read_neighbour(bud.dx,bud.dy);
         const auto m=target.material; const auto b=target.state;
-        eligible[i]=bud.weight!=0U&&bud.max_packet!=0U&&bud.role!=mf::Role::Root&&mf::is_flora(m)&&
+        eligible[i]=mf::is_flora(m)&&
             mf::role(b)==bud.role&&mf::phase(b)==bud.phase&&
             m==(bud.species==Material::Empty?material:bud.species)&&
             mf::role(b)!=mf::Role::Anchor&&mf::parent(b)==mf::direction(-bud.dx,-bud.dy)&&
             target.development==bud.development&&target.energy==0U;
         if(eligible[i]) total_weight+=bud.weight;
     }
-    const auto available=tissue==mf::Role::Root?(energy>8U?(energy-8U)/2U:0U):energy;
     unsigned routed=0;
     for(std::uint8_t i=0;i<plan.count&&i<plan.buds.size()&&routed<available;++i) {
         if(!eligible[i]||total_weight==0U) continue;

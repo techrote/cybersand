@@ -4,6 +4,7 @@
 #include <array>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <vector>
 
@@ -19,6 +20,18 @@ unsigned count(const World&w,Material m){unsigned n=0;for(int y=0;y<256;++y)for(
 
 void representation_and_admission(){
  static_assert(sizeof(detail::PrecisionStorage)==8);
+ // Exact direction mapping includes the historical zero return for invalid
+ // offsets; signed endpoints must not overflow the compact lookup index.
+ for(int dy=-4;dy<=4;++dy)for(int dx=-4;dx<=4;++dx){
+  unsigned expected=0;
+  for(unsigned d=0;d<8;++d)if(mf::kDx[d]==dx&&mf::kDy[d]==dy)expected=d;
+  require(mf::direction(dx,dy)==expected,"compact direction mapping changed");
+ }
+ for(int outside:{std::numeric_limits<int>::min(),std::numeric_limits<int>::max()})
+  for(int other:{-1,0,1}){
+   require(mf::direction(outside,other)==0,"invalid direction x escaped fallback");
+   require(mf::direction(other,outside)==0,"invalid direction y escaped fallback");
+  }
  for(unsigned credit:{0U,1U,16U,127U,255U})for(unsigned development:{0U,1U,127U,255U}){
   require(mf::energy(mf::pack(credit,development))==credit,"development contaminated nutrient byte");
   require(mf::development(mf::pack(credit,development))==development,"nutrient contaminated development byte");

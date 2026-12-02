@@ -201,9 +201,17 @@ inline void retain_canopy_children(Plan& p,const Context& c) noexcept {
     using namespace woody_detail;
     Plan p{};
     if(!is_woody(c.species)) return p;
-    const auto t=traits(c.species); const auto kind=role(c.state);
+    // Terminal and specialised organs do not need active-axis bearings or
+    // species flags. Dispatch them before computing that unused work.
+    const auto kind=role(c.state);
     const unsigned stage=phase(c.state);
-    const int side=kind==Role::Branch&&stage<3U?axis_side(c):outward(c);
+    if(kind==Role::Dead||kind==Role::Dormant) return p;
+    if(kind==Role::Branch&&stage==3U) { cambium(p,c); return p; }
+    const auto t=traits(c.species);
+    if(kind==Role::Root) { roots(p,c,t); return p; }
+    if(kind==Role::Foliage) { canopy(p,c,t); return p; }
+    if(kind==Role::Twig) { twigs(p,c,t); return p; }
+    const int side=kind==Role::Branch?axis_side(c):outward(c);
     const bool conifer=c.species==Material::BlueConifer;
     const bool spire=c.species==Material::SpireTree||c.species==Material::GiantRedwood;
     const bool dry=c.species==Material::DrywoodTree;
@@ -212,7 +220,6 @@ inline void retain_canopy_children(Plan& p,const Context& c) noexcept {
     const bool willow=c.species==Material::WeepingWillow;
     const bool acacia=c.species==Material::UmbrellaAcacia;
     const bool lattice=c.species==Material::LatticeTree;
-    if(kind==Role::Dead||kind==Role::Dormant) return p;
     if(kind==Role::Anchor) {
         const unsigned height=varied(t.stem_units,c,936U+static_cast<unsigned>(c.species));
         append(p,0,-1,Role::Stem,0U,40U,height);
@@ -226,10 +233,6 @@ inline void retain_canopy_children(Plan& p,const Context& c) noexcept {
         }
         return p;
     }
-    if(kind==Role::Root) { roots(p,c,t); return p; }
-    if(kind==Role::Foliage) { canopy(p,c,t); return p; }
-    if(kind==Role::Twig) { twigs(p,c,t); return p; }
-    if(kind==Role::Branch&&stage==3U) { cambium(p,c); return p; }
     if(kind==Role::Stem) {
         // Zero-counter authored/legacy stems have one bounded remaining phase.
         // New stems convert to distal tissue before zero, so they never reset.

@@ -17,8 +17,10 @@ inline constexpr std::array<int,8> kDy{-1,-1,0,1,1,1,0,-1};
  return static_cast<std::uint8_t>(static_cast<unsigned>(r)|((p&7U)<<3U)|((f&3U)<<6U));
 }
 [[nodiscard]] constexpr std::uint8_t direction(int dx,int dy) noexcept {
- for(std::uint8_t i=0;i<8;++i) if(kDx[i]==dx&&kDy[i]==dy) return i;
- return 0;
+ // Exact Moore mapping; invalid offsets, including the centre, retain zero.
+ if(dx< -1||dx>1||dy< -1||dy>1) return 0;
+ constexpr std::array<std::uint8_t,9> directions{7,0,1,6,0,2,5,4,3};
+ return directions[static_cast<std::size_t>((dy+1)*3+dx+1)];
 }
 [[nodiscard]] constexpr std::uint32_t hash(int x,int y,std::uint32_t salt=0) noexcept {
  auto h=static_cast<std::uint32_t>(x)*0x9e3779b9U^static_cast<std::uint32_t>(y)*0x85ebca6bU^salt;
