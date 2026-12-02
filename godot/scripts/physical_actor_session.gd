@@ -31,7 +31,46 @@ const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
 const ACTION_KEYS: Array[String] = ["move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
 const COMMAND_KEYS: Array[String] = ["version", "kind", "run_id", "actor_id", "epoch", "sequence", "observed_tick", "observation_id", "lease_ticks", "action"]
 
+# A caller retains this value owner when close() cannot release every raw RID.
+# It performs no scheduling or integration. The existing Main process retries
+# it, and keeps its exact World2D alive after unrelated scene nodes are freed.
+class RetirementCustody extends RefCounted:
+	var _bridge: RefCounted
+	var _world: World2D
+	var _terrain: Dictionary = {}
+	var _owner_id: int = 0
+
+	func _init(resource_owner: RefCounted, space_lifetime: World2D) -> void:
+		_bridge = resource_owner
+		_world = space_lifetime
+		_owner_id = resource_owner.get_instance_id()
+		_terrain = resource_owner.terrain_resource_accounting()
+
+	func retry() -> Dictionary:
+		if OS.get_thread_caller_id() != OS.get_main_thread_id():
+			return {"complete":false,"reason":"owner_thread"}
+		if _bridge != null:
+			_bridge.shutdown()
+			_terrain = _bridge.terrain_resource_accounting()
+			if not _bridge.is_initialized() and _terrain.unreleased.is_empty() \
+					and int(_terrain.registered_bodies) == 0 and int(_terrain.registered_shapes) == 0:
+				_bridge = null
+				_world = null
+			elif _world != null:
+				PhysicsServer2D.space_set_active(_world.space,false)
+		return rows()
+
+	func rows() -> Dictionary:
+		if OS.get_thread_caller_id() != OS.get_main_thread_id():
+			return {"complete":false,"reason":"owner_thread"}
+		var raw: int = int(_terrain.get("registered_bodies",0)) + int(_terrain.get("registered_shapes",0)) + _terrain.get("unreleased",[]).size()
+		return {"owner_id":_owner_id,"complete":_bridge == null and _world == null and raw == 0,
+			"terrain_rids":raw,"retained_worlds":int(_world != null),"terrain":_terrain.duplicate(true),
+			"scope":"raw resource custody; no physics stepping or backend allocator reclamation claim"}
+
 var bridge: CyberRapierPhysicsBridge = CyberRapierPhysicsBridge.new()
+var _space_lifetime: World2D
+var _retirement: RefCounted
 var last_error: String = ""
 var epoch: int = 0
 var tick: int = 0
@@ -204,9 +243,16 @@ static func valid_definitions(definitions: Array) -> bool:
 
 func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_observer: Callable = Callable()) -> bool:
 	var configuration_started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
-	if _active or not is_inside_tree() or not valid_definitions(definitions) or new_epoch < 1:
+	if _active or not is_inside_tree() or not valid_definitions(definitions) or new_epoch < 1 \
+			or (_retirement != null and not _retirement.rows().complete):
 		last_error = "Invalid physical actor configuration or live owner"
 		return false
+	var world: World2D = get_world_2d()
+	if world == null or world.space != space:
+		last_error = "Physical actor space differs from its owned World2D lifetime"
+		return false
+	_space_lifetime = world
+	_retirement = null
 	if diagnostic_observer.is_valid():
 		diagnostic_observer.call("session_validation",configuration_started,{"expected_epoch":new_epoch})
 	epoch = new_epoch
@@ -1469,7 +1515,10 @@ func close() -> void:
 	_ambient_peer_tick = -1
 	_ambient_peer_observations.clear()
 	_workbench_group_applying = false
-	bridge.shutdown()
+	if _retirement == null:
+		_retirement = RetirementCustody.new(bridge,_space_lifetime)
+		_space_lifetime = null
+	_retirement.retry()
 	for rig in _rigs:
 		if is_instance_valid(rig):
 			rig.close()
@@ -1504,6 +1553,16 @@ func close() -> void:
 	_effects.clear()
 	_workbench_ports.clear()
 	_workbench_emitted_at.clear()
+
+
+func retirement_custody() -> RefCounted:
+	# Call after close(), before freeing this Node or its private viewport. A
+	# pending value must remain retained and retried until its final rows close.
+	return _retirement
+
+
+func retirement_rows() -> Dictionary:
+	return _retirement.rows() if _retirement != null else {"complete":false,"reason":"session_not_closed"}
 
 
 func _exit_tree() -> void:
