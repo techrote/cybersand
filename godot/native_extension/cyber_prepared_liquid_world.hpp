@@ -868,7 +868,15 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     const auto scale=std::max({1.,std::abs(left),std::abs(right)});
                     return std::abs(left-right)<=4.*std::numeric_limits<float>::epsilon()*scale;
                 };
-                if (!near(physical.center.x,origin.x) || !near(physical.center.y,origin.y) ||
+                // A large authored offset can cancel back to a small origin.
+                // Bound the float32 representation error by the sampled
+                // operands, not just the small result of that subtraction.
+                const double origin_scale=std::max({1.,std::abs(static_cast<double>(physical.center.x)),
+                    std::abs(static_cast<double>(physical.center.y)),std::abs(static_cast<double>(b.com.x)),
+                    std::abs(static_cast<double>(b.com.y)),std::abs(static_cast<double>(owner.local_com.x)),
+                    std::abs(static_cast<double>(owner.local_com.y))});
+                const double origin_tolerance=4.*std::numeric_limits<float>::epsilon()*origin_scale;
+                if (std::abs(physical.center.x-origin.x)>origin_tolerance || std::abs(physical.center.y-origin.y)>origin_tolerance ||
                     !near(physical.rotation,b.rotation) || !near(physical.mass,b.mass) ||
                     !near(physical.angular_velocity,b.angular_velocity) ||
                     !near(physical.velocity.x,b.velocity.x) || !near(physical.velocity.y,b.velocity.y))
