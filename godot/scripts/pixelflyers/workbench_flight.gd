@@ -22,6 +22,8 @@ var _prepared_camera_zoom := -1
 var _navigation: Control
 var _environment_reaction_times := {}
 var environment_reactions: Array = []
+var _scripted_operation := false
+var _experiment_continuation := {}
 
 func mount(owner: Control) -> void:
 	workbench = owner
@@ -42,7 +44,7 @@ func has_aircraft(candidate: Dictionary) -> bool:
 		if Aircraft.has_model(str(actor.model)): return true
 	return false
 
-func load_environment(id: String, extent: Vector2i, model: String) -> bool:
+func load_environment(id: String, extent: Vector2i, model: String, prepared: Dictionary = {}) -> bool:
 	if workbench.busy() or not pending.is_empty(): return workbench.refuse("Wait for the aircraft transaction.")
 	var scene := Environments.build(id,extent,1)
 	if scene.is_empty() or not Aircraft.has_model(model) or model==Aircraft.FRAGMENT: return workbench.refuse("Unknown flight environment or aircraft.")
@@ -56,22 +58,35 @@ func load_environment(id: String, extent: Vector2i, model: String) -> bool:
 	candidate.next_id = 2
 	candidate.sandbox_capacity = {"version":1,"logical_limit":32,"body_limit":128,"proxy_limit":2048}
 	candidate["pixelflyers_environment"] = {"version":1,"id":id,"seed":1}
-	if not _prepared_experiment.is_empty():
-		candidate.actors[0].spawn = [_prepared_experiment.initial_position.x,_prepared_experiment.initial_position.y]
-		candidate.actors[0].spawn_rotation_degrees = rad_to_deg(float(_prepared_experiment.initial_angle))
-		candidate.actors[0]["pixelflyers_motion"] = {"velocity":[_prepared_experiment.initial_velocity.x,_prepared_experiment.initial_velocity.y],"angular_velocity":0.0}
-		candidate.actors[0].pixelflyers.atmosphere = Atmosphere.preset(str(_prepared_experiment.weather),Vector2(scene.extent))
-		var initial_controls := Experiments.controls_at(str(_prepared_experiment.id),0)
+	if not prepared.is_empty():
+		candidate.actors[0].spawn = [prepared.initial_position.x,prepared.initial_position.y]
+		candidate.actors[0].spawn_rotation_degrees = rad_to_deg(float(prepared.initial_angle))
+		candidate.actors[0]["pixelflyers_motion"] = {"velocity":[prepared.initial_velocity.x,prepared.initial_velocity.y],"angular_velocity":0.0}
+		candidate.actors[0].pixelflyers.atmosphere = Atmosphere.preset(str(prepared.weather),Vector2(scene.extent))
+		var initial_controls := Experiments.controls_at(str(prepared.id),0)
 		candidate.actors[0].pixelflyers.assistance = str(initial_controls.get("assistance","manual"))
 	var ok: bool = workbench.apply(candidate)
 	if ok:
+		_prepared_experiment = prepared.duplicate(true)
 		_prepared_camera_zoom = 2 if model=="pxf_kestrel" else 1
 		environment = scene
 		workbench._pending_pilot_id = 1
 		workbench.message = "Loading %s · %s. Press P to fly; open Flight Physics Lab for controls and measurements." % [scene.title,Environments.canvas_label(scene.extent)]
 	return ok
 
-func installed(preserve_view: bool = false) -> void:
+func installed(preserve_view: bool = false, request_serial: int = 0) -> void:
+	if bool(experiment.running):
+		var session = workbench.host.physical_actor_session
+		var pilot: Dictionary = workbench.actor(workbench.applied,workbench.pilot_id())
+		if session!=null and not _experiment_continuation.is_empty() \
+				and int(_experiment_continuation.serial)==request_serial \
+				and int(_experiment_continuation.instance_id)==int(pilot.get("id",-1)) \
+				and str(_experiment_continuation.model)==str(pilot.get("model","")):
+			experiment.epoch = session.epoch
+			experiment.last_tick = session.tick
+		else:
+			cancel_experiment()
+	_experiment_continuation.clear()
 	var metadata: Dictionary = workbench.applied.get("pixelflyers_environment",{})
 	environment = Environments.build(str(metadata.id),Setup.extent_of(workbench.applied),int(metadata.seed)) if not metadata.is_empty() else {}
 	if is_instance_valid(_navigation): _navigation.hide()
@@ -90,6 +105,23 @@ func installed(preserve_view: bool = false) -> void:
 	# updates. Publish instruments from the new owner before its first draw.
 	workbench._flight_status.text = hud()
 	workbench._flight_status.visible = not workbench._flight_status.text.is_empty()
+
+func cancel_experiment() -> void:
+	# Context changes revoke the script, as well as the ordinary held-key lease.
+	experiment.running = false
+	_prepared_experiment.clear()
+	_experiment_continuation.clear()
+	if workbench!=null and workbench.host!=null:
+		workbench.host.cancel_playable_course_input()
+
+func replacement_submitted(serial: int, preserve: bool) -> void:
+	# Only an admitted scripted structural edit can carry the same experiment
+	# through the exact replacement request. A later manual replacement cannot.
+	if _scripted_operation and preserve and bool(experiment.running):
+		var pilot: Dictionary = workbench.actor(workbench.applied,workbench.pilot_id())
+		_experiment_continuation = {"serial":serial,"instance_id":workbench.pilot_id(),"model":str(pilot.get("model",""))}
+	else:
+		cancel_experiment()
 
 
 func pilot_controls_active() -> bool:
@@ -166,10 +198,11 @@ func snapshot() -> Dictionary:
 func queue(operation: String, values: Dictionary = {}) -> bool:
 	if workbench.busy() or not pending.is_empty(): return workbench.refuse("Wait for the current aircraft transaction.")
 	if not has_aircraft(workbench.applied): return workbench.refuse("Select a PixelFlyers aircraft first.")
+	if not _scripted_operation: cancel_experiment()
 	var resume: bool = not workbench.host.paused
 	if resume and not workbench.toggle_pause(): return false
 	workbench.host.update_worker_frame_state()
-	pending = {"operation":operation,"values":values.duplicate(true),"resume":resume,"pause_serial":workbench.host.simulation_worker.workbench_pause_request_serial(),"started_usec":Time.get_ticks_usec()}
+	pending = {"operation":operation,"values":values.duplicate(true),"resume":resume,"scripted":_scripted_operation,"pause_serial":workbench.host.simulation_worker.workbench_pause_request_serial(),"started_usec":Time.get_ticks_usec()}
 	workbench.message = "Waiting for the completed material-transfer boundary…"
 	return true
 
@@ -207,6 +240,7 @@ func poll() -> void:
 	var request := pending
 	pending = {}
 	applying = true
+	_scripted_operation = bool(request.get("scripted",false)) and bool(experiment.running)
 	if request.operation=="save":
 		_save_name = str(request.values.name)
 		var receipt: Dictionary = workbench.request_flatten()
@@ -220,6 +254,7 @@ func poll() -> void:
 	else:
 		_commit_edit(str(request.operation),request.values,bool(request.resume))
 	applying = false
+	_scripted_operation = false
 
 func _poll_environment_contacts() -> void:
 	if workbench.busy() or workbench.host.paused or not _save_name.is_empty(): return
@@ -477,15 +512,15 @@ func experiment_window_has_focus() -> bool:
 
 func experiment_control(id: String, action: String = "prepare") -> bool:
 	if action=="stop":
-		experiment.running = false
-		workbench.host.cancel_playable_course_input()
+		cancel_experiment()
 		return true
 	if action=="prepare":
+		if workbench.busy() or not pending.is_empty(): return workbench.refuse("Wait for the current aircraft transaction before preparing an experiment.")
 		var extent: Vector2i = workbench.host.world_extent
 		if extent not in Environments.CANVASES: extent = Vector2i(2048,1024)
-		_prepared_experiment = Experiments.definition(id,extent)
-		if _prepared_experiment.is_empty(): return workbench.refuse("Unknown flight experiment.")
-		return load_environment(str(_prepared_experiment.environment),extent,"pxf_"+str(_prepared_experiment.aircraft))
+		var prepared := Experiments.definition(id,extent)
+		if prepared.is_empty(): return workbench.refuse("Unknown flight experiment.")
+		return load_environment(str(prepared.environment),extent,"pxf_"+str(prepared.aircraft),prepared)
 	if action=="run":
 		if id!=experiment.id or workbench.busy() or not pending.is_empty(): return workbench.refuse("Prepare this experiment and wait for installation.")
 		var session = workbench.host.physical_actor_session
@@ -494,6 +529,7 @@ func experiment_control(id: String, action: String = "prepare") -> bool:
 		experiment.start_tick = session.tick
 		experiment.last_tick = session.tick
 		experiment.epoch = session.epoch
+		experiment.instance_id = workbench.pilot_id()
 		experiment.tick = 0
 		experiment.last_event = -1
 		experiment.events = []
@@ -505,9 +541,9 @@ func experimental_input() -> Dictionary:
 	if not bool(experiment.running): return {}
 	var session = workbench.host.physical_actor_session
 	if session==null: experiment.running = false; return {}
-	if int(experiment.get("epoch",-1))!=session.epoch:
-		experiment.epoch = session.epoch
-		experiment.last_tick = 0
+	if int(experiment.get("epoch",-1))!=session.epoch or int(experiment.get("instance_id",-1))!=workbench.pilot_id():
+		cancel_experiment()
+		return {}
 	experiment.tick += maxi(0,session.tick-int(experiment.get("last_tick",session.tick)))
 	experiment.last_tick = session.tick
 	var definition := Experiments.definition(str(experiment.id),workbench.host.world_extent)
@@ -523,6 +559,7 @@ func experimental_input() -> Dictionary:
 		experiment.last_event = int(event.tick)
 		var operation := str(event.operation)
 		var accepted := true
+		_scripted_operation = true
 		match operation:
 			"dispense": controls["dispense"] = true
 			"ballast": accepted = edit("ballast",{"value":float(snapshot().state.ballast)+float(event.delta)})
@@ -531,6 +568,7 @@ func experimental_input() -> Dictionary:
 			"remove_region": accepted = edit("damage_wing")
 			"sever_tail": accepted = edit("cut_tail")
 			_: accepted = false
+		_scripted_operation = false
 		experiment.events.append({"tick":int(experiment.tick),"operation":operation,"accepted":accepted,"reason":workbench.message})
 		if not accepted:
 			experiment.running = false

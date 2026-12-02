@@ -7106,7 +7106,7 @@ func _publish_workbench_keyboard() -> void:
 	if model == "kestrel":
 		action.move.y = -1.0 if _workbench_key(KEY_W) or _workbench_key(KEY_UP) else minf(0.0,action.move.y)
 	if _actor_input_rearm:
-		if CyberPlayerPlaygroundInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
+		if preload("res://scripts/pixelflyers/input.gd").active() or CyberPlayerPlaygroundInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
 		_actor_input_rearm = false
 	if not physical_actor_session.is_flight_actor(slot) and observed.get("equipment",{}).get("preparation","mounted") != "none":
 		action["equipment"] = {"usable_index":int(observed.get("equipment",{}).get("usable_index",-1)),

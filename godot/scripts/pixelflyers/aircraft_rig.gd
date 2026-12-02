@@ -149,6 +149,13 @@ func complete_step() -> void:
 	_acceleration = (current-_last_velocity)/_last_dt
 	_last_velocity = current
 
+func reseed_motion_observation() -> void:
+	# Restoring velocity is a reconstruction event, not measured acceleration.
+	if _parts.is_empty(): return
+	_last_velocity = PhysicsServer2D.body_get_state(_parts[0].get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	_acceleration = Vector2.ZERO
+	_publish_observation()
+
 func cancel() -> void:
 	_held.clear()
 	flight.cancel()

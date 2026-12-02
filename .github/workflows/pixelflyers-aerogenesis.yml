@@ -1,7 +1,7 @@
 name: PixelFlyers source build and Windows evaluator (Draft HOLD)
 on:
   push:
-    branches: [integration/pixelflyers-aerogenesis-001, integration/pixelflyers-aerogenesis-preflight-001]
+    branches: [integration/pixelflyers-aerogenesis-001, integration/pixelflyers-aerogenesis-preflight-001, integration/pixelflyers-aerogenesis-002]
   workflow_dispatch:
     inputs:
       publish_runtimes:

@@ -199,6 +199,32 @@ func run(tree: SceneTree, check_callback: Callable) -> Dictionary:
 			_cancelled(host,ui,session,"explicit Stop",generation,sequence)
 			_finish_step(session)
 			_held_rearm(host,session,"explicit Stop")
+		if _drive(host,session):
+			var generation: int = session._generations[0]
+			var sequence: int = session._sequences[0]
+			_experiment(ui.pixel_flight,session,"thrust_response",0)
+			ui.pixel_flight.replacement_submitted(104,false)
+			_cancelled(host,ui,session,"manual World replacement",generation,sequence)
+			_check(ui.pixel_flight._experiment_continuation.is_empty(),"manual replacement has no script continuation token")
+			_finish_step(session)
+			_held_rearm(host,session,"manual World replacement")
+		if _drive(host,session):
+			var generation: int = session._generations[0]
+			var sequence: int = session._sequences[0]
+			_experiment(ui.pixel_flight,session,"thrust_response",0)
+			ui.pixel_flight.experiment.epoch = session.epoch-1
+			host._publish_workbench_keyboard()
+			_cancelled(host,ui,session,"unbound session epoch",generation,sequence)
+			_finish_step(session)
+			_held_rearm(host,session,"unbound session epoch")
+		ui.pixel_flight.pending = {"operation":"fixture_owned_transaction"}
+		_check(not ui.pixel_flight.experiment_control("thrust_response","prepare"),"busy Prepare is refused before staging")
+		_check(ui.pixel_flight._prepared_experiment.is_empty(),"refused Prepare leaves no staged experiment metadata")
+		ui.pixel_flight.pending.clear()
+		var restored_body: RigidBody2D = session.bodies()[0]
+		PhysicsServer2D.body_set_state(restored_body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,Vector2(125,-40))
+		session._rigs[0].reseed_motion_observation()
+		_check(session._rigs[0]._last_velocity.is_equal_approx(Vector2(125,-40)) and session._rigs[0]._acceleration.is_zero_approx(),"restored motion reseeds measured derivative without an acceleration spike")
 		session.close()
 	_release()
 	host.physical_actor_session = null

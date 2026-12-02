@@ -771,6 +771,7 @@ func pilot_description() -> String:
 
 
 func release_pilot() -> void:
+	pixel_flight.cancel_experiment()
 	_cancel()
 	_pilot_instance_id = 0
 	pilot_slot = -1
@@ -783,6 +784,7 @@ func pilot_instance(id: int) -> bool:
 	var a := actor(applied,id)
 	if a.is_empty() or not ActorCatalog.supports(str(a.model),"human"):
 		return refuse("This actor cannot be piloted.")
+	pixel_flight.cancel_experiment()
 	_cancel()
 	var control := ActorCatalog.control_for(a)
 	if control.source != "human": _pilot_returns[id] = control.duplicate(true)
@@ -802,6 +804,7 @@ func hand_back_pilot() -> bool:
 	var id := pilot_id()
 	var a := actor(applied,id)
 	if a.is_empty(): return refuse("No human pilot to hand back.")
+	pixel_flight.cancel_experiment()
 	var control: Dictionary = _pilot_returns.get(id,ActorCatalog.default_control(str(a.model))).duplicate(true)
 	if control.source == "human": control.source = "scripted"
 	control.enabled = true
@@ -1171,6 +1174,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		PackedInt32Array(candidate.liquid_policy),candidate.normalize,int(candidate.rule_radius),
 		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch)
 	if not ok: return refuse(host.microscenario_error)
+	pixel_flight.replacement_submitted(int(host.pending_microscenario_apply.serial),preserve)
 	_pending_staged_liquid_selection = retained_selection
 	_pending_generated = generated_packet.duplicate(true)
 	_pending_material_baseline = material_baseline.duplicate(false)
@@ -1242,6 +1246,7 @@ func load_material_audition_demo(scene_id: String) -> Dictionary:
 	return {"ok":true,"status":"pending","scene_id":scene_id}
 
 func installed(candidate: Dictionary) -> void:
+	var installed_request_serial := _pending_request_serial
 	if host._owner_gameplay != null:
 		host._owner_gameplay.spawn_phase("owner_installed",0,
 			{"actor_count":candidate.actors.size(),"selected_actor":candidate.selected,
@@ -1266,7 +1271,7 @@ func installed(candidate: Dictionary) -> void:
 	_pending_material_baseline.clear()
 	_pending_retain_generated = false
 	applied = candidate.duplicate(true)
-	pixel_flight.installed.call_deferred(not _saved_view.is_empty())
+	pixel_flight.installed.call_deferred(not _saved_view.is_empty(),installed_request_serial)
 	if is_instance_valid(strata): strata.play_installed()
 	var desired_pilot := _pending_pilot_id if _pending_pilot_id >= 0 else _pilot_instance_id
 	_pending_pilot_id = -1

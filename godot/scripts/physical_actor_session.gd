@@ -806,6 +806,7 @@ func adopt_retained_motion() -> void:
 					_rigs[slot].fault = "Retained aircraft mass properties could not synchronize after thaw."
 					body.freeze = true
 					_rigs[slot].cancel()
+			_rigs[slot].reseed_motion_observation()
 	bridge.refresh_all_states()
 	for rig in _rigs: rig.refresh_observation()
 
