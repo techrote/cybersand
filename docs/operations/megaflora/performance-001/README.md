@@ -91,6 +91,10 @@ Later scenes and owner packaging were not reached in that predecessor attempt.
 
 ## Integration boundary
 
+The [component handover](integration-handover.md) records the exact adoption
+units, native and botanical proof obligations, storage limits and boundaries
+for ObjectShard, thermal and Web work.
+
 [Material convergence #839](https://github.com/techrote/cybersand/issues/839)
 owns eventual botanical/material admission. [Mainline convergence #838](https://github.com/techrote/cybersand/issues/838)
 owns production performance integration. Its frozen #815/#800 donor guidance is
