@@ -67,6 +67,8 @@ var physical_trial_arm: String = ""
 var physical_trial_input = PhysicalTrial.new()
 var physical_rig_id: StringName = &""
 var physical_actor_session: CyberPhysicalActorSession
+const PHYSICS_RETIREMENT_META: StringName = &"_cybersand_physics_retirement_custody_v1"
+var _physics_retirements: Array[RefCounted] = []
 var physical_actor_overlay: CyberPhysicalActorOverlay
 var production_physics_turn: Dictionary = {}
 var _production_physics_owner: int = 0
@@ -2390,6 +2392,12 @@ func _exit_tree() -> void:
 	_close_physical_actors()
 	simulation_worker.stop_worker()
 	rapier_bridge.shutdown()
+	_retry_physics_retirements()
+	if not _physics_retirements.is_empty():
+		# Preserve exact resource/World custody across replacement of Main itself.
+		# Persistent refusal remains a failed shutdown with nonzero final rows.
+		get_tree().set_meta(PHYSICS_RETIREMENT_META,_physics_retirements.duplicate())
+		push_error("Physical resource retirement remains pending: " + JSON.stringify(physics_retirement_rows()))
 
 
 var _publication_detail_trace: bool = OS.get_environment("CYBERSAND_DIAG_COMMON_OBSERVER") != "1"
@@ -2397,6 +2405,7 @@ var _launcher_ready_receipt: String = OS.get_environment("CYBERSAND_LAUNCH_READY
 var _launcher_ready_frames: int = 0
 
 func _process(delta: float) -> void:
+	_retry_physics_retirements()
 	var callback_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active and _publication_detail_trace else 0
 	var causal_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	if _pubpres_trace_enabled:
@@ -6277,9 +6286,40 @@ func physical_actor_definitions(model_id: StringName, producer: StringName, demo
 
 
 func _close_pending_physical_candidate() -> void:
-	if _pending_physical_candidate != null: _pending_physical_candidate.close()
+	if _pending_physical_candidate != null:
+		if _pending_physical_candidate.owner_kind() == "articulated":
+			_retain_physics_retirement(_pending_physical_candidate.session)
+		_pending_physical_candidate.close()
 	_pending_physical_candidate = null
 	_prepared_physical_identity = {};_prepared_physical_ready_sent = false
+
+
+func _retain_physics_retirement(session: CyberPhysicalActorSession) -> void:
+	if session == null: return
+	session.close()
+	var custody: RefCounted = session.retirement_custody()
+	if custody != null and not bool(custody.rows().get("complete",false)) \
+			and not _physics_retirements.has(custody):
+		_physics_retirements.append(custody)
+
+
+func _retry_physics_retirements() -> void:
+	# The existing main-thread process retries independent resource releases;
+	# this does not admit commands, publish a physical step or advance a World.
+	if get_tree().has_meta(PHYSICS_RETIREMENT_META):
+		for custody: RefCounted in get_tree().get_meta(PHYSICS_RETIREMENT_META):
+			if not _physics_retirements.has(custody): _physics_retirements.append(custody)
+		get_tree().remove_meta(PHYSICS_RETIREMENT_META)
+	var pending: Array[RefCounted] = []
+	for custody: RefCounted in _physics_retirements:
+		if not bool(custody.retry().get("complete",false)): pending.append(custody)
+	_physics_retirements = pending
+
+
+func physics_retirement_rows() -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
+	for custody: RefCounted in _physics_retirements: rows.append(custody.rows())
+	return rows
 
 func _advance_prepared_physical_candidate() -> void:
 	if _pending_physical_candidate == null or _prepared_physical_ready_sent: return
@@ -6438,11 +6478,11 @@ func _close_physical_actors() -> void:
 	if physical_actor_session == null:
 		return
 	simulation_worker.set_physical_actor_epoch(0)
+	_retain_physics_retirement(physical_actor_session)
 	if _accepted_physical_candidate != null:
 		_accepted_physical_candidate.close()
 		_accepted_physical_candidate = null
 	else:
-		physical_actor_session.close()
 		physical_actor_session.free()
 	physical_actor_session = null
 	rigid_bodies.clear()
