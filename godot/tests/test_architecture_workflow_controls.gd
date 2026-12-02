@@ -14,6 +14,7 @@ class HostlessWorkbench extends Node:
 	var applied: Dictionary={"extent":[512,512]}
 
 class FacadeFixture extends Node:
+	func busy() -> bool: return false
 	signal changed
 	var proposals:=0
 	var adoptions: Array=[]
@@ -82,6 +83,8 @@ func run() -> void:
 	var workbench:=HostlessWorkbench.new(); root.add_child(workbench)
 	var panel:=ArchitecturePanel.new(); panel.wb=workbench; root.add_child(panel)
 	await process_frame
+	check(panel.session.plan.is_empty(),"opening Architecture admits no example plan")
+	panel.load_example() # Explicit retained-example precondition for snap refusal preservation.
 	check(is_instance_valid(panel.detail_panel) and panel.detail_panel.kind.item_count==8,"shipped panel mounts the eight-job typed detail controls without a second native session")
 	check(panel.prepare_local_button.disabled,"local preparation is unavailable without a host-ready delegated task")
 	var real_workflow: Node=panel.workflow

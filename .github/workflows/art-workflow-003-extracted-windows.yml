@@ -1,0 +1,158 @@
+name: Creative workflow 003 extracted Windows completion
+
+on:
+  push:
+    branches: ['art/workflow-003-20261129']
+    paths: ['.github/workflows/art-workflow-003-extracted-windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: art-workflow-003-extracted-windows-${{ github.run_id }}
+  cancel-in-progress: false
+
+# The original source jobs completed successfully, but its dependent extracted
+# job was still absent from public jobs/check APIs at 2026-11-29T03:18:02Z.
+# Complete that gate over the SAME authenticated artifact. No checkout, rebuild,
+# application revision, test selection, approval rule or runtime is substituted.
+jobs:
+  extracted-windows:
+    name: Independently execute existing 872b0e5e Windows evaluator
+    runs-on: windows-2022
+    timeout-minutes: 360
+    env:
+      APPLICATION_SOURCE: '872b0e5e4c4f84abc6385048ad9412a26a8eccab'
+      APPLICATION_TREE: 'd723d3fe6af22f902d4f244a949aa7a0715129f7'
+      SOURCE_RUN: '46216925465'
+      SOURCE_ARTIFACT: '15292903307'
+      EXPECTED_ARTIFACT_SHA256: 'cd2008d1e34070238a812b982ed7e84dab80a32366d537c4e07781da8d5ef2b0'
+      EXPECTED_INNER_SHA256: '4b6271f40de5b40061548d2c1c41d27d2d0a8d1a3a4270a6cd4d0e498e596ae7'
+      CYBERSAND_CI_WATCHDOG_SCALE: '1'
+    steps:
+      - name: Record the independent verification request
+        shell: pwsh
+        env:
+          ORCHESTRATION_SHA: ${{ github.workflow_sha }}
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'workflow-003-extracted-completion-evidence'
+          New-Item -ItemType Directory -Force $evidence | Out-Null
+          "EVIDENCE=$evidence" | Out-File -Append $env:GITHUB_ENV
+          @{
+            application_source = $env:APPLICATION_SOURCE
+            application_tree = $env:APPLICATION_TREE
+            orchestration_source = $env:ORCHESTRATION_SHA
+            run_id = $env:GITHUB_RUN_ID
+            run_attempt = $env:GITHUB_RUN_ATTEMPT
+            original_run = $env:SOURCE_RUN
+            artifact_id = $env:SOURCE_ARTIFACT
+            expected_artifact_archive_sha256 = $env:EXPECTED_ARTIFACT_SHA256
+            expected_inner_zip_sha256 = $env:EXPECTED_INNER_SHA256
+            scope = 'Independent extracted execution of the existing archive; original run disposition remains separate.'
+          } | ConvertTo-Json | Out-File -Encoding utf8 (Join-Path $evidence 'verification-request.json')
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Require the exact original artifact identity
+        shell: pwsh
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          $headers = @{ Authorization = "Bearer $env:GH_READ_TOKEN"; Accept = 'application/vnd.github+json' }
+          $metadata = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/techrote/cybersand/actions/artifacts/$($env:SOURCE_ARTIFACT)"
+          $metadata | ConvertTo-Json -Depth 20 | Out-File -Encoding utf8 "$env:EVIDENCE/source-artifact-metadata.json"
+          if ([string]$metadata.id -ne $env:SOURCE_ARTIFACT -or
+              [string]$metadata.workflow_run.id -ne $env:SOURCE_RUN -or
+              $metadata.workflow_run.head_sha -ne $env:APPLICATION_SOURCE -or
+              $metadata.name -ne "creative-workflow-003-windows-$($env:APPLICATION_SOURCE)" -or
+              $metadata.digest -ne "sha256:$($env:EXPECTED_ARTIFACT_SHA256)" -or
+              $metadata.expired -ne $false) {
+            throw 'Original artifact identity is missing, expired or changed'
+          }
+
+      - name: Download only the authenticated existing artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15292903307'
+          repository: techrote/cybersand
+          run-id: '46216925465'
+          github-token: ${{ github.token }}
+          path: downloaded
+          merge-multiple: true
+
+      - name: Verify the exact inner ZIP and extract to a fresh path with spaces
+        shell: pwsh
+        run: |
+          $zip = (Resolve-Path 'downloaded/CyberSand-Creative-Workflow-003-Windows.zip').Path
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $sidecar = ((Get-Content ($zip + '.sha256') -Raw) -split '\s+')[0]
+          if ($actual -ne $env:EXPECTED_INNER_SHA256 -or $sidecar -ne $env:EXPECTED_INNER_SHA256) {
+            throw 'Delivered inner archive or sidecar differs from the exact qualified artifact'
+          }
+          $destination = Join-Path $env:RUNNER_TEMP 'Independent Workflow Completion Installation'
+          if (Test-Path $destination) { throw 'Independent extraction destination already exists' }
+          Expand-Archive $zip $destination
+          $package = Join-Path $destination 'CyberSand-Creative-Workflow-003-Windows'
+          $manifest = Get-Content (Join-Path $package 'candidate-manifest.json') -Raw | ConvertFrom-Json
+          if ($manifest.source_commit -ne $env:APPLICATION_SOURCE -or
+              $manifest.source_tree -ne $env:APPLICATION_TREE -or
+              $manifest.programme -ne 'ART-WORKBENCH-WORKFLOW-003') {
+            throw 'Delivered manifest differs from the declared application source'
+          }
+          Copy-Item (Join-Path $package 'candidate-manifest.json') "$env:EVIDENCE/candidate-manifest.json"
+          Copy-Item ($zip + '.sha256') "$env:EVIDENCE/delivered-zip.sha256"
+          @{
+            application_source = $manifest.source_commit
+            application_tree = $manifest.source_tree
+            artifact_id = $env:SOURCE_ARTIFACT
+            inner_zip_sha256 = $actual
+            inner_zip_bytes = (Get-Item $zip).Length
+            immutable_files = @($manifest.files_sha256.PSObject.Properties).Count
+            installed_path = $package
+            contains_spaces = $package.Contains(' ')
+          } | ConvertTo-Json | Out-File -Encoding utf8 "$env:EVIDENCE/extraction-identity.json"
+          "PACKAGE=$package" | Out-File -Append $env:GITHUB_ENV
+
+      - name: Verify every immutable file before executing the shipped CMD
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          python tools/package_creative_workflow_003.py verify --output . *> "$env:EVIDENCE/inventory-before.log"
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted immutable inventory rejected' }
+          python tools/package_creative_workflow_003.py smoke --output . --evidence "$env:EVIDENCE/launcher"
+          if ($LASTEXITCODE -ne 0) { throw 'Actual extracted CMD launcher failed' }
+
+      - name: Run all 26 unchanged shipped headless cases
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          $engine = Join-Path $env:PACKAGE 'Godot_v4.7-stable_win64_console.exe'
+          python tools/ci/run_creative_workflow_003.py --package --godot $engine --output "$env:EVIDENCE/headless"
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted native campaign failed' }
+
+      - name: Run all 7 unchanged shipped displayed cases
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          $engine = Join-Path $env:PACKAGE 'Godot_v4.7-stable_win64_console.exe'
+          python tools/ci/run_creative_workflow_003.py --package --godot $engine --output "$env:EVIDENCE/displayed" --graphical
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted displayed campaign failed' }
+
+      - name: Verify every immutable file after the complete campaigns
+        shell: pwsh
+        run: |
+          Set-Location $env:PACKAGE
+          python tools/package_creative_workflow_003.py verify --output . *> "$env:EVIDENCE/inventory-after.log"
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable payload changed during qualification' }
+
+      - name: Retain all original receipts, logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: art-workflow-003-extracted-windows-872b0e5e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/workflow-003-extracted-completion-evidence/
+          if-no-files-found: warn

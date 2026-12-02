@@ -1,0 +1,1662 @@
+{
+  "architecture_counting_interval": "Retained complete representative foundation/pier/adjacent-gallery control route, including committed field edits and one recovery. All modes retain three individual stage approvals. The raw recovery_actions=1 is one recovery event; its five fallback control activations are already included in 39, not added to it.",
+  "art_counting_interval": "Starts only after an admitted complete zero-write preview. Common startup, region/palette/capture/fixture admission are excluded; mode selection and three Undo/Redo actions each are separate. Rapid/Guided explicitly opt into finite review and approval. Structured uses three individual native stage approvals.",
+  "evidence": [
+    {
+      "archive_sha256": "16bf663858db9e2cdff759e6bad28644da0a1685b919720410bd3df6583601d5",
+      "artifact_id": 15455239468,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "custody_record": "qualification.json",
+      "execution": "source",
+      "independent_recheck_sha256": "58e5e568e42b8fe660c62740f570d42eec03769e80ea2f709ed27d23a474d76c",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/job/142419815884",
+      "original_summaries": [
+        {
+          "path": "workflow-displayed/summary.json",
+          "sha256": "2cf014b04585a7cc041ac675c537ef1a281f5ec4e2a108957656a43164dd53d0"
+        },
+        {
+          "path": "workflow-headless/summary.json",
+          "sha256": "184592383aa6ec892b2b4837f64c34dd4d5973524d5812b7a3a87a841c749fa1"
+        }
+      ],
+      "platform": "linux",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46582335518"
+    },
+    {
+      "archive_sha256": "0e7ec86e58992c6822be1eebb074efe710bce7fc993fcfb22c8dcda4d7571050",
+      "artifact_id": 15457166192,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "custody_record": "qualification.json",
+      "execution": "source",
+      "independent_recheck_sha256": "d4aeff7827304725bb698e8fdaecf7bd2cab50ead5dd5daf67af10feff228eae",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/job/142419816225",
+      "original_summaries": [
+        {
+          "path": "workflow-displayed/summary.json",
+          "sha256": "d1ce35e1260ec35a468feb6c53b43ee96b353d096cbd95b3572c956cc7d5b045"
+        },
+        {
+          "path": "workflow-headless/summary.json",
+          "sha256": "1fa966565b6ff837517eca52ffab6eb385461fd83b20ce57bbd65a66b6d2d051"
+        }
+      ],
+      "platform": "windows",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46582335518"
+    },
+    {
+      "archive_sha256": "477ba72985fdefa881f2473e93debeeaf2a4f4dd11f4b618ce0e87ada2afcb58",
+      "artifact_id": 15457752805,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "custody_record": "qualification.json",
+      "execution": "extracted",
+      "independent_recheck_sha256": "4c8557840f2649ea03272a22711b46f7686dbf16248418cf66fe54fb15a10e01",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/job/142429280416",
+      "original_summaries": [
+        {
+          "path": "displayed/summary.json",
+          "sha256": "8e0ae85a510248c430d8c7b99ba277abe84d8801b3e6faa136c06355ffb93f64"
+        },
+        {
+          "path": "headless/summary.json",
+          "sha256": "97dffd6b009e6faaa939aaa8cdac83162d533484dbd18d53357286f8bf425967"
+        }
+      ],
+      "platform": "windows",
+      "run_url": "https://github.com/techrote/cybersand/actions/runs/46582335518"
+    }
+  ],
+  "no_model_cost_comparison": "These mode specimens deliberately make zero provider requests. Explicit one-shot disclosure remains separately required for any genuine external request.",
+  "qualified_application_source": "50374724d6deca8ddcefa7c1a3bd15d715286494",
+  "qualified_application_tree": "651056ef4f3028b3d21b78fb8b0f6c993d294d4c",
+  "records": [
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 185,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": true,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "rapid",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-displayed/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "3adc40ba17a76a8678102fbd7aaa002497ae5521f12a1e03f106bb56237c5243",
+      "owner_native_approvals": 3,
+      "platform": "linux",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 185,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": true,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "guided",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-displayed/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "3adc40ba17a76a8678102fbd7aaa002497ae5521f12a1e03f106bb56237c5243",
+      "owner_native_approvals": 3,
+      "platform": "linux",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 185,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Inspect + zero-write preview: adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Approve stage: adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": true,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "structured",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-displayed/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "3adc40ba17a76a8678102fbd7aaa002497ae5521f12a1e03f106bb56237c5243",
+      "owner_native_approvals": 3,
+      "platform": "linux",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 228,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": true,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "rapid",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-displayed/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "a93b4d2f11a49cb064fe1fbf6c97eb1083155e2f32fccc72991f80a9fe0e853f",
+      "owner_native_approvals": 1,
+      "platform": "linux",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 228,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": true,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "guided",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-displayed/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "a93b4d2f11a49cb064fe1fbf6c97eb1083155e2f32fccc72991f80a9fe0e853f",
+      "owner_native_approvals": 1,
+      "platform": "linux",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 228,
+      "construction_control_activations": 3,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 0,
+      "genuine_model_calls": 0,
+      "graphical": true,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 3,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "structured",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-displayed/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "a93b4d2f11a49cb064fe1fbf6c97eb1083155e2f32fccc72991f80a9fe0e853f",
+      "owner_native_approvals": 3,
+      "platform": "linux",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 225,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": false,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "rapid",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-headless/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "40a5dbcd904f28ee118d5ea161c9d6d73e73a75e558cfe8f9564cc7357b8e64f",
+      "owner_native_approvals": 1,
+      "platform": "linux",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 225,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": false,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "guided",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-headless/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "40a5dbcd904f28ee118d5ea161c9d6d73e73a75e558cfe8f9564cc7357b8e64f",
+      "owner_native_approvals": 1,
+      "platform": "linux",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 225,
+      "construction_control_activations": 3,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 0,
+      "genuine_model_calls": 0,
+      "graphical": false,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 3,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "structured",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-headless/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "40a5dbcd904f28ee118d5ea161c9d6d73e73a75e558cfe8f9564cc7357b8e64f",
+      "owner_native_approvals": 3,
+      "platform": "linux",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 178,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": false,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "rapid",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-headless/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "f0e9f04ace8b31ba4f4371a5e9380947cbf9fcecb4305606ecd5cbc76d7bbb0b",
+      "owner_native_approvals": 3,
+      "platform": "linux",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 178,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": false,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "guided",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-headless/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "f0e9f04ace8b31ba4f4371a5e9380947cbf9fcecb4305606ecd5cbc76d7bbb0b",
+      "owner_native_approvals": 3,
+      "platform": "linux",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 178,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Inspect + zero-write preview: adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Approve stage: adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": false,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "structured",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15455239468",
+      "original_report_path": "workflow-headless/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "f0e9f04ace8b31ba4f4371a5e9380947cbf9fcecb4305606ecd5cbc76d7bbb0b",
+      "owner_native_approvals": 3,
+      "platform": "linux",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 185,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": true,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "rapid",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-displayed/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "f81eb1c7fcf2ee45ac6bbed073464cfa228224b5d30a78e0b9971a91cf8fe19a",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 185,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": true,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "guided",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-displayed/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "f81eb1c7fcf2ee45ac6bbed073464cfa228224b5d30a78e0b9971a91cf8fe19a",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 185,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Inspect + zero-write preview: adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Approve stage: adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": true,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "structured",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-displayed/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "f81eb1c7fcf2ee45ac6bbed073464cfa228224b5d30a78e0b9971a91cf8fe19a",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 228,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": true,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "rapid",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-displayed/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "5861e17a556bfffca223d899fec421d5b0564e72056c031a2fb439946186bfca",
+      "owner_native_approvals": 1,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 228,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": true,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "guided",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-displayed/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "5861e17a556bfffca223d899fec421d5b0564e72056c031a2fb439946186bfca",
+      "owner_native_approvals": 1,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 228,
+      "construction_control_activations": 3,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 0,
+      "genuine_model_calls": 0,
+      "graphical": true,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 3,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "structured",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-displayed/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "5861e17a556bfffca223d899fec421d5b0564e72056c031a2fb439946186bfca",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 225,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": false,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "rapid",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-headless/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "40a5dbcd904f28ee118d5ea161c9d6d73e73a75e558cfe8f9564cc7357b8e64f",
+      "owner_native_approvals": 1,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 225,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": false,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "guided",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-headless/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "40a5dbcd904f28ee118d5ea161c9d6d73e73a75e558cfe8f9564cc7357b8e64f",
+      "owner_native_approvals": 1,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 225,
+      "construction_control_activations": 3,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 0,
+      "genuine_model_calls": 0,
+      "graphical": false,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 3,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "structured",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-headless/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "40a5dbcd904f28ee118d5ea161c9d6d73e73a75e558cfe8f9564cc7357b8e64f",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 178,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": false,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "rapid",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-headless/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "4a2c62edcca2ea43334d279488bb8309c52aacfbeb48b096f167d43799308e09",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 178,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": false,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "guided",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-headless/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "4a2c62edcca2ea43334d279488bb8309c52aacfbeb48b096f167d43799308e09",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 178,
+      "derived_observed_changes": 21,
+      "execution": "source",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Inspect + zero-write preview: adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Approve stage: adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": false,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "structured",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457166192",
+      "original_report_path": "workflow-headless/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "4a2c62edcca2ea43334d279488bb8309c52aacfbeb48b096f167d43799308e09",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 185,
+      "derived_observed_changes": 21,
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": true,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "rapid",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "displayed/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "0a8c7cdf3eb55f5c2e43be75ef93a0426ae7906bb4b2aa3112993747ddbeec8b",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 185,
+      "derived_observed_changes": 21,
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": true,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "guided",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "displayed/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "0a8c7cdf3eb55f5c2e43be75ef93a0426ae7906bb4b2aa3112993747ddbeec8b",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 185,
+      "derived_observed_changes": 21,
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Inspect + zero-write preview: adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Approve stage: adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": true,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "structured",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "displayed/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "0a8c7cdf3eb55f5c2e43be75ef93a0426ae7906bb4b2aa3112993747ddbeec8b",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 228,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": true,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "rapid",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "displayed/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "5861e17a556bfffca223d899fec421d5b0564e72056c031a2fb439946186bfca",
+      "owner_native_approvals": 1,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 228,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": true,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "guided",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "displayed/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "5861e17a556bfffca223d899fec421d5b0564e72056c031a2fb439946186bfca",
+      "owner_native_approvals": 1,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 228,
+      "construction_control_activations": 3,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 0,
+      "genuine_model_calls": 0,
+      "graphical": true,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 3,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "structured",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "displayed/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "5861e17a556bfffca223d899fec421d5b0564e72056c031a2fb439946186bfca",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 225,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": false,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "rapid",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "headless/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "40a5dbcd904f28ee118d5ea161c9d6d73e73a75e558cfe8f9564cc7357b8e64f",
+      "owner_native_approvals": 1,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 225,
+      "construction_control_activations": 2,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 1,
+      "genuine_model_calls": 0,
+      "graphical": false,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 0,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "guided",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "headless/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "40a5dbcd904f28ee118d5ea161c9d6d73e73a75e558cfe8f9564cc7357b8e64f",
+      "owner_native_approvals": 1,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "case": "test_art_workflow_mode_comparison",
+      "case_checks": 225,
+      "construction_control_activations": 3,
+      "derived_observed_changes": 9,
+      "excluded_common_setup": "Workbench/window startup, region and palette setup, fresh native capture and deterministic fixture admission; no provider setup or inference.",
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "finite_plan_approvals": 0,
+      "genuine_model_calls": 0,
+      "graphical": false,
+      "history_outside_count": {
+        "included_in_construction_count": false,
+        "ok": true,
+        "redo_control_activations": 3,
+        "scope": "Separate native history verification after the measured construction route",
+        "undo_control_activations": 3
+      },
+      "individual_stage_approvals": 3,
+      "interaction_definition": "Executed shipped widget signals, not measured human clicks or minimum-click claims; mode selection reported separately.",
+      "measurement_end": "Three actual native stages independently verified",
+      "measurement_start": "Admitted, complete zero-write proposal ready for review",
+      "mode": "structured",
+      "mode_selection_outside_count": 1,
+      "model_requests": 0,
+      "native_changed_cells": 3840,
+      "native_result_sha256": "dc5119ec36b2bd6a372e3f02802b1d189e98013d949e8c3170601cab93c11cf7",
+      "native_stage_admissions": 3,
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "headless/test_art_workflow_mode_comparison/art-workflow-mode-comparison.json",
+      "original_report_sha256": "40a5dbcd904f28ee118d5ea161c9d6d73e73a75e558cfe8f9564cc7357b8e64f",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_observed_state_transitions": 9,
+      "recovery_control_activations": 0,
+      "sampled_state_records": 10,
+      "verified_stage_readbacks": 3,
+      "workspace": "Art"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 178,
+      "derived_observed_changes": 21,
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": false,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "rapid",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "headless/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "29938a181912e4b354f26a5fe6f8fc6523e5d1dba4fcf8dd53de88cfd533ac9f",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 178,
+      "derived_observed_changes": 21,
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Next action: inspect adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Next action: approve adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": false,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "guided",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "headless/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "29938a181912e4b354f26a5fe6f8fc6523e5d1dba4fcf8dd53de88cfd533ac9f",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    },
+    {
+      "approval_policy": "each_stage",
+      "case": "test_architecture_workflow_003",
+      "case_checks": 178,
+      "derived_observed_changes": 21,
+      "execution": "extracted",
+      "external_disclosure_approvals": 0,
+      "fallback_control_activations": 5,
+      "fallback_controls_already_in_route_count": [
+        {
+          "control": "Set adjacent gallery X",
+          "index": 33
+        },
+        {
+          "control": "Set adjacent gallery Y",
+          "index": 34
+        },
+        {
+          "control": "Propose adjacent gallery without a connector claim",
+          "index": 35
+        },
+        {
+          "control": "Inspect + zero-write preview: adjacent gallery",
+          "index": 36
+        },
+        {
+          "control": "Approve stage: adjacent gallery",
+          "index": 37
+        }
+      ],
+      "graphical": false,
+      "interaction_definition": "One recorded user-facing control activation or one field edit. Automatic navigation and native async transitions are not counted as clicks. Programmatic replay is not a human timing study.",
+      "mode": "structured",
+      "model_requests": 0,
+      "native_result_sha256": "8d08ab9eed12303a9c00b4372b645474d7139f477cff074e5ec788d94cf448ae",
+      "objective_scope": "Same foundation, snapped pier and adjacent gallery. Native gates are identical; navigation and detail disclosure differ.",
+      "original_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46582335518/artifacts/15457752805",
+      "original_report_path": "headless/test_architecture_workflow_003/architecture-workflow-003.json",
+      "original_report_sha256": "29938a181912e4b354f26a5fe6f8fc6523e5d1dba4fcf8dd53de88cfd533ac9f",
+      "owner_native_approvals": 3,
+      "platform": "windows",
+      "raw_recovery_actions": 1,
+      "raw_state_transition_count": 22,
+      "recovery_events": 1,
+      "recovery_unit_explanation": "The original recovery_actions field counts one incompatibility recovery event. Its five fallback controls are already included in the 39-action route; this is not one recovery click.",
+      "representative_route_control_activations_and_edits": 39,
+      "sampled_state_records": 22,
+      "workspace": "Architecture"
+    }
+  ],
+  "schema": "creative-workflow-003-derived-mode-comparison-v1",
+  "scope": "Observed scripted controls and native evidence, not physical pointer counts, minimum-click claims or human timing measurements. Art and Architecture use different counting intervals and are not directly compared as total effort.",
+  "status": "source_and_extracted_verified",
+  "transition_definition": "Original fields are unchanged. Art observes nine changes across ten sampled phase/cursor/grant tuples. Architecture raw state_transition_count counts twenty-two records including the initial state, so the derived actual changes are twenty-one."
+}
