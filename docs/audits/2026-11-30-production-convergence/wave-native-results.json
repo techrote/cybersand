@@ -1,0 +1,1197 @@
+{
+  "schema": "cybersand-wave-epoch-production-qualification-v1",
+  "disposition": "Draft/HOLD; no owner acceptance or merge authorization",
+  "research_closure": "c87b18e870c2428c1216dc3d5ba8f721c97fb833",
+  "accepted_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "local_component_source_commit": "3e0bbf40f9ef279c1939f1406fed2dbf332b0cac",
+  "local_documentation_targets_commit": "021a63ed51e3f2e910ea6fc81532ea28b8f05a32",
+  "published_combined_source_commit": "06807a3a484738f612015458c3f61bd2a154814a",
+  "hosted_candidate_commit": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+  "local_commit_note": "Local lane commits were not separately published. Their implementation and documentation were integrated into the published production branch.",
+  "implementation_files": [
+    "native/src/world.cpp",
+    "native/src/world_wave.inc",
+    "native/tests/test_wave_empty_derived.cpp",
+    "native/tests/test_epoch_wrap.cpp",
+    "native/tests/test_wave_mask_extremes.cpp"
+  ],
+  "documentation_files": [
+    "docs/architecture/wave-flow-v1.md",
+    "Makefile",
+    "native/tests/simulation_optimizations.mk"
+  ],
+  "production_changes": [
+    "Wave v2 is one coherent unit: inert-column certificates, exact occupied mask-column bounds, inert-prefix trimming with overfill fallback, and exact zero-flux/apply shortcuts.",
+    "New derived state is excluded from authoritative physical hashes, state hashes, serialization and configuration identity.",
+    "Diagnostic zero-flux verification independently checks every claimed half, including clean interior faces.",
+    "Per-column mask storage is prepared before mask mutation, reused by tick execution, and included in memory diagnostics.",
+    "EP1 preserves the 8-bit epoch reset-to-one contract, using bounded synchronous directory tasks and an owner clear for outliers.",
+    "No rejected/deferred performance candidates or material-law changes were included."
+  ],
+  "local_apparatus": {
+    "platform": "Linux x86_64",
+    "compiler": "g++ 14.2.0; development compiler, not the repository's authoritative publication toolchain",
+    "source_scope": "A component source only, before LW/LC integration",
+    "release_world_flags": [
+      "-std=c++20",
+      "-O2",
+      "-g0",
+      "--param=ggc-min-expand=5",
+      "--param=ggc-min-heapsize=1024",
+      "-pthread"
+    ],
+    "diagnostic_world_flags": [
+      "-std=c++20",
+      "-O1",
+      "-g0",
+      "--param=ggc-min-expand=1",
+      "--param=ggc-min-heapsize=4096",
+      "-pthread",
+      "-DCYBERSAND_WAVE_VERIFY_NOWET",
+      "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+      "-DCYBERSAND_EPOCH_CLEAR_VERIFY"
+    ],
+    "core_object_note": "Diagnostic world.o was linked only with unchanged A-lane core objects from the same native headers. These were not mixed with the changed combined World header.",
+    "release_world_compile": {
+      "exit": 0,
+      "seconds": 37.50498853699537,
+      "peak_rss_kib": 366480
+    },
+    "diagnostic_world_compile": {
+      "exit": 0,
+      "seconds": 68.49584702099673,
+      "peak_rss_kib": 345948
+    },
+    "earlier_compile_attempts": "Several local cc1plus processes were killed without source diagnostics; successful release and diagnostic builds followed cache reclamation and bounded GC settings. Compiler duration is not simulation performance evidence."
+  },
+  "local_results": {
+    "release_invocations": 21,
+    "diagnostic_invocations": 22,
+    "all_invocations_passed": true,
+    "fixtures": [
+      {
+        "name": "test_wave_flow",
+        "release": "34 tests; 0 failures",
+        "diagnostic": "34 tests; 0 failures"
+      },
+      {
+        "name": "test_wave_spill",
+        "release": "47 tests; 0 failures",
+        "diagnostic": "47 tests; 0 failures"
+      },
+      {
+        "name": "test_wave_body_boundary",
+        "release": "50 runs; 6000 ticks; 0 failures",
+        "diagnostic": "50 runs; 6000 ticks; 0 failures",
+        "seeds": 2
+      },
+      {
+        "name": "test_wave_empty_derived",
+        "workers": [
+          1,
+          4,
+          12
+        ],
+        "release": "pass",
+        "diagnostic": "pass",
+        "additional_case": "inert_prefix_overfill: delayed 65535-unit Water edits force overfill back into an earlier inert prefix"
+      },
+      {
+        "name": "test_wave_mask_extremes",
+        "workers": [
+          1,
+          4,
+          12
+        ],
+        "ticks_per_run": 120,
+        "release": "pass",
+        "diagnostic": "pass"
+      },
+      {
+        "name": "test_epoch_wrap",
+        "workers": [
+          1,
+          4,
+          12
+        ],
+        "directory_modes": [
+          "dense",
+          "sparse",
+          "small",
+          "none"
+        ],
+        "ticks_per_run": 800,
+        "runs_per_build": 12,
+        "release": "pass",
+        "diagnostic": "pass"
+      },
+      {
+        "name": "existing ballistic and signed-vertical tests",
+        "diagnostic": "17 passed",
+        "composition": "14 existing ballistic Water aggregate functions plus 3 existing signed-inertial functions",
+        "driver": "Temporary driver called the existing functions without modifying their implementations; not added as duplicate permanent test code."
+      }
+    ],
+    "body_boundary_observations": {
+      "scripted_waterline_crossings": 350,
+      "relocations": 438578,
+      "launches": 26950,
+      "masked_refusals": 6000,
+      "capacity_refusals": 78442,
+      "paused_refusals": 9204,
+      "region_changes": 186,
+      "overfill_edits": 150,
+      "drains": 100,
+      "maximum_live": 4096
+    },
+    "release_diagnostic_parity": {
+      "comparisons": 18,
+      "result": "All lifecycle checkpoints and every mask/epoch trace observation were identical between optimized release and diagnostic execution."
+    },
+    "worker_parity": "Lifecycle checkpoints, signed-mask traces and all four epoch-directory traces were identical across workers 1, 4 and 12.",
+    "observed_trace_sha256": {
+      "empty_lifecycle_checkpoints_canonical_json": "b7f9cc45b2b90811a3a1d6191ea6db9e0e213147362219e57e27282f9a9eb3f3",
+      "signed_mask_complete_log": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+      "epoch_complete_log": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+    },
+    "digest_normalization": "Lifecycle digest hashes Python json.dumps(checkpoints, sort_keys=True, separators=(',', ':')) encoded as UTF-8. Complete-log digests include the original emitted stderr completion line. Digests are comparison observations, not retained raw logs or executable identities.",
+    "accepted_baseline_differential": "Not run locally in this component lane. Combined accepted-baseline eight-channel jobs are recorded separately."
+  },
+  "local_sanitizers": {
+    "candidate_execution": "No local ASan/UBSan or TSan candidate execution is claimed.",
+    "combined_build_attempts": "C reported combined-source ASan/UBSan O1 and O0, and TSan O1 compilation killed without source diagnostics; exact native input guards were unchanged. No shared sanitizer objects were produced.",
+    "minimal_apparatus_probe": {
+      "scope": "Tiny atomic/thread program only; not CyberSand qualification",
+      "asan_default": "Failed in LeakSanitizer with its ptrace environment fatal error",
+      "asan_without_leak_scan": "Exited 0 with ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 and UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+      "tsan": "Compiled and exited 0"
+    }
+  },
+  "evidence_custody": {
+    "local_raw_logs_uploaded": false,
+    "limitation": "The executor became unavailable before raw local logs and object/input manifests could be uploaded. This record preserves observations already inspected in tool output. It does not recreate missing raw logs or assert unobserved source/executable hashes.",
+    "former_local_directory": "/production-closeout/wave/build/production-wave",
+    "durable_hosted_artifacts": "The combined hosted runs below retain source-bound build manifests and original fixture logs independently of the lost executor.",
+    "hosted_raw_artifact_inspection": {
+      "downloaded_and_zip_sha256_verified": 8,
+      "original_component_logs_recovered": false,
+      "all_current_oracle_traces_reparsed": true,
+      "all_current_focused_log_digests_checked": true
+    }
+  },
+  "hosted_completed": [
+    {
+      "run_id": 46521557200,
+      "job_id": 142211770486,
+      "mode": "normal",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "result": "success",
+      "fixture_invocations": 24,
+      "failed_invocations": 0,
+      "labels": [
+        "test_wave_flow",
+        "test_wave_spill",
+        "test_wave_body_boundary",
+        "test_persistent_area_continuation",
+        "test_persistent_area_residency_lifetime",
+        "test_stage3b_sparse_activity_deadline",
+        "empty-1",
+        "limits-1",
+        "epoch-dense-1",
+        "epoch-sparse-1",
+        "epoch-small-1",
+        "epoch-none-1",
+        "empty-4",
+        "limits-4",
+        "epoch-dense-4",
+        "epoch-sparse-4",
+        "epoch-small-4",
+        "epoch-none-4",
+        "empty-12",
+        "limits-12",
+        "epoch-dense-12",
+        "epoch-sparse-12",
+        "epoch-small-12",
+        "epoch-none-12"
+      ],
+      "artifact_id": 15427208743,
+      "artifact_zip_sha256": "9c0ab94248f12429a7310f24d20790240693d7fa0f2ec23da3a21c5dd6885613",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557200/artifacts/15427208743",
+      "test_log_sha256": {
+        "test_wave_flow": "e5e746975b1c6729cebcfab81562aab1b7ab388eaa2b5f08e1973e8d3c9f982a",
+        "test_wave_spill": "9915fd1b21b5a14b78b59f3803059ec85629dbe7cef564667301f7db3d6a6473",
+        "test_wave_body_boundary": "09ccd797ec85342aed249953b5d7f4e9707325125426d066157ee5475e0a2161",
+        "test_persistent_area_continuation": "ce2680c667c9fcff2b89f41daf1659265025f93b85c2720ee9aba7fd905ab6b1",
+        "test_persistent_area_residency_lifetime": "af45bd975bb1a12596744e1c04b6a664d9c46c144f725b28c6656c949d4c2234",
+        "test_stage3b_sparse_activity_deadline": "6807ca0873aff5f23aef8f79c81470bdbdf707659097c2cd0c40cd689a9b4ddb",
+        "empty-1": "73e9b11720e06e55f8b180dccbb7a361fcdb7cbb615a1bb595a07bd0aa4f40bd",
+        "limits-1": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-4": "26a235234ffa0cf5dd0b099f7bbf64bad3cd67aa30f9db2c53719430102a14b3",
+        "limits-4": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-12": "41205e976ce456b98f56fa72841727b1b75a850827a39a38d5c3c1b4116ccf50",
+        "limits-12": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      }
+    },
+    {
+      "run_id": 46521557200,
+      "job_id": 142211770463,
+      "mode": "verify",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "result": "success",
+      "fixture_invocations": 24,
+      "failed_invocations": 0,
+      "labels": [
+        "test_wave_flow",
+        "test_wave_spill",
+        "test_wave_body_boundary",
+        "test_persistent_area_continuation",
+        "test_persistent_area_residency_lifetime",
+        "test_stage3b_sparse_activity_deadline",
+        "empty-1",
+        "limits-1",
+        "epoch-dense-1",
+        "epoch-sparse-1",
+        "epoch-small-1",
+        "epoch-none-1",
+        "empty-4",
+        "limits-4",
+        "epoch-dense-4",
+        "epoch-sparse-4",
+        "epoch-small-4",
+        "epoch-none-4",
+        "empty-12",
+        "limits-12",
+        "epoch-dense-12",
+        "epoch-sparse-12",
+        "epoch-small-12",
+        "epoch-none-12"
+      ],
+      "artifact_id": 15427562884,
+      "artifact_zip_sha256": "3988688d15b7299609bf3ebb2911dc3d43b378c020298ca76329f4e511d0f577",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557200/artifacts/15427562884",
+      "test_log_sha256": {
+        "test_wave_flow": "e5e746975b1c6729cebcfab81562aab1b7ab388eaa2b5f08e1973e8d3c9f982a",
+        "test_wave_spill": "9915fd1b21b5a14b78b59f3803059ec85629dbe7cef564667301f7db3d6a6473",
+        "test_wave_body_boundary": "09ccd797ec85342aed249953b5d7f4e9707325125426d066157ee5475e0a2161",
+        "test_persistent_area_continuation": "b5455918a44055eaf19aa5ca791e96d4c773e9c9f461b431d16e267f73a9c323",
+        "test_persistent_area_residency_lifetime": "af45bd975bb1a12596744e1c04b6a664d9c46c144f725b28c6656c949d4c2234",
+        "test_stage3b_sparse_activity_deadline": "6807ca0873aff5f23aef8f79c81470bdbdf707659097c2cd0c40cd689a9b4ddb",
+        "empty-1": "73e9b11720e06e55f8b180dccbb7a361fcdb7cbb615a1bb595a07bd0aa4f40bd",
+        "limits-1": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-4": "26a235234ffa0cf5dd0b099f7bbf64bad3cd67aa30f9db2c53719430102a14b3",
+        "limits-4": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-12": "41205e976ce456b98f56fa72841727b1b75a850827a39a38d5c3c1b4116ccf50",
+        "limits-12": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      }
+    },
+    {
+      "run_id": 46521557200,
+      "job_id": 142211770357,
+      "mode": "fallback",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "result": "success",
+      "fixture_invocations": 24,
+      "failed_invocations": 0,
+      "labels": [
+        "test_wave_flow",
+        "test_wave_spill",
+        "test_wave_body_boundary",
+        "test_persistent_area_continuation",
+        "test_persistent_area_residency_lifetime",
+        "test_stage3b_sparse_activity_deadline",
+        "empty-1",
+        "limits-1",
+        "epoch-dense-1",
+        "epoch-sparse-1",
+        "epoch-small-1",
+        "epoch-none-1",
+        "empty-4",
+        "limits-4",
+        "epoch-dense-4",
+        "epoch-sparse-4",
+        "epoch-small-4",
+        "epoch-none-4",
+        "empty-12",
+        "limits-12",
+        "epoch-dense-12",
+        "epoch-sparse-12",
+        "epoch-small-12",
+        "epoch-none-12"
+      ],
+      "artifact_id": 15429035096,
+      "artifact_zip_sha256": "ecba510350dc6f51b5e0837ee01659f55a0400372a292509990aa51f86ae6f63",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557200/artifacts/15429035096",
+      "test_log_sha256": {
+        "test_wave_flow": "e5e746975b1c6729cebcfab81562aab1b7ab388eaa2b5f08e1973e8d3c9f982a",
+        "test_wave_spill": "9915fd1b21b5a14b78b59f3803059ec85629dbe7cef564667301f7db3d6a6473",
+        "test_wave_body_boundary": "09ccd797ec85342aed249953b5d7f4e9707325125426d066157ee5475e0a2161",
+        "test_persistent_area_continuation": "189284009db6f5a046c0481b6ad2dc13a74060c676edf18bdfbcc4eb4ec3d785",
+        "test_persistent_area_residency_lifetime": "af45bd975bb1a12596744e1c04b6a664d9c46c144f725b28c6656c949d4c2234",
+        "test_stage3b_sparse_activity_deadline": "6807ca0873aff5f23aef8f79c81470bdbdf707659097c2cd0c40cd689a9b4ddb",
+        "empty-1": "73e9b11720e06e55f8b180dccbb7a361fcdb7cbb615a1bb595a07bd0aa4f40bd",
+        "limits-1": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-4": "26a235234ffa0cf5dd0b099f7bbf64bad3cd67aa30f9db2c53719430102a14b3",
+        "limits-4": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-12": "41205e976ce456b98f56fa72841727b1b75a850827a39a38d5c3c1b4116ccf50",
+        "limits-12": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      }
+    },
+    {
+      "run_id": 46521557200,
+      "job_id": 142211770409,
+      "mode": "asan",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "result": "success",
+      "fixture_invocations": 24,
+      "failed_invocations": 0,
+      "labels": [
+        "test_wave_flow",
+        "test_wave_spill",
+        "test_wave_body_boundary",
+        "test_persistent_area_continuation",
+        "test_persistent_area_residency_lifetime",
+        "test_stage3b_sparse_activity_deadline",
+        "empty-1",
+        "limits-1",
+        "epoch-dense-1",
+        "epoch-sparse-1",
+        "epoch-small-1",
+        "epoch-none-1",
+        "empty-4",
+        "limits-4",
+        "epoch-dense-4",
+        "epoch-sparse-4",
+        "epoch-small-4",
+        "epoch-none-4",
+        "empty-12",
+        "limits-12",
+        "epoch-dense-12",
+        "epoch-sparse-12",
+        "epoch-small-12",
+        "epoch-none-12"
+      ],
+      "test_log_sha256": {
+        "test_wave_flow": "e5e746975b1c6729cebcfab81562aab1b7ab388eaa2b5f08e1973e8d3c9f982a",
+        "test_wave_spill": "9915fd1b21b5a14b78b59f3803059ec85629dbe7cef564667301f7db3d6a6473",
+        "test_wave_body_boundary": "09ccd797ec85342aed249953b5d7f4e9707325125426d066157ee5475e0a2161",
+        "test_persistent_area_continuation": "72f2bf77e01eac3507bd56c4401098ff38a9b54481132a069a38321b8b440ca5",
+        "test_persistent_area_residency_lifetime": "291b8b2baee13f1dea7a5c84aee924961620e7bbcbf7329af341fa5bbfb4d457",
+        "test_stage3b_sparse_activity_deadline": "6807ca0873aff5f23aef8f79c81470bdbdf707659097c2cd0c40cd689a9b4ddb",
+        "empty-1": "73e9b11720e06e55f8b180dccbb7a361fcdb7cbb615a1bb595a07bd0aa4f40bd",
+        "limits-1": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-4": "26a235234ffa0cf5dd0b099f7bbf64bad3cd67aa30f9db2c53719430102a14b3",
+        "limits-4": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-12": "41205e976ce456b98f56fa72841727b1b75a850827a39a38d5c3c1b4116ccf50",
+        "limits-12": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      "artifact_id": 15429132923,
+      "artifact_zip_sha256": "bfa0a224f643d04900185210ae1f991882759644bfd1626d28025070a1890ec8",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557200/artifacts/15429132923",
+      "sanitizers": "AddressSanitizer and UndefinedBehaviorSanitizer; workflow ASAN_OPTIONS disables leak scanning."
+    },
+    {
+      "run_id": 46521557200,
+      "job_id": 142211770476,
+      "mode": "tsan",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "result": "failure",
+      "fixture_invocations": 24,
+      "passed_invocations": 23,
+      "failed_invocations": 1,
+      "failures": [
+        {
+          "label": "test_wave_spill",
+          "command": [
+            "/home/runner/work/cybersand/cybersand/build/convergence/bin/test_wave_spill"
+          ],
+          "returncode": null,
+          "error": "Command '['/home/runner/work/cybersand/cybersand/build/convergence/bin/test_wave_spill']' timed out after 599.999983344 seconds",
+          "passed": false,
+          "log_sha256": "0bf7815f1b78fe6a20885871703e77f16e012e815ef8d0dd169b25988d5303d1"
+        }
+      ],
+      "failure_classification": "Unchanged test_wave_spill exceeded the original 600-second subprocess limit; this timeout does not establish a data race.",
+      "test_log_sha256": {
+        "test_wave_flow": "e5e746975b1c6729cebcfab81562aab1b7ab388eaa2b5f08e1973e8d3c9f982a",
+        "test_wave_spill": "0bf7815f1b78fe6a20885871703e77f16e012e815ef8d0dd169b25988d5303d1",
+        "test_wave_body_boundary": "09ccd797ec85342aed249953b5d7f4e9707325125426d066157ee5475e0a2161",
+        "test_persistent_area_continuation": "ae3fadc15f6453640dd9fa73dd04b581b4e6268fb9d10d8d38595cde84537253",
+        "test_persistent_area_residency_lifetime": "af45bd975bb1a12596744e1c04b6a664d9c46c144f725b28c6656c949d4c2234",
+        "test_stage3b_sparse_activity_deadline": "6807ca0873aff5f23aef8f79c81470bdbdf707659097c2cd0c40cd689a9b4ddb",
+        "empty-1": "73e9b11720e06e55f8b180dccbb7a361fcdb7cbb615a1bb595a07bd0aa4f40bd",
+        "limits-1": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-4": "26a235234ffa0cf5dd0b099f7bbf64bad3cd67aa30f9db2c53719430102a14b3",
+        "limits-4": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-12": "41205e976ce456b98f56fa72841727b1b75a850827a39a38d5c3c1b4116ccf50",
+        "limits-12": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      "artifact_id": 15430436777,
+      "artifact_zip_sha256": "6c6fa860caad43c381bff90c22aa305d3a289c27e92060c29063a83d63f9e933",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557200/artifacts/15430436777"
+    }
+  ],
+  "remaining": [
+    "Principal-owned runtime publication and evaluator delivery disposition",
+    "Application/platform and physical performance evidence maintained by principal and scheduling/lifecycle lanes",
+    "Explicit owner physical acceptance; no merge authorization"
+  ],
+  "hosted_completed_log_parity": {
+    "modes": [
+      "normal",
+      "verify",
+      "fallback",
+      "asan"
+    ],
+    "observation_labels": [
+      "empty-1",
+      "limits-1",
+      "epoch-dense-1",
+      "epoch-sparse-1",
+      "epoch-small-1",
+      "epoch-none-1",
+      "empty-4",
+      "limits-4",
+      "epoch-dense-4",
+      "epoch-sparse-4",
+      "epoch-small-4",
+      "epoch-none-4",
+      "empty-12",
+      "limits-12",
+      "epoch-dense-12",
+      "epoch-sparse-12",
+      "epoch-small-12",
+      "epoch-none-12"
+    ],
+    "all_equal": true,
+    "results": [
+      {
+        "label": "empty-1",
+        "equal": true,
+        "sha256": "73e9b11720e06e55f8b180dccbb7a361fcdb7cbb615a1bb595a07bd0aa4f40bd"
+      },
+      {
+        "label": "limits-1",
+        "equal": true,
+        "sha256": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798"
+      },
+      {
+        "label": "epoch-dense-1",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-sparse-1",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-small-1",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-none-1",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "empty-4",
+        "equal": true,
+        "sha256": "26a235234ffa0cf5dd0b099f7bbf64bad3cd67aa30f9db2c53719430102a14b3"
+      },
+      {
+        "label": "limits-4",
+        "equal": true,
+        "sha256": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798"
+      },
+      {
+        "label": "epoch-dense-4",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-sparse-4",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-small-4",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-none-4",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "empty-12",
+        "equal": true,
+        "sha256": "41205e976ce456b98f56fa72841727b1b75a850827a39a38d5c3c1b4116ccf50"
+      },
+      {
+        "label": "limits-12",
+        "equal": true,
+        "sha256": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798"
+      },
+      {
+        "label": "epoch-dense-12",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-sparse-12",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-small-12",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      {
+        "label": "epoch-none-12",
+        "equal": true,
+        "sha256": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      }
+    ],
+    "scope": "Exact log digest equality for the18 lifecycle/coordinate/epoch witnesses. Persistent-area continuation logs include elapsed timing and are not compared as exact text."
+  },
+  "hosted_native_families": [
+    {
+      "family": "native-normal",
+      "run_id": 46521557111,
+      "job_id": 142211964482,
+      "result": "success",
+      "tests_passed": 192,
+      "artifact_id": 15429125235,
+      "artifact_zip_sha256": "3d13296615f022877cc4ba635da91ebac6b1929cd74fc45df1570b1c91599b33",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557111/artifacts/15429125235"
+    },
+    {
+      "family": "asan-ubsan",
+      "run_id": 46521557111,
+      "job_id": 142211964469,
+      "result": "success",
+      "tests_passed": 192,
+      "artifact_id": 15427804789,
+      "artifact_zip_sha256": "54a0c0bace5325bae2dc60b79f147bf77911a5fecb496e6838a874ea2aeebdc2",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557111/artifacts/15427804789"
+    },
+    {
+      "family": "tsan",
+      "run_id": 46521557111,
+      "job_id": 142211964353,
+      "result": "success",
+      "tests_passed": 192,
+      "artifact_id": 15429127998,
+      "artifact_zip_sha256": "8e78553d667523844abb33686cc5db2dfdfbd0e10189c704ce18a9706bb1ac23",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557111/artifacts/15429127998"
+    },
+    {
+      "family": "soliding-normal",
+      "run_id": 46521557111,
+      "job_id": 142211964451,
+      "result": "success",
+      "artifact_id": 15427057511,
+      "artifact_zip_sha256": "7226074f3250763fe1d8df058dc00fc54443d5bb8f0b07ead48905aec7ee273e",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557111/artifacts/15427057511"
+    },
+    {
+      "family": "soliding-asan",
+      "run_id": 46521557111,
+      "job_id": 142211964401,
+      "result": "success",
+      "artifact_id": 15428094123,
+      "artifact_zip_sha256": "f6a82dfb41af50acc11be4af6daeb7e42ecbee8dc8a12661b18b19c96ec8ea50",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557111/artifacts/15428094123"
+    },
+    {
+      "family": "worldgen",
+      "run_id": 46521557111,
+      "job_id": 142211964518,
+      "result": "success",
+      "source": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+      "artifact_id": 15430606472,
+      "artifact_zip_sha256": "3e6150e8860501cb41ec457a75dcc5824ebaf6ff48683376ff0e49180ddd96af",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46521557111/artifacts/15430606472",
+      "executions_per_normal_and_sanitized_family": 16,
+      "semantic_plane_assertions_per_normal_and_sanitized_run": 774842,
+      "semantic_plane_failures": 0,
+      "cli_material_accounting_invocations": 154
+    }
+  ],
+  "hosted_status_observed_utc": "2026-11-30T23:19:59Z",
+  "hosted_native_aggregate": {
+    "run_id": 46521557111,
+    "job_id": 142231726262,
+    "result": "success",
+    "families_completed": 6
+  },
+  "sanitizer_path_review": {
+    "finding": "Original focused asan/tsan defined CYBERSAND_WAVE_VERIFY_NOWET, which selects the original full-law loops and disables optimized W1/W3/W4 branches.",
+    "classification": "Qualification coverage defect; no production source defect identified.",
+    "original_evidence": "Original focused ASan and completed TSan observations remain diagnostic-control evidence. Full Native sanitizer families independently passed on production paths, without every new focused fixture.",
+    "correction": "Remove NOWET only from optimized asan/tsan, retain four other diagnostic macros. Add explicit tsan-verify control and actual-production-preprocessor regression.",
+    "spill_retry": "Unchanged full-law spill alone under tsan-verify with 1200-second timeout. All other cases remain at 600 seconds. Original failure and partial log retained.",
+    "followup_source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+    "followup_run_id": 46527829427,
+    "followup_admission": {
+      "job_id": 142233494728,
+      "result": "success",
+      "qualification_unit_tests": 6,
+      "other_unit_tests": 5
+    },
+    "followup_status": "Completed: optimized focused ASan/UBSan and TSan each passed 24 invocations; all 18 observation logs match normal. The identical original diagnostic spill binary passed its bounded 1200-second retry. Original failures and diagnostic-only results remain preserved."
+  },
+  "hosted_tsan_completed_observation_parity": {
+    "scope": "Completed lifecycle/coordinate/epoch observations only; timed-out spill excluded.",
+    "comparisons": 18,
+    "all_equal": true
+  },
+  "hosted_followup_native_families": [
+    {
+      "family": "soliding-normal",
+      "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+      "run_id": 46527830123,
+      "job_id": 142234067052,
+      "result": "success",
+      "artifact_id": 15430846719,
+      "artifact_zip_sha256": "3add66660bf5ad02e231a585d6042fc64ea417a12531df5b88f9dc518e78d5d2",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527830123/artifacts/15430846719"
+    },
+    {
+      "family": "asan-ubsan",
+      "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+      "run_id": 46527830123,
+      "job_id": 142234067056,
+      "result": "success",
+      "tests_passed": 192,
+      "artifact_id": 15432155650,
+      "artifact_zip_sha256": "e7730afddf56faaa193b11a9554f658e70eea0a1416722d94ff0bc5c0e028c9b",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527830123/artifacts/15432155650"
+    },
+    {
+      "family": "soliding-asan",
+      "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+      "run_id": 46527830123,
+      "job_id": 142234067083,
+      "result": "success",
+      "artifact_id": 15429684577,
+      "artifact_zip_sha256": "f8de1d6ee3692fc7fa5ae891f59b9054f331ff46a3a8d3acb4b2384efcb4a2c1",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527830123/artifacts/15429684577"
+    },
+    {
+      "family": "native-normal",
+      "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+      "run_id": 46527830123,
+      "job_id": 142234067091,
+      "result": "success",
+      "tests_passed": 192,
+      "artifact_id": 15432460128,
+      "artifact_zip_sha256": "e9f0be65df864837754f3fa63aa500b94d7f703687a21cab3ed08676e86cf1a0",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527830123/artifacts/15432460128"
+    },
+    {
+      "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+      "family": "tsan",
+      "run_id": 46527830123,
+      "job_id": 142234067045,
+      "result": "success",
+      "tests_passed": 192,
+      "artifact_id": 15432411603,
+      "artifact_zip_sha256": "76705def1b57bc30d9dd2cddb7234eb16a10a384757a83e903a39304b5c78147",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527830123/artifacts/15432411603"
+    },
+    {
+      "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+      "family": "worldgen",
+      "run_id": 46527830123,
+      "job_id": 142234067195,
+      "result": "success",
+      "artifact_id": 15432870983,
+      "artifact_zip_sha256": "1f6fa3fc17d384b153273ce9a6395da419a260a7ce594c65a15bd0d9ab65971b",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527830123/artifacts/15432870983",
+      "executions_per_normal_and_sanitized_family": 16,
+      "semantic_plane_assertions_per_normal_and_sanitized_run": 774842,
+      "semantic_plane_failures": 0,
+      "cli_material_accounting_invocations": 154
+    }
+  ],
+  "hosted_diagnostic_spill_retry": {
+    "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+    "run_id": 46527829427,
+    "job_id": 142233802912,
+    "result": "success",
+    "mode": "tsan-verify",
+    "tests_passed": 47,
+    "tests_failed": 0,
+    "artifact_id": 15432000806,
+    "artifact_zip_sha256": "33fe0241de8a87fdf3c34668485861f0cc7f2bafc3e259c3e85cabc3a11e9624",
+    "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527829427/artifacts/15432000806",
+    "execution_step_seconds_approximate": 767,
+    "timeout_seconds": 1200,
+    "executable_sha256": "c6c8627ca2fa9d06c0689cbf936c464be97193a34862b6fada709d9c167768dc",
+    "same_executable_as_original": true,
+    "same_native_source_hashes": true,
+    "same_spill_test_hash": true,
+    "log_sha256": "9915fd1b21b5a14b78b59f3803059ec85629dbe7cef564667301f7db3d6a6473",
+    "classification": "The identical binary completes with the bounded longer allowance. Original 600-second failure remains preserved as an apparatus timeout.",
+    "original_partial_log_inspection": {
+      "bytes": 3387,
+      "pass_lines": 38,
+      "last_line": "PASS exposed reservoir collapses and conserves",
+      "tsan_warning_or_fatal_markers": false
+    }
+  },
+  "hosted_optimized_sanitizers": [
+    {
+      "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+      "run_id": 46527829427,
+      "job_id": 142233803032,
+      "mode": "asan",
+      "result": "success",
+      "fixture_invocations": 24,
+      "failed_invocations": 0,
+      "artifact_id": 15432491138,
+      "artifact_zip_sha256": "cde8fc1c0c1aefe2ae23536693e1793a5c138234b989800afcf87e6f739bc93f",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527829427/artifacts/15432491138",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:strict_string_checks=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "build_manifest_sha256": "960436b100a7bb4a3486aaeff5ce44a9413cc572a94d3032ec742f7f8eff93d5",
+      "compiler_flags": [
+        "-std=c++20",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-I/home/runner/work/cybersand/cybersand/native/include",
+        "-O1",
+        "-g1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER"
+      ],
+      "production_wave_paths": true,
+      "source_input_parity": {
+        "all_recorded_native_and_focused_harness_inputs_identical": true,
+        "compared_inputs": 95
+      },
+      "executables": {
+        "test_wave_flow": "65405a99f6db535fff6cc2b0ca75992b7cdcc2e8d5b5961d866bca19b13a345d",
+        "test_wave_spill": "868cb4f28fca9b4b0b650d18f9a5951a6a25fd5ab70aa629e28746286a5826cc",
+        "test_wave_body_boundary": "50e1fec4be1076308ce5539313132f571e26df68b86b79548f8bf9bd4de8d703",
+        "test_wave_empty_derived": "42607b5b9cc0eb714bff1a69879ad6e84794d31258bfdcd9974647b4475f84b7",
+        "test_epoch_wrap": "c8ef14f98f29a9c21e7c1b07d3164860fc0d71cc84b4c403c4b7c647bb1ab02e",
+        "test_wave_mask_extremes": "4e51dd2abf9876a46c99211da0d16c8d034bde4a874dc05fed02658967c9440f",
+        "test_persistent_area_continuation": "c8fb0ab9607147325dcb6913dc8b0999b197583b89922f612f0b7efbf03792de",
+        "test_persistent_area_residency_lifetime": "044b1842c79c5e7b0e0e165d88a251620bf8021c30f5d88a24545dc9b01ea11f",
+        "test_stage3b_sparse_activity_deadline": "86b75e208d47113d5f42d1e3a213abd0cecfd7a974957f71a120408a48015ed6"
+      },
+      "test_log_sha256": {
+        "test_wave_flow": "e5e746975b1c6729cebcfab81562aab1b7ab388eaa2b5f08e1973e8d3c9f982a",
+        "test_wave_spill": "9915fd1b21b5a14b78b59f3803059ec85629dbe7cef564667301f7db3d6a6473",
+        "test_wave_body_boundary": "09ccd797ec85342aed249953b5d7f4e9707325125426d066157ee5475e0a2161",
+        "test_persistent_area_continuation": "acf03a7bd7f9ff33d16faea7f68d0319d0b8267ca79cb1396afec8d2958f2dfd",
+        "test_persistent_area_residency_lifetime": "291b8b2baee13f1dea7a5c84aee924961620e7bbcbf7329af341fa5bbfb4d457",
+        "test_stage3b_sparse_activity_deadline": "6807ca0873aff5f23aef8f79c81470bdbdf707659097c2cd0c40cd689a9b4ddb",
+        "empty-1": "73e9b11720e06e55f8b180dccbb7a361fcdb7cbb615a1bb595a07bd0aa4f40bd",
+        "limits-1": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-4": "26a235234ffa0cf5dd0b099f7bbf64bad3cd67aa30f9db2c53719430102a14b3",
+        "limits-4": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-12": "41205e976ce456b98f56fa72841727b1b75a850827a39a38d5c3c1b4116ccf50",
+        "limits-12": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      "normal_observation_log_parity": {
+        "comparisons": 18,
+        "all_equal": true
+      }
+    },
+    {
+      "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+      "run_id": 46527829427,
+      "job_id": 142233803164,
+      "mode": "tsan",
+      "result": "success",
+      "fixture_invocations": 24,
+      "failed_invocations": 0,
+      "artifact_id": 15432518620,
+      "artifact_zip_sha256": "ebe72e27c63ec30aa9ef2c0b427699e08b7fa11e3c5daacfaf52ae27da19ee86",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527829427/artifacts/15432518620",
+      "environment": {
+        "TSAN_OPTIONS": "halt_on_error=1"
+      },
+      "build_manifest_sha256": "3db523f6859813256f8005640c2c0ec832a2e4d74e0b359acb4881a7ecbb4168",
+      "compiler_flags": [
+        "-std=c++20",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-I/home/runner/work/cybersand/cybersand/native/include",
+        "-O1",
+        "-g1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=thread",
+        "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER"
+      ],
+      "production_wave_paths": true,
+      "source_input_parity": {
+        "all_recorded_native_and_focused_harness_inputs_identical": true,
+        "compared_inputs": 95
+      },
+      "executables": {
+        "test_wave_flow": "4d4051f63c946279502ebaa24e87535c025d08d896710552c1a3574066389966",
+        "test_wave_spill": "d27f4646cb795e37d29bafbec66e147a6c44786d3664b2b7ad1ee43e6391a010",
+        "test_wave_body_boundary": "2e050b13c8a1fd19037a76820edcb17355a715e2a28398fbaa768a4041024c09",
+        "test_wave_empty_derived": "c9c2944d56e95dcfeb758f010b57638fa2f1cebc7154fe7c2de5212826910877",
+        "test_epoch_wrap": "86a98efbcb78e83e209c5215b9d4ec31e3ed712b98d32519148d815f6280a809",
+        "test_wave_mask_extremes": "13cc3cce4115c5996d1ba990cb7ab77050a3f4ee61442655a9c6b3c71e170a8f",
+        "test_persistent_area_continuation": "61110de897e394a802307b7648f88753b2c4c2987e02f950375697be237dc15e",
+        "test_persistent_area_residency_lifetime": "0309cb95df38ab3cfa7b6308b1655164bcc486bb9a9dae4a7cdc15a78400d344",
+        "test_stage3b_sparse_activity_deadline": "c33f5b4e59001370d38d76edc670e9c721682ad27492e1fbc078b99f1f65afcb"
+      },
+      "test_log_sha256": {
+        "test_wave_flow": "e5e746975b1c6729cebcfab81562aab1b7ab388eaa2b5f08e1973e8d3c9f982a",
+        "test_wave_spill": "9915fd1b21b5a14b78b59f3803059ec85629dbe7cef564667301f7db3d6a6473",
+        "test_wave_body_boundary": "09ccd797ec85342aed249953b5d7f4e9707325125426d066157ee5475e0a2161",
+        "test_persistent_area_continuation": "d5af49f27b4be611e1d1ccaa7f772fa290f5d7624fba5ef7b4418cb80cea41d7",
+        "test_persistent_area_residency_lifetime": "af45bd975bb1a12596744e1c04b6a664d9c46c144f725b28c6656c949d4c2234",
+        "test_stage3b_sparse_activity_deadline": "6807ca0873aff5f23aef8f79c81470bdbdf707659097c2cd0c40cd689a9b4ddb",
+        "empty-1": "73e9b11720e06e55f8b180dccbb7a361fcdb7cbb615a1bb595a07bd0aa4f40bd",
+        "limits-1": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-1": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-4": "26a235234ffa0cf5dd0b099f7bbf64bad3cd67aa30f9db2c53719430102a14b3",
+        "limits-4": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-4": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "empty-12": "41205e976ce456b98f56fa72841727b1b75a850827a39a38d5c3c1b4116ccf50",
+        "limits-12": "ec0d91ea873f21ed29795ba4e80c67cff890bf9a232369e851ab876bcf583798",
+        "epoch-dense-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-sparse-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-small-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2",
+        "epoch-none-12": "c7e457a9f2ee49e79f30db485ffab733a26fe144386afd240f28faf4a41688b2"
+      },
+      "normal_observation_log_parity": {
+        "comparisons": 18,
+        "all_equal": true
+      }
+    }
+  ],
+  "hosted_followup_native_aggregate": {
+    "source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+    "run_id": 46527830123,
+    "job_id": 142248923999,
+    "result": "success",
+    "families_completed": 6
+  },
+  "original_differential_inspections": [
+    {
+      "artifact_id": 15432067665,
+      "artifact_zip_sha256": "a231a20a1450852125c0a8f97ac523a2393d05293fafee916ea4672046c52910",
+      "zip_bytes": 2105168,
+      "population": "wave",
+      "cases": 23,
+      "comparisons": 55,
+      "compared_ticks": 19500,
+      "independently_reparsed_exact_channels": 8,
+      "independently_reparsed_traces": 78,
+      "measurement_logs": 78,
+      "all_process_logs_have_success_measurements": true,
+      "per_tick_completed_clock_guard": false,
+      "boundary_comparisons": 30,
+      "same_harness_inputs_all_three_builds": true,
+      "source_commits": {
+        "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "candidate": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+        "verify": "c6c0335bd793d0b14a6966daa10e769eab670e3e"
+      },
+      "executable_sha256": {
+        "build/convergence/baseline/engine_bench": "e35062e3a77b9522a95b741c0c78413964c89f18c14ac92c7b9da56e1df28da2",
+        "build/convergence/candidate/engine_bench": "124f467d99933fdf76ef555588033d850665cf47466a948b18a7f784cbd8a758",
+        "build/convergence/verify/engine_bench": "6c16e8e53a5b4709ae6fa648d0bac7d7d8ad66471e241302fcef47a5e5c7f579"
+      }
+    },
+    {
+      "artifact_id": 15432651765,
+      "artifact_zip_sha256": "ee19cf3b8032b6a75dc1d5376b4cf0250b13277b0434a139dda60102366223e1",
+      "zip_bytes": 1638859,
+      "population": "wide",
+      "cases": 25,
+      "comparisons": 56,
+      "compared_ticks": 17900,
+      "independently_reparsed_exact_channels": 8,
+      "independently_reparsed_traces": 81,
+      "measurement_logs": 81,
+      "all_process_logs_have_success_measurements": true,
+      "per_tick_completed_clock_guard": false,
+      "boundary_comparisons": 0,
+      "same_harness_inputs_all_three_builds": true,
+      "source_commits": {
+        "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "candidate": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+        "verify": "c6c0335bd793d0b14a6966daa10e769eab670e3e"
+      },
+      "executable_sha256": {
+        "build/convergence/baseline/engine_bench": "e35062e3a77b9522a95b741c0c78413964c89f18c14ac92c7b9da56e1df28da2",
+        "build/convergence/candidate/engine_bench": "124f467d99933fdf76ef555588033d850665cf47466a948b18a7f784cbd8a758",
+        "build/convergence/verify/engine_bench": "6c16e8e53a5b4709ae6fa648d0bac7d7d8ad66471e241302fcef47a5e5c7f579"
+      }
+    }
+  ],
+  "original_boundary_inspection": {
+    "comparisons": 30,
+    "trace_logs": 45,
+    "compared_trace_rows": 19920,
+    "all_rows_exact": true,
+    "workers": [
+      1,
+      4,
+      12
+    ]
+  },
+  "hosted_differential": [
+    {
+      "artifact_id": 15431069032,
+      "artifact_zip_sha256": "c869e78bf3f099cf8fec9bc416749051fa90574270dc72c9997419a20e0fe50b",
+      "population": "wave",
+      "cases": 23,
+      "comparisons": 55,
+      "compared_ticks": 19500,
+      "independently_reparsed_exact_channels": 8,
+      "independently_reparsed_traces": 78,
+      "measurement_logs": 78,
+      "every_process_completed_all_requested_semantic_ticks": true,
+      "per_tick_completed_clock_guard": true,
+      "all_trace_bytes_identical_to_original_run": true,
+      "same_native_source_inputs_as_original": true,
+      "same_harness_inputs_all_three_builds": true,
+      "boundary_comparisons": 30,
+      "boundary_traces_reparsed": 45,
+      "boundary_trace_rows_compared": 19920,
+      "source_commits": {
+        "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "candidate": "5d8dc875967b9036a53320f2ba7a03692e423650",
+        "verify": "5d8dc875967b9036a53320f2ba7a03692e423650"
+      },
+      "executable_sha256": {
+        "build/convergence/baseline/engine_bench": "f1dfb5843fc609706f5e71e9f79bf6321c7a23e505bcb9b4fd8d4a61b712cc52",
+        "build/convergence/candidate/engine_bench": "f12671cd55315a86868e51f9fe5f4680c90e8148b6ee01c1661ab8027016711f",
+        "build/convergence/verify/engine_bench": "56f93f7f70629939fb4ba889e7b1705320c62086ff6b9eae5fd167e4f58d59e8"
+      },
+      "run_id": 46527829427,
+      "job_id": 142233802982,
+      "result": "success",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527829427/artifacts/15431069032",
+      "case_names": [
+        "mixed2048_bodies5",
+        "mixed2048_bodies5_moving",
+        "mixed2048_nobodies",
+        "mixed2048_region_clip",
+        "mixed1024_drip",
+        "adversary1024_all",
+        "adversary2048",
+        "adversary1024_plainwave",
+        "adversary1024_region",
+        "adversary1024_sleep1",
+        "adversary1024_sleepmax",
+        "adversary1024_wake0",
+        "adversary1024_wakemax",
+        "adversary1024_substeps1",
+        "adversary1024_substeps8",
+        "mixed2048_relocate_mask",
+        "adversary1024_relocate_moving",
+        "wave512_dam",
+        "wave512_dam_bodies",
+        "waterwall1024_bodies",
+        "mixed_owner1024",
+        "game_dam1024_moving",
+        "wave512_multiwrap"
+      ]
+    },
+    {
+      "artifact_id": 15433422815,
+      "artifact_zip_sha256": "bcbbe53e02cbf567c0df8a9329e78e32fcec872b8c0d7ee19e9a4d1ffa86d00e",
+      "population": "wide",
+      "cases": 25,
+      "comparisons": 56,
+      "compared_ticks": 17900,
+      "independently_reparsed_exact_channels": 8,
+      "independently_reparsed_traces": 81,
+      "measurement_logs": 81,
+      "every_process_completed_all_requested_semantic_ticks": true,
+      "per_tick_completed_clock_guard": true,
+      "all_trace_bytes_identical_to_original_run": true,
+      "same_native_source_inputs_as_original": true,
+      "same_harness_inputs_all_three_builds": true,
+      "source_commits": {
+        "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "candidate": "5d8dc875967b9036a53320f2ba7a03692e423650",
+        "verify": "5d8dc875967b9036a53320f2ba7a03692e423650"
+      },
+      "executable_sha256": {
+        "build/convergence/baseline/engine_bench": "f1dfb5843fc609706f5e71e9f79bf6321c7a23e505bcb9b4fd8d4a61b712cc52",
+        "build/convergence/candidate/engine_bench": "f12671cd55315a86868e51f9fe5f4680c90e8148b6ee01c1661ab8027016711f",
+        "build/convergence/verify/engine_bench": "56f93f7f70629939fb4ba889e7b1705320c62086ff6b9eae5fd167e4f58d59e8"
+      },
+      "run_id": 46527829427,
+      "job_id": 142233803065,
+      "result": "success",
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46527829427/artifacts/15433422815",
+      "case_names": [
+        "island4096_sleepwake",
+        "island4096_region",
+        "island2048_sleep1",
+        "water512",
+        "pf512",
+        "pf1024_region",
+        "pf1024_bodies",
+        "pf2048",
+        "pf512_gas0",
+        "pf_sealed1024_gas1",
+        "pf_sealed1024_gas0",
+        "pf_sealed1024_cached",
+        "pf_sealed1024_dormant",
+        "pf_sealed512_gas0_dormant",
+        "sand1024",
+        "react_combustion1024",
+        "react_layered1024",
+        "react_compound1024",
+        "react_lava_water1024",
+        "react_acid1024",
+        "game_react_compound1024",
+        "blast1024_8",
+        "blast2048_32",
+        "brine512",
+        "mixed2048_bodies5_wide"
+      ]
+    }
+  ],
+  "native_qualification_summary": {
+    "result": "passed",
+    "qualified_source": "5d8dc875967b9036a53320f2ba7a03692e423650",
+    "scope": "Wave v2 and EP1v2 within the combined native Wave/epoch/resident lifecycle stack; host scheduling/Godot and physical performance evidence are maintained separately.",
+    "accepted_baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "platform": "Linux x86_64 hosted Ubuntu 24.04; g++-13 13.3.0",
+    "eight_channel_cases": 48,
+    "eight_channel_comparisons": 111,
+    "eight_channel_compared_ticks": 37400,
+    "boundary_comparisons": 30,
+    "boundary_trace_rows_compared": 19920,
+    "optimized_focused_asan_invocations": 24,
+    "optimized_focused_tsan_invocations": 24,
+    "full_native_families_passed": 6,
+    "core_registered_tests_per_normal_asan_tsan_family": 192,
+    "independently_reparsed_oracle_process_traces": 159,
+    "source_equivalence": "All native and focused C++ fixture inputs were unchanged between original c6 and authoritative 5d campaigns. Every trace byte matches its original run; corrected runs additionally enforce actual semantic tick completion."
+  },
+  "mainline_mode_alignment": {
+    "status": "Prepared for principal's coherent readiness checkpoint",
+    "production_source_changed": false,
+    "fixture_assertions_changed": false,
+    "make_fragment_blob": "c86e8089fa29689d595a931581fb64da9e007ef7",
+    "mode_regression_blob": "55ef3b378b64d323692d60ebc1405b343959afdd",
+    "local_regression": {
+      "tests": 4,
+      "result": "passed",
+      "scope": "Actual Wave preprocessing for seven Python modes and actual Make dry-run recipes for control/ASan/TSan, checking diagnostic and sanitizer flag agreement."
+    }
+  },
+  "protected_source_transition": {
+    "path": "native/src/world.cpp",
+    "from_lf_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+    "to_lf_sha256": "4f4cd03f8720d31b6c1dd7f989632664df7acb5e3c61acfebb87becc5441df97",
+    "source_commit": "06807a3a484738f612015458c3f61bd2a154814a",
+    "record": "docs/audits/2026-11-30-production-convergence/protected-source.md",
+    "scope": "Single reviewed combined Wave/epoch/resident lifecycle transition; principal owns the full chain.",
+    "hosted_checks": "Compatibility/protected history passed on original and authoritative admissions."
+  }
+}

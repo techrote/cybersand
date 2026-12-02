@@ -617,6 +617,14 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# Reviewed production performance union: derived Wave certificates, exact epoch
+# clearing, conservative wake summaries, resident iteration and synchronous teardown.
+REVIEWED_TRANSITIONS += (
+    {'path': 'native/src/world.cpp', 'from_lf_sha256': '9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10', 'to_lf_sha256': '4f4cd03f8720d31b6c1dd7f989632664df7acb5e3c61acfebb87becc5441df97', 'source_commit': '06807a3a484738f612015458c3f61bd2a154814a', 'record': 'docs/audits/2026-11-30-production-convergence/protected-source.md', 'issue': 804, 'pr': 815},
+    {'path': 'native/src/world_pressure.inc', 'from_lf_sha256': '70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817', 'to_lf_sha256': '1cb8628740938f4785cfbf41b184463dfab9c4cdba1a35a632664bdb0ea6d485', 'source_commit': '06807a3a484738f612015458c3f61bd2a154814a', 'record': 'docs/audits/2026-11-30-production-convergence/protected-source.md', 'issue': 804, 'pr': 815},
+)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

@@ -1800,7 +1800,7 @@ func _wait_for_completed_workbench_sample(pause_request: bool, settings_revision
 			wake_reason = "identity_view_or_trace"
 			break
 		waited = true
-		OS.delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
+		CyberNativeCellWorld.precise_delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
 	var completed_usec: int = Time.get_ticks_usec()
 	_mutex.lock()
 	_workbench_sample_idle_active = false
@@ -3600,7 +3600,7 @@ func _worker_loop() -> void:
 				_mutex.lock()
 				_lockstep_timeouts += 1
 				_mutex.unlock()
-			OS.delay_usec(LOCKSTEP_POLL_USEC)
+			CyberNativeCellWorld.precise_delay_usec(LOCKSTEP_POLL_USEC)
 			continue
 		if lockstep_hold_start_usec >= 0:
 			var held_usec: int = Time.get_ticks_usec() - lockstep_hold_start_usec
@@ -4158,7 +4158,7 @@ func _worker_loop() -> void:
 					local_pause_request, local_settings_revision, local_paint_epoch,
 					local_art_epoch, local_pixel_interval_usec, local_render_snapshot_interval_usec,
 					rebased_wait):
-				OS.delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
+				CyberNativeCellWorld.precise_delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
 				now_usec = Time.get_ticks_usec()
 			next_tick_usec = mini(next_tick_usec, now_usec)
 		var wait_usec: int = next_tick_usec - now_usec
