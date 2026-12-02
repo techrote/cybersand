@@ -113,7 +113,7 @@ diff --git a/src/rapier_wrapper/query.rs b/src/rapier_wrapper/query.rs
                  .query_dispatcher(),
              &physics_world.physics_objects.rigid_body_set,
 -            &physics_world.physics_objects.collider_set,
-+            &physics_world.query_colliders(),
++            physics_world.query_colliders(),
              filter,
          );
          let broad_phase_empty = query_pipeline.bvh.is_empty();
@@ -142,7 +142,7 @@ diff --git a/src/rapier_wrapper/query.rs b/src/rapier_wrapper/query.rs
                              .query_dispatcher(),
                          &physics_world.physics_objects.rigid_body_set,
 -                        &physics_world.physics_objects.collider_set,
-+                        &physics_world.query_colliders(),
++                        physics_world.query_colliders(),
                          filter,
                      )
                      .intersect_point(point)
@@ -160,7 +160,7 @@ diff --git a/src/rapier_wrapper/query.rs b/src/rapier_wrapper/query.rs
                          .query_dispatcher(),
                      &physics_world.physics_objects.rigid_body_set,
 -                    &physics_world.physics_objects.collider_set,
-+                    &physics_world.query_colliders(),
++                    physics_world.query_colliders(),
                      filter,
                  )
                  .cast_shape(
@@ -178,7 +178,7 @@ diff --git a/src/rapier_wrapper/query.rs b/src/rapier_wrapper/query.rs
                      .query_dispatcher(),
                  &physics_world.physics_objects.rigid_body_set,
 -                &physics_world.physics_objects.collider_set,
-+                &physics_world.query_colliders(),
++                physics_world.query_colliders(),
                  filter,
              )
              .intersect_aabb_conservative(query_aabb)
@@ -196,7 +196,7 @@ diff --git a/src/rapier_wrapper/query.rs b/src/rapier_wrapper/query.rs
                                  .query_dispatcher(),
                              &physics_world.physics_objects.rigid_body_set,
 -                            &physics_world.physics_objects.collider_set,
-+                            &physics_world.query_colliders(),
++                            physics_world.query_colliders(),
                              filter,
                          )
                          .intersect_aabb_conservative(query_aabb)
@@ -214,7 +214,7 @@ diff --git a/src/rapier_wrapper/query.rs b/src/rapier_wrapper/query.rs
                                      .query_dispatcher(),
                                  &physics_world.physics_objects.rigid_body_set,
 -                                &physics_world.physics_objects.collider_set,
-+                                &physics_world.query_colliders(),
++                                physics_world.query_colliders(),
                                  cast_filter,
                              )
                              .cast_shape(
@@ -242,7 +242,7 @@ diff --git a/src/rapier_wrapper/query.rs b/src/rapier_wrapper/query.rs
                          .query_dispatcher(),
                      &physics_world.physics_objects.rigid_body_set,
 -                    &physics_world.physics_objects.collider_set,
-+                    &physics_world.query_colliders(),
++                    physics_world.query_colliders(),
                      QueryFilter::default(),
                  )
                  .intersect_aabb_conservative(aabb)
@@ -283,7 +283,7 @@ diff --git a/src/servers/rapier_physics_server_extra.rs b/src/servers/rapier_phy
 +            /// A later mutable world access or ordinary step expires the view.
 +            fn space_update_queries(space: Rid) -> bool {
 +                let Some(server) = try_rapier_physics_server() else { return false; };
-+                server.bind().implementation.space_update_queries(&space)
++                let updated = server.bind().implementation.space_update_queries(&space); return updated;
 +            }
 +
 +            #[func]

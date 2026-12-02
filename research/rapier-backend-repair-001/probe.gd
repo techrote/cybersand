@@ -35,6 +35,10 @@ func run() -> void:
 		"ghost_collision": result = ghost_collision()
 		"replacement_resource": result = replacement_resource()
 		"owner_retirement": result = owner_retirement()
+		"immediate_query": result = immediate_query()
+		"pending_capture": result = pending_capture()
+		"sleeping_mass": result = sleeping_mass()
+		"ccd_addon": result = ccd_addon()
 		_: failures.append("Unknown fixture case")
 	result["parameters"] = config
 	result["failures"] = failures
@@ -412,3 +416,213 @@ func owner_retirement() -> Dictionary:
 			"retired_step_us": retired_step_us})
 	host.free()
 	return {"anchor_id": anchor_id, "initial": initial, "records": records}
+
+# All query objects are allocated before snapshot capture so allocator changes
+# are not confused with authoritative state changes.
+func make_manager() -> Node:
+	var host := Node2D.new()
+	host.name = "BoundaryHost"
+	root.add_child(host)
+	var manager := ClassDB.instantiate(&"StateManager2D") as Node
+	if manager == null:
+		failures.append("StateManager2D unavailable")
+		host.free()
+		return null
+	host.add_child(manager)
+	manager.set("root_node", host)
+	return manager
+
+func export_bytes(manager: Node) -> PackedByteArray:
+	var raw: Variant = manager.call("export_state", space, "RustBincode")
+	if not raw is PackedByteArray or raw.is_empty():
+		failures.append("Expected completed-state binary export")
+		return PackedByteArray()
+	return raw
+
+func current_query(rid: RID, point: Vector2, point_query: PhysicsPointQueryParameters2D,
+		ray_query: PhysicsRayQueryParameters2D, shape_query: PhysicsShapeQueryParameters2D) -> Array:
+	var state := PhysicsServer2D.space_get_direct_state(space)
+	point_query.position = point
+	ray_query.from = point + Vector2(0.0, -30.0)
+	ray_query.to = point + Vector2(0.0, 30.0)
+	shape_query.transform = Transform2D(0.0, point)
+	var result: Array = [[], [], []]
+	for hit: Dictionary in state.intersect_point(point_query, 16):
+		result[0].append(int(hit.shape) if hit.rid == rid else -99)
+	var ray: Dictionary = state.intersect_ray(ray_query)
+	if not ray.is_empty():
+		result[1].append(int(ray.shape) if ray.rid == rid else -99)
+	for hit: Dictionary in state.intersect_shape(shape_query, 16):
+		result[2].append(int(hit.shape) if hit.rid == rid else -99)
+	for hits: Array in result:
+		hits.sort()
+	return result
+
+func immediate_query() -> Dictionary:
+	make_space(0.0)
+	var manager := make_manager()
+	if manager == null:
+		return {}
+	var a := rectangle(Vector2(5.0, 5.0))
+	var b := rectangle(Vector2(5.0, 5.0))
+	var replacement := rectangle(Vector2(15.0, 5.0))
+	var subject := body(a, Vector2.ZERO, bool(config.get("dynamic", false)))
+	PhysicsServer2D.body_add_shape(subject, b, Transform2D(0.0, Vector2(40.0, 0.0)))
+	var point_query := PhysicsPointQueryParameters2D.new()
+	var ray_query := PhysicsRayQueryParameters2D.new()
+	var shape_query := PhysicsShapeQueryParameters2D.new()
+	var probe_shape := CircleShape2D.new()
+	probe_shape.radius = 1.0
+	shape_query.shape = probe_shape
+	step(1.0 / 60.0)
+	var available := ClassDB.class_has_method(SERVER, &"space_update_queries")
+	var rows: Array = []
+	var positions: Array[Vector2] = [Vector2.ZERO, Vector2(40.0, 0.0), Vector2(100.0, 0.0),
+		Vector2(140.0, 0.0), Vector2(152.0, 0.0), Vector2(180.0, 0.0)]
+	# Use a positive integrated initial control, then actual pre-step mutations.
+	for phase: String in ["initial", "move", "replace", "disable", "reenable_move", "remove", "clear", "add"]:
+		match phase:
+			"move":
+				PhysicsServer2D.body_set_state(subject, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, Vector2(100.0, 0.0)))
+			"replace":
+				PhysicsServer2D.body_set_shape(subject, 1, replacement)
+			"disable":
+				PhysicsServer2D.body_set_shape_disabled(subject, 0, true)
+			"reenable_move":
+				PhysicsServer2D.body_set_shape_disabled(subject, 0, false)
+				PhysicsServer2D.body_set_shape_transform(subject, 1, Transform2D(0.0, Vector2(80.0, 0.0)))
+			"remove":
+				PhysicsServer2D.body_remove_shape(subject, 0)
+			"clear":
+				PhysicsServer2D.body_clear_shapes(subject)
+			"add":
+				PhysicsServer2D.body_add_shape(subject, a)
+		var before: PackedByteArray = export_bytes(manager)
+		var start := Time.get_ticks_usec()
+		var refreshed := false
+		if available:
+			refreshed = bool(ClassDB.class_call_static(SERVER, &"space_update_queries", space))
+		var refresh_us := Time.get_ticks_usec() - start
+		var hits: Array = []
+		start = Time.get_ticks_usec()
+		for position: Vector2 in positions:
+			hits.append(current_query(subject, position, point_query, ray_query, shape_query))
+		var query_us := Time.get_ticks_usec() - start
+		var after: PackedByteArray = export_bytes(manager)
+		var state_before := state_of(subject)
+		step(1.0 / 60.0)
+		var stepped_hits: Array = []
+		for position: Vector2 in positions:
+			stepped_hits.append(current_query(subject, position, point_query, ray_query, shape_query))
+		rows.append({"phase":phase,"refreshed":refreshed,"hits":hits,"after_step_hits":stepped_hits,
+			"snapshot_unchanged":not before.is_empty() and before == after,"refresh_us":refresh_us,
+			"query_us":query_us,"state_before_step":state_before,"state_after_step":state_of(subject)})
+	manager.get_parent().free()
+	return {"available":available,"rows":rows}
+
+func pending_capture() -> Dictionary:
+	make_space(0.0)
+	var manager := make_manager()
+	if manager == null:
+		return {}
+	var s := rectangle(Vector2(5.0, 5.0))
+	var a := body(s, Vector2.ZERO)
+	var b := body(s, Vector2(30.0, 0.0))
+	step(1.0 / 60.0)
+	var before: PackedByteArray = export_bytes(manager)
+	var joint := PhysicsServer2D.joint_create()
+	PhysicsServer2D.joint_make_pin(joint, Vector2(15.0, 0.0), a, b)
+	resources.append(joint)
+	var pending_insert: Variant = manager.call("export_state", space, "RustBincode")
+	var poses_insert: Array = [state_of(a), state_of(b)]
+	step(1.0 / 60.0)
+	var completed_insert: PackedByteArray = export_bytes(manager)
+	PhysicsServer2D.free_rid(joint)
+	resources.erase(joint)
+	var pending_remove: Variant = manager.call("export_state", space, "RustBincode")
+	var poses_remove: Array = [state_of(a), state_of(b)]
+	step(1.0 / 60.0)
+	var completed_remove: PackedByteArray = export_bytes(manager)
+	manager.get_parent().free()
+	return {"before_size":before.size(),"insert_refused":pending_insert == null,
+		"remove_refused":pending_remove == null,"completed_insert_size":completed_insert.size(),
+		"completed_remove_size":completed_remove.size(),"poses_insert":poses_insert,"poses_remove":poses_remove}
+
+func mass_sample(rid: RID) -> Array:
+	var state := PhysicsServer2D.body_get_direct_state(rid)
+	if state == null:
+		failures.append("Missing mass direct state")
+		return []
+	var com: Vector2 = state.get_center_of_mass_local()
+	return [state.get_inverse_mass(), state.get_inverse_inertia(), com.x, com.y]
+
+func sleeping_mass() -> Dictionary:
+	make_space(0.0)
+	var left := rectangle(Vector2(5.0, 5.0))
+	var right := rectangle(Vector2(5.0, 5.0))
+	var larger := rectangle(Vector2(15.0, 5.0))
+	var subject := body(left, Vector2.ZERO, true, 4.0)
+	PhysicsServer2D.body_add_shape(subject, right, Transform2D(0.0, Vector2(40.0, 0.0)))
+	PhysicsServer2D.body_set_collision_layer(subject, 0)
+	PhysicsServer2D.body_set_collision_mask(subject, 0)
+	step(1.0 / 60.0)
+	var initial := mass_sample(subject)
+	var rows: Array = []
+	for phase: String in ["resize", "move", "disable", "enable", "replace", "remove"]:
+		PhysicsServer2D.body_set_state(subject, PhysicsServer2D.BODY_STATE_SLEEPING, true)
+		var was_asleep := bool(PhysicsServer2D.body_get_state(subject, PhysicsServer2D.BODY_STATE_SLEEPING))
+		match phase:
+			"resize":
+				PhysicsServer2D.shape_set_data(right, Vector2(10.0, 5.0))
+			"move":
+				PhysicsServer2D.body_set_shape_transform(subject, 1, Transform2D(0.0, Vector2(60.0, 0.0)))
+			"disable":
+				PhysicsServer2D.body_set_shape_disabled(subject, 1, true)
+			"enable":
+				PhysicsServer2D.body_set_shape_disabled(subject, 1, false)
+			"replace":
+				PhysicsServer2D.body_set_shape(subject, 1, larger)
+			"remove":
+				PhysicsServer2D.body_remove_shape(subject, 1)
+		var woke := not bool(PhysicsServer2D.body_get_state(subject, PhysicsServer2D.BODY_STATE_SLEEPING))
+		step(1.0 / 60.0)
+		var actual := mass_sample(subject)
+		var reference := body(left, Vector2(0.0, 200.0), true, 4.0)
+		PhysicsServer2D.body_set_collision_layer(reference, 0)
+		PhysicsServer2D.body_set_collision_mask(reference, 0)
+		if phase != "remove" and phase != "disable":
+			var ref_shape := larger if phase == "replace" else right
+			var offset := 40.0 if phase == "resize" else 60.0
+			PhysicsServer2D.body_add_shape(reference, ref_shape, Transform2D(0.0, Vector2(offset, 0.0)))
+		step(1.0 / 60.0)
+		var expected := mass_sample(reference)
+		# Independent physical response (rather than direct-state values alone).
+		PhysicsServer2D.body_set_state(subject, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.0)
+		PhysicsServer2D.body_apply_torque_impulse(subject, 10.0)
+		PhysicsServer2D.body_apply_torque_impulse(reference, 10.0)
+		var omega_a: float = PhysicsServer2D.body_get_state(subject, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+		var omega_b: float = PhysicsServer2D.body_get_state(reference, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+		PhysicsServer2D.body_set_state(subject, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.0)
+		PhysicsServer2D.free_rid(reference)
+		resources.erase(reference)
+		rows.append({"phase":phase,"was_asleep":was_asleep,"woke":woke,"actual":actual,
+			"fresh":expected,"omega":omega_a,"fresh_omega":omega_b})
+	return {"initial":initial,"rows":rows}
+
+func ccd_addon() -> Dictionary:
+	make_space(0.0)
+	var wall := body(rectangle(Vector2(2.0, 200.0)), Vector2(10000.0, 0.0), false)
+	var moving := body(circle(5.0), Vector2(-1000.0, 0.0))
+	PhysicsServer2D.body_set_state(moving, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(30000.0, 0.0))
+	PhysicsServer2D.body_set_state(moving, PhysicsServer2D.BODY_STATE_CAN_SLEEP, false)
+	# Non-bullet CCD, fixed targets. No velocity/impulse edit after warmup.
+	step(1.0 / 60.0)
+	var warm := state_of(moving)
+	var target := Vector2(-250.0, 0.0)
+	PhysicsServer2D.body_set_state(wall, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, target))
+	step(1.0 / 60000.0)
+	var gap := state_of(moving)
+	step(1.0 / 60.0)
+	var final_state := state_of(moving)
+	return {"warm":warm,"gap":gap,"final":final_state,"target_x":target.x,
+		"blocked":float(final_state[0]) < target.x}

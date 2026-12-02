@@ -32,7 +32,7 @@ def run(args, cwd, env=None, timeout=2400):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=("selected-control", "shape-repair", "ownership-repair"), required=True)
+    parser.add_argument("--variant", choices=("selected-control", "shape-repair", "ownership-repair", "boundary-repair"), required=True)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--godot", type=Path, required=True)
@@ -78,18 +78,32 @@ def main():
     retirement_blob = subprocess.check_output(["git", "hash-object", str(retirement_patch)], cwd=ROOT, text=True).strip()
     if retirement_blob != "ad0026c518ba6bef8ab9bd21b2916b6461dd7d7f":
         raise RuntimeError("Wrong reviewed retirement patch")
+    apparatus = Path(__file__).resolve().parent
+    boundary = json.loads((apparatus / "patch-applicability.json").read_text(encoding="utf-8"))
+    def verify_blob(root, relative, expected):
+        actual = subprocess.check_output(["git", "hash-object", str(root / relative)], cwd=root, text=True).strip()
+        if actual != expected:
+            raise RuntimeError("Unexpected pinned file identity: " + relative)
+    for relative, blob in boundary["addon_sources"].items():
+        verify_blob(source, relative, blob)
     expected_changed = []
-    if args.variant in ("shape-repair", "ownership-repair"):
+    if args.variant in ("shape-repair", "ownership-repair", "boundary-repair"):
         run(["git", "apply", "--check", addon_patch], source)
         run(["git", "apply", addon_patch], source)
         expected_changed.append("src/bodies/rapier_collision_object_impl.rs")
-    if args.variant == "ownership-repair":
+    if args.variant in ("ownership-repair", "boundary-repair"):
         run(["git", "apply", "--check", retirement_patch], source)
         run(["git", "apply", retirement_patch], source)
         expected_changed.append("src/servers/rapier_physics_server_impl.rs")
+    if args.variant == "boundary-repair":
+        for name in ("addon-0.35.2-query-view.patch", "addon-0.35.2-pending-capture-guard.patch"):
+            candidate = apparatus / "patches" / name
+            run(["git", "apply", "--check", candidate], source)
+            run(["git", "apply", candidate], source)
+        expected_changed.extend(boundary["addon_sources"])
     run(["git", "diff", "--check"], source)
     changed = subprocess.check_output(["git", "diff", "--name-only"], cwd=source, text=True).splitlines()
-    if changed != expected_changed:
+    if sorted(changed) != sorted(set(expected_changed)):
         raise RuntimeError("Unexpected addon patch scope: " + repr(changed))
     retirement_source_sha = digest(retirement_source)
     shape_source_sha = digest(shape_source)
@@ -107,6 +121,13 @@ def main():
     run(["git", "init"], crate)
     run(["git", "apply", "--check", patch], crate)
     run(["git", "apply", patch], crate)
+    for relative, blob in boundary["core_tag_sources"].items():
+        verify_blob(crate, relative, blob)
+    if args.variant == "boundary-repair":
+        for name in ("rapier-0.35.1-ccd-invalidation.patch", "rapier-0.35.1-pending-island-guard.patch"):
+            candidate = apparatus / "patches" / name
+            run(["git", "apply", "--check", candidate], crate)
+            run(["git", "apply", candidate], crate)
     patched = join.read_text(encoding="utf-8")
     # git apply follows checkout EOL policy; make candidate source identity
     # identical on Windows and Linux before hashing or compiling.
@@ -155,6 +176,15 @@ def main():
     run(["cargo", toolchain, "build", "--locked", "--release", "--features", ",".join(lock["features"])], source, env)
     if (source / "Cargo.lock").read_text(encoding="utf-8") != resolved_lock:
         raise RuntimeError("Addon dependency lock changed during compilation")
+    if args.variant in ("selected-control", "boundary-repair"):
+        # Use the same addon manifest, resolved graph, features, compiler and patched core.
+        examples = source / "examples"
+        examples.mkdir(exist_ok=True)
+        shutil.copy2(apparatus / "core_boundary_probe.rs", examples / "cybersand_boundary_probe.rs")
+        command = ["cargo", toolchain, "run", "--locked", "--release", "--features", ",".join(lock["features"]), "--example", "cybersand_boundary_probe", "--", args.variant, str(output / "core-boundary.json")]
+        run(command, source, env)
+        if (source / "Cargo.lock").read_text(encoding="utf-8") != resolved_lock:
+            raise RuntimeError("Core probe changed the dependency lock")
     windows = sys.platform == "win32"
     filename = "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if windows else "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
     binary = source / "target/release" / ("godot_rapier.dll" if windows else "libgodot_rapier.so")
@@ -164,12 +194,19 @@ def main():
     shutil.copy2(source / "Cargo.lock", output / "Cargo.lock")
     shutil.copy2(addon_patch, output / addon_patch.name)
     shutil.copy2(retirement_patch, output / retirement_patch.name)
+    for name in boundary["patches"]:
+        shutil.copy2(apparatus / "patches" / name, output / name)
     manifest = {"schema_version": 1, "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                "core_probe_sha256": digest(apparatus / "core_boundary_probe.rs"),
+                "boundary_patches_applied": args.variant == "boundary-repair",
+                "boundary_patch_sha256": {name: digest(apparatus / "patches" / name) for name in boundary["patches"]},
+                "boundary_addon_result_sha256": {path: digest(source / path) for path in boundary["addon_sources"]},
+                "boundary_core_result_sha256": {path: digest(crate / path) for path in boundary["core_tag_sources"]},
                 "variant": args.variant, "platform": "windows" if windows else "linux", "build_inputs": lock,
                 "addon_patch_blob": patch_blob, "addon_patch_sha256": digest(addon_patch),
-                "addon_patch_applied": args.variant in ("shape-repair", "ownership-repair"),
+                "addon_patch_applied": args.variant in ("shape-repair", "ownership-repair", "boundary-repair"),
                 "retirement_patch_blob": retirement_blob, "retirement_patch_sha256": digest(retirement_patch),
-                "retirement_patch_applied": args.variant == "ownership-repair",
+                "retirement_patch_applied": args.variant in ("ownership-repair", "boundary-repair"),
                 "retirement_base_source_blob": retirement_source_blob, "retirement_result_source_sha256": retirement_source_sha,
                 "addon_base_source_blob": source_blob, "addon_result_source_sha256": shape_source_sha,
                 "build_lock_sha256": digest(LOCK), "upstream_cargo_lock_sha256": hashlib.sha256(upstream_lock.encode()).hexdigest(),

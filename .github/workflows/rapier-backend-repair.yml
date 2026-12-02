@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        variant: [selected-control, shape-repair, ownership-repair]
+        variant: [selected-control, shape-repair, ownership-repair, boundary-repair]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -58,7 +58,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        variant: [selected-control, shape-repair, ownership-repair]
+        variant: [selected-control, shape-repair, ownership-repair, boundary-repair]
     defaults:
       run:
         shell: bash

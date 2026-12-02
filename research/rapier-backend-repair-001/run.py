@@ -8,6 +8,7 @@ adjacent update defects remain measured independently.
 import argparse
 import hashlib
 import json
+import math
 import os
 import pathlib
 import platform
@@ -52,11 +53,52 @@ def cases():
     rows.extend([("replacement-enabled", {"case": "replacement_resource", "disabled": False}, "replacement"),
                  ("replacement-disabled", {"case": "replacement_resource", "disabled": True}, "replacement")])
     rows.append(("retired-owner-map", {"case": "owner_retirement"}, "owner-retirement"))
+    rows.extend([("query-fixed", {"case": "immediate_query", "dynamic": False}, "query-boundary"),
+                 ("query-dynamic", {"case": "immediate_query", "dynamic": True}, "query-boundary"),
+                 ("pending-capture", {"case": "pending_capture"}, "pending-boundary"),
+                 ("sleeping-mass", {"case": "sleeping_mass"}, "mass-boundary"),
+                 ("ccd-constant-setting", {"case": "ccd_addon"}, "ccd-applicability")])
     return rows
 
 
 def product_oracle(config, result):
     kind = config["case"]
+    if kind == "immediate_query":
+        rows = result["rows"]
+        expected = [[0, 1, -1, -1, -1, -1], [-1, -1, 0, 1, -1, -1],
+                    [-1, -1, 0, 1, 1, -1], [-1, -1, -1, 1, 1, -1],
+                    [-1, -1, 0, -1, -1, 1], [-1, -1, -1, -1, -1, 0],
+                    [-1, -1, -1, -1, -1, -1], [-1, -1, 0, -1, -1, -1]]
+        phases = ["initial", "move", "replace", "disable", "reenable_move", "remove", "clear", "add"]
+        def hits(row):
+            return [[[i] if i >= 0 else [] for _ in range(3)] for i in row]
+        if [row["phase"] for row in rows] != phases:
+            raise ValueError("Incomplete query phases")
+        if not all(row["snapshot_unchanged"] and row["after_step_hits"] == hits(e)
+                   for row,e in zip(rows,expected)):
+            raise ValueError("Query control or authoritative snapshot/step mismatch")
+        return result["available"] and all(row["refreshed"] and row["hits"] == hits(e)
+                                           for row,e in zip(rows,expected))
+    if kind == "pending_capture":
+        if min(result["before_size"], result["completed_insert_size"], result["completed_remove_size"]) <= 0:
+            raise ValueError("Completed-state capture failed")
+        return result["insert_refused"] and result["remove_refused"]
+    if kind == "sleeping_mass":
+        def close(a,b):
+            return len(a) == len(b) and all(math.isfinite(x) and math.isclose(x,y,rel_tol=0.002,abs_tol=0.00001) for x,y in zip(a,b))
+        rows = result["rows"]
+        if [r["phase"] for r in rows] != ["resize", "move", "disable", "enable", "replace", "remove"]:
+            raise ValueError("Incomplete sleeping mass observations")
+        if not math.isclose(result["initial"][0],0.25,rel_tol=0.002) or not math.isclose(result["initial"][2],20,abs_tol=0.02):
+            raise ValueError("Initial mass/COM precondition failed")
+        return all(r["was_asleep"] and r["woke"] and close(r["actual"],r["fresh"])
+                   and r["actual"][1]>0 and close([r["omega"]],[r["fresh_omega"]])
+                   and abs(r["omega"])>0 for r in rows)
+    if kind == "ccd_addon":
+        # Applicability is an observation, not a pre-registered selected-addon failure.
+        if abs(result["warm"][0]+500)>5 or abs(result["gap"][0]-result["warm"][0]-0.5)>2:
+            raise ValueError("CCD warmup or inactive gap precondition failed")
+        return result["blocked"]
     if kind == "owner_retirement":
         anchor = result["anchor_id"]
         records = result["records"]
@@ -114,7 +156,7 @@ def main():
     p.add_argument("--only", help="One fixture name, for a smoke check")
     p.add_argument("--require-removal-correct", action="store_true")
     p.add_argument("--require-all-correct", action="store_true")
-    p.add_argument("--expect", choices=["selected-control", "shape-repair", "ownership-repair"], help="Gate the complete paired campaign; expected negatives must be valid observations")
+    p.add_argument("--expect", choices=["selected-control", "shape-repair", "ownership-repair", "boundary-repair"], help="Gate the complete paired campaign; expected negatives must be valid observations")
     a = p.parse_args()
     if a.repeat < 1 or any(int(n) < 1 for n in a.workers.split(",")):
         p.error("Use positive repeat and worker counts")
@@ -197,11 +239,24 @@ def main():
         actual_ids = {r["id"] for r in report["rows"]}
         report["expected_variant"] = a.expect
         report["case_census_ok"] = actual_ids == expected_ids and len(report["rows"]) == len(expected_ids)
-        report["expected_signature_ok"] = report["case_census_ok"] and all(
-            r["execution_ok"] and r.get("topology_correct") is (
-                a.expect == "ownership-repair" or
-                (r["scope"] != "owner-retirement" and (a.expect == "shape-repair" or r["scope"] != "replacement")))
-            for r in report["rows"])
+        def gate(row):
+            if not row["execution_ok"]:
+                return False
+            scope = row["scope"]
+            if scope == "ccd-applicability":
+                # The old addon may or may not expose the raw-core defect.
+                # Candidate must stop the projectile; control is measured without presumption.
+                return row.get("topology_correct") is True if a.expect == "boundary-repair" else isinstance(row.get("topology_correct"), bool)
+            if scope in ("query-boundary", "pending-boundary"):
+                expected = a.expect == "boundary-repair"
+            elif scope == "owner-retirement":
+                expected = a.expect in ("ownership-repair", "boundary-repair")
+            elif scope == "replacement":
+                expected = a.expect != "selected-control"
+            else:
+                expected = True
+            return row.get("topology_correct") is expected
+        report["expected_signature_ok"] = report["case_census_ok"] and all(gate(r) for r in report["rows"])
     (a.output / "campaign.json").write_text(json.dumps(report, indent=2) + "\n")
     return 0 if (report["apparatus_ok"] and report["rows"] and
                  (not a.require_removal_correct or report["removal_cases_correct"]) and
