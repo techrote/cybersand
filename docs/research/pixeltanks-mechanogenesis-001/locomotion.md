@@ -16,6 +16,14 @@ clock, body integration or native material owner. Source-local real-Rapier tests
 are component evidence; the principal's combined application and Windows package
 campaigns remain separate, as does the owner's physical Windows evaluation.
 
+This document retains successive source-bound development results. Earlier
+twelve-query Scout and eighteen-query Centipede limits, and the loaded-Sand
+stopping failure, describe the earlier executions rather than the final
+evaluator. At frozen source `0da9c864a8b51aef532a738d501648b9a62cd65e`, the
+bounded support-height correction permits at most 20 and 30 queries respectively;
+the local loaded-Sand stopping result is 0.07220 cells/s. The final support-height
+and drivetrain sections record the current geometry and restored original gates.
+
 ## Selected controller
 
 The ordinary `raycast_virtual` adapter selects `grade_transport`. Its speed
@@ -186,6 +194,9 @@ virtual suspension owners, not six physical wheel bodies or a simulated belt.
 
 ## Native finite-footprint surface frames and Expedition approach
 
+The following approach and soil-stopping observations precede the final
+support-height and drivetrain corrections documented later in this file.
+
 The first authored Expedition borrow bank exposed a separate integrated failure:
 its approximately 0.4 slope produced single-cell normals alternating between
 vertical and 45 degrees. With finite Sand friction, the latter orientation
@@ -259,14 +270,14 @@ Rigid Ice retains zero excavation and its low traction; its longer braking
 distance is measured. Native hard steps retain the eight-cell traversal and
 twelve-cell refusal observed with the physical bevel.
 
-The loaded Sand case is explicitly a retained stopping negative. Five actual
+The earlier loaded Sand case is explicitly a retained stopping negative. Five actual
 mass units traverse the deforming bed, then brake to less than two cells of net
 additional travel, but continue moving at approximately 0.60 cells/s in the
 final one-second pose window. Twenty seconds of braking still gives about
 0.24 cells/s. A tested per-contact load-cancellation feedforward alternative
 also missed the settled criterion and was rejected; the qualified controller
 is retained. The [original failures and experimental patch](soil-mobility-development-negatives.json)
-preserve exact results and source identities. The executable fixture reports
+preserve exact results and source identities. That development fixture reported
 `settled_stop_passed: false` for loaded Sand and bounds its residual movement;
 it does not relabel that case as fully settled. A stationary work operation on
 freshly disturbed loaded Sand may still require support deployment or firmer
