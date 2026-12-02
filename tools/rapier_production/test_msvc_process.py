@@ -17,6 +17,29 @@ import run_msvc
 class CompilerAdmissionControls(unittest.TestCase):
     terminal = '192 tests passed\nCYBERSAND_MSVC_TEST_EXIT=0\nBuild completed successfully.\n'
 
+    @staticmethod
+    def current_retirement():
+        return {'schema':'cybersand.rapier-production.current-job-retirement.v1','complete':True,
+            'assigned_before_resume':True,'termination_requested':True,'limit_flags':0x2000,
+            'active_before':0,'active_after':0,'listed_processes':0,'assigned_processes':0,
+            'lifetime_before':7,'lifetime_after':7,'retained_handle_waits':{'1234':0},'direct_child_status':0}
+
+    def test_current_retirement_is_independent_of_historical_handle_coverage(self):
+        proof = {'complete':False,'job_lifetime_processes':7,'retained_job_pids':[1234],
+            'current_job_retirement':self.current_retirement()}
+        self.assertTrue(run_msvc.require_current_job_retirement(proof)['complete'])
+        self.assertFalse(proof['complete'],'Current seal must not relabel missing historical handles')
+        for key,value in [('complete',False),('assigned_before_resume',False),('termination_requested',False),
+                ('limit_flags',0),('limit_flags',0x2800),('limit_flags',0x3000),('active_before',1),
+                ('active_after',1),('listed_processes',1),('assigned_processes',1),('lifetime_after',8),
+                ('direct_child_status',None),('direct_child_status',False),('retained_handle_waits',{}),
+                ('retained_handle_waits',{'1234':258}),('retained_handle_waits',{'1234':False}),
+                ('retained_handle_waits',{'0':0})]:
+            changed = self.current_retirement();changed[key]=value
+            with self.subTest(key=key,value=value):
+                with self.assertRaises(run_msvc.owner.CampaignRetirementError):
+                    run_msvc.require_current_job_retirement({'current_job_retirement':changed})
+
     def test_real_native_terminal_requires_all_independent_witnesses(self):
         self.assertEqual(run_msvc.native_terminal(self.terminal,0),192)
         for text,status in [
@@ -57,12 +80,13 @@ class CompilerAdmissionControls(unittest.TestCase):
                 path = folder/'compiler-process.json';paths.append(path)
                 path.write_text(json.dumps({'schema':'cybersand.rapier-production.compiler-service.v1',
                     'stage':stage,'returncode':0,'service_cleanup_ok':True,'compiler_sha256':'a'*64,
+                    'retirement_proof':{'complete':False,'current_job_retirement':self.current_retirement()},
                     'timed_out':False,'original_error':'','cleanup_error':''}))
             self.assertEqual(len(run_msvc.compiler_receipts(root)),4)
             original = json.loads(paths[1].read_text())
             for key,value in [('returncode',7),('returncode',False),('service_cleanup_ok',False),
                               ('timed_out',True),('cleanup_error','refused'),('compiler_sha256','b'*64),
-                              ('stage','identity')]:
+                              ('stage','identity'),('retirement_proof',{'complete':True})]:
                 changed = dict(original);changed[key]=value;paths[1].write_text(json.dumps(changed))
                 with self.subTest(key=key,value=value):
                     with self.assertRaises(RuntimeError): run_msvc.compiler_receipts(root)
@@ -94,6 +118,7 @@ class ActualCompilerProcessControls(unittest.TestCase):
                     self.assertEqual(result.returncode, exit_code)
             value = json.loads(record.read_text())
             self.assertTrue(value['retired'], 'Exact retained process handles must prove retirement')
+            self.assertTrue(run_msvc.require_current_job_retirement(value['retirement_proof'])['complete'])
             self.assertEqual(value['parent_left_descendants'], delay > grace or exit_code != 0)
             self.assertIsNone(outsider.poll(), 'Unrelated process must survive every cleanup path')
             if exit_code == 0:
@@ -123,6 +148,22 @@ class ActualCompilerProcessControls(unittest.TestCase):
                 cwd=folder, timeout=20, record_path=folder / 'process-owner.json')
         self.assertEqual(result.returncode & 0xffffffff, 0xc00000fd)
         self.assertNotEqual(result.returncode, 0)
+
+    def test_short_lived_descendants_preserve_historical_gap_and_close_current_job(self):
+        folder = self.output/'short-lived-descendants'
+        folder.mkdir(parents=True,exist_ok=False)
+        command = [sys.executable,'-c','import subprocess,sys;'
+            '[subprocess.run([sys.executable,"-c","pass"],check=True) for _ in range(6)]']
+        with mock.patch.object(run_msvc.owner,'_WindowsJob',run_msvc.windows_job_with_diagnostics(folder,.1)):
+            result = run_msvc.owner.run_campaign(command,cwd=folder,timeout=20,record_path=folder/'process-owner.json')
+        self.assertEqual(result.returncode,0)
+        record = json.loads((folder/'process-owner.json').read_text())
+        proof = record['retirement_proof']
+        self.assertFalse(proof['complete'],'Ended short-lived processes were not individually retained')
+        self.assertFalse(record['retired'],'Retain the original strict historical proof verdict')
+        self.assertGreater(proof['job_lifetime_processes'],len(proof['retained_job_pids']))
+        self.assertTrue(run_msvc.require_current_job_retirement(proof)['complete'])
+        self.assertFalse(record['parent_left_descendants'])
 
     def compiler_exercise(self,name,exit_code=0,timeout=False,cleanup_refusal=False):
         folder = self.output/name
@@ -158,6 +199,7 @@ class ActualCompilerProcessControls(unittest.TestCase):
                 self.assertEqual(receipt['returncode'],exit_code)
             if not cleanup_refusal:
                 self.assertTrue(receipt['retirement_proof']['complete'])
+                self.assertTrue(run_msvc.require_current_job_retirement(receipt['retirement_proof'])['complete'])
             if not timeout and not cleanup_refusal:
                 self.assertTrue(receipt['compiler_left_service_descendants'])
                 self.assertTrue(receipt['compiler_service_forced_retirement'])

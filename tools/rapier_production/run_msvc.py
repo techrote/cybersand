@@ -61,7 +61,74 @@ def windows_job_with_diagnostics(out, grace_seconds=30):
                              'query_error':None if known else ctypes.get_last_error(),
                              'wait_status':self.api.WaitForSingleObject(handle, 0)})
             (out/'retained-process-images.json').write_text(json.dumps(rows,indent=2)+'\n')
+
+        def retirement_proof(self):
+            # Keep the original per-handle lifetime proof unchanged. A separate
+            # post-cleanup seal binds the actual non-breakaway limits, empty
+            # current Job membership and every handle we did retain. Neither a
+            # PID notification nor a historical total is a substitute for an
+            # individually retained historical process handle.
+            proof = super().retirement_proof()
+            proof['current_job_retirement'] = current_job_retirement(self)
+            return proof
     return DiagnosticJob
+
+
+def current_job_retirement(job):
+    """Observe a closed compiler/campaign process frontier without widening it.
+
+    QueryInformationJobObject's ActiveProcesses and process-id list describe
+    current membership. TotalProcesses includes terminated historical members;
+    TotalTerminatedProcesses counts limit violations, not all normal exits.
+    https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_basic_accounting_information
+    """
+    from ctypes import wintypes as w
+    class BasicLimits(ctypes.Structure):
+        _fields_ = [('process_time',ctypes.c_longlong),('job_time',ctypes.c_longlong),
+            ('flags',w.DWORD),('minimum_working_set',ctypes.c_size_t),
+            ('maximum_working_set',ctypes.c_size_t),('active_limit',w.DWORD),
+            ('affinity',ctypes.c_size_t),('priority',w.DWORD),('scheduling',w.DWORD)]
+    before = job._accounting()
+    limits, members = BasicLimits(), job.ProcessIds()
+    for kind, value in ((2,limits),(3,members)):
+        if not job.api.QueryInformationJobObject(job.handle,kind,ctypes.byref(value),ctypes.sizeof(value),None):
+            raise ctypes.WinError(ctypes.get_last_error())
+    handles = {str(pid):int(job.api.WaitForSingleObject(handle,0)) for pid,handle in job.retained.items()}
+    direct_status = None if job.process is None else job.process.poll()
+    after = job._accounting()
+    result = {'schema':'cybersand.rapier-production.current-job-retirement.v1',
+        'scope':'Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate',
+        'assigned_before_resume':job.assigned,'termination_requested':job.termination_requested,
+        'limit_flags':int(limits.flags),'active_before':int(before.active),'active_after':int(after.active),
+        'listed_processes':int(members.listed),'assigned_processes':int(members.assigned),
+        'lifetime_before':int(before.total),'lifetime_after':int(after.total),
+        'retained_handle_waits':handles,'direct_child_status':direct_status}
+    result['complete'] = current_job_retirement_valid(result)
+    return result
+
+
+def current_job_retirement_valid(value):
+    if not isinstance(value,dict) or value.get('schema') != 'cybersand.rapier-production.current-job-retirement.v1':
+        return False
+    numeric = ['limit_flags','active_before','active_after','listed_processes','assigned_processes',
+        'lifetime_before','lifetime_after','direct_child_status']
+    if any(type(value.get(key)) is not int for key in numeric):
+        return False
+    flags, waits = value['limit_flags'],value.get('retained_handle_waits')
+    return (value.get('assigned_before_resume') is True and value.get('termination_requested') is True
+        and flags & 0x2000 != 0 and flags & (0x800 | 0x1000) == 0
+        and all(value[key] == 0 for key in ['active_before','active_after','listed_processes','assigned_processes'])
+        and value['lifetime_before'] == value['lifetime_after'] and value['lifetime_after'] >= 1
+        and isinstance(waits,dict) and bool(waits)
+        and all(isinstance(pid,str) and pid.isdecimal() and int(pid)>0 and type(status) is int and status == 0
+                for pid,status in waits.items()))
+
+
+def require_current_job_retirement(proof):
+    current = proof.get('current_job_retirement') if isinstance(proof,dict) else None
+    if (not current_job_retirement_valid(current) or current.get('complete') is not True):
+        raise owner.CampaignRetirementError('Current Job membership and retained-handle retirement are not proven')
+    return current
 
 
 def run_compiler_stage(command, *, cwd, output, timeout, stage, grace_seconds=1.0, job_factory=None):
@@ -121,6 +188,7 @@ def run_compiler_stage(command, *, cwd, output, timeout, stage, grace_seconds=1.
                         raise owner.CampaignRetirementError('Compiler service Job did not retire within cleanup deadline')
                     time.sleep(0.02)
                 record['retirement_proof'] = job.retirement_proof()
+                require_current_job_retirement(record['retirement_proof'])
                 record['service_cleanup_ok'] = True
                 record['compiler_service_forced_retirement'] = bool(record.get('compiler_left_service_descendants'))
             else:
@@ -195,6 +263,7 @@ def compiler_receipts(directory):
                 or value.get('timed_out') or value.get('original_error') or value.get('cleanup_error')
                 or not re.fullmatch('[0-9a-f]{64}',value.get('compiler_sha256',''))):
             raise RuntimeError('Compiler status or bounded service retirement failed')
+        require_current_job_retirement(value.get('retirement_proof'))
     if len({value['compiler_sha256'] for value in values}) != 1:
         raise RuntimeError('Compiler identity changed between synchronous build stages')
     return {path.relative_to(directory.parent).as_posix():value for path,value in zip(paths,values)}
@@ -258,12 +327,17 @@ def main():
     print(text, end='')
     passed = native_terminal(text,result.returncode)
     stage_records = compiler_receipts(stages)
+    outer = json.loads((out/'process-owner.json').read_text(encoding='utf-8'))
+    current_retirement = require_current_job_retirement(outer.get('retirement_proof'))
+    if outer.get('parent_left_descendants') is not False or outer.get('timed_out') or outer.get('retirement_error'):
+        raise owner.CampaignRetirementError('Strict native campaign owner did not close naturally')
     record = {'schema':'cybersand.rapier-production.msvc-native.v1','ok':True,
         'source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],cwd=ROOT,text=True).strip(),
         'tests_passed':passed,'command_scope':'Original synchronous build_windows_msvc.bat, unchanged compiler arguments and unfiltered native tests',
         'build_recipe_sha256':hashlib.sha256((ROOT/'build_windows_msvc.bat').read_bytes()).hexdigest(),
         'compiler_service_records':stage_records,
+        'current_job_retirement':current_retirement,
         'process_retirement_scope':'See original process-owner.json; short-lived descendant handle coverage may be unproven',
         'files_sha256':{f.relative_to(out).as_posix():hashlib.sha256(f.read_bytes()).hexdigest()
                         for f in sorted(out.rglob('*')) if f.is_file()}}
