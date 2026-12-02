@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: MACHINERY-LAB-001 additive prototypes, ownership boundaries and experimentally bounded integration contracts
 canonical-for: [machinery-laboratory-contract]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [pixeltanks-equipment.md, pixeltanks-terrain.md, ../operations/machinery-lab.md, ../research/machinery-lab-001/README.md]
 ---
 
@@ -64,6 +64,61 @@ The [control interpreter](../../godot/scripts/machinery_lab/controls.gd) provide
 one selected actuator and context actions. It separates held input from edges and
 clears them on pause, focus loss and replacement. The laboratory does not expose
 the inherited gravity-modulation experiments as its Pump or Unweight operation.
+
+## Mechanogenesis ordinary machinery
+
+**Current source / qualification separate, 2 December 2026:** the shared
+[equipment derivative](../../godot/scripts/machinery_lab/equipment.gd) now
+supports the ordinary Mechanogenesis Workshop without a laboratory-coordinate
+dependency. `bind_terrain` initializes an unauthored grade from the actual blade
+or tool position inside the admitted World. Explicit profiles remain fixed in
+World coordinates as the machine travels; `recenter_grade` deliberately authors
+a new local level. Profile span remains bounded to 512 cells. Native reach,
+material admission, conservation and the four-proposal limit are unchanged.
+
+`operation_descriptor` supplies current actuator names, context actions, support
+availability, native-cargo capability and physical focus position. This is a
+value-only UI interface; it never operates the machine. `tool_focus_point` uses
+the actual physical bucket/blade pose. `retirement_refusal` and `can_retire`
+refuse retirement with native cargo, a hooked independent payload, a live tether
+or an unfinished material transaction. The host additionally owns incoming
+attachment checks and retirement of the vehicle's released objects.
+
+Rotary motors retain finite torque and target-rate limits and add a finite
+aggregate positive-work budget. Optional equipment parameter
+`max_actuator_power` admits `(0, 10,000,000]` model energy units per second. Its
+default is four times maximum torque times target speed times actuator count.
+This is an authored transient envelope, not a calibrated hydraulic rating.
+The controller samples after support reactions and combines torque impulses for
+shared bodies before applying them. A common scale bounds the positive linear
+work plus the exact quadratic spin-energy term, including acceleration from
+rest. Negative work cannot create extra positive-work credit. The single
+inherited owner still applies the impulses and advances no clock of its own.
+This bound covers rotary actuator work before the solver, not support/winch
+work, collision energy or numerical solver corrections. Telemetry distinguishes
+the positive-work bound, signed kinetic work, budget, scale, power limitation
+and sustained saturated low-speed target error.
+
+The ordinary crane now admits a finite hook payload rating. Optional
+`hook_max_mass` lies in `(0, 256]` model mass units and defaults to 48. The actual
+nearby independent body's mass is checked before constructing a hook joint; a
+subsequent increase beyond the rating releases the joint while preserving that
+body and its mass. This admission rating does not certify crane stability or
+lifting performance at the limit. Existing overload/insufficient-support
+negative evidence remains relevant.
+
+New continuations record and validate the actuator-power and hook ratings
+against the reconstructed definition before adoption. Donor continuations
+without this additive field use their definition-derived ratings. Authored grade
+coordinates retain their existing semantic format. Refused material batches
+are now checked before inherited acknowledgement can alter rigid cargo mass.
+Recovery-control refusals propagate to the equipment fault, and the machinery
+receipt barrier refuses that fault before another native or Rapier clock step.
+The [focused mechanism witness](../../godot/tests/machinery_lab/mechanogenesis_equipment.gd)
+requires actual Rapier energy/momentum observations, a rated hook refusal and
+release, and actual vertical-World grade reconstruction. Its receipts, original
+failures and exact source/runtime identities determine qualification; source
+implementation alone does not establish a physical or platform pass.
 
 ## Excavator bucket capture, payload accounting and dumping
 

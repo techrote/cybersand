@@ -1,0 +1,1310 @@
+{
+  "mission": "PIXELTANKS-MECHANOGENESIS-001",
+  "specialist": "Gamma",
+  "date": "2026-12-02T01:44:28.822663+00:00",
+  "base": "182035d6b43b223b7824e23790f9999cfe5f4a95",
+  "platform": "Linux x86_64 cloud; headless",
+  "native_source": "182035d6b43b223b7824e23790f9999cfe5f4a95",
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "096edab252a43366b662bffa4fd78c9e3e25c1484120fb3d872ee6d0a9b96c41",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "final_implementation_sha256": {
+    "godot/scripts/machinery_lab/equipment.gd": "74ef6a1a3b7135d718619f8ed93f14fed6d00d0659eda61d4afe1256ed23c57a",
+    "godot/scripts/machinery_lab/machinery_runtime.gd": "be35534dd5362fdc020763a4fea0e1ab11dccd329eb9a67215241fd8a5657b3a",
+    "godot/tests/machinery_lab/mechanogenesis_equipment.gd": "bb6ee6815cd656ca343f90e47a7ab9abacd1ad9a89ad6382ce58ded42f267538"
+  },
+  "reports": [
+    {
+      "label": "equipment-first",
+      "log_sha256": "6b463ba3a8f064ce7409c4eccb8904471709f122775770d2cc32ffc962a725ac",
+      "log_bytes": 1381,
+      "report": {
+        "checks": 38,
+        "failures": [
+          "power: actual motion engages power ceiling"
+        ],
+        "godot": "4.7-stable (official)",
+        "owner_physically_qualified": false,
+        "rows": [
+          {
+            "boom_motion": 0.90036957185464,
+            "budget": 33.3333333333333,
+            "case": "coupled_rotary_energy",
+            "limited_steps": 0,
+            "maximum_spin_work": 17.8649044036865,
+            "momentum_error": 1.52587890625e-05,
+            "scope": "zero-gravity dynamic reaction frame; impulse energy before solver",
+            "steps": 240
+          },
+          {
+            "attached_mass": 1.0,
+            "capacity": 2.0,
+            "case": "rated_hook",
+            "rejected_mass": 4.0,
+            "released_mass": 3.0
+          },
+          {
+            "authored": "[(36.5, 1928.0), (196.5, 1928.0)]",
+            "case": "vertical_grade_continuity",
+            "extent": "(4096, 2048)",
+            "native_ticks": 24,
+            "original": "[(52.5, 1931.0), (180.5, 1931.0)]"
+          }
+        ],
+        "suite": "mechanogenesis-equipment-v1",
+        "wall_ms": 4230.323
+      }
+    },
+    {
+      "label": "equipment-rated",
+      "log_sha256": "0ff05c43187282daf3e5742b8333f99ce137fbc50333a08e063cfe8c06108e1b",
+      "log_bytes": 948,
+      "report": {
+        "checks": 38,
+        "failures": [],
+        "godot": "4.7-stable (official)",
+        "owner_physically_qualified": false,
+        "rows": [
+          {
+            "boom_motion": 0.904682720412779,
+            "budget": 3.33333333333333,
+            "case": "coupled_rotary_energy",
+            "limited_steps": 201,
+            "maximum_spin_work": 3.33334350585938,
+            "momentum_error": 3.0517578125e-05,
+            "scope": "zero-gravity dynamic reaction frame; impulse energy before solver",
+            "steps": 240
+          },
+          {
+            "attached_mass": 1.0,
+            "capacity": 2.0,
+            "case": "rated_hook",
+            "rejected_mass": 4.0,
+            "released_mass": 3.0
+          },
+          {
+            "authored": "[(36.5, 1928.0), (196.5, 1928.0)]",
+            "case": "vertical_grade_continuity",
+            "extent": "(4096, 2048)",
+            "native_ticks": 24,
+            "original": "[(52.5, 1931.0), (180.5, 1931.0)]"
+          }
+        ],
+        "suite": "mechanogenesis-equipment-v1",
+        "wall_ms": 4207.691
+      }
+    },
+    {
+      "label": "equipment-final",
+      "log_sha256": "544a33d2b2d0d4f50169f9cac7be06198ba513a4ed4991c869b52ec8b0c2008d",
+      "log_bytes": 948,
+      "report": {
+        "checks": 39,
+        "failures": [],
+        "godot": "4.7-stable (official)",
+        "owner_physically_qualified": false,
+        "rows": [
+          {
+            "boom_motion": 0.904682720412779,
+            "budget": 3.33333333333333,
+            "case": "coupled_rotary_energy",
+            "limited_steps": 201,
+            "maximum_spin_work": 3.33334350585938,
+            "momentum_error": 3.0517578125e-05,
+            "scope": "zero-gravity dynamic reaction frame; impulse energy before solver",
+            "steps": 240
+          },
+          {
+            "attached_mass": 1.0,
+            "capacity": 2.0,
+            "case": "rated_hook",
+            "rejected_mass": 4.0,
+            "released_mass": 3.0
+          },
+          {
+            "authored": "[(36.5, 1928.0), (196.5, 1928.0)]",
+            "case": "vertical_grade_continuity",
+            "extent": "(4096, 2048)",
+            "native_ticks": 24,
+            "original": "[(52.5, 1931.0), (180.5, 1931.0)]"
+          }
+        ],
+        "suite": "mechanogenesis-equipment-v1",
+        "wall_ms": 3866.848
+      }
+    },
+    {
+      "label": "custody",
+      "log_sha256": "0688a0dd94f6eb85a69652d8f4388967f5ef259c6c59f755e8716c71ef1438cb",
+      "log_bytes": 8109,
+      "report": {
+        "actual_native_rapier_ticks": 545,
+        "checks": 17,
+        "data": {
+          "after_reopen_cargo": 15,
+          "collected": 15,
+          "final_cargo": 0,
+          "final_equipment": {
+            "actuator_work": {
+              "energy_budget": 5760.0,
+              "kinetic_work": 110.151620861261,
+              "max_power": 345600.0,
+              "positive_work_bound": 163.470722832123,
+              "power_limited": false,
+              "scale": 1.0,
+              "scope": "rotary impulses before solver; support, winch and terrain work separate"
+            },
+            "actuators": [
+              {
+                "angle": -1.31187660433352,
+                "applied_torque": -8954.48417740326,
+                "error": -0.038123419508338,
+                "gravity_feedforward_torque": -8266.06072998047,
+                "max_torque": 24000.0,
+                "name": "boom",
+                "power_limited": false,
+                "relative_angular_velocity": 0.0532867705915123,
+                "saturated": false,
+                "stalled": false,
+                "target": -1.35000002384186
+              },
+              {
+                "angle": 1.54452902078629,
+                "applied_torque": -6024.37809143239,
+                "error": -0.0445290207862854,
+                "gravity_feedforward_torque": -5655.97229003906,
+                "max_torque": 24000.0,
+                "name": "stick",
+                "power_limited": false,
+                "relative_angular_velocity": 0.0547881424427032,
+                "saturated": false,
+                "stalled": false,
+                "target": 1.5
+              },
+              {
+                "angle": -0.770478427410126,
+                "applied_torque": -777.929553793331,
+                "error": -0.0295215845108032,
+                "gravity_feedforward_torque": -715.819641113281,
+                "max_torque": 24000.0,
+                "name": "bucket",
+                "power_limited": false,
+                "relative_angular_velocity": 0.326919138431549,
+                "saturated": false,
+                "stalled": false,
+                "target": -0.800000011920929
+              }
+            ],
+            "body_count": 5,
+            "bucket_cells": 0,
+            "bucket_id": 1,
+            "bucket_mass_estimate": 0.0,
+            "bucket_mass_units": "native density-model mass; not SI",
+            "configured": true,
+            "excavation": {
+              "accepted_receipts": 1,
+              "accounting_difference": 0,
+              "accounting_verified": true,
+              "active": true,
+              "blocked": 0,
+              "bucket_id": 1,
+              "cargo": {
+                "authority": "native MechanicalTerrain; copied observation only",
+                "bucket_id": 1,
+                "by_material": {},
+                "carried_density": 0,
+                "carried_mass": 0.0,
+                "count": 0,
+                "native_last_request_id": 9,
+                "ok": true,
+                "temperature_max": 0,
+                "temperature_min": 0,
+                "thermal_semantics": "raw stored temperature; chemistry paused in native cargo",
+                "tuples": {}
+              },
+              "carried": 0,
+              "contact_radius": 6,
+              "deposited": 15,
+              "fault": "",
+              "initial_carried": 15,
+              "last_native_tick": 544,
+              "last_request_id": 9,
+              "maximum_commands_per_grade_pass": 4,
+              "pushed": 0,
+              "reason": "custody_accounted",
+              "refused_receipts": 0,
+              "removed": 0,
+              "soil_owner": "native existing terrain contract; no new soil law",
+              "unsupported": 0,
+              "version": 1
+            },
+            "fault": "",
+            "force_units": "model mass * cells / second squared",
+            "grade_enabled": false,
+            "grapple_anchor_error_cells": -1.0,
+            "grapple_attached": false,
+            "hook_rating": {
+              "max_mass": 48.0,
+              "reason": "not_attached"
+            },
+            "joint_count": 7,
+            "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+            "kind": "excavator",
+            "last_material_receipt": {
+              "accepted": true,
+              "blocked": 0,
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0.0,
+              "collected": 0,
+              "equipment_request_id": 1,
+              "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+              "moved": 0,
+              "ok": true,
+              "reason": "applied",
+              "released": 15,
+              "remaining": 0,
+              "request_id": 9,
+              "revision": 11,
+              "scanned": 21,
+              "tick": 544,
+              "unsupported": 0
+            },
+            "operation": {
+              "axes": [
+                "Boom",
+                "Stick",
+                "Bucket"
+              ],
+              "focus": "(134.9947, 323.2319)",
+              "grade": false,
+              "hook_max_mass": 48.0,
+              "kind": "excavator",
+              "max_actuator_power": 345600.0,
+              "native_cargo": true,
+              "power_units": "model energy / second; not SI",
+              "primary": "Collect",
+              "secondary": "Deposit",
+              "supports": true
+            },
+            "outrigger_mount_outset": 8.0,
+            "outriggers": [
+              {
+                "applied_force": 652.92470438171,
+                "contact_count": 2,
+                "extension": 13.0260829925537,
+                "foot_position": "(50.01416, 357.0165)",
+                "mount": "(50.2426, 343.9924)",
+                "target": 14.0
+              },
+              {
+                "applied_force": 1365.65622887335,
+                "contact_count": 2,
+                "extension": 11.9182167053223,
+                "foot_position": "(114.0237, 357.0322)",
+                "mount": "(114.2328, 345.1158)",
+                "target": 14.0
+              }
+            ],
+            "outriggers_deployed": true,
+            "pending_material_requests": 0,
+            "recovery": {
+              "admitted_dynamic_targets": 0,
+              "extra_bodies": 0,
+              "extra_constraints": 0,
+              "fault": "",
+              "limits": {
+                "break_force": 18000.0,
+                "damping": 8.0,
+                "max_force": 12000.0,
+                "max_motor_power": 60000.0,
+                "overload_steps": 3,
+                "reel_speed": 16.0,
+                "stiffness": 45.0,
+                "version": 1
+              },
+              "line_points": 0,
+              "representation": "direct",
+              "step": {},
+              "version": 1,
+              "world_generation": 3
+            },
+            "tether": {
+              "active": false,
+              "reason": "world_replaced"
+            },
+            "version": 1
+          },
+          "final_sand": 1250,
+          "initial_mouth": "(141.4591, 334.7776)",
+          "initial_sand": 1250,
+          "raised_equipment": {
+            "actuator_work": {
+              "energy_budget": 5760.0,
+              "kinetic_work": 104.394789693464,
+              "max_power": 345600.0,
+              "positive_work_bound": 162.070491420434,
+              "power_limited": false,
+              "scale": 1.0,
+              "scope": "rotary impulses before solver; support, winch and terrain work separate"
+            },
+            "actuators": [
+              {
+                "angle": -1.31777573376894,
+                "applied_torque": -8888.27869895836,
+                "error": -0.0322242900729179,
+                "gravity_feedforward_torque": -8228.28430175781,
+                "max_torque": 24000.0,
+                "name": "boom",
+                "power_limited": false,
+                "relative_angular_velocity": 0.0811012359336019,
+                "saturated": false,
+                "stalled": false,
+                "target": -1.35000002384186
+              },
+              {
+                "angle": 1.5349172949791,
+                "applied_torque": -6012.38907785579,
+                "error": -0.0349172949790955,
+                "gravity_feedforward_torque": -5677.96801757812,
+                "max_torque": 24000.0,
+                "name": "stick",
+                "power_limited": false,
+                "relative_angular_velocity": 0.139594957232475,
+                "saturated": false,
+                "stalled": false,
+                "target": 1.5
+              },
+              {
+                "angle": -0.780280828475952,
+                "applied_torque": -773.515374843089,
+                "error": -0.0197191834449768,
+                "gravity_feedforward_torque": -716.623901367188,
+                "max_torque": 24000.0,
+                "name": "bucket",
+                "power_limited": false,
+                "relative_angular_velocity": 0.0641451328992844,
+                "saturated": false,
+                "stalled": false,
+                "target": -0.800000011920929
+              }
+            ],
+            "body_count": 5,
+            "bucket_cells": 15,
+            "bucket_id": 1,
+            "bucket_mass_estimate": 0.375,
+            "bucket_mass_units": "native density-model mass; not SI",
+            "configured": true,
+            "excavation": {
+              "accepted_receipts": 0,
+              "accounting_difference": 0,
+              "accounting_verified": true,
+              "active": true,
+              "blocked": 0,
+              "bucket_id": 1,
+              "cargo": {
+                "authority": "native MechanicalTerrain; copied observation only",
+                "bucket_id": 1,
+                "by_material": {
+                  "2": 15
+                },
+                "carried_density": 24000,
+                "carried_mass": 0.375,
+                "count": 15,
+                "native_last_request_id": 8,
+                "ok": true,
+                "temperature_max": 200,
+                "temperature_min": 200,
+                "thermal_semantics": "raw stored temperature; chemistry paused in native cargo",
+                "tuples": {
+                  "2/0/0/200": 15
+                }
+              },
+              "carried": 15,
+              "contact_radius": 6,
+              "deposited": 0,
+              "fault": "",
+              "initial_carried": 15,
+              "last_native_tick": 300,
+              "last_request_id": 8,
+              "maximum_commands_per_grade_pass": 4,
+              "pushed": 0,
+              "reason": "grade_configured",
+              "refused_receipts": 0,
+              "removed": 0,
+              "soil_owner": "native existing terrain contract; no new soil law",
+              "unsupported": 0,
+              "version": 1
+            },
+            "fault": "",
+            "force_units": "model mass * cells / second squared",
+            "grade_enabled": false,
+            "grapple_anchor_error_cells": -1.0,
+            "grapple_attached": false,
+            "hook_rating": {
+              "max_mass": 48.0,
+              "reason": "not_attached"
+            },
+            "joint_count": 7,
+            "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+            "kind": "excavator",
+            "last_material_receipt": {},
+            "operation": {
+              "axes": [
+                "Boom",
+                "Stick",
+                "Bucket"
+              ],
+              "focus": "(135.0203, 322.7006)",
+              "grade": false,
+              "hook_max_mass": 48.0,
+              "kind": "excavator",
+              "max_actuator_power": 345600.0,
+              "native_cargo": true,
+              "power_units": "model energy / second; not SI",
+              "primary": "Collect",
+              "secondary": "Deposit",
+              "supports": true
+            },
+            "outrigger_mount_outset": 8.0,
+            "outriggers": [
+              {
+                "applied_force": 653.303308964948,
+                "contact_count": 2,
+                "extension": 13.0249280929565,
+                "foot_position": "(50.01442, 357.0165)",
+                "mount": "(50.24149, 343.9935)",
+                "target": 14.0
+              },
+              {
+                "applied_force": 1363.37625839507,
+                "contact_count": 2,
+                "extension": 11.9234132766724,
+                "foot_position": "(114.0238, 357.032)",
+                "mount": "(114.2318, 345.1104)",
+                "target": 14.0
+              }
+            ],
+            "outriggers_deployed": true,
+            "pending_material_requests": 0,
+            "recovery": {
+              "admitted_dynamic_targets": 0,
+              "extra_bodies": 0,
+              "extra_constraints": 0,
+              "fault": "",
+              "limits": {
+                "break_force": 18000.0,
+                "damping": 8.0,
+                "max_force": 12000.0,
+                "max_motor_power": 60000.0,
+                "overload_steps": 3,
+                "reel_speed": 16.0,
+                "stiffness": 45.0,
+                "version": 1
+              },
+              "line_points": 0,
+              "representation": "direct",
+              "step": {},
+              "version": 1,
+              "world_generation": 3
+            },
+            "tether": {
+              "active": false,
+              "reason": "world_replaced"
+            },
+            "version": 1
+          },
+          "raised_mouth": "(135.0203, 322.7006)",
+          "unload_ticks": 5
+        },
+        "failures": [],
+        "godot": "4.7-stable (official)",
+        "owner_physically_qualified": false,
+        "suite": "machinery-coupled-custody-v1",
+        "wall_ms": 1770.704
+      }
+    },
+    {
+      "label": "runtime",
+      "log_sha256": "673e37fb38b5d9c4acd8fe33deae46cdf98f352eb607757d9d3e7f03747449af",
+      "log_bytes": 15137,
+      "report": {
+        "checks": 886,
+        "failures": [],
+        "owner_physically_qualified": false,
+        "rows": [
+          {
+            "equipment": {
+              "actuator_work": {
+                "energy_budget": 5760.0,
+                "kinetic_work": 164.351347406122,
+                "max_power": 345600.0,
+                "positive_work_bound": 214.407534837853,
+                "power_limited": false,
+                "scale": 1.0,
+                "scope": "rotary impulses before solver; support, winch and terrain work separate"
+              },
+              "actuators": [
+                {
+                  "angle": -0.592916140332818,
+                  "applied_torque": -11046.8105042949,
+                  "error": -0.057083859667182,
+                  "gravity_feedforward_torque": -10198.0070800781,
+                  "max_torque": 24000.0,
+                  "name": "boom",
+                  "power_limited": false,
+                  "relative_angular_velocity": 0.0296065331203863,
+                  "saturated": false,
+                  "stalled": false,
+                  "target": -0.65
+                },
+                {
+                  "angle": 1.36782151460648,
+                  "applied_torque": -3569.31159206329,
+                  "error": -0.0678215146064758,
+                  "gravity_feedforward_torque": -3129.9306640625,
+                  "max_torque": 24000.0,
+                  "name": "stick",
+                  "power_limited": false,
+                  "relative_angular_velocity": 0.0777750834822655,
+                  "saturated": false,
+                  "stalled": false,
+                  "target": 1.3
+                },
+                {
+                  "angle": -0.411707162857056,
+                  "applied_torque": -348.442788730162,
+                  "error": -0.0382928371429443,
+                  "gravity_feedforward_torque": -287.499053955078,
+                  "max_torque": 24000.0,
+                  "name": "bucket",
+                  "power_limited": false,
+                  "relative_angular_velocity": 0.0422928705811501,
+                  "saturated": false,
+                  "stalled": false,
+                  "target": -0.45
+                }
+              ],
+              "body_count": 5,
+              "bucket_cells": 0,
+              "bucket_id": 1,
+              "bucket_mass_estimate": 0.0,
+              "bucket_mass_units": "native density-model mass; not SI",
+              "configured": true,
+              "excavation": {
+                "accepted_receipts": 0,
+                "accounting_difference": 0,
+                "accounting_verified": true,
+                "active": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "cargo": {
+                  "authority": "native MechanicalTerrain; copied observation only",
+                  "bucket_id": 1,
+                  "by_material": {},
+                  "carried_density": 0,
+                  "carried_mass": 0.0,
+                  "count": 0,
+                  "native_last_request_id": 0,
+                  "ok": true,
+                  "temperature_max": 0,
+                  "temperature_min": 0,
+                  "thermal_semantics": "raw stored temperature; chemistry paused in native cargo",
+                  "tuples": {}
+                },
+                "carried": 0,
+                "contact_radius": 6,
+                "deposited": 0,
+                "fault": "",
+                "initial_carried": 0,
+                "last_native_tick": 180,
+                "last_request_id": 0,
+                "maximum_commands_per_grade_pass": 4,
+                "pushed": 0,
+                "reason": "grade_configured",
+                "refused_receipts": 0,
+                "removed": 0,
+                "soil_owner": "native existing terrain contract; no new soil law",
+                "unsupported": 0,
+                "version": 1
+              },
+              "fault": "",
+              "force_units": "model mass * cells / second squared",
+              "grade_enabled": false,
+              "grapple_anchor_error_cells": -1.0,
+              "grapple_attached": false,
+              "hook_rating": {
+                "max_mass": 48.0,
+                "reason": "not_attached"
+              },
+              "joint_count": 7,
+              "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+              "kind": "excavator",
+              "last_material_receipt": {},
+              "operation": {
+                "axes": [
+                  "Boom",
+                  "Stick",
+                  "Bucket"
+                ],
+                "focus": "(136.0441, 345.5785)",
+                "grade": false,
+                "hook_max_mass": 48.0,
+                "kind": "excavator",
+                "max_actuator_power": 345600.0,
+                "native_cargo": true,
+                "power_units": "model energy / second; not SI",
+                "primary": "Collect",
+                "secondary": "Deposit",
+                "supports": true
+              },
+              "outrigger_mount_outset": 8.0,
+              "outriggers": [
+                {
+                  "applied_force": 617.594515617208,
+                  "contact_count": 2,
+                  "extension": 13.0827388763428,
+                  "foot_position": "(50.25436, 357.0157)",
+                  "mount": "(50.49109, 343.9351)",
+                  "target": 14.0
+                },
+                {
+                  "applied_force": 1349.71037481278,
+                  "contact_count": 2,
+                  "extension": 11.939305305481,
+                  "foot_position": "(114.2644, 357.0319)",
+                  "mount": "(114.4806, 345.0946)",
+                  "target": 14.0
+                }
+              ],
+              "outriggers_deployed": true,
+              "pending_material_requests": 0,
+              "recovery": {
+                "admitted_dynamic_targets": 0,
+                "extra_bodies": 0,
+                "extra_constraints": 0,
+                "fault": "",
+                "limits": {
+                  "break_force": 18000.0,
+                  "damping": 8.0,
+                  "max_force": 12000.0,
+                  "max_motor_power": 60000.0,
+                  "overload_steps": 3,
+                  "reel_speed": 16.0,
+                  "stiffness": 45.0,
+                  "version": 1
+                },
+                "line_points": 0,
+                "representation": "direct",
+                "step": {},
+                "version": 1,
+                "world_generation": 3
+              },
+              "tether": {
+                "active": false,
+                "reason": "world_replaced"
+              },
+              "version": 1
+            },
+            "kind": "excavator",
+            "native_generation": 3,
+            "telemetry": {
+              "capacity": 4096,
+              "contact_scope": "sum of per-body reported contacts, capped by each body's contact monitor",
+              "invalid_samples": 0,
+              "max_bodies": 6,
+              "max_joints": 7,
+              "max_reported_contacts": 5,
+              "physics_p50_ms": 0.102,
+              "physics_p95_ms": 0.207,
+              "physics_p99_ms": 0.37,
+              "samples": 180,
+              "sleep_transitions": 0,
+              "step_p50_ms": 1.599,
+              "step_p95_ms": 2.211,
+              "step_p99_ms": 3.775,
+              "timing_scope": "current process and retained sample window; no physical-owner qualification",
+              "total_steps": 180,
+              "wake_transitions": 0
+            },
+            "tick": 240
+          },
+          {
+            "equipment": {
+              "actuator_work": {
+                "energy_budget": 1920.0,
+                "kinetic_work": 11.024815269703,
+                "max_power": 115200.0,
+                "positive_work_bound": 12.0749048407242,
+                "power_limited": false,
+                "scale": 1.0,
+                "scope": "rotary impulses before solver; support, winch and terrain work separate"
+              },
+              "actuators": [
+                {
+                  "angle": -0.0120797902345657,
+                  "applied_torque": -1199.50455711453,
+                  "error": 0.0120797902345657,
+                  "gravity_feedforward_torque": -1199.95483398438,
+                  "max_torque": 24000.0,
+                  "name": "blade",
+                  "power_limited": false,
+                  "relative_angular_velocity": 3.28699707097257e-06,
+                  "saturated": false,
+                  "stalled": false,
+                  "target": 0.0
+                }
+              ],
+              "body_count": 1,
+              "bucket_cells": 0,
+              "bucket_id": 1,
+              "bucket_mass_estimate": 0.0,
+              "bucket_mass_units": "native density-model mass; not SI",
+              "configured": true,
+              "excavation": {
+                "accepted_receipts": 0,
+                "accounting_difference": 0,
+                "accounting_verified": true,
+                "active": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "cargo": {
+                  "authority": "native MechanicalTerrain; copied observation only",
+                  "bucket_id": 1,
+                  "by_material": {},
+                  "carried_density": 0,
+                  "carried_mass": 0.0,
+                  "count": 0,
+                  "native_last_request_id": 0,
+                  "ok": true,
+                  "temperature_max": 0,
+                  "temperature_min": 0,
+                  "thermal_semantics": "raw stored temperature; chemistry paused in native cargo",
+                  "tuples": {}
+                },
+                "carried": 0,
+                "contact_radius": 6,
+                "deposited": 0,
+                "fault": "",
+                "initial_carried": 0,
+                "last_native_tick": 180,
+                "last_request_id": 0,
+                "maximum_commands_per_grade_pass": 4,
+                "pushed": 0,
+                "reason": "grade_configured",
+                "refused_receipts": 0,
+                "removed": 0,
+                "soil_owner": "native existing terrain contract; no new soil law",
+                "unsupported": 0,
+                "version": 1
+              },
+              "fault": "",
+              "force_units": "model mass * cells / second squared",
+              "grade_enabled": false,
+              "grapple_anchor_error_cells": -1.0,
+              "grapple_attached": false,
+              "hook_rating": {
+                "max_mass": 48.0,
+                "reason": "not_attached"
+              },
+              "joint_count": 1,
+              "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+              "kind": "blade",
+              "last_material_receipt": {},
+              "operation": {
+                "axes": [
+                  "Blade"
+                ],
+                "focus": "(115.2936, 355.6508)",
+                "grade": true,
+                "hook_max_mass": 48.0,
+                "kind": "blade",
+                "max_actuator_power": 115200.0,
+                "native_cargo": false,
+                "power_units": "model energy / second; not SI",
+                "primary": "Push",
+                "secondary": "Release tether",
+                "supports": false
+              },
+              "outrigger_mount_outset": 8.0,
+              "outriggers": [],
+              "outriggers_deployed": true,
+              "pending_material_requests": 0,
+              "recovery": {
+                "admitted_dynamic_targets": 0,
+                "extra_bodies": 0,
+                "extra_constraints": 0,
+                "fault": "",
+                "limits": {
+                  "break_force": 18000.0,
+                  "damping": 8.0,
+                  "max_force": 12000.0,
+                  "max_motor_power": 60000.0,
+                  "overload_steps": 3,
+                  "reel_speed": 16.0,
+                  "stiffness": 45.0,
+                  "version": 1
+                },
+                "line_points": 0,
+                "representation": "direct",
+                "step": {},
+                "version": 1,
+                "world_generation": 6
+              },
+              "tether": {
+                "active": false,
+                "reason": "world_replaced"
+              },
+              "version": 1
+            },
+            "kind": "bulldozer",
+            "native_generation": 6,
+            "telemetry": {
+              "capacity": 4096,
+              "contact_scope": "sum of per-body reported contacts, capped by each body's contact monitor",
+              "invalid_samples": 0,
+              "max_bodies": 2,
+              "max_joints": 1,
+              "max_reported_contacts": 4,
+              "physics_p50_ms": 0.09,
+              "physics_p95_ms": 0.163,
+              "physics_p99_ms": 0.456,
+              "samples": 180,
+              "sleep_transitions": 0,
+              "step_p50_ms": 1.21,
+              "step_p95_ms": 1.702,
+              "step_p99_ms": 3.462,
+              "timing_scope": "current process and retained sample window; no physical-owner qualification",
+              "total_steps": 180,
+              "wake_transitions": 0
+            },
+            "tick": 240
+          },
+          {
+            "equipment": {
+              "actuator_work": {
+                "energy_budget": 14400.0,
+                "kinetic_work": 240.472958944055,
+                "max_power": 864000.0,
+                "positive_work_bound": 295.846000448462,
+                "power_limited": false,
+                "scale": 1.0,
+                "scope": "rotary impulses before solver; support, winch and terrain work separate"
+              },
+              "actuators": [
+                {
+                  "angle": -0.592012621462345,
+                  "applied_torque": -17285.0784324937,
+                  "error": -0.0579873785376549,
+                  "gravity_feedforward_torque": -15856.4870605469,
+                  "max_torque": 60000.0,
+                  "name": "boom",
+                  "power_limited": false,
+                  "relative_angular_velocity": -0.0102133324835449,
+                  "saturated": false,
+                  "stalled": false,
+                  "target": -0.65
+                },
+                {
+                  "angle": 1.37448179721832,
+                  "applied_torque": -5267.97486065949,
+                  "error": -0.0744817972183227,
+                  "gravity_feedforward_torque": -4545.03039550781,
+                  "max_torque": 60000.0,
+                  "name": "jib",
+                  "power_limited": false,
+                  "relative_angular_velocity": 0.0243148077279329,
+                  "saturated": false,
+                  "stalled": false,
+                  "target": 1.3
+                },
+                {
+                  "angle": -0.392402172088623,
+                  "applied_torque": -452.747953546923,
+                  "error": -0.057597827911377,
+                  "gravity_feedforward_torque": -367.850158691406,
+                  "max_torque": 60000.0,
+                  "name": "hook",
+                  "power_limited": false,
+                  "relative_angular_velocity": 0.0157474437728524,
+                  "saturated": false,
+                  "stalled": false,
+                  "target": -0.45
+                }
+              ],
+              "body_count": 5,
+              "bucket_cells": 0,
+              "bucket_id": 1,
+              "bucket_mass_estimate": 0.0,
+              "bucket_mass_units": "native density-model mass; not SI",
+              "configured": true,
+              "excavation": {
+                "accepted_receipts": 0,
+                "accounting_difference": 0,
+                "accounting_verified": true,
+                "active": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "cargo": {
+                  "authority": "native MechanicalTerrain; copied observation only",
+                  "bucket_id": 1,
+                  "by_material": {},
+                  "carried_density": 0,
+                  "carried_mass": 0.0,
+                  "count": 0,
+                  "native_last_request_id": 0,
+                  "ok": true,
+                  "temperature_max": 0,
+                  "temperature_min": 0,
+                  "thermal_semantics": "raw stored temperature; chemistry paused in native cargo",
+                  "tuples": {}
+                },
+                "carried": 0,
+                "contact_radius": 6,
+                "deposited": 0,
+                "fault": "",
+                "initial_carried": 0,
+                "last_native_tick": 180,
+                "last_request_id": 0,
+                "maximum_commands_per_grade_pass": 4,
+                "pushed": 0,
+                "reason": "grade_configured",
+                "refused_receipts": 0,
+                "removed": 0,
+                "soil_owner": "native existing terrain contract; no new soil law",
+                "unsupported": 0,
+                "version": 1
+              },
+              "fault": "",
+              "force_units": "model mass * cells / second squared",
+              "grade_enabled": false,
+              "grapple_anchor_error_cells": -1.0,
+              "grapple_attached": false,
+              "hook_rating": {
+                "max_mass": 48.0,
+                "reason": "not_attached"
+              },
+              "joint_count": 7,
+              "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+              "kind": "crane",
+              "last_material_receipt": {},
+              "operation": {
+                "axes": [
+                  "Boom",
+                  "Jib",
+                  "Hook"
+                ],
+                "focus": "(144.6149, 344.9719)",
+                "grade": false,
+                "hook_max_mass": 48.0,
+                "kind": "crane",
+                "max_actuator_power": 864000.0,
+                "native_cargo": false,
+                "power_units": "model energy / second; not SI",
+                "primary": "Hook",
+                "secondary": "Release hook",
+                "supports": true
+              },
+              "outrigger_mount_outset": 8.0,
+              "outriggers": [
+                {
+                  "applied_force": 749.357168242821,
+                  "contact_count": 2,
+                  "extension": 13.1626396179199,
+                  "foot_position": "(46.41109, 357.0144)",
+                  "mount": "(46.6331, 343.8537)",
+                  "target": 14.0
+                },
+                {
+                  "applied_force": 1772.71685745756,
+                  "contact_count": 2,
+                  "extension": 11.9637699127197,
+                  "foot_position": "(118.4209, 357.0314)",
+                  "mount": "(118.6228, 345.0694)",
+                  "target": 14.0
+                }
+              ],
+              "outriggers_deployed": true,
+              "pending_material_requests": 0,
+              "recovery": {
+                "admitted_dynamic_targets": 0,
+                "extra_bodies": 0,
+                "extra_constraints": 0,
+                "fault": "",
+                "limits": {
+                  "break_force": 18000.0,
+                  "damping": 8.0,
+                  "max_force": 12000.0,
+                  "max_motor_power": 60000.0,
+                  "overload_steps": 3,
+                  "reel_speed": 16.0,
+                  "stiffness": 45.0,
+                  "version": 1
+                },
+                "line_points": 0,
+                "representation": "direct",
+                "step": {},
+                "version": 1,
+                "world_generation": 9
+              },
+              "tether": {
+                "active": false,
+                "reason": "world_replaced"
+              },
+              "version": 1
+            },
+            "kind": "crane",
+            "native_generation": 9,
+            "telemetry": {
+              "capacity": 4096,
+              "contact_scope": "sum of per-body reported contacts, capped by each body's contact monitor",
+              "invalid_samples": 0,
+              "max_bodies": 6,
+              "max_joints": 7,
+              "max_reported_contacts": 8,
+              "physics_p50_ms": 0.115,
+              "physics_p95_ms": 0.217,
+              "physics_p99_ms": 1.348,
+              "samples": 180,
+              "sleep_transitions": 0,
+              "step_p50_ms": 1.755,
+              "step_p95_ms": 2.76,
+              "step_p99_ms": 4.385,
+              "timing_scope": "current process and retained sample window; no physical-owner qualification",
+              "total_steps": 180,
+              "wake_transitions": 0
+            },
+            "tick": 240
+          },
+          {
+            "equipment": {
+              "actuator_work": {
+                "energy_budget": 1920.0,
+                "kinetic_work": 0.0,
+                "max_power": 115200.0,
+                "positive_work_bound": 0.0,
+                "power_limited": false,
+                "scale": 1.0,
+                "scope": "rotary impulses before solver; support, winch and terrain work separate"
+              },
+              "actuators": [],
+              "body_count": 0,
+              "bucket_cells": 0,
+              "bucket_id": 1,
+              "bucket_mass_estimate": 0.0,
+              "bucket_mass_units": "native density-model mass; not SI",
+              "configured": true,
+              "excavation": {
+                "accepted_receipts": 0,
+                "accounting_difference": 0,
+                "accounting_verified": true,
+                "active": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "cargo": {
+                  "authority": "native MechanicalTerrain; copied observation only",
+                  "bucket_id": 1,
+                  "by_material": {},
+                  "carried_density": 0,
+                  "carried_mass": 0.0,
+                  "count": 0,
+                  "native_last_request_id": 0,
+                  "ok": true,
+                  "temperature_max": 0,
+                  "temperature_min": 0,
+                  "thermal_semantics": "raw stored temperature; chemistry paused in native cargo",
+                  "tuples": {}
+                },
+                "carried": 0,
+                "contact_radius": 6,
+                "deposited": 0,
+                "fault": "",
+                "initial_carried": 0,
+                "last_native_tick": 180,
+                "last_request_id": 0,
+                "maximum_commands_per_grade_pass": 4,
+                "pushed": 0,
+                "reason": "grade_configured",
+                "refused_receipts": 0,
+                "removed": 0,
+                "soil_owner": "native existing terrain contract; no new soil law",
+                "unsupported": 0,
+                "version": 1
+              },
+              "fault": "",
+              "force_units": "model mass * cells / second squared",
+              "grade_enabled": false,
+              "grapple_anchor_error_cells": -1.0,
+              "grapple_attached": false,
+              "hook_rating": {
+                "max_mass": 48.0,
+                "reason": "not_attached"
+              },
+              "joint_count": 0,
+              "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+              "kind": "none",
+              "last_material_receipt": {},
+              "operation": {
+                "axes": [],
+                "focus": "(97.2, 340.7728)",
+                "grade": false,
+                "hook_max_mass": 48.0,
+                "kind": "none",
+                "max_actuator_power": 115200.0,
+                "native_cargo": false,
+                "power_units": "model energy / second; not SI",
+                "primary": "Winch",
+                "secondary": "Release tether",
+                "supports": false
+              },
+              "outrigger_mount_outset": 8.0,
+              "outriggers": [],
+              "outriggers_deployed": true,
+              "pending_material_requests": 0,
+              "recovery": {
+                "admitted_dynamic_targets": 0,
+                "extra_bodies": 0,
+                "extra_constraints": 0,
+                "fault": "",
+                "limits": {
+                  "break_force": 18000.0,
+                  "damping": 8.0,
+                  "max_force": 12000.0,
+                  "max_motor_power": 60000.0,
+                  "overload_steps": 3,
+                  "reel_speed": 16.0,
+                  "stiffness": 45.0,
+                  "version": 1
+                },
+                "line_points": 0,
+                "representation": "direct",
+                "step": {},
+                "version": 1,
+                "world_generation": 12
+              },
+              "tether": {
+                "active": false,
+                "reason": "world_replaced"
+              },
+              "version": 1
+            },
+            "kind": "recovery",
+            "native_generation": 12,
+            "telemetry": {
+              "capacity": 4096,
+              "contact_scope": "sum of per-body reported contacts, capped by each body's contact monitor",
+              "invalid_samples": 0,
+              "max_bodies": 1,
+              "max_joints": 0,
+              "max_reported_contacts": 0,
+              "physics_p50_ms": 0.076,
+              "physics_p95_ms": 0.148,
+              "physics_p99_ms": 0.565,
+              "samples": 180,
+              "sleep_transitions": 0,
+              "step_p50_ms": 0.968,
+              "step_p95_ms": 1.391,
+              "step_p99_ms": 2.141,
+              "timing_scope": "current process and retained sample window; no physical-owner qualification",
+              "total_steps": 180,
+              "wake_transitions": 0
+            },
+            "tick": 240
+          }
+        ],
+        "semantic_ticks": 960,
+        "wall_ms": 2430.566,
+        "winch_ownership": {
+          "overflow": {
+            "case": "full_fleet_target_refresh_refusal",
+            "eligible_before_cap": 34,
+            "fleet": 4,
+            "loose_objects": 16,
+            "native_ticks": 9,
+            "other_owner_hook_retained": true,
+            "post_refresh_admissions": 0,
+            "post_refresh_tension": 0.0,
+            "previous_admissions": 4,
+            "previous_peak_tension": 33.3181524719123,
+            "reason": "target_refresh_refused",
+            "registered_bodies": 41,
+            "released_ballast": 16,
+            "target_cap": 32
+          },
+          "serialized_claim": {
+            "case": "earlier_hook_claim_revokes_later_winch",
+            "claiming_member": 0,
+            "fleet": 2,
+            "native_ticks": 9,
+            "other_owner_hook_retained": true,
+            "post_claim_tension": 0.0,
+            "previous_peak_tension": 33.3181524719123,
+            "reason": "target_admission_withdrawn",
+            "winching_member": 1
+          }
+        }
+      }
+    }
+  ],
+  "documentation": {
+    "baseline": {
+      "status": "failed",
+      "documents": 216,
+      "navigation_link_documents": 8,
+      "canonical_claims": 374,
+      "local_links": 4838,
+      "heading_anchors": 834,
+      "questions": 33,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    },
+    "changed": {
+      "status": "failed",
+      "documents": 216,
+      "navigation_link_documents": 8,
+      "canonical_claims": 374,
+      "local_links": 4840,
+      "heading_anchors": 834,
+      "questions": 33,
+      "errors": [
+        "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+        "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+        "Q28: missing expected-fact source ../../tools/dev.py",
+        "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+        "Q29: missing expected-fact source ../../tools/dev.py",
+        "Q30: missing expected-fact source ../../validation/browser-results.json"
+      ],
+      "warnings": [],
+      "limitations": [
+        "Does not verify source semantics or runtime claims",
+        "Does not fetch external URLs",
+        "Does not rewrite or reattest historical audits",
+        "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+      ]
+    }
+  },
+  "limitations": [
+    "Source-native library borrowed from exact preflight build; final integrated candidate requires its own source-bound campaign.",
+    "First power specimen failed its limit-engagement assertion because the 2000-unit budget was not saturated; reduced authored test rating to200 while preserving all assertions.",
+    "Final equipment fixture and runtime suite include the final refusal propagation; earlier custody run precedes this narrow refusal-only addition.",
+    "No Windows or owner physical acceptance; hosted Linux mechanisms only."
+  ]
+}

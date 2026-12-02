@@ -28,6 +28,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 
 func _finish_material_receipts() -> bool:
 	for member: Dictionary in fleet:
+		if not str(member.equipment.fault).is_empty(): return false
 		if not member.equipment.finish_material_observation(): return false
 	return true
 
