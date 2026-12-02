@@ -70,3 +70,22 @@ translation, requires zero physical impulse and unchanged free motion through
 the one-way face, and requires exact agreement with canonical authored or solid
 trajectories. Original refused reports and their raw observations remain retained.
 No failed predecessor result has been relabeled as a pass.
+
+## Owned process completion
+
+The numerical campaign above originally established parent exit. Successor
+`93e7b2fa0db2ab1de2a86c8564b989ebf6b21ed4` reruns the complete four-process
+differential under the existing process owner. On Windows it assigns a suspended
+child to a Job before allowing execution, including the console launcher's GUI
+descendant; on Linux it uses a scoped subreaper. A timeout, forced descendant
+retirement or uncertain teardown cannot pass. All four local successor trees
+retired naturally, with unchanged numerical results.
+
+Actual process controls at `47d6113200b920e15b96555c6c3a2ddba8f901c5` also pass:
+a natural exit is accepted; a timed-out parent and its child are refused and
+retired; a zero-exit parent leaving a child is refused and retired. An unrelated
+sentinel remains alive throughout and is retired only by its own caller. These
+controls run on both hosted desktop platforms before the numerical gate. The
+local receipts are retained in `docs/audits/rapier-completion-003/one-way-owned-execution.tar.gz`,
+with an adjacent complete hash manifest. The earlier parent-only campaign remains
+separate evidence; it is not relabeled as full descendant-retirement proof.
