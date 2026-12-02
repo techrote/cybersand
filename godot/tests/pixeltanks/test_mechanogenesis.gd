@@ -148,7 +148,8 @@ func _run() -> void:
 				_check(not runtime.restore_state(broken) and runtime.world==prior_world,"wrong soil companion retains running World")
 		var saved: Dictionary = Persistence.save(runtime,"user://machinery-tests/mechanogenesis.pxt")
 		var reopened: Dictionary = Persistence.restore(runtime,"user://machinery-tests/mechanogenesis.pxt") if saved.get("ok",false) else {}
-		_check(bool(saved.get("ok",false)) and bool(reopened.get("ok",false)),"loaded physical continuation reopens")
+		_check(bool(saved.get("ok",false)) and bool(reopened.get("ok",false)),
+			"loaded physical continuation reopens: "+str(saved.get("reason",reopened.get("reason","admitted"))))
 		healthy = healthy and bool(reopened.get("ok",false))
 		if healthy:
 			var reopened_state: Dictionary = runtime.capture_state()

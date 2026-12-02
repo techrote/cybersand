@@ -276,6 +276,9 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 			_fail(str(crawler.fault))
 			return observation()
 		_advance_equipment(apparatus,controls,DT)
+		if not str(apparatus.fault).is_empty():
+			_fail(str(apparatus.fault))
+			return observation()
 		attached = apparatus.bodies()
 		attached.append_array(apparatus.attached_payload_bodies())
 		crawler.register_equipment_bodies(attached)
@@ -717,7 +720,6 @@ func restore_state(state: Dictionary) -> bool:
 		admitted = bool(candidate.world.mechanical_terrain_snapshot(saved_extent-Vector2i.ONE,Vector2i.ONE).get("ok",false)) \
 			and not bool(candidate.world.mechanical_terrain_snapshot(Vector2i(saved_extent.x,0),Vector2i.ONE).get("ok",false)) \
 			and not bool(candidate.world.mechanical_terrain_snapshot(Vector2i(0,saved_extent.y),Vector2i.ONE).get("ok",false))
-	if admitted: admitted = candidate.world.mechanical_refresh_coupling()
 	if admitted: admitted = candidate.world.mechanical_restore_cargo(state.get("cargo",{}))
 	if admitted and raycast:
 		stage = "paired native soil continuation"
