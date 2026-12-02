@@ -1,0 +1,83 @@
+name: Rapier state continuity source-bound laboratory
+
+on:
+  push:
+    branches: [research/rapier-state-continuity-001]
+    paths:
+      - 'godot/tools/rapier_continuity/**'
+      - 'godot/rapier_state_continuity_lab.tscn'
+      - 'tools/rapier_continuity/**'
+      - 'research/rapier-state-continuity-001/**'
+      - '.github/workflows/rapier-state-continuity-001.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapier-state-continuity-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize pinned Linux runtime
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/check_ci_provider_policy.py
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-continuity-lfs --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 --output "$RUNNER_TEMP/rapier-continuity-godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+      - name: Execute source-bound continuation laboratory
+        timeout-minutes: 25
+        shell: bash
+        run: python tools/rapier_continuity/run_campaign.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/rapier-continuity-godot.zip" --out build/rapier-continuity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-continuity-linux-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/rapier-continuity*/
+          if-no-files-found: error
+          retention-days: 90
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize pinned Windows runtime
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/ci/materialize_lfs.py --expected-source "$env:GITHUB_SHA" --output build/rapier-continuity-lfs --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          curl.exe --fail --location --retry 3 --connect-timeout 60 --max-time 600 --output "$env:RUNNER_TEMP/rapier-continuity-godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Execute source-bound continuation laboratory
+        timeout-minutes: 25
+        shell: pwsh
+        run: |
+          python tools/rapier_continuity/run_campaign.py --expected-source "$env:GITHUB_SHA" --godot-archive "$env:RUNNER_TEMP/rapier-continuity-godot.zip" --out build/rapier-continuity
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-continuity-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/rapier-continuity*/
+          if-no-files-found: error
+          retention-days: 90

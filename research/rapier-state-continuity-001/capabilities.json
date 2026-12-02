@@ -1,0 +1,212 @@
+{
+  "schema": "experimental-state-capability-inventory-1",
+  "base": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+  "backend": "repaired Godot Rapier 0.35.2 / Rapier2D 0.35.1",
+  "status": "implemented_source_not_engine_qualified",
+  "fields": [
+    {
+      "field": "stable logical ID",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "rectangle/compound local geometry",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "geometry revision",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "static/rigid mode",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "pose",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "linear/angular velocity",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "explicit mass/inertia/center of mass",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "damping",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "friction/restitution",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "gravity scale",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "collision layers/masks",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "CCD mode",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "sleep eligibility and disposition",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "authored local pin anchors",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "pin collision exclusion",
+      "authority": "application",
+      "implementation": "isolated candidate",
+      "qualification": "pending real engine"
+    },
+    {
+      "field": "contact manifolds",
+      "authority": "backend-derived",
+      "implementation": "not serialized",
+      "qualification": "not exact continuation"
+    },
+    {
+      "field": "warm starts",
+      "authority": "backend-derived",
+      "implementation": "not serialized",
+      "qualification": "not exact continuation"
+    },
+    {
+      "field": "islands",
+      "authority": "backend-derived",
+      "implementation": "not serialized",
+      "qualification": "not exact continuation"
+    },
+    {
+      "field": "broadphase",
+      "authority": "backend-derived",
+      "implementation": "not serialized",
+      "qualification": "not exact continuation"
+    },
+    {
+      "field": "backend RIDs",
+      "authority": "backend-derived",
+      "implementation": "not serialized",
+      "qualification": "not exact continuation"
+    },
+    {
+      "field": "solver impulses",
+      "authority": "backend-derived",
+      "implementation": "not serialized",
+      "qualification": "not exact continuation"
+    },
+    {
+      "field": "worker queues",
+      "authority": "backend-derived",
+      "implementation": "not serialized",
+      "qualification": "not exact continuation"
+    },
+    {
+      "field": "native tick / physical step / publication frontier",
+      "authority": "existing owner",
+      "implementation": "caller-attested refusal-only seam",
+      "qualification": "host instrumentation required"
+    },
+    {
+      "field": "pending response / commands / terrain / geometry / query / replacement",
+      "authority": "existing owner",
+      "implementation": "caller-attested refusal-only seam",
+      "qualification": "host instrumentation required"
+    },
+    {
+      "field": "material custody",
+      "authority": "native / coherent object owner",
+      "implementation": "representative exclusive-unit ledger",
+      "qualification": "not native World readback"
+    },
+    {
+      "field": "collision exceptions beyond pins",
+      "authority": "application or backend",
+      "implementation": "unsupported or not measured",
+      "qualification": "refuse or defer"
+    },
+    {
+      "field": "spring/slider/motor/limit state",
+      "authority": "application or backend",
+      "implementation": "unsupported or not measured",
+      "qualification": "refuse or defer"
+    },
+    {
+      "field": "arbitrary gravity/area configuration",
+      "authority": "application or backend",
+      "implementation": "unsupported or not measured",
+      "qualification": "refuse or defer"
+    },
+    {
+      "field": "shape types beyond rectangle compounds",
+      "authority": "application or backend",
+      "implementation": "unsupported or not measured",
+      "qualification": "refuse or defer"
+    },
+    {
+      "field": "custom shapes",
+      "authority": "application or backend",
+      "implementation": "unsupported or not measured",
+      "qualification": "refuse or defer"
+    },
+    {
+      "field": "external forces and impulses",
+      "authority": "application or backend",
+      "implementation": "unsupported or not measured",
+      "qualification": "refuse or defer"
+    },
+    {
+      "field": "actual native terrain / thermal state",
+      "authority": "application or backend",
+      "implementation": "unsupported or not measured",
+      "qualification": "refuse or defer"
+    },
+    {
+      "field": "cross-restart serialization",
+      "authority": "application or backend",
+      "implementation": "unsupported or not measured",
+      "qualification": "refuse or defer"
+    },
+    {
+      "field": "backend resource leak accounting",
+      "authority": "application or backend",
+      "implementation": "unsupported or not measured",
+      "qualification": "refuse or defer"
+    }
+  ]
+}
