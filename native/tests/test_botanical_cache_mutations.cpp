@@ -37,8 +37,10 @@ void census(const TickStats& stats) {
 WorldConfig configuration(int chunk_size, unsigned workers, bool serial = false) {
     WorldConfig value;
     value.chunk_size = chunk_size;
-    value.activity_block_size = 16;
-    value.scheduling_core_size = 16;
+    // The 18/6 geometry intentionally does not align to an eight-cell cache
+    // byte. One worker may pack it; multiple workers must use literal bytes.
+    value.activity_block_size = chunk_size == 18 ? 6 : 16;
+    value.scheduling_core_size = value.activity_block_size;
     value.sleep_after_quiet_ticks = 16;
     value.worker_threads = workers;
     value.parallel_job_threshold = 1;
@@ -64,14 +66,19 @@ void fixture(World& world) {
     rectangle(world, 95, -32, 1, 96, Material::Wall);
     // Explicit unfunded structure at signed chunk/core seams; no random seed
     // recipe is needed to establish supported no-op tissue.
-    for (int x : {-65, -64, -49, -48, -33, -32, -17, -16, -1, 0, 15, 16, 31, 32, 47, 48, 63, 64}) {
+    const auto structure = [&](int x) {
         world.set(x, 33, Material::Wall);
         require(world.set_cell_state(x, 32, Material::BroadOak, 0,
                     mf::encode(mf::Role::Anchor, 1, 0)), "anchor admission");
         for (int y = 31; y >= 20; --y)
             require(world.set_cell_state(x, y, Material::BroadOak, 0,
                         mf::encode(mf::Role::Stem, 4, 0)), "stem admission");
-    }
+    };
+    for (int x : {-65, -64, -49, -48, -33, -32, -17, -16, -1, 0, 15, 16, 31, 32, 47, 48, 63, 64})
+        structure(x);
+    if (world.config().chunk_size == 18)
+        for (int x : {-73, -72, -55, -54, -37, -36, -19, -18, 17, 18, 35, 36, 53, 54, 71, 72})
+            structure(x);
     // Keep neighbouring work alive while supported no-op flora is cached.
     rectangle(world, -80, 44, 160, 8, Material::PackedEarth);
     for (int x = -80; x < 80; x += 16) world.set(x, 43, Material::MycoNetwork);
@@ -219,7 +226,7 @@ void installation_and_retirement() {
 
 int main() {
     try {
-        for (const int chunk : {32, 48, 128}) {
+        for (const int chunk : {18, 32, 48, 128}) {
             const auto one = mutations(chunk, 1, false);
             for (const unsigned workers : {2U, 4U, 6U})
                 require(mutations(chunk, workers, false) == one,

@@ -25,15 +25,19 @@ ALLOWED_PATHS = frozenset((
     "native/include/cybersand/megaflora_fungal.hpp",
     "native/include/cybersand/megaflora_work_census.hpp",
     "native/include/cybersand/native_work_profile.hpp",
+    "native/include/cybersand/botanical_noop_cache.hpp",
 ))
 ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
-                         "native/include/cybersand/native_work_profile.hpp"))
+                         "native/include/cybersand/native_work_profile.hpp",
+                         "native/include/cybersand/botanical_noop_cache.hpp"))
 # The cumulative programme continues the reviewed chain; it does not reopen
 # the old descriptor, species, Wave, or carrier contracts. New computation
 # paths still require a deliberate, separately reviewed scope change here.
 MISSION_PATHS = {
-    MISSION: ALLOWED_PATHS,
-    CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp")),
+    MISSION: ALLOWED_PATHS - {"native/include/cybersand/botanical_noop_cache.hpp"},
+    CONVERGENCE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
+                                  "native/src/world_megaflora.inc",
+                                  "native/include/cybersand/botanical_noop_cache.hpp")),
 }
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
@@ -83,6 +87,12 @@ TRANSITIONS: tuple[dict, ...] = (
     {'path': 'native/include/cybersand/world.hpp', 'source_commit': '6e4b6d7560f1cb7c8ed12b6de5558b8530e08cab', 'from_lf_sha256': '6d7f8aca6158c98cc84355309dcf4dc770764ca89421ee44cfebf9e818a4c6a0', 'to_lf_sha256': '226c5c329c49fc3c11c29cc3136998e78484c5530d18382a4419b7c0282bf3ba', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
     {'path': 'native/src/world.cpp', 'source_commit': '0da79b4716889bd4916ddf0c59b30c9d6f646a30', 'from_lf_sha256': 'b43fef382efd9a167336b853cdb821f1edc07ee2cc29aacf5516811351bdabc6', 'to_lf_sha256': '976d7f776f773c3059866b754f6048bd346e2cfc75355be05131daa3ae93b6a5', 'record': 'docs/audits/material-renaissance-convergence-002/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
     {'path': 'native/include/cybersand/world.hpp', 'source_commit': '0da79b4716889bd4916ddf0c59b30c9d6f646a30', 'from_lf_sha256': '226c5c329c49fc3c11c29cc3136998e78484c5530d18382a4419b7c0282bf3ba', 'to_lf_sha256': '579c341dc5b996eb638b63bf14b62327705623d50f7a5dee8665ab37fa7e8b14', 'record': 'docs/audits/material-renaissance-convergence-002/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
+    {'path': 'native/include/cybersand/botanical_noop_cache.hpp', 'source_commit': 'ec22e4db8f91354c8b65bee7975c1dd0246e5414', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': '4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939', 'record': 'docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
+    {'path': 'native/src/world.cpp', 'source_commit': 'ec22e4db8f91354c8b65bee7975c1dd0246e5414', 'from_lf_sha256': '976d7f776f773c3059866b754f6048bd346e2cfc75355be05131daa3ae93b6a5', 'to_lf_sha256': '8061280136ee99db6a61abfa0ac23f5727542675099fd8fc9c459fe554587296', 'record': 'docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
+    {'path': 'native/src/world.cpp', 'source_commit': '165e3cca1c7e7319f4c4e714b8931407c964e690', 'from_lf_sha256': '8061280136ee99db6a61abfa0ac23f5727542675099fd8fc9c459fe554587296', 'to_lf_sha256': 'd617add8f3912352b3cd7d0a16b7d22b0f9105347d558630cf9b87142091572c', 'record': 'docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
+    {'path': 'native/include/cybersand/world.hpp', 'source_commit': 'd504f3811456e3748bf76a4e4f85edca7b32de17', 'from_lf_sha256': '579c341dc5b996eb638b63bf14b62327705623d50f7a5dee8665ab37fa7e8b14', 'to_lf_sha256': '6665dce0f5fbf6f5e5ab592cce6f47857ff37b5706446a7a3116c66a599b80be', 'record': 'docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
+    {'path': 'native/src/world.cpp', 'source_commit': 'd504f3811456e3748bf76a4e4f85edca7b32de17', 'from_lf_sha256': 'd617add8f3912352b3cd7d0a16b7d22b0f9105347d558630cf9b87142091572c', 'to_lf_sha256': '23923b61749a263be5d3b55be7e5528299e8a80d901a3afa624138ecf7ba3bdd', 'record': 'docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
+    {'path': 'native/src/world_megaflora.inc', 'source_commit': 'd504f3811456e3748bf76a4e4f85edca7b32de17', 'from_lf_sha256': '5aaf395caaf9e5c1b68074bec93f132a0b603116ff10d24d0eb921e43cb98f82', 'to_lf_sha256': 'e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12', 'record': 'docs/audits/material-renaissance-convergence-002/compact-frontier-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-CONVERGENCE-002'},
 )
 
 
