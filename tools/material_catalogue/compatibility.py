@@ -644,6 +644,17 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
     "issue": 797, "pr": 850},)
 
 
+# OBJECTSHARD-M4-ADMISSION-CLOSURE-001: the native Lava kernel records only
+# its already-selected ignition opportunity for an installed mutable owner.
+# The original catalogue lock and every prior reviewed edge remain unchanged.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "3a0042d9022424880e1d15d30dfb8cda91696cd089cbfe48c90e2d3454cb571a",
+    "to_lf_sha256": "e1fb45acdacad861800e66efb2b37a6a10396823c99ad23fe80d5e13716938bf",
+    "source_commit": "779d064f3987b1d8fc76f167002e00994d16462b",
+    "record": "docs/audits/objectshard-m4-admission-closure-001/MATERIAL-SOURCE-TRANSITION.md",
+    "issue": 840, "pr": 851},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 
