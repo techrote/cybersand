@@ -196,6 +196,10 @@ private:
 
     struct BodyObservation {
         Vector2 impulse{};
+        // Angular impulse about this occupancy proxy's sampled world centre,
+        // in linear-impulse units times one native cell. Workbench combines
+        // it with the proxy-to-coherent-COM moment exactly once.
+        double impulse_moment = 0.0;
         Vector2 bearing{};
         Vector2 correction{};
         std::uint64_t contacts = 0;
@@ -447,7 +451,7 @@ private:
                                                 std::int32_t target_x,
                                                 std::int32_t target_y,
                                                 std::uint16_t source_body_id) const;
-    void record_impulse(std::uint16_t body_id, Vector2 impulse);
+    void record_impulse_at(std::uint16_t body_id, Vector2 impulse, Vector2 world_point);
     [[nodiscard]] static std::int32_t symmetric_probe_offset(std::int32_t index);
     [[nodiscard]] bool in_bounds(std::int64_t x, std::int64_t y) const;
 };

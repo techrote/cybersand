@@ -844,7 +844,8 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
         ++observation.displaced;
         const auto impulse = -outward * displacement_gain_ * density_scale(material) * push;
         if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
-        record_impulse(body_id, impulse);
+        record_impulse_at(body_id, impulse,
+            {static_cast<real_t>(x + 0.5), static_cast<real_t>(y + 0.5)});
         ++revision_;
         return;
     }
@@ -854,14 +855,16 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
         const auto impulse = -outward * displacement_gain_ * push;
         if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
         if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material))
-            record_impulse(body_id, impulse);
+            record_impulse_at(body_id, impulse,
+                {static_cast<real_t>(x + 0.5), static_cast<real_t>(y + 0.5)});
         return;
     }
     ++observation.displaced;
     const auto impulse = -outward * displacement_gain_ * density_scale(material) * push;
     if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
     if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material))
-        record_impulse(body_id, impulse);
+        record_impulse_at(body_id, impulse,
+            {static_cast<real_t>(x + 0.5), static_cast<real_t>(y + 0.5)});
     ++revision_;
 }
 
@@ -986,7 +989,11 @@ void CyberNativeCellWorld::accumulate_boundary_pressure() {
                 ++diagnostic.faces[face * cybersand::kMaterialDefinitions.size() +
                                    static_cast<std::size_t>(material)];
             }
-            record_impulse(body_id, impulse);
+            // Reaction acts at the shared material/body cell face. Points are
+            // absolute native-cell coordinates, not a rotated local offset.
+            record_impulse_at(body_id, impulse,
+                {static_cast<real_t>(x + 0.5 + 0.5 * direction.x),
+                 static_cast<real_t>(y + 0.5 + 0.5 * direction.y)});
         }
     }
 }
@@ -1042,18 +1049,34 @@ void CyberNativeCellWorld::accumulate_granular_bearing() {
     }
 }
 
-void CyberNativeCellWorld::record_impulse(std::uint16_t body_id, Vector2 impulse) {
+void CyberNativeCellWorld::record_impulse_at(std::uint16_t body_id, Vector2 impulse,
+                                            Vector2 world_point) {
     if (body_id == 0U || body_id >= observations_.size()) return;
+    auto& observation = observations_[body_id];
+    // Legacy rectangular-demo wire values remain linear-only. The authored
+    // Workbench response carries the full supported displacement/pressure
+    // wrench about the sampled coherent COM. No material state is changed.
+    double moment = observation.impulse_moment;
+    if (workbench_) {
+        const auto lever = world_point - current_bodies_[body_id].center;
+        moment += static_cast<double>(lever.x) * impulse.y -
+                  static_cast<double>(lever.y) * impulse.x;
+    }
     if (workbench_ && workbench_->sample.owners[workbench_->sample.owner_of[body_id]].count > 1) {
-        observations_[body_id].impulse += impulse; // cap once across this owner's hull.
+        observation.impulse += impulse; // cap once across this owner's hull.
+        observation.impulse_moment = moment;
         return;
     }
-    auto combined = observations_[body_id].impulse + impulse;
+    auto combined = observation.impulse + impulse;
     if (combined.length() > impulse_cap_) {
         if (body_diagnostics_) ++(*body_diagnostics_)[body_id].intermediate_caps;
+        // The existing intermediate cap scales the entire accumulated wrench,
+        // never its linear part alone. Final coherent-body limits apply below.
+        moment *= impulse_cap_ / combined.length();
         combined = combined.normalized() * impulse_cap_;
     }
-    observations_[body_id].impulse = combined;
+    observation.impulse = combined;
+    observation.impulse_moment = moment;
 }
 
 PackedFloat32Array CyberNativeCellWorld::rigid_body_results() const try {

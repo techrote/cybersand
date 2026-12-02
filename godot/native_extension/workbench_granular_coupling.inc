@@ -287,7 +287,11 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
                                obs.impulse.y+(static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy)*gain};
         legacy=legacy+contributing;
         legacy_cost+=length(contributing);
-        if (owner.count>1) legacy_moment+=cybersand::gcr::cross({b.center.x-body.com.x,b.center.y-body.com.y},contributing);
+        // Point-aware displacement/pressure is already measured about this
+        // proxy centre. Rebase once to the coherent body's sampled COM. Other
+        // legacy aggregate contacts still have only the proxy-centre witness.
+        legacy_moment+=obs.impulse_moment+
+            cybersand::gcr::cross({b.center.x-body.com.x,b.center.y-body.com.y},contributing);
         if (!add_checked(gx_sum,gx) || !add_checked(gy_sum,gy) ||
             !add_checked(ax_sum,ax) || !add_checked(ay_sum,ay) ||
             !add_checked(event_moment,world_->transient_granular_moment2(proxy)) ||
@@ -308,7 +312,11 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     radius+=2.;
     correction=correction*(1./area);
     if (length(correction)>.5) correction=correction*(.5/length(correction));
-    const double legacy_scale=legacy_cost>impulse_cap_ ? impulse_cap_/legacy_cost : 1.;
+    // Bound angular as well as linear delivery, including an opposing-force
+    // couple with little or no resultant force. This retains the existing
+    // linear cap and hull radius while scaling both parts of one wrench.
+    const double legacy_wrench_cost=std::max(legacy_cost,std::abs(legacy_moment)/radius);
+    const double legacy_scale=legacy_wrench_cost>impulse_cap_ ? impulse_cap_/legacy_wrench_cost : 1.;
     const bool selective=workbench_->response=="LA-SELECTIVE";
     const Vec selected{static_cast<double>(selective ? ax_sum : gx_sum),static_cast<double>(selective ? ay_sum : gy_sum)};
     const double moment=(.5*static_cast<double>(selective ? arrival_moment : event_moment)
@@ -341,7 +349,12 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
         Vector2 legacy32=observations_[proxy].impulse+sampled_vec(
             (static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx_sum)*gain,
             (static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy_sum)*gain);
-        if (legacy32.length()>impulse_cap_) legacy32=legacy32.normalized()*impulse_cap_;
+        const double cost32=std::max(static_cast<double>(legacy32.length()),std::abs(legacy_moment)/radius);
+        if (cost32>impulse_cap_) {
+            if (static_cast<double>(legacy32.length())>=std::abs(legacy_moment)/radius)
+                legacy32=legacy32.normalized()*impulse_cap_;
+            else legacy32*=impulse_cap_/cost32;
+        }
         const auto combined=legacy32+sampled_vec(event.x,event.y)+sampled_vec(passive.impulse.x,passive.impulse.y);
         impulse={combined.x,combined.y};
     }

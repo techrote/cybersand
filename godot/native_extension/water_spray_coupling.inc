@@ -412,8 +412,9 @@ bool CyberNativeCellWorld::try_water_spray(const BodyState& body, std::uint16_t 
             ? static_cast<double>(world_->config().wave_flow.body_push) / 256.0 : 1.0);
         const double share = static_cast<double>(result.quantity) /
                              static_cast<double>(world_->config().water_experiment_policy.maximum());
-        record_impulse(body_id, Vector2(static_cast<real_t>(-vx / dt * share * gain * 0.01),
-                                        static_cast<real_t>(-vy / dt * share * gain * 0.01)));
+        record_impulse_at(body_id, Vector2(static_cast<real_t>(-vx / dt * share * gain * 0.01),
+                                          static_cast<real_t>(-vy / dt * share * gain * 0.01)),
+                          {static_cast<real_t>(x + 0.5), static_cast<real_t>(y + 0.5)});
     }
     return true;
 }
