@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Negative controls for comparative claims, not physics oracle substitutes."""
 import copy
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 
 import run_coupled_matrix as matrix
@@ -79,6 +82,61 @@ class ComparativeAdmission(unittest.TestCase):
         self.assertFalse(result["all_pass"])
         self.assertTrue(result["comparisons"]["backend_on_owned"]["timing_comparable"])
         self.assertFalse(result["comparisons"]["native_on_owned_repaired"]["physical_results_pass"])
+
+
+class SourceAndRuntimeAdmission(unittest.TestCase):
+    def test_actual_probe_and_reader_must_match_declared_source(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for relative in matrix.APPARATUS_INPUTS:
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('source-exact synthetic input\n')
+            def git(*args):
+                return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()
+            git('init', '-q')
+            git('config', 'core.autocrlf', 'false')
+            git('config', 'user.email', 'qualification@example.invalid')
+            git('config', 'user.name', 'Comparative admission fixture')
+            git('add', '.')
+            git('commit', '-qm', 'synthetic apparatus')
+            self.assertEqual(matrix.apparatus_identity(root)['head'], git('rev-parse', 'HEAD'))
+            for relative in ('tools/rapier_synthesis/run_workloads.py', 'tools/rapier_synthesis/workload_probe.gd'):
+                path = root / relative
+                original = path.read_bytes()
+                path.write_bytes(original + b'uncommitted change\n')
+                with self.assertRaisesRegex(ValueError, 'Uncommitted coupled apparatus'):
+                    matrix.apparatus_identity(root)
+                path.write_bytes(original)
+
+    def test_published_candidate_never_becomes_the_historical_control(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            baseline, project = base / 'main', base / 'project'
+            selected, candidates = {}, {}
+            for kind in ('rapier', 'native'):
+                relative = 'addons/' + kind + '/fixture.so'
+                control = baseline / 'godot' / relative
+                control.parent.mkdir(parents=True)
+                control.write_bytes(('original-' + kind).encode() * 200)
+                published = project / relative
+                published.parent.mkdir(parents=True)
+                published.write_bytes(('newly-published-' + kind).encode() * 200)
+                candidate = base / (kind + '.so')
+                candidate.write_bytes(('repaired-' + kind).encode() * 200)
+                selected[relative] = {'sha256': matrix.admission.digest(control), 'size': control.stat().st_size}
+                candidates[kind] = {'runtime_path': relative, 'library': str(candidate),
+                    'runtime_sha256': matrix.admission.digest(candidate), 'runtime_size': candidate.stat().st_size}
+            for repaired, native in ((False, None), (True, None), (True, candidates['native'])):
+                overlays = matrix.stage_runtime_libraries(project, baseline, selected, repaired, candidates['rapier'], native)
+                for kind in ('rapier', 'native'):
+                    candidate = candidates[kind]
+                    use_candidate = repaired if kind == 'rapier' else native is not None
+                    expected = candidate['runtime_sha256'] if use_candidate else selected[candidate['runtime_path']]['sha256']
+                    self.assertEqual(matrix.admission.digest(project / candidate['runtime_path']), expected)
+                    self.assertEqual(overlays[candidate['runtime_path']]['sha256'], expected)
+                    self.assertEqual(matrix.admission.digest(baseline / 'godot' / candidate['runtime_path']),
+                                     selected[candidate['runtime_path']]['sha256'])
 
 
 if __name__ == "__main__":

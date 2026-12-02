@@ -9,12 +9,66 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import json
+import math
 import os
 from pathlib import Path
 import re
+import statistics
 import run_candidate_adversarial as admission
 import run_coupled_matrix as matrix
 import audit_candidate_campaigns as audit
+
+
+TIMING_COLUMNS = ['mutation_us', 'bridge_physics_us', 'pack_prepare_us', 'native_tick_us',
+                  'apply_results_us', 'transaction_us', 'active_batch_count', 'space_step_us',
+                  'command_latency_us', 'publication_us']
+
+
+def distribution(values):
+    values = sorted(values)
+    def percentile(fraction):
+        position = (len(values) - 1) * fraction
+        low = math.floor(position)
+        high = min(low + 1, len(values) - 1)
+        return values[low] + (values[high] - values[low]) * (position - low)
+    return {'count': len(values), 'median': statistics.median(values),
+            'p95': percentile(.95), 'p99': percentile(.99), 'max': max(values)}
+
+
+def inspect_workload_result(result, row, stdout, stderr):
+    """Recompute admission from original samples, independently of attempt claims."""
+    case = row['config']
+    ticks = case['steps'] + case['warmup']
+    admission.require(result.get('config') == case
+        and result.get('native_workers') == case['workers'], 'Workload executed a different configuration')
+    admission.require(not re.search(r'^\s*(SCRIPT ERROR:|ERROR:|FATAL:)', stdout + '\n' + stderr, re.M),
+        'Original workload output contains runtime diagnostics')
+    lines = [line[len('RAPIER_SYNTHESIS_WORKLOAD '):] for line in stdout.splitlines()
+             if line.startswith('RAPIER_SYNTHESIS_WORKLOAD ')]
+    admission.require(len(lines) == 1, 'Missing or duplicate workload terminal marker')
+    terminal = json.loads(lines[0])
+    admission.require(terminal == {'id': case['id'], 'ok': result.get('ok'),
+        'checks': result.get('checks'), 'failures': result.get('failures')}, 'Workload terminal disagrees with original result')
+    samples = result.get('timings', [])
+    admission.require(result.get('timing_columns') == TIMING_COLUMNS and len(samples) == case['steps']
+        and all(isinstance(sample, list) and len(sample) == len(TIMING_COLUMNS)
+                and all(type(value) in (int, float) and math.isfinite(value) and value >= 0 for value in sample)
+                for sample in samples), 'Malformed or nonfinite workload timing samples')
+    admission.require(all(sum(sample[:5]) == sample[5] for sample in samples),
+        'Coupled transaction differs from its measured contiguous phases')
+    observations = result.get('observations', [])
+    admission.require([observation.get('tick') for observation in observations] == list(range(1, ticks + 1, 30))
+        and all(len(observation.get('bodies', [])) == case['bodies'] for observation in observations)
+        and len(result.get('final_bodies', [])) == case['bodies'], 'Incomplete physical observation coverage')
+    if row['status'] == 'pass':
+        timing = {name: distribution([sample[index] for sample in samples])
+                  for index, name in enumerate(TIMING_COLUMNS) if name.endswith('_us')}
+        total = sum(sample[5] for sample in samples)
+        admission.require(total > 0 and row.get('timing_us') == timing
+            and row.get('transaction_steps_per_second') == len(samples) * 1e6 / total,
+            'Claimed throughput or latency distribution differs from original samples')
+        for key in ('trace_sha256', 'setup_us', 'teardown_us', 'maximum_anchor_error_pixels'):
+            admission.require(row.get(key) == result.get(key), 'Workload summary differs from original result: ' + key)
 
 
 def inspect_matrix(root):
@@ -50,6 +104,8 @@ def inspect_matrix(root):
             'Incomplete coupled semantic work or timing samples')
         admission.require(result.get('failures', []) == row['fixture_failures']
             and (result.get('ok') is True) == (row['status'] == 'pass'), 'Coupled physical result was relabelled')
+        inspect_workload_result(result, row, (directory / 'stdout.txt').read_text(errors='replace'),
+                                (directory / 'stderr.txt').read_text(errors='replace'))
         checked_ticks += case['steps']
     recomputed = matrix.summarize(rows, profiles, configurations, repetitions)
     admission.require(recomputed == report['pairs'], 'Coupled comparison claims differ from independent recomputation')

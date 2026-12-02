@@ -27,6 +27,14 @@ CONFIGURATIONS = ("main-legacy-selected", "main-legacy-repaired", "candidate-own
 CUMULATIVE_CONFIGURATION = "candidate-owned-cumulative"
 AVAILABLE_CONFIGURATIONS = CONFIGURATIONS + (CUMULATIVE_CONFIGURATION,)
 ORDER = CONFIGURATIONS + tuple(reversed(CONFIGURATIONS))
+APPARATUS_INPUTS = ('tools/rapier_production/run_coupled_matrix.py',
+                    'tools/rapier_production/workload_matrix.json',
+                    'tools/rapier_synthesis/workload_probe.gd',
+                    'tools/rapier_synthesis/run_workloads.py',
+                    'tools/rapier_production/run_candidate_adversarial.py',
+                    'tools/rapier_production/native_runtime.py',
+                    'tools/ci/native_candidate_identity.py',
+                    'tools/ci/run_rapier_adversarial.py')
 
 
 def write(path, value):
@@ -46,9 +54,12 @@ def load_module(path, name):
 
 def tracked_identity(root):
     head = admission.git(root, "rev-parse", "HEAD")
-    scopes = ("godot/scripts", "godot/native_extension", "native/src", "native/include")
+    scopes = ("godot/scripts", "godot/native_extension", "native/src", "native/include", "godot/project.godot")
     changed = admission.git(root, "diff", "--name-only", "HEAD", "--", *scopes)
     admission.require(not changed, "Uncommitted executable source: " + changed)
+    untracked = admission.git(root, 'ls-files', '--others', '--exclude-standard', '--', *scopes).splitlines()
+    admission.require(not any(Path(path).suffix in ('.gd', '.cpp', '.hpp', '.h', '.json', '.godot') for path in untracked),
+                      'Untracked executable source in measured application')
     paths = admission.git(root, "ls-files", *scopes).splitlines()
     inputs = {}
     for relative in paths:
@@ -57,12 +68,50 @@ def tracked_identity(root):
     return {"head": head, "tree": admission.git(root, "rev-parse", "HEAD^{tree}"), "source_sha256": inputs}
 
 
+def apparatus_identity(root):
+    head = admission.git(root, 'rev-parse', 'HEAD')
+    inputs = {}
+    for relative in APPARATUS_INPUTS:
+        committed = admission.blob(root, head, relative)
+        admission.require((root / relative).read_bytes() == committed,
+                          'Uncommitted coupled apparatus: ' + relative)
+        inputs[relative] = admission.sha(committed)
+    return {'head': head, 'tree': admission.git(root, 'rev-parse', 'HEAD^{tree}'), 'source_sha256': inputs}
+
+
 def project_inventory(root):
     return {str(p.relative_to(root)): admission.digest(p) for p in sorted(root.rglob("*"))
             if p.is_file() and ".godot" not in p.relative_to(root).parts and p.suffix in (".gd", ".gdextension", ".godot", ".json", ".so", ".dll")}
 
 
-def stage(source, candidate, destination, repaired, build, native_build=None):
+def stage_runtime_libraries(project, baseline, selected, repaired, build, native_build=None):
+    """Controls always come from accepted main, even after candidate publication."""
+    choices = {relative: {'library': baseline / 'godot' / relative,
+                         'sha256': record['sha256'], 'size': record['size'],
+                         'origin': 'accepted-main selected control'} for relative, record in selected.items()}
+    for candidate, origin in ((build if repaired else None, 'explicit repaired backend candidate'),
+                              (native_build, 'explicit native candidate')):
+        if candidate is not None:
+            admission.require(candidate['runtime_path'] in choices, 'Candidate runtime has no selected control')
+            choices[candidate['runtime_path']] = {'library': Path(candidate['library']),
+                'sha256': candidate['runtime_sha256'], 'size': candidate['runtime_size'], 'origin': origin}
+    for relative, record in choices.items():
+        library = record['library']
+        admission.require(admission.digest(library) == record['sha256'] and library.stat().st_size == record['size'],
+                          'Comparison runtime source changed: ' + relative)
+        destination = project / relative
+        destination.unlink()  # Source project runtimes may be immutable hardlinks.
+        try:
+            os.link(library, destination)
+        except OSError:
+            shutil.copy2(library, destination)
+        admission.require(admission.digest(destination) == record['sha256'] and destination.stat().st_size == record['size'],
+                          'Staged comparison runtime mismatch: ' + relative)
+    return {relative: {key: value for key, value in record.items() if key != 'library'}
+            for relative, record in choices.items()}
+
+
+def stage(source, destination, baseline, selected, repaired, build, native_build=None):
     project = destination / "godot"
     def ignore(directory, names):
         return [".godot"] if ".godot" in names else []
@@ -94,18 +143,10 @@ def stage(source, candidate, destination, repaired, build, native_build=None):
         overlays["unused_Session_preload"] = {"original": original.decode(), "replacement": replacement.decode(),
                                               "executed_backend": "legacy"}
     probe.write_bytes(source_probe)
-    if repaired:
-        binary = project / build["runtime_path"]
-        binary.unlink()  # May be hardlinked to selected source bytes.
-        shutil.copy2(build["library"], binary)
-        admission.require(admission.digest(binary) == build["runtime_sha256"], "Staged backend mismatch")
-    if native_build is not None:
-        binary = project / native_build["runtime_path"]
-        binary.unlink()
-        shutil.copy2(native_build["library"], binary)
-        admission.require(admission.digest(binary) == native_build["runtime_sha256"], "Staged native candidate mismatch")
+    runtimes = stage_runtime_libraries(project, baseline, selected, repaired, build, native_build)
     return {"source": admission.git(source, "rev-parse", "HEAD"), "parser_overlays": overlays,
-            "probe_sha256": admission.digest(probe), "inputs": project_inventory(destination)}
+            "probe_sha256": admission.digest(probe), "runtime_overlays": runtimes,
+            "inputs": project_inventory(destination)}
 
 
 def summarize(records, profiles, configurations=CONFIGURATIONS, repetitions=2):
@@ -236,6 +277,7 @@ def main(argv=None):
     try:
         admission.require(admission.git(baseline, "rev-parse", "HEAD") == args.expected_baseline, "Baseline source mismatch")
         report["source"] = {"baseline": tracked_identity(baseline), "candidate": tracked_identity(root),
+                            "apparatus": apparatus_identity(ROOT),
                             "matrix_sha256": admission.digest(ROOT / "tools/rapier_production/workload_matrix.json"),
                             "runner_sha256": admission.digest(Path(__file__)), "probe_sha256": admission.digest(ROOT / "tools/rapier_synthesis/workload_probe.gd")}
         build = admission.verify_build(root, args.rapier_build, args.expected_build_source, engine)
@@ -250,9 +292,8 @@ def main(argv=None):
         report["engine"] = {"version": version, "sha256": admission.digest(engine)}
         sys.path.insert(0, str(ROOT / "tools/ci"))
         import run_rapier_adversarial as original
-        selected = original.verify_lfs(root, root / "godot", report["source"]["candidate"]["head"])
-        baseline_selected = original.verify_lfs(baseline, baseline / "godot", args.expected_baseline)
-        admission.require(selected == baseline_selected, "Native or selected backend differs across source roots; causal comparison refused")
+        report['candidate_committed_runtimes'] = original.verify_lfs(root, root / "godot", report["source"]["candidate"]["head"])
+        selected = original.verify_lfs(baseline, baseline / "godot", args.expected_baseline)
         report["selected_runtimes"] = selected
         native_path = next(path for path in selected if "cybersand_native" in path)
         report["configuration_identity"] = {name: {
@@ -269,8 +310,9 @@ def main(argv=None):
                 destination = Path(temp) / name
                 source = baseline if name.startswith("main-") else root
                 cumulative = name == CUMULATIVE_CONFIGURATION
-                report["staging"][name] = stage(source, root, destination, name.endswith("repaired") or cumulative,
-                                               build, native_build if cumulative else None)
+                report["staging"][name] = stage(source, destination, baseline, selected,
+                                               name.endswith("repaired") or cumulative, build,
+                                               native_build if cumulative else None)
                 stages[name] = destination
                 log = output / (name + "-import.log")
                 with log.open("wb") as stream:
