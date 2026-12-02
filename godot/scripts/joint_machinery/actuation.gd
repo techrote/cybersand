@@ -135,3 +135,35 @@ static func axial(a: RigidBody2D, b: RigidBody2D, local_a: Vector2, local_b: Vec
 	result["slack"] = tension_only and extension <= 0.0
 	result["fixed_reaction"] = a.freeze or b.freeze
 	return result
+
+# Bounded three-body velocity-ratio approximation, not a gear-tooth solver.
+# Constraint coordinate: omega_out + ratio*omega_in - (1+ratio)*omega_frame.
+# All reaction impulses are reciprocal, including the carrier/housing reaction.
+static func transmission(frame: RigidBody2D, shaft_in: RigidBody2D, shaft_out: RigidBody2D, ratio: float, gain: float, torque_limit: float, power_limit: float, engaged: bool, dt: float) -> Dictionary:
+	if not _pair(frame, shaft_in, dt) or not _pair(frame, shaft_out, dt) or shaft_in == shaft_out:
+		return _refusal("invalid_transmission_endpoints")
+	if not _number(ratio, 0.25, 4.0) or not _number(gain, 0.0, 100000.0) or not _number(torque_limit, 0.0, 100000.0) or not _number(power_limit, 0.0, 1000000.0):
+		return _refusal("invalid_transmission_rating")
+	var carrier: float = Body.omega(frame)
+	var slip: float = (Body.omega(shaft_out) - carrier) + ratio * (Body.omega(shaft_in) - carrier)
+	var inv: float = _inverse_i(shaft_out) + ratio * ratio * _inverse_i(shaft_in) + (1.0 + ratio) * (1.0 + ratio) * _inverse_i(frame)
+	var request: float = -gain * slip * dt if engaged else 0.0
+	# Do not overshoot zero slip through the passive constraint impulse.
+	request = clampf(request, -absf(slip) / inv, absf(slip) / inv)
+	# A rating on every shaft, not only the generalized coordinate.
+	var j: float = bounded_impulse(request, slip, inv, torque_limit / (1.0 + ratio), power_limit, dt)
+	if j != 0.0:
+		var parts: Array[RigidBody2D] = [frame, shaft_in, shaft_out]
+		var impulses: Array[float] = [-(1.0 + ratio) * j, ratio * j, j]
+		for index: int in range(3):
+			if not parts[index].freeze:
+				PhysicsServer2D.body_apply_torque_impulse(parts[index].get_rid(), impulses[index])
+				_wake(parts[index])
+	var result: Dictionary = _receipt(request, j, slip, inv, dt)
+	result["ratio"] = ratio
+	result["engaged"] = engaged
+	result["input_torque"] = ratio * j / dt
+	result["output_torque"] = j / dt
+	result["carrier_reaction_torque"] = -(1.0 + ratio) * j / dt
+	result["fixed_reaction"] = frame.freeze
+	return result
