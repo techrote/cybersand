@@ -1,7 +1,7 @@
 {
   "application_qualification": {
     "actual_web_execution": false,
-    "application_manifest_sha256": "ef15794bd98d9ceaedb3cc3bfe6e8a508716a0968c52e3c823731bc21170e601",
+    "application_manifest_sha256": "5fc59e9933c63d14f9bd880066cb41cb5d44187808465d8e97a0192a960e6c89",
     "complete": true,
     "complete_case_registry": true,
     "disposition": "Draft/HOLD",
@@ -13,22 +13,21 @@
     "immutable_project_unchanged": true,
     "ok": true,
     "original_artifact": {
-      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15587564158/zip",
-      "created_at": "2026-12-02T09:24:56Z",
-      "digest": "sha256:04ef2a390f80d994598c325baf5938bcf9a43c017cf8b3fe0f83ef27c364d8e6",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15595269334/zip",
+      "created_at": "2026-12-02T10:52:14Z",
+      "digest": "sha256:caac960911a174fb3abccc5c58c6ceb42853ff2ebebac4923816f59e659bffc6",
       "expired": false,
-      "expires_at": "2027-03-02T09:15:31Z",
-      "id": 15587564158,
-      "name": "rapier-production-application-windows-46849176866-1",
-      "node_id": "MDg6QXJ0aWZhY3QxNTU4NzU2NDE1OA==",
-      "size_in_bytes": 31684306,
-      "updated_at": "2026-12-02T09:24:56Z",
-      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15587564158",
+      "expires_at": "2027-03-02T10:43:11Z",
+      "id": 15595269334,
+      "name": "rapier-production-application-windows-46863998301-1",
+      "size_in_bytes": 59388116,
+      "updated_at": "2026-12-02T10:52:14Z",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15595269334",
       "workflow_run": {
         "head_branch": "integration/rapier-production-convergence-002",
         "head_repository_id": 1350077435,
-        "head_sha": "42d238f01da84b87838061343f34aecb57c8c981",
-        "id": 46849176866,
+        "head_sha": "994b5fcdfe7b2ca43ae21211fae38a1dc8956c35",
+        "id": 46863998301,
         "repository_id": 1350077435
       }
     },
@@ -99,6 +98,12 @@
         "production-evaluator",
         "test_rapier_production_evaluator.gd",
         "RAPIER_PRODUCTION_EVALUATOR_TEST",
+        false
+      ],
+      [
+        "evaluator-retirement",
+        "test_rapier_evaluator_retirement.gd",
+        "RAPIER_EVALUATOR_RETIREMENT_TEST",
         false
       ],
       [
@@ -259,225 +264,231 @@
       ]
     ],
     "platform": "windows",
-    "project_inventory_sha256": "6f9a7ae0e17ae93bf5c1989235de23018c74354d3c32a00d8903f5f72e246a05",
+    "project_inventory_sha256": "7e21d433e2270f8ca2ba4b9d7e59735a82ee5ac72d2ca43034e96d7a0facec87",
     "row_artifacts": {
       "actual-wrench": {
         "log_sha256": "0f179fb15c4e49d11f07d622f2064ea11902d8f15fc8fec461615a67c5c8c821",
-        "process_sha256": "15c724456cf89e336da97094afd9564124c8e795529b09ae80a8e5d0494d748b",
+        "process_sha256": "a6a958a3a620b35a20020fd7a4322ca2f97ea08642c64768623a2043d6831355",
         "script_sha256": "bc36ed4e0f39adde1b8ff3aecf52f00ca54df0beb089924aea68486857f3a92e",
         "terminal_sha256": "d702320a1e619b055b2aa1682d35de798040f90c5a6fce0b21e66ec4378a5ae7"
       },
       "actuation-owned": {
         "log_sha256": "39656f43e59196a46e95ce2b3d1aadde7512ecb36b87c11a6fd991999458bc4f",
-        "process_sha256": "d216aeafd870c29b34368e8f9557a35b4a674edab80db1b4cedcdd4940f82669",
+        "process_sha256": "4bd5fd0ebb5230d4a1f85f948809410f9a98c982e8e9ab3ce6f268e21e21ab7e",
         "script_sha256": "213ef4515bd6a7dfd4c21e99437e2213f437296ed2ad0cd35bb7554005b673c7"
       },
       "application-retirement-legacy": {
         "log_sha256": "3b339a734888de38fff72ca33d147ce9d250180ada6b63e29b2f5ffba3d9ce07",
-        "process_sha256": "b234779882ef012049138677cfe565d9c62731d9f513c8996532c9d4ff57db78",
+        "process_sha256": "b4b69d9af84e3026ae211be791a2626de6d71187a30c26dca39d1e0529458267",
         "script_sha256": "5a2e7e16da3de51a3474d820e3061b0480af44d5ead4e53f76593406d17631f4",
         "terminal_sha256": "81aa9e2dcc93d46cd7fbf81810679983c837ed13e88164884a0a992020508447"
       },
       "application-retirement-owned": {
         "log_sha256": "3b339a734888de38fff72ca33d147ce9d250180ada6b63e29b2f5ffba3d9ce07",
-        "process_sha256": "a395e76f78974bc33e15593fd36abbb59e0a6e8410820c049c605e2f35d1c383",
+        "process_sha256": "7e8bc29a84a3ddb73497a2240a2d81184c5eb15ee62091c7414548a58451d91f",
         "script_sha256": "5a2e7e16da3de51a3474d820e3061b0480af44d5ead4e53f76593406d17631f4",
         "terminal_sha256": "81aa9e2dcc93d46cd7fbf81810679983c837ed13e88164884a0a992020508447"
       },
       "capture": {
         "log_sha256": "e029a9d3f188016063bcf63260830b8fc3dd5092a0a561d67b8c2b50e148dafd",
-        "process_sha256": "31f1ecd9d2ebbfcd93d667e6265405b815d60eaa7ae5e396cef3b42fca5ba738",
+        "process_sha256": "191b2de5274ea36b4d4d84da876b688eba34660c4a96ec57d73b4efd97a789a6",
         "script_sha256": "99993fd5faeb022a1d1eeec094e6331d8c9f32921b3cac025d1789a7e5c502d0",
         "terminal_sha256": "c1b2f3e87ab30802e5853bc59c55fcf3ae9cd6332b89383f5aa733773a0dc26e"
       },
       "compatibility-retirement": {
         "log_sha256": "1d1eaae2fc915c566ccac940cd9019572c251803fb7c866f833c161dca090187",
-        "process_sha256": "0eb40b2927e8fd50b91de4d6fde113dbdf503073269068bfc43653088573e6b4",
+        "process_sha256": "f1a0f1883b0b7208bf2942cfd633c830d0d21c61071a84b78810b7a61258d91a",
         "script_sha256": "ff88e9c2921c0b11c38b0a185f37fc37d7fd4b9c7d41707f7f15e3cd417be252",
         "terminal_sha256": "fcc952e40d9dc79f5a555c79f08fa62b8830bfdcacf4da4a58dc5e6f57f371bd"
       },
       "composition-legacy": {
         "log_sha256": "d384e20fac6d6090022a4f39e214d960231d1237c1c9a74aa9583b7b967da8f9",
-        "process_sha256": "384fbcf7c453fc188b5ad7163ed6e364fff3e7d137dad8158f278cf2653de88e",
+        "process_sha256": "a583c19f6f6beabc915dbb1a412d9bd83c0e343e186cf42d69b7e7c76f129a36",
         "script_sha256": "d1ee469c4951bc6386848c2bd2f8139c6a481b22d520e4e119681fb20a14c1a2"
       },
       "composition-owned": {
         "log_sha256": "d384e20fac6d6090022a4f39e214d960231d1237c1c9a74aa9583b7b967da8f9",
-        "process_sha256": "f4b1ce81dbaed62e3aa3db4af55cfbe81186210643ba10410c6d39e9263dacee",
+        "process_sha256": "5f7d6be6b4425a5000c10f079d853e45707f560972f2948bd5d546695e080485",
         "script_sha256": "d1ee469c4951bc6386848c2bd2f8139c6a481b22d520e4e119681fb20a14c1a2"
       },
       "configuration-capture": {
         "log_sha256": "f6a6a2ab032b895bd163a9c2e61f25f415584ba1d6a68590e090b154e9034b0d",
-        "process_sha256": "dd1b45d811128f8e4bd68cabcc52630bd542437dc7029300beb1865a2662b7c3",
+        "process_sha256": "03759ebf06b67983630cff31ca41e919261c7a7caa712c608a1b9c8f89edb047",
         "script_sha256": "2823b5130496dc957ce3d6eaddba9b3462e3ae60b1a8188c3150fa324915c53d",
         "terminal_sha256": "5e93290ad3af5da811763b48f2f2128932fd91befd3ba6ea7f0a00d6c6186fdb"
       },
       "consumed-origin-identity": {
         "log_sha256": "d88dee66b424ba932da4d2a745fe4302492152d57b48245aeb5bd923c8465afd",
-        "process_sha256": "612a518a44bbfd895059b367f0acc290c7d01497ad3195f37341768b790f80b6",
+        "process_sha256": "73bd2728cef3478d2e365788673de3a9fdfcb7ed7b8310b0958199572b1cb21a",
         "script_sha256": "9aa569db0450b0c34cc1211654ff81455966ce92b5a19dadf67d84867c404bf2",
         "terminal_sha256": "e46ee2caffd87e9046ed43ec37c4bb423a117762c3e848deab2e64355d4c6d89"
       },
       "continuity-controls": {
         "log_sha256": "9defe856ea63f87073da92414ddd1503cb4fa38ff81e3ac8567272966ba3f9c3",
-        "process_sha256": "3400620961d6587ce027735678856c8f589167808e5089a088d9072630ee1748",
+        "process_sha256": "440d8dec638638a23bbafea155e8d0e0d06c42a56ba8d4872f5e4c544c4440b1",
         "script_sha256": "6c612a884d63c14de9d487fbc4907481e34aa4cc57b22193e96f212cc3df1a02",
         "terminal_sha256": "56540aca5d04d72252d1eadb68341b4cbac48f9499322b23c78278d062375008"
       },
       "evaluator": {
-        "log_sha256": "e27692c7e3574ed706dca59ab81ec84d9cd2e7c2fab13846f2712b1d44d54bee",
-        "process_sha256": "3fc5fdee7ccbe553f424295c06b82fa091be5504c179aaccb85388dea23aeb6a",
+        "log_sha256": "44da0b50a8f6f7474ada866e2941a14ef49713ee2470d09f17c1135569ebeffb",
+        "process_sha256": "3b2e8ce512d48922fd04b881cae7360e71be9db65686bd8d4dd87b6fd5609f1a",
         "script_sha256": "9fa7ee3c235c74d507438fbe82c9146240d1a7d826b7f5c0f3efabda16a23376",
-        "terminal_sha256": "95b729555a0f2bc750aa63e4410d438f47143e60dc33cedd24dc741a3d0acb7c"
+        "terminal_sha256": "cfa1d97dcc824591a121172a2e055e5d2d9bc9a969ab2a08fb1dd244c6cf2f7e"
+      },
+      "evaluator-retirement": {
+        "log_sha256": "e7bb1b4e870c4738d5869c6d097f613d29a32e9c09195ee24e173e965903b66e",
+        "process_sha256": "5232bc652187badba4f9399d9421676c342b21c7e10413ee8d6be6ee63e19cdd",
+        "script_sha256": "e78596b4b0ee93a1688a1b3925e43ce42b765e0f04c2daf11c3587b7631ba5a0",
+        "terminal_sha256": "f39e08d7ec04b4a1773dcc29eb27c98ab3c2a86a64c002693a48179609749371"
       },
       "fleet-legacy": {
         "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
-        "process_sha256": "66d0ce7c22efa6bb60d6577682b817f8e43c4a71c6d41e15b5663da95645a074",
+        "process_sha256": "78c6afc441a44a21570590b77d637f05c0e1bfb9c8d4d796831047ce50079bef",
         "script_sha256": "3ed803fdf728b2dea9880e54a5ecef9a13b827cb4b849428b3e0fe4badb788f2"
       },
       "fleet-owned": {
         "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
-        "process_sha256": "3e8546d1d455ad6014f3c6d72d4d746ad04bb620e20bcb57d0e56cec7207c3f1",
+        "process_sha256": "777a1d1c3a477d81ea4f351f027a11b9c351d4999a9bf916762054a41b722fb2",
         "script_sha256": "3ed803fdf728b2dea9880e54a5ecef9a13b827cb4b849428b3e0fe4badb788f2"
       },
       "import": {
-        "log_sha256": "36941de03e8521ca833eca0bf7b816587114c365bfbc2ff1f21acd756875ce1d",
-        "process_sha256": "9315949e7f1dcabb16ed15ac9f45614ec904c315597f44726eb194cbf2b8025a"
+        "log_sha256": "81e6bd4eddec961d2cc3565cbc230c7a76880fda561ddd03e64b7bf0a381e33a",
+        "process_sha256": "5bd2a387cd1c960216f01d2313f7cc9ee53a7df4819e8f0ae655877743bb2118"
       },
       "leases": {
-        "log_sha256": "56e15323cc96e22b97a9606b8b0a6fa812636f1bec5c1effce61ae62ff03301b",
-        "process_sha256": "0e743cf27e7008719aec967d25c375b6acf67ac587a9757eb846c952250162ea",
+        "log_sha256": "f912496cfee96e5913a7a37fec4c0b151e0abfdae12dadadafdc38cd462ac6a2",
+        "process_sha256": "fb86c2e08cacd95b0366d7290484dba5e824ae0c3562b57e1eb25c0a950be0f5",
         "script_sha256": "e30b6a590ec621f41ca5d91e6dd31d0970caf7bcf8d6f02ff6dc40b5520bbe7a",
-        "terminal_sha256": "9fc0a3f804779453e2cc407842bb2c141d6c8ca247a21b06f378458c7573adfd"
+        "terminal_sha256": "114281278ee220bfac3a9eb69f65674dc6347df07dc5445a8083bff19bf69705"
       },
       "material-delivery-owned": {
         "log_sha256": "445df47f9e932e7711a84fb4e7ac8ad583273323faf0a5e4d4f24de81a42a92a",
-        "process_sha256": "a808c553a0526346aa9fa0469b73c4896906601d22afa1ac8cd3e75a47008242",
+        "process_sha256": "8a63f78cef1d2739fcaaaa6cb3c3519c7757bef64c9f352dd99cb74c0a2082ad",
         "script_sha256": "ce58a483e239f08b3248528ce70dc4145770314c31b10b9315335644b544ed03"
       },
       "native-application-points": {
         "log_sha256": "26950662f929d043191f8a47e7439ad30f7db254d9599c3c1b9c86ba93250452",
-        "process_sha256": "2dfb6f49897e5c91ceb3c17c542a8c20b683347479eb0d7f3efe2ca12caffd21",
+        "process_sha256": "c99131ad99268ccb272bf38a77184d79002befc05b5b8acc3232d263f69455ca",
         "script_sha256": "7b0039002fb01d47e5d2fb520fb8385b68e591849e7c7b66359320ca99a1555d",
         "terminal_sha256": "2a9d43f00d2d857e0a0d8a64f5cf3ef3b43d5be4b086200a64337c8cce6b9912"
       },
       "native-com-response": {
         "log_sha256": "67769f48d229772a389ecc62db027f11faeef5ffa870daa18bda96a5362bcc96",
-        "process_sha256": "db48db671c9ff814ecc7618fd88eeb61745793db0cee6f417224b149e25ea8f6",
+        "process_sha256": "d2ee93f3edb4efae66aa5551b0b60011ee8947395b8d5acd0adba29c7d3da373",
         "script_sha256": "f912e621b3173a2d6611eaee40547b1bd173047de20f98dc642e44a6da42d0f6",
         "terminal_sha256": "32b2a6fc5e8e0fc42f416510b221cb26895027c31847190c408178c7b26e1148"
       },
       "native-geometry-admission": {
         "log_sha256": "b7e8ae66bb1564a999713160cbd6cf20967d65cf5a1ac3e559d9bae6cb4b3e5e",
-        "process_sha256": "edf62862a27372ab3dd1591fce1e32c4a8c6da32b0c514df264fe74728de6ed1",
+        "process_sha256": "470c77eb805bf31c0d3ce92a8aca0117a866ff67429706af07c76fa9227610ed",
         "script_sha256": "dc4299bd763b3e2fefdfe5563f7235a74efba88b6ea2cd1ab35d2ecc3bfa9b85",
         "terminal_sha256": "57b0e3d4766f0c6d2f2a19e5157304066007ca395e9ff67a6c8789057e10375b"
       },
       "native-origin-precision": {
         "log_sha256": "39f249c4043ab67a12abee4632da1d1cc470fab98ff4740e0ffcc6987d11cab6",
-        "process_sha256": "e4faa981dffd1e7b702db36a4b569221d0266e1acb223591b9da7f13899f57ba",
+        "process_sha256": "27f0fae37c0bb6011066da1b7d0ec83efdbe9d03329b3b3d95d641c9b6ec49bb",
         "script_sha256": "7d5f00f8b68b4823f885182fb88da41e0c777cfe1a2836eac55d004d264dd1f4",
         "terminal_sha256": "52fbd5e50223f06d9c0c15c1e56c4ec542156619bfbb8313ee75fc3332097fc4"
       },
       "native-replacement-legacy": {
         "log_sha256": "d875d4f45c93f871bae8e07f8d54d51d82ce2f1a1ac17f27cf06681be8a2c703",
-        "process_sha256": "7fa8da0c4484f02f3fa9d755f6b476dcab524d1042264d650377bac48164317f",
+        "process_sha256": "dee2114c1f9684e92adb3c899d9be1540828a4d28ee7996c7d40ef051235aeb8",
         "script_sha256": "7d734223762bc7589765ec1095c858157db541b393e5c993eb6c89b8218a6a06",
         "terminal_sha256": "15e92e8473bc4f2932793903fce6ff0dffe05472fa639ab6779d69c74cb175ff"
       },
       "native-replacement-owned": {
         "log_sha256": "7be8ddf766caeceab9937f48ae5e675659ad6ef73b0dd84fc5397d9e644788fa",
-        "process_sha256": "1e527de0782acc9c622967ecf236885cdd46b2143631518c85b32a8087309480",
+        "process_sha256": "2feb8a0dec3f68955f7abb08bd4d60ebbb3a4cc0b621edeee0f77b3d1077dd3f",
         "script_sha256": "7d734223762bc7589765ec1095c858157db541b393e5c993eb6c89b8218a6a06",
         "terminal_sha256": "019f5f3099f8c67fea6c6a6b65f7274a359aceb9c53d4ee0d9b5b647f82baa6d"
       },
       "owned-contract": {
         "log_sha256": "bf15c385be33273bfcf52d93772730e0f1e05e7ea91d440e2171b084d48f3d50",
-        "process_sha256": "ca42979af95906d08fbf94b76f39c2c13368a46263fe81e6edae1d6186e1ed1f",
+        "process_sha256": "faa8ac64a6ece7722840c7376ca6312f429a71e63db3073802e85210c01fa5fa",
         "script_sha256": "c82acb6e03fe76e8c9a42a1b31c2fbce637ed43b71a87f725b951b3455d52b19",
         "terminal_sha256": "d2146408df35263dcc4582d905d163577195ad401f6fac61ff272cb2828dfd7d"
       },
       "ownership": {
         "log_sha256": "42cfc1f0e39515a816dbac95a38d604a171e4ef87189102f4f38943735833b0f",
-        "process_sha256": "f6498328e88b1faaedf6153fc34533126f45e31b8fec3c7073245bb421aef349",
+        "process_sha256": "0d19c180412e7f4182a6685c670b5e9a3ba81757ac6796a3c0a76c4daeb4231a",
         "script_sha256": "32c418ea273da7ce71d39ed6fe87bebd8da02db2938061b77a0a862d22995c04",
         "terminal_sha256": "b07d1e6443872e3bc6b2091a291033d00162a6eaae75b901d66693a809cb5594"
       },
       "preparation-retirement-legacy": {
-        "log_sha256": "2b939c4eb02d5793b68d88c140a4513f549ececdcc913193222bd46100f52fde",
-        "process_sha256": "ff0b16c061a46e0639efb8316b1b6ac8961ad776e946878a97ce55f802f8c625",
+        "log_sha256": "03197de01185dc9b15c67e88f7be93c65b5d129b94a4ced854bb23e11fecf966",
+        "process_sha256": "96682f910e0d5146e0a7d90f0ac0b26c5308b5fccda71b3362ff83d6735f4339",
         "script_sha256": "7fc4c0e212172ad7349395bfe5eebc0e259e28d8f1e9d8f783e432f3aba65331",
-        "terminal_sha256": "58e62446b378af3dec4aba3e875d4ea944004e73e8bc07a148ce6afd63e035b4"
+        "terminal_sha256": "e615d2f1023c573d6219a137deac9b71c67f45dbbbca16575cdc253e9c1bd646"
       },
       "preparation-retirement-owned": {
-        "log_sha256": "2b939c4eb02d5793b68d88c140a4513f549ececdcc913193222bd46100f52fde",
-        "process_sha256": "ba0b42bc3a4ee689768038b37c681f0398930e28da733147f5cfc0d3f7de9568",
+        "log_sha256": "03197de01185dc9b15c67e88f7be93c65b5d129b94a4ced854bb23e11fecf966",
+        "process_sha256": "7aab6253526a9213ba57e27140f2a70fc2577d94aa00259e057224733a843162",
         "script_sha256": "7fc4c0e212172ad7349395bfe5eebc0e259e28d8f1e9d8f783e432f3aba65331",
-        "terminal_sha256": "58e62446b378af3dec4aba3e875d4ea944004e73e8bc07a148ce6afd63e035b4"
+        "terminal_sha256": "e615d2f1023c573d6219a137deac9b71c67f45dbbbca16575cdc253e9c1bd646"
       },
       "production-evaluator": {
-        "log_sha256": "605dda8605e61b8d13431be1aeef30c5a218e99352999f065deea849712e14be",
-        "process_sha256": "8326d42c88d174568c68dd5a88ac04fd60773dee004711baf968aabd85b2f6f7",
+        "log_sha256": "c82b9d2a7e1540c0917a5c3a5ac727f23e9c2e339aaf5f99781e638efe16c57a",
+        "process_sha256": "49589e9242e6726ab8a727e703ffb222ee30aea1c1c8febc81b709693146c3e0",
         "script_sha256": "edba247963fdd4e19fe3c0ebdcfd109f059efb6d7d2fb8e187fb512df2e8f732",
-        "terminal_sha256": "91ee200425bbaab34ef719d3eb5bc9183dc0af62489645f8fb99fe6f70ab3a6a"
+        "terminal_sha256": "bc6fa00fc0c9ccff448189f446e71226dc942d384c191fa8855d6bb82a4d58c0"
       },
       "publication-frontier": {
         "log_sha256": "b364c8fc2b495581de5fa323b8b87ba7ac1c4e03abd35c380b5c334489376a66",
-        "process_sha256": "2f874f63b332f004b4df8bc7e94a5f4bd27578f6a5d90aa7a3aeaadd18d1de7a",
+        "process_sha256": "c04d60bfe385e298a2e7bd9e11e3b5d138e6f30a3df22dd14ccaf2acca7c63b2",
         "script_sha256": "f620f6abbda50d4c6a8088cbe5379d523e6879d6634d05b446c5da885870ed8c",
         "terminal_sha256": "4e8eeb8014fd0df99f48a511cce666718b4d8f5e2794a520c14bdd130e47e5f2"
       },
       "publication-owned": {
-        "log_sha256": "cecfc6c3df0e3e504fbb8664d7bd25f102801de796278477df26ef3fdb0c4244",
-        "process_sha256": "8b36e24239d4186496b0433109a503df08921ccbe4db62ca68c9e6fafbaef4b5",
+        "log_sha256": "b1c27f20a49cb47d14d433fad75d2020e00262d71caa61484d28da863e6745ae",
+        "process_sha256": "5a0377bf3e6efb76210ae9a1e8b8d118084442bac589adacda9db52ae54e0362",
         "script_sha256": "38490ac48d637a33684620c4aac71c8f1fcd3bd3d6b5362dc9b7c43992e68943"
       },
       "reconstruction-frontiers": {
         "log_sha256": "fa6a69963bb7d27dcf4fce8df74845b26f4d983c6c793d91f4b7ea5b93762939",
-        "process_sha256": "267140999178b8c27414b866e676c6756288f0a7b827b3e02931b3f638282867",
+        "process_sha256": "350009b76fbc069c979d86338507b82bbc305f42e0a03b2c190f08814735bfed",
         "script_sha256": "6e258807f010c0a0eb43977c4358f705edf8908cbb120d02f384cbb35d018c20",
         "terminal_sha256": "a9f93394a199684ea509c71ddbcf5be1b99951f2a6841e4dec1417860ada4d07"
       },
       "semantic": {
-        "log_sha256": "33ed390d90b44dd322f4076a642eb821e174bcf6fe512c46c0fcc56db09b6d92",
-        "process_sha256": "dbbe78477de6556770386252374aae06cdfe2accd4850980f726c87262cd1d35",
+        "log_sha256": "27af9e4183ff349b9e3e3dad99f1487f8a9a74d7702936dbe14aaf141f412282",
+        "process_sha256": "068773f8822a11656c6e8e9f6bd7aad4e039d0f6dadd6cf744d414b817900bb1",
         "script_sha256": "2300818a202ad5f007b822e20face955c61d32ce9557c1b4cb2ffa04f8db6517",
-        "terminal_sha256": "a96ad937f87b45943aca7c0706248db7c5dd079c15a97536b4dab9b8f3ed1e2e"
+        "terminal_sha256": "67813d18837a05746008a4c45cb36b61b7e71038fa6427df829b3248d6aa8e93"
       },
       "semantic-cleanup": {
         "log_sha256": "6e1c6f4fc4ca2b8632bd8388a02f3b5e4a9e6b53f7b1e1e731a4083c57210b2b",
-        "process_sha256": "34671637d029d3de647484e216c2ab9d2f07b1243481b691493c211c8cb91ad5",
+        "process_sha256": "b1fdc594972e9715a004ea78bb5e62ba30083e7748c670b74b96a8fcd23d3637",
         "script_sha256": "cdf5e8379290ef4cae26f77d27d2169fdfc7971679d898e4a2128cbaf7f35686",
         "terminal_sha256": "782c1f56a8613bc97b48a1f182ba3f16de742a5f2121792406a46240e30385c1"
       },
       "shared-space-retirement": {
         "log_sha256": "fff5f0b774af838fa3fee51debbdb59bf20fcd610c9c66989706ce20b7d7f296",
-        "process_sha256": "03c78a5707625f49abc5374b2859fbc3553b529a9132099e2c09d8bebdc5df77",
+        "process_sha256": "382756baad63564ca60f8a2ba53974cf295616ecd727fad753fa8810012d61f7",
         "script_sha256": "a38e7223fa78e709294f850c7718d477cc91c7a2c8c9fa1021d66550d1dc3a25",
         "terminal_sha256": "e65c29ab55522f6cbaf4df41bf5e61b5ed89e8a1a7010630934cec5975e57a85"
       },
       "structural-transactions": {
         "log_sha256": "7ba4a27577cc8c089345dc21a0b751c4bff69c7f485c99f4e407848d7884c278",
-        "process_sha256": "e1b23380aa0745f94a3d4a7dfc9472cd8f6994451d87809230c46883e3d8270d",
+        "process_sha256": "85c407d785e0830c3181b56b8577359ece988b69762a7a0bf8049793645100c3",
         "script_sha256": "2fd38b7e58a9cd73ade53926d671c9f9adc07ce5b9a604a149a8d077f6628183",
         "terminal_sha256": "eca213e2f926c410c29406379216565089f5b498da1ca5279d4ac84d8a3c615a"
       },
       "terrain": {
         "log_sha256": "783fca1a5db90cbd63940108f3f79256d4e7c4f6dd9f12d4020c61923dc81821",
-        "process_sha256": "e5dca7ae6affb98c04587b6728c42938990f1f489cf8c85ae51c5cd509cb57d7",
+        "process_sha256": "f3bc6904a5df8501516f53f8ae34fbd4d22f0126f5536d5e8c293756c577e433",
         "script_sha256": "9b1835baf5e54edb85680f5bbe9a341fef6ced7a835bc5a357236a0ac3df616f"
       },
       "workbench-legacy": {
-        "log_sha256": "b748808f5ad48899835b288e27f68e6944c5710691d87c86860420e3b5bec039",
-        "process_sha256": "e47e7da05023d9ee81d80ce8c9f6181d61ddfca9bd09db1ad3a9b4371007ab6c",
-        "script_sha256": "09344daf52403bb3e606c1108188cd8e6a65684b5a63535a583575ee064c24a8",
-        "terminal_sha256": "3d67779b322faaf4d5c81be9f90b66679b6b57c1a5808916b139968222bcc9c4"
+        "log_sha256": "67ce5b9c884b3070ae861a6baadc6fc0e39f5c9a98f682304fa4c1e645f4e982",
+        "process_sha256": "d4d598de6e84d1d8807de604a7a911138e0760648775ba303ac5758b9468fc2d",
+        "script_sha256": "7bda8f375a5ca4d71e1119806b742850079952e6f58bd45ac6f113193bf4d63f",
+        "terminal_sha256": "fef775764789677c7ae9f20efdf2e91efbae12526642274bce05424e7426af78"
       },
       "workbench-owned": {
-        "log_sha256": "3c9afbb1fc82249b31d1b5de8228f73176ad6d3e90fc26c757ffaa212bd4a40d",
-        "process_sha256": "e2980f4c4e2768e3008953298720e6c63333244c68ea75879dc7e52c80596984",
-        "script_sha256": "09344daf52403bb3e606c1108188cd8e6a65684b5a63535a583575ee064c24a8",
-        "terminal_sha256": "09ee54908cf2303808a2a56943668e758b8a8aff3776e82a66416926043afe5e"
+        "log_sha256": "6ea5e21bcb045562a664095956304791d053c7453d2da70177f296c5d3eb9b36",
+        "process_sha256": "601431d0f7354acd8396886dae51594f3b9a81c41c4faf7fe10bd428559bedf3",
+        "script_sha256": "7bda8f375a5ca4d71e1119806b742850079952e6f58bd45ac6f113193bf4d63f",
+        "terminal_sha256": "c58f05364d2bcfece0ef51ca9e25416353424fae173973fbcbb9df1b316e2870"
       }
     },
     "rows": [
@@ -488,7 +499,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--editor",
           "--quit"
         ],
@@ -496,11 +507,11 @@
         "diagnostics": [],
         "joined": true,
         "label": "import",
-        "log_sha256": "36941de03e8521ca833eca0bf7b816587114c365bfbc2ff1f21acd756875ce1d",
+        "log_sha256": "81e6bd4eddec961d2cc3565cbc230c7a76880fda561ddd03e64b7bf0a381e33a",
         "marker_present": true,
-        "pid": 6588,
+        "pid": 7776,
         "returncode": 0,
-        "seconds": 17.48399999999998,
+        "seconds": 14.562000000000012,
         "status": "pass",
         "timeout_seconds": 600
       },
@@ -510,7 +521,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_owned_session.gd"
@@ -521,7 +532,7 @@
         "label": "owned-contract",
         "log_sha256": "bf15c385be33273bfcf52d93772730e0f1e05e7ea91d440e2171b084d48f3d50",
         "marker_present": true,
-        "pid": 1724,
+        "pid": 4316,
         "returncode": 0,
         "seconds": 0.4689999999999941,
         "status": "pass",
@@ -542,7 +553,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_leases.gd"
@@ -551,11 +562,11 @@
         "diagnostics": [],
         "joined": true,
         "label": "leases",
-        "log_sha256": "56e15323cc96e22b97a9606b8b0a6fa812636f1bec5c1effce61ae62ff03301b",
+        "log_sha256": "f912496cfee96e5913a7a37fec4c0b151e0abfdae12dadadafdc38cd462ac6a2",
         "marker_present": true,
-        "pid": 5716,
+        "pid": 2840,
         "returncode": 0,
-        "seconds": 0.5,
+        "seconds": 0.48500000000001364,
         "status": "pass",
         "terminal_report": {
           "checks": 161,
@@ -569,7 +580,7 @@
                 "command_count": 0,
                 "command_latency_usec": 0,
                 "generation": 1,
-                "publication_usec": 10,
+                "publication_usec": 13,
                 "published_sequence": 0,
                 "reason": "stepped",
                 "step": 1
@@ -621,7 +632,7 @@
                 "command_count": 0,
                 "command_latency_usec": 0,
                 "generation": 9,
-                "publication_usec": 8,
+                "publication_usec": 10,
                 "published_sequence": 0,
                 "reason": "stepped",
                 "step": 1
@@ -637,7 +648,7 @@
                 "command_count": 0,
                 "command_latency_usec": 0,
                 "generation": 11,
-                "publication_usec": 7,
+                "publication_usec": 8,
                 "published_sequence": 0,
                 "reason": "stepped",
                 "step": 1
@@ -673,7 +684,7 @@
                 "command_count": 0,
                 "command_latency_usec": 0,
                 "generation": 17,
-                "publication_usec": 7,
+                "publication_usec": 8,
                 "published_sequence": 0,
                 "reason": "stepped",
                 "step": 1
@@ -689,7 +700,7 @@
                 "command_count": 0,
                 "command_latency_usec": 0,
                 "generation": 19,
-                "publication_usec": 12,
+                "publication_usec": 9,
                 "published_sequence": 0,
                 "reason": "stepped",
                 "step": 1
@@ -725,7 +736,7 @@
                 "command_count": 0,
                 "command_latency_usec": 0,
                 "generation": 25,
-                "publication_usec": 11,
+                "publication_usec": 10,
                 "published_sequence": 0,
                 "reason": "stepped",
                 "step": 1
@@ -741,7 +752,7 @@
                 "command_count": 0,
                 "command_latency_usec": 0,
                 "generation": 27,
-                "publication_usec": 8,
+                "publication_usec": 9,
                 "published_sequence": 0,
                 "reason": "stepped",
                 "step": 1
@@ -780,7 +791,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_compatibility_retirement.gd"
@@ -791,7 +802,7 @@
         "label": "compatibility-retirement",
         "log_sha256": "1d1eaae2fc915c566ccac940cd9019572c251803fb7c866f833c161dca090187",
         "marker_present": true,
-        "pid": 5800,
+        "pid": 7472,
         "returncode": 0,
         "seconds": 0.48500000000001364,
         "status": "pass",
@@ -835,7 +846,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_shared_space_retirement.gd"
@@ -846,9 +857,9 @@
         "label": "shared-space-retirement",
         "log_sha256": "fff5f0b774af838fa3fee51debbdb59bf20fcd610c9c66989706ce20b7d7f296",
         "marker_present": true,
-        "pid": 3480,
+        "pid": 6740,
         "returncode": 0,
-        "seconds": 1.3290000000000077,
+        "seconds": 1.3129999999999882,
         "status": "pass",
         "terminal_report": {
           "checks": 15,
@@ -905,7 +916,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_continuity.gd"
@@ -916,9 +927,9 @@
         "label": "continuity-controls",
         "log_sha256": "9defe856ea63f87073da92414ddd1503cb4fa38ff81e3ac8567272966ba3f9c3",
         "marker_present": true,
-        "pid": 2044,
+        "pid": 3400,
         "returncode": 0,
-        "seconds": 1.2350000000000136,
+        "seconds": 1.125,
         "status": "pass",
         "terminal_report": {
           "checks": 344,
@@ -1087,7 +1098,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_reconstruction_frontiers.gd"
@@ -1098,9 +1109,9 @@
         "label": "reconstruction-frontiers",
         "log_sha256": "fa6a69963bb7d27dcf4fce8df74845b26f4d983c6c793d91f4b7ea5b93762939",
         "marker_present": true,
-        "pid": 4728,
+        "pid": 3428,
         "returncode": 0,
-        "seconds": 0.5780000000000314,
+        "seconds": 0.5620000000000118,
         "status": "pass",
         "terminal_report": {
           "assertions": 109,
@@ -1128,7 +1139,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_structural_transactions.gd"
@@ -1139,9 +1150,9 @@
         "label": "structural-transactions",
         "log_sha256": "7ba4a27577cc8c089345dc21a0b751c4bff69c7f485c99f4e407848d7884c278",
         "marker_present": true,
-        "pid": 2720,
+        "pid": 2776,
         "returncode": 0,
-        "seconds": 0.6410000000000196,
+        "seconds": 0.5779999999999745,
         "status": "pass",
         "terminal_report": {
           "assertions": 93,
@@ -1222,7 +1233,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_semantic_cleanup.gd"
@@ -1233,9 +1244,9 @@
         "label": "semantic-cleanup",
         "log_sha256": "6e1c6f4fc4ca2b8632bd8388a02f3b5e4a9e6b53f7b1e1e731a4083c57210b2b",
         "marker_present": true,
-        "pid": 6588,
+        "pid": 5496,
         "returncode": 0,
-        "seconds": 0.5780000000000314,
+        "seconds": 0.48399999999998045,
         "status": "pass",
         "terminal_report": {
           "checks": 18,
@@ -1391,7 +1402,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_configuration.gd"
@@ -1402,9 +1413,9 @@
         "label": "configuration-capture",
         "log_sha256": "f6a6a2ab032b895bd163a9c2e61f25f415584ba1d6a68590e090b154e9034b0d",
         "marker_present": true,
-        "pid": 2364,
+        "pid": 6184,
         "returncode": 0,
-        "seconds": 0.5780000000000314,
+        "seconds": 0.5620000000000118,
         "status": "pass",
         "terminal_report": {
           "checks": 32,
@@ -1453,7 +1464,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_publication_frontier.gd"
@@ -1464,9 +1475,9 @@
         "label": "publication-frontier",
         "log_sha256": "b364c8fc2b495581de5fa323b8b87ba7ac1c4e03abd35c380b5c334489376a66",
         "marker_present": true,
-        "pid": 5236,
+        "pid": 6332,
         "returncode": 0,
-        "seconds": 0.46800000000001774,
+        "seconds": 0.4840000000000373,
         "status": "pass",
         "terminal_report": {
           "callback_count": 1,
@@ -1493,7 +1504,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_evaluator.gd"
@@ -1502,11 +1513,11 @@
         "diagnostics": [],
         "joined": true,
         "label": "production-evaluator",
-        "log_sha256": "605dda8605e61b8d13431be1aeef30c5a218e99352999f065deea849712e14be",
+        "log_sha256": "c82b9d2a7e1540c0917a5c3a5ac727f23e9c2e339aaf5f99781e638efe16c57a",
         "marker_present": true,
-        "pid": 1932,
+        "pid": 3404,
         "returncode": 0,
-        "seconds": 0.6719999999999686,
+        "seconds": 0.6560000000000059,
         "status": "pass",
         "terminal_report": {
           "checks": 440,
@@ -1584,7 +1595,7 @@
                   "reason": "activated"
                 }
               ],
-              "last_step_usec": 150,
+              "last_step_usec": 158,
               "mode": "Free body",
               "observations": {
                 "applied_sequence": 0,
@@ -1624,6 +1635,132 @@
               "ok": true,
               "paused": true,
               "replacements": 2,
+              "retirements": [
+                {
+                  "complete": false,
+                  "owner_id": -9223372004659296691,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372004407638437,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003971430799,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372004189534618,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                }
+              ],
               "scope": "mechanical-only authored assembly; no native World or material ownership",
               "step": 1,
               "total_steps": 96
@@ -1753,7 +1890,7 @@
                   "reason": "activated"
                 }
               ],
-              "last_step_usec": 191,
+              "last_step_usec": 188,
               "mode": "Limited pin",
               "observations": {
                 "applied_sequence": 0,
@@ -1793,6 +1930,287 @@
               "ok": true,
               "paused": true,
               "replacements": 5,
+              "retirements": [
+                {
+                  "complete": false,
+                  "owner_id": -9223372004659296691,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372004407638437,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003971430799,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372004189534618,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003770104198,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003468114293,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002897688919,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003182901606,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002629253450,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                }
+              ],
               "scope": "mechanical-only authored assembly; no native World or material ownership",
               "step": 1,
               "total_steps": 192
@@ -1964,7 +2382,7 @@
                   "reason": "stale_replacement"
                 }
               ],
-              "last_step_usec": 165,
+              "last_step_usec": 132,
               "mode": "Pin motor",
               "observations": {
                 "applied_sequence": 0,
@@ -2004,6 +2422,380 @@
               "ok": true,
               "paused": true,
               "replacements": 6,
+              "retirements": [
+                {
+                  "complete": false,
+                  "owner_id": -9223372004659296691,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372004407638437,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003971430799,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372004189534618,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003770104198,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003468114293,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002897688919,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003182901606,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002629253450,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002344040762,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002058828075,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372001488402701,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                }
+              ],
               "scope": "mechanical-only authored assembly; no native World or material ownership",
               "step": 3,
               "total_steps": 286
@@ -2205,7 +2997,7 @@
                   "reason": "stale_replacement"
                 }
               ],
-              "last_step_usec": 126,
+              "last_step_usec": 185,
               "mode": "Damped spring",
               "observations": {
                 "applied_sequence": 0,
@@ -2245,6 +3037,473 @@
               "ok": true,
               "paused": true,
               "replacements": 7,
+              "retirements": [
+                {
+                  "complete": false,
+                  "owner_id": -9223372004659296691,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372004407638437,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003971430799,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372004189534618,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 1,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 1,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003770104198,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003468114293,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002897688919,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372003182901606,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002629253450,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002344040762,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372002058828075,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372001488402701,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372001773615388,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372001219967232,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                },
+                {
+                  "complete": false,
+                  "owner_id": -9223372000649541857,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 2,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 2,
+                    "pending_viewports": 1,
+                    "retained_worlds": 0,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 0,
+                    "viewport": 1
+                  },
+                  "retained_worlds": 0,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 0,
+                    "released_bodies": 1,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": []
+                  },
+                  "terrain_rids": 0
+                }
+              ],
               "scope": "mechanical-only authored assembly; no native World or material ownership",
               "step": 3,
               "total_steps": 380
@@ -2260,7 +3519,354 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
+          "--headless",
+          "--script",
+          "res://tests/test_rapier_evaluator_retirement.gd"
+        ],
+        "cwd": "D:\\a\\cybersand\\cybersand",
+        "diagnostics": [],
+        "joined": true,
+        "label": "evaluator-retirement",
+        "log_sha256": "e7bb1b4e870c4738d5869c6d097f613d29a32e9c09195ee24e173e965903b66e",
+        "marker_present": true,
+        "pid": 2840,
+        "returncode": 0,
+        "seconds": 2.3290000000000077,
+        "status": "pass",
+        "terminal_report": {
+          "checks": 105,
+          "failures": [],
+          "ok": true,
+          "receipts": [
+            {
+              "case": "synthesis/replace",
+              "rows": [
+                {
+                  "complete": false,
+                  "owner_id": -9223371985650710789,
+                  "retained_worlds": 1,
+                  "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                  "terrain": {
+                    "created_bodies": 129,
+                    "created_shapes": 28,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 3,
+                    "released_bodies": 128,
+                    "released_shapes": 28,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": [
+                      {
+                        "kind": "body",
+                        "rid_id": 778
+                      }
+                    ]
+                  },
+                  "terrain_rids": 1
+                }
+              ],
+              "terrain": {
+                "created_bodies": 129,
+                "created_shapes": 28,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 3,
+                "released_bodies": 128,
+                "released_shapes": 28,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": [
+                  {
+                    "kind": "body",
+                    "rid_id": 778
+                  }
+                ]
+              }
+            },
+            {
+              "case": "continuity/fresh",
+              "rows": [
+                {
+                  "complete": false,
+                  "owner_id": -9223371982093941117,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 0,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 0,
+                    "pending_viewports": 0,
+                    "retained_worlds": 1,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 1,
+                    "viewport": 0
+                  },
+                  "retained_worlds": 1,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 3,
+                    "released_bodies": 0,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": [
+                      {
+                        "kind": "body",
+                        "rid_id": 1417
+                      }
+                    ]
+                  },
+                  "terrain_rids": 1
+                }
+              ],
+              "terrain": {
+                "created_bodies": 1,
+                "created_shapes": 0,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 3,
+                "released_bodies": 0,
+                "released_shapes": 0,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": [
+                  {
+                    "kind": "body",
+                    "rid_id": 1417
+                  }
+                ]
+              }
+            },
+            {
+              "case": "continuity/reconstruct",
+              "rows": [
+                {
+                  "complete": false,
+                  "owner_id": -9223371979107596548,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 0,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 0,
+                    "pending_viewports": 0,
+                    "retained_worlds": 1,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 1,
+                    "viewport": 0
+                  },
+                  "retained_worlds": 1,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 4,
+                    "released_bodies": 0,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": [
+                      {
+                        "kind": "body",
+                        "rid_id": 1745
+                      }
+                    ]
+                  },
+                  "terrain_rids": 1
+                }
+              ],
+              "terrain": {
+                "created_bodies": 1,
+                "created_shapes": 0,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 4,
+                "released_bodies": 0,
+                "released_shapes": 0,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": [
+                  {
+                    "kind": "body",
+                    "rid_id": 1745
+                  }
+                ]
+              }
+            },
+            {
+              "case": "continuity/split",
+              "rows": [
+                {
+                  "complete": false,
+                  "owner_id": -9223371976121252254,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 0,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 0,
+                    "pending_viewports": 0,
+                    "retained_worlds": 1,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 1,
+                    "viewport": 0
+                  },
+                  "retained_worlds": 1,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 4,
+                    "released_bodies": 0,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": [
+                      {
+                        "kind": "body",
+                        "rid_id": 2075
+                      }
+                    ]
+                  },
+                  "terrain_rids": 1
+                }
+              ],
+              "terrain": {
+                "created_bodies": 1,
+                "created_shapes": 0,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 4,
+                "released_bodies": 0,
+                "released_shapes": 0,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": [
+                  {
+                    "kind": "body",
+                    "rid_id": 2075
+                  }
+                ]
+              }
+            },
+            {
+              "case": "synthesis/exit-to-continuity",
+              "rows": [
+                {
+                  "complete": false,
+                  "owner_id": -9223371970198895001,
+                  "retained_worlds": 1,
+                  "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                  "terrain": {
+                    "created_bodies": 129,
+                    "created_shapes": 28,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 5,
+                    "released_bodies": 128,
+                    "released_shapes": 28,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": [
+                      {
+                        "kind": "body",
+                        "rid_id": 2842
+                      }
+                    ]
+                  },
+                  "terrain_rids": 1
+                }
+              ],
+              "terrain": {
+                "created_bodies": 129,
+                "created_shapes": 28,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 5,
+                "released_bodies": 128,
+                "released_shapes": 28,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": [
+                  {
+                    "kind": "body",
+                    "rid_id": 2842
+                  }
+                ]
+              }
+            },
+            {
+              "case": "continuity/exit-to-synthesis",
+              "rows": [
+                {
+                  "complete": false,
+                  "owner_id": -9223371965350279543,
+                  "resources": {
+                    "active": false,
+                    "body_nodes": 0,
+                    "joint_rids": 0,
+                    "owner_initialized": false,
+                    "pending_body_nodes": 0,
+                    "pending_viewports": 0,
+                    "retained_worlds": 1,
+                    "retired": true,
+                    "retirement_complete": false,
+                    "terrain_rids": 1,
+                    "viewport": 0
+                  },
+                  "retained_worlds": 1,
+                  "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                  "terrain": {
+                    "created_bodies": 1,
+                    "created_shapes": 0,
+                    "registered_bodies": 0,
+                    "registered_shapes": 0,
+                    "release_failures": 5,
+                    "released_bodies": 0,
+                    "released_shapes": 0,
+                    "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                    "unreleased": [
+                      {
+                        "kind": "body",
+                        "rid_id": 3628
+                      }
+                    ]
+                  },
+                  "terrain_rids": 1
+                }
+              ],
+              "terrain": {
+                "created_bodies": 1,
+                "created_shapes": 0,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 5,
+                "released_bodies": 0,
+                "released_shapes": 0,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": [
+                  {
+                    "kind": "body",
+                    "rid_id": 3628
+                  }
+                ]
+              }
+            }
+          ],
+          "scope": "Actual evaluator replacement and exit under one independently refused terrain RID; no physical-owner acceptance"
+        },
+        "timeout_seconds": 600
+      },
+      {
+        "command": [
+          "D:\\a\\_temp\\godot\\Godot_v4.7-stable_win64_console.exe",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_native_application_points.gd",
@@ -2273,9 +3879,9 @@
         "label": "native-application-points",
         "log_sha256": "26950662f929d043191f8a47e7439ad30f7db254d9599c3c1b9c86ba93250452",
         "marker_present": true,
-        "pid": 6220,
+        "pid": 5384,
         "returncode": 0,
-        "seconds": 2.625,
+        "seconds": 2.437999999999988,
         "status": "pass",
         "terminal_report": {
           "assertions": 404,
@@ -2811,7 +4417,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_native_geometry_admission.gd",
@@ -2824,9 +4430,9 @@
         "label": "native-geometry-admission",
         "log_sha256": "b7e8ae66bb1564a999713160cbd6cf20967d65cf5a1ac3e559d9bae6cb4b3e5e",
         "marker_present": true,
-        "pid": 6344,
+        "pid": 6372,
         "returncode": 0,
-        "seconds": 3.4530000000000314,
+        "seconds": 2.7029999999999745,
         "status": "pass",
         "terminal_report": {
           "checks": 486,
@@ -3059,7 +4665,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_native_com.gd",
@@ -3072,9 +4678,9 @@
         "label": "native-com-response",
         "log_sha256": "67769f48d229772a389ecc62db027f11faeef5ffa870daa18bda96a5362bcc96",
         "marker_present": true,
-        "pid": 6308,
+        "pid": 4876,
         "returncode": 0,
-        "seconds": 2.812000000000012,
+        "seconds": 2.25,
         "status": "pass",
         "terminal_report": {
           "checks": 825,
@@ -3691,7 +5297,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_native_replacement.gd"
@@ -3702,9 +5308,9 @@
         "label": "native-replacement-legacy",
         "log_sha256": "d875d4f45c93f871bae8e07f8d54d51d82ce2f1a1ac17f27cf06681be8a2c703",
         "marker_present": true,
-        "pid": 5552,
+        "pid": 3332,
         "returncode": 0,
-        "seconds": 10.890999999999963,
+        "seconds": 9.968000000000018,
         "status": "pass",
         "terminal_report": {
           "checks": 660,
@@ -3990,7 +5596,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_native_replacement.gd",
@@ -4003,9 +5609,9 @@
         "label": "native-replacement-owned",
         "log_sha256": "7be8ddf766caeceab9937f48ae5e675659ad6ef73b0dd84fc5397d9e644788fa",
         "marker_present": true,
-        "pid": 4324,
+        "pid": 6208,
         "returncode": 0,
-        "seconds": 10.890999999999963,
+        "seconds": 10.156000000000006,
         "status": "pass",
         "terminal_report": {
           "checks": 698,
@@ -4291,7 +5897,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_native_origin_precision.gd",
@@ -4304,9 +5910,9 @@
         "label": "native-origin-precision",
         "log_sha256": "39f249c4043ab67a12abee4632da1d1cc470fab98ff4740e0ffcc6987d11cab6",
         "marker_present": true,
-        "pid": 1584,
+        "pid": 1220,
         "returncode": 0,
-        "seconds": 5.593000000000018,
+        "seconds": 5.312000000000012,
         "status": "pass",
         "terminal_report": {
           "checks": 240,
@@ -4534,7 +6140,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_consumed_origin.gd",
@@ -4547,9 +6153,9 @@
         "label": "consumed-origin-identity",
         "log_sha256": "d88dee66b424ba932da4d2a745fe4302492152d57b48245aeb5bd923c8465afd",
         "marker_present": true,
-        "pid": 8,
+        "pid": 4604,
         "returncode": 0,
-        "seconds": 4.125,
+        "seconds": 3.7339999999999804,
         "status": "pass",
         "terminal_report": {
           "checks": 319,
@@ -5529,7 +7135,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_application_retirement.gd"
@@ -5540,9 +7146,9 @@
         "label": "application-retirement-legacy",
         "log_sha256": "3b339a734888de38fff72ca33d147ce9d250180ada6b63e29b2f5ffba3d9ce07",
         "marker_present": true,
-        "pid": 7368,
+        "pid": 7776,
         "returncode": 0,
-        "seconds": 8.781000000000006,
+        "seconds": 8.406000000000006,
         "status": "pass",
         "terminal_report": {
           "checks": 55,
@@ -5680,7 +7286,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_application_retirement.gd",
@@ -5693,9 +7299,9 @@
         "label": "application-retirement-owned",
         "log_sha256": "3b339a734888de38fff72ca33d147ce9d250180ada6b63e29b2f5ffba3d9ce07",
         "marker_present": true,
-        "pid": 8172,
+        "pid": 2528,
         "returncode": 0,
-        "seconds": 8.76600000000002,
+        "seconds": 8.484000000000037,
         "status": "pass",
         "terminal_report": {
           "checks": 55,
@@ -5833,7 +7439,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_preparation_retirement.gd"
@@ -5842,11 +7448,11 @@
         "diagnostics": [],
         "joined": true,
         "label": "preparation-retirement-legacy",
-        "log_sha256": "2b939c4eb02d5793b68d88c140a4513f549ececdcc913193222bd46100f52fde",
+        "log_sha256": "03197de01185dc9b15c67e88f7be93c65b5d129b94a4ced854bb23e11fecf966",
         "marker_present": true,
-        "pid": 7040,
+        "pid": 4336,
         "returncode": 0,
-        "seconds": 8.593999999999994,
+        "seconds": 8.484000000000037,
         "status": "pass",
         "terminal_report": {
           "checks": 16,
@@ -5865,7 +7471,7 @@
               "unreleased": [
                 {
                   "kind": "body",
-                  "rid_id": 20475
+                  "rid_id": 20468
                 }
               ]
             },
@@ -5891,7 +7497,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_preparation_retirement.gd",
@@ -5902,11 +7508,11 @@
         "diagnostics": [],
         "joined": true,
         "label": "preparation-retirement-owned",
-        "log_sha256": "2b939c4eb02d5793b68d88c140a4513f549ececdcc913193222bd46100f52fde",
+        "log_sha256": "03197de01185dc9b15c67e88f7be93c65b5d129b94a4ced854bb23e11fecf966",
         "marker_present": true,
-        "pid": 4952,
+        "pid": 3160,
         "returncode": 0,
-        "seconds": 8.687999999999988,
+        "seconds": 8.39100000000002,
         "status": "pass",
         "terminal_report": {
           "checks": 16,
@@ -5925,7 +7531,7 @@
               "unreleased": [
                 {
                   "kind": "body",
-                  "rid_id": 20475
+                  "rid_id": 20468
                 }
               ]
             },
@@ -5951,7 +7557,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_ownership.gd"
@@ -5962,9 +7568,9 @@
         "label": "ownership",
         "log_sha256": "42cfc1f0e39515a816dbac95a38d604a171e4ef87189102f4f38943735833b0f",
         "marker_present": true,
-        "pid": 6296,
+        "pid": 7508,
         "returncode": 0,
-        "seconds": 0.48399999999998045,
+        "seconds": 0.48500000000001364,
         "status": "pass",
         "terminal_report": {
           "assertions": 100,
@@ -5994,7 +7600,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_delivery.gd"
@@ -6005,9 +7611,9 @@
         "label": "actual-wrench",
         "log_sha256": "0f179fb15c4e49d11f07d622f2064ea11902d8f15fc8fec461615a67c5c8c821",
         "marker_present": true,
-        "pid": 2972,
+        "pid": 6532,
         "returncode": 0,
-        "seconds": 0.48399999999998045,
+        "seconds": 0.48500000000001364,
         "status": "pass",
         "terminal_report": {
           "cases": [
@@ -7049,7 +8655,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_semantic_reconstruction.gd"
@@ -7058,11 +8664,11 @@
         "diagnostics": [],
         "joined": true,
         "label": "semantic",
-        "log_sha256": "33ed390d90b44dd322f4076a642eb821e174bcf6fe512c46c0fcc56db09b6d92",
+        "log_sha256": "27af9e4183ff349b9e3e3dad99f1487f8a9a74d7702936dbe14aaf141f412282",
         "marker_present": true,
-        "pid": 6932,
+        "pid": 7460,
         "returncode": 0,
-        "seconds": 0.7649999999999864,
+        "seconds": 0.6560000000000059,
         "status": "pass",
         "terminal_report": {
           "assertions": 2356,
@@ -7174,7 +8780,7 @@
           "failures": [],
           "ok": true,
           "platform": "Windows",
-          "rapier_sha256": "585cf8178b49a2c467ed77f728cf2bdb0b29704e1e4476a2f78b9c78e41f8197",
+          "rapier_sha256": "d514c79e7bf45c226f887152ec3a760c3a8fa1ee1252a5e3b7be57904141d787",
           "source_sha256": "60179a979a77c8c88865675a1d7efd973ac350a9b3b7a251fe089bc4abb88bbe",
           "test_sha256": "2300818a202ad5f007b822e20face955c61d32ce9557c1b4cb2ffa04f8db6517"
         },
@@ -7186,7 +8792,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_web_rapier.gd"
@@ -7197,9 +8803,9 @@
         "label": "capture",
         "log_sha256": "e029a9d3f188016063bcf63260830b8fc3dd5092a0a561d67b8c2b50e148dafd",
         "marker_present": true,
-        "pid": 7856,
+        "pid": 4596,
         "returncode": 0,
-        "seconds": 7.764999999999986,
+        "seconds": 7.375,
         "status": "pass",
         "terminal_report": {
           "bodies": [
@@ -7247,7 +8853,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_synthesis_evaluator.gd"
@@ -7256,11 +8862,11 @@
         "diagnostics": [],
         "joined": true,
         "label": "evaluator",
-        "log_sha256": "e27692c7e3574ed706dca59ab81ec84d9cd2e7c2fab13846f2712b1d44d54bee",
+        "log_sha256": "44da0b50a8f6f7474ada866e2941a14ef49713ee2470d09f17c1135569ebeffb",
         "marker_present": true,
-        "pid": 2492,
+        "pid": 2176,
         "returncode": 0,
-        "seconds": 3.9220000000000255,
+        "seconds": 4.093999999999994,
         "status": "pass",
         "terminal_report": {
           "assertions": 4590,
@@ -8024,10 +9630,11 @@
                   "step": 180,
                   "stride": 10
                 },
-                "publication_us": 28,
+                "publication_us": 30,
                 "query_diagnostics": {},
-                "replacement_us": 46430,
+                "replacement_us": 36127,
                 "replacements": 1,
+                "retirements": [],
                 "schema": "cybersand-physics-evaluator-state/v1",
                 "sleeping_bodies": 20,
                 "specimen": "bodies",
@@ -8035,10 +9642,10 @@
                 "support_present": true,
                 "terrain_pending": 0,
                 "timing": {
-                  "coupled_step_max_us": 6590,
-                  "coupled_step_p50_us": 3438,
-                  "coupled_step_p95_us": 4983,
-                  "coupled_step_p99_us": 6461,
+                  "coupled_step_max_us": 5934,
+                  "coupled_step_p50_us": 3188,
+                  "coupled_step_p95_us": 4327,
+                  "coupled_step_p99_us": 5785,
                   "frame_max_us": 0,
                   "frame_p95_us": 0,
                   "frame_p99_us": 0,
@@ -8169,10 +9776,11 @@
                   "step": 180,
                   "stride": 10
                 },
-                "publication_us": 13,
+                "publication_us": 11,
                 "query_diagnostics": {},
-                "replacement_us": 43610,
+                "replacement_us": 33479,
                 "replacements": 2,
+                "retirements": [],
                 "schema": "cybersand-physics-evaluator-state/v1",
                 "sleeping_bodies": 2,
                 "specimen": "terrain",
@@ -8180,10 +9788,10 @@
                 "support_present": false,
                 "terrain_pending": 0,
                 "timing": {
-                  "coupled_step_max_us": 5685,
-                  "coupled_step_p50_us": 991,
-                  "coupled_step_p95_us": 1665,
-                  "coupled_step_p99_us": 3295,
+                  "coupled_step_max_us": 1885,
+                  "coupled_step_p50_us": 738,
+                  "coupled_step_p95_us": 977,
+                  "coupled_step_p99_us": 1716,
                   "frame_max_us": 0,
                   "frame_p95_us": 0,
                   "frame_p99_us": 0,
@@ -9660,10 +11268,11 @@
                   "step": 180,
                   "stride": 10
                 },
-                "publication_us": 59,
+                "publication_us": 61,
                 "query_diagnostics": {},
-                "replacement_us": 45244,
+                "replacement_us": 35402,
                 "replacements": 3,
+                "retirements": [],
                 "schema": "cybersand-physics-evaluator-state/v1",
                 "sleeping_bodies": 64,
                 "specimen": "fragments",
@@ -9671,10 +11280,10 @@
                 "support_present": false,
                 "terrain_pending": 0,
                 "timing": {
-                  "coupled_step_max_us": 6844,
-                  "coupled_step_p50_us": 3374,
-                  "coupled_step_p95_us": 4202,
-                  "coupled_step_p99_us": 5665,
+                  "coupled_step_max_us": 3893,
+                  "coupled_step_p50_us": 2720,
+                  "coupled_step_p95_us": 3290,
+                  "coupled_step_p99_us": 3840,
                   "frame_max_us": 0,
                   "frame_p95_us": 0,
                   "frame_p99_us": 0,
@@ -9919,10 +11528,11 @@
                   "step": 180,
                   "stride": 10
                 },
-                "publication_us": 12,
+                "publication_us": 15,
                 "query_diagnostics": {},
-                "replacement_us": 43258,
+                "replacement_us": 34670,
                 "replacements": 4,
+                "retirements": [],
                 "schema": "cybersand-physics-evaluator-state/v1",
                 "sleeping_bodies": 0,
                 "specimen": "mechanism",
@@ -9930,10 +11540,10 @@
                 "support_present": false,
                 "terrain_pending": 0,
                 "timing": {
-                  "coupled_step_max_us": 2831,
-                  "coupled_step_p50_us": 1114,
-                  "coupled_step_p95_us": 1732,
-                  "coupled_step_p99_us": 2457,
+                  "coupled_step_max_us": 2172,
+                  "coupled_step_p50_us": 881,
+                  "coupled_step_p95_us": 993,
+                  "coupled_step_p99_us": 1771,
                   "frame_max_us": 0,
                   "frame_p95_us": 0,
                   "frame_p99_us": 0,
@@ -9997,7 +11607,7 @@
                 ],
                 "body_count": 3,
                 "capture_frontier": {},
-                "command_latency_us": 7,
+                "command_latency_us": 8,
                 "command_sequence": 180,
                 "command_status": {
                   "accepted_sequence": 180,
@@ -10069,10 +11679,11 @@
                   "step": 180,
                   "stride": 10
                 },
-                "publication_us": 12,
+                "publication_us": 11,
                 "query_diagnostics": {},
-                "replacement_us": 41945,
+                "replacement_us": 32891,
                 "replacements": 5,
+                "retirements": [],
                 "schema": "cybersand-physics-evaluator-state/v1",
                 "sleeping_bodies": 0,
                 "specimen": "vehicle",
@@ -10080,10 +11691,10 @@
                 "support_present": false,
                 "terrain_pending": 0,
                 "timing": {
-                  "coupled_step_max_us": 2192,
-                  "coupled_step_p50_us": 1054,
-                  "coupled_step_p95_us": 1529,
-                  "coupled_step_p99_us": 2134,
+                  "coupled_step_max_us": 2048,
+                  "coupled_step_p50_us": 718,
+                  "coupled_step_p95_us": 828,
+                  "coupled_step_p99_us": 1621,
                   "frame_max_us": 0,
                   "frame_p95_us": 0,
                   "frame_p99_us": 0,
@@ -10328,10 +11939,11 @@
                   "step": 180,
                   "stride": 10
                 },
-                "publication_us": 15,
+                "publication_us": 17,
                 "query_diagnostics": {},
-                "replacement_us": 41857,
+                "replacement_us": 33729,
                 "replacements": 6,
+                "retirements": [],
                 "schema": "cybersand-physics-evaluator-state/v1",
                 "sleeping_bodies": 8,
                 "specimen": "breakup",
@@ -10339,10 +11951,10 @@
                 "support_present": false,
                 "terrain_pending": 0,
                 "timing": {
-                  "coupled_step_max_us": 4099,
-                  "coupled_step_p50_us": 1049,
-                  "coupled_step_p95_us": 1280,
-                  "coupled_step_p99_us": 2278,
+                  "coupled_step_max_us": 1957,
+                  "coupled_step_p50_us": 990,
+                  "coupled_step_p95_us": 1140,
+                  "coupled_step_p99_us": 1708,
                   "frame_max_us": 0,
                   "frame_p95_us": 0,
                   "frame_p99_us": 0,
@@ -10361,16 +11973,16 @@
           "failures": [],
           "observation_files": [
             {
-              "path": "C:/Users/runneradmin/AppData/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox/rapier-synthesis-evaluator-test-6660-3064529/2026-12-02T09-18-32-bodies-fail-3067940.json",
+              "path": "C:/Users/runneradmin/AppData/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox/rapier-synthesis-evaluator-test-4692-3350946/2026-12-02T10-47-37-bodies-fail-3352294.json",
               "physics_steps": 0,
-              "sha256": "285609dc60be5658be73a1d39d234ee9b8cdd9fc436472122c511cabbdd7d309",
+              "sha256": "b950c911357cf5552e4b18372a7ddaf850c7bacc8389f35f11986d7093d59595",
               "synthetic_test_record": true,
               "verdict": "FAIL"
             },
             {
-              "path": "C:/Users/runneradmin/AppData/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox/rapier-synthesis-evaluator-test-6660-3064529/2026-12-02T09-18-32-bodies-pass-3765284.json",
+              "path": "C:/Users/runneradmin/AppData/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox/rapier-synthesis-evaluator-test-4692-3350946/2026-12-02T10-47-38-bodies-pass-3989846.json",
               "physics_steps": 180,
-              "sha256": "996e0ac2cdb348889547e18f81c55dd5f536b51f26801f0bb3ecda0cde9ec367",
+              "sha256": "58f15b5d2f1dd8496b5cc7f52b99ce800d112619c7bf880238557ba8d99e153a",
               "synthetic_test_record": true,
               "verdict": "PASS"
             }
@@ -10379,7 +11991,7 @@
           "owner_physical_acceptance": false,
           "platform": "Windows",
           "schema": "cybersand-rapier-synthesis-evaluator-regression/v1",
-          "source_sha256": "98e8679b0d0ff32322050d543f76de44d4bab7735862505a8a89e317df4106fb",
+          "source_sha256": "f1eb0773c0d5566415bef904bc600039c9cddb9cbab8fcd859a60cf2dbbf2a1e",
           "test_sha256": "9fa7ee3c235c74d507438fbe82c9146240d1a7d826b7f5c0f3efabda16a23376"
         },
         "timeout_seconds": 600
@@ -10390,7 +12002,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_workbench.gd"
@@ -10399,41 +12011,41 @@
         "diagnostics": [],
         "joined": true,
         "label": "workbench-legacy",
-        "log_sha256": "b748808f5ad48899835b288e27f68e6944c5710691d87c86860420e3b5bec039",
+        "log_sha256": "67ce5b9c884b3070ae861a6baadc6fc0e39f5c9a98f682304fa4c1e645f4e982",
         "marker_present": true,
-        "pid": 6488,
+        "pid": 4760,
         "returncode": 0,
-        "seconds": 10.312999999999988,
+        "seconds": 9.984999999999957,
         "status": "pass",
         "terminal_report": {
-          "checks": 14,
+          "checks": 15,
           "controls": [],
-          "elapsed_msec": 6639,
+          "elapsed_msec": 6608,
           "failures": [],
           "ok": true,
           "owned": false,
           "phases": [
             {
-              "elapsed_usec": 1162244,
+              "elapsed_usec": 1195337,
               "frame_ms": 6.94444444444444,
               "label": "coupled progression",
-              "memory_static_bytes": 228716207,
+              "memory_static_bytes": 230656006,
               "native_ticks": 36,
               "passed": true,
               "rapier_ticks": 36,
               "requested_rapier_ticks": 36,
-              "upload_ms": 0.747
+              "upload_ms": 0.433
             },
             {
-              "elapsed_usec": 396122,
+              "elapsed_usec": 395548,
               "frame_ms": 6.66666666666667,
               "label": "replacement progression",
-              "memory_static_bytes": 228135667,
+              "memory_static_bytes": 230388214,
               "native_ticks": 12,
               "passed": true,
               "rapier_ticks": 12,
               "requested_rapier_ticks": 12,
-              "upload_ms": 0.741
+              "upload_ms": 0.525
             }
           ],
           "scope": "actual ordinary Workbench native worker, articulated owners, replacement and shutdown"
@@ -10446,7 +12058,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_rapier_production_workbench.gd",
@@ -10457,18 +12069,18 @@
         "diagnostics": [],
         "joined": true,
         "label": "workbench-owned",
-        "log_sha256": "3c9afbb1fc82249b31d1b5de8228f73176ad6d3e90fc26c757ffaa212bd4a40d",
+        "log_sha256": "6ea5e21bcb045562a664095956304791d053c7453d2da70177f296c5d3eb9b36",
         "marker_present": true,
-        "pid": 5468,
+        "pid": 7272,
         "returncode": 0,
-        "seconds": 10.265999999999963,
+        "seconds": 11.109999999999957,
         "status": "pass",
         "terminal_report": {
-          "checks": 26,
+          "checks": 27,
           "controls": [
             {
               "before": {
-                "publications": 79,
+                "publications": 100,
                 "responses": 36,
                 "step": 36,
                 "tick": 36
@@ -10494,7 +12106,7 @@
             },
             {
               "before": {
-                "publications": 80,
+                "publications": 101,
                 "responses": 37,
                 "step": 37,
                 "tick": 37
@@ -10508,9 +12120,9 @@
                   "accepted": true,
                   "applied_sequence": 1,
                   "command_count": 1,
-                  "command_latency_usec": 19438,
+                  "command_latency_usec": 31806,
                   "generation": 1,
-                  "publication_usec": 55,
+                  "publication_usec": 36,
                   "published_sequence": 1,
                   "reason": "stepped",
                   "step": 37
@@ -10520,32 +12132,32 @@
               }
             }
           ],
-          "elapsed_msec": 6700,
+          "elapsed_msec": 7510,
           "failures": [],
           "ok": true,
           "owned": true,
           "phases": [
             {
-              "elapsed_usec": 1188394,
-              "frame_ms": 6.901,
+              "elapsed_usec": 1204911,
+              "frame_ms": 6.77955555555555,
               "label": "coupled progression",
-              "memory_static_bytes": 228568135,
+              "memory_static_bytes": 230663306,
               "native_ticks": 36,
               "passed": true,
               "rapier_ticks": 36,
               "requested_rapier_ticks": 36,
-              "upload_ms": 0.735
+              "upload_ms": 0.514
             },
             {
-              "elapsed_usec": 381543,
-              "frame_ms": 6.66666666666667,
+              "elapsed_usec": 376437,
+              "frame_ms": 6.94444444444444,
               "label": "replacement progression",
-              "memory_static_bytes": 228131371,
+              "memory_static_bytes": 230226926,
               "native_ticks": 12,
               "passed": true,
               "rapier_ticks": 12,
               "requested_rapier_ticks": 12,
-              "upload_ms": 0.703
+              "upload_ms": 0.443
             }
           ],
           "scope": "actual ordinary Workbench native worker, articulated owners, replacement and shutdown"
@@ -10558,7 +12170,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_workbench_actor_composition_session.gd"
@@ -10569,9 +12181,9 @@
         "label": "composition-legacy",
         "log_sha256": "d384e20fac6d6090022a4f39e214d960231d1237c1c9a74aa9583b7b967da8f9",
         "marker_present": true,
-        "pid": 3568,
+        "pid": 3052,
         "returncode": 0,
-        "seconds": 1.5,
+        "seconds": 1.593999999999994,
         "status": "pass",
         "timeout_seconds": 600
       },
@@ -10581,7 +12193,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_workbench_actor_composition_session.gd",
@@ -10594,9 +12206,9 @@
         "label": "composition-owned",
         "log_sha256": "d384e20fac6d6090022a4f39e214d960231d1237c1c9a74aa9583b7b967da8f9",
         "marker_present": true,
-        "pid": 2008,
+        "pid": 7868,
         "returncode": 0,
-        "seconds": 1.4999999999999432,
+        "seconds": 1.5160000000000196,
         "status": "pass",
         "timeout_seconds": 600
       },
@@ -10606,7 +12218,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_workbench_fleet_session.gd"
@@ -10617,9 +12229,9 @@
         "label": "fleet-legacy",
         "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
         "marker_present": true,
-        "pid": 828,
+        "pid": 3328,
         "returncode": 0,
-        "seconds": 1.405999999999949,
+        "seconds": 1.3280000000000314,
         "status": "pass",
         "timeout_seconds": 600
       },
@@ -10629,7 +12241,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_workbench_fleet_session.gd",
@@ -10642,9 +12254,9 @@
         "label": "fleet-owned",
         "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
         "marker_present": true,
-        "pid": 5372,
+        "pid": 4320,
         "returncode": 0,
-        "seconds": 1.405999999999949,
+        "seconds": 1.3280000000000314,
         "status": "pass",
         "timeout_seconds": 600
       },
@@ -10654,7 +12266,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_physical_actor_actuation.gd",
@@ -10667,9 +12279,9 @@
         "label": "actuation-owned",
         "log_sha256": "39656f43e59196a46e95ce2b3d1aadde7512ecb36b87c11a6fd991999458bc4f",
         "marker_present": true,
-        "pid": 2364,
+        "pid": 972,
         "returncode": 0,
-        "seconds": 2.078999999999951,
+        "seconds": 1.9680000000000177,
         "status": "pass",
         "timeout_seconds": 600
       },
@@ -10679,7 +12291,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_hard_surface_incremental_packet.gd",
@@ -10692,9 +12304,9 @@
         "label": "terrain",
         "log_sha256": "783fca1a5db90cbd63940108f3f79256d4e7c4f6dd9f12d4020c61923dc81821",
         "marker_present": true,
-        "pid": 6968,
+        "pid": 7240,
         "returncode": 0,
-        "seconds": 1.219000000000051,
+        "seconds": 1.2180000000000177,
         "status": "pass",
         "timeout_seconds": 600
       },
@@ -10704,7 +12316,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_workbench_material_delivery_timing.gd",
@@ -10717,9 +12329,9 @@
         "label": "material-delivery-owned",
         "log_sha256": "445df47f9e932e7711a84fb4e7ac8ad583273323faf0a5e4d4f24de81a42a92a",
         "marker_present": true,
-        "pid": 7200,
+        "pid": 8112,
         "returncode": 0,
-        "seconds": 8.312000000000012,
+        "seconds": 8.015000000000043,
         "status": "pass",
         "timeout_seconds": 600
       },
@@ -10729,7 +12341,7 @@
           "--audio-driver",
           "Dummy",
           "--path",
-          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-jxecqtve\\godot",
+          "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-production-app-vhf3cpjn\\godot",
           "--headless",
           "--script",
           "res://tests/test_workbench_physics_publication.gd",
@@ -10740,11 +12352,11 @@
         "diagnostics": [],
         "joined": true,
         "label": "publication-owned",
-        "log_sha256": "cecfc6c3df0e3e504fbb8664d7bd25f102801de796278477df26ef3fdb0c4244",
+        "log_sha256": "b1c27f20a49cb47d14d433fad75d2020e00262d71caa61484d28da863e6745ae",
         "marker_present": true,
-        "pid": 984,
+        "pid": 7964,
         "returncode": 0,
-        "seconds": 9.687000000000012,
+        "seconds": 9.422000000000025,
         "status": "pass",
         "timeout_seconds": 600
       }
@@ -10768,9 +12380,9 @@
       }
     },
     "schema": "cybersand.rapier-production.application-publication-evidence.v1",
-    "source": "42d238f01da84b87838061343f34aecb57c8c981",
-    "source_custody_sha256": "a68ef3bf42c2b3dff3fb9a5a4030a6d42b9de58d91f157f978fc6c2f28917c78",
-    "tree": "ec8d84878d6669612637e71e07a1aa924a1aea03"
+    "source": "994b5fcdfe7b2ca43ae21211fae38a1dc8956c35",
+    "source_custody_sha256": "f2a37b521d4fa68e6126fe6a2225671399e543f844f5df5bd1d2749d6b611e73",
+    "tree": "83062f10a1e47fcdfcaef15df311d9dac11b4dd9"
   },
   "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
   "build_commit": "8ff43e35fb03c53ec469dced2e7cd9b66a006e41",
@@ -11533,9 +13145,9 @@
       "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
       "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
     ],
-    "qualified_source": "42d238f01da84b87838061343f34aecb57c8c981",
-    "source": "42d238f01da84b87838061343f34aecb57c8c981",
-    "tree": "ec8d84878d6669612637e71e07a1aa924a1aea03"
+    "qualified_source": "994b5fcdfe7b2ca43ae21211fae38a1dc8956c35",
+    "source": "994b5fcdfe7b2ca43ae21211fae38a1dc8956c35",
+    "tree": "83062f10a1e47fcdfcaef15df311d9dac11b4dd9"
   },
   "qualification_scope": "Recorded application source only; subsequent application changes require fresh qualification.",
   "schema": "cybersand.rapier-production.runtime-provenance.v1",
