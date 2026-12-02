@@ -50,7 +50,12 @@ exposes a remaining addon API limitation: `body_get_total_contact_impulse` and
 the completed velocity change and enabled per-contact reports demonstrate the
 collision. This is reproduced with contact reporting both disabled and enabled,
 at masses one and two. These aggregate extensions are not qualified as complete
-step-wide momentum ledgers. Their correction remains separate from the selected
+step-wide momentum ledgers. A separate loaded-contact reduction also reproduces
+warm-start overcounting on the selected runtime. A completed-substep observer that
+excludes solver carry-in is isolated on
+`integration/rapier-production-convergence-002-contact-impulse-experiment`;
+its focused diagnostic passes do not qualify the selected production runtime.
+Their correction remains separate from the selected
 runtime; current native coupling does not gain authority from a plausible getter.
 
 The current exact hosted backend/native build checkpoint is
@@ -198,6 +203,16 @@ do not establish performance equivalence. Phase distributions and original
 archives are retained with the report. They qualify that exact measured source,
 not subsequent GUI cleanup or packaging edits.
 
+The [final mechanical-source campaign](../../tools/rapier_production/HOSTED-DESKTOP-46861192486.md)
+at `48f476d0adb7baa91cbc65baed684f116df9f436` repeats all 760 processes and
+136,800 measured ticks on each platform. The cumulative/main medians are
+**0.956489 on Linux** and **0.936633 on Windows**, with worst sampled profiles
+0.916264 and 0.900001. All 38 profile traces agree across the five configurations.
+The complete per-profile and per-phase distributions remain available; neither
+these adverse medians nor the earlier campaigns establish performance equivalence.
+Later recording-platform, test-apparatus and provenance changes do not relabel
+these mechanical measurements.
+
 Phase evidence identifies redundant completed dynamic-state reads in publication.
 The implementation now reuses the base step's refreshed velocity/sleep arrays,
 while still reading every authoritative transform and making detached copies.
@@ -227,6 +242,13 @@ duration and engine matching identifies 44 freshly qualified corrections,
 degradations, 48 retained apparatus limitations and 56 original scopes not
 reexecuted. A passing current cold case at population 32 does not close an
 original request at population two. Original verdicts remain unchanged.
+The [final additive ledger](../../tools/rapier_production/final_F_original_dispositions.json)
+now matches all 56 previously unexecuted scopes exactly. Across the original 200
+rows it records 68 corrected failures, 36 corrected controls, 16 reproduced CCD
+failures, 26 retained degradations, six prior performance degradations that pass
+this hosted run without universal closure, and 48 retained apparatus limitations.
+No original verdict is overwritten. Both final hosted integrity gates explicitly
+report execution validity while refusing complete physical admission.
 Dynamic transverse-target and thin-wall CCD require separate applicability and
 failure records; fixed-target correction does not close all CCD.
 
