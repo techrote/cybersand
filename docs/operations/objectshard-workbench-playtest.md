@@ -4,11 +4,47 @@ status: Current
 document-kind: guide
 scope: Opt-in ObjectShard M4 candidate controls, authored-save scope and physical Windows evaluation
 canonical-for: [objectshard-m4-workbench-playtest]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-12-02
 related-documents: [objectshard-m3-preflight-playtest.md, ../research/objectshard-001.md, ../audits/2026-11-24-objectshard-m4-source-recovery.md]
 ---
 
 # Destructible structures in the ordinary Workbench
+
+## Current cumulative evaluator — admission closure
+
+The [current #851 candidate and delivery ledger](../audits/objectshard-m4-admission-closure-001/README.md)
+combines the three corrective donors into one complete portable Windows ZIP.
+The package supplies its matching engine, native extension, selected Rapier and
+app-local dependencies. No Python installation, compiler, SDK or older evaluator
+is needed to launch. Extract to a new directory and preserve existing owner saves.
+Run the package verifier, then **Open Workbench.cmd** for ordinary default-off
+Structures. The six demonstration shortcuts explicitly load paused editable
+Workbench starts with Structures enabled. Press Play when ready.
+
+| Evaluation route | What to try |
+| --- | --- |
+| Structural Cut | Let the trapped native Acid consume Wood necks. Watch the released arms fall and contact terrain, then erase or paint additional Acid beside a displayed fragment. |
+| Fragment Garden | Observe six differently sized coherent Wood/Brick fragments. Apply further ordinary edits and low-energy contacts. |
+| Water Interaction | Play the existing supported Water specimen; observe motion, displacement, grounding and recovery. |
+| Granular Obstruction | Let the Wood object contact the Sand bed. Pause, erase some native Sand, then resume and verify release. |
+| Repeated Destruction | Slice the ladder's narrow central spine between rungs. Repeat on a surviving displayed fragment and watch the next geometry revision continue moving. |
+| Population and Performance | Compare the menu's population 0, 1, 3, 6 and 12 starts with the same worker settings. The twelve-plank authored layout and native World dimensions are matched. |
+
+The Structures menu contains twenty starts, retaining the earlier eleven.
+The panel's bounded live readout samples copied state once a second only while
+the panel is open. It distinguishes native semantic ticks/s from actual physical
+substeps/s and reports body sleep, rectangles, revisions and recovery activity.
+Its native, occupancy and geometry costs have different scopes and must not be
+added. Renderer FPS is a separate observation. Enable **Record timings** only
+for a diagnostic comparison; saved bounded timing summaries include p50, p95,
+p99 and worst costs. Compare cold preparation, active, settled and post-mutation
+windows separately and retain any stutters.
+
+Save start/reopen retains the authored construction, not a live physics or
+thermal checkpoint. Continue to use the existing controls and protected Wall
+semantics described below. Physical Windows 11/Ryzen 5600X/TITAN RTX acceptance
+at 1920×1080 remains the owner's decision; hosted graphics do not establish it.
+The following earlier delivery details retain their original archive scope.
 
 For the dedicated accepted-main integration, use the
 [convergence guide](objectshard-mainline-convergence.md) and its own evidence and

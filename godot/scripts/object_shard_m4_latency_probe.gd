@@ -149,6 +149,7 @@ func _cadence_summary(source: Dictionary, units: String) -> Array:
 			"recent_interval_samples": sorted.size(),
 			"recent_p50_interval_usec": sorted[ceili(float(sorted.size()) * 0.50) - 1],
 			"recent_p95_interval_usec": sorted[ceili(float(sorted.size()) * 0.95) - 1],
+			"recent_p99_interval_usec": sorted[ceili(float(sorted.size()) * 0.99) - 1],
 			"maximum_interval_usec": row.maximum_usec})
 	return rows
 
@@ -288,8 +289,9 @@ func summary() -> Dictionary:
 		sorted.sort()
 		var p50: int = mini(sorted.size() - 1, ceili(float(sorted.size()) * 0.50) - 1)
 		var p95: int = mini(sorted.size() - 1, ceili(float(sorted.size()) * 0.95) - 1)
+		var p99: int = mini(sorted.size() - 1, ceili(float(sorted.size()) * 0.99) - 1)
 		stages[stage] = {"count": sorted.size(), "p50_usec": sorted[p50],
-			"p95_usec": sorted[p95], "maximum_usec": sorted.back()}
+			"p95_usec": sorted[p95], "p99_usec": sorted[p99], "maximum_usec": sorted.back()}
 	return {"schema": "objectshard-m4-workbench-latency-v1", "enabled": enabled,
 		"epoch": epoch, "events_retained": events.size(),
 		"post_draw_callbacks_after_upload": _post_draw_candidate_count,

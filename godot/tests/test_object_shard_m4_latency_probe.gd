@@ -152,6 +152,13 @@ func _run() -> void:
 	_expect(cadence.summary().cadence.post_draw_intervals.is_empty() and
 		cadence.summary().cadence.native_progress_delivery.is_empty(),
 		"Reset clears timing windows so previous ownership cannot pollute a new acceptance run")
+	var tails := Probe.new()
+	tails.configure(true)
+	for value: int in range(1,201):
+		tails.record_duration("physics_work",0,value)
+	var distribution: Dictionary = tails.summary().stages.physics_work
+	_expect(distribution.p50_usec==100 and distribution.p95_usec==190 and distribution.p99_usec==198 \
+		and distribution.maximum_usec==200,"nearest-rank p99 retains a distinct tail and worst cost")
 	print(JSON.stringify({"schema": "objectshard-m4-workbench-probe-test-v1",
 		"checks": checks, "failures": failures, "semantic_physics_claims": 0,
 		"events_retained": probe.events.size(),

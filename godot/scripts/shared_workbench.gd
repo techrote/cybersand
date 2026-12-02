@@ -61,6 +61,8 @@ var _object_shard_window: Window
 var _object_shard_export_label: Label
 var _object_shard_export_folder: Button
 var _object_shard_recording: CheckButton
+var _object_shard_live_label: Label
+var _object_shard_live_origin: Dictionary = {}
 var _object_shard_scene: String = ""
 var _pending_object_shard_scene: String = ""
 var _object_shard_seen_result: Vector2i = Vector2i.ZERO
@@ -2262,6 +2264,10 @@ func open_object_shard_controls() -> void:
 		var description := Label.new()
 		description.text = "Enable on the current canvas or load a playable construction.\nErase lower support stems for a full drop; a narrow cut leaves stumps to land on.\nEraser follows material through collapse. Radius and [ ] set brush width.\nSlice: drag and release; Drill: click. Weathering density/seed are below.\nPause, then Settle into canvas returns a still, nearly aligned body to material cells.\nUp to 16 bodies; each must fit 16,384 cells of bounds. Restore start replaces the scene.\nSave start stores the authored construction, not a live physics checkpoint."
 		column.add_child(description)
+		_object_shard_live_label = Label.new()
+		_object_shard_live_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_object_shard_live_label.text = "Open a structure and Play to observe native and physical progress."
+		column.add_child(_object_shard_live_label)
 		_button(column,"Enable on current canvas",enable_object_shard)
 		for i: int in range(ObjectShardScenes.IDS.size()):
 			var id: String = ObjectShardScenes.IDS[i]
@@ -2295,7 +2301,55 @@ func open_object_shard_controls() -> void:
 		_object_shard_export_label.text = "Timings are off for ordinary play. Enable recording for a comparison, then Save diagnostics."
 		column.add_child(_object_shard_export_label)
 	_object_shard_recording.set_pressed_no_signal(host.object_shard_m4_probe.enabled)
+	_object_shard_live_origin.clear()
 	_object_shard_window.popup_centered()
+
+func _refresh_object_shard_live_status(now_ms: int) -> void:
+	# Only the explicit Structures window samples this bounded copied state.
+	# No deep diagnostics, native calls, physics queries or disk writes run here.
+	if _object_shard_window == null or not _object_shard_window.visible or _object_shard_live_label == null:
+		return
+	if not _object_shard_live_origin.is_empty() and now_ms-int(_object_shard_live_origin.at)<1000:
+		return
+	var runtime: RefCounted = host.object_shard_m4_runtime
+	var frame: Dictionary = runtime.frame
+	var metrics: Dictionary = frame.get("metrics",{})
+	var current := {"at":now_ms,"world":int(frame.get("world_generation",-1)),
+		"tick":int(frame.get("tick",0)),"steps":runtime.physical_steps,
+		"world_ns":int(metrics.get("world_ns",0)),"occupancy_ns":int(metrics.get("occupancy_ns",0)),
+		"geometry_ns":int(metrics.get("geometry_ns",0)),"recoveries":runtime.motion_recoveries}
+	var native_rate: float = 0.0
+	var physics_rate: float = 0.0
+	var native_ms: float = 0.0
+	var occupancy_ms: float = 0.0
+	var geometry_ms: float = 0.0
+	var recovery_delta: int = 0
+	if not _object_shard_live_origin.is_empty() and current.world==_object_shard_live_origin.world \
+		and current.tick>=_object_shard_live_origin.tick:
+		var elapsed: float = maxf(0.001,float(now_ms-int(_object_shard_live_origin.at))/1000.0)
+		var ticks: int = current.tick-int(_object_shard_live_origin.tick)
+		native_rate = ticks/elapsed
+		physics_rate = maxi(0,current.steps-int(_object_shard_live_origin.steps))/elapsed
+		if ticks>0:
+			native_ms = maxi(0,current.world_ns-int(_object_shard_live_origin.world_ns))/1000000.0/ticks
+			occupancy_ms = maxi(0,current.occupancy_ns-int(_object_shard_live_origin.occupancy_ns))/1000000.0/ticks
+			geometry_ms = maxi(0,current.geometry_ns-int(_object_shard_live_origin.geometry_ns))/1000000.0/ticks
+		recovery_delta = maxi(0,current.recoveries-int(_object_shard_live_origin.recoveries))
+	_object_shard_live_origin = current
+	var bodies: int = 0
+	var awake: int = 0
+	var rectangles: int = 0
+	var revision: int = 0
+	for shard: Dictionary in frame.get("shards",[]):
+		if not shard.get("has_body",false): continue
+		bodies += 1
+		awake += int(not shard.get("sleeping",true))
+		rectangles += shard.get("rectangles",PackedInt32Array()).size()/4
+		revision = maxi(revision,int(shard.get("geometry_revision",0)))
+	_object_shard_live_label.text = "Native %.1f ticks/s · physics %.1f substeps/s\nBodies %d · published awake %d / asleep %d · rectangles %d · latest geometry revision %d\nRecent average: native %.2f ms/tick · occupancy %.2f ms/tick · geometry %.2f ms/tick\nRecoveries +%d (%d total) · recovery failures %d · %s" % [
+		native_rate,physics_rate,bodies,awake,bodies-awake,rectangles,revision,native_ms,occupancy_ms,geometry_ms,
+		recovery_delta,runtime.motion_recoveries,runtime.motion_recovery_failures,object_shard_user_status()]
+	_object_shard_live_label.tooltip_text = "One-second observations of completed native publications and actual physical step counters. Costs have different scopes and must not be added. These rates are separate from renderer FPS. Record timings and Save diagnostics for bounded percentiles and exact counters."
 
 func set_object_shard_diagnostics_enabled(recording: bool) -> bool:
 	if host == null or not host.has_method("set_object_shard_diagnostics_enabled"): return false
@@ -2973,6 +3027,7 @@ func _process(_delta: float) -> void:
 	var preparing_materials: bool = object_shard_m4_port.enabled and not host.object_shard_m4_runtime.materials_ready()
 	if not preparing_materials and Time.get_ticks_msec()-_last_status_ms < 150: return
 	_last_status_ms = Time.get_ticks_msec()
+	_refresh_object_shard_live_status(_last_status_ms)
 	var cursor: Vector2i = host.world_cell_from_local_point(host.world_view.get_local_mouse_position(), true)
 	var context: Dictionary = host.tower_context
 	var source: Dictionary = context.get("workbench_source",{})

@@ -3,8 +3,8 @@ extends RefCounted
 # Ordinary authored Workbench starts. Every visible structure consists of native
 # material cells; the controller never animates or pre-spawns a shard body.
 const Setup = preload("res://scripts/workbench_setup.gd")
-const IDS := ["tower", "viaduct", "timber", "mixed", "stress", "perforated", "weathered", "editing_yard", "owner_tower", "resilience_lava", "resilience_water"]
-const LABELS := ["Multi-storey tower", "Three-span viaduct", "Burning timber workshop", "Wood, brick and liquids", "Eight-body collapse", "Perforated brick wall", "Weathered timber shed", "Structural editing yard", "Owner's eroded tower start", "Resilience: lava fragmentation", "Resilience: dense Water impact"]
+const IDS := ["tower", "viaduct", "timber", "mixed", "stress", "perforated", "weathered", "editing_yard", "owner_tower", "resilience_lava", "resilience_water", "structural_cut", "fragment_garden", "granular_release", "repeated_destruction", "population_0", "population_1", "population_3", "population_6", "population_12"]
+const LABELS := ["Multi-storey tower", "Three-span viaduct", "Burning timber workshop", "Wood, brick and liquids", "Eight-body collapse", "Perforated brick wall", "Weathered timber shed", "Structural editing yard", "Owner's eroded tower start", "Resilience: lava fragmentation", "Resilience: dense Water impact", "Structural Cut · native Acid", "Fragment Garden", "Granular Obstruction · erase to release", "Repeated Destruction · timber links", "Population · 0 free bodies", "Population · 1 free body", "Population · 3 free bodies", "Population · 6 free bodies", "Population · 12 free bodies"]
 const OWNER_TOWER_PATH := "res://data/objectshard_owner_tower2_authored_start.json"
 const WALL: int = 1
 const WOOD: int = 7
@@ -13,7 +13,28 @@ const BRICK: int = 43
 static func manifest(id: String) -> Dictionary:
 	var cuts: Array[Rect2i] = []
 	var supports: Array[Rect2i] = []
+	if id.begins_with("population_") and id in IDS:
+		return {"id":id,"extent":Vector2i(512,512),"cut_rects":cuts,"support_rects":supports,
+			"expected_min_bodies":int(id.trim_prefix("population_")),"authored_start_only":true,
+			"instructions":"Press Play. The same twelve timber planks are present in every population start; selected one-cell connectors are absent. Let motion settle, then compare native ticks/s and physical steps/s. Enable performance recording only when measuring. Slice a settled plank to compare the next geometry update."}
 	match id:
+		"structural_cut":
+			return {"id":id,"extent":Vector2i(512,512),"cut_rects":cuts,"support_rects":supports,
+				"expected_min_bodies":3,"authored_start_only":true,
+				"instructions":"Press Play. The three green Acid pockets touch narrow timber necks. Native corrosion releases the arms, which can fall, turn and collide. Paint more Acid beside surviving Wood, or pause and Slice a falling piece. The grey plinths are protected Wall."}
+		"fragment_garden":
+			return {"id":id,"extent":Vector2i(512,512),"cut_rects":cuts,"support_rects":supports,
+				"expected_min_bodies":6,"authored_start_only":true,
+				"instructions":"Press Play to release six differently shaped pieces. Their holes and thin links are real material geometry. Try Acid, Erase, Slice and Drill after they settle. Save start preserves your authored recipe; it does not save the current falling poses."}
+		"granular_release":
+			return {"id":id,"extent":Vector2i(512,512),"cut_rects":cuts,"support_rects":supports,
+				"expected_min_bodies":1,"authored_start_only":true,
+				"instructions":"Press Play and let the timber block enter the sand bed. Erase sand beneath and beside it to release an obstruction; continue painting sand around the moving block. The basin and bottom ledge remain ordinary terrain. Save diagnostics if it stays held after a clear path is available."}
+		"repeated_destruction":
+			for y: int in [302,338,374]: cuts.append(Rect2i(254,y,4,8))
+			return {"id":id,"extent":Vector2i(512,512),"cut_rects":cuts,"support_rects":supports,
+				"expected_min_bodies":1,"authored_start_only":true,
+				"instructions":"Paint Acid beside the thin central timber links, or Slice across a link to release the levels above it. Cut the released pieces again while falling or after contact. Each new outline should keep its physical contact and accept further damage. Restore start retains authored edits; reload this demonstration for its original recipe."}
 		"tower", "timber", "mixed":
 			for x: int in [138,194]:
 				supports.append(Rect2i(x,364,4,100))
@@ -65,7 +86,67 @@ static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 	data.selected = 1
 	data.material = WOOD
 	data.brush = 2
+	if id.begins_with("population_"):
+		# Identical authored assemblies and camera at each population. Only the
+		# requested one-cell connectors are absent; no physical bodies are faked.
+		data.actors = []
+		data.next_id = 1
+		data.selected = 0
+		var population: int = int(id.trim_prefix("population_"))
+		for i: int in range(12):
+			var x: int = 16+i*40
+			_box(e,x,420,20,4,WOOD)
+			_box(e,x+21,421,3,43,WALL)
+			if i >= population: _box(e,x+20,421,1,1,WOOD)
+		return data
 	match id:
+		"structural_cut":
+			data.actors = []
+			data.next_id = 1
+			data.selected = 0
+			for i: int in range(3):
+				var x: int = 96+i*112
+				var y: int = 334+i*24
+				# A rooted plinth supports one Wood neck. Its adjacent Acid
+				# rests in a genuine native pocket without overwriting Wood.
+				_box(e,x,y+1,7,463-y,WALL)
+				_box(e,x+4,y,1,1,WALL)
+				_box(e,x+6,y,1,1,WOOD)
+				_box(e,x+6,y-1,44,1,WOOD)
+				_box(e,x+38,y-17,20,16,WOOD)
+				_box(e,x+5,y,1,1,Setup.ACID)
+			data.material = Setup.ACID
+		"fragment_garden":
+			data.actors = []
+			data.next_id = 1
+			data.selected = 0
+			for i: int in range(6):
+				var x: int = 28+i*76
+				var y: int = 278+(i%2)*54
+				var w: int = 20+i*5
+				var h: int = 16+i*4
+				_box(e,x,y,w,h,WOOD if i%2==0 else BRICK)
+				if i > 1: _hole(e,Vector2i(x+w/2,y+h/2),3+i)
+				if i%2==0: _box(e,x+w-6,452-i*6,18,12+i*6,WALL)
+		"granular_release":
+			data.actors = []
+			data.next_id = 1
+			data.selected = 0
+			_box(e,156,352,4,112,WALL)
+			_box(e,352,352,4,112,WALL)
+			_box(e,160,400,192,64,Setup.SAND)
+			_box(e,224,372,48,16,WOOD)
+			data.material = Setup.SAND
+			data.brush = 8
+		"repeated_destruction":
+			data.actors = []
+			data.next_id = 1
+			data.selected = 0
+			_box(e,255,398,2,66,WALL)
+			_box(e,255,282,2,116,WOOD)
+			for y: int in [282,318,354,390]:
+				_box(e,212,y,88,8,WOOD)
+			data.material = Setup.ACID
 		"resilience_lava":
 			# Native lava contacts thin Wood links. The falling offcuts and
 			# asymmetric metal ledges exercise low inertia with real Fire nearby.
