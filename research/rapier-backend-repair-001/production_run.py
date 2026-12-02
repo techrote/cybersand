@@ -94,7 +94,7 @@ def main():
     p.add_argument("--godot", type=Path, required=True)
     p.add_argument("--library", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--variant", choices=("boundary-repair", "production-repair"), required=True)
+    p.add_argument("--variant", choices=("boundary-repair", "production-repair", "experimental-translated-ccd"), required=True)
     p.add_argument("--repeat", type=int, default=2)
     p.add_argument("--workers", default="1,4",
                    help="Retained request labels; the selected addon chooses its pool automatically and ignores this environment request")

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "EXPERIMENTAL_NOT_ADOPTED",
+  "core_version": "0.35.1",
+  "requires_variant": "production-repair",
+  "core_sources": {
+    "src/dynamics/ccd/sweeps.rs": "c4d301b8d72ee7c3c93cd843d00ee224357392d6"
+  },
+  "patches": [
+    "experimental-rapier-0.35.1-translated-ccd.patch"
+  ],
+  "patch_sha256": {
+    "experimental-rapier-0.35.1-translated-ccd.patch": "7e3222b6e9effdd397f5014f0cdb4b1e4516b884b17d31ccc687a7ffa5c5eddd"
+  },
+  "scope": "Only 2D convex pairs with an accepted proxy hit, equal Sweep q1/q2, zero effective/current angular velocity and zero effective/pending torque. Every ToiProxy target type is convex in selected Parry0.30.2. Rotational, composite, pseudo-event, broad-phase and bullet-target policy remain unchanged. Not adopted for production."
+}

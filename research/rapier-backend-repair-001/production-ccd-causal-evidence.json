@@ -1,0 +1,383 @@
+{
+  "schema": "rapier-production-ccd-causal-evidence/v1",
+  "disposition": "EXPERIMENTAL_NOT_ADOPTED",
+  "selected_core": "0.35.1",
+  "selected_crate_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+  "core_lock_sha256": "de713f89c7d03c54739ef5bd8fdf08e3c86962fd23d79b73e52bee40c83297ff",
+  "fixture_sha256": {
+    "ccd_core_probe.rs": "b20e26014277cc8896e72330afc3ffccbe24d4bbb94fe1356b4477871125e096",
+    "ccd_translation_probe.rs": "5856b03e7ae59e670ff4d8364b9317028d46935873d2242d83e21e9c0c354b5b"
+  },
+  "experimental_applicability": {
+    "schema": 1,
+    "status": "EXPERIMENTAL_NOT_ADOPTED",
+    "core_version": "0.35.1",
+    "requires_variant": "production-repair",
+    "core_sources": {
+      "src/dynamics/ccd/sweeps.rs": "c4d301b8d72ee7c3c93cd843d00ee224357392d6"
+    },
+    "patches": [
+      "experimental-rapier-0.35.1-translated-ccd.patch"
+    ],
+    "patch_sha256": {
+      "experimental-rapier-0.35.1-translated-ccd.patch": "984a0911910dd2c55bfa08bf8a245cb9522898dfe17df9f21bf39ffc3247564c"
+    },
+    "scope": "Only 2D translated convex fast shapes after an accepted proxy hit. Existing rotational, pseudo-event, broad-phase and bullet-target policy remain unchanged. Raw-core improvement does not establish production qualification; retained radius/capsule and dynamic relative-motion failures remain."
+  },
+  "raw_core_mirror": {
+    "cases": 7,
+    "steps_per_case": 12,
+    "state_comparisons": 336,
+    "different_values": 0,
+    "reference": "unchanged Godot flight_diagnostics default-r0; same position and velocity per body per explicit step"
+  },
+  "matrices": {
+    "ccd-translation-baseline.json": {
+      "observations": 758,
+      "required": 756,
+      "required_pass": 232,
+      "all_finite": true,
+      "required_failure_by_shape": {
+        "ball": 206,
+        "capsule": 194,
+        "box": 124
+      }
+    },
+    "ccd-translation-refined.json": {
+      "observations": 758,
+      "required": 756,
+      "required_pass": 278,
+      "all_finite": true,
+      "required_failure_by_shape": {
+        "ball": 173,
+        "capsule": 181,
+        "box": 124
+      }
+    },
+    "ccd-translation-baseline-events.json": {
+      "observations": 758,
+      "required": 756,
+      "required_pass": 432,
+      "all_finite": true,
+      "required_failure_by_shape": {
+        "ball": 165,
+        "capsule": 159
+      }
+    },
+    "ccd-translation-refined-events.json": {
+      "observations": 758,
+      "required": 756,
+      "required_pass": 555,
+      "all_finite": true,
+      "required_failure_by_shape": {
+        "ball": 59,
+        "capsule": 142
+      }
+    }
+  },
+  "event_instrumentation": {
+    "baseline_physical_trace_changes": [],
+    "refined_physical_trace_changes": [],
+    "cause": "The first broad apparatus sampled per-shape narrow-phase impulses only after the whole explicit tick. Clustered solver impulses and non-final CCD substep impulses are absent there. V2 captures actual solver-event impulses at every substep and retains the previous snapshot measurement; all 758 physical traces are unchanged in each runtime."
+  },
+  "comparison": {
+    "regressions": [],
+    "improved_cases": [
+      "impact-static-ball-1-0.125-6000-0",
+      "impact-static-ball-1-0.125-6000-10000",
+      "impact-static-ball-1-0.125-12000-0",
+      "impact-static-ball-1-0.125-12000-10000",
+      "impact-static-ball-1-0.125-30000-0",
+      "impact-static-ball-1-0.125-30000-10000",
+      "impact-static-ball-1-0.5-6000-0",
+      "impact-static-ball-1-0.5-6000-10000",
+      "impact-static-ball-1-0.5-12000-0",
+      "impact-static-ball-1-0.5-12000-10000",
+      "impact-static-ball-1-0.5-30000-0",
+      "impact-static-ball-1-0.5-30000-10000",
+      "impact-static-ball-2-0.125-12000-0",
+      "impact-static-ball-2-0.125-12000-10000",
+      "impact-static-ball-2-0.125-30000-0",
+      "impact-static-ball-2-0.125-30000-10000",
+      "impact-static-ball-2-0.5-12000-0",
+      "impact-static-ball-2-0.5-12000-10000",
+      "impact-static-ball-2-0.5-30000-0",
+      "impact-static-ball-2-0.5-30000-10000",
+      "impact-static-ball-5-0.125-600-0",
+      "impact-static-ball-5-0.125-600-10000",
+      "impact-static-ball-5-0.125-30000-0",
+      "impact-static-ball-5-0.125-30000-10000",
+      "impact-static-ball-5-0.5-600-0",
+      "impact-static-ball-5-0.5-600-10000",
+      "impact-static-ball-5-0.5-30000-0",
+      "impact-static-ball-5-0.5-30000-10000",
+      "impact-static-capsule-1-0.125-12000-0",
+      "impact-static-capsule-5-0.125-600-0",
+      "impact-static-capsule-5-0.125-600-10000",
+      "impact-static-capsule-5-0.5-600-0",
+      "impact-static-capsule-5-0.5-600-10000",
+      "oblique-static-0",
+      "oblique-static-10000",
+      "impact-kinematic-ball-1-0.125-6000-0",
+      "impact-kinematic-ball-1-0.125-6000-10000",
+      "impact-kinematic-ball-1-0.125-12000-0",
+      "impact-kinematic-ball-1-0.125-12000-10000",
+      "impact-kinematic-ball-1-0.125-30000-0",
+      "impact-kinematic-ball-1-0.125-30000-10000",
+      "impact-kinematic-ball-1-0.5-6000-0",
+      "impact-kinematic-ball-1-0.5-6000-10000",
+      "impact-kinematic-ball-1-0.5-12000-0",
+      "impact-kinematic-ball-1-0.5-12000-10000",
+      "impact-kinematic-ball-1-0.5-30000-0",
+      "impact-kinematic-ball-1-0.5-30000-10000",
+      "impact-kinematic-ball-2-0.125-6000-0",
+      "impact-kinematic-ball-2-0.125-6000-10000",
+      "impact-kinematic-ball-2-0.125-12000-0",
+      "impact-kinematic-ball-2-0.125-12000-10000",
+      "impact-kinematic-ball-2-0.125-30000-0",
+      "impact-kinematic-ball-2-0.125-30000-10000",
+      "impact-kinematic-ball-2-0.5-6000-0",
+      "impact-kinematic-ball-2-0.5-6000-10000",
+      "impact-kinematic-ball-2-0.5-12000-0",
+      "impact-kinematic-ball-2-0.5-12000-10000",
+      "impact-kinematic-ball-2-0.5-30000-0",
+      "impact-kinematic-ball-2-0.5-30000-10000",
+      "impact-kinematic-ball-5-0.125-600-0",
+      "impact-kinematic-ball-5-0.125-600-10000",
+      "impact-kinematic-ball-5-0.125-12000-0",
+      "impact-kinematic-ball-5-0.125-12000-10000",
+      "impact-kinematic-ball-5-0.125-30000-0",
+      "impact-kinematic-ball-5-0.125-30000-10000",
+      "impact-kinematic-ball-5-0.5-600-0",
+      "impact-kinematic-ball-5-0.5-600-10000",
+      "impact-kinematic-ball-5-0.5-12000-0",
+      "impact-kinematic-ball-5-0.5-12000-10000",
+      "impact-kinematic-ball-5-0.5-30000-0",
+      "impact-kinematic-ball-5-0.5-30000-10000",
+      "impact-kinematic-capsule-1-0.125-12000-0",
+      "impact-kinematic-capsule-5-0.125-600-0",
+      "impact-kinematic-capsule-5-0.125-600-10000",
+      "impact-kinematic-capsule-5-0.125-30000-0",
+      "impact-kinematic-capsule-5-0.5-600-0",
+      "impact-kinematic-capsule-5-0.5-600-10000",
+      "impact-kinematic-capsule-5-0.5-30000-0",
+      "oblique-kinematic-0",
+      "oblique-kinematic-10000",
+      "impact-dynamic-ball-1-0.125-6000-0",
+      "impact-dynamic-ball-1-0.125-6000-10000",
+      "impact-dynamic-ball-1-0.125-12000-0",
+      "impact-dynamic-ball-1-0.125-12000-10000",
+      "impact-dynamic-ball-1-0.125-30000-0",
+      "impact-dynamic-ball-1-0.125-30000-10000",
+      "impact-dynamic-ball-1-0.5-6000-0",
+      "impact-dynamic-ball-1-0.5-6000-10000",
+      "impact-dynamic-ball-1-0.5-12000-0",
+      "impact-dynamic-ball-1-0.5-12000-10000",
+      "impact-dynamic-ball-1-0.5-30000-0",
+      "impact-dynamic-ball-1-0.5-30000-10000",
+      "impact-dynamic-ball-2-0.125-6000-0",
+      "impact-dynamic-ball-2-0.125-6000-10000",
+      "impact-dynamic-ball-2-0.125-12000-0",
+      "impact-dynamic-ball-2-0.125-12000-10000",
+      "impact-dynamic-ball-2-0.125-30000-0",
+      "impact-dynamic-ball-2-0.125-30000-10000",
+      "impact-dynamic-ball-2-0.5-6000-0",
+      "impact-dynamic-ball-2-0.5-6000-10000",
+      "impact-dynamic-ball-2-0.5-12000-0",
+      "impact-dynamic-ball-2-0.5-12000-10000",
+      "impact-dynamic-ball-2-0.5-30000-0",
+      "impact-dynamic-ball-2-0.5-30000-10000",
+      "impact-dynamic-ball-5-0.125-600-0",
+      "impact-dynamic-ball-5-0.125-600-10000",
+      "impact-dynamic-ball-5-0.125-12000-0",
+      "impact-dynamic-ball-5-0.125-12000-10000",
+      "impact-dynamic-ball-5-0.125-30000-0",
+      "impact-dynamic-ball-5-0.125-30000-10000",
+      "impact-dynamic-ball-5-0.5-600-0",
+      "impact-dynamic-ball-5-0.5-600-10000",
+      "impact-dynamic-ball-5-0.5-12000-0",
+      "impact-dynamic-ball-5-0.5-12000-10000",
+      "impact-dynamic-ball-5-0.5-30000-0",
+      "impact-dynamic-ball-5-0.5-30000-10000",
+      "impact-dynamic-capsule-1-0.125-12000-0",
+      "impact-dynamic-capsule-5-0.125-600-0",
+      "impact-dynamic-capsule-5-0.125-600-10000",
+      "impact-dynamic-capsule-5-0.5-600-0",
+      "impact-dynamic-capsule-5-0.5-600-10000",
+      "oblique-dynamic-0",
+      "oblique-dynamic-10000"
+    ],
+    "all_30_nonimpact_motion_controls_pass": true,
+    "remaining_required_failures": 201
+  },
+  "scope": [
+    "No actual-addon candidate execution is asserted by this raw-core record.",
+    "No solver setting, collision geometry, ordinary speed, integration count or core version changed.",
+    "Only translated convex fast shapes with an already accepted proxy hit are refined. Rotational, pseudo-event, target candidate discovery and bullet-target policy remain unchanged.",
+    "201 radius/capsule witnesses still fail their fixed 0.25 penetration bound; both-bullet and transverse target failures remain outside this correction.",
+    "The current-velocity activation experiment worsened the static original witness and is rejected; its executable and output are retained.",
+    "Raw event instrumentation has measured zero physical trace changes; earlier v1 snapshot-receipt failures remain visible and are not production admission results."
+  ],
+  "artifacts": {
+    "ccd-core-baseline-executable": {
+      "sha256": "7462ac4bc916a5dcf702ef425504bbbb5c03413f60bbedcd7084e41e71ff9391",
+      "bytes": 2305152
+    },
+    "ccd-core-baseline.json": {
+      "sha256": "e0e3aa4e53e638031e13ab129df6b66d39313673f84053a734344868c02bb24f",
+      "bytes": 39839
+    },
+    "ccd-core-baseline.stderr": {
+      "sha256": "c0e73413527fbc1934d6c9130f08ffa11d74a0c604f1d2deed138e2dacdc9607",
+      "bytes": 2062
+    },
+    "ccd-core-baseline.stdout": {
+      "sha256": "1acb854b1c8a43169f30e8e8bee85d4c10178a1264fb5e820e6f791b9b9888e6",
+      "bytes": 19972
+    },
+    "ccd-core-current-velocity-executable": {
+      "sha256": "b52426b692a6cd4cd768e1e7d0dd950520dd43c88cec31ed881f6a56d7756514",
+      "bytes": 2302904
+    },
+    "ccd-core-current-velocity.json": {
+      "sha256": "1ab78544e207da90f6f7dd2fa7a418ec38cf013ed5d6b6644955f29011fe02e8",
+      "bytes": 40976
+    },
+    "ccd-core-current-velocity.stderr": {
+      "sha256": "a367fe91dcf8bc06f354b9f41bf65a695464f51d3980f2fbbe535f5befac70ae",
+      "bytes": 15467
+    },
+    "ccd-core-current-velocity.stdout": {
+      "sha256": "9b7b7b554377281b7bf6bc83201366528771cdad6814e23d093c5a8d854e63e6",
+      "bytes": 20209
+    },
+    "ccd-core-instrumented-executable": {
+      "sha256": "03b062b185fd90eaeea76ce8d58b4adfec8b0cc7daa00682e0eca289c97d8314",
+      "bytes": 2302904
+    },
+    "ccd-core-instrumented.json": {
+      "sha256": "e0e3aa4e53e638031e13ab129df6b66d39313673f84053a734344868c02bb24f",
+      "bytes": 39839
+    },
+    "ccd-core-instrumented.stderr": {
+      "sha256": "376ca9925751a0c8dfb44f915fe61008cb3d65f94f0fa33add2161b5ae0b8881",
+      "bytes": 17162
+    },
+    "ccd-core-instrumented.stdout": {
+      "sha256": "1acb854b1c8a43169f30e8e8bee85d4c10178a1264fb5e820e6f791b9b9888e6",
+      "bytes": 19972
+    },
+    "ccd-core-refinement-bracket-executable": {
+      "sha256": "0e7f1b6e30dae830dd374fc05a19a99502cbb3d2f963ab28455ae1b72b38c042",
+      "bytes": 2309208
+    },
+    "ccd-core-refinement-bracket.json": {
+      "sha256": "7feba8f9624e1e86dce480d81b5c882b159df833078b622821f75c16076df6f0",
+      "bytes": 38736
+    },
+    "ccd-core-refinement-bracket.stderr": {
+      "sha256": "b68e6772bf479e0f767eb678604967f7711b7d79686dea9a2066bfe5dbe6bbc0",
+      "bytes": 18575
+    },
+    "ccd-core-refinement-bracket.stdout": {
+      "sha256": "3b5a76e714ae1aa3962a5de9d4fe01c295a6d2f824bd8e91c1932084a1d19958",
+      "bytes": 18869
+    },
+    "ccd-core-refinement-contact-executable": {
+      "sha256": "e2a672eab3436a43d7cbbcd286df5222f91c3f8f8b011aa507dba96c694933ad",
+      "bytes": 2308552
+    },
+    "ccd-core-refinement-contact.json": {
+      "sha256": "303ff631f88d54ef6e9c630886c029e9dfc825a98d8f612eb16519dcf5f12225",
+      "bytes": 38735
+    },
+    "ccd-core-refinement-contact.stderr": {
+      "sha256": "e6f351d505cd6dcfc297a651b471d0eedad1f64724585eeaff3da9f823fff83c",
+      "bytes": 18479
+    },
+    "ccd-core-refinement-contact.stdout": {
+      "sha256": "5b18c40a26f81ec9abaf1aad7871b9759aa92c4e650c2432fb2810f00a6dc17c",
+      "bytes": 18868
+    },
+    "ccd-core-refinement-executable": {
+      "sha256": "25a6e036cf56e5b53b6e22df5a5cea6a54fd03eeeac9b5e04fb461df56a89f7d",
+      "bytes": 2304288
+    },
+    "ccd-core-refinement.json": {
+      "sha256": "4e45f2328944699628781bd03bfc34ef6c57d60b75ccf1520f26a78ee2fa8e58",
+      "bytes": 39356
+    },
+    "ccd-core-refinement.stderr": {
+      "sha256": "59ff38f33d1ebfcf36a0d985fa60a2a7a8777101fc0fef108ed68a4b94c19877",
+      "bytes": 16353
+    },
+    "ccd-core-refinement.stdout": {
+      "sha256": "0eb316d5ec6b51af683350dc7ef777162f59f597a03e38ea1965f4487848be15",
+      "bytes": 19489
+    },
+    "ccd-translation-baseline-events-executable": {
+      "sha256": "86ee59cb4e47c442725c37869280452401449b078a62acb8e020b09ebdbd7b02",
+      "bytes": 2313280
+    },
+    "ccd-translation-baseline-events.json": {
+      "sha256": "768e32c40a856d1e8ecacd682beba0f1f62867af5db04cbd632d6cff10ba933e",
+      "bytes": 9678436
+    },
+    "ccd-translation-baseline-events.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "ccd-translation-baseline-events.stdout": {
+      "sha256": "d8076053d70a7ab04aedb5241a0e4eb716ba7a7f28146b51ea4dd61319d911e5",
+      "bytes": 36
+    },
+    "ccd-translation-baseline-executable": {
+      "sha256": "28db5596771b50109d1e57b19993446c12bedddd0ee2bc981e41c90fb34eea02",
+      "bytes": 2310392
+    },
+    "ccd-translation-baseline.json": {
+      "sha256": "586ab9daca5ec784ae7eca8af07d17fc7146b744aec4c70ffc449b547ca3e4e3",
+      "bytes": 8230366
+    },
+    "ccd-translation-baseline.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "ccd-translation-baseline.stdout": {
+      "sha256": "d8076053d70a7ab04aedb5241a0e4eb716ba7a7f28146b51ea4dd61319d911e5",
+      "bytes": 36
+    },
+    "ccd-translation-refined-events-executable": {
+      "sha256": "b0a0e117a764368386bd0ac9a8fe4a78c422f015d7abe4227c0a6c10dfb45bbc",
+      "bytes": 2311944
+    },
+    "ccd-translation-refined-events.json": {
+      "sha256": "d4396a9f6f5d37f9d5086e631aa11b1e5a3cc36674b67058151e46be8327c9f8",
+      "bytes": 9663116
+    },
+    "ccd-translation-refined-events.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "ccd-translation-refined-events.stdout": {
+      "sha256": "d8076053d70a7ab04aedb5241a0e4eb716ba7a7f28146b51ea4dd61319d911e5",
+      "bytes": 36
+    },
+    "ccd-translation-refined-executable": {
+      "sha256": "809eb4c9e80fff479e6c6b4ebf6adf411b0fc2ed876e3bda0b1ad53dfd4ef38f",
+      "bytes": 2308952
+    },
+    "ccd-translation-refined.json": {
+      "sha256": "71864bfd216dbf313e8da2a00df7e8a3e1d99bef75e39c5d1bdc3c5501a4e2d4",
+      "bytes": 8216042
+    },
+    "ccd-translation-refined.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "ccd-translation-refined.stdout": {
+      "sha256": "d8076053d70a7ab04aedb5241a0e4eb716ba7a7f28146b51ea4dd61319d911e5",
+      "bytes": 36
+    }
+  }
+}

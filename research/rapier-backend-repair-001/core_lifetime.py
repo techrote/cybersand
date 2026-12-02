@@ -57,6 +57,15 @@ def main():
         for path, expected in manifest["boundary_core_result_sha256"].items():
             if sha(crate / path) != expected:
                 raise ValueError("Built selected core source differs: " + path)
+        experimental = manifest.get("experimental_translated_ccd")
+        if experimental is not None:
+            if (manifest["variant"] != "experimental-translated-ccd"
+                    or experimental["status"] != "EXPERIMENTAL_NOT_ADOPTED"):
+                raise ValueError("Undeclared experimental core")
+            for path, expected in experimental["core_result_sha256"].items():
+                if sha(crate / path) != expected:
+                    raise ValueError("Built experimental core source differs: " + path)
+            report["experimental_translated_ccd"] = experimental
         if sha(crate / "src/pipeline/physics_pipeline/mod.rs") != manifest["join_source_sha256"]:
             raise ValueError("Cooperative join source differs")
         compiler = subprocess.check_output(["rustc", "+" + lock["rust_toolchain"], "-Vv"], text=True)

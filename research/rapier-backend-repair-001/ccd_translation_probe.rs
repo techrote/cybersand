@@ -3,6 +3,27 @@
 use rapier2d::prelude::*;
 use serde_json::{json, Value};
 use std::fs;
+use std::sync::Mutex;
+
+#[derive(Default)]
+struct SolverEvents(Mutex<(Real, usize)>);
+
+impl EventHandler for SolverEvents {
+    fn handle_collision_event(&self, _: &RigidBodySet, _: &ColliderSet,
+                              _: CollisionEvent, _: Option<&ContactPair>) {}
+
+    fn handle_contact_force_event(&self, _: Real, _: &RigidBodySet, _: &ColliderSet,
+                                  pair: &ContactPair, _: Real) {
+        // Capture each actual solver substep. The final narrow-phase snapshot can
+        // already contain a later zero-impulse substep, and clustered impulses
+        // live in solver_manifolds rather than the original shape manifolds.
+        let impulse = pair.solver_manifolds().iter()
+            .flat_map(|m| &m.points).map(|p| p.data.impulse).sum::<Real>();
+        let mut state = self.0.lock().unwrap();
+        state.0 += impulse;
+        state.1 += 1;
+    }
+}
 
 fn world() -> PhysicsWorld {
     let mut world = PhysicsWorld::new();
@@ -34,7 +55,9 @@ fn run(label: &str, mode: &str, shape: &str, radius: Real, half_width: Real,
     let (subject, subject_collider) = world.insert(
         RigidBodyBuilder::dynamic().translation(start + Vector::X * translation)
             .linvel(velocity).ccd_enabled(treatment != "disabled").can_sleep(false),
-        geometry.mass(1.0).friction(0.0).restitution(0.0),
+        geometry.mass(1.0).friction(0.0).restitution(0.0)
+            .active_events(ActiveEvents::CONTACT_FORCE_EVENTS)
+            .contact_force_event_threshold(0.0),
     );
     let builder = match mode {
         "static" => RigidBodyBuilder::fixed(),
@@ -52,9 +75,15 @@ fn run(label: &str, mode: &str, shape: &str, radius: Real, half_width: Real,
     let mut max_penetration = Real::NEG_INFINITY;
     let mut crossed = false;
     let mut max_impulse: Real = 0.0;
+    let mut max_event_impulse: Real = 0.0;
+    let mut event_count = 0;
+    let events = SolverEvents::default();
     let mut finite = true;
     for step in 0..24 {
-        world.step();
+        world.step_with_events(&(), &events);
+        let (event_impulse, step_events) = std::mem::take(&mut *events.0.lock().unwrap());
+        max_event_impulse = max_event_impulse.max(event_impulse);
+        event_count += step_events;
         let a = &world.bodies[subject];
         let b = &world.bodies[target];
         max_penetration = max_penetration.max(a.translation().x + radius - (b.translation().x - half_width));
@@ -71,7 +100,8 @@ fn run(label: &str, mode: &str, shape: &str, radius: Real, half_width: Real,
         trajectory.push(json!({"step":step, "position":[a.translation().x,a.translation().y],
             "velocity":[a.linvel().x,a.linvel().y], "omega":a.angvel(),
             "target_position":[b.translation().x,b.translation().y],
-            "target_velocity":[b.linvel().x,b.linvel().y], "normal_impulse":impulse}));
+            "target_velocity":[b.linvel().x,b.linvel().y], "normal_impulse":impulse,
+            "solver_event_impulse":event_impulse, "solver_event_count":step_events}));
     }
     let body = &world.bodies[subject];
     let target_body = &world.bodies[target];
@@ -80,20 +110,24 @@ fn run(label: &str, mode: &str, shape: &str, radius: Real, half_width: Real,
     let free_position_error = (body.translation() - free_end).length();
     let expected_collision = treatment == "impact" || treatment == "oblique";
     let required = treatment != "both_bullets" && treatment != "disabled";
-    let response_ok = (body.linvel().x - target_body.linvel().x).abs() <= 1.0 && max_impulse > 0.0;
+    let velocity_response = (body.linvel().x - target_body.linvel().x).abs() <= 1.0;
+    let snapshot_response_ok = velocity_response && max_impulse > 0.0;
+    let response_ok = velocity_response && max_event_impulse > 0.0;
     let motion_ok = if expected_collision {
         max_penetration <= 0.25 && !crossed && response_ok
             && (body.linvel().y - velocity.y).abs() <= 0.02
     } else if treatment == "overlap_departing" {
         velocity_error <= 0.02 && body.translation().x < start.x + translation - 4000.0
     } else {
-        velocity_error <= 0.02 && free_position_error <= 0.02 && max_impulse == 0.0
+        velocity_error <= 0.02 && free_position_error <= 0.02 && max_event_impulse == 0.0
     };
     json!({"id":label, "mode":mode, "shape":shape, "radius":radius, "half_width":half_width,
         "translation":translation, "initial_velocity":[velocity.x,velocity.y],
         "initial_position":[start.x,start.y], "treatment":treatment, "required":required,
         "finite":finite, "physical_ok":motion_ok, "max_penetration":max_penetration,
         "full_traversal":crossed, "max_normal_impulse":max_impulse,
+        "max_solver_event_impulse":max_event_impulse, "solver_event_count":event_count,
+        "snapshot_response_ok":snapshot_response_ok,
         "free_position_error":free_position_error, "unchanged_velocity_error":velocity_error,
         "trajectory":trajectory})
 }
@@ -134,7 +168,7 @@ fn main() {
         rows.push(run(treatment, "dynamic", "ball", 0.125, 0.125, 0.0,
             Vector::new(12000.0,0.0), Vector::new(16.0,32.0), treatment));
     }
-    let report = json!({"schema":"rapier-core-translated-ccd/v1", "rows":rows,
+    let report = json!({"schema":"rapier-core-translated-ccd/v2", "rows":rows,
         "scope":"Actual selected core, 24 explicit steps per specimen. Different apparatus from frozen 12-step Godot cases. Separating, tangential, grazing and sensor motion controls remain required. Both-bullet and disabled dynamic targets remain explicit limitations/negative controls."});
     fs::write(&args[1], serde_json::to_vec_pretty(&report).unwrap()).unwrap();
     println!("RAPIER_CORE_TRANSLATED_CCD rows={}", report["rows"].as_array().unwrap().len());

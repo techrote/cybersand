@@ -1,0 +1,88 @@
+--- a/src/dynamics/ccd/sweeps.rs
++++ b/src/dynamics/ccd/sweeps.rs
+@@ -348,6 +348,85 @@
+             max_fraction = fraction;
+         }
+     }
++    // The proxy's penetration allowance can put a small translated collider
++    // beyond its first geometric contact. Refine that accepted hit against the
++    // authored geometry; preserve the existing rotational and pseudo-event paths.
++    #[cfg(feature = "dim2")]
++    if !is_pseudo
++        && matches!(target, TargetKind::Proxy(_))
++        && fast.body.ccd_vels.angvel == 0.0
++        && fast.body.vels.angvel == 0.0
++        && fast.body.forces.torque == 0.0
++        && fast.body.forces.user_torque == 0.0
++    {
++        if let (Some(fraction), FastShapeKind::Convex(sub)) = (best, &fast.kind) {
++            let start = sub.sweep.transform_at(0.0);
++            let end = sub.sweep.transform_at(1.0);
++            // The represented sweep must be constant in rotation, and the
++            // effective/current angular velocities and pending torque must also
++            // be zero. Endpoint equality alone cannot exclude full turns.
++            if sub.sweep.q1 == sub.sweep.q2 {
++                let relative_pose = target_pose.inv_mul(&start);
++                let relative_motion = target_pose.inverse_transform_vector(end.translation - start.translation);
++                match dispatcher.contact(&relative_pose, shape2, fast.collider.shape.as_ref(), 0.0) {
++                    Ok(Some(contact)) => {
++                        if contact.dist.is_finite() && contact.dist <= 0.0
++                            && contact.normal1.dot(relative_motion) < 0.0 {
++                            return Some(0.0);
++                        }
++                        return best;
++                    }
++                    Ok(None) => {}
++                    Err(_) => return best,
++                }
++                let options = parry::query::ShapeCastOptions {
++                    max_time_of_impact: fraction,
++                    stop_at_penetration: false,
++                    ..Default::default()
++                };
++                let exact = dispatcher.cast_shapes(
++                    &target_pose.inv_mul(&start),
++                    target_pose.inverse_transform_vector(end.translation - start.translation),
++                    shape2,
++                    fast.collider.shape.as_ref(),
++                    options,
++                );
++                if let Ok(Some(hit)) = exact {
++                    if hit.status == parry::query::ShapeCastStatus::Converged
++                        && hit.time_of_impact >= 0.0 && hit.time_of_impact <= fraction {
++                        return Some(hit.time_of_impact);
++                    }
++                } else if exact.is_err() {
++                    return best;
++                }
++                if let TargetKind::Proxy(_) = target {
++                    let mut candidate = relative_pose;
++                    candidate.translation += relative_motion * fraction;
++                    // A convex translated pair intersects in one contiguous
++                    // interval. Only bisect an actual separated/overlap bracket;
++                    // unsupported or non-finite geometry keeps the original hit.
++                    if dispatcher.contact(&candidate, shape2, fast.collider.shape.as_ref(), 0.0)
++                        .ok().flatten().is_some_and(|c| c.dist.is_finite() && c.dist <= 0.0) {
++                        let mut lower = 0.0;
++                        let mut upper = fraction;
++                        for _ in 0..32 {
++                            let middle = (lower + upper) * 0.5;
++                            if middle == lower || middle == upper { break; }
++                            let mut pose = relative_pose;
++                            pose.translation += relative_motion * middle;
++                            match dispatcher.contact(&pose, shape2, fast.collider.shape.as_ref(), 0.0) {
++                                Ok(Some(contact)) if !contact.dist.is_finite() => return best,
++                                Ok(Some(contact)) if contact.dist <= 0.0 => upper = middle,
++                                Ok(_) => lower = middle,
++                                Err(_) => return best,
++                            }
++                        }
++                        return Some(lower);
++                    }
++                }
++            }
++        }
++    }
+     best
+ }
+ 

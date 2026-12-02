@@ -1,0 +1,103 @@
+name: Rapier isolated translated CCD experiment
+on:
+  push:
+    branches: [integration/rapier-production-convergence-002-ccd-experiment]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rapier-ccd-experiment-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare selected compiler and verified engine
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.98.0 --profile minimal
+          if [ 'linux' = linux ]; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends --yes libclang-dev clang
+            curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          else
+            curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          fi
+          python - <<'PYENGINE'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          print(identity)
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Build and qualify explicit variants without publication
+        run: python research/rapier-backend-repair-001/hosted_ccd_experiment.py --godot "$GODOT_BIN" --workspace "$RUNNER_TEMP/ccd-hosted" --output build/rapier-ccd-experiment
+      - name: Preserve original builds, executables and full measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-ccd-experiment-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-ccd-experiment/
+          retention-days: 90
+          if-no-files-found: error
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 110
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare selected compiler and verified engine
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.98.0 --profile minimal
+          if [ 'windows' = linux ]; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends --yes libclang-dev clang
+            curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          else
+            curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          fi
+          python - <<'PYENGINE'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          print(identity)
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Build and qualify explicit variants without publication
+        run: python research/rapier-backend-repair-001/hosted_ccd_experiment.py --godot "$GODOT_BIN" --workspace "$RUNNER_TEMP/ccd-hosted" --output build/rapier-ccd-experiment
+      - name: Preserve original builds, executables and full measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-ccd-experiment-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-ccd-experiment/
+          retention-days: 90
+          if-no-files-found: error
