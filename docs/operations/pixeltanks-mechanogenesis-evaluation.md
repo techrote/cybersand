@@ -36,7 +36,7 @@ Actuator and support efforts are finite. Saturated equipment can stall; stabilit
 | Action | Control |
 | --- | --- |
 | Forward / reverse | D / A, or right / left arrows |
-| Brake and hill hold | S or down arrow |
+| Brake and hill hold | S in drive mode; down arrow in either mode |
 | Pump / Unweight | Ctrl / Space |
 | Brace | Shift |
 | Suspension trim | Q / E in drive mode |

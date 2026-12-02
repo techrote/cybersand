@@ -416,7 +416,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		"step_ms":_last_step_usec/1000.0,"native_ms":state.native_ms,
 		"physics_ms":state.physics_ms,"contacts":state.vehicle.get("contact_count",0),
 		"slip":state.vehicle.get("slip_ratio",0.0),
-		"speed":state.velocity.x,"track_speed":state.vehicle.get("track_speed",0.0),
+		"speed":state.vehicle.get("travel_speed",state.velocity.x),"track_speed":state.vehicle.get("track_speed",0.0),
 		"compression":compression/maxi(1,suspension_samples),"ride":state.vehicle.get("ride_offset",0.0),
 		"drive_torque":state.vehicle.get("motor_torque",0.0),"actuator_effort":actuator_effort,
 		"angular_velocity":state.vehicle.get("angular_velocity",0.0),

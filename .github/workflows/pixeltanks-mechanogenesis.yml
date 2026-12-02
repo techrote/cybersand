@@ -327,6 +327,17 @@ jobs:
             Pop-Location
             if ($LASTEXITCODE -ne 0 -or -not (Select-String -Path "evidence/owner-launch-$attempt.log" -SimpleMatch 'PIXELTANKS OWNER LAUNCH COMPLETE: Tanks')) { throw "Actual owner launch $attempt failed" }
           }
+      - name: Exercise additional distributed scenario and laboratory entries
+        shell: pwsh
+        run: |
+          $pin = (Get-Content build/sealed/CyberSand-Mechanogenesis-Windows.json -Raw | ConvertFrom-Json).manifest_sha256
+          foreach ($entry in @('Open Quarry Works.cmd','Open Track Lab.cmd','Open Machinery Lab.cmd')) {
+            $label = [IO.Path]::GetFileNameWithoutExtension($entry).Replace(' ','-')
+            Push-Location $env:RUNNER_TEMP
+            & (Join-Path $env:PIXELTANKS_PACKAGE $entry) -ExpectedManifestSha256 $pin -SmokeTest *> (Join-Path $env:GITHUB_WORKSPACE ("evidence/"+$label+".log"))
+            Pop-Location
+            if ($LASTEXITCODE -ne 0 -or -not (Select-String -Path ("evidence/"+$label+".log") -SimpleMatch 'PIXELTANKS OWNER LAUNCH COMPLETE:')) { throw "Additional owner entry failed: $entry" }
+          }
       - name: Execute extracted application, input, rendering and save/reopen
         shell: pwsh
         run: |

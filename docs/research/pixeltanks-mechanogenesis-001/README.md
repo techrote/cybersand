@@ -1,0 +1,101 @@
+---
+title: PixelTanks Mechanogenesis integration and qualification
+status: Current
+document-kind: research
+scope: Integrated tracked machinery, large native landscapes, qualification boundaries and residual work
+canonical-for: [pixeltanks-mechanogenesis-integration]
+last-reviewed: 2026-12-02
+related-documents: [../../operations/pixeltanks-mechanogenesis-evaluation.md, locomotion.md, ../../systems/terramechanics-lab.md, ../machinery-lab-001/README.md]
+---
+
+# PixelTanks Mechanogenesis
+
+**Draft/HOLD — physical owner Windows acceptance is outstanding.** This is the implementation candidate for [mission #841](https://github.com/techrote/cybersand/issues/841), under [programme #817](https://github.com/techrote/cybersand/issues/817). [Draft PR #860](https://github.com/techrote/cybersand/pull/860) carries `integration/pixeltanks-mechanogenesis-001`. It must not merge or become Ready automatically.
+
+The product is the ordinary PixelTanks Workshop, launched with `godot --path godot res://pixeltanks.tscn -- --pixeltanks-mechanogenesis`. The [operator guide](../../operations/pixeltanks-mechanogenesis-evaluation.md) gives controls, landscapes and the first environmental job. Specialist laboratories remain available for comparison. They do not replace the combined application.
+
+## Starting source and retained ownership
+
+The integration starts at the exact [preflight #847](https://github.com/techrote/cybersand/pull/847) checkpoint `182035d6b43b223b7824e23790f9999cfe5f4a95`. Its reconciled donor histories are retained; this mission does not reconstruct their union. Accepted CI artifact-custody maintenance from `7b991938a2b66e3d82e062873eac654eada02282` is an explicit merge parent.
+
+Three continuing specialist lanes own locomotion, native terramechanics and machinery. The principal owns the ordinary runtime, common interfaces, landscapes, controls, measurement, integration and delivery. Contributions remain separate commits. Where Git Data publication creates different commit identities, each message records the local implementation commit and exact identical source-tree SHA.
+
+The existing ownership boundary remains:
+
+| Authority | Responsibility | Integration constraint |
+| --- | --- | --- |
+| Native World | Cells, material/state/temperature tuples, cargo custody, soil history, native clock | One shared World for the fleet; conservative native transactions |
+| Retained Rapier runtime | Bodies, joints, collision response, physical clock | Repaired Godot Rapier 0.35.2 / Rapier2D 0.35.1, including cooperative join correction |
+| Selected virtual tracks | Ray contacts, finite suspension and tangential reactions | No physical continuous belt claim; absent contact grants no traction |
+| Equipment controllers | Bounded actuator, support and recovery requests | Real bodies and constraints; transforms are not animated to achieve work |
+| Ordinary runtime | Controls, preview occupancy, custody receipts, native step, geometry update, one Rapier step | Soil deformation does not apply a second traction impulse |
+
+[The runtime](../../../godot/scripts/pixeltanks/pixeltanks_runtime.gd) retains the existing semantic save architecture. Reconstruction builds and validates a candidate before replacing the running World. Opaque Rapier solver memory is not serialized.
+
+## Playable scope
+
+The selected catalogue retains Scout, Mammoth, Terraformer, Excavator, Atlas, Proteus, Centipede and Amphibian. Reusable definitions vary mass, chassis geometry, suspension, speed, bounded drive response and equipment. Mammoth, Atlas and Proteus carry explicit finite fitted ballast stock. G releases an actual independent body; B cannot refill an implicit mass reservoir in selected raycast mode.
+
+The Expedition is a continuous 8192×1024 native landscape. Quarry Works and Floodplain use 4096×1024; Vertical Frontier uses 4096×2048. A 1024×512 proving ground and editable 2048×1024 sandbox remain useful compact settings. Construction uses existing native material identities. The distant backdrop is presentation; all visible foreground material and subsequent excavation remain native-owned.
+
+Up to four machines share one native terrain transaction. Fleet slots retain explicit identity and monotonic generation when reused. Retirement refuses nonempty cargo, active attachments and other unresolved ownership. Unattended machines remain in the same physical space. Camera movement does not retire or suspend distant machinery.
+
+The Workshop exposes drive/equipment modes, finite braking in both modes, Pump, Unweight, Brace, Trim, ride height, Kick, physical Drop Weight, supported digging and deposition, anchor/winch controls, object placement, terrain painting, save/reopen and guarded retirement. F1 contains the operator reference; F3 contains detailed engineering readings. The default view keeps ordinary operating information compact.
+
+## Native regional contract
+
+The full finite landscape is admitted once. Terrain operations remain local and bounded: four assembly identities, six paired stations per assembly, 24,576 cell examinations and 48 relocations shared across a turn. The fixed sparse soil store admits 16,384 column records rather than allocating a World per machine. Dirty edits invalidate intersecting history; incremental hashes inspect changed records instead of rescanning all retained history each turn.
+
+Distinct overlapping station footprints contribute in deterministic identity order. Duplicate station identities, wrong generations, stale native turns and invalid complete batches are refused before mutation. Receipts distinguish relocation, native cargo transfer, rejected work and incomplete budget-limited metrics. Significant transfer retains material/state/temperature custody.
+
+Recovery protects loaded source and destination regions and records every moved endpoint. Active tool requests conservatively defer recovery for that turn. The actual loaded-column record remains unchanged while a separate unloaded island recovers. The independent native and binding witnesses are described in the [specialist audit](../../audits/2026-12-02-mechanogenesis-terramechanics-specialist.md).
+
+Canonical soil continuation binds independently derived native serialized bytes. CYPS omits transient occupancy masks, so the live physical hash alone is not the correct persisted-state identity. Valid native/soil pairs round-trip byte-identically; changed material tuples, wrong binding mode and corruption still refuse atomically.
+
+## Executable qualification
+
+The [mission workflow](../../../.github/workflows/pixeltanks-mechanogenesis.yml) runs source-bound optimized Linux, Linux ASan/UBSan and optimized Windows native suites. It builds both native extensions from identical committed inputs with pinned toolchains, verifies the Linux runtime ABI floor, and uses the exact pinned Godot 4.7 engine and retained Rapier binaries.
+
+[The application qualifier](../../../tools/pixeltanks/qualify.py) keeps the original Genesis corpus and relevant ordinary Workbench regressions mandatory, then adds integrated locomotion, traversal, fitted ballast, native fleet binding, powered machinery, support, fleet lifecycle, large-world continuation and actual graphical Workshop cases. A component pass is not a combined application pass. Missing receipts, script diagnostics, incomplete natural completion and altered original logs refuse packaging.
+
+| Evidence | Meaning | Current checkpoint |
+| --- | --- | --- |
+| Preflight [run 46770194464](https://github.com/techrote/cybersand/actions/runs/46770194464) | Original native campaign | Three native configurations passed; combined handoff needed repair |
+| Integration campaign 1, [run 46791064233](https://github.com/techrote/cybersand/actions/runs/46791064233), source `f514228e33ba5827092553ebf79ecaae2968ebd0` | Exact source native and combined Linux/Windows execution | Three native configurations passed; both combined application jobs failed the unbraced loaded lift and Centipede configuration |
+| Integration campaign 2, [run 46795454334](https://github.com/techrote/cybersand/actions/runs/46795454334), source `de91b6a1fcf1630e8168ed3e2f3a05414c1018bd` | Expanded complete application and portable package campaign | Consult original job conclusions and artifacts; launch is not a pass |
+| Local source-development runs | Fast real-engine correction and implementation evidence | Compiler override uses g++ 14; this is not production ABI qualification |
+| Owner Windows evaluation | Actual target GPU, interactive pacing, handling and usability | Outstanding; only the owner can accept |
+
+The first combined failures are preserved. The lift correction uses actual stopped-and-braced operation and retains the original clear-air threshold. The Centipede correction admits two real hinged sections within six global contact stations. The native ABI correction avoids a newer C++ string-library symbol without relaxing the accepted floor. Other retained negatives include under-rated braking, insufficient support, excessive steps, initial borrow-bank obstruction and exhausted terrain work budgets. See [locomotion evidence](locomotion.md) and the committed `gamma-*-qualification.json` receipts.
+
+Native fleet performance is deliberately separate from full application throughput. Its nine matched extent/population cases time terrain transactions and deterministic replay only: no cellular ticks, Rapier steps or rendered frames are attributed to that probe. Ordinary runtime metrics count completed native ticks, completed Rapier steps and complete coupled turns separately, with at most 600 recent timing samples. Rendering FPS remains independent. Hosted software rendering does not establish TITAN RTX performance.
+
+## Portable evaluator custody
+
+The Windows job packages the exact source-qualified application, Godot engine, native extension, retained Rapier runtime, app-local redistributables, notices, operator guide and launchers. It seals a complete file manifest and archive SHA-256. A separate fresh Windows job extracts the actual archive into a path containing spaces, verifies source/runtime identity, invokes the owner launcher from an unrelated working directory, performs cold save/reopen, reruns the graphical application corpus and inspects loaded modules. Altered source must be refused by the owner launcher.
+
+The archive receipt's source commit, source tree, runtime digest, archive digest and manifest digest are authoritative package identities. Later source work does not inherit a prior archive's qualification. Draft-suppressed, skipped, failed or incomplete jobs are never counted as passes. The final handover must link the actual evaluator artifact and its independent extraction evidence.
+
+## Residual and experimental register
+
+| Item | Current boundary / retained negative | Next useful witness or owner |
+| --- | --- | --- |
+| Physical acceptance | Hosted Linux/Windows is not owner Windows 11 / TITAN RTX evaluation | Owner runs the supplied checklist; candidate stays Draft/HOLD |
+| Traversal envelope | Finite friction, torque, travel and support can stall or tip a machine; original first-bank obstruction retained | Combined long-route operation, appropriate Pump/Trim use and additional surface cases |
+| Soil dimensionality | One retained surface band per x-column; stacked independent same-material decks are not separately keyed | Future spatial-key extension preserving deterministic custody |
+| Regional memory | Full finite World remains resident; this is bounded local work and sparse history, not world streaming | General CyberSand world/area programme |
+| Soil feedback | Native response alters actual geometry; scalar support/traction estimates are diagnostic and can be incomplete | Freeze a bounded next-turn receipt contract before any additional force feedback |
+| Work limits | Demanding native slip workloads exhaust the shared budget; incomplete estimates remain labeled | Cost/quality comparison without hiding omitted work |
+| Recovery scope | Tool-active turns defer recovery; endpoint tether representation is not a segmented physical rope | Additional local-tool recovery laws and qualified recovery envelopes |
+| Continuity | Poses, motion, cells, cargo, actuator targets and soil persist; live hooks/tethers release; solver caches and exact trajectories do not persist | Compatible frozen donors only from RAPIER-STATE-CONTINUITY |
+| Coupled sleeping | Unconstrained support sleeping exists; connected assemblies retain active suspension to avoid demonstrated sinking | Coordinated assembly sleep/wake with loaded and moving-support witnesses |
+| Hull proxy | Rapier and visible hull use a real bevel; native occupancy conservatively uses its bounding rectangle | Compatible native convex proxy only if a demonstrated blocker warrants it |
+| Amphibian and advanced machinery | Existing mechanisms remain accessible; unrestricted amphibious behavior and every suggested tool are not claimed | Focused successor trials after essential delivery |
+| Documentation baseline | Six frozen retrieval-question links refer to missing external source snapshots | Documentation programme; do not rewrite frozen witnesses merely to make the gate green |
+| Runtime convergence | Existing repaired backend retained; no experimental migration or global solver-memory serializer adopted | RAPIER-PRODUCTION-CONVERGENCE owns later compatible consolidation |
+
+## Integration handoff
+
+Preserve the selected controller, native owner, material identities, frame ordering and exact package receipts. A later backend donor requires a demonstrated Mechanogenesis need, frozen compatible source/runtime identities and independently repeated combined application tests. Do not treat success in a separate Rapier laboratory as a replacement for excavation, cargo, terrain, fleet and extracted-application witnesses here.
+
+Use the [owner checklist](../../operations/pixeltanks-mechanogenesis-owner-checklist.md) for acceptance and record reproducible failures with the source, scenario, machine, controls and exported session log. There is no automatic mainline merge or Ready promotion.

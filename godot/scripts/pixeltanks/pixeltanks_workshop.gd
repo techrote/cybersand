@@ -11,6 +11,7 @@ var _diagnostics: bool = false
 var _advanced_controls: Array[Control]=[]
 var _sidebar: VBoxContainer
 var _hud: Label
+var _operating_state: Label
 var _help_dialog: AcceptDialog
 var _camera_mode: OptionButton
 var _canvas: TextureRect
@@ -249,12 +250,15 @@ func _build_ui() -> void:
 	worker_line.add_child(_native_workers)
 	_button(side,"Rebuild with these parameters",func() -> void: _open(true))
 	_map = Control.new()
-	_map.custom_minimum_size.y = 40
+	_map.custom_minimum_size.y = 48
 	_map.draw.connect(_draw_map)
 	_map.gui_input.connect(_map_input)
 	root.add_child(_map)
 	_hud = _label(root,"",16)
 	_hud.add_theme_color_override("font_color",Color("#e4c477"))
+	_operating_state = _label(root,"",13)
+	_operating_state.add_theme_color_override("font_color",Color("#9cbec8"))
+	_operating_state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_controls = _label(root,"",13)
 	_status = _label(root,"",14)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -586,11 +590,20 @@ func _draw_map() -> void:
 	_map.draw_rect(Rect2(Vector2.ZERO,_map.size),Color("#182c37"))
 	if runtime == null or not runtime.active(): return
 	var extent: Vector2i = runtime.config.extent
+	var route: PackedVector2Array=runtime.environment.get("surface_profile",PackedVector2Array())
+	if route.size()>1:
+		var points:=PackedVector2Array()
+		for point: Vector2 in route: points.append(Vector2(point.x/extent.x*_map.size.x,22+point.y/extent.y*20))
+		_map.draw_polyline(points,Color("#395c65"),1.0)
+	var last_label_end: float=-100.0
 	for marker: Dictionary in runtime.environment.landmarks:
-		var point := Vector2(float(marker.position.x)/extent.x*_map.size.x,20)
+		var point:=Vector2(float(marker.position.x)/extent.x*_map.size.x,20)
 		_map.draw_line(point-Vector2(0,8),point+Vector2(0,8),Color("#5b8791"),1.0)
-		_map.draw_string(ThemeDB.fallback_font,point+Vector2(4,-3),str(marker.name),
-			HORIZONTAL_ALIGNMENT_LEFT,100,10,Color("#9cbdc5"))
+		var label_x: float=maxf(point.x+4,last_label_end+8)
+		var label_width: float=minf(100,_map.size.x-label_x-2)
+		if label_width>=30 and label_x-point.x<90:
+			_map.draw_string(ThemeDB.fallback_font,Vector2(label_x,15),str(marker.name),HORIZONTAL_ALIGNMENT_LEFT,label_width,10,Color("#9cbdc5"))
+			last_label_end=label_x+minf(label_width,ThemeDB.fallback_font.get_string_size(str(marker.name),HORIZONTAL_ALIGNMENT_LEFT,-1,10).x)
 	for member: Dictionary in runtime.fleet_observation():
 		if not bool(member.selected): _map.draw_circle(Vector2(float(member.position.x)/extent.x*_map.size.x,27),3.0,Color("#72c5d2"))
 	var x: float = runtime.observation().position.x/extent.x*_map.size.x
@@ -877,8 +890,31 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	_hud.text = "%s  |  %s  |  %.1f cells/s  |  slip %.0f%%  |  support %d  |  %s · %d cargo cells  |  ballast %.1f  |  %s" % [
 		mode,str(runtime.config.definition.name),absf(float(vehicle_state.get("travel_speed",Vector2(state.velocity).length()))),100*float(vehicle_state.get("slip_ratio",0)),
 		int(vehicle_state.get("contact_count",0)),title,cargo,float(vehicle_state.get("ballast_mass",0)),winch]
+	var details: Array[String] = []
+	var feet: Array=equipment_state.get("outriggers",[])
+	if not feet.is_empty():
+		var touching: int=0
+		for foot: Dictionary in feet:
+			if int(foot.get("contact_count",0))>0: touching+=1
+		var deployed: bool=bool(equipment_state.get("outriggers_deployed",false))
+		details.append("Supports %s · %d/%d feet touching" % ["deployed" if deployed else "stowed",touching,feet.size()])
+		if deployed and not _equipment_mode: details.append("O stows supports for travel")
+	var stalled: int=0
+	var limited: int=0
+	for actuator: Dictionary in equipment_state.get("actuators",[]):
+		if bool(actuator.get("stalled",false)): stalled+=1
+		elif bool(actuator.get("saturated",false)) and absf(float(actuator.get("error",0)))>.12: limited+=1
+	if stalled>0: details.append("Implement stalled · change reach, load or support")
+	elif limited>0: details.append("Actuator effort at its finite limit")
+	var manoeuvre: String=str(vehicle_state.get("manoeuvre",""))
+	if manoeuvre not in ["","neutral","legacy_loading"]: details.append(manoeuvre.capitalize())
+	if int(vehicle_state.get("contact_count",0))==0: details.append("No track contact")
+	elif float(vehicle_state.get("slip_ratio",0))>.55: details.append("Tracks slipping")
+	if absf(float(vehicle_state.get("rotation",0)))>.85: details.append("High chassis pitch")
+	_operating_state.text="  |  ".join(details)
+	_operating_state.visible=not details.is_empty()
 	if _mechanogenesis and not _equipment_mode:
-		_controls.text = "A/D drive · S brake · Ctrl Pump · Space Unweight · Q/E trim · Shift Brace · F Kick · R/T ride · Tab equipment · F1 controls"
+		_controls.text = "A/D drive · S brake · Ctrl Pump · Space Unweight · Q/E trim · Shift Brace · F Kick · G drop · R/T ride · Tab equipment · F1 controls"
 	elif _mechanogenesis:
 		_controls.text = "W/S boom · A/D stick · Q/E bucket · Down brake · M dig / hook · N deposit / release · O outriggers · Tab drive · F1 controls"
 

@@ -12,7 +12,7 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 ## PixelTanks Mechanogenesis · Draft/HOLD
 
-[Ordinary machinery, landscapes and operator controls](operations/pixeltanks-mechanogenesis-evaluation.md) advance the exact preflight into one Workshop: finite raycast traction, shared native soil, powered equipment and full landscape canvases. [Locomotion evidence](research/pixeltanks-mechanogenesis-001/locomotion.md) retains physical limits and negative cases. Hosted source qualification and the portable evaluator are separate from physical owner acceptance.
+[Ordinary machinery, landscapes and operator controls](operations/pixeltanks-mechanogenesis-evaluation.md) advance the exact preflight into one Workshop: finite raycast traction, shared native soil, powered equipment and full landscape canvases. [Integration and qualification](research/pixeltanks-mechanogenesis-001/README.md) records source ownership, evidence and residual work. [Locomotion evidence](research/pixeltanks-mechanogenesis-001/locomotion.md) retains physical limits and negative cases. Hosted source qualification and the portable evaluator are separate from physical owner acceptance.
 
 ## Cellular terramechanics laboratory · Research / Draft-HOLD
 
