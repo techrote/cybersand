@@ -6,8 +6,10 @@ Each donor remains an independent programme. The runner creates temporary
 projects from exact Git archives; it does not merge donor game features, native
 implementations, save formats or application defaults into PR #863.
 
-The retained results and limitations are in
+The lane results and limitations are in
 [mechanical-downstream-consumers-003-local.json](mechanical-downstream-consumers-003-local.json).
+The fresh combined-source results are in
+[mechanical-downstream-cumulative-003-local.json](mechanical-downstream-cumulative-003-local.json).
 They are local Linux mechanical evidence, separate from hosted final-source
 Linux/Windows campaigns and physical owner acceptance. Existing donor timing
 fields remain descriptive; these runs are not paired performance comparisons.
@@ -122,6 +124,15 @@ incomplete apparatus commissioning. These lane results do not include unrelated
 principal-branch changes. The definitive cumulative source and final published
 runtime identities require their own recorded reruns; an older source result
 must not be relabeled as final-source or final-binary evidence.
+
+The exact cumulative integration at
+`f605e10edd7b68ab0faf29b466e0cdc19d9f38ce` subsequently passed all six mechanical
+processes and three clean editor imports, again with 84,474 semantic ticks and
+118,329 checks. This includes the principal's production bridge publication
+changes and both lifetime corrections. The separate cumulative receipt retains
+that source tree, its matching committed runtime bytes, all original donor
+assertions/results and raw stdout. It does not qualify later runtime replacement
+or a physical Windows machine.
 
 Downstream owners should retain one physical step owner, fresh generation after
 replacement, exact body/proxy mappings and independent raw-resource custody.
