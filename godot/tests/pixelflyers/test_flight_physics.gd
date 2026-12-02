@@ -178,8 +178,9 @@ func test_thermal_and_airbrake() -> void:
 
 func test_glide_attitude_assistance() -> void:
 	var results: Dictionary = {}
-	for mode: String in ["manual", "glide", "broken_control"]:
-		setup({"model": "surfaces", "max_thrust": 0.0}, Vector2(160.0, 0.0), -0.1,
+	for mode: String in ["manual", "glide", "broken_control", "zero_strength", "half_strength"]:
+		var strength: float = 0.0 if mode == "zero_strength" else (0.5 if mode == "half_strength" else 1.0)
+		setup({"model": "surfaces", "max_thrust": 0.0, "assistance_scale": strength}, Vector2(160.0, 0.0), -0.1,
 			{"wind": [12.0, 0.0], "shear": [20.0, 0.0]})
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.8)
 		var angle_error_sum: float = 0.0
@@ -193,7 +194,7 @@ func test_glide_attitude_assistance() -> void:
 			peak_angle_error = maxf(peak_angle_error, error)
 			check(receipt.thrust == Vector2.ZERO and receipt.assistance_force == Vector2.ZERO,
 				"actual glide-assistance witness has no engine or translational assistance")
-			if mode == "broken_control":
+			if mode in ["broken_control", "zero_strength"]:
 				check(receipt.stabilisation_torque == 0.0, "lost native authority disables actual glide-assist torque")
 		results[mode] = {"end": result, "integrated_pitch_error": angle_error_sum,
 			"peak_pitch_error": peak_angle_error, "max_angular_speed": maximum_angular_speed}
@@ -205,6 +206,12 @@ func test_glide_attitude_assistance() -> void:
 	check(Vector2(results.broken_control.end.position).distance_to(results.manual.end.position) < 0.0001
 		and absf(float(results.broken_control.integrated_pitch_error) - float(results.manual.integrated_pitch_error)) < 0.00001,
 		"disabled glide assistance exactly retains the unassisted physical trajectory")
+	check(Vector2(results.zero_strength.end.position).distance_to(results.manual.end.position) < 0.0001
+		and absf(float(results.zero_strength.integrated_pitch_error) - float(results.manual.integrated_pitch_error)) < 0.00001,
+		"zero owner assistance strength exactly retains the manual trajectory")
+	check(float(results.half_strength.integrated_pitch_error) > float(results.glide.integrated_pitch_error)
+		and float(results.half_strength.integrated_pitch_error) < float(results.manual.integrated_pitch_error),
+		"half assistance produces a measured intermediate response to the same disturbance")
 
 
 func test_spatial_surface_forces() -> void:

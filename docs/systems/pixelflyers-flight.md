@@ -189,10 +189,22 @@ that command does not silently return to the mode-entry altitude. All assistance
 holds velocity, not position: wind and transients may cause finite accumulated
 drift, which the physical five-minute witness records rather than conceals.
 
+The optional flight-profile field `assistance_scale` is bounded to 0–1 and
+defaults to 1. Existing saved profiles without the field remain valid. It scales
+both optional stabilisation torque and optional translation assistance before
+the shared final force/torque envelopes. Zero disables those contributions while
+preserving direct thrust, steering, passive damping and aerodynamic forces.
+Controller gains such as `assist_strength` retain their established aircraft
+values. Receipts expose the selected `assistance_scale`; the effective
+`assistance_control_scale` also includes pressure and structural authority where
+applicable. The actual disturbed-glide witness checks that zero matches manual
+flight exactly and half strength gives an intermediate physical response.
+
 The explicit `glide` assistance mode retains the same attitude target and applies
 only torque. It works with the Glide switch or a failed engine, but still needs
 available native controls. Its pressure factor is
-`clamp(density * airspeed^2 / 80^2, 0, 1)`, multiplied by native control authority;
+`clamp(density * airspeed^2 / 80^2, 0, 1)`, multiplied by native control authority
+and the owner's assistance scale;
 zero relative airspeed, vacuum or a severed control linkage gives no assistance.
 The 80-cells/s reference is an authored game parameter, not a calibrated aircraft
 control-surface law. This mode creates no extra lift, thrust or altitude-hold

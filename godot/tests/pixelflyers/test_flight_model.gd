@@ -269,6 +269,45 @@ func test_glide_assistance() -> void:
 		"half_density_torque": thin.stabilisation_torque, "quarter_control_torque": damaged.stabilisation_torque}
 
 
+func test_assistance_strength() -> void:
+	var legacy: Dictionary = Flight.default_profile("thrust")
+	legacy.erase("assistance_scale")
+	check(Flight.validate(legacy).is_empty(), "existing full profiles remain valid without optional assistance scale")
+	var flight = Flight.new()
+	check(flight.configure(legacy) and flight.configuration().assistance_scale == 1.0,
+		"legacy profile configuration preserves full established assistance")
+	for invalid: Variant in [-0.01, 1.01, NAN, true, "half"]:
+		check(not flight.configure({"assistance_scale": invalid}), "invalid optional assistance scale refused")
+	var state: Dictionary = motion(Vector2(80.0, 0.0), -0.1)
+	state.angular_velocity = 0.5
+	var observed: Dictionary = {}
+	for mode: String in ["attitude", "velocity", "hover", "altitude", "glide"]:
+		var input: Dictionary = {"assistance": mode, "target_velocity": Vector2(40.0, -20.0), "target_altitude": 500.0}
+		var results: Dictionary = {}
+		for strength: float in [0.0, 0.5, 1.0]:
+			check(flight.configure({"model": "thrust", "body_drag_area": 0.0, "assistance_scale": strength}),
+				"bounded assistance strength configures")
+			results[str(strength)] = flight.advance(state, input, air(), DT)
+		var full: Dictionary = results["1.0"]
+		var half: Dictionary = results["0.5"]
+		var zero: Dictionary = results["0.0"]
+		check(zero.stabilisation_torque == 0.0 and zero.assistance_force == Vector2.ZERO,
+			mode + " zero strength revokes only optional assistance")
+		check(absf(float(half.stabilisation_torque) - float(full.stabilisation_torque) * 0.5) < 0.001
+			and Vector2(half.assistance_force).distance_to(Vector2(full.assistance_force) * 0.5) < 0.001,
+			mode + " half strength halves assistance before shared force envelopes")
+		check(zero.damping_torque == full.damping_torque and zero.mass == full.mass and zero.inertia == full.inertia,
+			mode + " assistance scale preserves passive damping and mass properties")
+		observed[mode] = {"full_force": full.assistance_force, "half_force": half.assistance_force,
+			"full_torque": full.stabilisation_torque, "half_torque": half.stabilisation_torque,
+			"zero_control_scale": zero.assistance_control_scale}
+	flight.configure({"model": "thrust", "assistance_scale": 0.0})
+	var direct: Dictionary = flight.advance(state, {"thrust": 1.0, "torque": 1.0}, air(), DT)
+	check(Vector2(direct.thrust).length() > 0.0 and direct.steering_torque == 600.0,
+		"zero assistance strength retains direct thrust and steering controls")
+	measurements.assistance_strength = observed
+
+
 func test_actuator_continuation() -> void:
 	var flight = Flight.new()
 	check(flight.configure({"model": "surfaces", "thrust_response_seconds": 0.6, "assistance": "altitude"}),
@@ -472,6 +511,7 @@ func run() -> void:
 	test_atmosphere()
 	test_wind_lab_preflight()
 	test_glide_assistance()
+	test_assistance_strength()
 	test_actuator_continuation()
 	test_regional_control_and_drag()
 	test_surface_atmosphere()
