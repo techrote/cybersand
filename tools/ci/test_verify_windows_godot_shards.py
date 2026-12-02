@@ -2,10 +2,12 @@
 """Adversarial checks: artifacts must match a separately derived source contract."""
 import copy
 import hashlib
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import execution_policy
 import verify_windows_godot_shards as subject
@@ -95,6 +97,69 @@ class WindowsCoverageTests(unittest.TestCase):
 
     def verify(self):
         return subject.verify(self.root, SOURCE, "123", "1", 2, expected=self.expected)
+
+    def test_contradictory_duplicate_exit_and_nonfinite_receipt_are_rejected(self):
+        path = self.root / "shard-0/windows-execution.json"
+        raw = path.read_text()
+        mutations = (raw.replace('"returncode": 0', '"returncode": 19, "returncode": 0', 1),
+                     raw[:-1] + ', "untrusted_metric": NaN}',
+                     raw[:-1] + ', "untrusted_metric": 1e999}')
+        for changed in mutations:
+            with self.subTest(receipt=changed[-80:]):
+                path.write_text(changed)
+                with self.assertRaises(ValueError):
+                    self.verify()
+        path.write_text(raw)
+        self.assertEqual(self.verify()["status"], "passed")
+
+    def run_cli(self):
+        output = self.root / "coverage.json"
+        with mock.patch.object(subject, "source_contract", return_value=self.expected), \
+                mock.patch("sys.stdout", new=io.StringIO()), mock.patch("sys.stderr", new=io.StringIO()):
+            result = subject.main(["--root", str(self.root), "--source-sha", SOURCE, "--run-id", "123",
+                                   "--attempt", "1", "--shard-count", "2", "--output", str(output)])
+        return result, json.loads(output.read_text())
+
+    def test_cli_success_retains_independent_original_coverage(self):
+        originals = {str(path): path.read_bytes() for path in self.root.rglob("*") if path.is_file()}
+        code, report = self.run_cli()
+        self.assertEqual(code, 0)
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["unique_case_count"], 3)
+        self.assertTrue(all(Path(path).read_bytes() == data for path, data in originals.items()))
+
+    def test_cli_false_pass_footer_with_nonzero_exit_keeps_failed_receipt(self):
+        self.mutate(0, lambda r: r["results"][1].update(returncode=19))
+        code, report = self.run_cli()
+        self.assertEqual(code, 1)
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["stage"], "coverage_verification")
+        self.assertEqual(report["failure_class"], "coverage_verification_failure")
+        self.assertEqual(report["source_sha"], SOURCE)
+        self.assertEqual(report["run_id"], "123")
+        self.assertEqual(report["attempt"], "1")
+        self.assertNotIn("unique_case_count", report)
+
+    def test_cli_missing_candidate_writes_failure_and_interruption_remains_incomplete(self):
+        output = self.root / "coverage.json"
+        argv = ["--root", str(self.root), "--source-sha", SOURCE, "--run-id", "123", "--attempt", "1",
+                "--shard-count", "2", "--output", str(output), "--native-candidate", str(self.root / "absent")]
+        with mock.patch.object(subject, "source_contract", side_effect=FileNotFoundError("candidate-provenance.json")), \
+                mock.patch("sys.stdout", new=io.StringIO()), mock.patch("sys.stderr", new=io.StringIO()):
+            self.assertEqual(subject.main(argv), 1)
+        report = json.loads(output.read_text())
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["stage"], "source_admission")
+        self.assertEqual(report["failure_class"], "missing_evidence")
+        self.assertIn("candidate-provenance.json", report["error"])
+        with mock.patch.object(subject, "source_contract", return_value=self.expected), \
+                mock.patch.object(subject, "verify", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                subject.main(argv)
+        interrupted = json.loads(output.read_text())
+        self.assertEqual(interrupted["status"], "incomplete")
+        self.assertEqual(interrupted["stage"], "coverage_verification")
+        self.assertNotIn("failure_class", interrupted)
 
     def test_selected_mixed_attempt_reports_reject_wrong_attempt_and_source(self):
         receipt = {"shards": {}}

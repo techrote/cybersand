@@ -12,6 +12,7 @@ import ntpath
 import re
 from pathlib import Path
 import subprocess
+import traceback
 
 import execution_policy
 import godot_attempt_custody
@@ -19,6 +20,7 @@ import verify_godot_shard_command
 import _architecture_campaign_context as architecture_context
 import run_godot_regressions as runner
 from verify_retained_play_readback import same_json
+from performance_history import strict_json
 
 
 def require(condition: bool, message: str) -> None:
@@ -256,7 +258,8 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
     receipts = []
     for path in manifests:
         payload_bytes = path.read_bytes()
-        report = json.loads(payload_bytes)
+        report = strict_json(payload_bytes)
+        require(isinstance(report, dict), f"invalid original Windows report: {path}")
         require(report.get("source_commit") == source_sha, f"wrong source: {path}")
         require(str(report.get("run_id")) == str(run_id), f"wrong run/attempt: {path}")
         index = report.get("shard_index")
@@ -378,7 +381,7 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
     }
 
 
-def main() -> None:
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--source-sha", required=True)
@@ -389,20 +392,37 @@ def main() -> None:
     parser.add_argument("--native-candidate", type=Path)
     parser.add_argument("--custody", type=Path)
     parser.add_argument("--execution-plan", type=Path)
-    args = parser.parse_args()
-    expected = source_contract(Path(__file__).resolve().parents[2], args.source_sha, args.shard_count, args.native_candidate)
-    require(bool(args.custody) == bool(args.execution_plan), "Custody and execution plan must be supplied together")
-    custody = godot_attempt_custody.verify_plan(args.custody, args.execution_plan, platform="windows",
-        source=args.source_sha, run_id=args.run_id, attempt=args.attempt, shard_count=args.shard_count) if args.custody else None
-    result = verify(args.root, args.source_sha, args.run_id,
-                    args.attempt, args.shard_count, expected=expected, custody=custody)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n",
-                           encoding="utf-8")
+    args = parser.parse_args(argv)
+    result = {"schema": "windows-godot-sharded-coverage-v2", "status": "incomplete",
+              "source_sha": args.source_sha, "run_id": args.run_id, "attempt": args.attempt,
+              "shard_count": args.shard_count, "stage": "source_admission"}
+    godot_attempt_custody.write_receipt(args.output, result)
+    stage = "source_admission"
+    try:
+        expected = source_contract(Path(__file__).resolve().parents[2], args.source_sha, args.shard_count, args.native_candidate)
+        stage = "artifact_selection"
+        result["stage"] = stage
+        godot_attempt_custody.write_receipt(args.output, result)
+        require(bool(args.custody) == bool(args.execution_plan), "Custody and execution plan must be supplied together")
+        custody = godot_attempt_custody.verify_plan(args.custody, args.execution_plan, platform="windows",
+            source=args.source_sha, run_id=args.run_id, attempt=args.attempt, shard_count=args.shard_count) if args.custody else None
+        stage = "coverage_verification"
+        result["stage"] = stage
+        godot_attempt_custody.write_receipt(args.output, result)
+        result = verify(args.root, args.source_sha, args.run_id,
+                        args.attempt, args.shard_count, expected=expected, custody=custody)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        traceback.print_exc()
+        result.update(status="failed", **godot_attempt_custody.failure_details(error, stage))
+    godot_attempt_custody.write_receipt(args.output, result)
+    if result["status"] != "passed":
+        print("WINDOWS_SHARD_COVERAGE FAIL: " + result["error"], flush=True)
+        return 1
     print(f"WINDOWS_SHARD_COVERAGE PASS: {result['unique_case_count']} "
           f"cases across {args.shard_count} actual Windows shards, "
           f"{result['raw_logs_verified']} hash-verified logs against source-derived coverage", flush=True)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

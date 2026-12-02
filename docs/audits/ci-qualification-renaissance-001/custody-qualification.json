@@ -1,0 +1,160 @@
+{
+  "schema": "ci-custody-qualification-v1",
+  "base_source": "7b991938a2b66e3d82e062873eac654eada02282",
+  "local_controls": {
+    "schema": "ci-custody-local-qualification-v1",
+    "source_parent": "167e3db090dc0afaa0f6cdc4c73070dc83f48f18",
+    "local_delta_sha256": "533626de686a707c7724e0f33dc07e3bcd17f694bf76de427a1b80d5b2391ec3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "commands": [
+      {
+        "command": [
+          "python3",
+          "tools/ci/test_performance_history.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 13.582941302000108,
+        "log": "qualification-0.log",
+        "log_sha256": "a53f864f7b43c04fe246011fc615251da215a73bccc120930efd5dafa6cde15d"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/ci/test_godot_attempt_custody.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 8.314303885999834,
+        "log": "qualification-1.log",
+        "log_sha256": "db5d30c4a4c330634316677f93417f76eafc4774434c97d95b6c4e92fcf337a6"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/ci/test_verify_linux_godot_shards.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.1890617150002072,
+        "log": "qualification-2.log",
+        "log_sha256": "13f278c6c16e81c92f79c408c721d00eeda426d6e2e4990d95f7a4c952a26687"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/ci/test_verify_windows_godot_shards.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.027852814999278,
+        "log": "qualification-3.log",
+        "log_sha256": "2feec359e6d8c8039ba4e4fb86fb8a15d95594f4b281f548b6c90595ef0194d5"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/ci/test_job_performance.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.07920061000004353,
+        "log": "qualification-4.log",
+        "log_sha256": "c6b9b1f09add0403cc07e90bfdf272129b1ddfa2f8f7675ea8218862f2516371"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/ci/check_ci_provider_policy.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.2878859709999233,
+        "log": "qualification-5.log",
+        "log_sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.01367775799917581,
+        "log": "qualification-6.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "tested_file_sha256": {
+      "tools/ci/godot_attempt_custody.py": "fd9a0d6e9726971bb7c202d920e1a47e4bfd47046305ccb22d395d7e2b9ad7ab",
+      "tools/ci/performance_history.py": "b1a9355a391a25484647db3441a0490059fc45bb99da50191400776354809f43",
+      "tools/ci/test_godot_attempt_custody.py": "033faf4268afc34aad9f354b48aef401b82d427d72fa7f33cc93d883e068efbb",
+      "tools/ci/test_performance_history.py": "cbeed50c577d17f21c456a95c6787de2c50df7c68ce55ab0cf215a86902cab8e",
+      "tools/ci/test_verify_linux_godot_shards.py": "93d8aff6e0ab58dff4aba933abd30e638e667865711acf423ee12728a41da8fa",
+      "tools/ci/test_verify_windows_godot_shards.py": "7263181b64af3fc2e312713bfdbaa44e0eaaf514ea0813657b7cea8213c4f81b",
+      "tools/ci/verify_linux_godot_shards.py": "8c1240f87216f8c5d09a5dfc545cf0439b7fd574b36420708fdf15eb37ad6353",
+      "tools/ci/verify_windows_godot_shards.py": "304ce352867aaa73f852ba87d9a45614ae0e808742dd95e77cd626b42c45d461"
+    },
+    "behavioral_execution_performed": false,
+    "hosted_execution_performed": false
+  },
+  "historical_selector_replay": {
+    "schema": "ci-custody-replay-v1",
+    "producer_selection_unchanged": true,
+    "rows": [
+      {
+        "platform": "linux",
+        "status": "identical_selected_custody",
+        "run_id": "46772438207",
+        "consumer_attempt": 1,
+        "source_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+        "shard_count": 36,
+        "attempt1_shards": 36,
+        "runtime_artifact_id": 15553328787,
+        "original_custody_sha256": "de185c60feaf1abee03116a08bff848671c0ebe4f1275339be453afe152b9804",
+        "original_coverage_artifact_id": 15554192250
+      },
+      {
+        "platform": "windows",
+        "status": "identical_selected_custody",
+        "run_id": "46772438207",
+        "consumer_attempt": 2,
+        "source_sha": "7b991938a2b66e3d82e062873eac654eada02282",
+        "shard_count": 34,
+        "attempt1_shards": 33,
+        "runtime_artifact_id": 15551894243,
+        "original_custody_sha256": "02c9415e482c71479ecf0ae58a83286d42a987c98f5e7c7d988c591d19cfb492",
+        "original_coverage_artifact_id": 15554423847
+      }
+    ],
+    "limitations": [
+      "This replays artifact selection over original API inventories; it does not freshly execute or requalify historical behavioral cases.",
+      "Linux original reducer ran at attempt1; replaying all attempt2 records changes only its consumer_attempt, not producer selections."
+    ]
+  },
+  "disposition": "SAFETY GO \u2014 PERFORMANCE BENEFIT INCONCLUSIVE",
+  "hosted_turnaround_change_seconds": null,
+  "hosted_runner_minutes_change": null,
+  "behavioral_tests_removed": 0,
+  "additional_gates": [
+    {
+      "command": "python3 tools/ci/check_docs.py",
+      "exit_code": 1,
+      "status": "environment_limited",
+      "detail": "1513 missing targets in intentionally sparse checkout"
+    },
+    {
+      "command": "python3 tools/ci/check_repository.py",
+      "exit_code": 1,
+      "status": "environment_limited",
+      "detail": "1513 missing documentation targets in intentionally sparse checkout"
+    },
+    {
+      "command": "python3 tools/ci/check_m11_consistency.py",
+      "exit_code": 1,
+      "status": "environment_limited",
+      "detail": "excluded docs/audits/m11-retention.json unavailable"
+    },
+    {
+      "command": "python3 tools/docs/retrieval_eval.py",
+      "exit_code": 1,
+      "status": "environment_limited",
+      "detail": "three excluded research documents unavailable"
+    }
+  ]
+}
