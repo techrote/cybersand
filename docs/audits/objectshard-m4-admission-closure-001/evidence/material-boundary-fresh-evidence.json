@@ -1,0 +1,99 @@
+{
+  "schema": "objectshard-material-boundary-fresh-runtime-v1",
+  "scope": "Same retained native value-pose boundary probe, freshly rebuilt and executed against reservation-corrected runtime. This does not create Rapier bodies.",
+  "native_source_commit": "f8aa63de0c8c185d1e544b31f957e010d0505d00",
+  "native_runtime_sha256": "1ced4525833c794ad60ef96d735c5e5edbe5a5cc67b8a425a0826a7519818bc9",
+  "runtime_build_receipt_sha256": "977fd9f37afc81b372392f5f8f9e867f2e059a0fe6d4e7635528c954ca17749e",
+  "probe_sha256": "858d91e5a0587ca30936b0daf8b6cb84428482c0285914674b1c67cf26a98e51",
+  "headers_checked": 59,
+  "compile_command": [
+    "taskset",
+    "-c",
+    "0-3",
+    "g++",
+    "-std=c++20",
+    "-O3",
+    "-DNDEBUG",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I",
+    "/workspace/scratch/d5e06bc3ea76/cybersand/native/include",
+    "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/docs/audits/objectshard-m4-admission-closure-001/evidence/material-boundary-reference.cpp",
+    "-L",
+    "/workspace/scratch/d5e06bc3ea76/cybersand/build/admission-closure-local/reabsorption-fixed-runtime",
+    "-l:libcybersand_native.linux.x86_64.so",
+    "-Wl,-rpath,/workspace/scratch/d5e06bc3ea76/cybersand/build/admission-closure-local/reabsorption-fixed-runtime",
+    "-o",
+    "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/build/material-boundary-fresh-1ced/material-boundary-reference"
+  ],
+  "run_command": [
+    "taskset",
+    "-c",
+    "0-3",
+    "/workspace/scratch/d5e06bc3ea76/cybersand-chemistry/build/material-boundary-fresh-1ced/material-boundary-reference"
+  ],
+  "working_directory": "/tmp",
+  "returncode": 0,
+  "executable_sha256": "dd1e33ff4684d2e3bc1ce927d8389c9678974527a79ef91681cb099a0888eb2c",
+  "output_sha256": "138c0582af97946527fa7f5d4aef72b49b9ad03abb4ab7853b2ab2e077f84b2b",
+  "loader_sha256": "6838aaeaa2a22acf1eeb5a76623239c951658af5bd8e52d47d3569098950e487",
+  "same_raw_output_as_historical_95": true,
+  "output_rows": [
+    "MATERIAL_DISPLACEMENT backend=serial material=3 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=serial material=16 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=serial material=2 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=serial material=12 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=serial material=8 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=serial material=6 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=phased material=3 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=phased material=16 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=phased material=2 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=phased material=12 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=phased material=8 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "MATERIAL_DISPLACEMENT backend=phased material=6 cells=9 moved=3 exact_tuple=true native_tick_unchanged=true",
+    "PROTECTED_REACTION backend=serial ownership=native source=12 target=1 tick=5 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=serial ownership=native source=8 target=1 tick=30 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=serial ownership=native source=3 target=7 tick=2 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=serial ownership=coherent source=12 target=1 tick=5 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=serial ownership=coherent source=8 target=1 tick=30 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=serial ownership=coherent source=3 target=7 tick=2 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=phased-wave ownership=native source=12 target=1 tick=5 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=phased-wave ownership=native source=8 target=1 tick=30 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=phased-wave ownership=native source=3 target=7 tick=2 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=phased-wave ownership=coherent source=12 target=1 tick=5 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=phased-wave ownership=coherent source=8 target=1 tick=30 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "PROTECTED_REACTION backend=phased-wave ownership=coherent source=3 target=7 tick=2 target_tuple_unchanged=true source_quantity_unchanged=true",
+    "MATERIAL_BOUNDARY_REFERENCE checks=1160 failures=0"
+  ],
+  "wall_seconds": 5.157713066999349,
+  "archive": {
+    "path": "material-boundary-fresh-originals.tar.gz",
+    "sha256": "b795fd7763709c464d2612e60ab2ab7229e21016da1e1dd26fa6032269f38595",
+    "bytes": 9480,
+    "independently_reread_members": 5
+  },
+  "members": {
+    "compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "loader.log": {
+      "bytes": 5105,
+      "sha256": "6838aaeaa2a22acf1eeb5a76623239c951658af5bd8e52d47d3569098950e487"
+    },
+    "output.log": {
+      "bytes": 3021,
+      "sha256": "138c0582af97946527fa7f5d4aef72b49b9ad03abb4ab7853b2ab2e077f84b2b"
+    },
+    "receipt.json": {
+      "bytes": 5217,
+      "sha256": "ac290a9f884597b1a48813914c61bf234bc49f58649674d6d2ca7da5a6f750fb"
+    },
+    "PUBPRES-RUNTIME.json": {
+      "bytes": 17303,
+      "sha256": "977fd9f37afc81b372392f5f8f9e867f2e059a0fe6d4e7635528c954ca17749e"
+    }
+  }
+}

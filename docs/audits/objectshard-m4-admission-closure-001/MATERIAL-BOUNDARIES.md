@@ -4,7 +4,7 @@
 historical cumulative development runtime from principal source
 `143efa63636497039c700d6c4a7782abddd123c4`, SHA-256
 `95eba2fd7d8e3ff609dfa920ef8d4cd0f0ee1f6b42a2404a3d7c64ed511d2081`.
-The later RedBrick contrast explicitly uses freshly rebuilt corrected bytes.
+The later RedBrick contrast and native boundary replay explicitly use freshly rebuilt corrected bytes.
 These witnesses change no production native source, material identity or reaction law.
 Linux/GCC 14.2 development results remain separate from pinned hosted,
 graphical, Windows-package and physical owner acceptance.
@@ -110,6 +110,24 @@ the configured policy. The existing production guard correctly refused it,
 causing 42 apparatus failures. That source and raw output remain preserved.
 The corrected positive input uses the admitted range and separately tests
 the forbidden value as a required refusal. No guard was weakened.
+
+### Fresh reservation-correction replay
+
+After the separate reabsorption scratch defect was corrected, this unchanged
+native probe was rebuilt and executed against fresh runtime `1ced4525833c794a`
+from source `f8aa63de0c8c185d1e544b31f957e010d0505d00`. All 59 included headers
+were checked against the fresh build-input receipt, and the loader trace
+confirms initialization of the new runtime path. All **1,160 checks pass with
+zero failures**. The complete deterministic result text is byte-identical to
+the historical `95eba2fd` output, including all twelve exact-tuple displacement
+cases and native/coherent protected-material controls. That equality is an
+observed comparison between two executions, not a substitution of old runtime
+bytes for the new implementation. The native value-pose scope is unchanged.
+
+The exact new compile/run commands, executable identity, fresh runtime receipt,
+raw output and loader trace are retained in
+[material-boundary-fresh-evidence.json](evidence/material-boundary-fresh-evidence.json)
+and [material-boundary-fresh-originals.tar.gz](evidence/material-boundary-fresh-originals.tar.gz).
 
 ## RedBrick Acid contrast on fresh corrected bytes
 
