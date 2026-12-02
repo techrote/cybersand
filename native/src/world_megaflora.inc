@@ -32,14 +32,12 @@ case RuleKernel::Megaflora: {
 #endif
             return result;
         };
-        bool hot=false,chemical=false,moist=false;
+        unsigned contacts=0;
         Material parent_material=Material::Empty;
         const auto parent=mf::parent(bits);
         for(const auto offset:kMooreNeighbours) {
             const auto neighbour=visible_material(offset.x,offset.y);
-            hot=hot||is_hot(neighbour);
-            chemical=chemical||neighbour==Material::Acid||neighbour==Material::ToxicSludge;
-            moist=moist||mf::wet(neighbour);
+            contacts|=mf::contact_flags(neighbour);
             if(offset.x==mf::kDx[parent]&&offset.y==mf::kDy[parent]) parent_material=neighbour;
         }
         CYBERSAND_BOTANICAL_COUNT(DependencyChecks,1);
@@ -49,6 +47,9 @@ case RuleKernel::Megaflora: {
             const bool timber=tissue==mf::Role::Branch;
             return write_kernel_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
         }
+        const bool hot=(contacts&mf::kContactHot)!=0U;
+        const bool chemical=(contacts&mf::kContactChemical)!=0U;
+        const bool moist=(contacts&mf::kContactWet)!=0U;
         if(hot||chemical) {
             if(!(hot&&moist&&!chemical?temporal_lane_due(16U,212U):contact_chemistry_due)) {
                 keep_cell_active(x,y,effects); return false;
@@ -88,15 +89,15 @@ case RuleKernel::Megaflora: {
     const bool fungus=mf::is_fungus(material);
     const bool woody=mf::is_woody(material),colony=mf::is_colony(material);
     const bool zero_credit_nonroot=energy==0U&&tissue!=mf::Role::Root;
-    bool hot=false, chemical=false, moist=false, inhibited=false, anchored=false, rooted=false;
+    unsigned contacts=0;
+    bool anchored=false,rooted=false;
     bool resource_contact=false;
     for (const auto offset : kMooreNeighbours) {
         auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
         neighbour=read_neighbour(offset.x,offset.y);
         const auto m=neighbour.material;
-        hot=hot||is_hot(m);
-        chemical=chemical||m==Material::Acid||m==Material::ToxicSludge;
-        moist=moist||mf::wet(m); inhibited=inhibited||m==Material::InhibitorCell;
+        const auto flags=mf::contact_flags(m);
+        contacts|=flags;
         const auto neighbour_bits=neighbour.state;
         if(zero_credit_nonroot&&!resource_contact) {
             const auto neighbour_raw=mf::pack(neighbour.energy,neighbour.development);
@@ -105,19 +106,22 @@ case RuleKernel::Megaflora: {
                 (fungus&&(m==Material::Wood||m==Material::CharredTimber||m==Material::Driftwood)&&neighbour_raw!=255U);
         }
         if(!needs_attachment) continue;
-        rooted=rooted||(mf::is_flora(m)&&mf::role(neighbour_bits)==mf::Role::Root&&
+        const bool flora=(flags&mf::kContactFlora)!=0U;
+        rooted=rooted||(flora&&mf::role(neighbour_bits)==mf::Role::Root&&
             mf::parent(neighbour_bits)==mf::direction(-offset.x,-offset.y));
-        if(tissue==mf::Role::Anchor&&mf::is_flora(m)&&mf::role(neighbour_bits)!=mf::Role::Anchor&&
+        if(tissue==mf::Role::Anchor&&flora&&mf::role(neighbour_bits)!=mf::Role::Anchor&&
             mf::parent(neighbour_bits)==mf::direction(-offset.x,-offset.y)) established=true;
-        const auto s=MaterialRules::descriptor(m).state;
         const bool depleted=m==Material::Wood&&neighbour.energy==255U;
         // Woody anchors never depend on epiphytes: host support cannot cycle.
         const auto host_role=mf::role(neighbour.state);
-        anchored=anchored||(material==Material::HangingEpiphyte&&mf::is_woody(m)&&
+        anchored=anchored||(material==Material::HangingEpiphyte&&(flags&mf::kContactWoody)!=0U&&
             (host_role==mf::Role::Anchor||host_role==mf::Role::Stem||host_role==mf::Role::Branch));
-        anchored=anchored||(!mf::is_flora(m)&&m!=Material::Empty&&m!=Material::Dust&&!depleted&&
-            (s==MaterialState::Solid||s==MaterialState::Powder));
+        anchored=anchored||((flags&mf::kContactSupport)!=0U&&!depleted);
     }
+    const bool hot=(contacts&mf::kContactHot)!=0U;
+    const bool chemical=(contacts&mf::kContactChemical)!=0U;
+    const bool moist=(contacts&mf::kContactWet)!=0U;
+    const bool inhibited=(contacts&mf::kContactInhibited)!=0U;
     if(established) next_bits=mf::encode(mf::Role::Anchor,1,mf::phase(bits));
     const bool aquatic=mf::is_aquatic(material);
     bool parent_masked=false;

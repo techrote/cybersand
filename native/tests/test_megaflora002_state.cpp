@@ -3,6 +3,7 @@
 #include "cybersand/megaflora_woody.hpp"
 #include "cybersand/megaflora_colonies.hpp"
 #include "cybersand/megaflora_fungal.hpp"
+#include "cybersand/material_rules.hpp"
 #include "cybersand/precision_storage.hpp"
 #include <array>
 #include <cstdint>
@@ -23,6 +24,19 @@ unsigned count(const World&w,Material m){unsigned n=0;for(int y=0;y<256;++y)for(
 
 void representation_and_admission(){
  static_assert(sizeof(detail::PrecisionStorage)==8);
+ for(unsigned id=0;id<256;++id){
+  const auto m=static_cast<Material>(id);
+  const auto flags=mf::contact_flags(m);
+  const auto state=MaterialRules::descriptor(m).state;
+  require(((flags&mf::kContactHot)!=0U)==(m==Material::Fire||m==Material::Lava||m==Material::Spark||m==Material::MoltenGlass),"contact heat projection changed");
+  require(((flags&mf::kContactChemical)!=0U)==(m==Material::Acid||m==Material::ToxicSludge),"contact chemical projection changed");
+  require(((flags&mf::kContactWet)!=0U)==mf::wet(m),"contact wet projection changed");
+  require(((flags&mf::kContactInhibited)!=0U)==(m==Material::InhibitorCell),"contact inhibitor projection changed");
+  require(((flags&mf::kContactSupport)!=0U)==(!mf::is_flora(m)&&m!=Material::Empty&&m!=Material::Dust&&
+   (state==MaterialState::Solid||state==MaterialState::Powder)),"contact attachment descriptor projection changed");
+  require(((flags&mf::kContactFlora)!=0U)==mf::is_flora(m),"contact flora projection changed");
+  require(((flags&mf::kContactWoody)!=0U)==mf::is_woody(m),"contact woody projection changed");
+ }
  // Exact direction mapping includes the historical zero return for invalid
  // offsets; signed endpoints must not overflow the compact lookup index.
  for(int dy=-4;dy<=4;++dy)for(int dx=-4;dx<=4;++dx){

@@ -92,4 +92,27 @@ struct Plan { std::array<Bud,4> buds{}; std::uint8_t count{}; bool aquatic{}; };
  return m==Material::PackedEarth?64U:m==Material::Ash?16U:m==Material::NanoWaste?8U:0U;
 }
 [[nodiscard]] constexpr bool wet(Material m) noexcept { return m==Material::Water||m==Material::Brine; }
+inline constexpr unsigned kContactHot=1U,kContactChemical=2U,kContactWet=4U,
+    kContactInhibited=8U,kContactSupport=16U,kContactFlora=32U,kContactWoody=64U;
+// One immutable byte for each possible material ID. This is executable data,
+// never per-World or per-cell storage. It projects existing contact laws and
+// descriptor state; depleted timber is still checked from the live tuple.
+inline constexpr auto kContactFlags=[] {
+ std::array<std::uint8_t,256> flags{};
+ for(unsigned id=0;id<flags.size();++id) {
+  const auto m=static_cast<Material>(id);
+  const auto state=material_definition(m).state;
+  flags[id]=static_cast<std::uint8_t>(
+   ((m==Material::Fire||m==Material::Lava||m==Material::Spark||m==Material::MoltenGlass)?kContactHot:0U)|
+   ((m==Material::Acid||m==Material::ToxicSludge)?kContactChemical:0U)|
+   (wet(m)?kContactWet:0U)|(m==Material::InhibitorCell?kContactInhibited:0U)|
+   ((!is_flora(m)&&m!=Material::Empty&&m!=Material::Dust&&
+     (state==MaterialState::Solid||state==MaterialState::Powder))?kContactSupport:0U)|
+   (is_flora(m)?kContactFlora:0U)|(is_woody(m)?kContactWoody:0U));
+ }
+ return flags;
+}();
+[[nodiscard]] constexpr unsigned contact_flags(Material m) noexcept {
+ return kContactFlags[static_cast<std::uint8_t>(m)];
+}
 } // namespace cybersand::megaflora
