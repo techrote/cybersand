@@ -1,8 +1,20 @@
 extends "res://scripts/pixeltanks/pixeltanks_runtime.gd"
 
 const LabEquipment = preload("res://scripts/machinery_lab/equipment.gd")
-static var _next_world_generation: int = 1
+# Match the existing Workbench session counter: a scalar on the main loop
+# survives scene replacement without a static variable retaining this script
+# and its inherited/preloaded physics resources through engine shutdown.
+const GENERATION_META: StringName = &"_cybersand_machinery_world_generation_v1"
 var machinery_generation: int = 0
+
+func _allocate_world_generation() -> int:
+	# Only reached after the existing main-thread scene admission/restore has
+	# succeeded. Keep the original allocation order and introduce no new refusal
+	# after transactional adoption: only the lifetime of the scalar owner changes.
+	var owner: MainLoop = Engine.get_main_loop()
+	var generation: int = int(owner.get_meta(GENERATION_META, 1))
+	owner.set_meta(GENERATION_META, generation + 1)
+	return generation
 
 func _create_equipment() -> Node2D:
 	return LabEquipment.new()
@@ -12,8 +24,7 @@ func _create_continuation_candidate() -> Node:
 
 func configure(value: Dictionary) -> bool:
 	if not super.configure(value): return false
-	machinery_generation = _next_world_generation
-	_next_world_generation += 1
+	machinery_generation = _allocate_world_generation()
 	for member: Dictionary in fleet:
 		member.equipment.set_world_generation(machinery_generation)
 		if member.equipment.bind_terrain(terrain) != OK: return _refuse("Machinery terrain contract refused.")
@@ -79,8 +90,7 @@ func _cargo_consistent() -> bool:
 
 func restore_state(state: Dictionary) -> bool:
 	if not super.restore_state(state): return false
-	machinery_generation = _next_world_generation
-	_next_world_generation += 1
+	machinery_generation = _allocate_world_generation()
 	for member: Dictionary in fleet:
 		member.equipment.set_world_generation(machinery_generation)
 	return true
