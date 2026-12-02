@@ -53,6 +53,26 @@ The tests do not include the main cellular World, rendered application pacing,
 Water or terrain landing, fragment adoption, Windows package execution or owner
 physical acceptance. Those remain separate combined-host and delivery gates.
 
+The subsequent [handling addendum](aerogenesis-002-handling-addendum.json) records
+the optional 0–1 assistance scale, matched air-relative headwind/tailwind flights,
+actual high-incidence recovery and the ordinary rig's COM/per-surface sampling.
+The helper, actual Rapier, native material and catalogue lanes pass 7,515,
+103,726, 37,724 and 55,364 assertions respectively. A separate 65-assertion test
+executes the principal's actual `AircraftRig` and verifies central sampling after
+ballast and native wing changes, rotating surface-point airflow and first-step
+force integration. Its exact principal source hashes are recorded separately
+from Alpha's worktree.
+
+At equal initial airspeed, ±20-cells/s ambient wind changes ten-second ground
+travel by the expected ±200 cells within 0.004 cells, while pitch and air-relative
+motion agree. Zero assistance reproduces the manual disturbed-glide trajectory;
+half/full assistance reduce accumulated pitch error from 3.0701 rad·s to
+0.9817/0.5592 rad·s. The stock glider's main wing begins the stall witness at
+1.07-rad incidence. Both held-target and nose-down cases recover naturally;
+the tested bounded nose-down command begins sustained attached flow at step 9,
+versus step 115 for the held-target case. This is one authored planar recovery
+witness and does not claim calibrated aircraft behavior or a terrain landing.
+
 ## Helper invariants
 
 [Force and atmosphere results](force-and-atmosphere-results.json) record 7,264

@@ -455,7 +455,8 @@ func native_glide_weather(label: String) -> Dictionary:
 	var structure := Structure.new()
 	check(structure.restore(authored.structure).accepted, "stock native ZEPHYR restores for " + label)
 	var body: RigidBody2D = body_fixture(structure.snapshot())
-	PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(Catalogue.record("pxf_zephyr").speed, 0.0))
+	var frame_wind: float = -20.0 if label == "headwind" else (20.0 if label == "tailwind" else 0.0)
+	PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(float(Catalogue.record("pxf_zephyr").speed) + frame_wind, 0.0))
 	var model := Flight.new()
 	check(model.configure(authored.flight), "stock ZEPHYR flight profile retained for " + label)
 	var field := Atmosphere.new()
@@ -463,6 +464,7 @@ func native_glide_weather(label: String) -> Dictionary:
 	weather.reference_y = 100.0
 	weather.minimum_density = 1.0
 	weather.density_scale_height = 1000000.0
+	weather.wind = [frame_wind, 0.0]
 	if label in ["thermal", "downdraft"]:
 		weather.lab_primitives = [WindLab.make_primitive(label, Vector2(1100.0, 400.0), Vector2(1100.0, 1200.0), 65.0, label)]
 	elif label == "finite_gust":
@@ -479,11 +481,13 @@ func native_glide_weather(label: String) -> Dictionary:
 	var max_local_difference: float = 0.0
 	var peak_angle_error: float = 0.0
 	var current: Dictionary = observe(body)
+	var initial: Dictionary = current.duplicate(true)
 	var forces: Dictionary = {}
 	var sampled: Dictionary = {}
 	for tick: int in range(600):
 		var atmosphere_start: int = Time.get_ticks_usec()
-		sampled = field.sample(current.position, tick * DT)
+		var world_com: Vector2 = Vector2(current.position) + Vector2(current.center_of_mass).rotated(float(current.angle))
+		sampled = field.sample(world_com, tick * DT)
 		sampled["surface_samples"] = []
 		for point: Dictionary in model.sampling_points(current, structure.mechanical_state()):
 			var local: Dictionary = field.sample(point.position, tick * DT)
@@ -492,6 +496,9 @@ func native_glide_weather(label: String) -> Dictionary:
 		atmosphere_times.append(Time.get_ticks_usec() - atmosphere_start)
 		check(sampled.surface_samples.size() == 2, "stock distributed glider queries exactly two aerodynamic regions")
 		forces = model.advance(current, {"glide": true, "assistance": "glide"}, sampled, DT, structure.mechanical_state())
+		if tick == 0:
+			check(absf(float(forces.airspeed) - float(Catalogue.record("pxf_zephyr").speed)) < 0.001
+				or label in ["thermal", "downdraft", "finite_gust"], "constant-wind comparisons start at matched actual airspeed")
 		check(forces.valid and forces.thrust == Vector2.ZERO and forces.assistance_force == Vector2.ZERO,
 			"weather acts through actual unpowered aerodynamic forces")
 		force_times.append(int(forces.aerodynamic_usec))
@@ -504,18 +511,74 @@ func native_glide_weather(label: String) -> Dictionary:
 				"lift": forces.lift, "drag": forces.drag, "control_scale": forces.assistance_control_scale})
 	check(Vector2(current.position).x > 800.0 and peak_angle_error < 0.7,
 		"stock unpowered glider traverses coherent weather with bounded physical attitude")
-	if label != "calm":
+	if label in ["thermal", "downdraft", "finite_gust"]:
 		check(max_wind > 5.0 and max_local_difference > 0.01, "actual trajectory traverses a spatially varying atmospheric structure")
 	if label == "finite_gust":
 		check(Vector2(sampled.wind).length() < 0.0001, "finite propagated gust has retired by end of flight")
 	atmosphere_times.sort()
 	force_times.sort()
 	var result: Dictionary = {"case": "native_glide_" + label, "steps": 600, "semantic_seconds": 10.0,
-		"end": current, "max_wind": max_wind, "max_surface_wind_difference": max_local_difference,
+		"initial": initial, "end": current, "frame_wind": frame_wind,
+		"max_wind": max_wind, "max_surface_wind_difference": max_local_difference,
 		"peak_target_angle_error": peak_angle_error, "trace": trace, "weather": weather,
 		"atmosphere_and_points_usec": {"p50": atmosphere_times[300], "p95": atmosphere_times[569], "p99": atmosphere_times[593]},
 		"force_usec": {"p50": force_times[300], "p95": force_times[569], "p99": force_times[593]},
-		"scope": "same stock native ZEPHYR airframe/profile and initial motion; actual spatial donor wind plus torque-only glide assistance; no native World/rendering or owner-PC performance claim"}
+		"scope": "same stock native ZEPHYR airframe/profile; head/tailwind starts share air-relative velocity, other cases share world velocity; actual donor wind plus torque-only glide assistance; no native World/rendering or owner-PC performance claim"}
+	body.free()
+	return result
+
+
+func native_stall_recovery(pitch_down: bool) -> Dictionary:
+	var authored: Dictionary = Catalogue.initial_state("pxf_zephyr")
+	var structure := Structure.new()
+	check(structure.restore(authored.structure).accepted, "stock native glider restores for stall recovery")
+	var body: RigidBody2D = body_fixture(structure.snapshot())
+	# The fixture sets initial motion only. Every subsequent pose/velocity is
+	# produced by actual Rapier integration of the unchanged catalogue forces.
+	PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM,
+		Transform2D(-1.1, Vector2(100.0, 100.0)))
+	PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(145.0, 0.0))
+	var model := Flight.new()
+	check(model.configure(authored.flight), "stall recovery preserves stock ZEPHYR coefficients")
+	var current: Dictionary = observe(body)
+	var trace: Array = []
+	var first: Dictionary = {}
+	var final_stall_steps: int = 0
+	var attached_steps: int = 0
+	var recovered_at: int = -1
+	var peak_omega: float = 0.0
+	for tick: int in range(900):
+		var controls: Dictionary = {"glide": true, "assistance": "glide",
+			"torque": 0.5 if pitch_down and tick < 80 else 0.0}
+		var field: Dictionary = {"valid": true, "density": 1.0, "wind": Vector2.ZERO, "surface_samples": []}
+		for point: Dictionary in model.sampling_points(current, structure.mechanical_state()):
+			field.surface_samples.append({"id": point.id, "wind": Vector2.ZERO, "density": 1.0})
+		var forces: Dictionary = model.advance(current, controls, field, DT, structure.mechanical_state())
+		check(forces.valid and forces.thrust == Vector2.ZERO and forces.assistance_force == Vector2.ZERO,
+			"stall recovery uses only bounded steering, stabilisation and passive aerodynamics")
+		if tick == 0:
+			first = forces.duplicate(true)
+		attached_steps = 0 if bool(forces.surfaces[0].stalled) else attached_steps + 1
+		if recovered_at < 0 and attached_steps == 60: recovered_at = tick - 58
+		if tick >= 600 and bool(forces.surfaces[0].stalled): final_stall_steps += 1
+		current = step_native_flight(body, forces)
+		peak_omega = maxf(peak_omega, absf(float(current.angular_velocity)))
+		if tick % 60 == 59:
+			trace.append({"tick": tick + 1, "state": current.duplicate(true), "main_wing_alpha": forces.surfaces[0].alpha,
+				"stalled": forces.surfaces[0].stalled, "lift": forces.lift, "drag": forces.drag})
+	check(bool(first.surfaces[0].stalled) and float(first.surfaces[0].stall_blend) == 1.0,
+		"recovery begins with actual fully separated-flow main-wing forces")
+	check(recovered_at > 0 and recovered_at < 240 and final_stall_steps == 0 and peak_omega < 4.0,
+		"stock native glider returns to sustained attached flow without kinematic intervention")
+	var ledger: Dictionary = structure.mechanical_state()
+	check(int(ledger.pending_material_cells) == 0 and absf(float(ledger.mass_balance_error)) < 0.000001,
+		"stall manoeuvre preserves actual structural material custody")
+	var result: Dictionary = {"case": "native_stall_pitch_down" if pitch_down else "native_stall_target_held",
+		"steps": 900, "semantic_seconds": 15.0, "first_forces": first,
+		"pitch_command": {"torque": 0.5 if pitch_down else 0.0, "steps": 80 if pitch_down else 0},
+		"sustained_recovery_start_step": recovered_at, "final_stall_steps": final_stall_steps,
+		"peak_angular_speed": peak_omega, "end": current, "trace": trace,
+		"scope": "matched actual stock native ZEPHYR at initial 1.07-rad main-wing incidence; bounded pilot pitch input and optional glide torque, no thrust or pose/velocity override after initialization; both cases can naturally recover"}
 	body.free()
 	return result
 
@@ -586,7 +649,7 @@ func run() -> void:
 	await process_frame
 	cases.append(recoverable_native_damage())
 	var glide_weather: Dictionary = {}
-	for label: String in ["calm", "thermal", "downdraft", "finite_gust"]:
+	for label: String in ["calm", "thermal", "downdraft", "finite_gust", "headwind", "tailwind"]:
 		await process_frame
 		glide_weather[label] = native_glide_weather(label)
 		cases.append(glide_weather[label])
@@ -596,6 +659,23 @@ func run() -> void:
 		"coherent downdraft worsens actual stock-glider altitude versus matched calm route")
 	check(Vector2(glide_weather.finite_gust.end.position).distance_to(glide_weather.calm.end.position) > 10.0,
 		"finite gust leaves an observable physical trajectory consequence after retiring")
+	for label: String in ["headwind", "tailwind"]:
+		var windy: Dictionary = glide_weather[label]
+		var expected: Vector2 = Vector2(glide_weather.calm.end.position) + Vector2(float(windy.frame_wind) * 10.0, 0.0)
+		check(Vector2(windy.end.position).distance_to(expected) < 0.08,
+			"matched air-relative flight differs by independently expected wind*time ground displacement")
+		check((Vector2(windy.end.velocity) - Vector2(float(windy.frame_wind), 0.0)).distance_to(glide_weather.calm.end.velocity) < 0.01
+			and absf(float(windy.end.angle) - float(glide_weather.calm.end.angle)) < 0.0001,
+			"constant ambient wind preserves matching air-relative velocity and pitch response")
+	await process_frame
+	var stall_held: Dictionary = native_stall_recovery(false)
+	cases.append(stall_held)
+	await process_frame
+	var stall_pitch: Dictionary = native_stall_recovery(true)
+	cases.append(stall_pitch)
+	check(int(stall_pitch.sustained_recovery_start_step) < int(stall_held.sustained_recovery_start_step)
+		and Vector2(stall_pitch.end.position).x > Vector2(stall_held.end.position).x + 400.0,
+		"bounded nose-down command hastens the tested stall recovery and restores stronger forward glide")
 	root_owner.free()
 	var report: Dictionary = {"suite": "pixelflyers_native_material_flight", "engine": Engine.get_version_info().string,
 		"physics_engine": "Rapier2D", "assertions": assertions, "failures": failures, "passed": failures.is_empty(), "cases": cases,

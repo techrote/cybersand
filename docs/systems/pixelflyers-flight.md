@@ -66,7 +66,9 @@ Sampling and force placement use the same surviving-region centroid and lumped
 COM policy, so a structural change cannot leave the sampling point at the old
 authored location. Each surface receipt distinguishes `point_velocity`, `wind`,
 `relative_velocity`, `density` and whether a spatial sample was supplied. The
-body-centre `airspeed` and `wind` remain separately identified. Ambient velocity
+central `airspeed` and `wind` remain separately identified. The owner samples
+that central field at `position + center_of_mass.rotated(angle)`, since body
+linear velocity and central drag are COM quantities. Ambient velocity
 is subtracted once; no wind force is added independently. Effective dynamic pressure is `0.5 * density *
 airspeed^2 * aero_scale`. The positive angle-of-attack convention is flight-path
 angle minus body/surface chord angle in the y-down frame. Lift is perpendicular
@@ -279,7 +281,18 @@ through matched calm, finite propagated gust, coherent thermal and downdraft
 fields using the same local-surface seam. All cases use zero propulsion and zero
 translation assistance. It checks distinct surface wind samples, the thermal and
 downdraft altitude consequences, finite gust retirement and continued physical
-trajectory effects. Separate native edits exercise linkage loss with retained
+trajectory effects. Headwind and tailwind cases start at the same air-relative
+velocity and check ground displacement against the independent `wind * time`
+oracle while retaining matched pitch and air-relative response. A high-incidence
+stall fixture compares a held attitude target with a bounded nose-down command:
+both can naturally recover, while the command hastens attached flow and improves
+forward glide in that specimen. Initial motion is the only kinematic setup.
+The [handling addendum](../research/pixelflyers/evidence/flight/aerogenesis-002-handling-addendum.json)
+records those results and the user-adjustable assistance-strength witness.
+The ordinary-rig sampler fixture separately checks actual COM sampling after
+ballast and native wing changes, per-surface rotational velocity, the lumped COM
+policy, the thrust-only model and the resulting real Rapier force increment.
+Separate native edits exercise linkage loss with retained
 tail material, root loss with an attached skin bridge, partial/full propulsion
 loss and progressive recoverable wing damage. Those fixtures preserve removed
 cells in the native outbox and qualify reconstruction of functional observations.
