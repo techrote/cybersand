@@ -27,6 +27,7 @@ VERSION = '4.7.stable.official.5b4e0cb0f'
 RAPIER_LINUX = '566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a'
 NATIVE_SUFFIXES = {'.c', '.cc', '.cpp', '.cxx', '.h', '.hh', '.hpp', '.hxx', '.inc', '.inl', '.tpp'}
 PROJECT_SUFFIXES = {'.gd', '.gdshader', '.tscn', '.tres', '.gdextension', '.godot', '.json'}
+RESOURCE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.webp', '.svg', '.wav', '.ogg', '.mp3', '.ttf', '.otf', '.res', '.uid', '.import'}
 NATIVE = {'linux': 'godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so',
           'windows': 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'}
 RAPIER = {'linux': 'godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so',
@@ -50,22 +51,32 @@ def git(root, *args):
     return subprocess.check_output(['git', '-C', str(root), *args], text=True, timeout=60).strip()
 
 
+def owned_source(name):
+    path = Path(name)
+    if any(name.startswith(prefix + '/') for prefix in ('native/include', 'native/src', 'godot/native_extension', 'native/experiments/terramechanics')):
+        if path.suffix in NATIVE_SUFFIXES: return True
+    return name.startswith('godot/') and '.godot' not in path.parts and path.suffix in PROJECT_SUFFIXES | RESOURCE_SUFFIXES
+
+
 def snapshot(root, target):
     native, project = {}, {}
+    tracked = set(git(root, 'ls-files').splitlines())
     for directory in ('native/include', 'native/src', 'godot/native_extension', 'native/experiments/terramechanics'):
         for path in sorted((root / directory).rglob('*')):
             if path.is_file() and path.suffix in NATIVE_SUFFIXES:
                 native[path.relative_to(root).as_posix()] = sha(path, True)
     for path in sorted((root / 'godot').rglob('*')):
         relative = path.relative_to(root)
-        if path.is_file() and '.godot' not in relative.parts and path.suffix in PROJECT_SUFFIXES:
-            project[relative.as_posix()] = sha(path, True)
+        if path.is_file() and '.godot' not in relative.parts and path.suffix in PROJECT_SUFFIXES | RESOURCE_SUFFIXES:
+            # Godot creates missing sidecars at import. Existing tracked
+            # sidecars are source inputs; new generated ones are import output.
+            if path.suffix in {'.uid', '.import'} and relative.as_posix() not in tracked: continue
+            project[relative.as_posix()] = sha(path, path.suffix in PROJECT_SUFFIXES)
     inputs = {**native, **project}
-    tracked = set(git(root, 'ls-files').splitlines())
     changed = set(git(root, 'diff', '--name-only', 'HEAD', '--', 'native', 'godot').splitlines())
     return {'root': str(root), 'commit': git(root, 'rev-parse', 'HEAD'), 'tree': git(root, 'rev-parse', 'HEAD^{tree}'),
             'native_inputs': native, 'project_inputs': project,
-            'uncommitted_inputs': sorted(changed.intersection(inputs)), 'untracked_inputs': sorted(set(inputs) - tracked),
+            'uncommitted_inputs': sorted(name for name in changed if owned_source(name)), 'untracked_inputs': sorted(set(inputs) - tracked),
             'native_sha256': sha(root / NATIVE[target]), 'rapier_sha256': sha(root / RAPIER[target]),
             'input_inventory_sha256': hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()}
 
@@ -337,6 +348,13 @@ def main():
             report['variants'][name] = {'commit': identity['commit'], 'input_inventory_sha256': identity['input_inventory_sha256'],
                                        'native': verify_native(root, identity, receipts[name], target, args.development_unqualified),
                                        'rapier': verify_rapier(root, identity, target)}
+            if receipts[name] is not None:
+                original = receipts[name] / 'actor-candidate.json' if receipts[name].is_dir() else receipts[name]
+                retained = output / f'{name}-native-producer-receipt.json'
+                retained.write_bytes(original.read_bytes())
+                if sha(retained) != report['variants'][name]['native']['receipt_sha256']:
+                    raise ValueError('Native producer receipt changed while retaining evidence: ' + name)
+                report['variants'][name]['native']['retained_receipt'] = retained.name
         if before['genesis']['rapier_sha256'] != before['mechanogenesis']['rapier_sha256']:
             raise ValueError('Projects do not use identical repaired Rapier bytes')
         report['source_qualified'] = not args.development_unqualified
@@ -389,6 +407,9 @@ def main():
                 report['source_qualified'] = False
         if sha(SCRIPT) != report['observer']['gdscript_sha256'] or sha(__file__) != report['observer']['python_sha256']:
             report['errors'].append('Observer changed during comparison')
+            report['source_qualified'] = False
+        if sha(engine) != report['engine']['sha256']:
+            report['errors'].append('Pinned engine changed during comparison')
             report['source_qualified'] = False
         if any('changed during comparison' in error for error in report['errors']):
             for pair in report['pairs']:

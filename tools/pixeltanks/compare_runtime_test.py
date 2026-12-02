@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location('compare_runtime', Path(__file__).with_name('compare_runtime.py'))
 module = importlib.util.module_from_spec(SPEC)
@@ -92,6 +93,25 @@ class EvidenceAdmission(unittest.TestCase):
         self.assertEqual(value['p95'], 1.)
         self.assertEqual(value['p99'], 20.)
         self.assertEqual(value['max'], 300.)
+
+    def test_deleted_tracked_source_cannot_disappear_from_dirty_inventory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for relative in (module.NATIVE['linux'], module.RAPIER['linux']):
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b'candidate')
+            removed = 'godot/scripts/deleted.gd'
+            generated = root / 'godot/scripts/generated.gd.uid'
+            generated.parent.mkdir(parents=True)
+            generated.write_text('uid://generated-during-import')
+            def fake_git(_root, *args):
+                if args[0] in {'ls-files', 'diff'}: return removed
+                return 'committed-identity'
+            with patch.object(module, 'git', side_effect=fake_git):
+                value = module.snapshot(root, 'linux')
+            self.assertEqual(value['uncommitted_inputs'], [removed])
+            self.assertEqual(value['untracked_inputs'], [])
 
 
 if __name__ == '__main__':

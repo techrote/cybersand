@@ -52,7 +52,11 @@ downloads or replaces a backend.
 A native receipt may have an earlier source commit than the current GDScript
 checkout only when its complete native input inventory and binary still match
 exactly. Both identities are retained. Current product sources and observer
-sources are hashed before and after the campaign. A mutation invalidates the
+sources and the pinned engine are hashed before and after the campaign. Tracked
+resource bytes, including images/fonts/audio and existing import sidecars, are
+included. Deleted tracked sources remain dirty inputs; a missing file cannot
+silently disappear from the source inventory. Newly generated import sidecars
+and the engine import cache remain outputs rather than source. A mutation invalidates the
 comparison; failed evidence is preserved. `--development-unqualified` permits
 local investigation with an unreceipted developer binary, and labels the report
 accordingly. It supplies no production runtime or platform qualification.
@@ -142,7 +146,7 @@ python3 tools/pixeltanks/compare_runtime_test.py
 ```
 
 The output contains `comparison.json`, a readable `comparison.md`, both source
-inventories, every raw process log, case configuration, timing series and case
+inventories, exact retained producer native receipts, every raw process log, case configuration, timing series and case
 receipt. Final Windows owner acceptance and ordinary graphical Workshop
 qualification remain separate requirements in the
 [PixelTanks evaluation guide](pixeltanks-evaluation.md).
