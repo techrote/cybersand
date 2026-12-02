@@ -8,6 +8,7 @@ import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
+import {installAcknowledgementProbe} from './persistence_adversarial_scenarios.mjs';
 const args = new Map();
 for (let i = 2; i < process.argv.length; i += 2) args.set(process.argv[i], process.argv[i + 1]);
 const browserName = args.get('--browser') || 'chromium';
@@ -62,7 +63,8 @@ window.filesFixture=mountFilesLab({win:window,doc:document,canvas:document.query
 const assets = new Map([['/', ['text/html', html]], ['/ux_files.mjs', ['text/javascript', moduleBytes]], ['/ux_files.css', ['text/css', styleBytes]]]);
 const report = {schema: 'cybersand-web-ux-files-browser-v1', browser: browserName, status: 'running',
   scope: 'Real Chromium/Firefox DOM, file chooser, explicit staged import, simulated DataTransfer drop, downloads, reload dialogs, Web Locks and IndexedDB using exact extracted source bridges. Observer and application callback are fixtures; no Godot/native format validation, simulation, physical OS drag or owner-device acceptance.',
-  sources: {'ux_files.mjs':sha(moduleBytes), 'ux_files.css':sha(styleBytes), 'web_platform.gd':sha(platform), 'web_persistent_storage.gd':sha(persistent), 'test_ux_files_browser.mjs':sha(source('test_ux_files_browser.mjs'))},
+  sources: {'ux_files.mjs':sha(moduleBytes), 'ux_files.css':sha(styleBytes), 'web_platform.gd':sha(platform), 'web_persistent_storage.gd':sha(persistent), 'test_ux_files_browser.mjs':sha(source('test_ux_files_browser.mjs')),
+    'persistence_adversarial_scenarios.mjs':sha(source('persistence_adversarial_scenarios.mjs'))},
   host: {platform:process.platform, arch:process.arch, node:process.version}, checks: [], errors: []};
 const started = performance.now();
 const save = () => writeFileSync(join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
@@ -229,6 +231,205 @@ try {
   check('incompatible-profile-gives-matching-evaluator-advice',(await snap(page)).recovery.code==='incompatible');
   await page.evaluate(()=>CyberSandPlatform.publish(JSON.stringify({capabilities:{secure_context:true,indexed_db:false,web_locks:true}})));
   check('unavailable-storage-has-clear-refusal',(await snap(page)).recovery.code==='unavailable');
+
+  // A mismatched inbox file must not strand the user in that format. Choosing
+  // another file keeps the original request and its unmodified accept/limit.
+  const transferCount=await page.evaluate(()=>transportImports.length);
+  await drop(page,[{name:'keep-for-later.json',bytes:'{"staged":"unchanged"}'}]);
+  await page.locator('#import-checkpoint').click();
+  const fallbackRequest=await page.evaluate(()=>CyberSandPlatform.pending.id);
+  check('mismatched-file-offers-explicit-alternative-picker',
+    await page.locator('[data-file-confirm]').isDisabled()&&
+    await page.locator('[data-file-other]').isEnabled());
+  const alternativePicker=page.waitForEvent('filechooser');
+  await page.locator('[data-file-other]').click();
+  const alternative=await alternativePicker;
+  const fallbackPending=await page.evaluate(()=>({id:CyberSandPlatform.pending.id,
+    accept:CyberSandPlatform.pending.element.accept,transfer:CyberSandUXFiles.snapshot().transfer}));
+  check('alternative-picker-retains-selected-importer-and-owner',
+    fallbackPending.id===fallbackRequest&&fallbackPending.accept==='.cyspbackup'&&
+    fallbackPending.transfer.request_id===fallbackRequest&&fallbackPending.transfer.phase==='choosing');
+  await alternative.setFiles({name:'chosen.cyspbackup',mimeType:'application/octet-stream',
+    buffer:Buffer.from('original checkpoint transport fixture; no native validation')});
+  await page.waitForFunction(count=>transportImports.length===count+1,transferCount);
+  check('alternative-file-delivered-without-consuming-staged-document',
+    (await snap(page)).staged&&(await snap(page)).transfer.source==='chooser'&&
+    (await snap(page)).transfer.phase==='delivered'&&
+    await page.evaluate(()=>transportImports.at(-1).name==='chosen.cyspbackup'&&
+      new TextDecoder().decode(new Uint8Array(transportImports.at(-1).bytes))===
+        'original checkpoint transport fixture; no native validation'));
+  await page.locator('[data-file-clear]').click();
+
+  await page.evaluate(()=>{
+    window.transportOriginalRead=File.prototype.arrayBuffer;
+    File.prototype.arrayBuffer=function(){
+      if(this.name==='late-native.json')return new Promise((resolve,reject)=>{
+        window.rejectLateNativeRead=()=>reject(new Error('old cancelled read failed'));
+      });
+      if(this.name==='unreadable.json')return Promise.reject(new DOMException('Selected file is no longer readable.','NotReadableError'));
+      if(this.name==='expanded-read.json')return Promise.resolve(new ArrayBuffer(2048));
+      if(this.name==='pagehide.json')return new Promise(resolve=>{
+        window.releasePagehideRead=()=>resolve(new TextEncoder().encode('discarded after pagehide').buffer);
+      });
+      return window.transportOriginalRead.call(this);
+    };
+  });
+  const slowPicker=page.waitForEvent('filechooser');
+  await page.locator('#import-json').click();
+  await (await slowPicker).setFiles({name:'late-native.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+  await page.waitForFunction(()=>window.rejectLateNativeRead);
+  check('ordinary-chooser-read-has-owned-cancel-and-bounded-status',
+    (await snap(page)).transfer.phase==='reading'&&(await snap(page)).transfer.pending&&
+    await page.locator('[data-file-cancel-pending]').isVisible()&&
+    await page.locator('[data-file-choose]').isDisabled());
+  await drop(page,[{name:'cannot-replace-reading.json',bytes:'{}'}]);
+  check('staging-cannot-replace-an-active-ordinary-request',
+    !(await snap(page)).staged&&(await snap(page)).transfer.phase==='reading'&&
+    (await page.locator('.cyux-files-transfer').textContent()).includes('Finish or cancel'));
+  await page.locator('[data-file-cancel-pending]').click();
+  check('inbox-cancel-retires-only-current-transfer',
+    (await snap(page)).transfer.phase==='cancelled'&&!(await snap(page)).transfer.pending&&
+    await page.evaluate(()=>CyberSandPlatform.pending===null)&&
+    (await page.locator('.cyux-files-transfer').textContent()).includes('No file was sent'));
+  const replacementPicker=page.waitForEvent('filechooser');
+  await page.locator('#import-json').click();
+  const replacementChooser=await replacementPicker;
+  const replacementId=await page.evaluate(()=>CyberSandPlatform.pending.id);
+  await page.evaluate(async()=>{window.rejectLateNativeRead();await Promise.resolve();await Promise.resolve();});
+  check('old-read-failure-cannot-overwrite-new-transfer-feedback',
+    (await snap(page)).transfer.request_id===replacementId&&(await snap(page)).transfer.phase==='choosing'&&
+    await page.evaluate(count=>transportImports.length===count+1&&
+      !transportFailures.at(-1).includes('old cancelled'),transferCount));
+  await replacementChooser.setFiles({name:'replacement.json',mimeType:'application/json',buffer:Buffer.from('replacement owner bytes')});
+  await page.waitForFunction(count=>transportImports.length===count+2,transferCount);
+  check('replacement-owner-receives-its-original-bytes',
+    (await snap(page)).transfer.request_id===replacementId&&(await snap(page)).transfer.phase==='delivered'&&
+    await page.evaluate(()=>new TextDecoder().decode(new Uint8Array(transportImports.at(-1).bytes))==='replacement owner bytes'));
+
+  for(const [name,diagnostic] of [['unreadable.json','NotReadableError'],['expanded-read.json','import limit']]){
+    await drop(page,[{name,bytes:'{}'}]);
+    await page.locator('#import-json').click();await page.locator('[data-file-confirm]').click();
+    await page.waitForFunction(()=>CyberSandUXFiles.snapshot().transfer.phase==='failed');
+    check(name+'-failure-is-visible-without-claiming-validation',
+      !(await snap(page)).transfer.pending&&!(await snap(page)).import_pending&&
+      await page.evaluate(count=>transportImports.length===count+2&&CyberSandPlatform.pending===null,transferCount)&&
+      (await page.locator('.cyux-files-transfer').textContent()).includes('No file was sent')&&
+      (await page.locator('.cyux-files-transfer-diagnostics p').textContent()).includes(diagnostic));
+  }
+
+  await drop(page,[{name:'message.json',bytes:'not parsed by this fixture'}]);
+  await page.locator('#import-json').click();await page.locator('[data-file-confirm]').click();
+  await page.waitForFunction(count=>transportImports.length===count+3,transferCount);
+  await page.evaluate(()=>CyberSandPlatform.publish(JSON.stringify({...window.cybersand,
+    workbench:{message:'Import refused: <fixture status only; no native validator>'}})));
+  check('application-message-is-observed-text-and-delivery-is-not-validation',
+    (await snap(page)).transfer.phase==='delivered'&&(await snap(page)).application_message_observed&&
+    (await page.locator('.cyux-files-workbench-message').textContent())===
+      'Workbench: Import refused: <fixture status only; no native validator>'&&
+    await page.locator('.cyux-files-workbench-message > *').count()===0&&
+    !JSON.stringify(await snap(page)).includes('message.json')&&
+    !('validated' in (await snap(page)).transfer));
+  const settledMutations=await page.evaluate(async()=>{
+    let changes=0;const observer=new MutationObserver(records=>{changes+=records.length;});
+    observer.observe(document.querySelector('#files'),{subtree:true,attributes:true,childList:true,characterData:true});
+    const json=JSON.stringify(window.cybersand);
+    for(let i=0;i<100;i++)CyberSandPlatform.publish(json);
+    await Promise.resolve();observer.disconnect();return changes;
+  });
+  check('unchanged-application-messages-do-not-mutate-DOM',settledMutations===0,
+    {observations:100,mutations:settledMutations});
+
+  await page.evaluate(()=>publishProfile({ready:true,durable_generation:3,areas:{a:{dirty:true}}}));
+  await drop(page,[{name:'pagehide.json',bytes:'{}'}]);
+  await page.locator('#import-json').click();await page.locator('[data-file-confirm]').click();
+  await page.waitForFunction(()=>window.releasePagehideRead);
+  await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));
+  check('pagehide-retires-owned-read-and-clears-staged-reference',
+    (await snap(page)).transfer.phase==='cancelled'&&!(await snap(page)).leave_warning_attached&&
+    !(await snap(page)).staged&&!(await snap(page)).import_pending&&
+    await page.evaluate(()=>CyberSandPlatform.pending===null),
+    {event_kind:'Synthetic persisted pagehide; not proof of browser bfcache entry'});
+  await page.evaluate(async()=>{
+    window.releasePagehideRead();await Promise.resolve();await Promise.resolve();
+    window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+    File.prototype.arrayBuffer=window.transportOriginalRead;
+  });
+  check('pageshow-recovers-warning-without-reviving-old-file-read',
+    (await snap(page)).leave_warning_attached&&!(await snap(page)).staged&&
+    (await snap(page)).transfer.phase==='cancelled'&&
+    await page.evaluate(count=>transportImports.length===count+3,transferCount)&&
+    (await page.locator('.cyux-files-transfer').textContent()).includes('inbox was cleared'),
+    {event_kind:'Synthetic persisted pageshow; actual reload gates remain separate'});
+  await page.evaluate(()=>publishProfile({ready:true,durable_generation:4,areas:{}}));
+
+  // Qualify the test-only ACK boundary itself before relying on it with Godot.
+  // These deliberately incomplete envelopes contain fixture strings, not native
+  // worlds, and are never passed to an application importer or validator.
+  await page.evaluate(installAcknowledgementProbe);
+  const probeOpened=await page.evaluate(async()=>{
+    fixtureStore.bind('ack-probe-fixture');
+    return await fixtureStore.open('ux-ack-probe-synthetic-envelopes');
+  });
+  check('ack-probe-fixture-opens-original-store',probeOpened.ok&&probeOpened.generation===0);
+  const seedAck=await page.evaluate(async()=>{
+    const hex=bytes=>Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
+    const hash=async bytes=>new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    const encode=async(magic,metadata,native=new Uint8Array())=>{
+      const bytes=new Uint8Array(52+metadata.length+native.length),view=new DataView(bytes.buffer);
+      bytes.set(new TextEncoder().encode(magic));view.setUint32(8,1,true);
+      view.setUint32(12,metadata.length,true);view.setUint32(16,native.length,true);
+      bytes.set(metadata,52);bytes.set(native,52+metadata.length);
+      bytes.set(await hash(bytes.subarray(52)),20);return bytes;
+    };
+    window.stageProbeRevision=async revision=>{
+      if(!fixtureStore.begin())throw new Error('Original fixture store refused staging.');
+      const areas={};
+      for(const id of ['a','b','c']){
+        const payload=new TextEncoder().encode('fixture payload only '+id+' revision '+revision);
+        const bytes=await encode('CYSAREA',new TextEncoder().encode('fixture metadata only'),payload);
+        const name='area-'+id+'.cypa';
+        areas[id]={blob:name,sha256:hex(await hash(bytes)),native_sha256:hex(await hash(payload)),
+          physical_hash:revision.toString(16).padStart(16,'0'),completed_tick:revision};
+        if(!CyberSandPersistent.stage(fixtureStore.id,name,btoa(String.fromCharCode(...bytes))))throw new Error('Fixture area staging failed.');
+      }
+      const metadata={revision,session_id:'fixture-not-native',compatibility:'fixture-only',active_area:'a',areas};
+      const current=await encode('CYSPROF',new TextEncoder().encode(JSON.stringify(metadata)));
+      if(!CyberSandPersistent.stage(fixtureStore.id,'current.cypm',btoa(String.fromCharCode(...current))))throw new Error('Fixture manifest staging failed.');
+    };
+    await stageProbeRevision(1);return await fixtureStore.commit();
+  });
+  await page.evaluate(async()=>{
+    window.__cyuxAckProbe.armed_revision=1;window.fixtureAckDelivered=false;
+    await stageProbeRevision(2);
+    window.fixtureHeldCommit=fixtureStore.commit().then(value=>{window.fixtureAckDelivered=true;return value;});
+  });
+  await page.waitForFunction(()=>__cyuxAckProbe.completed||__cyuxAckProbe.error);
+  const heldProbe=await page.evaluate(()=>({held:__cyuxAckProbe.held,error:__cyuxAckProbe.error,
+    received:__cyuxAckProbe.received,forwarded:__cyuxAckProbe.forwarded,
+    app_callback_delivered:fixtureAckDelivered,capture:__cyuxAckProbe.capture}));
+  report.ack_probe_fixture={scope:'Test instrumentation over real original browser storage with synthetic envelopes; no Godot/native validator or native recovery claim.',seed:seedAck,held:heldProbe};
+  check('ack-probe-holds-original-completion-without-inventing-app-ack',
+    seedAck.ok&&seedAck.generation===1&&heldProbe.held&&!heldProbe.error&&
+    !heldProbe.app_callback_delivered&&heldProbe.received-heldProbe.forwarded===1&&
+    heldProbe.capture?.receipt?.generation===2&&heldProbe.capture.manifest.revision===2,
+    {probe:heldProbe});
+  check('ack-probe-readonly-inspection-matches-original-committed-bytes',
+    heldProbe.capture.current.payload_checksum===heldProbe.capture.current.envelope_checksum&&
+    Object.values(heldProbe.capture.areas).every(area=>area.envelope_sha256===area.manifest_envelope_sha256&&
+      area.native_payload_sha256===area.record.native_sha256&&area.payload_checksum===area.envelope_checksum));
+  await page.reload();await ready(page);
+  const reopenedProbe=await page.evaluate(async()=>{
+    fixtureStore.bind('ack-probe-reloaded');
+    const result=await fixtureStore.open('ux-ack-probe-synthetic-envelopes');
+    const bytes=CyberSandPersistent.readBuffer(fixtureStore.id,'current.cypm');
+    const digest=bytes?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),value=>value.toString(16).padStart(2,'0')).join(''):'';
+    return {result,current_sha256:digest,old_probe_present:!!window.__cyuxAckProbe};
+  });
+  check('ack-probe-fixture-reload-retains-commit-without-delivered-callback',
+    reopenedProbe.result.ok&&reopenedProbe.result.generation===2&&!reopenedProbe.old_probe_present&&
+    reopenedProbe.current_sha256===heldProbe.capture.current.sha256,{reopened:reopenedProbe});
+  await page.evaluate(()=>fixtureStore.close());
+
   await page.setViewportSize({width:360,height:740});
   await drop(page,[{name:'small.json',bytes:'{}'}]);await page.locator('#import-json').click();
   const rect=await page.locator('.cyux-files-confirm').boundingBox();

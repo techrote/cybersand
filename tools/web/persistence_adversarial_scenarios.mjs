@@ -1,9 +1,106 @@
 import {performance} from 'node:perf_hooks';
 import {checkUXRecovery} from './persistent_backup_scenarios.mjs';
 
+// Test-only callback boundary. The original store commits normally; this probe
+// withholds one completed transaction receipt before Godot can acknowledge it.
+// It never writes IndexedDB, changes a checkpoint, or supplies a substitute ACK.
+export function installAcknowledgementProbe() {
+  const api = window.CyberSandPersistent;
+  if (!api?.bind || !api.open || window.__cyuxAckProbe) throw new Error('ACK probe requires one existing browser-store bridge.');
+  const probe = {armed_revision: null, held: false, completed: false, error: '',
+    callback_delivered: false, received: 0, forwarded: 0, capture: null};
+  window.__cyuxAckProbe = probe;
+  const keys = new Map(), originalBind = api.bind, originalOpen = api.open;
+  const decodeContainer = (buffer, magic, metadataLimit, nativeLimit) => {
+    if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < 52 || buffer.byteLength > 64*1024*1024) {
+      throw new Error('Observed container exceeds its original byte bounds.');
+    }
+    const bytes = new Uint8Array(buffer), view = new DataView(buffer);
+    const metadata = view.getUint32(12,true), native = view.getUint32(16,true);
+    if (new TextDecoder().decode(bytes.subarray(0,7)) !== magic || bytes[7] !== 0 ||
+        view.getUint32(8,true) !== 1 || metadata < 1 || metadata > metadataLimit ||
+        native > nativeLimit || 52+metadata+native !== bytes.length) {
+      throw new Error('Observed container does not have the original bounded envelope.');
+    }
+    return {bytes, metadata: bytes.subarray(52,52+metadata), native: bytes.subarray(52+metadata),
+      payload: bytes.subarray(52), checksum: bytes.subarray(20,52)};
+  };
+  const manifestFrom = buffer => JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(
+    decodeContainer(buffer,'CYSPROF',262144,0).metadata));
+  const hex = bytes => Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
+  const digest = async bytes => hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)));
+  const readCommitted = key => new Promise((resolve,reject) => {
+    const request = indexedDB.open('cybersand-native-profiles-v1',1);
+    request.onupgradeneeded = () => { request.transaction.abort(); reject(new Error('Existing profile database was unavailable.')); };
+    request.onerror = () => reject(request.error || new Error('Could not read the committed profile.'));
+    request.onblocked = () => reject(new Error('Read-only probe was blocked.'));
+    request.onsuccess = () => {
+      const db=request.result, tx=db.transaction('profiles','readonly'), read=tx.objectStore('profiles').get(key);
+      let result;
+      read.onsuccess=()=>{result=read.result;};
+      tx.oncomplete=()=>{db.close();resolve(result);};
+      tx.onabort=()=>{db.close();reject(tx.error || new Error('Read-only probe aborted.'));};
+      tx.onerror=()=>{};
+    };
+  });
+  const capture = async (id, token, reply, expectedManifest) => {
+    const value = await readCommitted(keys.get(id));
+    if (!value || value.schema !== 1 || value.generation !== reply.generation ||
+        !Array.isArray(value.files) || value.files.length > 64 ||
+        value.files.reduce((sum,file)=>sum+(file.bytes?.byteLength || 0),0) > 128*1024*1024) {
+      throw new Error('Read-only database record differs from the completed transaction receipt.');
+    }
+    const files = new Map(value.files.map(file=>[file.name,file.bytes]));
+    const current = decodeContainer(files.get('current.cypm'),'CYSPROF',262144,0);
+    const manifest = manifestFrom(files.get('current.cypm'));
+    if (JSON.stringify(manifest) !== JSON.stringify(expectedManifest)) throw new Error('Current manifest changed before the read-only probe.');
+    const areas = {};
+    for (const id of ['a','b','c']) {
+      const record = manifest.areas?.[id];
+      if (!record || typeof record.blob !== 'string' || record.blob.length > 128) throw new Error('Missing bounded native area record.');
+      const area = decodeContainer(files.get(record.blob),'CYSAREA',8*1024*1024,32*1024*1024);
+      areas[id] = {record: {native_sha256:record.native_sha256,physical_hash:record.physical_hash,
+        completed_tick:record.completed_tick}, blob:record.blob, bytes:area.bytes.length,
+        envelope_sha256:await digest(area.bytes), manifest_envelope_sha256:record.sha256,
+        native_payload_sha256:await digest(area.native),
+        payload_checksum:await digest(area.payload), envelope_checksum:hex(area.checksum)};
+    }
+    probe.capture = {receipt:reply, callback_token:token, callback_delivered:false,
+      database_generation:value.generation, files:value.files.length,
+      current:{bytes:current.bytes.length,sha256:await digest(current.bytes),
+        payload_checksum:await digest(current.payload),envelope_checksum:hex(current.checksum)},
+      manifest:{revision:manifest.revision,session_id:manifest.session_id,
+        compatibility:manifest.compatibility,active_area:manifest.active_area}, areas};
+    probe.completed = true;
+  };
+  api.open = function(id,token,key) {
+    if (keys.size >= 8 && !keys.has(id)) throw new Error('ACK probe session bound exceeded.');
+    keys.set(id,key); return originalOpen.call(api,id,token,key);
+  };
+  api.bind = function(id,callback) {
+    return originalBind.call(api,id,function(token,text) {
+      probe.received++;
+      const reply = JSON.parse(text);
+      if (probe.armed_revision !== null && !probe.held && reply.ok &&
+          Number.isFinite(reply.transaction_ms)) {
+        try {
+          const manifest = manifestFrom(api.readBuffer(id,'current.cypm'));
+          if (manifest.revision > probe.armed_revision) {
+            probe.held = true;
+            capture(id,token,reply,manifest).catch(error=>{probe.error=String(error);});
+            return;
+          }
+        } catch(error) { probe.error=String(error); }
+      }
+      probe.forwarded++; return callback.call(this,token,text);
+    });
+  };
+}
+
 // Exercise real product entry, refusal, save and retry actions in two independent
-// WASM VMs that share one browser origin. Observation never writes application
-// state, IndexedDB records, Web Locks or Godot callbacks.
+// WASM VMs sharing one origin. The original owner/refusal phases use ordinary
+// controls only. The final separately labelled reload phase holds one original
+// completed-store callback; it never changes stored records or invents an ACK.
 export async function runPersistenceAdversarialScenarios({
   page, context, url, report, output, deadline, clickControl, setPaused,
   waitState, snapshot, capture, check, setPhase,
@@ -191,4 +288,100 @@ export async function runPersistenceAdversarialScenarios({
     transferred_records: finalRecords,
     restored_records: adoptedRecords,
   };
+
+  setPhase('persistent-pre-ack-reload-prepare');
+  await page.bringToFront();
+  await page.evaluate(installAcknowledgementProbe);
+  await clickControl(/^Persistent areas/,page);
+  await terminal(page);
+  await setPaused(true,page);
+  const beforeAck = await advance(page,'pre-ack-owner-dirty');
+  await page.evaluate(revision=>{window.__cyuxAckProbe.armed_revision=revision;},
+    beforeAck.persistent_manifest.revision);
+  await clickControl(/^Save all areas$/,page);
+  await page.waitForFunction(()=>window.__cyuxAckProbe.completed||window.__cyuxAckProbe.error,
+    null,{timeout:bound(),polling:100});
+  const probe = await page.evaluate(()=>({held:__cyuxAckProbe.held,completed:__cyuxAckProbe.completed,
+    error:__cyuxAckProbe.error,received:__cyuxAckProbe.received,forwarded:__cyuxAckProbe.forwarded,
+    callback_delivered:__cyuxAckProbe.callback_delivered,capture:__cyuxAckProbe.capture}));
+  report.persistence_pre_ack_reload = {schema:'cybersand-web-pre-ack-reload-v1',
+    scope:'A test-only wrapper withholds one original completed IndexedDB transaction callback before Godot receives it. Original storage bytes and validators are unchanged; independent readonly IndexedDB inspection captures exact committed envelopes. Deliberate navigation is not abrupt process death or power-loss testing.',
+    previous_application_generation:beforeAck.persistent_areas.durable_generation,
+    probe,dialogs:[],restored:null};
+  check('pre-ack-probe-holds-one-real-completed-store-receipt',probe.held&&probe.completed&&!probe.error&&
+    !probe.callback_delivered&&probe.received-probe.forwarded===1&&probe.capture?.receipt?.ok===true&&
+    probe.capture.receipt.generation===probe.capture.database_generation&&
+    probe.capture.manifest.revision===beforeAck.persistent_areas.durable_generation+1,
+    {probe});
+  const committed = probe.capture;
+  check('pre-ack-readonly-database-manifest-has-original-envelope-checksum',
+    committed.current.payload_checksum===committed.current.envelope_checksum&&
+    /^[a-f0-9]{64}$/.test(committed.current.sha256),{current:committed.current});
+  for(const id of ['a','b','c']){
+    const area=committed.areas[id];
+    check('pre-ack-committed-native-envelope-identity-'+id,
+      area.envelope_sha256===area.manifest_envelope_sha256&&
+      area.native_payload_sha256===area.record.native_sha256&&
+      area.payload_checksum===area.envelope_checksum,{area});
+  }
+  await page.waitForFunction(()=>window.cybersand?.persistent_areas?.busy,null,{timeout:bound(),polling:100});
+  const awaitingAck = await snapshot('pre-ack-committed-but-not-acknowledged',page);
+  check('pre-ack-application-keeps-previous-generation-while-receipt-is-held',
+    awaitingAck.persistent_areas.busy&&!awaitingAck.persistent_areas.publication_uncertain&&
+    awaitingAck.persistent_areas.durable_generation===beforeAck.persistent_areas.durable_generation&&
+    JSON.stringify(retained(awaitingAck))===JSON.stringify(retained(beforeAck)),
+    {application_generation:awaitingAck.persistent_areas.durable_generation,
+      committed_manifest_revision:committed.manifest.revision,
+      committed_database_generation:committed.database_generation});
+  await uxRecovery(page,'pre-ack-committed-but-not-acknowledged','busy',true);
+  await capture('05-pre-ack-save-awaiting-confirmation',page);
+
+  // A real navigation creates a fresh WASM VM. Prompt delivery is recorded,
+  // never assumed: the strict real beforeunload prompt gate is in Files fixture.
+  const dialogTasks=[];
+  const onDialog=dialog=>{
+    report.persistence_pre_ack_reload.dialogs.push({type:dialog.type(),message:dialog.message()});
+    dialogTasks.push(dialog.type()==='beforeunload'?dialog.accept():dialog.dismiss());
+  };
+  page.on('dialog',onDialog);
+  setPhase('intentional-reload');
+  const reloadUrl=new URL(page.url());
+  for(const key of ['web_native_test','web_residency_test','web_memory_test','web_performance_test'])reloadUrl.searchParams.delete(key);
+  try {
+    await page.goto(reloadUrl.toString(),{waitUntil:'load',timeout:bound()});
+    await launcher(page);
+    await Promise.all(dialogTasks);
+  } finally { page.off('dialog',onDialog); }
+  check('pre-ack-navigation-discards-old-probe-and-VM',
+    await page.evaluate(()=>!window.__cyuxAckProbe)&&
+    report.persistence_pre_ack_reload.dialogs.every(dialog=>dialog.type==='beforeunload'),
+    {dialogs:report.persistence_pre_ack_reload.dialogs,
+      scope:'Prompt presence is browser-dependent; old VM retirement and native recovery are the gates.'});
+  await uxRecovery(page,'pre-ack-fresh-launcher','session');
+  setPhase('persistent-pre-ack-reopen');
+  await clickControl(/^Persistent areas/,page);
+  await terminal(page);
+  await setPaused(true,page);
+  const recovered=await snapshot('pre-ack-native-profile-reopened',page);
+  check('pre-ack-reopen-accepts-complete-committed-manifest-through-original-loader',
+    recovered.persistent_areas.ready&&!recovered.persistent_areas.quarantined&&
+    recovered.persistent_areas.durable_generation===committed.manifest.revision&&
+    recovered.persistent_areas.session_id===committed.manifest.session_id&&
+    recovered.persistent_manifest.compatibility===committed.manifest.compatibility&&
+    !recovered.native.failed,
+    {restored_generation:recovered.persistent_areas.durable_generation,
+      committed_manifest:committed.manifest});
+  for(const id of ['a','b','c']){
+    const before=committed.areas[id].record,after=retained(recovered)[id];
+    check('pre-ack-reload-preserves-exact-committed-native-checkpoint-'+id,
+      JSON.stringify(before)===JSON.stringify(after),{before,after});
+  }
+  report.persistence_pre_ack_reload.restored={generation:recovered.persistent_areas.durable_generation,
+    records:retained(recovered),native:recovered.native};
+  await uxRecovery(page,'pre-ack-native-profile-reopened','ready');
+  await advance(page,'pre-ack-recovered-owner');
+  await save(page,'pre-ack-recovered-owner-save');
+  await clickControl(/^Save & Menu$/,page);
+  await launcher(page);
+  await uxRecovery(page,'pre-ack-recovered-owner-released','session');
 }

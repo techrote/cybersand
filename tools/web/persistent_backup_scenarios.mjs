@@ -15,6 +15,7 @@ export async function checkUXRecovery({page,enabled,report,check,label,expected,
   const panel=page.locator('#cybersand-ux-panel');
   const opened=visible&&!await panel.isVisible();
   if(opened)await page.locator('#cybersand-ux-open').click({timeout});
+  if(visible)await page.locator('#cybersand-ux-tab-files').click({timeout});
   const observed=await page.evaluate(()=>{
     const lab=window.CyberSandUX.snapshot(),profile=window.cybersand?.persistent_areas;
     return {opt_in:new URL(location.href).searchParams.get('web_ux')==='1',
@@ -35,19 +36,26 @@ export async function checkUXRecovery({page,enabled,report,check,label,expected,
   const healthy=application?.ready&&!application.busy&&!application.recovery_required;
   const phase=code==='session'?!application:code==='locked'?
     application&&!application.ready&&!application.busy&&/open in another browser tab/i.test(application.message):
+    code==='busy'?application?.busy&&!application.recovery_required:
     healthy&&(code==='unsaved'?application.dirty:code==='acknowledged'&&!application.dirty&&application.generation>0);
   const generation=Number.isSafeInteger(application?.generation)&&application.generation>0?application.generation:null;
   check(label+'-ux-recovery-matches-application',observed.opt_in&&
     observed.source===report.build_info.source_commit&&observed.profile===report.build_info.profile&&
     observed.launch==='ready'&&phase&&recovery.code===code&&recovery.generation===generation&&
-    recovery.guard===(code==='unsaved')&&observed.files.leave_warning_attached===recovery.guard&&
+    recovery.guard===(code==='unsaved'||code==='busy')&&observed.files.leave_warning_attached===recovery.guard&&
     observed.rendered.code===code&&observed.rendered.title===recovery.title&&
     observed.rendered.detail===recovery.detail,{expected:code,...observed});
-  if(visible)check(label+'-ux-release-and-retry-guidance-visible',
+  if(visible&&code==='locked')check(label+'-ux-release-and-retry-guidance-visible',
     await page.locator('.cyux-files-recovery-title').isVisible()&&
     await page.locator('.cyux-files-recovery').isVisible()&&
     /another tab/i.test(observed.rendered.title)&&/Save & Menu/.test(observed.rendered.detail)&&
     /retry here/i.test(observed.rendered.detail)&&/will not take ownership/i.test(observed.rendered.detail),
+    {title:observed.rendered.title,detail:observed.rendered.detail});
+  if(visible&&code==='busy')check(label+'-ux-pending-acknowledgement-guidance-visible',
+    await page.locator('.cyux-files-recovery-title').isVisible()&&
+    await page.locator('.cyux-files-recovery').isVisible()&&
+    /operation is running/i.test(observed.rendered.title)&&/acknowledgement/i.test(observed.rendered.detail)&&
+    /Closing now cannot complete a save/i.test(observed.rendered.detail),
     {title:observed.rendered.title,detail:observed.rendered.detail});
   if(opened)await page.locator('#cybersand-ux-focus').click({timeout});
 }

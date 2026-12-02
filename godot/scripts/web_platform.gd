@@ -110,41 +110,62 @@ const BRIDGE_SCRIPT := """
     if (!request) return;
     api.pending = null; request.element.remove();
     if (request.cancelOffer) request.cancelOffer();
+    request.notify?.('cancelled');
     api.failed('File selection cancelled.');
   };
   api.chooseFile = (accept, maximum) => {
     if (api.pending) return false;
     const element = document.createElement('input');
     element.type = 'file'; element.accept = accept; element.style.display = 'none';
-    const request = {id: ++api.sequence, element, reading: false}; api.pending = request;
+    const request = {id: ++api.sequence, element, reading: false, source: 'chooser'}; api.pending = request;
+    const notify = (phase, detail = '', bytes = 0) =>
+      window.CyberSandUXFiles?.importTransport?.({request_id: request.id, phase, detail, bytes, source: request.source});
+    request.notify = notify;
     const finish = () => {
       if (api.pending !== request) return false;
       api.pending = null; element.remove();
       if (request.cancelOffer) request.cancelOffer();
       return true;
     };
-    const cancel = () => { if (finish()) api.failed('File selection cancelled.'); };
+    const fail = message => { if (finish()) { notify('failed', message); api.failed(message); } };
+    const cancel = () => { if (finish()) { notify('cancelled'); api.failed('File selection cancelled.'); } };
     const readSelected = async file => {
       if (api.pending !== request || request.reading) return;
-      if (!file) { if (finish()) api.failed('No file selected.'); return; }
-      if (file.size > maximum) { if (finish()) api.failed('Selected file exceeds the ' + maximum + ' byte limit.'); return; }
-      request.reading = true;
+      if (!file) { fail('No file selected.'); return; }
+      if (file.size > maximum) { fail('Selected file exceeds the ' + maximum + ' byte limit.'); return; }
+      request.reading = true; notify('reading', '', file.size);
       try {
         const bytes = await file.arrayBuffer();
         if (bytes.byteLength > maximum) throw new Error('Selected file exceeds the import limit.');
-        if (finish()) api.imported(file.name, bytes);
-      } catch (error) { if (finish()) api.failed('Could not read selected file: ' + String(error)); }
+        if (finish()) {
+          notify('delivered', '', bytes.byteLength);
+          api.imported(file.name, bytes);
+        }
+      } catch (error) { fail('Could not read selected file: ' + String(error)); }
+    };
+    const openChooser = () => {
+      if (api.pending !== request || request.reading) return;
+      if (request.cancelOffer) { request.cancelOffer(); request.cancelOffer = null; }
+      request.source = 'chooser'; notify('choosing');
+      try {
+        if (!element.isConnected) document.body.appendChild(element);
+        element.click();
+      } catch (error) { fail('Could not open the browser file chooser: ' + String(error)); }
     };
     element.addEventListener('cancel', cancel);
     element.addEventListener('change', () => readSelected(element.files && element.files[0]));
     // Optional browser UX LAB: a dropped file is only offered after the user
     // selects the ordinary application importer, then confirms that operation.
-    // The same owner fence and existing validators receive the original bytes.
+    // Choosing another file keeps this exact request and importer owner.
+    // Transport feedback does not validate bytes or acknowledge persistence.
+    notify('choosing');
     try {
-      const offered = window.CyberSandUXFiles?.offerForImport({accept, maximum, onFile: readSelected, onCancel: cancel});
-      if (offered) { request.cancelOffer = offered.cancel; return true; }
-    } catch (error) { if (finish()) api.failed('Could not prepare selected import: ' + String(error)); return true; }
-    document.body.appendChild(element); element.click(); return true;
+      const offered = window.CyberSandUXFiles?.offerForImport({accept, maximum,
+        onFile: file => { request.source = 'staged'; readSelected(file); },
+        onCancel: cancel, onChooseAnother: openChooser});
+      if (offered) { request.cancelOffer = offered.cancel; request.source = 'staged'; notify('confirming'); return true; }
+    } catch (error) { fail('Could not prepare selected import: ' + String(error)); return true; }
+    openChooser(); return true;
   };
   api.publish = (json) => {
     window.cybersand = JSON.parse(json);

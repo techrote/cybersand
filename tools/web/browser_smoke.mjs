@@ -364,7 +364,10 @@ try {
     await runPersistenceAdversarialScenarios({page,context,url,report,output,deadline,
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
-    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&item.expected_refusal!==true);
+    const isTeardown=item=>browserName==='firefox'&&item.phase==='intentional-reload'&&
+      item.text==='[JavaScript Error: "InvalidStateError: Navigated away from page"]';
+    report.navigation_teardown_messages=report.console.filter(isTeardown);
+    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&item.expected_refusal!==true&&!isTeardown(item));
     check('no-engine-browser-console-errors',errors.length===0,{errors});
     report.status='passed';
   }

@@ -3,7 +3,7 @@ title: Web UX file transport and recovery experiment
 status: Current
 document-kind: research
 scope: Opt-in file inbox, request receipts and observational recovery guidance; Draft/HOLD
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [README.md, ../../operations/web-threading.md]
 ---
 
@@ -39,6 +39,26 @@ bytes are discarded. With no staged file the ordinary chooser opens directly.
 A browser without native dialog support gets an explicit inbox refusal and
 retains the application's existing chooser.
 
+The 2 December continuation adds **Choose another file…** to the confirmation.
+It opens the ordinary picker for the same request, with the original importer's
+accept list and capacity. The unused staged file stays in the inbox. Explicit
+transport observations distinguish choosing, confirmation, reading, delivery,
+cancellation and failure. A non-modal **Cancel file transfer** control can retire
+an ordinary chooser's outstanding read; it is separate from persistent-save
+cancellation. A late completion or failure cannot replace a newer request's
+feedback. The matching request is also retired on `pagehide`; `pageshow` refreshes
+the existing recovery observation without reviving a staged file.
+
+Delivery means that original bytes were handed to the chosen application
+importer. It does not mean validation or adoption succeeded. Read/picker failure
+details remain in an expandable text disclosure. After delivery, a separate
+**Current application messages** disclosure copies the existing Workbench and
+Persistent areas observations, at most 1,000 characters each. It identifies them
+as current application messages that may describe another operation; it does
+not infer an import result from an extension, a message change or a native tick.
+Those messages are not included in the Files snapshot. No extra observation
+timer, native traversal, parser or storage writer is added.
+
 `CyberWebPlatform.download_bytes` reports a request after issuing the existing
 Godot download. JavaScriptBridge marshals the filename and bounded byte count as
 arguments; neither is interpolated into executable source. The message asks the
@@ -66,8 +86,10 @@ Dirty, busy or uncertain/recovery observations attach a `beforeunload` warning;
 an acknowledged observation removes it. The event reevaluates the latest copy
 and performs no saving. Browsers may omit warnings, especially on mobile
 termination or a crash. After reload, existing storage loading and validation
-decide which acknowledged checkpoint can reopen. Unpublished staging is never
-labelled as a save.
+decide which complete committed checkpoint can reopen. A completed transaction
+may survive even when its acknowledgement never reached the application; the
+last displayed acknowledgement can therefore precede the checkpoint recovered
+after reopening. Unpublished staging is never labelled as a save.
 
 Compatibility and threaded profiles remain independent. Guidance covers the
 same evaluator/origin/port, independent import copies and the existing Continue
@@ -331,6 +353,103 @@ per-state UX observations, native gate results and console classifications are
 recorded in that run's `recovery-review.json`. The previous section's physical,
 Threaded, pre-acknowledgement termination and power-loss limitations still
 apply. These results do not reconstruct any earlier lost receipt.
+
+## Continuation: owned transfers and pre-ACK reload (2026-12-02)
+
+This continuation starts from reconciled source
+`5dc90558a39c4514208609b3aa848cb004e33301`, following the previously qualified
+`4809c59c` application and `291b77ba` documentation checkpoint. The following
+local receipts identify a working-tree delta by individual source hashes; they
+do not establish a new exported application's runtime identity.
+
+The first expanded transport fixture passed **50/50 checks** separately in
+Chromium 141.0.7390.37 and Firefox 142.0.1, both Linux headless cloud browsers.
+It retains the original 36 checks and adds same-request alternate selection,
+ordinary-picker read cancellation, stale failure rejection, explicit read and
+post-read byte-bound failure, literal application-message text, and bounded
+semantic rendering. Synthetic persisted `pagehide`/`pageshow` events check
+cleanup and warning reattachment; they do not establish real browser bfcache
+entry or physical navigation behavior. The strict trusted-page reload prompt
+gate remains unchanged and passed in both browsers.
+
+An expanded **54-check** fixture then verified the new test-only ACK probe
+against the unchanged browser storage primitive. Its synthetic envelopes contain
+fixture strings and deliberately incomplete application metadata. They are never
+submitted to Godot or any native validator. The probe observes a real IndexedDB
+transaction completion, withholds one callback, independently reads the
+committed record in a readonly transaction, checks the exact envelope/payload
+hashes, and reloads before that callback is delivered. The reopened fixture
+retains the same committed bytes. This qualifies the instrumentation and browser
+storage boundary, not native checkpoint acceptance or native recovery.
+
+| Local receipt | Result | Original report SHA-256 |
+|---|---|---|
+| `files-chromium-02/report.json` | 54/54; 2.375 s; no page exceptions | `75c840eec88f0ac0f62a5cd0215a684a710abef82f85cab94fe152b19b07d0e2` |
+| `files-firefox-02/report.json` | 54/54; 5.369 s; no page exceptions | `51ef97041ad951ef477f4102722b244bb75b1a879d43ff383554217dc544d13b` |
+
+These receipts and their stdout/source-custody records are retained under
+`qualification/continuation-20261202/` outside the source repository. Their
+`execution.json` files record the base commit, dirty paths and source hashes
+before/after each run; the observed source bytes were unchanged during both
+runs. Earlier 50-check receipts remain alongside them without relabelling.
+
+The 54-check runs observed Files module
+`f9a9bfde667add578c5f07ae9b02d53632d75a2f186917dc5d2fd6f9fcdeb488`,
+platform bridge source
+`6016e47b33afded713791d2c4ea61fad0cff7feaab5db620ef1ea2e1ff51a2a5`,
+browser fixture
+`621f59dc661c1c6cfd5bb8cef38e7ba0ff1ad63168f211af2c84ffc25ba33786`,
+and ACK-probe/scenario source
+`8d316d4983ed1941188f537b53deaa75907ceb58a277040f80ebbcc6dde202d5`.
+The production storage primitive remains
+`2cb9e57a7312c13c7e70d82c8f79aa23b58511aeb4c0d2b7e391b6d632e352a9`.
+
+A subsequent review preserved the original callback receiver explicitly with
+`callback.call(this, ...)` in the test-only wrapper. The new forwarding regression
+and eight file/recovery contracts passed **9/9 Node tests**, retained in
+`files-node-02/`. A final review then added the callback's return value to that
+transparent forwarding contract (`return callback.call(this, ...)`) and asserted
+a distinct callback return sentinel. The unchanged production reply currently
+ignores that return; the test-only wrapper now preserves it nonetheless. The
+updated **9/9 Node** receipt is retained in `files-node-03/`. This later helper
+source needs the next exact-source hosted browser run; the earlier 54-check
+receipts are not reassigned to it.
+
+
+### Added exported-application qualification routes
+
+The existing `ux_app_scenario.mjs` staged-files section retains its original
+malformed-file refusal and valid authored-start adoption assertions. New checks
+separately observe readable original refusal text, a transport receipt, actual
+native generation adoption, and a mismatched staged PNG followed by the ordinary
+authored-start picker under the same request. The Files tab is selected through
+ordinary controls. Neither JSON routing nor the native importer is changed.
+
+The existing `persistence_adversarial_scenarios.mjs` route now includes a
+separately labelled pre-ACK reload phase. Its test-only wrapper lets preparation
+receipts through and holds one original completed-store callback only after
+`current.cypm` advances beyond the previous application revision. A separate
+readonly IndexedDB transaction records the actual committed manifest and all
+three area envelopes, including native-payload hashes. The route checks that the
+application still reports its previous acknowledged generation and busy state,
+then deliberately navigates into a fresh WASM VM. The original loader must reopen
+the complete committed checkpoint; all three native SHA-256/physical-hash/tick
+records must match, and the recovered owner must progress and save again.
+
+This phase never writes a database record, changes a validator, fabricates a
+success reply, or rewrites an identity. Browser database generation and
+application manifest revision are reported separately. Prompt delivery is
+recorded while the leave-warning ownership is asserted; prompt presence is not
+assumed in this native route. The separate browser fixture retains its strict
+real-dialog requirement. Deliberate navigation with a held receipt is not a
+process-kill, power-loss or physical-owner experiment.
+
+**At this implementation checkpoint, these new exported-application assertions
+are pending a fresh source-matched hosted campaign.** Earlier successful native
+campaigns above retain their original coverage. Threaded recovery, additional
+staged importer families and physical-device evaluation are not established by
+the local transport/probe fixtures.
+
 
 ## Disposition and selective adoption
 

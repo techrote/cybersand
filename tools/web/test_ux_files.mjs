@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fileAdmission, recoveryAdvice, MAX_STAGED_BYTES} from './ux_files.mjs';
+import {fileAdmission, recoveryAdvice, transferObservation, MAX_STAGED_BYTES} from './ux_files.mjs';
+import {installAcknowledgementProbe} from './persistence_adversarial_scenarios.mjs';
 const file = (name, size = 24, type = 'application/json') => ({name, size, type, arrayBuffer: async () => new ArrayBuffer(size)});
 const profile = delta => ({persistent_areas: {ready: true, durable_generation: 7, areas: {}, ...delta}});
 
@@ -52,4 +53,71 @@ test('storage eviction and no profile never imply a saved native world', () => {
     storage: {available: true, persisted: true}}}).code, 'session');
   assert.equal(recoveryAdvice({capabilities: {secure_context: true, indexed_db: true, web_locks: false}}).code, 'unavailable');
   assert.equal(recoveryAdvice(undefined).guard, false);
+});
+
+test('transport observations preserve request ownership through fallback and late completion', () => {
+  const first = transferObservation(null, {request_id: 1, phase: 'choosing'});
+  const staged = transferObservation(first, {request_id: 1, phase: 'confirming', source: 'staged'});
+  const fallback = transferObservation(staged, {request_id: 1, phase: 'choosing', source: 'chooser'});
+  assert.equal(fallback.request_id, first.request_id);
+  assert.equal(fallback.pending, true);
+  const reading = transferObservation(fallback, {request_id: 1, phase: 'reading', bytes: 12});
+  const cancelled = transferObservation(reading, {request_id: 1, phase: 'cancelled'});
+  assert.equal(cancelled.pending, false);
+  assert.equal(transferObservation(cancelled, {request_id: 1, phase: 'delivered', bytes: 12}), cancelled);
+  const replacement = transferObservation(cancelled, {request_id: 2, phase: 'choosing'});
+  assert.equal(transferObservation(replacement, {request_id: 1, phase: 'failed'}), replacement);
+  assert.equal(replacement.pending, true);
+});
+
+test('transport feedback cannot skip reading or manufacture validation success', () => {
+  const choosing = transferObservation(null, {request_id: 5, phase: 'choosing'});
+  assert.equal(transferObservation(choosing, {request_id: 5, phase: 'delivered'}), choosing);
+  assert.equal(transferObservation(choosing, {request_id: 5, phase: 'validated'}), choosing);
+  const reading = transferObservation(choosing, {request_id: 5, phase: 'reading', bytes: 32});
+  const delivered = transferObservation(reading, {request_id: 5, phase: 'delivered', bytes: 32,
+    filename: 'private.json', payload: 'not telemetry', detail: 'application data'});
+  assert.equal(delivered.phase, 'delivered');
+  assert.equal(delivered.pending, false);
+  assert.equal(delivered.bytes, 32);
+  for (const key of ['filename', 'payload', 'detail', 'validated', 'saved']) assert.equal(key in delivered, false);
+});
+
+test('invalid transport receipts do not replace the latest bounded observation', () => {
+  const choosing = transferObservation(null, {request_id: 3, phase: 'choosing'});
+  for (const event of [null, {request_id: -1, phase: 'choosing'}, {request_id: 4.5, phase: 'choosing'},
+    {request_id: 4, phase: 'reading'}, {request_id: Number.MAX_SAFE_INTEGER + 1, phase: 'choosing'}]) {
+    assert.equal(transferObservation(choosing, event), choosing);
+  }
+  const reading = transferObservation(choosing, {request_id: 3, phase: 'reading', bytes: MAX_STAGED_BYTES + 1});
+  assert.equal(reading.bytes, 0);
+  const failed = transferObservation(reading, {request_id: 3, phase: 'failed'});
+  assert.equal(transferObservation(failed, {request_id: 3, phase: 'reading'}), failed);
+  assert.equal(failed.pending, false);
+});
+
+test('unarmed ACK probe preserves original callback receiver, arguments and return values', () => {
+  const previous = globalThis.window;
+  let installed, observed, opened;
+  const bindResult = {}, openResult = {}, callbackResult = {}, receiver = {owner: 'original callback receiver'};
+  const api = {
+    bind(id, callback) { assert.equal(this, api); installed = callback; return bindResult; },
+    open(...args) { assert.equal(this, api); opened = args; return openResult; },
+  };
+  try {
+    globalThis.window = {CyberSandPersistent: api};
+    installAcknowledgementProbe();
+    assert.equal(api.bind('owner', function(...args) { observed = {receiver: this, args}; return callbackResult; }), bindResult);
+    assert.equal(api.open('owner', 4, 'fixture-key'), openResult);
+    assert.deepEqual(opened, ['owner', 4, 'fixture-key']);
+    const originalReply = '{"ok":true,"generation":7}';
+    assert.equal(installed.call(receiver, 4, originalReply), callbackResult);
+    assert.equal(observed.receiver, receiver);
+    assert.deepEqual(observed.args, [4, originalReply]);
+    assert.equal(window.__cyuxAckProbe.held, false);
+    assert.equal(window.__cyuxAckProbe.received, window.__cyuxAckProbe.forwarded);
+  } finally {
+    if (previous === undefined) delete globalThis.window;
+    else globalThis.window = previous;
+  }
 });
