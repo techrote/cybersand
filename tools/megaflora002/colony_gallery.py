@@ -160,7 +160,8 @@ def main() -> None:
     for slug, source in (("bracken", "fern-bracken"), ("bamboo", "bamboo-reed")):
         frames = []
         for tick in (0, 128, 512, 3072):
-            frame, _ = load_capture(args.successor, f"{source}-{'start' if tick == 0 else tick}")
+            frame = retain(args.successor, f"{source}-{'start' if tick == 0 else tick}",
+                           f"successor-{slug}-tick-{tick}", tick, manifest["input_key"])
             annotated = Image.new("RGB", (frame.width, frame.height + 30), (16, 20, 25))
             ImageDraw.Draw(annotated).text((8, 7), f"{source} | native tick {tick}",
                                           font=font(14), fill="white")
@@ -181,6 +182,9 @@ def main() -> None:
                   "contact_sheet_transform": "nearest-neighbor preview; all full native RGB frames retained separately",
                   "animations": "four actual captured stages with tick labels; GIF palette is a display derivative",
                   "lossless_compaction_receipts": receipt_records,
+                  "derived_artifacts": [{"file": name, "sha256": digest(args.output / name)}
+                    for name in ("native-colony-comparison.png", "native-new-colonies.png",
+                                 "native-bracken-growth.gif", "native-bamboo-growth.gif")],
                   "records": records}
     (args.output / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
     print(args.output / "native-colony-comparison.png")

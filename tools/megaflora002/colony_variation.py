@@ -22,7 +22,9 @@ def recipe(species: int) -> list[list[int]]:
                      [x + 94, 414, 2, 8, 1], [x - 94, 416, 188, 6, 3],
                      [x, 415, 1, 1, species], [x - 1, 415, 1, 1, 139]]
         elif species == 193:
-            rows += [[x - 80, 76, 160, 4, 7], [x - 16, 76, 33, 4, 56],
+            # Keep a real Wood ceiling above finite humus. Replacing the full
+            # beam thickness was a retained negative support fixture.
+            rows += [[x - 80, 74, 160, 6, 7], [x - 16, 76, 33, 4, 56],
                      [x, 80, 1, 1, species]]
         else:
             raise ValueError("unsupported diagnostic species")

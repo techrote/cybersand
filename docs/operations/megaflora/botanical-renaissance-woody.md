@@ -130,22 +130,24 @@ contacts remain. These are ordinary removable terrain cells, not an immunity
 flag. The excavation witness removes all remaining terrain and requires both
 the root system and aerial living tissue to retire, followed by sparse rest.
 
-The source-keyed union5 native suite passed 211 checks before the subsequent
-canopy-continuity correction. It retained an equal 4,096-tick growth window,
-then separately settled its Oak hazard control to actual zero-active rest at
-tick 7,529. Its recorded damage observations are deliberately distinct:
+The final source-keyed union8 native suite passes **271 checks**. It retains an
+equal 4,096-tick growth window, then separately settles its Oak hazard control
+to actual zero-active rest at tick **8,784**. That control has 18,799 live cells,
+including 9,773 foliage cells and 1,305 buried roots. Its damage observations
+are deliberately distinct:
 
 * Four finite crown Fire parcels killed the complete unprotected Oak, including
   its root reserve, by tick 1,024. The predecessor's root-survival expectation
   failed and that failure remains recorded.
-* Forty-eight finite Acid parcels removed thousands of foliage cells while
-  preserving all 1,305 buried roots and the original anchor. The damaged world
+* Forty-eight finite Acid parcels reduced foliage from 9,773 to 6,318 cells
+  while preserving all 1,305 buried roots and the original anchor. The damaged world
   returned to zero-active rest. A fixed spill is qualified against erosion
   beyond its contact footprint, not an arbitrary percentage of a much larger
   crown. The earlier unchanged 50-percent assertion failure is retained.
 * A separately named reserve-isolation experiment places a four-cell Wall
   firebreak **before ignition**. Its fire and no-fire arms receive the same
-  destructive cut, and finish with identical living reserves. This demonstrates
+  destructive cut, and finish with identical living reserves: 1,398 living
+  cells, 1,305 roots, and 44,949 stored credits. This demonstrates
   the barrier's effect; it does not make unprotected trees fireproof.
 * A full transverse sever invalidates the detached living crown. Removing that
   blocker and supplying a finite NanoFeed parcel allows surviving tissue to
@@ -155,6 +157,22 @@ tick 7,529. Its recorded damage observations are deliberately distinct:
 The current implementation provides cellular cutting, parent-edge invalidation,
 native hazard response, and local regrowth. It does not implement physical tree
 felling, uprooting rigid bodies, branch fracture bodies, or Rapier acceptance.
+
+Earlier development outcomes remain part of the evidence. The union3 unchanged
+Acid assertion required more than 50 percent foliage loss and failed after a
+48-parcel spill removed 6,438 of 14,510 foliage cells. The current assertion
+requires erosion beyond four times the directly authored contact footprint,
+strict root and anchor survival, and final sparse rest. The union5 suite's 211
+checks preceded the final canopy continuity correction; its results are not
+substituted for the union8 run.
+
+The original [Acid percentage failure](images/megaflora002-woody/history/failed-acid-percentage.txt),
+[unprotected Fire failure](images/megaflora002-woody/history/failed-unprotected-fire.txt),
+and [rejected crowded woodland](images/megaflora002-woody/history/rejected-crowded-woodland.png)
+are retained with their historical provenance. The union3 diagnostic harness
+was relinked against a frozen core, but its modified source was not separately
+retained; those failure witnesses therefore do not claim a complete historical
+harness rebuild manifest.
 
 ## Authored woodland starts
 
@@ -169,6 +187,152 @@ fast understory occupied the woody establishment space and the trees stopped
 small. The revised starts place large seeds on finite 36–44-cell soil hummocks
 and lower vegetation at bed edges. This is habitat authoring, not a runtime
 exception that allows trees to overwrite competitors.
+
+The final four authored recipes were exported again after capture; all exported
+rectangle streams match the captured starts byte-for-byte. Bounds, rectangle
+limits, single-cell living edits, initial native species totals, final tick,
+and four-worker configuration are checked by `woody_landscapes.py`. The
+[landscape provenance](images/megaflora002-woody/landscapes/landscape-provenance.json)
+retains the exact rectangles, native census, source manifest, frame hashes, and
+current provider hash.
+
+| Actual authored landscape | Seeds | Final tick | Living botanical cells | Final active blocks / visited cells |
+| --- | ---: | ---: | ---: | ---: |
+| [Ancient Redwood Forest](images/megaflora002-woody/landscapes/redwood-forest/tick-32768.png) | 28 | 32,768 | 356,869 | 0 / 0 |
+| [Giant Tree Sanctuary](images/megaflora002-woody/landscapes/tree-sanctuary/tick-32768.png) | 7 | 32,768 | 121,750 | 0 / 0 |
+| [Temperate Woodland](images/megaflora002-woody/landscapes/temperate-woodland/tick-16384.png) | 15 | 16,384 | 105,624 | 0 / 0 |
+| [Tropical Megaforest](images/megaflora002-woody/landscapes/tropical-megaforest/tick-16384.png) | 36 | 16,384 | 238,129 | 0 / 0 |
+
+These captures use the ordinary published recipes and four native workers.
+The Sanctuary is the strongest monumental demonstration: both Redwoods develop
+full-height crowns above dense lower vegetation. Temperate Woodland combines
+three individually different Oaks, a Willow, a Conifer, and edge understory.
+The Forest and Tropical scenes expose a limitation as well as scale: several
+tall trees retain thin, poorly funded upper leaders when neighboring growth
+changes their local development and transport paths. Those actual results are
+retained, not replaced with manually filled canopies.
+
+All four recipes use finite dry beds; this lane does not present them as aquatic
+scenarios. Their native water census remains zero. Wetland and submerged
+demonstrations belong to the separate landscape botany qualification.
+
+### Actual setup validation and authored persistence
+
+The ordinary Workbench route exposed a real boundary error after the initial
+recipe-domain checks: the legacy setup `material` and `brush` fields do not use
+the botanical descriptor's full catalogue selection and zero-radius brush.
+The provider now keeps legacy setup values at `material=2`, `brush=2`, while
+its descriptors keep the selected botanical material and `brush=0`. The fix
+changes no authored rectangle or native morphology.
+
+`test_megaflora002_woody_starts_native.gd` uses the actual `CyberDemoBridge`
+70-word default liquid policy and passes **42 checks**. Every woody start
+passes real `Setup.validate`, writes through ordinary `Setup.write_named`,
+reopens through `Setup.read_named`, and compares equal to the authored start.
+Negative controls require invalid legacy zero brushes and botanical IDs in
+legacy selected-material fields to be rejected. Temporary saves use fresh
+process-specific names and the test removes only files it created.
+
+The [actual authoring log](images/megaflora002-woody/woody-authoring-native.txt)
+and [source receipt](images/megaflora002-woody/woody-authoring-provenance.json)
+retain this local Godot 4.7.2 development check. It is separate from the pinned
+hosted engine and graphical delivery gates.
+
+This is authored-start persistence. It does not serialize evolved cellular
+state or resolve the separate Wave Flow live-continuation limitation.
+
+## Measured morphology atlas
+
+These are observed native results from the final union8 core, not promised
+dimensions for every seed. Each specimen starts from one seed and a finite
+Packed Earth bed, runs for 32,768 semantic ticks with one worker, and has no
+added resource emitter. The established six use the predecessor's 256×768
+fixture with seed `(128,640)`; the new four use a 512×1024 fixture with seed
+`(256,880)`. The different fixture widths and soil depths are explicit, so the
+new four are not presented as equal-resource predecessors.
+
+| Family | Living cells | Aerial height | Occupied width | Bole width at 12 cells above seed | Foliage cells |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Broad Oak | 18,799 | 249 | 214 | 21 | 9,773 |
+| Spire Tree | 38,161 | 553 | 184 | 15 | 22,218 |
+| Blue Conifer | 12,963 | 197 | 119 | 19 | 7,104 |
+| Drywood Tree | 4,324 | 132 | 118 | 15 | 502 |
+| Mangrove Tree | 24,003 | 187 | 192 | 25 | 10,082 |
+| Lattice Tree | 14,988 | 215 | 154 | 7 | 8,046 |
+| Giant Redwood | 58,323 | 744 | 190 | 31 | 31,692 |
+| Banyan Tree | 36,214 | 210 | 244 | 9 | 15,671 |
+| Weeping Willow | 17,950 | 146 | 169 | 9 | 9,278 |
+| Umbrella Acacia | 10,659 | 141 | 165 | 15 | 3,409 |
+
+Every one of these ten final captures reports **zero active blocks and zero
+visited cells on its final tick**. Computational rest does not imply that every
+developmental front completed: Spire retains 167 unfunded leaf fronts, Redwood
+21, Banyan 17, Acacia 15, Mangrove 8, and Conifer 6. Their finite, local four-port
+transport graphs can strand a developmental opportunity while other tissue
+holds credit. The scheduler correctly stops repeatedly trying those unchanged
+fronts. The scope of the claim is inexpensive undisturbed rest, not globally
+optimal nutrient routing.
+
+The [established-family atlas](images/megaflora002-woody/woody-established-atlas.png)
+and [new-family atlas](images/megaflora002-woody/woody-new-family-atlas.png) preserve
+full native frames at a common scale within each sheet. The
+[root cross-sections](images/megaflora002-woody/woody-root-cross-sections.png)
+show actual collars, root fans, and Banyan prop contacts.
+
+### Equal-window predecessor comparison
+
+The [comparison sheet](images/megaflora002-woody/woody-predecessor-comparison.png)
+uses identical 256×768 authored habitats, seed coordinates, finite resources,
+one-worker execution, and 4,096-tick windows. Its predecessor authority is
+`19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d`. The successor is still actively
+growing in five of six panels; that is visibly different from the mature atlas.
+
+| Family | Predecessor living cells | Successor living cells | Predecessor aerial height | Successor aerial height |
+| --- | ---: | ---: | ---: | ---: |
+| Broad Oak | 3,697 | 11,223 | 114 | 231 |
+| Spire Tree | 3,459 | 12,663 | 521 | 539 |
+| Blue Conifer | 3,671 | 10,948 | 169 | 196 |
+| Drywood Tree | 402 | 4,324 | 73 | 132 |
+| Mangrove Tree | 3,786 | 22,246 | 69 | 183 |
+| Lattice Tree | 1,217 | 10,962 | 193 | 215 |
+
+This is a morphology and investment comparison. More tissue requires more
+active construction work, and the capture campaigns were run concurrently.
+Their cumulative times do not establish a speed improvement. Use the principal
+mission's separate active-growth and mature-rest performance evidence.
+
+### Individual variation and visual limits
+
+The [Oak variation gallery](images/megaflora002-woody/woody-individual-variation.png)
+uses the same 384×768 finite habitat and 16,384-tick window, changing only seed
+x from 168 to 192 to 223. The three specimens reach respectively 217, 256, and
+248 cells in aerial height, with 18,716, 20,149, and 21,047 living cells. All
+three rest at zero active blocks and zero visited cells. Their occupied aerial
+coordinates remain different after translating each back to its seed origin;
+the provenance records the normalized hashes and checks each occupancy count
+against the native organ census. This demonstrates different actual shapes,
+not merely different positions or color samples. It does not replace the
+mission's exact replay and worker-configuration determinism tests.
+
+The [canopy refinement sheet](images/megaflora002-woody/woody-canopy-refinement.png)
+retains union6 beside the selected successor at identical crop bounds and
+nearest-neighbor magnification. Banyan lobes overlap more fully, and Willow
+curtains have more continuous foliage. The retained
+[earlier development atlas](images/megaflora002-woody/woody-development-union6.png)
+records the previous result instead of replacing its history.
+
+The resulting trees are substantially larger and heavier, but visible limits
+remain. Primary branches still exhibit repeated cellular spacing, the Willow
+crown remains conspicuously forked, and some mixed-habitat Spires leave a thin
+upper leader because local transport cannot fund all upper foliage. Lattice
+geometry is intentionally regular. These limitations are visible in the
+unretouched native captures and should guide future morphology work.
+
+Woody branches and prop shafts require vacant space; they do not replace Water
+or receive a special hydrological exception. A Mangrove seed therefore needs
+an exposed soil contact and a usable air/soil route for establishment. A flooded
+start can legitimately block it. None of the woody evidence claims invented
+water, swimming root growth, or changed fluid authority.
 
 ## Reproduction and evidence scope
 
@@ -185,9 +349,43 @@ quantiles mix active growth and rest and are not substitutes for the principal
 mission's separately measured active and mature performance windows. The
 inherited Material Renaissance sparse-rest threshold remains unchanged.
 
+For example, from the repository root:
+
+```sh
+python3 tools/megaflora002/build.py --target native/bench/megaflora002_woody.cpp --target native/tests/test_megaflora_woody.cpp --target native/bench/megaflora_gallery.cpp
+build/megaflora002-objects/test_megaflora_woody build/woody-qualification 4096
+build/megaflora002-objects/megaflora002_woody build/woody-giants 32768 512 1024 880 186,187,188,189 0 1
+build/megaflora002-objects/megaflora_gallery docs/operations/megaflora/images/megaflora002-woody/landscapes/tree-sanctuary/authored.rects 32768 build/woody-sanctuary 4
+```
+
+These commands rebuild the checked-out implementation. Compare its emitted
+input key with the receipt before calling it a reproduction of the recorded
+union8 result. Captures at a fixed tick show actual finite growth; an unfinished
+crown is not completed by the renderer.
+
 The development folder retains union3 and union5 comparison receipts, including
 the rejected V-shaped crowns, the later curved crown silhouettes, actual severe
 fire mortality, and the exact-parent nutrient trace that motivated canopy
 continuity. Final gallery images and current-law qualification are recorded
 with their own source checkpoint rather than retroactively relabeling those
 intermediate experiments.
+
+The current core input key is
+`08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139`.
+The [image provenance](images/megaflora002-woody/woody-image-provenance.json)
+embeds the native source and executable manifests, decoded-pixel hashes,
+full-resolution source images, scene dimensions, ticks, and final census.
+The [native qualification log](images/megaflora002-woody/woody-qualification.txt)
+records all 271 checks. The pure planner suite additionally passes 3,962,939
+checks in optimized and AddressSanitizer/UndefinedBehaviorSanitizer builds;
+the sanitizer run disables leak detection and does not claim a leak check.
+
+[Redwood growth](images/megaflora002-woody/giant-redwood-growth.gif) and
+[Banyan growth](images/megaflora002-woody/banyan-tree-growth.gif) are sequences
+of actual native stages at ticks 0, 128, 512, 2,048, 4,096, 8,192, and 32,768.
+Their retained PNG frames preserve exact RGB pixels; GIF palette conversion is
+explicitly a presentation derivative. Displayed milestones have unequal native
+tick intervals; animation durations do not represent measured execution time.
+These native images are not presented as
+application screenshots. Workbench graphical operation and hosted Windows
+compilation are qualified separately by the principal mission.

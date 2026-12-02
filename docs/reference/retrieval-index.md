@@ -4,11 +4,20 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-02
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Botanical Renaissance — MEGAFLORA-002
+
+| Question | Current route |
+| --- | --- |
+| Which giant trees, understory colonies and exotic organisms are available, and what actually grew? | [Expedition](../operations/megaflora/botanical-renaissance-mission.md), [unified 31-species morphology and scale atlas](../operations/megaflora/botanical-renaissance-atlas.md), [woody development](../operations/megaflora/botanical-renaissance-woody.md), [landscape botany](../operations/megaflora/botanical-renaissance-colonies.md), [fungal and exotic morphology](../operations/megaflora/botanical-renaissance-fungi.md) |
+| How do finite nutrients, local structural dependencies and dormant tissue fit in eight bytes per cell? | [Shared developmental state and scope](../operations/megaflora/botanical-renaissance-mission.md#implementation) |
+| How do I open the botanical habitats and distinguish authored starts, live continuation and physical Windows acceptance? | [Owner evaluation](../operations/megaflora/botanical-renaissance-owner.md), including wide-canvas limits and the unresolved Wave Flow continuation boundary |
+
 
 ## Material Renaissance — Draft/HOLD
 

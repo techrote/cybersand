@@ -28,6 +28,7 @@ def main() -> None:
         ap.add_argument("--" + name, type=Path, required=True)
     ap.add_argument("--kind", choices=("habitats", "variants"), default="habitats")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--only", help="capture one named diagnostic or habitat without changing its recipe")
     args = ap.parse_args()
     manifest = json.loads(args.inputs.read_text())
     if digest(args.gallery) != manifest["binary_sha256"]:
@@ -40,6 +41,10 @@ def main() -> None:
               "source_input_key": manifest["input_key"], "binary_sha256": manifest["binary_sha256"],
               "timing_scope": "concurrent development run; not controlled performance qualification", "cases": []}
     cases = HABITATS if args.kind == "habitats" else VARIANTS
+    if args.only:
+        cases = [case for case in cases if case[0] == args.only]
+        if not cases:
+            raise SystemExit("unknown capture identity: " + args.only)
     for slug, scene, ticks in cases:
         out = args.output / slug
         out.mkdir(parents=True, exist_ok=True)

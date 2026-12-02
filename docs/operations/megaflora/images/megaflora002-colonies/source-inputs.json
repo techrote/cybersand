@@ -1,5 +1,5 @@
 {
-  "input_key": "130afe91014bbce023ddd3051116fab9fd9445d6774fe8de2eb37f142b1677c6",
+  "input_key": "08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139",
   "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
   "flags": [
     "-std=c++20",
@@ -39,9 +39,9 @@
     "native/include/cybersand/material_capabilities.hpp": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
     "native/include/cybersand/material_rules.hpp": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
     "native/include/cybersand/megaflora.hpp": "65da81bcdba60cdbf0228b8c6836b4b31d0ec7edad913ecb35f1cde5833c5f0d",
-    "native/include/cybersand/megaflora_colonies.hpp": "39e2c8c85ad8fec64c89417c86fedf912be5f364f6ec7727371299dd923ac94e",
-    "native/include/cybersand/megaflora_fungal.hpp": "06858cab0d7d7baaa5473c15c281e9339b3c7f4539bd15b301ca55b36a460146",
-    "native/include/cybersand/megaflora_woody.hpp": "decfb24211352cc22b596e70b5fca9b08e2cb5ee31945b53ccdd99d965350938",
+    "native/include/cybersand/megaflora_colonies.hpp": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+    "native/include/cybersand/megaflora_fungal.hpp": "09f088b458762dbf3e54d7d46d057809af275973e506b6a6d14f4c9ed93556a5",
+    "native/include/cybersand/megaflora_woody.hpp": "e1caccd738a6d1fce7dd646164d4222bbd249d8d0a46fc7e3ec2aabbf6575085",
     "native/include/cybersand/paint_fill_planner.hpp": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1",
     "native/include/cybersand/persistent_area_continuation.hpp": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043",
     "native/include/cybersand/physics_diagnostics.hpp": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4",
@@ -111,6 +111,6 @@
   "dirty": true,
   "scope": "development execution; not clean-source release qualification",
   "target": "native/tests/test_megaflora_colonies.cpp",
-  "target_sha256": "988593839548fb13a2085e0a083acb8621022a5e57552a72b84808dce4fbc8d9",
-  "binary_sha256": "ba9fe787f8f4109611f97d3e85c82909b69983d9bafffba21cf64f7dd5a4ab8c"
+  "target_sha256": "072190f5da839bca7d8e986ca85e44e5996115cdfa2a89a0e3c96ae9598ed136",
+  "binary_sha256": "a1f1778c4056b8d3a1ad0b65642beb028ebe63a83673f251813cb97d82145a2e"
 }

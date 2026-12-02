@@ -39,6 +39,9 @@ def main():
     ap.add_argument('--ticks', type=int, default=32768)
     ap.add_argument('--suite-ticks', type=int, default=4096)
     ap.add_argument('--older', type=Path)
+    ap.add_argument('--variation-root', type=Path)
+    ap.add_argument('--variation-ticks', type=int, default=16384)
+    ap.add_argument('--development-root', type=Path)
     args = ap.parse_args(); args.output.mkdir(parents=True, exist_ok=True)
     pm = json.loads(args.probe_manifest.read_text()); sm = json.loads(args.suite_manifest.read_text())
     for binary, manifest in ((args.probe, pm), (args.suite_binary, sm)):
@@ -48,6 +51,18 @@ def main():
     receipt = {'kind':'actual native World captures; not application screenshots',
         'predecessor_commit':BASELINE, 'candidate_input_key':pm['input_key'],
         'probe_manifest':pm, 'suite_manifest':sm, 'captures':[], 'figures':[]}
+    receipt['timing_scope']='Capture jobs may run concurrently. Cumulative timings are not active/rest acceptance benchmarks.'
+    for folder,title in ((args.suite,'qualification'),(args.specimens,'established'),(args.giants,'new-families')):
+        logfile=folder.with_suffix('.log')
+        if not logfile.exists(): continue
+        (args.output/('woody-'+title+'.txt')).write_bytes(logfile.read_bytes())
+        if title!='qualification':
+            rows=[]
+            for line in logfile.read_text().splitlines():
+                if line.startswith('MEGAFLORA002_WOODY '):
+                    row=json.loads(line.partition(' ')[2])
+                    if row['tick']==args.ticks: rows.append(row)
+            receipt.setdefault('final_native_census',[]).extend(rows)
     def retain(folder, stem, output, tick, authority):
         source=existing(folder,stem); im=Image.open(source).convert('RGB')
         out=args.output/(output+'.png'); im.save(out,optimize=True)
@@ -72,8 +87,21 @@ def main():
             comparison.paste(im,(x+side*256,y+46))
     comparison.save(args.output/'woody-predecessor-comparison.png',optimize=True)
     receipt['figures'].append({'image':'woody-predecessor-comparison.png',
-        'conditions':'same original256x768 authored fixture, seed128,640, finite soil, one worker, equal growth ticks',
+        'conditions':'same original 256x768 authored fixture, seed 128,640, finite soil, one worker, equal growth ticks',
         'transform':'full native frames with labels; no resizing'})
+    damage=Image.new('RGB',(768,806),BACKGROUND); dd=ImageDraw.Draw(damage)
+    for i,(stem,title,tick) in enumerate((
+        ('broad-oak-mature-hazard-base','Actually resting control',None),
+        ('broad-oak-crown-fire-tick1024','4 Fire parcels / +1024 ticks',1024),
+        ('broad-oak-acid-spill-tick1024','48 Acid parcels / +1024 ticks',1024))):
+        im=retain(args.suite,stem,stem,tick,pm['input_key'])
+        label(dd,(i*256+6,10),title,13); damage.paste(im,(i*256,36))
+    damage.save(args.output/'woody-hazard-comparison.png',optimize=True)
+    receipt['figures'].append({'image':'woody-hazard-comparison.png',
+        'scope':'same mature native state restored into finite fire/acid arms; unprotected fire mortality retained'})
+    for stem in ('broad-oak-severed','broad-oak-regrowth',
+                 'broad-oak-isolated-reserve-control-tick1024','broad-oak-isolated-reserve-fire-tick1024'):
+        retain(args.suite,stem,stem,None,pm['input_key'])
     for materials,folder,extent,output,title in (
         (range(167,173),args.specimens,(256,768),'woody-established-atlas.png','Established woody families'),
         (range(186,190),args.giants,(512,1024),'woody-new-family-atlas.png','New woody families')):
@@ -100,7 +128,8 @@ def main():
         name,slug=SPECIES[material]; frames=[]; sources=[]
         for tick in sorted({0,128,512,2048,4096,8192,args.ticks}):
             source=existing(args.giants,f'{material}-tick{tick}')
-            im=Image.open(source).convert('RGB'); frame=Image.new('RGB',(512,1056),BACKGROUND)
+            im=retain(args.giants,f'{material}-tick{tick}',f'{slug}-stage-{tick}',tick,pm['input_key'])
+            frame=Image.new('RGB',(512,1056),BACKGROUND)
             label(ImageDraw.Draw(frame),(8,7),f'{name} / actual native tick {tick}',16)
             frame.paste(im,(0,32)); frames.append(frame)
             sources.append({'tick':tick,'source':source.name,'sha256':sha(source)})
@@ -128,6 +157,65 @@ def main():
             Image.open(older_sheet).save(args.output/'woody-development-union6.png')
             receipt['figures'].append({'image':'woody-development-union6.png',
                 'source_sha256':sha(older_sheet),'transform':'preserved earlier labelled native development sheet'})
+    if args.variation_root:
+        variants=[]; sheet=Image.new('RGB',(1152,844),BACKGROUND); draw=ImageDraw.Draw(sheet)
+        label(draw,(10,8),'Broad Oak | identical finite habitats | different seed locations',19)
+        for i,position in enumerate(('left','center','right')):
+            folder=args.variation_root/('variation-'+position)
+            log=folder.with_suffix('.log')
+            rows=[json.loads(line.partition(' ')[2]) for line in log.read_text().splitlines()
+                  if line.startswith('MEGAFLORA002_WOODY ')]
+            row=next(r for r in rows if r['tick']==args.variation_ticks)
+            assert row['width']==384 and row['height']==768 and row['id']==167
+            im=retain(folder,f'167-tick{args.variation_ticks}',f'broad-oak-variation-{position}',
+                      args.variation_ticks,pm['input_key'])
+            background=im.getpixel((2,2)); pixels=im.load(); points=[]
+            for y in range(1,row['ground']+1):
+                for x in range(1,im.width-1):
+                    if pixels[x,y]!=background: points.append((x-row['seed_x'],y-row['ground']))
+            assert len(points)==row['cells']-row['roles'][1], 'aerial mask disagrees with native census'
+            row['translated_aerial_occupancy_sha256']=hashlib.sha256(json.dumps(points).encode()).hexdigest()
+            row['translated_aerial_cells']=len(points); variants.append(row)
+            label(draw,(i*384+8,36),f'Seed x={row["seed_x"]} / {row["aerial_height"]} cells tall / {row["cells"]} tissue',14)
+            label(draw,(i*384+8,56),f'{args.variation_ticks} ticks / active {row["active_blocks"]} / visited {row["visited_last"]}',13)
+            sheet.paste(im,(i*384,76))
+            (args.output/f'woody-variation-{position}.txt').write_bytes(log.read_bytes())
+        assert len({r['translated_aerial_occupancy_sha256'] for r in variants})==3
+        sheet.save(args.output/'woody-individual-variation.png',optimize=True)
+        receipt['variation']={'conditions':'384x768; same finite bed; ground 640; one worker; only seed x differs',
+            'normalization':'aerial occupied coordinates translated by seed x and ground; exact native aerial census checked',
+            'claim':'distinct translated aerial occupancy, beyond position or color differences',
+            'specimens':variants}
+        receipt['figures'].append({'image':'woody-individual-variation.png',
+            'transform':'full native frames at identical scale, labels only'})
+    if args.development_root:
+        root=args.development_root; history=args.output/'history'; history.mkdir(exist_ok=True)
+        history_receipt={'scope':'retained development failures and rejected habitat; not current qualification',
+            'files':[],'core_manifest':json.loads((root/'union3/probe.inputs.json').read_text()),
+            'harness_limit':'Union3 diagnostic harnesses were relinked against the frozen core; exact historical harness source was not separately retained.'}
+        for relative,name in (
+            ('union3/test-hazard-arms.log','failed-acid-percentage.txt'),
+            ('union3/test-fixtures2.log','failed-unprotected-fire.txt'),
+            ('temperate-iteration1.log','rejected-crowded-woodland.txt')):
+            source=root/relative; target=history/name; target.write_bytes(source.read_bytes())
+            history_receipt['files'].append({'source':str(source),'file':name,'sha256':sha(target)})
+        for folder,stem,name in (
+            ('union3/hazard-arms','broad-oak-control-tick1024','union3-control'),
+            ('union3/hazard-arms','broad-oak-acid-spill-tick1024','union3-acid-48-parcels'),
+            ('union3/hazard-arms','broad-oak-crown-fire-tick1024','union3-unprotected-fire'),
+            ('temperate-iteration1','tick-4096','rejected-crowded-woodland')):
+            source=existing(root/folder,stem); im=Image.open(source).convert('RGB')
+            target=history/(name+'.png'); im.save(target,optimize=True)
+            assert Image.open(target).convert('RGB').tobytes()==im.tobytes()
+            history_receipt['files'].append({'source':str(source),'file':target.name,
+                'sha256':sha(target),'rgb_sha256':hashlib.sha256(im.tobytes()).hexdigest()})
+        target=history/'development-provenance.json'
+        target.write_text(json.dumps(history_receipt,indent=2)+'\n')
+        receipt['historical_evidence']={'file':'history/development-provenance.json','sha256':sha(target)}
+        target=args.output/'woody-planner-sanitized.txt'
+        target.write_bytes((root/'planner-dense-sanitized.log').read_bytes())
+        receipt['planner_sanitizer_log']={'file':target.name,'sha256':sha(target),
+            'scope':'pure planner AddressSanitizer/UndefinedBehaviorSanitizer run; leak detection disabled'}
     for path in sorted(args.output.iterdir()):
         if path.suffix in ('.png','.gif'): receipt.setdefault('outputs',{})[path.name]=sha(path)
     (args.output/'woody-image-provenance.json').write_text(json.dumps(receipt,indent=2)+'\n')

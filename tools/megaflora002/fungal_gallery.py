@@ -65,6 +65,7 @@ def main() -> None:
         'fixture':{'world':[512,512],'seed':[256,429],
             'finite_soil':[1,430,510,40],'seed_method':'World::set; native initial state',
             'ticks':args.ticks,'worker_threads':1,'contact_sheet_crop':list(crop)},
+        'assembler_sha256':sha(Path(__file__)),
         'captures':[],'outputs':{}}
     gallery=Image.new('RGB',(5*512,2*panel_height),(15,19,27));draw=ImageDraw.Draw(gallery)
     comparison=Image.new('RGB',(2*1024,3*panel_height),(15,19,27));compare_draw=ImageDraw.Draw(comparison)
@@ -82,12 +83,15 @@ def main() -> None:
                 baseline_path,baseline_record=source_capture(args.baseline,f'fungal-{mid}-tick{args.ticks}')
                 with Image.open(baseline_path) as baseline:
                     baseline.load();assert baseline.size==(512,512)
+                    baseline_output=args.output/f'fungal-{mid}-predecessor-tick{args.ticks}.png'
+                    baseline.save(baseline_output)
                     pair=i;x=(pair%2)*1024;y=(pair//2)*panel_height
                     comparison.paste(baseline.crop(crop),(x,y+32))
                     comparison.paste(source.crop(crop),(x+512,y+32))
                     compare_draw.text((x+10,y+10),f'{name} | MEGAFLORA-001 | {args.ticks} ticks',fill=(235,235,240))
                     compare_draw.text((x+522,y+10),f'{name} | MEGAFLORA-002 | {args.ticks} ticks',fill=(235,235,240))
                     entry['baseline_input']=baseline_record
+                    entry['baseline_output']=baseline_output.name
             receipt['captures'].append(entry)
     mature=Image.new('RGB',(5*512,2*panel_height),(15,19,27));mature_draw=ImageDraw.Draw(mature)
     mature_count=0
@@ -132,6 +136,45 @@ def main() -> None:
             output=args.output/(path.stem+'.png');source.save(output)
             receipt.setdefault('controlled_witnesses',[]).append({**record,
                 'output':output.name,'size':list(source.size)})
+    # Detail views are exact nearest-neighbor crops of retained native frames.
+    # Full uncropped pixels remain beside every derivative.
+    if mature_count==len(SPECIES):
+        details=Image.new('RGB',(1536,1152),(15,19,27));detail_draw=ImageDraw.Draw(details)
+        detail_sources=[]
+        for index,mid in enumerate((182,183,184,185,196,197)):
+            name=f'fungal-{mid}-native-tick{args.mature_ticks}.png'
+            with Image.open(args.output/name) as source:
+                rectangle=(128,174,384,446)
+                enlarged=source.crop(rectangle).resize((512,544),Image.Resampling.NEAREST)
+                x=index%3*512;y=index//3*576
+                details.paste(enlarged,(x,y+32))
+                detail_draw.text((x+10,y+10),f'{SPECIES[mid]} | native pixels at 2x | {args.mature_ticks} ticks',fill='white')
+                detail_sources.append({'image':name,'crop':list(rectangle),'scale':2})
+        details.save(args.output/'fungal-anatomy-closeups.png')
+        receipt.setdefault('derivatives',[]).append({'output':'fungal-anatomy-closeups.png',
+            'sampling':'nearest-neighbor; labels outside image','sources':detail_sources})
+    host_names=['shelf-deadwood-left-tick4096.png','shelf-deadwood-right-tick4096.png']
+    if all((args.output/name).is_file() for name in host_names):
+        hosts=Image.new('RGB',(768,544),(15,19,27));host_draw=ImageDraw.Draw(hosts)
+        for index,name in enumerate(host_names):
+            with Image.open(args.output/name) as source:
+                hosts.paste(source.crop((208,260,330,430)).resize((366,510),Image.Resampling.NEAREST),(index*384+9,32))
+            host_draw.text((index*384+9,10),f'Shelf on {"left" if index==0 else "right"} host | native 3x | 4096 ticks',fill='white')
+        hosts.save(args.output/'fungal-deadwood-colonies.png')
+        receipt.setdefault('derivatives',[]).append({'output':'fungal-deadwood-colonies.png',
+            'sampling':'nearest-neighbor; labels outside image','sources':host_names,'crop':[208,260,330,430],'scale':3})
+    damage_names=['fungal-tower-before-severing-tick4096.png','fungal-tower-severed.png','fungal-tower-refed.png']
+    if all((args.output/name).is_file() for name in damage_names):
+        damage=Image.new('RGB',(1536,544),(15,19,27));damage_draw=ImageDraw.Draw(damage)
+        labels=['Mature Tower | tick 4096','768 ticks after severing | depleted dependent remains',
+            '256 ticks after finite feed + local clearance | local regrowth']
+        for index,(name,label) in enumerate(zip(damage_names,labels)):
+            with Image.open(args.output/name) as source:damage.paste(source,(index*512,32))
+            damage_draw.text((index*512+8,10),label,fill='white')
+        damage.save(args.output/'fungal-damage-and-local-regrowth.png')
+        receipt.setdefault('derivatives',[]).append({'output':'fungal-damage-and-local-regrowth.png',
+            'sampling':'native 1x; labels outside image','sources':damage_names,
+            'phase_ticks':[4096,768,256],'absolute_ticks':[4096,4864,5120]})
     for path in sorted(args.output.iterdir()):
         if path.suffix in ('.png','.gif'):receipt['outputs'][path.name]=sha(path)
     (args.output/'fungal-image-provenance.json').write_text(json.dumps(receipt,indent=2)+'\n')

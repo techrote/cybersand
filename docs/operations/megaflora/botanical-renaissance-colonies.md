@@ -132,11 +132,16 @@ further visual pass on bamboo fans and vine canopy orientation. Final-source
 qualification and final captures must identify their own source; the initial
 results are not substituted for them.
 
-The updated recipe-only Godot 4.7.2 run passes 2,279 checks. That run uses the
-local source-built extension without the earlier import error, but the test itself
-asserts recipe behavior only. It does not claim application graphics. The
-principal mission owns source-matched extension, hosted Windows and full
-graphical qualification.
+The final Godot 4.7.2 recipe and setup-admission run passes **2,292 checks** with
+the real `CyberDemoBridge` default liquid policy and `Setup.validate()` for all
+four starts. The [validation receipt](images/megaflora002-colonies/workbench-setup-validation.json)
+records the provider, test and local extension hashes. A discovered admission
+failure required normalizing the legacy setup envelope to material 2 and brush
+2; the scene descriptors still select their botanical material and one-cell
+brush. All four normalized rectangle streams remain byte-identical to the
+captured landscapes. This checks actual native-policy admission and recipe
+behavior, without claiming application graphics. The principal mission owns
+source-matched extension, hosted Windows and full graphical qualification.
 
 A second development snapshot, native input key
 `cd53a8ec16ad13e7c9894029ce7126c4e4d29fbad539e7418a3e207a9c2ab3c4`,
@@ -152,9 +157,9 @@ clean-source final qualification.
 
 Visual review also identifies remaining weaknesses in that second snapshot:
 wall vines are still narrow, and an epiphyte given only two food cells reaches
-46 cells of hanging height. The next experiment supplies a bounded root
-holdfast in actual finite humus and reduces allocation into completed leaves.
-Its results must be measured before claiming larger hanging gardens.
+46 cells of hanging height. Those observations led to a bounded root holdfast in actual finite humus,
+smaller resource packets for completed leaves, and a longer finite Stem cadence.
+The following ledger reports the resulting qualified hanging garden.
 
 ## Native evidence ledger
 
@@ -169,8 +174,8 @@ and PNG hashes, source key, dimensions and durations. These are native
 `World::copy_rgba` projections; the principal Workbench gallery is a separate
 application-graphics gate.
 
-The retained union6 source key is
-`130afe91014bbce023ddd3051116fab9fd9445d6774fe8de2eb37f142b1677c6`. Its complete native colony suite passes **158 checks**.
+The retained final development source key is
+`08b37ec1a5de606252455526256fc2051bd16cd957aee48f0918363409a33139`. Its complete native colony suite passes **158 checks**.
 The suite preserves finite accounting, exact Water quantity, dry-germination
 and filled-pool refusal, maintained-cut dependency loss, and paid recovery
 with retained roots versus an equal-food erased-root control. The new fern
@@ -190,21 +195,107 @@ state, replay supported native state, and settle to zero visits.
 | Fern Bracken | 512×512 | 3,072 | 11,001 | 509×73 | Zero visits in 256-tick rest window. |
 | Bamboo Reed | 512×512 | 3,072 | 18,616 | 506×221 | Same. |
 | Water Lily | 512×512 | 2,048 | 244 | 84×6 | Exact Water 650,250. |
-| Hanging Epiphyte / bare Wood and finite food | 512×512 | 2,048 | 458 | 38×52 | Host unchanged; maintained cut kills its dependent lower drape. |
-| Hanging Epiphyte / finite humus | 512×512 | 3,072 | 2,229 | 50×132 | Zero visits in 256-tick rest window; 98 paid holdfast cells. |
+| Hanging Epiphyte / bare Wood and finite food | 512×512 | 2,048 | 444 | 40×58 | Host unchanged; maintained cut kills its dependent lower drape. |
+| Hanging Epiphyte / finite humus | 512×512 | 3,072 | 2,774 | 50×262 | Zero visits in 256-tick rest window; 98 paid holdfast cells. |
 
 These dimensions describe the declared fixtures, including native daughter
 shoots, and are not guaranteed universal species dimensions. Substrate extent,
 competing seeds and packet path length materially change the result. Dense
 climbing canopies require a longer maturation window than a first tall stem.
 
-The source now contains a further bounded long-curtain experiment: epiphyte
-Stem phases alternate two paid substeps per developmental unit and request
-eight-credit axial packets. It does not add state or fuel. Its final native
-result must supersede the union6 rows above only after the new build passes.
+The qualified long-curtain development uses two paid Stem substeps per finite
+developmental unit and eight-credit axial packets. The phase bit records the
+substep; it adds neither state storage nor fuel. The real humus fixture now
+produces 2,184 foliage cells and 262 cells of hanging extent. Its strengthened
+regression requires at least 2,048 living cells, 1,000 leaf cells, 192–400 cells
+of height, finite nutrient potential and zero visits in the measured rest window.
 
 Authored-start save/reopen preserves the seed recipe. Native state continuation
 is a separate tested contract, and these checks do not establish exact live
 continuation with Wave Flow enabled. Likewise, zero visits in these measured
 botanical rest fixtures do not resolve the inherited wider Material Renaissance
 94.31% sparse-rest result or change its 95% acceptance threshold.
+
+## Final landscape and variation captures
+
+The [landscape overview](images/megaflora002-colonies/habitats/overview.png)
+arranges four complete native frames. Each original 2048×1024 frame, authored
+rectangle recipe, exact source manifest, capture log and pixel hash is retained
+beside the [landscape ledger](images/megaflora002-colonies/habitats/ledger.json).
+These captures use the same final native input key as the specimen ledger above.
+
+| Authored landscape | Duration | Living cells | Last native visits / active blocks | Visits in final quarter | Water quantity, start = finish |
+|---|---:|---:|---:|---:|---:|
+| Prehistoric understory | 16,384 ticks | 119,403 | 37,002 / 86 | 150,335,541 | 0 |
+| Overgrown cloister | 8,192 ticks | 113,656 | 0 / 0 | 0 | 0 |
+| Wetland mosaic | 8,192 ticks | 67,370 | 0 / 0 | 0 | 10,745,190 |
+| Shoreline kelp laboratory | 8,192 ticks | 26,480 | 52,341 / 63 | 113,409,722 | 45,424,680 |
+
+All four runs observed four workers. The understory is still active at the end
+of this window and is **not maturity-qualified by that capture**. The shoreline
+contains active finite fluid streams; its activity is not a botanical rest
+measurement. The cloister and wetland are quiet across their entire final
+quarter. Capture timings are explicitly marked concurrent development results;
+they do not replace the principal controlled performance comparison.
+
+The [variation contact sheet](images/megaflora002-colonies/variation/overview.png)
+shows four seed locations per species under equal finite habitat and food
+conditions. Full 1024×512 frames and normalized recipes are retained with the
+[variation ledger](images/megaflora002-colonies/variation/ledger.json). Crops and
+nearest-neighbor magnification are declared in the contact-sheet metadata.
+
+| Equal-resource variation world | Duration | Living cells | Last visits / active blocks | Final-quarter visits |
+|---|---:|---:|---:|---:|
+| Four Fern Bracken starts | 4,096 ticks | 15,283 | 0 / 0 | 0 |
+| Four Bamboo Reed starts | 4,096 ticks | 26,272 | 0 / 0 | 0 |
+| Four Water Lily starts | 4,096 ticks | 835 | 0 / 0 | 0 |
+| Four Hanging Epiphyte starts | 8,192 ticks | 14,449 | 0 / 0 | 0 |
+
+The Lily world retains exactly 1,150,560 Water units. These are one-worker
+visual experiments; the separate native suite provides worker comparison and
+continuation assertions.
+
+A [rejected epiphyte authoring control](images/megaflora002-colonies/variation-negative/ledger.json)
+is also retained. Its humus pocket replaced the entire thickness of its Wood
+beam. That world finished with 180 holdfast cells and 7,535 total living cells.
+Retaining a two-cell Wood ceiling, with unchanged finite humus and no added
+food, produced 524 holdfast cells and 14,449 living cells. This demonstrates why
+structural support around the root pocket matters. The four Workbench habitats
+already retain supporting Wood above their pockets; their frozen recipes were
+not changed by this diagnostic correction.
+
+## Reproduction and use
+
+Use the ordinary Development Workbench Materials Lab scene selector for the
+four named starts. Their selected material and one-cell brush are already set.
+For a fresh hand-painted terrestrial experiment, provide a finite soil bed,
+paint a seed immediately above it, and allow native ticks. Fern and bamboo
+colonies need room for lateral roots and daughter shoots. Plant a vine beside
+real support. Place an epiphyte below a supported lintel with a small real humus
+pocket, or beside living woody structural tissue with finite food. Lily and
+floating fern seeds belong on an actual free Water surface.
+
+Treat the first 1,024 ticks as an early view for larger colonies. Bracken,
+bamboo and the measured humus drape reach their declared specimen windows at
+3,072 ticks; a long wall vine fills its upper canopy by the separately measured
+8,192-tick window. Finite substrate, competing seeds and root-path geometry can
+change those outcomes. Increasing a displayed tick counter does not create
+nutrients or overcome a blocked water-admission neighborhood.
+
+The capture helpers use Python 3 and Pillow plus the real native gallery binary:
+
+```sh
+python3 tools/megaflora002/colony_variation.py build/colony-variation-starts
+python3 tools/megaflora002/capture_colony_landscapes.py \
+  --gallery build/megaflora002-objects/megaflora_gallery \
+  --inputs build/megaflora002-objects/megaflora_gallery.inputs.json \
+  --recipes build/colony-variation-starts --kind variants \
+  --output build/colony-variation-captures --workers 1
+```
+
+`colony_gallery.py` accepts original PPM captures or verified PNG replacements.
+For consolidated sources, pass `--compaction-receipt` with the lossless receipt.
+A PNG must match both the recorded PNG hash and RGB pixel hash; the resulting
+provenance preserves the original PPM hash and names its actual source format.
+An altered pixel receipt is refused. No environment-specific output path is
+required by the helper.
