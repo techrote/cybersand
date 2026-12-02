@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
           curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
           python - <<'PYENGINE'
           import json, os, sys
@@ -143,6 +143,20 @@ jobs:
             --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
             --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
             --include godot/tools/gentek_reciprocal.exe
+      - name: Preserve original Windows acquisition failure diagnostics
+        if: failure() && steps.lfs.outcome == 'failure'
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:GITHUB_WORKSPACE 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
+          $record = @{ path = $target; exists = (Test-Path -LiteralPath $target); lfs = (& git lfs version) }
+          $file = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+          if ($file) { $record.file = @{ length = $file.Length; attributes = "$($file.Attributes)"; link = $file.LinkType } }
+          try { $record.directory_acl = (Get-Acl -LiteralPath (Split-Path $target)).Sddl } catch { $record.acl_error = "$($_.Exception.Message)" }
+          try {
+            $record.protection_events = @(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Operational'; StartTime=(Get-Date).AddHours(-1)} -ErrorAction Stop |
+              Where-Object { $_.Message -like '*cybersand*' } | Select-Object TimeCreated, Id, Message)
+          } catch { $record.protection_query_error = "$($_.Exception.Message)" }
+          $record | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 build/rapier-production-app/lfs/windows-diagnostics.json
       - name: Fetch exact original backend and native archives
         id: candidates
         env:

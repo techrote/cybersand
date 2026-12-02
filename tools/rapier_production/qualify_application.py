@@ -145,7 +145,10 @@ def main():
             initial = inventory(project); report['project_sha256'] = initial; save()
             base = [str(godot), '--audio-driver', 'Dummy', '--path', str(project)]
             base += ['--rendering-method','gl_compatibility','--resolution','1920x1080'] if args.graphical else ['--headless']
-            imported = execute('import', base + ['--editor', '--quit'])
+            # Import is preparation, matching the portable owner launcher. The
+            # requested application cases still use the actual display renderer.
+            imported = execute('import', [str(godot), '--headless', '--audio-driver', 'Dummy',
+                                         '--path', str(project), '--editor', '--quit'])
             admission.require(imported['status'] == 'pass', 'Tracked application project did not import')
             for label, script, marker, owned in plan:
                 command = base + ['--script', 'res://tests/' + script]
