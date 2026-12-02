@@ -49,6 +49,7 @@ class GalleryEvidenceTests(unittest.TestCase):
         self.source = "b" * 40
         self.identity = {
             "native_sha256": "a" * 64, "engine_sha256": "c" * 64,
+            "launcher_sha256": "f" * 64,
             "rapier_sha256": "d" * 64, "atmosphere_test_sha256": "e" * 64,
             "source_files_sha256": {"res://" + path: hashlib.sha256(path.encode()).hexdigest()
                                     for path in subject.DESTRUCTION_SOURCES},
@@ -142,6 +143,92 @@ class GalleryEvidenceTests(unittest.TestCase):
         receipt = {"name": "synthetic-image", "width": 1280, "height": 720, "sampled_colors": 32,
                    "sha256": subject.sha(path)}
         return path, receipt
+
+    def windows_executables(self):
+        launcher = self.directory / subject.WINDOWS_CONSOLE_LAUNCHER
+        engine = self.directory / subject.WINDOWS_ENGINE_PAYLOAD
+        launcher.write_bytes(b"synthetic official-name console forwarder")
+        engine.write_bytes(b"synthetic distinct executed Godot payload")
+        return launcher, engine
+
+    def test_linux_invocation_and_executed_engine_are_the_same_file(self):
+        engine = self.directory / "Godot_v4.7-stable_linux.x86_64"
+        engine.write_bytes(b"synthetic direct Linux engine")
+        identity = subject.executable_identities(engine, platform="posix")
+        self.assertEqual(identity["launcher_path"], identity["engine_path"])
+        self.assertEqual(identity["launcher_sha256"], identity["engine_sha256"])
+        self.assertEqual(identity["engine_sha256"], subject.sha(engine))
+
+    def test_pinned_windows_console_binds_both_distinct_executables(self):
+        launcher, engine = self.windows_executables()
+        identity = subject.executable_identities(launcher, platform="nt")
+        self.assertEqual(identity["launcher_path"], str(launcher))
+        self.assertEqual(identity["engine_path"], str(engine))
+        self.assertEqual(identity["launcher_sha256"], subject.sha(launcher))
+        self.assertEqual(identity["engine_sha256"], subject.sha(engine))
+        self.assertNotEqual(identity["launcher_sha256"], identity["engine_sha256"])
+        direct = subject.executable_identities(engine, platform="nt")
+        self.assertEqual(direct["launcher_sha256"], direct["engine_sha256"])
+        self.assertEqual(direct["engine_sha256"], identity["engine_sha256"])
+
+    def test_windows_launcher_and_engine_must_both_be_regular_files(self):
+        launcher, engine = self.windows_executables()
+        for path in (launcher, engine):
+            saved = path.read_bytes()
+            path.unlink()
+            with self.subTest(path=path.name, replacement="missing"), self.assertRaisesRegex(ValueError, "regular file"):
+                subject.executable_identities(launcher, platform="nt")
+            path.mkdir()
+            with self.subTest(path=path.name, replacement="directory"), self.assertRaisesRegex(ValueError, "regular file"):
+                subject.executable_identities(launcher, platform="nt")
+            path.rmdir()
+            path.write_bytes(saved)
+
+    def test_unknown_windows_console_name_cannot_invent_an_engine_pair(self):
+        launcher = self.directory / "Unqualified_console.exe"
+        launcher.write_bytes(b"unknown launcher")
+        launcher.with_name("Unqualified.exe").write_bytes(b"unknown payload")
+        with self.assertRaisesRegex(ValueError, "pinned executable contract"):
+            subject.executable_identities(launcher, platform="nt")
+
+    def test_either_windows_executable_mutation_changes_the_full_identity_fence(self):
+        launcher, engine = self.windows_executables()
+        project = self.directory / "project"
+        paths = {*subject.DESTRUCTION_SOURCES, *subject.WATER_SOURCES,
+                 "tests/pixelflyers/" + subject.ATMOSPHERE_SUITE,
+                 "addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+                 "addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"}
+        for name in paths:
+            path = project / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(name.encode())
+        before = subject.identities(launcher, project, platform="nt")
+        for path, changed_key, retained_key in ((launcher, "launcher_sha256", "engine_sha256"),
+                                               (engine, "engine_sha256", "launcher_sha256")):
+            saved = path.read_bytes()
+            path.write_bytes(saved + b" mutation")
+            after = subject.identities(launcher, project, platform="nt")
+            with self.subTest(path=path.name):
+                self.assertNotEqual(after, before)
+                self.assertNotEqual(after[changed_key], before[changed_key])
+                self.assertEqual(after[retained_key], before[retained_key])
+                self.assertEqual(after["source_files_sha256"], before["source_files_sha256"])
+                self.assertEqual(after["native_sha256"], before["native_sha256"])
+            path.write_bytes(saved)
+        self.assertEqual(subject.identities(launcher, project, platform="nt"), before)
+
+    def test_all_producers_must_report_executed_engine_not_console_launcher(self):
+        receipt = self.atmosphere()
+        self.assertEqual(len(self.verify_atmosphere(receipt)), 3)
+        receipt["engine_sha256"] = self.identity["launcher_sha256"]
+        with self.assertRaises(ValueError):
+            self.verify_atmosphere(receipt)
+        for make, verify in ((self.destruction, subject.destruction_receipt), (self.water, subject.water_receipt)):
+            receipt, terminal = make()
+            self.assertEqual(len(verify(receipt, terminal, self.identity, self.source)), 2)
+            receipt["rendered_captures"][0]["engine_binary_sha256"] = self.identity["launcher_sha256"]
+            with self.subTest(producer=make.__name__), self.assertRaises(ValueError):
+                verify(receipt, terminal, self.identity, self.source)
 
     def test_valid_png_decodes_actual_sampled_colours(self):
         path, receipt = self.image(png())

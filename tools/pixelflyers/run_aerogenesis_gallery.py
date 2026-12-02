@@ -22,6 +22,8 @@ from world_art_capture_support import inspect_png
 ATMOSPHERE_SUITE = "test_aerogenesis_atmosphere_rendered.gd"
 DESTRUCTION_SUITE = "test_airframe_coupled_destruction.gd"
 WATER_SUITE = "test_aerogenesis_water_rendered.gd"
+WINDOWS_CONSOLE_LAUNCHER = "Godot_v4.7-stable_win64_console.exe"
+WINDOWS_ENGINE_PAYLOAD = "Godot_v4.7-stable_win64.exe"
 ATMOSPHERE_SPECIMENS = {
     "skyline-cloud-bank": ("skyline", "pxf_kestrel", [8192, 1024]),
     "thermal-frontier-glide": ("thermal_frontier", "pxf_zephyr", [8192, 1024]),
@@ -69,11 +71,33 @@ def inventory(rows, key: str, names, label: str) -> dict:
     return {row[key]: row for row in rows}
 
 
-def identities(godot: Path, project: Path) -> dict:
-    native_name = "cybersand_native.windows.x86_64.dll" if os.name == "nt" else "libcybersand_native.linux.x86_64.so"
-    rapier_name = "libgodot_rapier." + ("windows.x86_64-pc-windows-msvc.dll" if os.name == "nt" else "linux.x86_64-unknown-linux-gnu.so")
+def executable_identities(godot: Path, *, platform: str | None = None) -> dict:
+    """Bind the invoked launcher and the executable reported by the actual engine.
+
+    The pinned official Windows console executable forwards to its sibling GUI
+    payload. Godot's OS.get_executable_path() identifies that payload. Both files
+    remain in the before/after identity fence; arbitrary console-name rewrites
+    are not an accepted substitute for this pinned package contract.
+    """
+    platform = os.name if platform is None else platform
+    launcher = godot.resolve()
+    need(launcher.is_file(), "Godot invocation launcher is not a regular file")
+    engine = launcher
+    if platform == "nt" and launcher.name.casefold().endswith("_console.exe"):
+        need(launcher.name.casefold() == WINDOWS_CONSOLE_LAUNCHER.casefold(),
+             "Windows console launcher differs from the pinned executable contract")
+        engine = launcher.with_name(WINDOWS_ENGINE_PAYLOAD)
+    need(engine.is_file(), "Godot executed-engine payload is not a regular file")
+    return {"launcher_path": str(launcher), "launcher_sha256": sha(launcher),
+            "engine_path": str(engine), "engine_sha256": sha(engine)}
+
+
+def identities(godot: Path, project: Path, *, platform: str | None = None) -> dict:
+    platform = os.name if platform is None else platform
+    native_name = "cybersand_native.windows.x86_64.dll" if platform == "nt" else "libcybersand_native.linux.x86_64.so"
+    rapier_name = "libgodot_rapier." + ("windows.x86_64-pc-windows-msvc.dll" if platform == "nt" else "linux.x86_64-unknown-linux-gnu.so")
     return {
-        "engine_sha256": sha(godot),
+        **executable_identities(godot, platform=platform),
         "native_sha256": sha(project / "addons/cybersand_native/bin" / native_name),
         "rapier_sha256": sha(project / "addons/godot-rapier2d/bin" / rapier_name),
         "atmosphere_test_sha256": sha(project / "tests/pixelflyers" / ATMOSPHERE_SUITE),
@@ -369,6 +393,7 @@ def run(args: argparse.Namespace) -> dict:
             raise
     result = {"schema": "aerogenesis-gallery-qualification-v1", "passed": True,
               "source_commit": source, "native_sha256": identity["native_sha256"], "engine_sha256": identity["engine_sha256"],
+              "launcher_sha256": identity["launcher_sha256"],
               "runtime_source_identities": identity,
               "cases": receipts, "scope": "Actual additional application frames; original eight-frame and focused live UI gates remain required. Owner physical Windows acceptance is HOLD."}
     (args.output / "verified.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
