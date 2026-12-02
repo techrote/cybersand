@@ -68,6 +68,50 @@ func await_prediction(token: int) -> Dictionary:
 	return {"ok":false,"error":"private native prefetch watchdog","status":"failed"}
 
 
+func freeze_after_owner_drain(operation_id: String, expected_generation: int) -> Dictionary:
+	# Freeze may legitimately yield to already admitted authoring. Preserve one
+	# operation/generation and one complete deadline; only explicit retryable
+	# admission refusals permit another attempt. Once admitted, poll that token.
+	var command := {"kind":"freeze","operation_id":operation_id,
+		"expected_generation":expected_generation}
+	var started := Time.get_ticks_msec()
+	var deadline := started+30000
+	var attempts := 0
+	var token := 0
+	var refusal_count := 0
+	var refusals: Array[Dictionary] = []
+	var reply: Dictionary = {}
+	var complete := false
+	while Time.get_ticks_msec()<deadline:
+		if token==0:
+			attempts += 1
+			reply = worker.persistent_request(command)
+			if not reply.get("ok",false):
+				refusal_count += 1
+				if refusals.size()<32: refusals.append(reply.duplicate(true))
+				if not reply.get("retryable",false):
+					complete = true
+					break
+				await frame()
+				continue
+			token = int(reply.get("token",0))
+			if token<=0:
+				reply = {"ok":false,"error":"admitted freeze omitted its owner token","admission":reply}
+				complete = true
+				break
+		reply = worker.persistent_poll(token)
+		if reply.get("status","")!="pending":
+			complete = true
+			break
+		await frame()
+	if not complete:
+		reply = {"ok":false,"status":"failed","error":"independent freeze admission/completion watchdog",
+			"token":token,"last_receipt":reply}
+	return {"command":command,"attempts":attempts,"token":token,"receipt":reply,
+		"refusal_count":refusal_count,"refusal_samples":refusals,
+		"elapsed_ms":Time.get_ticks_msec()-started,"allowance_ms":30000}
+
+
 func initialize_ledger(receipt: Dictionary) -> bool:
 	var manifest := {"session_id":"1".repeat(32),"compatibility":"concurrency:"+"2".repeat(64),
 		"revision":1,"active_area":"a","clock":Clock.fresh(),"areas":{}}
@@ -194,8 +238,22 @@ func run() -> void:
 		check(not worker.persistent_prefetch_request(request_c).get("ok",true),"one speculative owner bounds full reconstructions")
 		if reversal==1:
 			lease = "b".repeat(32)
-			var frozen := await request("freeze",lease,{"expected_generation":int(worker.paint_state().generation)})
-			if not check(frozen.get("ok",false),"explicit transition acquires owner during private preparation"): finish(); return
+			var generation := int(worker.paint_state().generation)
+			var stale := await freeze_after_owner_drain(lease,generation-1)
+			stale["phase"] = "stale-freeze-refusal"
+			events.append(stale)
+			print("RAMCACHE_PREFETCH_FREEZE ",JSON.stringify(stale))
+			if not check(not stale.receipt.get("ok",true) and not stale.receipt.get("retryable",true)
+				and stale.attempts==1 and stale.token==0
+				and "Stale World generation" in str(stale.receipt.get("error","")),
+				"stale freeze refuses once without retry or owner acquisition: "+str(stale)): finish(); return
+			var freeze_observation := await freeze_after_owner_drain(lease,generation)
+			freeze_observation.merge({"phase":"explicit-freeze-attempt",
+				"painting":worker.paint_state(),"private":worker.persistent_prefetch_poll(token)})
+			events.append(freeze_observation)
+			print("RAMCACHE_PREFETCH_FREEZE ",JSON.stringify(freeze_observation))
+			if not check(freeze_observation.receipt.get("ok",false),
+				"explicit transition acquires owner during private preparation: "+str(freeze_observation)): finish(); return
 		check(worker.persistent_prefetch_cancel(token),"reversal cancels exact outstanding private token")
 		var cancelled := await await_prediction(token)
 		check(cancelled.get("ok",false) and cancelled.get("status","")=="cancelled","cancelled private World joins and retires without adoption")
