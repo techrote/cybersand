@@ -468,7 +468,14 @@ std::vector<std::uint8_t> TerrainLab::save_state() const {
     return bytes;
 }
 bool TerrainLab::restore_state(std::span<const std::uint8_t> bytes, std::string& error) {
-    const auto refuse = [&](const char* why) { error = why; return false; };
+    const auto refuse = [&](const char* why) {
+        // Construct then swap: no overlapping string replacement is needed.
+        // GCC 13 otherwise emits _M_replace_cold (GLIBCXX_3.4.31), beyond
+        // the pinned portable Linux runtime floor (GLIBCXX_3.4.30).
+        std::string message(why);
+        error.swap(message);
+        return false;
+    };
     if (!ready()) return refuse("World is unavailable or was reset");
     constexpr std::size_t record_size = 50;
     if (bytes.size() < 48 || bytes.size() > 48 + kHistoryCapacity * record_size)
