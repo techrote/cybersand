@@ -2484,6 +2484,84 @@ void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
     }
 }
 
+void m4_reabsorption_scratch_cannot_change_later_material_displacement() {
+    // Reabsorption shares destination scratch with displacement. A refused
+    // partial plan, cancelled plan and completed return/re-promotion must all
+    // leave the same next transaction as the original full-clear implementation.
+    for (const int disposition:{0,1,2}) {
+        WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+        std::array<std::unique_ptr<World>,2> worlds;
+        std::array<std::unique_ptr<Coordinator>,2> coordinators;
+        for (std::size_t index=0;index<coordinators.size();++index) {
+            worlds[index]=std::make_unique<World>(wc);
+            auto& world=*worlds[index];
+            world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+            world.set_simulation_region(RectI64{0,0,128,96});world.configure_transient_obstacles({0,0,128,96},true);
+            (void)world.tick();
+            coordinators[index]=std::make_unique<Coordinator>(world,small_config());
+            auto& c=*coordinators[index];
+            make_supported(c);erase_support(c);
+            const auto promotion=discover(c);CHECK(promotion.outcome==Outcome::Accepted);
+            if (promotion.outcome!=Outcome::Accepted) return;
+            CHECK(activate(c,promotion.shard));
+            const auto* shard=c.registry().find(promotion.shard);
+            const auto pose=c.m4_owner_readback().bodies[0].pose;
+            const ShardEditRequest request{promotion.shard,c.next_transaction(),pose.body_generation,
+                shard->geometry().revision,pose.pose_serial,shard->material_revision(),0,
+                shard->schedule(0).incarnation,shard->payload(0)};
+            if (disposition==0) {
+                // The final cell refuses only after eight preceding real
+                // destinations were inspected and marked by native authoring.
+                const std::array<World::TransientCompositionCell,1> obstacle{{{32,32,1}}};
+                CHECK(c.set_immutable_occupancy(obstacle).outcome==Outcome::Accepted);
+            }
+            const auto digest=shard->payload_digest();
+            const auto prepared=c.act_on_shard(request,ShardAction::Reabsorb);
+            CHECK(prepared.outcome==(disposition ? Outcome::Accepted : Outcome::DestinationUnavailable));
+            if (disposition==1) CHECK(c.cancel(prepared.transaction).outcome==Outcome::Cancelled);
+            else if (disposition==0) CHECK(c.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+            else {
+                for (const auto kind:{AckKind::ReabsorptionFrozen,AckKind::ReabsorptionComplete}) {
+                    const auto view=c.snapshot(false).reabsorption;
+                    const Acknowledgement ack{view.shard,view.transaction,view.body_generation,view.payload_digest,
+                        view.geometry_revision,view.mask_digest,view.shape_digest,kind,
+                        kind==AckKind::ReabsorptionComplete ? view.terrain : std::span<const TerrainReceipt>{}};
+                    CHECK(c.acknowledge(ack).outcome==Outcome::Accepted);
+                }
+                CHECK(c.registry().find(promotion.shard)==nullptr && c.m4_owner_readback().active_count==0);
+                CHECK(world_population(c,Material::Wood)==9 && owned_population(c,Material::Wood)==9);
+                check_population_balance(c);
+                const auto again=discover(c);CHECK(again.outcome==Outcome::Accepted);
+                if (again.outcome!=Outcome::Accepted) return;
+                CHECK(again.shard!=promotion.shard && activate(c,again.shard));
+                shard=c.registry().find(again.shard);
+            }
+            CHECK(!c.paused() && shard->payload_digest()==digest && shard->counts().total()==9);
+            CHECK(world_population(c,Material::Wood)==0);
+            for (int y=30;y<33;++y)
+                CHECK(c.edit(33,y,{Material::Sand,static_cast<std::uint16_t>(y),91,-471}).outcome==Outcome::Accepted);
+            if (index==1) CoordinatorTestAccess::force_dense_overlap_scratch(c);
+            auto next=next_poses(c);next[0].x+=1;
+            CHECK(c.accept_motion(next).outcome==Outcome::Accepted);
+            CHECK(c.metrics().relocated_sand_cells==3);
+            CHECK(world_population(c,Material::Sand)==3 && owned_population(c,Material::Wood)==9);
+            check_population_balance(c);
+        }
+        bool same=true;
+        for (int y=0;y<96;++y) for (int x=0;x<128;++x)
+            same=same && coordinators[0]->inspect_world(x,y)==coordinators[1]->inspect_world(x,y)
+                && worlds[0]->transient_obstacle_at(x,y)==worlds[1]->transient_obstacle_at(x,y);
+        CHECK(same);
+        CHECK(coordinators[0]->metrics().relocation_probes==coordinators[1]->metrics().relocation_probes);
+        for (int y=30;y<33;++y)
+            CHECK(coordinators[0]->inspect_world(30,y)==(Payload{Material::Sand,static_cast<std::uint16_t>(y),91,-471}));
+        std::printf("M4_REABSORPTION_SCRATCH {\"disposition\":%d,\"same_native_world\":%s,\"sparse_probes\":%llu,\"dense_probes\":%llu}\n",
+            disposition,same ? "true" : "false",
+            static_cast<unsigned long long>(coordinators[0]->metrics().relocation_probes),
+            static_cast<unsigned long long>(coordinators[1]->metrics().relocation_probes));
+    }
+}
+
 void m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory() {
     WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
     World owner(wc);
@@ -4012,6 +4090,7 @@ int main() {
     m4_world_batch_is_witnessed_deduplicated_and_owner_protected();
     small_low_inertia_fragment_accepts_bounded_actual_segment();
     m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans();
+    m4_reabsorption_scratch_cannot_change_later_material_displacement();
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();
     m4_dense_refusal_boundary_is_repeatable_and_conservative();

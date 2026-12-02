@@ -929,6 +929,9 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
     if (shard->material_revision()>UINT64_MAX-count || shard->topology_revision()>UINT64_MAX-count)
         return Outcome::GenerationExhausted;
     pending_->cells.clear();pending_->terrain.clear();pending_->fragment_fences.clear();
+    // Authoring shares this scratch but does not append sparse touched indices.
+    // Fence the next reset before any marks or early refusal can escape here.
+    reserved_destinations_dense_=true;
     std::fill(reserved_destinations_.begin(),reserved_destinations_.end(),std::uint8_t{0});
     const auto own_id=static_cast<std::uint16_t>(kFirstMutableBodyId+(physical-bodies_.data()));
     for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
