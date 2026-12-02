@@ -2317,7 +2317,7 @@ void Coordinator::begin_acid_tick() {
     journal.end_acid_tick();
     if (!std::any_of(bodies_.begin(),bodies_.end(),[](const auto& b){return b.has_body;})) return;
     if (world_->quantity_ledger().material_cells[static_cast<std::uint8_t>(Material::Acid)]==0) return;
-    journal.begin_acid_tick(world_->completed_tick_index()+1);
+    journal.begin_acid_tick(world_->completed_tick_index()+1,attached_ ? kFirstMutableBodyId : 1U);
 }
 
 void Coordinator::advance_acid() {
@@ -2341,13 +2341,16 @@ void Coordinator::advance_acid() {
         if (source.material!=Material::Acid || world_->transient_obstacle_at(x,y)) continue;
         const auto offset=chemistry::kNeighbours[candidate-1U];
         const auto tx=x+offset.x,ty=y+offset.y;
-        if (!resident(tx,ty) || !world_->transient_obstacle_at(tx,ty) || immutable_occupied(tx,ty) ||
+        if (!resident(tx,ty)) continue;
+        const auto mask_id=world_->transient_obstacle_at(tx,ty);
+        if (!journal.acid_mask_candidate(mask_id,tick) || immutable_occupied(tx,ty) ||
             world_->stored_material(tx,ty)!=Material::Empty) continue;
         // The conservative collision raster can cover multiple rotated cells.
         // Corrosion admits only one exact structural cell at the sampled centre,
         // never cargo, immutable GCR, true Wall or an ambiguous overlap.
         Shard* target=nullptr;std::size_t cell=0;bool ambiguous=false;
-        for (const auto& b:bodies_) {
+        for (std::size_t slot=0;slot<bodies_.size();++slot) {
+            const auto& b=bodies_[slot];
             auto* shard=registry_.find(b.shard);
             if (!shard || !b.has_body || b.geometry_pending || !shard->chemistry_allowed() ||
                 shard->geometry().revision!=shard->applied_physics_revision()) continue;
@@ -2358,7 +2361,8 @@ void Coordinator::advance_acid() {
             const auto at=static_cast<std::size_t>(std::floor(local.y))*bounds.width+
                 static_cast<std::size_t>(std::floor(local.x));
             if (!shard->occupied(at)) continue;
-            if (target || !shard->structural(at)) {ambiguous=true;break;}
+            const auto expected_id=(attached_ ? kFirstMutableBodyId : 1U)+slot;
+            if (target || !shard->structural(at) || mask_id!=expected_id) {ambiguous=true;break;}
             target=shard;cell=at;
         }
         if (!target || ambiguous) continue;

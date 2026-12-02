@@ -124,9 +124,13 @@ public:
     // records its actual selected neighbour only after transport/pair precedence.
     // Phased workers already have disjoint write footprints; these byte slots
     // follow the same source/destination ownership and have no shared counter.
-    void begin_acid_tick(std::uint64_t tick) noexcept {
+    void begin_acid_tick(std::uint64_t tick,std::uint16_t first_mutable_id) noexcept {
         std::fill(acid_.begin(), acid_.end(), 0);
+        acid_first_mutable_id_=first_mutable_id;
         acid_tick_=tick;
+    }
+    [[nodiscard]] bool acid_mask_candidate(std::uint16_t id,std::uint64_t tick) const noexcept {
+        return acid_tick_current(tick) && id>=acid_first_mutable_id_;
     }
     void end_acid_tick() noexcept { acid_tick_=0; }
     [[nodiscard]] bool acid_tick_current(std::uint64_t tick) const noexcept {
@@ -186,6 +190,7 @@ private:
     std::uint64_t fire_claim_tick_{};
     std::vector<std::uint8_t> acid_;
     std::uint64_t acid_tick_{};
+    std::uint16_t acid_first_mutable_id_{1};
     std::size_t head_{}, count_{};
 };
 

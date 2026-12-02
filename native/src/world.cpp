@@ -2368,6 +2368,7 @@ std::size_t World::transient_occupancy_capacity() const noexcept {
 }
 
 void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy) {
+    if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
     require_healthy();
     if (region.width <= 0 || region.height <= 0) {
         throw std::invalid_argument("transient obstacle dimensions must be positive");
@@ -2398,6 +2399,7 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     TransientCompositionReceipt receipt{};
     // The one World owner must call this only between ticks, after collecting
     // *both* sources. Nothing is written during admission, including on overlap.
+    if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
     auto& state = *transient_obstacles_;
     receipt.world_token = state.world_token;
     receipt.revision = state.composition_revision;
@@ -2506,6 +2508,7 @@ bool World::transient_composition_current(
 
 void World::clear_transient_obstacles() {
     require_healthy();
+    if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
     auto& state = *transient_obstacles_;
     state.composition_live = false;
     const auto width = state.region.width;
@@ -2552,7 +2555,10 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
                                    std::uint16_t body_id) {
     if (tick_failed_) return false;
     auto& state = *transient_obstacles_;
-    if (!state.composing) state.composition_live = false;
+    if (!state.composing) {
+        state.composition_live = false;
+        if (object_shard_mutations_) object_shard_mutations_->end_acid_tick();
+    }
     if (body_id == 0U || body_id > kMaximumTransientBodies ||
         state.region.width <= 0 || state.region.height <= 0 ||
         x < state.region.x || y < state.region.y) {
@@ -4180,7 +4186,8 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
             if (!material_lifecycle::acid_susceptible(target)) {
                 // Never expose shard material to ordinary World collision/transport.
                 // Only this consuming kernel can offer an owner-boundary transaction.
-                if (target==Material::Wall && object_shard_mutations_ && transient_obstacle_at(target_x,target_y))
+                if (target==Material::Wall && object_shard_mutations_ &&
+                    object_shard_mutations_->acid_mask_candidate(transient_obstacle_at(target_x,target_y),tick_index_))
                     object_shard_mutations_->stage_acid(x,y,tick_index_,direction_index);
                 return false;
             }
@@ -4510,11 +4517,13 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
                                            std::int64_t y, JobEffects* effects, const KernelReadCursor& cursor) noexcept {
     const bool has_pair_reactions = MaterialRules::has_pair_reactions(material);
     const bool is_ice = material == Material::Ice;
-    if (!has_pair_reactions && !is_ice) return;
+    const bool is_acid = material == Material::Acid;
+    if (!has_pair_reactions && !is_ice && !is_acid) return;
 
     bool pair_pending = false;
     bool melt_pending = false;
     bool freeze_pending = false;
+    bool acid_pending = false;
     for (const auto offset : kMooreNeighbours) {
         // The visible neighbour is the contact authority, including body masks.
         const auto target = cursor.visible(x + offset.x, y + offset.y);
@@ -4523,10 +4532,20 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
             pair_pending = may_pair_react(material, target) &&
                            MaterialRules::pair_reaction(material, target, 0U).has_value();
         }
+        if (is_acid && !acid_pending) {
+            // A trapped source can miss several deterministic samples before
+            // selecting its susceptible neighbour. Keep the ordinary lifecycle
+            // deadline, not the whole block awake forever. Mutable shard masks
+            // may hide such a target; immutable actor masks/true World Wall do not.
+            acid_pending = material_lifecycle::acid_susceptible(target) ||
+                (target==Material::Wall && object_shard_mutations_ &&
+                 object_shard_mutations_->acid_mask_candidate(
+                     transient_obstacle_at(x+offset.x,y+offset.y),tick_index_));
+        }
         if (is_ice) {
             melt_pending = melt_pending || is_hot(target);
             freeze_pending = freeze_pending || target == Material::Water;
-        } else if (pair_pending) {
+        } else if (pair_pending && (!is_acid || acid_pending)) {
             break;
         }
     }
@@ -4539,6 +4558,7 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
         schedule_interaction_wake(x, y, tick_index_ + period - elapsed, effects);
     };
     if (pair_pending) schedule_next_lane(4U, 190U);
+    if (acid_pending) schedule_next_lane(2U, 191U);
     if (melt_pending) {
         schedule_next_lane(4U, 192U);
     } else if (freeze_pending) {

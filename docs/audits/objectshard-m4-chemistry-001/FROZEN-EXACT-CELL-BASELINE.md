@@ -9,3 +9,6 @@ Run [46773007817](https://github.com/techrote/cybersand/actions/runs/46773007817
 * The frozen rerun uses fresh Acid immediately before the deterministic neck opportunity; no authored Wood deletion, no altered frozen runtime, no successful delivery qualification repeated. The earlier missed-lane receipt remains immutable and is NOT relabelled a pass.
 
 Local rebuilt native ownership correction at 100c371ee63ff94f14f67cef0199dccd06ce0028: g++ 14.2, C++20 -O1 -pthread -Wall -Wextra -Wpedantic -Werror, six native objects compiled from retained exact source, coordinator executable 12320 checks, 0 failures. All three active strengths now match grounded controls. This is not yet a coupled-runtime qualification.
+
+
+Full-world inventory follow-up: absence of Acid at its original cell is not exhaustion. The long-awake control and corrected wake-deadline run both retain one Acid cell of strength 207 (255 minus two native Wood debits of 24), transported outside the 512x512 simulation viewport. The coordinate-local zero-strength observation above must be read accordingly.
