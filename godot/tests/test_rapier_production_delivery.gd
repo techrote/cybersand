@@ -1,7 +1,7 @@
 extends SceneTree
 
 const Session = preload("res://scripts/rapier_owned_session.gd")
-const Control = preload("res://qualification/rapier_production/delivery_control.gd")
+const FaultSession = preload("res://qualification/rapier_production/delivery_control.gd")
 const MASS: float = 2.0
 const INERTIA: float = 20.0
 const EPS: float = 0.002
@@ -124,7 +124,7 @@ func _publication_matches(session: RefCounted, states: Array, step: int) -> bool
 
 func _delivery_case(command: Dictionary, treatment: String = "reference") -> void:
 	var world: Dictionary = _world()
-	var session: RefCounted = Session.new() if treatment == "reference" else Control.new()
+	var session: RefCounted = Session.new() if treatment == "reference" else FaultSession.new()
 	if treatment != "reference":
 		session.set("treatment", treatment)
 	var initialized: int = session.initialize_owned(world.space, world.bodies,

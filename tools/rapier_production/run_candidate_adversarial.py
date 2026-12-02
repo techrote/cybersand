@@ -74,7 +74,7 @@ def source_inputs(root, source, production):
     names = ["addon-0.35.2-shape-replacement-ownership.patch", "addon-0.35.2-retired-object-shape-owners.patch"] + boundary["patches"]
     if production:
         paths.append(APPARATUS + "/production-applicability.json")
-        names.append("addon-0.35.2-authored-mass-readiness.patch")
+        names.extend(json.loads(blob(root, source, APPARATUS + "/production-applicability.json"))["patches"])
     paths.extend(APPARATUS + "/patches/" + safe_relative(name) for name in names)
     return sorted(set(paths))
 
@@ -83,15 +83,15 @@ def verify_build(root, manifest_path, expected_source, godot):
     require(bool(SHA1.fullmatch(expected_source)), "Build source must be a full lowercase commit")
     manifest_path = manifest_path.resolve(strict=True)
     m = strict_json(manifest_path)
-    require(m.get("schema_version") == 1, "Unsupported backend manifest")
+    require(type(m.get("schema_version")) is int and m["schema_version"] == 1, "Unsupported backend manifest")
     require(m.get("source_sha") == expected_source, "Backend build-source mismatch")
     variant = m.get("variant")
     require(variant in VARIANTS, "Unsupported backend variant")
     platform = "windows" if sys.platform == "win32" else "linux" if sys.platform.startswith("linux") else "unsupported"
     require(m.get("platform") == platform and platform != "unsupported", "Backend platform mismatch")
-    require(m.get("join_regression_exit") == 0, "Cooperative join was not successfully qualified")
+    require(type(m.get("join_regression_exit")) is int and m["join_regression_exit"] == 0, "Cooperative join was not successfully qualified")
     if variant in ("selected-control", "boundary-repair", "production-repair"):
-        require(m.get("core_probe_exit") == 0, "Raw-core witness was not successfully executed")
+        require(type(m.get("core_probe_exit")) is int and m["core_probe_exit"] == 0, "Raw-core witness was not successfully executed")
     require(m.get("boundary_patches_applied") is (variant in ("boundary-repair", "production-repair")), "Boundary-patch attribution")
     require(m.get("addon_patch_applied") is (variant != "selected-control"), "Shape-patch attribution")
     require(m.get("retirement_patch_applied") is (variant in ("ownership-repair", "boundary-repair", "production-repair")), "Retirement-patch attribution")
@@ -117,9 +117,11 @@ def verify_build(root, manifest_path, expected_source, godot):
     boundary = strict_json(root / APPARATUS / "patch-applicability.json")
     require(m.get("boundary_patch_sha256") == {name: inputs[APPARATUS + "/patches/" + name] for name in boundary["patches"]}, "Boundary patch hashes")
     if variant == "production-repair":
-        name = "addon-0.35.2-authored-mass-readiness.patch"
-        expected = inputs[APPARATUS + "/patches/" + name]
-        require(m.get("production_patch_sha256") in (expected, {name: expected}), "Production patch hash")
+        production = strict_json(root / APPARATUS / "production-applicability.json")
+        expected = {name: inputs[APPARATUS + "/patches/" + name] for name in production["patches"]}
+        require(m.get("production_patch_sha256") == expected == production["patch_sha256"], "Production patch hashes")
+        require(m.get("production_applicability_sha256") == inputs[APPARATUS + "/production-applicability.json"], "Production applicability hash")
+        require(m.get("core_probe_variant") == "boundary-repair", "Production backend must retain unchanged corrected-core oracle")
         results = m.get("production_addon_result_sha256")
         require(isinstance(results, dict) and bool(results) and all(isinstance(x, str) and SHA256.fullmatch(x) for x in results.values()), "Production result hashes missing")
     name = "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if platform == "windows" else "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
