@@ -1,0 +1,152 @@
+{
+  "schema": "objectshard-physical-continuity-register-v1",
+  "mission": "OBJECTSHARD-M4-PHYSICAL-CONTINUITY-REVIEW-001",
+  "disposition": "DRAFT_HOLD",
+  "baseline": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+  "baseline_tree": "699eca028ee4bd90d5650088af9664f47eacd9c2",
+  "historical_evidence": {
+    "source": "30757148f417b980800f2e5015972afe88c5c2fc",
+    "workflow": 46835976224,
+    "artifact": 15584281066,
+    "parent_campaign": "FAIL_CUSTODY",
+    "archive_sha256": "e91ed36ba8fe8ff4834413c9ec9fee480e307df224a9fa77dce84f13887ee836",
+    "crc": "PASS",
+    "entries": 370
+  },
+  "new_execution": {
+    "offline_replay": "PASS",
+    "controls": 6,
+    "native": "NOT_RUN",
+    "godot_rapier": "NOT_RUN",
+    "owner_windows": "NOT_RUN",
+    "performance": "NOT_RUN"
+  },
+  "findings": [
+    {
+      "id": "PC-01",
+      "priority": "P1",
+      "kind": "qualification_evidence_gap",
+      "status": "HISTORICAL_FIXTURE_REPLAY_STRENGTHENED",
+      "source": "godot/tests/test_object_shard_m4_repeated_corrosion.gd:14-81",
+      "reproduction": "Remove all post-damage contact observations from the changed body, leave unrelated body contact and aggregate flags intact",
+      "expected": "Contact belongs to the retained damaged body generation and RID",
+      "observed": "Aggregate oracle cannot discriminate the altered receipt; new replay refuses credit; original 3/3 rounds establish contact",
+      "regression": "review_trace.py --controls",
+      "risk": "No production mutation; strict historical trace schema; does not trace exact cell lineage"
+    },
+    {
+      "id": "PC-02",
+      "priority": "P2",
+      "kind": "source_confirmed_failure_protocol_gap",
+      "status": "CORRECTIVE_DONOR_UNEXECUTED",
+      "source": "godot/scripts/object_shard_physics_bridge.gd:209-254",
+      "reproduction": "Inject a false second mass readback after successful precheck while actual backend values remain valid; repeat activation",
+      "expected": "A post-mutation failed verification cannot become an idempotent activation receipt; hold until disposal",
+      "observed": "Baseline sets active and emits BodyActivated before verification; duplicate path may then return success without checking initial velocities. Ordinary Main already holds on first failure; no real backend failure reproduced.",
+      "correction": "48b3b0304e19e97d864b6b230be3b70887e6e215",
+      "regression": "godot/tests/test_object_shard_m4_activation_readback_failure.gd",
+      "risk": "New readbacks and held-state behavior need pinned Rapier engine execution; do not merge independently without it"
+    },
+    {
+      "id": "PC-03",
+      "priority": "P2",
+      "kind": "historically_measured_performance",
+      "status": "OPEN_ATTRIBUTION",
+      "source": "docs/audits/objectshard-m4-admission-closure-001/DYNAMICS.md",
+      "reproduction": "Dense sealed Water/Sand, then ordinary terrain release; compare 0/1/3/6/12, report observed recovery count and cost",
+      "expected": "Bounded recovery and continued movement after space returns; no unaccounted effect",
+      "observed": "345/181 historical recoveries; 100/25 and 300/25 full exhaustion; four hosted release specimens show same-body motion afterward. 528.275ms callback tail not causally attributed.",
+      "regression": "godot/tests/test_object_shard_m4_obstruction_release.gd; godot/tests/profile_object_shard_m4_dynamics_population.gd",
+      "risk": "Do not bypass native refusal, force sleep, or infer native tick latency from callback latency"
+    },
+    {
+      "id": "PC-04",
+      "priority": "P2",
+      "kind": "static_observation_gap",
+      "status": "NOT_RUN",
+      "source": "godot/scripts/object_shard_physics_bridge.gd:257-346",
+      "reproduction": "Asymmetric erosion of rotating or sleeping body at multiple offsets; compare pre/post backend lattice pose and point velocities immediately before ACK",
+      "expected": "Geometry receipt follows verified shapes/mass and retained material-point velocity",
+      "observed": "Existing installer writes transform/velocities and reads shape/mass; no direct post-write kinematic gate in this path; existing positive physics-only test checks one asymmetric case.",
+      "regression": "godot/tests/test_object_shard_physics_bridge.gd; extend matrix across signs, offsets, sleeping/awake",
+      "risk": "Do not infer backend error without execution; selected backend semantics required"
+    },
+    {
+      "id": "PC-05",
+      "priority": "P3",
+      "kind": "derived_cost_hypothesis",
+      "status": "NOT_RUN",
+      "source": "native/src/object_shard_coordinator.cpp:2358-2390",
+      "reproduction": "Place compact eligible owners at widely separated corners with trapped remote Acid; compare union envelope area and actual scan time",
+      "expected": "Order-exact native Acid competition retained",
+      "observed": "Single enclosing rectangle can approach whole-world size even for sparse owners; derived, not new timing",
+      "regression": "native/tests/benchmark_object_shard_acid_scan.cpp plus row-ordered sparse union control",
+      "risk": "Per-body traversal would alter debit ordering; preserve exact global row-major order"
+    },
+    {
+      "id": "PC-06",
+      "priority": "P2",
+      "kind": "coverage_gap",
+      "status": "NOT_RUN",
+      "source": "godot/tests/test_object_shard_m4_repeated_corrosion.gd:24-46",
+      "reproduction": "Two different admitted ordinary Acid source cells at one paused tick targeting distinct owner hints, then advance actual native+Main intervals",
+      "expected": "Both admissions authenticated; exact aggregate Wood debit; separate body damage/contact witnesses; selected simultaneous native opportunities remain separately required",
+      "regression": "godot/tests/test_object_shard_m4_multi_source_continuity.gd",
+      "risk": "Finite exposure without selected native kernel is NOT_ESTABLISHED, not physical FAIL; owner hint is not chemical attribution"
+    }
+  ],
+  "lifecycle": [
+    {
+      "transition": "grounded_to_cut",
+      "historical": "OBSERVED",
+      "specimen": "test_object_shard_m4_acid_severance.gd",
+      "limit": "fixed native selected lane"
+    },
+    {
+      "transition": "cut_to_admitted_to_active",
+      "historical": "OBSERVED",
+      "specimen": "test_object_shard_m4_same_world_physical_chain.gd",
+      "limit": "bridge negative control pending"
+    },
+    {
+      "transition": "movement_contact_to_further_damage",
+      "historical": "OBSERVED_SAME_BODY_CONTACT",
+      "specimen": "test_object_shard_m4_repeated_corrosion.gd",
+      "limit": "per-cell parent/child lineage not recorded"
+    },
+    {
+      "transition": "fluid_displacement_and_obstruction_release",
+      "historical": "OBSERVED",
+      "specimen": "test_object_shard_m4_obstruction_release.gd",
+      "limit": "no general buoyancy or momentum claim"
+    },
+    {
+      "transition": "sleep_wake_and_parent_child_rebuild",
+      "historical": "OBSERVED_FIXED_SPECIMENS",
+      "specimen": "test_object_shard_m4_dynamics.gd; test_object_shard_m4_sparse_parent_motion.gd",
+      "limit": "rotating multi-axis matrix pending"
+    },
+    {
+      "transition": "reabsorption",
+      "historical": "SOURCE_REVIEW_AND_HISTORICAL_MIXED_QUALIFICATION",
+      "specimen": "test_object_shard_m4_fragment_reabsorption.gd",
+      "limit": "prior Windows fixture failed before native request; current campaign separate"
+    },
+    {
+      "transition": "retirement_pending_child",
+      "historical": "OBSERVED_FIXED_SPECIMEN",
+      "specimen": "test_object_shard_m4_reconstruction_refusal.gd; test_object_shard_m4_lifecycle_adverse.gd",
+      "limit": "new runtime execution pending"
+    },
+    {
+      "transition": "detached_lava_ignition",
+      "historical": "OBSERVED_NARROW_ADAPTER",
+      "specimen": "test_object_shard_m4_lava_continuity.gd",
+      "limit": "no general thermodynamics or heat-transfer claim"
+    }
+  ],
+  "physical_owner_accepted": false,
+  "merge_authorized": false,
+  "structures_default_changed": false,
+  "rectangle_cap_changed": false
+}

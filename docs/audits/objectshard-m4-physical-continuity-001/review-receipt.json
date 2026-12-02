@@ -1,0 +1,110 @@
+{
+  "schema": "objectshard-identity-review-v1",
+  "source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+  "producer_checks": 3280,
+  "observations": 448,
+  "rounds": [
+    {
+      "round": 1,
+      "damage_tick": 258,
+      "final_tick": 306,
+      "candidates": [
+        {
+          "owner": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "rid": 20432,
+          "revision_before": 1,
+          "revision_after": 2,
+          "structural_before": 186,
+          "structural_after": 185,
+          "observations": 48,
+          "contacts": 30,
+          "same_revision_contacts": 30,
+          "first_contact_tick": 259,
+          "sleeping_observations": 18,
+          "maximum_translation": 0.00018374015167045723,
+          "maximum_wrapped_angle_delta": 0.000024616718292014284,
+          "first_identity_gap": null,
+          "status": "OBSERVED_SAME_BODY_CONTACT"
+        }
+      ],
+      "status": "OBSERVED_SAME_BODY_CONTACT"
+    },
+    {
+      "round": 2,
+      "damage_tick": 357,
+      "final_tick": 405,
+      "candidates": [
+        {
+          "owner": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "rid": 20432,
+          "revision_before": 2,
+          "revision_after": 3,
+          "structural_before": 185,
+          "structural_after": 184,
+          "observations": 48,
+          "contacts": 48,
+          "same_revision_contacts": 0,
+          "first_contact_tick": 358,
+          "sleeping_observations": 0,
+          "maximum_translation": 5.687204912448208,
+          "maximum_wrapped_angle_delta": 0.5914430692791941,
+          "first_identity_gap": null,
+          "status": "OBSERVED_SAME_BODY_CONTACT"
+        }
+      ],
+      "status": "OBSERVED_SAME_BODY_CONTACT"
+    },
+    {
+      "round": 3,
+      "damage_tick": 407,
+      "final_tick": 455,
+      "candidates": [
+        {
+          "owner": [
+            4,
+            2,
+            1,
+            1
+          ],
+          "rid": 20635,
+          "revision_before": 4,
+          "revision_after": 5,
+          "structural_before": 72,
+          "structural_after": 71,
+          "observations": 48,
+          "contacts": 48,
+          "same_revision_contacts": 4,
+          "first_contact_tick": 408,
+          "sleeping_observations": 0,
+          "maximum_translation": 0.6170698475136055,
+          "maximum_wrapped_angle_delta": 0.020637795329094002,
+          "first_identity_gap": null,
+          "status": "OBSERVED_SAME_BODY_CONTACT"
+        }
+      ],
+      "status": "OBSERVED_SAME_BODY_CONTACT"
+    }
+  ],
+  "scope": "historical receipt replay; no new physics or per-cell lineage claim",
+  "archive_sha256": "e91ed36ba8fe8ff4834413c9ec9fee480e307df224a9fa77dce84f13887ee836",
+  "archive_entries": 370,
+  "log_sha256": "46e833a21f04cd61b5a51a03932b99f0308bb51cd74d21538b4dc65d4266b25a",
+  "controls": [
+    "original_positive",
+    "unrelated_contact_not_credited",
+    "rid_substitution_not_credited",
+    "missing_tick_rejected",
+    "wrong_source_rejected",
+    "held_frame_rejected"
+  ]
+}
