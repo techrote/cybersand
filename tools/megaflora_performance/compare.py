@@ -51,7 +51,8 @@ def native_inputs(root: Path) -> dict[str, str]:
 
 
 def stage_sources(output: Path, control_ref: str, candidate_root: Path,
-                  apparatus: Path) -> dict:
+                  apparatus: Path, *, candidate_ref: str | None = None,
+                  apparatus_path: Path = APPARATUS) -> dict:
     control = git("rev-parse", "--verify", control_ref + "^{commit}")
     stages = {"control": output / "sources/control", "candidate": output / "sources/candidate"}
     for stage in stages.values():
@@ -60,27 +61,38 @@ def stage_sources(output: Path, control_ref: str, candidate_root: Path,
         ["git", "archive", control, "native/include", "native/src"], cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
         bundle.extractall(stages["control"], filter="data")
-    before = native_inputs(candidate_root)
-    if not before:
-        raise ValueError("Candidate native inputs are absent")
-    for relative in before:
-        target = stages["candidate"] / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(candidate_root / relative, target)
-    if before != native_inputs(candidate_root) or before != native_inputs(stages["candidate"]):
-        raise ValueError("Candidate changed during source snapshot")
+    if candidate_ref:
+        candidate_commit = git("rev-parse", "--verify", candidate_ref + "^{commit}", root=candidate_root)
+        archive = subprocess.check_output(["git", "archive", candidate_commit,
+                                           "native/include", "native/src"], cwd=candidate_root)
+        with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
+            bundle.extractall(stages["candidate"], filter="data")
+        before = native_inputs(stages["candidate"])
+        candidate_dirty = False
+    else:
+        before = native_inputs(candidate_root)
+        if not before:
+            raise ValueError("Candidate native inputs are absent")
+        for relative in before:
+            target = stages["candidate"] / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(candidate_root / relative, target)
+        if before != native_inputs(candidate_root) or before != native_inputs(stages["candidate"]):
+            raise ValueError("Candidate changed during source snapshot")
+        candidate_commit = git("rev-parse", "HEAD", root=candidate_root)
+        candidate_dirty = bool(git("status", "--porcelain", "--untracked-files=no", root=candidate_root))
     apparatus_bytes = apparatus.read_bytes()
     for stage in stages.values():
-        target = stage / APPARATUS
+        target = stage / apparatus_path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(apparatus_bytes)
     result = {
         "control": {"commit": control, "tree": git("rev-parse", control + "^{tree}"),
                     "inputs": native_inputs(stages["control"]), "dirty": False},
-        "candidate": {"commit": git("rev-parse", "HEAD", root=candidate_root),
-                      "tree": git("rev-parse", "HEAD^{tree}", root=candidate_root),
-                      "inputs": before,
-                      "dirty": bool(git("status", "--porcelain", "--untracked-files=no", root=candidate_root))},
+        "candidate": {"commit": candidate_commit,
+                      "tree": git("rev-parse", candidate_commit + "^{tree}", root=candidate_root),
+                      "inputs": before, "dirty": candidate_dirty},
+        "apparatus_path": apparatus_path.as_posix(),
         "apparatus_sha256": hashlib.sha256(apparatus_bytes).hexdigest(),
     }
     for role, stage in stages.items():
@@ -106,8 +118,11 @@ def execute(command: list[str], log: Path, cwd: Path, timeout: int = 1800) -> di
 
 
 def build(output: Path, role: str, compiler: str, sanitizers: bool,
-          defines: list[str], source: dict) -> tuple[Path, dict]:
+          defines: list[str], source: dict, *, apparatus: Path = APPARATUS,
+          binary_name: str = "trajectory") -> tuple[Path, dict]:
     stage = output / "sources" / role
+    if native_inputs(stage) != source["inputs"]:
+        raise ValueError("Frozen native snapshot changed before build: " + role)
     destination = output / "build" / role
     destination.mkdir(parents=True)
     msvc = Path(compiler).name.lower() in ("cl", "cl.exe")
@@ -122,7 +137,8 @@ def build(output: Path, role: str, compiler: str, sanitizers: bool,
     if sanitizers:
         flags += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
     receipt = {"source": source, "compiler": identity, "flags": flags,
-               "sanitizers": sanitizers, "processes": []}
+               "sanitizers": sanitizers, "processes": [],
+               "apparatus": apparatus.as_posix(), "apparatus_sha256": digest(stage / apparatus)}
 
     def compile_one(name: str) -> tuple[Path, dict]:
         obj = destination / (name + (".obj" if msvc else ".o"))
@@ -136,12 +152,16 @@ def build(output: Path, role: str, compiler: str, sanitizers: bool,
     write(destination / "build.json", receipt)
     if any(row["returncode"] != 0 for _, row in compiled):
         raise RuntimeError("Native compilation failed: " + role)
-    binary = destination / ("trajectory.exe" if msvc else "trajectory")
+    binary = destination / (binary_name + ".exe" if msvc else binary_name)
     objects = [str(obj) for obj, _ in compiled]
-    command = ([compiler, *flags, str(APPARATUS), *objects, "/Fe" + str(binary)] if msvc
-               else [compiler, *flags, str(APPARATUS), *objects, "-o", str(binary)])
+    command = ([compiler, *flags, str(apparatus), *objects, "/Fe" + str(binary)] if msvc
+               else [compiler, *flags, str(apparatus), *objects, "-o", str(binary)])
     linked = execute(command, destination / "link.log", stage)
     receipt["processes"].append(linked)
+    if native_inputs(stage) != source["inputs"]:
+        raise ValueError("Frozen native snapshot changed during build: " + role)
+    if digest(stage / apparatus) != receipt["apparatus_sha256"]:
+        raise ValueError("Frozen apparatus changed during build: " + role)
     if linked["returncode"] == 0:
         receipt["binary_sha256"] = digest(binary)
     write(destination / "build.json", receipt)
@@ -255,6 +275,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--control-ref", required=True)
     parser.add_argument("--candidate-root", type=Path, default=ROOT)
+    parser.add_argument("--candidate-ref", help="Use this exact candidate Git commit instead of current source bytes")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--compiler", default="g++")
     mode = parser.add_mutually_exclusive_group()
@@ -288,7 +309,8 @@ def main() -> None:
               "registered_95_percent_gate_evaluated": False, "inherited_botanical_campaign_replaced": False}
     write(output / "report.json", report)
     try:
-        source = stage_sources(output, args.control_ref, candidate_root, ROOT / APPARATUS)
+        source = stage_sources(output, args.control_ref, candidate_root, ROOT / APPARATUS,
+                               candidate_ref=args.candidate_ref)
         report["source_inputs"] = source
         binaries = {}
         for role in ("control", "candidate"):

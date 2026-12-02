@@ -18,6 +18,8 @@ restoration boundaries. `--scenario` and `--workers` explicitly label a partial
 development matrix. `--candidate-root` supports an isolated implementation lane.
 `--sanitizers` enables ASan and UBSan without disabling leak detection. Windows
 Developer Command Prompt execution accepts `--compiler cl` without sanitizers.
+`--candidate-ref` freezes a committed candidate even if its implementation lane
+has already begun another experiment.
 
 ## What the comparison proves
 
@@ -61,3 +63,52 @@ rest-qualified damage comparison. No gate, horizon or organism is weakened.
 This apparatus qualifies native Current/FreeMass continuation only. It does not
 establish Wave Flow live-state continuation, Godot graphical behavior, physical
 Windows performance or owner acceptance.
+
+## Matched complete scale timing and portable native comparison
+
+```sh
+python3 tools/megaflora_performance/timing.py \
+  --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a \
+  --output build/megaflora-timing --compiler g++ --quick
+```
+
+`timing.py` verifies that the shared scale apparatus is byte-identical to the
+frozen control's original `megaflora_scale.cpp`. Both implementations then run
+the complete original tick horizons and unchanged 600-native-second budgets.
+Each case and worker count runs control/candidate/candidate/control sequentially
+on the same host. `--blocks` repeats this with alternating ABBA/BAAB ordering.
+All native intervals, census streams, recipes, failed windows and process logs
+are retained; raw CSV/JSONL/PPM files are compressed losslessly after execution.
+Source/recipe/census/final-content or requested-worker differences prohibit a
+speed claim. Any incomplete run prohibits a qualified group comparison.
+
+Quick mode measures the original 512-square monumental, forest and fungal cases
+at one/four workers. Full mode adds 2048 and 8192 forests, 8192 fungi, the longer
+rest-qualified damage fixture, and two/six workers. `--case` and `--workers`
+label explicit diagnostic subsets. `--captures` retains real native renders;
+these remain distinct from Godot application screenshots. Per-phase p50, p95,
+p99, maximum, total work and final consecutive rest are recorded. Epoch-wrap
+rest ticks and ordinary rest ticks are also separate. Physical-state trajectories
+remain the responsibility of `compare.py`, and the original 95% material gate
+and complete inherited botanical campaign remain independently mandatory.
+
+Every build exports `portable-native/manifest.json` and the exact control and
+candidate binaries. `--build-only --compiler cl` creates this source-bound
+Windows bundle without claiming runtime qualification. A sealed evaluator may
+ship those files, these two Python modules and its existing Python runtime:
+
+```sh
+python tools/megaflora_performance/timing.py --bundle path/to/portable-native \
+  --output new-local-evidence --quick
+```
+
+This route rechecks executable hashes before execution and needs no compiler or
+source checkout. The independent evaluator verifier owns the enclosing package
+identity; the native bundle's self-consistency check alone is not an external
+source pin. Native diagnostics do not establish graphical FPS or owner feel.
+
+`historical.py` independently rehashes all locally retained original botanical
+campaign files and cross-checks fresh GitHub artifact metadata. It explicitly
+lists original archive-only binaries/captures that were not downloaded again.
+Its hardware analysis keeps the three registered jobs separate, preserves the
+AMD failure, and does not infer cache misses, frequency or hosted contention.
