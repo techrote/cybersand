@@ -1,0 +1,80 @@
+--- a/src/servers/rapier_physics_server_extra.rs
++++ b/src/servers/rapier_physics_server_extra.rs
+@@ -856,6 +856,77 @@
+                     .space_get_bodies_transform(space, bodies);
+             }
+ 
++            #[cfg(feature = "dim2")]
++            #[func]
++            /// Read ordered completed body values without advancing or flushing.
++            /// The whole bounded request refuses on an invalid or foreign body.
++            /// Call after space_flush_queries for the completed callback frontier.
++            fn space_get_bodies_snapshot(space: Rid, bodies: Array<Rid>) -> VarDictionary {
++                let mut result = VarDictionary::new();
++                result.set("schema", 1i64);
++                result.set("accepted", false);
++                let os = godot::classes::Os::singleton();
++                if os.get_thread_caller_id() != os.get_main_thread_id() {
++                    result.set("reason", "owner_thread");
++                    return result;
++                }
++                if bodies.len() > 4096 {
++                    result.set("reason", "capacity");
++                    return result;
++                }
++                let physics_data = physics_data();
++                if !physics_data.spaces.contains_key(&space) {
++                    result.set("reason", "space");
++                    return result;
++                }
++                let mut seen = std::collections::HashSet::with_capacity(bodies.len());
++                let mut transforms: Array<Transform> = Array::new();
++                let mut linear = Vec::with_capacity(bodies.len());
++                let mut angular = Vec::with_capacity(bodies.len());
++                let mut masses = Vec::with_capacity(bodies.len());
++                let mut sleeping: Array<bool> = Array::new();
++                for rid in bodies.iter_shared() {
++                    let Some(object) = physics_data.collision_objects.get(&rid) else {
++                        result.set("reason", "body");
++                        return result;
++                    };
++                    let Some(body) = object.get_body() else {
++                        result.set("reason", "body");
++                        return result;
++                    };
++                    if body.get_base().get_space(&physics_data.ids) != space {
++                        result.set("reason", "membership");
++                        return result;
++                    }
++                    if !seen.insert(rid) {
++                        result.set("reason", "duplicate");
++                        return result;
++                    }
++                    let pose = body.get_base().get_transform();
++                    let velocity = body.get_linear_velocity(&physics_data.physics_engine);
++                    let spin = body.get_angular_velocity(&physics_data.physics_engine) as f32;
++                    let mass = body.get_param(BodyParameter::MASS).to::<f64>() as f32;
++                    if !pose.is_finite() || !velocity.is_finite() || !spin.is_finite()
++                        || !mass.is_finite() || mass <= 0.0 {
++                        result.set("reason", "nonfinite");
++                        return result;
++                    }
++                    transforms.push(pose);
++                    linear.push(velocity);
++                    angular.push(spin);
++                    masses.push(mass);
++                    sleeping.push(!body.is_active());
++                }
++                result.set("accepted", true);
++                result.set("reason", "completed_values");
++                result.set("transforms", transforms);
++                result.set("linear", PackedVector2Array::from(linear));
++                result.set("angular", PackedFloat32Array::from(angular));
++                result.set("masses", PackedFloat32Array::from(masses));
++                result.set("sleeping", sleeping);
++                result
++            }
++
+             #[func]
+             /// Step the space forward.
+             pub fn space_step(space: Rid, delta: f32) {

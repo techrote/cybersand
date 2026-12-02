@@ -320,3 +320,7 @@ Initial matched 256-body observations were about 5.8 ms total coupled work for t
 The owner fixture passed 78 assertions on pinned Godot 4.7 Linux and selected runtimes, including foreign-thread refusal, multiple independent Worlds, replacement, malformed/late commands, actual query-flush reentrancy, deferred retirement and terrain admission. Source-specific results and final campaign status belong to retained reports/CI artifacts. Earlier failures remain evidence.
 
 Before promotion: complete exact-candidate Windows/Linux and documentation/provenance gates; test actual compatibility/threaded browsers; have the owner evaluate Windows 11, Ryzen 5 5600X, TITAN RTX, 1920-by-1080 and supported Godot compatibility settings. Inspect frame tails, command/publication cost, terrain changes, F2/replacement, repeated entry/exit and shutdown. Hosted/headless success does not satisfy the physical gate. **No automatic mainline merge.**
+
+## Isolated complete-snapshot experiment
+
+The [complete server snapshot experiment](../../research/rapier-backend-repair-001/SNAPSHOT-EXPERIMENT.md) explores replacing repeated scalar reads after query flushing with one bounded, fully validated value batch. This branch is experimental only. It retains the pre-flush active cache and all ownership fences; malformed completed reads cause explicit retirement after the actual performed step. Compiled execution and inclusive matched performance remain required before selection.

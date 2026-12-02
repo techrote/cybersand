@@ -1,0 +1,7 @@
+# Complete server snapshot experiment
+
+This isolated branch measures a read-only, bounded addon batch and its production-owner consumer. It is not selected for PR #863. The existing pre-flush active-body cache, native and Rapier worker separation, both membership fences, immutable completed observations, stale command detection and normal compatibility route remain intact.
+
+The new method requires the main thread, a live exact space, at most4096 unique valid body RIDs and finite complete values. A refusal returns no partial arrays. The consumer validates all field types, lengths and finite values before replacing its complete cache. A bad initial snapshot refuses initialization; a bad post-step snapshot retires the owner with an explicit advanced/quarantined result. It never invents an unperformed step or silently falls back after a failed batch. The absence of the new capability retains the previously qualified scalar implementation.
+
+The actual source fixture covers ordered lookup, detached values, sleeping/awake bodies, mass and pose mutation before a read, invalid/retired/foreign/wrong-kind/duplicate identities, bounded capacity, main-thread authority and initialization/post-step delivery faults. The unchanged observation-demand, publication-frontier, mass-publication and ownership/lifecycle controls must pass on the compiled experimental addon. Cost requires paired inclusive measurements; this source checkpoint has no claimed runtime or performance pass.

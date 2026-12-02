@@ -12,13 +12,15 @@
     "addon-0.35.2-authored-mass-readiness.patch",
     "addon-0.35.2-query-view-reuse.patch",
     "addon-0.35.2-solved-contact-publication.patch",
-    "addon-0.35.2-contact-world-identity.patch"
+    "addon-0.35.2-contact-world-identity.patch",
+    "experimental-addon-0.35.2-completed-snapshot.patch"
   ],
   "patch_sha256": {
     "addon-0.35.2-authored-mass-readiness.patch": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
     "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e",
     "addon-0.35.2-solved-contact-publication.patch": "2cf5b6bf448f9f067c0d41d3d7e235d9ec8a9b4dc1a89cb0f19fd9d112d815b2",
-    "addon-0.35.2-contact-world-identity.patch": "d9ed637fe51bf183ae179045136053ca0efd24a9f7be7a7429a3b8190db79f7a"
+    "addon-0.35.2-contact-world-identity.patch": "d9ed637fe51bf183ae179045136053ca0efd24a9f7be7a7429a3b8190db79f7a",
+    "experimental-addon-0.35.2-completed-snapshot.patch": "effd1e5c66c68c077eb9c81e280790fcd528f709643e8137a40511026dbc4a68"
   },
-  "scope": "Production convergence candidate; fully authored mass publication, unchanged query-view reuse, completed solved-contact publication, and cross-World pair-contact identity fencing. Exact-source runtime qualification required; Draft/HOLD."
+  "scope": "ISOLATED snapshot performance experiment only. Selected production repairs plus a bounded read-only complete body snapshot; not selected or published. Exact-source qualification required."
 }
