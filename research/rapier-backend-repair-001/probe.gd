@@ -321,7 +321,7 @@ func replacement_resource() -> Dictionary:
 # Inspect actual serialized addon shape owner state through its existing
 # StateManager2D API; no new diagnostic API and no imported snapshot.
 func retained_owner_map(manager: Node) -> Dictionary:
-	var raw: Variant = manager.call("export_state", space, 0)
+	var raw: Variant = manager.call("export_state", space, "Json")
 	if not raw is String:
 		failures.append("StateManager did not return JSON")
 		return {}
