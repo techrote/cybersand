@@ -278,6 +278,21 @@ class LifetimeAdmissionControls(unittest.TestCase):
                         cold.kill_owned_tree(process,value.reader,value.tree)
                 self.assertEqual(value.terminated,[(12,2200,124)])
 
+    def test_failed_query_handle_closures_retain_exact_owners_and_aggregate(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),
+              HeldQueryHarness.row(11,10,2100),HeldQueryHarness.row(12,10,2200)]
+        value=self.harness(rows);value.sample()
+        failed={(10,2000),(11,2100)}
+        failed_handles={value.reader.held[key][0] for key in failed}
+        value.kernel.CloseHandle.side_effect=lambda handle:False if handle in failed_handles else value.close(handle)
+        with self.assertRaises(RuntimeError) as caught:value.reader.close()
+        self.assertIn('pid=10, start=2000',str(caught.exception))
+        self.assertIn('pid=11, start=2100',str(caught.exception))
+        self.assertEqual(set(value.reader.held),failed)
+        value.kernel.CloseHandle.side_effect=value.close
+        value.reader.close()
+        self.assertFalse(value.reader.held)
+
     def test_admitted_live_or_failed_children_remain_visible_and_strictly_refused(self):
         for field,value in [('exited',False),('exit_code',1)]:
             with self.subTest(field=field):

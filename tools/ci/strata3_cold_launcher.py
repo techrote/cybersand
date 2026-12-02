@@ -308,14 +308,18 @@ def lifetime_reader(metrics):
             return rows
 
         def close(self):
-            failure=None
+            failures=[]
             for key in tuple(self.held):
-                handle,_=self.held.pop(key)
+                handle,_=self.held[key]
                 try:
                     require(self.kernel.CloseHandle(handle),'Lifetime handle closure failed')
+                    del self.held[key]
                 except BaseException as error:
-                    if failure is None: failure=error
-            if failure is not None: raise failure
+                    # Preserve an unresolved handle's exact owner for explicit
+                    # retry/accounting; successful independent handles retire.
+                    failures.append('pid='+str(key[0])+', start='+str(key[1])+': '
+                                    +type(error).__name__+': '+str(error))
+            if failures: raise RuntimeError('Lifetime handle closure failed: '+'; '.join(failures))
     return Reader()
 
 
