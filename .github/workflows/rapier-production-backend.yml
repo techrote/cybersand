@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: rapier-production-backend-${{ github.run_id }}
@@ -64,6 +64,28 @@ jobs:
       - name: Verify compound geometry ownership beyond registered handles
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/core_lifetime.py --workspace "$RUNNER_TEMP/rapier" --backend build/rapier-production/backend --godot "$GODOT_BIN" --output build/rapier-production/core-lifetime
+      - name: Store qualified runtime content without moving any Git branch
+        run: |
+          python - <<'PYOBJECT'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          folder = Path('build/rapier-production/backend')
+          record = json.loads((folder / 'rapier-build.json').read_text())
+          name = 'libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' if record['platform'] == 'windows' else 'libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
+          library = folder / name
+          digest = hashlib.sha256(library.read_bytes()).hexdigest()
+          assert digest == record['artifacts'][name]
+          assert record['source_sha'] == subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          subprocess.run(['git', 'lfs', 'install', '--local'], check=True, timeout=60)
+          with library.open('rb') as stream:
+              pointer = subprocess.check_output(['git', 'lfs', 'clean', 'godot/addons/godot-rapier2d/bin/' + name], stdin=stream, timeout=120)
+          expected = ('version https://git-lfs.github.com/spec/v1\noid sha256:' + digest + '\nsize ' + str(library.stat().st_size) + '\n').encode()
+          assert pointer == expected
+          (folder.parent / 'candidate-lfs-pointer.txt').write_bytes(pointer)
+          subprocess.run(['git', 'lfs', 'push', '--object-id', 'origin', digest], check=True, timeout=600)
+          assert hashlib.sha256(library.read_bytes()).hexdigest() == digest
+          print(json.dumps({'stored_object':digest, 'branch_moved':False, 'runtime_promoted':False}))
+          PYOBJECT
       - name: Preserve original source-exact builds and all observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -114,6 +136,28 @@ jobs:
       - name: Verify compound geometry ownership beyond registered handles
         if: always() && steps.build.outcome == 'success'
         run: python research/rapier-backend-repair-001/core_lifetime.py --workspace "$RUNNER_TEMP/rapier" --backend build/rapier-production/backend --godot "$GODOT_BIN" --output build/rapier-production/core-lifetime
+      - name: Store qualified runtime content without moving any Git branch
+        run: |
+          python - <<'PYOBJECT'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          folder = Path('build/rapier-production/backend')
+          record = json.loads((folder / 'rapier-build.json').read_text())
+          name = 'libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' if record['platform'] == 'windows' else 'libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
+          library = folder / name
+          digest = hashlib.sha256(library.read_bytes()).hexdigest()
+          assert digest == record['artifacts'][name]
+          assert record['source_sha'] == subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          subprocess.run(['git', 'lfs', 'install', '--local'], check=True, timeout=60)
+          with library.open('rb') as stream:
+              pointer = subprocess.check_output(['git', 'lfs', 'clean', 'godot/addons/godot-rapier2d/bin/' + name], stdin=stream, timeout=120)
+          expected = ('version https://git-lfs.github.com/spec/v1\noid sha256:' + digest + '\nsize ' + str(library.stat().st_size) + '\n').encode()
+          assert pointer == expected
+          (folder.parent / 'candidate-lfs-pointer.txt').write_bytes(pointer)
+          subprocess.run(['git', 'lfs', 'push', '--object-id', 'origin', digest], check=True, timeout=600)
+          assert hashlib.sha256(library.read_bytes()).hexdigest() == digest
+          print(json.dumps({'stored_object':digest, 'branch_moved':False, 'runtime_promoted':False}))
+          PYOBJECT
       - name: Preserve original source-exact builds and all observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
