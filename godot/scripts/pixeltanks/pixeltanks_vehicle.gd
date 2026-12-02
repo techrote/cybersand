@@ -79,7 +79,9 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	_last_water_sample_key = ""
 	_belt_omega = 0.0
 	_belt_phase = 0.0
-	ballast_mass = 0.0
+	# Optional constructor stock is an authored finite inventory. Ordinary
+	# driving controls can release it, but cannot replenish or erase it.
+	ballast_mass = float(definition.get("initial_ballast_mass", 0.0))
 	trim = 0.0
 	ride_offset = 0.0
 	_previous_velocity = Vector2.ZERO
@@ -361,7 +363,10 @@ func _apply_loading(multiplier: float) -> void:
 
 func _ballast_point() -> Vector2:
 	var size: Vector2 = definition.chassis_size
-	return Vector2(trim * size.x * 0.35, -size.y * 0.5 - 3.0)
+	# Fitted stock has a fixed mounting point. Selected Trim acts through the
+	# active struts; it does not relocate a lumped mass without a mechanism.
+	var ballast_trim: float = 0.0 if definition.has("initial_ballast_mass") else trim
+	return Vector2(ballast_trim * size.x * 0.35, -size.y * 0.5 - 3.0)
 
 func _set_mass_properties() -> void:
 	if not is_instance_valid(_chassis): return
@@ -378,6 +383,7 @@ func _set_mass_properties() -> void:
 
 func set_ballast(value: float) -> bool:
 	if not configured or not is_finite(value) or value < 0.0 or value > float(definition.ballast_capacity): return false
+	if definition.has("initial_ballast_mass") and not is_equal_approx(value, ballast_mass): return false
 	ballast_mass = value
 	_set_mass_properties()
 	return true
@@ -720,6 +726,7 @@ func refresh_observation() -> Dictionary:
 		"acceleration_estimate": _acceleration, "mass": _assembly_mass(),
 		"chassis_mass": _chassis.mass, "center_of_mass": pose * _chassis.center_of_mass,
 		"chassis_inertia": _chassis.inertia, "ballast_mass": ballast_mass, "trim": trim,
+		"initial_ballast_mass": float(definition.get("initial_ballast_mass", 0.0)),
 		"ride_offset": ride_offset, "effective_gravity_multiplier": effective_gravity_multiplier,
 		"manoeuvre": _manoeuvre if _raycast_track != null else "legacy_loading", "ballast_refused": _ballast_refused,
 		"effective_weight": _assembly_mass() * float(definition.gravity) * effective_gravity_multiplier,
@@ -851,6 +858,16 @@ func can_restore_state(value: Dictionary) -> bool:
 		if index < _sizes.size():
 			if Vector2(float(row["size"][0]), float(row["size"][1])) != _sizes[index]: return false
 		elif not bool(row.get("released", false)) or Vector2(float(row["size"][0]), float(row["size"][1])) != Vector2(4, 4): return false
+	if definition.has("initial_ballast_mass"):
+		# The stock has exactly two legal custody states: fitted, or one whole
+		# owned released body. Validate before any candidate body is changed.
+		var stock: float = float(definition.initial_ballast_mass)
+		if is_equal_approx(float(value.ballast_mass), stock):
+			if parts.size() != fixed_parts: return false
+		elif is_zero_approx(float(value.ballast_mass)) and stock > 0.0:
+			if parts.size() != fixed_parts + 1 or not is_equal_approx(float(parts[-1].mass), stock): return false
+		else:
+			return false
 	return true
 
 func restore_state(value: Dictionary) -> bool:

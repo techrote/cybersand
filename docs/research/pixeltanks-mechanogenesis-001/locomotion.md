@@ -110,6 +110,26 @@ mass sources. Existing explicitly authored ballast and its physical Drop Weight
 split retain their original ownership and momentum semantics; this lane does
 not synthesize native material or supply a new cargo bank.
 
+An optional `initial_ballast_mass` field now fits explicit finite stock when a
+selected raycast vehicle is constructed. Admission requires zero or a positive
+amount above the existing 0.001 release threshold, no greater than authored
+ballast capacity. It is an authorized machine-construction source of physical
+mass, not captured cellular cargo. The stock is included in the chassis's real
+mass, centre of mass and inertia at a fixed roof mounting point. Trim acts
+through the bounded strut targets and does not move that lumped stock sideways.
+
+Drop Weight releases the whole stock into the existing independent four-cell
+rigid body, with the retained chassis and payload receiving the original
+rigid-motion point velocities. There is no refill setter, B-key reservoir or
+silent deletion. A two-section assembly fits this stock in the lead section
+once. Save admission recognizes exactly two custody states: the complete stock
+is fitted, or its one released body is present with the same quantity. Missing,
+duplicated, changed or double-owned inventory is refused before reconstruction.
+Repeated in-place restoration retains actual body identity; semantic fresh
+reconstruction retains the released part's place in the owned body map. The
+runtime's separate fleet retirement policy governs whether a machine with a
+released independent body may retire.
+
 Vehicle semantic state optionally includes `raycast_actuation`: schema, station
 rest lengths and the bounded drive target. Restore validates station count,
 finite values and travel/speed bounds before mutating a candidate. It preserves
@@ -175,15 +195,25 @@ witnesses. `test_tracks.gd` includes the six-station articulated vehicle,
 unique identities, section mass/load accounting, actual hinge excursion,
 continuation and complete retirement alongside the retained architectures.
 
+`test_mechanogenesis_ballast.gd` covers constructor-stock admission, actual
+mass/COM, supported driving, momentum at release, no refill, exact semantic
+custody, invalid reconstruction without mutation and retirement. It tests
+the actual vehicle owners with stock values Scout 0, Proteus 2, Mammoth 4,
+Atlas 4 and Centipede 1.5. The apparatus does not construct powered implements;
+the combined application must qualify stock together with each machine's
+actual equipment and native world.
+
 ```text
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_locomotion.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_traversal.gd
+godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_ballast.gd
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_tracks.gd
 godot --headless --audio-driver Dummy --path godot --script res://track_lab/tests/test_raycast_track.gd
 ```
 
 Set `CYBERSAND_MECHANOGENESIS_LOCOMOTION_REPORT` to retain the complete new receipt.
 Set `CYBERSAND_MECHANOGENESIS_TRAVERSAL_REPORT` for the traversal receipt.
+Set `CYBERSAND_MECHANOGENESIS_BALLAST_REPORT` for the finite-stock receipt.
 The principal's final source-bound campaign owns platform and combined results.
 No local component test establishes native terramechanics parity, actual cargo
 conservation, full large-world traversal, owner handling quality or GPU pacing.

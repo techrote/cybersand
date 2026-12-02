@@ -154,6 +154,10 @@ reactions move the chassis. Gravity stays constant and unsupported controls
 cannot provide a movement bonus. Brake capacity is separately finite and
 defaults to twice the engine's maximum contact force; friction still limits it.
 Ordinary ballast cycling is refused without a material/physical custody source.
+Optional finite `initial_ballast_mass` stock is fitted at construction and may
+be released once through Drop Weight. Its fixed mount contributes actual mass,
+COM and inertia; Trim remains strut actuation for this stock. Save admission
+requires the whole quantity to be fitted or held in its one released body.
 Existing authored ballast can still be released with the original momentum
 contract. Actual rest lengths are included in semantic vehicle continuation.
 

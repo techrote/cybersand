@@ -140,6 +140,14 @@ static func validate(value: Variant) -> String:
 		var bounds: Vector2 = BOUNDS[key]
 		if float(number) < bounds.x or float(number) > bounds.y:
 			return key + " outside admitted bounds"
+	if definition.has("initial_ballast_mass"):
+		var stock: Variant = definition.initial_ballast_mass
+		if str(definition.track_architecture) != "raycast_virtual":
+			return "finite initial ballast stock requires raycast_virtual"
+		if typeof(stock) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(stock)) or float(stock) < 0.0 or float(stock) > float(definition.ballast_capacity):
+			return "initial ballast stock outside authored capacity"
+		if float(stock) > 0.0 and float(stock) <= 0.001:
+			return "positive initial ballast stock must exceed the release threshold"
 	if float(definition.suspension_rest) > float(definition.suspension_travel):
 		return "rest extension exceeds travel"
 	if definition.has("hydromechanics"):
