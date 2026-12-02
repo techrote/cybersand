@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Qualify committed CyberSand consumers against an authenticated candidate backend.
+
+The checkout retains its selected libraries. Only a disposable tracked-source
+project receives the candidate. All process failures and original terminal
+reports remain evidence; this runner does not promote any runtime.
+"""
+from __future__ import annotations
+import argparse
+import io
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import run_candidate_adversarial as admission
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools/rapier_synthesis'))
+import qualify
+
+CASES = [
+    ('owned-contract', 'test_rapier_owned_session.gd', 'RAPIER_OWNED_SESSION_TEST', False),
+    ('ownership', 'test_rapier_production_ownership.gd', 'RAPIER_PRODUCTION_OWNERSHIP_TEST', False),
+    ('actual-wrench', 'test_rapier_production_delivery.gd', 'PRODUCTION_DELIVERY', False),
+    ('semantic', 'test_rapier_semantic_reconstruction.gd', 'RAPIER_SEMANTIC_RECONSTRUCTION_TEST', False),
+    ('capture', 'test_web_rapier.gd', 'WEB_RAPIER_TEST', False),
+    ('evaluator', 'test_rapier_synthesis_evaluator.gd', 'RAPIER_SYNTHESIS_EVALUATOR_TEST', False),
+    ('workbench-legacy', 'test_rapier_production_workbench.gd', 'RAPIER_PRODUCTION_WORKBENCH_TEST', False),
+    ('workbench-owned', 'test_rapier_production_workbench.gd', 'RAPIER_PRODUCTION_WORKBENCH_TEST', True),
+    ('composition-legacy', 'test_workbench_actor_composition_session.gd', None, False),
+    ('composition-owned', 'test_workbench_actor_composition_session.gd', None, True),
+    ('fleet-legacy', 'test_workbench_fleet_session.gd', None, False),
+    ('fleet-owned', 'test_workbench_fleet_session.gd', None, True),
+    ('actuation-owned', 'test_physical_actor_actuation.gd', None, True),
+    ('terrain', 'test_hard_surface_incremental_packet.gd', None, True),
+    ('material-delivery-owned', 'test_workbench_material_delivery_timing.gd', None, True),
+    ('publication-owned', 'test_workbench_physics_publication.gd', None, True),
+]
+
+
+def write(path, value):
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + '\n', encoding='utf-8')
+
+
+def inventory(root):
+    return {p.relative_to(root).as_posix(): admission.digest(p) for p in sorted(root.rglob('*'))
+            if p.is_file() and '.godot' not in p.relative_to(root).parts}
+
+
+def source_custody():
+    result = qualify.source_custody(True)
+    scopes = ('tools/rapier_production', 'research/rapier-backend-repair-001', '.github/workflows/rapier-production-backend.yml')
+    admission.require(not admission.git(ROOT, 'diff', '--name-only', 'HEAD', '--', *scopes), 'Uncommitted production qualification source')
+    for relative in admission.git(ROOT, 'ls-files', '--', *scopes).splitlines():
+        result['sha256'][relative] = admission.digest(ROOT / relative)
+    result['tree'] = admission.git(ROOT, 'rev-parse', 'HEAD^{tree}')
+    result['file_count'] = len(result['sha256'])
+    return result
+
+
+def stage_project(destination, build):
+    raw = subprocess.check_output(['git', '-C', str(ROOT), 'archive', '--format=tar', 'HEAD', 'godot'])
+    with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
+        for member in archive.getmembers():
+            path = Path(member.name)
+            admission.require(not path.is_absolute() and '..' not in path.parts and not member.issym() and not member.islnk(), 'Nonlocal tracked project entry')
+        archive.extractall(destination, filter='data')
+    project = destination / 'godot'
+    native = ('addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll' if os.name == 'nt'
+              else 'addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so')
+    source = admission.git(ROOT, 'rev-parse', 'HEAD')
+    retained = admission.committed_runtime(ROOT, ROOT / 'godot', source, native)
+    shutil.copy2(ROOT / 'godot' / native, project / native)
+    selected = admission.committed_runtime(ROOT, ROOT / 'godot', source, build['runtime_path'])
+    shutil.copy2(build['library'], project / build['runtime_path'])
+    admission.require(admission.digest(project / build['runtime_path']) == build['runtime_sha256'], 'Staged backend differs')
+    return project, {'native': retained, 'retained_rapier': selected,
+                     'candidate_rapier': {'sha256': build['runtime_sha256'], 'size': build['runtime_size']}}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--godot', type=Path, required=True)
+    parser.add_argument('--rapier-build', type=Path, required=True)
+    parser.add_argument('--expected-build-source', required=True)
+    parser.add_argument('--expected-source', required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--cases', help='Explicit subset; cannot qualify a distributable package')
+    parser.add_argument('--wall-budget', type=float, default=3600)
+    args = parser.parse_args()
+    out = args.output.resolve(); out.mkdir(parents=True, exist_ok=False)
+    report = {'schema': 'cybersand.rapier-production.application-qualification.v1', 'ok': False, 'complete': False,
+              'scope': 'committed-source', 'host': platform.platform(), 'rows': [], 'owner_physical_acceptance': False,
+              'actual_web_execution': False, 'complete_case_registry': args.cases is None,
+              'source': args.expected_source, 'disposition': 'Draft/HOLD'}
+    deadline = time.monotonic() + args.wall_budget
+    def save(): write(out / 'application-qualification.json', report)
+    def execute(label, command, marker=None):
+        remaining = deadline - time.monotonic()
+        admission.require(remaining > 1, 'Application qualification wall budget exhausted')
+        row = qualify.execute(label, command, out, min(600, remaining), marker, cwd=ROOT)
+        if marker and row['status'] == 'pass':
+            try: row['terminal_report'] = qualify.terminal_report((out / (label+'.log')).read_text(errors='replace'), marker)
+            except ValueError as error: row.update(status='fail', terminal_error=str(error))
+            write(out / (label+'.process.json'), row)
+        report['rows'].append(row); save()
+        return row
+    save()
+    try:
+        admission.require(args.wall_budget > 0, 'Wall budget must be positive')
+        admission.require(admission.git(ROOT, 'rev-parse', 'HEAD') == args.expected_source, 'Unexpected application source')
+        report['custody'] = source_custody()
+        report['native_source'] = qualify.native_sources()
+        godot = args.godot.resolve(strict=True)
+        report['runtime_admission'] = admission.verify_build(ROOT, args.rapier_build, args.expected_build_source, godot)
+        report['engine'] = {'sha256': admission.digest(godot), 'version': subprocess.check_output([str(godot), '--version'], text=True).strip()}
+        selected = set(args.cases.split(',')) if args.cases else {row[0] for row in CASES}
+        admission.require(selected and selected <= {row[0] for row in CASES}, 'Unknown or empty application case selection')
+        plan = [row for row in CASES if row[0] in selected]
+        report['plan'] = plan; save()
+        with tempfile.TemporaryDirectory(prefix='cybersand-production-app-') as temporary:
+            project, report['runtime'] = stage_project(Path(temporary), report['runtime_admission'])
+            initial = inventory(project); report['project_sha256'] = initial; save()
+            base = [str(godot), '--headless', '--audio-driver', 'Dummy', '--path', str(project)]
+            imported = execute('import', base + ['--editor', '--quit'])
+            admission.require(imported['status'] == 'pass', 'Tracked application project did not import')
+            for label, script, marker, owned in plan:
+                command = base + ['--script', 'res://tests/' + script]
+                if owned: command += ['--', '--rapier-production-owned']
+                execute(label, command, marker)
+            final = inventory(project)
+            report['immutable_project_unchanged'] = all(final.get(path) == digest for path, digest in initial.items())
+            admission.require(report['immutable_project_unchanged'], 'Immutable staged project changed during application qualification')
+        report['custody_after'] = source_custody()
+        admission.require(report['custody_after']['sha256'] == report['custody']['sha256'], 'Source changed during qualification')
+        report['complete'] = len(report['rows']) == len(plan) + 1
+        report['ok'] = report['complete'] and all(row['status'] == 'pass' for row in report['rows'])
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        report['error'] = type(error).__name__ + ': ' + str(error)
+    finally: save()
+    print(json.dumps({'ok': report['ok'], 'complete': report['complete'], 'rows': len(report['rows']), 'error': report.get('error')}))
+    return 0 if report['ok'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
