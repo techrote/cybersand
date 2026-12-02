@@ -30,7 +30,7 @@ func literal_step(phase: String, require_rest: bool = false) -> bool:
 	var row := native_sample(phase,float(Time.get_ticks_usec()-began)/1000.0)
 	samples.append(row)
 	if require_rest:
-		return check(row.visited_cells==0 and row.scheduled_jobs==0 and row.eligible_cores==0,
+		return check(row.visited_cells==0 and row.scheduled_jobs==0 and row.eligible_cores==0 and row.moves==0,
 			"literal native rest tick: "+str(row.tick))
 	return true
 
@@ -69,7 +69,7 @@ func install_fixture() -> bool:
 	if not check(fixture.get("schema","")=="cybersand.megaflora-performance.app-rest-cut-fixture","exact diagnostic recipe schema"): return false
 	var data: Dictionary = Setup.fresh(PackedInt32Array(bench.applied.liquid_policy),Vector2i(2048,1024))
 	data.edits = fixture.rectangles.duplicate(true)
-	data.brush = 0
+	data.brush = 2
 	if not check(Setup.validate(data).is_empty(),"unchanged finite original cut recipe validates"): return false
 	var previous := int(worker.paint_state().generation)
 	if not check(bench.apply(data),"ordinary Workbench installs original cut recipe"): return false
@@ -111,7 +111,7 @@ func damage_and_recover() -> bool:
 		if not await literal_step("damage-response"): return false
 		var row: Dictionary = samples.back()
 		responded = responded or row.visited_cells>0
-		consecutive_rest = consecutive_rest+1 if row.visited_cells==0 and row.scheduled_jobs==0 and row.eligible_cores==0 else 0
+		consecutive_rest = consecutive_rest+1 if row.visited_cells==0 and row.scheduled_jobs==0 and row.eligible_cores==0 and row.moves==0 else 0
 		response_steps += 1
 		if consecutive_rest>=int(fixture.consecutive_response_rest_steps): break
 	performance.response_steps = response_steps
@@ -132,10 +132,14 @@ func damage_and_recover() -> bool:
 
 func live_edit_and_reopen() -> bool:
 	var generation := int(worker.paint_state().generation)
+	var paint_before: PackedInt32Array = await capture(Rect2i(14,14,5,5))
+	performance.live_edit_before_materials = Array(paint_before)
+	if not check(paint_before.size()==25 and paint_before.count(0)==25,"live brush footprint starts entirely Empty"): return false
+	performance.live_edit_cells = 13
 	if not check(bench.toggle_pause() and not host.paused,"ordinary Play before live edit"): return false
 	var first := int(worker.paint_state().tick)
 	var began := Time.get_ticks_usec()
-	if not check(bench.paint(Vector2i(16,16),2),"ordinary one-cell Sand paint during running forest"): return false
+	if not check(bench.paint(Vector2i(16,16),2),"ordinary radius-two Sand brush during running forest"): return false
 	bench.set_camera(1)
 	if not await until(func() -> bool: return not bool(worker.paint_state().get("legacy_busy",true)) \
 		and int(worker.paint_state().tick)>=first+64,"live edit and continuing native ticks",120000): return false
@@ -143,6 +147,10 @@ func live_edit_and_reopen() -> bool:
 	if not await pause_ack(): return false
 	performance.live_edit_tick = int(worker.paint_state().tick)
 	if not check(int(worker.paint_state().generation)==generation,"live paint and camera preserve native owner generation"): return false
+	performance.live_edit_census = await flora_census(Vector2i(2048,1024))
+	if not check(not performance.live_edit_census.is_empty() and
+		int(performance.live_edit_census.counts[2])==int(performance.recovered_census.counts[2])+13,
+		"running ordinary Sand brush adds exactly thirteen native cells"): return false
 	bench.set_camera(2)
 	if not await laboratory_screenshot("performance-live-edit"): return false
 	bench._name.text = "megaflora-performance-authored-start"
@@ -154,6 +162,9 @@ func live_edit_and_reopen() -> bool:
 	performance.persistence_scope = "Authored seed start, including recorded erasure and Sand paint; not exact live-state continuation."
 	if not check(performance.reopened_census.get("megaflora_cells",-1)==performance.seed_census.get("megaflora_cells",-2),
 		"reopened living population is the authored seed population"): return false
+	if not check(not performance.reopened_census.is_empty() and
+		int(performance.reopened_census.counts[2])==int(performance.seed_census.counts[2])+13,
+		"authored reopening retains the actual ordinary Sand edit"): return false
 	return await laboratory_screenshot("performance-reopened")
 
 func exercise() -> bool:

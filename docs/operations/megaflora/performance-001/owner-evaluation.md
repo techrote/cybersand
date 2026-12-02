@@ -93,6 +93,33 @@ executable hashes. Its candidate must match `material-audition-evaluator.json`.
 The graphical application uses the candidate; the comparison includes both
 native implementations without requiring reconstruction of runtime variants.
 
+## Ready ordinary Workbench forest exercise
+
+Run **Exercise mature forest.cmd** for the additional graphical diagnostic.
+It opens the complete ordinary Workbench, grows the retained 2048×1024 seed
+recipe for at least 32,768 semantic ticks, pauses, and executes 257 literal
+single steps at rest. It then erases actual developed tissue through ordinary
+PAINT, observes structural response and return to rest, paints a radius-two
+Sand brush while Play is running, changes the camera, and saves/reopens the
+authored arrangement before natural shutdown. No external Python installation,
+compiler, manual DLL replacement or previous evaluator is needed.
+
+Allow time for real growth. The additional growth window has a 30-minute wall
+watchdog and the complete graphical process has a 60-minute watchdog. These
+are separate from the unchanged native 600-second performance budgets and the
+original thirteen landscape requirements. Closing the diagnostic early leaves
+an incomplete result; it does not produce a pass. The diagnostic uses one
+native worker so comparisons retain its registered execution conditions.
+
+The new results folder beside the extraction includes actual frame captures,
+source/runtime identities, full material censuses and bounded per-tick
+observations. Frame samples taken during Play are the latest published native
+tick per rendered frame; the paused rest and damage steps observe every tick.
+`regrown_cut_cells` counts erased coordinates recolonised by living tissue.
+Zero remains an adverse finding: a successful return to rest is not itself a
+claim that the severed structure grew back. The reopen step checks authored
+seeds and the retained Sand edit, not continuation of the mature live forest.
+
 ## Known limits and reporting
 
 The historical cutting fixture had not rested by semantic tick 8,192. Exact

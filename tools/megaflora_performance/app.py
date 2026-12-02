@@ -27,8 +27,12 @@ _spec.loader.exec_module(botanical)
 custody = botanical.custody
 FIXTURE = "godot/tests/fixtures/megaflora_performance_rest_cut.json"
 SCRIPT = "godot/tests/test_megaflora_performance_app.gd"
-FRAMES = {"performance-settled", "performance-cut", "performance-recovered",
-          "performance-live-edit", "performance-reopened"}
+ORIGINAL_RECIPE = ("docs/operations/megaflora/evidence/botanical-costs/run46812216516-e098bbf6/"
+                   "original/wake-observer/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects")
+ORIGINAL_RECIPE_SHA256 = "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa"
+FRAME_ORDER = ("performance-settled", "performance-cut", "performance-recovered",
+               "performance-live-edit", "performance-reopened")
+FRAMES = set(FRAME_ORDER)
 SCRIPT_INPUTS = {**botanical.SCRIPT_INPUTS, "performance_app_sha256": SCRIPT,
                  "performance_fixture_sha256": FIXTURE}
 
@@ -37,7 +41,10 @@ def fixture(root: Path) -> dict:
     value = json.loads((root / FIXTURE).read_text(encoding="utf-8"))
     custody.require(value.get("original_recipe_repository_commit") == "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
                     "The original immutable recipe authority is required")
-    raw = custody.git(root, "show", value["original_recipe_repository_commit"] + ":" + value["original_recipe_path"])
+    custody.require(value.get("original_recipe_path") == ORIGINAL_RECIPE and
+                    value.get("original_recipe_sha256") == ORIGINAL_RECIPE_SHA256,
+                    "The exact registered long-cut recipe identity is required")
+    raw = custody.git(root, "show", value["original_recipe_repository_commit"] + ":" + ORIGINAL_RECIPE)
     import hashlib
     rows = [[int(number) for number in line.split()] for line in raw.decode().splitlines() if line.strip()]
     custody.require(hashlib.sha256(raw).hexdigest() == value.get("original_recipe_sha256") and
@@ -50,7 +57,7 @@ def fixture(root: Path) -> dict:
 
 
 def idle(row: dict) -> bool:
-    return all(row.get(key) == 0 for key in ("visited_cells", "scheduled_jobs", "eligible_cores"))
+    return all(row.get(key) == 0 for key in ("visited_cells", "scheduled_jobs", "eligible_cores", "moves"))
 
 
 def validate(directory: Path, value: dict, candidate: dict, authored: dict) -> None:
@@ -86,7 +93,7 @@ def validate(directory: Path, value: dict, candidate: dict, authored: dict) -> N
     require(installed["performance-rested-cut"]["world_generation"] == generation and
             installed["performance-authored-reopen"]["previous_generation"] == generation,
             "Replacement generations do not describe this specimen")
-    for name in ("seed_census", "mature_census", "recovered_census", "reopened_census"):
+    for name in ("seed_census", "mature_census", "recovered_census", "live_edit_census", "reopened_census"):
         census = result.get(name, {})
         botanical.census(census)
         require(census.get("extent") == [2048, 1024], "Diagnostic World extent changed")
@@ -132,6 +139,10 @@ def validate(directory: Path, value: dict, candidate: dict, authored: dict) -> N
             "Observed cut-plane recolonisation is inconsistent")
     require(botanical.integer(result.get("live_edit_tick")) and result["live_edit_tick"] > after[-1]["tick"],
             "Live editing did not advance the ordinary World")
+    require(result.get("live_edit_before_materials") == [0] * 25 and result.get("live_edit_cells") == 13 and
+            result["live_edit_census"]["counts"][2] == result["recovered_census"]["counts"][2] + 13 and
+            result["reopened_census"]["counts"][2] == result["seed_census"]["counts"][2] + 13,
+            "Ordinary live Sand paint or its authored reopening has no actual material effect")
     windows = value.get("play_windows", [])
     require(len(windows) == 1 and windows[0].get("phase") == "growth" and
             windows[0].get("requested_ticks") == 32768 and windows[0].get("completed_ticks", -1) >= 32768 and
@@ -144,7 +155,7 @@ def validate(directory: Path, value: dict, candidate: dict, authored: dict) -> N
             before[0]["tick"] == window["last_tick"] + 1 and botanical.integer(window.get("frames"), 1),
             "Growth, literal rest and installed World timelines differ")
     frames = value.get("frames", [])
-    require(len(frames) == len(FRAMES) and {row.get("name") for row in frames} == FRAMES,
+    require(tuple(row.get("name") for row in frames) == FRAME_ORDER,
             "Missing settled, cut, response, live-edit or reopened framebuffer")
     for row in frames:
         require(row.get("file") == row["name"] + ".png", "Framebuffer path escaped its directory")
@@ -158,8 +169,10 @@ def validate(directory: Path, value: dict, candidate: dict, authored: dict) -> N
                 "Framebuffer dimensions differ")
         witness = row.get("publication_witness", {})
         require(botanical.integer(witness.get("world_generation"), 1) and
+                botanical.integer(witness.get("uploaded_world_generation"), 1) and
                 witness["world_generation"] == witness.get("uploaded_world_generation") and
                 botanical.integer(witness.get("native_revision")) and
+                botanical.integer(witness.get("uploaded_revision")) and botanical.integer(witness.get("native_tick")) and
                 witness.get("uploaded_revision", -1) >= witness["native_revision"] and
                 botanical.integer(witness.get("render_serial"), 1), "Stale graphical publication")
         expected_tick = {"performance-settled": result["cut_tick"], "performance-cut": result["cut_tick"],
@@ -172,6 +185,11 @@ def validate(directory: Path, value: dict, candidate: dict, authored: dict) -> N
     frames_by_name = {row["name"]: row["publication_witness"] for row in frames}
     require(frames_by_name["performance-cut"]["native_revision"] >
             frames_by_name["performance-settled"]["native_revision"], "Erasure has no new native publication revision")
+    for previous, current in zip(frames, frames[1:]):
+        a, b = previous["publication_witness"], current["publication_witness"]
+        if a["world_generation"] == b["world_generation"]:
+            require(all(b[key] >= a[key] for key in ("native_tick", "native_revision", "uploaded_revision", "render_serial")),
+                    "Graphical publication regresses within the same native World")
 
 
 def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) -> dict:
@@ -192,7 +210,8 @@ def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) 
                        XDG_DATA_HOME=str(evidence / "userdata"), XDG_CONFIG_HOME=str(evidence / "userdata"))
     report = {"schema": "cybersand.megaflora-performance.app-execution.v1", "status": "running", "cases": [],
               **{key: candidate[key] for key in ("source_commit", "source_tree", "native_sha256", "platform")},
-              "godot_sha256": custody.sha(godot), "physical_owner_acceptance": False, "disposition": "Draft/HOLD"}
+              "godot_sha256": custody.sha(godot), "godot_version": version, "graphical": True,
+              "physical_owner_acceptance": False, "disposition": "Draft/HOLD"}
     command = [str(godot), "--audio-driver", "Dummy", "--path", str(root / "godot")]
     try:
         report["cases"].append(custody.run_process(command + ["--headless", "--editor", "--import", "--quit"],
@@ -213,6 +232,22 @@ def execute(root: Path, candidate_directory: Path, godot: Path, evidence: Path) 
     finally:
         report["files_sha256"] = botanical.inventory(evidence)
         custody.write(evidence / "execution.json", report)
+    return report
+
+
+def verify_execution(root: Path, directory: Path, candidate: dict, engine_sha: str) -> dict:
+    report = json.loads((directory / "execution.json").read_text(encoding="utf-8"))
+    custody.require(report.get("status") == "passed" and report.get("graphical") is True and
+                    report.get("godot_sha256") == engine_sha and report.get("godot_version") == custody.VERSION and
+                    all(report.get(key) == candidate[key] for key in
+                        ("source_commit", "source_tree", "native_sha256", "platform")),
+                    "Additional application execution has another source, engine or runtime")
+    custody.require(report.get("files_sha256") == botanical.inventory(directory), "Application evidence bytes changed")
+    value = json.loads((directory / "frames/megaflora-performance-app.json").read_text(encoding="utf-8"))
+    validate(directory / "frames", value, candidate, fixture(root))
+    custody.require(report.get("completion") == value and len(report.get("cases", [])) == 2 and
+                    all(row.get("status") == "passed" and row.get("exit_code") == 0 for row in report["cases"]),
+                    "Graphical completion differs from its actual processes")
     return report
 
 

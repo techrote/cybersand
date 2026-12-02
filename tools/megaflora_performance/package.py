@@ -20,6 +20,7 @@ sys.dont_write_bytecode = True
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 import timing
 import delivery_contract
+import app as performance_app
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -38,10 +39,11 @@ WRAPPER = ("# CyberSand botanical performance evaluation\n\n"
     "Run **Open Workbench.cmd** for the complete graphical application.\n"
     "Run **Verify performance package.cmd** before evaluation.\n"
     "Run **Compare native performance.cmd** for the bundled native comparison.\n"
+    "Run **Exercise mature forest.cmd** for the bounded ordinary Workbench growth/cut/reopen diagnostic.\n"
     "Run **Collect performance diagnostics.cmd** for a local hardware and identity receipt.\n"
     "Results are written to a new folder beside this extraction.\n")
 COMMANDS = {"Verify performance package.cmd": "verify", "Compare native performance.cmd": "compare",
-            "Collect performance diagnostics.cmd": "diagnostics"}
+            "Collect performance diagnostics.cmd": "diagnostics", "Exercise mature forest.cmd": "exercise"}
 
 def predecessor(arguments):
     subprocess.run([sys.executable, "-B", str(ROOT / "tools/megaflora002/package.py"),
@@ -78,7 +80,7 @@ def verify_exact_report(path, source, repository=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("build", "verify", "smoke", "independent"))
-    for name in ("output", "candidate", "archive", "evidence", "native-bundle", "exact-evidence"):
+    for name in ("output", "candidate", "archive", "evidence", "native-bundle", "exact-evidence", "application-evidence", "engine"):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--archive-sha256")
     parser.add_argument("--source")
@@ -90,7 +92,7 @@ def main():
         custody.require(args.output, "Package output is required")
         if args.command == "build":
             inherited = sys.argv[1:]
-            for key in ("--native-bundle", "--exact-evidence"):
+            for key in ("--native-bundle", "--exact-evidence", "--application-evidence"):
                 if key in inherited:
                     at = inherited.index(key)
                     inherited = inherited[:at] + inherited[at + 2:]
@@ -118,9 +120,15 @@ def verify(package):
     source = identity["source_commit"]
     verify_bundle(package / "native-comparison", source, package / "source")
     verify_exact_report(package / "qualification/performance-exact-msvc.json", source, package / "source")
+    candidate = custody.verify(package / "source", package / "qualification/candidate", "windows")
+    application = package / "qualification/performance-application"
+    performance_app.verify_execution(package / "source", application, candidate,
+                                     custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
     custody.require(mission.get("native_comparison_manifest_sha256") == custody.sha(package / "native-comparison/manifest.json") and
                     mission.get("exact_msvc_report_sha256") == custody.sha(package / "qualification/performance-exact-msvc.json"),
                     "Native comparison or original exact report changed")
+    custody.require(mission.get("application_execution_sha256") == custody.sha(application / "execution.json"),
+                    "Ordinary mature/cut application execution changed")
     owner = package / "source" / GUIDE
     custody.require(owner.read_bytes().replace(b"\r\n", b"\n") == custody.git(package / "source", "show", source + ":" + GUIDE),
                     "Performance owner guide differs from committed source")
@@ -133,12 +141,18 @@ def verify(package):
 def build(args, inherited):
     candidate = custody.verify(ROOT, args.candidate, "windows")
     custody.require(args.native_bundle and args.exact_evidence, "Build requires exact evidence and native bundle")
+    custody.require(args.application_evidence and args.engine,
+                    "Build requires the complete additional ordinary application exercise")
+    performance_app.verify_execution(ROOT, args.application_evidence, candidate,
+                                     custody.sha(args.engine.with_name(args.engine.stem + "_console.exe")))
     verify_bundle(args.native_bundle, candidate["source_commit"])
     verify_exact_report(args.exact_evidence, candidate["source_commit"])
     predecessor(inherited)
     package = args.output.resolve()
     shutil.copytree(args.native_bundle, package / "native-comparison")
     shutil.copyfile(args.exact_evidence, package / "qualification/performance-exact-msvc.json")
+    shutil.copytree(args.application_evidence, package / "qualification/performance-application",
+                    ignore=shutil.ignore_patterns("userdata"))
     (package / "Performance-evaluation.md").write_text(WRAPPER, encoding="utf-8", newline="\n")
     for name, action in COMMANDS.items():
         (package / name).write_bytes(command(action))
@@ -154,6 +168,7 @@ def build(args, inherited):
         "runtime_publication_eligible": False, "control_source_commit": BASE,
         "native_comparison_manifest_sha256": custody.sha(package / "native-comparison/manifest.json"),
         "exact_msvc_report_sha256": custody.sha(package / "qualification/performance-exact-msvc.json"),
+        "application_execution_sha256": custody.sha(package / "qualification/performance-application/execution.json"),
         "authored_start_persistence": True, "wave_flow_exact_live_continuation_qualified": False,
         "comparison_scope": "Matched native workloads; graphical application uses the candidate runtime"}
     identity["files_sha256"] = files(package)
@@ -225,9 +240,16 @@ def independent(archive, evidence, expected_sha, source):
                 evidence / "native-comparison.log", command_environment, 7800)
             native = json.loads((evidence / "native-comparison/report.json").read_text())
             custody.require(native["status"] == "passed", "Extracted native comparison failed")
+            report["processes"]["mature_application"] = custody.run_process([
+                str(package / "Exercise mature forest.cmd"), "--noninteractive", "--output",
+                str(evidence / "mature-application")], evidence / "mature-application.log", command_environment, 4500)
+            candidate = custody.verify(package / "source", package / "qualification/candidate", "windows")
+            performance_app.verify_execution(package / "source", evidence / "mature-application", candidate,
+                                             custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
             report.update(status="passed", fresh_extraction_path_contains_spaces=True, unrelated_working_directory=True,
                 shipped_launcher_natural_shutdown=True, botanical_execution_sha256=custody.sha(evidence / "botanical/execution.json"),
-                native_comparison_sha256=custody.sha(evidence / "native-comparison/report.json"))
+                native_comparison_sha256=custody.sha(evidence / "native-comparison/report.json"),
+                mature_application_sha256=custody.sha(evidence / "mature-application/execution.json"))
     except BaseException as error:
         report.update(status="failed", error=str(error))
         raise

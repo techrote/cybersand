@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("verify", "diagnostics", "compare"))
+    parser.add_argument("command", choices=("verify", "diagnostics", "compare", "exercise"))
     parser.add_argument("--package", type=Path, required=True)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--workers", nargs="+", type=int, choices=range(1, 17), default=[1, 4])
@@ -33,6 +33,12 @@ def main():
         command = [sys.executable, "-B", str(script.with_name("timing.py")), "--bundle", str(package / "native-comparison"),
                    "--output", str(output), "--full" if args.full else "--quick", "--workers", *map(str, args.workers)]
         print("Running original complete ABBA workloads. Results:", output, flush=True)
+        raise SystemExit(subprocess.call(command))
+    if args.command == "exercise":
+        command = [sys.executable, "-B", str(script.with_name("app.py")), "--root", str(package / "source"),
+                   "--candidate", str(package / "qualification/candidate"),
+                   "--godot", str(package / "Godot_v4.7-stable_win64_console.exe"), "--evidence", str(output)]
+        print("Opening the bounded ordinary Workbench forest exercise. Results:", output, flush=True)
         raise SystemExit(subprocess.call(command))
     output.mkdir(parents=True)
     manifest_path = package / "material-audition-evaluator.json"
