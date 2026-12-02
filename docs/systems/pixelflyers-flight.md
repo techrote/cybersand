@@ -77,6 +77,19 @@ blends smoothly into a flat-plate `sin(2 * alpha)` approximation beyond the
 configured stall angle. Separated-flow drag increases with incidence. Returning
 to attached conditions restores lift immediately; there is no hidden stall latch.
 
+The discrete drag limiter includes the angular response of an off-centre force.
+For COM-relative lever `r` and unit relative-flow direction `d`, it uses the point
+effective mass `1 / (1 / mass + cross(r, d)^2 / inertia)`. Each surface receives
+its authored-area share of `0.8 * effective_mass * speed / dt`. Central body drag
+uses ordinary linear mass because its lever is zero. This is an impulse budget,
+not a change to the body's actual mass or inertia. Surface receipts expose
+`drag_effective_mass` separately. A bounded high-drag rotating fixture previously
+reversed point flow and increased kinetic energy when the limiter used only
+linear mass; the corrected helper and actual Rapier regression retain that
+negative result in the [drag-budget evidence](../research/pixelflyers/evidence/flight/aerogenesis-002-drag-budget.json).
+The still-air drag-only witness qualifies this dissipation check; a moving or
+spatially varying atmosphere can physically transfer energy to the aircraft.
+
 Default values are fully specified by `default_profile(model)`. The root aircraft
 catalogue chooses values per aircraft rather than changing the model's source.
 `lumped_at_center_of_mass=true` is the Tier-B default: occupied area still

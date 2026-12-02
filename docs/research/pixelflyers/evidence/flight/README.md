@@ -73,6 +73,18 @@ the tested bounded nose-down command begins sustained attached flow at step 9,
 versus step 115 for the held-target case. This is one authored planar recovery
 witness and does not claim calibrated aircraft behavior or a terrain landing.
 
+The [rotational drag correction](aerogenesis-002-drag-budget.json) preserves a
+demonstrated negative result: an admitted high-drag off-centre surface increased
+actual Rapier kinetic energy from 9.0000 to 66.5983 authored energy units in one
+step when its drag budget used linear mass alone. Including actual rotational
+response in the point effective mass changes that endpoint to 2.0880. The same
+actual-body test source fails before the correction and passes after it. The
+four retained suites pass 204,338 assertions; all 23 catalogue endpoints, 14
+native material/weather/stall endpoints and 10 other directly recorded Rapier
+endpoints compare exactly unchanged. This qualifies the discrete isolated-drag
+defect and its correction without changing catalogue coefficients or loosening
+existing acceptance thresholds.
+
 ## Helper invariants
 
 [Force and atmosphere results](force-and-atmosphere-results.json) record 7,264

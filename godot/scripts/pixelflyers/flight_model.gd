@@ -304,16 +304,21 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		if drag_area > area and drag_area > 0.0:
 			effective_drag_coefficient -= induced_coefficient * (1.0 - area / drag_area)
 		var raw_drag: float = dynamic_pressure * drag_area * effective_drag_coefficient * drag_multiplier
-		# Share a no-overshoot linear drag budget by authored area. A force can
-		# transfer wind energy but cannot reverse relative flow in one dt alone.
-		var drag_limit: float = 0.8 * mass * speed / dt * float(surface.area) / total_area
+		# An off-centre drag impulse changes translation and rotation. Its
+		# effective point mass therefore includes the actual angular response;
+		# using only linear mass can reverse flow and inject kinetic energy.
+		# Authored-area shares bound the combined isolated-drag impulse budget.
+		var drag_lever: float = lever.cross(direction)
+		var drag_point_mass: float = mass / (1.0 + mass * drag_lever * drag_lever / inertia)
+		var drag_limit: float = 0.8 * drag_point_mass * speed / dt * float(surface.area) / total_area
 		var drag: Vector2 = -direction * minf(raw_drag, drag_limit)
 		lift_force += lift
 		drag_force += drag
 		force_entries.append({"force": lift, "offset": offset, "kind": "lift", "id": id})
 		force_entries.append({"force": drag, "offset": offset, "kind": "drag", "id": id})
 		surface_receipts.append({"id": id, "area": area, "area_fraction": fraction, "retained_area_fraction": retained_fraction, "center": local_offset, "material_center": material_center,
-			"drag_area": drag_area, "drag_multiplier": drag_multiplier, "control_authority": surface_authority,
+			"drag_area": drag_area, "drag_multiplier": drag_multiplier, "drag_effective_mass": drag_point_mass,
+			"control_authority": surface_authority,
 			"alpha": alpha, "stalled": bool(coefficients.stalled), "stall_blend": coefficients.stall_blend,
 			"lift_coefficient": coefficients.lift, "drag_coefficient": effective_drag_coefficient,
 			"airspeed": speed, "lift": lift, "drag": drag, "offset": offset,

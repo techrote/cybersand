@@ -466,6 +466,40 @@ func test_surface_atmosphere() -> void:
 		"spatial_torque": sampled.total_torque, "rotating_surfaces": rotating.surfaces}
 
 
+func test_rotational_drag_budget() -> void:
+	var profile: Dictionary = Flight.default_profile("surfaces")
+	profile.max_thrust = 0.0
+	profile.gravity = 0.0
+	profile.angular_damping = 0.0
+	profile.body_drag_area = 0.0
+	profile.post_stall_drag = 0.0
+	profile.aero_scale = 0.1
+	profile.surfaces = [{"id": "main_wing", "offset": [20.0, 0.0], "area": 1000.0,
+		"incidence": 0.0, "lift_slope": 0.0, "camber": 0.0, "drag_coefficient": 8.0,
+		"induced_drag": 0.0, "stall_angle": 0.3}]
+	var flight = Flight.new()
+	check(flight.configure(profile), "bounded high-drag rotational specimen configures")
+	var state: Dictionary = motion(Vector2.ZERO, 0.0)
+	state.angular_velocity = 0.3
+	var force: Dictionary = flight.advance(state, {}, air(), DT)
+	var point_mass: float = 1.0 / (1.0 / 2.0 + 20.0 * 20.0 / 200.0)
+	var expected_drag: float = 0.8 * point_mass * 6.0 / DT * 1000.0 / 1000.01
+	check(force.valid and absf(Vector2(force.surfaces[0].drag).length() - expected_drag) < 0.001,
+		"surface drag budget includes inverse rotational mass at the actual point")
+	var after_velocity: Vector2 = Vector2(force.total_force) * DT / 2.0
+	var after_omega: float = 0.3 + float(force.total_torque) * DT / 200.0
+	var initial_energy: float = 0.5 * 200.0 * 0.3 * 0.3
+	var final_energy: float = after_velocity.length_squared() + 0.5 * 200.0 * after_omega * after_omega
+	var after_point_velocity: Vector2 = after_velocity + Vector2(0.0, 20.0 * after_omega)
+	check(final_energy <= initial_energy + 0.00001,
+		"still-air drag cannot inject kinetic energy through rotational overshoot")
+	check(after_point_velocity.dot(Vector2(0.0, 6.0)) >= 0.0,
+		"bounded isolated surface drag does not reverse its local flow in one step")
+	measurements.rotational_drag = {"initial_energy": initial_energy, "final_energy": final_energy,
+		"expected_point_mass": point_mass, "expected_drag": expected_drag, "actual_drag": force.surfaces[0].drag,
+		"after_velocity": after_velocity, "after_angular_velocity": after_omega, "after_point_velocity": after_point_velocity}
+
+
 func test_bounded_stress() -> void:
 	var flight = Flight.new()
 	flight.configure({"model": "surfaces"})
@@ -512,6 +546,7 @@ func run() -> void:
 	test_wind_lab_preflight()
 	test_glide_assistance()
 	test_assistance_strength()
+	test_rotational_drag_budget()
 	test_actuator_continuation()
 	test_regional_control_and_drag()
 	test_surface_atmosphere()

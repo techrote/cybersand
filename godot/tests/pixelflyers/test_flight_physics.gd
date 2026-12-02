@@ -258,6 +258,34 @@ func test_spatial_surface_forces() -> void:
 		"local atmospheric structure changes the physical trajectory versus centre-sampled reference")
 
 
+func test_rotational_drag_dissipation() -> void:
+	var profile: Dictionary = Flight.default_profile("surfaces")
+	profile.max_thrust = 0.0
+	profile.gravity = 0.0
+	profile.angular_damping = 0.0
+	profile.body_drag_area = 0.0
+	profile.post_stall_drag = 0.0
+	profile.aero_scale = 0.1
+	profile.surfaces = [{"id": "main_wing", "offset": [20.0, 0.0], "area": 1000.0,
+		"incidence": 0.0, "lift_slope": 0.0, "camber": 0.0, "drag_coefficient": 8.0,
+		"induced_drag": 0.0, "stall_angle": 0.3}]
+	setup(profile, Vector2.ZERO, 0.0)
+	PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.3)
+	var before: Dictionary = state()
+	var after: Dictionary = step({}, {}, true)
+	var initial_energy: float = 0.5 * float(before.inertia) * float(before.angular_velocity) * float(before.angular_velocity)
+	var final_energy: float = 0.5 * float(after.mass) * Vector2(after.velocity).length_squared() \
+		+ 0.5 * float(after.inertia) * float(after.angular_velocity) * float(after.angular_velocity)
+	check(final_energy <= initial_energy + 0.00001,
+		"actual isolated high-drag rotation dissipates energy without a numerical reversal")
+	check(absf(Vector2(after.velocity).y + 0.96) < 0.002 and absf(float(after.angular_velocity) - 0.108) < 0.001,
+		"actual point-drag impulse agrees with independent effective-mass oracle")
+	cases.append({"name": "rotational_drag_dissipation", "steps": semantic_tick, "before": before, "end": after,
+		"initial_energy": initial_energy, "final_energy": final_energy, "force": receipt.total_force,
+		"torque": receipt.total_torque, "scope": "bounded adversarial drag-only profile on actual Rapier; no gravity, thrust, assistance or damping"})
+	await close_fixture()
+
+
 func test_thin_wall_ccd() -> void:
 	setup({"model": "thrust", "gravity": 0.0, "max_thrust": 0.0, "body_drag_area": 0.0}, Vector2(1000.0, 0.0))
 	var wall := StaticBody2D.new()
@@ -468,6 +496,7 @@ func run() -> void:
 	await test_thermal_and_airbrake()
 	await test_spatial_surface_forces()
 	await test_glide_attitude_assistance()
+	await test_rotational_drag_dissipation()
 	await test_thin_wall_ccd()
 	await test_sustained_flight()
 	await test_mixed_population()

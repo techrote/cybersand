@@ -1,0 +1,220 @@
+{
+  "schema": "pixelflyers-aerogenesis-002-rotational-drag-evidence-v1",
+  "recorded_utc": "2026-12-02T02:40:58.923733+00:00",
+  "base_source_commit": "b51cbcbe973c8df9833dd59aea04e9bccc5ee012",
+  "local_source_delta": [
+    "godot/scripts/pixelflyers/flight_model.gd",
+    "godot/tests/pixelflyers/test_flight_model.gd",
+    "godot/tests/pixelflyers/test_flight_physics.gd"
+  ],
+  "tested_flight_source_sha256": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+  "engine": "4.7-stable (official)",
+  "rapier_runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "native_runtime_sha256": "b32160343cdbc85926e899ee18993a0143c92b0e90d0cd488d40792567a0d71a",
+  "runtime_scope": "Pinned Godot4.7 and repaired selected Rapier; same principal-supplied GCC14 native development overlay as aerogenesis-002-alpha-development.json. No new release provenance.",
+  "defect": "Linear-mass-only drag limiting ignored the angular response of an off-centre force. A permitted high-drag surface could reverse its local airflow in one step and inject kinetic energy despite drag opposing initial relative motion.",
+  "correction": "Use effective point mass 1/(1/m + cross(lever, unit_flow)^2/I) in the existing authored-area 0.8 impulse budget. Actual body mass/inertia and all force coefficients remain unchanged.",
+  "negative_actual_rapier": {
+    "passed": false,
+    "assertions": 103731,
+    "failures": [
+      "actual isolated high-drag rotation dissipates energy without a numerical reversal",
+      "actual point-drag impulse agrees with independent effective-mass oracle"
+    ],
+    "flight_source_sha256": "e3c7944178992ddb7e5a6c04c83fcdbce847b260d0e100f0a27d0e8525acf111",
+    "test_sha256": "a599e3e4e597b3d5eb8e6a090d86fed6053f1846f54c6e9f1f29aeacfb8402d3",
+    "log_sha256": "828427e54e92e47566cde085673b6c662aad0d40c7df8641d36abcaf52d6e9fb",
+    "case": {
+      "before": {
+        "angle": 0.0,
+        "angular_velocity": 0.300000011920929,
+        "center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "inertia": 200.0,
+        "mass": 2.0,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "end": {
+        "angle": -0.00499989138916135,
+        "angular_velocity": -0.659990429878235,
+        "center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "inertia": 200.0,
+        "mass": 2.0,
+        "position": [
+          100.0,
+          99.9500045776367
+        ],
+        "velocity": [
+          -1.44247599109804e-06,
+          -4.79995250701904
+        ]
+      },
+      "final_energy": 66.5982799049412,
+      "force": [
+        -0.000173097112565301,
+        -575.994262695312
+      ],
+      "initial_energy": 9.00000071525575,
+      "name": "rotational_drag_dissipation",
+      "scope": "bounded adversarial drag-only profile on actual Rapier; no gravity, thrust, assistance or damping",
+      "steps": 1,
+      "torque": -11519.884765625
+    }
+  },
+  "corrected_actual_rapier": {
+    "passed": true,
+    "test_sha256": "a599e3e4e597b3d5eb8e6a090d86fed6053f1846f54c6e9f1f29aeacfb8402d3",
+    "log_sha256": "8506ab9a408dd1d0b76a3e12f3687a89a224119cf8d048f7f4c8765862146828",
+    "case": {
+      "before": {
+        "angle": 0.0,
+        "angular_velocity": 0.300000011920929,
+        "center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "inertia": 200.0,
+        "mass": 2.0,
+        "position": [
+          100.0,
+          100.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "end": {
+        "angle": 0.0030000195838511,
+        "angular_velocity": 0.108001932501793,
+        "center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "inertia": 200.0,
+        "mass": 2.0,
+        "position": [
+          100.0,
+          99.9900054931641
+        ],
+        "velocity": [
+          -1.44247599109804e-06,
+          -0.959990441799164
+        ]
+      },
+      "final_energy": 2.0880233683506,
+      "force": [
+        -0.000173097112565301,
+        -115.198844909668
+      ],
+      "initial_energy": 9.00000071525575,
+      "name": "rotational_drag_dissipation",
+      "scope": "bounded adversarial drag-only profile on actual Rapier; no gravity, thrust, assistance or damping",
+      "steps": 1,
+      "torque": -2303.97680664062
+    }
+  },
+  "helper_independent_oracle": {
+    "actual_drag": [
+      0.0,
+      -115.198844909668
+    ],
+    "after_angular_velocity": 0.108001932779948,
+    "after_point_velocity": [
+      -1.44247599109804e-06,
+      1.20004820823669
+    ],
+    "after_velocity": [
+      -1.44247599109804e-06,
+      -0.959990441799164
+    ],
+    "expected_drag": 115.19884801152,
+    "expected_point_mass": 0.4,
+    "final_energy": 2.08802337435885,
+    "initial_energy": 9.0
+  },
+  "regressions": {
+    "assertions": 204338,
+    "tests": [
+      {
+        "test": "test_flight_model.gd",
+        "passed": true,
+        "assertions": 7519,
+        "failures": [],
+        "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/pixelflyers/test_flight_model.gd",
+        "test_sha256": "44ff7154160b8e2e0495e941fe1380e4681ed510aae0393c0aa817056820e7b1",
+        "log_sha256": "a2de3f2292c12fd351e5a5f3e0788dc91b3fa44ff85a05ed2ae81503dd80c602"
+      },
+      {
+        "test": "test_flight_physics.gd",
+        "passed": true,
+        "assertions": 103731,
+        "failures": [],
+        "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/pixelflyers/test_flight_physics.gd",
+        "test_sha256": "a599e3e4e597b3d5eb8e6a090d86fed6053f1846f54c6e9f1f29aeacfb8402d3",
+        "log_sha256": "8506ab9a408dd1d0b76a3e12f3687a89a224119cf8d048f7f4c8765862146828"
+      },
+      {
+        "test": "test_material_flight.gd",
+        "passed": true,
+        "assertions": 37724,
+        "failures": [],
+        "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/pixelflyers/test_material_flight.gd",
+        "test_sha256": "c1e0630b517d6c07a0383701b063701797cfc04048a5cff5b4725af6a66047e8",
+        "log_sha256": "460f829608051fe77fa172173f7899497d0a0eb22e898ddbc13a5b9d08929904"
+      },
+      {
+        "test": "test_catalogue_flight.gd",
+        "passed": true,
+        "assertions": 55364,
+        "failures": [],
+        "command": "Godot_v4.7-stable_linux.x86_64 --headless --path godot --script res://tests/pixelflyers/test_catalogue_flight.gd",
+        "test_sha256": "c5f737024e631b4ec91eab25fd7781b642b1260fb07f5d5b35ceb9a3d4c4aba9",
+        "log_sha256": "139876c34ae71ad4fa1fc7a18f54771a6b21e12ecf518ebfde486d2d7b6da5f7"
+      }
+    ]
+  },
+  "matched_reference_comparison": [
+    {
+      "scope": "retained actual Rapier cases",
+      "endpoints_compared": 10,
+      "exactly_unchanged": true,
+      "changes": [],
+      "before_log_sha256": "828427e54e92e47566cde085673b6c662aad0d40c7df8641d36abcaf52d6e9fb",
+      "after_log_sha256": "8506ab9a408dd1d0b76a3e12f3687a89a224119cf8d048f7f4c8765862146828"
+    },
+    {
+      "scope": "native material, wind and stall cases",
+      "endpoints_compared": 14,
+      "exactly_unchanged": true,
+      "changes": [],
+      "before_log_sha256": "192725b3071c431764587f09446b7ca5d58c5aa4d377897eea89fc935e1a859d",
+      "after_log_sha256": "460f829608051fe77fa172173f7899497d0a0eb22e898ddbc13a5b9d08929904"
+    },
+    {
+      "scope": "catalogue cases",
+      "endpoints_compared": 23,
+      "exactly_unchanged": true,
+      "changes": [],
+      "before_log_sha256": "72c05d3cbdffbfa1c911c96d719c644c1ccdb3d0f153e78432a6cbc23db4efd4",
+      "after_log_sha256": "139876c34ae71ad4fa1fc7a18f54771a6b21e12ecf518ebfde486d2d7b6da5f7"
+    }
+  ],
+  "limitations": [
+    "The energy oracle isolates drag in still air with no gravity, propulsion, assistance or angular damping. It does not claim total-flight energy monotonicity.",
+    "The adversarial surface is an authored permitted profile on an actual Rapier body; it is not a physically calibrated or native catalogue airframe.",
+    "Native World, owner-rendering performance and Windows evaluator qualification remain separate."
+  ]
+}
