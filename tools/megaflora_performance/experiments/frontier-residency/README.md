@@ -83,6 +83,24 @@ The first local invocation of the added test target also exposed an absolute
 path; no native assertion or workload changed. Full integrated cache mutation,
 trajectory, worker, memory and timing comparisons remain source-specific.
 
+## Resting metadata successor
+
+A separate owner-side certificate records that every activity block in a chunk
+is inactive, unchanged and has no future interaction deadline. Only a complete
+literal finish pass establishes this proof. Subsequent begin/finish passes may
+skip the block array while the chunk remains inactive and unchanged; coverage
+transitions still execute the full begin pass. Epoch processing, Wave/pressure
+maintenance, active gathering and dirty counts retain their existing paths.
+Direct and merged deadline writers revoke the proof, and ordinary wake paths
+set chunk activity before either metadata pass. Fresh/restored chunks begin
+uncertified. The proof is neither saved nor an additional scheduling authority.
+
+`CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE` independently scans all skipped
+blocks and verifies the established quiet-tick value. Its observed execution is
+correctness evidence only, because those scans intentionally remove the proposed
+performance benefit. Deadline, mask/coverage, restore and pressure/Wave wake
+tests remain necessary alongside botanical trajectory and worker comparisons.
+
 ## Rejected source-address variant
 
 `source-address-reuse.patch` is an unapplied successor experiment over the lazy

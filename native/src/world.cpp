@@ -262,6 +262,9 @@ struct World::Chunk {
     // harvests the existing serialized mutation witness; workers never write
     // this shared header. The certificate changes no cell/hash/save bytes.
     bool epochs_may_be_nonzero = true;
+    // Owner-only derived proof: all activity blocks are inactive, unchanged,
+    // and have no pending deadline. Fresh/restored chunks start uncertified.
+    bool resting_metadata_certified = false;
     std::uint32_t quiet_ticks = 0;
     bool dirty = false;
     std::int32_t dirty_min_x = 0;
@@ -2244,6 +2247,7 @@ void World::schedule_interaction_wake(std::int64_t x, std::int64_t y, std::uint6
             return;
         }
         next = due;
+        chunk->resting_metadata_certified = false;
         if (settled_discovery_ != nullptr) {
             (void)settled_discovery_->schedule_deadline(
                 discovery_parent_key(a.chunk, index), due);
@@ -4706,6 +4710,8 @@ void World::begin_tick(TickStats& stats) {
     stats.native_work.metadata_chunks += chunks_.size();
 #endif
     for (auto& [coord, chunk] : chunks_) {
+        const bool skip_resting_metadata = !chunk->active &&
+            chunk->resting_metadata_certified && !chunk->changed_this_tick && !transition;
         // All admitted epoch-writing paths publish changed_this_tick directly
         // or through their phase barrier. Harvest it before reset, including
         // ordinary authoring performed while simulation was paused. On the
@@ -4713,6 +4719,14 @@ void World::begin_tick(TickStats& stats) {
         if (!epoch_wrapped && chunk->changed_this_tick)
             chunk->epochs_may_be_nonzero = true;
         chunk->changed_this_tick = false;
+        if (skip_resting_metadata) {
+#if defined(CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE)
+            for (const auto& block : chunk->activity_blocks)
+                if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
+                    std::terminate();
+#endif
+            continue;
+        }
         for (std::size_t index = 0; index < chunk->activity_blocks.size(); ++index) {
             auto& block = chunk->activity_blocks[index];
             block.changed_this_tick = false;
@@ -4840,6 +4854,16 @@ void World::finish_tick(TickStats& stats) {
     stats.native_work.metadata_chunks += chunks_.size();
 #endif
     for (auto& [coord, chunk] : chunks_) {
+        if (!chunk->active && chunk->resting_metadata_certified && !chunk->changed_this_tick) {
+#if defined(CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE)
+            for (const auto& block : chunk->activity_blocks)
+                if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
+                    std::terminate();
+            if (chunk->quiet_ticks != config_.sleep_after_quiet_ticks) std::terminate();
+#endif
+            if (chunk->dirty) ++stats.dirty_chunks;
+            continue;
+        }
         bool any_active_block = false;
         for (std::size_t index = 0; index < chunk->activity_blocks.size(); ++index) {
             auto& block = chunk->activity_blocks[index];
@@ -4865,6 +4889,11 @@ void World::finish_tick(TickStats& stats) {
         }
         chunk->active = any_active_block;
         chunk->quiet_ticks = any_active_block ? 0 : config_.sleep_after_quiet_ticks;
+        chunk->resting_metadata_certified = !any_active_block &&
+            std::all_of(chunk->activity_blocks.begin(), chunk->activity_blocks.end(),
+                [](const Chunk::ActivityBlock& block) {
+                    return !block.active && !block.changed_this_tick && block.next_interaction_tick == 0;
+                });
         if (chunk->active) ++stats.active_chunks_after;
         if (chunk->dirty) ++stats.dirty_chunks;
     }
@@ -5286,8 +5315,10 @@ void World::merge_job_effects(const JobEffects& effects) {
         }
         const auto due = effects.activity_deadlines[index];
         if (due != 0 &&
-            (block.next_interaction_tick == 0 || due < block.next_interaction_tick))
+            (block.next_interaction_tick == 0 || due < block.next_interaction_tick)) {
             block.next_interaction_tick = due;
+            chunk->resting_metadata_certified = false;
+        }
     }
 
     if (settled_discovery_ == nullptr) return;
