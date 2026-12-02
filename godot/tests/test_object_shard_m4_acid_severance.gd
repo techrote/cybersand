@@ -182,7 +182,7 @@ func _release(point: Vector2i,label: String) -> bool:
 	# Fresh Acid is authored immediately before a known legal opportunity.
 	# The previous retained frozen campaign demonstrated missed-lane sleep:
 	# repeated no-op Acid paint never reactivated the trapped source.
-	var due_ticks: Array[int] = [42,58,70,78,80,90,102,154,160,168,220,222,224,234,252,272,274,276,290,294,302,358,378,418,422,430,448,454,518,542,558,622,624,626,628,630,666,688,690] if point==Vector2i(250,442) else [3,43,61,71,91,125,145,155,205,271,277,281,345,351,359,363,385,395,399,405,443,451,455,459,469,497,519,525,537,551,577,587,591,609,651,655,657,665]
+	var due_ticks: PackedInt32Array = PackedInt32Array([42,58,70,78,80,90,102,154,160,168,220,222,224,234,252,272,274,276,290,294,302,358,378,418,422,430,448,454,518,542,558,622,624,626,628,630,666,688,690]) if point==Vector2i(250,442) else PackedInt32Array([3,43,61,71,91,125,145,155,205,271,277,281,345,351,359,363,385,395,399,405,443,451,455,459,469,497,519,525,537,551,577,587,591,609,651,655,657,665])
 	var due: int = -1
 	for t: int in due_ticks:
 		if t>f.tick():
