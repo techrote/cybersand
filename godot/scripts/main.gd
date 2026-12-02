@@ -1752,7 +1752,8 @@ func water_runtime_identity() -> Dictionary:
 	var path: String=(
 		"res://addons/cybersand_native/runtime-provenance.web.json"
 		if OS.has_feature("web")
-		else "res://addons/cybersand_native/runtime-provenance.json")
+		else ("res://addons/cybersand_native/runtime-provenance.linux.json"
+			if OS.get_name() == "Linux" else "res://addons/cybersand_native/runtime-provenance.json"))
 	var result: Dictionary={"platform":OS.get_name(),
 		"godot":Engine.get_version_info().get("string","unknown"),"manifest":path}
 	if not FileAccess.file_exists(path):

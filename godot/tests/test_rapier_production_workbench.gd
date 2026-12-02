@@ -37,6 +37,8 @@ func run() -> void:
 	if not await until(installed,"initial native owner"):
 		await finish()
 		return
+	var recorded_native: Dictionary = host.recording_runtime_identity().get("native_runtime",{})
+	check(str(recorded_native.get("platform","")).get_slice(" ",0) == OS.get_name().to_lower(),"recorded native platform matches actual OS")
 	check(ui.load_mixed_actor_workshop(),"ordinary mixed actor workshop requested")
 	if not await until(func() -> bool: return installed() and host.physical_actor_session != null,"native and Rapier admitted"):
 		await finish()
