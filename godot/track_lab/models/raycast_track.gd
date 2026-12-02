@@ -217,7 +217,12 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 		points.append(sample)
 	_previous_support_poses = _current_support_poses.duplicate()
 	var wants_motion: bool = absf(left) + absf(right) > 0.0001
-	var should_wake: bool = wants_motion or _wake_pending or support_changed or operating_changed or _actuator_work + _actuator_absorbed_work > FORCE_EPSILON or not is_equal_approx(brake, _previous_brake)
+	# A controller may sleep one unconstrained chassis. It cannot suspend an
+	# island containing machinery or another section using only its own force
+	# balance: a joint can wake that chassis after its support impulse was
+	# omitted. Coupled owners keep this local shortcut disabled.
+	var allow_explicit_sleep: bool = bool(_config.get("allow_explicit_sleep", true))
+	var should_wake: bool = not allow_explicit_sleep or wants_motion or _wake_pending or support_changed or operating_changed or _actuator_work + _actuator_absorbed_work > FORCE_EPSILON or not is_equal_approx(brake, _previous_brake)
 	_previous_brake = brake
 	if previous_sleep and should_wake:
 		PhysicsServer2D.body_set_state(_chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
@@ -301,7 +306,7 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 	# Explicit sleep avoids spring impulses perpetually waking settled bodies.
 	# It requires actual near-balance; any changed support or drive wakes again.
 	var balanced: bool = (accumulated_force + Vector2(0, mass * gravity)).length() < mass * gravity * 0.01 and absf(accumulated_torque) < mass * gravity * span * 0.001
-	if not wants_motion and active_contacts > 0 and Vector2(transport.x, transport.y).length() < 0.03 and absf(transport.z) < 0.002 and balanced:
+	if allow_explicit_sleep and not wants_motion and active_contacts > 0 and Vector2(transport.x, transport.y).length() < 0.03 and absf(transport.z) < 0.002 and balanced:
 		_quiet_ticks += 1
 	else:
 		_quiet_ticks = 0
@@ -309,6 +314,7 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 		PhysicsServer2D.body_set_state(_chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, true)
 	_diag = {"model": MODEL_ID, "fault": "", "ray_count": _mounts.size(), "contact_stations": active_contacts, "footprint_rows": _rows.size(), "normal_rejections": rejected_normals, "suspension_saturated": saturated, "normal_load": total_load, "traction_applied": traction_total, "traction_absolute": traction_absolute, "drive_power_bound_used": power_bound_used, "maximum_slip": max_slip, "quiet_ticks": _quiet_ticks, "sleep_source": "pose_quiescence_and_force_balance", "raw_velocity": linear, "pose_velocity": Vector2(transport.x, transport.y), "damping_velocity_source": "successive_rigid_poses", "sleeping_before": previous_sleep, "wake_requested": should_wake, "lost_wheel": _lost_wheel, "damaged_suspension": _damaged_suspension, "track_thrown": _thrown, "grip_scale": _grip_scale, "normal_load_source": "unilateral_spring_estimate", "belt_speed_source": "virtual_command", "side_profile_yaw_supported": false}
 	_diag.merge({"drive_controller": "grade_transport" if regulated else "legacy_endpoint", "drive_target": _drive_target, "brake_power_bound_used": brake_power_used, "maximum_brake_force": maximum_brake_force, "maximum_brake_power": maximum_brake_power, "suspension_rest": Array(_actuator_rest), "suspension_actuator_work": _actuator_work, "suspension_absorbed_work": _actuator_absorbed_work, "suspension_actuator_power": (_actuator_work + _actuator_absorbed_work) / dt, "suspension_actuator_stalled": _actuator_stalled}, true)
+	_diag["explicit_sleep_admitted"] = allow_explicit_sleep
 	return _rows.duplicate(true)
 
 func damage(kind: String) -> void:

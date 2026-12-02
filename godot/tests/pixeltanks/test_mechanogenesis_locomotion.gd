@@ -261,11 +261,20 @@ func _vehicle_steps(f: Dictionary, controls: Dictionary, count: int) -> Dictiona
 	var gravity_ok: bool = true
 	var finite: bool = true
 	var last: Dictionary = {}
-	for _index: int in range(count):
+	var previous: Vector2 = _pose(f.vehicle.chassis_body()).origin
+	var tail_speed_sum: float = 0.0
+	var tail_count: int = 0
+	for index: int in range(count):
 		f.vehicle.advance(controls, DT)
 		f.bridge.step()
 		ticks += 1
 		last = f.vehicle.complete_step()
+		_observe_vehicle_tick(f, last)
+		var current: Vector2 = _pose(f.vehicle.chassis_body()).origin
+		if index >= count - 60:
+			tail_speed_sum += current.distance_to(previous) / DT
+			tail_count += 1
+		previous = current
 		var track: Dictionary = last.track_lab
 		work += float(track.suspension_actuator_work)
 		absorbed += float(track.suspension_absorbed_work)
@@ -277,7 +286,10 @@ func _vehicle_steps(f: Dictionary, controls: Dictionary, count: int) -> Dictiona
 		for body: RigidBody2D in f.vehicle.assembly_bodies():
 			gravity_ok = gravity_ok and is_equal_approx(body.gravity_scale, GRAVITY / float(ProjectSettings.get_setting("physics/2d/default_gravity", 980.0)))
 		finite = finite and Vector2(last.position).is_finite() and Vector2(last.linear_velocity).is_finite() and is_finite(float(last.angular_velocity)) and str(last.fault).is_empty()
-	return {"work": work, "absorbed_work": absorbed, "peak_power": peak_power, "minimum_y": minimum_y, "maximum_y": maximum_y, "maximum_pitch": maximum_pitch, "constant_gravity": gravity_ok, "finite": finite, "last": last}
+	return {"work": work, "absorbed_work": absorbed, "peak_power": peak_power, "minimum_y": minimum_y, "maximum_y": maximum_y, "maximum_pitch": maximum_pitch, "constant_gravity": gravity_ok, "finite": finite, "pose_tail_mean_abs_speed": tail_speed_sum / maxi(1, tail_count), "last": last}
+
+func _observe_vehicle_tick(_fixture: Dictionary, _observation: Dictionary) -> void:
+	pass
 
 func _destroy_vehicle(f: Dictionary) -> void:
 	var ids: Array[int] = []

@@ -60,13 +60,24 @@ changing any ray distance. A material change at unchanged geometry invalidates
 the previous sleep hold. Equal/opposite contact reactions on dynamic supports
 remain applied once at the same world point.
 
+The model's explicit force-balance sleep shortcut applies only to an
+unconstrained chassis. Machinery and articulated sections keep their local
+suspension controllers active. A real attached-payload experiment exposed a
+periodic drop when sleeping one chassis omitted its support impulse but the
+connected payload woke it through a joint. This is not repaired by changing
+gravity or freezing the payload. Coordinated sleeping of an entire connected
+assembly is a future optimization; independently sleeping one support owner is
+not admitted for that assembly.
+
 ## Bounded active struts
 
 Mechanogenesis Pump/Unweight/Kick do not edit gravity or add a chassis velocity.
 Pump retracts the strut rest targets, crouching the machine; releasing it charges
 the springs as the targets return. Unweight runs a short extension/retraction
 stroke. Kick extends the leading struts more strongly to create actual chassis
-pitch. Brace increases dissipative damping. Ride changes the common rest target;
+pitch. Brace increases contact suspension damping; it does not add chassis
+angular damping in the selected raycast mode. An airborne rotating comparison
+has exactly equal neutral and braced trajectories. Ride changes the common rest target;
 Trim adds an opposite front/rear target offset. These are virtual actuated
 suspension struts, not independently simulated wheel bodies.
 
@@ -107,6 +118,45 @@ warm starts and transient manoeuvre phases are reconstructed, not serialized.
 An old save without this optional field uses the configured rest state and makes
 no exact active-stroke continuation claim.
 
+## Hull geometry, real load and articulated traversal
+
+The selected ordinary vehicle has a physical lower-corner hull bevel, defaulting
+to four cells where the height permits it. The visible hull uses the same
+six-point outline. This removes the rectangular leading-corner obstruction;
+it does not move the chassis over a detected step. The native moving-boundary
+proxy remains the conservative original rectangle, so bevelled corners do not
+claim exact cellular occupancy geometry.
+
+Matched Scout cases retain a rectangular control: both geometries cross a
+four-cell step, only the bevel crosses the eight-cell step, and neither completes
+the twelve-cell step. The latter can pitch strongly and remains a real operating
+limit. Flat-ground drops from 24 and 60 cells at 0.12 radians initial pitch test
+impact and recovery with and without Brace; they do not establish arbitrary
+moving-edge rollover recovery.
+
+Attached load means an actual extra rigid body and limited joint in the same
+Rapier space. The suspension damper coefficient scales by the square root of
+local supported mass divided by dry chassis mass, bounded to a factor of four.
+This preserves approximately the authored damping ratio as carried inertia
+increases. It cannot supply spring lift or additional traction. The carried-load
+test retains the dry spring rate, records compression, travels five seconds and
+brakes for four seconds. Its stopping criterion is final-second mean absolute
+completed-pose speed below 0.1 cells/s, rather than the solver's endpoint speed.
+The earlier fixed-damper three-mass payload misses that criterion at about
+0.115 cells/s; the [retained development negatives](locomotion-traversal-negatives.json)
+preserve the actual observations and file identities. The nine-mass payload is
+an overload specimen, not a rated capacity claim.
+
+Centipede now admits two real hinged chassis sections, each using three selected
+raycast stations. The six-station assembly limit remains enforced. The public
+contact rows use stations 0–5 and paired-side IDs 0–11. Each section's force,
+power and modeled-load limit uses only its locally supported physical mass;
+the lead controller does not count the rear section a second time. The combined
+observation sums section load and power while retaining both section records.
+The existing semantic reconstruction and actual limited hinge remain the
+mechanical continuity contract. This is one articulated assembly with two
+virtual suspension owners, not six physical wheel bodies or a simulated belt.
+
 ## Executable qualification
 
 `godot/tests/pixeltanks/test_mechanogenesis_locomotion.gd` requires the selected
@@ -117,12 +167,23 @@ body retirement. It emits actual source-file hashes, runtime version, steps and
 per-case observations. The original 79-check raycast suite remains applicable
 and preserves its tall-step and thin-ledge negatives.
 
+`test_mechanogenesis_traversal.gd` adds the actual ordinary hull, attached-load,
+impact and airborne-Brace specimens. It retains complete observed contact rows
+at projected station overlaps for the terrain owner, but its ground is Rapier
+geometry: native footprint admission and material conservation are separate
+witnesses. `test_tracks.gd` includes the six-station articulated vehicle,
+unique identities, section mass/load accounting, actual hinge excursion,
+continuation and complete retirement alongside the retained architectures.
+
 ```text
 godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_locomotion.gd
+godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_mechanogenesis_traversal.gd
+godot --headless --audio-driver Dummy --path godot --script res://tests/pixeltanks/test_tracks.gd
 godot --headless --audio-driver Dummy --path godot --script res://track_lab/tests/test_raycast_track.gd
 ```
 
 Set `CYBERSAND_MECHANOGENESIS_LOCOMOTION_REPORT` to retain the complete new receipt.
+Set `CYBERSAND_MECHANOGENESIS_TRAVERSAL_REPORT` for the traversal receipt.
 The principal's final source-bound campaign owns platform and combined results.
 No local component test establishes native terramechanics parity, actual cargo
 conservation, full large-world traversal, owner handling quality or GPU pacing.

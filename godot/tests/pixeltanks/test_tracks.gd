@@ -41,6 +41,9 @@ func _run() -> void:
 	invalid = Definitions.entry("scout")
 	invalid["wheel_count"] = 32
 	check(not Definitions.validate(invalid).is_empty(), "unbounded wheel population refused")
+	invalid = Definitions.entry("centipede", "raycast_virtual")
+	invalid["wheel_count"] = 4
+	check(not Definitions.validate(invalid).is_empty(), "articulated raycast refuses more than six total contact stations")
 	if not ClassDB.class_exists("RapierPhysicsServer2D"):
 		check(false, "selected Rapier backend unavailable; no substitute physics qualification")
 	else:
@@ -466,8 +469,8 @@ func _centipede(architecture: String) -> void:
 	check(bridge.rebuild_hard_surface_colliders_from_rectangles(PackedInt32Array([-1000,200,4000,64,-1000,180,1160,20])) > 0, "articulated descent terrain installs")
 	await process_frame
 	var settled: Dictionary = _step(fixture, {}, 240)
-	var expected_bodies: int = 2 if architecture == "sampled" else 10 if architecture == "suspended_wheels" else 58
-	var expected_joints: int = 1 if architecture == "sampled" else 9 if architecture == "suspended_wheels" else 57
+	var expected_bodies: int = 2 if architecture in ["sampled", "raycast_virtual"] else 10 if architecture == "suspended_wheels" else 58
+	var expected_joints: int = 1 if architecture in ["sampled", "raycast_virtual"] else 9 if architecture == "suspended_wheels" else 57
 	check(vehicle.bodies().size() == expected_bodies and int(settled.joint_count) == expected_joints, architecture + " articulated exact bodies and constraints")
 	var start_x: float = float(settled.position.x)
 	var maximum_angle: float = 0.0
@@ -493,6 +496,19 @@ func _centipede(architecture: String) -> void:
 	check(maximum_anchor_error < 3.0, architecture + " articulation hinge retains bounded anchor error")
 	check(maximum_angle <= float(definition.articulation_limit) + 0.20, architecture + " articulation respects finite angular limits")
 	if architecture == "sampled": check(maximum_angle > 0.05, "production articulated chassis visibly conforms to descent")
+	if architecture == "raycast_virtual":
+		var contacts: Array[Dictionary] = vehicle.raycast_contact_rows()
+		var station_ids: Dictionary = {}
+		var contact_ids: Dictionary = {}
+		var normal_sum: float = 0.0
+		for row: Dictionary in contacts:
+			station_ids[int(row.station)] = true
+			contact_ids[int(row.contact_id)] = true
+			normal_sum += float(row.normal_load)
+		check(contacts.size() == 12 and station_ids.size() == 6 and contact_ids.size() == 12, "articulated raycast publishes exactly six uniquely identified paired stations")
+		check(station_ids.has(0) and station_ids.has(5) and contact_ids.has(0) and contact_ids.has(11), "articulated contact IDs are contiguous within existing projection capacity")
+		check(is_equal_approx(normal_sum, float(final.normal_load_estimate)), "paired row loads sum once across both physically supported sections")
+		check(is_equal_approx(float(final.track_lab.section_local_mass[0]) + float(final.track_lab.section_local_mass[1]), float(final.mass)), "grade and actuator budgets count each section's real mass once")
 	var mass_before: float = float(final.mass)
 	var loaded: Dictionary = _step(fixture, {"pump": true, "brake": true, "brace": true}, 180)
 	var loading_shared: bool = true

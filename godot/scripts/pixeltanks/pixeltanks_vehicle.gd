@@ -24,6 +24,7 @@ var effective_gravity_multiplier: float = 1.0
 var _linked_track: RefCounted
 var _raycast_track: RefCounted
 var _raycast_rows: Array[Dictionary] = []
+var _coupled_suspension: bool = false
 var _space: RID
 var _chassis: RigidBody2D
 var _bodies: Array[RigidBody2D] = []
@@ -58,6 +59,8 @@ var _ray_queries: int = 0
 var _last_step_usec: int = 0
 var _last_delta: float = 1.0 / 60.0
 var _previous_velocity := Vector2.ZERO
+var _previous_position := Vector2.ZERO
+var _transport_velocity := Vector2.ZERO
 var _acceleration := Vector2.ZERO
 var _brace: bool = false
 var _water_observation: Dictionary = {}
@@ -80,6 +83,8 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	trim = 0.0
 	ride_offset = 0.0
 	_previous_velocity = Vector2.ZERO
+	_previous_position = origin
+	_transport_velocity = Vector2.ZERO
 	_acceleration = Vector2.ZERO
 	_space = space if space.is_valid() else get_world_2d().space
 	if not _space.is_valid():
@@ -142,9 +147,15 @@ func _make_body(size: Vector2, body_mass: float, origin: Vector2, circle: bool) 
 		collider.shape = shape
 		body.inertia = maxf(0.01, body_mass * shape.radius * shape.radius * 0.5)
 	else:
-		var shape := RectangleShape2D.new()
-		shape.size = size
-		collider.shape = shape
+		var bevel: float = _chassis_bevel() if _bodies.is_empty() else 0.0
+		if bevel > 0.0:
+			var shape := ConvexPolygonShape2D.new()
+			shape.points = _chassis_outline(size, bevel)
+			collider.shape = shape
+		else:
+			var shape := RectangleShape2D.new()
+			shape.size = size
+			collider.shape = shape
 	body.add_child(collider)
 	add_child(body)
 	PhysicsServer2D.body_set_space(body.get_rid(), _space)
@@ -152,6 +163,17 @@ func _make_body(size: Vector2, body_mass: float, origin: Vector2, circle: bool) 
 	_sizes.append(size)
 	_exclusions.append(body.get_rid())
 	return body
+
+func _chassis_bevel() -> float:
+	if str(definition.get("track_architecture", "")) != "raycast_virtual": return 0.0
+	var height: float = Vector2(definition.chassis_size).y
+	var value: Variant = definition.get("hull_bevel", minf(4.0, height * 0.4))
+	if typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value)): return 0.0
+	return clampf(float(value), 0.0, height * 0.5)
+
+func _chassis_outline(size: Vector2, bevel: float) -> PackedVector2Array:
+	var half: Vector2 = size * 0.5
+	return PackedVector2Array([Vector2(-half.x, -half.y), Vector2(half.x, -half.y), Vector2(half.x, half.y - bevel), Vector2(half.x - bevel, half.y), Vector2(-half.x + bevel, half.y), Vector2(-half.x, half.y - bevel)])
 
 func _create_suspended_wheel(index: int, origin: Vector2, mount: Vector2) -> void:
 	var radius: float = float(definition.wheel_radius)
@@ -260,7 +282,7 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 		if pump and not unweight: loading = float(definition.pump_multiplier)
 		if unweight and not pump: loading = float(definition.unweight_multiplier)
 	_apply_loading(loading)
-	_chassis.angular_damp = 1.5 if _brace else 0.25
+	_chassis.angular_damp = 1.5 if _brace and not mechanogenesis else 0.25
 	var changed_mass: bool = false
 	_ballast_refused = mechanogenesis and _pressed(input, "ballast")
 	if _pressed(input, "ballast") and not mechanogenesis:
@@ -448,7 +470,7 @@ func _configure_raycast_track() -> void:
 		"radius": float(definition.wheel_radius),
 		"travel": float(definition.suspension_travel),
 		"rest_length": float(definition.suspension_rest),
-		"mass_total": _assembly_mass(),
+		"mass_total": _locomotion_mass(),
 		"gravity": float(definition.gravity),
 		"max_speed": float(definition.target_speed),
 		"spring_rate": float(definition.spring_stiffness),
@@ -465,16 +487,21 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 	var radius: float = float(definition.wheel_radius)
 	var travel: float = float(definition.suspension_travel)
 	var maximum_force: float = float(definition.drive_torque) / radius
-	var weight: float = _assembly_mass() * float(definition.gravity)
+	var weight: float = _locomotion_mass() * float(definition.gravity)
+	# Preserve roughly the authored damping ratio when real attached load
+	# increases supported inertia. This is a bounded dissipative damper, not
+	# an orientation servo or an additional load/traction reaction.
+	var load_damping: float = sqrt(clampf(_locomotion_mass() / float(definition.chassis_mass), 1.0, 16.0)) if bool(definition.get("load_sensitive_damping", true)) else 1.0
 	var operating: Dictionary = {
-		"mass_total": _assembly_mass(),
+		"mass_total": _locomotion_mass(),
+		"allow_explicit_sleep": _equipment_bodies.is_empty() and int(definition.get("section_count", 1)) == 1 and not _coupled_suspension,
 		"gravity": float(definition.gravity),
 		"rest_length": clampf(float(definition.suspension_rest) + ride_offset + _suspension_input_offset, 0.5, travel),
 		"rest_pitch": trim * minf(2.0, travel * 0.20) + _suspension_input_pitch,
 		"suspension_actuator_speed": definition.get("suspension_actuator_speed", 8.0),
 		"suspension_actuator_force": definition.get("suspension_actuator_force", weight * 2.0),
 		"suspension_actuator_power": definition.get("suspension_actuator_power", weight * 8.0),
-		"damping": float(definition.spring_damping) * (3.0 if _brace else 1.0),
+		"damping": float(definition.spring_damping) * load_damping * (3.0 if _brace else 1.0),
 		"max_force": maximum_force,
 		"max_brake_force": definition.get("brake_force", maximum_force * 2.0),
 		"max_brake_power": definition.get("brake_power", maximum_force * float(definition.target_speed) * 2.0),
@@ -659,6 +686,17 @@ func _assembly_mass() -> float:
 	for body: RigidBody2D in assembly_bodies(): total += body.mass
 	return total
 
+func _locomotion_mass() -> float:
+	# A hinged vehicle overrides assembly_bodies() to expose both sections.
+	# Its front controller must not count the separately supported rear mass
+	# again. Payloads attached to this section remain actual local load.
+	var total: float = 0.0
+	for body: RigidBody2D in _bodies:
+		if is_instance_valid(body) and body not in _released: total += body.mass
+	for body: RigidBody2D in _equipment_bodies:
+		if is_instance_valid(body) and (body not in _bodies or body in _released): total += body.mass
+	return total
+
 func wheel_contacts() -> Array[Dictionary]:
 	return _wheel_rows.duplicate(true)
 
@@ -678,6 +716,7 @@ func refresh_observation() -> Dictionary:
 		"schema_version": 1, "vehicle_id": str(definition.id), "architecture": str(definition.track_architecture),
 		"tick": _completed_tick, "submitted_step": _tick, "position": pose.origin, "rotation": pose.get_rotation(),
 		"linear_velocity": velocity, "angular_velocity": _omega(_chassis),
+		"transport_velocity": _transport_velocity, "travel_speed": _transport_velocity.dot(pose.x),
 		"acceleration_estimate": _acceleration, "mass": _assembly_mass(),
 		"chassis_mass": _chassis.mass, "center_of_mass": pose * _chassis.center_of_mass,
 		"chassis_inertia": _chassis.inertia, "ballast_mass": ballast_mass, "trim": trim,
@@ -704,6 +743,9 @@ func complete_step() -> Dictionary:
 	if not configured: return {}
 	if _completed_tick != _tick:
 		var velocity: Vector2 = _velocity(_chassis)
+		var position: Vector2 = _pose(_chassis).origin
+		_transport_velocity = (position - _previous_position) / _last_delta
+		_previous_position = position
 		_acceleration = (velocity - _previous_velocity) / _last_delta
 		_previous_velocity = velocity
 		_completed_tick = _tick
@@ -836,6 +878,8 @@ func restore_state(value: Dictionary) -> bool:
 	_tick = 0
 	_completed_tick = 0
 	_previous_velocity = _velocity(_chassis)
+	_previous_position = _pose(_chassis).origin
+	_transport_velocity = Vector2.ZERO
 	_acceleration = Vector2.ZERO
 	_history.clear()
 	refresh_observation()
@@ -880,8 +924,12 @@ func _draw() -> void:
 	var tint: Color = definition.get("tint", Color(0.4, 0.78, 0.67))
 	var size: Vector2 = definition.chassis_size
 	draw_set_transform_matrix(local_from_world * pose)
-	draw_rect(Rect2(-size * 0.5 - Vector2.ONE, size + Vector2.ONE * 2.0), Color(0.07, 0.09, 0.11))
-	draw_rect(Rect2(-size * 0.5, size), tint)
+	if _chassis_bevel() > 0.0:
+		draw_colored_polygon(_chassis_outline(size + Vector2.ONE * 2.0, _chassis_bevel()), Color(0.07, 0.09, 0.11))
+		draw_colored_polygon(_chassis_outline(size, _chassis_bevel()), tint)
+	else:
+		draw_rect(Rect2(-size * 0.5 - Vector2.ONE, size + Vector2.ONE * 2.0), Color(0.07, 0.09, 0.11))
+		draw_rect(Rect2(-size * 0.5, size), tint)
 	draw_rect(Rect2(Vector2(-size.x * 0.20, -size.y * 0.5 - 5.0), Vector2(size.x * 0.30, 5.0)), tint.darkened(0.25))
 	draw_rect(Rect2(Vector2(-size.x * 0.15, -size.y * 0.5 - 4.0), Vector2(size.x * 0.12, 3.0)), Color(0.44, 0.85, 0.95))
 	draw_rect(Rect2(Vector2(size.x * 0.5 - 3.0, -2.0), Vector2(3.0, 2.0)), Color(1.0, 0.90, 0.49))

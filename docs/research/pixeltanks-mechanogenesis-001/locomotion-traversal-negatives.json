@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "status": "retained-development-negatives",
+  "scope": "actual local selected-Rapier specimens; not native conservation or owner acceptance",
+  "godot": {
+    "build": "official",
+    "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "hex": 263936,
+    "major": 4,
+    "minor": 7,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.7-stable (official)",
+    "timestamp": 0
+  },
+  "observations": [
+    {
+      "case": "fixed_damping_attached_payload_stop_miss",
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "88ae97e3ce64b4b1588a8a99a0803587a2d30bcbd5aeb15115d88c8f7fee56a0",
+        "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c45eaede3d8d2fc156f7517416f9e7c49bdf01bce3449c82945c5468ad868799",
+        "tests/pixeltanks/test_mechanogenesis_traversal.gd": "cf7a8addc28baf43f3187cceec211e398f1c8e9c86e951e10de5650e1412df76",
+        "track_lab/models/raycast_track.gd": "aa72a00636d33fbd9dce1dc1918d33e271344ec3d38e50a6f574388729f65c9b"
+      },
+      "original_failures": [
+        "rated carried load 3 travels and stops by completed poses"
+      ],
+      "actual_payload": {
+        "assembly_mass": 6.0,
+        "body_count": 2,
+        "case": "actual_carried_payload",
+        "driven_speed": 31.9956130981445,
+        "payload_mass": 3.0,
+        "peak_driven_pitch": 0.204333141446114,
+        "rated_for_this_specimen": true,
+        "settled_extension": 3.65838623046875,
+        "settled_height": 169.341613769531,
+        "stopped_endpoint_speed": -0.128503412008286,
+        "stopped_pose_tail_mean_abs_speed": 0.115420057642041,
+        "travel": 149.686492919922
+      },
+      "correction": "bounded square-root local-load damping; unchanged pose stopping threshold"
+    },
+    {
+      "case": "chassis_only_sleep_in_connected_assembly",
+      "source_files_sha256": {
+        "scripts/pixeltanks/pixeltanks_vehicle.gd": "e325fce78948ba42179e26d6f43ee4f2136ac42ea2f25fafcdbc3892dc1563a3",
+        "tests/pixeltanks/test_mechanogenesis_locomotion.gd": "c45eaede3d8d2fc156f7517416f9e7c49bdf01bce3449c82945c5468ad868799",
+        "tests/pixeltanks/test_mechanogenesis_traversal.gd": "ee486700e518b22a6ab48f204f8fc409107a065e258a1483d15d03e8402ffeb8",
+        "track_lab/models/raycast_track.gd": "aa72a00636d33fbd9dce1dc1918d33e271344ec3d38e50a6f574388729f65c9b"
+      },
+      "original_suite_result": {
+        "checks": 85,
+        "failures": []
+      },
+      "inspection_found": "suite lacked a settled-pose gate; attached payload periodically drops after local chassis sleep",
+      "actual_payload": {
+        "assembly_mass": 6.0,
+        "body_count": 2,
+        "case": "actual_carried_payload",
+        "driven_speed": 32.0142707824707,
+        "payload_mass": 3.0,
+        "peak_driven_pitch": 0.198057755827904,
+        "rated_for_this_specimen": true,
+        "settled_extension": 0.0,
+        "settled_height": 173.5830078125,
+        "stopped_endpoint_speed": -0.00452768243849277,
+        "stopped_pose_tail_mean_abs_speed": 0.0367781387758441,
+        "travel": 150.262756347656,
+        "tuning": {}
+      },
+      "pose_trace": [
+        {
+          "angle": 4.39806369101348e-09,
+          "asleep": false,
+          "damper": [
+            -1.20896632589988e-08,
+            -4.02988997729727e-09,
+            4.02988997729727e-09,
+            1.20896632589988e-08
+          ],
+          "extension": [
+            3.65858459472656,
+            3.65858459472656,
+            3.65858459472656,
+            3.65858459472656
+          ],
+          "load": 935.596313476562,
+          "omega": 5.83761164407726e-11,
+          "position": "(100.0, 169.3414)",
+          "tick": 180,
+          "velocity": "(0.0, 0.975435)"
+        },
+        {
+          "angle": 1.37939695221689e-08,
+          "asleep": false,
+          "damper": [
+            -2.77150630699779e-06,
+            -9.23835971590823e-07,
+            9.23835971590823e-07,
+            2.77150630699779e-06
+          ],
+          "extension": [
+            3.65849304199219,
+            3.65849304199219,
+            3.65849304199219,
+            3.65849304199219
+          ],
+          "load": 935.621948242188,
+          "omega": 1.354754619598e-08,
+          "position": "(100.0, 169.3415)",
+          "tick": 240,
+          "velocity": "(0.000003, 0.975164)"
+        },
+        {
+          "angle": 1.73846910200837e-08,
+          "asleep": false,
+          "damper": [
+            -257.189375637627,
+            -257.189375637627,
+            -257.189375637627,
+            -257.189375637627
+          ],
+          "extension": [
+            2.56434631347656,
+            2.56434631347656,
+            2.56434631347656,
+            2.56434631347656
+          ],
+          "load": 213.225529676056,
+          "omega": 1.69380087733373e-09,
+          "position": "(100.0, 170.1663)",
+          "tick": 270,
+          "velocity": "(0.000001, -15.17703)"
+        },
+        {
+          "angle": 2.25652261320874e-08,
+          "asleep": false,
+          "damper": [
+            0.0129447319815423,
+            0.0129465849611517,
+            0.0129484371175804,
+            0.0129502900971897
+          ],
+          "extension": [
+            3.65849304199219,
+            3.65849304199219,
+            3.65849304199219,
+            3.65849304199219
+          ],
+          "load": 935.673738286345,
+          "omega": 1.35846853765997e-08,
+          "position": "(100.0, 169.3415)",
+          "tick": 420,
+          "velocity": "(0.000002, 0.975272)"
+        },
+        {
+          "angle": 2.93456015043603e-08,
+          "asleep": false,
+          "damper": [
+            -2.74845564144372e-06,
+            -9.16152416406132e-07,
+            9.16152416406132e-07,
+            2.74845564144372e-06
+          ],
+          "extension": [
+            3.65849304199219,
+            3.65849304199219,
+            3.65849304199219,
+            3.65849304199219
+          ],
+          "load": 935.621948242188,
+          "omega": 1.34357369674376e-08,
+          "position": "(100.0, 169.3415)",
+          "tick": 450,
+          "velocity": "(0.000004, 0.975106)"
+        },
+        {
+          "angle": 5.84003956305423e-08,
+          "asleep": false,
+          "damper": [
+            18.8518250953372,
+            18.8516581938171,
+            18.8514929781709,
+            18.8513260766508
+          ],
+          "extension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "load": 3379.40630234398,
+          "omega": -7.53375275053259e-07,
+          "position": "(100.0, 173.583)",
+          "tick": 480,
+          "velocity": "(0.000019, -4.480319)"
+        }
+      ],
+      "correction": "disable local explicit-sleep shortcut for coupled suspension; add settled-pose gate"
+    }
+  ]
+}

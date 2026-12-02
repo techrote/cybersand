@@ -25,6 +25,7 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	if result != OK:
 		shutdown()
 		return result
+	_rear._coupled_suspension = true
 	var rear_chassis: RigidBody2D = _rear.chassis_body()
 	var anchor: Vector2 = origin - Vector2(spacing * 0.5, 0.0)
 	_front_anchor = _pose(_chassis).affine_inverse() * anchor
@@ -129,6 +130,18 @@ func wheel_contacts() -> Array[Dictionary]:
 			result.append(entry)
 	return result
 
+func raycast_contact_rows() -> Array[Dictionary]:
+	var result: Array[Dictionary] = super.raycast_contact_rows()
+	for row: Dictionary in result: row["section"] = 0
+	if is_instance_valid(_rear):
+		var rear_rows: Array[Dictionary] = _rear.raycast_contact_rows()
+		for row: Dictionary in rear_rows:
+			row["section"] = 1
+			row["station"] = int(row.station) + _mounts.size()
+			row["contact_id"] = int(row.contact_id) + _mounts.size() * 2
+			result.append(row)
+	return result
+
 func complete_step() -> Dictionary:
 	if is_instance_valid(_rear): _rear.complete_step()
 	return super.complete_step()
@@ -165,6 +178,21 @@ func refresh_observation() -> Dictionary:
 	result["slip_ratio"] = (float(result.get("slip_ratio", 0.0)) * front_contacts + float(rear_state.get("slip_ratio", 0.0)) * rear_contacts) / float(maxi(1, front_contacts + rear_contacts))
 	result["normal_load_estimate"] = float(result.get("normal_load_estimate", 0.0)) + float(rear_state.get("normal_load_estimate", 0.0))
 	result["wheels"] = wheel_contacts()
+	if _raycast_track != null:
+		var front_track: Dictionary = result.track_lab
+		var rear_track: Dictionary = rear_state.track_lab
+		var combined: Dictionary = front_track.duplicate(true)
+		combined["model"] = "raycast_articulated"
+		combined["sections"] = [front_track, rear_track]
+		for key: String in ["ray_count", "contact_stations", "footprint_rows", "normal_rejections", "suspension_saturated", "suspension_actuator_stalled"]:
+			combined[key] = int(front_track.get(key, 0)) + int(rear_track.get(key, 0))
+		for key: String in ["normal_load", "traction_applied", "traction_absolute", "drive_power_bound_used", "brake_power_bound_used", "maximum_brake_force", "maximum_brake_power", "suspension_actuator_work", "suspension_absorbed_work", "suspension_actuator_power"]:
+			combined[key] = float(front_track.get(key, 0.0)) + float(rear_track.get(key, 0.0))
+		combined["maximum_slip"] = maxf(float(front_track.get("maximum_slip", 0.0)), float(rear_track.get("maximum_slip", 0.0)))
+		combined["suspension_rest"] = Array(front_track.get("suspension_rest", [])).duplicate()
+		combined.suspension_rest.append_array(rear_track.get("suspension_rest", []))
+		combined["section_local_mass"] = [_locomotion_mass(), _rear._locomotion_mass()]
+		result["track_lab"] = combined
 	var mass_sum: float = 0.0
 	var weighted_center := Vector2.ZERO
 	for body: RigidBody2D in assembly_bodies():

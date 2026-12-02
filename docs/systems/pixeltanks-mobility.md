@@ -89,9 +89,9 @@ payloads add their actual bodies and constraints. Each physical part receives
 one native response owner in the host's flattened map; ordinary Workbench's
 eight-part rig admission remains unchanged.
 
-## Forces, suspension and traction
+## Retained Genesis forces, suspension and traction
 
-Production suspension casts four bounded rays along chassis down. The nearest
+Genesis sampled suspension casts four bounded rays along chassis down. The nearest
 valid Rapier or native material support wins; native cell queries use the actual
 World, not a duplicate terrain bitmap. Each accepted contact supplies a normal,
 material coefficient and support factor. Spring compression and point-relative
@@ -156,6 +156,20 @@ defaults to twice the engine's maximum contact force; friction still limits it.
 Ordinary ballast cycling is refused without a material/physical custody source.
 Existing authored ballast can still be released with the original momentum
 contract. Actual rest lengths are included in semantic vehicle continuation.
+
+The selected raycast hull has real lower-corner bevel geometry; native occupancy
+keeps a conservative rectangular proxy. Actual attached payload increases local
+supported mass and a bounded dissipative damper coefficient. Brace affects the
+contact struts without adding airborne angular damping. Coupled machinery and
+articulated sections disable the controller's single-chassis sleep shortcut.
+Completed-pose `travel_speed` is reported separately from the solver endpoint
+`chassis_speed`, whose integration phase can retain velocity at a settled pose.
+
+Raycast Centipede has three stations per real hinged section and six per complete
+assembly. Contact identities remain unique across both sections, and each local
+drive/suspension owner accounts for its own supported mass exactly once. Larger
+raycast station inventories are refused. The matched traversal and load limits
+are recorded in the Mechanogenesis locomotion record linked above.
 
 The following paragraphs describe the **retained Genesis comparison controls**;
 their gravity and implicit-reservoir mechanisms are not Mechanogenesis controls.

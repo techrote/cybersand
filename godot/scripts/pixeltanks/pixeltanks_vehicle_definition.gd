@@ -93,6 +93,7 @@ static func entry(id: String, architecture: String = "sampled") -> Dictionary:
 		"centipede":
 			result.merge({"chassis_size": Vector2(36, 10), "chassis_mass": 3.3,
 				"section_count": 2, "wheel_mass": 0.25, "suspension_rest": 8.0,
+				"wheel_count": 3 if architecture == "raycast_virtual" else 4,
 				"suspension_travel": 12.0, "spring_stiffness": 80.0,
 				"spring_damping": 12.0, "drive_torque": 1600.0,
 				"target_speed": 35.0, "track_inertia": 48.0,
@@ -130,8 +131,8 @@ static func validate(value: Variant) -> String:
 		return "wheel count outside 2..6"
 	if typeof(definition.get("section_count", 1)) != TYPE_INT or int(definition.get("section_count", 1)) not in [1, 2]:
 		return "section count outside 1..2"
-	if str(definition.track_architecture) == "raycast_virtual" and int(definition.get("section_count", 1)) != 1:
-		return "raycast_virtual currently admits one chassis section"
+	if str(definition.track_architecture) == "raycast_virtual" and int(definition.wheel_count) * int(definition.get("section_count", 1)) > 6:
+		return "raycast_virtual admits at most six contact stations across the assembly"
 	for key: String in BOUNDS:
 		var number: Variant = definition.get(key)
 		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)):

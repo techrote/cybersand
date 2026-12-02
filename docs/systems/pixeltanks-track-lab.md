@@ -89,6 +89,12 @@ Bounded probes implement lost wheel, damaged suspension, thrown track and reduce
 
 The qualified proving ground is static. Before sampled models consume moving platforms/debris, they need tangent-motion/material-change wake handling. Raycast support velocity also needs corrected origin/COM treatment for rotating nonzero-COM supports; continuous damping mixes observation phases and omits static conveyor velocity. The zero-COM reaction test proves paired impulses, not these broader cases. The raycast record retains negative reproduction instructions.
 
+The later [Mechanogenesis locomotion correction](../research/pixeltanks-mechanogenesis-001/locomotion.md)
+adds independent executable raycast wake and nonzero-COM support witnesses,
+selected completed-pose grade regulation, and bounded active struts. That
+successor evidence does not rewrite the original Track Lab corpus or close
+the continuous model's separate moving-support limitations.
+
 Procedural belts are independent of physics. Wheel/bogie drawings follow the physical wheel geometry without requiring a body for each visible segment. Continuous shows an unloaded nominal capsule and separate loaded contact dots; it is not a production deforming belt. Articulated links are actual bodies. These visual distinctions are labelled in the evaluator.
 
 ## Evaluator and qualification
