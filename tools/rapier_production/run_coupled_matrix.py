@@ -138,6 +138,7 @@ def main(argv=None):
     parser.add_argument("--godot", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--profile-set", choices=("smoke", "full"), default="smoke")
+    parser.add_argument("--cases", nargs="+", help="Exact registered profile IDs, overriding profile-set")
     parser.add_argument("--workers", type=int, nargs="+", default=[1, 4])
     parser.add_argument("--wall-budget", type=float, default=5400)
     args = parser.parse_args(argv)
@@ -146,7 +147,16 @@ def main(argv=None):
     output.mkdir(parents=True, exist_ok=False)
     engine = Path(shutil.which(args.godot) or args.godot).resolve()
     manifest = admission.strict_json(ROOT / "tools/rapier_production/workload_matrix.json")
-    cases = [dict(manifest["defaults"], **row) for row in manifest["cases"] if args.profile_set == "full" or row["id"] in manifest["smoke_cases"]]
+    registered = {row["id"]: row for row in manifest["cases"]}
+    if args.cases:
+        admission.require(len(args.cases) == len(set(args.cases)) and set(args.cases) <= set(registered), "Unknown or duplicate profile IDs")
+    cases = [dict(manifest["defaults"], **row) for row in manifest["cases"]
+             if (row["id"] in args.cases if args.cases else args.profile_set == "full" or row["id"] in manifest["smoke_cases"])]
+    for case in cases:
+        extent = case["extent"]
+        admission.require(isinstance(extent, list) and len(extent) == 2
+                          and all(type(value) is int and 64 <= value <= 2048 for value in extent),
+                          "Profile exceeds the native diagnostic_reset extent contract: " + case["id"])
     profiles = [dict(case, workers=workers) for workers in args.workers for case in cases]
     report = {"schema": "cybersand.rapier-production.coupled-matrix.v1", "source": {}, "order": ORDER,
               "profiles": profiles, "rows": [], "pairs": {}, "complete": False, "ok": False,

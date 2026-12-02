@@ -21,7 +21,7 @@
     {"id": "vehicle", "scenario": "vehicle", "bodies": 3, "phase": "active"},
     {"id": "breakup", "scenario": "breakup", "bodies": 8, "phase": "mutation"},
     {"id": "terrain_removal", "scenario": "terrain_removal", "bodies": 2, "warmup": 120, "phase": "mutation"},
-    {"id": "wide_world", "scenario": "terrain", "bodies": 128, "extent": [8192, 1024], "phase": "active"}
+    {"id": "wide_world", "scenario": "terrain", "bodies": 128, "extent": [2048, 2048], "phase": "active"}
   ],
   "smoke_cases": ["population_0", "population_3", "population_12", "population_128", "sand_active", "articulated"]
 }
