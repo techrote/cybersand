@@ -1,6 +1,7 @@
 extends Control
-const Fixture = preload("res://scripts/joint_machinery/fixture.gd")
-const TITLES: Array[String] = ["Loaded hinge / stall", "Reaction wheel / brake", "Four-bar linkage", "Free spring-mass pair", "Slack / taut tether", "Guided suspension"]
+const Fixture = preload("res://scripts/joint_machinery/advanced_fixture.gd")
+const State = preload("res://scripts/joint_machinery/semantic_state.gd")
+const TITLES: Array[String] = ["Loaded hinge / stall", "Reaction wheel / brake", "Four-bar linkage", "Free spring-mass pair", "Slack / taut tether", "Guided suspension", "Crank-slider transmission", "Loaded scissor lift", "Geared clutch", "Impact suspension"]
 var fixture: RefCounted
 var paused: bool = true
 var demo: bool = false
@@ -21,7 +22,10 @@ var speed: HSlider
 var zoom: HSlider
 var title: Label
 var sliders: Dictionary = {}
-var kinds: Array[String] = Fixture.KINDS
+var kinds: Array[String] = Fixture.ALL_KINDS
+var clutch: CheckButton
+var saved: Dictionary = {}
+var saved_controls: Dictionary = {}
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -54,6 +58,13 @@ func _ready() -> void:
 	_button(toolbar, "Machinery Lab (donor)", func() -> void:
 		_close()
 		get_tree().change_scene_to_file("res://machinery_lab.tscn"))
+	var operations := HBoxContainer.new()
+	col.add_child(operations)
+	_button(operations, "Save semantic state", _save)
+	_button(operations, "Reconstruct fresh owner", _reconstruct)
+	_button(operations, "Native motion work lab", func() -> void:
+		_close()
+		get_tree().change_scene_to_file("res://joint_machinery_native.tscn"))
 	var split := HBoxContainer.new()
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(split)
@@ -65,6 +76,10 @@ func _ready() -> void:
 	modes = OptionButton.new()
 	for mode: String in ["position", "velocity", "torque", "brake", "free"]: modes.add_item(mode)
 	panel.add_child(modes)
+	clutch = CheckButton.new()
+	clutch.text = "Transmission clutch engaged"
+	clutch.button_pressed = true
+	panel.add_child(clutch)
 	target = _slider(panel, "Target", -1.3, 1.3, 0.01, -0.8)
 	effort = _slider(panel, "Effort ceiling", 0, 20000, 50, 12000)
 	power = _slider(panel, "Power ceiling", 0, 60000, 50, 40000)
@@ -120,7 +135,7 @@ func _slider(parent: Node, caption: String, lo: float, hi: float, stride: float,
 	return s
 
 func _angular() -> bool:
-	return picker.selected < 3
+	return picker.selected in [0,1,2,6,7,8]
 
 func _target_bounds() -> void:
 	if not _angular():
@@ -137,6 +152,9 @@ func _target_bounds() -> void:
 		target.min_value = -1.3
 		target.max_value = 1.3
 		target.step = 0.01
+		if picker.selected == 7 and mode == "position":
+			target.min_value = -1.3
+			target.max_value = -0.45
 		if picker.selected == 2 and mode == "position":
 			target.min_value = -1.15
 			target.max_value = -0.25
@@ -154,16 +172,7 @@ func _open(index: int, defaults: bool) -> void:
 	accumulator = 0.0
 	play.text = "Run [Space]"
 	picker.select(index)
-	if defaults:
-		modes.select(1 if index == 1 else 0)
-		_target_bounds()
-		target.value = [ -0.8, 1.0, -0.8, 48.0, 90.0, 45.0 ][index]
-		effort.value = 12000 if _angular() else 2000
-		power.value = 40000 if _angular() else 10000
-		damping.value = 8000 if index == 0 else (1800 if _angular() else (6 if index == 3 else 12))
-		stiffness.value = 12 if index == 3 else 60
-	modes.disabled = not _angular()
-	stiffness.editable = not _angular()
+	_configure_controls(index, defaults)
 	fixture = Fixture.new()
 	var err: Error = fixture.setup(self, kinds[index], load.value, gravity.value)
 	if err != OK:
@@ -172,8 +181,82 @@ func _open(index: int, defaults: bool) -> void:
 		return
 	fixture.camera.zoom = Vector2(zoom.value, zoom.value)
 	texture.texture = fixture.viewport.get_texture()
-	title.text = TITLES[index] + "   |   isolated contact-free apparatus"
+	_title_for(index)
 	_update_status()
+
+func _configure_controls(index: int, defaults: bool) -> void:
+	power.max_value = 400000 if index == 9 else (100000 if index == 4 else 60000)
+	power.step = 100 if index in [4,9] else 50
+	damping.max_value = 12000 if _angular() else 1000
+	if defaults:
+		modes.select(1 if index in [1,6,8] else 0)
+		_target_bounds()
+		target.value = [-0.8,1.0,-0.8,48.0,90.0,45.0,1.0,-1.05,1.0,30.0][index]
+		effort.value = 16000 if index == 7 else (6500 if index == 9 else (12000 if _angular() else 2000))
+		power.value = 400000 if index == 9 else (100000 if index == 4 else (60000 if index == 7 else (40000 if _angular() else 10000)))
+		damping.value = [8000,1800,1800,6,40,12,1800,8000,1800,55][index]
+		stiffness.value = 100 if index == 9 else (12 if index == 3 else 60)
+		clutch.button_pressed = true
+	modes.disabled = not _angular()
+	stiffness.editable = not _angular()
+	clutch.disabled = index != 8
+
+func _title_for(index: int) -> void:
+	title.text = TITLES[index] + ("   |   actual floor impact" if index == 9 else "   |   isolated contact-free apparatus")
+
+func _save() -> void:
+	if fixture == null: return
+	paused = true
+	demo = false
+	play.text = "Run [Space]"
+	var candidate: Dictionary = State.capture(fixture)
+	if candidate.is_empty():
+		status.text += "\nCheckpoint refused."
+		return
+	saved = candidate
+	saved_controls = {"mode": modes.selected, "target": target.value, "effort": effort.value,
+		"power": power.value, "damping": damping.value, "stiffness": stiffness.value,
+		"clutch": clutch.button_pressed}
+	_update_status()
+	status.text += "\nSaved semantic checkpoint at tick %d." % int(saved.ticks)
+
+func _reconstruct() -> void:
+	if saved.is_empty(): return
+	paused = true
+	demo = false
+	play.text = "Run [Space]"
+	var index: int = kinds.find(str(saved.kind))
+	if index < 0: return
+	var candidate = Fixture.new()
+	var admission: Error = candidate.setup(self, kinds[index], float(saved.load), float(saved.gravity))
+	if admission != OK:
+		candidate.shutdown()
+		status.text += "\nPrivate owner admission refused; prior owner retained."
+		return
+	var result: Dictionary = State.restore(candidate, saved)
+	if not bool(result.ok):
+		candidate.shutdown()
+		status.text += "\nReconstruction refused: " + str(result.reason) + "; prior owner retained."
+		return
+	_close()
+	fixture = candidate
+	picker.select(index)
+	load.value = float(saved.load)
+	gravity.value = float(saved.gravity)
+	_configure_controls(index, true)
+	modes.select(int(saved_controls.mode))
+	_target_bounds()
+	target.value = float(saved_controls.target)
+	effort.value = float(saved_controls.effort)
+	power.value = float(saved_controls.power)
+	damping.value = float(saved_controls.damping)
+	stiffness.value = float(saved_controls.stiffness)
+	clutch.button_pressed = bool(saved_controls.clutch)
+	fixture.camera.zoom = Vector2(zoom.value, zoom.value)
+	texture.texture = fixture.viewport.get_texture()
+	_title_for(index)
+	_update_status()
+	status.text += "\nFresh owner restored public state. Solver caches are not preserved."
 
 func _toggle() -> void:
 	if fixture == null or not fixture.fault.is_empty(): return
@@ -191,7 +274,7 @@ func _start_demo() -> void:
 func _single_step() -> void:
 	if fixture == null or not fixture.fault.is_empty(): return
 	var command: Dictionary = {"mode": modes.get_item_text(modes.selected), "target": target.value,
-		"effort": effort.value, "power": power.value, "damping": damping.value, "stiffness": stiffness.value}
+		"effort": effort.value, "power": power.value, "damping": damping.value, "stiffness": stiffness.value, "engaged": clutch.button_pressed}
 	if demo:
 		var phase: int = int(fixture.ticks / 180) % 3
 		if picker.selected == 1:
@@ -201,6 +284,15 @@ func _single_step() -> void:
 			command.target = [-0.95, -0.4, -0.8][phase]
 		elif picker.selected == 0:
 			command.target = [-0.8, 0.6, -0.4][phase]
+		elif picker.selected == 6:
+			command.target = [-1.0, 1.0, 1.0][phase]
+		elif picker.selected == 7:
+			command.target = [-1.25, -0.65, -1.05][phase]
+		elif picker.selected == 8:
+			command.target = 1.0 if phase == 0 else -1.0
+			command.engaged = phase != 1
+		elif picker.selected == 9:
+			command.target = 30.0
 		else:
 			command.target = target.value * [1.0, 0.8, 1.1][phase]
 	var observed: Dictionary = fixture.step(command)
@@ -231,6 +323,17 @@ func _update_status() -> void:
 		"SATURATED" if bool(receipt.get("saturated", false)) else ("SLACK" if bool(receipt.get("slack", false)) else "within requested limit"),
 		float(times.get("p50_ms", 0)), float(times.get("p95_ms", 0)), float(times.get("p99_ms", 0)), o.momentum,
 		("REFUSAL: " + str(o.fault)) if not str(o.fault).is_empty() else ("Released; no further actuator effort" if o.released else "Actual server observations. No calibrated machine ratings.")]
+
+	if fixture.kind == "crank_slider":
+		status.text += "\nSlider position %.2f cells | guide lateral error %.3f" % [o.output_x,o.guide_y_error]
+	elif fixture.kind == "scissor_lift":
+		status.text += "\nDeck height %.2f cells | angle %.3f rad" % [-o.deck_y,o.deck_angle]
+	elif fixture.kind == "gear_clutch":
+		status.text += "\nInput %.3f rad/s | output %.3f rad/s | 2:1 slip %.3f rad/s" % [o.input_omega,o.output_omega,o.ratio_error]
+	elif fixture.kind == "impact_suspension":
+		status.text += "\nChassis vertical velocity %.2f cells/s | shoe contacts %d" % [o.chassis_vy,o.shoe_contacts]
+	if int(o.get("restored_tick_offset",0)) > 0:
+		status.text += "\nRestored semantic offset %d ticks; actual step count is for this owner." % int(o.restored_tick_offset)
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
