@@ -73,7 +73,7 @@ func _run()->void:
 		phases.final_stop=_catalogue_phase(runtime,0,true,180)
 		var finish:Dictionary=runtime.observation()
 		var ideal:float=float(definition.target_speed)*.5*3.0
-		var bound:int=int(definition.wheel_count)*int(definition.section_count)*3
+		var bound:int=int(definition.wheel_count)*int(definition.section_count)*5
 		for phase:Dictionary in phases.values(): check(bool(phase.valid) and int(phase.maximum_queries)<=bound,id+" completes every bounded conservative coupled turn")
 		check(float(phases.forward.distance)>ideal*.6 and float(phases.forward.distance)<ideal*1.1,id+" actual forward progress follows finite rated profile")
 		check(-float(phases.reverse.distance)>ideal*.5 and -float(phases.reverse.distance)<ideal*1.1,id+" actual reverse transition follows finite rated profile")

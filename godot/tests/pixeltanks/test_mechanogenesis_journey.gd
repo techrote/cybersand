@@ -58,7 +58,7 @@ func _advance(runtime:Node,controls:Dictionary)->Dictionary:
 			transaction_failure="station friction capacity exceeded"
 		if not bool(row.contact) and (not is_zero_approx(float(row.normal_load)) or not is_zero_approx(float(row.traction_applied))):
 			transaction_failure="missing contact supplied force"
-	if int(state.vehicle.native_contact_queries)>12:
+	if int(state.vehicle.native_contact_queries)>20:
 		transaction_failure="four-station bounded native probe count exceeded"
 	if not is_equal_approx(float(state.vehicle.mass),3.0):
 		transaction_failure="unloaded Scout assembly mass changed"
@@ -117,7 +117,8 @@ func _run()->void:
 	for turn:int in range(12000):
 		var position:Vector2=state.position
 		var pump:bool=(position.x>=320.0 and position.x<500.0) or (position.x>=2300.0 and position.x<3000.0)
-		var controls:Dictionary={"drive":1.0 if turn>=90 else 0.0,"brake":turn<90,"pump":pump}
+		# Use the owner's Precision setting on the disturbed depot apron.
+		var controls:Dictionary={"drive":(0.25 if position.x<300.0 else 1.0) if turn>=90 else 0.0,"brake":turn<90,"pump":pump}
 		var attached:bool=bool(state.equipment.tether.get("active",false))
 		var attempted:bool=false
 		var release_requested:bool=false
@@ -230,7 +231,7 @@ func _run()->void:
 	check(_retired(mechanics) and not is_instance_id_valid(native_identity) and root.get_child_count()==original_children,"journey retires every actual body joint and native World")
 	var source_after:Dictionary=_source()
 	check(source_before==source_after,"journey runtime source remains unchanged throughout qualification")
-	var report:Dictionary={"schema_version":1,"checks":checks,"failures":failures,"godot":Engine.get_version_info(),"platform":OS.get_name(),"source_files_sha256":source_before,"source_stable":source_before==source_after,"coupled_steps":steps,"extent":[8192,1024],"origin":origin,"arrival":arrival,"finish":final_state.position,"relocated_cells":relocated,"maximum_examined":maximum_examined,"maximum_queries":maximum_queries,"maximum_history":maximum_history,"maximum_history_bytes":maximum_history_bytes,"maximum_pitch":maximum_pitch,"supported_materials":supported,"visited_256_cell_columns":regions.keys(),"recoveries":recoveries,"failed_attachment_attempts":failed_attachment_attempts,"continuity":continuity,"samples":samples,"physical_owner_acceptance":false,"scope":"Continuous 3440-cell ordinary Expedition journey, bounded Pump and successive actual terrain-winch recoveries, far-route semantic continuation. No terrain or admitted-body pose edits. Full 8192-cell completion is not claimed."}
+	var report:Dictionary={"schema_version":1,"checks":checks,"failures":failures,"godot":Engine.get_version_info(),"platform":OS.get_name(),"source_files_sha256":source_before,"source_stable":source_before==source_after,"coupled_steps":steps,"extent":[8192,1024],"origin":origin,"arrival":arrival,"finish":final_state.position,"relocated_cells":relocated,"maximum_examined":maximum_examined,"maximum_queries":maximum_queries,"maximum_history":maximum_history,"maximum_history_bytes":maximum_history_bytes,"maximum_pitch":maximum_pitch,"supported_materials":supported,"visited_256_cell_columns":regions.keys(),"recoveries":recoveries,"failed_attachment_attempts":failed_attachment_attempts,"continuity":continuity,"samples":samples,"physical_owner_acceptance":false,"scope":"Continuous 3440-cell ordinary Expedition journey, 25% Precision departure through x300, bounded Pump and successive actual terrain-winch recoveries, far-route semantic continuation. No terrain or admitted-body pose edits. Full 8192-cell completion is not claimed."}
 	var output:String=OS.get_environment("CYBERSAND_MECHANOGENESIS_JOURNEY_REPORT")
 	if not output.is_empty():
 		var file:FileAccess=FileAccess.open(output,FileAccess.WRITE)

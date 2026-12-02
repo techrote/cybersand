@@ -98,7 +98,7 @@ func _bed(fixture: Dictionary) -> void:
 	phases.warmup = _phase_native(runtime, {"drive": 0.65}, 30)
 	phases.drive = _phase_native(runtime, {"drive": 0.65}, 120)
 	phases.stop = _phase_native(runtime, {"brake": true}, 300)
-	for phase: Dictionary in phases.values(): check(bool(phase.valid) and int(phase.maximum_queries) <= 12, str(fixture.name) + " exact bounded conservative coupled turns")
+	for phase: Dictionary in phases.values(): check(bool(phase.valid) and int(phase.maximum_queries) <= 20, str(fixture.name) + " exact bounded conservative coupled turns")
 	check(float(phases.drive.distance) > 20.0, str(fixture.name) + " actual sustained native-bed locomotion")
 	var settled: bool = float(phases.stop.tail_speed) < 0.15
 	if bool(fixture.get("settled_stop_expected", true)):

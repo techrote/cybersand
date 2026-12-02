@@ -122,6 +122,7 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	_ray_queries += int(_rear._ray_queries)
 	_native_queries += int(_rear._native_queries)
 	_surface_frame_samples += int(_rear._surface_frame_samples)
+	_surface_height_samples += int(_rear._surface_height_samples)
 	if not str(_rear.fault).is_empty(): fault = "rear section: " + str(_rear.fault)
 	_last_step_usec = Time.get_ticks_usec() - started
 
@@ -180,6 +181,7 @@ func refresh_observation() -> Dictionary:
 	result["articulation"] = articulation_observation()
 	result["joint_count"] = int(result.get("joint_count", 0)) + int(rear_state.get("joint_count", 0)) + (1 if is_instance_valid(_hinge) else 0)
 	result["contact_count"] = front_contacts + rear_contacts
+	result["native_contact_query_limit"] = int(result.get("native_contact_query_limit",0)) + int(rear_state.get("native_contact_query_limit",0))
 	result["contact_observation_valid"] = bool(result.get("contact_observation_valid",false)) and bool(rear_state.get("contact_observation_valid",false))
 	result["slip_ratio"] = (float(result.get("slip_ratio", 0.0)) * front_contacts + float(rear_state.get("slip_ratio", 0.0)) * rear_contacts) / float(maxi(1, front_contacts + rear_contacts))
 	result["normal_load_estimate"] = float(result.get("normal_load_estimate", 0.0)) + float(rear_state.get("normal_load_estimate", 0.0))

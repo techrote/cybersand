@@ -58,6 +58,7 @@ var _applied_traction: float = 0.0
 var _ray_queries: int = 0
 var _native_queries: int = 0
 var _surface_frame_samples: int = 0
+var _surface_height_samples: int = 0
 var _last_step_usec: int = 0
 var _last_delta: float = 1.0 / 60.0
 var _previous_velocity := Vector2.ZERO
@@ -312,6 +313,7 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	_ray_queries = 0
 	_native_queries = 0
 	_surface_frame_samples = 0
+	_surface_height_samples = 0
 	if str(definition.track_architecture) in ["suspended_wheels", "linked_tracks"]:
 		_physical_wheel_tick(drive, brake, delta, material_probe)
 	elif _raycast_track != null:
@@ -451,14 +453,14 @@ func _contact(from: Vector2, to: Vector2, material_probe: Callable) -> Dictionar
 	if chosen.is_empty(): return chosen
 	chosen["normal"] = Vector2(chosen.normal).normalized()
 	if str(definition.track_architecture) == "raycast_virtual" and str(chosen.get("source", "")) == "cellular" and (bool(chosen.get("displaceable", false)) or int(chosen.get("material_id", -1)) in [56, 103, 105, 109]) and bool(definition.get("footprint_normals", true)):
-		_refine_native_surface_frame(chosen, material_probe)
+		_refine_native_surface_frame(chosen, material_probe, from, to)
 	var friction: Variant = chosen.get("friction", 1.0)
 	chosen["friction"] = clampf(float(friction), 0.01, 2.0) if typeof(friction) in [TYPE_FLOAT, TYPE_INT] and is_finite(float(friction)) else 1.0
 	var support: Variant = chosen.get("support", 1.0)
 	chosen["support"] = clampf(float(support), 0.05, 1.0) if typeof(support) in [TYPE_FLOAT, TYPE_INT] and is_finite(float(support)) else 1.0
 	return chosen
 
-func _refine_native_surface_frame(hit: Dictionary, material_probe: Callable) -> void:
+func _refine_native_surface_frame(hit: Dictionary, material_probe: Callable, from: Vector2, to: Vector2) -> void:
 	# The native single-cell gradient quantizes a gentle stepped slope to
 	# horizontal or 45-degree normals. A virtual track pad observes a finite
 	# footprint. Fit only its upward-facing native soil surface from two bounded
@@ -488,6 +490,39 @@ func _refine_native_surface_frame(hit: Dictionary, material_probe: Callable) -> 
 	if normal.dot(Vector2.UP) < RaycastTrack.MIN_UP_DOT: return
 	hit["normal"] = normal
 	_surface_frame_samples += 1
+	_refine_native_support_height(hit, material_probe, from, to)
+
+func _refine_native_support_height(hit: Dictionary, material_probe: Callable, from: Vector2, to: Vector2) -> void:
+	# The finite pad samples two actual adjacent column centers. Interpolate
+	# only a one-cell rise: otherwise a tiny crossing of a raster boundary
+	# changes spring compression by a full cell and can sustain chatter.
+	# This bounded subcell support estimate changes the spring distance only.
+	# The genuine primary point still owns force application, material identity
+	# and native soil pressure. No primary/shoulder means no estimate, and
+	# larger steps retain their exact obstruction and original contact law.
+	var point: Vector2 = hit.position
+	var adjacent := PackedVector2Array()
+	var left_center: float = floorf(point.x - 0.5) + 0.5
+	for x: float in [left_center, left_center + 1.0]:
+		var origin := Vector2(x, point.y - 2.0)
+		var sample: Variant = material_probe.call(origin, origin + Vector2(0, 4))
+		_native_queries += 1
+		if not sample is Dictionary or not bool(sample.get("hit", false)): return
+		var position: Variant = sample.get("position")
+		var facing: Variant = sample.get("normal")
+		if not position is Vector2 or not position.is_finite() or not facing is Vector2 or not facing.is_finite() or facing.dot(Vector2.UP) < RaycastTrack.MIN_UP_DOT: return
+		if absf(position.x - x) > 0.01 or absf(position.y - point.y) > 1.001: return
+		adjacent.append(position)
+	if absf(adjacent[1].y - adjacent[0].y) > 1.001: return
+	var direction: Vector2 = (to - from).normalized()
+	var grade: float = (adjacent[1].y - adjacent[0].y) / (adjacent[1].x - adjacent[0].x)
+	var denominator: float = direction.y - grade * direction.x
+	if denominator < 0.25: return
+	var distance: float = (adjacent[0].y + grade * (from.x - adjacent[0].x) - from.y) / denominator
+	var offset: float = distance - from.distance_to(point)
+	if distance < 0.0 or distance > from.distance_to(to) or absf(offset) > 0.75: return
+	hit["support_distance_offset"] = offset
+	_surface_height_samples += 1
 
 func _desired_motor_torque(drive: float, brake: bool, omega: float, count: int = 1, shared_budget: bool = false) -> float:
 	var radius: float = float(definition.wheel_radius)
@@ -762,6 +797,7 @@ func refresh_observation() -> Dictionary:
 		"linear_velocity": velocity, "angular_velocity": _omega(_chassis),
 		"transport_velocity": _transport_velocity, "travel_speed": _transport_velocity.dot(pose.x),
 		"native_contact_queries": _native_queries, "surface_frame_samples": _surface_frame_samples,
+		"surface_height_samples": _surface_height_samples, "native_contact_query_limit": _mounts.size() * 5,
 		"acceleration_estimate": _acceleration, "mass": _assembly_mass(),
 		"chassis_mass": _chassis.mass, "center_of_mass": pose * _chassis.center_of_mass,
 		"chassis_inertia": _chassis.inertia, "ballast_mass": ballast_mass, "trim": trim,

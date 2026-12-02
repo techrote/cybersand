@@ -470,3 +470,108 @@ and absolute additional travel below 2 cells), records the independent strict
 0.15 result, and accepts an improvement. The historical failure receipts remain
 valid evidence of their exact executions; they are not a required future
 physical behavior. Expected hard-soil/Snow/Ice stopping thresholds are unchanged.
+
+### Bounded native support-height continuity
+
+A measured stopping trace isolated a discontinuity in the old point-height law:
+with **zero native relocations in the last 100 turns**, one supported station
+repeatedly crossed between approximately `(204.896, 367)` and `(205.005, 366)`.
+That one-cell compression jump changed its spring reaction by about 70 authored
+force units and sustained vertical and pitch motion. Native recovery did not
+cause that particular limit cycle. Passive damping multipliers, calculated
+critical damping, bounded parking preslip, and low-speed preslip capture were
+investigated and rejected: some improved a native bed while worsening another
+bed or the existing 0.05 cells/s matched downhill stopping gate. Their failures
+and fractional constructor-position probes are retained in
+[stopping development evidence](stopping-development.json). None of those gain,
+damping or parking-memory changes is in the selected candidate.
+
+The correction keeps the original braking, suspension force and actuation laws.
+After an actual primary native hit and both existing finite-pad shoulder hits,
+it samples the two native column centers bracketing the primary x coordinate.
+Both must provide genuine upward-facing native support no farther than one cell
+from the primary support. Their measured height difference must be at most one
+cell. A piecewise-linear height through those witnesses supplies the strut's
+subcell distance, bounded to a **0.75-cell distance correction** and the original
+ray segment. The real primary position continues to own force application,
+material/friction/support identity and native soil pressure. The implementation
+moves no cell or body transform and adds no impulse owner, force budget, travel,
+friction capacity or engine power.
+
+This is a finite virtual-pad geometry approximation for the already admitted
+mutable materials, including the four explicit native hard-soil profiles. It is
+not a physical track belt or an added native contact force. Rigid terrain,
+missing primary support, missing pad shoulders, walls and larger witnessed
+height steps retain the prior distance law. Granular support is the native
+bearing witness, which can lie below an isolated visible top grain because the
+native model requires supporting neighbors. The larger-step control therefore
+uses actual hard-soil column witnesses and verifies their measured height
+difference before requiring interpolation refusal; it does not assume a painted
+Sand rectangle's top row is automatically load-bearing.
+
+The declared maximum is now **five native probes per admitted station**:
+one primary, two finite-pad shoulders, and two adjacent column centers. Scout
+therefore permits at most 20 queries per turn and six-station Centipede at most
+30. Failed admission exits earlier. The native 24,576 examination and 48-move
+transaction limits remain unchanged. `surface_height_samples`,
+`native_contact_query_limit` and each row's `support_distance_offset` disclose
+the added geometry work. The raycast force owner independently rejects offsets
+outside the finite bound. Read-only native controls demonstrate a continuous
+spring distance across an actual one-cell raster boundary while preserving the
+primary position/material, refusing walls, absent support and a larger measured
+step, and preserving native bytes.
+
+The original soil fixture retains its 0.15 cells/s final-second **two-dimensional
+completed-pose** threshold. The original locomotion corpus retains its stricter
+0.05 cells/s matched-grade thresholds, under-rated-brake negative, moving-support
+reaction and absent-contact/no-airborne-boost controls. The candidate passed the
+original native-bed, locomotion and catalogue component gates in local selected
+Godot/Rapier execution. Hosted execution remains the principal campaign's gate.
+Fractional-position probes still retain some stopping and loaded-Sand traversal
+limits; interpolation is not a universal stopped-ground or all-load guarantee.
+
+### Current Expedition departure procedure and retained regression
+
+The changed cell-scale support geometry changes the operating envelope at the
+disturbed departure apron. **Full drive from the initial depot tips the Scout**
+in the retained candidate execution (maximum x about 182.4, then a rear-supported
+pitch near -1.25 radians). This is a real regression from the preceding source's
+qualified full-demand departure and remains in the evidence. It is not recast as
+a successful traversal or hidden by a new speed threshold.
+
+The usable ordinary procedure is to select the existing **25% Precision drive**
+while leaving the depot, then select full drive after x300. Hold **Ctrl+D (Pump)**
+through the first borrow mound from x320 to x500, use ordinary full drive beyond
+it, and retain the previously demonstrated Pump/winch procedure in the lower
+basin and rocky return. The owner's controls already provide these commands;
+no fixture-only force, pose edit, painted approach or changed landscape is used.
+A development execution reached x3600.119 with 7,374 conservative relocations,
+two actual recovery winches, and then restored the exact native/soil state,
+survived a scene frame, and continued approximately 64.99 cells under ordinary
+drive. The exact final fixture qualifies that same procedure.
+
+The matched surface fixture applies the same Precision procedure to both the
+original cell-normal control and the corrected finite-pad candidate. Its declared
+2,490-turn window includes the slower departure, while retaining the original
+1,150-cell progress and 0.9-radian peak-pitch criteria. It also executes the
+original 1,890-turn full-drive departure and publishes whether that original
+envelope passed, without requiring an observed failure to persist in future
+builds. The extensive journey keeps the original 3,440-cell progress, conservative
+native work, actual recovery, strict semantic restoration and retirement gates.
+The final report must distinguish this demonstrated operator-controlled route
+from the retained full-demand departure failure.
+
+The final local correction receipts are source-hashed in the retained evidence:
+151 native-bed checks / 5,580 coupled turns; 129 locomotion checks / 10,326
+Rapier turns; 75 surface-geometry and matched-route checks / 6,870 coupled turns;
+26 extensive-journey checks / 6,643 coupled turns; and 85 catalogue checks /
+8,640 coupled turns. All these scoped gates pass. The corrected surface route
+finishes at x1397.252 with peak pitch 0.50646 and at most 20 native probes; its
+full-drive observation finishes at x175.710 with peak pitch 1.33936 and explicitly
+fails the original full-drive envelope. The journey restores matching native
+and soil bytes with zero pose/motion error across the next scene frame, then
+resumes 64.989 cells. Its final source remains stable throughout execution.
+The separate 26-check observation-validity fixture also passes four real turns.
+These are local Linux component/application receipts in the cloud engineering
+environment, not hosted platform qualification, physical owner Windows
+acceptance or owner GPU pacing.
