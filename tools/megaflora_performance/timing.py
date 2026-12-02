@@ -83,12 +83,25 @@ def load_bundle(directory: Path) -> tuple[dict, dict]:
     if any(key not in control_build or key not in candidate_build or control_build[key] != candidate_build[key]
            for key in keys):
         raise ValueError("Native bundle compiler/runtime/apparatus custody differs between roles")
+    sources = manifest.get("source_inputs", {})
+    if (sources.get("apparatus_path") != APPARATUS.as_posix() or
+            sources.get("apparatus_sha256") != control_build["apparatus_sha256"]):
+        raise ValueError("Native bundle apparatus differs from its source receipt")
     binaries = {}
     for role in ("control", "candidate"):
+        source = sources.get(role)
+        if not isinstance(source, dict) or manifest["builds"][role].get("source") != source:
+            raise ValueError("Native bundle build/source custody differs: " + role)
+        inputs = source.get("inputs")
+        if not isinstance(inputs, dict) or not inputs or source.get("native_inputs_sha256") != hashlib.sha256(
+                json.dumps(inputs, sort_keys=True).encode()).hexdigest():
+            raise ValueError("Native bundle input inventory changed: " + role)
         row = manifest["binaries"][role]
         if Path(row["file"]).name != row["file"]:
             raise ValueError("Bundle binary must be a direct file")
         binary = directory / row["file"]
+        if not binary.is_file() or binary.is_symlink():
+            raise ValueError("Bundle binary must be a regular local file: " + role)
         if compare.digest(binary) != row["sha256"] or row["sha256"] != manifest["builds"][role]["binary_sha256"]:
             raise ValueError("Native bundle identity mismatch: " + role)
         binaries[role] = binary

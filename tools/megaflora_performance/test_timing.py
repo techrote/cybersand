@@ -1,5 +1,6 @@
 """Negative controls for matched-window claims; no synthetic timing is evidence."""
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -70,6 +71,23 @@ class TimingAdmission(unittest.TestCase):
 
 
 class PortableRuntimeCustody(unittest.TestCase):
+    def bundle(self, root):
+        sources = dict(apparatus_path=timing.APPARATUS.as_posix(), apparatus_sha256="same apparatus")
+        manifest = dict(schema="cybersand.megaflora-performance.portable-native.v1",
+                        builds={}, binaries={}, source_inputs=sources)
+        for role in ("control", "candidate"):
+            path = root / (role + ".exe"); path.write_bytes(b"synthetic identity, never executed")
+            inputs = {"native/src/world.cpp": "0" * 64}
+            sources[role] = dict(commit="a" * 40, tree="b" * 40, dirty=False, inputs=inputs,
+                native_inputs_sha256=hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest())
+            manifest["binaries"][role] = dict(file=path.name, sha256=timing.compare.digest(path))
+            manifest["builds"][role] = dict(binary_sha256=timing.compare.digest(path),
+                compiler="same MSVC", flags=["/O2", "/MT"], sanitizers=False, source=deepcopy(sources[role]),
+                static_msvc_runtime=True, apparatus_sha256="same apparatus")
+        timing.compare.write(root / "manifest.json", manifest)
+        timing.load_bundle(root)
+        return manifest
+
     def test_static_runtime_is_explicit_and_default_msvc_remains_dynamic(self):
         dynamic = timing.compare.compiler_flags(True, False, [])
         static = timing.compare.compiler_flags(True, False, [], True)
@@ -81,18 +99,35 @@ class PortableRuntimeCustody(unittest.TestCase):
     def test_matching_binary_hashes_cannot_hide_different_runtime_flags(self):
         with tempfile.TemporaryDirectory(prefix="native-runtime-custody-") as temporary:
             root = Path(temporary)
-            manifest = dict(schema="cybersand.megaflora-performance.portable-native.v1", builds={}, binaries={})
-            for role in ("control", "candidate"):
-                path = root / (role + ".exe"); path.write_bytes(b"synthetic identity, never executed")
-                manifest["binaries"][role] = dict(file=path.name, sha256=timing.compare.digest(path))
-                manifest["builds"][role] = dict(binary_sha256=timing.compare.digest(path),
-                    compiler="same MSVC", flags=["/O2", "/MT"], sanitizers=False,
-                    static_msvc_runtime=True, apparatus_sha256="same apparatus")
-            timing.compare.write(root / "manifest.json", manifest)
-            timing.load_bundle(root)
+            manifest = self.bundle(root)
             manifest["builds"]["candidate"]["flags"] = ["/O2", "/MD"]
             timing.compare.write(root / "manifest.json", manifest)
             with self.assertRaisesRegex(ValueError, "runtime/apparatus custody"):
+                timing.load_bundle(root)
+
+    def test_source_label_cannot_be_changed_without_matching_build_receipt(self):
+        with tempfile.TemporaryDirectory(prefix="native-source-custody-") as temporary:
+            root = Path(temporary); manifest = self.bundle(root)
+            manifest["source_inputs"]["candidate"]["commit"] = "f" * 40
+            timing.compare.write(root / "manifest.json", manifest)
+            with self.assertRaisesRegex(ValueError, "build/source custody"):
+                timing.load_bundle(root)
+
+    def test_input_inventory_cannot_be_replaced_in_both_receipts(self):
+        with tempfile.TemporaryDirectory(prefix="native-input-custody-") as temporary:
+            root = Path(temporary); manifest = self.bundle(root)
+            for source in (manifest["source_inputs"]["candidate"], manifest["builds"]["candidate"]["source"]):
+                source["inputs"]["native/src/world.cpp"] = "f" * 64
+            timing.compare.write(root / "manifest.json", manifest)
+            with self.assertRaisesRegex(ValueError, "input inventory"):
+                timing.load_bundle(root)
+
+    def test_apparatus_identity_must_match_source_receipt(self):
+        with tempfile.TemporaryDirectory(prefix="native-apparatus-custody-") as temporary:
+            root = Path(temporary); manifest = self.bundle(root)
+            manifest["source_inputs"]["apparatus_sha256"] = "different apparatus"
+            timing.compare.write(root / "manifest.json", manifest)
+            with self.assertRaisesRegex(ValueError, "apparatus differs"):
                 timing.load_bundle(root)
 
     def test_missing_runtime_receipt_cannot_be_treated_as_equal(self):
