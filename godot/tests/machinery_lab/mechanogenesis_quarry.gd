@@ -30,6 +30,9 @@ var tool_collected: int = 0
 var tool_deposited: int = 0
 var maximum_tool_scan: int = 0
 var last_tool_request: int = -1
+var counterweight_mass: float = 0.0
+var assisted_grade: bool = false
+var grade_recovery: Array[Dictionary] = []
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -136,6 +139,9 @@ func drive_to(x: float, target: Vector3, max_steps: int, demand: float = 0.75, b
 func _run() -> void:
 	var started: int = Time.get_ticks_usec()
 	grade_case = OS.get_environment("CYBERSAND_QUARRY_WORK_FACE")=="grade"
+	assisted_grade = OS.get_environment("CYBERSAND_QUARRY_ASSISTED")=="1"
+	if not OS.get_environment("CYBERSAND_QUARRY_COUNTERWEIGHT").is_empty():
+		counterweight_mass = clampf(float(OS.get_environment("CYBERSAND_QUARRY_COUNTERWEIGHT")),0.0,10.0)
 	if not OS.get_environment("CYBERSAND_QUARRY_TARGET_CARGO").is_empty():
 		requested_cargo = clampi(int(OS.get_environment("CYBERSAND_QUARRY_TARGET_CARGO")),16,64)
 	if not OS.get_environment("CYBERSAND_QUARRY_SUPPORT_SPEED").is_empty():
@@ -162,6 +168,10 @@ func _run() -> void:
 	var spawn_y: float = Expedition.height_at("quarry_works",spawn_x/EXTENT.x)*EXTENT.y-30.0
 	var machine: Dictionary = Definitions.entry("excavator","raycast_virtual")
 	machine.equipment["support_speed"] = support_speed
+	if counterweight_mass>0.0:
+		machine.initial_ballast_mass = counterweight_mass
+		machine.initial_ballast_offset_x = -18.0
+		machine.equipment.carrier_dry_mass = machine.chassis_mass
 	check(runtime.spawn_vehicle(machine,Vector2(spawn_x,spawn_y)),
 		"owner places complete excavator above firm Quarry approach through ordinary fleet admission")
 	if runtime.fleet.size()!=2:
@@ -214,7 +224,10 @@ func _run() -> void:
 	check(not bool(runtime.equipment.refresh_observation().outriggers_deployed),"physical supports retract before hauling")
 	snapshot("transport_ready")
 	var haul_start: Vector2 = pose()
-	var hauled: bool = drive_to(receiver_x,CARRY,8000,0.25,true)
+	var hauled: bool = drive_to(receiver_x,CARRY,180 if grade_case and assisted_grade else 8000,0.25,true)
+	if grade_case and assisted_grade and not hauled:
+		snapshot("unassisted_attempt")
+		hauled = _assist_uphill(receiver_x)
 	check(hauled and haul_start.x-pose().x>200.0,"loaded tracks transport native material to the distinct Quarry receiving area")
 	if grade_case:
 		check(haul_start.y-pose().y>18.0,"loaded tracks climb the actual Quarry grade")
@@ -247,6 +260,45 @@ func _run() -> void:
 	material_witness.after_recovery_native_sand = sand()
 	check(int(material_witness.after_recovery_native_sand)==initial_sand and cargo()==0,"subsequent fleet recovery preserves completed material work")
 	_finish(started)
+
+func _assist_uphill(destination_x: float) -> bool:
+	for attempt: int in range(4):
+		if pose().x<=destination_x: return true
+		# Release the physical button edge before choosing another attachment.
+		if not step({"brake":true,"equipment_axis":command(CARRY)}): return false
+		var before: Vector2 = pose()
+		# Keep a useful pulling direction even near the receiving point. A short
+		# line to ground immediately below a bank pulls the chassis into the bank.
+		var anchor_x: float = maxf(16.0,before.x-160.0)
+		var anchor_y: float = Expedition.height_at("quarry_works",anchor_x/EXTENT.x)*EXTENT.y+4.0
+		var apparatus: Node2D = runtime.equipment
+		var aim: Vector2 = Vector2(anchor_x,anchor_y)-apparatus._tether_origin()
+		if not step({"winch":true,"aim":aim,"brake":true,"equipment_axis":command(CARRY)}): return false
+		var attached: bool = not apparatus._tether.is_empty() and apparatus._tether.target_ref==null and str(apparatus._tether.mode)=="winch"
+		check(attached,"grade recovery: ordinary anchor ray finds actual static terrain: "+str(apparatus.refresh_observation().tether.get("reason","attached")))
+		if not attached: return false
+		var actual_anchor: Vector2 = apparatus._tether.point
+		var maximum_force: float = 0.0
+		var maximum_power: float = 0.0
+		var power_limited_steps: int = 0
+		for index: int in range(720):
+			if pose().x<=destination_x or apparatus._tether.is_empty(): break
+			if not step({"drive":-0.25,"brace":true,"reel":1.0,"equipment_axis":command(CARRY)}): return false
+			var work: Dictionary = apparatus.refresh_observation().recovery.step
+			maximum_force = maxf(maximum_force,float(work.get("applied_tension",0.0)))
+			maximum_power = maxf(maximum_power,float(work.get("motor_power",0.0)))
+			if bool(work.get("power_limited",false)): power_limited_steps += 1
+		var after: Vector2 = pose()
+		grade_recovery.append({"stage":attempt,"position_before":before,"position_after":after,
+			"anchor_point":actual_anchor,"peak_tension":maximum_force,"peak_motor_power":maximum_power,
+			"power_limited_steps":power_limited_steps,"cargo":cargo()})
+		check(maximum_force>0.0 and maximum_force<=12000.0001 and maximum_power<=60000.0001,"grade recovery: actual powered cable effort stays inside finite ratings")
+		if not apparatus._tether.is_empty():
+			if not step({"winch":true,"brake":true,"equipment_axis":command(CARRY)}): return false
+		# Real loss of support, overload or an unreachable anchor remains a refusal.
+		# No pose, velocity or material edits repair the operation.
+		if before.x-after.x<5.0: return false
+	return pose().x<=destination_x
 
 func _recover_peer() -> void:
 	var owner_index: int = runtime.selected_vehicle
@@ -302,6 +354,7 @@ func _finish(started: int) -> void:
 		"maximum_rotary_work_ratio":maximum_work_ratio,"step_ms":time_summary,"final_state":final_state,
 		"saved_stages":saved_stages,"recovery":recovery,"requested_cargo":requested_cargo,"support_speed":support_speed,"grade_case":grade_case,
 		"material_witness":material_witness,"tool_collected":tool_collected,"tool_deposited":tool_deposited,"maximum_tool_scan":maximum_tool_scan,
+		"counterweight_mass":counterweight_mass,"assisted_grade":assisted_grade,"grade_recovery":grade_recovery,
 		"wall_ms":float(Time.get_ticks_usec()-started)/1000.0,"extent":EXTENT,"environment":"quarry_works",
 		"scope":"actual authored landscape with no painted sources, body pose edits or alternate physics steps",
 		"owner_physical_acceptance":false}))

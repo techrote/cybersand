@@ -270,6 +270,26 @@ owned mass units. Contradictory reconstruction ratings and reconfiguration of
 an already operating support are rejected before changing the live settings.
 This construction contract alone does not qualify a counterweight for a slope.
 
+The descent-face job now also has a complete powered recovery route. The
+ordinary excavator captures 58 native Sand cells near x620, lifts them, then
+uses three firm-terrain winch attachments to reach x399 across the actual grade
+and the upper bank. Every cell survives loaded reconstruction and deposits at
+the new location. This operation also performs 1,208 conservative native soil
+relocations. The actual cable reaches its 60,000 model-power rating and slows
+retraction; no drive rating is increased. A matched four-unit rear-stock case
+also completes, but the same stock alone did not qualify unassisted climbing.
+See the [Quarry recovery qualification](../research/pixeltanks-mechanogenesis-001/gamma-quarry-recovery-qualification.json)
+for source-bound receipts, limits, failures and the complete operator recipe.
+
+For this route, C selects a powered winch on either firm terrain or an admitted
+independent body. X selects a passive ground anchor; it does not reel. Keep the
+implement in Carry, stow its supports, aim about 160 cells uphill, attach with C,
+and hold V with cautious reverse and suspension Brace. Release C, let the key
+up, then re-aim farther uphill when the current attachment no longer advances
+the machine. The last attachment should reach beyond the bank rather than
+directly below it: a short downward line can pull a chassis into loose matter.
+At the receiving point, release the cable and deploy the supports before N.
+
 ## Attachments and unusual manoeuvres
 
 The small socket contract requires sockets within two cells, a live independent
