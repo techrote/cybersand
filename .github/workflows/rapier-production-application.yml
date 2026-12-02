@@ -84,6 +84,28 @@ jobs:
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
             --output build/rapier-production-app/application --wall-budget 3600
+      - name: Replay original population-two direct cold-input requests
+        id: cold_direct
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter direct --suite smoke \
+            --cases input_cold_direct_custom_central,input_cold_direct_custom_offset,input_cold_direct_custom_force \
+            --bodies 2 --capacity 4096 --seed 1701 --steps 8 --repeat 2 \
+            --output build/rapier-production-app/cold-original-direct
+      - name: Replay original population-two owned cold-input requests
+        id: cold_owned
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter owned --suite smoke \
+            --cases input_cold_owned_custom_central \
+            --bodies 2 --capacity 4096 --seed 1701 --steps 8 --repeat 2 \
+            --output build/rapier-production-app/cold-original-owned
       - name: Exercise and capture actual hosted graphical application controls
         if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
         env:
@@ -182,6 +204,28 @@ jobs:
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --expected-source "$GITHUB_SHA" --expected-build-source "$BACKEND_BUILD_SOURCE" \
             --output build/rapier-production-app/application --wall-budget 3600
+      - name: Replay original population-two direct cold-input requests
+        id: cold_direct
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter direct --suite smoke \
+            --cases input_cold_direct_custom_central,input_cold_direct_custom_offset,input_cold_direct_custom_force \
+            --bodies 2 --capacity 4096 --seed 1701 --steps 8 --repeat 2 \
+            --output build/rapier-production-app/cold-original-direct
+      - name: Replay original population-two owned cold-input requests
+        id: cold_owned
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter owned --suite smoke \
+            --cases input_cold_owned_custom_central \
+            --bodies 2 --capacity 4096 --seed 1701 --steps 8 --repeat 2 \
+            --output build/rapier-production-app/cold-original-owned
       - name: Exercise and capture hosted graphical workshop and Workbench
         if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
         run: |
@@ -198,7 +242,7 @@ jobs:
         run: ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output build/rapier-production-app/dependencies
       - name: Assemble and execute the exact-source portable Windows evaluator
         id: package
-        if: always() && steps.application.outcome == 'success' && steps.dependencies.outcome == 'success'
+        if: always() && steps.application.outcome == 'success' && steps.cold_direct.outcome == 'success' && steps.cold_owned.outcome == 'success' && steps.dependencies.outcome == 'success'
         run: |
           set -euo pipefail
           python tools/rapier_production/package_evaluator.py --godot-archive "$RUNNER_TEMP/godot.zip" \

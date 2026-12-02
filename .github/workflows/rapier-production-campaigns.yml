@@ -102,6 +102,49 @@ jobs:
             --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
             --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter owned --suite corpus --bodies 32 --repeat 1 \
             --output build/rapier-production-campaigns/owned
+      - name: Collect exact original service and large-population scopes
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-production-campaigns/original-service
+          run_scope() {
+            local label="$1" adapter="$2" bodies="$3" cases="$4" repeats="$5" scope_exit
+            if python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+              --rapier-build build/rapier-production-campaigns/candidates/backend/backend/rapier-build.json \
+              --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
+              --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter "$adapter" --suite smoke \
+              --cases "$cases" --bodies "$bodies" --capacity 4096 --seed 1701 --repeat "$repeats" \
+              --output "build/rapier-production-campaigns/original-service/$label"; then
+              scope_exit=0
+            else
+              scope_exit=$?
+            fi
+            printf '%s\t%s\n' "$label" "$scope_exit" >> build/rapier-production-campaigns/original-service/exits.tsv
+          }
+          for adapter in direct owned; do
+            run_scope "service64-$adapter" "$adapter" 64 machinery_suspension,buoyancy_wrench,thin_wall_ccd_fast 2
+            run_scope "service256-$adapter" "$adapter" 256 mixed_load_live_witness 2
+          done
+          run_scope service128-owned owned 128 mixed_load_live_witness 2
+          run_scope sleeping256-owned owned 256 sleep_ratio_90 2
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            run_scope service1000-owned owned 1000 freefall,contact_crush 1
+            run_scope service1000-direct direct 1000 contact_crush 1
+          fi
+          # Known physical failures retain nonzero exits. Missing, truncated or
+          # unauthenticated campaign evidence fails this independent reader.
+          campaigns=(--candidate build/rapier-production-campaigns/original-service/service64-direct
+                     --candidate build/rapier-production-campaigns/original-service/service64-owned
+                     --candidate build/rapier-production-campaigns/original-service/service256-direct
+                     --candidate build/rapier-production-campaigns/original-service/service256-owned
+                     --candidate build/rapier-production-campaigns/original-service/service128-owned
+                     --candidate build/rapier-production-campaigns/original-service/sleeping256-owned)
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            campaigns+=(--candidate build/rapier-production-campaigns/original-service/service1000-owned
+                        --candidate build/rapier-production-campaigns/original-service/service1000-direct)
+          fi
+          python tools/rapier_production/audit_candidate_campaigns.py "${campaigns[@]}" \
+            --output build/rapier-production-campaigns/original-service/custody-audit.json
       - name: Independently gate complete evidence while retaining physical failures
         if: always() && steps.candidates.outcome == 'success'
         run: |
@@ -208,6 +251,49 @@ jobs:
             --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
             --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter owned --suite corpus --bodies 32 --repeat 1 \
             --output build/rapier-production-campaigns/owned
+      - name: Collect exact original service and large-population scopes
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-production-campaigns/original-service
+          run_scope() {
+            local label="$1" adapter="$2" bodies="$3" cases="$4" repeats="$5" scope_exit
+            if python tools/rapier_production/run_candidate_adversarial.py --godot "$GODOT_BIN" \
+              --rapier-build build/rapier-production-campaigns/candidates/backend/backend/rapier-build.json \
+              --native-build build/rapier-production-campaigns/candidates/native/native-candidate.json \
+              --expected-build-source "$BACKEND_BUILD_SOURCE" --adapter "$adapter" --suite smoke \
+              --cases "$cases" --bodies "$bodies" --capacity 4096 --seed 1701 --repeat "$repeats" \
+              --output "build/rapier-production-campaigns/original-service/$label"; then
+              scope_exit=0
+            else
+              scope_exit=$?
+            fi
+            printf '%s\t%s\n' "$label" "$scope_exit" >> build/rapier-production-campaigns/original-service/exits.tsv
+          }
+          for adapter in direct owned; do
+            run_scope "service64-$adapter" "$adapter" 64 machinery_suspension,buoyancy_wrench,thin_wall_ccd_fast 2
+            run_scope "service256-$adapter" "$adapter" 256 mixed_load_live_witness 2
+          done
+          run_scope service128-owned owned 128 mixed_load_live_witness 2
+          run_scope sleeping256-owned owned 256 sleep_ratio_90 2
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            run_scope service1000-owned owned 1000 freefall,contact_crush 1
+            run_scope service1000-direct direct 1000 contact_crush 1
+          fi
+          # Known physical failures retain nonzero exits. Missing, truncated or
+          # unauthenticated campaign evidence fails this independent reader.
+          campaigns=(--candidate build/rapier-production-campaigns/original-service/service64-direct
+                     --candidate build/rapier-production-campaigns/original-service/service64-owned
+                     --candidate build/rapier-production-campaigns/original-service/service256-direct
+                     --candidate build/rapier-production-campaigns/original-service/service256-owned
+                     --candidate build/rapier-production-campaigns/original-service/service128-owned
+                     --candidate build/rapier-production-campaigns/original-service/sleeping256-owned)
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            campaigns+=(--candidate build/rapier-production-campaigns/original-service/service1000-owned
+                        --candidate build/rapier-production-campaigns/original-service/service1000-direct)
+          fi
+          python tools/rapier_production/audit_candidate_campaigns.py "${campaigns[@]}" \
+            --output build/rapier-production-campaigns/original-service/custody-audit.json
       - name: Independently gate complete evidence while retaining physical failures
         if: always() && steps.candidates.outcome == 'success'
         run: |
