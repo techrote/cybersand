@@ -293,6 +293,7 @@ func _record_observations(scene: Node) -> void:
 
 
 func _run() -> void:
+	root.size = Vector2i(1920, 1080)
 	var scene: Node = Workshop.instantiate()
 	root.add_child(scene)
 	scene.set_physics_process(false)
@@ -306,6 +307,18 @@ func _run() -> void:
 	var last_bodies: Array[WeakRef] = []
 	for body: RigidBody2D in scene.get("_bodies"):
 		last_bodies.append(weakref(body))
+	await process_frame
+	for control: Node in scene.find_children("*", "Button", true, false):
+		if control.is_visible_in_tree():
+			var rect: Rect2 = control.get_global_rect()
+			_check(rect.position.x >= 0 and rect.position.y >= 0 and rect.end.x <= 1920 and rect.end.y <= 1080,
+				"workshop control fits the owner viewport: " + control.text)
+	var capture: String = OS.get_environment("CYBERSAND_PRODUCTION_CAPTURE")
+	if not capture.is_empty() and DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		DirAccess.make_dir_recursive_absolute(capture)
+		_check(root.get_texture().get_image().save_png(capture.path_join("physics-workshop.png")) == OK,
+			"actual rendered workshop captured")
 	scene.queue_free()
 	await process_frame
 	await process_frame
