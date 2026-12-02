@@ -8,8 +8,8 @@
 
 namespace cybersand::material_catalogue_shadow {
 
-inline constexpr std::uint32_t kSourceSchemaVersion = 4U;
-inline constexpr std::uint32_t kGeneratorVersion = 4U;
+inline constexpr std::uint32_t kSourceSchemaVersion = 5U;
+inline constexpr std::uint32_t kGeneratorVersion = 5U;
 inline constexpr std::string_view kScope = "current-shadow";
 inline constexpr bool kProductionAuthority = false;
 
@@ -31,7 +31,7 @@ struct MaterialDefinition {
     std::uint8_t lateral_flow;
     std::uint8_t viscosity_index;
 };
-inline constexpr std::array<MaterialDefinition, 186> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 198> kMaterialDefinitions{{
     {0U, "empty", 0U, 0U, {8U, 11U, 18U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {1U, "wall", 1U, 65535U, {82U, 91U, 106U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {2U, "sand", 2U, 1600U, {222U, 174U, 76U, 255U}, true, true, true, 1U, 0U, 0U, 1U, 1U, true, 0U, 0U},
@@ -218,6 +218,18 @@ inline constexpr std::array<MaterialDefinition, 186> kMaterialDefinitions{{
     {183U, "prism-flora", 1U, 600U, {126U, 211U, 243U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
     {184U, "weave-flora", 1U, 600U, {102U, 240U, 192U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
     {185U, "lantern-bloom", 1U, 600U, {245U, 194U, 93U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {186U, "giant-redwood", 1U, 600U, {82U, 148U, 104U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {187U, "banyan-tree", 1U, 600U, {109U, 161U, 71U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {188U, "weeping-willow", 1U, 600U, {131U, 190U, 106U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {189U, "umbrella-acacia", 1U, 600U, {155U, 176U, 77U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {190U, "fern-bracken", 1U, 600U, {72U, 164U, 109U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {191U, "bamboo-reed", 1U, 600U, {160U, 187U, 89U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {192U, "water-lily", 1U, 600U, {125U, 202U, 156U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {193U, "hanging-epiphyte", 1U, 600U, {81U, 185U, 135U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {194U, "shelf-fungus", 1U, 600U, {225U, 161U, 101U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {195U, "puffball-colony", 1U, 600U, {213U, 190U, 222U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {196U, "spiral-coral", 1U, 600U, {235U, 132U, 164U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
+    {197U, "living-lattice", 1U, 600U, {114U, 235U, 209U, 255U}, false, true, true, 33U, 224U, 0U, 1U, 0U, false, 0U, 0U},
 }};
 
 inline constexpr std::array<std::uint8_t, 1> kReservedIds{{10U}};
@@ -427,18 +439,18 @@ inline constexpr std::array<MaterialCapabilities, 256> kCapabilities{{
     {183U, true, true, true, false, false, false},
     {184U, true, true, true, false, false, false},
     {185U, true, true, false, false, false, false},
-    {186U, false, false, false, false, false, false},
-    {187U, false, false, false, false, false, false},
-    {188U, false, false, false, false, false, false},
-    {189U, false, false, false, false, false, false},
-    {190U, false, false, false, false, false, false},
-    {191U, false, false, false, false, false, false},
-    {192U, false, false, false, false, false, false},
-    {193U, false, false, false, false, false, false},
-    {194U, false, false, false, false, false, false},
-    {195U, false, false, false, false, false, false},
-    {196U, false, false, false, false, false, false},
-    {197U, false, false, false, false, false, false},
+    {186U, true, true, true, false, false, false},
+    {187U, true, true, true, false, false, false},
+    {188U, true, true, true, false, false, false},
+    {189U, true, true, true, false, false, false},
+    {190U, true, true, false, false, false, false},
+    {191U, true, true, true, false, false, false},
+    {192U, true, true, false, false, false, false},
+    {193U, true, true, false, false, false, false},
+    {194U, true, true, true, false, false, false},
+    {195U, true, true, false, false, false, false},
+    {196U, true, true, true, false, false, false},
+    {197U, true, true, true, false, false, false},
     {198U, false, false, false, false, false, false},
     {199U, false, false, false, false, false, false},
     {200U, false, false, false, false, false, false},
@@ -511,8 +523,8 @@ inline constexpr std::array<std::uint8_t, 256> kVisualStateSources{{
     0U, 0U, 0U, 0U, 0U, 1U, 0U, 1U, 2U, 0U, 2U, 0U, 0U, 0U, 1U, 1U,
     0U, 0U, 1U, 2U, 0U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 1U, 1U, 1U, 1U,
     1U, 0U, 1U, 2U, 1U, 2U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U,
-    2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U,
-    0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
+    2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U,
+    2U, 2U, 2U, 2U, 2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,

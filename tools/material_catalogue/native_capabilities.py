@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "materials/catalogue/catalogue.json"
 OUTPUT = ROOT / "native/include/cybersand/material_capabilities.hpp"
 FIELDS = ("hard_surface", "granular_support")
-GENERATOR_VERSION = 4
+GENERATOR_VERSION = 5
 
 
 def render(catalogue: dict) -> bytes:

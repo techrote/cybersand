@@ -1180,7 +1180,7 @@ vec4 apply_megaflora_finish(vec4 colour, int id, vec2 pixel, float condition) {
 	int role = bits & 7;
 	int phase = bits >> 6;
 	vec3 rgb = vec3(100.0, 160.0, 50.0);
-	if (id <= 172) {
+	if (id <= 172 || (id >= 186 && id <= 189)) {
 		vec3 wood = vec3(105.0,69.0,44.0);
 		vec3 leaf = vec3(78.0,158.0,62.0);
 		if (id == 168) { wood=vec3(97.0,74.0,58.0); leaf=vec3(145.0,180.0,82.0); }
@@ -1188,10 +1188,14 @@ vec4 apply_megaflora_finish(vec4 colour, int id, vec2 pixel, float condition) {
 		if (id == 170) { wood=vec3(139.0,111.0,73.0); leaf=vec3(184.0,156.0,62.0); }
 		if (id == 171) { wood=vec3(110.0,77.0,44.0); leaf=vec3(50.0,161.0,96.0); }
 		if (id == 172) { wood=vec3(70.0,100.0,145.0); leaf=vec3(119.0,217.0,193.0); }
+		if (id == 186) { wood=vec3(137.0,78.0,55.0); leaf=vec3(58.0,134.0,91.0); }
+		if (id == 187) { wood=vec3(113.0,91.0,64.0); leaf=vec3(86.0,153.0,64.0); }
+		if (id == 188) { wood=vec3(110.0,89.0,61.0); leaf=vec3(130.0,180.0,92.0); }
+		if (id == 189) { wood=vec3(129.0,94.0,54.0); leaf=vec3(145.0,166.0,69.0); }
 		rgb = role == 5 ? leaf : wood;
 		if (role == 1) rgb *= 0.75;
 		if (role == 4) rgb += vec3(8.0);
-	} else if (id <= 179) {
+	} else if (id <= 179 || (id >= 190 && id <= 193)) {
 		if (id == 173) rgb=vec3(108.0,170.0,42.0);
 		if (id == 174) rgb=(role == 4 || (role == 5 && phase == 3)) ? vec3(172.0,116.0,49.0) : vec3(122.0,158.0,62.0);
 		if (id == 175) {
@@ -1202,6 +1206,10 @@ vec4 apply_megaflora_finish(vec4 colour, int id, vec2 pixel, float condition) {
 		if (id == 177) rgb=vec3(118.0,157.0,65.0);
 		if (id == 178) rgb=vec3(47.0,132.0,101.0);
 		if (id == 179) rgb=vec3(108.0,177.0,101.0);
+		if (id == 190) rgb=role == 5 ? vec3(78.0,164.0,107.0) : vec3(95.0,124.0,58.0);
+		if (id == 191) rgb=role == 5 ? vec3(116.0,180.0,71.0) : vec3(166.0,180.0,91.0);
+		if (id == 192) rgb=role == 4 ? vec3(233.0,160.0,197.0) : vec3(86.0,173.0,123.0);
+		if (id == 193) rgb=role == 5 ? vec3(76.0,184.0,133.0) : vec3(91.0,132.0,87.0);
 		if (role == 5) rgb.g += 12.0;
 		if (role == 1) rgb=id == 177 ? vec3(75.0,102.0,42.0) : vec3(91.0,66.0,36.0);
 	} else {
@@ -1211,6 +1219,10 @@ vec4 apply_megaflora_finish(vec4 colour, int id, vec2 pixel, float condition) {
 		if (id == 183) rgb=role == 5 ? vec3(210.0,250.0,255.0) : vec3(93.0,196.0,220.0);
 		if (id == 184) rgb=role == 5 ? vec3(197.0,244.0,147.0) : ((int(pixel.x) ^ int(pixel.y)) & 4) != 0 ? vec3(82.0,187.0,158.0) : vec3(107.0,153.0,219.0);
 		if (id == 185) rgb=(role == 4 || role == 5) ? vec3(239.0,201.0,117.0) : vec3(96.0,127.0,143.0);
+		if (id == 194) rgb=role == 5 ? vec3(227.0,157.0,93.0) : vec3(154.0,100.0,78.0);
+		if (id == 195) rgb=role == 5 ? vec3(219.0,199.0,220.0) : vec3(160.0,139.0,164.0);
+		if (id == 196) rgb=role == 5 ? vec3(255.0,177.0,193.0) : vec3(219.0,108.0,153.0);
+		if (id == 197) rgb=role == 5 ? vec3(178.0,249.0,202.0) : vec3(94.0,194.0,202.0);
 	}
 	if (role >= 6) rgb *= 0.66;
 	colour.rgb = clamp((rgb + vec3(cheap_hash(pixel + vec2(924.0)) * 12.0 - 6.0))/255.0, vec3(0.0), vec3(1.0));
@@ -1224,7 +1236,7 @@ vec4 apply_material_flair(
 	vec2 pixel,
 	float condition
 ) {
-	if (material_id >= 167 && material_id <= 185) {
+	if (material_id >= 167 && material_id <= 197) {
 		colour = apply_megaflora_finish(colour, material_id, pixel, condition);
 	} else
 	if (material_id >= 161 && material_id <= 166) {
