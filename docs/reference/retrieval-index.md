@@ -10,6 +10,12 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Rapier foundational research
+
+For the live RAPIER-RENAISSANCE-001 investigation and its explicit production
+boundary, retrieve the [research index](../research/rapier-renaissance-001/README.md).
+The selected backend remains owned by [ADR-009](../decisions/ADR-009-rapier-2d-rigid-body-backend.md).
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

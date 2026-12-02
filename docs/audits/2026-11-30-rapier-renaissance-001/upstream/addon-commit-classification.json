@@ -1,0 +1,204 @@
+{
+  "schema": "addon-commit-source-classification/v1",
+  "qualification": "Draft/HOLD source interpretation, not runtime qualification",
+  "commits": [
+    {
+      "sha": "7e28a04931db01a133d968515aa978a575705fa1",
+      "category": "Performance/configuration",
+      "source_interpretation": "Adds usable Rapier profiling and changes per-world pools to one process-wide shared pool. Profiling needs the profiler build feature; shared scheduling is not proof of a deferred-work fix.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/7e28a04931db01a133d968515aa978a575705fa1"
+    },
+    {
+      "sha": "641585de3467a898b99320b84b52afd1203e617d",
+      "category": "Documentation",
+      "source_interpretation": "README star-count maintenance; no physics capability change.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/641585de3467a898b99320b84b52afd1203e617d"
+    },
+    {
+      "sha": "85326f970ed5fdb2b09c332548fb1c56e490ab8b",
+      "category": "Collision semantics",
+      "source_interpretation": "Directional area layer/mask and exit handling; begins static compound seam suppression; query, body-motion and heightmap corrections. Several behaviors share one commit, so its title understates scope.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/85326f970ed5fdb2b09c332548fb1c56e490ab8b"
+    },
+    {
+      "sha": "4c84afb988fead7dbf8a4c709715a7cfd9a315e3",
+      "category": "Dependency staging",
+      "source_interpretation": "Temporarily disables compound ray feature mapping pending upstream Parry support; do not treat this intermediate state as the final release behavior.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/4c84afb988fead7dbf8a4c709715a7cfd9a315e3"
+    },
+    {
+      "sha": "dc15d31c817f31365308d3720f7289342a4660c5",
+      "category": "Static geometry",
+      "source_interpretation": "Flattens nested compound parts, tracks original shape provenance and preserves standalone fallback for ineligible shapes; temporarily uses a Parry branch.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/dc15d31c817f31365308d3720f7289342a4660c5"
+    },
+    {
+      "sha": "d6f7a3faccc9c1adbc43ff197d38277084a0db93",
+      "category": "Version metadata",
+      "source_interpretation": "Updates the development version label; no independent solver feature.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/d6f7a3faccc9c1adbc43ff197d38277084a0db93"
+    },
+    {
+      "sha": "0cd266c5c323635e5e60280e8ae4cef2f4ef9a5a",
+      "category": "Documentation",
+      "source_interpretation": "README project showcase update; no runtime capability.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/0cd266c5c323635e5e60280e8ae4cef2f4ef9a5a"
+    },
+    {
+      "sha": "d91e9ea4e4f3b74320bf1aebb91795506975baf3",
+      "category": "Developer tooling",
+      "source_interpretation": "Removes an IDE reference to a nonexistent script; no physics behavior.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/d91e9ea4e4f3b74320bf1aebb91795506975baf3"
+    },
+    {
+      "sha": "faa72e15b330cd2305e92eda3ed7024fdad92149",
+      "category": "Fluid regression",
+      "source_interpretation": "Adds a failing Fluid2D regression fixture; a test's presence does not prove the defect fixed at this intermediate commit.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/faa72e15b330cd2305e92eda3ed7024fdad92149"
+    },
+    {
+      "sha": "c593136428e5aa6c37d2141ed2f0db8ab50848fc",
+      "category": "Collision/fluid integration",
+      "source_interpretation": "Corrects layers, adds get_version, compound-fluid boundary registration and compound membership handling. Public version introspection is new; fluid simulation was already available.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c593136428e5aa6c37d2141ed2f0db8ab50848fc"
+    },
+    {
+      "sha": "9d932ebaef56c61010f6bde801c13ddceb290078",
+      "category": "Fluid rendering",
+      "source_interpretation": "Fixes the Fluid2D canvas-layer cutoff/render path; separate from the particle solver.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/9d932ebaef56c61010f6bde801c13ddceb290078"
+    },
+    {
+      "sha": "c82969a71fe10e139444de40651a50c621a65679",
+      "category": "Source maintenance",
+      "source_interpretation": "Rust lint/format cleanup, principally blank-line style; no claimed capability.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c82969a71fe10e139444de40651a50c621a65679"
+    },
+    {
+      "sha": "eaf7163addc955e56d46b616e769aab58d4668e9",
+      "category": "Build tooling",
+      "source_interpretation": "Improves Windows/Cygwin script handling; source build support is distinct from a validated artifact.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/eaf7163addc955e56d46b616e769aab58d4668e9"
+    },
+    {
+      "sha": "9b59cb598abfb1a4d8711ccb59fc9d52c1d91da1",
+      "category": "Fluid buffers",
+      "source_interpretation": "Adds fluid buffer-length regression coverage and changes remaining-times collection; do not infer a full fluid-lifecycle repair from the test title.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/9b59cb598abfb1a4d8711ccb59fc9d52c1d91da1"
+    },
+    {
+      "sha": "8d014213cbaef96f1d0313a36d627cd2ce6d88ec",
+      "category": "Documentation",
+      "source_interpretation": "README maintenance; no physics capability.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/8d014213cbaef96f1d0313a36d627cd2ce6d88ec"
+    },
+    {
+      "sha": "461abdeb329e81a5eea95eff9ff4e308bf0dbe26",
+      "category": "Core dependency/API migration",
+      "source_interpretation": "Moves to Rapier0.36/Parry0.31, supplies an empty SoftBodySet, updates subshape query data and rigid contact-hook access, and removes the temporary Parry patch. This does not expose addon soft bodies.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/461abdeb329e81a5eea95eff9ff4e308bf0dbe26"
+    },
+    {
+      "sha": "ea14c11668ded37953610c1e48cbda135785a9c9",
+      "category": "Example/release",
+      "source_interpretation": "Fluid iteration example and 0.36.0 release point; an example is not a new solver.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/ea14c11668ded37953610c1e48cbda135785a9c9"
+    },
+    {
+      "sha": "29ce4faf410a2026b49c875d107ff228f4e334f6",
+      "category": "Area lifecycle",
+      "source_interpretation": "Reference-counts overlapping shape pairs so an area's override survives until the last pair exits; removes overrides when leaving space; old JSON refcounts default to one.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/29ce4faf410a2026b49c875d107ff228f4e334f6"
+    },
+    {
+      "sha": "4179137422a24c4318d1fcf7d0d71c954319fcdf",
+      "category": "Shape queries",
+      "source_interpretation": "Fixes Shape2D.collide with the same shared resource by immutable lookup; includes shared/distinct shape and motion controls.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/4179137422a24c4318d1fcf7d0d71c954319fcdf"
+    },
+    {
+      "sha": "455e480cb98a49861b0b9383d554d8b63eaf3979",
+      "category": "Source maintenance",
+      "source_interpretation": "Query/math lint cleanup; do not claim a new numerical algorithm.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/455e480cb98a49861b0b9383d554d8b63eaf3979"
+    },
+    {
+      "sha": "4056ab9f5a41b26e545b1e70c882ace147eb8689",
+      "category": "Manual query refresh",
+      "source_interpretation": "Adds space_update_queries by synchronizing modified collider poses/AABBs without a physics step; scans colliders and saves/restores broad-phase state to avoid refresh timing changing trajectories. Binary serialized states change.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/4056ab9f5a41b26e545b1e70c882ace147eb8689"
+    },
+    {
+      "sha": "1a0b6940250e3e6076c798c1c8364408ac39506b",
+      "category": "Artifact packaging",
+      "source_interpretation": "Separates editor libraries with register-docs from export libraries without it; build and test both selectors rather than assuming one artifact covers both.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/1a0b6940250e3e6076c798c1c8364408ac39506b"
+    },
+    {
+      "sha": "85fa652af39bc69e0ff407f35f4de3f2d9f6f01d",
+      "category": "CI coverage",
+      "source_interpretation": "Adds serde-serialize checks to CI; coverage configuration is not a result for CyberSand.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/85fa652af39bc69e0ff407f35f4de3f2d9f6f01d"
+    },
+    {
+      "sha": "6e05053045873ce40ba2f55f6242866a16f5244f",
+      "category": "Body motion queries",
+      "source_interpretation": "Corrects transformed body AABBs and removes the internal fixed 32-candidate cap in favor of a vector of hits; broader completeness can change work/allocation.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/6e05053045873ce40ba2f55f6242866a16f5244f"
+    },
+    {
+      "sha": "07fe274edc6f39345d70f433f58cd8754fd6d920",
+      "category": "Force callbacks",
+      "source_interpretation": "Creates direct body state for force integration callbacks, passes user data, and dispatches before state synchronization; verify callback timing against consumers.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/07fe274edc6f39345d70f433f58cd8754fd6d920"
+    },
+    {
+      "sha": "b162df75b6db1afcb170119614f4f5d9a651a752",
+      "category": "Joint nodes",
+      "source_interpretation": "Refreshes custom joint state when body and IK-axis properties change at runtime; tests 2D/3D joint-node behavior.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/b162df75b6db1afcb170119614f4f5d9a651a752"
+    },
+    {
+      "sha": "8c2b890eedf4d6e0d580340ccfdb3ed733a29d46",
+      "category": "Rest queries",
+      "source_interpretation": "Accepts rest_info contacts inside the prediction tolerance rather than only contact distance below the requested margin; impacts query interpretation.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/8c2b890eedf4d6e0d580340ccfdb3ed733a29d46"
+    },
+    {
+      "sha": "233192e4f46d018550c8abfdc179508997029231",
+      "category": "RID lifecycle",
+      "source_interpretation": "Queues off-thread free_rid calls in a mutex-protected vector and drains them during automatic/manual stepping. This is a narrow handoff, not general Godot thread safety.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/233192e4f46d018550c8abfdc179508997029231"
+    },
+    {
+      "sha": "c15cdae411de93229ad2691c8792e1a434d6c34e",
+      "category": "Solver configuration",
+      "source_interpretation": "Adds cached solver worker-count setting and positive GODOT_RAPIER_NUM_THREADS override; zero selects automatic sizing; first initialization fixes the process-wide pool.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c15cdae411de93229ad2691c8792e1a434d6c34e"
+    },
+    {
+      "sha": "c824e6ceef5b769f9659603415a7fe8538ebe0d9",
+      "category": "Release dependencies",
+      "source_interpretation": "Finalizes addon0.36.1 with Rapier0.36.1 and released Salva0.11 dependencies; inspect resolved Cargo.lock rather than version label alone.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c824e6ceef5b769f9659603415a7fe8538ebe0d9"
+    },
+    {
+      "sha": "350cbf2a724d7476c71646d12ba506383c816047",
+      "category": "Fluid buffers/macOS build",
+      "source_interpretation": "Bounds fluid velocity/acceleration iteration by their own arrays and corrects macOS signing/lint paths. The word sign refers to code signing, not a physics arithmetic sign correction.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/350cbf2a724d7476c71646d12ba506383c816047"
+    },
+    {
+      "sha": "c6c3bd67baf77b0a4b2486e677b84b11ffe3e2ad",
+      "category": "macOS packaging",
+      "source_interpretation": "Adjusts signing order after separating editor payloads; platform packaging change.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c6c3bd67baf77b0a4b2486e677b84b11ffe3e2ad"
+    },
+    {
+      "sha": "7bd25b62de20078419f059e6a157df5ded350902",
+      "category": "macOS packaging",
+      "source_interpretation": "Temporarily removes static archives from the framework during signing and restores them afterward; final candidate tag.",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/7bd25b62de20078419f059e6a157df5ded350902"
+    }
+  ]
+}

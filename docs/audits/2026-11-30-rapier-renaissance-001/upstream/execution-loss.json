@@ -1,0 +1,35 @@
+{
+  "schema": "rapier-renaissance-execution-loss/v1",
+  "recorded_at_utc": "2026-11-30T14:43:39.381226+00:00",
+  "evidence_kind": "transcript-backed incident summary; not reconstructed raw runtime receipts",
+  "qualification": "Draft/HOLD; no successful addon source artifact and no retained Parry runtime result",
+  "events": [
+    {
+      "operation": "addon0.36.1 narrow removal patch, full release build, Rust1.98.0, two jobs",
+      "observed_result": "rustc compiling godot-core0.5.5 terminated by SIGKILL; cargo exit101",
+      "artifact_retained": false
+    },
+    {
+      "operation": "addon0.36.1 narrow removal patch, one job, LTO disabled,16 codegen units, godot-core opt-level0",
+      "observed_result": "rustc compiling godot-ffi0.5.5 terminated by SIGKILL; wrapper reported completed=false,returncode101,source_unchanged=true",
+      "artifact_retained": false
+    },
+    {
+      "operation": "Parry geometry request-v1",
+      "observed_result": "Default feature arm completed84 processes before enhanced-determinism build terminated by SIGKILL. Raw receipts were stored only in tmpfs and did not survive environment reset. Do not treat remembered outcome counts as retained experimental evidence.",
+      "artifact_retained": false
+    },
+    {
+      "operation": "workspace/environment",
+      "observed_result": "Workspace volume reached0 available bytes; a README write failed and left an empty file. Exec transport subsequently disconnected. Environment returned with tmpfs cleared and85MB workspace free. README was then recreated. The cause of process termination and environment reset is not established by these observations."
+    }
+  ],
+  "surviving_material": [
+    "Source identities and all33commit inventory",
+    "Selected upstream issue snapshots",
+    "Narrow patch and build definition/runner",
+    "Parry request,source,Cargo.lock and runner",
+    "Independent experimental agent receipts copied into repository before reset"
+  ],
+  "next_step": "Hosted paired stock/patched build workflow is prepared but not dispatched by this agent. Future measurements require new raw receipts and explicit artifact identity."
+}

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "experiment": "RAPIER-RENAISSANCE-001",
+  "status": "Draft/HOLD",
+  "source_head": "51b0d30e3605ca818e0cee6c038ce027fbdceba9",
+  "source_delta": "?? tools/rapier_renaissance/experiments/",
+  "script": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/godot/lab.gd",
+    "size": 34671,
+    "sha256": "da6132976938a9a51aadbbd70d85f4e88430b0a73770f45e5641b2ebaca41294"
+  },
+  "runner": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/run_godot_lab.py",
+    "size": 8477,
+    "sha256": "b86ffe7a83a84a2efef63270fbfcda18224f009d30369011a2afadf71dc5bab8"
+  },
+  "godot": {
+    "path": "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "size": 144186224,
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "addon_library": {
+    "path": "/workspace/scratch/6a8f33b896e6/cybersand/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "size": 117275416,
+    "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 7763 64-Core Processor",
+    "python": "3.12.14",
+    "logical_cpus": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "qualification": "hosted-or-local-measurement; owner-hardware-qualification-not-implied"
+  },
+  "runs": [
+    {
+      "started_utc": "2026-11-30T14:23:18.031263+00:00",
+      "trial": 0,
+      "variant": "accepted-0352-patched",
+      "requested_threads": "auto",
+      "parameters": {
+        "case": "rest",
+        "count": 1,
+        "can_sleep": false,
+        "scale": 1.0,
+        "gravity": 980.0,
+        "mass": 1.0,
+        "friction": 0.5,
+        "restitution": 0.0,
+        "dt": 0.016666666666666666,
+        "steps": 1200,
+        "warmup": 600,
+        "seed": 3721
+      },
+      "watchdog_seconds": 180.0,
+      "timed_out": false,
+      "returncode": 0,
+      "wall_seconds": 0.36690649700176436,
+      "result_count": 1,
+      "results": [
+        {
+          "case": "rest",
+          "experiment": "RAPIER-RENAISSANCE-001",
+          "failures": [],
+          "final_base_contacts": {
+            "friction_magnitude": 8.60136310620874e-07,
+            "normal_impulse": [
+              0.0,
+              -20.4166660308838
+            ],
+            "reported_count": 2
+          },
+          "final_states": [
+            [
+              2.71754674940894e-06,
+              95.0085678100586,
+              3.85813592629347e-07,
+              6.84929830185865e-07,
+              0.0,
+              1.30462822767186e-07,
+              false
+            ]
+          ],
+          "first_all_sleep_step": -1,
+          "godot": {
+            "build": "official",
+            "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+            "hex": 263936,
+            "major": 4,
+            "minor": 7,
+            "patch": 0,
+            "status": "stable",
+            "string": "4.7-stable (official)",
+            "timestamp": 0
+          },
+          "layer": "godot-addon-rid",
+          "parameters": {
+            "can_sleep": false,
+            "case": "rest",
+            "count": 1.0,
+            "dt": 0.0166666666666667,
+            "friction": 0.5,
+            "gravity": 980.0,
+            "mass": 1.0,
+            "restitution": 0.0,
+            "scale": 1.0,
+            "seed": 3721.0,
+            "steps": 1200.0,
+            "warmup": 600.0
+          },
+          "schema_version": 1,
+          "simulation_seconds": 20.0,
+          "step_us": {
+            "count": 600,
+            "mean": 41.3766666666667,
+            "median": 39.0,
+            "min": 25,
+            "p95": 72.0,
+            "p99": 94.0,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 120
+          },
+          "tail_awake_bodies": {
+            "count": 600,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1,
+            "p95": 1.0,
+            "p99": 1.0,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 1
+          },
+          "tail_base_normal_impulse": {
+            "count": 600,
+            "mean": 20.4166677252452,
+            "median": 20.4166679382324,
+            "min": 20.4166660308838,
+            "p95": 20.4166679382324,
+            "p99": 20.4166679382324,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 20.4166679382324
+          },
+          "tail_base_penetration": {
+            "count": 600,
+            "mean": 0.00856781005859375,
+            "median": 0.00856781005859375,
+            "min": 0.00856781005859375,
+            "p95": 0.00856781005859375,
+            "p99": 0.00856781005859375,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 0.00856781005859375
+          },
+          "tail_base_y_range": 0.0,
+          "tail_max_body_speed": {
+            "count": 600,
+            "mean": 4.03584228102124e-07,
+            "median": 4.00186735305397e-07,
+            "min": 1.85184578782582e-08,
+            "p95": 6.84929830185865e-07,
+            "p99": 6.84929887029284e-07,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 6.84929887029284e-07
+          },
+          "thread_environment": "",
+          "thread_name_counts": {
+            "": 22
+          },
+          "thread_override_supported": false,
+          "trace": [],
+          "trace_sha256": "af59c52bd0cdb6fc39f84205d4a1edd99c3219d372513a079e434d3234fba30d",
+          "warmup_steps": 600
+        }
+      ],
+      "runtime_error_lines": [],
+      "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_RESEARCH_PROGRESS 0\nRAPIER_RESEARCH_PROGRESS 300\nRAPIER_RESEARCH_PROGRESS 600\nRAPIER_RESEARCH_PROGRESS 900\nRAPIER_RESEARCH_JSON {\"case\":\"rest\",\"experiment\":\"RAPIER-RENAISSANCE-001\",\"failures\":[],\"final_base_contacts\":{\"friction_magnitude\":0.000000860136310620874,\"normal_impulse\":[0.0,-20.4166660308838],\"reported_count\":2},\"final_states\":[[0.00000271754674940894,95.0085678100586,0.000000385813592629347,0.000000684929830185865,0.0,0.000000130462822767186,false]],\"first_all_sleep_step\":-1,\"godot\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"layer\":\"godot-addon-rid\",\"parameters\":{\"can_sleep\":false,\"case\":\"rest\",\"count\":1.0,\"dt\":0.0166666666666667,\"friction\":0.5,\"gravity\":980.0,\"mass\":1.0,\"restitution\":0.0,\"scale\":1.0,\"seed\":3721.0,\"steps\":1200.0,\"warmup\":600.0},\"schema_version\":1,\"simulation_seconds\":20.0,\"step_us\":{\"count\":600,\"mean\":41.3766666666667,\"median\":39.0,\"min\":25,\"p95\":72.0,\"p99\":94.0,\"percentile_method\":\"linear interpolation (n-1)*q\",\"worst\":120},\"tail_awake_bodies\":{\"count\":600,\"mean\":1.0,\"median\":1.0,\"min\":1,\"p95\":1.0,\"p99\":1.0,\"percentile_method\":\"linear interpolation (n-1)*q\",\"worst\":1},\"tail_base_normal_impulse\":{\"count\":600,\"mean\":20.4166677252452,\"median\":20.4166679382324,\"min\":20.4166660308838,\"p95\":20.4166679382324,\"p99\":20.4166679382324,\"percentile_method\":\"linear interpolation (n-1)*q\",\"worst\":20.4166679382324},\"tail_base_penetration\":{\"count\":600,\"mean\":0.00856781005859375,\"median\":0.00856781005859375,\"min\":0.00856781005859375,\"p95\":0.00856781005859375,\"p99\":0.00856781005859375,\"percentile_method\":\"linear interpolation (n-1)*q\",\"worst\":0.00856781005859375},\"tail_base_y_range\":0.0,\"tail_max_body_speed\":{\"count\":600,\"mean\":0.000000403584228102124,\"median\":0.000000400186735305397,\"min\":0.0000000185184578782582,\"p95\":0.000000684929830185865,\"p99\":0.000000684929887029284,\"percentile_method\":\"linear interpolation (n-1)*q\",\"worst\":0.000000684929887029284},\"thread_environment\":\"\",\"thread_name_counts\":{\"\":22},\"thread_override_supported\":false,\"trace\":[],\"trace_sha256\":\"af59c52bd0cdb6fc39f84205d4a1edd99c3219d372513a079e434d3234fba30d\",\"warmup_steps\":600}\n",
+      "stderr": "",
+      "command_template": [
+        "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "<isolated-project>",
+        "--script",
+        "res://lab.gd",
+        "--",
+        "<parameters.json>"
+      ]
+    }
+  ]
+}

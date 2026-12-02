@@ -1,0 +1,36 @@
+{
+  "status": "Draft/HOLD",
+  "purpose": "Immutable copies of exact sources used for completed initial measurements; fixture and reconstructed prior runner bytes checked against all144 campaign receipts. These files are source evidence, not executable entry points.",
+  "files": [
+    {
+      "path": "source-snapshots/core-initial/Cargo.lock",
+      "bytes": 21180,
+      "sha256": "3f0abc0921689d546bd340d726e554d1704e44f144f55d9574bd77cc730a2378"
+    },
+    {
+      "path": "source-snapshots/core-initial/Cargo.toml",
+      "bytes": 643,
+      "sha256": "cf7f2c8bd29ac54886d3bd9b1b2d86ddb29da21d67887eecaf61278f9b88d6d3"
+    },
+    {
+      "path": "source-snapshots/core-initial/src/main.rs",
+      "bytes": 9311,
+      "sha256": "d37b1867f6d9fe0985675df16cf2f525feb53e6a8b6cef40dc2617f5ca39bc95"
+    },
+    {
+      "path": "source-snapshots/core-initial/src/soft.rs",
+      "bytes": 11376,
+      "sha256": "9f9e5740078524767516a179edcb135fec833b1c49d9eecffa0461f9541eb2f6"
+    },
+    {
+      "path": "source-snapshots/foundation-lab.gd",
+      "bytes": 34671,
+      "sha256": "da6132976938a9a51aadbbd70d85f4e88430b0a73770f45e5641b2ebaca41294"
+    },
+    {
+      "path": "source-snapshots/foundation-runner.py",
+      "bytes": 8477,
+      "sha256": "b86ffe7a83a84a2efef63270fbfcda18224f009d30369011a2afadf71dc5bab8"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "experiment": "RAPIER-RENAISSANCE-001",
+  "status": "Draft/HOLD",
+  "source_head": "a8ea2321919940bf4a467b9a7ed4af924ff5efbf",
+  "variant": "stock-core0361",
+  "binary": {
+    "path": "/tmp/rapier-renaissance-001/physics/core-binaries/rapier036",
+    "size": 3433824,
+    "sha256": "54aa01dd61af40b6de4caf5d631d377102d824b6cb2ef1b9e46ecd32f97e0bd1"
+  },
+  "input": {
+    "path": "/tmp/rapier-renaissance-001/physics/core-parameters/rigid_rest.json",
+    "size": 122,
+    "sha256": "3dbacfbf35c31745d75d4b6c9753596543aebd747f8da087a28f5f5d83a46936"
+  },
+  "source": [
+    {
+      "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/src/main.rs",
+      "size": 9311,
+      "sha256": "d37b1867f6d9fe0985675df16cf2f525feb53e6a8b6cef40dc2617f5ca39bc95"
+    },
+    {
+      "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/src/soft.rs",
+      "size": 11376,
+      "sha256": "9f9e5740078524767516a179edcb135fec833b1c49d9eecffa0461f9541eb2f6"
+    }
+  ],
+  "cargo_toml": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/Cargo.toml",
+    "size": 643,
+    "sha256": "cf7f2c8bd29ac54886d3bd9b1b2d86ddb29da21d67887eecaf61278f9b88d6d3"
+  },
+  "cargo_lock": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/Cargo.lock",
+    "size": 21180,
+    "sha256": "3f0abc0921689d546bd340d726e554d1704e44f144f55d9574bd77cc730a2378"
+  },
+  "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8",
+  "runner": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/run_core_lab.py",
+    "size": 3802,
+    "sha256": "464a70049e1afe1ba5daa9475d12508d166306366ef37d8a89cb003711463a87"
+  },
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 7763 64-Core Processor",
+    "python": "3.12.14",
+    "logical_cpus": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "qualification": "hosted-or-local-measurement; owner-hardware-qualification-not-implied"
+  },
+  "parameters": {
+    "case": "rigid_rest",
+    "dt": 0.008333333333333333,
+    "threads": 1,
+    "seed": 3721,
+    "steps": 600,
+    "warmup": 300
+  },
+  "runs": [
+    {
+      "trial": 0,
+      "started_utc": "2026-11-30T14:16:47.320229+00:00",
+      "timed_out": false,
+      "returncode": 0,
+      "watchdog_seconds": 180,
+      "wall_seconds": 0.011654702000669204,
+      "result": {
+        "experiment": "RAPIER-RENAISSANCE-001",
+        "features": [
+          "default",
+          "parallel",
+          "enhanced-determinism",
+          "profiler"
+        ],
+        "float_width": 32,
+        "layer": "standalone-rapier-core",
+        "parameters": {
+          "case": "rigid_rest",
+          "dt": 0.008333333333333333,
+          "seed": 3721,
+          "steps": 600,
+          "threads": 1,
+          "warmup": 300
+        },
+        "rapier_version": "0.36.1",
+        "result": {
+          "effective_threads": 1,
+          "final_states": [
+            {
+              "mass": 1.0,
+              "omega": 0.0,
+              "position": [
+                -2.721063305233251e-11,
+                0.049913763999938965
+              ],
+              "rotation": 2.871579085628184e-10,
+              "sleeping": true,
+              "velocity": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "finite": true,
+          "first_all_sleep_step": 87,
+          "state_trace_sha256": "a0633df6c5f5c5f97ff955ade0ab1e514642a0fe1e4e5137fd721e8036f76a0a",
+          "steps": 600,
+          "tail_base_penetration": {
+            "count": 300,
+            "mean": 8.623674511909485e-05,
+            "median": 8.623674511909485e-05,
+            "min": 8.623674511909485e-05,
+            "p95": 8.623674511909485e-05,
+            "p99": 8.623674511909485e-05,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 8.623674511909485e-05
+          },
+          "tail_base_y": {
+            "count": 300,
+            "mean": 0.049913763999938965,
+            "median": 0.049913763999938965,
+            "min": 0.049913763999938965,
+            "p95": 0.049913763999938965,
+            "p99": 0.049913763999938965,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 0.049913763999938965
+          },
+          "tail_max_body_speed": {
+            "count": 300,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 0.0
+          },
+          "timings": {
+            "ccd_us": {
+              "count": 300,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.0
+            },
+            "collision_detection_us": {
+              "count": 300,
+              "mean": 0.788613333333333,
+              "median": 0.622,
+              "min": 0.5609999999999999,
+              "p95": 1.422,
+              "p99": 2.128209999999996,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 3.908
+            },
+            "constraint_maintenance_us": {
+              "count": 300,
+              "mean": 0.042419999999999916,
+              "median": 0.031,
+              "min": 0.029,
+              "p95": 0.081,
+              "p99": 0.1303999999999996,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.33099999999999996
+            },
+            "island_construction_us": {
+              "count": 300,
+              "mean": 0.06470666666666666,
+              "median": 0.06,
+              "min": 0.049,
+              "p95": 0.09,
+              "p99": 0.16118999999999983,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.18
+            },
+            "pipeline_us": {
+              "count": 300,
+              "mean": 1.7942599999999997,
+              "median": 1.4929999999999999,
+              "min": 1.413,
+              "p95": 2.968050000000001,
+              "p99": 4.297009999999993,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 5.811
+            },
+            "solver_us": {
+              "count": 300,
+              "mean": 0.034159999999999954,
+              "median": 0.03,
+              "min": 0.02,
+              "p95": 0.049999999999999996,
+              "p99": 0.08009999999999991,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.11
+            },
+            "update_us": {
+              "count": 300,
+              "mean": 0.1154266666666666,
+              "median": 0.09999999999999999,
+              "min": 0.08,
+              "p95": 0.2129000000000002,
+              "p99": 0.31128999999999973,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.521
+            },
+            "user_changes_us": {
+              "count": 300,
+              "mean": 0.16764666666666675,
+              "median": 0.13099999999999998,
+              "min": 0.11,
+              "p95": 0.321,
+              "p99": 0.4223999999999988,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.7120000000000001
+            },
+            "wall_step_us": {
+              "count": 300,
+              "mean": 13.445096666666672,
+              "median": 10.098500000000001,
+              "min": 9.147,
+              "p95": 22.985300000000034,
+              "p99": 79.3634299999997,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 124.84400000000001
+            }
+          },
+          "warmup": 300
+        },
+        "schema_version": 1,
+        "seed": 3721,
+        "status": "Draft/HOLD"
+      },
+      "stdout_unparsed": null,
+      "parse_error": null,
+      "stderr": "RAPIER_CORE_PROGRESS 0\nRAPIER_CORE_PROGRESS 300\n"
+    }
+  ]
+}

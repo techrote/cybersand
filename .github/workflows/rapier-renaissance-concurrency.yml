@@ -1,0 +1,134 @@
+name: Rapier Renaissance normal concurrency completion
+
+on:
+  push:
+    branches: [research/rapier-renaissance-001]
+    paths:
+      - 'tools/rapier_renaissance/concurrency/**'
+      - '.github/workflows/rapier-renaissance-concurrency.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapier-renaissance-concurrency-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  scheduler_linux:
+    name: Scheduler research ubuntu-24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out isolated research source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          fetch-depth: 1
+      - name: Install exact research compiler
+        shell: bash
+        run: |
+          rustup toolchain install 1.98.0 --profile minimal
+          rustup override set 1.98.0
+          rustc -Vv
+          cargo -V
+      - name: Run registered normal completion checks
+        shell: bash
+        env:
+          CARGO_BUILD_JOBS: '2'
+        run: |
+          mkdir -p build/rapier-renaissance-preflight
+          python tools/rapier_renaissance/concurrency/test_matrix_contract.py 2>&1 | tee build/rapier-renaissance-preflight/contract.log
+          python tools/rapier_renaissance/concurrency/run_matrix.py \
+            --request tools/rapier_renaissance/concurrency/requests/normal-completion-v1.json \
+            --output build/rapier-renaissance-concurrency \
+            --target-dir build/rapier-renaissance-concurrency-target
+      - name: Retain source identities and every original outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-renaissance-concurrency-ubuntu-24.04-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/rapier-renaissance-concurrency/
+            build/rapier-renaissance-preflight/
+          if-no-files-found: error
+          retention-days: 90
+
+  scheduler_windows:
+    name: Scheduler research windows-2022
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: Check out isolated research source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          fetch-depth: 1
+      - name: Install exact research compiler
+        shell: bash
+        run: |
+          rustup toolchain install 1.98.0 --profile minimal
+          rustup override set 1.98.0
+          rustc -Vv
+          cargo -V
+      - name: Run registered normal completion checks
+        shell: bash
+        env:
+          CARGO_BUILD_JOBS: '2'
+        run: |
+          mkdir -p build/rapier-renaissance-preflight
+          python tools/rapier_renaissance/concurrency/test_matrix_contract.py 2>&1 | tee build/rapier-renaissance-preflight/contract.log
+          python tools/rapier_renaissance/concurrency/run_matrix.py \
+            --request tools/rapier_renaissance/concurrency/requests/normal-completion-v1.json \
+            --output build/rapier-renaissance-concurrency \
+            --target-dir build/rapier-renaissance-concurrency-target
+      - name: Retain source identities and every original outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-renaissance-concurrency-windows-2022-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/rapier-renaissance-concurrency/
+            build/rapier-renaissance-preflight/
+          if-no-files-found: error
+          retention-days: 90
+
+  scheduler_macos:
+    name: Scheduler research macos-15
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Check out isolated research source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          fetch-depth: 1
+      - name: Install exact research compiler
+        shell: bash
+        run: |
+          rustup toolchain install 1.98.0 --profile minimal
+          rustup override set 1.98.0
+          rustc -Vv
+          cargo -V
+      - name: Run registered normal completion checks
+        shell: bash
+        env:
+          CARGO_BUILD_JOBS: '2'
+        run: |
+          mkdir -p build/rapier-renaissance-preflight
+          python tools/rapier_renaissance/concurrency/test_matrix_contract.py 2>&1 | tee build/rapier-renaissance-preflight/contract.log
+          python tools/rapier_renaissance/concurrency/run_matrix.py \
+            --request tools/rapier_renaissance/concurrency/requests/normal-completion-v1.json \
+            --output build/rapier-renaissance-concurrency \
+            --target-dir build/rapier-renaissance-concurrency-target
+      - name: Retain source identities and every original outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-renaissance-concurrency-macos-15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/rapier-renaissance-concurrency/
+            build/rapier-renaissance-preflight/
+          if-no-files-found: error
+          retention-days: 90

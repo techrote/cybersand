@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "study_id": "RAPIER-RENAISSANCE-001",
+  "kind": "source_only_forward_port_review",
+  "created_at_utc": "2026-11-30 14:55:22 UTC",
+  "target": {
+    "repository": "dimforge/rapier",
+    "version": "0.36.1",
+    "commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+    "path": "src/pipeline/physics_pipeline/mod.rs",
+    "git_blob": "a6f3cfae454f163272a66671c14b771f66bcb165"
+  },
+  "patch_path": "tools/rapier_renaissance/concurrency/patches/rapier-0.36.1-cooperative-bvh-join.patch",
+  "patch_git_blob": "0ec45d8a35a27df4f7eabf1e48c7baad8c250197",
+  "candidate_mod_rs_git_blob": "e8cef9d88020290727f24948bc3f01bd366c02bf",
+  "historical_helper": {
+    "production_patch_git_blob": "463ed3511949d6cd95ec0fed8ce72254f87ab3b0",
+    "published_lab_helper_git_blob": "36c0b8d0d44db4a83509354c732d78a382979cdd",
+    "exact_text_matches": true
+  },
+  "static_checks": {
+    "hunks": 2,
+    "all_original_context_lines_match": true,
+    "static_patch_application_matches_candidate_blob": true,
+    "blocking_receive_replacements": 1,
+    "producer_path_changed": false,
+    "inline_path_changed": false,
+    "broad_phase_finish_call_changed": false
+  },
+  "executed_validation": {
+    "modern_rapier_compilation": false,
+    "modern_physics_regression": false,
+    "modern_addon_build": false,
+    "godot_acceptance": false
+  },
+  "related_retained_validation": {
+    "scheduler_request": "RAPIER-RENAISSANCE-001-SCHEDULER-V2",
+    "run_id": 46437503848,
+    "source_sha": "51b0d30e3605ca818e0cee6c038ce027fbdceba9",
+    "scope": "The exact helper text was exercised by the already completed Linux and macOS scheduler jobs. This does not qualify the forward-ported Rapier/addon binary."
+  },
+  "upstream_overlap": {
+    "pull_request": "https://github.com/dimforge/rapier/pull/1096",
+    "head": "62ab369ee55a299ac199104beebba9831949e0ef",
+    "disposition": "Review and supplement the existing upstream fix; no duplicate PR or comment was published."
+  },
+  "limits": [
+    "A clean static source transformation is not a successful build, unit-test result, ABI check or application acceptance result.",
+    "The helper preserves the received value and disconnect-as-failure policy. The panic string payload can differ from std::Result::expect's formatted RecvError suffix.",
+    "The helper helps its current Rayon pool; it cannot resolve arbitrary lock cycles or guarantee producer fairness under unlimited competing work."
+  ]
+}

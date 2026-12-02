@@ -1,0 +1,39 @@
+diff --git a/src/pipeline/physics_pipeline/mod.rs b/src/pipeline/physics_pipeline/mod.rs
+--- a/src/pipeline/physics_pipeline/mod.rs
++++ b/src/pipeline/physics_pipeline/mod.rs
+@@ -14,6 +14,26 @@
+ use crate::math::Vector;
+ use crate::pipeline::{EventHandler, PhysicsHooks};
+ 
++// A Rayon worker joining a detached task must remain available to run pool work.
++// Outside a Rayon pool, preserve the ordinary blocking channel wait.
++// CYBERSAND_BVH_JOIN_BEGIN
++#[cfg(feature = "parallel")]
++fn receive_deferred_bvh<T>(rx: std::sync::mpsc::Receiver<T>) -> T {
++    use std::sync::mpsc::TryRecvError;
++    loop {
++        match rx.try_recv() {
++            Ok(task) => return task,
++            Err(TryRecvError::Disconnected) => panic!("the deferred BVH optimization task died"),
++            Err(TryRecvError::Empty) => match rayon::yield_now() {
++                Some(rayon::Yield::Executed) => {},
++                Some(rayon::Yield::Idle) => std::thread::yield_now(),
++                None => return rx.recv().expect("the deferred BVH optimization task died"),
++            },
++        }
++    }
++}
++// CYBERSAND_BVH_JOIN_END
++
+ mod quarantine;
+ pub use quarantine::Quarantine;
+ mod solve;
+@@ -136,7 +156,7 @@
+     fn join_deferred_bvh_optimize(&mut self, broad_phase: &mut BroadPhaseBvh) {
+         #[cfg(feature = "parallel")]
+         if let Some(rx) = self.deferred_bvh.get_mut().unwrap().take() {
+-            let task = rx.recv().expect("the deferred BVH optimization task died");
++            let task = receive_deferred_bvh(rx);
+             broad_phase.finish_deferred_optimize(task);
+             return;
+         }

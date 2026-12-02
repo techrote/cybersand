@@ -1,0 +1,26 @@
+[package]
+name = "rapier-renaissance-core-lab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[features]
+default = ["modern"]
+modern = ["dep:rapier036"]
+baseline = ["dep:rapier035"]
+
+[dependencies]
+rapier035 = { package = "rapier2d", version = "=0.35.1", features = ["parallel", "enhanced-determinism", "profiler"], optional = true }
+rapier036 = { package = "rapier2d", version = "=0.36.1", features = ["parallel", "enhanced-determinism", "profiler"], optional = true }
+serde_json = "=1.0.145"
+sha2 = "=0.10.9"
+
+[profile.release]
+opt-level = 3
+debug = 0
+strip = "debuginfo"
+codegen-units = 1
+incremental = false
+lto = "thin"

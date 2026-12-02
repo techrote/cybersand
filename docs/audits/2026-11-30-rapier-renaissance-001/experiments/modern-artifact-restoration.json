@@ -1,0 +1,34 @@
+{
+  "experiment": "RAPIER-RENAISSANCE-001",
+  "status": "Draft/HOLD",
+  "restored_utc": "2026-11-30T14:52:21.025320+00:00",
+  "release_id": 452436867,
+  "asset_id": 771055161,
+  "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-2d-single.zip",
+  "zip_bytes": 111471098,
+  "zip_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+  "zip_integrity": "all entries CRC verified",
+  "selected": [
+    {
+      "path": "/tmp/rapier-renaissance-001/physics/modern-0.36.1/godot-rapier-2d-single/addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "bytes": 9941680,
+      "sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75"
+    },
+    {
+      "path": "/tmp/rapier-renaissance-001/physics/modern-0.36.1/godot-rapier-2d-single/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "bytes": 9874744,
+      "sha256": "f07d1c47f36004d717d62fc59052f520e4fee5a17f9ae410615e364f0d402b3a"
+    },
+    {
+      "path": "/tmp/rapier-renaissance-001/physics/modern-0.36.1/godot-rapier-2d-single/addons/godot-rapier2d/godot-rapier2d.gdextension",
+      "bytes": 3849,
+      "sha256": "fb9afa837b79fa97cd83a0e58236cd5001a2cc456b54a009a91b75c3082b62fa"
+    },
+    {
+      "path": "/tmp/rapier-renaissance-001/physics/modern-0.36.1/godot-rapier-2d-single/addons/godot-rapier2d/LICENSE",
+      "bytes": 1102,
+      "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8"
+    }
+  ],
+  "note": "Exact official artifact reacquired after environment restart. This is isolated research storage, not the production addon path."
+}

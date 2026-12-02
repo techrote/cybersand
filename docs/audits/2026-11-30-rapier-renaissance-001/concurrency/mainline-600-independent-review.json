@@ -1,0 +1,2379 @@
+{
+  "schema_version": 1,
+  "study_id": "RAPIER-RENAISSANCE-001",
+  "review_kind": "read_only_historical_evidence_reconciliation",
+  "reviewed_at_utc": "2026-11-30 14:41:56 UTC",
+  "run_id": 40129364630,
+  "run_attempt": 1,
+  "source_sha": "13b8e631f3e8fbaa2176ed41afc02c434b11e558",
+  "source_record_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "source_blobs": {
+    "observations_csv": "693c1fb8f699ff2db8a6b29646d8dcfd53c5df27",
+    "distributions_csv": "0c8d85ea906e1def9dceec10861f53d24a99d7a4",
+    "inventory_json": "3d772f826611568963a15aef33a36ca192489248",
+    "runner_at_executed_commit": "e0d3da2820ac48331ef086d99c3fb62da0ca7b84"
+  },
+  "method": [
+    "Fetched all 20 batch logs through the GitHub Actions job-log API; counted distinct job identities, exact source revision declarations, import launches, physical-case launches, zero-failure fixture terminal markers, complete progress sequences, and STRESS_RESULT summaries.",
+    "Read the executed runner source: a failed import returns before physical cases; passing terminal status requires the complete expected (name, repetition) population and every record to pass.",
+    "Parsed the committed CSV with quoted-field handling; joined 600 physical records to the inventory on (platform, mode, batch, repetition, test), and checked status, elapsed seconds, deadline, last progress, runtime hashes, raw-log hash, and attempt-checkpoint hash.",
+    "Recomputed 12 distributions from integer milliseconds. The even-sample median averages sorted positions 25 and 26; p95 uses nearest rank 48 of 50; the maximum is position 50.",
+    "Did not execute physics or scheduler processes during this review."
+  ],
+  "reconciliation": {
+    "csvRows": 600,
+    "inventoryCases": 600,
+    "inventoryPreflights": 20,
+    "uniqueCSV": 600,
+    "uniqueInventory": 600,
+    "rowErrors": [],
+    "distributionChecks": [
+      {
+        "key": "linux|stress-parallel|test_physical_actor_arena",
+        "n": 50,
+        "median": 24.023,
+        "p95": 25.06,
+        "max": 25.311,
+        "agrees": true
+      },
+      {
+        "key": "linux|stress-parallel|test_physical_actor_rigs",
+        "n": 50,
+        "median": 29.8295,
+        "p95": 30.724,
+        "max": 30.809,
+        "agrees": true
+      },
+      {
+        "key": "linux|stress-parallel|test_physical_usable_course",
+        "n": 50,
+        "median": 24.2455,
+        "p95": 25.503,
+        "max": 25.8,
+        "agrees": true
+      },
+      {
+        "key": "linux|stress-serial|test_physical_actor_arena",
+        "n": 50,
+        "median": 10.4935,
+        "p95": 17.012,
+        "max": 17.04,
+        "agrees": true
+      },
+      {
+        "key": "linux|stress-serial|test_physical_actor_rigs",
+        "n": 50,
+        "median": 13.3115,
+        "p95": 23.894,
+        "max": 24.195,
+        "agrees": true
+      },
+      {
+        "key": "linux|stress-serial|test_physical_usable_course",
+        "n": 50,
+        "median": 10.3905,
+        "p95": 16.644,
+        "max": 16.746,
+        "agrees": true
+      },
+      {
+        "key": "windows|stress-parallel|test_physical_actor_arena",
+        "n": 50,
+        "median": 26.7395,
+        "p95": 27.899,
+        "max": 28.389,
+        "agrees": true
+      },
+      {
+        "key": "windows|stress-parallel|test_physical_actor_rigs",
+        "n": 50,
+        "median": 35.753,
+        "p95": 36.859,
+        "max": 37.799,
+        "agrees": true
+      },
+      {
+        "key": "windows|stress-parallel|test_physical_usable_course",
+        "n": 50,
+        "median": 25.371,
+        "p95": 27.323,
+        "max": 27.777,
+        "agrees": true
+      },
+      {
+        "key": "windows|stress-serial|test_physical_actor_arena",
+        "n": 50,
+        "median": 18.775,
+        "p95": 19.814,
+        "max": 20.363,
+        "agrees": true
+      },
+      {
+        "key": "windows|stress-serial|test_physical_actor_rigs",
+        "n": 50,
+        "median": 29.075,
+        "p95": 30.038,
+        "max": 30.584,
+        "agrees": true
+      },
+      {
+        "key": "windows|stress-serial|test_physical_usable_course",
+        "n": 50,
+        "median": 17.0605,
+        "p95": 17.767,
+        "max": 18.147,
+        "agrees": true
+      }
+    ],
+    "allPassed": true,
+    "runIds": [
+      "40129364630"
+    ],
+    "sourceSHAs": [
+      "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+    ],
+    "batchCount": 20
+  },
+  "live_log_aggregate": {
+    "jobsReviewed": 20,
+    "uniqueJobs": 20,
+    "allGitHubSuccess": true,
+    "allSourcePinned": true,
+    "imports": 20,
+    "launches": 600,
+    "terminalPassed": 600,
+    "assertionSummaries": 600,
+    "zeroErrors": true,
+    "allThree10countSummaries": true,
+    "allProgressComplete": true
+  },
+  "live_batch_log_receipts": [
+    {
+      "job_id": 120978790665,
+      "name": "Linux parallel batch 0",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790665",
+      "decoded_log_characters": 3291496,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_usable_course": 10,
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 13.838,
+              "median_seconds": 13.534,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 13.838,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 16.564,
+              "median_seconds": 15.847,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 16.564,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 14.486,
+              "median_seconds": 13.431,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 14.486,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 13.838, \"median_seconds\": 13.534, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 13.838, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 16.564, \"median_seconds\": 15.847, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 16.564, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 14.486, \"median_seconds\": 13.431, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 14.486, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790613,
+      "name": "Linux parallel batch 1",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790613",
+      "decoded_log_characters": 3293872,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_usable_course": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_actor_arena": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 18.968,
+              "median_seconds": 18.201,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 18.968,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 20.944,
+              "median_seconds": 20.565,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 20.944,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 18.875,
+              "median_seconds": 18.517,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 18.875,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 18.968, \"median_seconds\": 18.201, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 18.968, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 20.944, \"median_seconds\": 20.565, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 20.944, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 18.875, \"median_seconds\": 18.517, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 18.875, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790633,
+      "name": "Linux parallel batch 2",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790633",
+      "decoded_log_characters": 3295642,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 24.76,
+              "median_seconds": 24.346,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 24.76,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 30.724,
+              "median_seconds": 30.229,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 30.724,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 25.355,
+              "median_seconds": 24.913,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 25.355,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 24.76, \"median_seconds\": 24.346, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 24.76, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 30.724, \"median_seconds\": 30.229, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 30.724, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 25.355, \"median_seconds\": 24.913, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 25.355, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790606,
+      "name": "Linux parallel batch 3",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790606",
+      "decoded_log_characters": 3299143,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_usable_course": 10,
+        "test_physical_actor_rigs": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 25.038,
+              "median_seconds": 24.584,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 25.038,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 30.809,
+              "median_seconds": 30.171,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 30.809,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 25.503,
+              "median_seconds": 24.675,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 25.503,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 25.038, \"median_seconds\": 24.584, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 25.038, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 30.809, \"median_seconds\": 30.171, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 30.809, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 25.503, \"median_seconds\": 24.675, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 25.503, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790662,
+      "name": "Linux parallel batch 4",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790662",
+      "decoded_log_characters": 3295950,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10,
+        "test_physical_actor_arena": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 25.311,
+              "median_seconds": 24.824,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 25.311,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 30.725,
+              "median_seconds": 30.195,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 30.725,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 25.8,
+              "median_seconds": 25.136,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 25.8,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 25.311, \"median_seconds\": 24.824, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 25.311, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 30.725, \"median_seconds\": 30.195, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 30.725, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 25.8, \"median_seconds\": 25.136, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 25.8, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790634,
+      "name": "Linux serial batch 0",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790634",
+      "decoded_log_characters": 3291061,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 12.803,
+              "median_seconds": 12.538,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 12.803,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 15.621,
+              "median_seconds": 15.37,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 15.621,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 12.735,
+              "median_seconds": 12.535,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 12.735,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 12.803, \"median_seconds\": 12.538, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 12.803, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 15.621, \"median_seconds\": 15.37, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 15.621, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 12.735, \"median_seconds\": 12.535, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 12.735, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790603,
+      "name": "Linux serial batch 1",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790603",
+      "decoded_log_characters": 3297064,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 17.04,
+              "median_seconds": 16.913,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 17.04,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 24.195,
+              "median_seconds": 23.88,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 24.195,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 16.746,
+              "median_seconds": 16.593,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 16.746,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 17.04, \"median_seconds\": 16.913, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 17.04, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 24.195, \"median_seconds\": 23.88, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 24.195, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 16.746, \"median_seconds\": 16.593, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 16.746, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790618,
+      "name": "Linux serial batch 2",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790618",
+      "decoded_log_characters": 3289505,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 10.849,
+              "median_seconds": 10.494,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 10.849,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 13.648,
+              "median_seconds": 13.312,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 13.648,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 10.762,
+              "median_seconds": 10.39,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 10.762,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 10.849, \"median_seconds\": 10.494, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 10.849, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 13.648, \"median_seconds\": 13.312, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 13.648, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 10.762, \"median_seconds\": 10.39, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 10.762, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790638,
+      "name": "Linux serial batch 3",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790638",
+      "decoded_log_characters": 3288916,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 10.124,
+              "median_seconds": 9.925,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 10.124,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 13.176,
+              "median_seconds": 12.672,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 13.176,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 10.125,
+              "median_seconds": 9.969,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 10.125,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 10.124, \"median_seconds\": 9.925, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 10.124, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 13.176, \"median_seconds\": 12.672, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 13.176, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 10.125, \"median_seconds\": 9.969, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 10.125, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790572,
+      "name": "Linux serial batch 4",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790572",
+      "decoded_log_characters": 3288767,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 9.724,
+              "median_seconds": 9.633,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 9.724,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 12.724,
+              "median_seconds": 12.422,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 12.724,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 9.748,
+              "median_seconds": 9.646,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 9.748,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 9.724, \"median_seconds\": 9.633, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 9.724, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 12.724, \"median_seconds\": 12.422, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 12.724, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 9.748, \"median_seconds\": 9.646, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 9.748, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790544,
+      "name": "Windows parallel batch 0",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790544",
+      "decoded_log_characters": 3311303,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 27.899,
+              "median_seconds": 26.503,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 27.899,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 37.632,
+              "median_seconds": 36.198,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 37.632,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 27.063,
+              "median_seconds": 25.354,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 27.063,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 27.899, \"median_seconds\": 26.503, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 27.899, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 37.632, \"median_seconds\": 36.198, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 37.632, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 27.063, \"median_seconds\": 25.354, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 27.063, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790783,
+      "name": "Windows parallel batch 1",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790783",
+      "decoded_log_characters": 3311172,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 27.641,
+              "median_seconds": 27.108,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 27.641,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 36.833,
+              "median_seconds": 34.771,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 36.833,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 25.978,
+              "median_seconds": 25.355,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 25.978,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 27.641, \"median_seconds\": 27.108, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 27.641, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 36.833, \"median_seconds\": 34.771, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 36.833, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 25.978, \"median_seconds\": 25.355, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 25.978, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790573,
+      "name": "Windows parallel batch 2",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790573",
+      "decoded_log_characters": 3311363,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10,
+        "test_physical_actor_arena": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 28.389,
+              "median_seconds": 26.822,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 28.389,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 37.799,
+              "median_seconds": 35.954,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 37.799,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 27.777,
+              "median_seconds": 25.989,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 27.777,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 28.389, \"median_seconds\": 26.822, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 28.389, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 37.799, \"median_seconds\": 35.954, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 37.799, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 27.777, \"median_seconds\": 25.989, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 27.777, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790690,
+      "name": "Windows parallel batch 3",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790690",
+      "decoded_log_characters": 3311254,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 27.198,
+              "median_seconds": 26.173,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 27.198,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 36.859,
+              "median_seconds": 35.471,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 36.859,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 25.999,
+              "median_seconds": 25.005,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 25.999,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 27.198, \"median_seconds\": 26.173, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 27.198, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 36.859, \"median_seconds\": 35.471, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 36.859, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 25.999, \"median_seconds\": 25.005, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 25.999, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790671,
+      "name": "Windows parallel batch 4",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790671",
+      "decoded_log_characters": 3311335,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10,
+        "test_physical_actor_arena": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "parallel",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "parallel",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 27.866,
+              "median_seconds": 26.605,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 27.866,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 36.416,
+              "median_seconds": 35.738,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 36.416,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 27.212,
+              "median_seconds": 25.745,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 27.212,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 27.866, \"median_seconds\": 26.605, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 27.866, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 36.416, \"median_seconds\": 35.738, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 36.416, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 27.212, \"median_seconds\": 25.745, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 27.212, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790609,
+      "name": "Windows serial batch 0",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790609",
+      "decoded_log_characters": 3309774,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 19.814,
+              "median_seconds": 18.968,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 19.814,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 30.038,
+              "median_seconds": 29.271,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 30.038,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 18.147,
+              "median_seconds": 17.393,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 18.147,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 19.814, \"median_seconds\": 18.968, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 19.814, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 30.038, \"median_seconds\": 29.271, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 30.038, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 18.147, \"median_seconds\": 17.393, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 18.147, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790593,
+      "name": "Windows serial batch 1",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790593",
+      "decoded_log_characters": 3307652,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 15.053,
+              "median_seconds": 14.123,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 15.053,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 21.707,
+              "median_seconds": 19.781,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 21.707,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 13.009,
+              "median_seconds": 12.596,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 13.009,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 15.053, \"median_seconds\": 14.123, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 15.053, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 21.707, \"median_seconds\": 19.781, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 21.707, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 13.009, \"median_seconds\": 12.596, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 13.009, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790628,
+      "name": "Windows serial batch 2",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790628",
+      "decoded_log_characters": 3309728,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 19.059,
+              "median_seconds": 18.776,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 19.059,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 30.584,
+              "median_seconds": 29.177,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 30.584,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 17.767,
+              "median_seconds": 17.204,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 17.767,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 19.059, \"median_seconds\": 18.776, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 19.059, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 30.584, \"median_seconds\": 29.177, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 30.584, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 17.767, \"median_seconds\": 17.204, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 17.767, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790637,
+      "name": "Windows serial batch 3",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790637",
+      "decoded_log_characters": 3309886,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 20.363,
+              "median_seconds": 19.611,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 20.363,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 30.297,
+              "median_seconds": 29.73,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 30.297,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 17.681,
+              "median_seconds": 17.625,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 17.681,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 20.363, \"median_seconds\": 19.611, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 20.363, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 30.297, \"median_seconds\": 29.73, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 30.297, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 17.681, \"median_seconds\": 17.625, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 17.681, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    },
+    {
+      "job_id": 120978790646,
+      "name": "Windows serial batch 4",
+      "job_conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/40129364630/job/120978790646",
+      "decoded_log_characters": 3307490,
+      "source_sha_mentions": [
+        "13b8e631f3e8fbaa2176ed41afc02c434b11e558"
+      ],
+      "import_launches": 1,
+      "launches": {
+        "test_physical_actor_arena": 10,
+        "test_physical_actor_rigs": 10,
+        "test_physical_usable_course": 10
+      },
+      "progress": {
+        "1": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "2": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "3": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "4": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "5": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "6": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "7": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "8": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "9": {
+          "mode": "serial",
+          "timeouts": 0
+        },
+        "10": {
+          "mode": "serial",
+          "timeouts": 0
+        }
+      },
+      "terminal_summaries": [
+        {
+          "status": "passed",
+          "cases": [
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 14.783,
+              "median_seconds": 14.074,
+              "name": "test_physical_actor_arena",
+              "p95_seconds": 14.783,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 20.055,
+              "median_seconds": 19.593,
+              "name": "test_physical_actor_rigs",
+              "p95_seconds": 20.055,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            },
+            {
+              "count": 10,
+              "failures_or_skips": 0,
+              "max_seconds": 13.026,
+              "median_seconds": 12.633,
+              "name": "test_physical_usable_course",
+              "p95_seconds": 13.026,
+              "passed": 10,
+              "timeout_by_last_phase": {},
+              "timeouts": 0
+            }
+          ],
+          "line": "STRESS_RESULT passed [{\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 14.783, \"median_seconds\": 14.074, \"name\": \"test_physical_actor_arena\", \"p95_seconds\": 14.783, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 20.055, \"median_seconds\": 19.593, \"name\": \"test_physical_actor_rigs\", \"p95_seconds\": 20.055, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}, {\"count\": 10, \"failures_or_skips\": 0, \"max_seconds\": 13.026, \"median_seconds\": 12.633, \"name\": \"test_physical_usable_course\", \"p95_seconds\": 13.026, \"passed\": 10, \"timeout_by_last_phase\": {}, \"timeouts\": 0}]"
+        }
+      ],
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "godot_banners": [
+        "4.7.stable.official.5b4e0cb0f"
+      ],
+      "rapier_banners": [
+        "0.35.2"
+      ],
+      "errors": []
+    }
+  ],
+  "limits": [
+    "The original 22 raw-artifact ZIPs were not re-opened in this API review. Earlier local retrieval of the surviving summary artifact was lost with temporary storage; its earlier SHA observation is not substituted for a retained new raw receipt.",
+    "The 600-case CSV and 620-observation inventory are committed curated evidence; mutual agreement alone is not independent raw verification. All 20 separate live job logs independently corroborate the population and terminal outcomes.",
+    "Full individual elapsed times and raw-checkpoint hashes remain sourced from committed records; live logs confirm per-batch summaries, not every raw-byte hash.",
+    "Zero observed timeouts in this finite historical workload is not proof of scheduler starvation freedom or correctness of newer Rapier/addon versions.",
+    "The historical 600 mainline attempts are separate from 750 earlier candidate comparison attempts and 300 published-default attempts."
+  ]
+}

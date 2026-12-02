@@ -1,0 +1,17 @@
+{
+  "case": "ccd",
+  "speed": 6000.0,
+  "wall_x": 50.0,
+  "wall_thickness": 1.0,
+  "radius": 1.0,
+  "dt": 0.016666666666666666,
+  "steps": 6,
+  "seed": 3721,
+  "target_mass": 1000.0,
+  "target_mode": "static",
+  "ccd_mode": 0,
+  "target_ccd_mode": 0,
+  "project_settings": {
+    "physics/rapier/solver/max_ccd_substeps": 0
+  }
+}

@@ -1,0 +1,51 @@
+name: Rapier Renaissance ordinary C API feasibility
+
+on:
+  push:
+    branches: [research/rapier-renaissance-001]
+    paths:
+      - 'tools/rapier_renaissance/integration/c_api/**'
+      - '.github/workflows/rapier-renaissance-c-api.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapier-renaissance-c-api-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  ordinary_c_api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Check out isolated research apparatus
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          fetch-depth: 1
+      - name: Check out exact unmodified Rapier source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: dimforge/rapier
+          ref: 3406750a38286a0d3c7d0f4be2f9d53153e81d90
+          path: build/rapier-c-source
+          lfs: false
+          fetch-depth: 1
+      - name: Install exact binding-compatible compiler
+        run: rustup toolchain install 1.99.0 --profile minimal
+      - name: Build and exercise ordinary C++ consumer
+        run: >-
+          python tools/rapier_renaissance/integration/c_api/build_and_run.py
+          --source build/rapier-c-source
+          --target build/rapier-c-target
+          --output build/rapier-c-evidence
+      - name: Retain source identity, dependency resolution, build and observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-renaissance-c-api-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-c-evidence/
+          if-no-files-found: error
+          retention-days: 90

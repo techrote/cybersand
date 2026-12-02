@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "Draft/HOLD",
+  "observed_utc": "2026-11-30",
+  "layer": "Godot addon RID API",
+  "measurement_process_exit_semantics": "zero means apparatus completed; query outcome is interpreted separately",
+  "controls": {
+    "rectangle_centers": [
+      [
+        0,
+        0
+      ],
+      [
+        40,
+        0
+      ]
+    ],
+    "rectangle_half_extents": [
+      5,
+      5
+    ],
+    "shared_resource": false,
+    "space_active": false,
+    "refresh_queries": false,
+    "initial_steps": 1,
+    "post_removal_steps": 6,
+    "dt": 0.016666666666666666,
+    "seed": 3721
+  },
+  "outcomes": [
+    {
+      "receipt": "query_anchor_removal-accepted-0352-patched.json",
+      "receipt_sha256": "73bd7bb8e3a83c19f4c3e429382cbf7b9dcd644dd7aa4a9d279fd1a9d327a611",
+      "trials": 3,
+      "query_hits_after_six_steps": [
+        [
+          [],
+          [
+            0
+          ]
+        ],
+        [
+          [],
+          [
+            0
+          ]
+        ],
+        [
+          [],
+          [
+            0
+          ]
+        ]
+      ],
+      "query_hits_after_free": [
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "script_sha256": "dce146ee1b0f3bc28afee6673189703f986d552873489be66cd49e7dc387ff6c",
+      "runner_sha256": "013e350b527a8df2a6affe47455a82beff00f356181707a4aeb54a42ea5edd58",
+      "addon_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    {
+      "receipt": "query_anchor_removal-stock-0361-editor.json",
+      "receipt_sha256": "4478eca37b98ce3fe2d337c1d03fd5fcc087b030fa92e32d07584518b9e998f6",
+      "trials": 3,
+      "query_hits_after_six_steps": [
+        [
+          [
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "query_hits_after_free": [
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "script_sha256": "dce146ee1b0f3bc28afee6673189703f986d552873489be66cd49e7dc387ff6c",
+      "runner_sha256": "013e350b527a8df2a6affe47455a82beff00f356181707a4aeb54a42ea5edd58",
+      "addon_sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    {
+      "receipt": "query_nonanchor_removal-accepted-0352-patched.json",
+      "receipt_sha256": "1ca43c76b3e256c48bd3f0b86bccdd628219eb372d1924ed34d3822b3d9fa3e7",
+      "trials": 3,
+      "query_hits_after_six_steps": [
+        [
+          [
+            0
+          ],
+          []
+        ],
+        [
+          [
+            0
+          ],
+          []
+        ],
+        [
+          [
+            0
+          ],
+          []
+        ]
+      ],
+      "query_hits_after_free": [
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "script_sha256": "dce146ee1b0f3bc28afee6673189703f986d552873489be66cd49e7dc387ff6c",
+      "runner_sha256": "013e350b527a8df2a6affe47455a82beff00f356181707a4aeb54a42ea5edd58",
+      "addon_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    {
+      "receipt": "query_nonanchor_removal-stock-0361-editor.json",
+      "receipt_sha256": "ee6ec724ad99ab04f1db412f1f9f586ebcdc7838ad698acef54db97d40ba1ec4",
+      "trials": 3,
+      "query_hits_after_six_steps": [
+        [
+          [
+            0
+          ],
+          []
+        ],
+        [
+          [
+            0
+          ],
+          []
+        ],
+        [
+          [
+            0
+          ],
+          []
+        ]
+      ],
+      "query_hits_after_free": [
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "script_sha256": "dce146ee1b0f3bc28afee6673189703f986d552873489be66cd49e7dc387ff6c",
+      "runner_sha256": "013e350b527a8df2a6affe47455a82beff00f356181707a4aeb54a42ea5edd58",
+      "addon_sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    }
+  ]
+}

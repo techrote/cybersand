@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "status": "Draft/HOLD",
+  "purpose": "Compare sparse static member edits, retained geometry, and clear/rebuild; measure API mutation, following step, query and resting contact.",
+  "cases": [
+    {
+      "id": "n64-identical",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 64,
+        "mutation": "identical",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n64-move_one",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 64,
+        "mutation": "move_one",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n64-replace_one",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 64,
+        "mutation": "replace_one",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n64-clear_rebuild",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 64,
+        "mutation": "clear_rebuild",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n256-identical",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 256,
+        "mutation": "identical",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n256-move_one",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 256,
+        "mutation": "move_one",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n256-replace_one",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 256,
+        "mutation": "replace_one",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n256-clear_rebuild",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 256,
+        "mutation": "clear_rebuild",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n1024-identical",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 1024,
+        "mutation": "identical",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n1024-move_one",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 1024,
+        "mutation": "move_one",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n1024-replace_one",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 1024,
+        "mutation": "replace_one",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n1024-clear_rebuild",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 1024,
+        "mutation": "clear_rebuild",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n256-replace_same",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 256,
+        "mutation": "replace_same",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    },
+    {
+      "id": "n256-clear_same",
+      "parameters": {
+        "case": "compound_mutation_cost",
+        "shape_count": 256,
+        "mutation": "clear_same",
+        "cycles": 30,
+        "warmup": 120,
+        "refresh_queries": false,
+        "seed": 3721
+      }
+    }
+  ]
+}

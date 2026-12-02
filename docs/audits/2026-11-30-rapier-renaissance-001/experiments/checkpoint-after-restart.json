@@ -1,0 +1,883 @@
+{
+  "experiment": "RAPIER-RENAISSANCE-001",
+  "status": "Draft/HOLD",
+  "checkpoint_utc": "2026-11-30T14:37:43.195223+00:00",
+  "reason": "Completed receipts checkpointed after execution-environment restart; runtime and toolchain temporary trees require restoration. No result is attributed to post-restart execution.",
+  "files": [
+    {
+      "path": "foundation-initial/campaign.json",
+      "bytes": 67610,
+      "sha256": "1b9df264c6fab16a0b29d5d539deb7e04dc65e9f7ba38b1a6ad491cecda5b933"
+    },
+    {
+      "path": "foundation-initial/ccd-off-accepted-0352-patched-tauto-r0.json",
+      "bytes": 7352,
+      "sha256": "a8be0670c4d439e685d195273ccef9fe188cfa7fc3455a7fef96d59754955cb6"
+    },
+    {
+      "path": "foundation-initial/ccd-off-accepted-0352-patched-tauto-r1.json",
+      "bytes": 7342,
+      "sha256": "b3485562ba850cecde78d4c0d38e657ecda411a5f33e8e3405191ec7bd49388b"
+    },
+    {
+      "path": "foundation-initial/ccd-off-accepted-0352-patched-tauto-r2.json",
+      "bytes": 7346,
+      "sha256": "5dc8a9ef58ab307fea710fff433be2468751f1b0c1684bbe84ff42a928fb6c03"
+    },
+    {
+      "path": "foundation-initial/ccd-off-parameters.json",
+      "bytes": 176,
+      "sha256": "0cb48814981e57562c5f7dfbb33b2aca170e0bfb626844391bd9da3cbdd0c292"
+    },
+    {
+      "path": "foundation-initial/ccd-off-stock-0361-editor-t1-r0.json",
+      "bytes": 7200,
+      "sha256": "94a84620e87a4e1adb372b180b5b3803344a2ad235b93c18341a472f9145f286"
+    },
+    {
+      "path": "foundation-initial/ccd-off-stock-0361-editor-t1-r1.json",
+      "bytes": 7173,
+      "sha256": "aeb0a03b526ff531907104f6430c0a4b09b8a3a3aaf4e67cfa50c0d41e012567"
+    },
+    {
+      "path": "foundation-initial/ccd-off-stock-0361-editor-t1-r2.json",
+      "bytes": 7172,
+      "sha256": "7cbebd5fa5b961857f3b1442b7808a06081fef16337ccb4d7bff6aedfa9a0033"
+    },
+    {
+      "path": "foundation-initial/ccd-off-stock-0361-editor-tauto-r0.json",
+      "bytes": 7197,
+      "sha256": "fe0446d5d770322ce0aad84d959f4a09404c94549c77171ee894437b4f88c002"
+    },
+    {
+      "path": "foundation-initial/ccd-off-stock-0361-editor-tauto-r1.json",
+      "bytes": 7200,
+      "sha256": "53698ca66969da0709e5606b3b25688e7496259a1719a331ea098c52aa1f451f"
+    },
+    {
+      "path": "foundation-initial/ccd-off-stock-0361-editor-tauto-r2.json",
+      "bytes": 7207,
+      "sha256": "dfbf30fa78e96b61c48df4e6412828cae330f970fab63f4714de264b559227bf"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-accepted-0352-patched-tauto-r0.json",
+      "bytes": 7342,
+      "sha256": "a29e80a8375d4c9bc5e2c3ce4c9d1f54d3a07f5cda3c5f9e42a1a605eed23f69"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-accepted-0352-patched-tauto-r1.json",
+      "bytes": 7318,
+      "sha256": "c8de8fb7e4f6690bcb82b4f4ab9bd12fd9f4b8b7833b84b9086831b54931ba5b"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-accepted-0352-patched-tauto-r2.json",
+      "bytes": 7319,
+      "sha256": "de5da335edbc34a4066f04c222b33d8e7344147b11be3d2b402e6be412b10943"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-parameters.json",
+      "bytes": 176,
+      "sha256": "92b9c1799e4d1d48f8f59fa1a97e256aa1133ff27412da28afa9046ef22d795a"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-stock-0361-editor-t1-r0.json",
+      "bytes": 7199,
+      "sha256": "0814ce56f58dd200826aa69ba8f0c9fac9f6488b134a4f09b2dcdaccf536ecbb"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-stock-0361-editor-t1-r1.json",
+      "bytes": 7175,
+      "sha256": "07742ebb5f69bf623918ac5ac094fa10db647d4ab930cff3ae813b557955b7ea"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-stock-0361-editor-t1-r2.json",
+      "bytes": 7199,
+      "sha256": "fb5c3f3fc3d543f905040e72000e7203d8de7b9ac153d8f27144c4e59f1a4c1c"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-stock-0361-editor-tauto-r0.json",
+      "bytes": 7180,
+      "sha256": "d556bd11a333f6f1d0e279458a8bcb1ecbea1a4b57c2b7afd09d8ade64a891c3"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-stock-0361-editor-tauto-r1.json",
+      "bytes": 7203,
+      "sha256": "e3471ede29e4353db3104ab1a2ab635fb323aec1c86eb26874fdad6bfe863338"
+    },
+    {
+      "path": "foundation-initial/ccd-shape-stock-0361-editor-tauto-r2.json",
+      "bytes": 7197,
+      "sha256": "a564b8f2b597dfb7490a8ce618ce57828b49019c5d46d64607968f0402bd2217"
+    },
+    {
+      "path": "foundation-initial/contact-cache-accepted-0352-patched-tauto-r0.json",
+      "bytes": 23985,
+      "sha256": "e04863d2bd2df711ff05b84ab9202c6765e609d90f861e557602914b377017be"
+    },
+    {
+      "path": "foundation-initial/contact-cache-accepted-0352-patched-tauto-r1.json",
+      "bytes": 23985,
+      "sha256": "43b238b17f9e6dcf27c702e9ff80013834dda01c62fdbbb32abb5fc0108bd07f"
+    },
+    {
+      "path": "foundation-initial/contact-cache-accepted-0352-patched-tauto-r2.json",
+      "bytes": 23983,
+      "sha256": "3277678ba6dca979ea761c9fa46f8c2cfc5cb6bfa79e27708fab3ea502e491be"
+    },
+    {
+      "path": "foundation-initial/contact-cache-parameters.json",
+      "bytes": 136,
+      "sha256": "208f65180671e5a94df0a5acb78da79477a26398b86cb0eb45b89ee113c5881d"
+    },
+    {
+      "path": "foundation-initial/contact-cache-stock-0361-editor-t1-r0.json",
+      "bytes": 24015,
+      "sha256": "3953d4bd66de4b8240dfda5d04b0c68db61553b80f86e7f3d930d16cc37a480a"
+    },
+    {
+      "path": "foundation-initial/contact-cache-stock-0361-editor-t1-r1.json",
+      "bytes": 24014,
+      "sha256": "1f464f49372763772faba0a9f3844d7ad3f90ab24aee63c81417f03bae181e66"
+    },
+    {
+      "path": "foundation-initial/contact-cache-stock-0361-editor-t1-r2.json",
+      "bytes": 24014,
+      "sha256": "d82e95632905b5838b56ad9950031b072de2f95e8a32b2854623fd5066310b58"
+    },
+    {
+      "path": "foundation-initial/contact-cache-stock-0361-editor-tauto-r0.json",
+      "bytes": 24017,
+      "sha256": "3ff7a6e229c4923912a1b79af9deb5f2234904e7b12c7e88e8a814cdac65a023"
+    },
+    {
+      "path": "foundation-initial/contact-cache-stock-0361-editor-tauto-r1.json",
+      "bytes": 24017,
+      "sha256": "283e6de25686650f639e11f1733b6378079f25ca5129c444078e61e7821e53d9"
+    },
+    {
+      "path": "foundation-initial/contact-cache-stock-0361-editor-tauto-r2.json",
+      "bytes": 24017,
+      "sha256": "9fb1682cb0a429c825a4a214e441eb40cd5f84edb39b791a042c6c16de4dce2f"
+    },
+    {
+      "path": "foundation-initial/freefall-accepted-0352-patched-tauto-r0.json",
+      "bytes": 5394,
+      "sha256": "c2ec2783af47a9087cb9261eedd8036e2861ce510fd83db550bedec592d59ed9"
+    },
+    {
+      "path": "foundation-initial/freefall-accepted-0352-patched-tauto-r1.json",
+      "bytes": 5415,
+      "sha256": "26b93a10b734404da5d8c74c6d21b915491aed279d7a9ede7d2df6edda69fcf1"
+    },
+    {
+      "path": "foundation-initial/freefall-accepted-0352-patched-tauto-r2.json",
+      "bytes": 5393,
+      "sha256": "5154b514952c96ce22cde3be6abe33edde6d415789fad04a5745e536e895f108"
+    },
+    {
+      "path": "foundation-initial/freefall-parameters.json",
+      "bytes": 121,
+      "sha256": "37e64befa5af502be81c13900ef1429604152c3b5180d137c03b2e0520677a6b"
+    },
+    {
+      "path": "foundation-initial/freefall-stock-0361-editor-t1-r0.json",
+      "bytes": 5415,
+      "sha256": "099afd8ec251dcddaafa674b29568e638dda185bc1576739217d8ac95fb853ac"
+    },
+    {
+      "path": "foundation-initial/freefall-stock-0361-editor-t1-r1.json",
+      "bytes": 5415,
+      "sha256": "862a5cdf3f88080255a50a55004f4824ef2d9d97b39206fd31e54f1363c28ba7"
+    },
+    {
+      "path": "foundation-initial/freefall-stock-0361-editor-t1-r2.json",
+      "bytes": 5414,
+      "sha256": "7cb6c80353ba15a72536a0b21468ad320b5b7a64d286d9f0eddc9ce45c5b857e"
+    },
+    {
+      "path": "foundation-initial/freefall-stock-0361-editor-tauto-r0.json",
+      "bytes": 5417,
+      "sha256": "64bee0b879065779e63c4c6fe63d1b450230f555774fdf5f172c386b59633dd4"
+    },
+    {
+      "path": "foundation-initial/freefall-stock-0361-editor-tauto-r1.json",
+      "bytes": 5392,
+      "sha256": "33acf7eb5fcd3a403c78d33f10ce7354eec2f83e8e7e21d6d242edb3ec72892f"
+    },
+    {
+      "path": "foundation-initial/freefall-stock-0361-editor-tauto-r2.json",
+      "bytes": 5417,
+      "sha256": "d3e5ff6f37315e459386f61b5af1565eabcf8f5e0a7dc228625cb763d0bdf9f0"
+    },
+    {
+      "path": "foundation-initial/friction-half-accepted-0352-patched-tauto-r0.json",
+      "bytes": 5810,
+      "sha256": "de2904df4ebee0cfe496a1fa431b2c28a2be7d4dbbea0d2c1f3b80c9be67a4d9"
+    },
+    {
+      "path": "foundation-initial/friction-half-accepted-0352-patched-tauto-r1.json",
+      "bytes": 5830,
+      "sha256": "85ac4bc8767a15de231b7da6db1e256c2b7ecf0a42f7002794d9714603228fbe"
+    },
+    {
+      "path": "foundation-initial/friction-half-accepted-0352-patched-tauto-r2.json",
+      "bytes": 5811,
+      "sha256": "55669c711af49bc39602d577277463885ad82f7d6d00563661a59130ea7155f1"
+    },
+    {
+      "path": "foundation-initial/friction-half-parameters.json",
+      "bytes": 206,
+      "sha256": "0d5c79d69ccc4cfa25eece318489183c4c4f9033202d0a2c62b0b13506fccd87"
+    },
+    {
+      "path": "foundation-initial/friction-half-stock-0361-editor-t1-r0.json",
+      "bytes": 5852,
+      "sha256": "675762aab6cdd03f17ce69d616e3d067cc5b70b20c31dab2a57836adecb0fe15"
+    },
+    {
+      "path": "foundation-initial/friction-half-stock-0361-editor-t1-r1.json",
+      "bytes": 5853,
+      "sha256": "9f48ee4e8a65a65b7c17d24e56e63913ebd5191d26d414336e31f6c430e414f5"
+    },
+    {
+      "path": "foundation-initial/friction-half-stock-0361-editor-t1-r2.json",
+      "bytes": 5851,
+      "sha256": "90866b6929cbdd2a27d25585b532ec8cb83edb7d976f27554c0fec2354e5bae6"
+    },
+    {
+      "path": "foundation-initial/friction-half-stock-0361-editor-tauto-r0.json",
+      "bytes": 5852,
+      "sha256": "8ea96d56103182a6bc8597803f8dc60f8b69e848812e8e411dc6a580521c0cd9"
+    },
+    {
+      "path": "foundation-initial/friction-half-stock-0361-editor-tauto-r1.json",
+      "bytes": 5855,
+      "sha256": "7f49ff03ead94291fc51b2968aaa1bfaafd7148f40df232c34461b20e84159bd"
+    },
+    {
+      "path": "foundation-initial/friction-half-stock-0361-editor-tauto-r2.json",
+      "bytes": 5833,
+      "sha256": "2216aee060f9219a5b8ba325c00f9d03672843906405abbd8909a71054f97f82"
+    },
+    {
+      "path": "foundation-initial/friction-zero-accepted-0352-patched-tauto-r0.json",
+      "bytes": 5761,
+      "sha256": "15b79feb6e59f4ab1a8a82b0e7e92b898ea527d0bc14b60b5e589bc4153f4f84"
+    },
+    {
+      "path": "foundation-initial/friction-zero-accepted-0352-patched-tauto-r1.json",
+      "bytes": 5744,
+      "sha256": "c15349a5f214c516402cbcb9fd41e4900916e9f5d10f2f45c6c6192920909f92"
+    },
+    {
+      "path": "foundation-initial/friction-zero-accepted-0352-patched-tauto-r2.json",
+      "bytes": 5765,
+      "sha256": "9518c98dd7285e3e150cb3ccdea1576fd12726a314c8a9d41f365d022f6f2d4e"
+    },
+    {
+      "path": "foundation-initial/friction-zero-parameters.json",
+      "bytes": 206,
+      "sha256": "8d05580c8c0c06e5861562d6a4d7e8a5fad95289e2c595d44eed8c24cb77d019"
+    },
+    {
+      "path": "foundation-initial/friction-zero-stock-0361-editor-t1-r0.json",
+      "bytes": 5765,
+      "sha256": "4be8843d85d2a519a62380d1564efeefa987fae0313e916d1eb3faf9f9551123"
+    },
+    {
+      "path": "foundation-initial/friction-zero-stock-0361-editor-t1-r1.json",
+      "bytes": 5808,
+      "sha256": "1622f6f6c6dbbc0c44b7113a873aecf65e11cbebe8cfb0809c10d0fbff932bfc"
+    },
+    {
+      "path": "foundation-initial/friction-zero-stock-0361-editor-t1-r2.json",
+      "bytes": 5766,
+      "sha256": "14350c7e15c328d8c7a17a87cb468ed12537ca6213e991ad389173eb7dce8faf"
+    },
+    {
+      "path": "foundation-initial/friction-zero-stock-0361-editor-tauto-r0.json",
+      "bytes": 5770,
+      "sha256": "b9c1e20c221142a54ed72babc0485d03904b20a0926c54e569724a239c079753"
+    },
+    {
+      "path": "foundation-initial/friction-zero-stock-0361-editor-tauto-r1.json",
+      "bytes": 5767,
+      "sha256": "6b5720a06d866ca22bc555713058b3d4a9a69dec60be602ce186271bc29c95b2"
+    },
+    {
+      "path": "foundation-initial/friction-zero-stock-0361-editor-tauto-r2.json",
+      "bytes": 5766,
+      "sha256": "56a274b3f08709707410d2650ca0df68df288bc2bfd3954646dd533a8312e9b9"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-accepted-0352-patched-tauto-r0.json",
+      "bytes": 5238,
+      "sha256": "44253fbdc3a2bf3cbb9d182d563901ad853ed8fc2ccd16407a4771705d6d58e5"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-accepted-0352-patched-tauto-r1.json",
+      "bytes": 5239,
+      "sha256": "d5d4a68debd124c299e14efb463316f85655cd0e1a4786e149764cc27461889d"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-accepted-0352-patched-tauto-r2.json",
+      "bytes": 5240,
+      "sha256": "94039732d9e3a152a50db0e3294619e3055c6f2aa6982263e076ba6bb5e9b151"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-parameters.json",
+      "bytes": 135,
+      "sha256": "91f681502b59dbf567ffbe9ee344ab33cf7a4d5c11050609cf8aa2f8fe3b6b47"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-stock-0361-editor-t1-r0.json",
+      "bytes": 5262,
+      "sha256": "47a13c6e73c9987eab4e62e1ee401fcda9f14b69faf9c073544e42a1ae0e91ef"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-stock-0361-editor-t1-r1.json",
+      "bytes": 5262,
+      "sha256": "bc17860b5026416baed0cdac75c461d93e360f431bee27690efaabb40175bcd7"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-stock-0361-editor-t1-r2.json",
+      "bytes": 5262,
+      "sha256": "ad58eecc7426f6aa0d18657bbe9d71fbbc8fdf2086126a8291117da6b5ba5bda"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-stock-0361-editor-tauto-r0.json",
+      "bytes": 5264,
+      "sha256": "4abe0ca307560f394035c94d58e6d9a2e6485c69371db83a65d36bf814dee413"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-stock-0361-editor-tauto-r1.json",
+      "bytes": 5264,
+      "sha256": "f19b7333cd5acffc8593c0adb69fb16a0aab3449405a67794e29e902888ef04f"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-1-stock-0361-editor-tauto-r2.json",
+      "bytes": 5263,
+      "sha256": "2c4de5a80d22ef6621d93ad2c21b0b61f32309fc362f6884696083a43e723523"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-accepted-0352-patched-tauto-r0.json",
+      "bytes": 5247,
+      "sha256": "da59d659072d154507c5dd9d5cbcb56b9173b9df559f6e4a3155e049bbdb9995"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-accepted-0352-patched-tauto-r1.json",
+      "bytes": 5247,
+      "sha256": "b9b4740d2cc0c13dae73adc8e8459884be8b2534c78436066f237e6c3a62e28c"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-accepted-0352-patched-tauto-r2.json",
+      "bytes": 5248,
+      "sha256": "4ec10248c9b97b5d096c14e705f9a571181194039897e0a18ca280da0152ba62"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-parameters.json",
+      "bytes": 135,
+      "sha256": "be9c9df88379e78f3e3e8eef6a1e9ec7c0d295dd59f1d34c3625e16b5de6a68f"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-stock-0361-editor-t1-r0.json",
+      "bytes": 5271,
+      "sha256": "dd7f701c767bfe35ac13607655b7e4ad0ec1aefe4d57f0e45ec328bd12aa0e5b"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-stock-0361-editor-t1-r1.json",
+      "bytes": 5270,
+      "sha256": "716c8843a55924c7f159319d6c2afd68ea62da2f4169719aa243c388c8ed89b1"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-stock-0361-editor-t1-r2.json",
+      "bytes": 5270,
+      "sha256": "f6f81e0473d8977a2db6bd53b3e723e2b1522d35f08ccf6abd8f3afe0766a2f3"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-stock-0361-editor-tauto-r0.json",
+      "bytes": 5272,
+      "sha256": "9b0640fcca7ca156c1834d280c6ef4f0efc2422031256f5e0c79a4e8a6777dce"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-stock-0361-editor-tauto-r1.json",
+      "bytes": 5271,
+      "sha256": "e0bc29d814101d6200ed0cf2f4e820c892f43bfc14ce063c524a06150aa1432b"
+    },
+    {
+      "path": "foundation-initial/mass-inertia-4-stock-0361-editor-tauto-r2.json",
+      "bytes": 5271,
+      "sha256": "2526e6ccdf31b790b29851abf286d255b06ef1d0028384528daed68cf5f8e886"
+    },
+    {
+      "path": "foundation-initial/pin-motor-accepted-0352-patched-tauto-r0.json",
+      "bytes": 133846,
+      "sha256": "55e7c0b2a03cc8d2cb859b239e87a25e6c48fe48339ad15f10870e0c746838b7"
+    },
+    {
+      "path": "foundation-initial/pin-motor-accepted-0352-patched-tauto-r1.json",
+      "bytes": 133866,
+      "sha256": "4a2248149854f3a4178cada621ebc364b74181f958af2023a3db3e1d978968d3"
+    },
+    {
+      "path": "foundation-initial/pin-motor-accepted-0352-patched-tauto-r2.json",
+      "bytes": 133842,
+      "sha256": "8d055b9c62b1ff0acd3a0be590090ecf6236a5c5c71700c9b6e1bf6cab7be011"
+    },
+    {
+      "path": "foundation-initial/pin-motor-parameters.json",
+      "bytes": 156,
+      "sha256": "fd985f4c288a02fd7fab0620b4f03c1aa74ecb61fd7ea306082a938440ba52b5"
+    },
+    {
+      "path": "foundation-initial/pin-motor-stock-0361-editor-t1-r0.json",
+      "bytes": 133888,
+      "sha256": "c90d9c6a20a42793e72bf970f4ea030f4912289b519724c04a79daf67830cc27"
+    },
+    {
+      "path": "foundation-initial/pin-motor-stock-0361-editor-t1-r1.json",
+      "bytes": 133891,
+      "sha256": "934fd610ae609b2fc6a330498c555427ea1a60a3979ec3a4769d7477fd8e7222"
+    },
+    {
+      "path": "foundation-initial/pin-motor-stock-0361-editor-t1-r2.json",
+      "bytes": 133890,
+      "sha256": "547f795cec4341f50a6f76cb9d7d20fe9d1d07df8d83aab689f09f7d5b164bde"
+    },
+    {
+      "path": "foundation-initial/pin-motor-stock-0361-editor-tauto-r0.json",
+      "bytes": 133880,
+      "sha256": "370ff1b8565be3c105a70ef925cd529a3ac08f3b9f8b2514ab056daca0ef44c6"
+    },
+    {
+      "path": "foundation-initial/pin-motor-stock-0361-editor-tauto-r1.json",
+      "bytes": 133897,
+      "sha256": "9b137f632fa696d15f5839e61b0a82ce2d9fb44f8e9ba1991ccc97b8e2b2296a"
+    },
+    {
+      "path": "foundation-initial/pin-motor-stock-0361-editor-tauto-r2.json",
+      "bytes": 133874,
+      "sha256": "7f199b8ba8032c6c3f09bd5b1b56f49d067ef8b7e65404c33d69b0e302aa7023"
+    },
+    {
+      "path": "foundation-initial/rest-awake-accepted-0352-patched-tauto-r0.json",
+      "bytes": 8917,
+      "sha256": "e45c524b1bdb6702840840060526b3176ec1f26180d392aa0b9b1d16630c16c0"
+    },
+    {
+      "path": "foundation-initial/rest-awake-accepted-0352-patched-tauto-r1.json",
+      "bytes": 8890,
+      "sha256": "162ce988e509fe76750708a4b6faba859105c1e08d46548b5e7cff0946582267"
+    },
+    {
+      "path": "foundation-initial/rest-awake-accepted-0352-patched-tauto-r2.json",
+      "bytes": 8893,
+      "sha256": "3440882edbd68569c8db3b367263d90842d6578bdde49c29633e2629e47149af"
+    },
+    {
+      "path": "foundation-initial/rest-awake-parameters.json",
+      "bytes": 229,
+      "sha256": "208103941c4acb72abd0a9f6816a346236e682b21ccb4e0038c8d16ab7a5c740"
+    },
+    {
+      "path": "foundation-initial/rest-awake-stock-0361-editor-t1-r0.json",
+      "bytes": 8918,
+      "sha256": "b93adcd80ae62b5e6a5fecd523838b1f9288d01e34e33ed6470293243b072c7b"
+    },
+    {
+      "path": "foundation-initial/rest-awake-stock-0361-editor-t1-r1.json",
+      "bytes": 8912,
+      "sha256": "51dcbcfc19ac1b625fc1862ce1fe6364cc69f5a17fc37f9c6e3d072116abee9d"
+    },
+    {
+      "path": "foundation-initial/rest-awake-stock-0361-editor-t1-r2.json",
+      "bytes": 8889,
+      "sha256": "c64c1f48e535d667d41c5da5c01d810abfe206489ed2b42dcb6924dac6c69cf0"
+    },
+    {
+      "path": "foundation-initial/rest-awake-stock-0361-editor-tauto-r0.json",
+      "bytes": 8920,
+      "sha256": "604a7ca0ef8312197f8e15d6a9476ba096c2974719d5d6deeb358d694ebbb7d8"
+    },
+    {
+      "path": "foundation-initial/rest-awake-stock-0361-editor-tauto-r1.json",
+      "bytes": 8919,
+      "sha256": "ffad08c5286cbd818045f2d16075b0cff9fded31f094ad3411e9f2620c22643e"
+    },
+    {
+      "path": "foundation-initial/rest-awake-stock-0361-editor-tauto-r2.json",
+      "bytes": 8917,
+      "sha256": "795e8cc225002868d34ab14028ba9f780c09979e9832caf7170838149ab7557d"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-accepted-0352-patched-tauto-r0.json",
+      "bytes": 8571,
+      "sha256": "62f04012b0c8689dbdf249e24c71d582c4392cd2b0f845a0a4dcdd822a302a6d"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-accepted-0352-patched-tauto-r1.json",
+      "bytes": 8613,
+      "sha256": "7b84f3aa176560add790e763e48cf4f1f6051b8ea1640afed41d9fc5a6b5a5e0"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-accepted-0352-patched-tauto-r2.json",
+      "bytes": 8612,
+      "sha256": "2833a9e0a90839cf745b3c44c51fab1bd2fa11b2b01825ca026671c65f20d0d3"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-parameters.json",
+      "bytes": 228,
+      "sha256": "5af0ab7e85064512627ba604576243609c435273e7e47dbcffd12564f0d35705"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-stock-0361-editor-t1-r0.json",
+      "bytes": 8591,
+      "sha256": "81c8964669ae2157b54aa5b51cd9de6823f8a4a00cee5c94783196412c51cd38"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-stock-0361-editor-t1-r1.json",
+      "bytes": 8613,
+      "sha256": "4dbd587c2bcded1189b35ceff180e04660b8c72870291775bb13f6b17cddc2c6"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-stock-0361-editor-t1-r2.json",
+      "bytes": 8610,
+      "sha256": "ec836fe33cd345047aaa16d78cefb7459f30c8d46ebb3e32fddf55e1b40720fb"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-stock-0361-editor-tauto-r0.json",
+      "bytes": 8619,
+      "sha256": "f89744c22fc061d47469e5275c2b35cee86106e2b586e66982856936f542bf6a"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-stock-0361-editor-tauto-r1.json",
+      "bytes": 8600,
+      "sha256": "8df6adddd1e3b27d1fb3d93eb75706c36e60b2acac859e175f7c9bd83efb0806"
+    },
+    {
+      "path": "foundation-initial/rest-sleep-stock-0361-editor-tauto-r2.json",
+      "bytes": 8613,
+      "sha256": "70f860956daad5d13308359c1aae19f78fcfa7584b59e2237ccce4b04e26476e"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-accepted-0352-patched-tauto-r0.json",
+      "bytes": 5789,
+      "sha256": "55d27c03553c7821aa23df4e42746c380a2996de10ebce36bf2f73928cbbbbbf"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-accepted-0352-patched-tauto-r1.json",
+      "bytes": 5791,
+      "sha256": "df5161ab06ec66ae070746ae127c6d4fa356bfc757549f01ce7d2f7d7c366267"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-accepted-0352-patched-tauto-r2.json",
+      "bytes": 5793,
+      "sha256": "373dd0ef18900a801e71a46a5d4843dc469cf1ae12eb90dcca455b277482a3d2"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-parameters.json",
+      "bytes": 154,
+      "sha256": "485b756e7db9aff56a9523f7a00c000a964d1811b867bc78e63c5dbc6a18154f"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-stock-0361-editor-t1-r0.json",
+      "bytes": 5811,
+      "sha256": "0be02299a2c943b78882ee4f9f00e459867d20f97fa298ae5e6c6e587db3e3e4"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-stock-0361-editor-t1-r1.json",
+      "bytes": 5813,
+      "sha256": "fdca76af2d198c3bc0d4a2688b2fdfb0e1624c6e2d19cbc3b62afdc433f54dff"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-stock-0361-editor-t1-r2.json",
+      "bytes": 5814,
+      "sha256": "f84effed6d304281636bf28e51402c76927b8efc5974459e2e5f07c93e0b27e7"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-stock-0361-editor-tauto-r0.json",
+      "bytes": 5811,
+      "sha256": "6b858178fe4d5187981e5a324b3a64e0aa0a9bccc2ef21b26c7646dcdfc51747"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-stock-0361-editor-tauto-r1.json",
+      "bytes": 5793,
+      "sha256": "4eb638c967b12a29ce33f4089de22348005fd11b854e8672f8400ac7a1b80942"
+    },
+    {
+      "path": "foundation-initial/restitution-eight-stock-0361-editor-tauto-r2.json",
+      "bytes": 5816,
+      "sha256": "a4684a6d2372e9af7727ba17b9c46ec6fdb2127f00e28b66b4db6876f241b39e"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-accepted-0352-patched-tauto-r0.json",
+      "bytes": 5712,
+      "sha256": "be7522e87b3b72fd0cd3245b4cee16c51037ed2c936b0270036b6174af572136"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-accepted-0352-patched-tauto-r1.json",
+      "bytes": 5709,
+      "sha256": "9330f5c846a53bf54644e9fc1b568a223a9c19ed641dce9421c9a3e42c855821"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-accepted-0352-patched-tauto-r2.json",
+      "bytes": 5729,
+      "sha256": "f9e2be0431b6193c9b7c2258d08a2c666e75e74a0e3d91694b537b3eac8c413b"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-parameters.json",
+      "bytes": 154,
+      "sha256": "53eb18db3f1f7f6188933a47fdc971b7cca901e2c7bf01b19f4d92ecdbb3f734"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-stock-0361-editor-t1-r0.json",
+      "bytes": 5752,
+      "sha256": "4debb98b920dcaa99e8789eb9de7fad4c7e4d07d005e59def6e5c64f0483ddfa"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-stock-0361-editor-t1-r1.json",
+      "bytes": 5753,
+      "sha256": "018ffc559f3d4cc2c2f47a9c0362367f02d726503071ef8f3292c979338beaf3"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-stock-0361-editor-t1-r2.json",
+      "bytes": 5774,
+      "sha256": "1bae4aab883cf42d9c4d67485ca141f2e287afda365aed590c7c986eead8e89d"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-stock-0361-editor-tauto-r0.json",
+      "bytes": 5731,
+      "sha256": "755396fb8e3efcfca5edbdf76f5c2abf3d1b74058043622690dcb32680ded31c"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-stock-0361-editor-tauto-r1.json",
+      "bytes": 5736,
+      "sha256": "52c575564f0ecbf378d998392427c9fdee0c94d523d7fef26cb819e775453a95"
+    },
+    {
+      "path": "foundation-initial/restitution-zero-stock-0361-editor-tauto-r2.json",
+      "bytes": 5756,
+      "sha256": "222f2e15e3d29090e318bc74a28736175d17ab86a786618b5c0b4b8bbd9fe16e"
+    },
+    {
+      "path": "foundation-initial/spring-accepted-0352-patched-tauto-r0.json",
+      "bytes": 183940,
+      "sha256": "acb4c3ef7ac48600a805c9c92490a359bad62ac3735f34ce8e767c7740adf822"
+    },
+    {
+      "path": "foundation-initial/spring-accepted-0352-patched-tauto-r1.json",
+      "bytes": 183919,
+      "sha256": "aaf24adc5e94749bdfefe84bf0e26ab0ccecfd51fd049a0b0a405ee76f982a2c"
+    },
+    {
+      "path": "foundation-initial/spring-accepted-0352-patched-tauto-r2.json",
+      "bytes": 183941,
+      "sha256": "e715f0f2f01c4cd4dabf6c7850ddc38b2be6bc2db9e42ae55b3552fa9a60d1f7"
+    },
+    {
+      "path": "foundation-initial/spring-parameters.json",
+      "bytes": 187,
+      "sha256": "fdc31c008902f3844a57f3aac3baeeaa99cb8c640f429f8f8c5e47711dcbe5c1"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-accepted-0352-patched-tauto-r0.json",
+      "bytes": 183819,
+      "sha256": "fd5bb8524d05bef07075bd463e6af499518ecbd4f5f35bf86207c0be16aae670"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-accepted-0352-patched-tauto-r1.json",
+      "bytes": 183821,
+      "sha256": "da7ff523302656ae5f1231e34e9ee2b6b9674ee2e09fe93bead9dd4c377373f4"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-accepted-0352-patched-tauto-r2.json",
+      "bytes": 183846,
+      "sha256": "08d1d4fd2d4ec38d137c9a93de5d5206fdc9ec8eb7e63294eb5571b7d691ca51"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-parameters.json",
+      "bytes": 188,
+      "sha256": "a18c2941d8bef15be9705af5e8441de38706f6051da3789d504604c936b6589b"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-stock-0361-editor-t1-r0.json",
+      "bytes": 183849,
+      "sha256": "a6141f95b0793c319783edca50ff6df451ff167456e3032d5e86b5cbadf29c5b"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-stock-0361-editor-t1-r1.json",
+      "bytes": 183848,
+      "sha256": "94a72c54f46accd8f2d6937b012d9cda883eda2bf493270f4ce2f16daa600696"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-stock-0361-editor-t1-r2.json",
+      "bytes": 183871,
+      "sha256": "f259aa78d57e7851c5c20094e05d5931835106bca8222833ff985590b6b397ab"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-stock-0361-editor-tauto-r0.json",
+      "bytes": 183869,
+      "sha256": "1c85df0efdaeba7bdb3755b7a07e777a9b9d7574d472554b8a1d39eeaf84070d"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-stock-0361-editor-tauto-r1.json",
+      "bytes": 183871,
+      "sha256": "6e73811cada5be6b81707edab90fe713f2d15abf6af58b7d2b9bc0c9b7c5a43d"
+    },
+    {
+      "path": "foundation-initial/spring-reconfigure-stock-0361-editor-tauto-r2.json",
+      "bytes": 183870,
+      "sha256": "44c289fb78770d13c9e679115fc7a715e8773254539579b62b542db2730fe5da"
+    },
+    {
+      "path": "foundation-initial/spring-stock-0361-editor-t1-r0.json",
+      "bytes": 183966,
+      "sha256": "922976adf7b60bcf8964b92260bc6e9f28a901f03f3a1a6f4366c2164c967b9d"
+    },
+    {
+      "path": "foundation-initial/spring-stock-0361-editor-t1-r1.json",
+      "bytes": 183965,
+      "sha256": "87b5bbea2f64f96aaccaa0dc18e1faac711c3168ed966144152ac48a2bf35395"
+    },
+    {
+      "path": "foundation-initial/spring-stock-0361-editor-t1-r2.json",
+      "bytes": 183942,
+      "sha256": "8e0eaeec5d6eea75e7782734e22bae0c9540841aac70632bce0ba3f901b2fc63"
+    },
+    {
+      "path": "foundation-initial/spring-stock-0361-editor-tauto-r0.json",
+      "bytes": 183942,
+      "sha256": "503dca39bac4e3b1b1202b911bedb97d0e43ce4b4899ca4ebc0f556b24f717a4"
+    },
+    {
+      "path": "foundation-initial/spring-stock-0361-editor-tauto-r1.json",
+      "bytes": 183945,
+      "sha256": "93aafe872be9113aca3d5b9f3d7e7d6e1f024df309ced0872888d9ab2e865064"
+    },
+    {
+      "path": "foundation-initial/spring-stock-0361-editor-tauto-r2.json",
+      "bytes": 183965,
+      "sha256": "367e2ec832620a719cdfa6f8a254f75b09538917124f6b511bc711916141beb8"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-accepted-0352-patched-tauto-r0.json",
+      "bytes": 14617,
+      "sha256": "19b6d952af93a539e03d27abb75c891e87bafc6a6e3f919aae7a2c5e7243d8a1"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-accepted-0352-patched-tauto-r1.json",
+      "bytes": 14598,
+      "sha256": "315824757c441e835b380dc2546799cfd5a4ce641dcb5ae61d36d1ffb0918b03"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-accepted-0352-patched-tauto-r2.json",
+      "bytes": 14618,
+      "sha256": "a69ea4ba95b669e826c76965cd1fface9c10fba8a15ab6b0b56d4199d36aca2c"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-parameters.json",
+      "bytes": 231,
+      "sha256": "484dab226f20411090185e7c81576f8e391617c436690fe0da49804bb11f020c"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-stock-0361-editor-t1-r0.json",
+      "bytes": 14618,
+      "sha256": "98e7a8f04b1eb9efac6b83cc7523f21bd8838112bda554408bda5bc219d85f53"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-stock-0361-editor-t1-r1.json",
+      "bytes": 14636,
+      "sha256": "1e7f4e9b7082ec69918dfe1927d3ca9f7fd34cf598af2f7b51553b6c8c1c68ef"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-stock-0361-editor-t1-r2.json",
+      "bytes": 14639,
+      "sha256": "3b1ca885b92cfb246891a75bb884c6da87ef068facfb17b7364c58befce4ebf8"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-stock-0361-editor-tauto-r0.json",
+      "bytes": 14641,
+      "sha256": "f849c08426b19e09d4a2d76a25292ff975bd6e4891da6a4bc5404f293e4806ca"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-stock-0361-editor-tauto-r1.json",
+      "bytes": 14642,
+      "sha256": "d7595cd3775c8e070b0ea47c8d83088a8d97d50a8dab33c556bb03e0bd80ddce"
+    },
+    {
+      "path": "foundation-initial/stack16-awake-stock-0361-editor-tauto-r2.json",
+      "bytes": 14644,
+      "sha256": "e0b92b4fa22e5b2734e497e3095c1d29150e608c2ce4c31bf2de6081b6773c97"
+    },
+    {
+      "path": "core-initial/rigid_rest.json",
+      "bytes": 8448,
+      "sha256": "59f3b7d9470210548a2124bf0661ff2b867ee623df73adef5e646cc5ed57e5c5"
+    },
+    {
+      "path": "core-initial/soft_cut.json",
+      "bytes": 27666,
+      "sha256": "21853c1b6a97b0073dc69acc85f38abefc950af16c64b338b13a6ebafd5eb4d0"
+    },
+    {
+      "path": "core-initial/soft_membrane.json",
+      "bytes": 19471,
+      "sha256": "444640cddd3db5c07016dd316fb3c113aa60bccefb566783e24f921ed7d0f7a0"
+    },
+    {
+      "path": "core-initial/soft_rope.json",
+      "bytes": 15544,
+      "sha256": "f6190730de64123c535980078d1b162be98365e73c8221726f7009b8ef124d86"
+    },
+    {
+      "path": "core-initial/soft_stretch.json",
+      "bytes": 62046,
+      "sha256": "352ba49b9f7e5ba4a6f8eaab4869c47d081a3a1b7216f3ec184afa49afb806f1"
+    },
+    {
+      "path": "oneway-reduction/parameters-remove.json",
+      "bytes": 93,
+      "sha256": "42bc04c90737d86818f635d488d327fd02186ba656e8714d8cb04d0526426cf3"
+    },
+    {
+      "path": "oneway-reduction/parameters-replace.json",
+      "bytes": 94,
+      "sha256": "5df61e218254f0f4daf7aaaff788c8b246029c35eacbc6bc8fee0a604b49973e"
+    },
+    {
+      "path": "oneway-reduction/parameters-resize.json",
+      "bytes": 93,
+      "sha256": "90411c3026f5326d7df0da03b2a4fe9930a19487ad8d20926ba03a90c75291ed"
+    },
+    {
+      "path": "oneway-reduction/remove-accepted-0352-patched.json",
+      "bytes": 11759,
+      "sha256": "87e817f062a4b2744ae6cca3300c2bfdd40f9bfd1f586bfab7089beeea509c81"
+    },
+    {
+      "path": "oneway-reduction/remove-stock-0361-editor.json",
+      "bytes": 12241,
+      "sha256": "286f6948c41ad7854caaba0fc1e15fe6cc6cccef02ae8aac0685a68be439ab30"
+    },
+    {
+      "path": "oneway-reduction/replace-accepted-0352-patched.json",
+      "bytes": 12962,
+      "sha256": "fab22fcd65e9ca783152574dddc5801ad8fb9f4a1f5822baacf9304437eb9ab5"
+    },
+    {
+      "path": "oneway-reduction/replace-stock-0361-editor.json",
+      "bytes": 12934,
+      "sha256": "b02cca6c28faf479c0c278158e638ddb8448594c3a020f2b40cefbadf4e9a9b7"
+    },
+    {
+      "path": "oneway-reduction/resize-accepted-0352-patched.json",
+      "bytes": 12960,
+      "sha256": "06893a228c96db44765fc637da6a197ef4ad5381a7dddb3f0d85c7a4804a43da"
+    },
+    {
+      "path": "oneway-reduction/resize-stock-0361-editor.json",
+      "bytes": 12932,
+      "sha256": "1a90a94294a132511376befa948b142350a334c558860ec909e87c4d6c980ecd"
+    }
+  ]
+}

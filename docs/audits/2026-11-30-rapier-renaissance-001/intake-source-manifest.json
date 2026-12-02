@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "mission": "RAPIER-RENAISSANCE-001",
+  "disposition": "Draft/HOLD",
+  "intake_utc": "2026-11-30T13:55:38.934790+00:00",
+  "main_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "main_tree": "9a4b712956c51bed0d918cc4e8acac57206ab904",
+  "branch": "research/rapier-renaissance-001",
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_affinity": 9
+  },
+  "files": [
+    {
+      "path": "godot/third_party/rapier2d.lock.json",
+      "sha256": "df24cf6fb1adc17b2c1675b1387db19c93ee31d6cbf497c9295647ec98371285",
+      "bytes": 2357
+    },
+    {
+      "path": "third_party/rapier-bvh-build.lock.json",
+      "sha256": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+      "bytes": 1349
+    },
+    {
+      "path": "third_party/godot-runtime.lock.json",
+      "sha256": "38addc53f9c4e64afc024a7ce5dc1bef9c6238148ce6e66dcc63e9ec70d106fe",
+      "bytes": 1517
+    },
+    {
+      "path": "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
+      "sha256": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+      "bytes": 3509
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+      "sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+      "bytes": 4193
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "bytes": 4095
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "sha256": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "bytes": 35512
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "sha256": "005cb66e6cea4337420e22453984c78ff32d75aa74ccf7722ae84e2fb0da04d8",
+      "bytes": 15490
+    },
+    {
+      "path": "godot/native_extension/workbench_granular_coupling.inc",
+      "sha256": "db15dcc8cc55d4d197ab05ba127a6f38d30b4d1d88dbfc717435e3ac46645881",
+      "bytes": 25375
+    }
+  ],
+  "limits": [
+    "Hosted Linux environment; not owner Windows hardware",
+    "No selected production file changed",
+    "Individual experiments must record actual materialized binaries"
+  ]
+}

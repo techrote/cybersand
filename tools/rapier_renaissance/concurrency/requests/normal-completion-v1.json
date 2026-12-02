@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "request_id": "RAPIER-RENAISSANCE-001-NORMAL-COMPLETION-V1",
+  "registered_at": "2026-11-30",
+  "execution_scope": "normal_completion_only",
+  "purpose": "Ordinary successful completion checks under the revised owner scope. Every process must return successfully; no failure-induction or hang-trigger scenario is selected.",
+  "toolchain": "1.98.0",
+  "scheduler": {
+    "rayon": "1.12.0",
+    "rayon-core": "1.13.0"
+  },
+  "cases": [
+    {
+      "id": "ordinary_cooperative_churn",
+      "scenario": "churn",
+      "policies": ["exact_cooperative", "instrumented_cooperative"],
+      "workers": [2, 4],
+      "expected": {"default": "success"},
+      "timeout_seconds": 15,
+      "repetitions": 2,
+      "required_events": ["churn_progress", "process_complete"],
+      "amount": 1000,
+      "scope_note": "Ordinary independent value delivery with the cooperative helper. No worker occupation, application lock dependency, or blocking-helper control is introduced."
+    },
+    {
+      "id": "outside_pool_successful_producer",
+      "scenario": "outside_delayed",
+      "policies": ["blocking", "exact_cooperative", "instrumented_cooperative"],
+      "workers": [2],
+      "expected": {"default": "success"},
+      "timeout_seconds": 10,
+      "repetitions": 2,
+      "required_events": ["external_producer_enter", "external_producer_complete", "join_return", "process_complete"],
+      "amount": 1,
+      "scope_note": "An ordinary operating-system thread delivers one value to a caller outside Rayon. The workers field is retained for the runner schema; this scenario does not construct a Rayon pool."
+    },
+    {
+      "id": "worker_successful_external_producer",
+      "scenario": "inside_delayed",
+      "policies": ["exact_cooperative", "instrumented_cooperative"],
+      "workers": [1, 2, 4],
+      "expected": {"default": "success"},
+      "timeout_seconds": 10,
+      "repetitions": 2,
+      "required_events": ["external_producer_enter", "external_producer_complete", "join_return", "process_complete"],
+      "amount": 1,
+      "scope_note": "A supported Rayon worker receives from an independent operating-system producer. One-worker observations cover helper context only; actual one-worker Rapier selects inline BVH work."
+    },
+    {
+      "id": "supported_one_worker_inline_selection",
+      "scenario": "inline_branch",
+      "policies": ["exact_cooperative"],
+      "workers": [1],
+      "expected": {"default": "success"},
+      "timeout_seconds": 10,
+      "repetitions": 2,
+      "required_events": ["inline_branch_selected", "process_complete"],
+      "scope_note": "Checks current_num_threads()==1 in the supported pool context and returns an ordinary value. This is a selection-contract check, not a Rapier physics step."
+    }
+  ]
+}

@@ -10,6 +10,15 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## Rapier Renaissance research — 2026-11-30
+
+The owner commissioned [RAPIER-RENAISSANCE-001](../research/rapier-renaissance-001/README.md)
+as sustained foundational research on `research/rapier-renaissance-001`, starting
+from main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. It preserves current
+production dependencies and other active missions. Experimental implementation,
+historical verification and comparative characterization are in scope;
+production replacement, mainline merge and external upstream publication are not.
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.

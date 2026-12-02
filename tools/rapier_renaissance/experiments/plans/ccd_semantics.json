@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "Draft/HOLD",
+  "purpose": "Separate automatic fixed CCD, per-body bullet CCD, and world CCD disable. This is a bounded six-step mechanics fixture.",
+  "cases": [
+    {
+      "id": "fixed-auto",
+      "parameters": {
+        "case": "ccd",
+        "speed": 6000.0,
+        "wall_x": 50.0,
+        "wall_thickness": 1.0,
+        "radius": 1.0,
+        "dt": 0.016666666666666666,
+        "steps": 6,
+        "seed": 3721,
+        "target_mass": 1000.0,
+        "target_mode": "static",
+        "ccd_mode": 0,
+        "target_ccd_mode": 0,
+        "project_settings": {
+          "physics/rapier/solver/max_ccd_substeps": 2
+        }
+      }
+    },
+    {
+      "id": "fixed-disabled",
+      "parameters": {
+        "case": "ccd",
+        "speed": 6000.0,
+        "wall_x": 50.0,
+        "wall_thickness": 1.0,
+        "radius": 1.0,
+        "dt": 0.016666666666666666,
+        "steps": 6,
+        "seed": 3721,
+        "target_mass": 1000.0,
+        "target_mode": "static",
+        "ccd_mode": 0,
+        "target_ccd_mode": 0,
+        "project_settings": {
+          "physics/rapier/solver/max_ccd_substeps": 0
+        }
+      }
+    },
+    {
+      "id": "kinematic-off",
+      "parameters": {
+        "case": "ccd",
+        "speed": 6000.0,
+        "wall_x": 50.0,
+        "wall_thickness": 1.0,
+        "radius": 1.0,
+        "dt": 0.016666666666666666,
+        "steps": 6,
+        "seed": 3721,
+        "target_mass": 1000.0,
+        "target_mode": "kinematic",
+        "ccd_mode": 0,
+        "target_ccd_mode": 0,
+        "project_settings": {
+          "physics/rapier/solver/max_ccd_substeps": 2
+        }
+      }
+    },
+    {
+      "id": "kinematic-bullet",
+      "parameters": {
+        "case": "ccd",
+        "speed": 6000.0,
+        "wall_x": 50.0,
+        "wall_thickness": 1.0,
+        "radius": 1.0,
+        "dt": 0.016666666666666666,
+        "steps": 6,
+        "seed": 3721,
+        "target_mass": 1000.0,
+        "target_mode": "kinematic",
+        "ccd_mode": 2,
+        "target_ccd_mode": 0,
+        "project_settings": {
+          "physics/rapier/solver/max_ccd_substeps": 2
+        }
+      }
+    },
+    {
+      "id": "dynamic-off",
+      "parameters": {
+        "case": "ccd",
+        "speed": 6000.0,
+        "wall_x": 50.0,
+        "wall_thickness": 1.0,
+        "radius": 1.0,
+        "dt": 0.016666666666666666,
+        "steps": 6,
+        "seed": 3721,
+        "target_mass": 1000.0,
+        "target_mode": "dynamic",
+        "ccd_mode": 0,
+        "target_ccd_mode": 0,
+        "project_settings": {
+          "physics/rapier/solver/max_ccd_substeps": 2
+        }
+      }
+    },
+    {
+      "id": "dynamic-bullet",
+      "parameters": {
+        "case": "ccd",
+        "speed": 6000.0,
+        "wall_x": 50.0,
+        "wall_thickness": 1.0,
+        "radius": 1.0,
+        "dt": 0.016666666666666666,
+        "steps": 6,
+        "seed": 3721,
+        "target_mass": 1000.0,
+        "target_mode": "dynamic",
+        "ccd_mode": 2,
+        "target_ccd_mode": 0,
+        "project_settings": {
+          "physics/rapier/solver/max_ccd_substeps": 2
+        }
+      }
+    },
+    {
+      "id": "dynamic-both-bullets",
+      "parameters": {
+        "case": "ccd",
+        "speed": 6000.0,
+        "wall_x": 50.0,
+        "wall_thickness": 1.0,
+        "radius": 1.0,
+        "dt": 0.016666666666666666,
+        "steps": 6,
+        "seed": 3721,
+        "target_mass": 1000.0,
+        "target_mode": "dynamic",
+        "ccd_mode": 2,
+        "target_ccd_mode": 2,
+        "project_settings": {
+          "physics/rapier/solver/max_ccd_substeps": 2
+        }
+      }
+    }
+  ]
+}

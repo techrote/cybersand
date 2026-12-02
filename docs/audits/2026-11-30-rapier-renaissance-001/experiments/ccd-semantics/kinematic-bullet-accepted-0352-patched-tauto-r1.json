@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "experiment": "RAPIER-RENAISSANCE-001",
+  "status": "Draft/HOLD",
+  "source_head": "51b0d30e3605ca818e0cee6c038ce027fbdceba9",
+  "source_delta": "?? tools/rapier_renaissance/experiments/",
+  "script": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/godot/lab.gd",
+    "size": 35952,
+    "sha256": "48e67189add130afb7a061dea240eba2b454bc184113fad350154019210bf004"
+  },
+  "runner": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/run_godot_lab.py",
+    "size": 9428,
+    "sha256": "e28e7a0ba2718e17fd182ffa2465f2a2a9755b9eb8495c731df9eaf8047b49d9"
+  },
+  "godot": {
+    "path": "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "size": 144186224,
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "addon_library": {
+    "path": "/workspace/scratch/6a8f33b896e6/cybersand/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "size": 117275416,
+    "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 7763 64-Core Processor",
+    "python": "3.12.14",
+    "logical_cpus": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "qualification": "hosted-or-local-measurement; owner-hardware-qualification-not-implied"
+  },
+  "runs": [
+    {
+      "started_utc": "2026-11-30T14:56:51.154677+00:00",
+      "trial": 0,
+      "variant": "accepted-0352-patched",
+      "requested_threads": "auto",
+      "parameters": {
+        "case": "ccd",
+        "speed": 6000.0,
+        "wall_x": 50.0,
+        "wall_thickness": 1.0,
+        "radius": 1.0,
+        "dt": 0.016666666666666666,
+        "steps": 6,
+        "seed": 3721,
+        "target_mass": 1000.0,
+        "target_mode": "kinematic",
+        "ccd_mode": 2,
+        "target_ccd_mode": 0,
+        "project_settings": {
+          "physics/rapier/solver/max_ccd_substeps": 2
+        }
+      },
+      "watchdog_seconds": 30.0,
+      "timed_out": false,
+      "returncode": 0,
+      "wall_seconds": 0.26852589799818816,
+      "result_count": 1,
+      "results": [
+        {
+          "case": "ccd",
+          "displacement_per_step": 100.0,
+          "experiment": "RAPIER-RENAISSANCE-001",
+          "failures": [],
+          "godot": {
+            "build": "official",
+            "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+            "hex": 263936,
+            "major": 4,
+            "minor": 7,
+            "patch": 0,
+            "status": "stable",
+            "string": "4.7-stable (official)",
+            "timestamp": 0
+          },
+          "layer": "godot-addon-rid",
+          "max_ccd_substeps": 2,
+          "parameters": {
+            "case": "ccd",
+            "ccd_mode": 2.0,
+            "dt": 0.0166666666666667,
+            "project_settings": {
+              "physics/rapier/solver/max_ccd_substeps": 2.0
+            },
+            "radius": 1.0,
+            "seed": 3721.0,
+            "speed": 6000.0,
+            "steps": 6.0,
+            "target_ccd_mode": 0.0,
+            "target_mass": 1000.0,
+            "target_mode": "kinematic",
+            "wall_thickness": 1.0,
+            "wall_x": 50.0
+          },
+          "projectile_ccd_mode": 1,
+          "schema_version": 1,
+          "step_us": {
+            "count": 6,
+            "mean": 109.666666666667,
+            "median": 108.5,
+            "min": 40,
+            "p95": 185.75,
+            "p99": 191.55,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 193
+          },
+          "target_ccd_mode": 0,
+          "thread_environment": "",
+          "thread_name_counts": {
+            "Godot_v4.7-stab": 13,
+            "WorkerThread 0": 1,
+            "WorkerThread 1": 1,
+            "WorkerThread 2": 1,
+            "WorkerThread 3": 1,
+            "WorkerThread 4": 1,
+            "WorkerThread 5": 1,
+            "WorkerThread 6": 1,
+            "WorkerThread 7": 1,
+            "WorkerThread 8": 1
+          },
+          "thread_override_supported": false,
+          "trace": [
+            {
+              "ccd_active": true,
+              "relative_x": -1.0,
+              "state": [
+                49.0,
+                0.0,
+                0.0,
+                6000.0,
+                0.0,
+                0.0,
+                false
+              ],
+              "target_state": [
+                50.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ]
+            },
+            {
+              "ccd_active": true,
+              "relative_x": 0.226810455322266,
+              "state": [
+                50.2268104553223,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ],
+              "target_state": [
+                50.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ]
+            },
+            {
+              "ccd_active": false,
+              "relative_x": -0.00629425048828125,
+              "state": [
+                49.9937057495117,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ],
+              "target_state": [
+                50.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ]
+            },
+            {
+              "ccd_active": false,
+              "relative_x": -0.207935333251953,
+              "state": [
+                49.792064666748,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ],
+              "target_state": [
+                50.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ]
+            },
+            {
+              "ccd_active": false,
+              "relative_x": -0.382354736328125,
+              "state": [
+                49.6176452636719,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ],
+              "target_state": [
+                50.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ]
+            },
+            {
+              "ccd_active": false,
+              "relative_x": -0.533229827880859,
+              "state": [
+                49.4667701721191,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ],
+              "target_state": [
+                50.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                false
+              ]
+            }
+          ],
+          "tunneled": false,
+          "wall_thickness": 1.0
+        }
+      ],
+      "executed_script_sha256": "48e67189add130afb7a061dea240eba2b454bc184113fad350154019210bf004",
+      "runtime_error_lines": [],
+      "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_RESEARCH_JSON {\"case\":\"ccd\",\"displacement_per_step\":100.0,\"experiment\":\"RAPIER-RENAISSANCE-001\",\"failures\":[],\"godot\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"layer\":\"godot-addon-rid\",\"max_ccd_substeps\":2,\"parameters\":{\"case\":\"ccd\",\"ccd_mode\":2.0,\"dt\":0.0166666666666667,\"project_settings\":{\"physics/rapier/solver/max_ccd_substeps\":2.0},\"radius\":1.0,\"seed\":3721.0,\"speed\":6000.0,\"steps\":6.0,\"target_ccd_mode\":0.0,\"target_mass\":1000.0,\"target_mode\":\"kinematic\",\"wall_thickness\":1.0,\"wall_x\":50.0},\"projectile_ccd_mode\":1,\"schema_version\":1,\"step_us\":{\"count\":6,\"mean\":109.666666666667,\"median\":108.5,\"min\":40,\"p95\":185.75,\"p99\":191.55,\"percentile_method\":\"linear interpolation (n-1)*q\",\"worst\":193},\"target_ccd_mode\":0,\"thread_environment\":\"\",\"thread_name_counts\":{\"Godot_v4.7-stab\":13,\"WorkerThread 0\":1,\"WorkerThread 1\":1,\"WorkerThread 2\":1,\"WorkerThread 3\":1,\"WorkerThread 4\":1,\"WorkerThread 5\":1,\"WorkerThread 6\":1,\"WorkerThread 7\":1,\"WorkerThread 8\":1},\"thread_override_supported\":false,\"trace\":[{\"ccd_active\":true,\"relative_x\":-1.0,\"state\":[49.0,0.0,0.0,6000.0,0.0,0.0,false],\"target_state\":[50.0,0.0,0.0,0.0,0.0,0.0,false]},{\"ccd_active\":true,\"relative_x\":0.226810455322266,\"state\":[50.2268104553223,0.0,0.0,0.0,0.0,0.0,false],\"target_state\":[50.0,0.0,0.0,0.0,0.0,0.0,false]},{\"ccd_active\":false,\"relative_x\":-0.00629425048828125,\"state\":[49.9937057495117,0.0,0.0,0.0,0.0,0.0,false],\"target_state\":[50.0,0.0,0.0,0.0,0.0,0.0,false]},{\"ccd_active\":false,\"relative_x\":-0.207935333251953,\"state\":[49.792064666748,0.0,0.0,0.0,0.0,0.0,false],\"target_state\":[50.0,0.0,0.0,0.0,0.0,0.0,false]},{\"ccd_active\":false,\"relative_x\":-0.382354736328125,\"state\":[49.6176452636719,0.0,0.0,0.0,0.0,0.0,false],\"target_state\":[50.0,0.0,0.0,0.0,0.0,0.0,false]},{\"ccd_active\":false,\"relative_x\":-0.533229827880859,\"state\":[49.4667701721191,0.0,0.0,0.0,0.0,0.0,false],\"target_state\":[50.0,0.0,0.0,0.0,0.0,0.0,false]}],\"tunneled\":false,\"wall_thickness\":1.0}\n",
+      "stderr": "",
+      "command_template": [
+        "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "<isolated-project>",
+        "--script",
+        "res://lab.gd",
+        "--",
+        "<parameters.json>"
+      ]
+    }
+  ],
+  "custody": {
+    "after": {
+      "addon_library": {
+        "path": "/workspace/scratch/6a8f33b896e6/cybersand/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "size": 117275416,
+        "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      },
+      "godot": {
+        "path": "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "size": 144186224,
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+      },
+      "script": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/godot/lab.gd",
+        "size": 35952,
+        "sha256": "48e67189add130afb7a061dea240eba2b454bc184113fad350154019210bf004"
+      },
+      "runner": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/run_godot_lab.py",
+        "size": 9428,
+        "sha256": "e28e7a0ba2718e17fd182ffa2465f2a2a9755b9eb8495c731df9eaf8047b49d9"
+      }
+    },
+    "changed_inputs": [],
+    "executed_script_matches_initial": true,
+    "valid": true
+  }
+}

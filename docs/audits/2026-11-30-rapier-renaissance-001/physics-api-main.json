@@ -1,0 +1,1286 @@
+{
+  "schema": 1,
+  "kind": "lexical_source_inventory",
+  "ref": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "tree": "9a4b712956c51bed0d918cc4e8acac57206ab904",
+  "generated_utc": "2026-11-30T14:04:58.349648+00:00",
+  "files": [
+    {
+      "path": "godot/scripts/main.gd",
+      "sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+      "bytes": 440640
+    },
+    {
+      "path": "godot/scripts/physical_actor_arena.gd",
+      "sha256": "fe43a2ff3c161d2f345645c7d2a2ef4023ee1228764ead47a4c63fd8c1f12826",
+      "bytes": 27019
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "sha256": "694af757cc295e724d3d480f22444647f59a863ed06a1e568de1f4de2f912a16",
+      "bytes": 101471
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "sha256": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+      "bytes": 75987
+    },
+    {
+      "path": "godot/scripts/physics_characterisation.gd",
+      "sha256": "43eca3584031d6059872d2d4b5e0b6b48d35511d01658673b5c78468dc7a1783",
+      "bytes": 27853
+    },
+    {
+      "path": "godot/scripts/prepared_physical_session.gd",
+      "sha256": "450a8196b58a5af0149daf6f6e227d3f7c82ef1ded10351a5cfecfa87fc7a065",
+      "bytes": 7961
+    },
+    {
+      "path": "godot/scripts/prepared_reference_body_session.gd",
+      "sha256": "73992c1e6dc65252ba23398c3902ad077bc7f4efb4541ab07416115bddbe6f77",
+      "bytes": 2866
+    },
+    {
+      "path": "godot/scripts/prepared_trial_body_session.gd",
+      "sha256": "52918effaa521f13912fce3c193aeb6dbae740fa522b70893693bbd13409e494",
+      "bytes": 4926
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "sha256": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "bytes": 35512
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "sha256": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+      "bytes": 251326
+    },
+    {
+      "path": "godot/scripts/wave_flow_session.gd",
+      "sha256": "8ec41d437370a8f42753c17caf13925265c6ff26bf944c70aa43d9e62590372a",
+      "bytes": 9081
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "sha256": "c7435f4af9e5161e6aab337b1804e5fe2e39b974f2149b519778caaf6e311527",
+      "bytes": 4827
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "sha256": "e0774ce38a97eafff57723ece13f27d2abd8e551e5d22181058df9ff574f8ac6",
+      "bytes": 87081
+    },
+    {
+      "path": "godot/scripts/workbench_actor_manipulator.gd",
+      "sha256": "5955f1df055f27bea7e75b515126efda7ac3a90bda0cacff1367c56ace021222",
+      "bytes": 9919
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "sha256": "005cb66e6cea4337420e22453984c78ff32d75aa74ccf7722ae84e2fb0da04d8",
+      "bytes": 15490
+    },
+    {
+      "path": "godot/scripts/workbench_water_spray_panel.gd",
+      "sha256": "e47f1ddc48090fa08dc182c389dfb36d459eb15f6d9db4b6928e7efa06c91894",
+      "bytes": 60233
+    },
+    {
+      "path": "godot/scripts/worker_benchmark.gd",
+      "sha256": "9028c48f440f3ee436403fa4b65e209094514ecceb274c6a1cbc6d81b539f121",
+      "bytes": 14745
+    }
+  ],
+  "call_sites": [
+    {
+      "path": "godot/scripts/main.gd",
+      "line": 2198,
+      "function": "_ready",
+      "receiver": "&\"CyberNativeCellWorld\"",
+      "method": "gameplay_water_options"
+    },
+    {
+      "path": "godot/scripts/physical_actor_arena.gd",
+      "line": 298,
+      "function": "flight_contact_count",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_direct_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_arena.gd",
+      "line": 315,
+      "function": "apply_flight_disturbance",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_central_impulse"
+    },
+    {
+      "path": "godot/scripts/physical_actor_arena.gd",
+      "line": 316,
+      "function": "apply_flight_disturbance",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_torque_impulse"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 593,
+      "function": "_attach_joint_node",
+      "receiver": "PhysicsServer2D",
+      "method": "joint_set_param"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 644,
+      "function": "pick_part",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 839,
+      "function": "_advance_flight",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_constant_force"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 840,
+      "function": "_advance_flight",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_constant_torque"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 851,
+      "function": "complete_step",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_constant_force"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 852,
+      "function": "complete_step",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_constant_torque"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1358,
+      "function": "_static_hit",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_mode"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1444,
+      "function": "_apply_part_impulse",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_impulse"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1452,
+      "function": "_apply_angular_impulse",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_torque_impulse"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1460,
+      "function": "_react_support",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_mode"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1461,
+      "function": "_react_support",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1462,
+      "function": "_react_support",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_impulse"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1481,
+      "function": "_refresh_states",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1482,
+      "function": "_refresh_states",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1483,
+      "function": "_refresh_states",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1532,
+      "function": "_sense",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_direct_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1860,
+      "function": "release_usable",
+      "receiver": "PhysicsServer2D",
+      "method": "joint_clear"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1862,
+      "function": "release_usable",
+      "receiver": "PhysicsServer2D",
+      "method": "joint_clear"
+    },
+    {
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "line": 1864,
+      "function": "release_usable",
+      "receiver": "PhysicsServer2D",
+      "method": "joint_clear"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 266,
+      "function": "configure",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 273,
+      "function": "configure",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 658,
+      "function": "workbench_actor_state",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 659,
+      "function": "workbench_actor_state",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 660,
+      "function": "workbench_actor_state",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 779,
+      "function": "_retained_parts",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 781,
+      "function": "_retained_parts",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 782,
+      "function": "_retained_parts",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 798,
+      "function": "adopt_retained_motion",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/physical_actor_session.gd",
+      "line": 799,
+      "function": "adopt_retained_motion",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/physics_characterisation.gd",
+      "line": 222,
+      "function": "run_case",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_param"
+    },
+    {
+      "path": "godot/scripts/physics_characterisation.gd",
+      "line": 224,
+      "function": "run_case",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/physics_characterisation.gd",
+      "line": 404,
+      "function": "run_case",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/physics_characterisation.gd",
+      "line": 405,
+      "function": "run_case",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/prepared_physical_session.gd",
+      "line": 69,
+      "function": "_capture_frozen_pose",
+      "receiver": "PhysicsServer2D",
+      "method": "space_set_active"
+    },
+    {
+      "path": "godot/scripts/prepared_reference_body_session.gd",
+      "line": 39,
+      "function": "prepare_reference",
+      "receiver": "PhysicsServer2D",
+      "method": "space_set_active"
+    },
+    {
+      "path": "godot/scripts/prepared_trial_body_session.gd",
+      "line": 33,
+      "function": "prepare_trial",
+      "receiver": "PhysicsServer2D",
+      "method": "space_set_active"
+    },
+    {
+      "path": "godot/scripts/prepared_trial_body_session.gd",
+      "line": 51,
+      "function": "prepare_trial",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/prepared_trial_body_session.gd",
+      "line": 53,
+      "function": "prepare_trial",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/prepared_trial_body_session.gd",
+      "line": 55,
+      "function": "prepare_trial",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/prepared_trial_body_session.gd",
+      "line": 56,
+      "function": "prepare_trial",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/prepared_trial_body_session.gd",
+      "line": 67,
+      "function": "_capture_frozen_pose",
+      "receiver": "PhysicsServer2D",
+      "method": "space_set_active"
+    },
+    {
+      "path": "godot/scripts/prepared_trial_body_session.gd",
+      "line": 75,
+      "function": "pose_unchanged",
+      "receiver": "PhysicsServer2D",
+      "method": "space_is_active"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 124,
+      "function": "initialize",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_param"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 129,
+      "function": "initialize",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_param"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 134,
+      "function": "initialize",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_continuous_collision_detection_mode"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 147,
+      "function": "initialize",
+      "receiver": "PhysicsServer2D",
+      "method": "space_set_active"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 155,
+      "function": "shutdown",
+      "receiver": "PhysicsServer2D",
+      "method": "space_set_active"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 227,
+      "function": "apply_cellular_results",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 232,
+      "function": "apply_cellular_results",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 239,
+      "function": "apply_cellular_results",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 247,
+      "function": "apply_cellular_results",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 261,
+      "function": "apply_cellular_results",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_central_impulse"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 266,
+      "function": "apply_cellular_results",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 522,
+      "function": "_create_hard_surface_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_create"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 525,
+      "function": "_create_hard_surface_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_mode"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 526,
+      "function": "_create_hard_surface_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_param"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 531,
+      "function": "_create_hard_surface_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_param"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 536,
+      "function": "_create_hard_surface_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_collision_layer"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 537,
+      "function": "_create_hard_surface_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_collision_mask"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 538,
+      "function": "_create_hard_surface_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_space"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 591,
+      "function": "_replace_hard_surface_chunk_shapes",
+      "receiver": "PhysicsServer2D",
+      "method": "body_remove_shape"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 592,
+      "function": "_replace_hard_surface_chunk_shapes",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 607,
+      "function": "_replace_hard_surface_chunk_shapes",
+      "receiver": "PhysicsServer2D",
+      "method": "rectangle_shape_create"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 608,
+      "function": "_replace_hard_surface_chunk_shapes",
+      "receiver": "PhysicsServer2D",
+      "method": "shape_set_data"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 610,
+      "function": "_replace_hard_surface_chunk_shapes",
+      "receiver": "PhysicsServer2D",
+      "method": "body_add_shape"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 627,
+      "function": "_replace_hard_surface_colliders",
+      "receiver": "PhysicsServer2D",
+      "method": "rectangle_shape_create"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 628,
+      "function": "_replace_hard_surface_colliders",
+      "receiver": "PhysicsServer2D",
+      "method": "shape_set_data"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 635,
+      "function": "_replace_hard_surface_colliders",
+      "receiver": "PhysicsServer2D",
+      "method": "body_add_shape"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 704,
+      "function": "_destroy_hard_surface_collider",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 711,
+      "function": "_clear_full_hard_surface_shapes",
+      "receiver": "PhysicsServer2D",
+      "method": "body_clear_shapes"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 714,
+      "function": "_clear_full_hard_surface_shapes",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 722,
+      "function": "_destroy_chunk_hard_surface_colliders",
+      "receiver": "PhysicsServer2D",
+      "method": "body_clear_shapes"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 726,
+      "function": "_destroy_chunk_hard_surface_colliders",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 728,
+      "function": "_destroy_chunk_hard_surface_colliders",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 743,
+      "function": "step",
+      "receiver": "EXPECTED_SERVER_CLASS",
+      "method": "space_step"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 749,
+      "function": "step",
+      "receiver": "EXPECTED_SERVER_CLASS",
+      "method": "space_get_active_bodies"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 750,
+      "function": "step",
+      "receiver": "EXPECTED_SERVER_CLASS",
+      "method": "space_get_bodies_transform"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 765,
+      "function": "step",
+      "receiver": "EXPECTED_SERVER_CLASS",
+      "method": "space_flush_queries"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 797,
+      "function": "body_linear_velocity",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 852,
+      "function": "apply_horizontal_control",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_central_impulse"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 856,
+      "function": "apply_horizontal_control",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 870,
+      "function": "apply_trial_impulses",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_central_impulse"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 871,
+      "function": "apply_trial_impulses",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_torque_impulse"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 873,
+      "function": "apply_trial_impulses",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 886,
+      "function": "reset_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 891,
+      "function": "reset_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 896,
+      "function": "reset_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 901,
+      "function": "reset_body",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 960,
+      "function": "refresh_all_states",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 972,
+      "function": "refresh_dynamic_states",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 977,
+      "function": "refresh_dynamic_states",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "line": 983,
+      "function": "refresh_dynamic_states",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "line": 1439,
+      "function": "_create_world",
+      "receiver": "&\"CyberNativeCellWorld\"",
+      "method": "create_gameplay_world"
+    },
+    {
+      "path": "godot/scripts/wave_flow_session.gd",
+      "line": 134,
+      "function": "_build_actor",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/wave_flow_session.gd",
+      "line": 135,
+      "function": "_build_actor",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 16,
+      "function": "reported_logical_threads",
+      "receiver": "&\"CyberNativeCellWorld\"",
+      "method": "logical_processor_count"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 32,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "space_create"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 33,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "space_set_active"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 34,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "rectangle_shape_create"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 35,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "shape_set_data"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 36,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "rectangle_shape_create"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 37,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "shape_set_data"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 38,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "rectangle_shape_create"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 39,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "shape_set_data"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 40,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_create"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 41,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_mode"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 42,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_add_shape"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 43,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_add_shape"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 44,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_space"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 45,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_create"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 46,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_mode"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 47,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_add_shape"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 48,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_space"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 49,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_param"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 50,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 51,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 52,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 53,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_continuous_collision_detection_mode"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 54,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_central_impulse"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 55,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 59,
+      "function": "rapier_probe",
+      "receiver": "RAPIER_CLASS",
+      "method": "space_step"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 60,
+      "function": "rapier_probe",
+      "receiver": "RAPIER_CLASS",
+      "method": "space_get_active_bodies"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 64,
+      "function": "rapier_probe",
+      "receiver": "RAPIER_CLASS",
+      "method": "space_get_bodies_transform"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 69,
+      "function": "rapier_probe",
+      "receiver": "RAPIER_CLASS",
+      "method": "space_flush_queries"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 70,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 74,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 75,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 76,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 77,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 78,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/web_capabilities.gd",
+      "line": 79,
+      "function": "rapier_probe",
+      "receiver": "PhysicsServer2D",
+      "method": "free_rid"
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "line": 1058,
+      "function": "_activate_physics",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "line": 1059,
+      "function": "_activate_physics",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "line": 1060,
+      "function": "_activate_physics",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "line": 1360,
+      "function": "_metadata",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "line": 1361,
+      "function": "_metadata",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "line": 1362,
+      "function": "_metadata",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/web_demo_controller.gd",
+      "line": 1362,
+      "function": "_metadata",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_manipulator.gd",
+      "line": 107,
+      "function": "advance",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_manipulator.gd",
+      "line": 108,
+      "function": "advance",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_manipulator.gd",
+      "line": 109,
+      "function": "advance",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_manipulator.gd",
+      "line": 142,
+      "function": "advance",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/workbench_actor_manipulator.gd",
+      "line": 143,
+      "function": "advance",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_impulse"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 108,
+      "function": "equipment_parts",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_direct_state"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 129,
+      "function": "pack_sample",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_direct_state"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 136,
+      "function": "pack_sample",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_param"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 137,
+      "function": "pack_sample",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_param"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 138,
+      "function": "pack_sample",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_param"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 224,
+      "function": "apply_packet",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_direct_state"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 265,
+      "function": "_apply",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 267,
+      "function": "_apply",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 269,
+      "function": "_apply",
+      "receiver": "PhysicsServer2D",
+      "method": "body_get_state"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 272,
+      "function": "_apply",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 273,
+      "function": "_apply",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_central_impulse"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 274,
+      "function": "_apply",
+      "receiver": "PhysicsServer2D",
+      "method": "body_apply_torque_impulse"
+    },
+    {
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "line": 276,
+      "function": "_apply",
+      "receiver": "PhysicsServer2D",
+      "method": "body_set_state"
+    },
+    {
+      "path": "godot/scripts/workbench_water_spray_panel.gd",
+      "line": 530,
+      "function": "_select_wave_preset",
+      "receiver": "&\"CyberNativeCellWorld\"",
+      "method": "gameplay_water_options"
+    },
+    {
+      "path": "godot/scripts/worker_benchmark.gd",
+      "line": 28,
+      "function": "worker_resolution",
+      "receiver": "&\"CyberNativeCellWorld\"",
+      "method": "logical_processor_count"
+    },
+    {
+      "path": "godot/scripts/worker_benchmark.gd",
+      "line": 30,
+      "function": "worker_resolution",
+      "receiver": "&\"CyberNativeCellWorld\"",
+      "method": "auto_worker_threads"
+    }
+  ],
+  "method_call_sites": {
+    "&\"CyberNativeCellWorld\".auto_worker_threads": 1,
+    "&\"CyberNativeCellWorld\".create_gameplay_world": 1,
+    "&\"CyberNativeCellWorld\".gameplay_water_options": 2,
+    "&\"CyberNativeCellWorld\".logical_processor_count": 2,
+    "EXPECTED_SERVER_CLASS.space_flush_queries": 1,
+    "EXPECTED_SERVER_CLASS.space_get_active_bodies": 1,
+    "EXPECTED_SERVER_CLASS.space_get_bodies_transform": 1,
+    "EXPECTED_SERVER_CLASS.space_step": 1,
+    "PhysicsServer2D.body_add_shape": 5,
+    "PhysicsServer2D.body_apply_central_impulse": 6,
+    "PhysicsServer2D.body_apply_impulse": 3,
+    "PhysicsServer2D.body_apply_torque_impulse": 4,
+    "PhysicsServer2D.body_clear_shapes": 2,
+    "PhysicsServer2D.body_create": 3,
+    "PhysicsServer2D.body_get_direct_state": 5,
+    "PhysicsServer2D.body_get_mode": 2,
+    "PhysicsServer2D.body_get_param": 3,
+    "PhysicsServer2D.body_get_state": 31,
+    "PhysicsServer2D.body_remove_shape": 1,
+    "PhysicsServer2D.body_set_collision_layer": 1,
+    "PhysicsServer2D.body_set_collision_mask": 1,
+    "PhysicsServer2D.body_set_constant_force": 2,
+    "PhysicsServer2D.body_set_constant_torque": 2,
+    "PhysicsServer2D.body_set_continuous_collision_detection_mode": 2,
+    "PhysicsServer2D.body_set_mode": 3,
+    "PhysicsServer2D.body_set_param": 6,
+    "PhysicsServer2D.body_set_space": 3,
+    "PhysicsServer2D.body_set_state": 30,
+    "PhysicsServer2D.free_rid": 11,
+    "PhysicsServer2D.joint_clear": 3,
+    "PhysicsServer2D.joint_set_param": 1,
+    "PhysicsServer2D.rectangle_shape_create": 5,
+    "PhysicsServer2D.shape_set_data": 5,
+    "PhysicsServer2D.space_create": 1,
+    "PhysicsServer2D.space_is_active": 1,
+    "PhysicsServer2D.space_set_active": 7,
+    "RAPIER_CLASS.space_flush_queries": 1,
+    "RAPIER_CLASS.space_get_active_bodies": 1,
+    "RAPIER_CLASS.space_get_bodies_transform": 1,
+    "RAPIER_CLASS.space_step": 1
+  },
+  "limitations": [
+    "Static call sites are not runtime frequency, cost or reachability.",
+    "Regex inventory may include commented examples and omits dynamically named calls.",
+    "Only godot/scripts/*.gd production paths are scanned; native and upstream internals are separate.",
+    "A direct-state object exposes additional properties/methods beyond the listed server calls."
+  ]
+}

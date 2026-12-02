@@ -1,0 +1,14 @@
+{
+  "experiment": "independent-root-query-repetition",
+  "before": {
+    "tools/rapier_renaissance/experiments/run_godot_lab.py": "013e350b527a8df2a6affe47455a82beff00f356181707a4aeb54a42ea5edd58",
+    "tools/rapier_renaissance/experiments/godot/lab.gd": "dce146ee1b0f3bc28afee6673189703f986d552873489be66cd49e7dc387ff6c"
+  },
+  "after": {
+    "tools/rapier_renaissance/experiments/run_godot_lab.py": "013e350b527a8df2a6affe47455a82beff00f356181707a4aeb54a42ea5edd58",
+    "tools/rapier_renaissance/experiments/godot/lab.gd": "dce146ee1b0f3bc28afee6673189703f986d552873489be66cd49e7dc387ff6c"
+  },
+  "unchanged": true,
+  "observer": "principal investigator",
+  "scope": "same hosted Linux machine, independent process repetition; not independent hardware or Windows qualification"
+}

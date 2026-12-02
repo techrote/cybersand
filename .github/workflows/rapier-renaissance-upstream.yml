@@ -1,0 +1,80 @@
+name: Rapier Renaissance isolated addon source builds
+
+on:
+  push:
+    branches: [research/rapier-renaissance-001]
+    paths:
+      - 'tools/rapier_renaissance/upstream/build_addon_candidate.py'
+      - 'tools/rapier_renaissance/upstream/addon-build-definition*.json'
+      - 'tools/rapier_renaissance/upstream/patches/**'
+      - '.github/workflows/rapier-renaissance-upstream.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapier-renaissance-upstream-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  addon_source_build:
+    name: Isolated addon source build (${{ matrix.variant }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [placement, refresh]
+    steps:
+      - name: Check out research apparatus
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          fetch-depth: 1
+      - name: Check out exact modern addon source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: appsinacup/godot-rapier-physics
+          ref: 7bd25b62de20078419f059e6a157df5ded350902
+          path: build/upstream-addon
+          lfs: false
+          fetch-depth: 1
+      - name: Install exact research compiler
+        shell: bash
+        run: |
+          rustup toolchain install 1.98.0 --profile minimal
+          rustup override set 1.98.0
+          rustc -Vv
+          cargo -V
+      - name: Apply only the registered research patch
+        if: matrix.variant != 'stock'
+        shell: bash
+        run: |
+          if [ '${{ matrix.variant }}' = 'refresh' ]; then
+            RENAISSANCE_PATCH="$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removal-placement-and-refresh-excluded.patch"
+          elif [ '${{ matrix.variant }}' = 'placement' ]; then
+            RENAISSANCE_PATCH="$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removal-and-place-excluded-shape.patch"
+          else
+            RENAISSANCE_PATCH="$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removed-collider-lifetime.patch"
+          fi
+          git -C build/upstream-addon apply --check "$RENAISSANCE_PATCH"
+          git -C build/upstream-addon apply "$RENAISSANCE_PATCH"
+      - name: Build separate research artifact and provenance
+        shell: bash
+        run: |
+          RENAISSANCE_TOOLCHAIN_BIN=$(dirname "$(rustup which --toolchain 1.98.0 rustc)")
+          python tools/rapier_renaissance/upstream/build_addon_candidate.py \
+            --source build/upstream-addon \
+            --target build/upstream-target \
+            --output build/upstream-artifact \
+            --variant '${{ matrix.variant }}' \
+            --toolchain-bin "$RENAISSANCE_TOOLCHAIN_BIN"
+      - name: Retain build result and separate library
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-renaissance-addon-${{ matrix.variant }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/upstream-artifact/
+          if-no-files-found: error
+          retention-days: 90

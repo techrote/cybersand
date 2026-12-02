@@ -1,0 +1,22 @@
+{
+  "schema": "rapier-addon-research-build-definition/v1",
+  "source_sha": "7bd25b62de20078419f059e6a157df5ded350902",
+  "compiler": "1.98.0",
+  "features": [
+    "single-dim2",
+    "serde-serialize",
+    "parallel",
+    "api-4-7",
+    "register-docs"
+  ],
+  "patch": "tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removed-collider-lifetime.patch",
+  "patch_sha256": "b1fc58172ef49ff98512008a0b676a6aceaca1d7d97ec0c55fa44619ddacec3d",
+  "patched_file": "src/bodies/rapier_collision_object_impl.rs",
+  "patched_file_sha256": "39ca425ba1cae8f6ffe499a9c773804cc1475530019c45b901cd7da530fdf44d",
+  "qualification": "Draft/HOLD isolated source build; no production installation",
+  "official_differences": [
+    "Rust1.98.0 research compiler",
+    "api-4-7 pregenerated bindings instead of api-custom from Godot4.7",
+    "Host glibc instead of official zigbuild2.28 floor"
+  ]
+}

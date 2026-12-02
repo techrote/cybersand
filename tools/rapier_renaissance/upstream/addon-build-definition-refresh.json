@@ -1,0 +1,25 @@
+{
+  "schema": "rapier-addon-research-build-definition/v2",
+  "source_sha": "7bd25b62de20078419f059e6a157df5ded350902",
+  "compiler": "1.98.0",
+  "features": [
+    "single-dim2",
+    "serde-serialize",
+    "parallel",
+    "api-4-7",
+    "register-docs"
+  ],
+  "patch": "tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removal-placement-and-refresh-excluded.patch",
+  "patch_sha256": "1c58d46eb0c943d0120fcada67088ab715ada90b836481641d77a6a89f36ab0c",
+  "patched_file": "src/bodies/rapier_collision_object_impl.rs",
+  "patched_file_sha256": "9e561f23bbb8aa3f75841dc2a70621e1396cb476d58dc3dd058b960ee3ec4187",
+  "qualification": "Draft/HOLD isolated source build; no production installation",
+  "official_differences": [
+    "Rust1.98.0 research compiler",
+    "api-4-7 pregenerated bindings instead of api-custom from Godot4.7",
+    "Host glibc instead of official zigbuild2.28 floor"
+  ],
+  "variant": "refresh",
+  "registered_at_utc": "2026-11-30T15:51:29.588887+00:00",
+  "comparison": "Against placement variant: run the existing standalone collider recreation path after an in-place compound update, skipping compound members. This restores excluded geometry and index publication; it may recreate unaffected excluded collider handles and is not a selected performance design."
+}

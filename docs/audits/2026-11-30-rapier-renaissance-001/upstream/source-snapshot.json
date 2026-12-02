@@ -1,0 +1,263 @@
+{
+  "schema": "rapier-renaissance-upstream-source-snapshot/v1",
+  "captured_at_utc": "2026-11-30T13:58:09.144333+00:00",
+  "evidence_kind": "source-inspection",
+  "qualification": "Research / Draft / HOLD; no runtime qualification or production selection",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "repositories": {
+    "addon": {
+      "repository": "https://github.com/appsinacup/godot-rapier-physics",
+      "observed_default_head": "7bd25b62de20078419f059e6a157df5ded350902",
+      "refs": {
+        "v0.35.2": {
+          "sha": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+          "tree": "40db8bc1e0c0b04391c8458c518e6889713b851d",
+          "commit_timestamp": "2026-08-10T09:22:12+02:00",
+          "url": "https://github.com/appsinacup/godot-rapier-physics/tree/172c66f5a88bf1164c2b8cf2d775ed889edefd75"
+        },
+        "v0.36.1": {
+          "sha": "7bd25b62de20078419f059e6a157df5ded350902",
+          "tree": "f2a1539fde1cad4d6c4a10e10d05ed8c55c0e38d",
+          "commit_timestamp": "2026-11-20T08:44:36+01:00",
+          "url": "https://github.com/appsinacup/godot-rapier-physics/tree/7bd25b62de20078419f059e6a157df5ded350902"
+        }
+      }
+    },
+    "rapier": {
+      "repository": "https://github.com/dimforge/rapier",
+      "observed_default_head": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "refs": {
+        "v0.35.1": {
+          "sha": "3e12c2679cb1940a876bde93af9cec0cf2f57944",
+          "tree": "5b212f8554e27995309c171ac3de79dd654a3642",
+          "commit_timestamp": "2026-08-08T23:12:36+02:00",
+          "url": "https://github.com/dimforge/rapier/tree/3e12c2679cb1940a876bde93af9cec0cf2f57944"
+        },
+        "v0.36.1": {
+          "sha": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+          "tree": "0c7ffa5d210315480cad3ab652fdd399b81b662e",
+          "commit_timestamp": "2026-10-06T21:12:04+02:00",
+          "url": "https://github.com/dimforge/rapier/tree/3406750a38286a0d3c7d0f4be2f9d53153e81d90"
+        }
+      }
+    },
+    "parry": {
+      "repository": "https://github.com/dimforge/parry",
+      "observed_default_head": "b3c3584ce9be9bf6edb821fd7548b817087131ff",
+      "refs": {
+        "v0.30.2": {
+          "sha": "1be4b1a7cd0a090bd7efb1207b7bc0d453f4132e",
+          "tree": "76294fc9d71be7460fd4f9aa6f668c0ac769d34b",
+          "commit_timestamp": "2026-08-07T21:03:34+02:00",
+          "url": "https://github.com/dimforge/parry/tree/1be4b1a7cd0a090bd7efb1207b7bc0d453f4132e"
+        },
+        "v0.31.1": {
+          "sha": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "tree": "c008aa2f82fcc64b21a5b348ffa8f5e6b48f42c7",
+          "commit_timestamp": "2026-09-18T21:18:43+02:00",
+          "url": "https://github.com/dimforge/parry/tree/3383f51cbbe9af70565427e7a66c605e1557c1fc"
+        }
+      }
+    },
+    "salva": {
+      "repository": "https://github.com/dimforge/salva",
+      "observed_default_head": "34eda88e559248f21e4dbbb5894a7df997d16fb3",
+      "refs": {
+        "v0.10.0": {
+          "sha": "51c153e05974836eea17db445e30f1ff64bb5b32",
+          "tree": "da0727869ff9765f1d99fffbdd5f9543e6e196fd",
+          "commit_timestamp": "2026-08-08T23:37:57+02:00",
+          "url": "https://github.com/dimforge/salva/tree/51c153e05974836eea17db445e30f1ff64bb5b32"
+        },
+        "v0.11.0": {
+          "sha": "3a99a932ffee3db15de8f0b8d326fe295721fcaf",
+          "tree": "9d7dc4db7de050e105f1ff9dd7b91f7ec613a9b1",
+          "commit_timestamp": "2026-11-01T22:36:55+01:00",
+          "url": "https://github.com/dimforge/salva/tree/3a99a932ffee3db15de8f0b8d326fe295721fcaf"
+        }
+      }
+    },
+    "gdext": {
+      "repository": "https://github.com/godot-rust/gdext",
+      "observed_default_head": "a800399f6ae5017544a17bbb67e37c71168f404c",
+      "refs": {
+        "v0.5.5": {
+          "sha": "e7b3a4a7dc9678a5502dc8432c258c702ff89429",
+          "tree": "b5ef62086e7b29faa1af10495aa149717ab173ee",
+          "commit_timestamp": "2026-08-09T08:00:45Z",
+          "url": "https://github.com/godot-rust/gdext/tree/e7b3a4a7dc9678a5502dc8432c258c702ff89429"
+        }
+      }
+    },
+    "rayon": {
+      "repository": "https://github.com/rayon-rs/rayon",
+      "observed_default_head": "599425d4a4c64714632817f48496dbc53f656a90",
+      "refs": {
+        "v1.12.0": {
+          "sha": "c9ced185ae3508246a9eb70c8407a1199bb1b77f",
+          "tree": "c8a22330fb9412e6df621f8b05484cbe8538f8da",
+          "commit_timestamp": "tag v1.12.0\nTagger: Josh Stone <cuviper@gmail.com>\n\nchore: Release rayon version 1.12.0\n-----BEGIN PGP SIGNATURE-----\n\niHUEABYIAB0WIQRmHxW7Mr9kqDmthJJ4yJxeehuifwUCad2Q2gAKCRB4yJxeehui\nf8zKAQCuNQypV/elQoGR2jFQxeB4x0cOaGqCfPxs4WNqu0O82wD9GLw4uDjlVZmC\n93VGmrZd87DF0h5Dygy4Xk72mFIZ6As=\n=Q9QH\n-----END PGP SIGNATURE-----\n2026-04-14T00:52:24Z",
+          "url": "https://github.com/rayon-rs/rayon/tree/c9ced185ae3508246a9eb70c8407a1199bb1b77f"
+        }
+      }
+    },
+    "godot": {
+      "repository": "https://github.com/godotengine/godot",
+      "observed_default_head": "7c97c297793ce4711679491d34693a5719a79ebe",
+      "refs": {
+        "4.7-stable": {
+          "sha": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "tree": "a74f51b5f510fdacf72be7d8f8d598e7b7c192cd",
+          "commit_timestamp": "2026-06-17T13:46:02-05:00",
+          "url": "https://github.com/godotengine/godot/tree/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88"
+        }
+      }
+    }
+  },
+  "addon_distance": {
+    "baseline": "v0.35.2",
+    "candidate": "v0.36.1",
+    "commits": 33
+  },
+  "resolved_dependencies": {
+    "v0.35.2": [
+      {
+        "name": "glamx",
+        "version": "0.3.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "9847f980afb0628849bcd6a406cdffd29eb9d53fca83e1646005901a9acd4c5c"
+      },
+      {
+        "name": "godot",
+        "version": "0.5.5",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "e21dfe3a0c8c253cb293a4f915f2359fdb4cf45a4d0557cb1841ea99aae4edfb"
+      },
+      {
+        "name": "godot-core",
+        "version": "0.5.5",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "40ab630dbc7ce797f09eda29025ebadab1b700778c988ad19c47bddc51874a90"
+      },
+      {
+        "name": "godot-rapier",
+        "version": "0.35.2"
+      },
+      {
+        "name": "nalgebra",
+        "version": "0.35.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "adc43a60c217b0c6ff46e47f26911015ad8d2e5a8be1af668c67e370d99a4346"
+      },
+      {
+        "name": "parry2d",
+        "version": "0.30.2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "b7637d1087885e0bd9421938e79b66b4eb2e08afcb0c717a312ed917daefa528"
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.35.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065"
+      },
+      {
+        "name": "rayon",
+        "version": "1.12.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d"
+      },
+      {
+        "name": "rayon-core",
+        "version": "1.13.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
+      },
+      {
+        "name": "salva2d",
+        "version": "0.10.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "4192bc60c2e206b7514738fbfbddc2246113442327ffed375c6c1a08032943be"
+      }
+    ],
+    "v0.35.2_files": {
+      "Cargo.toml": {
+        "git_blob": "4d68067f41c4acdaa1c8e3df533a85e951621493"
+      },
+      "Cargo.lock": {
+        "git_blob": "c9167daa0752a1fd98b8bbbc64fcd351fa43e592"
+      }
+    },
+    "v0.36.1": [
+      {
+        "name": "glamx",
+        "version": "0.3.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "28d74079318e3a077bd3d15faa90fde24fa37bb9f157f92f853e6019a15fd413"
+      },
+      {
+        "name": "godot",
+        "version": "0.5.5",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "e21dfe3a0c8c253cb293a4f915f2359fdb4cf45a4d0557cb1841ea99aae4edfb"
+      },
+      {
+        "name": "godot-core",
+        "version": "0.5.5",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "40ab630dbc7ce797f09eda29025ebadab1b700778c988ad19c47bddc51874a90"
+      },
+      {
+        "name": "godot-rapier",
+        "version": "0.36.1"
+      },
+      {
+        "name": "nalgebra",
+        "version": "0.35.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "adc43a60c217b0c6ff46e47f26911015ad8d2e5a8be1af668c67e370d99a4346"
+      },
+      {
+        "name": "parry2d",
+        "version": "0.31.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "fe1ba500175e957aaa27ddc92290ec8ff503d73331365443660816d6302e2a31"
+      },
+      {
+        "name": "rapier2d",
+        "version": "0.36.1",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d"
+      },
+      {
+        "name": "rayon",
+        "version": "1.12.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d"
+      },
+      {
+        "name": "rayon-core",
+        "version": "1.13.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
+      },
+      {
+        "name": "salva2d",
+        "version": "0.11.0",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "550117e1edacde32accefc04d671aa0d85c7341b29bb92e821a7a9e27baa9c50"
+      }
+    ],
+    "v0.36.1_files": {
+      "Cargo.toml": {
+        "git_blob": "3c4c89b856d29434874eb2932306fd0e06335df3"
+      },
+      "Cargo.lock": {
+        "git_blob": "e8b6784a45aa6e2de36613532f8801b5c2340bc3"
+      }
+    }
+  }
+}

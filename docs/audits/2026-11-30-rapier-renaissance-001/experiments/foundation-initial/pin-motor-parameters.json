@@ -1,0 +1,9 @@
+{
+  "case": "pin_motor",
+  "mass": 1.0,
+  "target_velocity": 2.0,
+  "dt": 0.016666666666666666,
+  "steps": 360,
+  "reconfigure_step": 180,
+  "seed": 3721
+}

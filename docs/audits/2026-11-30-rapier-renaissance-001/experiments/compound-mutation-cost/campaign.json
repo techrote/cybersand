@@ -1,0 +1,975 @@
+{
+  "schema_version": 1,
+  "experiment": "RAPIER-RENAISSANCE-001",
+  "status": "Draft/HOLD",
+  "started_utc": "2026-11-30T14:58:41.889561+00:00",
+  "plan": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/plans/compound_mutation_cost.json",
+    "size": 4126,
+    "sha256": "de378bd70c5356c3a33a8df463ab80030982a53ec0534f95c83fbefcad0f10fb"
+  },
+  "variants": {
+    "path": "/workspace/scratch/848da4281c19/physics/variants.json",
+    "size": 1082,
+    "sha256": "f794dd03d401fa89c65aa40621c588b8400e2b5b05e7b30de89706d002476314"
+  },
+  "runner": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/run_campaign.py",
+    "size": 3821,
+    "sha256": "294103a590324f609de87124e457c64d7244fabc88d57f524543c6897df23149"
+  },
+  "repeats": 3,
+  "watchdog_seconds": 120.0,
+  "ordering": "Cases in registered order; arm order reversed on odd repetitions; no concurrent timed physics processes.",
+  "attempts": [
+    {
+      "id": "n64-identical-accepted-0352-patched-tauto-r0",
+      "case": "n64-identical",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-identical-accepted-0352-patched-tauto-r0.json",
+        "size": 37932,
+        "sha256": "146dc13df05b8dc37fca34df3f3ffe39592e9d3bcf31ed6e95f5e98719a4af1b"
+      }
+    },
+    {
+      "id": "n64-identical-stock-0361-editor-t1-r0",
+      "case": "n64-identical",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-identical-stock-0361-editor-t1-r0.json",
+        "size": 38049,
+        "sha256": "ef6ea3530163884f06ff4a7127d42fee23ba1606760b5274ab2000250fc4ddac"
+      }
+    },
+    {
+      "id": "n64-identical-stock-0361-editor-tauto-r0",
+      "case": "n64-identical",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-identical-stock-0361-editor-tauto-r0.json",
+        "size": 38486,
+        "sha256": "1aa9ceb8d43488ce189a9ae95b170966c385cf3273346dcab426d8172bc35227"
+      }
+    },
+    {
+      "id": "n64-identical-stock-0361-editor-tauto-r1",
+      "case": "n64-identical",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-identical-stock-0361-editor-tauto-r1.json",
+        "size": 38532,
+        "sha256": "066fc94cffd2ef9fec17c5a093a1c73922a1fa3e7b47bb13f392dfda44b33790"
+      }
+    },
+    {
+      "id": "n64-identical-stock-0361-editor-t1-r1",
+      "case": "n64-identical",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-identical-stock-0361-editor-t1-r1.json",
+        "size": 38083,
+        "sha256": "fc1d868e872e6bc8e25ee7de8e999747e34d39044bb955b5ef331d501e6ae9d8"
+      }
+    },
+    {
+      "id": "n64-identical-accepted-0352-patched-tauto-r1",
+      "case": "n64-identical",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-identical-accepted-0352-patched-tauto-r1.json",
+        "size": 37971,
+        "sha256": "5a8655ea9c1f7f6068884800ff4b977c58cc7a400b44bba81d2af6e76b15edf3"
+      }
+    },
+    {
+      "id": "n64-identical-accepted-0352-patched-tauto-r2",
+      "case": "n64-identical",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-identical-accepted-0352-patched-tauto-r2.json",
+        "size": 37922,
+        "sha256": "56c2e87f7318f61b7ad5c36eaab7f2abe43cfb1b58220cf10d21742576072958"
+      }
+    },
+    {
+      "id": "n64-identical-stock-0361-editor-t1-r2",
+      "case": "n64-identical",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-identical-stock-0361-editor-t1-r2.json",
+        "size": 38090,
+        "sha256": "672bc21126864d2903b4c5f06db95a87e10d3cf79de2f8d9bf64452134400d36"
+      }
+    },
+    {
+      "id": "n64-identical-stock-0361-editor-tauto-r2",
+      "case": "n64-identical",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-identical-stock-0361-editor-tauto-r2.json",
+        "size": 38504,
+        "sha256": "71684bc09ca967cf7293be07a0dc7d23b7166447db4c67dc635debf1d7cd3631"
+      }
+    },
+    {
+      "id": "n64-move_one-accepted-0352-patched-tauto-r0",
+      "case": "n64-move_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-move_one-accepted-0352-patched-tauto-r0.json",
+        "size": 37933,
+        "sha256": "37770f4780dfc976ce350c9955f6390921736b7157121b24eeb6c6de387a2ea5"
+      }
+    },
+    {
+      "id": "n64-move_one-stock-0361-editor-t1-r0",
+      "case": "n64-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-move_one-stock-0361-editor-t1-r0.json",
+        "size": 38016,
+        "sha256": "77735a8b7c94e73840e9e81a625c5338f7e0f9b3330fb3f240903eb838d9c144"
+      }
+    },
+    {
+      "id": "n64-move_one-stock-0361-editor-tauto-r0",
+      "case": "n64-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-move_one-stock-0361-editor-tauto-r0.json",
+        "size": 38446,
+        "sha256": "f071a1e172144c06cfae921099c334259a84d4d58f4a7833e2e4bb0628325743"
+      }
+    },
+    {
+      "id": "n64-move_one-stock-0361-editor-tauto-r1",
+      "case": "n64-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-move_one-stock-0361-editor-tauto-r1.json",
+        "size": 38500,
+        "sha256": "c58491a64d99cbdf175a743c76f6377471b79b0ce07819be0074df5224f0404d"
+      }
+    },
+    {
+      "id": "n64-move_one-stock-0361-editor-t1-r1",
+      "case": "n64-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-move_one-stock-0361-editor-t1-r1.json",
+        "size": 38082,
+        "sha256": "a35a05e02b6f966e45a9d328286a24612fad0b02131301bc4f2d891ef9e83f06"
+      }
+    },
+    {
+      "id": "n64-move_one-accepted-0352-patched-tauto-r1",
+      "case": "n64-move_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-move_one-accepted-0352-patched-tauto-r1.json",
+        "size": 37951,
+        "sha256": "ad5f55e3509480c0818f41dd91bf9d872c1fd8cc4f9235225c446380eb715212"
+      }
+    },
+    {
+      "id": "n64-move_one-accepted-0352-patched-tauto-r2",
+      "case": "n64-move_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-move_one-accepted-0352-patched-tauto-r2.json",
+        "size": 37998,
+        "sha256": "ecd4d3b4d4603c69f0f5d0117b2bd1a4637a93a4d411710d9a59f4e0eb789835"
+      }
+    },
+    {
+      "id": "n64-move_one-stock-0361-editor-t1-r2",
+      "case": "n64-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-move_one-stock-0361-editor-t1-r2.json",
+        "size": 38048,
+        "sha256": "8c8f7e80f286c1f5e57e461c96ef10b57447db9e6a7f22ae01d9830bbcd9f012"
+      }
+    },
+    {
+      "id": "n64-move_one-stock-0361-editor-tauto-r2",
+      "case": "n64-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-move_one-stock-0361-editor-tauto-r2.json",
+        "size": 38543,
+        "sha256": "3876eb249b248ba218945ecefd4893e505be07cfd1717ec17a6be0005a5584b3"
+      }
+    },
+    {
+      "id": "n64-replace_one-accepted-0352-patched-tauto-r0",
+      "case": "n64-replace_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-replace_one-accepted-0352-patched-tauto-r0.json",
+        "size": 38107,
+        "sha256": "36efa52a123b0427f7013a2a14eb6814ff631924bad6abb75f921ffe6c28d881"
+      }
+    },
+    {
+      "id": "n64-replace_one-stock-0361-editor-t1-r0",
+      "case": "n64-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-replace_one-stock-0361-editor-t1-r0.json",
+        "size": 38092,
+        "sha256": "79be580a9ed9802612e200189ad1e66cafb5ba3b80be8d7f4f9ccbe6a28790e4"
+      }
+    },
+    {
+      "id": "n64-replace_one-stock-0361-editor-tauto-r0",
+      "case": "n64-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-replace_one-stock-0361-editor-tauto-r0.json",
+        "size": 38512,
+        "sha256": "114cb57a6cf8a2e8fbd968ced8a8b621bca71ea0c49edf183706593cdd2e294f"
+      }
+    },
+    {
+      "id": "n64-replace_one-stock-0361-editor-tauto-r1",
+      "case": "n64-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-replace_one-stock-0361-editor-tauto-r1.json",
+        "size": 38547,
+        "sha256": "23a67aa748b760597c275947cc59fef962d725c6a3f1978032f8af02bb52b90b"
+      }
+    },
+    {
+      "id": "n64-replace_one-stock-0361-editor-t1-r1",
+      "case": "n64-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-replace_one-stock-0361-editor-t1-r1.json",
+        "size": 38083,
+        "sha256": "8f743e66f3637abec2504e57d13dc482b1ed81b54576edf6005d496faac695a6"
+      }
+    },
+    {
+      "id": "n64-replace_one-accepted-0352-patched-tauto-r1",
+      "case": "n64-replace_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-replace_one-accepted-0352-patched-tauto-r1.json",
+        "size": 38150,
+        "sha256": "c249a33bfd80f94eee1328381644cfe154db1bb37db971ae91d85e601823feb9"
+      }
+    },
+    {
+      "id": "n64-replace_one-accepted-0352-patched-tauto-r2",
+      "case": "n64-replace_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-replace_one-accepted-0352-patched-tauto-r2.json",
+        "size": 38069,
+        "sha256": "bdf1fe6ad1be9df62741ad025cc717b2896523656d6e0dfac3cb9f12b7b6ed3a"
+      }
+    },
+    {
+      "id": "n64-replace_one-stock-0361-editor-t1-r2",
+      "case": "n64-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-replace_one-stock-0361-editor-t1-r2.json",
+        "size": 38008,
+        "sha256": "db3a65989e08b89de5b26241706f26b6969604d8c64acd087d4fac1fcc7b0068"
+      }
+    },
+    {
+      "id": "n64-replace_one-stock-0361-editor-tauto-r2",
+      "case": "n64-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-replace_one-stock-0361-editor-tauto-r2.json",
+        "size": 38549,
+        "sha256": "270cfa54de52905b2b3e107ffbf85c438db908d70e453b3da0b35f3c54abe5a2"
+      }
+    },
+    {
+      "id": "n64-clear_rebuild-accepted-0352-patched-tauto-r0",
+      "case": "n64-clear_rebuild",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-clear_rebuild-accepted-0352-patched-tauto-r0.json",
+        "size": 37990,
+        "sha256": "760f020ac0109dcd279031aae8e7fbc194d87a554e0f5c17009c78aa7a59d66b"
+      }
+    },
+    {
+      "id": "n64-clear_rebuild-stock-0361-editor-t1-r0",
+      "case": "n64-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-clear_rebuild-stock-0361-editor-t1-r0.json",
+        "size": 84080,
+        "sha256": "3bc6b40e2503ec53d0ab27fc0e4aadcc3873302585bb0940a7edaa8e1f42bc95"
+      }
+    },
+    {
+      "id": "n64-clear_rebuild-stock-0361-editor-tauto-r0",
+      "case": "n64-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-clear_rebuild-stock-0361-editor-tauto-r0.json",
+        "size": 84553,
+        "sha256": "f1ca6cf5d84d30fb7c101070f2794a20edd53ae11d9e5a375a6184c537243ca0"
+      }
+    },
+    {
+      "id": "n64-clear_rebuild-stock-0361-editor-tauto-r1",
+      "case": "n64-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-clear_rebuild-stock-0361-editor-tauto-r1.json",
+        "size": 84537,
+        "sha256": "d819e037e5193fa9752b5e2c898d1bd1c447912fe13420099e2bdbd76c059d81"
+      }
+    },
+    {
+      "id": "n64-clear_rebuild-stock-0361-editor-t1-r1",
+      "case": "n64-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-clear_rebuild-stock-0361-editor-t1-r1.json",
+        "size": 84038,
+        "sha256": "710f28ff9cd2dd871dca449a648b51be05e9c2e31f4901d24d0ea83caf5b84bd"
+      }
+    },
+    {
+      "id": "n64-clear_rebuild-accepted-0352-patched-tauto-r1",
+      "case": "n64-clear_rebuild",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-clear_rebuild-accepted-0352-patched-tauto-r1.json",
+        "size": 38019,
+        "sha256": "0831f061a2d0c6072b1277aceddd7fec15af045b4d532ba8aefd32d1023cc381"
+      }
+    },
+    {
+      "id": "n64-clear_rebuild-accepted-0352-patched-tauto-r2",
+      "case": "n64-clear_rebuild",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-clear_rebuild-accepted-0352-patched-tauto-r2.json",
+        "size": 38041,
+        "sha256": "1a4cedd57a0bd9149d55b23249cbe01c42882f572fdf000c481d4990ad689981"
+      }
+    },
+    {
+      "id": "n64-clear_rebuild-stock-0361-editor-t1-r2",
+      "case": "n64-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-clear_rebuild-stock-0361-editor-t1-r2.json",
+        "size": 84044,
+        "sha256": "e353dc258d1b44876ea6505dbf9f3005c8f14f87ee9f6629d95572219d657d2f"
+      }
+    },
+    {
+      "id": "n64-clear_rebuild-stock-0361-editor-tauto-r2",
+      "case": "n64-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n64-clear_rebuild-stock-0361-editor-tauto-r2.json",
+        "size": 84533,
+        "sha256": "971fa926479e89c49607785759a83f3bddd09f199e7af942fc19abfc90aac0a6"
+      }
+    },
+    {
+      "id": "n256-identical-accepted-0352-patched-tauto-r0",
+      "case": "n256-identical",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-identical-accepted-0352-patched-tauto-r0.json",
+        "size": 38036,
+        "sha256": "13f4f41b0bd3ced7fbe814cd42890795a1cf964b909ad23934a6c77d388e3cc4"
+      }
+    },
+    {
+      "id": "n256-identical-stock-0361-editor-t1-r0",
+      "case": "n256-identical",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-identical-stock-0361-editor-t1-r0.json",
+        "size": 38172,
+        "sha256": "61d08c0876896380e47992a22ae9ed27662a55b86830674471ba091e71500159"
+      }
+    },
+    {
+      "id": "n256-identical-stock-0361-editor-tauto-r0",
+      "case": "n256-identical",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-identical-stock-0361-editor-tauto-r0.json",
+        "size": 38636,
+        "sha256": "0ebed3dc671f87b303d268e558008323117897e445e72043e3fc61f265710147"
+      }
+    },
+    {
+      "id": "n256-identical-stock-0361-editor-tauto-r1",
+      "case": "n256-identical",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-identical-stock-0361-editor-tauto-r1.json",
+        "size": 38619,
+        "sha256": "2ee10df4e0c36f0e099f896f9d20de7345fae9993f6a8e0c16b40a4783557edd"
+      }
+    },
+    {
+      "id": "n256-identical-stock-0361-editor-t1-r1",
+      "case": "n256-identical",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-identical-stock-0361-editor-t1-r1.json",
+        "size": 38190,
+        "sha256": "68b6a94cc77e36d66fbd138b3057810a3b03feaee9344519c411780318b0039c"
+      }
+    },
+    {
+      "id": "n256-identical-accepted-0352-patched-tauto-r1",
+      "case": "n256-identical",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-identical-accepted-0352-patched-tauto-r1.json",
+        "size": 38078,
+        "sha256": "39ee332c366296c0cb850c462ffc3594bcd2b51c83c107055a2ea0a46447e750"
+      }
+    },
+    {
+      "id": "n256-identical-accepted-0352-patched-tauto-r2",
+      "case": "n256-identical",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-identical-accepted-0352-patched-tauto-r2.json",
+        "size": 38121,
+        "sha256": "ec9f4ca8901056a33642cb03db65b70741776ddf65c86d2b5220a2f2201a1925"
+      }
+    },
+    {
+      "id": "n256-identical-stock-0361-editor-t1-r2",
+      "case": "n256-identical",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-identical-stock-0361-editor-t1-r2.json",
+        "size": 38151,
+        "sha256": "6646e1af2b0921adb4fc84eef051dd860675a6e211b2c7889848a6d03fa6de60"
+      }
+    },
+    {
+      "id": "n256-identical-stock-0361-editor-tauto-r2",
+      "case": "n256-identical",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-identical-stock-0361-editor-tauto-r2.json",
+        "size": 38627,
+        "sha256": "fe983c3781e2fbd4b1d0aa7efe53d6310f7dccb52b4005c30c307d99523ee596"
+      }
+    },
+    {
+      "id": "n256-move_one-accepted-0352-patched-tauto-r0",
+      "case": "n256-move_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-move_one-accepted-0352-patched-tauto-r0.json",
+        "size": 38192,
+        "sha256": "02a4578ac90db5075dd557e1a2255d03e2d7905988f616d8e60ae52ee922ddbc"
+      }
+    },
+    {
+      "id": "n256-move_one-stock-0361-editor-t1-r0",
+      "case": "n256-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-move_one-stock-0361-editor-t1-r0.json",
+        "size": 38160,
+        "sha256": "c48a16880d5c76000d161fda180e8996d3c7213bf46a88efcfe8485daf1639e0"
+      }
+    },
+    {
+      "id": "n256-move_one-stock-0361-editor-tauto-r0",
+      "case": "n256-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-move_one-stock-0361-editor-tauto-r0.json",
+        "size": 38668,
+        "sha256": "4eca398210f7bd17380a732204e0e7a2b398404b1c6fc1ad4524d2c6a2c0ee7a"
+      }
+    },
+    {
+      "id": "n256-move_one-stock-0361-editor-tauto-r1",
+      "case": "n256-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-move_one-stock-0361-editor-tauto-r1.json",
+        "size": 38628,
+        "sha256": "665d9642c68bb8d61ebf15ffdc440a0db3150cb086d92b2a7b489f31187a0b04"
+      }
+    },
+    {
+      "id": "n256-move_one-stock-0361-editor-t1-r1",
+      "case": "n256-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-move_one-stock-0361-editor-t1-r1.json",
+        "size": 38127,
+        "sha256": "e34761653a0d0f3bd3293159d7cbd1b2cf556f68182d3212c4a18b8b504bf398"
+      }
+    },
+    {
+      "id": "n256-move_one-accepted-0352-patched-tauto-r1",
+      "case": "n256-move_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-move_one-accepted-0352-patched-tauto-r1.json",
+        "size": 38202,
+        "sha256": "875ebef659dfa82b172eca7d0d8953724e4bd75a92c0015cf209431c11478da2"
+      }
+    },
+    {
+      "id": "n256-move_one-accepted-0352-patched-tauto-r2",
+      "case": "n256-move_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-move_one-accepted-0352-patched-tauto-r2.json",
+        "size": 38238,
+        "sha256": "5db95f03735115b0a5fc7c89714065f62b88e2e145e26a9aebb984a43092c38d"
+      }
+    },
+    {
+      "id": "n256-move_one-stock-0361-editor-t1-r2",
+      "case": "n256-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-move_one-stock-0361-editor-t1-r2.json",
+        "size": 38176,
+        "sha256": "b3978fc172ec8b0dd42bc3787a2d77e032f44ec930aa4ff12422c03e72a54c42"
+      }
+    },
+    {
+      "id": "n256-move_one-stock-0361-editor-tauto-r2",
+      "case": "n256-move_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-move_one-stock-0361-editor-tauto-r2.json",
+        "size": 38673,
+        "sha256": "a847ece1e266a93aaa693850ed6b6fc8344b1efb85f75ca6639c4788790c0153"
+      }
+    },
+    {
+      "id": "n256-replace_one-accepted-0352-patched-tauto-r0",
+      "case": "n256-replace_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-replace_one-accepted-0352-patched-tauto-r0.json",
+        "size": 38284,
+        "sha256": "449e4dcf0d0ceb8c101202ee5aff4ad7bef329446cd53c12af25991861d2cca3"
+      }
+    },
+    {
+      "id": "n256-replace_one-stock-0361-editor-t1-r0",
+      "case": "n256-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-replace_one-stock-0361-editor-t1-r0.json",
+        "size": 38303,
+        "sha256": "f7db4fe17ab548be1b128658cbba10ec814ab9e1f393c319a7edf88c8ae3992c"
+      }
+    },
+    {
+      "id": "n256-replace_one-stock-0361-editor-tauto-r0",
+      "case": "n256-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-replace_one-stock-0361-editor-tauto-r0.json",
+        "size": 38755,
+        "sha256": "72b6a1855693a441aeb9e393fde0f2955ec084a7cda68fcc6ca6186e2e5f669f"
+      }
+    },
+    {
+      "id": "n256-replace_one-stock-0361-editor-tauto-r1",
+      "case": "n256-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-replace_one-stock-0361-editor-tauto-r1.json",
+        "size": 38755,
+        "sha256": "7390b28c4c6cd17925ace9f8f44beceeb273b4db046b18701b1f1b16c4053b9d"
+      }
+    },
+    {
+      "id": "n256-replace_one-stock-0361-editor-t1-r1",
+      "case": "n256-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-replace_one-stock-0361-editor-t1-r1.json",
+        "size": 38259,
+        "sha256": "6842d2fae72187ebd2e22a0f8dd4df8fafbaf861b2516208f3bf44d18ce6fca6"
+      }
+    },
+    {
+      "id": "n256-replace_one-accepted-0352-patched-tauto-r1",
+      "case": "n256-replace_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-replace_one-accepted-0352-patched-tauto-r1.json",
+        "size": 38313,
+        "sha256": "51b4ac9aa634e42facf1a3e861ac39d15e0adea6e1e3178f730b2846733e7065"
+      }
+    },
+    {
+      "id": "n256-replace_one-accepted-0352-patched-tauto-r2",
+      "case": "n256-replace_one",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-replace_one-accepted-0352-patched-tauto-r2.json",
+        "size": 38256,
+        "sha256": "fa93c2f8c3e8e50e71b9cf36b0f23a935ea492546bda30dd31f6ee1a4f087b68"
+      }
+    },
+    {
+      "id": "n256-replace_one-stock-0361-editor-t1-r2",
+      "case": "n256-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-replace_one-stock-0361-editor-t1-r2.json",
+        "size": 38292,
+        "sha256": "62b9d847ff35bf51b227778bca5b418a40b01caf7d90578f91924dc93071b806"
+      }
+    },
+    {
+      "id": "n256-replace_one-stock-0361-editor-tauto-r2",
+      "case": "n256-replace_one",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-replace_one-stock-0361-editor-tauto-r2.json",
+        "size": 38749,
+        "sha256": "55ff4c201fcfe16ad8ee0a95fd319196cc8a2184e2911de513b52c0e3f3282ef"
+      }
+    },
+    {
+      "id": "n256-clear_rebuild-accepted-0352-patched-tauto-r0",
+      "case": "n256-clear_rebuild",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-clear_rebuild-accepted-0352-patched-tauto-r0.json",
+        "size": 38204,
+        "sha256": "741663de29099d3f93184435c4a71c55e56d1d7d56bc538640b288cf0ff12446"
+      }
+    },
+    {
+      "id": "n256-clear_rebuild-stock-0361-editor-t1-r0",
+      "case": "n256-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-clear_rebuild-stock-0361-editor-t1-r0.json",
+        "size": 88149,
+        "sha256": "3974e5c861dbc3a94aa45fb2a9c20f38f9449a06db95ca94b40306d1b9bf33ce"
+      }
+    },
+    {
+      "id": "n256-clear_rebuild-stock-0361-editor-tauto-r0",
+      "case": "n256-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-clear_rebuild-stock-0361-editor-tauto-r0.json",
+        "size": 88600,
+        "sha256": "0cb170f58ea602804798020f59e7a265b22e5298b1523c5b03f7823bdb452ac5"
+      }
+    },
+    {
+      "id": "n256-clear_rebuild-stock-0361-editor-tauto-r1",
+      "case": "n256-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-clear_rebuild-stock-0361-editor-tauto-r1.json",
+        "size": 88658,
+        "sha256": "8b06428bf24111e8acd66248f69535f03a83aa7c926687b7634604865ac90f70"
+      }
+    },
+    {
+      "id": "n256-clear_rebuild-stock-0361-editor-t1-r1",
+      "case": "n256-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-clear_rebuild-stock-0361-editor-t1-r1.json",
+        "size": 88189,
+        "sha256": "9fba874b5640fca9c0876bc8b301607b200f5f1fa4713380a6be86c4e1c0bf1c"
+      }
+    },
+    {
+      "id": "n256-clear_rebuild-accepted-0352-patched-tauto-r1",
+      "case": "n256-clear_rebuild",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 1,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-clear_rebuild-accepted-0352-patched-tauto-r1.json",
+        "size": 38252,
+        "sha256": "5dc75efe1a86107245545281b087bff19ebf226b2c0e7b61a1b8118e4db62f0b"
+      }
+    },
+    {
+      "id": "n256-clear_rebuild-accepted-0352-patched-tauto-r2",
+      "case": "n256-clear_rebuild",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-clear_rebuild-accepted-0352-patched-tauto-r2.json",
+        "size": 38300,
+        "sha256": "d37ae150a508fe1bbb0e52445b765fbc5d37229773f6da9db6b609db4df13189"
+      }
+    },
+    {
+      "id": "n256-clear_rebuild-stock-0361-editor-t1-r2",
+      "case": "n256-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "1",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-clear_rebuild-stock-0361-editor-t1-r2.json",
+        "size": 88199,
+        "sha256": "617c5b5df5672df64d763087ce155b777c9750b2b45283e3ec1f704511d8b804"
+      }
+    },
+    {
+      "id": "n256-clear_rebuild-stock-0361-editor-tauto-r2",
+      "case": "n256-clear_rebuild",
+      "variant": "stock-0361-editor",
+      "threads": "auto",
+      "repeat": 2,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n256-clear_rebuild-stock-0361-editor-tauto-r2.json",
+        "size": 88608,
+        "sha256": "7c8bcf3b1335738b4143cec024ea2ed5b66acb8917d7e48f8936951533ffcdd7"
+      }
+    },
+    {
+      "id": "n1024-identical-accepted-0352-patched-tauto-r0",
+      "case": "n1024-identical",
+      "variant": "accepted-0352-patched",
+      "threads": "auto",
+      "repeat": 0,
+      "runner_exit": 0,
+      "receipt": {
+        "path": "/workspace/scratch/848da4281c19/cybersand/docs/audits/2026-11-30-rapier-renaissance-001/experiments/compound-mutation-cost/n1024-identical-accepted-0352-patched-tauto-r0.json",
+        "size": 38220,
+        "sha256": "0af3be45d3f8ffcf2380c1e47cc3fb3406b667299b9c9cef167443a174a5d903"
+      }
+    }
+  ]
+}
