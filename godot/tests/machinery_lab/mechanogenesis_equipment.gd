@@ -25,6 +25,7 @@ func _run() -> void:
 	_check(ClassDB.class_exists(&"CyberNativeCellWorld"), "source native World required")
 	if failures.is_empty():
 		await _power_case()
+		await _support_case()
 		await _hook_case()
 		await _grade_case()
 	var result: Dictionary = {"suite":"mechanogenesis-equipment-v1", "checks":checks,
@@ -172,6 +173,71 @@ func _hook_case() -> void:
 	_check(is_instance_valid(payload) and payload.mass==3.0,"hook: release preserves body and mass")
 	_check(int(equipment.refresh_observation().joint_count)==initial,"hook: overloaded joint retired")
 	rows.append({"case":"rated_hook","capacity":2.0,"rejected_mass":4.0,"attached_mass":1.0,"released_mass":3.0})
+	bridge.shutdown()
+	equipment.shutdown()
+	owner.free()
+	await process_frame
+
+func _kinetic_state(bodies: Array[RigidBody2D]) -> Vector3:
+	var kinetic: float = 0.0
+	var momentum := Vector2.ZERO
+	for body: RigidBody2D in bodies:
+		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+		if direct == null: continue
+		if float(direct.inverse_mass) > 0.0:
+			var mass: float = 1.0 / float(direct.inverse_mass)
+			var velocity: Vector2 = Equipment._velocity(body)
+			kinetic += 0.5 * mass * velocity.length_squared()
+			momentum += mass * velocity
+		if float(direct.inverse_inertia) > 0.0:
+			kinetic += 0.5 * Equipment._omega(body) * Equipment._omega(body) / float(direct.inverse_inertia)
+	return Vector3(kinetic, momentum.x, momentum.y)
+
+func _support_case() -> void:
+	var owner := Node2D.new()
+	root.add_child(owner)
+	var chassis: RigidBody2D = _body(owner, Vector2(120,180), Vector2(24,8), 8.0)
+	var equipment = Equipment.new()
+	owner.add_child(equipment)
+	var spec: Dictionary = Equipment.default_spec("none")
+	spec.outriggers = true
+	spec.gravity = 0.0
+	spec["max_support_power"] = 1.0
+	spec["max_support_force"] = 100.0
+	_check(equipment.configure(chassis,spec,owner.get_world_2d().space,1)==OK,"supports: physical feet admitted")
+	var bodies: Array[RigidBody2D] = [chassis]
+	bodies.append_array(equipment.bodies())
+	var sizes := PackedVector2Array([Vector2(24,8)])
+	sizes.append_array(equipment.body_sizes())
+	var bridge = Bridge.new()
+	_check(bridge.initialize(owner.get_world_2d().space,bodies,sizes)==OK,"supports: actual solver admitted")
+	bridge.step()
+	var bounded: bool = true
+	var limited: int = 0
+	var maximum_work: float = 0.0
+	var maximum_momentum_error: float = 0.0
+	var maximum_extension: float = 0.0
+	for tick: int in range(240):
+		var before: Vector3 = _kinetic_state(bodies)
+		equipment.advance({"outriggers":tick==0},DT)
+		var after: Vector3 = _kinetic_state(bodies)
+		var work: Dictionary = equipment.refresh_observation().support_work
+		bounded = bounded and equipment.fault.is_empty() and before.is_finite() and after.is_finite() \
+			and float(work.positive_work_bound)<=DT+0.00001 and after.x-before.x<=DT+0.001
+		maximum_work = maxf(maximum_work,after.x-before.x)
+		maximum_momentum_error = maxf(maximum_momentum_error,Vector2(after.y-before.y,after.z-before.z).length())
+		if bool(work.power_limited): limited += 1
+		for leg: Dictionary in equipment.refresh_observation().outriggers:
+			bounded = bounded and absf(float(leg.applied_force))<=100.0001
+		bridge.step()
+		for leg: Dictionary in equipment.refresh_observation().outriggers:
+			maximum_extension = maxf(maximum_extension,float(leg.extension))
+	_check(bounded,"supports: actual pre-solver kinetic work and force remain within rating")
+	_check(limited>0,"supports: finite hydraulic work limit engaged")
+	_check(maximum_momentum_error<0.001,"supports: reciprocal physical reactions conserve momentum")
+	_check(maximum_extension>2.0,"supports: low-power bounded feet actually extend")
+	rows.append({"case":"support_energy","steps":240,"limited_steps":limited,"maximum_work":maximum_work,
+		"budget":DT,"momentum_error":maximum_momentum_error,"maximum_extension":maximum_extension})
 	bridge.shutdown()
 	equipment.shutdown()
 	owner.free()

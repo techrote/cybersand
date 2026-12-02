@@ -83,6 +83,8 @@ the actual physical bucket/blade pose. `retirement_refusal` and `can_retire`
 refuse retirement with native cargo, a hooked independent payload, a live tether
 or an unfinished material transaction. The host additionally owns incoming
 attachment checks and retirement of the vehicle's released objects.
+Retirement reads the authoritative native cargo manifest and refuses an
+unavailable or contradictory count; a copied empty bucket alone is insufficient.
 
 Rotary motors retain finite torque and target-rate limits and add a finite
 aggregate positive-work budget. Optional equipment parameter
@@ -98,6 +100,22 @@ This bound covers rotary actuator work before the solver, not support/winch
 work, collision energy or numerical solver corrections. Telemetry distinguishes
 the positive-work bound, signed kinetic work, budget, scale, power limitation
 and sustained saturated low-speed target error.
+
+The same physical support feet have their own finite work envelope, sampled
+before rotary actuation. Optional `max_support_force` admits `(0, 100,000]`,
+`max_support_power` admits `(0, 10,000,000]`, and `support_speed` admits `(0, 32]`
+in the existing model units. Defaults preserve the initial Genesis force
+rating `max(100, 2 × chassis mass × gravity)` and 14-cell/second stroke rate;
+default power is four times that force times stroke rate times foot count.
+The force rating is fixed when equipment is configured, so adding cargo does
+not increase its installed hardware capacity. Both feet's linear and angular
+reactions are combined for the shared chassis before their positive kinetic
+work is bounded. Force, power, target travel and applied reactions remain
+separate observations. The limiter neither freezes the chassis nor supplies
+traction to an unloaded foot. The
+[matched support witness](../../godot/tests/machinery_lab/mechanogenesis_supports.gd)
+executes the complete original loaded-floor and support-removal cases using this
+equipment subtype through an explicit construction seam.
 
 The ordinary crane now admits a finite hook payload rating. Optional
 `hook_max_mass` lies in `(0, 256]` model mass units and defaults to 48. The actual

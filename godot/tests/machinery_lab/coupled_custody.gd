@@ -85,6 +85,7 @@ func _run() -> void:
 		_check(bool(runtime.equipment.refresh_observation().excavation.accounting_verified),"collection receipt audited before the next native and rigid step")
 		_check(_sand(runtime)+collected==initial_sand,"capture conserves complete native terrain plus cargo")
 		_check(int(runtime.equipment.refresh_observation().bucket_cells)==collected,"equipment receipt agrees with native custody")
+		_check(not runtime.equipment.can_retire(),"retirement refuses actual native cargo custody")
 		runtime.set_paused(true)
 		var saved: Dictionary = Persistence.save(runtime,"user://machinery-tests/coupled-custody.pxt")
 		var reopened: Dictionary = Persistence.restore(runtime,"user://machinery-tests/coupled-custody.pxt") if saved.get("ok",false) else {}
@@ -117,6 +118,7 @@ func _run() -> void:
 			_check(_native_cargo(runtime)==0,"every collected grain returns to the evolving native World")
 			_check(int(runtime.equipment.refresh_observation().bucket_cells)==0,"equipment retires every deposited cargo cell")
 			_check(is_zero_approx(float(runtime.equipment.refresh_observation().bucket_mass_estimate)),"deposited cargo no longer contributes bucket mass")
+			_check(runtime.equipment.can_retire(),"empty unhooked machine may retire after complete native deposition")
 			_check(_sand(runtime)==initial_sand,"complete collect/lift/unload conserves native Sand")
 			_check(int(runtime.world.get_tick_index())==runtime.tick,"native and mechanical clocks agree after continuation")
 			var custody: Dictionary = runtime.equipment.refresh_observation().excavation

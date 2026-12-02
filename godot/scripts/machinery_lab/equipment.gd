@@ -9,6 +9,10 @@ var _actuator_max_power: float = 1.0
 var _actuator_work: Dictionary = {}
 var _hook_max_mass: float = 48.0
 var _hook_reason: String = "not_attached"
+var _support_max_force: float = 100.0
+var _support_max_power: float = 100.0
+var _support_speed: float = 14.0
+var _support_work: Dictionary = {}
 
 func configure(chassis: RigidBody2D, specification: Dictionary,
 		space: RID = RID(), bucket_id: int = 1) -> Error:
@@ -17,6 +21,10 @@ func configure(chassis: RigidBody2D, specification: Dictionary,
 			or float(specification[key]) <= 0.0
 			or float(specification[key]) > (10000000.0 if key == "max_actuator_power" else 256.0)):
 			return ERR_INVALID_PARAMETER
+	for key: String in ["max_support_force", "max_support_power", "support_speed"]:
+		var upper: float = 10000000.0 if key == "max_support_power" else 100000.0 if key == "max_support_force" else 32.0
+		if specification.has(key) and (not _finite_number(specification[key])
+			or float(specification[key]) <= 0.0 or float(specification[key]) > upper): return ERR_INVALID_PARAMETER
 	var result: Error = super.configure(chassis, specification, space, bucket_id)
 	if result != OK: return result
 	# A finite transient reserve around rated target-speed work. This is model
@@ -24,6 +32,9 @@ func configure(chassis: RigidBody2D, specification: Dictionary,
 	_actuator_max_power = float(specification.get("max_actuator_power",
 		float(_spec.max_torque) * float(_spec.actuator_speed) * maxi(1, _rotary.size()) * 4.0))
 	_hook_max_mass = float(specification.get("hook_max_mass", 48.0))
+	_support_max_force = float(specification.get("max_support_force", maxf(100.0, chassis.mass * _gravity * 2.0)))
+	_support_speed = float(specification.get("support_speed", 14.0))
+	_support_max_power = float(specification.get("max_support_power", _support_max_force * _support_speed * maxi(1, _legs.size()) * 4.0))
 	return OK
 
 func bind_terrain(terrain: RefCounted) -> Error:
@@ -67,9 +78,16 @@ func operation_descriptor() -> Dictionary:
 		"secondary": "Deposit" if kind == "excavator" else "Release hook" if kind == "crane" else "Release tether",
 		"native_cargo": kind == "excavator", "grade": kind == "blade",
 		"focus": tool_focus_point(), "max_actuator_power": _actuator_max_power,
+		"max_support_force": _support_max_force, "max_support_power": _support_max_power,
 		"hook_max_mass": _hook_max_mass, "power_units": "model energy / second; not SI"}
 
 func retirement_refusal() -> String:
+	if excavation != null:
+		var native_cargo: Dictionary = excavation.manifest()
+		if not bool(native_cargo.get("ok", false)):
+			return "Native cargo custody is unavailable; this machine cannot retire."
+		if int(native_cargo.get("count", -1)) != _bucket_count:
+			return "Native cargo and equipment disagree; retain the machine for recovery."
 	if _bucket_count > 0 or _bucket_mass > 0.0:
 		return "Deposit every native cargo cell before retiring this machine."
 	if not _grapple.is_empty(): return "Release the independent payload before retiring this machine."
@@ -82,7 +100,7 @@ func can_retire() -> bool:
 	return retirement_refusal().is_empty()
 
 func _drive_legs(delta: float) -> void:
-	super._drive_legs(delta)
+	_drive_supports(delta)
 	# The inherited owner calls this after sampling all rotary demands and before
 	# applying them. Sample AFTER support reactions, combine shared-body impulses,
 	# then cap their aggregate positive work. There is no extra physics step.
@@ -124,6 +142,66 @@ func _drive_legs(delta: float) -> void:
 		"kinetic_work": signed_linear_work * scale + quadratic_work * scale * scale,
 		"energy_budget": energy_budget, "power_limited": scale < 1.0,
 		"scope": "rotary impulses before solver; support, winch and terrain work separate"}
+
+func _drive_supports(delta: float) -> void:
+	# Reuse the inherited guided feet and spring law, with authored finite force,
+	# stroke rate and positive-work limits. Geometry, collisions and the only
+	# solver owner are unchanged. A physical overload can stall this stroke.
+	var chassis_pose: Transform2D = _pose(_chassis)
+	var axis: Vector2 = chassis_pose.y.normalized()
+	var impulses: Dictionary = {}
+	for leg: Dictionary in _legs:
+		var foot: RigidBody2D = leg.body
+		var mount: Vector2 = chassis_pose * Vector2(leg.mount)
+		var position: Vector2 = _pose(foot).origin
+		var extension: float = (position - mount).dot(axis)
+		leg.target = move_toward(float(leg.target), 14.0 if _outriggers_deployed else 0.0, _support_speed * delta)
+		var reduced_mass: float = 1.0 / (1.0 / _chassis.mass + 1.0 / foot.mass)
+		var stiffness: float = minf(maxf(40.0, _chassis.mass * _gravity * 0.65), 0.35 * reduced_mass / (delta * delta))
+		var damping: float = 1.6 * sqrt(stiffness * reduced_mass)
+		var relative_speed: float = (_velocity_at(foot, position) - _velocity_at(_chassis, mount)).dot(axis)
+		var requested: float = stiffness * (float(leg.target) - extension) - damping * relative_speed
+		leg.extension = extension
+		leg.force = clampf(requested, -_support_max_force, _support_max_force)
+		leg["force_limited"] = absf(requested) > _support_max_force
+		var impulse: Vector2 = axis * float(leg.force) * delta
+		_accumulate_support_impulse(impulses, foot, impulse, 0.0)
+		_accumulate_support_impulse(impulses, _chassis, -impulse,
+			(mount - chassis_pose * _local_com(_chassis)).cross(-impulse))
+	var linear_positive: float = 0.0
+	var quadratic: float = 0.0
+	var signed_work: float = 0.0
+	for row: Dictionary in impulses.values():
+		var body: RigidBody2D = row.body
+		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+		if direct == null or not is_finite(float(direct.inverse_mass)) or not is_finite(float(direct.inverse_inertia)):
+			fault = "Support inertia observation unavailable."
+			return
+		var work: float = _velocity(body).dot(Vector2(row.linear)) + _omega(body) * float(row.angular)
+		signed_work += work
+		linear_positive += maxf(0.0, work)
+		quadratic += 0.5 * Vector2(row.linear).length_squared() * float(direct.inverse_mass) \
+			+ 0.5 * float(row.angular) * float(row.angular) * float(direct.inverse_inertia)
+	var budget: float = _support_max_power * delta
+	var scale: float = actuator_work_scale(linear_positive, quadratic, budget)
+	for leg: Dictionary in _legs:
+		leg.force = float(leg.force) * scale
+		var foot: RigidBody2D = leg.body
+		var mount: Vector2 = chassis_pose * Vector2(leg.mount)
+		var impulse: Vector2 = axis * float(leg.force) * delta
+		PhysicsServer2D.body_apply_central_impulse(foot.get_rid(), impulse)
+		PhysicsServer2D.body_apply_impulse(_chassis.get_rid(), -impulse, mount - chassis_pose.origin)
+	_support_work = {"max_force": _support_max_force, "max_power": _support_max_power, "speed": _support_speed,
+		"scale": scale, "energy_budget": budget, "power_limited": scale < 1.0,
+		"positive_work_bound": linear_positive * scale + quadratic * scale * scale,
+		"kinetic_work": signed_work * scale + quadratic * scale * scale,
+		"scope": "support impulses before rotary actuation and solver"}
+
+static func _accumulate_support_impulse(rows: Dictionary, body: RigidBody2D, linear: Vector2, angular: float) -> void:
+	var id: int = body.get_instance_id()
+	if not rows.has(id): rows[id] = {"body": body, "linear": Vector2.ZERO, "angular": 0.0}
+	rows[id].linear = Vector2(rows[id].linear) + linear
+	rows[id].angular = float(rows[id].angular) + angular
 
 static func actuator_work_scale(linear_positive: float, quadratic: float, budget: float) -> float:
 	if not is_finite(linear_positive) or not is_finite(quadratic) or not is_finite(budget) \
@@ -214,6 +292,7 @@ func refresh_observation() -> Dictionary:
 	result["grade_enabled"] = grade_enabled
 	result["excavation"] = excavation.telemetry() if excavation != null else {}
 	result["actuator_work"] = _actuator_work.duplicate(true)
+	result["support_work"] = _support_work.duplicate(true)
 	result["hook_rating"] = {"max_mass": _hook_max_mass, "reason": _hook_reason}
 	result["operation"] = operation_descriptor()
 	for index: int in range(_rotary.size()):
@@ -227,6 +306,9 @@ func export_state() -> Dictionary:
 	for point: Vector2 in _profile: points.append([point.x, point.y])
 	result["machinery_grade"] = {"schema": 1, "enabled": grade_enabled, "points": points}
 	result["machinery_drive"] = {"schema": 1, "max_actuator_power": _actuator_max_power, "hook_max_mass": _hook_max_mass}
+	result.machinery_drive["max_support_force"] = _support_max_force
+	result.machinery_drive["max_support_power"] = _support_max_power
+	result.machinery_drive["support_speed"] = _support_speed
 	return result
 
 func restore_state(state: Dictionary) -> Error:
@@ -238,6 +320,9 @@ func restore_state(state: Dictionary) -> Error:
 			or not _finite_number(drive.get("max_actuator_power")) or not _finite_number(drive.get("hook_max_mass")) \
 			or not is_equal_approx(float(drive.max_actuator_power), _actuator_max_power) \
 			or not is_equal_approx(float(drive.hook_max_mass), _hook_max_mass): return ERR_INVALID_DATA
+		var supports: Dictionary = {"max_support_force": _support_max_force, "max_support_power": _support_max_power, "support_speed": _support_speed}
+		for key: String in supports:
+			if drive.has(key) and (not _finite_number(drive[key]) or not is_equal_approx(float(drive[key]), float(supports[key]))): return ERR_INVALID_DATA
 	var saved: Variant = state.get("machinery_grade")
 	if not saved is Dictionary or saved.get("schema") != 1 or not saved.get("enabled") is bool or not saved.get("points") is Array:
 		return ERR_INVALID_DATA
@@ -256,10 +341,12 @@ func restore_state(state: Dictionary) -> Error:
 	grade_enabled = saved.enabled
 	_material_batch.clear()
 	_actuator_work.clear()
+	_support_work.clear()
 	return OK
 
 func shutdown() -> void:
 	_material_batch.clear()
 	_actuator_work.clear()
+	_support_work.clear()
 	excavation = null
 	super.shutdown()

@@ -15,6 +15,9 @@ var rows: Array[Dictionary] = []
 func _initialize() -> void:
 	call_deferred("_run")
 
+func _create_equipment() -> Node2D:
+	return Equipment.new()
+
 
 func _check(value: bool, label: String) -> void:
 	checks += 1
@@ -65,7 +68,7 @@ func _case(deployed: bool, remove_support: bool = false) -> Dictionary:
 	owner.add_child(vehicle)
 	var definition: Dictionary = Definitions.entry("atlas","sampled")
 	_check(vehicle.configure(definition,Vector2(100.0,260.0),owner.get_world_2d().space)==OK,label+": actual vehicle admitted")
-	var equipment = Equipment.new()
+	var equipment = _create_equipment()
 	owner.add_child(equipment)
 	_check(equipment.configure(vehicle.chassis_body(),definition.equipment,owner.get_world_2d().space,1)==OK,label+": crane and feet admitted")
 	var hook: RigidBody2D = equipment.bodies()[equipment._bucket_index]
