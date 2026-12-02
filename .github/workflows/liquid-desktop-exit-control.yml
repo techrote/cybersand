@@ -1,0 +1,95 @@
+name: Liquid desktop exit lifetime A-B control
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/liquid-desktop-exit-control.yml'
+      - 'tools/ci/run_liquid_desktop_exit_control.py'
+      - 'godot/tests/test_liquid_desktop_default_host.gd'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  windows:
+    name: Windows exit control (${{ matrix.arm }})
+    runs-on: windows-2022
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        arm: [baseline, candidate]
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      CYBERSAND_CI_WATCHDOG_SCALE: '1'
+      BASE_SOURCE: 7b991938a2b66e3d82e062873eac654eada02282
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+    steps:
+      - name: Check out exact diagnostic candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          lfs: false
+      - name: Check out exact failed mainline source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7b991938a2b66e3d82e062873eac654eada02282
+          path: baseline
+          fetch-depth: 0
+          lfs: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Retrieve exact original Windows native candidate
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15551894243'
+          github-token: ${{ github.token }}
+          run-id: '46772438207'
+          merge-multiple: true
+          path: original-native
+      - name: Retrieve exact original Windows Rapier payload
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15552089072'
+          github-token: ${{ github.token }}
+          run-id: '46772438207'
+          merge-multiple: true
+          path: original-rapier
+      - name: Verify exact original producer identities and install
+        run: |
+          set -euo pipefail
+          python baseline/tools/ci/lfs_runtime_artifact.py install --root baseline \
+            --expected-source "$BASE_SOURCE" --run-id 46772438207 --attempt 1 \
+            --artifact original-rapier --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output evidence/acquisition/install.json
+          python baseline/tools/ci/native_candidate_identity.py original-native
+          cp original-native/cybersand_native.windows.x86_64.dll baseline/godot/addons/cybersand_native/bin/
+      - name: Download pinned official Windows Godot archive
+        timeout-minutes: 20
+        run: curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      - name: Execute all original assertions and require natural process exits
+        env:
+          ARM: ${{ matrix.arm }}
+        run: |
+          python candidate/tools/ci/run_liquid_desktop_exit_control.py \
+            --baseline baseline --candidate candidate --native-candidate original-native \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" --arm "$ARM" --output evidence/processes
+      - name: Retain every original process and diagnostic receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: liquid-desktop-exit-control-${{ matrix.arm }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
