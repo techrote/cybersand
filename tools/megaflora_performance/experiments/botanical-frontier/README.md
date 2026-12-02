@@ -1,4 +1,4 @@
-# Botanical no-op frontier experiment v2
+# Botanical no-op frontier experiment v3
 
 Research checkpoint based on exact `85fcad8363c90688d9049eb90000575bf8e6ecbc`
 (A5 plus B1). The ordinary build is unchanged unless every translation unit uses
@@ -51,3 +51,10 @@ separately. V2 removes unnecessary ordinary maintenance; early matched samples
 remain insufficient to declare all registered gates passing. Full independent
 source/worker/oracle/sanitizer qualification and matched ordinary-material tests
 are required before selection. Physical Windows owner acceptance remains open.
+
+V3 isolates attempted-write tracking in a Megaflora-only wrapper, leaving the
+generic material write path unchanged. Normal cache-on execution uses only the
+essential per-job publication boolean; CYBERSAND_BOTANICAL_NOOP_CENSUS separately
+enables hit/certification/invalidation counters. The same-job guard fails closed
+on pending effect overflow. V2 results remain attributed to v2; v3 requires fresh
+source-bound qualification and ordinary retention. The feature remains default off.

@@ -151,7 +151,7 @@ struct TickStats {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
     NativeWorkProfile native_work{};
 #endif
-#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
     std::uint64_t botanical_cache_hits = 0, botanical_cache_certifications = 0;
     std::uint64_t botanical_cache_invalidated_slots = 0;
 #endif
@@ -722,8 +722,10 @@ private:
 
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     bool botanical_cache_ever_populated_ = false;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
     std::uint64_t botanical_serial_cache_hits_ = 0, botanical_serial_cache_certifications_ = 0;
     std::uint64_t botanical_cache_invalidated_slots_ = 0;
+#endif
     void invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
                                     std::int64_t max_x, std::int64_t max_y) noexcept;
     [[nodiscard]] bool botanical_cache_clean(const Address& source, const JobEffects* effects) const noexcept;

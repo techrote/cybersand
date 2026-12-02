@@ -1,6 +1,16 @@
 // MEGAFLORA-002: local paid cellular morphogenesis with bounded development.
 case RuleKernel::Megaflora: {
     namespace mf = megaflora;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // Ordinary material writes do not participate in this certificate.
+    const auto write_botanical_cell = [&](std::int64_t wx, std::int64_t wy, Material product,
+        std::uint16_t a, std::uint8_t b, JobEffects* job) {
+        if (botanical_write_attempted != nullptr) *botanical_write_attempted = true;
+        return write_kernel_cell(wx, wy, product, a, b, job);
+    };
+#else
+    const auto& write_botanical_cell = write_kernel_cell;
+#endif
     CYBERSAND_BOTANICAL_COUNT(Visits,1);
     const auto& source_cell=cursor.chunk->cells[cursor.source.index];
     const auto bits = source_cell.state_b_value();
@@ -45,7 +55,7 @@ case RuleKernel::Megaflora: {
         if(!parent_masked&&!mf::is_flora(parent_material)) {
             CYBERSAND_BOTANICAL_COUNT(UnsupportedRetirements,1);
             const bool timber=tissue==mf::Role::Branch;
-            return write_kernel_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
+            return write_botanical_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
         }
         const bool hot=(contacts&mf::kContactHot)!=0U;
         const bool chemical=(contacts&mf::kContactChemical)!=0U;
@@ -54,7 +64,7 @@ case RuleKernel::Megaflora: {
             if(!(hot&&moist&&!chemical?temporal_lane_due(16U,212U):contact_chemistry_due)) {
                 keep_cell_active(x,y,effects); return false;
             }
-            return write_kernel_cell(x,y,chemical?Material::Dust:Material::Fire,chemical?0U:24U,0,effects);
+            return write_botanical_cell(x,y,chemical?Material::Dust:Material::Fire,chemical?0U:24U,0,effects);
         }
         CYBERSAND_BOTANICAL_COUNT(TerminalNoPlan,1);
         return false;
@@ -132,18 +142,18 @@ case RuleKernel::Megaflora: {
         const auto pm=ctx.at(mf::kDx[p],mf::kDy[p]).material;
         if(!parent_masked&&!mf::is_flora(pm)) {
             if(tissue==mf::Role::Root && anchored && energy>=8U)
-                return write_kernel_cell(x,y,material,static_cast<std::uint16_t>(energy-8U),
+                return write_botanical_cell(x,y,material,static_cast<std::uint16_t>(energy-8U),
                     mf::encode(mf::Role::Anchor,1,mf::phase(bits)),effects);
             CYBERSAND_BOTANICAL_COUNT(UnsupportedRetirements,1);
             const bool timber=tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Twig;
-            return write_kernel_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
+            return write_botanical_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
         }
     }
     if(hot||chemical) {
         if(!(hot&&moist&&!chemical?temporal_lane_due(16U,212U):contact_chemistry_due)) {
             keep_cell_active(x,y,effects); return false;
         }
-        return write_kernel_cell(x,y,chemical?Material::Dust:Material::Fire,chemical?0U:24U,0,effects);
+        return write_botanical_cell(x,y,chemical?Material::Dust:Material::Fire,chemical?0U:24U,0,effects);
     }
     // A masked parent suspends support/growth observation, but cannot shield an
     // exposed child from that child's own visible Fire or chemical contact.
@@ -156,7 +166,7 @@ case RuleKernel::Megaflora: {
     if(tissue==mf::Role::Anchor&&!(anchored||rooted||(aquatic&&moist))) {
         if(established) {
             CYBERSAND_BOTANICAL_COUNT(UnsupportedRetirements,1);
-            return write_kernel_cell(x,y,
+            return write_botanical_cell(x,y,
                 mf::is_woody(material)?Material::Wood:Material::Dust,
                 mf::is_woody(material)?255U:0U,0,effects);
         }
@@ -169,7 +179,7 @@ case RuleKernel::Megaflora: {
     // the only possible source write here; preserve it before resting.
     if(zero_credit_nonroot&&!resource_contact) {
         CYBERSAND_BOTANICAL_COUNT(ZeroCreditNoDonor,1);
-        return next_bits!=bits&&write_kernel_cell(x,y,material,raw_state,next_bits,effects);
+        return next_bits!=bits&&write_botanical_cell(x,y,material,raw_state,next_bits,effects);
     }
     // The establishment marker cannot alter a seed's morphology heading.
     ctx.state=tissue==mf::Role::Anchor?mf::encode(tissue,0,mf::phase(bits)):bits;
@@ -194,7 +204,7 @@ case RuleKernel::Megaflora: {
         }
         if(energy<=8U||!root_outlet) {
             CYBERSAND_BOTANICAL_COUNT(UnsupportedRetirements,1);
-            return write_kernel_cell(x,y,Material::Dust,0,0,effects);
+            return write_botanical_cell(x,y,Material::Dust,0,0,effects);
         }
     }
     bool changed=false;
@@ -205,21 +215,21 @@ case RuleKernel::Megaflora: {
         const auto m=donor.material;
         const auto donor_raw=mf::pack(donor.energy,donor.development);
         if(m==Material::NanoFeed) {
-            if(write_kernel_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
+            if(write_botanical_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
                 CYBERSAND_BOTANICAL_COUNT(NutrientUptakes,1);
                 CYBERSAND_BOTANICAL_COUNT(UptakeCredits,192U);
                 energy+=192U; changed=true; break;
             }
         } else if(m==Material::NutrientVein && donor_raw!=0U) {
             const auto amount=std::min<unsigned>(32U,donor_raw);
-            if(write_kernel_cell(tx,ty,m,static_cast<std::uint16_t>(donor_raw-amount),donor.state,effects)) {
+            if(write_botanical_cell(tx,ty,m,static_cast<std::uint16_t>(donor_raw-amount),donor.state,effects)) {
                 CYBERSAND_BOTANICAL_COUNT(NutrientUptakes,1);
                 CYBERSAND_BOTANICAL_COUNT(UptakeCredits,amount);
                 energy+=amount; changed=true; break;
             }
         } else if(fungus&&
                   (m==Material::Wood||m==Material::CharredTimber||m==Material::Driftwood)&&donor_raw!=255U) {
-            if(write_kernel_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
+            if(write_botanical_cell(tx,ty,Material::NanoWaste,0,0,effects)) {
                 CYBERSAND_BOTANICAL_COUNT(NutrientUptakes,1);
                 CYBERSAND_BOTANICAL_COUNT(UptakeCredits,48U);
                 energy+=48U; changed=true; break;
@@ -292,7 +302,7 @@ case RuleKernel::Megaflora: {
         const auto child=bud.species==Material::Empty?material:bud.species;
         if(!mf::is_flora(child)) continue;
         const auto bootstrap=bud.role==mf::Role::Root&&credit==0U?std::min<unsigned>(16U,energy-1U):0U;
-        if(write_kernel_cell(tx,ty,child,mf::pack(credit+bootstrap+carried,bud.development),
+        if(write_botanical_cell(tx,ty,child,mf::pack(credit+bootstrap+carried,bud.development),
             mf::encode(bud.role,mf::direction(-bud.dx,-bud.dy),bud.phase),effects)) {
             CYBERSAND_BOTANICAL_COUNT(GrowthWrites,1);
             energy-=1U+bootstrap; changed=true;
@@ -326,7 +336,7 @@ case RuleKernel::Megaflora: {
         // Refill an empty downstream packet, rather than parking 255 credits
         // in each blocked branch. Every refused credit stays with its donor.
         const auto amount=std::min({available-routed,16U,share,static_cast<unsigned>(bud.max_packet)});
-        if(amount!=0U&&write_kernel_cell(tx,ty,target.material,
+        if(amount!=0U&&write_botanical_cell(tx,ty,target.material,
             mf::pack(old+amount,target.development),target.state,effects)) {
             CYBERSAND_BOTANICAL_COUNT(RelayWrites,1);
             CYBERSAND_BOTANICAL_COUNT(RelayCredits,amount);
@@ -341,14 +351,14 @@ case RuleKernel::Megaflora: {
         if(mf::is_flora(pm)) {
             const auto old=parent_cell.energy;
             const auto amount=std::min<unsigned>(energy-8U,old<96U?96U-old:0U);
-            if(amount!=0U&&write_kernel_cell(px,py,pm,mf::pack(old+amount,parent_cell.development),parent_cell.state,effects)) {
+            if(amount!=0U&&write_botanical_cell(px,py,pm,mf::pack(old+amount,parent_cell.development),parent_cell.state,effects)) {
                 CYBERSAND_BOTANICAL_COUNT(RelayWrites,1);
                 CYBERSAND_BOTANICAL_COUNT(RelayCredits,amount);
                 energy-=amount; changed=true;
             }
         }
     }
-    if(energy!=mf::energy(source_cell.state_a_value())||next_bits!=bits) changed=write_kernel_cell(x,y,material,
+    if(energy!=mf::energy(source_cell.state_a_value())||next_bits!=bits) changed=write_botanical_cell(x,y,material,
         mf::pack(energy,development),next_bits,effects)||changed;
     CYBERSAND_BOTANICAL_COUNT(PlannedNoOpCalls,!changed);
     return changed;

@@ -343,6 +343,9 @@ struct World::KernelReadCursor {
 struct World::JobEffects {
     quantity_ledger_detail::JobDelta quantity{};
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    bool botanical_cache_created = false;
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
     std::uint64_t botanical_cache_hits = 0, botanical_cache_certifications = 0;
 #endif
     struct ChunkEffect {
@@ -480,6 +483,9 @@ struct World::JobEffects {
 
     void reset() noexcept {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        botanical_cache_created = false;
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
         botanical_cache_hits = botanical_cache_certifications = 0;
 #endif
         quantity = {};
@@ -3745,9 +3751,6 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 
     const auto write_kernel_cell = [&](std::int64_t wx, std::int64_t wy, Material product,
         std::uint16_t a, std::uint8_t b, JobEffects* job) {
-#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-        if (botanical_write_attempted != nullptr) *botanical_write_attempted = true;
-#endif
         return write_cell(wx, wy, product, a, b, job, false, false,
             {QuantityKind::KernelConversion, quantity_kernel_rule(kernel)});
     };
@@ -4501,7 +4504,9 @@ void World::invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
                     static_cast<std::size_t>(left);
                 const auto count = static_cast<std::size_t>(right - left + 1);
                 std::fill_n(chunk->botanical_noop.begin() + static_cast<std::ptrdiff_t>(begin), count, 0);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
                 botanical_cache_invalidated_slots_ += count;
+#endif
             }
         }
     }
@@ -4509,6 +4514,7 @@ void World::invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
 
 bool World::botanical_cache_clean(const Address& source, const JobEffects* effects) const noexcept {
     if (effects == nullptr) return true; // Serial writes invalidate immediately.
+    if (effects->overflow || effects->activity_overflow) return false;
     // Earlier writes in THIS job have not reached the coordinator. They must
     // veto a hit now, not only at the later phase barrier. Bounding boxes can
     // conservatively veto untouched cells; they cannot miss a recorded write.
@@ -4565,8 +4571,10 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
         if (update_rule_kernel(definition.kernel, material, x, y, effects, cursor, &attempted) ||
             attempted || !botanical_cacheable(cursor, material)) std::terminate();
 #endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
         if (effects != nullptr) ++effects->botanical_cache_hits;
         else ++botanical_serial_cache_hits_;
+#endif
         return false;
     }
     if (botanical) certificate = 0;
@@ -4580,11 +4588,17 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     if (botanical && !changed && !botanical_write_attempted && botanical_cacheable(cursor, material)) {
         certificate = 1;
-        if (effects != nullptr) ++effects->botanical_cache_certifications;
-        else {
-            ++botanical_serial_cache_certifications_;
+        if (effects != nullptr) {
+            effects->botanical_cache_created = true;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+            ++effects->botanical_cache_certifications;
+#endif
+        } else {
             botanical_cache_ever_populated_ = true;
             source_chunk->botanical_cache_populated = true;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+            ++botanical_serial_cache_certifications_;
+#endif
         }
     }
 #endif
@@ -4598,7 +4612,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
 }
 
 void World::begin_tick(TickStats& stats) {
-#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
     botanical_serial_cache_hits_ = botanical_serial_cache_certifications_ = 0;
     botanical_cache_invalidated_slots_ = 0;
 #endif
@@ -4650,7 +4664,9 @@ void World::begin_tick(TickStats& stats) {
             (void)coord;
             if (!chunk->botanical_cache_populated) continue;
             std::fill(chunk->botanical_noop.begin(), chunk->botanical_noop.end(), 0);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
             botanical_cache_invalidated_slots_ += chunk->botanical_noop.size();
+#endif
             chunk->botanical_cache_populated = false;
         }
     }
@@ -4785,7 +4801,7 @@ World::CoreRange World::clip_core_range(CoreRange block, std::optional<CoreRange
 }
 
 void World::finish_tick(TickStats& stats) {
-#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
     stats.botanical_cache_hits += botanical_serial_cache_hits_;
     stats.botanical_cache_certifications += botanical_serial_cache_certifications_;
     stats.botanical_cache_invalidated_slots = botanical_cache_invalidated_slots_;
@@ -5424,7 +5440,7 @@ TickStats World::tick_phased() {
         // Publish EVERY source chunk with newly created flags before any job's
         // invalidation. Workers own source bytes, never these shared summaries.
         for (const auto core_index : parallel_->phase_job_indices) {
-            if (parallel_->results[core_index].effects.botanical_cache_certifications == 0) continue;
+            if (!parallel_->results[core_index].effects.botanical_cache_created) continue;
             botanical_cache_ever_populated_ = true;
             const auto core_rect = scheduler_geometry_.core_rect(active_core_scratch_[core_index]);
             const auto first = address(core_rect.x, core_rect.y);
@@ -5439,7 +5455,7 @@ TickStats World::tick_phased() {
             const auto& result = parallel_->results[core_index];
             stats.visited_cells += result.stats.visited_cells;
             stats.moved_cells += result.stats.moved_cells;
-#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
             stats.botanical_cache_hits += result.effects.botanical_cache_hits;
             stats.botanical_cache_certifications += result.effects.botanical_cache_certifications;
 #endif
