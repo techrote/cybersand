@@ -62,6 +62,7 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 	var depot_x: int = mini(160,extent.x/5)
 	var depot_y: int = roundi(height_at(id,float(depot_x)/extent.x)*extent.y)
 	var spawn := Vector2(depot_x,depot_y-34)
+	if id=="quarry_works": spawn=Vector2(220,height_at(id,220.0/extent.x)*extent.y-48)
 	_rect(rows,extent,Rect2i(24,depot_y+3,mini(260,extent.x-40),8),58)
 	if id!="open_sandbox": _shed(rows,extent,Vector2i(34,depot_y))
 	var names: Array = REGIONS[id]
@@ -76,6 +77,7 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 		landmarks.insert(1,{"name":"Borrow pit","position":Vector2(bank_x,bank_y),"brief":"Lower the bucket into the bank. M collects; N deposits at the mouth.","region":0})
 		_bridge(rows,extent,int(extent.x*.46),roundi(height_at(id,.46)*extent.y)-42,mini(220,extent.x/16))
 		for u: float in [.29,.76]: _mound(rows,extent,int(extent.x*u),roundi(height_at(id,u)*extent.y),80,20,2)
+		if id=="quarry_works": landmarks.insert(2,{"name":"Working face","position":Vector2(655,height_at(id,655.0/extent.x)*extent.y),"brief":"Brake on approach. Deploy supports, lower the cutting mouth and collect native matter.","region":0})
 	elif id=="proving_ground":
 		for i: int in range(5): _rect(rows,extent,Rect2i(300+i*18,depot_y-3*(i+1),18,3*(i+1)),58)
 		_mound(rows,extent,extent.x*3/5,depot_y,84,15,2)

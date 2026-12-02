@@ -33,9 +33,14 @@ var _pause: Button
 var _follow: bool = true
 var _painting: bool = false
 var _equipment_mode: bool = false
+var _equipment_pose: String = ""
+var _pose_controls: Array[Button]=[]
+const EXCAVATOR_POSES: Dictionary={"carry":Vector3(-1.50,-.05,-1.20),"cut":Vector3(0,.90,-.80),"deep_cut":Vector3(-.10,1.30,-.45),"place":Vector3(-.50,.65,-.65)}
 var _focused: bool = true
 var _rearm: bool = true
 var _slow: bool = false
+var _precision_drive: bool = false
+var _precision_button: Button
 var _slow_credit: float = 0.0
 var _refresh_clock: float = 0.0
 var _zoom: int = 1
@@ -162,15 +167,23 @@ func _build_ui() -> void:
 		_message = "Click clear space to add "+_placing_vehicle+"; four-machine maximum. Esc cancels.")
 	_button(row,"Retire selected",_retire_vehicle)
 	_pause = _button(row,"Play · P",_toggle_pause)
-	_button(row,"Step · .",_single_step)
+	_advanced_controls.append(_button(row,"Step · .",_single_step))
 	_button(row,"Reset",_open)
-	_button(row,"Slow ¼",func() -> void: _slow = not _slow)
+	_advanced_controls.append(_button(row,"Slow ¼",func() -> void: _slow = not _slow))
+	_precision_button=_button(row,"Precision drive",func() -> void: _precision_drive=_precision_button.button_pressed)
+	_precision_button.toggle_mode=true
+	_precision_button.tooltip_text="Slower drive demand for positioning and loaded travel."
 	_button(row,"Save continuation",_save)
 	_button(row,"Reopen",_load)
-	_button(row,"Export log",_export)
+	_advanced_controls.append(_button(row,"Export log",_export))
 	var tools := HFlowContainer.new()
 	root.add_child(tools)
 	_button(tools,"Drive / equipment · Tab",_toggle_equipment)
+	_pose_controls.append(_button(tools,"Carry pose",func() -> void: _choose_equipment_pose("carry")))
+	_pose_controls.append(_button(tools,"Cut pose",func() -> void: _choose_equipment_pose("cut")))
+	_pose_controls.append(_button(tools,"Place pose",func() -> void: _choose_equipment_pose("place")))
+	_pose_controls.append(_button(tools,"Deep cut",func() -> void: _choose_equipment_pose("deep_cut")))
+	for button: Button in _pose_controls: button.tooltip_text="Moves finite actuator targets. Down brakes; O deploys supports. Manual equipment axes cancel the preset."
 	_camera_mode = _picker(tools,["Follow chassis","Frame equipment","Free inspection"])
 	_camera_mode.item_selected.connect(func(index: int) -> void: _follow = index!=2)
 	_button(tools,"Zoom −",func() -> void: _zoom = mini(3,_zoom+1))
@@ -264,6 +277,8 @@ func _build_ui() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _open(custom: bool = false) -> void:
+	_equipment_pose=""
+	_equipment_mode=false
 	_placing = ""
 	_placing_vehicle = ""
 	_experiment_tick = -1
@@ -298,6 +313,7 @@ func _sync_definition_controls() -> void:
 	_architecture.select(Definitions.ARCHITECTURES.find(str(definition.track_architecture)))
 
 func _select_fleet(index: int) -> void:
+	_equipment_pose=""
 	if runtime == null or not runtime.active() or not runtime.select_vehicle(index): return
 	_rearm = true
 	_equipment_mode = false
@@ -323,11 +339,13 @@ func _toggle_equipment() -> void:
 	runtime.clear_actions()
 
 func _save() -> void:
+	_equipment_pose=""
 	runtime.set_paused(true)
 	var result: Dictionary = Persistence.save(runtime)
 	_message = "Saved: "+str(result.get("path","")) if result.get("ok",false) else str(result.get("reason","Save failed."))
 
 func _load() -> void:
+	_equipment_pose=""
 	_experiment_tick = -1
 	_rearm = true
 	var result: Dictionary = Persistence.restore(runtime)
@@ -375,6 +393,31 @@ func _json_value(value: Variant) -> Variant:
 func _axis(negative: Key, positive: Key) -> float:
 	return float(Input.is_physical_key_pressed(positive))-float(Input.is_physical_key_pressed(negative))
 
+func _choose_equipment_pose(preset: String) -> void:
+	if not runtime.active() or preset not in EXCAVATOR_POSES or str(runtime.config.definition.equipment.get("kind","none"))!="excavator": return
+	_equipment_pose=preset
+	_equipment_mode=true
+	_rearm=true
+	runtime.clear_actions()
+	_message=preset.capitalize()+" command · finite actuators; Down brakes, O supports. Manual equipment axes cancel."
+
+func _pose_axis() -> Vector3:
+	if _equipment_pose.is_empty(): return Vector3.ZERO
+	var rows: Array=runtime.equipment.refresh_observation().get("actuators",[])
+	if rows.size()!=3:
+		_equipment_pose=""
+		return Vector3.ZERO
+	var target: Vector3=EXCAVATOR_POSES[_equipment_pose]
+	var rate: float=maxf(.001,float(runtime.config.definition.equipment.get("actuator_speed",1.2))*Runtime.DT)
+	var command:=Vector3.ZERO
+	var settled: bool=true
+	for index: int in range(3):
+		var difference: float=target[index]-float(rows[index].target)
+		command[index]=clampf(difference/rate,-.4,.4)
+		settled=settled and absf(difference)<.001
+	if settled: _equipment_pose=""
+	return command
+
 func _input_state() -> Dictionary:
 	if not _focused or _painting or (is_instance_valid(_definition_dialog) and _definition_dialog.visible): return {}
 	if get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit: return {}
@@ -384,7 +427,7 @@ func _input_state() -> Dictionary:
 	var drive: float = _axis(KEY_A,KEY_D)
 	if Input.is_physical_key_pressed(KEY_LEFT): drive = -1.0
 	if Input.is_physical_key_pressed(KEY_RIGHT): drive = 1.0
-	var action: Dictionary = {"drive":0.0 if _equipment_mode else drive,
+	var action: Dictionary = {"drive":0.0 if _equipment_mode else drive*(.25 if _precision_drive else 1.0),
 		"brake":Input.is_physical_key_pressed(KEY_DOWN) or (not _equipment_mode and Input.is_physical_key_pressed(KEY_S)),
 		"pump":Input.is_physical_key_pressed(KEY_CTRL),"unweight":Input.is_physical_key_pressed(KEY_SPACE),
 		"brace":Input.is_physical_key_pressed(KEY_SHIFT),"ballast":Input.is_physical_key_pressed(KEY_B),
@@ -399,8 +442,9 @@ func _input_state() -> Dictionary:
 	if content.has_point(mouse) and content.size.x > 0.0 and content.size.y > 0.0:
 		var target: Vector2 = Vector2(runtime.view.position)+(mouse-content.position)/content.size*Vector2(runtime.view.size)
 		action["aim"] = target-Vector2(runtime.observation().position)
-	if _equipment_mode:
-		action["equipment_axis"] = Vector3(_axis(KEY_S,KEY_W),_axis(KEY_A,KEY_D),_axis(KEY_Q,KEY_E))
+	var manual_axis:=Vector3(_axis(KEY_S,KEY_W),_axis(KEY_A,KEY_D),_axis(KEY_Q,KEY_E)) if _equipment_mode else Vector3.ZERO
+	if manual_axis.length_squared()>0.0: _equipment_pose=""
+	if _equipment_mode or not _equipment_pose.is_empty(): action["equipment_axis"]=manual_axis if manual_axis.length_squared()>0.0 else _pose_axis()
 	return action
 
 func _physics_process(_delta: float) -> void:
@@ -644,6 +688,7 @@ func _input(event: InputEvent) -> void:
 				runtime.equipment.recenter_grade()
 				_message = "Blade grade plane set from the current physical tool position."
 		KEY_ESCAPE:
+			_equipment_pose=""
 			_placing = ""
 			_placing_vehicle = ""
 			_experiment_tick = -1
@@ -654,6 +699,7 @@ func _input(event: InputEvent) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_equipment_pose=""
 		_focused = false
 		_rearm = true
 		_experiment_tick = -1
@@ -694,6 +740,7 @@ func _experiment_action() -> Dictionary:
 
 func _exit_tree() -> void:
 	_closed = true
+	if is_instance_valid(_canvas): _canvas.texture=null
 	if is_instance_valid(runtime): runtime.close()
 
 
@@ -890,7 +937,10 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	_hud.text = "%s  |  %s  |  %.1f cells/s  |  slip %.0f%%  |  support %d  |  %s · %d cargo cells  |  ballast %.1f  |  %s" % [
 		mode,str(runtime.config.definition.name),absf(float(vehicle_state.get("travel_speed",Vector2(state.velocity).length()))),100*float(vehicle_state.get("slip_ratio",0)),
 		int(vehicle_state.get("contact_count",0)),title,cargo,float(vehicle_state.get("ballast_mass",0)),winch]
+	for button: Button in _pose_controls: button.visible=str(equipment_state.get("kind","none"))=="excavator"
 	var details: Array[String] = []
+	if _precision_drive: details.append("Precision drive")
+	if not _equipment_pose.is_empty(): details.append(_equipment_pose.capitalize()+" target advancing")
 	var feet: Array=equipment_state.get("outriggers",[])
 	if not feet.is_empty():
 		var touching: int=0
@@ -927,6 +977,7 @@ func _show_help() -> void:
 		_help_dialog.min_size = Vector2i(800,650)
 		_help_dialog.dialog_text = """DRIVE AND SUSPENSION
 A / D or arrows   Reverse / forward         S / Down   Brake and hold
+Precision drive button   Quarter drive demand for careful positioning
 Ctrl   Pump suspension         Space   Unweight         Shift   Brace / hold
 Q / E   Trim suspension         R / T   Ride height         F   Kick
 G   Release a carried ballast body (when fitted)
@@ -935,14 +986,15 @@ Raycast manoeuvres use finite suspension forces. Airborne controls cannot create
 POWERED EQUIPMENT — Tab switches drive / equipment
 W / S   Boom or first axis       A / D   Stick or telescope       Q / E   Bucket
 Down   Brake and hold in either mode; S operates the boom in equipment mode
+Carry / Cut / Place buttons move finite targets. Manual equipment axes cancel them.
 M   Excavate / blade work / hook         N   Deposit cargo / release hook
 O   Outriggers         L   Set blade grade plane at its current position
 Captured matter remains native-owned and adds physical bucket mass.
 Stop and brace before lifting. Overloaded actuators and cables have finite capacity.
 
 ANCHOR AND RECOVERY
-Aim mouse + X   Terrain anchor         Aim + C   Winch to independent body
-V / Z   Retract / extend line         X or C again   Release line
+Aim mouse + X   Passive terrain anchor         Aim + C   Powered winch to terrain / body
+V / Z   Retract / extend powered winch         X or C again   Release line
 A cable is a bounded force interaction; the drawn line is its presentation.
 
 WORKSHOP AND CAMERA

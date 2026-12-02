@@ -22,12 +22,19 @@ The Expedition opens paused. Press **P** to run. **F1** opens the operator refer
 
 ## First environmental job
 
-1. Start the Expedition with the Excavator. Drive right with D toward the borrow bank; brake with S in drive mode or Down in either mode.
-2. Stop near the bank and press O to deploy the physical outriggers. Let the feet settle. An unbraced machine can pitch under a loaded boom.
-3. Press Tab for equipment control. W/S moves the boom, A/D the stick and Q/E the bucket. Select equipment camera framing and use mouse-wheel zoom.
-4. Lower the cutting mouth into loose matter. Hold M to collect. The HUD counts native cargo; the bucket acquires corresponding physical mass.
-5. Raise the load, stow supports before driving, and move to the receiving area. N deposits the carried cells at the mouth. A blocked destination can delay unloading; move into clear space.
-6. Pause and save. Reopen to inspect the altered terrain, cargo, equipment configuration and soil history. Reconstruction resumes paused.
+Use **Open Quarry Works.cmd**, or choose Quarry Works and Excavator, then Build selected world. The first job uses the upper borrow bank and the level receiving area west of it. The deeper quarry and its loaded climbs remain harder routes.
+
+1. Press **P**, hold **Down**, deploy **O** and choose **Carry pose**. Let the supported mechanism fold up, then press O again and wait for the feet to stow. Carry, Cut and Deep cut request finite actuator motion; they do not teleport equipment.
+2. Press **Tab** for drive mode. Drive right toward the Borrow pit marker. Use **Precision drive** for the last approach and stop at approximately **x340**, with the bank in reach. F3 exposes position if you want to reproduce the qualification route precisely.
+3. Hold **Down**, deploy **O**, and let both feet settle. Choose **Cut pose**, then hold **M** until the HUD reports a payload. The ordinary qualified route captured 48 actual native sand cells. Manual W/S, A/D and Q/E adjustment cancels a preset; Deep cut is intended for a lower working face.
+4. Release M and choose **Carry pose**. Keep braking and supporting the chassis until the load clears the bank. The demonstrated lift raised the cutting mouth about 67 cells while retaining all cargo.
+5. Stow the feet with O. Press Tab for drive, keep **Precision drive** on, and reverse with **A + Shift** to the open receiving area around **x130**. Shift braces the suspension during the slow loaded move. The demonstrated route transported the payload more than 210 cells. The depot wall farther left is an actual obstruction.
+6. Stop with Down, deploy O, and wait for support, then choose **Place pose** to move the mouth clear of the chassis. Hold **N** to deposit. The demonstration returned every captured cell to the terrain: 39,943 sand cells before and after the full job. A blocked mouth delays unloading; move the mechanism to clear space instead of expecting matter to disappear.
+7. Pause, choose **Save continuation**, then **Reopen**. The altered terrain, cargo custody, equipment configuration and soil history reconstruct paused. Live recovery tethers and hooks release during reconstruction.
+
+This procedure was exercised through the ordinary graphical Workshop's input/control paths, with actual native and Rapier steps. It does not substitute for physical owner evaluation of handling or GPU performance.
+
+For a Scout crossing the first loose Expedition bank, hold **Ctrl + D** on approach to crouch the real suspension, then release Ctrl once beyond the bank. Raising the ride height or driving without the manoeuvre can leave this lightweight chassis pitched against the face. The route remains a physical challenge.
 
 Actuator and support efforts are finite. Saturated equipment can stall; stability remains an operating constraint. The blade relocates admitted loose material and does not silently delete rock.
 
@@ -36,6 +43,7 @@ Actuator and support efforts are finite. Saturated equipment can stall; stabilit
 | Action | Control |
 | --- | --- |
 | Forward / reverse | D / A, or right / left arrows |
+| Low-speed positioning | Precision drive button, quarter drive demand |
 | Brake and hill hold | S in drive mode; down arrow in either mode |
 | Pump / Unweight | Ctrl / Space |
 | Brace | Shift |
@@ -45,12 +53,13 @@ Actuator and support efforts are finite. Saturated equipment can stall; stabilit
 | Release fitted ballast | G, when carried |
 | Drive / equipment mode | Tab |
 | Boom / stick / bucket | W/S, A/D, Q/E in equipment mode |
+| Excavator positioning | Carry pose / Cut pose / Place pose / Deep cut buttons; manual axes cancel |
 | Dig, blade work or hook | M |
 | Deposit cargo or release hook | N |
 | Deploy / stow outriggers | O |
 | Recenter blade grade plane | L |
-| Terrain anchor / object winch | Aim mouse + X / C |
-| Retract / extend tether | V / Z |
+| Passive terrain anchor / powered terrain-or-object winch | Aim mouse + X / C |
+| Retract / extend powered winch | V / Z |
 | Release active tether | Repeat X or C |
 | Pause / one coupled step | P / period |
 | Cancel placement and pause | Escape |
