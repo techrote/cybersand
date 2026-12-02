@@ -252,12 +252,19 @@ explicit global-unloaded witness and is a compatibility wrapper. Both entry
 points share the same native tick lease, so a caller cannot apply both during
 one turn.
 
-The private companion configuration hash now binds history capacity and
-algorithm version 2. Restore still requires the exact native physical-state
-hash and validates before publication. Older companion bytes with a different
-configuration/version refuse; this does not change the general CyberSand save
-format. Full native masks and activity are part of that World hash, so the
-application must admit the companion before a semantic occupancy reset.
+The private companion configuration hash now binds history capacity, binding
+mode and algorithm version 2. The retained laboratory default requires the live
+native physical-state hash. Mechanogenesis explicitly binds the canonical native
+physical-continuation bytes instead: both saving and restoration independently
+serialize the actual World and derive the fingerprint locally. Caller-supplied
+fingerprints cannot authorize restoration. This distinction is necessary because
+CYPS does not serialize transient mechanical occupancy, while the live physical
+hash includes it. The application validates the soil companion against the
+imported native continuation before rebuilding the semantic mechanical overlay.
+An altered native material/state/temperature tuple or a mismatched binding mode
+still refuses atomically. Exact soil companion bytes survive the valid native
+round-trip. Older companion bytes with another configuration/version refuse;
+this does not replace or change the general CyberSand save format.
 
 New native regression groups exercise a full 8192-column route and return,
 four-machine input reordering and tuple conservation, complete-batch admission,
@@ -269,6 +276,6 @@ History telemetry is incremental: each entry caches a derived digest and joins
 a constructor-reserved dirty roster when touched. The next diagnostic read hashes
 only those entries; a separate ordered roster digest retains the recovery-order
 witness. `history_hash_columns` reports actual refreshed entries. Checkpoint
-checksums still cover every serialized byte and the exact native physical-state
-hash. Local brush and implement invalidation probe only the edited x-columns,
+checksums still cover every serialized byte and the selected independently
+derived native binding. Local brush and implement invalidation probe only the edited x-columns,
 with the same 16-probe bound, instead of revisiting the entire explored road.

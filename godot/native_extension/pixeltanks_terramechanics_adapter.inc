@@ -19,6 +19,7 @@ bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, 
     // The same global budget serves 1..4 assemblies; sparse columns retain
     // history across the full finite landscape without region-edge loss.
     cfg.history_capacity = 16384;
+    cfg.bind_native_continuation = true;
     // Per-contact maxima; the fleet owner shares 24576 examinations / 48 moves.
     // Start near the actual probe so the search does not cross the hull.
     cfg.examination_budget = 4096;

@@ -143,10 +143,23 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
         hash_number(h, static_cast<std::uint64_t>(r.x)); hash_number(h, static_cast<std::uint64_t>(r.y));
         hash_number(h, static_cast<std::uint64_t>(r.width)); hash_number(h, static_cast<std::uint64_t>(r.height));
     }
+    hash_number(h,c.bind_native_continuation);
     for (auto v : {c.history_capacity, c.examination_budget, std::uint32_t{c.move_budget},
                   std::uint32_t{c.scan_up}, std::uint32_t{c.scan_down},
                   std::uint32_t{c.berm_margin}, std::uint32_t{c.lift_height}}) hash_number(h, v);
     return h;
+}
+std::uint64_t native_checkpoint_binding(const World& world, const LabConfig& config) {
+    if (!config.bind_native_continuation) return world.physical_state_hash();
+    // This fingerprint is derived from the real authoritative native World at
+    // the paused checkpoint boundary. No caller-supplied fingerprint or hidden
+    // Rapier cache can substitute for actual canonical continuation bytes.
+    const auto bytes=world.save_physical_state();
+    std::uint64_t hash=14695981039346656037ULL;
+    hash_number(hash,0x3253505943544dULL); // domain: TM-CYPS2
+    hash_number(hash,bytes.size());
+    for (const auto byte:bytes) hash_number(hash,byte,1);
+    return hash;
 }
 } // namespace
 
@@ -288,7 +301,7 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit) {
         sample.pressure_requests = credit / 256U;
         h->pressure_residual_q8 = static_cast<std::uint16_t>(credit % 256U);
         auto sh = evaluate_shear({c.normal_load, area, c.slip_q8, c.velocity_q8,
-                                 c.duration_q8, move_limit}, shear_law(p), h->shear);
+                                 c.duration_q8, static_cast<std::uint16_t>(move_limit)}, shear_law(p), h->shear);
         if (!sh.valid) { sample.blocked = true; continue; }
         sum_traction += sh.traction_proxy_q8; sum_capacity += sh.traction_limit_q8;
         sum_resistance += sh.resistance_proxy_q8;
@@ -517,7 +530,7 @@ std::vector<std::uint8_t> TerrainLab::save_state() const {
     std::vector<std::uint8_t> bytes;
     bytes.reserve(64 + history_count_ * 64);
     append(bytes, 0x31544d4c43595343ULL); // CSYCLMT1, private lab companion format
-    append(bytes, config_hash(config_)); append(bytes, world_.physical_state_hash());
+    append(bytes, config_hash(config_)); append(bytes, native_checkpoint_binding(world_,config_));
     append(bytes, sequence_); append(bytes, history_count_, 4); append(bytes, recovery_cursor_, 4);
     for (std::size_t i = 0; i < history_count_; ++i) {
         const auto index = active_[i]; const auto& e = histories_[index];
@@ -551,7 +564,8 @@ bool TerrainLab::restore_state(std::span<const std::uint8_t> bytes, std::string&
     Reader reader{bytes};
     if (reader.take() != 0x31544d4c43595343ULL) return refuse("Unknown laboratory checkpoint version");
     if (reader.take() != config_hash(config_)) return refuse("Prepared region or contact budgets differ");
-    if (reader.take() != world_.physical_state_hash()) return refuse("Checkpoint belongs to different World state");
+    if (reader.take() != native_checkpoint_binding(world_,config_))
+        return refuse("Checkpoint belongs to different World continuation");
     const auto sequence = reader.take(); const auto count = reader.take(4); const auto cursor = reader.take(4);
     if (count > histories_.size() || bytes.size() != 48 + count * record_size ||
         (count == 0 ? cursor != 0 : cursor >= count)) return refuse("Invalid history dimensions");

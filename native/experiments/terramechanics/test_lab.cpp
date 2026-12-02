@@ -1013,6 +1013,42 @@ void recovery_protects_loaded_sources_and_destinations() {
         "unloaded neighbor cannot slump into a loaded destination");
 }
 
+void canonical_continuation_preserves_soil_across_reconstructed_masks() {
+    terrain::LabConfig config;
+    config.bind_native_continuation=true;
+    const auto execution=world_config();
+    World original(execution);
+    seed_bed(original,config,Material::Sand,true);
+    auto lab=std::make_unique<terrain::TerrainLab>(original,config);
+    terrain::Contact c;
+    c.normal_load=8192; c.slip_q8=512;
+    for (unsigned i=0;i<8;++i) (void)lab->apply(c);
+    original.configure_transient_obstacles(config.world_bounds,false);
+    require(original.set_transient_obstacle(40,40,1),"actual native mechanical mask installed");
+    const auto native_bytes=original.save_physical_state();
+    const auto companion=lab->save_state();
+    const auto soil_hash=lab->state_hash();
+    auto restored=World::restore_physical_state(execution,native_bytes,true);
+    require(restored->save_physical_state()==native_bytes,"CYPS preserves its exact native continuation bytes");
+    require(restored->physical_state_hash()!=original.physical_state_hash(),
+        "live occupancy belongs to mechanical reconstruction, not serialized native state");
+    auto next=std::make_unique<terrain::TerrainLab>(*restored,config);
+    std::string error;
+    require(next->restore_state(companion,error),"canonical paired soil accepts independently derived native continuation");
+    require(next->state_hash()==soil_hash && next->save_state()==companion,
+        "exact original soil companion survives native mask reconstruction boundary");
+    const auto retained=next->state_hash();
+    require(restored->set_cell_state(120,100,Material::Sand,127,19),"legitimate native tuple transition");
+    require(!next->restore_state(companion,error) && next->state_hash()==retained,
+        "changed actual native tuple refuses old soil companion atomically");
+    require(error=="Checkpoint belongs to different World continuation", "refusal identifies exact native custody mismatch");
+    auto different=World::restore_physical_state(execution,native_bytes,true);
+    auto wrong_config=config;
+    wrong_config.bind_native_continuation=false;
+    auto wrong=std::make_unique<terrain::TerrainLab>(*different,wrong_config);
+    require(!wrong->restore_state(companion,error),"live-hash and canonical binding modes cannot be confused");
+}
+
 std::uint32_t failed_groups = 0;
 template <class Function>
 void group(std::string_view name, Function function) {
@@ -1049,11 +1085,12 @@ int main() {
         group("four-machine deterministic global-budget conservation", fleet_order_budget_and_payload);
         group("fleet whole-batch admission and overlap", fleet_rejects_before_work);
         group("localized recovery load and endpoint protection", recovery_protects_loaded_sources_and_destinations);
+        group("canonical native continuation with reconstructed occupancy", canonical_continuation_preserves_soil_across_reconstructed_masks);
         if (failed_groups != 0) {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 21 integration groups passed\n";
+        std::cout << "terramechanics native lab: 22 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

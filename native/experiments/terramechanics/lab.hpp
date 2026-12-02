@@ -22,6 +22,10 @@ struct LabConfig {
     RectI64 prepared_region{0, 0, 256, 160};
     // Fixed sparse capacity, allocated at construction; never grows/evicts.
     std::uint32_t history_capacity = 4096;
+    // The application reconstructs transient occupancy semantically; CYPS
+    // does not serialize that overlay. Laboratory default retains its stricter
+    // live-state binding, while the application binds actual CYPS bytes.
+    bool bind_native_continuation = false;
     std::uint32_t examination_budget = 32768;
     std::uint16_t move_budget = 64;
     std::uint8_t scan_up = 32;
