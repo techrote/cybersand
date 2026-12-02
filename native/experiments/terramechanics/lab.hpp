@@ -20,6 +20,8 @@ struct LabConfig {
     RectI64 world_bounds{0, 0, 256, 160};
     // Construct/reserve once, outside the contact path. No implicit expansion.
     RectI64 prepared_region{0, 0, 256, 160};
+    // Fixed sparse capacity, allocated at construction; never grows/evicts.
+    std::uint32_t history_capacity = 4096;
     std::uint32_t examination_budget = 32768;
     std::uint16_t move_budget = 64;
     std::uint8_t scan_up = 32;
@@ -55,7 +57,12 @@ struct Response {
     std::uint32_t move_count = 0;
 };
 
+struct StepBudget {
+    std::uint32_t examinations = 32768, moves = 64;
+};
+
 struct RecoveryReport {
+    std::uint32_t loaded_columns = 0;
     std::uint32_t columns_visited = 0, examined_cells = 0, moved_cells = 0;
     std::uint32_t removed_cells = 0, deposited_cells = 0, lost_cells = 0;
     std::uint64_t deferred_ticks = 0;
@@ -64,7 +71,7 @@ struct RecoveryReport {
 
 class TerrainLab {
 public:
-    static constexpr std::size_t kHistoryCapacity = 4096;
+    static constexpr std::size_t kHistoryCapacity = 16384;
     static constexpr std::size_t kHistoryProbeLimit = 16;
     explicit TerrainLab(World& world, LabConfig config = {});
     TerrainLab(const TerrainLab&) = delete;
@@ -72,10 +79,17 @@ public:
     TerrainLab(TerrainLab&&) = delete;
     TerrainLab& operator=(TerrainLab&&) = delete;
     [[nodiscard]] Response apply(const Contact& contact);
+    // A shared fleet transaction can give each contact a smaller fair quota.
+    // Zero moves permits observation only; no implicit work credit carries over.
+    [[nodiscard]] Response apply(const Contact& contact, StepBudget budget);
     // Explicit unloaded interval. Release the load before calling; this is not
     // an automatic native-tick hook and never runs on sleeping terrain alone.
     [[nodiscard]] RecoveryReport recover(std::uint32_t elapsed_ticks,
                                          std::uint32_t column_budget = 64);
+    // Footprints are protected both as sources and as destinations. Skipped
+    // loaded columns receive no unloaded-time credit. Cost stays roster-local.
+    [[nodiscard]] RecoveryReport recover_unloaded(std::uint32_t elapsed_ticks,
+        std::uint32_t column_budget, std::span<const RectI64> loaded, StepBudget budget);
     // Called by an external editor after replacing ground, even with the same
     // identity. Reset/clear of the World automatically invalidates the owner.
     void invalidate_history(RectI64 region);
@@ -100,8 +114,8 @@ private:
     World& world_;
     LabConfig config_;
     std::uint64_t world_identity_ = 0, sequence_ = 0;
-    std::array<History, kHistoryCapacity> histories_{};
-    std::array<std::uint16_t, kHistoryCapacity> active_{};
+    std::vector<History> histories_;
+    std::vector<std::uint16_t> active_;
     std::size_t history_count_ = 0, recovery_cursor_ = 0;
     [[nodiscard]] History* history(std::int64_t x, Response& result);
     [[nodiscard]] bool ready() const noexcept;

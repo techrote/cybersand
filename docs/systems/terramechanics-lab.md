@@ -210,3 +210,57 @@ reproducible commands, actual campaign outcomes and remaining delivery limits.
 Production integration, Godot presentation, vehicle feel, owner Windows testing,
 calibrated SI soil properties, hydraulic pore pressure, continuous swept contact
 and general implements remain outside this Research/Draft-HOLD result.
+
+## Mechanogenesis fleet and landscape integration — 2 December 2026
+
+**Current candidate implementation / Draft-HOLD:** the ordinary PixelTanks
+adapter can configure this same native terrain owner over the complete finite
+landscape, including 8192×1024 and 4096×2048. Preparation happens once; contact
+steps never copy or scan the whole World. The terrain owner retains a sparse
+roster of up to 16,384 column entries, allocated at construction, without road
+history eviction. The retained laboratory default remains 4,096 entries and its
+capacity-refusal control remains applicable. One surface band per x-column is
+still the declared interpretation; independently stacked soil decks require a
+successor spatial-key extension. This is full native residency plus local work,
+not a streaming/eviction claim.
+
+`fleet.hpp` admits at most four assembly identities and six paired stations per
+assembly. `mechanical_terramechanics_fleet_step` receives copied rows containing
+assembly ID, generation, then the original 13-value raycast observation. IDs and
+generations are positive bounded integers. It validates all pairs, projections,
+bounds and same-assembly overlap before mutating native state, then sorts by
+assembly/generation/station. Different assemblies can influence overlapping
+soil through that deterministic order. Their soil contributions are sequential
+bounded approximation, not a simultaneous continuum-pressure solve. No returned
+observation applies another rigid-body impulse.
+
+All machines share **24,576 location examinations and 48 material moves per
+native turn**. Per-contact fair quotas are further capped at 4,096 examinations
+and eight moves. Larger fleets reduce each contact's available work and expose
+incomplete/work-limited observations; they do not multiply the global budget or
+invent deferred work. Receipts retain assembly/generation/station, support,
+pressure, traction capacity, resistance, sinkage, compaction and exact aggregate
+removed/deposited/lost counts. The signed-Q8 projection and authored load scale
+8 remain unchanged; this is not an SI calibration.
+
+When tools are idle, recovery spends only the remainder of that same budget on
+at most 64 registered columns. Current native contact footprints protect both
+source columns and potential relocation endpoints. Loaded columns receive no
+unloaded-time credit while other soil can recover. An active tool conservatively
+defers recovery for that turn. The older 13-value single-machine API retains its
+explicit global-unloaded witness and is a compatibility wrapper. Both entry
+points share the same native tick lease, so a caller cannot apply both during
+one turn.
+
+The private companion configuration hash now binds history capacity and
+algorithm version 2. Restore still requires the exact native physical-state
+hash and validates before publication. Older companion bytes with a different
+configuration/version refuse; this does not change the general CyberSand save
+format. Full native masks and activity are part of that World hash, so the
+application must admit the companion before a semantic occupancy reset.
+
+New native regression groups exercise a full 8192-column route and return,
+four-machine input reordering and tuple conservation, complete-batch admission,
+overlap semantics and localized recovery endpoint protection. Component passes
+remain distinct from combined Godot, Windows package and owner physical evidence;
+the Mechanogenesis mission record owns those delivery outcomes.

@@ -1,5 +1,6 @@
 #include "lab.hpp"
 #include "track_contact_adapter.hpp"
+#include "fleet.hpp"
 
 #include <algorithm>
 #include <array>
@@ -783,14 +784,14 @@ void history_capacity_has_explicit_incomplete_metrics() {
         contact.left = x;
         const auto result = lab.apply(contact);
         check_receipt(result, config);
-        require(result.move_count == 0 && lab.history_count() <= terrain::TerrainLab::kHistoryCapacity,
+        require(result.move_count == 0 && lab.history_count() <= config.history_capacity,
                 "sparse history never grows beyond its fixed capacity");
         if (result.history_limited) {
             refused_history = true;
             require(!result.metrics_complete, "missing history cannot masquerade as complete zero-valued metrics");
         }
     }
-    require(refused_history && lab.history_count() == terrain::TerrainLab::kHistoryCapacity,
+    require(refused_history && lab.history_count() == config.history_capacity,
             "large-world route explicitly reaches finite history admission limit");
 }
 
@@ -871,6 +872,137 @@ void projected_contact_conservation() {
             "projected and direct contacts have identical final native geometry");
 }
 
+
+void landscape_history_crosses_every_chunk_boundary() {
+    terrain::LabConfig config;
+    config.world_bounds = {0,0,8192,128};
+    config.prepared_region = config.world_bounds;
+    config.history_capacity = 16384;
+    World world(world_config());
+    for (std::int64_t x=0;x<8192;++x) world.set(x,64,Material::Sand);
+    auto lab = std::make_unique<terrain::TerrainLab>(world,config);
+    const auto storage = lab->history_storage_bytes();
+    const auto chunks = world.chunk_count();
+    terrain::Contact c;
+    c.width=128; c.normal_load=1; c.velocity_q8=0;
+    for (std::int64_t x=0;x<8192;x+=128) {
+        c.left=x;
+        const auto q=lab->apply(c);
+        require(q.outcome==terrain::ContactOutcome::Applied && q.supported_columns==128 &&
+            !q.history_limited && q.metrics_complete,"full route crosses every former region/chunk boundary");
+        check_receipt(q,config);
+    }
+    require(lab->history_count()==8192 && lab->history_storage_bytes()==storage &&
+        world.chunk_count()==chunks,"complete expedition retains all visited columns without growth/eviction");
+    c.left=0;
+    const auto revisited=lab->apply(c);
+    require(!revisited.history_limited && lab->history_count()==8192,
+        "return to the beginning reuses retained terrain history");
+}
+
+std::array<terrain::FleetTrackRow,48> fleet_rows() {
+    std::array<terrain::FleetTrackRow,48> rows{};
+    std::size_t at=0;
+    for (unsigned a=0;a<4;++a) for (unsigned station=0;station<6;++station)
+        for (unsigned side=0;side<2;++side) {
+            terrain::TrackContactRow r;
+            r.station=station; r.side=side; r.contact=true; r.native_support=true;
+            r.x=40+a*48+station*6; r.y=64; r.tangent_x=1;
+            r.length=4; r.width=1; r.load=100; r.relative_speed=30; r.belt_speed=90;
+            rows[at++]={a+1,7,r};
+        }
+    return rows;
+}
+
+void fleet_order_budget_and_payload() {
+    terrain::LabConfig config;
+    config.examination_budget=4096; config.move_budget=8;
+    World a(world_config()), b(world_config());
+    seed_bed(a,config,Material::Sand,true); seed_bed(b,config,Material::Sand,true);
+    auto first=std::make_unique<terrain::TerrainLab>(a,config);
+    auto second=std::make_unique<terrain::TerrainLab>(b,config);
+    const auto before=census(a,config.prepared_region);
+    auto rows=fleet_rows(), shuffled=rows;
+    std::reverse(shuffled.begin(),shuffled.end());
+    const auto original=terrain::project_fleet_contacts(rows,config.prepared_region);
+    const auto reversed=terrain::project_fleet_contacts(shuffled,config.prepared_region);
+    require(original.status==terrain::FleetStatus::Ok && original.assembly_count==4 && original.count==24,
+        "four complete machine identities admitted");
+    require(reversed.status==terrain::FleetStatus::Ok,"reverse input order admitted");
+    std::uint64_t moves=0;
+    for (unsigned tick=0;tick<24;++tick) {
+        const auto p=terrain::apply_fleet(*first,original,true);
+        const auto q=terrain::apply_fleet(*second,reversed,true);
+        require(p.ok && q.ok && p.count==24 && p.examined_cells<=24576 && p.removed_cells<=48,
+            "all machines share one explicit work budget");
+        for (std::size_t i=0;i<p.count;++i) {
+            require(p.contacts[i].source.assembly==i/6+1 && p.contacts[i].source.generation==7 &&
+                p.contacts[i].source.station==i%6,"stable assembly/generation/station receipt identity");
+            require(p.contacts[i].examined_cells>0,"fair quota visits the last assembly as well as first");
+        }
+        require(p.examined_cells==q.examined_cells && p.removed_cells==q.removed_cells &&
+            first->state_hash()==second->state_hash(),"shuffled fleet has exact native history/work parity");
+        moves+=p.removed_cells;
+    }
+    require(moves>0 && census(a,config.prepared_region)==before && census(b,config.prepared_region)==before,
+        "fleet conserves all native material/state/temperature tuples");
+    require(positions(a,config.prepared_region)==positions(b,config.prepared_region),
+        "reordered fleet preserves exact final geometry");
+}
+
+void fleet_rejects_before_work() {
+    terrain::LabConfig config;
+    auto rows=fleet_rows();
+    rows[0].generation=9;
+    require(terrain::project_fleet_contacts(rows,config.prepared_region).status==terrain::FleetStatus::ProjectionRefused,
+        "split generation refuses unpaired old/new assembly rows");
+    rows=fleet_rows(); rows[0].assembly=0;
+    require(terrain::project_fleet_contacts(rows,config.prepared_region).status==terrain::FleetStatus::InvalidIdentity,
+        "anonymous machinery cannot enter native terrain transaction");
+    rows=fleet_rows(); rows[0].track.x=9000; rows[1].track.x=9000;
+    const auto outside=terrain::project_fleet_contacts(rows,config.prepared_region);
+    require(outside.status==terrain::FleetStatus::OutsideRegion && outside.count==0,
+        "invalid later footprint cannot partially publish a fleet batch");
+    rows=fleet_rows(); rows[2].track.x=rows[0].track.x; rows[3].track.x=rows[1].track.x;
+    require(terrain::project_fleet_contacts(rows,config.prepared_region).status==terrain::FleetStatus::OverlappingAssemblyStations,
+        "one assembly cannot duplicate its own load footprint");
+    rows=fleet_rows();
+    for (unsigned i=12;i<24;++i) rows[i].track.x-=48;
+    require(terrain::project_fleet_contacts(rows,config.prepared_region).status==terrain::FleetStatus::Ok,
+        "overlapping independent machine footprints retain ordered authoritative work");
+}
+
+void recovery_protects_loaded_sources_and_destinations() {
+    terrain::LabConfig config;
+    World world(world_config());
+    world.set(50,64,Material::Sand); world.set(100,64,Material::Sand);
+    auto lab=std::make_unique<terrain::TerrainLab>(world,config);
+    terrain::Contact c;
+    c.width=1; c.normal_load=1; c.velocity_q8=0;
+    c.left=50; require(lab->apply(c).supported_columns==1,"register loaded island");
+    c.left=100; require(lab->apply(c).supported_columns==1,"register unloaded island");
+    const auto before=census(world,config.prepared_region);
+    const std::array<RectI64,1> protected_region{{{49,32,3,80}}};
+    std::uint32_t skipped=0,moves=0;
+    for (unsigned i=0;i<4;++i) {
+        const auto q=lab->recover_unloaded(1,64,protected_region,{4096,8});
+        skipped+=q.loaded_columns; moves+=q.moved_cells;
+        require(q.examined_cells<=4096 && q.moved_cells<=8,"localized recovery respects shared remaining quota");
+    }
+    require(skipped>=4 && moves>0 && world.stored_material(50,64)==Material::Sand &&
+        world.stored_material(100,64)==Material::Empty,"unloaded soil recovers while loaded soil stays protected");
+    require(census(world,config.prepared_region)==before,"localized recovery conserves native tuples");
+
+    World edge(world_config());
+    edge.set(49,64,Material::Sand); edge.set(49,65,Material::Wall); edge.set(48,64,Material::Wall);
+    auto guarded=std::make_unique<terrain::TerrainLab>(edge,config);
+    c.left=49; require(guarded->apply(c).supported_columns==1,"register boundary island");
+    const std::array<RectI64,1> destination{{{50,0,1,160}}};
+    for (unsigned i=0;i<8;++i) (void)guarded->recover_unloaded(1,64,destination,{4096,8});
+    require(edge.stored_material(49,64)==Material::Sand && edge.stored_material(50,65)==Material::Empty,
+        "unloaded neighbor cannot slump into a loaded destination");
+}
+
 std::uint32_t failed_groups = 0;
 template <class Function>
 void group(std::string_view name, Function function) {
@@ -903,11 +1035,15 @@ int main() {
         group("finite sparse history capacity", history_capacity_has_explicit_incomplete_metrics);
         group("lower-edge recovery checkpoint", lower_edge_recovery_checkpoint);
         group("paired raycast footprint projection and native conservation", projected_contact_conservation);
+        group("full expedition sparse history continuity", landscape_history_crosses_every_chunk_boundary);
+        group("four-machine deterministic global-budget conservation", fleet_order_budget_and_payload);
+        group("fleet whole-batch admission and overlap", fleet_rejects_before_work);
+        group("localized recovery load and endpoint protection", recovery_protects_loaded_sources_and_destinations);
         if (failed_groups != 0) {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 17 integration groups passed\n";
+        std::cout << "terramechanics native lab: 21 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

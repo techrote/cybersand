@@ -9,14 +9,17 @@ bool CyberNativeCellWorld::terramechanics_ready() const noexcept {
 bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, Vector2i size) try {
     if (!mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
         terramechanics_ready() || size.x < 1 || size.y < 1 ||
-        static_cast<std::int64_t>(size.x) * size.y > 32768 ||
+        static_cast<std::int64_t>(size.x) * size.y > 8'388'608 ||
         !in_bounds(origin.x, origin.y) ||
         !in_bounds(static_cast<std::int64_t>(origin.x) + size.x - 1,
                    static_cast<std::int64_t>(origin.y) + size.y - 1)) return false;
     cybersand::terramechanics::LabConfig cfg;
     cfg.world_bounds = {0,0,extent_.x,extent_.y};
     cfg.prepared_region = {origin.x,origin.y,size.x,size.y};
-    // Six projected stations: at most 24576 examined cells and 48 moves.
+    // The same global budget serves 1..4 assemblies; sparse columns retain
+    // history across the full finite landscape without region-edge loss.
+    cfg.history_capacity = 16384;
+    // Per-contact maxima; the fleet owner shares 24576 examinations / 48 moves.
     // Start near the actual probe so the search does not cross the hull.
     cfg.examination_budget = 4096;
     cfg.move_budget = 8;
@@ -30,7 +33,29 @@ bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, 
 } catch (const std::exception&) { return false; }
 
 Dictionary CyberNativeCellWorld::mechanical_terramechanics_step(
-        const PackedFloat64Array& values, std::int64_t expected_tick, bool unloaded) try {
+        const PackedFloat64Array& values, std::int64_t expected_tick, bool unloaded) {
+    // Retained single-assembly wire contract. Its explicit global-unloaded
+    // witness keeps its historical meaning; the fleet entry permits local recovery.
+    Dictionary refused;
+    refused["ok"] = false;
+    refused["reason"] = "invalid_contact_rows";
+    constexpr std::int64_t stride=13;
+    if (values.size()%stride != 0 || values.size()>12*stride) return refused;
+    const auto count=values.size()/stride;
+    PackedFloat64Array fleet;
+    fleet.resize(count*15);
+    for (std::int64_t i=0;i<count;++i) {
+        if (unloaded && values[i*stride+2] == 1 && values[i*stride+3] == 1) {
+            refused["reason"] = "contradictory_unloaded_witness"; return refused;
+        }
+        fleet.set(i*15,1); fleet.set(i*15+1,1);
+        for (std::int64_t j=0;j<stride;++j) fleet.set(i*15+j+2,values[i*stride+j]);
+    }
+    return mechanical_terramechanics_fleet_step(fleet,expected_tick,unloaded);
+}
+
+Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
+        const PackedFloat64Array& values, std::int64_t expected_tick, bool tools_idle) try {
     namespace tm = cybersand::terramechanics;
     Dictionary result;
     result["ok"] = false;
@@ -40,116 +65,96 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_step(
     result["reason"] = "stale_or_wrong_tick";
     if (expected_tick < 0 || expected_tick <= terramechanics_last_tick_ ||
         static_cast<std::uint64_t>(expected_tick) != world_->completed_tick_index()) return result;
-    // station, side, contact, native support, dynamic support, x, y,
-    // tangent-x, length, width, half-load, relative speed, belt speed.
-    constexpr std::int64_t stride = 13;
+    // assembly, generation, then the unchanged 13-value contact projection row.
+    constexpr std::int64_t stride=15;
     result["reason"] = "invalid_contact_rows";
-    if (values.size() % stride != 0 || values.size() > 12 * stride) return result;
-    const auto count = static_cast<std::size_t>(values.size() / stride);
-    std::array<tm::TrackContactRow,12> rows{};
-    const auto* v = values.ptr();
-    bool soil_loaded = false;
+    if (values.size()%stride != 0 || values.size()>48*stride) return result;
+    const auto count=static_cast<std::size_t>(values.size()/stride);
+    std::array<tm::FleetTrackRow,48> rows{};
+    const auto* data=values.ptr();
     for (std::size_t i=0;i<count;++i) {
-        const auto* x = v + i*stride;
-        for (std::int64_t j=0;j<stride;++j) if (!std::isfinite(x[j])) return result;
-        if (x[0] < 0 || x[0] > 5 || x[0] != std::floor(x[0]) ||
-            (x[1] != 0 && x[1] != 1)) return result;
-        for (int j=2;j<=4;++j) if (x[j] != 0 && x[j] != 1) return result;
-        rows[i] = {static_cast<unsigned>(x[0]),static_cast<unsigned>(x[1]),
-            x[2]!=0,x[3]!=0,x[4]!=0,x[5],x[6],x[7],x[8],x[9],x[10],x[11],x[12]};
-        soil_loaded = soil_loaded || (rows[i].contact && rows[i].native_support);
+        const auto* v=data+i*stride;
+        for (std::int64_t j=0;j<stride;++j) if (!std::isfinite(v[j])) return result;
+        for (int j=0;j<2;++j)
+            if (v[j]<1 || v[j]>2147483647.0 || v[j]!=std::floor(v[j])) return result;
+        if (v[2]<0 || v[2]>5 || v[2]!=std::floor(v[2]) || (v[3]!=0 && v[3]!=1)) return result;
+        for (int j=4;j<=6;++j) if (v[j]!=0 && v[j]!=1) return result;
+        rows[i]={static_cast<std::uint32_t>(v[0]),static_cast<std::uint32_t>(v[1]),
+            {static_cast<unsigned>(v[2]),static_cast<unsigned>(v[3]),v[4]!=0,v[5]!=0,v[6]!=0,
+             v[7],v[8],v[9],v[10],v[11],v[12],v[13],v[14]}};
     }
-    constexpr double load_scale = 8.0; // authored, not SI calibration
-    const auto batch = tm::project_track_contacts(
-        std::span<const tm::TrackContactRow>{rows.data(),count},load_scale);
-    if (batch.status != tm::TrackContactStatus::Ok || batch.count > 6) {
-        result["reason"] = "projection_refused";
-        result["projection_status"] = static_cast<int>(batch.status);
+    constexpr double load_scale=8.0; // authored, not SI calibration
+    const auto batch=tm::project_fleet_contacts({rows.data(),count},
+        terramechanics_->config().prepared_region,load_scale);
+    if (batch.status!=tm::FleetStatus::Ok) {
+        result["reason"]=String(tm::fleet_status_name(batch.status));
+        result["projection_status"]=static_cast<int>(batch.projection_status);
         return result;
     }
-    if (unloaded && soil_loaded) {
-        result["reason"] = "contradictory_unloaded_witness"; return result;
-    }
-    const auto region = terramechanics_->config().prepared_region;
-    // Admit the entire batch before mutation. One history sample per column.
-    for (std::size_t i=0;i<batch.count;++i) {
-        const auto& c = batch.contacts[i];
-        const auto right = c.left + c.width;
-        if (c.left < region.x || right > region.x+region.width ||
-            c.surface_y < region.y || c.surface_y >= region.y+region.height) {
-            result["reason"] = "outside_prepared_region"; return result;
-        }
-        for (std::size_t j=0;j<i;++j) {
-            const auto& d = batch.contacts[j];
-            if (c.left < d.left+d.width && d.left < right) {
-                result["reason"] = "overlapping_station_columns"; return result;
-            }
-        }
-    }
-    terramechanics_last_tick_ = expected_tick;
-    std::uint32_t examined=0, removed=0, deposited=0, lost=0;
-    bool complete=true, work_limited=false, history_limited=false;
+    // All identities, pairs, dimensions and per-assembly overlap validate before
+    // any native material work. Cross-machine overlap executes in identity order.
+    terramechanics_last_tick_=expected_tick;
+    const auto receipt=tm::apply_fleet(*terramechanics_,batch,tools_idle);
+    if (receipt.removed_cells!=0) ++revision_;
     Array observations;
-    for (std::size_t i=0;i<batch.count;++i) {
-        const auto& c = batch.contacts[i];
-        const auto q = terramechanics_->apply(c);
-        examined += q.examined_cells; removed += q.removed_cells;
-        deposited += q.deposited_cells; lost += q.lost_cells;
-        complete = complete && q.metrics_complete && q.outcome == tm::ContactOutcome::Applied;
-        work_limited = work_limited || q.work_limited;
-        history_limited = history_limited || q.history_limited;
+    for (std::size_t i=0;i<receipt.count;++i) {
+        const auto& q=receipt.contacts[i];
+        const auto& c=q.source.contact;
         Dictionary row;
-        row["outcome"] = String(tm::outcome_name(q.outcome));
-        row["left"] = c.left; row["surface_y"] = c.surface_y;
-        row["width"] = static_cast<int>(c.width);
-        row["normal_load"] = static_cast<std::int64_t>(c.normal_load);
-        row["velocity_q8"] = c.velocity_q8; row["slip_q8"] = c.slip_q8;
-        row["pressure_q8"] = static_cast<std::int64_t>(q.pressure_q8);
-        row["traction_q8"] = static_cast<std::int64_t>(q.traction_q8);
-        row["sinkage_q8"] = static_cast<std::int64_t>(q.mean_sinkage_q8);
-        row["supported_columns"] = static_cast<std::int64_t>(q.supported_columns);
-        row["examined_cells"] = static_cast<std::int64_t>(q.examined_cells);
-        row["removed_cells"] = static_cast<std::int64_t>(q.removed_cells);
-        row["deposited_cells"] = static_cast<std::int64_t>(q.deposited_cells);
-        row["metrics_complete"] = q.metrics_complete;
-        row["work_limited"] = q.work_limited; row["history_limited"] = q.history_limited;
+        row["assembly_id"]=static_cast<std::int64_t>(q.source.assembly);
+        row["generation"]=static_cast<std::int64_t>(q.source.generation);
+        row["station"]=static_cast<std::int64_t>(q.source.station);
+        row["outcome"]=String(tm::outcome_name(q.outcome));
+        row["left"]=c.left; row["surface_y"]=c.surface_y;
+        row["width"]=static_cast<int>(c.width);
+        row["normal_load"]=static_cast<std::int64_t>(c.normal_load);
+        row["velocity_q8"]=c.velocity_q8; row["slip_q8"]=c.slip_q8;
+        row["pressure_q8"]=static_cast<std::int64_t>(q.pressure_q8);
+        row["support_q8"]=static_cast<std::int64_t>(q.support_q8);
+        row["traction_q8"]=static_cast<std::int64_t>(q.traction_q8);
+        row["traction_capacity_q8"]=static_cast<std::int64_t>(q.traction_capacity_q8);
+        row["resistance_q8"]=static_cast<std::int64_t>(q.resistance_q8);
+        row["sinkage_q8"]=static_cast<std::int64_t>(q.sinkage_q8);
+        row["compaction_q8"]=static_cast<std::int64_t>(q.compaction_q8);
+        row["supported_columns"]=static_cast<std::int64_t>(q.supported_columns);
+        row["examined_cells"]=static_cast<std::int64_t>(q.examined_cells);
+        row["removed_cells"]=static_cast<std::int64_t>(q.removed_cells);
+        row["deposited_cells"]=static_cast<std::int64_t>(q.deposited_cells);
+        row["metrics_complete"]=q.metrics_complete;
+        row["work_limited"]=q.work_limited; row["history_limited"]=q.history_limited;
         observations.push_back(row);
     }
-    // Global conservative defer while any potential native bearing remains.
-    // No elapsed unloaded interval is invented. Occupancy guards every move.
-    const bool recover = unloaded && batch.count == 0;
-    if (recover) {
-        const auto q = terramechanics_->recover(1,64);
-        examined += q.examined_cells; removed += q.removed_cells;
-        deposited += q.deposited_cells; lost += q.lost_cells;
-        work_limited = work_limited || q.work_limited;
-        result["recovery_columns"] = static_cast<std::int64_t>(q.columns_visited);
-        result["recovery_deferred_ticks"] = static_cast<std::int64_t>(q.deferred_ticks);
-    }
-    if (removed != 0) ++revision_;
-    const bool conserved = removed == deposited && lost == 0;
-    const bool bounded = examined <= 24576 && removed <= 48;
-    result["ok"] = conserved && bounded && !world_->has_failed();
-    result["reason"] = conserved && bounded ? "admitted" : "conservation_or_budget_failure";
-    result["tick"] = expected_tick;
-    result["projected_contacts"] = static_cast<std::int64_t>(batch.count);
-    result["examined_cells"] = static_cast<std::int64_t>(examined);
-    result["removed_cells"] = static_cast<std::int64_t>(removed);
-    result["deposited_cells"] = static_cast<std::int64_t>(deposited);
-    result["lost_cells"] = static_cast<std::int64_t>(lost);
-    result["history_count"] = static_cast<std::int64_t>(terramechanics_->history_count());
-    result["history_hash"] = std::bit_cast<std::int64_t>(terramechanics_->state_hash());
-    result["metrics_complete"] = complete && !work_limited && !history_limited && batch.count != 0;
-    result["work_limited"] = work_limited; result["history_limited"] = history_limited;
-    result["recovery_applied"] = recover; result["recovery_deferred"] = !recover;
-    result["load_scale"] = load_scale;
-    result["contacts"] = observations;
+    result["ok"]=receipt.ok && !world_->has_failed();
+    result["reason"]=receipt.ok ? "admitted" : "conservation_or_budget_failure";
+    result["tick"]=expected_tick;
+    result["assemblies"]=static_cast<std::int64_t>(batch.assembly_count);
+    result["projected_contacts"]=static_cast<std::int64_t>(batch.count);
+    result["contact_capacity"]=static_cast<std::int64_t>(tm::kFleetContacts);
+    result["examination_budget"]=static_cast<std::int64_t>(tm::kFleetBudget.examinations);
+    result["move_budget"]=static_cast<std::int64_t>(tm::kFleetBudget.moves);
+    result["examined_cells"]=static_cast<std::int64_t>(receipt.examined_cells);
+    result["removed_cells"]=static_cast<std::int64_t>(receipt.removed_cells);
+    result["deposited_cells"]=static_cast<std::int64_t>(receipt.deposited_cells);
+    result["lost_cells"]=static_cast<std::int64_t>(receipt.lost_cells);
+    result["history_count"]=static_cast<std::int64_t>(terramechanics_->history_count());
+    result["history_capacity"]=static_cast<std::int64_t>(terramechanics_->config().history_capacity);
+    result["history_storage_bytes"]=static_cast<std::int64_t>(terramechanics_->history_storage_bytes());
+    result["history_hash"]=std::bit_cast<std::int64_t>(terramechanics_->state_hash());
+    result["metrics_complete"]=receipt.metrics_complete;
+    result["work_limited"]=receipt.work_limited; result["history_limited"]=receipt.history_limited;
+    result["recovery_applied"]=receipt.recovery_applied;
+    result["recovery_deferred"]=!receipt.recovery_applied;
+    result["recovery_columns"]=static_cast<std::int64_t>(receipt.recovery.columns_visited);
+    result["recovery_loaded_columns"]=static_cast<std::int64_t>(receipt.recovery.loaded_columns);
+    result["recovery_deferred_ticks"]=static_cast<std::int64_t>(receipt.recovery.deferred_ticks);
+    result["load_scale"]=load_scale;
+    result["contacts"]=observations;
     return result;
 } catch (const std::exception& error) {
-    record_native_failure("mechanical_terramechanics_step",error.what());
+    record_native_failure("mechanical_terramechanics_fleet_step",error.what());
     return native_failure_status();
 } catch (...) {
-    record_native_failure("mechanical_terramechanics_step","unknown native exception");
+    record_native_failure("mechanical_terramechanics_fleet_step","unknown native exception");
     return native_failure_status();
 }
 

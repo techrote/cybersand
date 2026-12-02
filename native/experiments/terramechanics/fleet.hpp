@@ -1,0 +1,178 @@
+#pragma once
+
+#include "lab.hpp"
+#include "track_contact_adapter.hpp"
+
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <span>
+#include <tuple>
+
+namespace cybersand::terramechanics {
+
+// One native owner admits every machine before any material work. Identity is
+// explicit and order is independent of the scene-tree/array submission order.
+inline constexpr std::size_t kFleetAssemblies = 4, kFleetStations = 6;
+inline constexpr std::size_t kFleetContacts = kFleetAssemblies * kFleetStations;
+inline constexpr StepBudget kFleetBudget{24576,48};
+struct FleetTrackRow {
+    std::uint32_t assembly = 0, generation = 0;
+    TrackContactRow track{};
+};
+struct FleetContact {
+    std::uint32_t assembly = 0, generation = 0, station = 0;
+    Contact contact{};
+};
+enum class FleetStatus {
+    Ok, InvalidIdentity, Capacity, ProjectionRefused, OutsideRegion,
+    OverlappingAssemblyStations
+};
+struct FleetBatch {
+    FleetStatus status = FleetStatus::InvalidIdentity;
+    TrackContactStatus projection_status = TrackContactStatus::Ok;
+    std::size_t assembly_count = 0, count = 0;
+    std::array<FleetContact,kFleetContacts> contacts{};
+};
+
+[[nodiscard]] inline const char* fleet_status_name(FleetStatus status) noexcept {
+    switch (status) {
+    case FleetStatus::Ok: return "admitted";
+    case FleetStatus::InvalidIdentity: return "invalid_assembly_identity";
+    case FleetStatus::Capacity: return "fleet_contact_capacity";
+    case FleetStatus::ProjectionRefused: return "projection_refused";
+    case FleetStatus::OutsideRegion: return "outside_prepared_region";
+    case FleetStatus::OverlappingAssemblyStations: return "overlapping_station_columns";
+    }
+    return "invalid_fleet_status";
+}
+
+[[nodiscard]] inline FleetBatch project_fleet_contacts(
+        std::span<const FleetTrackRow> input, RectI64 region, double load_scale = 8.0) noexcept {
+    FleetBatch out;
+    const auto refuse = [&](FleetStatus status) {
+        out.status = status; out.count = 0; return out;
+    };
+    if (input.size() > kFleetContacts * 2) return refuse(FleetStatus::Capacity);
+    std::array<FleetTrackRow,kFleetContacts * 2> sorted{};
+    std::copy(input.begin(),input.end(),sorted.begin());
+    std::sort(sorted.begin(),sorted.begin()+static_cast<std::ptrdiff_t>(input.size()),
+        [](const FleetTrackRow& a, const FleetTrackRow& b) {
+            return std::tie(a.assembly,a.generation,a.track.station,a.track.side) <
+                   std::tie(b.assembly,b.generation,b.track.station,b.track.side);
+        });
+    std::uint32_t previous_assembly = 0;
+    for (std::size_t start=0;start<input.size();) {
+        const auto& first = sorted[start];
+        if (first.assembly == 0 || first.generation == 0 ||
+            first.assembly > 2147483647U || first.generation > 2147483647U ||
+            first.assembly == previous_assembly) return refuse(FleetStatus::InvalidIdentity);
+        previous_assembly = first.assembly;
+        if (++out.assembly_count > kFleetAssemblies) return refuse(FleetStatus::Capacity);
+        std::size_t end=start;
+        std::array<TrackContactRow,kFleetStations*2> rows{};
+        while (end<input.size() && sorted[end].assembly==first.assembly &&
+               sorted[end].generation==first.generation) {
+            if (end-start >= rows.size() || sorted[end].track.station >= kFleetStations)
+                return refuse(FleetStatus::Capacity);
+            rows[end-start] = sorted[end].track;
+            ++end;
+        }
+        const auto batch = project_track_contacts({rows.data(),end-start},load_scale);
+        if (batch.status != TrackContactStatus::Ok) {
+            out.projection_status = batch.status;
+            return refuse(FleetStatus::ProjectionRefused);
+        }
+        const auto member_begin = out.count;
+        std::size_t projected = 0;
+        for (std::size_t i=0;i<end-start;++i) {
+            const auto& row = rows[i];
+            if (row.side != 0 || !row.contact || !row.native_support || row.dynamic_support) continue;
+            if (projected >= batch.count) return refuse(FleetStatus::ProjectionRefused);
+            const auto& c = batch.contacts[projected++];
+            if (c.left < region.x || c.left+c.width > region.x+region.width ||
+                c.surface_y < region.y || c.surface_y >= region.y+region.height)
+                return refuse(FleetStatus::OutsideRegion);
+            for (std::size_t j=member_begin;j<out.count;++j) {
+                const auto& d = out.contacts[j].contact;
+                // A single station load must not be duplicated by its own
+                // assembly. Different assemblies remain ordered contributions.
+                if (c.left < d.left+d.width && d.left < c.left+c.width)
+                    return refuse(FleetStatus::OverlappingAssemblyStations);
+            }
+            out.contacts[out.count++] = {first.assembly,first.generation,row.station,c};
+        }
+        start=end;
+    }
+    out.status = FleetStatus::Ok;
+    return out;
+}
+
+struct FleetObservation {
+    FleetContact source{};
+    ContactOutcome outcome = ContactOutcome::InvalidContact;
+    std::uint32_t supported_columns=0, examined_cells=0, removed_cells=0, deposited_cells=0;
+    std::uint32_t pressure_q8=0, support_q8=0, traction_q8=0, traction_capacity_q8=0;
+    std::uint32_t resistance_q8=0, sinkage_q8=0, compaction_q8=0;
+    bool metrics_complete=false, work_limited=false, history_limited=false;
+};
+struct FleetResponse {
+    bool ok=false, metrics_complete=false, work_limited=false, history_limited=false;
+    bool recovery_applied=false;
+    std::uint32_t examined_cells=0, removed_cells=0, deposited_cells=0, lost_cells=0;
+    std::size_t count=0;
+    std::array<FleetObservation,kFleetContacts> contacts{};
+    RecoveryReport recovery{};
+};
+
+// Combined work always stays within the same global budget, regardless of
+// fleet size. Fixed fair quotas prevent an early assembly exhausting later
+// machines' entire turn. Unused quota can be consumed later in the same turn;
+// no work or unloaded-time debt is carried to a future turn.
+[[nodiscard]] inline FleetResponse apply_fleet(TerrainLab& lab, const FleetBatch& batch,
+                                              bool tools_idle) {
+    FleetResponse out;
+    if (batch.status != FleetStatus::Ok || batch.count > kFleetContacts) return out;
+    out.metrics_complete = batch.count != 0;
+    auto remaining = kFleetBudget;
+    std::array<RectI64,kFleetContacts> loaded{};
+    for (std::size_t i=0;i<batch.count;++i) {
+        const auto& request = batch.contacts[i];
+        const auto& c = request.contact;
+        loaded[i] = {c.left-1,c.surface_y-lab.config().scan_up-1,
+            static_cast<std::int64_t>(c.width)+2,
+            static_cast<std::int64_t>(lab.config().scan_up+lab.config().scan_down)+3};
+        const auto left = static_cast<std::uint32_t>(batch.count-i);
+        const StepBudget quota{remaining.examinations/left,remaining.moves/left};
+        const auto q = lab.apply(c,quota);
+        remaining.examinations -= q.examined_cells;
+        remaining.moves -= q.removed_cells;
+        out.examined_cells += q.examined_cells;
+        out.removed_cells += q.removed_cells;
+        out.deposited_cells += q.deposited_cells;
+        out.lost_cells += q.lost_cells;
+        out.work_limited = out.work_limited || q.work_limited;
+        out.history_limited = out.history_limited || q.history_limited;
+        out.metrics_complete = out.metrics_complete && q.metrics_complete &&
+            q.outcome == ContactOutcome::Applied;
+        out.contacts[out.count++] = {request,q.outcome,q.supported_columns,q.examined_cells,
+            q.removed_cells,q.deposited_cells,q.pressure_q8,q.support_q8,q.traction_q8,
+            q.traction_capacity_q8,q.resistance_q8,q.mean_sinkage_q8,q.mean_compaction_q8,
+            q.metrics_complete,q.work_limited,q.history_limited};
+    }
+    if (tools_idle && remaining.examinations != 0) {
+        out.recovery = lab.recover_unloaded(1,64,{loaded.data(),batch.count},remaining);
+        out.recovery_applied = true;
+        out.examined_cells += out.recovery.examined_cells;
+        out.removed_cells += out.recovery.removed_cells;
+        out.deposited_cells += out.recovery.deposited_cells;
+        out.lost_cells += out.recovery.lost_cells;
+        out.work_limited = out.work_limited || out.recovery.work_limited;
+    }
+    out.metrics_complete = out.metrics_complete && !out.work_limited && !out.history_limited;
+    out.ok = out.removed_cells == out.deposited_cells && out.lost_cells == 0 &&
+        out.examined_cells <= kFleetBudget.examinations && out.removed_cells <= kFleetBudget.moves;
+    return out;
+}
+
+} // namespace cybersand::terramechanics

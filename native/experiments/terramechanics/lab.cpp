@@ -20,9 +20,9 @@ bool inside(RectI64 r, std::int64_t x, std::int64_t y) noexcept {
 bool contains(RectI64 a, RectI64 b) noexcept {
     return inside(a, b.x, b.y) && inside(a, b.x + b.width - 1, b.y + b.height - 1);
 }
-std::size_t bucket(std::int64_t x) noexcept {
+std::size_t bucket(std::int64_t x, std::size_t capacity) noexcept {
     return static_cast<std::size_t>(static_cast<std::uint64_t>(x) *
-        0x9e3779b185ebca87ULL) & (TerrainLab::kHistoryCapacity - 1U);
+        0x9e3779b185ebca87ULL) & (capacity - 1U);
 }
 struct NativeStore {
     World& world;
@@ -128,7 +128,7 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     std::uint64_t h = 14695981039346656037ULL;
     // Advance for any future constitutive, scheduling or transport-law change.
     // Table tuning is independently bound below. This is a private lab format.
-    constexpr std::uint64_t algorithm_version = 1;
+    constexpr std::uint64_t algorithm_version = 2;
     hash_number(h, algorithm_version);
     for (const auto& p : kSoilProfiles) {
         for (auto v : {std::uint32_t{p.base_bearing}, std::uint32_t{p.stiffness_per_cell},
@@ -143,7 +143,7 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
         hash_number(h, static_cast<std::uint64_t>(r.x)); hash_number(h, static_cast<std::uint64_t>(r.y));
         hash_number(h, static_cast<std::uint64_t>(r.width)); hash_number(h, static_cast<std::uint64_t>(r.height));
     }
-    for (auto v : {c.examination_budget, std::uint32_t{c.move_budget},
+    for (auto v : {c.history_capacity, c.examination_budget, std::uint32_t{c.move_budget},
                   std::uint32_t{c.scan_up}, std::uint32_t{c.scan_down},
                   std::uint32_t{c.berm_margin}, std::uint32_t{c.lift_height}}) hash_number(h, v);
     return h;
@@ -153,6 +153,8 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
 TerrainLab::TerrainLab(World& world, LabConfig config) : world_(world), config_(config) {
     if (!valid_rect(config.world_bounds) || !valid_rect(config.prepared_region) ||
         !contains(config.world_bounds, config.prepared_region) ||
+        config.history_capacity < 256 || config.history_capacity > kHistoryCapacity ||
+        (config.history_capacity & (config.history_capacity - 1U)) != 0 ||
         config.examination_budget == 0 || config.examination_budget > 65536 ||
         config.move_budget == 0 || config.move_budget > 128 ||
         config.scan_up > 32 || config.scan_down == 0 || config.scan_down > 64 ||
@@ -161,6 +163,8 @@ TerrainLab::TerrainLab(World& world, LabConfig config) : world_(world), config_(
         world.has_failed() || world.is_tick_in_progress()) {
         throw std::invalid_argument("terramechanics: invalid prepared region, budget or World lifetime");
     }
+    histories_.resize(config.history_capacity);
+    active_.resize(config.history_capacity);
     world.reserve_region(config.prepared_region);
     world.reserve_temperature_region(config.prepared_region);
     world_identity_ = world.material_audition_world_id();
@@ -170,17 +174,17 @@ bool TerrainLab::ready() const noexcept {
            world_.material_audition_world_id() == world_identity_;
 }
 std::size_t TerrainLab::history_storage_bytes() const noexcept {
-    return sizeof(histories_) + sizeof(active_);
+    return histories_.capacity() * sizeof(History) + active_.capacity() * sizeof(std::uint16_t);
 }
 TerrainLab::History* TerrainLab::history(std::int64_t x, Response& result) {
-    const auto first = bucket(x);
+    const auto first = bucket(x, histories_.size());
     for (std::size_t n = 0; n < kHistoryProbeLimit; ++n) {
         ++result.history_probes;
-        const auto index = (first + n) & (kHistoryCapacity - 1U);
+        const auto index = (first + n) & (histories_.size() - 1U);
         auto& slot = histories_[index];
         if (slot.occupied && slot.x == x) return &slot;
         if (!slot.occupied) {
-            if (history_count_ == kHistoryCapacity) break;
+            if (history_count_ == histories_.size()) break;
             slot.occupied = true;
             slot.x = x;
             active_[history_count_++] = static_cast<std::uint16_t>(index);
@@ -191,7 +195,12 @@ TerrainLab::History* TerrainLab::history(std::int64_t x, Response& result) {
     return nullptr;
 }
 Response TerrainLab::apply(const Contact& c) {
+    return apply(c, {config_.examination_budget, config_.move_budget});
+}
+Response TerrainLab::apply(const Contact& c, StepBudget limit) {
     Response result;
+    const auto examination_limit = std::min(config_.examination_budget, limit.examinations);
+    const auto move_limit = std::min<std::uint32_t>(config_.move_budget, limit.moves);
     if (!ready()) { result.outcome = ContactOutcome::WorldUnavailable; return result; }
     if (c.left < -coordinate_limit || c.left > coordinate_limit ||
         c.surface_y < -coordinate_limit || c.surface_y > coordinate_limit ||
@@ -210,8 +219,11 @@ Response TerrainLab::apply(const Contact& c) {
     if (sequence_ == std::numeric_limits<std::uint64_t>::max()) {
         result.outcome = ContactOutcome::WorldUnavailable; return result;
     }
+    if (examination_limit == 0) {
+        result.work_limited = true; result.metrics_complete = false; return result;
+    }
     NativeStore store{world_, config_.prepared_region};
-    TransferBudget budget{config_.examination_budget, config_.move_budget};
+    TransferBudget budget{examination_limit, move_limit};
     struct Sample {
         Surface surface;
         History* history = nullptr;
@@ -225,13 +237,13 @@ Response TerrainLab::apply(const Contact& c) {
         if (s.found) samples[count++].surface = s;
         if (budget.examinations_remaining == 0) {
             result.work_limited = true; result.metrics_complete = false;
-            result.examined_cells = config_.examination_budget; return result;
+            result.examined_cells = examination_limit; return result;
         }
     }
     result.supported_columns = static_cast<std::uint32_t>(count);
     if (count == 0) {
         result.outcome = ContactOutcome::NoSupport;
-        result.examined_cells = config_.examination_budget - budget.examinations_remaining;
+        result.examined_cells = examination_limit - budget.examinations_remaining;
         return result;
     }
     ++sequence_;
@@ -266,7 +278,7 @@ Response TerrainLab::apply(const Contact& c) {
         sample.pressure_requests = credit / 256U;
         h->pressure_residual_q8 = static_cast<std::uint16_t>(credit % 256U);
         auto sh = evaluate_shear({c.normal_load, area, c.slip_q8, c.velocity_q8,
-                                 c.duration_q8, config_.move_budget}, shear_law(p), h->shear);
+                                 c.duration_q8, move_limit}, shear_law(p), h->shear);
         if (!sh.valid) { sample.blocked = true; continue; }
         sum_traction += sh.traction_proxy_q8; sum_capacity += sh.traction_limit_q8;
         sum_resistance += sh.resistance_proxy_q8;
@@ -351,21 +363,44 @@ Response TerrainLab::apply(const Contact& c) {
     }
     result.mean_sinkage_q8 = static_cast<std::uint32_t>(sinkage / count);
     result.mean_compaction_q8 = static_cast<std::uint32_t>(compaction / count);
-    result.examined_cells = config_.examination_budget - budget.examinations_remaining;
+    result.examined_cells = examination_limit - budget.examinations_remaining;
     if (budget.examinations_remaining == 0) result.work_limited = true;
     return result;
 }
 
 RecoveryReport TerrainLab::recover(std::uint32_t elapsed_ticks, std::uint32_t column_budget) {
+    return recover_unloaded(elapsed_ticks, column_budget, {},
+                            {config_.examination_budget, config_.move_budget});
+}
+RecoveryReport TerrainLab::recover_unloaded(std::uint32_t elapsed_ticks,
+        std::uint32_t column_budget, std::span<const RectI64> loaded, StepBudget limit) {
     RecoveryReport report;
+    if (loaded.size() > 24) { report.work_limited = true; return report; }
+    const auto examination_limit = std::min(config_.examination_budget, limit.examinations);
+    const auto move_limit = std::min<std::uint32_t>(config_.move_budget, limit.moves);
+    const auto protected_cell = [&](std::int64_t x, std::int64_t y) {
+        for (const auto& region : loaded) if (inside(region,x,y)) return true;
+        return false;
+    };
     if (!ready() || elapsed_ticks == 0 || history_count_ == 0 || column_budget == 0) return report;
     NativeStore store{world_, config_.prepared_region};
-    TransferBudget budget{config_.examination_budget, config_.move_budget};
+    TransferBudget budget{examination_limit, move_limit};
     const auto count = std::min<std::size_t>({column_budget, 128U, history_count_});
     for (std::size_t i = 0; i < count && budget.examinations_remaining != 0; ++i) {
         auto& h = histories_[active_[recovery_cursor_++ % history_count_]];
         ++report.columns_visited;
         if (!h.soil.valid) continue;
+        bool loaded_column = false;
+        for (const auto& region : loaded) {
+            if (h.x >= region.x && h.x < region.x + region.width &&
+                h.soil.reference_y + config_.scan_down >= region.y &&
+                h.soil.reference_y - config_.scan_up < region.y + region.height) {
+                loaded_column = true; break;
+            }
+        }
+        if (loaded_column) {
+            ++report.loaded_columns; report.deferred_ticks += elapsed_ticks; continue;
+        }
         auto s = surface(store, config_, h.x, h.soil.reference_y, budget);
         if (budget.examinations_remaining == 0) break;
         if (!s.found) continue;
@@ -378,7 +413,7 @@ RecoveryReport TerrainLab::recover(std::uint32_t elapsed_ticks, std::uint32_t co
         report.deferred_ticks += r.deferred_ticks;
         if (!r.slump_due || budget.moves_remaining == 0) continue;
         const auto empty = [&](std::int64_t x, std::int64_t y) {
-            return spend(budget) && store.in_bounds(x, y) && !store.is_blocked(x, y) && store.is_empty(x, y);
+            return spend(budget) && store.in_bounds(x, y) && !protected_cell(x,y) && !store.is_blocked(x, y) && store.is_empty(x, y);
         };
         RecoveryNeighborhood nb;
         nb.below_empty = empty(s.x, s.y + 1);
@@ -412,7 +447,7 @@ RecoveryReport TerrainLab::recover(std::uint32_t elapsed_ticks, std::uint32_t co
         }
     }
     recovery_cursor_ %= history_count_;
-    report.examined_cells = config_.examination_budget - budget.examinations_remaining;
+    report.examined_cells = examination_limit - budget.examinations_remaining;
     report.work_limited = report.work_limited || budget.examinations_remaining == 0 || budget.moves_remaining == 0;
     return report;
 }
@@ -478,25 +513,25 @@ bool TerrainLab::restore_state(std::span<const std::uint8_t> bytes, std::string&
     };
     if (!ready()) return refuse("World is unavailable or was reset");
     constexpr std::size_t record_size = 50;
-    if (bytes.size() < 48 || bytes.size() > 48 + kHistoryCapacity * record_size)
+    if (bytes.size() < 48 || bytes.size() > 48 + histories_.size() * record_size)
         return refuse("Invalid checkpoint size");
     Reader reader{bytes};
     if (reader.take() != 0x31544d4c43595343ULL) return refuse("Unknown laboratory checkpoint version");
     if (reader.take() != config_hash(config_)) return refuse("Prepared region or contact budgets differ");
     if (reader.take() != world_.physical_state_hash()) return refuse("Checkpoint belongs to different World state");
     const auto sequence = reader.take(); const auto count = reader.take(4); const auto cursor = reader.take(4);
-    if (count > kHistoryCapacity || bytes.size() != 48 + count * record_size ||
+    if (count > histories_.size() || bytes.size() != 48 + count * record_size ||
         (count == 0 ? cursor != 0 : cursor >= count)) return refuse("Invalid history dimensions");
     std::uint64_t hash = 14695981039346656037ULL;
     for (auto b : bytes.first(bytes.size() - 8)) hash_number(hash, b, 1);
     Reader tail{bytes.last(8)};
     if (tail.take() != hash) return refuse("Checkpoint checksum mismatch");
     // Temporary storage is allocated only by explicit checkpoint restore.
-    auto candidate = std::make_unique<std::array<History, kHistoryCapacity>>();
-    std::array<std::uint16_t, kHistoryCapacity> active{};
+    auto candidate = std::make_unique<std::vector<History>>(histories_.size());
+    std::vector<std::uint16_t> active(histories_.size());
     for (std::size_t i = 0; i < count; ++i) {
         const auto index = reader.take(2);
-        if (index >= kHistoryCapacity || (*candidate)[index].occupied) return refuse("Duplicate or invalid history slot");
+        if (index >= histories_.size() || (*candidate)[index].occupied) return refuse("Duplicate or invalid history slot");
         auto& e = (*candidate)[index];
         e.occupied = true; e.x = static_cast<std::int64_t>(reader.take());
         e.soil.reference_y = static_cast<std::int64_t>(reader.take());
@@ -524,7 +559,7 @@ bool TerrainLab::restore_state(std::span<const std::uint8_t> bytes, std::string&
             return refuse("Noncanonical invalid history");
         bool reached = false;
         for (std::size_t n = 0; n < kHistoryProbeLimit; ++n) {
-            const auto probe = (bucket(e.x) + n) & (kHistoryCapacity - 1U);
+            const auto probe = (bucket(e.x, histories_.size()) + n) & (histories_.size() - 1U);
             if (probe == index) { reached = true; break; }
             if (!(*candidate)[probe].occupied || (*candidate)[probe].x == e.x) break;
         }

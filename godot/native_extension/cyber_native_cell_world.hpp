@@ -166,6 +166,8 @@ public:
     [[nodiscard]] bool mechanical_terramechanics_configure(Vector2i origin, Vector2i size);
     [[nodiscard]] Dictionary mechanical_terramechanics_step(const PackedFloat64Array& rows,
                                                           std::int64_t expected_tick, bool unloaded);
+    [[nodiscard]] Dictionary mechanical_terramechanics_fleet_step(const PackedFloat64Array& rows,
+        std::int64_t expected_tick, bool tools_idle);
     [[nodiscard]] PackedByteArray mechanical_terramechanics_save() const;
     [[nodiscard]] bool mechanical_terramechanics_restore(const PackedByteArray& bytes);
     [[nodiscard]] Dictionary mechanical_terrain_snapshot(Vector2i origin, Vector2i size) const;
