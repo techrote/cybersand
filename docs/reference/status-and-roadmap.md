@@ -10,6 +10,9 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+**PIXELTANKS-MECHANOGENESIS-001 (#841, PR #860): Draft/HOLD.** The ordinary Workshop now integrates selected raycast locomotion, bounded shared soil history and powered native-cargo equipment across authored large landscapes. Source-qualified platform and final archive evidence remain tracked separately; physical owner Windows acceptance is outstanding. See the [operator guide](../operations/pixeltanks-mechanogenesis-evaluation.md).
+
+
 ## TERRAMECHANICS-LAB-001 — 2026-12-01
 
 **Current native experiment / Research / Draft-HOLD:** the [cellular ground-response laboratory](../systems/terramechanics-lab.md) implements neutral contacts, bounded pressure/sinkage, conservative slip excavation, eight existing-material interpretations, retained compaction and explicit unloaded recovery. [Evaluation and qualification](../operations/terramechanics-lab-evaluation.md) distinguish actual cells, local work in 8192×1024 bounds, hosted evidence and physical acceptance. TRACK-LAB/MACHINERY-LAB/PixelTanks retain their respective ownership; no production default, GDExtension or merge is changed.

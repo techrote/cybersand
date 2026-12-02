@@ -5,6 +5,8 @@ const Vehicle = preload("res://scripts/pixeltanks/pixeltanks_vehicle.gd")
 const ArticulatedVehicle = preload("res://scripts/pixeltanks/pixeltanks_articulated_vehicle.gd")
 const Equipment = preload("res://scripts/pixeltanks/pixeltanks_equipment.gd")
 const Objects = preload("res://scripts/pixeltanks/pixeltanks_objects.gd")
+const Metrics = preload("res://scripts/pixeltanks/pixeltanks_metrics.gd")
+const Presentation = preload("res://scripts/pixeltanks/pixeltanks_presentation.gd")
 const Terrain = preload("res://scripts/pixeltanks/pixeltanks_terrain.gd")
 const Worlds = preload("res://scripts/pixeltanks/pixeltanks_worlds.gd")
 const Bridge = preload("res://scripts/pixeltanks/pixeltanks_physics_bridge.gd")
@@ -42,6 +44,12 @@ var failed: bool = false
 var last_error: String = ""
 var history: Array[Dictionary] = []
 var view := Rect2i(0,0,512,288)
+var metrics: RefCounted = Metrics.new()
+var _presentation_style: RefCounted
+var _last_machinery_usec: int=0
+var _last_projection_usec: int=0
+var _last_locomotion_usec: int=0
+var _sleeping_bodies: int=0
 var _terrain_sprite: Sprite2D
 var _camera: Camera2D
 var _texture: ImageTexture
@@ -79,6 +87,7 @@ func _terramechanics_region(_layout: Dictionary, extent: Vector2i) -> Rect2i:
 	return Rect2i(Vector2i.ZERO,extent)
 
 func configure(value: Dictionary) -> bool:
+	var activation_started: int=Time.get_ticks_usec()
 	if not is_inside_tree(): return _refuse("Workshop needs a scene owner.")
 	var assembly_id: Variant = value.get("assembly_id",1)
 	var assembly_generation: Variant = value.get("assembly_generation",1)
@@ -171,6 +180,9 @@ func configure(value: Dictionary) -> bool:
 	_terrain_sprite.centered = false
 	_terrain_sprite.z_index = -100
 	_terrain_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if str(environment.get("edition",""))=="mechanogenesis-001":
+		_presentation_style=Presentation.new()
+		_presentation_style.configure(_terrain_sprite)
 	viewport.add_child(_terrain_sprite)
 	_camera = Camera2D.new()
 	_camera.position_smoothing_enabled = false
@@ -179,6 +191,7 @@ func configure(value: Dictionary) -> bool:
 	set_view(Rect2i(Vector2i(layout.spawn)-Vector2i(160,144),Vector2i(512,288)))
 	if not _sync_terrain(): return false
 	refresh_render(true)
+	metrics.reset((Time.get_ticks_usec()-activation_started)/1000.0)
 	return true
 
 func _rebuild_body_map() -> bool:
@@ -270,6 +283,8 @@ func _fail(reason: String) -> void:
 func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	if not active() or failed or (paused and not manual): return observation()
 	var started: int = Time.get_ticks_usec()
+	_last_machinery_usec=0
+	_last_locomotion_usec=0
 	_refresh_grapple_targets()
 	for member_index: int in range(fleet.size()):
 		var member: Dictionary = fleet[member_index]
@@ -280,11 +295,15 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		attached.append_array(apparatus.attached_payload_bodies())
 		crawler.register_equipment_bodies(attached)
 		apparatus.exclude_assembly_bodies(crawler.assembly_bodies())
+		var controller_started: int=Time.get_ticks_usec()
 		crawler.advance(controls,DT,Callable(terrain,"probe"))
+		_last_locomotion_usec+=Time.get_ticks_usec()-controller_started
 		if not str(crawler.fault).is_empty():
 			_fail(str(crawler.fault))
 			return observation()
+		var apparatus_started: int=Time.get_ticks_usec()
 		_advance_equipment(apparatus,controls,DT)
+		_last_machinery_usec+=Time.get_ticks_usec()-apparatus_started
 		if not str(apparatus.fault).is_empty():
 			_fail(str(apparatus.fault))
 			return observation()
@@ -319,6 +338,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	if not _finish_material_receipts():
 		_fail("Native material accounting refused before mechanical sampling.")
 		return observation()
+	var projection_started: int=Time.get_ticks_usec()
 	if str(fleet[0].definition.track_architecture) == "raycast_virtual":
 		# The Track Lab impulse is already applied. Only conservative native
 		# deformation runs here, under the same preview occupancy and clock.
@@ -335,6 +355,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		var contacts: Array = vehicle.wheel_contacts()
 		terrain.apply_track_contacts(contacts,float(input.get("drive",0.0)),
 			float(vehicle_before.get("effective_gravity_multiplier",1.0)))
+	_last_projection_usec=Time.get_ticks_usec()-projection_started
 	_last_material_usec = Time.get_ticks_usec()-material_start
 	# Cargo receipts change mass, inertia and velocity before final sampling.
 	var sample: Dictionary = bridge.pack_sample(drives)
@@ -345,6 +366,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	if not bool(world.simulation_tick()):
 		_fail("Native tick failed: "+str(world.get_last_tick_error()))
 		return observation()
+	metrics.native_completed()
 	_snapshot_serial += 1
 	bridge.apply_packet(_snapshot_serial,world.workbench_coupling_results())
 	if not bool(bridge.last_application.get("accepted",false)):
@@ -358,12 +380,19 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		var controls: Dictionary = input if index==selected_vehicle else {}
 		fleet[index].vehicle.apply_water_drive(controls,DT,bridge.hydromechanics_receipt(_chassis_indices[index]))
 	if not _sync_terrain(): return observation()
+	var physical_before: int=bridge.manual_step_count()
 	bridge.step()
+	if bridge.manual_step_count()!=physical_before+1:
+		_fail("Rapier did not complete exactly one physical step.")
+		return observation()
+	metrics.rapier_completed()
 	for member: Dictionary in fleet: member.vehicle.complete_step()
 	if is_instance_valid(objects): objects.refresh()
 	tick += 1
 	_run_steps += 1
+	_sleeping_bodies=0
 	for body: RigidBody2D in _bodies:
+		if bool(PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING)): _sleeping_bodies+=1
 		var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
 		var velocity: Vector2 = PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 		if not pose.is_finite() or not velocity.is_finite():
@@ -396,6 +425,14 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	for member: Dictionary in fleet:
 		member.vehicle.queue_redraw()
 		member.equipment.queue_redraw()
+	_last_step_usec=Time.get_ticks_usec()-started
+	if not failed:
+		metrics.coupled_completed({"step":_last_step_usec/1000.0,"native":float(world.get_simulation_time_ms()),
+			"rapier":bridge.last_step_time_ms(),"machinery":_last_machinery_usec/1000.0,"contacts":_last_projection_usec/1000.0,
+			"geometry":_last_collider_usec/1000.0,"crop":_last_render_usec/1000.0})
+	state["step_ms"]=_last_step_usec/1000.0
+	state["metrics"]=metrics.report()
+	history[-1]["step_ms"]=_last_step_usec/1000.0
 	return state
 
 func _refresh_grapple_targets() -> void:
@@ -430,6 +467,7 @@ func _sync_terrain() -> bool:
 	return true
 
 func observation() -> Dictionary:
+	var measured: Dictionary=metrics.report()
 	var vehicle_view: Dictionary = vehicle.refresh_observation() if is_instance_valid(vehicle) else {}
 	var equipment_view: Dictionary = equipment.refresh_observation() if is_instance_valid(equipment) else {}
 	var position: Vector2 = vehicle_view.get("position",Vector2.ZERO)
@@ -450,7 +488,12 @@ func observation() -> Dictionary:
 		"physics_ms":bridge.last_step_time_ms() if bridge != null else 0.0,
 		"step_ms":_last_step_usec/1000.0,"material_ms":_last_material_usec/1000.0,
 		"collider_ms":_last_collider_usec/1000.0,"crop_ms":_last_render_usec/1000.0,
-		"semantic_steps_per_second":_run_steps*1000000.0/maxi(1,Time.get_ticks_usec()-_run_started_usec),
+		"semantic_steps_per_second":float(measured.get("coupled_steps_per_second",0.0)),
+		"native_ticks_per_second":float(measured.get("native_ticks_per_second",0.0)),
+		"rapier_steps_per_second":float(measured.get("rapier_steps_per_second",0.0)),
+		"metrics":measured,"machinery_ms":_last_machinery_usec/1000.0,"contact_projection_ms":_last_projection_usec/1000.0,
+		"locomotion_ms":_last_locomotion_usec/1000.0,"sleeping_bodies":_sleeping_bodies,
+		"active_native_blocks":int(world.get_active_blocks_last_tick()) if world!=null else 0,
 		"material":terrain.telemetry() if terrain != null else {},
 		"history_count":history.size(),"memory_static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),
 		"schedule":"sample-controls-preview-mask-tools-final-sample-native-colliders-rapier/v2"}
@@ -481,6 +524,7 @@ func refresh_render(force: bool = false) -> bool:
 	else:
 		_texture.update(img)
 	_terrain_sprite.texture = _texture
+	if _presentation_style!=null: _presentation_style.update(crop,view,config.extent)
 	_terrain_sprite.position = Vector2(view.position)
 	_render_revision = revision
 	_render_view = view
@@ -959,6 +1003,8 @@ func restore_state(state: Dictionary) -> bool:
 	environment = candidate.environment
 	_bodies = candidate._bodies
 	_sizes = candidate._sizes
+	_presentation_style = candidate._presentation_style
+	metrics.reset()
 	_terrain_sprite = candidate._terrain_sprite
 	_camera = candidate._camera
 	_texture = candidate._texture
@@ -1016,6 +1062,7 @@ func close() -> void:
 	viewport = null
 	_camera = null
 	_terrain_sprite = null
+	_presentation_style = null
 	_texture = null
 	_bodies.clear()
 	_sizes.clear()

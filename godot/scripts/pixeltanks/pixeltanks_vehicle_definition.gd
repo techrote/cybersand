@@ -112,6 +112,14 @@ static func entry(id: String, architecture: String = "sampled") -> Dictionary:
 					"maximum_force": 250.0, "target_speed": 22.0, "gain": 30.0},
 				"tint": Color(0.26, 0.67, 0.78),
 				"description": "Experimental native-buoyancy crawler with water-gated stern propulsion"}, true)
+	if architecture=="raycast_virtual":
+		var profiles: Dictionary={"scout":Vector2(14,92),"mammoth":Vector2(8,35),"terraformer":Vector2(12,30),
+			"excavator":Vector2(10,22),"atlas":Vector2(9,24),"proteus":Vector2(14,76),"centipede":Vector2(10,45),"amphibian":Vector2(12,60)}
+		result["drive_response"]=profiles[id].x
+		result["drive_slew"]=profiles[id].y
+		result["fidelity"]="selected virtual traction"
+		if id in ["mammoth","atlas","proteus"]:
+			result["initial_ballast_mass"]=2.0 if id=="proteus" else 4.0
 	return result
 
 static func validate(value: Variant) -> String:
@@ -148,6 +156,13 @@ static func validate(value: Variant) -> String:
 			return "initial ballast stock outside authored capacity"
 		if float(stock) > 0.0 and float(stock) <= 0.001:
 			return "positive initial ballast stock must exceed the release threshold"
+	var optional_bounds: Dictionary={"drive_response":Vector2(1,24),"brake_response":Vector2(1,30),
+		"drive_slew":Vector2(0,float(definition.target_speed)*8),"suspension_actuator_speed":Vector2(0,24)}
+	for key: String in optional_bounds:
+		if not definition.has(key): continue
+		var number: Variant=definition[key]
+		if typeof(number) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(number)) or float(number)<optional_bounds[key].x or float(number)>optional_bounds[key].y:
+			return "invalid bounded control "+key
 	if float(definition.suspension_rest) > float(definition.suspension_travel):
 		return "rest extension exceeds travel"
 	if definition.has("hydromechanics"):

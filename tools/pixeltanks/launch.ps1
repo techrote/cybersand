@@ -3,7 +3,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$ExpectedSource,
     [string]$ExpectedManifestSha256,
-    [ValidateSet('Tanks','Workbench')][string]$Mode='Tanks',
+    [ValidateSet('Tanks','Workbench','TrackLab','MachineryLab')][string]$Mode='Tanks',
+    [ValidateSet('expedition','quarry_works','floodplain','vertical_frontier','proving_ground','open_sandbox','mechanogenesis')][string]$World='expedition',
     [switch]$VerifyOnly,
     [switch]$SmokeTest,
     [ValidateSet('None','Create','Reopen')][string]$PersistenceProbe='None'
@@ -69,7 +70,10 @@ try {
         $engine = $console
         $engineArgs += @('--audio-driver','Dummy','--quit-after','300')
     }
+    if ($Mode -eq 'TrackLab') { $engineArgs += 'res://track_lab/evaluator.tscn' }
+    if ($Mode -eq 'MachineryLab') { $engineArgs += 'res://machinery_lab.tscn' }
     $engineArgs += @('--',$route)
+    if ($Mode -eq 'Tanks') { $engineArgs += @('--pixeltanks-mechanogenesis',('--pixeltanks-world='+$World)) }
     if ($SmokeTest -and $Mode -eq 'Tanks') { $engineArgs += '--pixeltanks-smoke' }
     if ($PersistenceProbe -eq 'Create') { $engineArgs += '--pixeltanks-save-on-smoke' }
     if ($PersistenceProbe -eq 'Reopen') { $engineArgs += '--pixeltanks-reopen-on-smoke' }

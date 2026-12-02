@@ -26,31 +26,41 @@ def build(args) -> None:
     subprocess.run([sys.executable,str(ROOT / "tools/package_explore001_candidate.py"),
         "--engine",str(args.engine),"--engine-notices",str(args.notices),"--vc-runtime",str(args.vc_runtime),
         "--native-candidate",str(args.candidate),"--output",str(args.output),
-        "--readme","docs/operations/pixeltanks-evaluation.md"],cwd=ROOT,check=True)
+        "--readme","docs/operations/pixeltanks-mechanogenesis-evaluation.md"],cwd=ROOT,check=True)
     launcher = args.output / "tools/pixeltanks/launch.ps1"
     launcher.parent.mkdir(parents=True)
     launcher.write_bytes(subprocess.check_output(["git","show","HEAD:tools/pixeltanks/launch.ps1"],cwd=ROOT))
-    for name,mode in (("Open PixelTanks.cmd","Tanks"),("Open Shared Workbench.cmd","Workbench"),
-                      ("Open Workbench.cmd","Workbench"),("Verify and Open Workbench.cmd","Workbench")):
+    entries = (("Open PixelTanks.cmd","Tanks","expedition"),
+               ("Open Quarry Works.cmd","Tanks","quarry_works"),
+               ("Open Floodplain.cmd","Tanks","floodplain"),
+               ("Open Vertical Frontier.cmd","Tanks","vertical_frontier"),
+               ("Open Proving Ground.cmd","Tanks","proving_ground"),
+               ("Open Sandbox.cmd","Tanks","open_sandbox"),
+               ("Open Track Lab.cmd","TrackLab","expedition"),
+               ("Open Machinery Lab.cmd","MachineryLab","expedition"),
+               ("Open Shared Workbench.cmd","Workbench","expedition"),
+               ("Open Workbench.cmd","Workbench","expedition"),
+               ("Verify and Open Workbench.cmd","Workbench","expedition"))
+    for name,mode,world in entries:
         (args.output / name).write_text('@echo off\nsetlocal\ncd /d "%~dp0"\n'
             'powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File '
             '"%~dp0tools\\pixeltanks\\launch.ps1" '
-            f'-ExpectedSource {candidate["source_commit"]} -Mode {mode} %*\n'
+            f'-ExpectedSource {candidate["source_commit"]} -Mode {mode} -World {world} %*\n'
             'set "RC=%errorlevel%"\n'
             'if not "%RC%"=="0" (echo Launch failed; retain this message and logs. & if "%CI%"=="" pause)\n'
             'exit /b %RC%\n',
             encoding="utf-8",newline="\r\n")
     # Replace the shared packager's historical programme checklist with this mission's committed owner guide.
     (args.output / "OWNER-ACCEPTANCE.md").write_bytes(subprocess.check_output(
-        ["git","show","HEAD:docs/operations/pixeltanks-owner-checklist.md"],cwd=ROOT))
+        ["git","show","HEAD:docs/operations/pixeltanks-mechanogenesis-owner-checklist.md"],cwd=ROOT))
     # Mutable editor import descriptors are regenerated in the execution copy.
     for descriptor in (args.output / "godot").rglob("*.import"):
         descriptor.unlink()
     manifest_path = args.output / "candidate-manifest.json"
     manifest = json.loads(manifest_path.read_text())
-    manifest.update(purpose="PIXELTANKS-GENESIS-001 Windows owner evaluation; Draft/HOLD",
+    manifest.update(purpose="PIXELTANKS-MECHANOGENESIS-001 Windows owner evaluation; Draft/HOLD",
                     qualification_report_sha256=sha(args.qualification),owner_accepted=False,
-                    entry_points=["Open PixelTanks.cmd","Open Shared Workbench.cmd"])
+                    entry_points=[entry[0] for entry in entries])
     manifest["files_sha256"] = {p.relative_to(args.output).as_posix():sha(p)
         for p in sorted(args.output.rglob("*")) if p.is_file() and p != manifest_path}
     write(manifest_path,manifest)

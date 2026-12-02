@@ -68,6 +68,7 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 	for i: int in range(names.size()):
 		var u: float = .06+float(i)/maxi(1,names.size()-1)*.88
 		landmarks.append({"name":names[i],"position":Vector2(u*extent.x,height_at(id,u)*extent.y),"brief":BRIEFS[id],"region":i})
+	landmarks[0]["position"]=Vector2(depot_x,depot_y)
 	if id in ["expedition","quarry_works"]:
 		var bank_x: int = mini(380,extent.x-160)
 		var bank_y: int = roundi(height_at(id,float(bank_x)/extent.x)*extent.y)

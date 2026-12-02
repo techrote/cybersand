@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-01",
+  "reviewed": "2026-12-02",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
     "operations/ramcache-strata-integration.md",
@@ -218,7 +218,10 @@
     "research/machinery-lab-001/cranes-and-articulated-tools.md",
     "research/machinery-lab-001/comparative-evaluator.md",
     "systems/terramechanics-lab.md",
-    "operations/terramechanics-lab-evaluation.md"
+    "operations/terramechanics-lab-evaluation.md",
+    "operations/pixeltanks-mechanogenesis-evaluation.md",
+    "research/pixeltanks-mechanogenesis-001/locomotion.md",
+    "operations/pixeltanks-mechanogenesis-owner-checklist.md"
   ],
   "navigation": [
     "README.md",

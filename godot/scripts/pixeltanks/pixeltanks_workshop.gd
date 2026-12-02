@@ -8,6 +8,7 @@ const Experiments = preload("res://scripts/pixeltanks/pixeltanks_experiments.gd"
 var runtime: Node
 var _mechanogenesis: bool = false
 var _diagnostics: bool = false
+var _advanced_controls: Array[Control]=[]
 var _sidebar: VBoxContainer
 var _hud: Label
 var _help_dialog: AcceptDialog
@@ -74,6 +75,9 @@ func _ready() -> void:
 				if index>=0: _vehicles.select(index)
 		_recommend_canvas(_worlds.selected)
 		_sidebar.visible = false
+		for control: Control in _advanced_controls: control.visible=false
+		_canvases.set_item_disabled(Worlds.CANVASES.find(Vector2i(8192,2048)),true)
+		_canvases.set_item_tooltip(Worlds.CANVASES.find(Vector2i(8192,2048)),"Mechanogenesis currently admits up to 8,388,608 native cells.")
 	_open()
 	if not runtime.active() or runtime.failed or not runtime.last_error.is_empty():
 		push_error("PixelTanks startup refused: "+runtime.last_error)
@@ -139,7 +143,8 @@ func _build_ui() -> void:
 	_vehicles = _picker(row,Definitions.ids())
 	_fleet_picker = _picker(row,["1 · SCOUT"])
 	_fleet_picker.item_selected.connect(_select_fleet)
-	_architecture = _picker(row,["Sampled suspension · production","Physical suspended wheels · advanced","24 physical links · laboratory"])
+	_architecture = _picker(row,["Sampled suspension · Genesis","Physical suspended wheels · reference","24 physical links · laboratory"])
+	_advanced_controls.append(_architecture)
 	_worlds = _picker(row,Worlds.NAMES)
 	_worlds.item_selected.connect(_recommend_canvas)
 	var sizes: Array[String] = []
@@ -154,6 +159,7 @@ func _build_ui() -> void:
 		_placing = ""
 		_placing_vehicle = Definitions.ids()[_vehicles.selected]
 		_message = "Click clear space to add "+_placing_vehicle+"; four-machine maximum. Esc cancels.")
+	_button(row,"Retire selected",_retire_vehicle)
 	_pause = _button(row,"Play · P",_toggle_pause)
 	_button(row,"Step · .",_single_step)
 	_button(row,"Reset",_open)
@@ -168,7 +174,7 @@ func _build_ui() -> void:
 	_camera_mode.item_selected.connect(func(index: int) -> void: _follow = index!=2)
 	_button(tools,"Zoom −",func() -> void: _zoom = mini(3,_zoom+1))
 	_button(tools,"Zoom +",func() -> void: _zoom = maxi(0,_zoom-1))
-	_button(tools,"Vehicle definition…",_open_definition)
+	_advanced_controls.append(_button(tools,"Vehicle definition…",_open_definition))
 	_button(tools,"Paint terrain",func() -> void:
 		_painting = not _painting
 		runtime.clear_actions())
@@ -184,7 +190,8 @@ func _build_ui() -> void:
 	_button(tools,"Overlays",func() -> void:
 		if runtime.active(): runtime.vehicle.show_overlay = not runtime.vehicle.show_overlay)
 	_experiment = _picker(tools,Experiments.labels())
-	_button(tools,"Run experiment",_run_experiment)
+	_advanced_controls.append(_experiment)
+	_advanced_controls.append(_button(tools,"Run experiment",_run_experiment))
 	var split := HBoxContainer.new()
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(split)
@@ -269,6 +276,8 @@ func _open(custom: bool = false) -> void:
 		_message = runtime.last_error
 		return
 	_canvas.texture = runtime.viewport.get_texture()
+	if _mechanogenesis:
+		for member: Dictionary in runtime.fleet: member.vehicle.show_overlay=_sidebar.visible
 	_camera_center = runtime.observation().position
 	_sync_definition_controls()
 	_message = "%s · %s · %s" % [definition.name,runtime.environment.title,Worlds.canvas_label(settings.extent)]
@@ -427,7 +436,7 @@ func _process(delta: float) -> void:
 		if _camera_mode.selected==1 and runtime.equipment.has_method("tool_focus_point"):
 			target = (Vector2(state.position)+Vector2(runtime.equipment.tool_focus_point()))*.5+Vector2(0,-16)
 		_camera_center = _camera_center.lerp(target,1.0-exp(-delta*5.0))
-	var sizes: Array[Vector2i] = [Vector2i(240,135),Vector2i(512,288),Vector2i(960,540),Vector2i(1440,810)]
+	var sizes: Array[Vector2i] = [Vector2i(240,135),Vector2i(512,288),Vector2i(960,540),Vector2i(1024,576)]
 	var view_size: Vector2i = sizes[_zoom]
 	runtime.set_view(Rect2i(Vector2i(_camera_center-Vector2(view_size)*0.5),view_size))
 	_refresh_clock += delta
@@ -467,6 +476,13 @@ func _process(delta: float) -> void:
 	_telemetry.text += "\n\n[b]Equipment / "+str(e.get("kind","none"))+"[/b]\njoints %d | bucket %d cells\nwinch %.1f / %.1f length\nterrain tools %.2f ms | crop %.2f ms\nGodot allocated %.1f MiB" % [int(v.get("joint_count",0))+int(e.get("joint_count",0)),int(e.get("bucket_cells",0)),float(tether.get("tension",0.0)),float(tether.get("length",0.0)),state.material_ms,state.crop_ms,state.memory_static_bytes/1048576.0]
 	for actuator: Dictionary in e.get("actuators",[]):
 		_telemetry.text += "\n%s: %.2f → %.2f | τ %.1f" % [str(actuator.name),float(actuator.angle),float(actuator.target),float(actuator.applied_torque)]
+	var measured: Dictionary=state.get("metrics",{})
+	var distribution: Dictionary=measured.get("step",{})
+	_telemetry.text += "\n\n[b]Measured progress[/b]\nnative %.1f ticks/s | Rapier %.1f steps/s\ncoupled %.1f/s | recent %.2f s\nstep median / p95 / p99 %.2f / %.2f / %.2f ms\ncontrols %.2f ms | machinery %.2f ms\ncontact projection %.2f ms\nactive native blocks %d | sleeping bodies %d\nactivation %.1f ms" % [
+		float(state.get("native_ticks_per_second",0)),float(state.get("rapier_steps_per_second",0)),float(state.semantic_steps_per_second),
+		float(measured.get("window_seconds",0)),float(distribution.get("median",0)),float(distribution.get("p95",0)),float(distribution.get("p99",0)),
+		float(state.get("locomotion_ms",0)),float(state.get("machinery_ms",0)),float(state.get("contact_projection_ms",0)),
+		int(state.get("active_native_blocks",0)),int(state.get("sleeping_bodies",0)),float(measured.get("activation_ms",0))]
 	_map.queue_redraw()
 	_trace.queue_redraw()
 
@@ -731,6 +747,8 @@ func _apply_definition() -> void:
 		_definition_status.text = runtime.last_error
 		return
 	_canvas.texture = runtime.viewport.get_texture()
+	if _mechanogenesis:
+		for member: Dictionary in runtime.fleet: member.vehicle.show_overlay=_sidebar.visible
 	_camera_center = runtime.observation().position
 	_follow = true
 	_rearm = true
@@ -797,6 +815,8 @@ func _prepare_smoke_continuation() -> bool:
 		push_error("Cold continuation changed native state, tick or physical ownership.")
 		return false
 	_canvas.texture = runtime.viewport.get_texture()
+	if _mechanogenesis:
+		for member: Dictionary in runtime.fleet: member.vehicle.show_overlay=_sidebar.visible
 	_camera_center = runtime.observation().position
 	_sync_definition_controls()
 	print("PIXELTANKS_COLD_REOPEN_VERIFIED: "+JSON.stringify(receipt))
@@ -841,6 +861,9 @@ func _recommend_canvas(index: int) -> void:
 func _toggle_diagnostics() -> void:
 	_diagnostics = not _sidebar.visible
 	_sidebar.visible = _diagnostics
+	if _mechanogenesis:
+		for control: Control in _advanced_controls: control.visible=_diagnostics
+		for member: Dictionary in runtime.fleet: member.vehicle.show_overlay=_diagnostics
 
 func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equipment_state: Dictionary) -> void:
 	var tether: Dictionary = equipment_state.get("tether",{})
@@ -851,9 +874,9 @@ func _update_operational_hud(state: Dictionary, vehicle_state: Dictionary, equip
 	if bool(tether.get("active",false)):
 		winch = "line %s · load %.0f" % ["taut" if float(tether.get("tension",0))>0 else "slack",float(tether.get("tension",0))]
 	var mode: String = "PAUSED" if runtime.paused else "EQUIPMENT" if _equipment_mode else "DRIVING"
-	_hud.text = "%s  |  %s  |  %.1f cells/s  |  slip %.0f%%  |  support %d  |  %s · %d cargo cells  |  %s" % [
-		mode,str(runtime.config.definition.name),Vector2(state.velocity).length(),100*float(vehicle_state.get("slip_ratio",0)),
-		int(vehicle_state.get("contact_count",0)),title,cargo,winch]
+	_hud.text = "%s  |  %s  |  %.1f cells/s  |  slip %.0f%%  |  support %d  |  %s · %d cargo cells  |  ballast %.1f  |  %s" % [
+		mode,str(runtime.config.definition.name),absf(float(vehicle_state.get("travel_speed",Vector2(state.velocity).length()))),100*float(vehicle_state.get("slip_ratio",0)),
+		int(vehicle_state.get("contact_count",0)),title,cargo,float(vehicle_state.get("ballast_mass",0)),winch]
 	if _mechanogenesis and not _equipment_mode:
 		_controls.text = "A/D drive · S brake · Ctrl Pump · Space Unweight · Q/E trim · Shift Brace · F Kick · R/T ride · Tab equipment · F1 controls"
 	elif _mechanogenesis:
@@ -882,7 +905,7 @@ Stop and brace before lifting. Overloaded actuators and cables have finite capac
 
 ANCHOR AND RECOVERY
 Aim mouse + X   Terrain anchor         Aim + C   Winch to independent body
-Z / V   Retract / extend line         X or C again   Release line
+V / Z   Retract / extend line         X or C again   Release line
 A cable is a bounded force interaction; the drawn line is its presentation.
 
 WORKSHOP AND CAMERA
@@ -901,3 +924,10 @@ Rapier solver caches are not saved. Exact trajectory continuation is not promise
 Close this reference and press P to resume."""
 		add_child(_help_dialog)
 	_help_dialog.popup_centered()
+
+func _retire_vehicle() -> void:
+	if not runtime.active(): return
+	if runtime.retire_vehicle():
+		_select_fleet(runtime.selected_vehicle)
+		_message="Empty machine retired. Native cargo and independent objects remain owned."
+	else: _message=runtime.last_error

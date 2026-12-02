@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/ci/check_ci_provider_policy.py | tee "$RUNNER_TEMP/terrain-provider.json"
-          args=(--tests-only --output "$RUNNER_TEMP/terrain-evidence" --build-dir "$RUNNER_TEMP/terrain-build")
+          args=(--tests-only --fleet-performance --output "$RUNNER_TEMP/terrain-evidence" --build-dir "$RUNNER_TEMP/terrain-build")
           if [[ "$VARIANT" == linux-sanitized ]]; then args+=(--sanitize); fi
           python3 native/experiments/terramechanics/run.py "${args[@]}"
       - name: Retain unmodified test receipts
@@ -74,7 +74,7 @@ jobs:
           $vcvars = Join-Path $installation 'VC\Auxiliary\Build\vcvars64.bat'
           $evidence = Join-Path $env:RUNNER_TEMP 'terrain-evidence'
           $build = Join-Path $env:RUNNER_TEMP 'terrain-build'
-          $line = 'call "' + $vcvars + '" && python native/experiments/terramechanics/run.py --compiler clang++ --output "' + $evidence + '" --build-dir "' + $build + '" --tests-only'
+          $line = 'call "' + $vcvars + '" && python native/experiments/terramechanics/run.py --compiler clang++ --output "' + $evidence + '" --build-dir "' + $build + '" --tests-only --fleet-performance'
           cmd.exe /d /s /c $line
           if ($LASTEXITCODE -ne 0) { throw 'Windows terrain tests failed' }
       - name: Retain unmodified test receipts
@@ -178,21 +178,15 @@ jobs:
           chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
           bash tools/ci/prepare_linux_display.sh > evidence/display-setup.log 2>&1
-      - name: Execute actual combined Linux specimen and regression
+      - name: Execute ordinary Mechanogenesis Workshop and representative regressions
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           LP_NUM_THREADS: '2'
+          GALLIVM_PERF: nopt
         run: |
-          set -uo pipefail
-          timeout 300 "$GODOT_BIN" --headless --path godot --editor --quit > evidence/import.log 2>&1 || exit $?
-          failed=0
-          for case in test_mechanogenesis test_tracks test_runtime; do
-            timeout 900 "$GODOT_BIN" --headless --path godot --script "res://tests/pixeltanks/$case.gd" > "evidence/$case.log" 2>&1 || failed=1
-            tail -n 30 "evidence/$case.log"
-          done
-          grep -q 'PIXELTANKS_MECHANOGENESIS ' evidence/test_mechanogenesis.log || failed=1
-          if grep -Eq 'SCRIPT ERROR|Parse Error' evidence/import.log evidence/test_*.log; then failed=1; fi
-          exit "$failed"
+          set -euo pipefail
+          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' \
+            python3 tools/pixeltanks/qualify.py --godot "$GODOT_BIN" --candidate build/candidate-linux --output evidence/linux --graphical --regressions
       - name: Retain source runtime and every original result
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -205,7 +199,7 @@ jobs:
           retention-days: 90
 
   windows:
-    name: Windows combined mechanical specimen
+    name: Windows Mechanogenesis and sealed owner evaluator
     needs: runtimes
     if: ${{ !cancelled() && needs.runtimes.outputs.windows_candidate_ready == 'success' }}
     runs-on: windows-2022
@@ -246,25 +240,127 @@ jobs:
           $output = Join-Path $env:RUNNER_TEMP 'godot-win47'
           Expand-Archive -Path $zip -DestinationPath $output
           'GODOT_EXE=' + (Join-Path $output 'Godot_v4.7-stable_win64_console.exe') | Out-File -Append -FilePath $env:GITHUB_ENV
-      - name: Execute actual combined Windows specimen and regression
+      - name: Execute Windows source-bound mechanical Workshop and regressions
         shell: pwsh
         run: |
-          & $env:GODOT_EXE --headless --path godot --editor --quit *> evidence/import.log
-          if ($LASTEXITCODE -ne 0) { throw 'Godot import failed' }
-          $failed = $false
-          foreach ($case in @('test_mechanogenesis','test_tracks','test_runtime')) {
-            & $env:GODOT_EXE --headless --path godot --script "res://tests/pixeltanks/$case.gd" *> "evidence/$case.log"
-            if ($LASTEXITCODE -ne 0) { $failed = $true }
-            Get-Content "evidence/$case.log" -Tail 30
+          python tools/pixeltanks/qualify.py --godot $env:GODOT_EXE --candidate build/candidate-windows --output evidence/windows --graphical --regressions
+          if ($LASTEXITCODE -ne 0) { throw 'Source Windows qualification failed' }
+      - name: Stage redistributable and notices, then seal portable evaluator
+        shell: pwsh
+        run: |
+          $notices = Join-Path $env:RUNNER_TEMP 'godot-notices'
+          New-Item -ItemType Directory -Force $notices | Out-Null
+          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+            curl.exe -fL --retry 3 -o (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+            if ($LASTEXITCODE -ne 0) { throw 'Engine notices download failed' }
           }
-          if (-not (Select-String -Path evidence/test_mechanogenesis.log -SimpleMatch 'PIXELTANKS_MECHANOGENESIS ')) { $failed = $true }
-          if (Select-String -Path evidence/import.log,evidence/test_*.log -Pattern 'SCRIPT ERROR|Parse Error') { $failed = $true }
-          if ($failed) { throw 'Integrated mechanical specimen or regression failed' }
-      - name: Retain exact-source Windows receipts
+          if ((Get-FileHash (Join-Path $notices 'LICENSE.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80' -or (Get-FileHash (Join-Path $notices 'COPYRIGHT.txt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d') { throw 'Engine notices identity mismatch' }
+          $runtimeLicense = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          curl.exe -fL --retry 3 -o $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime licence download failed' }
+          curl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Developer licence download failed' }
+          $vcRuntime = Join-Path $env:RUNNER_TEMP 'pixeltanks-vc-runtime'
+          ./tools/ci/stage_windows_vc_runtime.ps1 -Output $vcRuntime -License $runtimeLicense -DeveloperLicense $developerLicense
+          $engine = Join-Path (Split-Path $env:GODOT_EXE) 'Godot_v4.7-stable_win64.exe'
+          python tools/pixeltanks/package.py build --candidate build/candidate-windows --qualification evidence/windows/qualification.json --engine $engine --notices $notices --vc-runtime $vcRuntime --output build/PixelTanks-Windows --archive build/CyberSand-Mechanogenesis-Windows.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Source-bound evaluator packaging refused' }
+      - name: Transfer sealed evaluator for independent extraction
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mechanogenesis-windows-evaluator-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/CyberSand-Mechanogenesis-Windows.zip
+            build/CyberSand-Mechanogenesis-Windows.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain Windows source execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: mechanogenesis-windows-source-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/
-          if-no-files-found: error
-          retention-days: 30
+          if-no-files-found: warn
+          retention-days: 90
+
+  extracted:
+    name: Independently extracted Mechanogenesis application
+    needs: [runtimes, windows]
+    if: ${{ !cancelled() && needs.windows.result == 'success' }}
+    runs-on: windows-2022
+    timeout-minutes: 75
+    env:
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mechanogenesis-windows-runtime-${{ github.sha }}-${{ github.run_id }}-${{ needs.runtimes.outputs.artifact_attempt }}
+          path: build/candidate-windows
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mechanogenesis-windows-evaluator-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows.outputs.artifact_attempt }}
+          path: build/sealed
+      - name: Verify archive and freshly extract exact application
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $package = Join-Path $env:RUNNER_TEMP 'PixelTanks Extracted'
+          python tools/pixeltanks/package.py extract --candidate build/candidate-windows --archive build/sealed/CyberSand-Mechanogenesis-Windows.zip --receipt build/sealed/CyberSand-Mechanogenesis-Windows.json --output $package --expected-source $env:GITHUB_SHA *> evidence/extraction.log
+          if ($LASTEXITCODE -ne 0) { throw 'Independent package extraction refused' }
+          'PIXELTANKS_PACKAGE=' + $package | Out-File -Append -FilePath $env:GITHUB_ENV
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $package 'tools/pixeltanks/launch.ps1') -ExpectedSource $env:GITHUB_SHA -ExpectedManifestSha256 (Get-Content build/sealed/CyberSand-Mechanogenesis-Windows.json -Raw | ConvertFrom-Json).manifest_sha256 -VerifyOnly *> evidence/launcher-verification.log
+          if ($LASTEXITCODE -ne 0) { throw 'Packaged owner entry could not verify its complete payload' }
+      - name: Exercise actual distributed owner entry twice
+        shell: pwsh
+        run: |
+          $pin = (Get-Content build/sealed/CyberSand-Mechanogenesis-Windows.json -Raw | ConvertFrom-Json).manifest_sha256
+          foreach ($attempt in 1,2) {
+            Push-Location $env:RUNNER_TEMP
+            $probe = if ($attempt -eq 1) { 'Create' } else { 'Reopen' }
+            & (Join-Path $env:PIXELTANKS_PACKAGE 'Open PixelTanks.cmd') -ExpectedManifestSha256 $pin -SmokeTest -PersistenceProbe $probe *> (Join-Path $env:GITHUB_WORKSPACE "evidence/owner-launch-$attempt.log")
+            Pop-Location
+            if ($LASTEXITCODE -ne 0 -or -not (Select-String -Path "evidence/owner-launch-$attempt.log" -SimpleMatch 'PIXELTANKS OWNER LAUNCH COMPLETE: Tanks')) { throw "Actual owner launch $attempt failed" }
+          }
+      - name: Execute extracted application, input, rendering and save/reopen
+        shell: pwsh
+        run: |
+          $execution = Join-Path $env:RUNNER_TEMP 'PixelTanks Execution'
+          Copy-Item -LiteralPath $env:PIXELTANKS_PACKAGE -Destination $execution -Recurse
+          $engine = Join-Path $execution 'Godot_v4.7-stable_win64_console.exe'
+          python tools/pixeltanks/qualify.py --godot $engine --candidate build/candidate-windows --package $execution --output evidence/extracted --graphical --regressions
+          if ($LASTEXITCODE -ne 0) { throw 'Independently extracted application failed' }
+          ./tools/ci/check_windows_package_modules.ps1 -Package $execution -Evidence evidence/runtime-modules.json
+      - name: Prove owner launcher refuses altered application source
+        shell: pwsh
+        run: |
+          $source = Join-Path $env:PIXELTANKS_PACKAGE 'godot/scripts/pixeltanks/pixeltanks_runtime.gd'
+          $original = [IO.File]::ReadAllBytes($source)
+          try {
+            [IO.File]::AppendAllText($source, "`n# Deliberate qualification tamper`n")
+            & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $env:PIXELTANKS_PACKAGE 'tools/pixeltanks/launch.ps1') -ExpectedSource $env:GITHUB_SHA -VerifyOnly *> evidence/launcher-tamper-refusal.log
+            if ($LASTEXITCODE -eq 0) { throw 'Owner launcher accepted altered source' }
+          } finally {
+            [IO.File]::WriteAllBytes($source,$original)
+          }
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $env:PIXELTANKS_PACKAGE 'tools/pixeltanks/launch.ps1') -ExpectedSource $env:GITHUB_SHA -VerifyOnly *> evidence/launcher-restored.log
+          if ($LASTEXITCODE -ne 0) { throw 'Restored package no longer verifies' }
+      - name: Retain owner-launch diagnostic logs
+        if: always()
+        shell: pwsh
+        run: |
+          $logs = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('CyberSand-PixelTanks-'+$env:GITHUB_SHA.Substring(0,12)+'/Logs')
+          if (Test-Path -LiteralPath $logs) { Copy-Item -LiteralPath $logs -Destination evidence/owner-process-logs -Recurse }
+      - name: Retain independent extracted execution and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mechanogenesis-windows-extracted-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
