@@ -420,12 +420,16 @@ func _release_space_lease_if_retired() -> void:
 
 
 func _publish() -> void:
-	# Read sleeping and active bodies; scene-node transforms are presentation.
-	refresh_all_states()
+	# Base initialize()/step() already refreshes every body's dynamic state,
+	# after query flushing on a completed turn. Reuse that exact completed
+	# sample instead of issuing three identical server reads per body again.
+	# Read every transform here: sleeping edits and query-flush callbacks can
+	# change poses after the base adapter's active-body transform batch.
 	var values := PackedFloat64Array()
 	values.resize(_body_rids.size() * OBSERVATION_STRIDE)
 	for slot: int in range(_body_rids.size()):
-		var pose: Transform2D = _transforms[slot]
+		var pose: Transform2D = PhysicsServer2D.body_get_state(_body_rids[slot],PhysicsServer2D.BODY_STATE_TRANSFORM)
+		_transforms[slot] = pose
 		var offset: int = slot * OBSERVATION_STRIDE
 		values[offset] = pose.origin.x
 		values[offset + 1] = pose.origin.y
