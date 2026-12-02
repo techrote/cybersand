@@ -17,10 +17,23 @@ const LOCAL_PATH: String = "user://transport-profile.json"
 # value of this bounded schema. Retain ONE immutable input/table, independent of
 # World, native, physics and presentation ownership. Never retain a caller's
 # mutable Dictionary or expose the cached PackedInt32Array for mutation.
-static var _compiled_mutex := Mutex.new()
-static var _compiled_profile: Dictionary = {}
-static var _compiled_values := PackedInt32Array()
-static var _compiled_hash := ""
+# Own the bounded cache on the main loop, whose lifetime ends before script
+# shutdown. Godot 4.7 retains scripts with static variables; an ordinary
+# Workshop Save/Reopen otherwise leaks this script and its Mutex at exit.
+# The cache contains only immutable values and a Mutex, never a script/World.
+const CACHE_KEY: StringName = &"_cybersand_transport_compiled_v1"
+
+static func _cache_state() -> Dictionary:
+	var loop: MainLoop = Engine.get_main_loop()
+	if loop == null: return {}
+	if loop.has_meta(CACHE_KEY): return loop.get_meta(CACHE_KEY)
+	# Only the main thread installs the shared slot. A worker arriving before
+	# any main-thread caller still compiles correctly, without retaining a
+	# second cache or racing initial publication. Existing slots are stable.
+	if not Thread.is_main_thread(): return {}
+	var state: Dictionary = {"mutex":Mutex.new(),"profile":{},"values":PackedInt32Array(),"hash":""}
+	loop.set_meta(CACHE_KEY,state)
+	return state
 
 static func _immutable_profile_keys(value: Variant) -> bool:
 	# The older public validator compares str(key), so retain its acceptance
@@ -44,25 +57,31 @@ static func _freeze_profile(value: Variant) -> void:
 		value.make_read_only()
 
 static func _reuse_compiled(profile: Dictionary) -> Dictionary:
-	_compiled_mutex.lock()
-	var hit: bool = not _compiled_profile.is_empty() and _compiled_profile == profile
-	var packed: PackedInt32Array = _compiled_values.duplicate() if hit else PackedInt32Array()
-	var identity: String = _compiled_hash
-	_compiled_mutex.unlock()
+	var state: Dictionary = _cache_state()
+	if state.is_empty(): return {}
+	var mutex: Mutex = state.mutex
+	mutex.lock()
+	var hit: bool = not state.profile.is_empty() and state.profile == profile
+	var packed: PackedInt32Array = state["values"].duplicate() if hit else PackedInt32Array()
+	var identity: String = state.hash
+	mutex.unlock()
 	return {"ok":true,"packed":packed,"hash":identity,"profile":profile.duplicate(true)} if hit else {}
 
 static func _retain_compiled(profile: Dictionary, packed: PackedInt32Array, identity: String) -> void:
+	var state: Dictionary = _cache_state()
+	if state.is_empty(): return
 	var retained := profile.duplicate(true)
 	_freeze_profile(retained)
 	# Compilation stays outside the short value-transfer lock. Concurrent cold
 	# misses may both compile; each result is correct and the last one replaces
 	# the single retained entry. Neither thread waits for another compilation.
 	var copied := packed.duplicate()
-	_compiled_mutex.lock()
-	_compiled_profile = retained
-	_compiled_values = copied
-	_compiled_hash = identity
-	_compiled_mutex.unlock()
+	var mutex: Mutex = state.mutex
+	mutex.lock()
+	state.profile = retained
+	state["values"] = copied
+	state.hash = identity
+	mutex.unlock()
 
 static func preset(index: int) -> Dictionary:
 	index = clampi(index,0,2)
