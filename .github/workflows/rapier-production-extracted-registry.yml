@@ -1,0 +1,48 @@
+name: Rapier portable evaluator complete extracted registry
+
+on:
+  push:
+    branches: [qualification/rapier-production-extracted-registry-001]
+    paths:
+      - 'tools/rapier_production_extracted/**'
+      - '.github/workflows/rapier-production-extracted-registry.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: rapier-extracted-registry-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  extracted-windows:
+    runs-on: windows-2022
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            tools/rapier_production_extracted
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Execute independent archive and terminal refusal tests
+        run: python tools/rapier_production_extracted/test_replay.py
+      - name: Download immutable original artifact and replay the entire extracted registry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: python tools/rapier_production_extracted/replay.py --work "$RUNNER_TEMP/rapier registry" --output build/extracted-registry
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-extracted-registry-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/extracted-registry/
+          retention-days: 90
+          if-no-files-found: error
