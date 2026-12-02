@@ -63,7 +63,7 @@ Population/application cost still needs source-matched measurement.
 | --- | --- | --- |
 | Acid / ordinary or grounded Wood | Ordinary native broad corrosion and exact strength debit | `acid_wood_ownership_continuity`, serial/phased missed-lane deadline control |
 | Acid / detached Wood | Same source debit, exact structural removal, native quantity ledger | `acid_attached_owner_cuts_and_fragment_handoff`: source ABA, three cuts, two actual native fragment owners; coupled `test_object_shard_m4_acid_severance.gd` uses Main Rapier |
-| Acid / RedBrick | Susceptible under the existing broad Acid law; no protected-Wall alias | Source audit of `structural_material_supported` and shared `acid_susceptible`; a dedicated actual-engine RedBrick/Acid witness is not yet established by this matrix |
+| Acid / RedBrick | Susceptible under the existing broad Acid law; no protected-Wall alias | Separate fresh-runtime actual Godot/Main Rapier probe passes 1,571 checks: two native neck cuts, two released bodies, subsequent owned corrosion, terrain/body contacts and exact inventory; see [material boundaries](MATERIAL-BOUNDARIES.md#redbrick-acid-contrast-on-fresh-corrected-bytes) |
 | Lava / grounded or detached Wood | Ordinary non-consuming ignition at burn 64, followed by existing combustion | `lava_wood_ownership_continuity`: sixteen paired native cases; new `test_object_shard_m4_lava_continuity.gd` requires actual detached ignition and physical continuation |
 | Lava / RedBrick | Mechanical exclusion; no Lava ignition under existing laws | `lava_observation_fences_and_inert_controls`, both native execution backends; this resistance does not imply resistance to Acid |
 | Fire / detached Wood | Existing selected non-consuming external Fire ignition; real products | Existing `test_object_shard_external_fire` and Workbench combustion cases remain required |
@@ -103,12 +103,13 @@ uses the complete body/material/geometry/pose roster fence and rejects its
 explicit ABA, changed-generation and recomposed-mask controls.
 
 This source review found no additional material-law broadening or supported
-owner-sequence retirement/reuse defect. It is not fresh execution evidence,
-and the rendered chemistry witnesses remain Wood specimens. A contemplated
-RedBrick application probe was paused before execution when independent review
-found a separate sparse reservation cleanup defect; no additional passing case
-is claimed here. The historical native-input continuity receipt at `e29f2e541`
-must not be reused to qualify the forthcoming reservation correction.
+owner-sequence retirement/reuse defect. The review itself is not execution
+evidence, and the rendered chemistry witnesses remain Wood specimens. The
+separate RedBrick application probe was initially paused when independent review
+found a sparse reservation cleanup defect. It subsequently ran against fresh
+corrected native bytes, as recorded in the material-boundary follow-up. It
+remains outside the fixed admission case inventory. The historical native-input
+continuity receipt at `e29f2e541` is not used to qualify that correction.
 
 ## Current native development result
 
