@@ -22,6 +22,31 @@ run_focus = focused_driver()
 
 
 class FocusedEvidence(unittest.TestCase):
+    def test_retained_inventory_names_conflicts_and_changed_bytes_stay_strict(self):
+        name = next(iter(run_focus.CASES))
+        with tempfile.TemporaryDirectory() as value:
+            folder = Path(value)
+            directory = folder / 'inventory' / name
+            directory.mkdir(parents=True)
+            path = directory / 'inventory-000-retained.bin'
+            original = b'exact original inventory'
+            path.write_bytes(original)
+            receipt = {'retained': True, 'path': str(path), 'bytes': len(original),
+                       'sha256': digest(path)}
+            expected = run_focus.inventory_files(receipt, folder, name)
+            unscoped = directory / 'unscoped-capture.png'
+            unscoped.write_bytes(b'not an admitted retained capture')
+            with self.assertRaisesRegex(Exception, 'Unexpected case inventory entry'):
+                run_focus.inventory_files(receipt, folder, name)
+            unscoped.unlink()
+            with self.assertRaisesRegex(Exception, 'Conflicting retained raw evidence'):
+                run_focus.inventory_files([receipt, {**receipt, 'sha256': '0' * 64}], folder, name)
+            path.write_bytes(b'overwritten by another fixture')
+            with self.assertRaisesRegex(Exception, 'Retained raw inventory differs'):
+                run_focus.inventory_files(receipt, folder, name)
+            path.write_bytes(original)
+            self.assertEqual(run_focus.inventory_files(receipt, folder, name), expected)
+
     def test_separate_population_inventory_does_not_register_a_focus_profile(self):
         selection = {'population-water-3': 'objectshard-m4-dynamics-population-v1'}
         with tempfile.TemporaryDirectory() as value:

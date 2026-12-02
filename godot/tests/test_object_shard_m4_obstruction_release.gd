@@ -99,10 +99,13 @@ func _capture(label: String) -> Dictionary:
 	var directory: String = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
 	if directory.is_empty(): return {"rendered":false,"reason":"no artifact directory requested"}
 	await RenderingServer.frame_post_draw
-	var path: String = directory.path_join("obstruction-"+label+".png")
-	var error: Error = root.get_texture().get_image().save_png(path)
-	f.expect(error==OK,"actual graphical obstruction frame saved")
-	return {"rendered":error==OK,"path":path,"sha256":FileAccess.get_sha256(path) if error==OK else ""}
+	var image: Image = root.get_texture().get_image()
+	if not f.expect(image!=null and not image.is_empty(),"actual graphical obstruction frame available"):
+		return {"rendered":false}
+	var capture: Dictionary = f._retain_inventory_bytes("obstruction-"+label+".png",image.save_png_to_buffer())
+	capture["rendered"] = capture.get("retained",false)
+	f.expect(capture.rendered,"actual graphical obstruction frame saved")
+	return capture
 
 func _mutate_obstructed(item: Dictionary) -> bool:
 	var target: Dictionary = f.moving_target(Setup.WOOD)

@@ -4,6 +4,9 @@ extends RefCounted
 # from Main and no fixture supplies a synthetic pose or detached material body.
 const Scenes = preload("res://scripts/object_shard_workbench_scenes.gd")
 const Watchdogs = preload("res://tests/support/ci_execution_policy.gd")
+# Multiple ordinary Worlds can be exercised by distinct Fixture instances in
+# one case. Their retained bytes share one namespace and must never overwrite.
+static var _retained_artifact_serial: int = 0
 var tree: SceneTree
 var host: Control
 var bench: Control
@@ -209,7 +212,12 @@ func _retain_inventory_bytes(name: String, bytes: PackedByteArray) -> Dictionary
 	var directory: String = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
 	if directory.is_empty(): return {"retained":false,"reason":"runner did not request raw artifact retention","bytes":bytes.size()}
 	DirAccess.make_dir_recursive_absolute(directory)
-	var path: String = directory.path_join("inventory-%03d-"%inventory_witnesses.size()+name)
+	var serial: int = _retained_artifact_serial
+	_retained_artifact_serial += 1
+	var path: String = directory.path_join("inventory-%03d-"%serial+name)
+	if not expect(not FileAccess.file_exists(path) and not DirAccess.dir_exists_absolute(path),
+		"retained inventory artifact has a fresh unique path"):
+		return {"retained":false,"path":path,"reason":"existing artifact preserved"}
 	var file := FileAccess.open(path,FileAccess.WRITE)
 	if not expect(file != null,"raw inventory witness artifact can be written"): return {"retained":false,"path":path}
 	file.store_buffer(bytes)

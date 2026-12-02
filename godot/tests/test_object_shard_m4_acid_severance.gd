@@ -37,16 +37,16 @@ func _capture_chemistry(label: String) -> void:
 	if output.is_empty(): return
 	var tick_before: int = f.tick()
 	await RenderingServer.frame_post_draw
-	DirAccess.make_dir_recursive_absolute(output)
-	var path: String = output.path_join(label+".png")
 	var image: Image = root.get_texture().get_image()
-	if not f.expect(image!=null and not image.is_empty() and image.save_png(path)==OK,
-		label+": original graphical application frame retained"): return
+	if not f.expect(image!=null and not image.is_empty(),label+": original graphical application frame available"): return
+	var capture: Dictionary = f._retain_inventory_bytes("chemistry-"+label+".png",image.save_png_to_buffer())
+	if not f.expect(capture.get("retained",false),label+": original graphical application frame retained"): return
 	if not evidence.has("captures"): evidence.captures=[]
-	evidence.captures.append({"label":label,"path":path,"sha256":FileAccess.get_sha256(path),
+	capture.merge({"label":label,"rendered":true,
 		"width":image.get_width(),"height":image.get_height(),"tick":f.tick(),
 		"world_generation":f.frame().get("world_generation"),
 		"publication_sequence":f.frame().get("publication_sequence"),"body_count":f.body_count()})
+	evidence.captures.append(capture)
 	f.expect(f.tick()==tick_before,"graphical capture does not advance the paused semantic owner")
 
 func _install() -> bool:
