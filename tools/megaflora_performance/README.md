@@ -108,8 +108,11 @@ identity; the native bundle's self-consistency check alone is not an external
 source pin. Native diagnostics do not establish graphical FPS or owner feel.
 
 `historical.py` independently rehashes all locally retained original botanical
-campaign files and cross-checks fresh GitHub artifact metadata. It explicitly
-lists original archive-only binaries/captures that were not downloaded again.
+campaign files and cross-checks fresh GitHub artifact metadata. `--archives-root`
+additionally authenticates independently downloaded original ZIP archives and
+streams every member against the retained original inventories, including
+previously archive-only binaries/captures. A report without those ZIP bytes
+explicitly identifies the files it has not independently recovered.
 Its hardware analysis keeps the three registered jobs separate, preserves the
 AMD failure, and does not infer cache misses, frequency or hosted contention.
 
@@ -137,6 +140,24 @@ diagnostic contact sheet independently rechecks actual physical and canonical
 snapshot bytes, uses the original native pixels and retains the PPM originals.
 It is explicitly separate from the monumental morphology and graphical atlas.
 Historical figures preserve original AMD failure and epoch-reset tail evidence.
+
+`preservation.py` builds the original colony fixtures against both committed
+sources. Its single capture-only observer appends physical CYPS and dense cell
+snapshots after existing rendered captures, preserving original recipes, seeds,
+tick horizons, resources and damage operations. Every captured physical, cell
+and image byte must agree. Observer-bearing execution time is not a speed claim.
+`atlas.py --preservation` rechecks these complete states and retains original
+captures for hanging, wetland and damaged/regrown vegetation. `--scale-morphology`
+also retains all original scale captures and renders complete matched landscapes;
+their pixel/content-census evidence remains distinct from physical snapshot proof.
+
+`review.py` independently authenticates hosted native inputs against Git, rehashes
+raw ledgers, checks original process logs/arguments and ABBA order, recomputes
+all complete comparisons, and compares every deterministic per-tick biological
+and scheduling work column. Actual worker participation is a separate measured
+distribution because dynamic task stealing can change which workers execute the
+same assigned jobs. Incomplete campaign windows remain incomplete and receive
+no full-window speed claim.
 
 ```sh
 python3 tools/megaflora_performance/atlas.py \

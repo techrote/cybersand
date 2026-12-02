@@ -133,6 +133,148 @@ def diagnostic_morphology(path, output):
             "scope": "Actual native renders plus physical/canonical byte parity; no Godot FPS or mature landscape claim"}
 
 
+def preservation_figure(path, output):
+    import matplotlib.pyplot as plt
+    from PIL import Image
+    import preservation
+    report = json.loads(path.read_text())
+    if report.get("schema") != "cybersand.megaflora-performance.preservation.v1" or report.get("status") != "passed":
+        raise ValueError("Colony preservation atlas requires a completed exact native comparison")
+    records = []
+    originals = output / "original-colony-captures"; originals.mkdir()
+    groups = {}
+    for group in report["groups"]:
+        name = group["group"]
+        directories = {role: path.parent / "runs" / name / role for role in ("control", "candidate")}
+        equality = preservation.compare_captures(directories["control"], directories["candidate"])
+        if not equality["passed"]:
+            raise ValueError("Original colony full-state comparison differs: " + name)
+        for role, directory in directories.items():
+            for capture in equality["captures"]:
+                shutil.copyfile(directory / (capture + ".ppm.gz"), originals / (name + "-" + role + "-" + capture + ".ppm.gz"))
+        records.append(dict(equality, group=name)); groups[name] = directories
+    pages = {"colony-morphology": [
+        ("surface-hanging", "epiphyte-humus-3072", "Hanging Epiphyte · original finite humus · 3,072 ticks"),
+        ("surface-hanging", "water-lily-2048", "Water Lily · original water/finite feed · 2,048 ticks"),
+        ("kelp", "kelp-waterfall-mature", "Giant Kelp · original finite streams · 2,048 ticks"),
+        ("wet", "wet-reed", "Marsh Reed · original shallow water · 1,024 ticks")],
+        "damage-morphology": [
+        ("surface-hanging", "epiphyte-cut", "Hanging Epiphyte · 512 ticks after original severing"),
+        ("recovery", "grass-recovered", "Meadow Grass · original root-preserving clipping and recovery"),
+        ("recovery", "reed-recovered", "Marsh Reed · original root-preserving clipping and recovery")]}
+    rendered = []
+    for page, selections in pages.items():
+        selected = [row for row in selections if row[0] in groups]
+        if not selected:
+            continue
+        figure, axes = plt.subplots(len(selected), 2, figsize=(11, len(selected) * 4.5), constrained_layout=True, squeeze=False)
+        for row, (group, name, title) in enumerate(selected):
+            for column, role in enumerate(("control", "candidate")):
+                packed = groups[group][role] / (name + ".ppm.gz")
+                pixels = Image.open(io.BytesIO(gzip.decompress(packed.read_bytes())))
+                axes[row, column].imshow(pixels, interpolation="nearest")
+                axes[row, column].set_title(title + "\n" + role + " · physical and canonical bytes equal", fontsize=9)
+                axes[row, column].axis("off")
+        figure.suptitle("Original colony morphology preserved · " + report["source_inputs"]["candidate"]["commit"][:12] +
+                        "\nFull original native captures retained; no observer-bearing timing claim")
+        figures(output, page, figure); plt.close(figure); rendered.append(page + ".png")
+    return {"input": str(path), "sha256": compare.digest(path), "figures": rendered,
+            "source_inputs": report["source_inputs"], "comparisons": records,
+            "scope": "Original colony fixtures, full physical/canonical snapshot byte equality at every original capture"}
+
+
+def scale_morphology(path, output, index):
+    import matplotlib.pyplot as plt
+    from PIL import Image
+    report, groups = matched_report(path)
+    admitted = [group for group in groups if group["qualified_comparison"]]
+    if not admitted:
+        return {"input": str(path), "sha256": compare.digest(path), "figures": [],
+                "scope": "No complete matched capture comparison available"}
+    group = min(admitted, key=lambda row: row["workers"])
+    originals = output / ("original-scale-captures-" + str(index)); originals.mkdir()
+    selections = {role: next(row for row in group["runs"] if row["role"] == role)
+                  for role in ("control", "candidate")}
+    directories = {role: path.parent / "runs" / f"{group['case']}-w{group['workers']}" /
+                   f"{run['sequence']}-{role}" / group["case"] for role, run in selections.items()}
+    captures = {role: sorted(item.name for item in directory.glob("*.ppm.gz"))
+                for role, directory in directories.items()}
+    if not captures["control"] or captures["control"] != captures["candidate"]:
+        raise ValueError("Complete scale morphology capture set missing or different")
+    records = []
+    for name in captures["control"]:
+        values = {role: gzip.decompress((directory / name).read_bytes()) for role, directory in directories.items()}
+        if values["control"] != values["candidate"]:
+            raise ValueError("Original scale capture pixels differ: " + name)
+        records.append({"capture": name, "original_sha256": hashlib.sha256(values["control"]).hexdigest(),
+                        "bytes_equal": True})
+        for role, directory in directories.items():
+            shutil.copyfile(directory / name, originals / (role + "-" + name))
+    summary = selections["control"]["result"]["summary"]
+    final = "tick-" + str(summary["completed_ticks"]) + ".ppm.gz"
+    wide = summary["width"] > 2 * summary["height"]
+    figure, axes = plt.subplots(2 if wide else 1, 2, figsize=(14, 8 if wide else 7),
+                                constrained_layout=True, squeeze=False)
+    for column, role in enumerate(("control", "candidate")):
+        pixels = Image.open(io.BytesIO(gzip.decompress((directories[role] / final).read_bytes())))
+        axes[0, column].imshow(pixels, interpolation="nearest")
+        axes[0, column].set_title(role + " · complete original native capture", fontsize=10)
+        axes[0, column].axis("off")
+        if wide:
+            x = (pixels.width - min(1024, pixels.width)) // 2
+            crop = (x, 0, x + min(1024, pixels.width), pixels.height)
+            axes[1, column].imshow(pixels.crop(crop), interpolation="nearest")
+            axes[1, column].set_title(f"Same capture detail · x={crop[0]}…{crop[2]-1}, y=0…{pixels.height-1}", fontsize=9)
+            axes[1, column].axis("off")
+    figure.suptitle(group["case"].removeprefix("botanical-") +
+                    f" · tick {summary['completed_ticks']:,} · {summary['final_flora']:,} botanical cells\n" +
+                    "Original pixels and intermediate content census equal; full-state byte proof is recorded separately")
+    name = "scale-morphology-" + str(index)
+    figures(output, name, figure); plt.close(figure)
+    return {"input": str(path), "sha256": compare.digest(path), "figures": [name + ".png"],
+            "source_inputs": report["source_inputs"], "case": group["case"], "workers": group["workers"],
+            "final_flora": summary["final_flora"], "completed_ticks": summary["completed_ticks"],
+            "captures": records, "original_captures": originals.name,
+            "scope": "Full unchanged scale recipes; actual native pixel-byte and content-census equality. No scale CYPS byte or graphical FPS claim"}
+
+
+def woody_preservation_figure(path, output):
+    import matplotlib.pyplot as plt
+    from PIL import Image
+    import preservation
+    report = json.loads(path.read_text())
+    if report.get("schema") != "cybersand.megaflora-performance.woody-preservation.v1" or report.get("status") != "passed":
+        raise ValueError("Original woody atlas requires completed exact preservation evidence")
+    originals = output / "original-woody-captures"; originals.mkdir()
+    specimens = report["specimens"]
+    figure, axes = plt.subplots(len(specimens), 2, figsize=(12, 4.7 * len(specimens)), constrained_layout=True, squeeze=False)
+    records = []
+    for row, specimen in enumerate(specimens):
+        name = specimen["name"]
+        directories = {role: path.parent / "runs" / name / role for role in ("control", "candidate")}
+        equality = preservation.compare_captures(directories["control"], directories["candidate"])
+        if not equality["passed"]:
+            raise ValueError("Original woody full physical state differs: " + name)
+        observations = specimen["observations"]
+        final = observations["control"][-1]
+        records.append(dict(equality, specimen=name, final_flora=final["cells"], aerial_height=final["aerial_height"]))
+        capture = str(final["id"]) + "-tick" + str(report["ticks"]) + ".ppm.gz"
+        for column, role in enumerate(("control", "candidate")):
+            for original in equality["captures"]:
+                shutil.copyfile(directories[role] / (original + ".ppm.gz"), originals / (name + "-" + role + "-" + original + ".ppm.gz"))
+            pixels = Image.open(io.BytesIO(gzip.decompress((directories[role] / capture).read_bytes())))
+            axes[row, column].imshow(pixels, interpolation="nearest")
+            axes[row, column].set_title(f"{name.title()} · {role} · {final['cells']:,} cells · {final['aerial_height']:,} aerial height\n"
+                                       "Original 32,768-tick fixture; full physical and canonical bytes equal", fontsize=10)
+            axes[row, column].axis("off")
+    figure.suptitle("Monumental woody morphology preserved · " + report["source_inputs"]["candidate"]["commit"][:12] +
+                    "\nAll 28 original image checkpoints retained with exact physical/canonical state comparisons")
+    figures(output, "woody-morphology", figure); plt.close(figure)
+    return {"input": str(path), "sha256": compare.digest(path), "figure": "woody-morphology.png",
+            "source_inputs": report["source_inputs"], "comparisons": records,
+            "scope": "Original monumental woody recipes and horizons; exact captured physical/canonical bytes, no observer-bearing speed claim"}
+
+
 def historical_figure(path, output):
     import matplotlib.pyplot as plt
     import numpy as np
@@ -177,13 +319,17 @@ def main():
     parser.add_argument("--timing", type=Path, action="append", default=[])
     parser.add_argument("--exact", type=Path)
     parser.add_argument("--historical", type=Path)
+    parser.add_argument("--preservation", type=Path)
+    parser.add_argument("--woody", type=Path)
+    parser.add_argument("--scale-morphology", action="store_true", help="Retain original scale captures and render matched final landscapes")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if not (args.timing or args.exact or args.historical):
+    if not (args.timing or args.exact or args.historical or args.preservation or args.woody):
         parser.error("At least one original evidence input is required")
     if args.output.exists():
         parser.error("Atlas output must be new; original and generated evidence are immutable")
-    inputs = [*args.timing, *([args.exact] if args.exact else []), *([args.historical] if args.historical else [])]
+    inputs = [*args.timing, *([args.exact] if args.exact else []), *([args.historical] if args.historical else []),
+              *([args.preservation] if args.preservation else []), *([args.woody] if args.woody else [])]
     identities = {str(path): compare.digest(path) for path in inputs}
     args.output.mkdir(parents=True)
     report = {"schema": "cybersand.megaflora-performance.atlas.v1", "status": "running",
@@ -193,10 +339,16 @@ def main():
         import matplotlib
         matplotlib.use("Agg")
         report["timing"] = [timing_figure(path, args.output, index) for index, path in enumerate(args.timing)]
+        if args.scale_morphology:
+            report["scale_morphology"] = [scale_morphology(path, args.output, index) for index, path in enumerate(args.timing)]
         if args.exact:
             report["diagnostic_morphology"] = diagnostic_morphology(args.exact, args.output)
         if args.historical:
             report["historical"] = historical_figure(args.historical, args.output)
+        if args.preservation:
+            report["preservation"] = preservation_figure(args.preservation, args.output)
+        if args.woody:
+            report["woody"] = woody_preservation_figure(args.woody, args.output)
         if identities != {str(path): compare.digest(path) for path in inputs}:
             raise ValueError("Original evidence changed while rendering atlas")
         text = ["# Native botanical performance evidence atlas", "",
@@ -204,10 +356,12 @@ def main():
                 "Native timing figures use complete matched ABBA windows; incomplete groups receive no speed claim. "
                 "Diagnostic rendering uses original native pixels and independent physical/canonical snapshot byte comparisons. "
                 "It does not replace the monumental landscape or ordinary Workbench qualification.", ""]
-        for item in [*report["timing"], *([report["diagnostic_morphology"]] if args.exact else []),
-                     *([report["historical"]] if args.historical else [])]:
-            text += ["![" + item["figure"] + "](" + item["figure"] + ")", "",
-                     "Input receipt SHA-256: `" + item["sha256"] + "`.", ""]
+        for item in [*report["timing"], *report.get("scale_morphology", []), *([report["diagnostic_morphology"]] if args.exact else []),
+                     *([report["historical"]] if args.historical else []), *([report["preservation"]] if args.preservation else []),
+                     *([report["woody"]] if args.woody else [])]:
+            for name in item.get("figures", [item.get("figure")]):
+                text += ["![" + name + "](" + name + ")", ""]
+            text += ["Input receipt SHA-256: `" + item["sha256"] + "`.", ""]
         (args.output / "README.md").write_text("\n".join(text))
         report["outputs_sha256"] = {path.relative_to(args.output).as_posix(): compare.digest(path)
                                      for path in args.output.rglob("*") if path.is_file()}
