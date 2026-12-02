@@ -56,8 +56,6 @@ class RetirementCustody extends RefCounted:
 					and int(_terrain.registered_bodies) == 0 and int(_terrain.registered_shapes) == 0:
 				_bridge = null
 				_world = null
-			elif _world != null:
-				PhysicsServer2D.space_set_active(_world.space,false)
 		return rows()
 
 	func rows() -> Dictionary:
