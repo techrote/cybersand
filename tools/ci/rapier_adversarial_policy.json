@@ -1,0 +1,33 @@
+{
+  "schema": "cybersand.rapier-adversarial.policy.v1",
+  "status": "research acceptance envelope; fixed before measurement",
+  "target_semantic_hz": 60,
+  "pass": {
+    "step_p95_usec": 16666.667,
+    "step_p99_usec": 33333.334,
+    "step_max_usec": 100000,
+    "instrumented_semantic_hz": 60,
+    "lifecycle_max_usec": 250000
+  },
+  "degraded": {
+    "step_p95_usec": 33333.334,
+    "step_p99_usec": 100000,
+    "step_max_usec": 1000000,
+    "instrumented_semantic_hz": 30,
+    "lifecycle_max_usec": 2000000
+  },
+  "zero_tolerance": [
+    "nonfinite_state",
+    "missing_receipt",
+    "incomplete_steps",
+    "missing_samples",
+    "source_drift",
+    "runtime_errors",
+    "unbalanced_lifetime",
+    "failed_physical_oracle"
+  ],
+  "meaning": "PASS meets this hosted lab's stated service target. DEGRADED preserves physics invariants but misses the target. FAIL violates a physical/evidence/lifetime invariant or exceeds the degraded budget. These are not owner-PC or complete-application performance claims.",
+  "contacts": "reported points per body, capped at 64; not exact unique pairs",
+  "memory": "RSS and Godot allocator observations only; no universal memory-leak tolerance inferred",
+  "lifecycle_scope": "Maximum observed whole-world teardown or reconstruction; cumulative costs also retained. Bounds registered before the final campaign."
+}
