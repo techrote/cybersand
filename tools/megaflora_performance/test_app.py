@@ -3,6 +3,7 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import struct
 import tempfile
 import unittest
@@ -189,6 +190,59 @@ class ApplicationEvidence(unittest.TestCase):
                 value["frames"][2]["publication_witness"].update(native_revision=1, uploaded_revision=1)
             else: value["frames"][2]["publication_witness"]["render_serial"] = 1
             with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.validate(value)
+
+    def execution_receipt(self):
+        directory = self.directory / "complete execution"
+        frames = directory / "frames"
+        frames.mkdir(parents=True)
+        for row in self.value["frames"]:
+            shutil.copy2(self.directory / row["file"], frames / row["file"])
+        (frames / "megaflora-performance-app.json").write_text(json.dumps(self.value), encoding="utf-8")
+        (directory / "import.log").write_text("Synthetic engine import receipt; no execution claim\n", encoding="utf-8")
+        (directory / "app.log").write_text("MEGAFLORA_PERFORMANCE_APP_RESULT " + json.dumps(self.value) + "\n",
+                                            encoding="utf-8")
+        candidate = {**self.candidate, "source_tree": "f" * 40}
+        command = ["/synthetic pinned engine/Godot", "--audio-driver", "Dummy", "--path", str(app.ROOT / "godot")]
+        cases = [{"status": "passed", "exit_code": 0, "timeout_seconds": 900,
+                  "command": command + ["--headless", "--editor", "--import", "--quit"],
+                  "log_sha256": app.custody.sha(directory / "import.log")},
+                 {"status": "passed", "exit_code": 0, "timeout_seconds": 3600,
+                  "command": command + ["--rendering-method", "gl_compatibility", "--max-fps", "30",
+                                          "--script", "res://tests/test_megaflora_performance_app.gd"],
+                  "log_sha256": app.custody.sha(directory / "app.log"), "completion": deepcopy(self.value)}]
+        report = {"schema": "cybersand.megaflora-performance.app-execution.v1", "status": "passed",
+                  "graphical": True, "godot_sha256": "e" * 64, "godot_version": app.custody.VERSION,
+                  "physical_owner_acceptance": False, "disposition": "Draft/HOLD",
+                  **{key: candidate[key] for key in ("source_commit", "source_tree", "native_sha256", "platform")},
+                  "cases": cases, "completion": deepcopy(self.value),
+                  "files_sha256": app.botanical.inventory(directory)}
+        return directory, candidate, report
+
+    def test_sealed_execution_binds_source_engine_runtime_and_raw_files(self):
+        directory, candidate, report = self.execution_receipt()
+        path = directory / "execution.json"
+        path.write_text(json.dumps(report), encoding="utf-8")
+        app.verify_execution(app.ROOT, directory, candidate, "e" * 64)
+        for field in ("source_commit", "source_tree", "native_sha256", "godot_sha256"):
+            changed = deepcopy(report); changed[field] = "0" * len(report[field])
+            path.write_text(json.dumps(changed), encoding="utf-8")
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                app.verify_execution(app.ROOT, directory, candidate, "e" * 64)
+        path.write_text(json.dumps(report), encoding="utf-8")
+        (directory / "app.log").write_text("changed original log", encoding="utf-8")
+        with self.assertRaises(ValueError): app.verify_execution(app.ROOT, directory, candidate, "e" * 64)
+
+    def test_sealed_execution_rejects_wrong_process_or_completion(self):
+        directory, candidate, report = self.execution_receipt()
+        for mutation in ("other_script", "headless", "process_completion", "log_digest"):
+            changed = deepcopy(report)
+            if mutation == "other_script": changed["cases"][1]["command"][-1] = "res://tests/another_app.gd"
+            elif mutation == "headless": changed["cases"][1]["command"].append("--headless")
+            elif mutation == "process_completion": changed["cases"][1]["completion"]["checks"] += 1
+            else: changed["cases"][1]["log_sha256"] = "0" * 64
+            (directory / "execution.json").write_text(json.dumps(changed), encoding="utf-8")
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                app.verify_execution(app.ROOT, directory, candidate, "e" * 64)
 
 
 if __name__ == "__main__":
