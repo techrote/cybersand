@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "settings_count": 10,
+  "original_manifest_sha256": "f5229a7f1c7542853bd945dc6757dec97acf96f7b40a4c41cae41f196b034746",
+  "original_manifest_unchanged": true,
+  "fresh_import_exit": 0,
+  "fresh_import_timed_out": false,
+  "post_import_settings_match_original": true,
+  "scope": "prepared same-source reset/reimport retains original normalized importer custody; no qualification reattestation"
+}
