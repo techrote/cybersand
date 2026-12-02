@@ -118,4 +118,35 @@ class Admission(unittest.TestCase):
         self.assertEqual('incomplete',result['physical_owner_acceptance'])
         self.assertEqual(len(admission.GATES),len(result['blocking_requirements']))
 
+    def test_retained_execution_uses_original_producer_attempt(self):
+        first=snapshot(); original=first['jobs']['jobs'][0]
+        original.update(started_at='2026-12-02T20:00:00Z',completed_at='2026-12-02T20:01:00Z',runner_name='host-one')
+        retained=deepcopy(first); retained['run']['run_attempt']=2
+        retained['jobs_endpoint']=retained['jobs_endpoint'].replace('/attempts/1/','/attempts/2/')
+        retained['jobs']['jobs'][0].update(id=29,run_attempt=2)
+        gate=admission.build_register(SOURCE,[first,retained])['requirements'][0]
+        self.assertEqual('passed',gate['status'])
+        selected=gate['selected_observation']
+        self.assertEqual(1,selected['run_attempt'])
+        self.assertEqual(2,selected['represented_run_attempt'])
+        self.assertEqual(9,selected['job_id'])
+        self.assertEqual(29,selected['represented_job_id'])
+        self.assertTrue(selected['artifacts'][0]['name'].endswith('-7-1'))
+
+    def test_restoring_old_execution_over_new_failure_is_invalid(self):
+        first=snapshot(); first['jobs']['jobs'][0].update(
+            started_at='2026-12-02T20:00:00Z',completed_at='2026-12-02T20:01:00Z',runner_name='host-one')
+        second=snapshot(attempt=2); second['jobs']['jobs'][0].update(id=19,conclusion='failure',
+            started_at='2026-12-02T21:00:00Z',completed_at='2026-12-02T21:01:00Z',runner_name='host-two')
+        retained=deepcopy(first); retained['run']['run_attempt']=3
+        retained['jobs_endpoint']=retained['jobs_endpoint'].replace('/attempts/1/','/attempts/3/')
+        retained['jobs']['jobs'][0].update(id=29,run_attempt=3)
+        gate=admission.build_register(SOURCE,[first,second,retained])['requirements'][0]
+        self.assertEqual('invalid',gate['status'])
+
+    def test_duplicate_named_jobs_with_different_ids_are_ambiguous(self):
+        data=snapshot(); second=deepcopy(data['jobs']['jobs'][0]); second['id']=29
+        data['jobs']['jobs'].append(second); data['jobs']['total_count']=2
+        self.assertEqual('invalid',self.observe(data)['status'])
+
 if __name__=='__main__': unittest.main()

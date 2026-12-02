@@ -6,7 +6,11 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ci'))
+from godot_attempt_custody import execution_key
 
 SCHEMA = "cybersand.material-convergence.admission.v1"
 STATES = {"passed", "failed", "incomplete", "skipped", "invalid", "unsupported"}
@@ -104,7 +108,7 @@ def classify_job(job: dict) -> tuple[str, str]:
     return "invalid", f"Unknown job conclusion {conclusion!r}"
 
 
-def observation(snapshot: dict, gate: Gate, job: dict) -> dict:
+def observation(snapshot: dict, gate: Gate, job: dict, peers: list[dict] | None = None) -> dict:
     run = snapshot["run"]
     record = {
         "run_id": run["id"], "run_attempt": run["run_attempt"],
@@ -115,8 +119,29 @@ def observation(snapshot: dict, gate: Gate, job: dict) -> dict:
     errors = snapshot_errors(snapshot)
     if job.get("run_id") != run["id"] or job.get("run_attempt") != run["run_attempt"] or job.get("head_sha") != run["head_sha"]:
         errors.append("Job source/run/attempt differs from the enclosing snapshot")
+    if sum(item.get('name') == job.get('name') for item in snapshot['jobs']['jobs']) != 1:
+        errors.append('Ambiguous represented job identity')
     if errors:
         return dict(record, status="invalid", reason="; ".join(errors))
+    # #845: GitHub may re-expose a retained execution under a new job ID and
+    # attempt number. Its original clocks identify the producer; no result or
+    # artifact is relabelled as having run again.
+    key = execution_key(job)
+    eligible = [item for item in peers or [] if item.get('run_id') == run['id']
+                and item.get('head_sha') == run['head_sha'] and item.get('name') == job.get('name')
+                and positive_int(item.get('run_attempt')) and item['run_attempt'] <= run['run_attempt']]
+    original = job
+    if key[0] == 'execution':
+        matching = [item for item in eligible if execution_key(item) == key]
+        original = min(matching, key=lambda item: item['run_attempt'], default=job)
+        later = [item for item in eligible if item['run_attempt'] > original['run_attempt']
+                 and execution_key(item) != key]
+        if later:
+            return dict(record, status='invalid', reason='Older execution restored over a newer distinct execution')
+    record.update(represented_run_attempt=run['run_attempt'], represented_job_id=job['id'],
+                  run_attempt=original['run_attempt'], job_id=original['id'])
+    record['job_url'] = original.get('html_url') or f"https://github.com/techrote/cybersand/actions/runs/{run['id']}/job/{original['id']}"
+    job = original
     status, reason = classify_job(job)
     if status != "passed":
         return dict(record, status=status, reason=reason)
@@ -128,7 +153,7 @@ def observation(snapshot: dict, gate: Gate, job: dict) -> dict:
         if found[0].get("status") != "completed" or found[0].get("conclusion") != "success":
             return dict(record, status="invalid", reason="A required step did not execute successfully: " + required)
     for prefix in gate.artifacts:
-        expected = f"{PREFIX}{prefix}-{run['head_sha']}-{run['id']}-{run['run_attempt']}"
+        expected = f"{PREFIX}{prefix}-{run['head_sha']}-{run['id']}-{original['run_attempt']}"
         found = [item for item in snapshot["artifacts"]["artifacts"] if item.get("name") == expected]
         if len(found) != 1:
             return dict(record, status="invalid", reason="Missing or ambiguous exact-attempt artifact: " + expected)
@@ -146,16 +171,21 @@ def build_register(source: str, snapshots: list[dict], findings: list[dict] | No
     if not SHA.fullmatch(source):
         raise ValueError("A full final candidate source SHA is required")
     requirements = []
+    peers = [job for snapshot in snapshots if not snapshot_errors(snapshot)
+             for job in snapshot['jobs']['jobs']
+             if job.get('run_id') == snapshot['run']['id']
+             and job.get('run_attempt') == snapshot['run']['run_attempt']
+             and job.get('head_sha') == snapshot['run']['head_sha']]
     for gate in GATES:
         observations = []
         for snapshot in snapshots:
             for job in snapshot.get("jobs", {}).get("jobs", []):
                 if job.get("name") == gate.job:
-                    observations.append(observation(snapshot, gate, job))
+                    observations.append(observation(snapshot, gate, job, peers))
                 elif gate.key.startswith("matched-") and job.get("name") == "Matched ABBA ${{ matrix.case }}":
-                    observations.append(observation(snapshot, gate, job))
+                    observations.append(observation(snapshot, gate, job, peers))
         current = [item for item in observations if item["source_commit"] == source]
-        latest = max(current, key=lambda item: (item["run_id"], item["run_attempt"], item["observed_at"] or ""), default=None)
+        latest = max(current, key=lambda item: (item["run_id"], item.get('represented_run_attempt', item['run_attempt']), item["observed_at"] or ""), default=None)
         requirements.append({"id": gate.key, "required_for_hosted_admission": True,
                              "status": latest["status"] if latest else "incomplete",
                              "reason": latest["reason"] if latest else "No execution for the selected final source",
