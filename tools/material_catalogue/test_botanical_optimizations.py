@@ -71,8 +71,59 @@ class OptimizationCustody(unittest.TestCase):
     def test_authenticates_exact_committed_chain_without_execution_claim(self):
         result = self.check()
         self.assertEqual(result["source_commit"], self.source)
+        self.assertEqual(result["mission"], optimization.MISSION)
         self.assertEqual(result["input_count"], len(self.before))
         self.assertFalse(result["runtime_execution"])
+
+    def successor_entry(self, path=None, mission=optimization.CONVERGENCE_MISSION):
+        path = path or self.path
+        before = (self.root / path).read_bytes()
+        self.write(path, before + b"further reviewed coordinator implementation\n")
+        commit = self.commit("cumulative exact source")
+        entry = {"path": path, "source_commit": commit,
+                 "from_lf_sha256": guard.sha(before),
+                 "to_lf_sha256": guard.sha((self.root / path).read_bytes()),
+                 "record": "docs/audits/cumulative-" + commit + ".md", "mission": mission}
+        self.write(entry["record"], ("\n".join([mission, "Draft/HOLD", self.base,
+            path, entry["from_lf_sha256"], entry["to_lf_sha256"], commit]) + "\n").encode())
+        self.commit("cumulative exact source registration")
+        return entry
+
+    def test_convergence_continues_exact_legacy_chain(self):
+        successor = self.successor_entry()
+        header = self.successor_entry(self.header)
+        entries = [self.entry, successor, header]
+        result = self.check(entries)
+        self.assertEqual(result["source_commit"], header["source_commit"])
+        self.assertEqual(result["mission"], optimization.CONVERGENCE_MISSION)
+        self.assertEqual(result["transitions"], entries)
+        self.assertEqual(result["transitions"][0]["mission"], optimization.MISSION)
+        self.assertFalse(result["runtime_execution"])
+
+    def test_convergence_cannot_reopen_other_legacy_paths(self):
+        successor = self.successor_entry(self.wave)
+        self.refuse([self.entry, successor])
+
+    def test_convergence_record_must_name_its_own_mission(self):
+        successor = self.successor_entry()
+        record = self.root / successor["record"]
+        self.write(successor["record"], record.read_bytes().replace(
+            optimization.CONVERGENCE_MISSION.encode(), optimization.MISSION.encode()))
+        self.commit("mislabelled review")
+        self.refuse([self.entry, successor])
+
+    def test_convergence_preserves_exact_hash_and_commit_requirements(self):
+        successor = self.successor_entry()
+        self.refuse([self.entry, {**successor, "from_lf_sha256": "0" * 64}])
+        self.refuse([self.entry, {**successor, "to_lf_sha256": "0" * 64}])
+        self.refuse([self.entry, {**successor, "source_commit": successor["source_commit"][:12]}])
+        self.write(self.path, b"unreviewed cumulative drift\n")
+        self.refuse([self.entry, successor])
+
+    def test_legacy_mission_cannot_resume_after_convergence(self):
+        successor = self.successor_entry()
+        mislabelled = self.successor_entry(mission=optimization.MISSION)
+        self.refuse([self.entry, successor, mislabelled])
 
     def test_no_transition_cannot_accept_changed_source(self):
         self.refuse([])
