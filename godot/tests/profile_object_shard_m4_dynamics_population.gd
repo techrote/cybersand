@@ -4,6 +4,7 @@ extends SceneTree
 # observer. Only the number of exact one-cell support cuts changes.
 const Fixture = preload("res://tests/support/object_shard_m4_workbench_fixture.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const TerrainCut = preload("res://tests/support/object_shard_m4_dynamics_cut.gd")
 var f: RefCounted
 var requested: int = 0
 var seconds: float = 4.0
@@ -156,18 +157,21 @@ func _exercise() -> bool:
 	f.bench.set_object_shard_diagnostics_enabled(false)
 	var before: Dictionary = _boundary()
 	var start: int = Time.get_ticks_usec()
-	f.bench._brush.value=0
+	var supports: Array = []
 	for i: int in range(requested):
-		if not f.expect(f.bench.paint(Vector2i(36+i*40,421),0),"exact authored connector Cut admitted"): return false
-		await process_frame
+		supports.append(Vector2i(36+i*40,421))
 	if requested>0:
+		var cut: Dictionary = await TerrainCut.erase(f,supports)
+		if cut.is_empty(): return false
+		result["connector_cut"]=cut
 		if not f.play(): return false
 		if not await f.until(func(): return f.body_count()==requested,"requested actual physical population installed"): return false
 		if not await f.pause(): return false
 	var admitted: Dictionary = _boundary()
 	result["admission"]=_summarize(before,admitted,Time.get_ticks_usec()-start)
-	if not f.expect(admitted.actual.owned==requested and f.material_count(Setup.WOOD)==972-requested,
-		"exact body count and authored connector material debits before sampling"): return false
+	result["admission_wood"]=f.material_count(Setup.WOOD)
+	if not f.expect(admitted.actual.owned==requested and int(result.admission_wood)==972-requested,
+		"exact body count and authored connector material debits before sampling: "+str({"wood":result.admission_wood,"expected":972-requested,"actual":admitted.actual})): return false
 	# Do not charge deep independent fixture diagnostics to the measured window.
 	if process_frame.is_connected(f._observe_callback): process_frame.disconnect(f._observe_callback)
 	if RenderingServer.frame_post_draw.is_connected(f._observe_draw): RenderingServer.frame_post_draw.disconnect(f._observe_draw)
