@@ -1,15 +1,11 @@
 {
   "mission": "MEGAFLORA-PERFORMANCE-001",
-  "attempt": "complete-custody-and-newer-windows-evidence",
+  "attempt": "reviewed-frontier-v3-default-and-ordinary-forest-exercise",
   "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
-  "native_implementation_source": "09e0496158d21e97116f2c79c89bf12cc5c7b21d",
+  "native_implementation_source": "6e4b6d7560f1cb7c8ed12b6de5558b8530e08cab",
   "disposition": "Draft/HOLD",
   "owner_physical_acceptance": "PENDING",
-  "purpose": "Fresh source, exact, sanitizer, MSVC, material retention, Linux and independently extracted Windows gates after custody fixture repair; original unchanged native timing continues at its own source.",
+  "purpose": "Fresh complete registered native, equal-work botanical, sanitizer, actual MSVC, Linux and Windows graphical and independently downloaded owner-package qualification of the default v3 frontier. Earlier A5+B1 results and failures retain their original sources.",
   "registered_thresholds_changed": false,
-  "mode": "qualification-repair",
-  "native_timing_campaign": {
-    "source_commit": "85fcad8363c90688d9049eb90000575bf8e6ecbc",
-    "run_id": 46837479025
-  }
+  "mode": "full"
 }

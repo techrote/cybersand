@@ -686,7 +686,7 @@ jobs:
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
         run: |
           set -euo pipefail
-          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/sanitized --compiler g++-13 --quick --sanitizers --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE
+          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/sanitized --compiler g++-13 --quick --sanitizers --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE
       - name: Retain complete exact and rejected observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

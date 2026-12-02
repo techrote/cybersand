@@ -55,6 +55,39 @@ The current eight-byte cell, append-only catalogue, all 23 landscapes, authored
 8,388,608-cell envelope and 32,768-rectangle cap remain unchanged. No biological
 multirate model or altered organism complexity is included in exact comparisons.
 
+## Frontier candidate selected for fresh qualification
+
+The next ordinary candidate enables the reviewed v3 botanical no-op cache at
+`6e4b6d7560f1cb7c8ed12b6de5558b8530e08cab`. It retains the preceding A5+B1
+candidate and its original campaigns. A certificate records a local botanical
+evaluation that attempted no write and has no excluded temporal or prepared
+storage dependency. Direct edits, merged worker mutations and bulk Wave
+changes invalidate the affected radius-one neighbourhood. Same-job dirty bounds
+veto a hit before publication; effect overflow falls back to literal work.
+
+The disposable cache adds one byte per resident cell, including ordinary and
+halo storage, plus chunk/job metadata. The eight-byte persistent Cell and save
+formats remain unchanged. The measured complete 2,048-chunk reservation delta
+is 33,685,504 bytes; 8 MiB describes only exactly 8,388,608 resident cache entries.
+The ordinary storage and capacity accounting includes the additional bytes.
+`CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE` retains an explicit diagnostic control;
+cache census and expensive every-hit verification are disabled by default.
+
+Independent development checks passed 40 source pairs, 60 worker comparisons,
+and 16+16 ASan/UBSan comparisons with the every-hit oracle. LeakSanitizer was
+unavailable in that local sandbox. Six matched ordinary-material sensitivity
+groups exceeded the unchanged 95% criterion, while a liquid tail outlier remains
+adverse evidence. These observations select a candidate for fresh hosted,
+MSVC, application and extracted-delivery qualification; they do not transfer
+earlier gates or establish owner acceptance.
+
+The first A5+B1 full cost campaign completed 39 of 42 runtime windows and failed
+overall. Forest 8192×1024 with one worker reached 11,265 of 32,768 ticks at
+600.001130646 native seconds. The original 8,192-tick pre-cut-rest fixtures still
+refused. Forest 4096×1024 with one worker completed in 447.492088271 native
+seconds; the large forest completed with two/four workers and retained 812,661
+living cells. The new frontier must face these same original requirements.
+
 ## Qualification policy
 
 Use identical apparatus against pinned control and candidate sources. Observe
