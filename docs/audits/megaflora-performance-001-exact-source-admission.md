@@ -185,3 +185,50 @@ This is executable data, not per-cell or per-World biological state.
 - from_lf_sha256: `b206792052c2769251d579ca6b606a2e05702a835b02406ee062c5620d9a4fa3`
 - to_lf_sha256: `5ac149832d033ae08670e22950f3d6bd6648aaf20a9a6cc76700e84374585c09`
 
+
+## Reviewed event-invalidated botanical no-op frontier
+
+The three exact commits below admit a bounded disposable per-resident-cell cache,
+then isolate its write witness to botanical work, and select the reviewed v3
+mechanism by default with a diagnostic control opt-out. The eight-byte Cell and
+persistent save formats remain unchanged. This is source admission, not a claim
+that fresh hosted native, application or physical owner gates have passed.
+
+Independent development evidence covered 40 source trajectories, 60 worker
+comparisons, an every-hit literal oracle, and 16+16 ASan/UBSan comparisons with
+LeakSanitizer explicitly unavailable in this local sandbox. All six ordinary
+material sensitivity groups retained at least 95%; a liquid p99 outlier remains
+adverse evidence. Fresh registered hosted gates remain mandatory.
+
+The cache records only no-write, non-temporal local botanical outcomes. Direct
+mutations invalidate radius-one reads immediately; phase work first publishes
+all newly populated source chunks, then invalidates merged dirty bounds. Earlier
+same-job writes veto hits before the barrier. Effect overflow fails closed.
+Aquatic/prepared-storage dependencies, pair reactions, and visible heat/chemical
+temporal opportunities retain literal evaluation. Source-cell bytes are worker
+owned; optional census counters are absent from production.
+
+The sole admitted Wave edit is four conditional lines at the existing serialized
+changed-bounds publication. A separate structural guard requires every other
+Wave source byte to remain the frozen control's law. It admits no alternative
+liquid solver, descriptor, ordering or resource rule.
+
+The cache reserves one byte for each resident cell, including ordinary and halo
+chunks, plus compiler-specific chunk/job metadata. The measured complete native
+reservation delta is 33,685,504 bytes in the 2,048-chunk reservation configuration;
+8 MiB applies only to exactly 8,388,608 resident cells before header/scratch cost.
+The original World capacity checks and storage accounting include this cost.
+
+Default-enabled v3 and explicit-cache v3 world objects match on GCC14.2/O2;
+the explicit disable control matches A5+B1. These are compiler-specific code
+checks, not replacements for the new default's MSVC or hosted execution.
+
+| Source commit | Input | Before LF SHA-256 | After LF SHA-256 |
+| --- | --- | --- | --- |
+| `26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1` | `native/include/cybersand/world.hpp` | `464a18114c585cd72efce43d05d8bae36f871b0e4005d1e3dc91eb4bcb1e2783` | `a1a5541773a3e3499c4bfbab5a08ae2a82eaec413471c43d059f367e77784e17` |
+| `26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1` | `native/src/world.cpp` | `ab3df5b881a17c8e18bd923bf62073e72326eaedfa28c1f3359a1f0246d03846` | `63715b8683ac0a343866b6db6d2960897ff352df3f9a6eedb2d0d5826b9a48ed` |
+| `26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1` | `native/src/world_wave.inc` | `9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585` | `9443422d31887449fa69a3f4a2a3c43c4971f892a533642b69e5ebbb5529661f` |
+| `fcfc1a3df22c7b8f60a557648a6cac9903fe664b` | `native/include/cybersand/world.hpp` | `a1a5541773a3e3499c4bfbab5a08ae2a82eaec413471c43d059f367e77784e17` | `6d7f8aca6158c98cc84355309dcf4dc770764ca89421ee44cfebf9e818a4c6a0` |
+| `fcfc1a3df22c7b8f60a557648a6cac9903fe664b` | `native/src/world.cpp` | `63715b8683ac0a343866b6db6d2960897ff352df3f9a6eedb2d0d5826b9a48ed` | `b43fef382efd9a167336b853cdb821f1edc07ee2cc29aacf5516811351bdabc6` |
+| `fcfc1a3df22c7b8f60a557648a6cac9903fe664b` | `native/src/world_megaflora.inc` | `5ac149832d033ae08670e22950f3d6bd6648aaf20a9a6cc76700e84374585c09` | `5aaf395caaf9e5c1b68074bec93f132a0b603116ff10d24d0eb921e43cb98f82` |
+| `6e4b6d7560f1cb7c8ed12b6de5558b8530e08cab` | `native/include/cybersand/world.hpp` | `6d7f8aca6158c98cc84355309dcf4dc770764ca89421ee44cfebf9e818a4c6a0` | `226c5c329c49fc3c11c29cc3136998e78484c5530d18382a4419b7c0282bf3ba` |

@@ -16,6 +16,7 @@ MISSION = "MEGAFLORA-PERFORMANCE-001"
 ALLOWED_PATHS = frozenset((
     "native/src/world.cpp",
     "native/src/world_megaflora.inc",
+    "native/src/world_wave.inc",
     "native/include/cybersand/world.hpp",
     "native/include/cybersand/megaflora.hpp",
     "native/include/cybersand/megaflora_woody.hpp",
@@ -28,6 +29,21 @@ ADDED_PATHS = frozenset(("native/include/cybersand/megaflora_work_census.hpp",
                          "native/include/cybersand/native_work_profile.hpp"))
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
+
+
+def wave_invalidation_only(original: bytes, candidate: bytes) -> bool:
+    """Permit exactly one coordinator cache invalidation, preserving Wave laws."""
+    before = (b"        if (bounds.max_x < bounds.min_x) continue;\n"
+              b"        chunk.changed_this_tick = true;\n")
+    after = (b"        if (bounds.max_x < bounds.min_x) continue;\n"
+             b"#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)\n"
+             b"        invalidate_botanical_noops(entry.coord.x * size + bounds.min_x, entry.coord.y * size + bounds.min_y,\n"
+             b"            entry.coord.x * size + bounds.max_x, entry.coord.y * size + bounds.max_y);\n"
+             b"#endif\n"
+             b"        chunk.changed_this_tick = true;\n")
+    original = original.replace(b"\r\n", b"\n")
+    candidate = candidate.replace(b"\r\n", b"\n")
+    return original.count(before) == 1 and candidate == original.replace(before, after, 1)
 
 # Filled only after reviewed implementation commits exist in retained ancestry.
 # There is deliberately no refresh, accept, wildcard or working-tree admission.
@@ -50,6 +66,13 @@ TRANSITIONS: tuple[dict, ...] = (
     {'path': 'native/src/world_megaflora.inc', 'source_commit': 'bd2aec0bdbf73f4cb377a2f7896986a81845b1bf', 'from_lf_sha256': 'd0f7e2ea8bfc461f21b8366eb2917362736d0276051c50efb57c7d03d4294023', 'to_lf_sha256': 'b206792052c2769251d579ca6b606a2e05702a835b02406ee062c5620d9a4fa3', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
     {'path': 'native/include/cybersand/megaflora.hpp', 'source_commit': '09e0496158d21e97116f2c79c89bf12cc5c7b21d', 'from_lf_sha256': '61a8e7a88d5caac4b7cbaf4ea860ae0c58b6baba8e3433b13711449b6db195a0', 'to_lf_sha256': '9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
     {'path': 'native/src/world_megaflora.inc', 'source_commit': '09e0496158d21e97116f2c79c89bf12cc5c7b21d', 'from_lf_sha256': 'b206792052c2769251d579ca6b606a2e05702a835b02406ee062c5620d9a4fa3', 'to_lf_sha256': '5ac149832d033ae08670e22950f3d6bd6648aaf20a9a6cc76700e84374585c09', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/world.hpp', 'source_commit': '26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1', 'from_lf_sha256': '464a18114c585cd72efce43d05d8bae36f871b0e4005d1e3dc91eb4bcb1e2783', 'to_lf_sha256': 'a1a5541773a3e3499c4bfbab5a08ae2a82eaec413471c43d059f367e77784e17', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world.cpp', 'source_commit': '26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1', 'from_lf_sha256': 'ab3df5b881a17c8e18bd923bf62073e72326eaedfa28c1f3359a1f0246d03846', 'to_lf_sha256': '63715b8683ac0a343866b6db6d2960897ff352df3f9a6eedb2d0d5826b9a48ed', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world_wave.inc', 'source_commit': '26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1', 'from_lf_sha256': '9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585', 'to_lf_sha256': '9443422d31887449fa69a3f4a2a3c43c4971f892a533642b69e5ebbb5529661f', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/world.hpp', 'source_commit': 'fcfc1a3df22c7b8f60a557648a6cac9903fe664b', 'from_lf_sha256': 'a1a5541773a3e3499c4bfbab5a08ae2a82eaec413471c43d059f367e77784e17', 'to_lf_sha256': '6d7f8aca6158c98cc84355309dcf4dc770764ca89421ee44cfebf9e818a4c6a0', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world.cpp', 'source_commit': 'fcfc1a3df22c7b8f60a557648a6cac9903fe664b', 'from_lf_sha256': '63715b8683ac0a343866b6db6d2960897ff352df3f9a6eedb2d0d5826b9a48ed', 'to_lf_sha256': 'b43fef382efd9a167336b853cdb821f1edc07ee2cc29aacf5516811351bdabc6', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/src/world_megaflora.inc', 'source_commit': 'fcfc1a3df22c7b8f60a557648a6cac9903fe664b', 'from_lf_sha256': '5ac149832d033ae08670e22950f3d6bd6648aaf20a9a6cc76700e84374585c09', 'to_lf_sha256': '5aaf395caaf9e5c1b68074bec93f132a0b603116ff10d24d0eb921e43cb98f82', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
+    {'path': 'native/include/cybersand/world.hpp', 'source_commit': '6e4b6d7560f1cb7c8ed12b6de5558b8530e08cab', 'from_lf_sha256': '6d7f8aca6158c98cc84355309dcf4dc770764ca89421ee44cfebf9e818a4c6a0', 'to_lf_sha256': '226c5c329c49fc3c11c29cc3136998e78484c5530d18382a4419b7c0282bf3ba', 'record': 'docs/audits/megaflora-performance-001-exact-source-admission.md', 'mission': 'MEGAFLORA-PERFORMANCE-001'},
 )
 
 
@@ -118,6 +141,11 @@ def admitted(root: Path, repository: Path, successor: dict, guard, *, transition
         data = path.read_bytes()
         require(guard.sha(data) == digest, "unreviewed source-byte drift: " + name)
         current[name] = data
+    wave = "native/src/world_wave.inc"
+    if wave in current:
+        original_wave = guard._retained_file(repository, BASE_SOURCE, wave)
+        require(guard.sha(current[wave]) == guard.sha(original_wave) or wave_invalidation_only(original_wave, current[wave]),
+                "Wave source permits only the exact coordinator botanical invalidation seam")
     return {"source_commit": latest, "base_source_commit": BASE_SOURCE,
             "mission": MISSION, "disposition": "Draft/HOLD", "transitions": list(records),
             "input_count": len(current), "sources": current, "runtime_execution": False}

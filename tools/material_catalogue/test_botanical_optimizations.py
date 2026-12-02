@@ -158,5 +158,28 @@ class OptimizationCustody(unittest.TestCase):
         self.refuse([self.entry, entry, entry])
 
 
+class WavePublicationBoundary(unittest.TestCase):
+    def setUp(self):
+        root = Path(__file__).resolve().parents[2]
+        name = "native/src/world_wave.inc"
+        self.original = subprocess.check_output(["git", "show", optimization.BASE_SOURCE + ":" + name], cwd=root)
+        self.candidate = (root / name).read_bytes()
+
+    def test_only_reviewed_coordinator_invalidation_is_admitted(self):
+        self.assertTrue(optimization.wave_invalidation_only(self.original, self.candidate))
+        self.assertTrue(optimization.wave_invalidation_only(self.original, self.candidate.replace(b"\n", b"\r\n")))
+
+    def test_unrelated_law_byte_or_unguarded_invalidation_is_refused(self):
+        for candidate in (self.candidate + b"\n// unrelated Wave change\n",
+                          self.candidate.replace(b"invalidate_botanical_noops(", b"different_operation(", 1),
+                          self.candidate.replace(b"#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)\n", b"", 1)):
+            with self.subTest(candidate=candidate[-40:]):
+                self.assertFalse(optimization.wave_invalidation_only(self.original, candidate))
+
+    def test_missing_or_ambiguous_original_publication_site_is_refused(self):
+        self.assertFalse(optimization.wave_invalidation_only(self.original + self.original, self.candidate))
+        self.assertFalse(optimization.wave_invalidation_only(b"another Wave implementation", self.candidate))
+
+
 if __name__ == "__main__":
     unittest.main()
