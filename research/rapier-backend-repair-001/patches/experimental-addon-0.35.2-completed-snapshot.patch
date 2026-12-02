@@ -67,11 +67,11 @@
 +                }
 +                result.set("accepted", true);
 +                result.set("reason", "completed_values");
-+                result.set("transforms", transforms);
-+                result.set("linear", PackedVector2Array::from(linear));
-+                result.set("angular", PackedFloat32Array::from(angular));
-+                result.set("masses", PackedFloat32Array::from(masses));
-+                result.set("sleeping", sleeping);
++                result.set("transforms", &transforms);
++                result.set("linear", &PackedVector2Array::from(linear));
++                result.set("angular", &PackedFloat32Array::from(angular));
++                result.set("masses", &PackedFloat32Array::from(masses));
++                result.set("sleeping", &sleeping);
 +                result
 +            }
 +

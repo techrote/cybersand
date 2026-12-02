@@ -1,0 +1,7 @@
+{
+  "source": "a2db229a1aab67c6b595992b7cce12909b29ff6c",
+  "status": "compile_failed",
+  "cause": "Five Rust godot-core0.5.5 by-reference array-to-Variant argument mismatches; no candidate binary produced.",
+  "log_sha256": "bff6dcbda7e9296e71b3c7a471e17c4d54fe94c7447981a469ae53d391fce876",
+  "corrective_change": "Borrow the five completed array values in VarDictionary::set; no physics or admission predicate change."
+}
