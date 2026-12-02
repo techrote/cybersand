@@ -112,6 +112,35 @@ def historical_admission(module, manifest, source, godot, temporary):
     return module.verify_build(view, manifest, source, godot)
 
 
+def execute_owned(owner_module, command, cwd, log_path, receipt_path, timeout):
+    """Require natural retirement of the exact owned tree, including GUI children."""
+    record = {"schema":"rapier-owned-runtime-process/v1", "command":command,
+              "cwd":str(cwd), "timeout_seconds":timeout, "status":"running",
+              "ownership":"Windows suspended-child Job; Linux scoped subreaper"}
+    receipt_path.write_text(json.dumps(record, indent=2) + "\n")
+    try:
+        with log_path.open("wb") as stream:
+            with owner_module.OwnedProcess(command, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT) as owner:
+                record["pid"] = owner.process.pid
+                record["timed_out"] = False
+                try:
+                    record["returncode"] = owner.process.wait(timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    record["timed_out"] = True
+                finally:
+                    record["required_forced_retirement"] = owner.close()
+                    record["joined_returncode"] = owner.process.returncode
+        record["status"] = "pass" if (record.get("returncode") == 0 and not record["timed_out"]
+                                           and not record["required_forced_retirement"]) else "fail"
+    except BaseException as error:
+        record.update(status="ownership_or_execution_error", error=f"{type(error).__name__}: {error}")
+        raise
+    finally:
+        record["log_sha256"] = sha(log_path) if log_path.exists() else None
+        receipt_path.write_text(json.dumps(record, indent=2) + "\n")
+    return record
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--godot", type=Path, required=True)
@@ -133,9 +162,13 @@ def main():
         spec = importlib.util.spec_from_file_location("one_way_admission", module_path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
+        owner_path = ROOT / "tools/pubpres_playability_build/process_owner.py"
+        owner_spec = importlib.util.spec_from_file_location("one_way_process_owner", owner_path)
+        owner_module = importlib.util.module_from_spec(owner_spec)
+        owner_spec.loader.exec_module(owner_module)
         source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         inputs = [HERE / name for name in ("one_way_mutation.py", "one_way_mutation.gd", "probe.gd", "project.godot", "backend.gdextension")]
-        inputs += [module_path, ROOT / "third_party/workbench-godot.lock.json"]
+        inputs += [module_path, owner_path, ROOT / "third_party/workbench-godot.lock.json"]
         for path in inputs:
             require(path.read_bytes() == module.blob(ROOT, source, path.relative_to(ROOT).as_posix()), "Uncommitted fixture input")
             shutil.copy2(path, out / path.name)
@@ -174,17 +207,19 @@ def main():
                     run_id = f"{name}-r{repeat}"
                     shutil.copy2(admitted[name]["library"], stage / ("godot_rapier.dll" if sys.platform == "win32" else "libgodot_rapier.so"))
                     raw_path, log_path = out / (run_id + ".json"), out / (run_id + ".log")
-                    with log_path.open("wb") as stream:
-                        done = subprocess.run([str(engine), "--headless", "--audio-driver", "Dummy", "--path", str(stage),
-                                               "--script", "res://one_way_mutation.gd", "--", str(raw_path)],
-                                              stdout=stream, stderr=subprocess.STDOUT, timeout=180)
+                    process_path = out / (run_id + ".process.json")
+                    process = execute_owned(owner_module,
+                        [str(engine), "--headless", "--audio-driver", "Dummy", "--path", str(stage),
+                         "--script", "res://one_way_mutation.gd", "--", str(raw_path)],
+                        stage, log_path, process_path, 180)
                     log = log_path.read_text(errors="replace")
-                    require(done.returncode == 0 and not any(x in log for x in ("SCRIPT ERROR:", "Parse Error:", "ERROR:", "FATAL:", "panicked at")), "Runtime did not exit naturally")
+                    require(process["status"] == "pass" and not any(x in log for x in ("SCRIPT ERROR:", "Parse Error:", "ERROR:", "FATAL:", "panicked at")), "Runtime tree did not retire naturally")
                     raw = module.strict_json(raw_path)
                     require(raw["engine_sha256"] == report["executed_engine_sha256"] and raw["fixture_sha256"] == sha(HERE / "one_way_mutation.gd"), "Executed identity differs")
                     observed = inspect(raw)
                     report["runs"].append({"id":run_id, "variant":name, "repeat":repeat, "raw_sha256":sha(raw_path),
-                                           "log_sha256":sha(log_path), **observed})
+                                           "log_sha256":sha(log_path), "process_sha256":sha(process_path),
+                                           "natural_owned_tree_retirement":True, **observed})
                     raw_runs[run_id] = raw
             if a.baseline:
                 for repeat in range(a.repeats):
