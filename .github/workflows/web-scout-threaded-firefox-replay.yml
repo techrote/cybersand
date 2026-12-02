@@ -1,0 +1,143 @@
+name: Web scout exact threaded Firefox recovery replay
+# Qualification only. Historical package and harness identities remain distinct.
+on:
+  push:
+    branches: [scouting/web-threaded-firefox-replay-001]
+    paths:
+      - .github/workflows/web-scout-threaded-firefox-replay.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/scouting/web-threaded-firefox-replay-001'
+    name: Threaded Firefox recovery (${{ matrix.name }})
+    runs-on: windows-2022
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - name: 'original-ux'
+            source: 'fe9b8b579596db10dd4e1ed6413824e2b8d57d19'
+            tree: 'a68bb396ca89796d900020408a4abe13287cc73f'
+            run: '46808848188'
+            artifact: '15570626180'
+            artifact_name: 'cybersand-web-ux-threaded-fe9b8b579596db10dd4e1ed6413824e2b8d57d19'
+            zip_sha: 'd677829cc9aba027ca47cb725e8c89a5b72a2491616cb1dec78391b295c7f362'
+            sealed_files: '41'
+            ux: 'true'
+          - name: 'corrected-scout'
+            source: 'ddceec3955bbb06f8c70e983e6608e1780d4a7c0'
+            tree: '1ec76ae4bace499f4156efe7096156b62baf7cb3'
+            run: '46977560473'
+            artifact: '15656499323'
+            artifact_name: 'cybersand-web-threaded-ddceec3955bbb06f8c70e983e6608e1780d4a7c0'
+            zip_sha: 'e465d85200eb72e2cc49b82d8bc3d12afef5c6d74cd76f0334d3e8f584333127'
+            sealed_files: '31'
+            ux: 'false'
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      EXPECTED_SOURCE: ${{ matrix.source }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+      EXPECTED_ZIP_SHA: ${{ matrix.zip_sha }}
+      EXPECTED_FILES: ${{ matrix.sealed_files }}
+      ORIGINAL_RUN: ${{ matrix.run }}
+      ORIGINAL_ARTIFACT: ${{ matrix.artifact }}
+      ENABLE_UX: ${{ matrix.ux }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out exact execution harness and dependency lock
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.source }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Install source-pinned Playwright and Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Download exact retained package, not latest build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ matrix.artifact_name }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: downloaded
+      - name: Authenticate exact package and original harness before execution
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $code = @'
+          import hashlib, json, os, subprocess, zipfile
+          from pathlib import Path, PurePosixPath
+          def sha(b):
+              return hashlib.sha256(b).hexdigest()
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+          source, tree = git('rev-parse','HEAD'), git('rev-parse','HEAD^{tree}')
+          assert source == os.environ['EXPECTED_SOURCE'] and tree == os.environ['EXPECTED_TREE'], 'Unexpected harness source'
+          package = Path('downloaded/CyberSand-Web-threaded.zip')
+          digest = sha(package.read_bytes())
+          assert digest == os.environ['EXPECTED_ZIP_SHA'], 'Exact nested evaluator hash mismatch'
+          prefix = 'CyberSand-Web-threaded/'
+          with zipfile.ZipFile(package) as z:
+              assert z.testzip() is None, 'ZIP CRC failure'
+              names = [i.filename for i in z.infolist() if not i.is_dir()]
+              assert len(names) == len(set(names)), 'Duplicate ZIP paths'
+              assert all(n.startswith(prefix) and '\\' not in n and '..' not in PurePosixPath(n).parts for n in names), 'Unexpected ZIP path'
+              sums = {}
+              for line in z.read(prefix+'SHA256SUMS').decode('utf-8').splitlines():
+                  expected, path = line.split('  ', 1)
+                  assert path not in sums, 'Duplicate seal row'
+                  sums[path] = expected
+              assert len(sums) == int(os.environ['EXPECTED_FILES'])
+              assert set(names) == {prefix+p for p in sums} | {prefix+'SHA256SUMS'}, 'Open or incomplete file set'
+              for path, expected in sums.items():
+                  assert sha(z.read(prefix+path)) == expected, 'Sealed file mismatch: '+path
+              info = json.loads(z.read(prefix+'build-info.json'))
+              assert info['source_commit'] == source and info['source_tree'] == tree and info['profile'] == 'threaded'
+              assert info['has_local_changes'] is False
+              z.extractall('extracted')
+          files = [Path('tools/web_browser_smoke.py'), Path('tools/web/package-lock.json'),
+                   Path('tools/web/browser_smoke.mjs'), Path('tools/web/persistence_adversarial_scenarios.mjs')]
+          receipt = {'scope':'Retained exact original artifact plus exact historical harness; no new runtime build',
+                     'source_commit':source, 'source_tree':tree, 'original_run':os.environ['ORIGINAL_RUN'],
+                     'original_artifact':os.environ['ORIGINAL_ARTIFACT'], 'package_sha256':digest,
+                     'sealed_files':len(sums), 'profile':'threaded', 'ux_lab':os.environ['ENABLE_UX']=='true',
+                     'godot':info['godot'], 'emscripten':info['emscripten'], 'native_sha256':info['water_runtime']['sha256'],
+                     'rapier_sha256':info['rapier_sha256'],
+                     'harness_inputs':{p.as_posix():sha(p.read_bytes()) for p in files},
+                     'scope_note':'Windows hosted Firefox; no physical owner acceptance'}
+          Path('evidence/custody.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps(receipt,indent=2))
+          '@
+          $code | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Execute original two-tab recovery route with unchanged watchdogs
+        run: |
+          $browserArgs = @('tools/web_browser_smoke.py','--directory','extracted/CyberSand-Web-threaded','--browser','firefox','--headed','--windows-preview','--scenario','persistence-adversarial','--skip-native-probe','--output','evidence/recovery','--timeout-seconds','1200','--observation-note','Exact retained threaded evaluator and its original source harness. Ordinary core interaction retained; no physical owner acceptance. Original failed attempt remains immutable.')
+          if ($env:ENABLE_UX -eq 'true') { $browserArgs += '--ux-lab' }
+          python @browserArgs
+          exit $LASTEXITCODE
+      - name: Retain both successes and original failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-scout-threaded-firefox-${{ matrix.name }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: error
