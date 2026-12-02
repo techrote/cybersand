@@ -129,6 +129,13 @@ void finite_snapshot(){
            "CYSD1 retains signed extrema including nonambient Empty");
     auto h=restored->content_hash();restored->set_temperature(7,8,32766);
     expect(h!=restored->content_hash(),"content hash observes temperature");
+    const auto beforeHash=restored->physical_state_hash();
+    const auto physical=restored->save_physical_state();
+    auto resumed=World::restore_physical_state(c,physical);
+    row("CYPS-restored","default",0,*resumed,5,6,7,8);
+    expect(resumed->physical_state_hash()==beforeHash,"physical checkpoint exact hash");
+    expect(resumed->stored_temperature(5,6)==-32768&&resumed->stored_temperature(7,8)==32766,"physical checkpoint thermal extrema");
+
 }
 void shard_probe(){
     os::Config c;c.scenario=0;c.world_bounds={0,0,128,96};
@@ -155,6 +162,15 @@ void shard_probe(){
     std::vector<std::pair<std::size_t,os::Payload>> initial;
     for(std::size_t i=0;i<s->area();++i)if(s->occupied(i))initial.push_back({i,s->payload(i)});
     expect(initial.size()==9,"owned structural cells");
+    // Existing promotion transfers material authority but generic write_cell
+    // leaves coordinate temperature untouched. Record both domains; do not
+    // mistake this legacy numerical residue for a second energy owner.
+    for(int dy=0;dy<3;++dy)for(int dx=0;dx<3;++dx){
+        const int x=30+dx,y=30+dy;
+        row("promotion-world-residue","coordinator",0,co.world(),x,y,x,y);
+        expect(co.world().stored_material(x,y)==Material::Empty,"promoted source inventory retired");
+        expect(co.world().stored_temperature(x,y)==300+100*dx+10*dy,"legacy coordinate temperature residue after promotion");
+    }
     for(int t=0;t<=16;++t){
         if(t){
             std::vector<os::PoseSample> poses;
