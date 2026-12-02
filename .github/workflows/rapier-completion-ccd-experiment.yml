@@ -148,4 +148,3 @@ jobs:
           path: build/rapier-ccd-completion/
           retention-days: 90
           if-no-files-found: error
-
