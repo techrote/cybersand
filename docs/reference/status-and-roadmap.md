@@ -4,17 +4,23 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
 
-## WEB-UX-EXPERIMENTS-001 — 2026-12-01
+## WEB-UX-EXPERIMENTS-001 — 2026-12-02
 
 **Implemented opt-in experiments under qualification; Draft/HOLD:** the
 [browser UX guide](../systems/web-ux-experiments.md) owns current controls,
-file/recovery advice and offline/share boundaries over `83f68cca90dc`.
+file/recovery advice and offline/share boundaries. Intake `83f68cca90dc` remains
+recorded; the continuation reconciles owner `e0d87528` and accepted main
+`7b991938` at `08f94b08`. Readable scrolling, a wide dock/narrow dialog,
+owned transfer feedback, view-file preview/import and explicit verified LAB
+launchers now have separate source-hashed component evidence. The
+[qualification ledger](../research/web-ux-experiments-001/qualification.md#2-december-continuation)
+keeps new native/profile/recovery results separate from earlier campaigns.
 `?web_ux=1` enables the laboratory; simulation laws and ordinary launch defaults
 remain unchanged. WEB-RENAISSANCE-002 selects adoption candidates. Current
 exported-application / Windows qualification and physical owner acceptance

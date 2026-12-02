@@ -4,18 +4,23 @@ status: Current
 document-kind: research
 scope: Dated cloud-only coverage, original evidence custody and remaining gates for WEB-UX-EXPERIMENTS-001; Draft/HOLD
 canonical-for: []
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [README.md, display-input.md, files-recovery.md, offline-share.md, ../../systems/web-ux-experiments.md, ../../operations/web-threading.md]
 ---
 
 # Qualification and disposition
 
-**Cloud qualification ledger, 1 December 2026. Experimental / Draft-HOLD.**
+**Cloud qualification ledger, 1–2 December 2026. Experimental / Draft-HOLD.**
 WEB-RENAISSANCE-002 owns selective adoption. This record maps all 39 programme
 areas to source, tests and explicit gaps. Native results below are bounded
 functional evidence, not mainline adoption, physical tablet support or acceptance
 on the owner's Firefox/TITAN RTX system. The [current guide](../../systems/web-ux-experiments.md) owns controls
 and boundaries; the three lane reports own their detailed rationale.
+
+The [2 December continuation](#2-december-continuation) has a separately pinned
+integration union and fresh source-hashed receipts. Earlier completed campaigns
+remain historical evidence for their own sources; they do not qualify the new
+display, file, recovery or launch changes.
 
 The starting integration source is
 `83f68cca90dc3b221eed54a39c63d74be24ebdf4`. The first hosted campaign,
@@ -456,3 +461,56 @@ Retain incomplete/failed jobs and distinguish compatibility without isolation
 from threaded refusal without isolation. Native checkpoint recovery, all native
 importer families, production host deployment, physical Firefox/TITAN RTX and
 physical touch remain separately bounded claims.
+
+## 2 December continuation
+
+The continuing mission retained exactly the three display/input, files/recovery
+and offline/share specialist lanes. The scratch checkout and toolchains were
+recreated after the previous session. Published Git history and the retained
+evidence archive remained the source of earlier results; no missing local
+receipt was recreated or relabelled.
+
+Owner source `e0d87528017e79a7457cca60b883976281a433f0` was consumed through
+`282448856bcabe413922cb2a76ca9fe6561cbd2c`. Accepted main
+`7b991938a2b66e3d82e062873eac654eada02282` was then reconciled at
+`08f94b0867200eda80dbcc9dd4f8ace47022aee7`, tree
+`8544846b8a579d7b9770f0630ff5a8f6bc64e7bc`. The owner's TCP-based Windows
+preview transport, standard-user tests and preview-process identity remain
+intact. Three integration conflicts carried only the optional seven-asset
+receipt checks, module MIME checks and UX scenario/flag into that owner code.
+This mission selected no new simulation law or persistent-store algorithm.
+
+The reconciliation first passed 63 local Python and 18 local Node contracts.
+Those original receipts identify local commit `5dc90558` and the same tree as
+the published `08f94b08`; the Git-data publication mapping does not rewrite
+them. Hosted [contract run 46790822119](https://github.com/techrote/cybersand/actions/runs/46790822119)
+and [documentation run 46790826437](https://github.com/techrote/cybersand/actions/runs/46790826437)
+subsequently passed. The PR is again mergeable, but remains Draft/HOLD.
+Reconciliation contracts do not replace actual application qualification of the
+subsequent experiment changes.
+
+New implementation covers a readable scrolling canvas, reserved wide dock and
+narrow dialog, explicit section navigation, late core-diagnostics availability,
+owned file-transfer lifecycle and same-importer picker fallback, strict
+presentation-file import, and static-audit progress/cancellation/framing errors.
+The recovery harness now observes a completed original IndexedDB transaction
+while withholding its one callback, then uses the original reload/loader path.
+That boundary distinguishes committed bytes from page acknowledgement; it is
+not a power-loss or arbitrary-crash guarantee.
+
+New fixture receipts are under `qualification/continuation-20261202/` and
+`qualification/2026-12-02/` in the continuation evidence bundle. They retain
+participating source hashes, dirty-source declarations, browser versions and
+original failures. The files probe's synthetic envelopes establish its test
+instrumentation only, not native checkpoint recovery. Original Firefox animated
+scrolling and integrated tab-navigation failures remain alongside their fixes.
+
+The next exported-application campaign is configured for both Compatibility
+and Threaded recovery, with native Firefox routes through the original Windows
+preview. The owner standard-user fixture is reused for the extracted package;
+its HTTP/token proof stays separate from runner-account gameplay. Deliberately
+headerless static-host Firefox routes still use the headerless Python server,
+because the Windows preview intentionally supplies required isolation. The
+campaign and new native/readable/import/pre-ACK assertions are pending at this
+implementation checkpoint. Configuration and browser fixtures alone are not
+reported as a native pass.

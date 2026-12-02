@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Opt-in WEB-UX-EXPERIMENTS-001 presentation, input, file and offline experiments; experimental Draft/HOLD
 canonical-for: [web-ux-experiment-boundary, web-ux-lab-controls]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../operations/web-threading.md, ../research/web-ux-experiments-001/README.md, ../research/web-ux-experiments-001/display-input.md, ../research/web-ux-experiments-001/files-recovery.md, ../research/web-ux-experiments-001/offline-share.md]
 ---
 
@@ -28,8 +28,13 @@ continues to own the compatibility/threaded build, runtime and storage contracts
 
 ## Activation, ownership and launch
 
-Open the complete matching Web export through its preview launcher or static
-host and add `?web_ux=1` to the application URL. Without this opt-in, the
+Open the complete matching evaluator with **Open CyberSand UX Lab.cmd** on
+Windows or `python3 serve_web.py --open --ux-lab` on Linux/macOS. These optional
+launchers verify the same sealed payload and add `?web_ux=1` on the same origin
+and port. They refuse an evaluator without the verified LAB receipt. The
+packaged `UX-LAB-START.txt` gives first-use, save and return instructions.
+For a matching static host or an already running preview, add `?web_ux=1` to
+its application URL; save active work before reloading. Without this opt-in, the
 laboratory does not mount and Godot retains ordinary adaptive canvas sizing.
 The opt-in bootstrap fixes the canvas backing size at **1280 × 800** before
 engine startup. This is a presentation surface, not the native World size.
@@ -42,8 +47,16 @@ not proof of a saved checkpoint. The header also shows observed unsaved,
 acknowledged, busy, locked, incompatible, unconfirmed-save or recovery state
 while Web tools is closed. These labels reuse the files lane's recovery result;
 other states retain the storage-capability label, without inferring a save.
-The launch panel gives the existing specimen /
-Shared Workbench entry and keyboard-focus instructions without a modal tour.
+The launch panel names the existing specimen and **Development workbench**
+entries and gives keyboard-focus instructions without a modal tour.
+
+Web tools has keyboard-reachable **Display**, **Files**, **Share** and **About**
+sections. On a sufficiently wide window it docks beside the canvas. Smaller
+windows use an explicitly opened, named dialog; background painting is inactive
+until it closes. Escape, the backdrop or Focus canvas returns to the application.
+The profile-state button opens Files and recovery advice. About keeps the
+original Browser tools diagnostics available. These changes preserve the same
+canvas element and its native backing buffer.
 
 | Owner | Source and responsibility |
 | --- | --- |
@@ -65,11 +78,19 @@ requests produce an actionable result. Browser Escape keeps its exit meaning.
 **Focus canvas** closes the browser panels and returns keyboard focus without
 resuming paused simulation. **Web tools** remains available to restore controls.
 
-Choose **fit** or **integer** scaling. Geometry is uniform, letterboxed and
+Choose **fit**, **integer** or **readable** scaling. Fit and integer geometry is uniform, letterboxed and
 aligned to device pixels; integer scaling uses whole physical-pixel multiples
 when they fit. A window smaller than the reference surface uses an explicit
 fractional-fit fallback so controls remain reachable. High DPI changes this
-presentation calculation, not native World coordinates. The existing Browser
+presentation calculation, not native World coordinates. **Readable** keeps the
+full 1280 × 800 canvas at one CSS pixel per canvas pixel. A smaller viewport
+scrolls instead of shrinking native controls. Browser zoom can then enlarge
+those controls. Move viewport focuses a named scrolling region: arrow and
+Page Up / Page Down keys move it, and Enter returns to CyberSand. These region
+keys do not become native painting or camera commands. Scrolling or clipping a
+held gesture cancels input through the existing focus adapter.
+
+The existing Browser
 tools crisp/filtered control remains the interpolation owner. Standard, focus
 and exhibition modes rearrange browser presentation and keep normal authoring
 available; they do not create a separate reduced application.
@@ -84,7 +105,9 @@ their browser defaults. Ordinary game shortcuts still belong to CyberSand.
 Touch starts **off**. The explicit LAB modes map one finger to paint or pan;
 zoom buttons operate around the most recent touch point. A second finger
 cancels the active gesture, and all fingers must lift before another starts.
-Changing from native touch to LAB ownership while fingers are down is refused.
+The touch anchor is retained in backing-canvas coordinates, so a resized or
+docked browser layout does not silently retarget the zoom. Changing from native
+touch to LAB ownership while fingers are down is refused.
 Only relevant touch controls receive larger targets. This is a bounded
 feasibility experiment: cloud PointerEvent emulation establishes neither
 physical tablet support nor desktop-equivalent mobile authoring.
@@ -105,8 +128,12 @@ valid, compatible and adoptable.
 
 Cancellation discards ownership of an outstanding read; a late result cannot
 reach a replacement import request. Browser file reading itself is not claimed
-to be abortable. The ordinary file chooser remains available when there is no
-staged file. A **download requested** notice means bytes were handed to the
+to be abortable. **Choose another file** opens the ordinary picker for the same
+selected importer while retaining the staged inbox file. The transfer status
+distinguishes choosing, confirmation, reading, delivery, cancellation and failure.
+Delivery is not validation or adoption; expandable current application messages
+retain the original owner's wording and explicitly may describe another action.
+A **download requested** notice means bytes were handed to the
 browser: check its downloads for the completed file. Neither an in-memory save
 nor the download attribute proves a durable downloaded copy.
 
@@ -124,8 +151,11 @@ Recovery advice reads the existing profile observer without writing storage:
 Compatibility and Threaded have separate profile identities. Origin, including
 port, remains part of browser-storage ownership. The existing Web Lock,
 generation comparison and atomic IndexedDB transaction completion continue to
-own publication and acknowledgement. Reload before acknowledgement is not a
-save. A conditional `beforeunload` listener warns only for observed dirty,
+own publication and acknowledgement. A reload is not a save acknowledgement.
+The loader checks the complete stored checkpoint: a transaction can finish
+before its confirmation reaches the page, so an unacknowledged save may still
+be recovered after reload. Work outside a complete committed checkpoint is not
+promised recovery. A conditional `beforeunload` listener warns only for observed dirty,
 busy or recovery states; it performs no write and cannot guarantee crash or
 mobile recovery. It is removed after the observed state no longer needs it.
 Ordinary authoring controls are not all tracked as persistent-profile changes.
@@ -161,7 +191,11 @@ Values are whitelisted; unknown, duplicate or incomplete settings apply
 nothing. Link creation rebuilds the query and removes credentials and the
 fragment. It carries no World, checkpoint, filename, profile name, credentials
 or touch setting. A small `cybersand-web-view-v1` download contains the same
-view/scale settings. Share authored starts/scenes through their existing file
+view/scale settings. Load view settings accepts one strict UTF-8 document up to
+4 KB, rejects unknown and duplicate fields, and previews it before explicit
+application. Its settings cannot change the World, profile or touch mode.
+Cancellation aborts this small FileReader operation and fences late results.
+Share authored starts/scenes through their existing file
 exporters and validators; there is no sharing backend. Read the
 [offline/share experiment](../research/web-ux-experiments-001/offline-share.md)
 for the cache-identity decision and static-host limitations.

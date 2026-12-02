@@ -89,6 +89,8 @@ jobs:
         run: node tools/web/test_ux_lab_dom.mjs --browser "$UX_BROWSER" --output evidence/ux-shell
       - name: Exercise display, focus, pointer and bounded touch
         run: node tools/web/test_ux_display_input_dom.mjs --browser "$UX_BROWSER" --output evidence/ux-display-input
+      - name: Exercise accessible browser controls and clipped-canvas focus
+        run: node tools/web/test_ux_accessibility_dom.mjs --browser "$UX_BROWSER" --output evidence/ux-accessibility
       - name: Exercise file transport, storage observations and recovery
         run: node tools/web/test_ux_files_browser.mjs --browser "$UX_BROWSER" --output evidence/ux-files
       - name: Exercise presentation sharing and real cache-controller refusal
@@ -308,9 +310,11 @@ jobs:
           python tools/web/audit_static_deployment.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --output evidence/delivery/extracted-payload.json
       - name: Exercise actual extracted Windows preview, refusal and module MIME routes
         run: python tools/web/test_windows_preview.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --output "evidence/windows-preview-$env:WEB_PROFILE.json"
+      - name: Exercise extracted preview under an owned standard Windows account
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/web/test_windows_standard_user.ps1 -Directory "extracted/CyberSand-Web-$env:WEB_PROFILE" -Output "evidence/windows-preview-standard-user-$env:WEB_PROFILE.json"
       - name: Exercise ordinary core and opt-in UX in actual headed Firefox
         run: |
-          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --scenario browser-ux --ux-lab --skip-native-probe --output "evidence/browser-ux-firefox-$env:WEB_PROFILE" --timeout-seconds 1200 --observation-note 'Actual sealed application on a hosted Windows runner: ordinary core interaction plus opt-in browser UX. Private native qualification Worlds omitted explicitly; no physical owner-device acceptance.'
+          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --windows-preview --scenario browser-ux --ux-lab --skip-native-probe --output "evidence/browser-ux-firefox-$env:WEB_PROFILE" --timeout-seconds 1200 --observation-note 'Actual sealed application on a hosted Windows runner: ordinary core interaction plus opt-in browser UX. Private native qualification Worlds omitted explicitly; no physical owner-device acceptance.'
       - name: Exercise plain-host compatibility or explicit threaded isolation refusal
         run: |
           if ($env:WEB_PROFILE -eq 'threaded') {
@@ -330,7 +334,7 @@ jobs:
 
   recovery-chromium-linux:
     needs: build
-    name: Compatibility recovery (Chromium, ${{ matrix.scenario }})
+    name: Recovery (Chromium, ${{ matrix.profile }}, ${{ matrix.scenario }})
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -338,9 +342,11 @@ jobs:
       max-parallel: 2
       matrix:
         scenario: [persistent-backup, persistence-adversarial]
+        profile: [compat, threaded]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       UX_SCENARIO: ${{ matrix.scenario }}
+      WEB_PROFILE: ${{ matrix.profile }}
     defaults:
       run:
         shell: bash
@@ -357,22 +363,22 @@ jobs:
           node tools/web/node_modules/playwright/cli.js install --with-deps chromium
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: cybersand-web-ux-compat-${{ github.sha }}
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
           path: downloaded
       - name: Exercise the existing recovery route with the UX experiment enabled
         run: |
           mkdir -p evidence/delivery
           cp downloaded/*.manifest.json evidence/delivery/
-          python3 -m zipfile -e downloaded/CyberSand-Web-compat.zip extracted
-          python3 tools/web_browser_smoke.py --directory extracted/CyberSand-Web-compat \
+          python3 -m zipfile -e "downloaded/CyberSand-Web-$WEB_PROFILE.zip" extracted
+          python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
             --browser chromium --scenario "$UX_SCENARIO" --ux-lab --skip-native-probe \
-            --output "evidence/recovery-chromium-$UX_SCENARIO" --timeout-seconds 1200 \
+            --output "evidence/recovery-chromium-$WEB_PROFILE-$UX_SCENARIO" --timeout-seconds 1200 \
             --observation-note 'Existing ordinary native-checkpoint recovery or two-tab route with web_ux=1. No skip-core-interaction; private native probes remain separately scoped.'
       - name: Retain original recovery results, including partial failure evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: web-ux-recovery-chromium-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
+          name: web-ux-recovery-chromium-${{ matrix.profile }}-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
           path: evidence
           retention-days: 90
           compression-level: 0
@@ -380,7 +386,7 @@ jobs:
 
   recovery-firefox-windows:
     needs: build
-    name: Compatibility recovery (Firefox Windows, ${{ matrix.scenario }})
+    name: Recovery (Firefox Windows, ${{ matrix.profile }}, ${{ matrix.scenario }})
     runs-on: windows-2022
     timeout-minutes: 30
     strategy:
@@ -388,9 +394,11 @@ jobs:
       max-parallel: 2
       matrix:
         scenario: [persistent-backup, persistence-adversarial]
+        profile: [compat, threaded]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       UX_SCENARIO: ${{ matrix.scenario }}
+      WEB_PROFILE: ${{ matrix.profile }}
     defaults:
       run:
         shell: pwsh
@@ -408,20 +416,20 @@ jobs:
           node tools/web/node_modules/playwright/cli.js install firefox
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: cybersand-web-ux-compat-${{ github.sha }}
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
           path: downloaded
       - name: Exercise the existing recovery route with the UX experiment enabled
         run: |
           New-Item -ItemType Directory -Force evidence/delivery | Out-Null
           Copy-Item downloaded/*.manifest.json evidence/delivery/
-          python -m zipfile -e downloaded/CyberSand-Web-compat.zip extracted
+          python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/web_browser_smoke.py --directory extracted/CyberSand-Web-compat --browser firefox --headed --scenario $env:UX_SCENARIO --ux-lab --skip-native-probe --output "evidence/recovery-firefox-$env:UX_SCENARIO" --timeout-seconds 1200 --observation-note 'Existing ordinary native-checkpoint recovery or two-tab route with web_ux=1 on hosted Windows. No skip-core-interaction; no physical owner acceptance.'
+          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --windows-preview --scenario $env:UX_SCENARIO --ux-lab --skip-native-probe --output "evidence/recovery-firefox-$env:WEB_PROFILE-$env:UX_SCENARIO" --timeout-seconds 1200 --observation-note 'Existing ordinary native-checkpoint recovery or two-tab route with web_ux=1 on hosted Windows. No skip-core-interaction; no physical owner acceptance.'
       - name: Retain original recovery results, including partial failure evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: web-ux-recovery-firefox-windows-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
+          name: web-ux-recovery-firefox-windows-${{ matrix.profile }}-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
           path: evidence
           retention-days: 90
           compression-level: 0

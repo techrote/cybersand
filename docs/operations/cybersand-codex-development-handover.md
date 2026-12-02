@@ -4,21 +4,27 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
 
-## WEB-UX-EXPERIMENTS-001 — 2026-12-01
+## WEB-UX-EXPERIMENTS-001 — 2026-12-02
 
 Continue the opt-in [browser UX laboratory](../systems/web-ux-experiments.md)
-on `research/web-ux-experiments-001`, based on integration source `83f68cca90dc`.
+on `research/web-ux-experiments-001`. Intake `83f68cca90dc` remains historical;
+the continuation reconciles owner `e0d87528` and accepted main `7b991938` at
+`08f94b08`, preserving the owner Windows transport and standard-user gates.
 WEB-RENAISSANCE-002 owns selective adoption. Preserve the existing Workbench,
 native checkpoint identity, importer validators and atomic storage owners.
 The guide separates source behavior, browser fixtures, pending application /
 Windows qualification and unavailable physical-owner acceptance. Keep
 Draft/HOLD; the linked research evidence owns dated results and dispositions.
+New readable/docked presentation, file-transfer lifecycle, view-file import and
+verified experimental launchers require their own exported-application campaign.
+The new completed-transaction/before-page-confirmation recovery probe keeps the
+original storage and loader owners; it is not a general crash-durability claim.
 
 ## WEB-RENAISSANCE-002 — 2026-12-01
 

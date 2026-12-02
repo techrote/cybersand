@@ -3,7 +3,7 @@ title: Web UX experiments laboratory
 status: Current
 document-kind: research
 scope: Opt-in browser presentation, file transport and static/offline experiments; Draft/HOLD
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 ---
 
 # WEB-UX-EXPERIMENTS-001
@@ -23,6 +23,13 @@ fullscreen, interpolation, input release, atomic IndexedDB persistence, Web
 Locks and portable evaluator verification. Those contracts remain authoritative.
 Later changes on the integration branch require explicit source reconciliation;
 old browser passes never qualify this new union.
+
+On 2 December, owner `e0d87528` and accepted main `7b991938` were explicitly
+reconciled at `08f94b0867200eda80dbcc9dd4f8ace47022aee7`, tree
+`8544846b8a579d7b9770f0630ff5a8f6bc64e7bc`. The original owner TCP preview
+transport and standard-user checks were retained. The
+[continuation ledger](qualification.md#2-december-continuation) separates that
+reconciliation, new component checks and pending exported-application results.
 
 ## Ownership
 
@@ -62,6 +69,10 @@ The display experiment uses the Web export's existing **1280 × 800** reference
 buffer. CSS fit or integer-device-pixel scaling changes its presentation without
 raising the backing pixel workload. Letterboxing, explicit sub-1x fallback,
 fullscreen, focus restoration and browser shortcut boundaries are deliberate.
+Readable mode keeps the canvas at 1280 × 800 CSS pixels and scrolls smaller
+viewports. Wide Web tools docks beside it; a narrow named dialog keeps sections
+reachable without allowing background painting. The native authoring surface
+remains the same canvas.
 Touch is off by default: one finger maps to the existing paint/tap or middle
 pan path; zoom buttons act at the last touch. Multiple fingers cancel a gesture.
 Native selection and tools retain their original controls. This is a bounded
@@ -77,6 +88,9 @@ Presentation links contain only the LAB selector, link version, view and scale.
 Other query parameters, fragments, credentials, World data and profile identifiers
 are omitted. The address is visible before copying. The small settings download
 contains no scene or checkpoint; authored files remain the design-sharing route.
+The settings file can be loaded through strict, bounded validation and previewed
+before application. File-transfer status and current application messages keep
+transport, original validation and actual native adoption distinct.
 
 ## Selective adoption
 
@@ -134,11 +148,14 @@ rollback/recovery before promotion.
 
 ## Reproduction
 
-Use the matching evaluator's bundled launcher and append `?web_ux=1` to its
-printed address. From a built source checkout:
+Use the matching evaluator's **Open CyberSand UX Lab.cmd** or
+`open-cybersand-ux-lab.sh`; the ordinary launchers remain available. These
+verified experimental launchers keep the same origin and port. Read the sealed
+`UX-LAB-START.txt`, or append `?web_ux=1` to an already running preview's address.
+From a built source checkout:
 
 ```sh
-python3 tools/serve_web.py --directory build/web --open
+python3 tools/serve_web.py --directory build/web --open --ux-lab
 ```
 
 The default LAB address is `http://127.0.0.1:8000/?web_ux=1`. Keep the same
