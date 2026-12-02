@@ -11,6 +11,8 @@ class RefusedTerrainBridge extends "res://scripts/workbench_physics_bridge.gd":
 			return false
 		return super._release_terrain_resource(rid,kind)
 
+const Prepared = preload("res://scripts/prepared_physical_session.gd")
+
 var retirement_receipts: Array[Dictionary] = []
 var retained_bridge: RefCounted
 var old_world: WeakRef
@@ -47,6 +49,7 @@ func run() -> void:
 	check(ui.load_mixed_actor_workshop(),"ordinary mixed actor workshop requested")
 	if not await until(func() -> bool: return installed() and host.physical_actor_session != null,"native and physical owners admitted"):
 		await finish();return
+	await exercise_pending_candidates()
 	retained_bridge = host.physical_actor_session.bridge
 	check(retained_bridge.production_owner_active() == OS.get_cmdline_user_args().has("--rapier-production-owned"),
 		"ordinary requested ownership route active")
@@ -91,6 +94,62 @@ func run() -> void:
 		check(host.physical_actor_session.active() and host._production_physics_fault.is_empty(),
 			"new ordinary owner remains usable throughout independent old cleanup")
 	await finish()
+
+func exercise_pending_candidates() -> void:
+	# Use the actual Main cleanup entry point and actual provisional owner.
+	# These candidates never request native admission or replace the live World.
+	for cycle: int in range(3):
+		var active_session: CyberPhysicalActorSession = host.physical_actor_session
+		var active_bridge: RefCounted = active_session.bridge
+		var active_steps: int = active_bridge.manual_step_count()
+		var active_epoch: int = host._body_owner_epoch()
+		var candidate := Prepared.new()
+		if not check(candidate.prepare(host,active_session._definitions.duplicate(true),active_epoch+1),
+			"real pending candidate prepares in private World cycle %d" % cycle):
+			candidate.close()
+			return
+		var pending_bridge: RefCounted = candidate.physics_bridge()
+		var pending_world: WeakRef = weakref(candidate.viewport.world_2d)
+		var view_id: int = candidate.viewport.get_instance_id()
+		var session_id: int = candidate.session.get_instance_id()
+		var steps: int = pending_bridge.manual_step_count()
+		install_release_refusal(pending_bridge)
+		var pending_body: RID = raw_body
+		host._pending_physical_candidate = candidate
+		host._close_pending_physical_candidate()
+		check(host._pending_physical_candidate == null and not is_instance_id_valid(view_id)
+			and not is_instance_id_valid(session_id),"pending rejection independently retires candidate scene nodes")
+		var pending: Dictionary = pending_bridge.terrain_resource_accounting()
+		check(not pending_bridge.is_initialized() and pending.unreleased.size() == 1,
+			"pending rejection closes authority while preserving its actual refused RID")
+		check(pending_world.get_ref() != null
+			and PhysicsServer2D.body_get_space(pending_body) == pending_world.get_ref().space,
+			"pending rejection preserves dependent raw-body World lifetime")
+		var found := false
+		for row: Dictionary in host.physics_retirement_rows():
+			if int(row.owner_id) == pending_bridge.get_instance_id():
+				found = not row.complete and row.terrain_rids == 1 and row.retained_worlds == 1
+		check(found,"Main accounts exact custody for rejected pending candidate")
+		check(host.physical_actor_session == active_session and host._body_owner_epoch() == active_epoch
+			and active_session.active() and active_bridge.manual_step_count() == active_steps,
+			"rejecting pending ownership preserves existing playable owner without hidden step")
+		await process_frame
+		await process_frame
+		check(pending_world.get_ref() != null and pending_bridge.manual_step_count() == steps,
+			"ordinary retry retains pending World without integrating rejected candidate")
+		pending_bridge.refusal_enabled = false
+		for attempt: int in range(8):
+			if pending_bridge.terrain_resource_accounting().unreleased.is_empty(): break
+			await process_frame
+		var final: Dictionary = pending_bridge.terrain_resource_accounting()
+		check(final.unreleased.is_empty() and final.created_bodies == final.released_bodies
+			and final.created_shapes == final.released_shapes and final.registered_bodies == 0
+			and final.registered_shapes == 0,"rejected candidate final raw-resource rows close exactly")
+		check(pending_world.get_ref() == null,"rejected candidate World retires only after last raw RID")
+		check(host.physics_retirement_rows().is_empty(),"completed rejected candidate leaves no host custody")
+		check(host.physical_actor_session == active_session and active_session.active()
+			and host._production_physics_fault.is_empty(),"pending cleanup leaves existing owner usable")
+		retirement_receipts.append({"kind":"pending_candidate","cycle":cycle,"pending":pending,"final":final})
 
 func finish() -> void:
 	var capture: String = OS.get_environment("CYBERSAND_PRODUCTION_CAPTURE")
