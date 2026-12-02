@@ -20,6 +20,13 @@ class ObservationCostAdmission(unittest.TestCase):
             result = reader.inspect_observation_result(self.specimen(interval))
             self.assertEqual(result['calls_in_measured_window'],count)
             self.assertEqual(result['inclusive_semantic_ticks_s'],1e6/14)
+        value = self.specimen()
+        value['config'] = {key:float(number) for key,number in value['config'].items()}
+        self.assertEqual(reader.inspect_observation_result(value)['calls_in_measured_window'],3)
+        for malformed in (True,1.5,float('inf')):
+            value['config']['observe_every'] = malformed
+            with self.assertRaisesRegex(ValueError,'Malformed observation configuration'):
+                reader.inspect_observation_result(value)
 
     def test_lazy_work_outside_timer_cannot_appear_as_speedup(self):
         value = self.specimen()

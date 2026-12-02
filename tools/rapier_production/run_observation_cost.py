@@ -31,8 +31,14 @@ COLUMNS = ['tick','transaction_us','consumer_us','inclusive_us','requested','inv
 
 def inspect_observation_result(result):
     case = result['config']
-    interval, warmup, steps = case['observe_every'],case['warmup'],case['steps']
-    admission.require(type(interval) is int and interval in MODES.values(), 'Unregistered observation schedule')
+    # Godot parses JSON configuration numbers as float64 and may serialize an
+    # exact integral value as 1.0. Preserve integer semantics without accepting
+    # booleans, fractions or nonfinite values as an invocation schedule.
+    admission.require(all(type(case.get(key)) in (int,float) and math.isfinite(case[key])
+        and case[key] >= 0 and case[key] == int(case[key])
+        for key in ('observe_every','warmup','steps','bodies')), 'Malformed observation configuration')
+    interval,warmup,steps = (int(case[key]) for key in ('observe_every','warmup','steps'))
+    admission.require(interval in MODES.values(), 'Unregistered observation schedule')
     admission.require(result.get('observation_cost_schema') == 'cybersand.rapier-production.observation-cost.v1'
         and result.get('observation_cost_columns') == COLUMNS, 'Observation cost schema changed')
     rows = result.get('observation_cost_samples')
@@ -197,7 +203,8 @@ def main():
                     except ValueError as error:
                         checked = None;rejected = str(error)
                     if control == 'omit_observe':
-                        detected = row['status'] == 'fail' and 'requested_observation_delivered' in row['fixture_failures'] and bool(rejected)
+                        detected = (row['status'] == 'fail' and 'requested_observation_delivered' in row['fixture_failures']
+                            and rejected == 'Requested observer calls were omitted or duplicated')
                     elif control == 'exclude_observe_cost':
                         detected = row['status'] == 'pass' and rejected == 'Inclusive transaction excludes consumer cost'
                     elif control == 'stale_observe':
