@@ -29,7 +29,7 @@ quarantine accessor; that apparatus error was corrected before the red run.
 
 ## Narrow implementation
 
-`World::run_material_kernel` still owns Lava cadence, direction, explicit-pair
+`World::update_rule_kernel` still owns Lava cadence, direction, explicit-pair
 precedence and transport. The ordinary ignition path is unchanged. Only an
 actual selected mutable-mask target records one source-coordinate event in the
 existing bounded MutationJournal. World worker footprints keep event writes
@@ -97,8 +97,39 @@ inserted a coordinator-authored edit between native tick and owner accounting,
 outside the ordinary owner sequence. The revised controls verify unchanged
 mask content independently and model source retirement through World so its
 actual inventory delta is accounted once. No production refusal or accounting
-predicate was relaxed. Sanitizer, new actual application and pinned hosted
-results must be recorded separately when executed.
+predicate was relaxed.
+
+The same six suites also pass ASan/UBSan: 149,223 checks, zero failures, source
+input digest `b28da3a015fa64c0c53186c5bf74fb8ec2d90f27aeeb5bb4fc903beee6b8193d`.
+LeakSanitizer is disabled by the existing runner and is not claimed. These
+Linux/GCC 14.2 development receipts do not replace pinned hosted qualification.
+
+## Actual-engine retained negative control
+
+The new coupled witness was run against the exact qualified Acid-only native
+runtime SHA-256
+`8af3479f0d5649c97fec104afb46f9dd6e5a8d4906309b4918eff1b302370b44`,
+Godot 4.7 and selected Rapier 0.35.2 SHA-256
+`566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a`.
+It performs a real Acid neck release, records terrain contact and 25.692 cells
+of continued fragment travel, then admits ordinary native Lava around detached
+Wood. It fails only the intended missing ignition assertion: 3,094 checks,
+one failure, 24 admitted Lava cells retained, no owned burn and zero external
+ignitions. The raw output SHA-256 is
+`5c464cea39baf51d2912561fe501cee735fceeb9398fe773c39e319bcf7824e7`.
+This old runtime is an explicit negative control and does not qualify the fix.
+
+An earlier exploratory witness left the release Acid alive; ordinary native
+Acid legitimately consumed two Lava cells. The isolated test now removes only
+the surviving Acid through the normal exact-cell editor before admitting Lava.
+Its receipt observes Acid 1 to 0, Wood 275 to 275 and unchanged semantic tick 168.
+It neither erases structural material nor weakens source conservation. The
+original exploratory output is retained with SHA-256
+`f0797e4eb51cf2b1830e43cff2aaf3ad65c8e48b970fdd89361ce9cbe62643f6`.
+
+Fresh candidate native bytes, pinned hosted qualification and rendered
+application results must be recorded separately when executed. Headless
+Godot execution does not establish graphical usability or owner-machine feel.
 
 ## Thermodynamics handoff
 

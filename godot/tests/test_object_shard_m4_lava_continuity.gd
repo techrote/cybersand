@@ -44,8 +44,42 @@ func _stamp_lava(point: Vector2i) -> bool:
 		and f.material_count(Setup.WOOD)==wood_before and f.material_count(Setup.LAVA)==lava_before+1 \
 		and f.tick()==tick_before,"actual native edit adds exactly one Lava cell and does not touch Wood")
 
+func _remove_release_acid() -> bool:
+	# Ordinary Acid can consume Lava. Retire only the surviving release source
+	# before checking whether Lava ignition alone preserves its source inventory.
+	var count: int = f.material_count(Setup.ACID)
+	if count==0: return true
+	var pixels: PackedByteArray = f.host.image.get_data()
+	var cells := PackedInt32Array()
+	for y: int in range(512):
+		for x: int in range(512):
+			if _material_at(Vector2i(x,y),pixels)==Setup.ACID: cells.append_array(PackedInt32Array([x,y,0]))
+	if not f.expect(cells.size()==count*3,"all remaining release Acid is observed ordinary native material"): return false
+	var editor: Control = f.bench.paint_editor
+	var prior: int = int(editor.last_receipt.get("operation_id",-1))
+	var wood_before: int = f.material_count(Setup.WOOD)
+	var tick_before: int = f.tick()
+	if not f.expect(editor.commit_cells(cells,"Lava continuity: retire the completed Acid release source"),
+		"ordinary exact-cell source cleanup admitted"): return false
+	if not await f.until(func(): return not editor.busy() and int(editor.last_receipt.get("operation_id",-1))>prior,
+		"native release-source cleanup receipt completes"): return false
+	if not await f.pause(): return false
+	var receipt: Dictionary = editor.last_receipt.duplicate(true)
+	evidence.acid_cleanup={"receipt":receipt,"acid_before":count,"acid_after":f.material_count(Setup.ACID),
+		"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),"tick":f.tick()}
+	var expected_before := PackedInt32Array()
+	var expected_after := PackedInt32Array()
+	for cell: int in range(count):
+		expected_before.append(Setup.ACID)
+		expected_after.append(0)
+	return f.expect(receipt.get("status")=="completed" and int(receipt.get("applied",-1))==count \
+		and receipt.get("before")==expected_before and receipt.get("after")==expected_after \
+		and f.material_count(Setup.ACID)==0 and f.material_count(Setup.WOOD)==wood_before and f.tick()==tick_before,
+		"completed Acid source retirement does not erase Wood or consume semantic time")
+
 func _lava_exposure() -> bool:
 	stage="detached_lava"
+	if not await _remove_release_acid(): return false
 	if not f.expect(_burning_owned().is_empty() and f.material_count(Setup.FIRE)==0 \
 		and f.material_count(Setup.LAVA)==0,"detached specimen begins without burning Wood, Fire or Lava"): return false
 	var authored_before: int = _accounted("authored_destroyed",Setup.WOOD)
