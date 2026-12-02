@@ -1,8 +1,8 @@
 extends Node2D
 const Candidate = preload("res://tools/rapier_continuity/semantic_candidate.gd")
 const Specimens = preload("res://tools/rapier_continuity/specimens.gd")
-var control: RefCounted
-var restored: RefCounted
+var control: Candidate
+var restored: Candidate
 var checkpoint: Dictionary = {}
 var generation := 1
 var specimen := 0
@@ -171,7 +171,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func label_at(at: Vector2, value: String, size: int = 22, color: Color = Color.WHITE) -> void:
 	draw_string(ThemeDB.fallback_font, at, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
-func panel(c: RefCounted, offset: Vector2, title_text: String) -> void:
+func panel(c: Candidate, offset: Vector2, title_text: String) -> void:
 	draw_rect(Rect2(offset, Vector2(660, 435)), Color("#18252d"))
 	label_at(offset + Vector2(12, 25), title_text, 22, Color("#9dc8d9"))
 	if c == null:

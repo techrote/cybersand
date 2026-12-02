@@ -17,7 +17,7 @@ func check(condition: bool, name: String) -> bool:
 	checks.append({"name": name, "ok": condition})
 	return condition
 
-func clean(c: RefCounted) -> bool:
+func clean(c: Candidate) -> bool:
 	var counts: Dictionary = c.retire()
 	return counts == {"registered_bodies": 0, "registered_shapes": 0, "registered_joints": 0, "registered_space": 0}
 

@@ -20,6 +20,8 @@ var description: Dictionary = {}
 var completed_steps := 0
 var retired := false
 var adopted := false
+var mismatch: Dictionary = {}
+var static_motion_readbacks: Dictionary = {}
 
 static func owner_thread() -> bool:
 	return OS.get_thread_caller_id() == OS.get_main_thread_id()
@@ -149,6 +151,11 @@ func resource_counts() -> Dictionary:
 
 func _body_motion(id: int) -> Dictionary:
 	var rid: RID = bodies[id]
+	if PhysicsServer2D.body_get_mode(rid) == PhysicsServer2D.BODY_MODE_STATIC:
+		# Static bodies have no persistent dynamic motion/sleep disposition.
+		# Keep the actual transform; canonicalize only inapplicable state.
+		return {"pose": PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM),
+			"velocity": Vector2.ZERO, "omega": 0.0, "sleep": false}
 	return {"pose": PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM),
 		"velocity": PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY),
 		"omega": PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY),
@@ -188,7 +195,10 @@ func _add_body(b: Dictionary) -> bool:
 	return true
 
 func _verify(d: Dictionary) -> String:
+	mismatch.clear()
+	static_motion_readbacks.clear()
 	for b in d.bodies:
+		mismatch = {"id": b.id, "mode": b.mode}
 		var rid: RID = bodies[b.id]
 		if PhysicsServer2D.body_get_space(rid) != space or PhysicsServer2D.body_get_shape_count(rid) != b.shapes.size():
 			return "membership_readback"
@@ -215,13 +225,28 @@ func _verify(d: Dictionary) -> String:
 			if PhysicsServer2D.body_get_continuous_collision_detection_mode(rid) != b.ccd or PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_CAN_SLEEP) != b.can_sleep:
 				return "ccd_or_sleep_eligibility_readback"
 		var actual_motion := _body_motion(b.id)
-		if not actual_motion.pose.is_equal_approx(b.pose) or not actual_motion.velocity.is_equal_approx(b.velocity) or not is_equal_approx(actual_motion.omega, b.omega) or actual_motion.sleep != b.sleep:
-			return "motion_readback"
+		if b.mode == "static":
+			static_motion_readbacks[b.id] = {
+				"sleep_reported": PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING),
+				"velocity_reported": str(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)),
+				"omega_reported": PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)}
+		for field in ["pose", "velocity", "omega", "sleep"]:
+			var equal: bool
+			match field:
+				"pose", "velocity": equal = actual_motion[field].is_equal_approx(b[field])
+				"omega": equal = is_equal_approx(actual_motion[field], b[field])
+				_: equal = actual_motion[field] == b[field]
+			if not equal:
+				mismatch["field"] = field
+				mismatch["expected"] = var_to_str(b[field])
+				mismatch["actual"] = var_to_str(actual_motion[field])
+				return "motion_readback"
 	if joints.size() != d.pins.size():
 		return "pin_count"
 	for rid in joints:
 		if PhysicsServer2D.joint_get_type(rid) != PhysicsServer2D.JOINT_TYPE_PIN:
 			return "pin_readback"
+	mismatch.clear()
 	return ""
 
 func stage(input: Dictionary, fixture_fail_after_bodies: int = -1) -> Dictionary:
@@ -272,11 +297,13 @@ func stage(input: Dictionary, fixture_fail_after_bodies: int = -1) -> Dictionary
 	ClassDB.class_call_static(SERVER, &"space_flush_queries", space)
 	reason = _verify(d)
 	if reason != "":
+		var details := mismatch.duplicate(true)
+		var static_raw := static_motion_readbacks.duplicate(true)
 		retire()
-		return {"ok": false, "reason": reason}
+		return {"ok": false, "reason": reason, "mismatch": details, "static_raw": static_raw}
 	description = d
 	completed_steps = d.frontier.physics_step
-	return {"ok": true, "reason": "staged_not_adopted", "counts": resource_counts()}
+	return {"ok": true, "reason": "staged_not_adopted", "counts": resource_counts(), "static_raw": static_motion_readbacks.duplicate(true)}
 
 func admit_for_fixture(new_generation: int) -> bool:
 	# NOT production admission. No worker, host or global authority is changed.
@@ -309,7 +336,10 @@ func capture(frontier: Dictionary) -> Dictionary:
 		for k in motion:
 			b[k] = motion[k]
 	reason = validate(d)
-	return {"ok": reason == "", "reason": reason, "description": d if reason == "" else {}}
+	if reason == "":
+		# Reject configuration drift rather than trusting authored metadata alone.
+		reason = _verify(d)
+	return {"ok": reason == "", "reason": reason, "mismatch": mismatch.duplicate(true), "description": d if reason == "" else {}}
 
 func observe() -> Dictionary:
 	if retired or world == null or not owner_thread():

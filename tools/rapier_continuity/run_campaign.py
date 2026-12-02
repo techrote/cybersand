@@ -123,7 +123,14 @@ def main():
         for case in CASES:
             raw = out / (case + ".json")
             row, log = run(case, base + ["--script", FIXTURE, "--", case, str(raw)], out)
-            summary["runs"].append(adjudicate(row, log, raw, case))
+            result = adjudicate(row, log, raw, case)
+            summary["runs"].append(result)
+            if raw.exists():
+                record = json.loads(raw.read_text(encoding="utf-8"))
+                print(json.dumps({"case": case, "ok": result["ok"], "classification": record.get("classification"),
+                                  "initial_stage": record.get("initial_stage"), "restored_stage": record.get("restored_stage"),
+                                  "failed_checks": [c["name"] for c in record.get("checks", []) if not c.get("ok")],
+                                  "peaks": record.get("peaks")}), flush=True)
             write(path, summary)
         row, log = run("lab-smoke", base + ["res://rapier_state_continuity_lab.tscn", "--", "--continuity-smoke"], out, 120)
         row["ok"] = row["process_ok"] and 'CONTINUITY_LAB_SMOKE {"ok":true}' in log
