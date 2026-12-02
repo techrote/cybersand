@@ -1,0 +1,52 @@
+{
+  "archiver_sha256": "52daec7a339632476fd930bb5ab8e117ae03319f158d11f04e97fc7010d6a08d",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 7693,
+      "original_name": "integration-model.py",
+      "original_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+      "stored_bytes": 7693,
+      "stored_name": "integration-model.py",
+      "stored_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 20822,
+      "original_name": "row-field-checks.json",
+      "original_sha256": "5775781d911d0e4d1bc2792fa83c4ba1d1c23b7a80a2df21c17960105663ac08",
+      "stored_bytes": 20822,
+      "stored_name": "row-field-checks.json",
+      "stored_sha256": "5775781d911d0e4d1bc2792fa83c4ba1d1c23b7a80a2df21c17960105663ac08"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 10453,
+      "original_name": "row-field-integration.py",
+      "original_sha256": "b8cb251cb952669ded11f2d5dbabafde7c8cf890570919674141fe51366857d0",
+      "stored_bytes": 10453,
+      "stored_name": "row-field-integration.py",
+      "stored_sha256": "b8cb251cb952669ded11f2d5dbabafde7c8cf890570919674141fe51366857d0"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 986,
+      "original_name": "row-field-metadata.json",
+      "original_sha256": "385b5e14d1d97a38ec76d32c45207489fa88793da0dae433cbb4774847e5a6c5",
+      "stored_bytes": 986,
+      "stored_name": "row-field-metadata.json",
+      "stored_sha256": "385b5e14d1d97a38ec76d32c45207489fa88793da0dae433cbb4774847e5a6c5"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 51714,
+      "original_name": "row-field-results.jsonl",
+      "original_sha256": "c1e607b82dddb8cf4790da4d7f59626b4289195301c6b38f78efbb1ee5b0d880",
+      "stored_bytes": 51714,
+      "stored_name": "row-field-results.jsonl",
+      "stored_sha256": "c1e607b82dddb8cf4790da4d7f59626b4289195301c6b38f78efbb1ee5b0d880"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "row-field-01"
+}

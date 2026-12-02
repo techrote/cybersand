@@ -1,0 +1,3083 @@
+{
+  "schema": "rr002-independent-structural-review-v1",
+  "inputs": [
+    {
+      "file": "physics-rest-recovered.json",
+      "sha256": "b975ae738176ee1dcf43bea0e8f9d36e441555d1bf52727e29d25e21594a410f",
+      "runs": 84,
+      "source_capsule_sha256": "dcfd9c6a50e77656fbf48f53d169a241087f51a370ed563b9046ae13c5174d70",
+      "method": {
+        "counts": [
+          1,
+          64,
+          256,
+          512
+        ],
+        "variants": [
+          "unchanged_control",
+          "full_replace_wake",
+          "exact_diff_wake",
+          "full_replace_restore_sleep",
+          "staged_full_replace_wake",
+          "reverse_full_replace_wake",
+          "detached_full_replace_wake"
+        ],
+        "repetitions": 3,
+        "settle_steps": 600,
+        "after_steps": 240,
+        "motion": "rest",
+        "family": "partitioned_solid",
+        "source_parameters": "gravity156,friction0.78,bounce0,cast-shapeCCD,dt1/60; source bridge settings",
+        "step_timing": "real Rapier call and query flush measured by frozen bridge; sample readback excluded",
+        "limitations": [
+          "Isolated physics only; excludes native/cellular/main/presentation costs.",
+          "Reported contacts are capped32; they are not full solver manifold count.",
+          "Retained RIDs do not prove retained contact manifolds.",
+          "Restore-sleep is a deliberately negative historical-policy arm.",
+          "Reverse/delta/detached arms are research variants, not production qualification.",
+          "Detached mutation recreates physics body ownership/contact state and has no joints in this fixture.",
+          "Hosted runtime measurements are not owner-hardware results."
+        ]
+      }
+    },
+    {
+      "file": "physics-natural512-recovered.json",
+      "sha256": "9b9e6f8e33d1033dcac6b4e6bc0154173a18b6f9cbdc2ff0011510fac188bb39",
+      "runs": 21,
+      "source_capsule_sha256": "1862dc167589ac5a8a032bc89fb27069afa99ad44c4de53b950689c23b79e089",
+      "method": {
+        "counts": [
+          512
+        ],
+        "variants": [
+          "unchanged_control",
+          "full_replace_wake",
+          "exact_diff_wake",
+          "full_replace_restore_sleep",
+          "staged_full_replace_wake",
+          "reverse_full_replace_wake",
+          "detached_full_replace_wake"
+        ],
+        "repetitions": 3,
+        "settle_steps": 600,
+        "after_steps": 240,
+        "motion": "rest",
+        "family": "canonical_perforated",
+        "source_parameters": "gravity156,friction0.78,bounce0,cast-shapeCCD,dt1/60; source bridge settings",
+        "step_timing": "real Rapier call and query flush measured by frozen bridge; sample readback excluded",
+        "limitations": [
+          "Isolated physics only; excludes native/cellular/main/presentation costs.",
+          "Reported contacts are capped32; they are not full solver manifold count.",
+          "Retained RIDs do not prove retained contact manifolds.",
+          "Restore-sleep is a deliberately negative historical-policy arm.",
+          "Reverse/delta/detached arms are research variants, not production qualification.",
+          "Detached mutation recreates physics body ownership/contact state and has no joints in this fixture.",
+          "Hosted runtime measurements are not owner-hardware results."
+        ]
+      }
+    },
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "sha256": "82f56d10fcf995e91993b81433cc68cb343b27ea1358f6c4c5262a73b8c351e2",
+      "runs": 27,
+      "source_capsule_sha256": "1862dc167589ac5a8a032bc89fb27069afa99ad44c4de53b950689c23b79e089",
+      "method": {
+        "counts": [
+          1,
+          64,
+          512
+        ],
+        "variants": [
+          "full_replace_wake",
+          "exact_diff_wake",
+          "detached_full_replace_wake"
+        ],
+        "repetitions": 3,
+        "settle_steps": 120,
+        "after_steps": 120,
+        "motion": "free_spin",
+        "family": "partitioned_solid",
+        "source_parameters": "gravity156,friction0.78,bounce0,cast-shapeCCD,dt1/60; source bridge settings",
+        "step_timing": "real Rapier call and query flush measured by frozen bridge; sample readback excluded",
+        "limitations": [
+          "Isolated physics only; excludes native/cellular/main/presentation costs.",
+          "Reported contacts are capped32; they are not full solver manifold count.",
+          "Retained RIDs do not prove retained contact manifolds.",
+          "Restore-sleep is a deliberately negative historical-policy arm.",
+          "Reverse/delta/detached arms are research variants, not production qualification.",
+          "Detached mutation recreates physics body ownership/contact state and has no joints in this fixture.",
+          "Hosted runtime measurements are not owner-hardware results."
+        ]
+      }
+    }
+  ],
+  "reducer_sha256": "34d2b9f2859e9e71bdf5bb78b670838dd07c73eb62a0a8ac9c357e7160770564",
+  "source_capsules_verified": 2,
+  "verified_runs": 132,
+  "failures": [],
+  "passed": true,
+  "maximum_observed_vs_unit_cell_mass_property_relative_error": 3.692485947009969e-08,
+  "groups": [
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "initial_shapes": 1,
+      "variant": "detached_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 121,
+        "minimum": 119,
+        "maximum": 124
+      },
+      "transition8_usec": {
+        "median": 644,
+        "minimum": 598,
+        "maximum": 965
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 5,
+          "minimum": 5,
+          "maximum": 5
+        },
+        "detach_body": {
+          "median": 11,
+          "minimum": 10,
+          "maximum": 12
+        },
+        "free_old_shapes": {
+          "median": 5,
+          "minimum": 5,
+          "maximum": 6
+        },
+        "mass_and_shape_readback": {
+          "median": 15,
+          "minimum": 15,
+          "maximum": 15
+        },
+        "preflight": {
+          "median": 26,
+          "minimum": 25,
+          "maximum": 26
+        },
+        "read_body_state": {
+          "median": 3,
+          "minimum": 3,
+          "maximum": 3
+        },
+        "reattach_body": {
+          "median": 7,
+          "minimum": 6,
+          "maximum": 7
+        },
+        "remove_all_shapes": {
+          "median": 15,
+          "minimum": 14,
+          "maximum": 16
+        },
+        "reserve_shapes": {
+          "median": 9,
+          "minimum": 9,
+          "maximum": 10
+        },
+        "write_pose_velocity_wake": {
+          "median": 6,
+          "minimum": 5,
+          "maximum": 6
+        }
+      }
+    },
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "initial_shapes": 1,
+      "variant": "exact_diff_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 200,
+        "minimum": 137,
+        "maximum": 278
+      },
+      "transition8_usec": {
+        "median": 743,
+        "minimum": 615,
+        "maximum": 776
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "free_old_shapes": {
+          "median": 14,
+          "minimum": 14,
+          "maximum": 15
+        },
+        "mass_and_shape_readback": {
+          "median": 24,
+          "minimum": 21,
+          "maximum": 64
+        },
+        "preflight": {
+          "median": 29,
+          "minimum": 25,
+          "maximum": 110
+        },
+        "read_body_state": {
+          "median": 5,
+          "minimum": 3,
+          "maximum": 54
+        },
+        "remove_add_delta": {
+          "median": 26,
+          "minimum": 24,
+          "maximum": 29
+        },
+        "reserve_shapes": {
+          "median": 26,
+          "minimum": 26,
+          "maximum": 27
+        },
+        "write_pose_velocity_wake": {
+          "median": 6,
+          "minimum": 5,
+          "maximum": 7
+        }
+      }
+    },
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "initial_shapes": 1,
+      "variant": "full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 101,
+        "minimum": 99,
+        "maximum": 114
+      },
+      "transition8_usec": {
+        "median": 691,
+        "minimum": 582,
+        "maximum": 835
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "initial_shapes": 64,
+      "variant": "detached_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 376,
+        "minimum": 353,
+        "maximum": 425
+      },
+      "transition8_usec": {
+        "median": 1742,
+        "minimum": 1417,
+        "maximum": 3338
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 37,
+          "minimum": 36,
+          "maximum": 40
+        },
+        "detach_body": {
+          "median": 30,
+          "minimum": 27,
+          "maximum": 41
+        },
+        "free_old_shapes": {
+          "median": 17,
+          "minimum": 17,
+          "maximum": 17
+        },
+        "mass_and_shape_readback": {
+          "median": 57,
+          "minimum": 56,
+          "maximum": 62
+        },
+        "preflight": {
+          "median": 77,
+          "minimum": 68,
+          "maximum": 77
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 3,
+          "maximum": 5
+        },
+        "reattach_body": {
+          "median": 31,
+          "minimum": 31,
+          "maximum": 33
+        },
+        "remove_all_shapes": {
+          "median": 22,
+          "minimum": 20,
+          "maximum": 24
+        },
+        "reserve_shapes": {
+          "median": 59,
+          "minimum": 55,
+          "maximum": 84
+        },
+        "write_pose_velocity_wake": {
+          "median": 18,
+          "minimum": 18,
+          "maximum": 18
+        }
+      }
+    },
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "initial_shapes": 64,
+      "variant": "exact_diff_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 475,
+        "minimum": 463,
+        "maximum": 484
+      },
+      "transition8_usec": {
+        "median": 1671,
+        "minimum": 1573,
+        "maximum": 1814
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 63,
+        "minimum": 63,
+        "maximum": 63
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "free_old_shapes": {
+          "median": 15,
+          "minimum": 14,
+          "maximum": 15
+        },
+        "mass_and_shape_readback": {
+          "median": 128,
+          "minimum": 126,
+          "maximum": 130
+        },
+        "preflight": {
+          "median": 74,
+          "minimum": 72,
+          "maximum": 74
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 4,
+          "maximum": 4
+        },
+        "remove_add_delta": {
+          "median": 92,
+          "minimum": 91,
+          "maximum": 97
+        },
+        "reserve_shapes": {
+          "median": 111,
+          "minimum": 110,
+          "maximum": 134
+        },
+        "write_pose_velocity_wake": {
+          "median": 19,
+          "minimum": 19,
+          "maximum": 19
+        }
+      }
+    },
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "initial_shapes": 64,
+      "variant": "full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 684,
+        "minimum": 589,
+        "maximum": 715
+      },
+      "transition8_usec": {
+        "median": 1856,
+        "minimum": 1739,
+        "maximum": 2034
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "initial_shapes": 512,
+      "variant": "detached_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 2727,
+        "minimum": 2677,
+        "maximum": 3181
+      },
+      "transition8_usec": {
+        "median": 6453,
+        "minimum": 5765,
+        "maximum": 8761
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 248,
+          "minimum": 240,
+          "maximum": 267
+        },
+        "detach_body": {
+          "median": 191,
+          "minimum": 189,
+          "maximum": 193
+        },
+        "free_old_shapes": {
+          "median": 131,
+          "minimum": 122,
+          "maximum": 159
+        },
+        "mass_and_shape_readback": {
+          "median": 438,
+          "minimum": 388,
+          "maximum": 444
+        },
+        "preflight": {
+          "median": 377,
+          "minimum": 371,
+          "maximum": 379
+        },
+        "read_body_state": {
+          "median": 5,
+          "minimum": 4,
+          "maximum": 7
+        },
+        "reattach_body": {
+          "median": 351,
+          "minimum": 347,
+          "maximum": 576
+        },
+        "remove_all_shapes": {
+          "median": 156,
+          "minimum": 149,
+          "maximum": 184
+        },
+        "reserve_shapes": {
+          "median": 401,
+          "minimum": 358,
+          "maximum": 537
+        },
+        "write_pose_velocity_wake": {
+          "median": 413,
+          "minimum": 397,
+          "maximum": 445
+        }
+      }
+    },
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "initial_shapes": 512,
+      "variant": "exact_diff_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 3444,
+        "minimum": 3322,
+        "maximum": 3470
+      },
+      "transition8_usec": {
+        "median": 7100,
+        "minimum": 7086,
+        "maximum": 8275
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 511,
+        "minimum": 511,
+        "maximum": 511
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "free_old_shapes": {
+          "median": 28,
+          "minimum": 22,
+          "maximum": 51
+        },
+        "mass_and_shape_readback": {
+          "median": 989,
+          "minimum": 971,
+          "maximum": 1214
+        },
+        "preflight": {
+          "median": 405,
+          "minimum": 381,
+          "maximum": 421
+        },
+        "read_body_state": {
+          "median": 5,
+          "minimum": 5,
+          "maximum": 6
+        },
+        "remove_add_delta": {
+          "median": 663,
+          "minimum": 658,
+          "maximum": 749
+        },
+        "reserve_shapes": {
+          "median": 707,
+          "minimum": 663,
+          "maximum": 730
+        },
+        "write_pose_velocity_wake": {
+          "median": 456,
+          "minimum": 416,
+          "maximum": 537
+        }
+      }
+    },
+    {
+      "file": "physics-free-spin-recovered-02.json",
+      "initial_shapes": 512,
+      "variant": "full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 79531,
+        "minimum": 76254,
+        "maximum": 89545
+      },
+      "transition8_usec": {
+        "median": 83652,
+        "minimum": 79495,
+        "maximum": 92875
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-natural512-recovered.json",
+      "initial_shapes": 512,
+      "variant": "detached_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 3032,
+        "minimum": 2937,
+        "maximum": 11640
+      },
+      "transition8_usec": {
+        "median": 11543,
+        "minimum": 11376,
+        "maximum": 23717
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 1.52587890625e-05,
+        "minimum": 1.52587890625e-05,
+        "maximum": 1.52587890625e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 1568.0,
+        "minimum": 1568.0,
+        "maximum": 1568.0
+      },
+      "before_inertia": {
+        "median": 687526.0,
+        "minimum": 687526.0,
+        "maximum": 687526.0
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 357,
+          "minimum": 250,
+          "maximum": 495
+        },
+        "detach_body": {
+          "median": 260,
+          "minimum": 236,
+          "maximum": 2435
+        },
+        "free_old_shapes": {
+          "median": 132,
+          "minimum": 119,
+          "maximum": 656
+        },
+        "mass_and_shape_readback": {
+          "median": 425,
+          "minimum": 375,
+          "maximum": 695
+        },
+        "preflight": {
+          "median": 460,
+          "minimum": 375,
+          "maximum": 1419
+        },
+        "read_body_state": {
+          "median": 6,
+          "minimum": 5,
+          "maximum": 7
+        },
+        "reattach_body": {
+          "median": 455,
+          "minimum": 380,
+          "maximum": 469
+        },
+        "remove_all_shapes": {
+          "median": 171,
+          "minimum": 157,
+          "maximum": 1147
+        },
+        "reserve_shapes": {
+          "median": 438,
+          "minimum": 392,
+          "maximum": 3463
+        },
+        "write_pose_velocity_wake": {
+          "median": 469,
+          "minimum": 401,
+          "maximum": 503
+        }
+      }
+    },
+    {
+      "file": "physics-natural512-recovered.json",
+      "initial_shapes": 512,
+      "variant": "exact_diff_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 3374,
+        "minimum": 3351,
+        "maximum": 55331
+      },
+      "transition8_usec": {
+        "median": 14320,
+        "minimum": 14152,
+        "maximum": 98199
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 1.52587890625e-05,
+        "minimum": 1.52587890625e-05,
+        "maximum": 1.52587890625e-05
+      },
+      "retained_rids": {
+        "median": 511,
+        "minimum": 511,
+        "maximum": 511
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 1568.0,
+        "minimum": 1568.0,
+        "maximum": 1568.0
+      },
+      "before_inertia": {
+        "median": 687526.0,
+        "minimum": 687526.0,
+        "maximum": 687526.0
+      },
+      "stages_usec": {
+        "free_old_shapes": {
+          "median": 22,
+          "minimum": 22,
+          "maximum": 1923
+        },
+        "mass_and_shape_readback": {
+          "median": 991,
+          "minimum": 955,
+          "maximum": 19058
+        },
+        "preflight": {
+          "median": 409,
+          "minimum": 404,
+          "maximum": 1685
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 4,
+          "maximum": 81
+        },
+        "remove_add_delta": {
+          "median": 802,
+          "minimum": 761,
+          "maximum": 23971
+        },
+        "reserve_shapes": {
+          "median": 698,
+          "minimum": 673,
+          "maximum": 2432
+        },
+        "write_pose_velocity_wake": {
+          "median": 468,
+          "minimum": 415,
+          "maximum": 3125
+        }
+      }
+    },
+    {
+      "file": "physics-natural512-recovered.json",
+      "initial_shapes": 512,
+      "variant": "full_replace_restore_sleep",
+      "runs": 3,
+      "install_usec": {
+        "median": 69801,
+        "minimum": 69193,
+        "maximum": 75553
+      },
+      "transition8_usec": {
+        "median": 80248,
+        "minimum": 79368,
+        "maximum": 83943
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 2.05050659179688,
+        "minimum": 2.05050659179688,
+        "maximum": 2.05050659179688
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 1568.0,
+        "minimum": 1568.0,
+        "maximum": 1568.0
+      },
+      "before_inertia": {
+        "median": 687526.0,
+        "minimum": 687526.0,
+        "maximum": 687526.0
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-natural512-recovered.json",
+      "initial_shapes": 512,
+      "variant": "full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 70243,
+        "minimum": 68106,
+        "maximum": 136500
+      },
+      "transition8_usec": {
+        "median": 77802,
+        "minimum": 75777,
+        "maximum": 157502
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 1.52587890625e-05,
+        "minimum": 1.52587890625e-05,
+        "maximum": 1.52587890625e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 1568.0,
+        "minimum": 1568.0,
+        "maximum": 1568.0
+      },
+      "before_inertia": {
+        "median": 687526.0,
+        "minimum": 687526.0,
+        "maximum": 687526.0
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-natural512-recovered.json",
+      "initial_shapes": 512,
+      "variant": "reverse_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 78432,
+        "minimum": 71405,
+        "maximum": 86285
+      },
+      "transition8_usec": {
+        "median": 86712,
+        "minimum": 80380,
+        "maximum": 100962
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 1.52587890625e-05,
+        "minimum": 1.52587890625e-05,
+        "maximum": 1.52587890625e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 1568.0,
+        "minimum": 1568.0,
+        "maximum": 1568.0
+      },
+      "before_inertia": {
+        "median": 687526.0,
+        "minimum": 687526.0,
+        "maximum": 687526.0
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 33980,
+          "minimum": 33888,
+          "maximum": 38692
+        },
+        "free_old_shapes": {
+          "median": 242,
+          "minimum": 230,
+          "maximum": 964
+        },
+        "mass_and_shape_readback": {
+          "median": 502,
+          "minimum": 499,
+          "maximum": 1133
+        },
+        "preflight": {
+          "median": 464,
+          "minimum": 415,
+          "maximum": 1990
+        },
+        "read_body_state": {
+          "median": 6,
+          "minimum": 5,
+          "maximum": 91
+        },
+        "remove_all_shapes": {
+          "median": 35408,
+          "minimum": 34762,
+          "maximum": 39463
+        },
+        "reserve_shapes": {
+          "median": 425,
+          "minimum": 405,
+          "maximum": 7465
+        },
+        "write_pose_velocity_wake": {
+          "median": 781,
+          "minimum": 407,
+          "maximum": 3355
+        }
+      }
+    },
+    {
+      "file": "physics-natural512-recovered.json",
+      "initial_shapes": 512,
+      "variant": "staged_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 74700,
+        "minimum": 69818,
+        "maximum": 75267
+      },
+      "transition8_usec": {
+        "median": 82909,
+        "minimum": 80378,
+        "maximum": 86214
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 1.52587890625e-05,
+        "minimum": 1.52587890625e-05,
+        "maximum": 1.52587890625e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 1568.0,
+        "minimum": 1568.0,
+        "maximum": 1568.0
+      },
+      "before_inertia": {
+        "median": 687526.0,
+        "minimum": 687526.0,
+        "maximum": 687526.0
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 33343,
+          "minimum": 33156,
+          "maximum": 37039
+        },
+        "free_old_shapes": {
+          "median": 227,
+          "minimum": 220,
+          "maximum": 242
+        },
+        "mass_and_shape_readback": {
+          "median": 468,
+          "minimum": 436,
+          "maximum": 767
+        },
+        "preflight": {
+          "median": 430,
+          "minimum": 384,
+          "maximum": 685
+        },
+        "read_body_state": {
+          "median": 7,
+          "minimum": 5,
+          "maximum": 8
+        },
+        "remove_all_shapes": {
+          "median": 35884,
+          "minimum": 34070,
+          "maximum": 39097
+        },
+        "reserve_shapes": {
+          "median": 620,
+          "minimum": 472,
+          "maximum": 727
+        },
+        "write_pose_velocity_wake": {
+          "median": 436,
+          "minimum": 418,
+          "maximum": 481
+        }
+      }
+    },
+    {
+      "file": "physics-natural512-recovered.json",
+      "initial_shapes": 512,
+      "variant": "unchanged_control",
+      "runs": 3,
+      "install_usec": {
+        "median": 993,
+        "minimum": 922,
+        "maximum": 3242
+      },
+      "transition8_usec": {
+        "median": 1790,
+        "minimum": 1534,
+        "maximum": 4039
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 512,
+        "minimum": 512,
+        "maximum": 512
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 1568.0,
+        "minimum": 1568.0,
+        "maximum": 1568.0
+      },
+      "before_inertia": {
+        "median": 687526.0,
+        "minimum": 687526.0,
+        "maximum": 687526.0
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 1,
+      "variant": "detached_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 185,
+        "minimum": 182,
+        "maximum": 200
+      },
+      "transition8_usec": {
+        "median": 1057,
+        "minimum": 745,
+        "maximum": 1096
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0018310546875,
+        "minimum": 0.0018310546875,
+        "maximum": 0.0018310546875
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 9,
+          "minimum": 8,
+          "maximum": 10
+        },
+        "detach_body": {
+          "median": 20,
+          "minimum": 19,
+          "maximum": 21
+        },
+        "free_old_shapes": {
+          "median": 6,
+          "minimum": 6,
+          "maximum": 6
+        },
+        "mass_and_shape_readback": {
+          "median": 22,
+          "minimum": 22,
+          "maximum": 23
+        },
+        "preflight": {
+          "median": 45,
+          "minimum": 43,
+          "maximum": 51
+        },
+        "read_body_state": {
+          "median": 3,
+          "minimum": 3,
+          "maximum": 3
+        },
+        "reattach_body": {
+          "median": 12,
+          "minimum": 11,
+          "maximum": 13
+        },
+        "remove_all_shapes": {
+          "median": 17,
+          "minimum": 16,
+          "maximum": 19
+        },
+        "reserve_shapes": {
+          "median": 16,
+          "minimum": 16,
+          "maximum": 17
+        },
+        "write_pose_velocity_wake": {
+          "median": 7,
+          "minimum": 6,
+          "maximum": 7
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 1,
+      "variant": "exact_diff_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 176,
+        "minimum": 173,
+        "maximum": 208
+      },
+      "transition8_usec": {
+        "median": 936,
+        "minimum": 741,
+        "maximum": 1089
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0018310546875,
+        "minimum": 0.0018310546875,
+        "maximum": 0.0018310546875
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "free_old_shapes": {
+          "median": 15,
+          "minimum": 15,
+          "maximum": 16
+        },
+        "mass_and_shape_readback": {
+          "median": 26,
+          "minimum": 25,
+          "maximum": 30
+        },
+        "preflight": {
+          "median": 37,
+          "minimum": 36,
+          "maximum": 46
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 3,
+          "maximum": 4
+        },
+        "remove_add_delta": {
+          "median": 33,
+          "minimum": 32,
+          "maximum": 39
+        },
+        "reserve_shapes": {
+          "median": 31,
+          "minimum": 30,
+          "maximum": 36
+        },
+        "write_pose_velocity_wake": {
+          "median": 7,
+          "minimum": 6,
+          "maximum": 8
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 1,
+      "variant": "full_replace_restore_sleep",
+      "runs": 3,
+      "install_usec": {
+        "median": 132,
+        "minimum": 111,
+        "maximum": 152
+      },
+      "transition8_usec": {
+        "median": 690,
+        "minimum": 647,
+        "maximum": 756
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 5.63516235351562,
+        "minimum": 5.63516235351562,
+        "maximum": 5.63516235351562
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 1,
+      "variant": "full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 158,
+        "minimum": 127,
+        "maximum": 242
+      },
+      "transition8_usec": {
+        "median": 1112,
+        "minimum": 742,
+        "maximum": 1205
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0018310546875,
+        "minimum": 0.0018310546875,
+        "maximum": 0.0018310546875
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 1,
+      "variant": "reverse_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 175,
+        "minimum": 119,
+        "maximum": 183
+      },
+      "transition8_usec": {
+        "median": 874,
+        "minimum": 832,
+        "maximum": 999
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0018310546875,
+        "minimum": 0.0018310546875,
+        "maximum": 0.0018310546875
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 14,
+          "minimum": 8,
+          "maximum": 15
+        },
+        "free_old_shapes": {
+          "median": 16,
+          "minimum": 14,
+          "maximum": 17
+        },
+        "mass_and_shape_readback": {
+          "median": 21,
+          "minimum": 15,
+          "maximum": 23
+        },
+        "preflight": {
+          "median": 40,
+          "minimum": 30,
+          "maximum": 46
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 3,
+          "maximum": 4
+        },
+        "remove_all_shapes": {
+          "median": 17,
+          "minimum": 11,
+          "maximum": 42
+        },
+        "reserve_shapes": {
+          "median": 14,
+          "minimum": 11,
+          "maximum": 16
+        },
+        "write_pose_velocity_wake": {
+          "median": 7,
+          "minimum": 6,
+          "maximum": 7
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 1,
+      "variant": "staged_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 151,
+        "minimum": 143,
+        "maximum": 172
+      },
+      "transition8_usec": {
+        "median": 777,
+        "minimum": 729,
+        "maximum": 1100
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0018310546875,
+        "minimum": 0.0018310546875,
+        "maximum": 0.0018310546875
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 13,
+          "minimum": 10,
+          "maximum": 13
+        },
+        "free_old_shapes": {
+          "median": 6,
+          "minimum": 5,
+          "maximum": 7
+        },
+        "mass_and_shape_readback": {
+          "median": 21,
+          "minimum": 15,
+          "maximum": 22
+        },
+        "preflight": {
+          "median": 37,
+          "minimum": 26,
+          "maximum": 48
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 3,
+          "maximum": 4
+        },
+        "remove_all_shapes": {
+          "median": 22,
+          "minimum": 18,
+          "maximum": 24
+        },
+        "reserve_shapes": {
+          "median": 17,
+          "minimum": 14,
+          "maximum": 38
+        },
+        "write_pose_velocity_wake": {
+          "median": 7,
+          "minimum": 6,
+          "maximum": 7
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 1,
+      "variant": "unchanged_control",
+      "runs": 3,
+      "install_usec": {
+        "median": 109,
+        "minimum": 77,
+        "maximum": 126
+      },
+      "transition8_usec": {
+        "median": 528,
+        "minimum": 490,
+        "maximum": 645
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0018157958984375,
+        "minimum": 0.0018157958984375,
+        "maximum": 0.0018157958984375
+      },
+      "retained_rids": {
+        "median": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 64,
+      "variant": "detached_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 418,
+        "minimum": 405,
+        "maximum": 487
+      },
+      "transition8_usec": {
+        "median": 2715,
+        "minimum": 2629,
+        "maximum": 2766
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 9.1552734375e-05,
+        "minimum": 9.1552734375e-05,
+        "maximum": 9.1552734375e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 39,
+          "minimum": 38,
+          "maximum": 42
+        },
+        "detach_body": {
+          "median": 45,
+          "minimum": 28,
+          "maximum": 53
+        },
+        "free_old_shapes": {
+          "median": 18,
+          "minimum": 18,
+          "maximum": 21
+        },
+        "mass_and_shape_readback": {
+          "median": 62,
+          "minimum": 61,
+          "maximum": 92
+        },
+        "preflight": {
+          "median": 76,
+          "minimum": 71,
+          "maximum": 89
+        },
+        "read_body_state": {
+          "median": 3,
+          "minimum": 3,
+          "maximum": 4
+        },
+        "reattach_body": {
+          "median": 35,
+          "minimum": 35,
+          "maximum": 69
+        },
+        "remove_all_shapes": {
+          "median": 27,
+          "minimum": 24,
+          "maximum": 29
+        },
+        "reserve_shapes": {
+          "median": 62,
+          "minimum": 56,
+          "maximum": 70
+        },
+        "write_pose_velocity_wake": {
+          "median": 19,
+          "minimum": 18,
+          "maximum": 20
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 64,
+      "variant": "exact_diff_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 681,
+        "minimum": 524,
+        "maximum": 739
+      },
+      "transition8_usec": {
+        "median": 3116,
+        "minimum": 2685,
+        "maximum": 3623
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0001220703125,
+        "minimum": 0.0001220703125,
+        "maximum": 0.0001220703125
+      },
+      "retained_rids": {
+        "median": 63,
+        "minimum": 63,
+        "maximum": 63
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "free_old_shapes": {
+          "median": 19,
+          "minimum": 16,
+          "maximum": 19
+        },
+        "mass_and_shape_readback": {
+          "median": 168,
+          "minimum": 156,
+          "maximum": 172
+        },
+        "preflight": {
+          "median": 90,
+          "minimum": 75,
+          "maximum": 221
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 4,
+          "maximum": 6
+        },
+        "remove_add_delta": {
+          "median": 158,
+          "minimum": 97,
+          "maximum": 189
+        },
+        "reserve_shapes": {
+          "median": 125,
+          "minimum": 112,
+          "maximum": 154
+        },
+        "write_pose_velocity_wake": {
+          "median": 22,
+          "minimum": 22,
+          "maximum": 24
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 64,
+      "variant": "full_replace_restore_sleep",
+      "runs": 3,
+      "install_usec": {
+        "median": 764,
+        "minimum": 644,
+        "maximum": 986
+      },
+      "transition8_usec": {
+        "median": 2402,
+        "minimum": 2097,
+        "maximum": 2714
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 3.99833679199219,
+        "minimum": 3.99833679199219,
+        "maximum": 3.99833679199219
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 64,
+      "variant": "full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 659,
+        "minimum": 623,
+        "maximum": 688
+      },
+      "transition8_usec": {
+        "median": 2650,
+        "minimum": 2232,
+        "maximum": 3050
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 9.1552734375e-05,
+        "minimum": 9.1552734375e-05,
+        "maximum": 9.1552734375e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 64,
+      "variant": "reverse_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 734,
+        "minimum": 620,
+        "maximum": 769
+      },
+      "transition8_usec": {
+        "median": 2805,
+        "minimum": 2170,
+        "maximum": 3479
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 9.1552734375e-05,
+        "minimum": 9.1552734375e-05,
+        "maximum": 9.1552734375e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 188,
+          "minimum": 186,
+          "maximum": 200
+        },
+        "free_old_shapes": {
+          "median": 32,
+          "minimum": 28,
+          "maximum": 102
+        },
+        "mass_and_shape_readback": {
+          "median": 60,
+          "minimum": 60,
+          "maximum": 64
+        },
+        "preflight": {
+          "median": 75,
+          "minimum": 69,
+          "maximum": 92
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 3,
+          "maximum": 5
+        },
+        "remove_all_shapes": {
+          "median": 186,
+          "minimum": 162,
+          "maximum": 242
+        },
+        "reserve_shapes": {
+          "median": 77,
+          "minimum": 55,
+          "maximum": 88
+        },
+        "write_pose_velocity_wake": {
+          "median": 19,
+          "minimum": 18,
+          "maximum": 20
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 64,
+      "variant": "staged_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 726,
+        "minimum": 716,
+        "maximum": 1498
+      },
+      "transition8_usec": {
+        "median": 2936,
+        "minimum": 2642,
+        "maximum": 5293
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 9.1552734375e-05,
+        "minimum": 9.1552734375e-05,
+        "maximum": 9.1552734375e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 190,
+          "minimum": 182,
+          "maximum": 190
+        },
+        "free_old_shapes": {
+          "median": 24,
+          "minimum": 17,
+          "maximum": 27
+        },
+        "mass_and_shape_readback": {
+          "median": 66,
+          "minimum": 62,
+          "maximum": 832
+        },
+        "preflight": {
+          "median": 91,
+          "minimum": 81,
+          "maximum": 117
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 4,
+          "maximum": 6
+        },
+        "remove_all_shapes": {
+          "median": 187,
+          "minimum": 185,
+          "maximum": 191
+        },
+        "reserve_shapes": {
+          "median": 76,
+          "minimum": 71,
+          "maximum": 129
+        },
+        "write_pose_velocity_wake": {
+          "median": 30,
+          "minimum": 20,
+          "maximum": 60
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 64,
+      "variant": "unchanged_control",
+      "runs": 3,
+      "install_usec": {
+        "median": 314,
+        "minimum": 199,
+        "maximum": 364
+      },
+      "transition8_usec": {
+        "median": 1155,
+        "minimum": 690,
+        "maximum": 2073
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0001068115234375,
+        "minimum": 0.0001068115234375,
+        "maximum": 0.0001068115234375
+      },
+      "retained_rids": {
+        "median": 64,
+        "minimum": 64,
+        "maximum": 64
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 256,
+      "variant": "detached_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 2478,
+        "minimum": 2417,
+        "maximum": 3850
+      },
+      "transition8_usec": {
+        "median": 10935,
+        "minimum": 10462,
+        "maximum": 11677
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 3.0517578125e-05,
+        "minimum": 3.0517578125e-05,
+        "maximum": 3.0517578125e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 270,
+          "minimum": 249,
+          "maximum": 280
+        },
+        "detach_body": {
+          "median": 263,
+          "minimum": 167,
+          "maximum": 630
+        },
+        "free_old_shapes": {
+          "median": 135,
+          "minimum": 98,
+          "maximum": 211
+        },
+        "mass_and_shape_readback": {
+          "median": 360,
+          "minimum": 313,
+          "maximum": 450
+        },
+        "preflight": {
+          "median": 397,
+          "minimum": 237,
+          "maximum": 577
+        },
+        "read_body_state": {
+          "median": 10,
+          "minimum": 7,
+          "maximum": 22
+        },
+        "reattach_body": {
+          "median": 344,
+          "minimum": 217,
+          "maximum": 376
+        },
+        "remove_all_shapes": {
+          "median": 264,
+          "minimum": 103,
+          "maximum": 319
+        },
+        "reserve_shapes": {
+          "median": 466,
+          "minimum": 362,
+          "maximum": 872
+        },
+        "write_pose_velocity_wake": {
+          "median": 166,
+          "minimum": 112,
+          "maximum": 277
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 256,
+      "variant": "exact_diff_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 1573,
+        "minimum": 1535,
+        "maximum": 1599
+      },
+      "transition8_usec": {
+        "median": 5485,
+        "minimum": 5481,
+        "maximum": 5741
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 255,
+        "minimum": 255,
+        "maximum": 255
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "free_old_shapes": {
+          "median": 20,
+          "minimum": 17,
+          "maximum": 21
+        },
+        "mass_and_shape_readback": {
+          "median": 489,
+          "minimum": 484,
+          "maximum": 494
+        },
+        "preflight": {
+          "median": 207,
+          "minimum": 206,
+          "maximum": 222
+        },
+        "read_body_state": {
+          "median": 5,
+          "minimum": 4,
+          "maximum": 5
+        },
+        "remove_add_delta": {
+          "median": 327,
+          "minimum": 314,
+          "maximum": 361
+        },
+        "reserve_shapes": {
+          "median": 356,
+          "minimum": 346,
+          "maximum": 385
+        },
+        "write_pose_velocity_wake": {
+          "median": 109,
+          "minimum": 108,
+          "maximum": 133
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 256,
+      "variant": "full_replace_restore_sleep",
+      "runs": 3,
+      "install_usec": {
+        "median": 11208,
+        "minimum": 10892,
+        "maximum": 11629
+      },
+      "transition8_usec": {
+        "median": 19686,
+        "minimum": 18639,
+        "maximum": 23610
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 3.00030517578125,
+        "minimum": 3.00030517578125,
+        "maximum": 3.00030517578125
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 256,
+      "variant": "full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 11019,
+        "minimum": 11014,
+        "maximum": 13365
+      },
+      "transition8_usec": {
+        "median": 18839,
+        "minimum": 18231,
+        "maximum": 21158
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 3.0517578125e-05,
+        "minimum": 3.0517578125e-05,
+        "maximum": 3.0517578125e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 256,
+      "variant": "reverse_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 11137,
+        "minimum": 10974,
+        "maximum": 11330
+      },
+      "transition8_usec": {
+        "median": 17944,
+        "minimum": 17580,
+        "maximum": 18903
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 3.0517578125e-05,
+        "minimum": 3.0517578125e-05,
+        "maximum": 3.0517578125e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 4784,
+          "minimum": 4704,
+          "maximum": 5472
+        },
+        "free_old_shapes": {
+          "median": 96,
+          "minimum": 90,
+          "maximum": 113
+        },
+        "mass_and_shape_readback": {
+          "median": 218,
+          "minimum": 205,
+          "maximum": 233
+        },
+        "preflight": {
+          "median": 211,
+          "minimum": 210,
+          "maximum": 277
+        },
+        "read_body_state": {
+          "median": 5,
+          "minimum": 5,
+          "maximum": 6
+        },
+        "remove_all_shapes": {
+          "median": 5335,
+          "minimum": 4929,
+          "maximum": 5420
+        },
+        "reserve_shapes": {
+          "median": 221,
+          "minimum": 212,
+          "maximum": 225
+        },
+        "write_pose_velocity_wake": {
+          "median": 103,
+          "minimum": 101,
+          "maximum": 134
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 256,
+      "variant": "staged_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 11642,
+        "minimum": 11346,
+        "maximum": 12466
+      },
+      "transition8_usec": {
+        "median": 18270,
+        "minimum": 17759,
+        "maximum": 21586
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 3.0517578125e-05,
+        "minimum": 3.0517578125e-05,
+        "maximum": 3.0517578125e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 5236,
+          "minimum": 5030,
+          "maximum": 5498
+        },
+        "free_old_shapes": {
+          "median": 112,
+          "minimum": 107,
+          "maximum": 273
+        },
+        "mass_and_shape_readback": {
+          "median": 234,
+          "minimum": 214,
+          "maximum": 262
+        },
+        "preflight": {
+          "median": 212,
+          "minimum": 212,
+          "maximum": 212
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 4,
+          "maximum": 5
+        },
+        "remove_all_shapes": {
+          "median": 5492,
+          "minimum": 4897,
+          "maximum": 6301
+        },
+        "reserve_shapes": {
+          "median": 221,
+          "minimum": 219,
+          "maximum": 246
+        },
+        "write_pose_velocity_wake": {
+          "median": 104,
+          "minimum": 103,
+          "maximum": 128
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 256,
+      "variant": "unchanged_control",
+      "runs": 3,
+      "install_usec": {
+        "median": 530,
+        "minimum": 530,
+        "maximum": 595
+      },
+      "transition8_usec": {
+        "median": 1188,
+        "minimum": 1096,
+        "maximum": 1356
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "retained_rids": {
+        "median": 256,
+        "minimum": 256,
+        "maximum": 256
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 512,
+      "variant": "detached_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 2672,
+        "minimum": 2670,
+        "maximum": 2835
+      },
+      "transition8_usec": {
+        "median": 15130,
+        "minimum": 15063,
+        "maximum": 15761
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 1.52587890625e-05,
+        "minimum": 1.52587890625e-05,
+        "maximum": 1.52587890625e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 232,
+          "minimum": 228,
+          "maximum": 284
+        },
+        "detach_body": {
+          "median": 212,
+          "minimum": 200,
+          "maximum": 220
+        },
+        "free_old_shapes": {
+          "median": 110,
+          "minimum": 107,
+          "maximum": 127
+        },
+        "mass_and_shape_readback": {
+          "median": 401,
+          "minimum": 365,
+          "maximum": 456
+        },
+        "preflight": {
+          "median": 368,
+          "minimum": 363,
+          "maximum": 396
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 4,
+          "maximum": 4
+        },
+        "reattach_body": {
+          "median": 343,
+          "minimum": 336,
+          "maximum": 434
+        },
+        "remove_all_shapes": {
+          "median": 146,
+          "minimum": 139,
+          "maximum": 174
+        },
+        "reserve_shapes": {
+          "median": 398,
+          "minimum": 393,
+          "maximum": 408
+        },
+        "write_pose_velocity_wake": {
+          "median": 394,
+          "minimum": 391,
+          "maximum": 436
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 512,
+      "variant": "exact_diff_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 3549,
+        "minimum": 3155,
+        "maximum": 4514
+      },
+      "transition8_usec": {
+        "median": 16292,
+        "minimum": 15880,
+        "maximum": 20522
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.000152587890625,
+        "minimum": 0.000152587890625,
+        "maximum": 0.000152587890625
+      },
+      "retained_rids": {
+        "median": 511,
+        "minimum": 511,
+        "maximum": 511
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "free_old_shapes": {
+          "median": 60,
+          "minimum": 22,
+          "maximum": 432
+        },
+        "mass_and_shape_readback": {
+          "median": 1092,
+          "minimum": 994,
+          "maximum": 1153
+        },
+        "preflight": {
+          "median": 394,
+          "minimum": 371,
+          "maximum": 717
+        },
+        "read_body_state": {
+          "median": 6,
+          "minimum": 6,
+          "maximum": 6
+        },
+        "remove_add_delta": {
+          "median": 803,
+          "minimum": 598,
+          "maximum": 816
+        },
+        "reserve_shapes": {
+          "median": 746,
+          "minimum": 690,
+          "maximum": 869
+        },
+        "write_pose_velocity_wake": {
+          "median": 431,
+          "minimum": 416,
+          "maximum": 445
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 512,
+      "variant": "full_replace_restore_sleep",
+      "runs": 3,
+      "install_usec": {
+        "median": 70693,
+        "minimum": 68745,
+        "maximum": 70956
+      },
+      "transition8_usec": {
+        "median": 92033,
+        "minimum": 82806,
+        "maximum": 92375
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 2.22099304199219,
+        "minimum": 2.22099304199219,
+        "maximum": 2.22099304199219
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 512,
+      "variant": "full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 70621,
+        "minimum": 67820,
+        "maximum": 72116
+      },
+      "transition8_usec": {
+        "median": 84474,
+        "minimum": 80558,
+        "maximum": 90141
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 1.52587890625e-05,
+        "minimum": 1.52587890625e-05,
+        "maximum": 1.52587890625e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 512,
+      "variant": "reverse_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 72011,
+        "minimum": 68950,
+        "maximum": 73925
+      },
+      "transition8_usec": {
+        "median": 85103,
+        "minimum": 84508,
+        "maximum": 90046
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 1.52587890625e-05,
+        "minimum": 1.52587890625e-05,
+        "maximum": 1.52587890625e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 34958,
+          "minimum": 33850,
+          "maximum": 35412
+        },
+        "free_old_shapes": {
+          "median": 235,
+          "minimum": 208,
+          "maximum": 307
+        },
+        "mass_and_shape_readback": {
+          "median": 542,
+          "minimum": 531,
+          "maximum": 588
+        },
+        "preflight": {
+          "median": 446,
+          "minimum": 373,
+          "maximum": 468
+        },
+        "read_body_state": {
+          "median": 5,
+          "minimum": 5,
+          "maximum": 6
+        },
+        "remove_all_shapes": {
+          "median": 34819,
+          "minimum": 33047,
+          "maximum": 36235
+        },
+        "reserve_shapes": {
+          "median": 463,
+          "minimum": 408,
+          "maximum": 573
+        },
+        "write_pose_velocity_wake": {
+          "median": 409,
+          "minimum": 403,
+          "maximum": 413
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 512,
+      "variant": "staged_full_replace_wake",
+      "runs": 3,
+      "install_usec": {
+        "median": 73812,
+        "minimum": 71938,
+        "maximum": 95415
+      },
+      "transition8_usec": {
+        "median": 109063,
+        "minimum": 85270,
+        "maximum": 131512
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 1.52587890625e-05,
+        "minimum": 1.52587890625e-05,
+        "maximum": 1.52587890625e-05
+      },
+      "retained_rids": {
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {
+        "add_all_shapes": {
+          "median": 35884,
+          "minimum": 34094,
+          "maximum": 56381
+        },
+        "free_old_shapes": {
+          "median": 349,
+          "minimum": 202,
+          "maximum": 457
+        },
+        "mass_and_shape_readback": {
+          "median": 835,
+          "minimum": 514,
+          "maximum": 871
+        },
+        "preflight": {
+          "median": 392,
+          "minimum": 366,
+          "maximum": 393
+        },
+        "read_body_state": {
+          "median": 4,
+          "minimum": 4,
+          "maximum": 7
+        },
+        "remove_all_shapes": {
+          "median": 35867,
+          "minimum": 34908,
+          "maximum": 35889
+        },
+        "reserve_shapes": {
+          "median": 389,
+          "minimum": 365,
+          "maximum": 480
+        },
+        "write_pose_velocity_wake": {
+          "median": 920,
+          "minimum": 404,
+          "maximum": 1003
+        }
+      }
+    },
+    {
+      "file": "physics-rest-recovered.json",
+      "initial_shapes": 512,
+      "variant": "unchanged_control",
+      "runs": 3,
+      "install_usec": {
+        "median": 900,
+        "minimum": 898,
+        "maximum": 1925
+      },
+      "transition8_usec": {
+        "median": 1925,
+        "minimum": 1745,
+        "maximum": 2599
+      },
+      "maximum_floor_penetration_pixels": {
+        "median": 0.0001220703125,
+        "minimum": 0.0001220703125,
+        "maximum": 0.0001220703125
+      },
+      "retained_rids": {
+        "median": 512,
+        "minimum": 512,
+        "maximum": 512
+      },
+      "velocity_continuity_error": {
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "before_mass": {
+        "median": 512.0,
+        "minimum": 512.0,
+        "maximum": 512.0
+      },
+      "before_inertia": {
+        "median": 54613.33203125,
+        "minimum": 54613.33203125,
+        "maximum": 54613.33203125
+      },
+      "stages_usec": {}
+    }
+  ],
+  "limitations": [
+    "No new physics run; independently derives from retained raw traces",
+    "Source capsule and compressed trace hashes verified before reduction",
+    "Eight-step transition is a stated window, not a complete settling-time oracle",
+    "Reported contacts are capped, retained RIDs do not prove retained manifolds",
+    "Unit-cell moment includes intrinsic 1/6; numerical oracle tolerance is not a product threshold"
+  ]
+}

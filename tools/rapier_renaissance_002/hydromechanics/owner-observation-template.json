@@ -1,0 +1,62 @@
+{
+  "schema": "rr002.hydromechanical-owner-observation.v1",
+  "classification": "unexecuted owner research observation template",
+  "production_qualified": false,
+  "identity": {
+    "recorded_utc": null,
+    "source_commit": null,
+    "godot_version": null,
+    "godot_sha256": null,
+    "native_sha256": null,
+    "rapier_sha256": null,
+    "fixture_id": null,
+    "fixture_sha256": null,
+    "setup_sha256": null,
+    "seed": null,
+    "os": null,
+    "cpu": null,
+    "gpu": null,
+    "native_workers": null,
+    "rapier_worker_control_if_available": null
+  },
+  "condition": {
+    "water_law": null,
+    "driver_state_and_phase": null,
+    "body_mass": null,
+    "body_inertia": null,
+    "body_com_local": null,
+    "hydro_density_drag_slam": null,
+    "thrust_multiplier_and_slew": null,
+    "native_dt": null,
+    "mechanical_dt": null,
+    "warmup_semantic_event": null,
+    "bounded_semantic_duration": null,
+    "camera_and_presentation": null,
+    "interference_or_instrumentation": null
+  },
+  "measurements": {
+    "native_sample_start_end": null,
+    "physical_step_start_end": null,
+    "accepted_sample_age_distribution": null,
+    "position_angle_velocity_trace": null,
+    "force_component_trace": null,
+    "capacity_scale_distribution": null,
+    "correction_trace": null,
+    "sleep_wake_trace": null,
+    "water_quantity_ledger": null,
+    "frame_input_latency_trace": null,
+    "performance_trace": null
+  },
+  "owner_observation": {
+    "procedure": null,
+    "comparison_label_hidden": null,
+    "condition_order": null,
+    "apparent_weight": null,
+    "response_predictability": null,
+    "pitch_and_settling": null,
+    "unexpected_event_and_semantic_time": null,
+    "preferred_condition_and_reason": null,
+    "competing_explanation": null,
+    "next_discriminating_observation": null
+  }
+}

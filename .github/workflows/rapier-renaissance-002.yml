@@ -1,0 +1,151 @@
+name: RR002 applied physics research instruments
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/rapier-renaissance-002.yml'
+      - 'tools/rapier_renaissance_002/campaign-request.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rr002-research-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+jobs:
+  campaign-selection:
+    if: github.head_ref == 'research/rapier-renaissance-002-applied-physics' || github.ref == 'refs/heads/research/rapier-renaissance-002-applied-physics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      requested: ${{ steps.select.outputs.requested }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          lfs: false
+      - name: Select explicit research campaign
+        id: select
+        env:
+          RR002_EVENT: ${{ github.event_name }}
+          RR002_ACTION: ${{ github.event.action }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          explicit = os.environ['RR002_EVENT'] == 'workflow_dispatch' or os.environ['RR002_ACTION'] == 'opened'
+          changed = subprocess.check_output(['git', 'diff', '--name-only', 'HEAD^', 'HEAD', '--', 'tools/rapier_renaissance_002/campaign-request.json'], text=True).strip()
+          requested = explicit or bool(changed)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('requested=' + str(requested).lower() + '\n')
+          print('Research campaign requested:', requested)
+          print('Documentation-only checkpoints retain the already measured sealed package; update the request or dispatch explicitly for another campaign.')
+          PY
+  linux:
+    needs: campaign-selection
+    if: needs.campaign-selection.outputs.requested == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          lfs: false
+      - name: Acquire unchanged accepted Linux control
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence "$RUNNER_TEMP/rr002-engine"
+          git fetch --depth=1 origin 2e8d81dd9510657e537e52a6e9e493e9576bf89c
+          python tools/ci/check_ci_provider_policy.py > evidence/provider.json
+          python tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --output evidence/runtime-acquisition.json --allowance-seconds 600
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/rr002-engine.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/rr002-engine.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/rr002-engine.zip" -d "$RUNNER_TEMP/rr002-engine"
+          chmod +x "$RUNNER_TEMP/rr002-engine/Godot_v4.7-stable_linux.x86_64"
+          "$RUNNER_TEMP/rr002-engine/Godot_v4.7-stable_linux.x86_64" --headless --path godot --editor --import --quit > evidence/import.txt 2>&1
+      - name: Run bounded ordinary application fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/rapier_renaissance_002/run_campaign.py --godot "$RUNNER_TEMP/rr002-engine/Godot_v4.7-stable_linux.x86_64" --out evidence/application --request tools/rapier_renaissance_002/campaign-request.json
+      - name: Retain original Linux research evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rr002-linux-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+  windows:
+    needs: campaign-selection
+    if: needs.campaign-selection.outputs.requested == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Acquire unchanged accepted Windows control and licensed engine
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path evidence,"$env:RUNNER_TEMP/rr002-engine","$env:RUNNER_TEMP/rr002-notices" | Out-Null
+          git fetch --depth=1 origin 2e8d81dd9510657e537e52a6e9e493e9576bf89c
+          if ($LASTEXITCODE -ne 0) { throw 'Accepted source fetch failed' }
+          $source = (git rev-parse HEAD).Trim()
+          python tools/ci/materialize_lfs.py --expected-source $source --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --output evidence/runtime-acquisition.json --allowance-seconds 600
+          if ($LASTEXITCODE -ne 0) { throw 'Accepted runtime acquisition failed' }
+          $archive = "$env:RUNNER_TEMP/rr002-engine.zip"
+          curl.exe --fail --location --retry 3 --max-time 600 --output $archive 'https://downloads.godotengine.org/?flavor=stable&platform=windows.64&slug=win64.exe.zip&version=4.7'
+          if ($LASTEXITCODE -ne 0) { throw 'Engine acquisition failed' }
+          if ((Get-FileHash $archive -Algorithm SHA512).Hash.ToLowerInvariant() -ne '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9') { throw 'Engine archive hash differs' }
+          Expand-Archive $archive "$env:RUNNER_TEMP/rr002-engine"
+          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+            curl.exe --fail --location --retry 3 --max-time 180 --output "$env:RUNNER_TEMP/rr002-notices/$name" "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+            if ($LASTEXITCODE -ne 0) { throw 'Godot notice acquisition failed' }
+          }
+          curl.exe --fail --location --retry 3 --max-time 180 --output "$env:RUNNER_TEMP/rr002-notices/runtime.docx" 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime licence acquisition failed' }
+          curl.exe --fail --location --retry 3 --max-time 180 --output "$env:RUNNER_TEMP/rr002-notices/developer.docx" 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Redistribution licence acquisition failed' }
+          & tools/ci/stage_windows_vc_runtime.ps1 -Output "$env:RUNNER_TEMP/rr002-vc" -License "$env:RUNNER_TEMP/rr002-notices/runtime.docx" -DeveloperLicense "$env:RUNNER_TEMP/rr002-notices/developer.docx"
+          if ($LASTEXITCODE -ne 0) { throw 'Licensed app-local runtime staging failed' }
+      - name: Build and verify isolated portable research package
+        run: |
+          python tools/rapier_renaissance_002/owner/package_windows.py build --source "$PWD" --engine "$env:RUNNER_TEMP/rr002-engine" --notices "$env:RUNNER_TEMP/rr002-notices" --vc-runtime "$env:RUNNER_TEMP/rr002-vc" --out "$env:RUNNER_TEMP/rr002-package" --archive "$env:RUNNER_TEMP/rr002-delivery/CyberSand-RR002-Windows-Research.zip"
+          if ($LASTEXITCODE -ne 0) { throw 'Research packaging failed' }
+          python tools/rapier_renaissance_002/owner/package_windows.py verify "$env:RUNNER_TEMP/rr002-package"
+          if ($LASTEXITCODE -ne 0) { throw 'Sealed package verification failed' }
+      - name: Exercise actual portable launcher
+        run: |
+          foreach ($fixture in @('app-actor-runner-512','app-water-4-512','app-mixed-workshop-1024','app-terrain-edit-512','app-water-impact-reset-smoke-512')) {
+            & "$env:RUNNER_TEMP/rr002-package/Run-Research.ps1" -Fixture $fixture -Headless
+          }
+      - name: Retain Windows package and research output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rr002-windows-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            ${{ runner.temp }}/rr002-delivery/
+            ${{ runner.temp }}/rr002-package/diagnostics/*/launch.json
+            ${{ runner.temp }}/rr002-package/diagnostics/*/result.json
+            ${{ runner.temp }}/rr002-package/diagnostics/*/config.json
+            ${{ runner.temp }}/rr002-package/diagnostics/*/step-journal.jsonl
+            ${{ runner.temp }}/rr002-package/diagnostics/*/progress.json
+            ${{ runner.temp }}/rr002-package/diagnostics/*/*stdout.txt
+            ${{ runner.temp }}/rr002-package/diagnostics/*/*stderr.txt
+          if-no-files-found: error
+          retention-days: 90

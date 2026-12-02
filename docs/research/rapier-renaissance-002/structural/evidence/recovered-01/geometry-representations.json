@@ -1,0 +1,2893 @@
+{
+  "schema": "cybersand.rr002.structural.geometry-alternatives.v2",
+  "seed": 20261130,
+  "evidence_class": "executed_independent_exact_geometry_reference_models",
+  "apparatus_sha256": {
+    "geometry_representations.py": "e2220eefc86bf226d8ec9ca67e1e2d007cdf6b1e30aa26aa1076da6f2459cb30",
+    "fixture_geometry.py": "362167e437fa1a738b1ea6cf43ecdf3abaee20693f42df37537bf2e1301e02c7",
+    "native_fixtures.py": "9e02a4cb05f70551fe4f919d6d4954df77c50bf908728d75967aba256c17664a"
+  },
+  "interpretation": "Counts are exact for these masks. No candidate CPU-time, BVH, solver, contact-quality or owner-hardware speedup is measured.",
+  "limits": [
+    "Greedy packing is heuristic, not an optimum rectangle cover.",
+    "Internal edge length is geometric, not a measured contact count.",
+    "Shape-event counts do not include body-level invalidation, mass, allocation or deferred engine work.",
+    "Fewer shapes can increase edit-history churn; all alternatives retain exact nonoverlapping occupancy."
+  ],
+  "results": [
+    {
+      "fixture": "solid64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "3431383721510cf1c211de027cf958c183e16db5fabb6b230eb284c85e196aa9",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 1,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "b674884d9d181ca2a085fe005a31b5bef2962fbfa9653aa4391c85fdd975d8cb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 8,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 236
+      },
+      "retained_initial_rectangles": 0,
+      "edit_count": 32,
+      "peak_shapes": 12,
+      "sequential_full_replacement_shape_events": 471,
+      "sequential_exact_delta_shape_events": 107,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "solid64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "3431383721510cf1c211de027cf958c183e16db5fabb6b230eb284c85e196aa9",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 1,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "b674884d9d181ca2a085fe005a31b5bef2962fbfa9653aa4391c85fdd975d8cb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 8,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 236
+      },
+      "retained_initial_rectangles": 0,
+      "edit_count": 32,
+      "peak_shapes": 12,
+      "sequential_full_replacement_shape_events": 471,
+      "sequential_exact_delta_shape_events": 109,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "solid64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "3431383721510cf1c211de027cf958c183e16db5fabb6b230eb284c85e196aa9",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 1,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "b674884d9d181ca2a085fe005a31b5bef2962fbfa9653aa4391c85fdd975d8cb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 8,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 208
+      },
+      "retained_initial_rectangles": 0,
+      "edit_count": 32,
+      "peak_shapes": 12,
+      "sequential_full_replacement_shape_events": 471,
+      "sequential_exact_delta_shape_events": 115,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "solid64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "3431383721510cf1c211de027cf958c183e16db5fabb6b230eb284c85e196aa9",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 16,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 384
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "b674884d9d181ca2a085fe005a31b5bef2962fbfa9653aa4391c85fdd975d8cb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 24,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 480
+      },
+      "retained_initial_rectangles": 12,
+      "edit_count": 32,
+      "peak_shapes": 28,
+      "sequential_full_replacement_shape_events": 1456,
+      "sequential_exact_delta_shape_events": 96,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "solid64",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "3431383721510cf1c211de027cf958c183e16db5fabb6b230eb284c85e196aa9",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 1,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "b674884d9d181ca2a085fe005a31b5bef2962fbfa9653aa4391c85fdd975d8cb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 14,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 410
+      },
+      "peak_shapes": 14,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "same4096cells_in128bbox",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "5114908b26830610ca1df13e03c2b29cd1edce090c304716004e9eb72a902bc1",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 1,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "922f4f6c51e2ccf53ae1c237da5169fd23defc25cfc7589d300ddbfe350b73d0",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 8,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 236
+      },
+      "retained_initial_rectangles": 0,
+      "edit_count": 32,
+      "peak_shapes": 12,
+      "sequential_full_replacement_shape_events": 471,
+      "sequential_exact_delta_shape_events": 107,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "same4096cells_in128bbox",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "5114908b26830610ca1df13e03c2b29cd1edce090c304716004e9eb72a902bc1",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 1,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "922f4f6c51e2ccf53ae1c237da5169fd23defc25cfc7589d300ddbfe350b73d0",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 8,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 236
+      },
+      "retained_initial_rectangles": 0,
+      "edit_count": 32,
+      "peak_shapes": 12,
+      "sequential_full_replacement_shape_events": 471,
+      "sequential_exact_delta_shape_events": 109,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "same4096cells_in128bbox",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "5114908b26830610ca1df13e03c2b29cd1edce090c304716004e9eb72a902bc1",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 1,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "922f4f6c51e2ccf53ae1c237da5169fd23defc25cfc7589d300ddbfe350b73d0",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 8,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 208
+      },
+      "retained_initial_rectangles": 0,
+      "edit_count": 32,
+      "peak_shapes": 12,
+      "sequential_full_replacement_shape_events": 471,
+      "sequential_exact_delta_shape_events": 115,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "same4096cells_in128bbox",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "5114908b26830610ca1df13e03c2b29cd1edce090c304716004e9eb72a902bc1",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 16,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 384
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "922f4f6c51e2ccf53ae1c237da5169fd23defc25cfc7589d300ddbfe350b73d0",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 24,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 480
+      },
+      "retained_initial_rectangles": 12,
+      "edit_count": 32,
+      "peak_shapes": 28,
+      "sequential_full_replacement_shape_events": 1456,
+      "sequential_exact_delta_shape_events": 96,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "same4096cells_in128bbox",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 4096,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796202.6666666665,
+        "union_sha256": "5114908b26830610ca1df13e03c2b29cd1edce090c304716004e9eb72a902bc1",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 1,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 4064,
+        "com": [
+          64.0,
+          64.0
+        ],
+        "inertia": 2796037.3333333335,
+        "union_sha256": "922f4f6c51e2ccf53ae1c237da5169fd23defc25cfc7589d300ddbfe350b73d0",
+        "bounds": [
+          128,
+          128
+        ],
+        "rectangle_count": 14,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 280,
+        "internal_partition_edge_length": 410
+      },
+      "peak_shapes": 14,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "frame64_thickness2",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 496,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 636202.6666666667,
+        "union_sha256": "f90d7d6ad9813147f60b462fdb6d2e974ef65652b94119a53a944873fa9b7c8e",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 4,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 496,
+        "internal_partition_edge_length": 8
+      },
+      "final": {
+        "mass": 464,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 606261.3333333334,
+        "union_sha256": "d06ffed5c50acbfdada402176d69afb942fd8be8c736e80eb5d12a6a43e04cf1",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 12,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 504,
+        "internal_partition_edge_length": 124
+      },
+      "retained_initial_rectangles": 0,
+      "edit_count": 32,
+      "peak_shapes": 12,
+      "sequential_full_replacement_shape_events": 716,
+      "sequential_exact_delta_shape_events": 100,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "frame64_thickness2",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 496,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 636202.6666666667,
+        "union_sha256": "f90d7d6ad9813147f60b462fdb6d2e974ef65652b94119a53a944873fa9b7c8e",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 4,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 496,
+        "internal_partition_edge_length": 8
+      },
+      "final": {
+        "mass": 464,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 606261.3333333334,
+        "union_sha256": "d06ffed5c50acbfdada402176d69afb942fd8be8c736e80eb5d12a6a43e04cf1",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 12,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 504,
+        "internal_partition_edge_length": 124
+      },
+      "retained_initial_rectangles": 0,
+      "edit_count": 32,
+      "peak_shapes": 12,
+      "sequential_full_replacement_shape_events": 716,
+      "sequential_exact_delta_shape_events": 100,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "frame64_thickness2",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 496,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 636202.6666666667,
+        "union_sha256": "f90d7d6ad9813147f60b462fdb6d2e974ef65652b94119a53a944873fa9b7c8e",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 4,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 496,
+        "internal_partition_edge_length": 8
+      },
+      "final": {
+        "mass": 464,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 606261.3333333334,
+        "union_sha256": "d06ffed5c50acbfdada402176d69afb942fd8be8c736e80eb5d12a6a43e04cf1",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 12,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 504,
+        "internal_partition_edge_length": 149
+      },
+      "retained_initial_rectangles": 0,
+      "edit_count": 32,
+      "peak_shapes": 12,
+      "sequential_full_replacement_shape_events": 716,
+      "sequential_exact_delta_shape_events": 110,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "frame64_thickness2",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 496,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 636202.6666666667,
+        "union_sha256": "f90d7d6ad9813147f60b462fdb6d2e974ef65652b94119a53a944873fa9b7c8e",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 16,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 496,
+        "internal_partition_edge_length": 32
+      },
+      "final": {
+        "mass": 464,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 606261.3333333334,
+        "union_sha256": "d06ffed5c50acbfdada402176d69afb942fd8be8c736e80eb5d12a6a43e04cf1",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 24,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 504,
+        "internal_partition_edge_length": 80
+      },
+      "retained_initial_rectangles": 8,
+      "edit_count": 32,
+      "peak_shapes": 24,
+      "sequential_full_replacement_shape_events": 1472,
+      "sequential_exact_delta_shape_events": 96,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "frame64_thickness2",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 496,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 636202.6666666667,
+        "union_sha256": "f90d7d6ad9813147f60b462fdb6d2e974ef65652b94119a53a944873fa9b7c8e",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 4,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 496,
+        "internal_partition_edge_length": 8
+      },
+      "final": {
+        "mass": 464,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 606261.3333333334,
+        "union_sha256": "d06ffed5c50acbfdada402176d69afb942fd8be8c736e80eb5d12a6a43e04cf1",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 26,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 504,
+        "internal_partition_edge_length": 138
+      },
+      "peak_shapes": 26,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "vertical_comb64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "4e2d5fe6961f075024a8456b201e02b6be7b98819c8b3bb196df8750447b9f04",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 17,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 32
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "fe581db803bea3183c23640463ae315434a9dd2b3733fb498fc7f346bff96d16",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 19,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 32
+      },
+      "retained_initial_rectangles": 15,
+      "edit_count": 32,
+      "peak_shapes": 23,
+      "sequential_full_replacement_shape_events": 1368,
+      "sequential_exact_delta_shape_events": 82,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "vertical_comb64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "4e2d5fe6961f075024a8456b201e02b6be7b98819c8b3bb196df8750447b9f04",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 32,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 62
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "fe581db803bea3183c23640463ae315434a9dd2b3733fb498fc7f346bff96d16",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 34,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 62
+      },
+      "retained_initial_rectangles": 30,
+      "edit_count": 32,
+      "peak_shapes": 38,
+      "sequential_full_replacement_shape_events": 2328,
+      "sequential_exact_delta_shape_events": 86,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "vertical_comb64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "4e2d5fe6961f075024a8456b201e02b6be7b98819c8b3bb196df8750447b9f04",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 17,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 32
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "fe581db803bea3183c23640463ae315434a9dd2b3733fb498fc7f346bff96d16",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 19,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 32
+      },
+      "retained_initial_rectangles": 15,
+      "edit_count": 32,
+      "peak_shapes": 23,
+      "sequential_full_replacement_shape_events": 1368,
+      "sequential_exact_delta_shape_events": 84,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "vertical_comb64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "4e2d5fe6961f075024a8456b201e02b6be7b98819c8b3bb196df8750447b9f04",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 68,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 134
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "fe581db803bea3183c23640463ae315434a9dd2b3733fb498fc7f346bff96d16",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 68,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 130
+      },
+      "retained_initial_rectangles": 64,
+      "edit_count": 32,
+      "peak_shapes": 72,
+      "sequential_full_replacement_shape_events": 4526,
+      "sequential_exact_delta_shape_events": 76,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "vertical_comb64",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "4e2d5fe6961f075024a8456b201e02b6be7b98819c8b3bb196df8750447b9f04",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 17,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 32
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "fe581db803bea3183c23640463ae315434a9dd2b3733fb498fc7f346bff96d16",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 19,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 32
+      },
+      "peak_shapes": 27,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "horizontal_comb64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "11b5a18ec90fd268c1303a1c2faf4164ddb14d259c59091cb9764a372b91ea4f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 32,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 62
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "59bc01a06b2f22029a3890db769770354cbbce3cb90eaeb7451187ca7438594f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 34,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 62
+      },
+      "retained_initial_rectangles": 30,
+      "edit_count": 32,
+      "peak_shapes": 38,
+      "sequential_full_replacement_shape_events": 2328,
+      "sequential_exact_delta_shape_events": 86,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "horizontal_comb64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "11b5a18ec90fd268c1303a1c2faf4164ddb14d259c59091cb9764a372b91ea4f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 17,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 32
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "59bc01a06b2f22029a3890db769770354cbbce3cb90eaeb7451187ca7438594f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 19,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 32
+      },
+      "retained_initial_rectangles": 15,
+      "edit_count": 32,
+      "peak_shapes": 23,
+      "sequential_full_replacement_shape_events": 1368,
+      "sequential_exact_delta_shape_events": 82,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "horizontal_comb64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "11b5a18ec90fd268c1303a1c2faf4164ddb14d259c59091cb9764a372b91ea4f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 17,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 32
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "59bc01a06b2f22029a3890db769770354cbbce3cb90eaeb7451187ca7438594f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 19,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 32
+      },
+      "retained_initial_rectangles": 15,
+      "edit_count": 32,
+      "peak_shapes": 23,
+      "sequential_full_replacement_shape_events": 1368,
+      "sequential_exact_delta_shape_events": 80,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "horizontal_comb64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "11b5a18ec90fd268c1303a1c2faf4164ddb14d259c59091cb9764a372b91ea4f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 80,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 158
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "59bc01a06b2f22029a3890db769770354cbbce3cb90eaeb7451187ca7438594f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 80,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 154
+      },
+      "retained_initial_rectangles": 76,
+      "edit_count": 32,
+      "peak_shapes": 84,
+      "sequential_full_replacement_shape_events": 5296,
+      "sequential_exact_delta_shape_events": 84,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "horizontal_comb64",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 2112,
+        "com": [
+          31.060606060606062,
+          31.060606060606062
+        ],
+        "inertia": 1477744.4848484849,
+        "union_sha256": "11b5a18ec90fd268c1303a1c2faf4164ddb14d259c59091cb9764a372b91ea4f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 32,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2116,
+        "internal_partition_edge_length": 62
+      },
+      "final": {
+        "mass": 2080,
+        "com": [
+          31.06153846153846,
+          31.06153846153846
+        ],
+        "inertia": 1477434.912820513,
+        "union_sha256": "59bc01a06b2f22029a3890db769770354cbbce3cb90eaeb7451187ca7438594f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 38,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2092,
+        "internal_partition_edge_length": 174
+      },
+      "peak_shapes": 38,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "perforated_plate64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 3840,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2624000.0,
+        "union_sha256": "9957e18e485bd3cb9adee2aa469b8ed72dfc66df9387bc23988793728114bd53",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 81,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 768,
+        "internal_partition_edge_length": 768
+      },
+      "final": {
+        "mass": 3808,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2623834.6666666665,
+        "union_sha256": "c2c32917e9348431dbc7fb6c61778c8529b33df928a6c43aefb47ce2e798d342",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 86,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 792,
+        "internal_partition_edge_length": 876
+      },
+      "retained_initial_rectangles": 80,
+      "edit_count": 32,
+      "peak_shapes": 90,
+      "sequential_full_replacement_shape_events": 5541,
+      "sequential_exact_delta_shape_events": 105,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "perforated_plate64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 3840,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2624000.0,
+        "union_sha256": "9957e18e485bd3cb9adee2aa469b8ed72dfc66df9387bc23988793728114bd53",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 81,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 768,
+        "internal_partition_edge_length": 768
+      },
+      "final": {
+        "mass": 3808,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2623834.6666666665,
+        "union_sha256": "c2c32917e9348431dbc7fb6c61778c8529b33df928a6c43aefb47ce2e798d342",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 86,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 792,
+        "internal_partition_edge_length": 876
+      },
+      "retained_initial_rectangles": 80,
+      "edit_count": 32,
+      "peak_shapes": 90,
+      "sequential_full_replacement_shape_events": 5539,
+      "sequential_exact_delta_shape_events": 107,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "perforated_plate64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 3840,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2624000.0,
+        "union_sha256": "9957e18e485bd3cb9adee2aa469b8ed72dfc66df9387bc23988793728114bd53",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 74,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 768,
+        "internal_partition_edge_length": 768
+      },
+      "final": {
+        "mass": 3808,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2623834.6666666665,
+        "union_sha256": "c2c32917e9348431dbc7fb6c61778c8529b33df928a6c43aefb47ce2e798d342",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 79,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 792,
+        "internal_partition_edge_length": 821
+      },
+      "retained_initial_rectangles": 72,
+      "edit_count": 32,
+      "peak_shapes": 83,
+      "sequential_full_replacement_shape_events": 5091,
+      "sequential_exact_delta_shape_events": 117,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "perforated_plate64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 3840,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2624000.0,
+        "union_sha256": "9957e18e485bd3cb9adee2aa469b8ed72dfc66df9387bc23988793728114bd53",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 144,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 768,
+        "internal_partition_edge_length": 1152
+      },
+      "final": {
+        "mass": 3808,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2623834.6666666665,
+        "union_sha256": "c2c32917e9348431dbc7fb6c61778c8529b33df928a6c43aefb47ce2e798d342",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 148,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 792,
+        "internal_partition_edge_length": 1184
+      },
+      "retained_initial_rectangles": 140,
+      "edit_count": 32,
+      "peak_shapes": 152,
+      "sequential_full_replacement_shape_events": 9552,
+      "sequential_exact_delta_shape_events": 92,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "perforated_plate64",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 3840,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2624000.0,
+        "union_sha256": "9957e18e485bd3cb9adee2aa469b8ed72dfc66df9387bc23988793728114bd53",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 81,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 768,
+        "internal_partition_edge_length": 768
+      },
+      "final": {
+        "mass": 3808,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 2623834.6666666665,
+        "union_sha256": "c2c32917e9348431dbc7fb6c61778c8529b33df928a6c43aefb47ce2e798d342",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 92,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 792,
+        "internal_partition_edge_length": 1050
+      },
+      "peak_shapes": 92,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "staircase64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 2080,
+        "com": [
+          21.5,
+          42.5
+        ],
+        "inertia": 961306.6666666666,
+        "union_sha256": "1e308aa1eadce25ba8cdf045109daa7b5fae5b144907bcb28e70f35b1b919800",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 64,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 2016
+      },
+      "final": {
+        "mass": 2048,
+        "com": [
+          21.50146484375,
+          42.50341796875
+        ],
+        "inertia": 961135.3050130209,
+        "union_sha256": "3eee3cb9c91420bfe3bcd9980ac62af932ebf3e688933e1164535f95004d8973",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 69,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 284,
+        "internal_partition_edge_length": 1940
+      },
+      "retained_initial_rectangles": 57,
+      "edit_count": 32,
+      "peak_shapes": 69,
+      "sequential_full_replacement_shape_events": 4279,
+      "sequential_exact_delta_shape_events": 87,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "staircase64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 2080,
+        "com": [
+          21.5,
+          42.5
+        ],
+        "inertia": 961306.6666666666,
+        "union_sha256": "1e308aa1eadce25ba8cdf045109daa7b5fae5b144907bcb28e70f35b1b919800",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 64,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 2016
+      },
+      "final": {
+        "mass": 2048,
+        "com": [
+          21.50146484375,
+          42.50341796875
+        ],
+        "inertia": 961135.3050130209,
+        "union_sha256": "3eee3cb9c91420bfe3bcd9980ac62af932ebf3e688933e1164535f95004d8973",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 69,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 284,
+        "internal_partition_edge_length": 1939
+      },
+      "retained_initial_rectangles": 57,
+      "edit_count": 32,
+      "peak_shapes": 69,
+      "sequential_full_replacement_shape_events": 4281,
+      "sequential_exact_delta_shape_events": 89,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "staircase64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 2080,
+        "com": [
+          21.5,
+          42.5
+        ],
+        "inertia": 961306.6666666666,
+        "union_sha256": "1e308aa1eadce25ba8cdf045109daa7b5fae5b144907bcb28e70f35b1b919800",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 64,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 2016
+      },
+      "final": {
+        "mass": 2048,
+        "com": [
+          21.50146484375,
+          42.50341796875
+        ],
+        "inertia": 961135.3050130209,
+        "union_sha256": "3eee3cb9c91420bfe3bcd9980ac62af932ebf3e688933e1164535f95004d8973",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 69,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 284,
+        "internal_partition_edge_length": 1939
+      },
+      "retained_initial_rectangles": 57,
+      "edit_count": 32,
+      "peak_shapes": 69,
+      "sequential_full_replacement_shape_events": 4281,
+      "sequential_exact_delta_shape_events": 89,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "staircase64",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 2080,
+        "com": [
+          21.5,
+          42.5
+        ],
+        "inertia": 961306.6666666666,
+        "union_sha256": "1e308aa1eadce25ba8cdf045109daa7b5fae5b144907bcb28e70f35b1b919800",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 70,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 672
+      },
+      "final": {
+        "mass": 2048,
+        "com": [
+          21.50146484375,
+          42.50341796875
+        ],
+        "inertia": 961135.3050130209,
+        "union_sha256": "3eee3cb9c91420bfe3bcd9980ac62af932ebf3e688933e1164535f95004d8973",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 81,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 284,
+        "internal_partition_edge_length": 740
+      },
+      "retained_initial_rectangles": 69,
+      "edit_count": 32,
+      "peak_shapes": 81,
+      "sequential_full_replacement_shape_events": 4911,
+      "sequential_exact_delta_shape_events": 109,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "staircase64",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 2080,
+        "com": [
+          21.5,
+          42.5
+        ],
+        "inertia": 961306.6666666666,
+        "union_sha256": "1e308aa1eadce25ba8cdf045109daa7b5fae5b144907bcb28e70f35b1b919800",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 64,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 256,
+        "internal_partition_edge_length": 2016
+      },
+      "final": {
+        "mass": 2048,
+        "com": [
+          21.50146484375,
+          42.50341796875
+        ],
+        "inertia": 961135.3050130209,
+        "union_sha256": "3eee3cb9c91420bfe3bcd9980ac62af932ebf3e688933e1164535f95004d8973",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 71,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 284,
+        "internal_partition_edge_length": 1977
+      },
+      "peak_shapes": 71,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "separated256islands",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 1024,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 697002.6666666666,
+        "union_sha256": "a6821b481f00db6f4c5dffade9874d91c0d193dc24c0436a03f6a36ee1b2f546",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 256,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2048,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 992,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 696309.3333333334,
+        "union_sha256": "1a0c055655630aabf58e2fdf378f3c6739d8c2f478196bc11247378903c73fb8",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 252,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2000,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 244,
+      "edit_count": 32,
+      "peak_shapes": 260,
+      "sequential_full_replacement_shape_events": 16408,
+      "sequential_exact_delta_shape_events": 72,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "separated256islands",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 1024,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 697002.6666666666,
+        "union_sha256": "a6821b481f00db6f4c5dffade9874d91c0d193dc24c0436a03f6a36ee1b2f546",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 256,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2048,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 992,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 696309.3333333334,
+        "union_sha256": "1a0c055655630aabf58e2fdf378f3c6739d8c2f478196bc11247378903c73fb8",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 252,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2000,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 244,
+      "edit_count": 32,
+      "peak_shapes": 260,
+      "sequential_full_replacement_shape_events": 16408,
+      "sequential_exact_delta_shape_events": 72,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "separated256islands",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 1024,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 697002.6666666666,
+        "union_sha256": "a6821b481f00db6f4c5dffade9874d91c0d193dc24c0436a03f6a36ee1b2f546",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 256,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2048,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 992,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 696309.3333333334,
+        "union_sha256": "1a0c055655630aabf58e2fdf378f3c6739d8c2f478196bc11247378903c73fb8",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 252,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2000,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 244,
+      "edit_count": 32,
+      "peak_shapes": 260,
+      "sequential_full_replacement_shape_events": 16408,
+      "sequential_exact_delta_shape_events": 76,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "separated256islands",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 1024,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 697002.6666666666,
+        "union_sha256": "a6821b481f00db6f4c5dffade9874d91c0d193dc24c0436a03f6a36ee1b2f546",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 256,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2048,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 992,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 696309.3333333334,
+        "union_sha256": "1a0c055655630aabf58e2fdf378f3c6739d8c2f478196bc11247378903c73fb8",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 252,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2000,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 244,
+      "edit_count": 32,
+      "peak_shapes": 260,
+      "sequential_full_replacement_shape_events": 16408,
+      "sequential_exact_delta_shape_events": 72,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "separated256islands",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 1024,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 697002.6666666666,
+        "union_sha256": "a6821b481f00db6f4c5dffade9874d91c0d193dc24c0436a03f6a36ee1b2f546",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 256,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2048,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 992,
+        "com": [
+          31.0,
+          31.0
+        ],
+        "inertia": 696309.3333333334,
+        "union_sha256": "1a0c055655630aabf58e2fdf378f3c6739d8c2f478196bc11247378903c73fb8",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 256,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2000,
+        "internal_partition_edge_length": 4
+      },
+      "peak_shapes": 260,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "checkerboard_cap512",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 2016,
+      "edit_count": 32,
+      "peak_shapes": 2048,
+      "sequential_full_replacement_shape_events": 130048,
+      "sequential_exact_delta_shape_events": 32,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "checkerboard_cap512",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 2016,
+      "edit_count": 32,
+      "peak_shapes": 2048,
+      "sequential_full_replacement_shape_events": 130048,
+      "sequential_exact_delta_shape_events": 32,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "checkerboard_cap512",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 2016,
+      "edit_count": 32,
+      "peak_shapes": 2048,
+      "sequential_full_replacement_shape_events": 130048,
+      "sequential_exact_delta_shape_events": 32,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "checkerboard_cap512",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 2016,
+      "edit_count": 32,
+      "peak_shapes": 2048,
+      "sequential_full_replacement_shape_events": 130048,
+      "sequential_exact_delta_shape_events": 32,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "checkerboard_cap512",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "peak_shapes": 2048,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "checkerboard_storage_cap4096",
+      "scope": "prospective_storage_variant_exceeds_attached_M4_shape_cap",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 2016,
+      "edit_count": 32,
+      "peak_shapes": 2048,
+      "sequential_full_replacement_shape_events": 130048,
+      "sequential_exact_delta_shape_events": 32,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "checkerboard_storage_cap4096",
+      "scope": "prospective_storage_variant_exceeds_attached_M4_shape_cap",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 2016,
+      "edit_count": 32,
+      "peak_shapes": 2048,
+      "sequential_full_replacement_shape_events": 130048,
+      "sequential_exact_delta_shape_events": 32,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "checkerboard_storage_cap4096",
+      "scope": "prospective_storage_variant_exceeds_attached_M4_shape_cap",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 2016,
+      "edit_count": 32,
+      "peak_shapes": 2048,
+      "sequential_full_replacement_shape_events": 130048,
+      "sequential_exact_delta_shape_events": 32,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "checkerboard_storage_cap4096",
+      "scope": "prospective_storage_variant_exceeds_attached_M4_shape_cap",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "retained_initial_rectangles": 2016,
+      "edit_count": 32,
+      "peak_shapes": 2048,
+      "sequential_full_replacement_shape_events": 130048,
+      "sequential_exact_delta_shape_events": 32,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "checkerboard_storage_cap4096",
+      "algorithm": "stable_local_subtraction",
+      "scope": "prospective_storage_variant_exceeds_attached_M4_shape_cap",
+      "initial": {
+        "mass": 2048,
+        "com": [
+          32.0,
+          32.0
+        ],
+        "inertia": 1398101.3333333333,
+        "union_sha256": "753385dd8a348155297573bbb74586345732e0111cea863002e6ac326973b62f",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2048,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8192,
+        "internal_partition_edge_length": 0
+      },
+      "final": {
+        "mass": 2016,
+        "com": [
+          32.00248015873016,
+          32.00248015873016
+        ],
+        "inertia": 1397767.9751984128,
+        "union_sha256": "d9f04fee639beef07f46944a8b18f1e695582fb9292cde46516beef8e9db6b3d",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 2016,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 8064,
+        "internal_partition_edge_length": 0
+      },
+      "peak_shapes": 2048,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "corroded64_seed20261130",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 2778,
+        "com": [
+          32.07883369330454,
+          32.177105831533474
+        ],
+        "inertia": 1933301.5993520517,
+        "union_sha256": "258215a1c6a5b8135661c8e65d50aa64932e825a1ebd31674414096152209943",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 876,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3692,
+        "internal_partition_edge_length": 1763
+      },
+      "final": {
+        "mass": 2746,
+        "com": [
+          32.076839038601605,
+          32.17589220684632
+        ],
+        "inertia": 1933009.497693615,
+        "union_sha256": "c0721b1255f6f33104195bb5cc327572a112efd7ad1ed4798964ed095a3af7eb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 866,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3650,
+        "internal_partition_edge_length": 1743
+      },
+      "retained_initial_rectangles": 859,
+      "edit_count": 32,
+      "peak_shapes": 877,
+      "sequential_full_replacement_shape_events": 55774,
+      "sequential_exact_delta_shape_events": 64,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "corroded64_seed20261130",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 2778,
+        "com": [
+          32.07883369330454,
+          32.177105831533474
+        ],
+        "inertia": 1933301.5993520517,
+        "union_sha256": "258215a1c6a5b8135661c8e65d50aa64932e825a1ebd31674414096152209943",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 866,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3692,
+        "internal_partition_edge_length": 1746
+      },
+      "final": {
+        "mass": 2746,
+        "com": [
+          32.076839038601605,
+          32.17589220684632
+        ],
+        "inertia": 1933009.497693615,
+        "union_sha256": "c0721b1255f6f33104195bb5cc327572a112efd7ad1ed4798964ed095a3af7eb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 858,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3650,
+        "internal_partition_edge_length": 1729
+      },
+      "retained_initial_rectangles": 850,
+      "edit_count": 32,
+      "peak_shapes": 867,
+      "sequential_full_replacement_shape_events": 55132,
+      "sequential_exact_delta_shape_events": 64,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "corroded64_seed20261130",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 2778,
+        "com": [
+          32.07883369330454,
+          32.177105831533474
+        ],
+        "inertia": 1933301.5993520517,
+        "union_sha256": "258215a1c6a5b8135661c8e65d50aa64932e825a1ebd31674414096152209943",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 849,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3692,
+        "internal_partition_edge_length": 1612
+      },
+      "final": {
+        "mass": 2746,
+        "com": [
+          32.076839038601605,
+          32.17589220684632
+        ],
+        "inertia": 1933009.497693615,
+        "union_sha256": "c0721b1255f6f33104195bb5cc327572a112efd7ad1ed4798964ed095a3af7eb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 841,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3650,
+        "internal_partition_edge_length": 1589
+      },
+      "retained_initial_rectangles": 829,
+      "edit_count": 32,
+      "peak_shapes": 849,
+      "sequential_full_replacement_shape_events": 54040,
+      "sequential_exact_delta_shape_events": 74,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "corroded64_seed20261130",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 2778,
+        "com": [
+          32.07883369330454,
+          32.177105831533474
+        ],
+        "inertia": 1933301.5993520517,
+        "union_sha256": "258215a1c6a5b8135661c8e65d50aa64932e825a1ebd31674414096152209943",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 938,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3692,
+        "internal_partition_edge_length": 1796
+      },
+      "final": {
+        "mass": 2746,
+        "com": [
+          32.076839038601605,
+          32.17589220684632
+        ],
+        "inertia": 1933009.497693615,
+        "union_sha256": "c0721b1255f6f33104195bb5cc327572a112efd7ad1ed4798964ed095a3af7eb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 926,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3650,
+        "internal_partition_edge_length": 1774
+      },
+      "retained_initial_rectangles": 919,
+      "edit_count": 32,
+      "peak_shapes": 938,
+      "sequential_full_replacement_shape_events": 59642,
+      "sequential_exact_delta_shape_events": 60,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "corroded64_seed20261130",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 2778,
+        "com": [
+          32.07883369330454,
+          32.177105831533474
+        ],
+        "inertia": 1933301.5993520517,
+        "union_sha256": "258215a1c6a5b8135661c8e65d50aa64932e825a1ebd31674414096152209943",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 876,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3692,
+        "internal_partition_edge_length": 1763
+      },
+      "final": {
+        "mass": 2746,
+        "com": [
+          32.076839038601605,
+          32.17589220684632
+        ],
+        "inertia": 1933009.497693615,
+        "union_sha256": "c0721b1255f6f33104195bb5cc327572a112efd7ad1ed4798964ed095a3af7eb",
+        "bounds": [
+          64,
+          64
+        ],
+        "rectangle_count": 866,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 3650,
+        "internal_partition_edge_length": 1743
+      },
+      "peak_shapes": 877,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "canonical_connected_perforated512",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 512,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 1054
+      },
+      "final": {
+        "mass": 1567,
+        "com": [
+          32.479578813018506,
+          15.856732610082961
+        ],
+        "inertia": 686268.0996596469,
+        "union_sha256": "7e8e6cd88c7d00a77e6ebfca806793e08af670beee29f6a2cb50d4ed0e8154e3",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 512,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 1053
+      },
+      "retained_initial_rectangles": 511,
+      "edit_count": 1,
+      "peak_shapes": 512,
+      "sequential_full_replacement_shape_events": 1024,
+      "sequential_exact_delta_shape_events": 2,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "canonical_connected_perforated512",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 511,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 960
+      },
+      "final": {
+        "mass": 1567,
+        "com": [
+          32.479578813018506,
+          15.856732610082961
+        ],
+        "inertia": 686268.0996596469,
+        "union_sha256": "7e8e6cd88c7d00a77e6ebfca806793e08af670beee29f6a2cb50d4ed0e8154e3",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 511,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 959
+      },
+      "retained_initial_rectangles": 510,
+      "edit_count": 1,
+      "peak_shapes": 511,
+      "sequential_full_replacement_shape_events": 1022,
+      "sequential_exact_delta_shape_events": 2,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "canonical_connected_perforated512",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 482,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 934
+      },
+      "final": {
+        "mass": 1567,
+        "com": [
+          32.479578813018506,
+          15.856732610082961
+        ],
+        "inertia": 686268.0996596469,
+        "union_sha256": "7e8e6cd88c7d00a77e6ebfca806793e08af670beee29f6a2cb50d4ed0e8154e3",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 482,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 933
+      },
+      "retained_initial_rectangles": 481,
+      "edit_count": 1,
+      "peak_shapes": 482,
+      "sequential_full_replacement_shape_events": 964,
+      "sequential_exact_delta_shape_events": 2,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "canonical_connected_perforated512",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 560,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 1102
+      },
+      "final": {
+        "mass": 1567,
+        "com": [
+          32.479578813018506,
+          15.856732610082961
+        ],
+        "inertia": 686268.0996596469,
+        "union_sha256": "7e8e6cd88c7d00a77e6ebfca806793e08af670beee29f6a2cb50d4ed0e8154e3",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 560,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 1101
+      },
+      "retained_initial_rectangles": 559,
+      "edit_count": 1,
+      "peak_shapes": 560,
+      "sequential_full_replacement_shape_events": 1120,
+      "sequential_exact_delta_shape_events": 2,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "canonical_connected_perforated512",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 512,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 1054
+      },
+      "final": {
+        "mass": 1567,
+        "com": [
+          32.479578813018506,
+          15.856732610082961
+        ],
+        "inertia": 686268.0996596469,
+        "union_sha256": "7e8e6cd88c7d00a77e6ebfca806793e08af670beee29f6a2cb50d4ed0e8154e3",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 512,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 1053
+      },
+      "peak_shapes": 512,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "canonical_perforated512_batch32",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "rows",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 512,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 1054
+      },
+      "final": {
+        "mass": 1536,
+        "com": [
+          32.458333333333336,
+          15.84765625
+        ],
+        "inertia": 687305.6848958334,
+        "union_sha256": "554fdec95badc381cf3a43b8b0b62279c08481f119e69f9a36bc8600f5640672",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 506,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2022,
+        "internal_partition_edge_length": 1031
+      },
+      "retained_initial_rectangles": 498,
+      "edit_count": 32,
+      "peak_shapes": 513,
+      "sequential_full_replacement_shape_events": 32574,
+      "sequential_exact_delta_shape_events": 58,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "canonical_perforated512_batch32",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "columns",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 511,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 960
+      },
+      "final": {
+        "mass": 1536,
+        "com": [
+          32.458333333333336,
+          15.84765625
+        ],
+        "inertia": 687305.6848958334,
+        "union_sha256": "554fdec95badc381cf3a43b8b0b62279c08481f119e69f9a36bc8600f5640672",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 502,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2022,
+        "internal_partition_edge_length": 934
+      },
+      "retained_initial_rectangles": 496,
+      "edit_count": 32,
+      "peak_shapes": 512,
+      "sequential_full_replacement_shape_events": 32513,
+      "sequential_exact_delta_shape_events": 55,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "canonical_perforated512_batch32",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "greedy_anchored_area",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 482,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 934
+      },
+      "final": {
+        "mass": 1536,
+        "com": [
+          32.458333333333336,
+          15.84765625
+        ],
+        "inertia": 687305.6848958334,
+        "union_sha256": "554fdec95badc381cf3a43b8b0b62279c08481f119e69f9a36bc8600f5640672",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 472,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2022,
+        "internal_partition_edge_length": 907
+      },
+      "retained_initial_rectangles": 465,
+      "edit_count": 32,
+      "peak_shapes": 483,
+      "sequential_full_replacement_shape_events": 30620,
+      "sequential_exact_delta_shape_events": 78,
+      "admitted_under_fixture_cap": true
+    },
+    {
+      "fixture": "canonical_perforated512_batch32",
+      "scope": "within_attached_M4_storage_bounds",
+      "algorithm": "chunk16_rows",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 560,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 1102
+      },
+      "final": {
+        "mass": 1536,
+        "com": [
+          32.458333333333336,
+          15.84765625
+        ],
+        "inertia": 687305.6848958334,
+        "union_sha256": "554fdec95badc381cf3a43b8b0b62279c08481f119e69f9a36bc8600f5640672",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 550,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2022,
+        "internal_partition_edge_length": 1075
+      },
+      "retained_initial_rectangles": 542,
+      "edit_count": 32,
+      "peak_shapes": 560,
+      "sequential_full_replacement_shape_events": 35492,
+      "sequential_exact_delta_shape_events": 54,
+      "admitted_under_fixture_cap": false
+    },
+    {
+      "fixture": "canonical_perforated512_batch32",
+      "algorithm": "stable_local_subtraction",
+      "scope": "within_attached_M4_storage_bounds",
+      "initial": {
+        "mass": 1568,
+        "com": [
+          32.45918367346939,
+          15.846938775510203
+        ],
+        "inertia": 687525.9863945579,
+        "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 512,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2052,
+        "internal_partition_edge_length": 1054
+      },
+      "final": {
+        "mass": 1536,
+        "com": [
+          32.458333333333336,
+          15.84765625
+        ],
+        "inertia": 687305.6848958334,
+        "union_sha256": "554fdec95badc381cf3a43b8b0b62279c08481f119e69f9a36bc8600f5640672",
+        "bounds": [
+          64,
+          32
+        ],
+        "rectangle_count": 506,
+        "unit_cell_inertia": 0.16666666666666666,
+        "union_perimeter": 2022,
+        "internal_partition_edge_length": 1031
+      },
+      "peak_shapes": 513,
+      "admitted_under_fixture_cap": false
+    }
+  ],
+  "ok": true
+}

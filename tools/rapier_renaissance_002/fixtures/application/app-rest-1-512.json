@@ -1,0 +1,13 @@
+{
+  "fixture_id": "app-rest-1-512",
+  "family": "rest",
+  "extent": 512,
+  "actors": 1,
+  "native_workers": 2,
+  "warmup_steps": 180,
+  "measurement_steps": 300,
+  "max_fps": 60,
+  "detailed": true,
+  "lifecycle": true,
+  "body_trace_limit": 1
+}

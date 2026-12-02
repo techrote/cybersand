@@ -1,0 +1,287 @@
+{
+  "schema": "cybersand.rr002.structural.outage-transcript-evidence.v1",
+  "observed_utc_boundary": "2026-11-30T14:32:00Z",
+  "retention": "These values were printed by completed analysis tools before the execution environment reset. Full per-frame raw archives and unpushed local Git objects were lost. They are transcript evidence, not a reconstructed raw archive.",
+  "commits_lost": [
+    "def6e419a",
+    "7ea7abd04",
+    "4b9672a03"
+  ],
+  "runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "bridge_source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+  "principal_rest": {
+    "runs": 36,
+    "repetitions": 3,
+    "settle_steps": 600,
+    "after_steps": 240,
+    "all_passed": true,
+    "rows": [
+      {
+        "shapes": 1,
+        "variant": "unchanged_control",
+        "install_usec": 121,
+        "transition8_usec": 621,
+        "max_penetration_first_rep": 0.001816
+      },
+      {
+        "shapes": 1,
+        "variant": "full_replace_wake",
+        "install_usec": 156,
+        "transition8_usec": 838,
+        "max_penetration_first_rep": 0.001831
+      },
+      {
+        "shapes": 1,
+        "variant": "exact_diff_wake",
+        "install_usec": 190,
+        "transition8_usec": 798,
+        "max_penetration_first_rep": 0.001831
+      },
+      {
+        "shapes": 1,
+        "variant": "full_replace_restore_sleep",
+        "install_usec": 166,
+        "transition8_usec": 815,
+        "max_penetration_first_rep": 5.635162
+      },
+      {
+        "shapes": 64,
+        "variant": "unchanged_control",
+        "install_usec": 236,
+        "transition8_usec": 833,
+        "max_penetration_first_rep": 0.000107
+      },
+      {
+        "shapes": 64,
+        "variant": "full_replace_wake",
+        "install_usec": 803,
+        "transition8_usec": 2737,
+        "max_penetration_first_rep": 0.000092
+      },
+      {
+        "shapes": 64,
+        "variant": "exact_diff_wake",
+        "install_usec": 538,
+        "transition8_usec": 2837,
+        "max_penetration_first_rep": 0.000122
+      },
+      {
+        "shapes": 64,
+        "variant": "full_replace_restore_sleep",
+        "install_usec": 672,
+        "transition8_usec": 2320,
+        "max_penetration_first_rep": 3.998337
+      },
+      {
+        "shapes": 512,
+        "variant": "unchanged_control",
+        "install_usec": 970,
+        "transition8_usec": 1662,
+        "max_penetration_first_rep": 0.000122
+      },
+      {
+        "shapes": 512,
+        "variant": "full_replace_wake",
+        "install_usec": 73056,
+        "transition8_usec": 85940,
+        "max_penetration_first_rep": 0.000015
+      },
+      {
+        "shapes": 512,
+        "variant": "exact_diff_wake",
+        "install_usec": 3404,
+        "transition8_usec": 21122,
+        "max_penetration_first_rep": 0.000153
+      },
+      {
+        "shapes": 512,
+        "variant": "full_replace_restore_sleep",
+        "install_usec": 68533,
+        "transition8_usec": 84243,
+        "max_penetration_first_rep": 2.220993
+      }
+    ]
+  },
+  "free_spin": {
+    "runs": 18,
+    "repetitions": 3,
+    "settle_steps": 120,
+    "after_steps": 120,
+    "all_passed": true,
+    "velocity_continuity_error_all": 0,
+    "rows": [
+      {
+        "shapes": 1,
+        "variant": "full_replace_wake",
+        "install_usec": 91,
+        "first_step_usec": 89,
+        "transition8_usec": 603
+      },
+      {
+        "shapes": 1,
+        "variant": "exact_diff_wake",
+        "install_usec": 108,
+        "first_step_usec": 92,
+        "transition8_usec": 605
+      },
+      {
+        "shapes": 64,
+        "variant": "full_replace_wake",
+        "install_usec": 657,
+        "first_step_usec": 327,
+        "transition8_usec": 1556
+      },
+      {
+        "shapes": 64,
+        "variant": "exact_diff_wake",
+        "install_usec": 570,
+        "first_step_usec": 712,
+        "transition8_usec": 1896
+      },
+      {
+        "shapes": 512,
+        "variant": "full_replace_wake",
+        "install_usec": 97097,
+        "first_step_usec": 1252,
+        "transition8_usec": 102254
+      },
+      {
+        "shapes": 512,
+        "variant": "exact_diff_wake",
+        "install_usec": 3286,
+        "first_step_usec": 1043,
+        "transition8_usec": 6682
+      }
+    ]
+  },
+  "stages": {
+    "runs": 27,
+    "repetitions": 3,
+    "settle_steps": 600,
+    "after_steps": 120,
+    "all_passed": true,
+    "rows": [
+      {
+        "shapes": 64,
+        "variant": "full_replace_wake",
+        "install_usec": 677,
+        "transition8_usec": 3074
+      },
+      {
+        "shapes": 64,
+        "variant": "staged_full_replace_wake",
+        "install_usec": 681,
+        "transition8_usec": 2948,
+        "stages": {
+          "add_all_shapes": 189,
+          "free_old_shapes": 19,
+          "mass_and_shape_readback": 61,
+          "preflight": 87,
+          "read_body_state": 5,
+          "remove_all_shapes": 194,
+          "reserve_shapes": 70,
+          "write_pose_velocity_wake": 19
+        }
+      },
+      {
+        "shapes": 64,
+        "variant": "reverse_full_replace_wake",
+        "install_usec": 789,
+        "transition8_usec": 2840,
+        "stages": {
+          "add_all_shapes": 266,
+          "free_old_shapes": 33,
+          "mass_and_shape_readback": 65,
+          "preflight": 90,
+          "read_body_state": 4,
+          "remove_all_shapes": 208,
+          "reserve_shapes": 71,
+          "write_pose_velocity_wake": 20
+        }
+      },
+      {
+        "shapes": 256,
+        "variant": "full_replace_wake",
+        "install_usec": 11289,
+        "transition8_usec": 26795
+      },
+      {
+        "shapes": 256,
+        "variant": "staged_full_replace_wake",
+        "install_usec": 11217,
+        "transition8_usec": 19814,
+        "stages": {
+          "add_all_shapes": 5048,
+          "free_old_shapes": 77,
+          "mass_and_shape_readback": 193,
+          "preflight": 239,
+          "read_body_state": 6,
+          "remove_all_shapes": 4992,
+          "reserve_shapes": 243,
+          "write_pose_velocity_wake": 102
+        }
+      },
+      {
+        "shapes": 256,
+        "variant": "reverse_full_replace_wake",
+        "install_usec": 10776,
+        "transition8_usec": 21224,
+        "stages": {
+          "add_all_shapes": 4787,
+          "free_old_shapes": 98,
+          "mass_and_shape_readback": 195,
+          "preflight": 248,
+          "read_body_state": 6,
+          "remove_all_shapes": 5150,
+          "reserve_shapes": 226,
+          "write_pose_velocity_wake": 102
+        }
+      },
+      {
+        "shapes": 512,
+        "variant": "full_replace_wake",
+        "install_usec": 107271,
+        "transition8_usec": 128569
+      },
+      {
+        "shapes": 512,
+        "variant": "staged_full_replace_wake",
+        "install_usec": 71623,
+        "transition8_usec": 91010,
+        "stages": {
+          "add_all_shapes": 35397,
+          "free_old_shapes": 277,
+          "mass_and_shape_readback": 513,
+          "preflight": 415,
+          "read_body_state": 6,
+          "remove_all_shapes": 34602,
+          "reserve_shapes": 418,
+          "write_pose_velocity_wake": 398
+        }
+      },
+      {
+        "shapes": 512,
+        "variant": "reverse_full_replace_wake",
+        "install_usec": 75992,
+        "transition8_usec": 95664,
+        "stages": {
+          "add_all_shapes": 36719,
+          "free_old_shapes": 362,
+          "mass_and_shape_readback": 607,
+          "preflight": 455,
+          "read_body_state": 5,
+          "remove_all_shapes": 36410,
+          "reserve_shapes": 405,
+          "write_pose_velocity_wake": 494
+        }
+      }
+    ]
+  },
+  "negative_import": {
+    "test": "physics-stages-smoke",
+    "import_exit_code": -9,
+    "runtime_cases_passed": 2,
+    "overall_passed": false,
+    "interpretation": "Unexplained process kill; not a source or correctness failure attribution."
+  }
+}

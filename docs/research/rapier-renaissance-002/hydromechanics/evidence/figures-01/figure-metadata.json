@@ -1,0 +1,13 @@
+{
+  "artifacts": {
+    "cover-force-and-trajectories.png": "45a5f6204ba46ca30d9f58ec46ab427b6e0f4d5eb1207601b1c93c07aa64cc04",
+    "cover-force-and-trajectories.svg": "2dbef9da8d415ea2f9b14110a2a3efd51b4ae96487d1726a45476e9f8c6a1315"
+  },
+  "display_stride": 2,
+  "matplotlib": "3.10.8",
+  "model_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+  "plotter_sha256": "152c547acbb91df163eb85918fe53c5f708c3aa7dd27f06d0a037a03d7eb7762",
+  "raw_uncompressed_sha256": "78ad35465e8d8d26db2282e8985ff805037a7d577937dc529f940447f7d76c7c",
+  "schema": "rr002.hydro-scientific-figure.v1",
+  "source_donor": "59913b22bfd2bd653718c95fc203d3cb18967d03"
+}

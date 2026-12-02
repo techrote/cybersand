@@ -1,0 +1,175 @@
+{
+  "schema": "rr002-application-evidence-audit-v1",
+  "observed_at_utc": "2026-11-30T15:35:40.579108+00:00",
+  "runs": [
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-00-app-empty-512/result.json.gz",
+      "fixture_id": "app-empty-512",
+      "original_sha256": "8e9d9a3d2b1ec0e097e4d114f26089298386fcebc4f4c348a6e2bc8de5ef90c5",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-00-app-empty-512/metadata.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true
+      },
+      "passed": true,
+      "response_association_scope": "not present in this apparatus revision; no inferred association",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-01-app-rest-16-512/result.json.gz",
+      "fixture_id": "app-rest-16-512",
+      "original_sha256": "95109212fdc2f3933fd8d25e3349d8047212371670ea538cdb1e240a75e3a3ee",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-01-app-rest-16-512/metadata.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true,
+        "step_consecutive": true,
+        "manual_steps_consecutive": true,
+        "native_tick_consecutive": true,
+        "observed_body_state_finite": true,
+        "manual_after_step_exactly_one": true,
+        "physical_tick_after_exactly_one": true,
+        "acknowledged_native_step_exactly_one": true,
+        "native_step_serial_exactly_one": true
+      },
+      "passed": true,
+      "response_association_scope": "not present in this apparatus revision; no inferred association",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-02-app-actor-runner-512/result.json.gz",
+      "fixture_id": "app-actor-runner-512",
+      "original_sha256": "149b54908f9e864a5f4d347d14d5f052640d679cc0a8f1fa2c70a081b8f0917f",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-02-app-actor-runner-512/metadata.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true,
+        "step_consecutive": true,
+        "manual_steps_consecutive": true,
+        "native_tick_consecutive": true,
+        "observed_body_state_finite": true,
+        "manual_after_step_exactly_one": true,
+        "physical_tick_after_exactly_one": true,
+        "acknowledged_native_step_exactly_one": true,
+        "native_step_serial_exactly_one": true
+      },
+      "passed": true,
+      "response_association_scope": "not present in this apparatus revision; no inferred association",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-03-app-water-4-512/result.json.gz",
+      "fixture_id": "app-water-4-512",
+      "original_sha256": "a88400012d64a45859691357010404694554a0fbf6168a72c260db30c26cf453",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-03-app-water-4-512/metadata.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true,
+        "step_consecutive": true,
+        "manual_steps_consecutive": true,
+        "native_tick_consecutive": true,
+        "observed_body_state_finite": true,
+        "manual_after_step_exactly_one": true,
+        "physical_tick_after_exactly_one": true,
+        "acknowledged_native_step_exactly_one": true,
+        "native_step_serial_exactly_one": true
+      },
+      "passed": true,
+      "response_association_scope": "not present in this apparatus revision; no inferred association",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-04-app-mixed-workshop-1024/result.json.gz",
+      "fixture_id": "app-mixed-workshop-1024",
+      "original_sha256": "b08c6191611ba4fff09be3c44acca21a540c153cb7580ee189170b6e66c095c3",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-hosted-linux-01/case-04-app-mixed-workshop-1024/metadata.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true,
+        "step_consecutive": true,
+        "manual_steps_consecutive": true,
+        "native_tick_consecutive": true,
+        "observed_body_state_finite": true,
+        "manual_after_step_exactly_one": true,
+        "physical_tick_after_exactly_one": true,
+        "acknowledged_native_step_exactly_one": true,
+        "native_step_serial_exactly_one": true
+      },
+      "passed": true,
+      "response_association_scope": "not present in this apparatus revision; no inferred association",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-hosted-windows-01/20261130T145516Z-7ca8e0fa/result.json.gz",
+      "fixture_id": "app-actor-runner-512",
+      "original_sha256": "07c4486de1847d1b1f310f80364f26a6f07a61a6b6fffc3db70ee4f8cb4a909b",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-hosted-windows-01/20261130T145516Z-7ca8e0fa/launch.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true,
+        "step_consecutive": true,
+        "manual_steps_consecutive": true,
+        "native_tick_consecutive": true,
+        "observed_body_state_finite": true,
+        "manual_after_step_exactly_one": true,
+        "physical_tick_after_exactly_one": true,
+        "acknowledged_native_step_exactly_one": true,
+        "native_step_serial_exactly_one": true
+      },
+      "passed": true,
+      "response_association_scope": "not present in this apparatus revision; no inferred association",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-hosted-windows-01/20261130T145540Z-c24855e1/result.json.gz",
+      "fixture_id": "app-water-4-512",
+      "original_sha256": "023a71c8aeb7567af6574f45bb548ef163a62b17d6c645a6246448e316e89a6d",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-hosted-windows-01/20261130T145540Z-c24855e1/launch.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true,
+        "step_consecutive": true,
+        "manual_steps_consecutive": true,
+        "native_tick_consecutive": true,
+        "observed_body_state_finite": true,
+        "manual_after_step_exactly_one": true,
+        "physical_tick_after_exactly_one": true,
+        "acknowledged_native_step_exactly_one": true,
+        "native_step_serial_exactly_one": true
+      },
+      "passed": true,
+      "response_association_scope": "not present in this apparatus revision; no inferred association",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-hosted-windows-01/20261130T145602Z-f377d322/result.json.gz",
+      "fixture_id": "app-mixed-workshop-1024",
+      "original_sha256": "04facc671668568dbbde1ba2bb7b9c6cd0ec3c610746060f3645b262474e8633",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-hosted-windows-01/20261130T145602Z-f377d322/launch.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true,
+        "step_consecutive": true,
+        "manual_steps_consecutive": true,
+        "native_tick_consecutive": true,
+        "observed_body_state_finite": true,
+        "manual_after_step_exactly_one": true,
+        "physical_tick_after_exactly_one": true,
+        "acknowledged_native_step_exactly_one": true,
+        "native_step_serial_exactly_one": true
+      },
+      "passed": true,
+      "response_association_scope": "not present in this apparatus revision; no inferred association",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    }
+  ],
+  "passed": true
+}

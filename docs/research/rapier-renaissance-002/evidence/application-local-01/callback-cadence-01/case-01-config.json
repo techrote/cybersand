@@ -1,0 +1,16 @@
+{
+  "fixture_id": "app-mixed-workshop-1024",
+  "family": "mixed_workshop",
+  "extent": 1024,
+  "actors": 6,
+  "native_workers": 2,
+  "warmup_steps": 180,
+  "measurement_steps": 600,
+  "max_fps": 240,
+  "detailed": true,
+  "lifecycle": true,
+  "body_trace_limit": 24,
+  "physics_callback_hz": 120,
+  "campaign_case": 1,
+  "variant_label": "callback-hz120-rep1"
+}

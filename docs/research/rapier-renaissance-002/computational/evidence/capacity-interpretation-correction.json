@@ -1,0 +1,43 @@
+{
+  "schema": "rr002-interpretation-correction-v1",
+  "subject": "Workbench packing capacity",
+  "reported_by": "principal investigator",
+  "incorrect_claim": "A hard current 128-proxy admission ceiling makes 128 bodies x 8 proxies exceed supported admission",
+  "correct_source_contract": {
+    "default_logical_actors": 8,
+    "default_bodies": 64,
+    "default_proxies": 64,
+    "maximum_logical_actors": 4096,
+    "maximum_bodies": 4096,
+    "maximum_proxies": 4096,
+    "native_transient_identity_ceiling": 4096
+  },
+  "scope": "Packing scaffold did not exercise full authored admission. Beyond-default counts are not forbidden by the hard ceiling. No measured practical application capacity is inferred.",
+  "sources": [
+    {
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "path": "godot/scripts/workbench_sandbox_capacity.gd",
+      "sha256": "bba4245b878709054fcc4af9dca29d2da43cfbf7cde6efd956f7a914ad25f7ea"
+    },
+    {
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "path": "godot/scripts/workbench_physics_bridge.gd",
+      "sha256": "005cb66e6cea4337420e22453984c78ff32d75aa74ccf7722ae84e2fb0da04d8"
+    },
+    {
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "path": "native/include/cybersand/world.hpp",
+      "sha256": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d"
+    }
+  ],
+  "old_analysis_sha256": "1713870a8c4ade266aae8c062fbe2b41c169ca6462f09afe2b496d793478289a",
+  "revised_analysis_sha256": "58c2c037b6694fbc10b117b224be3065c027796c1d36f4a6ef0e774c05ccf1dd",
+  "all_measurement_and_equality_fields_unchanged": true,
+  "permitted_metadata_changes": [
+    "input",
+    "input_sha256",
+    "apparatus_sha256",
+    "limitations"
+  ],
+  "raw_archives_modified": false
+}

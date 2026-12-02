@@ -1,0 +1,3859 @@
+{
+  "schema": "rr002-constraint-energy-analysis-v1",
+  "input": "energy-pgs-principal-01.json.gz",
+  "input_sha256": "6ba8759bb636282dc4b854800d4b50fa0a75356517d0486b6c0a5290556d022e",
+  "apparatus_sha256": "3e2821034d94166cfe1c744e76fb3a9546c6a22a5454887ef420b311ae5ba7dc",
+  "method": "Fresh-process run summaries; equal physical duration, no acceptance thresholds. Energy observer is separately timed.",
+  "limitations": [
+    "Pinned hosted platform; not owner or whole-application capacity",
+    "Idealized collision-free pins without motors or fluid",
+    "Changing numerical settings can change trajectories; final pose differences are not a failure oracle",
+    "Step cost is inclusive wrapper/engine wall time, not pure solver CPU"
+  ],
+  "runs": [
+    {
+      "case": "chain32-hz60-iterations8-pgs1-tip1",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 8.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "8688475d19c3896d83bc65d0f5e5c560c1fbff796d4d34183f4ed9a459ae7fa2",
+      "final_energy": -179715.423924607,
+      "minimum_energy": -185155.230150698,
+      "maximum_energy": -13.3484670834686,
+      "energy_after_warmup": -10028.2527908384,
+      "measured_energy_change": -169687.1711337686,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.2812553584557276,
+      "maximum_absolute_energy_over_chain_drop": 0.28976867699365544,
+      "anchor_max_measured": 0.349669486284256,
+      "anchor_max_entire_run": 0.349669486284256,
+      "anchor_rms_max_measured": 0.117855180298074,
+      "step_median_usec": 126.0,
+      "step_mean_usec": 142.45666666666668,
+      "step_total_ms_per_simulated_second": 8.547399999999982,
+      "step_median_scaled_ms_per_simulated_second": 7.5599999999999845,
+      "bridge_total_ms_per_simulated_second": 12.605799999999974,
+      "energy_observer_total_ms_per_simulated_second": 3.4123999999999928,
+      "full_measured_loop_ms_per_simulated_second": 16.902199999999965,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs4-tip16",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 4,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 16.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "8388809b6a7e6184f9017c297aee97cb98bbb22d05957c232a6eecd7361e14b1",
+      "final_energy": -127524.690406154,
+      "minimum_energy": -490686.855768709,
+      "maximum_energy": -39.3700719190302,
+      "energy_after_warmup": -13699.1927043016,
+      "measured_energy_change": -113825.4977018524,
+      "chain_vertical_potential_drop": 1228656.0,
+      "final_energy_over_chain_drop": -0.10379202185652778,
+      "maximum_absolute_energy_over_chain_drop": 0.39936878651852836,
+      "anchor_max_measured": 0.909574866294861,
+      "anchor_max_entire_run": 0.909574866294861,
+      "anchor_rms_max_measured": 0.482545024118523,
+      "step_median_usec": 141.0,
+      "step_mean_usec": 198.38,
+      "step_total_ms_per_simulated_second": 11.902799999999974,
+      "step_median_scaled_ms_per_simulated_second": 8.459999999999981,
+      "bridge_total_ms_per_simulated_second": 16.046599999999966,
+      "energy_observer_total_ms_per_simulated_second": 3.710199999999992,
+      "full_measured_loop_ms_per_simulated_second": 20.671199999999956,
+      "mass_properties_sha256": "2222f7e05af63fde0ff147f1c31717d2c7c6770b0ec9c00e9c831d7539bf288d",
+      "mass_property_groups": [
+        {
+          "body_count": 31,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        },
+        {
+          "body_count": 1,
+          "properties": {
+            "inertia": 170.66667175293,
+            "inverse_inertia": 0.005859375,
+            "inverse_mass": 0.0625,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 16.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs2-tip1",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 2,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "d526040881b75be71071a4e4a81041d41894c810dc48428b76ad3d6ab5a0bd10",
+      "final_energy": -188061.065359345,
+      "minimum_energy": -207588.656623923,
+      "maximum_energy": -26.6951667156555,
+      "energy_after_warmup": -15810.8734312777,
+      "measured_energy_change": -172250.1919280673,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.294316320737156,
+      "maximum_absolute_energy_over_chain_drop": 0.32487707930176246,
+      "anchor_max_measured": 0.451916098594666,
+      "anchor_max_entire_run": 0.451916098594666,
+      "anchor_rms_max_measured": 0.216969491700172,
+      "step_median_usec": 109.0,
+      "step_mean_usec": 118.51666666666667,
+      "step_total_ms_per_simulated_second": 7.110999999999985,
+      "step_median_scaled_ms_per_simulated_second": 6.539999999999987,
+      "bridge_total_ms_per_simulated_second": 11.072199999999977,
+      "energy_observer_total_ms_per_simulated_second": 3.455999999999993,
+      "full_measured_loop_ms_per_simulated_second": 15.327399999999967,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "freefall32-hz60-iterations4-pgs4-tip1",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 4,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": false,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 0,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "f4566559ee4372501c621bf56cd6e1a293eabd30f8b8a309ca9f02549410aea9",
+      "final_energy": -10832.0,
+      "minimum_energy": -10832.0,
+      "maximum_energy": -27.0400009155273,
+      "energy_after_warmup": -3256.625,
+      "measured_energy_change": -7575.375,
+      "chain_vertical_potential_drop": null,
+      "final_energy_over_chain_drop": null,
+      "maximum_absolute_energy_over_chain_drop": null,
+      "anchor_max_measured": 0.0,
+      "anchor_max_entire_run": 0.0,
+      "anchor_rms_max_measured": 0.0,
+      "step_median_usec": 131.0,
+      "step_mean_usec": 138.46,
+      "step_total_ms_per_simulated_second": 8.307599999999983,
+      "step_median_scaled_ms_per_simulated_second": 7.8599999999999834,
+      "bridge_total_ms_per_simulated_second": 12.032399999999974,
+      "energy_observer_total_ms_per_simulated_second": 3.4361999999999924,
+      "full_measured_loop_ms_per_simulated_second": 15.947399999999966,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ],
+      "freefall": {
+        "continuous_y": 3822.0000000000155,
+        "continuous_vy": 1092.0000000000023,
+        "y_error_min": 2.2980957031045364,
+        "y_error_max": 2.2980957031045364,
+        "vy_error_max_abs": 0.018310546877728484,
+        "omega_max_abs": 0.0,
+        "x_error_max_abs": 0.0,
+        "hypothetical_semiimplicit_y_excess": {
+          "1": 9.100000000000037,
+          "2": 4.5500000000000185,
+          "4": 2.2750000000000092,
+          "8": 1.1375000000000046
+        },
+        "model_scope": "Analytical fixed-substep semi-implicit Euler comparison, not an observation of internal solver substeps"
+      }
+    },
+    {
+      "case": "chain32-hz60-iterations8-pgs1-tip16",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 8.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 16.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "4f2992a4d7f167a58b67c49f01d166d351ec0b7b44c6031ebc6ba5939dd351bc",
+      "final_energy": -111492.055757153,
+      "minimum_energy": -494619.648174542,
+      "maximum_energy": -19.6859690861847,
+      "energy_after_warmup": -12615.5288659851,
+      "measured_energy_change": -98876.52689116789,
+      "chain_vertical_potential_drop": 1228656.0,
+      "final_energy_over_chain_drop": -0.09074310120746001,
+      "maximum_absolute_energy_over_chain_drop": 0.4025696762759812,
+      "anchor_max_measured": 0.942746520042419,
+      "anchor_max_entire_run": 0.942746520042419,
+      "anchor_rms_max_measured": 0.491886457571109,
+      "step_median_usec": 180.0,
+      "step_mean_usec": 175.99333333333334,
+      "step_total_ms_per_simulated_second": 10.559599999999977,
+      "step_median_scaled_ms_per_simulated_second": 10.799999999999978,
+      "bridge_total_ms_per_simulated_second": 14.839599999999967,
+      "energy_observer_total_ms_per_simulated_second": 4.110599999999991,
+      "full_measured_loop_ms_per_simulated_second": 19.823999999999955,
+      "mass_properties_sha256": "2222f7e05af63fde0ff147f1c31717d2c7c6770b0ec9c00e9c831d7539bf288d",
+      "mass_property_groups": [
+        {
+          "body_count": 31,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        },
+        {
+          "body_count": 1,
+          "properties": {
+            "inertia": 170.66667175293,
+            "inverse_inertia": 0.005859375,
+            "inverse_mass": 0.0625,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 16.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs4-tip1",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 4,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "13b67ed8ad07a1a58e0204984c5be514cd33f1775715fcaafc7e61462fd5ec88",
+      "final_energy": -189375.36055587,
+      "minimum_energy": -197089.186964305,
+      "maximum_energy": -26.6950714898767,
+      "energy_after_warmup": -11442.001261218,
+      "measured_energy_change": -177933.359294652,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.29637319798532336,
+      "maximum_absolute_energy_over_chain_drop": 0.3084453672192774,
+      "anchor_max_measured": 0.332048654556274,
+      "anchor_max_entire_run": 0.332048654556274,
+      "anchor_rms_max_measured": 0.125401564606088,
+      "step_median_usec": 119.0,
+      "step_mean_usec": 132.80666666666667,
+      "step_total_ms_per_simulated_second": 7.968399999999983,
+      "step_median_scaled_ms_per_simulated_second": 7.1399999999999855,
+      "bridge_total_ms_per_simulated_second": 12.311399999999974,
+      "energy_observer_total_ms_per_simulated_second": 3.6437999999999926,
+      "full_measured_loop_ms_per_simulated_second": 16.785599999999967,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs1-tip16",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 16.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "f416991c237fcf7d7569703c757e7236879d1fc2d9419f4b921f1205ae7d4925",
+      "final_energy": -191432.886107631,
+      "minimum_energy": -586830.30152283,
+      "maximum_energy": -39.3736506028038,
+      "energy_after_warmup": -129063.313131457,
+      "measured_energy_change": -62369.57297617399,
+      "chain_vertical_potential_drop": 1228656.0,
+      "final_energy_over_chain_drop": -0.15580674013526244,
+      "maximum_absolute_energy_over_chain_drop": 0.4776196930001807,
+      "anchor_max_measured": 2.06749582290649,
+      "anchor_max_entire_run": 2.06749582290649,
+      "anchor_rms_max_measured": 1.00670437595846,
+      "step_median_usec": 106.5,
+      "step_mean_usec": 115.31,
+      "step_total_ms_per_simulated_second": 6.9185999999999845,
+      "step_median_scaled_ms_per_simulated_second": 6.389999999999986,
+      "bridge_total_ms_per_simulated_second": 11.006799999999977,
+      "energy_observer_total_ms_per_simulated_second": 3.524599999999993,
+      "full_measured_loop_ms_per_simulated_second": 15.327999999999967,
+      "mass_properties_sha256": "2222f7e05af63fde0ff147f1c31717d2c7c6770b0ec9c00e9c831d7539bf288d",
+      "mass_property_groups": [
+        {
+          "body_count": 31,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        },
+        {
+          "body_count": 1,
+          "properties": {
+            "inertia": 170.66667175293,
+            "inverse_inertia": 0.005859375,
+            "inverse_mass": 0.0625,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 16.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs1-tip1",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "ed27cae32aef5c1795415cc1a519a234d6072b005a3fef25e7ec0e2241590301",
+      "final_energy": -187270.732455739,
+      "minimum_energy": -236816.235195789,
+      "maximum_energy": -26.6986501736503,
+      "energy_after_warmup": -44868.0097602208,
+      "measured_energy_change": -142402.7226955182,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.2930794465766148,
+      "maximum_absolute_energy_over_chain_drop": 0.37061835686440336,
+      "anchor_max_measured": 0.976588308811188,
+      "anchor_max_entire_run": 0.976588308811188,
+      "anchor_rms_max_measured": 0.395863488576251,
+      "step_median_usec": 161.0,
+      "step_mean_usec": 166.56,
+      "step_total_ms_per_simulated_second": 9.99359999999998,
+      "step_median_scaled_ms_per_simulated_second": 9.65999999999998,
+      "bridge_total_ms_per_simulated_second": 14.13899999999997,
+      "energy_observer_total_ms_per_simulated_second": 3.3745999999999925,
+      "full_measured_loop_ms_per_simulated_second": 18.351599999999962,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs2-tip1",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 2,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "d526040881b75be71071a4e4a81041d41894c810dc48428b76ad3d6ab5a0bd10",
+      "final_energy": -188061.065359345,
+      "minimum_energy": -207588.656623923,
+      "maximum_energy": -26.6951667156555,
+      "energy_after_warmup": -15810.8734312777,
+      "measured_energy_change": -172250.1919280673,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.294316320737156,
+      "maximum_absolute_energy_over_chain_drop": 0.32487707930176246,
+      "anchor_max_measured": 0.451916098594666,
+      "anchor_max_entire_run": 0.451916098594666,
+      "anchor_rms_max_measured": 0.216969491700172,
+      "step_median_usec": 129.0,
+      "step_mean_usec": 130.29333333333332,
+      "step_total_ms_per_simulated_second": 7.817599999999983,
+      "step_median_scaled_ms_per_simulated_second": 7.739999999999983,
+      "bridge_total_ms_per_simulated_second": 11.595399999999977,
+      "energy_observer_total_ms_per_simulated_second": 3.447399999999993,
+      "full_measured_loop_ms_per_simulated_second": 15.800799999999967,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations8-pgs1-tip1",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 8.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "8688475d19c3896d83bc65d0f5e5c560c1fbff796d4d34183f4ed9a459ae7fa2",
+      "final_energy": -179715.423924607,
+      "minimum_energy": -185155.230150698,
+      "maximum_energy": -13.3484670834686,
+      "energy_after_warmup": -10028.2527908384,
+      "measured_energy_change": -169687.1711337686,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.2812553584557276,
+      "maximum_absolute_energy_over_chain_drop": 0.28976867699365544,
+      "anchor_max_measured": 0.349669486284256,
+      "anchor_max_entire_run": 0.349669486284256,
+      "anchor_rms_max_measured": 0.117855180298074,
+      "step_median_usec": 173.0,
+      "step_mean_usec": 174.5,
+      "step_total_ms_per_simulated_second": 10.469999999999978,
+      "step_median_scaled_ms_per_simulated_second": 10.379999999999978,
+      "bridge_total_ms_per_simulated_second": 16.374199999999963,
+      "energy_observer_total_ms_per_simulated_second": 4.79319999999999,
+      "full_measured_loop_ms_per_simulated_second": 22.217999999999954,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations8-pgs1-tip16",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 8.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 16.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "4f2992a4d7f167a58b67c49f01d166d351ec0b7b44c6031ebc6ba5939dd351bc",
+      "final_energy": -111492.055757153,
+      "minimum_energy": -494619.648174542,
+      "maximum_energy": -19.6859690861847,
+      "energy_after_warmup": -12615.5288659851,
+      "measured_energy_change": -98876.52689116789,
+      "chain_vertical_potential_drop": 1228656.0,
+      "final_energy_over_chain_drop": -0.09074310120746001,
+      "maximum_absolute_energy_over_chain_drop": 0.4025696762759812,
+      "anchor_max_measured": 0.942746520042419,
+      "anchor_max_entire_run": 0.942746520042419,
+      "anchor_rms_max_measured": 0.491886457571109,
+      "step_median_usec": 167.0,
+      "step_mean_usec": 164.18666666666667,
+      "step_total_ms_per_simulated_second": 9.851199999999979,
+      "step_median_scaled_ms_per_simulated_second": 10.01999999999998,
+      "bridge_total_ms_per_simulated_second": 14.934999999999967,
+      "energy_observer_total_ms_per_simulated_second": 4.168199999999991,
+      "full_measured_loop_ms_per_simulated_second": 20.104999999999958,
+      "mass_properties_sha256": "2222f7e05af63fde0ff147f1c31717d2c7c6770b0ec9c00e9c831d7539bf288d",
+      "mass_property_groups": [
+        {
+          "body_count": 31,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        },
+        {
+          "body_count": 1,
+          "properties": {
+            "inertia": 170.66667175293,
+            "inverse_inertia": 0.005859375,
+            "inverse_mass": 0.0625,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 16.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs4-tip16",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 4,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 16.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "8388809b6a7e6184f9017c297aee97cb98bbb22d05957c232a6eecd7361e14b1",
+      "final_energy": -127524.690406154,
+      "minimum_energy": -490686.855768709,
+      "maximum_energy": -39.3700719190302,
+      "energy_after_warmup": -13699.1927043016,
+      "measured_energy_change": -113825.4977018524,
+      "chain_vertical_potential_drop": 1228656.0,
+      "final_energy_over_chain_drop": -0.10379202185652778,
+      "maximum_absolute_energy_over_chain_drop": 0.39936878651852836,
+      "anchor_max_measured": 0.909574866294861,
+      "anchor_max_entire_run": 0.909574866294861,
+      "anchor_rms_max_measured": 0.482545024118523,
+      "step_median_usec": 110.0,
+      "step_mean_usec": 116.50666666666666,
+      "step_total_ms_per_simulated_second": 6.990399999999985,
+      "step_median_scaled_ms_per_simulated_second": 6.599999999999986,
+      "bridge_total_ms_per_simulated_second": 10.669999999999977,
+      "energy_observer_total_ms_per_simulated_second": 3.1693999999999933,
+      "full_measured_loop_ms_per_simulated_second": 14.547599999999969,
+      "mass_properties_sha256": "2222f7e05af63fde0ff147f1c31717d2c7c6770b0ec9c00e9c831d7539bf288d",
+      "mass_property_groups": [
+        {
+          "body_count": 31,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        },
+        {
+          "body_count": 1,
+          "properties": {
+            "inertia": 170.66667175293,
+            "inverse_inertia": 0.005859375,
+            "inverse_mass": 0.0625,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 16.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs1-tip16",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 16.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "f416991c237fcf7d7569703c757e7236879d1fc2d9419f4b921f1205ae7d4925",
+      "final_energy": -191432.886107631,
+      "minimum_energy": -586830.30152283,
+      "maximum_energy": -39.3736506028038,
+      "energy_after_warmup": -129063.313131457,
+      "measured_energy_change": -62369.57297617399,
+      "chain_vertical_potential_drop": 1228656.0,
+      "final_energy_over_chain_drop": -0.15580674013526244,
+      "maximum_absolute_energy_over_chain_drop": 0.4776196930001807,
+      "anchor_max_measured": 2.06749582290649,
+      "anchor_max_entire_run": 2.06749582290649,
+      "anchor_rms_max_measured": 1.00670437595846,
+      "step_median_usec": 159.5,
+      "step_mean_usec": 165.12333333333333,
+      "step_total_ms_per_simulated_second": 9.90739999999998,
+      "step_median_scaled_ms_per_simulated_second": 9.56999999999998,
+      "bridge_total_ms_per_simulated_second": 13.889599999999971,
+      "energy_observer_total_ms_per_simulated_second": 3.627399999999992,
+      "full_measured_loop_ms_per_simulated_second": 18.281599999999962,
+      "mass_properties_sha256": "2222f7e05af63fde0ff147f1c31717d2c7c6770b0ec9c00e9c831d7539bf288d",
+      "mass_property_groups": [
+        {
+          "body_count": 31,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        },
+        {
+          "body_count": 1,
+          "properties": {
+            "inertia": 170.66667175293,
+            "inverse_inertia": 0.005859375,
+            "inverse_mass": 0.0625,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 16.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs4-tip1",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 4,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "13b67ed8ad07a1a58e0204984c5be514cd33f1775715fcaafc7e61462fd5ec88",
+      "final_energy": -189375.36055587,
+      "minimum_energy": -197089.186964305,
+      "maximum_energy": -26.6950714898767,
+      "energy_after_warmup": -11442.001261218,
+      "measured_energy_change": -177933.359294652,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.29637319798532336,
+      "maximum_absolute_energy_over_chain_drop": 0.3084453672192774,
+      "anchor_max_measured": 0.332048654556274,
+      "anchor_max_entire_run": 0.332048654556274,
+      "anchor_rms_max_measured": 0.125401564606088,
+      "step_median_usec": 123.5,
+      "step_mean_usec": 131.33333333333334,
+      "step_total_ms_per_simulated_second": 7.879999999999984,
+      "step_median_scaled_ms_per_simulated_second": 7.409999999999984,
+      "bridge_total_ms_per_simulated_second": 11.802599999999975,
+      "energy_observer_total_ms_per_simulated_second": 3.387599999999993,
+      "full_measured_loop_ms_per_simulated_second": 16.013399999999965,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "freefall32-hz60-iterations4-pgs4-tip1",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 4,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": false,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 0,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "f4566559ee4372501c621bf56cd6e1a293eabd30f8b8a309ca9f02549410aea9",
+      "final_energy": -10832.0,
+      "minimum_energy": -10832.0,
+      "maximum_energy": -27.0400009155273,
+      "energy_after_warmup": -3256.625,
+      "measured_energy_change": -7575.375,
+      "chain_vertical_potential_drop": null,
+      "final_energy_over_chain_drop": null,
+      "maximum_absolute_energy_over_chain_drop": null,
+      "anchor_max_measured": 0.0,
+      "anchor_max_entire_run": 0.0,
+      "anchor_rms_max_measured": 0.0,
+      "step_median_usec": 101.0,
+      "step_mean_usec": 132.53666666666666,
+      "step_total_ms_per_simulated_second": 7.9521999999999835,
+      "step_median_scaled_ms_per_simulated_second": 6.059999999999987,
+      "bridge_total_ms_per_simulated_second": 13.36159999999997,
+      "energy_observer_total_ms_per_simulated_second": 4.131399999999991,
+      "full_measured_loop_ms_per_simulated_second": 18.38879999999996,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ],
+      "freefall": {
+        "continuous_y": 3822.0000000000155,
+        "continuous_vy": 1092.0000000000023,
+        "y_error_min": 2.2980957031045364,
+        "y_error_max": 2.2980957031045364,
+        "vy_error_max_abs": 0.018310546877728484,
+        "omega_max_abs": 0.0,
+        "x_error_max_abs": 0.0,
+        "hypothetical_semiimplicit_y_excess": {
+          "1": 9.100000000000037,
+          "2": 4.5500000000000185,
+          "4": 2.2750000000000092,
+          "8": 1.1375000000000046
+        },
+        "model_scope": "Analytical fixed-substep semi-implicit Euler comparison, not an observation of internal solver substeps"
+      }
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs1-tip1",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "ed27cae32aef5c1795415cc1a519a234d6072b005a3fef25e7ec0e2241590301",
+      "final_energy": -187270.732455739,
+      "minimum_energy": -236816.235195789,
+      "maximum_energy": -26.6986501736503,
+      "energy_after_warmup": -44868.0097602208,
+      "measured_energy_change": -142402.7226955182,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.2930794465766148,
+      "maximum_absolute_energy_over_chain_drop": 0.37061835686440336,
+      "anchor_max_measured": 0.976588308811188,
+      "anchor_max_entire_run": 0.976588308811188,
+      "anchor_rms_max_measured": 0.395863488576251,
+      "step_median_usec": 132.0,
+      "step_mean_usec": 132.39666666666668,
+      "step_total_ms_per_simulated_second": 7.943799999999983,
+      "step_median_scaled_ms_per_simulated_second": 7.919999999999984,
+      "bridge_total_ms_per_simulated_second": 13.215599999999972,
+      "energy_observer_total_ms_per_simulated_second": 4.151399999999992,
+      "full_measured_loop_ms_per_simulated_second": 18.33359999999996,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs1-tip16",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 16.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "f416991c237fcf7d7569703c757e7236879d1fc2d9419f4b921f1205ae7d4925",
+      "final_energy": -191432.886107631,
+      "minimum_energy": -586830.30152283,
+      "maximum_energy": -39.3736506028038,
+      "energy_after_warmup": -129063.313131457,
+      "measured_energy_change": -62369.57297617399,
+      "chain_vertical_potential_drop": 1228656.0,
+      "final_energy_over_chain_drop": -0.15580674013526244,
+      "maximum_absolute_energy_over_chain_drop": 0.4776196930001807,
+      "anchor_max_measured": 2.06749582290649,
+      "anchor_max_entire_run": 2.06749582290649,
+      "anchor_rms_max_measured": 1.00670437595846,
+      "step_median_usec": 102.0,
+      "step_mean_usec": 115.72666666666667,
+      "step_total_ms_per_simulated_second": 6.943599999999985,
+      "step_median_scaled_ms_per_simulated_second": 6.119999999999988,
+      "bridge_total_ms_per_simulated_second": 10.888799999999977,
+      "energy_observer_total_ms_per_simulated_second": 3.5291999999999923,
+      "full_measured_loop_ms_per_simulated_second": 15.250999999999967,
+      "mass_properties_sha256": "2222f7e05af63fde0ff147f1c31717d2c7c6770b0ec9c00e9c831d7539bf288d",
+      "mass_property_groups": [
+        {
+          "body_count": 31,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        },
+        {
+          "body_count": 1,
+          "properties": {
+            "inertia": 170.66667175293,
+            "inverse_inertia": 0.005859375,
+            "inverse_mass": 0.0625,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 16.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations8-pgs1-tip1",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 8.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "8688475d19c3896d83bc65d0f5e5c560c1fbff796d4d34183f4ed9a459ae7fa2",
+      "final_energy": -179715.423924607,
+      "minimum_energy": -185155.230150698,
+      "maximum_energy": -13.3484670834686,
+      "energy_after_warmup": -10028.2527908384,
+      "measured_energy_change": -169687.1711337686,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.2812553584557276,
+      "maximum_absolute_energy_over_chain_drop": 0.28976867699365544,
+      "anchor_max_measured": 0.349669486284256,
+      "anchor_max_entire_run": 0.349669486284256,
+      "anchor_rms_max_measured": 0.117855180298074,
+      "step_median_usec": 165.0,
+      "step_mean_usec": 156.67666666666668,
+      "step_total_ms_per_simulated_second": 9.400599999999981,
+      "step_median_scaled_ms_per_simulated_second": 9.89999999999998,
+      "bridge_total_ms_per_simulated_second": 13.506999999999971,
+      "energy_observer_total_ms_per_simulated_second": 3.4551999999999925,
+      "full_measured_loop_ms_per_simulated_second": 17.80619999999996,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs2-tip1",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 2,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "d526040881b75be71071a4e4a81041d41894c810dc48428b76ad3d6ab5a0bd10",
+      "final_energy": -188061.065359345,
+      "minimum_energy": -207588.656623923,
+      "maximum_energy": -26.6951667156555,
+      "energy_after_warmup": -15810.8734312777,
+      "measured_energy_change": -172250.1919280673,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.294316320737156,
+      "maximum_absolute_energy_over_chain_drop": 0.32487707930176246,
+      "anchor_max_measured": 0.451916098594666,
+      "anchor_max_entire_run": 0.451916098594666,
+      "anchor_rms_max_measured": 0.216969491700172,
+      "step_median_usec": 130.0,
+      "step_mean_usec": 128.25,
+      "step_total_ms_per_simulated_second": 7.694999999999983,
+      "step_median_scaled_ms_per_simulated_second": 7.799999999999984,
+      "bridge_total_ms_per_simulated_second": 11.275399999999976,
+      "energy_observer_total_ms_per_simulated_second": 3.2723999999999926,
+      "full_measured_loop_ms_per_simulated_second": 15.234599999999968,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs1-tip1",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "ed27cae32aef5c1795415cc1a519a234d6072b005a3fef25e7ec0e2241590301",
+      "final_energy": -187270.732455739,
+      "minimum_energy": -236816.235195789,
+      "maximum_energy": -26.6986501736503,
+      "energy_after_warmup": -44868.0097602208,
+      "measured_energy_change": -142402.7226955182,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.2930794465766148,
+      "maximum_absolute_energy_over_chain_drop": 0.37061835686440336,
+      "anchor_max_measured": 0.976588308811188,
+      "anchor_max_entire_run": 0.976588308811188,
+      "anchor_rms_max_measured": 0.395863488576251,
+      "step_median_usec": 118.5,
+      "step_mean_usec": 133.59333333333333,
+      "step_total_ms_per_simulated_second": 8.015599999999983,
+      "step_median_scaled_ms_per_simulated_second": 7.109999999999985,
+      "bridge_total_ms_per_simulated_second": 12.428399999999975,
+      "energy_observer_total_ms_per_simulated_second": 3.680999999999992,
+      "full_measured_loop_ms_per_simulated_second": 16.927199999999964,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "freefall32-hz60-iterations4-pgs4-tip1",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 4,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": false,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 0,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "f4566559ee4372501c621bf56cd6e1a293eabd30f8b8a309ca9f02549410aea9",
+      "final_energy": -10832.0,
+      "minimum_energy": -10832.0,
+      "maximum_energy": -27.0400009155273,
+      "energy_after_warmup": -3256.625,
+      "measured_energy_change": -7575.375,
+      "chain_vertical_potential_drop": null,
+      "final_energy_over_chain_drop": null,
+      "maximum_absolute_energy_over_chain_drop": null,
+      "anchor_max_measured": 0.0,
+      "anchor_max_entire_run": 0.0,
+      "anchor_rms_max_measured": 0.0,
+      "step_median_usec": 131.0,
+      "step_mean_usec": 134.07333333333332,
+      "step_total_ms_per_simulated_second": 8.044399999999984,
+      "step_median_scaled_ms_per_simulated_second": 7.8599999999999834,
+      "bridge_total_ms_per_simulated_second": 12.029399999999974,
+      "energy_observer_total_ms_per_simulated_second": 3.6163999999999925,
+      "full_measured_loop_ms_per_simulated_second": 16.144599999999965,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ],
+      "freefall": {
+        "continuous_y": 3822.0000000000155,
+        "continuous_vy": 1092.0000000000023,
+        "y_error_min": 2.2980957031045364,
+        "y_error_max": 2.2980957031045364,
+        "vy_error_max_abs": 0.018310546877728484,
+        "omega_max_abs": 0.0,
+        "x_error_max_abs": 0.0,
+        "hypothetical_semiimplicit_y_excess": {
+          "1": 9.100000000000037,
+          "2": 4.5500000000000185,
+          "4": 2.2750000000000092,
+          "8": 1.1375000000000046
+        },
+        "model_scope": "Analytical fixed-substep semi-implicit Euler comparison, not an observation of internal solver substeps"
+      }
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs4-tip1",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 4,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 1.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "13b67ed8ad07a1a58e0204984c5be514cd33f1775715fcaafc7e61462fd5ec88",
+      "final_energy": -189375.36055587,
+      "minimum_energy": -197089.186964305,
+      "maximum_energy": -26.6950714898767,
+      "energy_after_warmup": -11442.001261218,
+      "measured_energy_change": -177933.359294652,
+      "chain_vertical_potential_drop": 638976.0,
+      "final_energy_over_chain_drop": -0.29637319798532336,
+      "maximum_absolute_energy_over_chain_drop": 0.3084453672192774,
+      "anchor_max_measured": 0.332048654556274,
+      "anchor_max_entire_run": 0.332048654556274,
+      "anchor_rms_max_measured": 0.125401564606088,
+      "step_median_usec": 99.0,
+      "step_mean_usec": 109.55333333333333,
+      "step_total_ms_per_simulated_second": 6.573199999999987,
+      "step_median_scaled_ms_per_simulated_second": 5.939999999999987,
+      "bridge_total_ms_per_simulated_second": 11.295599999999977,
+      "energy_observer_total_ms_per_simulated_second": 3.272599999999993,
+      "full_measured_loop_ms_per_simulated_second": 15.369799999999966,
+      "mass_properties_sha256": "5ef84c48dd771a67d7e0b9d65d2dd54b3c5c10de7d4ea70274d8b032eb63fdc1",
+      "mass_property_groups": [
+        {
+          "body_count": 32,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations8-pgs1-tip16",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 8.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 1,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 16.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "4f2992a4d7f167a58b67c49f01d166d351ec0b7b44c6031ebc6ba5939dd351bc",
+      "final_energy": -111492.055757153,
+      "minimum_energy": -494619.648174542,
+      "maximum_energy": -19.6859690861847,
+      "energy_after_warmup": -12615.5288659851,
+      "measured_energy_change": -98876.52689116789,
+      "chain_vertical_potential_drop": 1228656.0,
+      "final_energy_over_chain_drop": -0.09074310120746001,
+      "maximum_absolute_energy_over_chain_drop": 0.4025696762759812,
+      "anchor_max_measured": 0.942746520042419,
+      "anchor_max_entire_run": 0.942746520042419,
+      "anchor_rms_max_measured": 0.491886457571109,
+      "step_median_usec": 133.0,
+      "step_mean_usec": 143.41,
+      "step_total_ms_per_simulated_second": 8.604599999999982,
+      "step_median_scaled_ms_per_simulated_second": 7.9799999999999836,
+      "bridge_total_ms_per_simulated_second": 12.461399999999974,
+      "energy_observer_total_ms_per_simulated_second": 3.3745999999999925,
+      "full_measured_loop_ms_per_simulated_second": 16.62479999999996,
+      "mass_properties_sha256": "2222f7e05af63fde0ff147f1c31717d2c7c6770b0ec9c00e9c831d7539bf288d",
+      "mass_property_groups": [
+        {
+          "body_count": 31,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        },
+        {
+          "body_count": 1,
+          "properties": {
+            "inertia": 170.66667175293,
+            "inverse_inertia": 0.005859375,
+            "inverse_mass": 0.0625,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 16.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "chain32-hz60-iterations4-pgs4-tip16",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "failures": [],
+      "dt": 0.0166666666666667,
+      "frequency_hz": 59.99999999999988,
+      "solver_iterations": 4.0,
+      "bodies": 32.0,
+      "internal_pgs_iterations": 4,
+      "links_per_chain": 32.0,
+      "expected_constraint_components": null,
+      "tip_mass": 16.0,
+      "connected": true,
+      "measured_steps": 300,
+      "measured_seconds": 5.000000000000011,
+      "total_seconds": 7.000000000000014,
+      "actual_installed_joints": 32,
+      "actual_dynamic_shapes": 32,
+      "reported_sleeping_bodies": 0,
+      "reported_sleeping_bodies_max_entire_run": 0.0,
+      "final_state_sha256": "8388809b6a7e6184f9017c297aee97cb98bbb22d05957c232a6eecd7361e14b1",
+      "final_energy": -127524.690406154,
+      "minimum_energy": -490686.855768709,
+      "maximum_energy": -39.3700719190302,
+      "energy_after_warmup": -13699.1927043016,
+      "measured_energy_change": -113825.4977018524,
+      "chain_vertical_potential_drop": 1228656.0,
+      "final_energy_over_chain_drop": -0.10379202185652778,
+      "maximum_absolute_energy_over_chain_drop": 0.39936878651852836,
+      "anchor_max_measured": 0.909574866294861,
+      "anchor_max_entire_run": 0.909574866294861,
+      "anchor_rms_max_measured": 0.482545024118523,
+      "step_median_usec": 151.0,
+      "step_mean_usec": 158.31333333333333,
+      "step_total_ms_per_simulated_second": 9.49879999999998,
+      "step_median_scaled_ms_per_simulated_second": 9.059999999999981,
+      "bridge_total_ms_per_simulated_second": 14.57419999999997,
+      "energy_observer_total_ms_per_simulated_second": 4.366399999999991,
+      "full_measured_loop_ms_per_simulated_second": 20.023399999999956,
+      "mass_properties_sha256": "2222f7e05af63fde0ff147f1c31717d2c7c6770b0ec9c00e9c831d7539bf288d",
+      "mass_property_groups": [
+        {
+          "body_count": 31,
+          "properties": {
+            "inertia": 10.6666669845581,
+            "inverse_inertia": 0.09375,
+            "inverse_mass": 1.0,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 1.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        },
+        {
+          "body_count": 1,
+          "properties": {
+            "inertia": 170.66667175293,
+            "inverse_inertia": 0.005859375,
+            "inverse_mass": 0.0625,
+            "local_com": [
+              0.0,
+              0.0
+            ],
+            "mass": 16.0,
+            "observed_total_gravity": [
+              0.0,
+              156.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "cases": {
+    "chain32-hz60-iterations8-pgs1-tip1": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "internal_pgs_iterations": {
+          "n": 3,
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "links_per_chain": {
+          "n": 3,
+          "median": 32.0,
+          "min": 32.0,
+          "max": 32.0,
+          "values": [
+            32.0,
+            32.0,
+            32.0
+          ]
+        },
+        "actual_installed_joints": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "actual_dynamic_shapes": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "reported_sleeping_bodies": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reported_sleeping_bodies_max_entire_run": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "final_energy": {
+          "n": 3,
+          "median": -179715.423924607,
+          "min": -179715.423924607,
+          "max": -179715.423924607,
+          "values": [
+            -179715.423924607,
+            -179715.423924607,
+            -179715.423924607
+          ]
+        },
+        "minimum_energy": {
+          "n": 3,
+          "median": -185155.230150698,
+          "min": -185155.230150698,
+          "max": -185155.230150698,
+          "values": [
+            -185155.230150698,
+            -185155.230150698,
+            -185155.230150698
+          ]
+        },
+        "maximum_energy": {
+          "n": 3,
+          "median": -13.3484670834686,
+          "min": -13.3484670834686,
+          "max": -13.3484670834686,
+          "values": [
+            -13.3484670834686,
+            -13.3484670834686,
+            -13.3484670834686
+          ]
+        },
+        "energy_after_warmup": {
+          "n": 3,
+          "median": -10028.2527908384,
+          "min": -10028.2527908384,
+          "max": -10028.2527908384,
+          "values": [
+            -10028.2527908384,
+            -10028.2527908384,
+            -10028.2527908384
+          ]
+        },
+        "measured_energy_change": {
+          "n": 3,
+          "median": -169687.1711337686,
+          "min": -169687.1711337686,
+          "max": -169687.1711337686,
+          "values": [
+            -169687.1711337686,
+            -169687.1711337686,
+            -169687.1711337686
+          ]
+        },
+        "chain_vertical_potential_drop": {
+          "n": 3,
+          "median": 638976.0,
+          "min": 638976.0,
+          "max": 638976.0,
+          "values": [
+            638976.0,
+            638976.0,
+            638976.0
+          ]
+        },
+        "final_energy_over_chain_drop": {
+          "n": 3,
+          "median": -0.2812553584557276,
+          "min": -0.2812553584557276,
+          "max": -0.2812553584557276,
+          "values": [
+            -0.2812553584557276,
+            -0.2812553584557276,
+            -0.2812553584557276
+          ]
+        },
+        "maximum_absolute_energy_over_chain_drop": {
+          "n": 3,
+          "median": 0.28976867699365544,
+          "min": 0.28976867699365544,
+          "max": 0.28976867699365544,
+          "values": [
+            0.28976867699365544,
+            0.28976867699365544,
+            0.28976867699365544
+          ]
+        },
+        "anchor_max_measured": {
+          "n": 3,
+          "median": 0.349669486284256,
+          "min": 0.349669486284256,
+          "max": 0.349669486284256,
+          "values": [
+            0.349669486284256,
+            0.349669486284256,
+            0.349669486284256
+          ]
+        },
+        "anchor_max_entire_run": {
+          "n": 3,
+          "median": 0.349669486284256,
+          "min": 0.349669486284256,
+          "max": 0.349669486284256,
+          "values": [
+            0.349669486284256,
+            0.349669486284256,
+            0.349669486284256
+          ]
+        },
+        "anchor_rms_max_measured": {
+          "n": 3,
+          "median": 0.117855180298074,
+          "min": 0.117855180298074,
+          "max": 0.117855180298074,
+          "values": [
+            0.117855180298074,
+            0.117855180298074,
+            0.117855180298074
+          ]
+        },
+        "step_median_usec": {
+          "n": 3,
+          "median": 165.0,
+          "min": 126.0,
+          "max": 173.0,
+          "values": [
+            126.0,
+            173.0,
+            165.0
+          ]
+        },
+        "step_mean_usec": {
+          "n": 3,
+          "median": 156.67666666666668,
+          "min": 142.45666666666668,
+          "max": 174.5,
+          "values": [
+            142.45666666666668,
+            174.5,
+            156.67666666666668
+          ]
+        },
+        "step_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 9.400599999999981,
+          "min": 8.547399999999982,
+          "max": 10.469999999999978,
+          "values": [
+            8.547399999999982,
+            10.469999999999978,
+            9.400599999999981
+          ]
+        },
+        "step_median_scaled_ms_per_simulated_second": {
+          "n": 3,
+          "median": 9.89999999999998,
+          "min": 7.5599999999999845,
+          "max": 10.379999999999978,
+          "values": [
+            7.5599999999999845,
+            10.379999999999978,
+            9.89999999999998
+          ]
+        },
+        "bridge_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 13.506999999999971,
+          "min": 12.605799999999974,
+          "max": 16.374199999999963,
+          "values": [
+            12.605799999999974,
+            16.374199999999963,
+            13.506999999999971
+          ]
+        },
+        "energy_observer_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 3.4551999999999925,
+          "min": 3.4123999999999928,
+          "max": 4.79319999999999,
+          "values": [
+            3.4123999999999928,
+            4.79319999999999,
+            3.4551999999999925
+          ]
+        },
+        "full_measured_loop_ms_per_simulated_second": {
+          "n": 3,
+          "median": 17.80619999999996,
+          "min": 16.902199999999965,
+          "max": 22.217999999999954,
+          "values": [
+            16.902199999999965,
+            22.217999999999954,
+            17.80619999999996
+          ]
+        }
+      },
+      "final_state_hashes": [
+        "8688475d19c3896d83bc65d0f5e5c560c1fbff796d4d34183f4ed9a459ae7fa2",
+        "8688475d19c3896d83bc65d0f5e5c560c1fbff796d4d34183f4ed9a459ae7fa2",
+        "8688475d19c3896d83bc65d0f5e5c560c1fbff796d4d34183f4ed9a459ae7fa2"
+      ],
+      "exact_recorded_final_state_repeatability": true
+    },
+    "chain32-hz60-iterations4-pgs4-tip16": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "internal_pgs_iterations": {
+          "n": 3,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "values": [
+            4,
+            4,
+            4
+          ]
+        },
+        "links_per_chain": {
+          "n": 3,
+          "median": 32.0,
+          "min": 32.0,
+          "max": 32.0,
+          "values": [
+            32.0,
+            32.0,
+            32.0
+          ]
+        },
+        "actual_installed_joints": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "actual_dynamic_shapes": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "reported_sleeping_bodies": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reported_sleeping_bodies_max_entire_run": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "final_energy": {
+          "n": 3,
+          "median": -127524.690406154,
+          "min": -127524.690406154,
+          "max": -127524.690406154,
+          "values": [
+            -127524.690406154,
+            -127524.690406154,
+            -127524.690406154
+          ]
+        },
+        "minimum_energy": {
+          "n": 3,
+          "median": -490686.855768709,
+          "min": -490686.855768709,
+          "max": -490686.855768709,
+          "values": [
+            -490686.855768709,
+            -490686.855768709,
+            -490686.855768709
+          ]
+        },
+        "maximum_energy": {
+          "n": 3,
+          "median": -39.3700719190302,
+          "min": -39.3700719190302,
+          "max": -39.3700719190302,
+          "values": [
+            -39.3700719190302,
+            -39.3700719190302,
+            -39.3700719190302
+          ]
+        },
+        "energy_after_warmup": {
+          "n": 3,
+          "median": -13699.1927043016,
+          "min": -13699.1927043016,
+          "max": -13699.1927043016,
+          "values": [
+            -13699.1927043016,
+            -13699.1927043016,
+            -13699.1927043016
+          ]
+        },
+        "measured_energy_change": {
+          "n": 3,
+          "median": -113825.4977018524,
+          "min": -113825.4977018524,
+          "max": -113825.4977018524,
+          "values": [
+            -113825.4977018524,
+            -113825.4977018524,
+            -113825.4977018524
+          ]
+        },
+        "chain_vertical_potential_drop": {
+          "n": 3,
+          "median": 1228656.0,
+          "min": 1228656.0,
+          "max": 1228656.0,
+          "values": [
+            1228656.0,
+            1228656.0,
+            1228656.0
+          ]
+        },
+        "final_energy_over_chain_drop": {
+          "n": 3,
+          "median": -0.10379202185652778,
+          "min": -0.10379202185652778,
+          "max": -0.10379202185652778,
+          "values": [
+            -0.10379202185652778,
+            -0.10379202185652778,
+            -0.10379202185652778
+          ]
+        },
+        "maximum_absolute_energy_over_chain_drop": {
+          "n": 3,
+          "median": 0.39936878651852836,
+          "min": 0.39936878651852836,
+          "max": 0.39936878651852836,
+          "values": [
+            0.39936878651852836,
+            0.39936878651852836,
+            0.39936878651852836
+          ]
+        },
+        "anchor_max_measured": {
+          "n": 3,
+          "median": 0.909574866294861,
+          "min": 0.909574866294861,
+          "max": 0.909574866294861,
+          "values": [
+            0.909574866294861,
+            0.909574866294861,
+            0.909574866294861
+          ]
+        },
+        "anchor_max_entire_run": {
+          "n": 3,
+          "median": 0.909574866294861,
+          "min": 0.909574866294861,
+          "max": 0.909574866294861,
+          "values": [
+            0.909574866294861,
+            0.909574866294861,
+            0.909574866294861
+          ]
+        },
+        "anchor_rms_max_measured": {
+          "n": 3,
+          "median": 0.482545024118523,
+          "min": 0.482545024118523,
+          "max": 0.482545024118523,
+          "values": [
+            0.482545024118523,
+            0.482545024118523,
+            0.482545024118523
+          ]
+        },
+        "step_median_usec": {
+          "n": 3,
+          "median": 141.0,
+          "min": 110.0,
+          "max": 151.0,
+          "values": [
+            141.0,
+            110.0,
+            151.0
+          ]
+        },
+        "step_mean_usec": {
+          "n": 3,
+          "median": 158.31333333333333,
+          "min": 116.50666666666666,
+          "max": 198.38,
+          "values": [
+            198.38,
+            116.50666666666666,
+            158.31333333333333
+          ]
+        },
+        "step_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 9.49879999999998,
+          "min": 6.990399999999985,
+          "max": 11.902799999999974,
+          "values": [
+            11.902799999999974,
+            6.990399999999985,
+            9.49879999999998
+          ]
+        },
+        "step_median_scaled_ms_per_simulated_second": {
+          "n": 3,
+          "median": 8.459999999999981,
+          "min": 6.599999999999986,
+          "max": 9.059999999999981,
+          "values": [
+            8.459999999999981,
+            6.599999999999986,
+            9.059999999999981
+          ]
+        },
+        "bridge_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 14.57419999999997,
+          "min": 10.669999999999977,
+          "max": 16.046599999999966,
+          "values": [
+            16.046599999999966,
+            10.669999999999977,
+            14.57419999999997
+          ]
+        },
+        "energy_observer_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 3.710199999999992,
+          "min": 3.1693999999999933,
+          "max": 4.366399999999991,
+          "values": [
+            3.710199999999992,
+            3.1693999999999933,
+            4.366399999999991
+          ]
+        },
+        "full_measured_loop_ms_per_simulated_second": {
+          "n": 3,
+          "median": 20.023399999999956,
+          "min": 14.547599999999969,
+          "max": 20.671199999999956,
+          "values": [
+            20.671199999999956,
+            14.547599999999969,
+            20.023399999999956
+          ]
+        }
+      },
+      "final_state_hashes": [
+        "8388809b6a7e6184f9017c297aee97cb98bbb22d05957c232a6eecd7361e14b1",
+        "8388809b6a7e6184f9017c297aee97cb98bbb22d05957c232a6eecd7361e14b1",
+        "8388809b6a7e6184f9017c297aee97cb98bbb22d05957c232a6eecd7361e14b1"
+      ],
+      "exact_recorded_final_state_repeatability": true
+    },
+    "chain32-hz60-iterations4-pgs2-tip1": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "internal_pgs_iterations": {
+          "n": 3,
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "values": [
+            2,
+            2,
+            2
+          ]
+        },
+        "links_per_chain": {
+          "n": 3,
+          "median": 32.0,
+          "min": 32.0,
+          "max": 32.0,
+          "values": [
+            32.0,
+            32.0,
+            32.0
+          ]
+        },
+        "actual_installed_joints": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "actual_dynamic_shapes": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "reported_sleeping_bodies": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reported_sleeping_bodies_max_entire_run": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "final_energy": {
+          "n": 3,
+          "median": -188061.065359345,
+          "min": -188061.065359345,
+          "max": -188061.065359345,
+          "values": [
+            -188061.065359345,
+            -188061.065359345,
+            -188061.065359345
+          ]
+        },
+        "minimum_energy": {
+          "n": 3,
+          "median": -207588.656623923,
+          "min": -207588.656623923,
+          "max": -207588.656623923,
+          "values": [
+            -207588.656623923,
+            -207588.656623923,
+            -207588.656623923
+          ]
+        },
+        "maximum_energy": {
+          "n": 3,
+          "median": -26.6951667156555,
+          "min": -26.6951667156555,
+          "max": -26.6951667156555,
+          "values": [
+            -26.6951667156555,
+            -26.6951667156555,
+            -26.6951667156555
+          ]
+        },
+        "energy_after_warmup": {
+          "n": 3,
+          "median": -15810.8734312777,
+          "min": -15810.8734312777,
+          "max": -15810.8734312777,
+          "values": [
+            -15810.8734312777,
+            -15810.8734312777,
+            -15810.8734312777
+          ]
+        },
+        "measured_energy_change": {
+          "n": 3,
+          "median": -172250.1919280673,
+          "min": -172250.1919280673,
+          "max": -172250.1919280673,
+          "values": [
+            -172250.1919280673,
+            -172250.1919280673,
+            -172250.1919280673
+          ]
+        },
+        "chain_vertical_potential_drop": {
+          "n": 3,
+          "median": 638976.0,
+          "min": 638976.0,
+          "max": 638976.0,
+          "values": [
+            638976.0,
+            638976.0,
+            638976.0
+          ]
+        },
+        "final_energy_over_chain_drop": {
+          "n": 3,
+          "median": -0.294316320737156,
+          "min": -0.294316320737156,
+          "max": -0.294316320737156,
+          "values": [
+            -0.294316320737156,
+            -0.294316320737156,
+            -0.294316320737156
+          ]
+        },
+        "maximum_absolute_energy_over_chain_drop": {
+          "n": 3,
+          "median": 0.32487707930176246,
+          "min": 0.32487707930176246,
+          "max": 0.32487707930176246,
+          "values": [
+            0.32487707930176246,
+            0.32487707930176246,
+            0.32487707930176246
+          ]
+        },
+        "anchor_max_measured": {
+          "n": 3,
+          "median": 0.451916098594666,
+          "min": 0.451916098594666,
+          "max": 0.451916098594666,
+          "values": [
+            0.451916098594666,
+            0.451916098594666,
+            0.451916098594666
+          ]
+        },
+        "anchor_max_entire_run": {
+          "n": 3,
+          "median": 0.451916098594666,
+          "min": 0.451916098594666,
+          "max": 0.451916098594666,
+          "values": [
+            0.451916098594666,
+            0.451916098594666,
+            0.451916098594666
+          ]
+        },
+        "anchor_rms_max_measured": {
+          "n": 3,
+          "median": 0.216969491700172,
+          "min": 0.216969491700172,
+          "max": 0.216969491700172,
+          "values": [
+            0.216969491700172,
+            0.216969491700172,
+            0.216969491700172
+          ]
+        },
+        "step_median_usec": {
+          "n": 3,
+          "median": 129.0,
+          "min": 109.0,
+          "max": 130.0,
+          "values": [
+            109.0,
+            129.0,
+            130.0
+          ]
+        },
+        "step_mean_usec": {
+          "n": 3,
+          "median": 128.25,
+          "min": 118.51666666666667,
+          "max": 130.29333333333332,
+          "values": [
+            118.51666666666667,
+            130.29333333333332,
+            128.25
+          ]
+        },
+        "step_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 7.694999999999983,
+          "min": 7.110999999999985,
+          "max": 7.817599999999983,
+          "values": [
+            7.110999999999985,
+            7.817599999999983,
+            7.694999999999983
+          ]
+        },
+        "step_median_scaled_ms_per_simulated_second": {
+          "n": 3,
+          "median": 7.739999999999983,
+          "min": 6.539999999999987,
+          "max": 7.799999999999984,
+          "values": [
+            6.539999999999987,
+            7.739999999999983,
+            7.799999999999984
+          ]
+        },
+        "bridge_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 11.275399999999976,
+          "min": 11.072199999999977,
+          "max": 11.595399999999977,
+          "values": [
+            11.072199999999977,
+            11.595399999999977,
+            11.275399999999976
+          ]
+        },
+        "energy_observer_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 3.447399999999993,
+          "min": 3.2723999999999926,
+          "max": 3.455999999999993,
+          "values": [
+            3.455999999999993,
+            3.447399999999993,
+            3.2723999999999926
+          ]
+        },
+        "full_measured_loop_ms_per_simulated_second": {
+          "n": 3,
+          "median": 15.327399999999967,
+          "min": 15.234599999999968,
+          "max": 15.800799999999967,
+          "values": [
+            15.327399999999967,
+            15.800799999999967,
+            15.234599999999968
+          ]
+        }
+      },
+      "final_state_hashes": [
+        "d526040881b75be71071a4e4a81041d41894c810dc48428b76ad3d6ab5a0bd10",
+        "d526040881b75be71071a4e4a81041d41894c810dc48428b76ad3d6ab5a0bd10",
+        "d526040881b75be71071a4e4a81041d41894c810dc48428b76ad3d6ab5a0bd10"
+      ],
+      "exact_recorded_final_state_repeatability": true
+    },
+    "freefall32-hz60-iterations4-pgs4-tip1": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "internal_pgs_iterations": {
+          "n": 3,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "values": [
+            4,
+            4,
+            4
+          ]
+        },
+        "links_per_chain": {
+          "n": 3,
+          "median": 32.0,
+          "min": 32.0,
+          "max": 32.0,
+          "values": [
+            32.0,
+            32.0,
+            32.0
+          ]
+        },
+        "actual_installed_joints": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "actual_dynamic_shapes": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "reported_sleeping_bodies": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reported_sleeping_bodies_max_entire_run": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "final_energy": {
+          "n": 3,
+          "median": -10832.0,
+          "min": -10832.0,
+          "max": -10832.0,
+          "values": [
+            -10832.0,
+            -10832.0,
+            -10832.0
+          ]
+        },
+        "minimum_energy": {
+          "n": 3,
+          "median": -10832.0,
+          "min": -10832.0,
+          "max": -10832.0,
+          "values": [
+            -10832.0,
+            -10832.0,
+            -10832.0
+          ]
+        },
+        "maximum_energy": {
+          "n": 3,
+          "median": -27.0400009155273,
+          "min": -27.0400009155273,
+          "max": -27.0400009155273,
+          "values": [
+            -27.0400009155273,
+            -27.0400009155273,
+            -27.0400009155273
+          ]
+        },
+        "energy_after_warmup": {
+          "n": 3,
+          "median": -3256.625,
+          "min": -3256.625,
+          "max": -3256.625,
+          "values": [
+            -3256.625,
+            -3256.625,
+            -3256.625
+          ]
+        },
+        "measured_energy_change": {
+          "n": 3,
+          "median": -7575.375,
+          "min": -7575.375,
+          "max": -7575.375,
+          "values": [
+            -7575.375,
+            -7575.375,
+            -7575.375
+          ]
+        },
+        "anchor_max_measured": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "anchor_max_entire_run": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "anchor_rms_max_measured": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "step_median_usec": {
+          "n": 3,
+          "median": 131.0,
+          "min": 101.0,
+          "max": 131.0,
+          "values": [
+            131.0,
+            101.0,
+            131.0
+          ]
+        },
+        "step_mean_usec": {
+          "n": 3,
+          "median": 134.07333333333332,
+          "min": 132.53666666666666,
+          "max": 138.46,
+          "values": [
+            138.46,
+            132.53666666666666,
+            134.07333333333332
+          ]
+        },
+        "step_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 8.044399999999984,
+          "min": 7.9521999999999835,
+          "max": 8.307599999999983,
+          "values": [
+            8.307599999999983,
+            7.9521999999999835,
+            8.044399999999984
+          ]
+        },
+        "step_median_scaled_ms_per_simulated_second": {
+          "n": 3,
+          "median": 7.8599999999999834,
+          "min": 6.059999999999987,
+          "max": 7.8599999999999834,
+          "values": [
+            7.8599999999999834,
+            6.059999999999987,
+            7.8599999999999834
+          ]
+        },
+        "bridge_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 12.032399999999974,
+          "min": 12.029399999999974,
+          "max": 13.36159999999997,
+          "values": [
+            12.032399999999974,
+            13.36159999999997,
+            12.029399999999974
+          ]
+        },
+        "energy_observer_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 3.6163999999999925,
+          "min": 3.4361999999999924,
+          "max": 4.131399999999991,
+          "values": [
+            3.4361999999999924,
+            4.131399999999991,
+            3.6163999999999925
+          ]
+        },
+        "full_measured_loop_ms_per_simulated_second": {
+          "n": 3,
+          "median": 16.144599999999965,
+          "min": 15.947399999999966,
+          "max": 18.38879999999996,
+          "values": [
+            15.947399999999966,
+            18.38879999999996,
+            16.144599999999965
+          ]
+        }
+      },
+      "final_state_hashes": [
+        "f4566559ee4372501c621bf56cd6e1a293eabd30f8b8a309ca9f02549410aea9",
+        "f4566559ee4372501c621bf56cd6e1a293eabd30f8b8a309ca9f02549410aea9",
+        "f4566559ee4372501c621bf56cd6e1a293eabd30f8b8a309ca9f02549410aea9"
+      ],
+      "exact_recorded_final_state_repeatability": true
+    },
+    "chain32-hz60-iterations8-pgs1-tip16": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "internal_pgs_iterations": {
+          "n": 3,
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "links_per_chain": {
+          "n": 3,
+          "median": 32.0,
+          "min": 32.0,
+          "max": 32.0,
+          "values": [
+            32.0,
+            32.0,
+            32.0
+          ]
+        },
+        "actual_installed_joints": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "actual_dynamic_shapes": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "reported_sleeping_bodies": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reported_sleeping_bodies_max_entire_run": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "final_energy": {
+          "n": 3,
+          "median": -111492.055757153,
+          "min": -111492.055757153,
+          "max": -111492.055757153,
+          "values": [
+            -111492.055757153,
+            -111492.055757153,
+            -111492.055757153
+          ]
+        },
+        "minimum_energy": {
+          "n": 3,
+          "median": -494619.648174542,
+          "min": -494619.648174542,
+          "max": -494619.648174542,
+          "values": [
+            -494619.648174542,
+            -494619.648174542,
+            -494619.648174542
+          ]
+        },
+        "maximum_energy": {
+          "n": 3,
+          "median": -19.6859690861847,
+          "min": -19.6859690861847,
+          "max": -19.6859690861847,
+          "values": [
+            -19.6859690861847,
+            -19.6859690861847,
+            -19.6859690861847
+          ]
+        },
+        "energy_after_warmup": {
+          "n": 3,
+          "median": -12615.5288659851,
+          "min": -12615.5288659851,
+          "max": -12615.5288659851,
+          "values": [
+            -12615.5288659851,
+            -12615.5288659851,
+            -12615.5288659851
+          ]
+        },
+        "measured_energy_change": {
+          "n": 3,
+          "median": -98876.52689116789,
+          "min": -98876.52689116789,
+          "max": -98876.52689116789,
+          "values": [
+            -98876.52689116789,
+            -98876.52689116789,
+            -98876.52689116789
+          ]
+        },
+        "chain_vertical_potential_drop": {
+          "n": 3,
+          "median": 1228656.0,
+          "min": 1228656.0,
+          "max": 1228656.0,
+          "values": [
+            1228656.0,
+            1228656.0,
+            1228656.0
+          ]
+        },
+        "final_energy_over_chain_drop": {
+          "n": 3,
+          "median": -0.09074310120746001,
+          "min": -0.09074310120746001,
+          "max": -0.09074310120746001,
+          "values": [
+            -0.09074310120746001,
+            -0.09074310120746001,
+            -0.09074310120746001
+          ]
+        },
+        "maximum_absolute_energy_over_chain_drop": {
+          "n": 3,
+          "median": 0.4025696762759812,
+          "min": 0.4025696762759812,
+          "max": 0.4025696762759812,
+          "values": [
+            0.4025696762759812,
+            0.4025696762759812,
+            0.4025696762759812
+          ]
+        },
+        "anchor_max_measured": {
+          "n": 3,
+          "median": 0.942746520042419,
+          "min": 0.942746520042419,
+          "max": 0.942746520042419,
+          "values": [
+            0.942746520042419,
+            0.942746520042419,
+            0.942746520042419
+          ]
+        },
+        "anchor_max_entire_run": {
+          "n": 3,
+          "median": 0.942746520042419,
+          "min": 0.942746520042419,
+          "max": 0.942746520042419,
+          "values": [
+            0.942746520042419,
+            0.942746520042419,
+            0.942746520042419
+          ]
+        },
+        "anchor_rms_max_measured": {
+          "n": 3,
+          "median": 0.491886457571109,
+          "min": 0.491886457571109,
+          "max": 0.491886457571109,
+          "values": [
+            0.491886457571109,
+            0.491886457571109,
+            0.491886457571109
+          ]
+        },
+        "step_median_usec": {
+          "n": 3,
+          "median": 167.0,
+          "min": 133.0,
+          "max": 180.0,
+          "values": [
+            180.0,
+            167.0,
+            133.0
+          ]
+        },
+        "step_mean_usec": {
+          "n": 3,
+          "median": 164.18666666666667,
+          "min": 143.41,
+          "max": 175.99333333333334,
+          "values": [
+            175.99333333333334,
+            164.18666666666667,
+            143.41
+          ]
+        },
+        "step_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 9.851199999999979,
+          "min": 8.604599999999982,
+          "max": 10.559599999999977,
+          "values": [
+            10.559599999999977,
+            9.851199999999979,
+            8.604599999999982
+          ]
+        },
+        "step_median_scaled_ms_per_simulated_second": {
+          "n": 3,
+          "median": 10.01999999999998,
+          "min": 7.9799999999999836,
+          "max": 10.799999999999978,
+          "values": [
+            10.799999999999978,
+            10.01999999999998,
+            7.9799999999999836
+          ]
+        },
+        "bridge_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 14.839599999999967,
+          "min": 12.461399999999974,
+          "max": 14.934999999999967,
+          "values": [
+            14.839599999999967,
+            14.934999999999967,
+            12.461399999999974
+          ]
+        },
+        "energy_observer_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 4.110599999999991,
+          "min": 3.3745999999999925,
+          "max": 4.168199999999991,
+          "values": [
+            4.110599999999991,
+            4.168199999999991,
+            3.3745999999999925
+          ]
+        },
+        "full_measured_loop_ms_per_simulated_second": {
+          "n": 3,
+          "median": 19.823999999999955,
+          "min": 16.62479999999996,
+          "max": 20.104999999999958,
+          "values": [
+            19.823999999999955,
+            20.104999999999958,
+            16.62479999999996
+          ]
+        }
+      },
+      "final_state_hashes": [
+        "4f2992a4d7f167a58b67c49f01d166d351ec0b7b44c6031ebc6ba5939dd351bc",
+        "4f2992a4d7f167a58b67c49f01d166d351ec0b7b44c6031ebc6ba5939dd351bc",
+        "4f2992a4d7f167a58b67c49f01d166d351ec0b7b44c6031ebc6ba5939dd351bc"
+      ],
+      "exact_recorded_final_state_repeatability": true
+    },
+    "chain32-hz60-iterations4-pgs4-tip1": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "internal_pgs_iterations": {
+          "n": 3,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "values": [
+            4,
+            4,
+            4
+          ]
+        },
+        "links_per_chain": {
+          "n": 3,
+          "median": 32.0,
+          "min": 32.0,
+          "max": 32.0,
+          "values": [
+            32.0,
+            32.0,
+            32.0
+          ]
+        },
+        "actual_installed_joints": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "actual_dynamic_shapes": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "reported_sleeping_bodies": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reported_sleeping_bodies_max_entire_run": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "final_energy": {
+          "n": 3,
+          "median": -189375.36055587,
+          "min": -189375.36055587,
+          "max": -189375.36055587,
+          "values": [
+            -189375.36055587,
+            -189375.36055587,
+            -189375.36055587
+          ]
+        },
+        "minimum_energy": {
+          "n": 3,
+          "median": -197089.186964305,
+          "min": -197089.186964305,
+          "max": -197089.186964305,
+          "values": [
+            -197089.186964305,
+            -197089.186964305,
+            -197089.186964305
+          ]
+        },
+        "maximum_energy": {
+          "n": 3,
+          "median": -26.6950714898767,
+          "min": -26.6950714898767,
+          "max": -26.6950714898767,
+          "values": [
+            -26.6950714898767,
+            -26.6950714898767,
+            -26.6950714898767
+          ]
+        },
+        "energy_after_warmup": {
+          "n": 3,
+          "median": -11442.001261218,
+          "min": -11442.001261218,
+          "max": -11442.001261218,
+          "values": [
+            -11442.001261218,
+            -11442.001261218,
+            -11442.001261218
+          ]
+        },
+        "measured_energy_change": {
+          "n": 3,
+          "median": -177933.359294652,
+          "min": -177933.359294652,
+          "max": -177933.359294652,
+          "values": [
+            -177933.359294652,
+            -177933.359294652,
+            -177933.359294652
+          ]
+        },
+        "chain_vertical_potential_drop": {
+          "n": 3,
+          "median": 638976.0,
+          "min": 638976.0,
+          "max": 638976.0,
+          "values": [
+            638976.0,
+            638976.0,
+            638976.0
+          ]
+        },
+        "final_energy_over_chain_drop": {
+          "n": 3,
+          "median": -0.29637319798532336,
+          "min": -0.29637319798532336,
+          "max": -0.29637319798532336,
+          "values": [
+            -0.29637319798532336,
+            -0.29637319798532336,
+            -0.29637319798532336
+          ]
+        },
+        "maximum_absolute_energy_over_chain_drop": {
+          "n": 3,
+          "median": 0.3084453672192774,
+          "min": 0.3084453672192774,
+          "max": 0.3084453672192774,
+          "values": [
+            0.3084453672192774,
+            0.3084453672192774,
+            0.3084453672192774
+          ]
+        },
+        "anchor_max_measured": {
+          "n": 3,
+          "median": 0.332048654556274,
+          "min": 0.332048654556274,
+          "max": 0.332048654556274,
+          "values": [
+            0.332048654556274,
+            0.332048654556274,
+            0.332048654556274
+          ]
+        },
+        "anchor_max_entire_run": {
+          "n": 3,
+          "median": 0.332048654556274,
+          "min": 0.332048654556274,
+          "max": 0.332048654556274,
+          "values": [
+            0.332048654556274,
+            0.332048654556274,
+            0.332048654556274
+          ]
+        },
+        "anchor_rms_max_measured": {
+          "n": 3,
+          "median": 0.125401564606088,
+          "min": 0.125401564606088,
+          "max": 0.125401564606088,
+          "values": [
+            0.125401564606088,
+            0.125401564606088,
+            0.125401564606088
+          ]
+        },
+        "step_median_usec": {
+          "n": 3,
+          "median": 119.0,
+          "min": 99.0,
+          "max": 123.5,
+          "values": [
+            119.0,
+            123.5,
+            99.0
+          ]
+        },
+        "step_mean_usec": {
+          "n": 3,
+          "median": 131.33333333333334,
+          "min": 109.55333333333333,
+          "max": 132.80666666666667,
+          "values": [
+            132.80666666666667,
+            131.33333333333334,
+            109.55333333333333
+          ]
+        },
+        "step_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 7.879999999999984,
+          "min": 6.573199999999987,
+          "max": 7.968399999999983,
+          "values": [
+            7.968399999999983,
+            7.879999999999984,
+            6.573199999999987
+          ]
+        },
+        "step_median_scaled_ms_per_simulated_second": {
+          "n": 3,
+          "median": 7.1399999999999855,
+          "min": 5.939999999999987,
+          "max": 7.409999999999984,
+          "values": [
+            7.1399999999999855,
+            7.409999999999984,
+            5.939999999999987
+          ]
+        },
+        "bridge_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 11.802599999999975,
+          "min": 11.295599999999977,
+          "max": 12.311399999999974,
+          "values": [
+            12.311399999999974,
+            11.802599999999975,
+            11.295599999999977
+          ]
+        },
+        "energy_observer_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 3.387599999999993,
+          "min": 3.272599999999993,
+          "max": 3.6437999999999926,
+          "values": [
+            3.6437999999999926,
+            3.387599999999993,
+            3.272599999999993
+          ]
+        },
+        "full_measured_loop_ms_per_simulated_second": {
+          "n": 3,
+          "median": 16.013399999999965,
+          "min": 15.369799999999966,
+          "max": 16.785599999999967,
+          "values": [
+            16.785599999999967,
+            16.013399999999965,
+            15.369799999999966
+          ]
+        }
+      },
+      "final_state_hashes": [
+        "13b67ed8ad07a1a58e0204984c5be514cd33f1775715fcaafc7e61462fd5ec88",
+        "13b67ed8ad07a1a58e0204984c5be514cd33f1775715fcaafc7e61462fd5ec88",
+        "13b67ed8ad07a1a58e0204984c5be514cd33f1775715fcaafc7e61462fd5ec88"
+      ],
+      "exact_recorded_final_state_repeatability": true
+    },
+    "chain32-hz60-iterations4-pgs1-tip16": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "internal_pgs_iterations": {
+          "n": 3,
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "links_per_chain": {
+          "n": 3,
+          "median": 32.0,
+          "min": 32.0,
+          "max": 32.0,
+          "values": [
+            32.0,
+            32.0,
+            32.0
+          ]
+        },
+        "actual_installed_joints": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "actual_dynamic_shapes": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "reported_sleeping_bodies": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reported_sleeping_bodies_max_entire_run": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "final_energy": {
+          "n": 3,
+          "median": -191432.886107631,
+          "min": -191432.886107631,
+          "max": -191432.886107631,
+          "values": [
+            -191432.886107631,
+            -191432.886107631,
+            -191432.886107631
+          ]
+        },
+        "minimum_energy": {
+          "n": 3,
+          "median": -586830.30152283,
+          "min": -586830.30152283,
+          "max": -586830.30152283,
+          "values": [
+            -586830.30152283,
+            -586830.30152283,
+            -586830.30152283
+          ]
+        },
+        "maximum_energy": {
+          "n": 3,
+          "median": -39.3736506028038,
+          "min": -39.3736506028038,
+          "max": -39.3736506028038,
+          "values": [
+            -39.3736506028038,
+            -39.3736506028038,
+            -39.3736506028038
+          ]
+        },
+        "energy_after_warmup": {
+          "n": 3,
+          "median": -129063.313131457,
+          "min": -129063.313131457,
+          "max": -129063.313131457,
+          "values": [
+            -129063.313131457,
+            -129063.313131457,
+            -129063.313131457
+          ]
+        },
+        "measured_energy_change": {
+          "n": 3,
+          "median": -62369.57297617399,
+          "min": -62369.57297617399,
+          "max": -62369.57297617399,
+          "values": [
+            -62369.57297617399,
+            -62369.57297617399,
+            -62369.57297617399
+          ]
+        },
+        "chain_vertical_potential_drop": {
+          "n": 3,
+          "median": 1228656.0,
+          "min": 1228656.0,
+          "max": 1228656.0,
+          "values": [
+            1228656.0,
+            1228656.0,
+            1228656.0
+          ]
+        },
+        "final_energy_over_chain_drop": {
+          "n": 3,
+          "median": -0.15580674013526244,
+          "min": -0.15580674013526244,
+          "max": -0.15580674013526244,
+          "values": [
+            -0.15580674013526244,
+            -0.15580674013526244,
+            -0.15580674013526244
+          ]
+        },
+        "maximum_absolute_energy_over_chain_drop": {
+          "n": 3,
+          "median": 0.4776196930001807,
+          "min": 0.4776196930001807,
+          "max": 0.4776196930001807,
+          "values": [
+            0.4776196930001807,
+            0.4776196930001807,
+            0.4776196930001807
+          ]
+        },
+        "anchor_max_measured": {
+          "n": 3,
+          "median": 2.06749582290649,
+          "min": 2.06749582290649,
+          "max": 2.06749582290649,
+          "values": [
+            2.06749582290649,
+            2.06749582290649,
+            2.06749582290649
+          ]
+        },
+        "anchor_max_entire_run": {
+          "n": 3,
+          "median": 2.06749582290649,
+          "min": 2.06749582290649,
+          "max": 2.06749582290649,
+          "values": [
+            2.06749582290649,
+            2.06749582290649,
+            2.06749582290649
+          ]
+        },
+        "anchor_rms_max_measured": {
+          "n": 3,
+          "median": 1.00670437595846,
+          "min": 1.00670437595846,
+          "max": 1.00670437595846,
+          "values": [
+            1.00670437595846,
+            1.00670437595846,
+            1.00670437595846
+          ]
+        },
+        "step_median_usec": {
+          "n": 3,
+          "median": 106.5,
+          "min": 102.0,
+          "max": 159.5,
+          "values": [
+            106.5,
+            159.5,
+            102.0
+          ]
+        },
+        "step_mean_usec": {
+          "n": 3,
+          "median": 115.72666666666667,
+          "min": 115.31,
+          "max": 165.12333333333333,
+          "values": [
+            115.31,
+            165.12333333333333,
+            115.72666666666667
+          ]
+        },
+        "step_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 6.943599999999985,
+          "min": 6.9185999999999845,
+          "max": 9.90739999999998,
+          "values": [
+            6.9185999999999845,
+            9.90739999999998,
+            6.943599999999985
+          ]
+        },
+        "step_median_scaled_ms_per_simulated_second": {
+          "n": 3,
+          "median": 6.389999999999986,
+          "min": 6.119999999999988,
+          "max": 9.56999999999998,
+          "values": [
+            6.389999999999986,
+            9.56999999999998,
+            6.119999999999988
+          ]
+        },
+        "bridge_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 11.006799999999977,
+          "min": 10.888799999999977,
+          "max": 13.889599999999971,
+          "values": [
+            11.006799999999977,
+            13.889599999999971,
+            10.888799999999977
+          ]
+        },
+        "energy_observer_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 3.5291999999999923,
+          "min": 3.524599999999993,
+          "max": 3.627399999999992,
+          "values": [
+            3.524599999999993,
+            3.627399999999992,
+            3.5291999999999923
+          ]
+        },
+        "full_measured_loop_ms_per_simulated_second": {
+          "n": 3,
+          "median": 15.327999999999967,
+          "min": 15.250999999999967,
+          "max": 18.281599999999962,
+          "values": [
+            15.327999999999967,
+            18.281599999999962,
+            15.250999999999967
+          ]
+        }
+      },
+      "final_state_hashes": [
+        "f416991c237fcf7d7569703c757e7236879d1fc2d9419f4b921f1205ae7d4925",
+        "f416991c237fcf7d7569703c757e7236879d1fc2d9419f4b921f1205ae7d4925",
+        "f416991c237fcf7d7569703c757e7236879d1fc2d9419f4b921f1205ae7d4925"
+      ],
+      "exact_recorded_final_state_repeatability": true
+    },
+    "chain32-hz60-iterations4-pgs1-tip1": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "internal_pgs_iterations": {
+          "n": 3,
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        "links_per_chain": {
+          "n": 3,
+          "median": 32.0,
+          "min": 32.0,
+          "max": 32.0,
+          "values": [
+            32.0,
+            32.0,
+            32.0
+          ]
+        },
+        "actual_installed_joints": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "actual_dynamic_shapes": {
+          "n": 3,
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "values": [
+            32,
+            32,
+            32
+          ]
+        },
+        "reported_sleeping_bodies": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reported_sleeping_bodies_max_entire_run": {
+          "n": 3,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "final_energy": {
+          "n": 3,
+          "median": -187270.732455739,
+          "min": -187270.732455739,
+          "max": -187270.732455739,
+          "values": [
+            -187270.732455739,
+            -187270.732455739,
+            -187270.732455739
+          ]
+        },
+        "minimum_energy": {
+          "n": 3,
+          "median": -236816.235195789,
+          "min": -236816.235195789,
+          "max": -236816.235195789,
+          "values": [
+            -236816.235195789,
+            -236816.235195789,
+            -236816.235195789
+          ]
+        },
+        "maximum_energy": {
+          "n": 3,
+          "median": -26.6986501736503,
+          "min": -26.6986501736503,
+          "max": -26.6986501736503,
+          "values": [
+            -26.6986501736503,
+            -26.6986501736503,
+            -26.6986501736503
+          ]
+        },
+        "energy_after_warmup": {
+          "n": 3,
+          "median": -44868.0097602208,
+          "min": -44868.0097602208,
+          "max": -44868.0097602208,
+          "values": [
+            -44868.0097602208,
+            -44868.0097602208,
+            -44868.0097602208
+          ]
+        },
+        "measured_energy_change": {
+          "n": 3,
+          "median": -142402.7226955182,
+          "min": -142402.7226955182,
+          "max": -142402.7226955182,
+          "values": [
+            -142402.7226955182,
+            -142402.7226955182,
+            -142402.7226955182
+          ]
+        },
+        "chain_vertical_potential_drop": {
+          "n": 3,
+          "median": 638976.0,
+          "min": 638976.0,
+          "max": 638976.0,
+          "values": [
+            638976.0,
+            638976.0,
+            638976.0
+          ]
+        },
+        "final_energy_over_chain_drop": {
+          "n": 3,
+          "median": -0.2930794465766148,
+          "min": -0.2930794465766148,
+          "max": -0.2930794465766148,
+          "values": [
+            -0.2930794465766148,
+            -0.2930794465766148,
+            -0.2930794465766148
+          ]
+        },
+        "maximum_absolute_energy_over_chain_drop": {
+          "n": 3,
+          "median": 0.37061835686440336,
+          "min": 0.37061835686440336,
+          "max": 0.37061835686440336,
+          "values": [
+            0.37061835686440336,
+            0.37061835686440336,
+            0.37061835686440336
+          ]
+        },
+        "anchor_max_measured": {
+          "n": 3,
+          "median": 0.976588308811188,
+          "min": 0.976588308811188,
+          "max": 0.976588308811188,
+          "values": [
+            0.976588308811188,
+            0.976588308811188,
+            0.976588308811188
+          ]
+        },
+        "anchor_max_entire_run": {
+          "n": 3,
+          "median": 0.976588308811188,
+          "min": 0.976588308811188,
+          "max": 0.976588308811188,
+          "values": [
+            0.976588308811188,
+            0.976588308811188,
+            0.976588308811188
+          ]
+        },
+        "anchor_rms_max_measured": {
+          "n": 3,
+          "median": 0.395863488576251,
+          "min": 0.395863488576251,
+          "max": 0.395863488576251,
+          "values": [
+            0.395863488576251,
+            0.395863488576251,
+            0.395863488576251
+          ]
+        },
+        "step_median_usec": {
+          "n": 3,
+          "median": 132.0,
+          "min": 118.5,
+          "max": 161.0,
+          "values": [
+            161.0,
+            132.0,
+            118.5
+          ]
+        },
+        "step_mean_usec": {
+          "n": 3,
+          "median": 133.59333333333333,
+          "min": 132.39666666666668,
+          "max": 166.56,
+          "values": [
+            166.56,
+            132.39666666666668,
+            133.59333333333333
+          ]
+        },
+        "step_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 8.015599999999983,
+          "min": 7.943799999999983,
+          "max": 9.99359999999998,
+          "values": [
+            9.99359999999998,
+            7.943799999999983,
+            8.015599999999983
+          ]
+        },
+        "step_median_scaled_ms_per_simulated_second": {
+          "n": 3,
+          "median": 7.919999999999984,
+          "min": 7.109999999999985,
+          "max": 9.65999999999998,
+          "values": [
+            9.65999999999998,
+            7.919999999999984,
+            7.109999999999985
+          ]
+        },
+        "bridge_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 13.215599999999972,
+          "min": 12.428399999999975,
+          "max": 14.13899999999997,
+          "values": [
+            14.13899999999997,
+            13.215599999999972,
+            12.428399999999975
+          ]
+        },
+        "energy_observer_total_ms_per_simulated_second": {
+          "n": 3,
+          "median": 3.680999999999992,
+          "min": 3.3745999999999925,
+          "max": 4.151399999999992,
+          "values": [
+            3.3745999999999925,
+            4.151399999999992,
+            3.680999999999992
+          ]
+        },
+        "full_measured_loop_ms_per_simulated_second": {
+          "n": 3,
+          "median": 18.33359999999996,
+          "min": 16.927199999999964,
+          "max": 18.351599999999962,
+          "values": [
+            18.351599999999962,
+            18.33359999999996,
+            16.927199999999964
+          ]
+        }
+      },
+      "final_state_hashes": [
+        "ed27cae32aef5c1795415cc1a519a234d6072b005a3fef25e7ec0e2241590301",
+        "ed27cae32aef5c1795415cc1a519a234d6072b005a3fef25e7ec0e2241590301",
+        "ed27cae32aef5c1795415cc1a519a234d6072b005a3fef25e7ec0e2241590301"
+      ],
+      "exact_recorded_final_state_repeatability": true
+    }
+  },
+  "source_experiment_pass": true,
+  "failures": []
+}

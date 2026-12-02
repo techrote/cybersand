@@ -1,0 +1,10 @@
+{
+  "schema": "rr002-windows-research-archive-v1",
+  "archive_sha256": "9159480625c57f171dfeb8ff9642ce0981e9443267268e58395c32ce9bb2c3a1",
+  "archive_bytes": 95652001,
+  "manifest_sha256": "2617b0f586fa3adc2eacef2c5d9098fbfdde3b7b104dbfb4378a8eeee5329ae4",
+  "source": "cc82db4b24fd2d15a2d49dab092c73a7583d4515",
+  "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "files": 1476,
+  "production_qualified": false
+}

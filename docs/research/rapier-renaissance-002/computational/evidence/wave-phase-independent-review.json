@@ -1,0 +1,1452 @@
+{
+  "schema": "rr002-independent-wave-phase-review-v1",
+  "inputs": [
+    {
+      "directory": "native-common-suffix-01",
+      "compressed_sha256": "d81dd35b04b80d04e82f5d2e663f4d268c2a0650deaa2451684637a9c02f7631",
+      "raw_sha256": "3f0c5ce7ad58cc5899ecc43cbe99be5e199ef3a2c11fe9f99540ac8e365f4b8a",
+      "runs": 16,
+      "metadata_sha256": "a0cbe7252c5001bdbf444d4b7020725b793af91345537bd9be99d25a0140b5c6"
+    },
+    {
+      "directory": "native-phase-control-02",
+      "compressed_sha256": "a2d6a3644ec667c4748550482378b8574690469513271ea31a1d49f6c9df695d",
+      "raw_sha256": "1dfa39379b9b56f586b1cbf4e5bf052c24f29192c10e74048d524dd90a5f85fd",
+      "runs": 4,
+      "metadata_sha256": "a7dc89d88f26b642a7e7e02d9ff32088a3f98097e5f14ef32e84ed5576b65db4"
+    },
+    {
+      "directory": "native-phase-zero-01",
+      "compressed_sha256": "351eebd9b3056e8db0413961a6ef9d811b8affcfda8b3506611f4fc8e4654849",
+      "raw_sha256": "940b295d4f2b073daef0633b57d7eaeb5fe34877d00ab3eb7cbfeabd73db7961",
+      "runs": 16,
+      "metadata_sha256": "ff99caaeffebc75e2df6752247fd3065715ac662193cca88fad5d38457f668e5"
+    },
+    {
+      "directory": "native-phase-480-01",
+      "compressed_sha256": "cc27fe28a9c8118036649486edec39aaf1ec01ef5a2580599ae42e0d9ee2b370",
+      "raw_sha256": "36ee6cc61d690c19b3e656d60f93779cc4133ba0d0e68dec0643432de8a955f7",
+      "runs": 16,
+      "metadata_sha256": "1b18ff3fe5d24392ae4d4ed4ce853f75a61bdd6f8f8621df64c0479f22029f0e"
+    }
+  ],
+  "reducer_sha256": "b0066c521fc1110d6af09ab4f077b0e2062e6eca037dfdc4e173e37702a41322",
+  "passed": true,
+  "raw_runs": 52,
+  "assertions": [
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 repeat/worker parity static",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 repeat/worker parity static_retained",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 repeat/worker parity static_to_retained",
+      "passed": true
+    },
+    {
+      "check": "native-common-suffix-01 repeat/worker parity retained_to_static",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 repeat/worker parity static",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 repeat/worker parity static_retained",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 repeat/worker parity static_to_retained",
+      "passed": true
+    },
+    {
+      "check": "native-phase-control-02 repeat/worker parity retained_to_static",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 repeat/worker parity static",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 repeat/worker parity static_retained",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 repeat/worker parity static_to_retained",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 repeat/worker parity retained_to_static",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 executed/census",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 contact/ballistic absence",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 unique case",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 repeat/worker parity static",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 repeat/worker parity static_retained",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 repeat/worker parity static_to_retained",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 repeat/worker parity retained_to_static",
+      "passed": true
+    },
+    {
+      "check": "accessor-only parity ('static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "accessor-only parity ('static_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "accessor-only parity ('static_to_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "accessor-only parity ('retained_to_static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "common cells before event",
+      "passed": true
+    },
+    {
+      "check": "different executed prefixes",
+      "passed": true
+    },
+    {
+      "check": "independent common-suffix delta",
+      "passed": true
+    },
+    {
+      "check": "common cells before event",
+      "passed": true
+    },
+    {
+      "check": "different executed prefixes",
+      "passed": true
+    },
+    {
+      "check": "independent common-suffix delta",
+      "passed": true
+    },
+    {
+      "check": "common cells before event",
+      "passed": true
+    },
+    {
+      "check": "different executed prefixes",
+      "passed": true
+    },
+    {
+      "check": "independent common-suffix delta",
+      "passed": true
+    },
+    {
+      "check": "common cells before event",
+      "passed": true
+    },
+    {
+      "check": "different executed prefixes",
+      "passed": true
+    },
+    {
+      "check": "independent common-suffix delta",
+      "passed": true
+    },
+    {
+      "check": "common cells before event",
+      "passed": true
+    },
+    {
+      "check": "different executed prefixes",
+      "passed": true
+    },
+    {
+      "check": "independent common-suffix delta",
+      "passed": true
+    },
+    {
+      "check": "common cells before event",
+      "passed": true
+    },
+    {
+      "check": "different executed prefixes",
+      "passed": true
+    },
+    {
+      "check": "independent common-suffix delta",
+      "passed": true
+    },
+    {
+      "check": "common cells before event",
+      "passed": true
+    },
+    {
+      "check": "different executed prefixes",
+      "passed": true
+    },
+    {
+      "check": "independent common-suffix delta",
+      "passed": true
+    },
+    {
+      "check": "common cells before event",
+      "passed": true
+    },
+    {
+      "check": "different executed prefixes",
+      "passed": true
+    },
+    {
+      "check": "independent common-suffix delta",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static_to_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static_to_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static_to_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static_to_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static_to_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static_to_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('retained_to_static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('retained_to_static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('retained_to_static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('retained_to_static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('retained_to_static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('retained_to_static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('retained_to_static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('retained_to_static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('retained_to_static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('retained_to_static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('retained_to_static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('retained_to_static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static_to_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static_to_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static_to_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static_to_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static_to_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static_to_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 applied/final phase ('static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 equal material/flux trajectory ('static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-zero-01 common-suffix recorded full hash ('static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static_to_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static_to_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static_to_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static_to_retained', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static_to_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static_to_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static_to_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static_to_retained', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('retained_to_static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('retained_to_static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('retained_to_static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('retained_to_static', 1, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('retained_to_static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('retained_to_static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('retained_to_static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('retained_to_static', 4, 0)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('retained_to_static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('retained_to_static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('retained_to_static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('retained_to_static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('retained_to_static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('retained_to_static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('retained_to_static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('retained_to_static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static_to_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static_to_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static_to_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static_to_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static_to_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static_to_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static_to_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static_to_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static_retained', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static_retained', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static', 4, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 applied/final phase ('static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 equal material/flux trajectory ('static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "native-phase-480-01 common-suffix recorded full hash ('static', 1, 1)",
+      "passed": true
+    },
+    {
+      "check": "phase480 reconstructs original repeated-prefix/common-suffix state ('static', 1, 1)",
+      "passed": true
+    }
+  ],
+  "compared_fields": [
+    "content_hash",
+    "content_hash_per_tick",
+    "cell_changes_from_initial",
+    "nonzero_final_flux",
+    "water_per_tick",
+    "contacts_per_tick",
+    "contact_x_per_tick",
+    "contact_y_per_tick",
+    "steam_per_tick",
+    "final_water_visible",
+    "final_water_ballistic",
+    "peak_ballistic_quantity"
+  ],
+  "baseline_common_suffix_differences": [
+    {
+      "a": "static",
+      "b": "retained_to_static",
+      "workers": 1,
+      "repeat": 0,
+      "compared_changed_positions": 814,
+      "differing_cells": 535,
+      "differing_material_ids": 61,
+      "water_quantity_l1": 698,
+      "signed_water_quantity_delta": 0,
+      "maximum_cell_water_quantity_delta": 14,
+      "water_COM_delta": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "differing_flux_faces": 1323,
+      "flux_l1": 264729
+    },
+    {
+      "a": "static_to_retained",
+      "b": "static_retained",
+      "workers": 1,
+      "repeat": 0,
+      "compared_changed_positions": 814,
+      "differing_cells": 535,
+      "differing_material_ids": 61,
+      "water_quantity_l1": 698,
+      "signed_water_quantity_delta": 0,
+      "maximum_cell_water_quantity_delta": 14,
+      "water_COM_delta": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "differing_flux_faces": 1323,
+      "flux_l1": 264729
+    },
+    {
+      "a": "static",
+      "b": "retained_to_static",
+      "workers": 1,
+      "repeat": 1,
+      "compared_changed_positions": 814,
+      "differing_cells": 535,
+      "differing_material_ids": 61,
+      "water_quantity_l1": 698,
+      "signed_water_quantity_delta": 0,
+      "maximum_cell_water_quantity_delta": 14,
+      "water_COM_delta": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "differing_flux_faces": 1323,
+      "flux_l1": 264729
+    },
+    {
+      "a": "static_to_retained",
+      "b": "static_retained",
+      "workers": 1,
+      "repeat": 1,
+      "compared_changed_positions": 814,
+      "differing_cells": 535,
+      "differing_material_ids": 61,
+      "water_quantity_l1": 698,
+      "signed_water_quantity_delta": 0,
+      "maximum_cell_water_quantity_delta": 14,
+      "water_COM_delta": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "differing_flux_faces": 1323,
+      "flux_l1": 264729
+    },
+    {
+      "a": "static",
+      "b": "retained_to_static",
+      "workers": 4,
+      "repeat": 0,
+      "compared_changed_positions": 814,
+      "differing_cells": 535,
+      "differing_material_ids": 61,
+      "water_quantity_l1": 698,
+      "signed_water_quantity_delta": 0,
+      "maximum_cell_water_quantity_delta": 14,
+      "water_COM_delta": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "differing_flux_faces": 1323,
+      "flux_l1": 264729
+    },
+    {
+      "a": "static_to_retained",
+      "b": "static_retained",
+      "workers": 4,
+      "repeat": 0,
+      "compared_changed_positions": 814,
+      "differing_cells": 535,
+      "differing_material_ids": 61,
+      "water_quantity_l1": 698,
+      "signed_water_quantity_delta": 0,
+      "maximum_cell_water_quantity_delta": 14,
+      "water_COM_delta": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "differing_flux_faces": 1323,
+      "flux_l1": 264729
+    },
+    {
+      "a": "static",
+      "b": "retained_to_static",
+      "workers": 4,
+      "repeat": 1,
+      "compared_changed_positions": 814,
+      "differing_cells": 535,
+      "differing_material_ids": 61,
+      "water_quantity_l1": 698,
+      "signed_water_quantity_delta": 0,
+      "maximum_cell_water_quantity_delta": 14,
+      "water_COM_delta": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "differing_flux_faces": 1323,
+      "flux_l1": 264729
+    },
+    {
+      "a": "static_to_retained",
+      "b": "static_retained",
+      "workers": 4,
+      "repeat": 1,
+      "compared_changed_positions": 814,
+      "differing_cells": 535,
+      "differing_material_ids": 61,
+      "water_quantity_l1": 698,
+      "signed_water_quantity_delta": 0,
+      "maximum_cell_water_quantity_delta": 14,
+      "water_COM_delta": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "differing_flux_faces": 1323,
+      "flux_l1": 264729
+    }
+  ],
+  "limitations": [
+    "Recorded full-state hashes are hash observations, not serialized bitwise full-state comparison",
+    "Complete changed-cell lists and sparse final face flux are compared separately from hashes",
+    "Diagnostic round counters reflect executed work and are intentionally not required to match after phase reset",
+    "No new native run, performance inference or general retention-policy qualification"
+  ]
+}

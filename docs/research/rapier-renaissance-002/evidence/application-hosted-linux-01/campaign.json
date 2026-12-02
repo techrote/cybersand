@@ -1,0 +1,2990 @@
+{
+  "schema": "rr002-application-campaign-v1",
+  "request": {
+    "schema": "rr002-campaign-request-v1",
+    "request_id": "hosted-control-portability-01",
+    "purpose": "Fresh accepted-main ordinary application evidence and portable Windows launcher verification; no owner-hardware qualification.",
+    "cases": [
+      {
+        "fixture": "app-empty-512"
+      },
+      {
+        "fixture": "app-rest-16-512"
+      },
+      {
+        "fixture": "app-actor-runner-512"
+      },
+      {
+        "fixture": "app-water-4-512"
+      },
+      {
+        "fixture": "app-mixed-workshop-1024"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "case": 0,
+      "fixture": "app-empty-512",
+      "label": "app-empty-512",
+      "exit_code": 0,
+      "runner_stdout": "{\"out\": \"/home/runner/work/cybersand/cybersand/evidence/application/case-00-app-empty-512\", \"passed\": true, \"exit_code\": 0, \"wall_seconds\": 12.539519291000005, \"preflight\": []}\n",
+      "runner_stderr": "",
+      "config_sha256": "9aeb8cf692db801699a4800996bab88788b072c6e38e44f001eb227c2108ec42",
+      "metadata": {
+        "schema": "rr002-process-v2",
+        "evidence_class": "measured-current-host",
+        "started_at_utc": "2026-11-30T14:55:02.772856+00:00",
+        "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "runtime_role": "accepted-control",
+        "candidate_label": "",
+        "checkout_head": "cc82db4b24fd2d15a2d49dab092c73a7583d4515",
+        "checkout_tree": "5d7ddd86046ec17fbd1912d73b8858bb651451cd",
+        "apparatus_sha256": "c34f2af80866184ae77e7708b698ada965f613b0fb06c5ea1344311b8aae49e2",
+        "runner_sha256": "d12f9cd8af916a044e82d07c3b398b64da4c122a22fc973bae4b79f36cb6752f",
+        "config_sha256": "9aeb8cf692db801699a4800996bab88788b072c6e38e44f001eb227c2108ec42",
+        "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "logical_cpus": 4,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "command": [
+          "/home/runner/work/_temp/rr002-engine/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/home/runner/work/cybersand/cybersand/godot",
+          "--script",
+          "/home/runner/work/cybersand/cybersand/evidence/application/case-00-app-empty-512/apparatus.gd",
+          "--",
+          "--rr002-config=/home/runner/work/cybersand/cybersand/evidence/application/case-00-app-empty-512/config.json",
+          "--rr002-output=/home/runner/work/cybersand/cybersand/evidence/application/case-00-app-empty-512/result.json"
+        ],
+        "timeout_seconds": 240,
+        "render_requested": false,
+        "concurrent_load": "GitHub-hosted or shared-host research; not owner hardware.",
+        "private_profile": "/tmp/rr002-private-profile-d4bbckdm",
+        "environment_selectors": {
+          "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "",
+          "CYBERSAND_WORKBENCH_COUPLING_CLOCK": ""
+        },
+        "production_delta_paths": "",
+        "preflight_failures": [],
+        "exit_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 12.539519291000005,
+        "process_log_sha256": "68665b86f2017ba4e9796b7d58df0ac7bb733ef37773c88a60c748b03939b855",
+        "result_sha256": "8e9d9a3d2b1ec0e097e4d114f26089298386fcebc4f4c348a6e2bc8de5ef90c5",
+        "process_and_assertions_passed": true,
+        "private_profile_removed": true
+      },
+      "summary": {
+        "completed_physical_steps": 0,
+        "observed_rows": 300,
+        "measurement_clock": "native_ticks",
+        "measurement_wall_seconds": 5.000064,
+        "physical_steps_per_second": 0.0,
+        "native_ticks": 300,
+        "checks": 11,
+        "failures": [],
+        "worker_joined": true,
+        "workload": {
+          "applied_liquid_policy": [
+            1279479895,
+            1,
+            1,
+            -2102023270,
+            1854385793,
+            1886533889,
+            84225930,
+            1522979054,
+            582168604,
+            -646713377,
+            -939672877,
+            868616440,
+            1977866421,
+            1930370363,
+            -2119873090,
+            -6981196,
+            870342995,
+            1443932351,
+            -1569267145,
+            11,
+            3,
+            1,
+            0,
+            8,
+            2,
+            0,
+            12,
+            2,
+            0,
+            16,
+            2,
+            0,
+            20,
+            2,
+            0,
+            21,
+            2,
+            0,
+            24,
+            2,
+            0,
+            30,
+            2,
+            0,
+            32,
+            2,
+            0,
+            33,
+            2,
+            0,
+            36,
+            2,
+            0,
+            0,
+            0
+          ],
+          "body_node_properties": [],
+          "contact_density": "unobserved; native contacts are not Rapier contact-pair counts",
+          "display_server": "headless",
+          "dynamic_bodies": 0,
+          "dynamic_shapes": 0,
+          "fire_enabled": false,
+          "fixed_dt_seconds": 0.0166666666666667,
+          "independent_coupling_observed": false,
+          "logical_actors": 0,
+          "native_backend": "native-phased",
+          "physical_joints": 0,
+          "pixel_pacing": {
+            "interval_usec": 16667,
+            "sample_wake": true,
+            "target_hz": 60
+          },
+          "rendering_driver": "opengl3",
+          "terrain_shapes": 0,
+          "wait_native_sample": true,
+          "wave_context": {
+            "active_chunks": 0,
+            "capacity_refusals": 0,
+            "chunks": 36,
+            "completed_tick": 0,
+            "construction_options": {
+              "pressure_gas_compartment_capacity": 1024,
+              "workbench_ballistic": true,
+              "workbench_face_budget": 48,
+              "workbench_face_min_height": 6,
+              "workbench_face_period": 3,
+              "workbench_face_release": false,
+              "workbench_face_speed": 192,
+              "workbench_fine_cores": false,
+              "workbench_inertial_signed": false
+            },
+            "enabled": true,
+            "extent": "(512, 512)",
+            "healthy": true,
+            "last_solved_chunks": 0,
+            "last_tasks": 0,
+            "maximum_participants": 0,
+            "native_tick_ms": 0.0,
+            "parameters": {
+              "active_rows": 32,
+              "adhesion_shift": 1,
+              "body_push": 256,
+              "body_push_by_mass": 1,
+              "calm": 128,
+              "calm_damp_shift": 8,
+              "coast": 32,
+              "damp_shift": 16,
+              "deep_gain": 32,
+              "empty_pour_shift": 2,
+              "floor_gain": 1024,
+              "flow_share_shift": 1,
+              "flux_smoothing": 16,
+              "gain": 32,
+              "gain_confined": 4,
+              "level_shift": 3,
+              "maximum_mass": 32000,
+              "rest_head": 1,
+              "sleep_after": 90,
+              "stick": 128,
+              "stiffness": 256,
+              "wake_peak": 1
+            },
+            "physical_save_supported": false,
+            "pressure_gas_compartment_capacity": 1024,
+            "resident_cell_bytes": 5907456,
+            "rounds": 0,
+            "scheduling_core_size": 64,
+            "session_generation": 3,
+            "spill": {
+              "blobs": 1,
+              "coyote_ticks": 4,
+              "deep_draw": 64,
+              "deferred_deposits": 0,
+              "deposited_units": 0,
+              "draw": 127,
+              "draw_head": 255,
+              "enabled": true,
+              "fall": 3,
+              "falling_cells": 0,
+              "falling_units": 0,
+              "full_face": true,
+              "in_flight_units": 0,
+              "launch_budget": 128,
+              "launch_capacity_skips": 0,
+              "launch_deferrals": 0,
+              "launch_min": 16,
+              "launch_ms_per_tick": 0.0,
+              "launch_refusals": 0,
+              "launch_speed": 256,
+              "launched_parcels": 0,
+              "launched_units": 0,
+              "parcel_advance_ms": 0.0,
+              "parcels": true,
+              "parcels_capacity": 4096,
+              "parcels_live": 0,
+              "parcels_peak": 0,
+              "relief_units": 0,
+              "share_shift": 1,
+              "sheet_rate": 64,
+              "spill_faces": 0,
+              "spill_units": 0,
+              "stream": 128,
+              "stream_draw": 0,
+              "stream_share": 0
+            },
+            "storage_bytes": 7732648,
+            "substeps": 2,
+            "task_completion": {
+              "completed_dispatches": 0,
+              "completed_tasks": 0,
+              "mode": "all_workers",
+              "schema": "PUBPRES-TASK-COMPLETION-V1"
+            },
+            "ticks": 0,
+            "transport_configured": false,
+            "version": 2,
+            "water_cells": 0,
+            "water_quantity": "0",
+            "workers_observed": 0,
+            "workers_requested": 2
+          },
+          "world_extent": [
+            512,
+            512
+          ]
+        },
+        "lifecycle": {
+          "scope": "no physical owner"
+        },
+        "space_step_ms": {
+          "n": 0
+        },
+        "flush_queries_ms": {
+          "n": 0
+        },
+        "native_tick_ms": {
+          "n": 300,
+          "min": 0.006037,
+          "median": 0.0068165,
+          "mean": 0.008264423333333333,
+          "p95": 0.008017,
+          "p99": 0.011488,
+          "max": 0.396732
+        },
+        "worker_step_ms": {
+          "n": 300,
+          "min": 0.345,
+          "median": 0.373,
+          "mean": 0.37601999999999997,
+          "p95": 0.403,
+          "p99": 0.428,
+          "max": 0.771
+        },
+        "terrain_build_ms": {
+          "n": 0
+        },
+        "apply_results_usec": {
+          "n": 0
+        },
+        "publish_body_usec": {
+          "n": 0
+        },
+        "active_bodies": {
+          "n": 0
+        },
+        "native_contacts": {
+          "n": 0
+        },
+        "native_displaced": {
+          "n": 0
+        },
+        "native_unresolved": {
+          "n": 0
+        },
+        "scanned_cells": {
+          "n": 0
+        },
+        "active_blocks": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "scheduler_jobs": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "completion_interval_usec": {
+          "n": 299,
+          "min": 16306.0,
+          "median": 16668.0,
+          "mean": 16666.63210702341,
+          "p95": 16794.0,
+          "p99": 16933.0,
+          "max": 17000.0
+        },
+        "native_completion_to_rapier_completion_usec": {
+          "n": 0
+        },
+        "native_handoff_to_rapier_completion_usec": {
+          "n": 0
+        },
+        "applied_sample_age": {
+          "n": 0
+        },
+        "response_refusals": {},
+        "physics_callbacks_inclusive_usec": {
+          "n": 0
+        },
+        "process_callbacks_inclusive_usec": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "case": 1,
+      "fixture": "app-rest-16-512",
+      "label": "app-rest-16-512",
+      "exit_code": 0,
+      "runner_stdout": "{\"out\": \"/home/runner/work/cybersand/cybersand/evidence/application/case-01-app-rest-16-512\", \"passed\": true, \"exit_code\": 0, \"wall_seconds\": 12.836351588999989, \"preflight\": []}\n",
+      "runner_stderr": "",
+      "config_sha256": "93cc995190af22a20acdca20dcf450fe83a8c6c9fcba4221f1ec7640ec571992",
+      "metadata": {
+        "schema": "rr002-process-v2",
+        "evidence_class": "measured-current-host",
+        "started_at_utc": "2026-11-30T14:55:15.535884+00:00",
+        "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "runtime_role": "accepted-control",
+        "candidate_label": "",
+        "checkout_head": "cc82db4b24fd2d15a2d49dab092c73a7583d4515",
+        "checkout_tree": "5d7ddd86046ec17fbd1912d73b8858bb651451cd",
+        "apparatus_sha256": "c34f2af80866184ae77e7708b698ada965f613b0fb06c5ea1344311b8aae49e2",
+        "runner_sha256": "d12f9cd8af916a044e82d07c3b398b64da4c122a22fc973bae4b79f36cb6752f",
+        "config_sha256": "93cc995190af22a20acdca20dcf450fe83a8c6c9fcba4221f1ec7640ec571992",
+        "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "logical_cpus": 4,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "command": [
+          "/home/runner/work/_temp/rr002-engine/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/home/runner/work/cybersand/cybersand/godot",
+          "--script",
+          "/home/runner/work/cybersand/cybersand/evidence/application/case-01-app-rest-16-512/apparatus.gd",
+          "--",
+          "--rr002-config=/home/runner/work/cybersand/cybersand/evidence/application/case-01-app-rest-16-512/config.json",
+          "--rr002-output=/home/runner/work/cybersand/cybersand/evidence/application/case-01-app-rest-16-512/result.json"
+        ],
+        "timeout_seconds": 240,
+        "render_requested": false,
+        "concurrent_load": "GitHub-hosted or shared-host research; not owner hardware.",
+        "private_profile": "/tmp/rr002-private-profile-wz89eyo8",
+        "environment_selectors": {
+          "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "",
+          "CYBERSAND_WORKBENCH_COUPLING_CLOCK": ""
+        },
+        "production_delta_paths": "",
+        "preflight_failures": [],
+        "exit_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 12.836351588999989,
+        "process_log_sha256": "d6dab55c2a6d8450926483a929719c5552553d8764884262f665ee308b677cbe",
+        "result_sha256": "95109212fdc2f3933fd8d25e3349d8047212371670ea538cdb1e240a75e3a3ee",
+        "process_and_assertions_passed": true,
+        "private_profile_removed": true
+      },
+      "summary": {
+        "completed_physical_steps": 300,
+        "observed_rows": 300,
+        "measurement_clock": "physical_steps",
+        "measurement_wall_seconds": 4.999854,
+        "physical_steps_per_second": 60.00175205115989,
+        "native_ticks": 300,
+        "checks": 14,
+        "failures": [],
+        "worker_joined": true,
+        "workload": {
+          "applied_liquid_policy": [
+            1279479895,
+            1,
+            1,
+            -2102023270,
+            1854385793,
+            1886533889,
+            84225930,
+            1522979054,
+            582168604,
+            -646713377,
+            -939672877,
+            868616440,
+            1977866421,
+            1930370363,
+            -2119873090,
+            -6981196,
+            870342995,
+            1443932351,
+            -1569267145,
+            11,
+            3,
+            1,
+            0,
+            8,
+            2,
+            0,
+            12,
+            2,
+            0,
+            16,
+            2,
+            0,
+            20,
+            2,
+            0,
+            21,
+            2,
+            0,
+            24,
+            2,
+            0,
+            30,
+            2,
+            0,
+            32,
+            2,
+            0,
+            33,
+            2,
+            0,
+            36,
+            2,
+            0,
+            0,
+            0
+          ],
+          "body_node_properties": [
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            }
+          ],
+          "contact_density": "unobserved; native contacts are not Rapier contact-pair counts",
+          "display_server": "headless",
+          "dynamic_bodies": 16,
+          "dynamic_shapes": 16,
+          "fire_enabled": false,
+          "fixed_dt_seconds": 0.0166666666666667,
+          "independent_coupling_observed": false,
+          "logical_actors": 16,
+          "native_backend": "native-phased",
+          "physical_joints": 0,
+          "pixel_pacing": {
+            "interval_usec": 16667,
+            "sample_wake": true,
+            "target_hz": 60
+          },
+          "rendering_driver": "opengl3",
+          "terrain_shapes": 22,
+          "wait_native_sample": true,
+          "wave_context": {
+            "active_chunks": 12,
+            "capacity_refusals": 0,
+            "chunks": 36,
+            "completed_tick": 0,
+            "construction_options": {
+              "pressure_gas_compartment_capacity": 1024,
+              "workbench_ballistic": true,
+              "workbench_face_budget": 48,
+              "workbench_face_min_height": 6,
+              "workbench_face_period": 3,
+              "workbench_face_release": false,
+              "workbench_face_speed": 192,
+              "workbench_fine_cores": false,
+              "workbench_inertial_signed": false
+            },
+            "enabled": true,
+            "extent": "(512, 512)",
+            "healthy": true,
+            "last_solved_chunks": 0,
+            "last_tasks": 0,
+            "maximum_participants": 0,
+            "native_tick_ms": 0.0,
+            "parameters": {
+              "active_rows": 32,
+              "adhesion_shift": 1,
+              "body_push": 256,
+              "body_push_by_mass": 1,
+              "calm": 128,
+              "calm_damp_shift": 8,
+              "coast": 32,
+              "damp_shift": 16,
+              "deep_gain": 32,
+              "empty_pour_shift": 2,
+              "floor_gain": 1024,
+              "flow_share_shift": 1,
+              "flux_smoothing": 16,
+              "gain": 32,
+              "gain_confined": 4,
+              "level_shift": 3,
+              "maximum_mass": 32000,
+              "rest_head": 1,
+              "sleep_after": 90,
+              "stick": 128,
+              "stiffness": 256,
+              "wake_peak": 1
+            },
+            "physical_save_supported": false,
+            "pressure_gas_compartment_capacity": 1024,
+            "resident_cell_bytes": 5907456,
+            "rounds": 0,
+            "scheduling_core_size": 64,
+            "session_generation": 3,
+            "spill": {
+              "blobs": 1,
+              "coyote_ticks": 4,
+              "deep_draw": 64,
+              "deferred_deposits": 0,
+              "deposited_units": 0,
+              "draw": 127,
+              "draw_head": 255,
+              "enabled": true,
+              "fall": 3,
+              "falling_cells": 0,
+              "falling_units": 0,
+              "full_face": true,
+              "in_flight_units": 0,
+              "launch_budget": 128,
+              "launch_capacity_skips": 0,
+              "launch_deferrals": 0,
+              "launch_min": 16,
+              "launch_ms_per_tick": 0.0,
+              "launch_refusals": 0,
+              "launch_speed": 256,
+              "launched_parcels": 0,
+              "launched_units": 0,
+              "parcel_advance_ms": 0.0,
+              "parcels": true,
+              "parcels_capacity": 4096,
+              "parcels_live": 0,
+              "parcels_peak": 0,
+              "relief_units": 0,
+              "share_shift": 1,
+              "sheet_rate": 64,
+              "spill_faces": 0,
+              "spill_units": 0,
+              "stream": 128,
+              "stream_draw": 0,
+              "stream_share": 0
+            },
+            "storage_bytes": 7732648,
+            "substeps": 2,
+            "task_completion": {
+              "completed_dispatches": 0,
+              "completed_tasks": 0,
+              "mode": "all_workers",
+              "schema": "PUBPRES-TASK-COMPLETION-V1"
+            },
+            "ticks": 0,
+            "transport_configured": false,
+            "version": 2,
+            "water_cells": 0,
+            "water_quantity": "0",
+            "workers_observed": 0,
+            "workers_requested": 2
+          },
+          "world_extent": [
+            512,
+            512
+          ]
+        },
+        "lifecycle": {
+          "manual_after_step": 481,
+          "manual_before": 480,
+          "native_after": {
+            "completed_sample": 483,
+            "host_display_tick": 482,
+            "native_tick": 482,
+            "paused": true,
+            "serial": 663,
+            "workbench_step_serial": 1
+          },
+          "native_before": {
+            "completed_sample": 482,
+            "host_display_tick": 481,
+            "native_tick": 481,
+            "paused": true,
+            "serial": 655,
+            "workbench_step_serial": 0
+          },
+          "physical_tick_after": 481,
+          "physical_tick_before": 480,
+          "post_step_pause_acknowledged": true,
+          "step_admitted": true,
+          "step_completed": true
+        },
+        "space_step_ms": {
+          "n": 300,
+          "min": 0.027,
+          "median": 0.045,
+          "mean": 0.05431333333333333,
+          "p95": 0.161,
+          "p99": 0.221,
+          "max": 0.251
+        },
+        "flush_queries_ms": {
+          "n": 300,
+          "min": 0.001,
+          "median": 0.001,
+          "mean": 0.0014366666666666666,
+          "p95": 0.002,
+          "p99": 0.002,
+          "max": 0.013
+        },
+        "native_tick_ms": {
+          "n": 300,
+          "min": 2.379394,
+          "median": 2.645218,
+          "mean": 2.7081161166666665,
+          "p95": 3.084023,
+          "p99": 3.488782,
+          "max": 8.228004
+        },
+        "worker_step_ms": {
+          "n": 300,
+          "min": 3.398,
+          "median": 3.8145,
+          "mean": 3.8479433333333333,
+          "p95": 4.285,
+          "p99": 4.743,
+          "max": 9.514
+        },
+        "terrain_build_ms": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "apply_results_usec": {
+          "n": 300,
+          "min": 172.0,
+          "median": 216.5,
+          "mean": 228.28,
+          "p95": 298.0,
+          "p99": 308.0,
+          "max": 309.0
+        },
+        "publish_body_usec": {
+          "n": 300,
+          "min": 516.0,
+          "median": 564.0,
+          "mean": 600.84,
+          "p95": 778.0,
+          "p99": 833.0,
+          "max": 847.0
+        },
+        "active_bodies": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "native_contacts": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "native_displaced": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "native_unresolved": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "scanned_cells": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "active_blocks": {
+          "n": 300,
+          "min": 7.0,
+          "median": 7.0,
+          "mean": 7.0,
+          "p95": 7.0,
+          "p99": 7.0,
+          "max": 7.0
+        },
+        "scheduler_jobs": {
+          "n": 300,
+          "min": 7.0,
+          "median": 7.0,
+          "mean": 7.0,
+          "p95": 7.0,
+          "p99": 7.0,
+          "max": 7.0
+        },
+        "completion_interval_usec": {
+          "n": 299,
+          "min": 15935.0,
+          "median": 16665.0,
+          "mean": 16666.464882943143,
+          "p95": 17146.0,
+          "p99": 17216.0,
+          "max": 17238.0
+        },
+        "native_completion_to_rapier_completion_usec": {
+          "n": 300,
+          "min": 7106.0,
+          "median": 12432.5,
+          "mean": 12379.586666666666,
+          "p95": 13059.0,
+          "p99": 13269.0,
+          "max": 13334.0
+        },
+        "native_handoff_to_rapier_completion_usec": {
+          "n": 0
+        },
+        "applied_sample_age": {
+          "n": 4800,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "response_refusals": {},
+        "physics_callbacks_inclusive_usec": {
+          "n": 300,
+          "min": 2139.0,
+          "median": 2320.0,
+          "mean": 2498.92,
+          "p95": 2974.0,
+          "p99": 3110.0,
+          "max": 3217.0
+        },
+        "process_callbacks_inclusive_usec": {
+          "n": 300,
+          "min": 483.0,
+          "median": 666.5,
+          "mean": 662.8666666666667,
+          "p95": 836.0,
+          "p99": 916.0,
+          "max": 948.0
+        }
+      }
+    },
+    {
+      "case": 2,
+      "fixture": "app-actor-runner-512",
+      "label": "app-actor-runner-512",
+      "exit_code": 0,
+      "runner_stdout": "{\"out\": \"/home/runner/work/cybersand/cybersand/evidence/application/case-02-app-actor-runner-512\", \"passed\": true, \"exit_code\": 0, \"wall_seconds\": 12.839407437000006, \"preflight\": []}\n",
+      "runner_stderr": "",
+      "config_sha256": "9dfb6afb9da3ce85bc570771d0e50a1d62080f1eba6cbfce671b7edae9fad931",
+      "metadata": {
+        "schema": "rr002-process-v2",
+        "evidence_class": "measured-current-host",
+        "started_at_utc": "2026-11-30T14:55:28.617897+00:00",
+        "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "runtime_role": "accepted-control",
+        "candidate_label": "",
+        "checkout_head": "cc82db4b24fd2d15a2d49dab092c73a7583d4515",
+        "checkout_tree": "5d7ddd86046ec17fbd1912d73b8858bb651451cd",
+        "apparatus_sha256": "c34f2af80866184ae77e7708b698ada965f613b0fb06c5ea1344311b8aae49e2",
+        "runner_sha256": "d12f9cd8af916a044e82d07c3b398b64da4c122a22fc973bae4b79f36cb6752f",
+        "config_sha256": "9dfb6afb9da3ce85bc570771d0e50a1d62080f1eba6cbfce671b7edae9fad931",
+        "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "logical_cpus": 4,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "command": [
+          "/home/runner/work/_temp/rr002-engine/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/home/runner/work/cybersand/cybersand/godot",
+          "--script",
+          "/home/runner/work/cybersand/cybersand/evidence/application/case-02-app-actor-runner-512/apparatus.gd",
+          "--",
+          "--rr002-config=/home/runner/work/cybersand/cybersand/evidence/application/case-02-app-actor-runner-512/config.json",
+          "--rr002-output=/home/runner/work/cybersand/cybersand/evidence/application/case-02-app-actor-runner-512/result.json"
+        ],
+        "timeout_seconds": 240,
+        "render_requested": false,
+        "concurrent_load": "GitHub-hosted or shared-host research; not owner hardware.",
+        "private_profile": "/tmp/rr002-private-profile-xbgs8ghy",
+        "environment_selectors": {
+          "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "",
+          "CYBERSAND_WORKBENCH_COUPLING_CLOCK": ""
+        },
+        "production_delta_paths": "",
+        "preflight_failures": [],
+        "exit_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 12.839407437000006,
+        "process_log_sha256": "10eb18d6e1c027cc9b43f6b89c160b82498720223fbcbb5e6587db4b34eb263d",
+        "result_sha256": "149b54908f9e864a5f4d347d14d5f052640d679cc0a8f1fa2c70a081b8f0917f",
+        "process_and_assertions_passed": true,
+        "private_profile_removed": true
+      },
+      "summary": {
+        "completed_physical_steps": 300,
+        "observed_rows": 300,
+        "measurement_clock": "physical_steps",
+        "measurement_wall_seconds": 4.999647,
+        "physical_steps_per_second": 60.00423629908271,
+        "native_ticks": 300,
+        "checks": 14,
+        "failures": [],
+        "worker_joined": true,
+        "workload": {
+          "applied_liquid_policy": [
+            1279479895,
+            1,
+            1,
+            -2102023270,
+            1854385793,
+            1886533889,
+            84225930,
+            1522979054,
+            582168604,
+            -646713377,
+            -939672877,
+            868616440,
+            1977866421,
+            1930370363,
+            -2119873090,
+            -6981196,
+            870342995,
+            1443932351,
+            -1569267145,
+            11,
+            3,
+            1,
+            0,
+            8,
+            2,
+            0,
+            12,
+            2,
+            0,
+            16,
+            2,
+            0,
+            20,
+            2,
+            0,
+            21,
+            2,
+            0,
+            24,
+            2,
+            0,
+            30,
+            2,
+            0,
+            32,
+            2,
+            0,
+            33,
+            2,
+            0,
+            36,
+            2,
+            0,
+            0,
+            0
+          ],
+          "body_node_properties": [
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 11.25,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 1.35000002384186
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.676666676998138,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.280000001192093
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.383333325386047,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.230000004172325
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.676666676998138,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.280000001192093
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.383333325386047,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.230000004172325
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.3125,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.119999997317791
+            }
+          ],
+          "contact_density": "unobserved; native contacts are not Rapier contact-pair counts",
+          "display_server": "headless",
+          "dynamic_bodies": 6,
+          "dynamic_shapes": 6,
+          "fire_enabled": false,
+          "fixed_dt_seconds": 0.0166666666666667,
+          "independent_coupling_observed": false,
+          "logical_actors": 1,
+          "native_backend": "native-phased",
+          "physical_joints": 5,
+          "pixel_pacing": {
+            "interval_usec": 16667,
+            "sample_wake": true,
+            "target_hz": 60
+          },
+          "rendering_driver": "opengl3",
+          "terrain_shapes": 22,
+          "wait_native_sample": true,
+          "wave_context": {
+            "active_chunks": 10,
+            "capacity_refusals": 0,
+            "chunks": 36,
+            "completed_tick": 0,
+            "construction_options": {
+              "pressure_gas_compartment_capacity": 1024,
+              "workbench_ballistic": true,
+              "workbench_face_budget": 48,
+              "workbench_face_min_height": 6,
+              "workbench_face_period": 3,
+              "workbench_face_release": false,
+              "workbench_face_speed": 192,
+              "workbench_fine_cores": false,
+              "workbench_inertial_signed": false
+            },
+            "enabled": true,
+            "extent": "(512, 512)",
+            "healthy": true,
+            "last_solved_chunks": 0,
+            "last_tasks": 0,
+            "maximum_participants": 0,
+            "native_tick_ms": 0.0,
+            "parameters": {
+              "active_rows": 32,
+              "adhesion_shift": 1,
+              "body_push": 256,
+              "body_push_by_mass": 1,
+              "calm": 128,
+              "calm_damp_shift": 8,
+              "coast": 32,
+              "damp_shift": 16,
+              "deep_gain": 32,
+              "empty_pour_shift": 2,
+              "floor_gain": 1024,
+              "flow_share_shift": 1,
+              "flux_smoothing": 16,
+              "gain": 32,
+              "gain_confined": 4,
+              "level_shift": 3,
+              "maximum_mass": 32000,
+              "rest_head": 1,
+              "sleep_after": 90,
+              "stick": 128,
+              "stiffness": 256,
+              "wake_peak": 1
+            },
+            "physical_save_supported": false,
+            "pressure_gas_compartment_capacity": 1024,
+            "resident_cell_bytes": 5907456,
+            "rounds": 0,
+            "scheduling_core_size": 64,
+            "session_generation": 3,
+            "spill": {
+              "blobs": 1,
+              "coyote_ticks": 4,
+              "deep_draw": 64,
+              "deferred_deposits": 0,
+              "deposited_units": 0,
+              "draw": 127,
+              "draw_head": 255,
+              "enabled": true,
+              "fall": 3,
+              "falling_cells": 0,
+              "falling_units": 0,
+              "full_face": true,
+              "in_flight_units": 0,
+              "launch_budget": 128,
+              "launch_capacity_skips": 0,
+              "launch_deferrals": 0,
+              "launch_min": 16,
+              "launch_ms_per_tick": 0.0,
+              "launch_refusals": 0,
+              "launch_speed": 256,
+              "launched_parcels": 0,
+              "launched_units": 0,
+              "parcel_advance_ms": 0.0,
+              "parcels": true,
+              "parcels_capacity": 4096,
+              "parcels_live": 0,
+              "parcels_peak": 0,
+              "relief_units": 0,
+              "share_shift": 1,
+              "sheet_rate": 64,
+              "spill_faces": 0,
+              "spill_units": 0,
+              "stream": 128,
+              "stream_draw": 0,
+              "stream_share": 0
+            },
+            "storage_bytes": 7732648,
+            "substeps": 2,
+            "task_completion": {
+              "completed_dispatches": 0,
+              "completed_tasks": 0,
+              "mode": "all_workers",
+              "schema": "PUBPRES-TASK-COMPLETION-V1"
+            },
+            "ticks": 0,
+            "transport_configured": false,
+            "version": 2,
+            "water_cells": 0,
+            "water_quantity": "0",
+            "workers_observed": 0,
+            "workers_requested": 2
+          },
+          "world_extent": [
+            512,
+            512
+          ]
+        },
+        "lifecycle": {
+          "manual_after_step": 481,
+          "manual_before": 480,
+          "native_after": {
+            "completed_sample": 483,
+            "host_display_tick": 482,
+            "native_tick": 482,
+            "paused": true,
+            "serial": 685,
+            "workbench_step_serial": 1
+          },
+          "native_before": {
+            "completed_sample": 482,
+            "host_display_tick": 481,
+            "native_tick": 481,
+            "paused": true,
+            "serial": 677,
+            "workbench_step_serial": 0
+          },
+          "physical_tick_after": 481,
+          "physical_tick_before": 480,
+          "post_step_pause_acknowledged": true,
+          "step_admitted": true,
+          "step_completed": true
+        },
+        "space_step_ms": {
+          "n": 300,
+          "min": 0.063,
+          "median": 0.097,
+          "mean": 0.12447,
+          "p95": 0.273,
+          "p99": 0.418,
+          "max": 0.486
+        },
+        "flush_queries_ms": {
+          "n": 300,
+          "min": 0.009,
+          "median": 0.014,
+          "mean": 0.014213333333333335,
+          "p95": 0.018,
+          "p99": 0.027,
+          "max": 0.032
+        },
+        "native_tick_ms": {
+          "n": 300,
+          "min": 1.221166,
+          "median": 1.7457850000000001,
+          "mean": 1.6707966666666665,
+          "p95": 1.89578,
+          "p99": 1.981295,
+          "max": 2.198459
+        },
+        "worker_step_ms": {
+          "n": 300,
+          "min": 1.992,
+          "median": 2.502,
+          "mean": 2.43046,
+          "p95": 2.674,
+          "p99": 2.759,
+          "max": 2.936
+        },
+        "terrain_build_ms": {
+          "n": 300,
+          "min": 0.098,
+          "median": 0.103,
+          "mean": 0.12522,
+          "p95": 0.167,
+          "p99": 0.167,
+          "max": 0.167
+        },
+        "apply_results_usec": {
+          "n": 300,
+          "min": 102.0,
+          "median": 144.0,
+          "mean": 141.77333333333334,
+          "p95": 173.0,
+          "p99": 184.0,
+          "max": 203.0
+        },
+        "publish_body_usec": {
+          "n": 300,
+          "min": 273.0,
+          "median": 304.5,
+          "mean": 315.0966666666667,
+          "p95": 386.0,
+          "p99": 443.0,
+          "max": 470.0
+        },
+        "active_bodies": {
+          "n": 300,
+          "min": 6.0,
+          "median": 6.0,
+          "mean": 6.0,
+          "p95": 6.0,
+          "p99": 6.0,
+          "max": 6.0
+        },
+        "native_contacts": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "native_displaced": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "native_unresolved": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "scanned_cells": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "active_blocks": {
+          "n": 300,
+          "min": 1.0,
+          "median": 1.0,
+          "mean": 1.0666666666666667,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2.0
+        },
+        "scheduler_jobs": {
+          "n": 300,
+          "min": 1.0,
+          "median": 1.0,
+          "mean": 1.0666666666666667,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2.0
+        },
+        "completion_interval_usec": {
+          "n": 299,
+          "min": 16130.0,
+          "median": 16654.0,
+          "mean": 16664.7491638796,
+          "p95": 17113.0,
+          "p99": 17225.0,
+          "max": 17291.0
+        },
+        "native_completion_to_rapier_completion_usec": {
+          "n": 300,
+          "min": 12989.0,
+          "median": 13876.5,
+          "mean": 13930.293333333333,
+          "p95": 14493.0,
+          "p99": 14752.0,
+          "max": 14783.0
+        },
+        "native_handoff_to_rapier_completion_usec": {
+          "n": 0
+        },
+        "applied_sample_age": {
+          "n": 1800,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "response_refusals": {},
+        "physics_callbacks_inclusive_usec": {
+          "n": 300,
+          "min": 1015.0,
+          "median": 1189.0,
+          "mean": 1263.9233333333334,
+          "p95": 1668.0,
+          "p99": 1757.0,
+          "max": 1793.0
+        },
+        "process_callbacks_inclusive_usec": {
+          "n": 300,
+          "min": 387.0,
+          "median": 608.0,
+          "mean": 615.29,
+          "p95": 782.0,
+          "p99": 834.0,
+          "max": 890.0
+        }
+      }
+    },
+    {
+      "case": 3,
+      "fixture": "app-water-4-512",
+      "label": "app-water-4-512",
+      "exit_code": 0,
+      "runner_stdout": "{\"out\": \"/home/runner/work/cybersand/cybersand/evidence/application/case-03-app-water-4-512\", \"passed\": true, \"exit_code\": 0, \"wall_seconds\": 12.939015728000015, \"preflight\": []}\n",
+      "runner_stderr": "",
+      "config_sha256": "840b354b9de9efeea75cc14afbd239559397eb342e2cbcd95668d39d1937d4b1",
+      "metadata": {
+        "schema": "rr002-process-v2",
+        "evidence_class": "measured-current-host",
+        "started_at_utc": "2026-11-30T14:55:41.694086+00:00",
+        "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "runtime_role": "accepted-control",
+        "candidate_label": "",
+        "checkout_head": "cc82db4b24fd2d15a2d49dab092c73a7583d4515",
+        "checkout_tree": "5d7ddd86046ec17fbd1912d73b8858bb651451cd",
+        "apparatus_sha256": "c34f2af80866184ae77e7708b698ada965f613b0fb06c5ea1344311b8aae49e2",
+        "runner_sha256": "d12f9cd8af916a044e82d07c3b398b64da4c122a22fc973bae4b79f36cb6752f",
+        "config_sha256": "840b354b9de9efeea75cc14afbd239559397eb342e2cbcd95668d39d1937d4b1",
+        "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "logical_cpus": 4,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "command": [
+          "/home/runner/work/_temp/rr002-engine/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/home/runner/work/cybersand/cybersand/godot",
+          "--script",
+          "/home/runner/work/cybersand/cybersand/evidence/application/case-03-app-water-4-512/apparatus.gd",
+          "--",
+          "--rr002-config=/home/runner/work/cybersand/cybersand/evidence/application/case-03-app-water-4-512/config.json",
+          "--rr002-output=/home/runner/work/cybersand/cybersand/evidence/application/case-03-app-water-4-512/result.json"
+        ],
+        "timeout_seconds": 240,
+        "render_requested": false,
+        "concurrent_load": "GitHub-hosted or shared-host research; not owner hardware.",
+        "private_profile": "/tmp/rr002-private-profile-zw2g42sc",
+        "environment_selectors": {
+          "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "",
+          "CYBERSAND_WORKBENCH_COUPLING_CLOCK": ""
+        },
+        "production_delta_paths": "",
+        "preflight_failures": [],
+        "exit_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 12.939015728000015,
+        "process_log_sha256": "41638be4a9b969477fc89c5fb100f80004cd27ccc2be0ac71bbeba759d980fa5",
+        "result_sha256": "a88400012d64a45859691357010404694554a0fbf6168a72c260db30c26cf453",
+        "process_and_assertions_passed": true,
+        "private_profile_removed": true
+      },
+      "summary": {
+        "completed_physical_steps": 300,
+        "observed_rows": 300,
+        "measurement_clock": "physical_steps",
+        "measurement_wall_seconds": 4.999883,
+        "physical_steps_per_second": 60.001404032854374,
+        "native_ticks": 300,
+        "checks": 14,
+        "failures": [],
+        "worker_joined": true,
+        "workload": {
+          "applied_liquid_policy": [
+            1279479895,
+            1,
+            1,
+            -2102023270,
+            1854385793,
+            1886533889,
+            84225930,
+            1522979054,
+            582168604,
+            -646713377,
+            -939672877,
+            868616440,
+            1977866421,
+            1930370363,
+            -2119873090,
+            -6981196,
+            870342995,
+            1443932351,
+            -1569267145,
+            11,
+            3,
+            1,
+            0,
+            8,
+            2,
+            0,
+            12,
+            2,
+            0,
+            16,
+            2,
+            0,
+            20,
+            2,
+            0,
+            21,
+            2,
+            0,
+            24,
+            2,
+            0,
+            30,
+            2,
+            0,
+            32,
+            2,
+            0,
+            33,
+            2,
+            0,
+            36,
+            2,
+            0,
+            0,
+            0
+          ],
+          "body_node_properties": [
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            }
+          ],
+          "contact_density": "unobserved; native contacts are not Rapier contact-pair counts",
+          "display_server": "headless",
+          "dynamic_bodies": 4,
+          "dynamic_shapes": 4,
+          "fire_enabled": false,
+          "fixed_dt_seconds": 0.0166666666666667,
+          "independent_coupling_observed": false,
+          "logical_actors": 4,
+          "native_backend": "native-phased",
+          "physical_joints": 0,
+          "pixel_pacing": {
+            "interval_usec": 16667,
+            "sample_wake": true,
+            "target_hz": 60
+          },
+          "rendering_driver": "opengl3",
+          "terrain_shapes": 22,
+          "wait_native_sample": true,
+          "wave_context": {
+            "active_chunks": 12,
+            "capacity_refusals": 0,
+            "chunks": 36,
+            "completed_tick": 0,
+            "construction_options": {
+              "pressure_gas_compartment_capacity": 1024,
+              "workbench_ballistic": true,
+              "workbench_face_budget": 48,
+              "workbench_face_min_height": 6,
+              "workbench_face_period": 3,
+              "workbench_face_release": false,
+              "workbench_face_speed": 192,
+              "workbench_fine_cores": false,
+              "workbench_inertial_signed": false
+            },
+            "enabled": true,
+            "extent": "(512, 512)",
+            "healthy": true,
+            "last_solved_chunks": 0,
+            "last_tasks": 0,
+            "maximum_participants": 0,
+            "native_tick_ms": 0.0,
+            "parameters": {
+              "active_rows": 32,
+              "adhesion_shift": 1,
+              "body_push": 256,
+              "body_push_by_mass": 1,
+              "calm": 128,
+              "calm_damp_shift": 8,
+              "coast": 32,
+              "damp_shift": 16,
+              "deep_gain": 32,
+              "empty_pour_shift": 2,
+              "floor_gain": 1024,
+              "flow_share_shift": 1,
+              "flux_smoothing": 16,
+              "gain": 32,
+              "gain_confined": 4,
+              "level_shift": 3,
+              "maximum_mass": 32000,
+              "rest_head": 1,
+              "sleep_after": 90,
+              "stick": 128,
+              "stiffness": 256,
+              "wake_peak": 1
+            },
+            "physical_save_supported": false,
+            "pressure_gas_compartment_capacity": 1024,
+            "resident_cell_bytes": 5907456,
+            "rounds": 0,
+            "scheduling_core_size": 64,
+            "session_generation": 3,
+            "spill": {
+              "blobs": 1,
+              "coyote_ticks": 4,
+              "deep_draw": 64,
+              "deferred_deposits": 0,
+              "deposited_units": 0,
+              "draw": 127,
+              "draw_head": 255,
+              "enabled": true,
+              "fall": 3,
+              "falling_cells": 0,
+              "falling_units": 0,
+              "full_face": true,
+              "in_flight_units": 0,
+              "launch_budget": 128,
+              "launch_capacity_skips": 0,
+              "launch_deferrals": 0,
+              "launch_min": 16,
+              "launch_ms_per_tick": 0.0,
+              "launch_refusals": 0,
+              "launch_speed": 256,
+              "launched_parcels": 0,
+              "launched_units": 0,
+              "parcel_advance_ms": 0.0,
+              "parcels": true,
+              "parcels_capacity": 4096,
+              "parcels_live": 0,
+              "parcels_peak": 0,
+              "relief_units": 0,
+              "share_shift": 1,
+              "sheet_rate": 64,
+              "spill_faces": 0,
+              "spill_units": 0,
+              "stream": 128,
+              "stream_draw": 0,
+              "stream_share": 0
+            },
+            "storage_bytes": 7732648,
+            "substeps": 2,
+            "task_completion": {
+              "completed_dispatches": 0,
+              "completed_tasks": 0,
+              "mode": "all_workers",
+              "schema": "PUBPRES-TASK-COMPLETION-V1"
+            },
+            "ticks": 0,
+            "transport_configured": false,
+            "version": 2,
+            "water_cells": 43200,
+            "water_quantity": "11016000",
+            "workers_observed": 0,
+            "workers_requested": 2
+          },
+          "world_extent": [
+            512,
+            512
+          ]
+        },
+        "lifecycle": {
+          "manual_after_step": 481,
+          "manual_before": 480,
+          "native_after": {
+            "completed_sample": 483,
+            "host_display_tick": 482,
+            "native_tick": 482,
+            "paused": true,
+            "serial": 635,
+            "workbench_step_serial": 1
+          },
+          "native_before": {
+            "completed_sample": 482,
+            "host_display_tick": 481,
+            "native_tick": 481,
+            "paused": true,
+            "serial": 627,
+            "workbench_step_serial": 0
+          },
+          "physical_tick_after": 481,
+          "physical_tick_before": 480,
+          "post_step_pause_acknowledged": true,
+          "step_admitted": true,
+          "step_completed": true
+        },
+        "space_step_ms": {
+          "n": 300,
+          "min": 0.041,
+          "median": 0.0695,
+          "mean": 0.09898,
+          "p95": 0.271,
+          "p99": 0.318,
+          "max": 0.379
+        },
+        "flush_queries_ms": {
+          "n": 300,
+          "min": 0.01,
+          "median": 0.012,
+          "mean": 0.01262,
+          "p95": 0.015,
+          "p99": 0.016,
+          "max": 0.018
+        },
+        "native_tick_ms": {
+          "n": 300,
+          "min": 4.701462,
+          "median": 5.2233705,
+          "mean": 5.267382043333334,
+          "p95": 5.711886,
+          "p99": 6.157766,
+          "max": 6.519655
+        },
+        "worker_step_ms": {
+          "n": 300,
+          "min": 5.815,
+          "median": 6.327,
+          "mean": 6.434716666666667,
+          "p95": 7.062,
+          "p99": 7.391,
+          "max": 7.605
+        },
+        "terrain_build_ms": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "apply_results_usec": {
+          "n": 300,
+          "min": 77.0,
+          "median": 99.0,
+          "mean": 97.22666666666667,
+          "p95": 114.0,
+          "p99": 124.0,
+          "max": 128.0
+        },
+        "publish_body_usec": {
+          "n": 300,
+          "min": 195.0,
+          "median": 214.0,
+          "mean": 218.90333333333334,
+          "p95": 259.0,
+          "p99": 292.0,
+          "max": 322.0
+        },
+        "active_bodies": {
+          "n": 300,
+          "min": 4.0,
+          "median": 4.0,
+          "mean": 4.0,
+          "p95": 4.0,
+          "p99": 4.0,
+          "max": 4.0
+        },
+        "native_contacts": {
+          "n": 300,
+          "min": 880.0,
+          "median": 880.0,
+          "mean": 880.0,
+          "p95": 880.0,
+          "p99": 880.0,
+          "max": 880.0
+        },
+        "native_displaced": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "native_unresolved": {
+          "n": 300,
+          "min": 448.0,
+          "median": 448.0,
+          "mean": 448.0,
+          "p95": 448.0,
+          "p99": 448.0,
+          "max": 448.0
+        },
+        "scanned_cells": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "active_blocks": {
+          "n": 300,
+          "min": 12.0,
+          "median": 12.0,
+          "mean": 12.0,
+          "p95": 12.0,
+          "p99": 12.0,
+          "max": 12.0
+        },
+        "scheduler_jobs": {
+          "n": 300,
+          "min": 12.0,
+          "median": 12.0,
+          "mean": 12.0,
+          "p95": 12.0,
+          "p99": 12.0,
+          "max": 12.0
+        },
+        "completion_interval_usec": {
+          "n": 299,
+          "min": 16259.0,
+          "median": 16664.0,
+          "mean": 16666.4381270903,
+          "p95": 16828.0,
+          "p99": 17012.0,
+          "max": 17120.0
+        },
+        "native_completion_to_rapier_completion_usec": {
+          "n": 300,
+          "min": 8625.0,
+          "median": 10077.0,
+          "mean": 9993.256666666666,
+          "p95": 10516.0,
+          "p99": 10675.0,
+          "max": 10721.0
+        },
+        "native_handoff_to_rapier_completion_usec": {
+          "n": 0
+        },
+        "applied_sample_age": {
+          "n": 1200,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "response_refusals": {},
+        "physics_callbacks_inclusive_usec": {
+          "n": 300,
+          "min": 800.0,
+          "median": 908.5,
+          "mean": 932.5466666666666,
+          "p95": 1223.0,
+          "p99": 1325.0,
+          "max": 1376.0
+        },
+        "process_callbacks_inclusive_usec": {
+          "n": 300,
+          "min": 334.0,
+          "median": 545.5,
+          "mean": 548.75,
+          "p95": 750.0,
+          "p99": 827.0,
+          "max": 915.0
+        }
+      }
+    },
+    {
+      "case": 4,
+      "fixture": "app-mixed-workshop-1024",
+      "label": "app-mixed-workshop-1024",
+      "exit_code": 0,
+      "runner_stdout": "{\"out\": \"/home/runner/work/cybersand/cybersand/evidence/application/case-04-app-mixed-workshop-1024\", \"passed\": true, \"exit_code\": 0, \"wall_seconds\": 13.189762527999989, \"preflight\": []}\n",
+      "runner_stderr": "",
+      "config_sha256": "51d8464354a1b8cd99d6f3bb590ba7817d50aff00d6c608b1d2ce8bba79842f7",
+      "metadata": {
+        "schema": "rr002-process-v2",
+        "evidence_class": "measured-current-host",
+        "started_at_utc": "2026-11-30T14:55:54.866589+00:00",
+        "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "runtime_role": "accepted-control",
+        "candidate_label": "",
+        "checkout_head": "cc82db4b24fd2d15a2d49dab092c73a7583d4515",
+        "checkout_tree": "5d7ddd86046ec17fbd1912d73b8858bb651451cd",
+        "apparatus_sha256": "c34f2af80866184ae77e7708b698ada965f613b0fb06c5ea1344311b8aae49e2",
+        "runner_sha256": "d12f9cd8af916a044e82d07c3b398b64da4c122a22fc973bae4b79f36cb6752f",
+        "config_sha256": "51d8464354a1b8cd99d6f3bb590ba7817d50aff00d6c608b1d2ce8bba79842f7",
+        "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+        "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "logical_cpus": 4,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "command": [
+          "/home/runner/work/_temp/rr002-engine/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/home/runner/work/cybersand/cybersand/godot",
+          "--script",
+          "/home/runner/work/cybersand/cybersand/evidence/application/case-04-app-mixed-workshop-1024/apparatus.gd",
+          "--",
+          "--rr002-config=/home/runner/work/cybersand/cybersand/evidence/application/case-04-app-mixed-workshop-1024/config.json",
+          "--rr002-output=/home/runner/work/cybersand/cybersand/evidence/application/case-04-app-mixed-workshop-1024/result.json"
+        ],
+        "timeout_seconds": 240,
+        "render_requested": false,
+        "concurrent_load": "GitHub-hosted or shared-host research; not owner hardware.",
+        "private_profile": "/tmp/rr002-private-profile-1_405zso",
+        "environment_selectors": {
+          "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "",
+          "CYBERSAND_WORKBENCH_COUPLING_CLOCK": ""
+        },
+        "production_delta_paths": "",
+        "preflight_failures": [],
+        "exit_code": 0,
+        "timed_out": false,
+        "process_wall_seconds": 13.189762527999989,
+        "process_log_sha256": "948408ea1454f8cc571e6b5b99fc2267c16726aebe270a1925d677c8998ecfe8",
+        "result_sha256": "b08c6191611ba4fff09be3c44acca21a540c153cb7580ee189170b6e66c095c3",
+        "process_and_assertions_passed": true,
+        "private_profile_removed": true
+      },
+      "summary": {
+        "completed_physical_steps": 300,
+        "observed_rows": 300,
+        "measurement_clock": "physical_steps",
+        "measurement_wall_seconds": 5.099781,
+        "physical_steps_per_second": 58.82605547179379,
+        "native_ticks": 300,
+        "checks": 14,
+        "failures": [],
+        "worker_joined": true,
+        "workload": {
+          "applied_liquid_policy": [
+            1279479895,
+            1,
+            1,
+            -2102023270,
+            1854385793,
+            1886533889,
+            84225930,
+            1522979054,
+            582168604,
+            -646713377,
+            -939672877,
+            868616440,
+            1977866421,
+            1930370363,
+            -2119873090,
+            -6981196,
+            870342995,
+            1443932351,
+            -1569267145,
+            11,
+            3,
+            1,
+            0,
+            8,
+            2,
+            0,
+            12,
+            2,
+            0,
+            16,
+            2,
+            0,
+            20,
+            2,
+            0,
+            21,
+            2,
+            0,
+            24,
+            2,
+            0,
+            30,
+            2,
+            0,
+            32,
+            2,
+            0,
+            33,
+            2,
+            0,
+            36,
+            2,
+            0,
+            0,
+            0
+          ],
+          "body_node_properties": [
+            {
+              "angular_damp": 0.180000007152557,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.0729166641831398,
+              "gravity_scale": 0.0387755110859871,
+              "linear_damp": 0.0,
+              "linear_damp_mode": 1,
+              "mass": 0.0350000001490116
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 11.25,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 1.35000002384186
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.676666676998138,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.280000001192093
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.383333325386047,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.230000004172325
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.676666676998138,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.280000001192093
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.383333325386047,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.230000004172325
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.3125,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.119999997317791
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 16.4333343505859,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 1.45000004768372
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 1.76041662693024,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.5
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 1.76041662693024,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.5
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.3125,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.119999997317791
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 11.4583339691162,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 1.10000002384186
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.572916686534882,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.219999998807907
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.572916686534882,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.219999998807907
+            },
+            {
+              "angular_damp": 0.25,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.3125,
+              "gravity_scale": 0.159183666110039,
+              "linear_damp": 0.100000001490116,
+              "linear_damp_mode": 1,
+              "mass": 0.119999997317791
+            },
+            {
+              "angular_damp": 0.119999997317791,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 50.8333320617676,
+              "gravity_scale": 0.153061226010323,
+              "linear_damp": 0.0500000007450581,
+              "linear_damp_mode": 1,
+              "mass": 2.0
+            },
+            {
+              "angular_damp": 0.119999997317791,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.676666676998138,
+              "gravity_scale": 0.153061226010323,
+              "linear_damp": 0.0500000007450581,
+              "linear_damp_mode": 1,
+              "mass": 0.280000001192093
+            },
+            {
+              "angular_damp": 0.119999997317791,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 3.83999991416931,
+              "gravity_scale": 0.153061226010323,
+              "linear_damp": 0.0500000007450581,
+              "linear_damp_mode": 1,
+              "mass": 0.479999989271164
+            },
+            {
+              "angular_damp": 0.119999997317791,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.676666676998138,
+              "gravity_scale": 0.153061226010323,
+              "linear_damp": 0.0500000007450581,
+              "linear_damp_mode": 1,
+              "mass": 0.280000001192093
+            },
+            {
+              "angular_damp": 0.119999997317791,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 3.83999991416931,
+              "gravity_scale": 0.153061226010323,
+              "linear_damp": 0.0500000007450581,
+              "linear_damp_mode": 1,
+              "mass": 0.479999989271164
+            },
+            {
+              "angular_damp": 0.119999997317791,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 2.75625014305115,
+              "gravity_scale": 0.153061226010323,
+              "linear_damp": 0.0500000007450581,
+              "linear_damp_mode": 1,
+              "mass": 0.540000021457672
+            },
+            {
+              "angular_damp": 0.119999997317791,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.367500007152557,
+              "gravity_scale": 0.153061226010323,
+              "linear_damp": 0.0500000007450581,
+              "linear_damp_mode": 1,
+              "mass": 0.180000007152557
+            },
+            {
+              "angular_damp": 0.119999997317791,
+              "angular_damp_mode": 1,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 0.3125,
+              "gravity_scale": 0.153061226010323,
+              "linear_damp": 0.0500000007450581,
+              "linear_damp_mode": 1,
+              "mass": 0.119999997317791
+            },
+            {
+              "angular_damp": 0.349999994039536,
+              "angular_damp_mode": 0,
+              "can_sleep": true,
+              "center_of_mass_mode": 0,
+              "declared_center_of_mass": [
+                0.0,
+                0.0
+              ],
+              "declared_inertia": 21.6666660308838,
+              "gravity_scale": 0.0939999967813492,
+              "linear_damp": 0.150000005960464,
+              "linear_damp_mode": 0,
+              "mass": 1.0
+            }
+          ],
+          "contact_density": "unobserved; native contacts are not Rapier contact-pair counts",
+          "display_server": "headless",
+          "dynamic_bodies": 24,
+          "dynamic_shapes": 24,
+          "fire_enabled": false,
+          "fixed_dt_seconds": 0.0166666666666667,
+          "independent_coupling_observed": false,
+          "logical_actors": 6,
+          "native_backend": "native-phased",
+          "physical_joints": 22,
+          "pixel_pacing": {
+            "interval_usec": 16667,
+            "sample_wake": true,
+            "target_hz": 60
+          },
+          "rendering_driver": "opengl3",
+          "terrain_shapes": 52,
+          "wait_native_sample": true,
+          "wave_context": {
+            "active_chunks": 20,
+            "capacity_refusals": 0,
+            "chunks": 60,
+            "completed_tick": 0,
+            "construction_options": {
+              "pressure_gas_compartment_capacity": 1024,
+              "workbench_ballistic": true,
+              "workbench_face_budget": 48,
+              "workbench_face_min_height": 6,
+              "workbench_face_period": 3,
+              "workbench_face_release": false,
+              "workbench_face_speed": 192,
+              "workbench_fine_cores": false,
+              "workbench_inertial_signed": false
+            },
+            "enabled": true,
+            "extent": "(1024, 512)",
+            "healthy": true,
+            "last_solved_chunks": 0,
+            "last_tasks": 0,
+            "maximum_participants": 0,
+            "native_tick_ms": 0.0,
+            "parameters": {
+              "active_rows": 32,
+              "adhesion_shift": 1,
+              "body_push": 256,
+              "body_push_by_mass": 1,
+              "calm": 128,
+              "calm_damp_shift": 8,
+              "coast": 32,
+              "damp_shift": 16,
+              "deep_gain": 32,
+              "empty_pour_shift": 2,
+              "floor_gain": 1024,
+              "flow_share_shift": 1,
+              "flux_smoothing": 16,
+              "gain": 32,
+              "gain_confined": 4,
+              "level_shift": 3,
+              "maximum_mass": 32000,
+              "rest_head": 1,
+              "sleep_after": 90,
+              "stick": 128,
+              "stiffness": 256,
+              "wake_peak": 1
+            },
+            "physical_save_supported": false,
+            "pressure_gas_compartment_capacity": 1024,
+            "resident_cell_bytes": 9845760,
+            "rounds": 0,
+            "scheduling_core_size": 64,
+            "session_generation": 3,
+            "spill": {
+              "blobs": 1,
+              "coyote_ticks": 4,
+              "deep_draw": 64,
+              "deferred_deposits": 0,
+              "deposited_units": 0,
+              "draw": 127,
+              "draw_head": 255,
+              "enabled": true,
+              "fall": 3,
+              "falling_cells": 0,
+              "falling_units": 0,
+              "full_face": true,
+              "in_flight_units": 0,
+              "launch_budget": 128,
+              "launch_capacity_skips": 0,
+              "launch_deferrals": 0,
+              "launch_min": 16,
+              "launch_ms_per_tick": 0.0,
+              "launch_refusals": 0,
+              "launch_speed": 256,
+              "launched_parcels": 0,
+              "launched_units": 0,
+              "parcel_advance_ms": 0.0,
+              "parcels": true,
+              "parcels_capacity": 4096,
+              "parcels_live": 0,
+              "parcels_peak": 0,
+              "relief_units": 0,
+              "share_shift": 1,
+              "sheet_rate": 64,
+              "spill_faces": 0,
+              "spill_units": 0,
+              "stream": 128,
+              "stream_draw": 0,
+              "stream_share": 0
+            },
+            "storage_bytes": 12860200,
+            "substeps": 2,
+            "task_completion": {
+              "completed_dispatches": 0,
+              "completed_tasks": 0,
+              "mode": "all_workers",
+              "schema": "PUBPRES-TASK-COMPLETION-V1"
+            },
+            "ticks": 0,
+            "transport_configured": false,
+            "version": 2,
+            "water_cells": 0,
+            "water_quantity": "0",
+            "workers_observed": 0,
+            "workers_requested": 2
+          },
+          "world_extent": [
+            1024,
+            512
+          ]
+        },
+        "lifecycle": {
+          "manual_after_step": 481,
+          "manual_before": 480,
+          "native_after": {
+            "completed_sample": 483,
+            "host_display_tick": 482,
+            "native_tick": 482,
+            "paused": true,
+            "serial": 710,
+            "workbench_step_serial": 1
+          },
+          "native_before": {
+            "completed_sample": 482,
+            "host_display_tick": 481,
+            "native_tick": 481,
+            "paused": true,
+            "serial": 701,
+            "workbench_step_serial": 0
+          },
+          "physical_tick_after": 481,
+          "physical_tick_before": 480,
+          "post_step_pause_acknowledged": true,
+          "step_admitted": true,
+          "step_completed": true
+        },
+        "space_step_ms": {
+          "n": 300,
+          "min": 0.115,
+          "median": 0.148,
+          "mean": 0.17231333333333335,
+          "p95": 0.307,
+          "p99": 0.349,
+          "max": 0.413
+        },
+        "flush_queries_ms": {
+          "n": 300,
+          "min": 0.021,
+          "median": 0.026,
+          "mean": 0.02687666666666667,
+          "p95": 0.034,
+          "p99": 0.043,
+          "max": 0.044
+        },
+        "native_tick_ms": {
+          "n": 300,
+          "min": 7.934909,
+          "median": 9.157979000000001,
+          "mean": 9.103114506666667,
+          "p95": 10.055911,
+          "p99": 10.535971,
+          "max": 11.93681
+        },
+        "worker_step_ms": {
+          "n": 300,
+          "min": 0.288,
+          "median": 10.7615,
+          "mean": 10.51969,
+          "p95": 11.696,
+          "p99": 12.057,
+          "max": 12.556
+        },
+        "terrain_build_ms": {
+          "n": 300,
+          "min": 0.126,
+          "median": 0.127,
+          "mean": 0.13891,
+          "p95": 0.185,
+          "p99": 0.185,
+          "max": 0.185
+        },
+        "apply_results_usec": {
+          "n": 300,
+          "min": 269.0,
+          "median": 316.0,
+          "mean": 318.28,
+          "p95": 366.0,
+          "p99": 380.0,
+          "max": 423.0
+        },
+        "publish_body_usec": {
+          "n": 300,
+          "min": 809.0,
+          "median": 914.0,
+          "mean": 937.2233333333334,
+          "p95": 1123.0,
+          "p99": 1226.0,
+          "max": 1315.0
+        },
+        "active_bodies": {
+          "n": 300,
+          "min": 23.0,
+          "median": 23.0,
+          "mean": 23.136666666666667,
+          "p95": 24.0,
+          "p99": 24.0,
+          "max": 24.0
+        },
+        "native_contacts": {
+          "n": 300,
+          "min": 4.0,
+          "median": 26.0,
+          "mean": 33.42333333333333,
+          "p95": 71.0,
+          "p99": 83.0,
+          "max": 86.0
+        },
+        "native_displaced": {
+          "n": 300,
+          "min": 0.0,
+          "median": 1.0,
+          "mean": 1.25,
+          "p95": 5.0,
+          "p99": 8.0,
+          "max": 9.0
+        },
+        "native_unresolved": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.04666666666666667,
+          "p95": 0.0,
+          "p99": 1.0,
+          "max": 2.0
+        },
+        "scanned_cells": {
+          "n": 300,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 68.23333333333333,
+          "p95": 569.0,
+          "p99": 569.0,
+          "max": 572.0
+        },
+        "active_blocks": {
+          "n": 300,
+          "min": 11.0,
+          "median": 15.0,
+          "mean": 14.97,
+          "p95": 17.0,
+          "p99": 17.0,
+          "max": 17.0
+        },
+        "scheduler_jobs": {
+          "n": 300,
+          "min": 11.0,
+          "median": 15.0,
+          "mean": 14.97,
+          "p95": 17.0,
+          "p99": 17.0,
+          "max": 17.0
+        },
+        "completion_interval_usec": {
+          "n": 299,
+          "min": 15031.0,
+          "median": 16660.0,
+          "mean": 16938.963210702343,
+          "p95": 18167.0,
+          "p99": 32009.0,
+          "max": 32242.0
+        },
+        "native_completion_to_rapier_completion_usec": {
+          "n": 300,
+          "min": 3119.0,
+          "median": 5376.0,
+          "mean": 5636.796666666667,
+          "p95": 7162.0,
+          "p99": 19672.0,
+          "max": 20954.0
+        },
+        "native_handoff_to_rapier_completion_usec": {
+          "n": 0
+        },
+        "applied_sample_age": {
+          "n": 7200,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "response_refusals": {},
+        "physics_callbacks_inclusive_usec": {
+          "n": 306,
+          "min": 382.0,
+          "median": 3514.5,
+          "mean": 3693.6470588235293,
+          "p95": 5051.0,
+          "p99": 5182.0,
+          "max": 5781.0
+        },
+        "process_callbacks_inclusive_usec": {
+          "n": 306,
+          "min": 489.0,
+          "median": 1473.0,
+          "mean": 1431.0653594771243,
+          "p95": 1783.0,
+          "p99": 1887.0,
+          "max": 1970.0
+        }
+      }
+    }
+  ]
+}

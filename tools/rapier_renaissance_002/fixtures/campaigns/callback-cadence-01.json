@@ -1,0 +1,79 @@
+{
+  "schema": "rr002-campaign-request-v1",
+  "campaign_id": "application-callback-cadence-01",
+  "purpose": "Use existing Engine Lab callback cadence control; fixed mechanical dt remains1/60 and ordinary fresh-sample wait remains enabled. Compare completed work, wall latency, CPU, all-body state and native/Wave work. Mirrored-order screening, not production tuning.",
+  "cases": [
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "callback-hz60-rep1",
+      "overrides": {
+        "physics_callback_hz": 60,
+        "max_fps": 240,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "native_workers": 2,
+        "body_trace_limit": 24
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "callback-hz120-rep1",
+      "overrides": {
+        "physics_callback_hz": 120,
+        "max_fps": 240,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "native_workers": 2,
+        "body_trace_limit": 24
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "callback-hz240-rep1",
+      "overrides": {
+        "physics_callback_hz": 240,
+        "max_fps": 240,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "native_workers": 2,
+        "body_trace_limit": 24
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "callback-hz240-rep2",
+      "overrides": {
+        "physics_callback_hz": 240,
+        "max_fps": 240,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "native_workers": 2,
+        "body_trace_limit": 24
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "callback-hz120-rep2",
+      "overrides": {
+        "physics_callback_hz": 120,
+        "max_fps": 240,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "native_workers": 2,
+        "body_trace_limit": 24
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "callback-hz60-rep2",
+      "overrides": {
+        "physics_callback_hz": 60,
+        "max_fps": 240,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "native_workers": 2,
+        "body_trace_limit": 24
+      }
+    }
+  ]
+}

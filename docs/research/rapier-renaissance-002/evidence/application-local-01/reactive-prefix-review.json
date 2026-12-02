@@ -1,0 +1,42 @@
+{
+  "schema": "rr002-reactive-prefix-review-v1",
+  "evidence_class": "post-hoc independent reduction of original measured records",
+  "failed_original_journal_sha256": "26b3f6ca315812807e9f20a83345afa85b572359d08d82f0dd489487d6d56e35",
+  "completed_original_result_sha256": "541579c2cef2c2f0a2d7f97f6a60d7886b55ca2acae0dc4473be49407102e482",
+  "compared_rows": 240,
+  "completed_rows": 600,
+  "first_step": 31,
+  "last_step": 270,
+  "projection_fields": [
+    "step",
+    "manual_steps",
+    "native_tick",
+    "body_states",
+    "native_contacts",
+    "native_displaced",
+    "native_unresolved",
+    "scanned_cells",
+    "active_blocks",
+    "scheduler_jobs",
+    "wave_flow",
+    "coupling_body_actions",
+    "response_associated"
+  ],
+  "checks": {
+    "same_recorded_source_runtime_apparatus_config": true,
+    "failed_attempt_sigkill_and_not_runner_timeout": true,
+    "failed_attempt_has_no_final_result": true,
+    "completed_attempt_passed": true,
+    "nonempty_retained_prefix": true,
+    "exact_selected_prefix_equality": true
+  },
+  "all_reduction_checks_passed": true,
+  "differences": [],
+  "interpretation": "A matching prefix narrows observed divergence before termination; it does not establish why SIGKILL occurred or complete the interrupted experiment.",
+  "limits": [
+    "No kernel/OOM diagnosis is available.",
+    "The repeat is not a same-resource-state control.",
+    "No full cell-state hash or owner-hardware inference.",
+    "Timing, wall timestamps and publication serials are intentionally outside this mechanical/work projection."
+  ]
+}

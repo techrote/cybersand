@@ -1,0 +1,1461 @@
+{
+  "retrieval_policy": "historical-isolation-v1",
+  "authority": "current-documentation",
+  "historical_opt_in": false,
+  "link_expansion": false,
+  "cache_policy": "No persistent cache is read; external caches require rebuild with this policy and per-chunk authority.",
+  "created_utc": "2026-11-30T16:49:27.158343+00:00",
+  "corpus_root": "/tmp/rapier-renaissance-002/cybersand",
+  "method": {
+    "name": "heading-chunk BM25 lexical development baseline",
+    "k": 5,
+    "maximum_body_words": 420,
+    "overlap_words": 0,
+    "k1": 1.2,
+    "b": 0.75,
+    "metadata": "title, path, document-kind, status, scope, canonical-for, last-reviewed, heading path on every chunk when present",
+    "query_expansion": false,
+    "stemming": false,
+    "reranker": false,
+    "embeddings": false,
+    "corpus_policy": "explicit current manifest if present; otherwise focused directories plus navigation README/AGENTS; historical paths and tagged copies rejected"
+  },
+  "fixture_sha256": "e07c5538321c294be08e4565c41a05f150f88ab802f4781a7ef40b1d9e248a87",
+  "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+  "corpus_manifest_sha256": "5e66ec4224157ad9fe0963a710737a451ac501f8c8abf31a7532de4c68039a7c",
+  "corpus_manifest": "docs/reference/retrieval-corpus.json",
+  "authority_policy_sha256": "4ef09f096a61ba30f6c16b3465537e0baca27dc6d8637680dc4c877503848203",
+  "corpus": [
+    {
+      "path": "docs/MATERIAL_LAB.md",
+      "sha256": "e0ce169ba2538df93df15fd5f589698bfcc19405af7628e10e6b44aa68d10a7f",
+      "bytes": 13377
+    },
+    {
+      "path": "docs/architecture/ballistic-water-v1.md",
+      "sha256": "246f130a0fa07d4ae5f8330e8e3929ad588d793f323900e90a9a6e557d9082f7",
+      "bytes": 16079
+    },
+    {
+      "path": "docs/architecture/chunk-tile-and-buffer-model.md",
+      "sha256": "2e1ed6542e984366519dd782687980f0c8445052ef11b8afef06877972730d81",
+      "bytes": 8752
+    },
+    {
+      "path": "docs/architecture/data-ownership-and-lifetimes.md",
+      "sha256": "e25f80d6eb9bd37fe36faa45b9a6e72eae9d64eb5efd0fed2bbeccc07987674f",
+      "bytes": 43250
+    },
+    {
+      "path": "docs/architecture/determinism-and-boundary-transfers.md",
+      "sha256": "4a85c1007a438d86f52d7b51a6c59b5aee0c85d6e900857e14fdfb07ec65aea8",
+      "bytes": 11309
+    },
+    {
+      "path": "docs/architecture/experimental-workbench-authoring-patch.md",
+      "sha256": "11307e70ebf5f99b372081e5a9f6a7f17c8a044845f48fdeddc68b002036ea15",
+      "bytes": 16417
+    },
+    {
+      "path": "docs/architecture/inertial-cellular-v1.md",
+      "sha256": "bc403bddd45e3abb14baf91b98cc3a03e007dce712314270d47d6e9e2bbd6082",
+      "bytes": 30392
+    },
+    {
+      "path": "docs/architecture/item-authored-material-programs.md",
+      "sha256": "facc6f3209743cafff997bd775ab1b77114f05439bead78c17624e62c32ecd72",
+      "bytes": 5204
+    },
+    {
+      "path": "docs/architecture/lcb-pressure-inertial-handoff.md",
+      "sha256": "35babd6fcd79d74fb4b895af5b7bf835403435f1ba6f65c96907dab7621da337",
+      "bytes": 22243
+    },
+    {
+      "path": "docs/architecture/liquid-prepared-setup-and-receipts.md",
+      "sha256": "9ff2560bb5e5c6f137ccc069b6dcde651b65cbc2175c6c1baa6260e04652e720",
+      "bytes": 85085
+    },
+    {
+      "path": "docs/architecture/liquid-solver-family-policy.md",
+      "sha256": "826b8454abdb75620120736c005a65a5b993c742846e0fe7985edf2c08f3005d",
+      "bytes": 66230
+    },
+    {
+      "path": "docs/architecture/liquid-state-transition-matrix.md",
+      "sha256": "d0b9f71b86dffdd2755703029209f5f5e2ce1ef93afe5b56f3d58f4553f83fd3",
+      "bytes": 26899
+    },
+    {
+      "path": "docs/architecture/material-authoring-catalogue-plan.md",
+      "sha256": "752a352b88ec125b1e8c3d319eeb35f0c8529eff3ecfda9969a4389ac4bd2977",
+      "bytes": 63265
+    },
+    {
+      "path": "docs/architecture/module-boundaries.md",
+      "sha256": "50d887de70b5cc49f7e2a0504ce3e08415c9900b4b437e036345a0181aebd3c6",
+      "bytes": 9775
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "sha256": "4fb7c0c48e043786ba0bab144d9fbb0cf1bee1facac60303357bac907dd1e730",
+      "bytes": 5948
+    },
+    {
+      "path": "docs/architecture/pressure-flow-v1.md",
+      "sha256": "cf0046c5ccce66ee0c1f0cc150f1a873d9a03ef50016770f28f5700f89476b57",
+      "bytes": 32330
+    },
+    {
+      "path": "docs/architecture/pressure-optimization.md",
+      "sha256": "ad0b728477160ba8b52737ca6204d55d36be70dfe04e9380bcd93f7b1a56adfc",
+      "bytes": 20378
+    },
+    {
+      "path": "docs/architecture/principles-and-non-goals.md",
+      "sha256": "8dd55cf5b315f460b844fa66307296f4f77eb8f5e29fc2ba5ad9d1f2df60c377",
+      "bytes": 6556
+    },
+    {
+      "path": "docs/architecture/rendering-and-gameplay-bridges.md",
+      "sha256": "219a7567199241c240830369ace079f573414c981a6329097f151796fa56d0bb",
+      "bytes": 18221
+    },
+    {
+      "path": "docs/architecture/rigid-body-and-cellular-coupling.md",
+      "sha256": "eeb3bdee911991e0529f9f9b10f6d444a6e0a3f906680f8643a70e96e5a075a0",
+      "bytes": 15352
+    },
+    {
+      "path": "docs/architecture/shared-workbench-authoring-data.md",
+      "sha256": "30d1391f99dc27d9484abb5d3d7326d61206037fbdb8f082da7ad458a6ee9f92",
+      "bytes": 25963
+    },
+    {
+      "path": "docs/architecture/simulation-tick-and-threading.md",
+      "sha256": "120e8bd9341ffa1bb328547e7eae95e07cc86c55068494113a8f652cde56d4ec",
+      "bytes": 28056
+    },
+    {
+      "path": "docs/architecture/soliding-lifecycle.md",
+      "sha256": "10832029af506bd5b593cfc8cb4eadc39ce6097674c66eb220ea745cdb191f80",
+      "bytes": 19320
+    },
+    {
+      "path": "docs/architecture/wave-flow-v1.md",
+      "sha256": "8741832a96c83ce18ea993979729e817b3670f0cca6b88ad6fa87915d9ee7168",
+      "bytes": 49339
+    },
+    {
+      "path": "docs/decisions/2026-11-14-owner-authoring-intent.md",
+      "sha256": "0336a6d8a516e123ff2953f0e1e6cf3a9d7ae599e5547bd95f262bc8a4e63dc7",
+      "bytes": 8458
+    },
+    {
+      "path": "docs/decisions/ADR-001-native-simulation-core.md",
+      "sha256": "183256ad4f0bb86477ebb52917ef5f39dbb473befe42a2ca9c8af7a1388cd0bf",
+      "bytes": 3490
+    },
+    {
+      "path": "docs/decisions/ADR-002-double-buffered-tile-jobs.md",
+      "sha256": "b621c6eac703579ed9c737e07fe67516f04b8e02deb90bc10745aba759ce2991",
+      "bytes": 3876
+    },
+    {
+      "path": "docs/decisions/ADR-003-godot-bridge-and-immutable-snapshots.md",
+      "sha256": "e09311c12582f6e5faab232f515e0562ed9299bb25107d3b51d59b7bc1b443c6",
+      "bytes": 4425
+    },
+    {
+      "path": "docs/decisions/ADR-004-interest-region-and-reconfiguration.md",
+      "sha256": "9d445644a387b0ebcb75d2488409d52e1cf5739b8c79b4d063bb73be12689c3c",
+      "bytes": 5074
+    },
+    {
+      "path": "docs/decisions/ADR-005-water-model.md",
+      "sha256": "ca741af1d41237c2c6cc70c80e5f098bf10b4cca3098183168a1f386aa0ab9bc",
+      "bytes": 4594
+    },
+    {
+      "path": "docs/decisions/ADR-006-gpu-compute-deferral.md",
+      "sha256": "de55bb1adf6d8bdb3324c80558ccdbb71e422a4e494df09dccbfcb0bf909ca00",
+      "bytes": 3351
+    },
+    {
+      "path": "docs/decisions/ADR-007-rigid-body-cellular-coupling.md",
+      "sha256": "4176beaad08fca041922b87f8f8451a5a3b7b4831946d117119eeb21c7e466e9",
+      "bytes": 4438
+    },
+    {
+      "path": "docs/decisions/ADR-008-bounded-approximate-fidelity.md",
+      "sha256": "f57b275187490cdc12c28456f9417a6eb4a73d2daf4a97ba9e6950e07568efe5",
+      "bytes": 6062
+    },
+    {
+      "path": "docs/decisions/ADR-009-rapier-2d-rigid-body-backend.md",
+      "sha256": "cf30e85c27ee2a63785ceac700c766b14f1227e761398d42d60c301d3d3c85ac",
+      "bytes": 5903
+    },
+    {
+      "path": "docs/decisions/ADR-010-failed-tick-quarantine.md",
+      "sha256": "7c3e320ab521c0dbfffc5f8831507f948c6614775dc294ca6f77aa5c742b7000",
+      "bytes": 2879
+    },
+    {
+      "path": "docs/decisions/ADR-011-granular-interaction-policy.md",
+      "sha256": "79b0d6bb92c5bc624f3d24b76b51837d2bf81ee22b277d88f8e5d0675b828c00",
+      "bytes": 4669
+    },
+    {
+      "path": "docs/decisions/ADR-013-canonical-semantic-generation.md",
+      "sha256": "208ba8ca556dda6d5d52f867986d379c9bb8a2a2dbcc5e0c1a515ee7b61fc07a",
+      "bytes": 4168
+    },
+    {
+      "path": "docs/decisions/ADR-014-semantic-plane-admission.md",
+      "sha256": "f43cf3261ead2dfe86e895c3b73c5df7a173c48997a2989f5a254502184857a4",
+      "bytes": 2636
+    },
+    {
+      "path": "docs/decisions/ADR-015-persistent-authored-areas.md",
+      "sha256": "f8cc8002bb94a9d03c29ea57bf22041906fae7019aa11570b81903e57cf8b19d",
+      "bytes": 4079
+    },
+    {
+      "path": "docs/decisions/ADR-016-persistent-area-native-residency.md",
+      "sha256": "3c561972f18034cd535d2a2b66e38290f5cde2c45573939524d7348a81c48c5a",
+      "bytes": 4239
+    },
+    {
+      "path": "docs/operations/ambient-living-workbench.md",
+      "sha256": "208c47130dcf1f429f8349950e2e251cdc22293cd9164141f1ddf1cc50d3c91e",
+      "bytes": 15023
+    },
+    {
+      "path": "docs/operations/ambient-workbench.md",
+      "sha256": "39c0e2587d1e752437f17aa47d3a0ebfd0a8a858b8bd25ea2ca4439a8e7da81d",
+      "bytes": 14426
+    },
+    {
+      "path": "docs/operations/architectural-generator-playtest.md",
+      "sha256": "22c82ce2edb6e615cf097a45d6a36b505cd7a057d782439c7949db0b1a0b3e41",
+      "bytes": 7714
+    },
+    {
+      "path": "docs/operations/architecture-programme-water-feel-addendum.md",
+      "sha256": "ace6c7f6d05d1fbc8087bbbfb9ed93481df88835f9bf974eaa6b0e0e10f6ea51",
+      "bytes": 8984
+    },
+    {
+      "path": "docs/operations/architecture-programme.md",
+      "sha256": "b5ddf2a279d68287130b4a3d96674336818cfe11da4c0c2c3230762b36f0c58d",
+      "bytes": 54792
+    },
+    {
+      "path": "docs/operations/art-workbench-collaborative-evaluation.md",
+      "sha256": "4dafcb3c6548be42f6da368d32c79c02e7c3ebba9e0f63336510fd942a410bda",
+      "bytes": 29205
+    },
+    {
+      "path": "docs/operations/art-workbench-final-evaluation.md",
+      "sha256": "3dca0e2831874402ab3e014427e21cca20060f90616a91d033987bf246c29576",
+      "bytes": 10643
+    },
+    {
+      "path": "docs/operations/atlas-agent-runner.md",
+      "sha256": "a1ed093f8e55ead40a267f0669ec7892e13a550389ad051ec3497c23432c8343",
+      "bytes": 19010
+    },
+    {
+      "path": "docs/operations/blacksite-nine-demo.md",
+      "sha256": "f94c5f0241a0ed0bfa022e448a0a973977681f4310238132c2982d18e5c76d97",
+      "bytes": 13714
+    },
+    {
+      "path": "docs/operations/cell-layout-experiment.md",
+      "sha256": "92d2ae798728bbd5203ed648b36dc16cf69c436880ac78a3f7af07e7ca3c6e58",
+      "bytes": 26101
+    },
+    {
+      "path": "docs/operations/ci-campaign-coordination.md",
+      "sha256": "e954b04b057a11eaa39a9e6d8523e4ceca05c17c12d19e2b0cab4c213ab837d4",
+      "bytes": 8381
+    },
+    {
+      "path": "docs/operations/ci-engineering-closure-001/FINAL-DECISION-PACKET.md",
+      "sha256": "e5647538ba093a2d5ad6591c1fc590d4311461587cf7a0a135082348725943c6",
+      "bytes": 23210
+    },
+    {
+      "path": "docs/operations/ci-execution-and-performance.md",
+      "sha256": "2156bb0e6995105ef51a49905b2f2c997f61beef5920c0c6dfb9709086f3cc0e",
+      "bytes": 20077
+    },
+    {
+      "path": "docs/operations/configuration-and-capacity-budgets.md",
+      "sha256": "080cf4598e32042f7bd0bebbae64f3ab32ba3e90f0e1f3eb96138bad1a3868e0",
+      "bytes": 14885
+    },
+    {
+      "path": "docs/operations/current-and-historical-validation.md",
+      "sha256": "37d75f33ea23ef837d0661df3ce81324ba07941181cd506ebd1d502e81317b0c",
+      "bytes": 7539
+    },
+    {
+      "path": "docs/operations/cybersand-codex-development-handover.md",
+      "sha256": "c7dcc87777dd5db51b134d94797d661f584696df8b7f6b94c74bc61b1e1f328a",
+      "bytes": 143475
+    },
+    {
+      "path": "docs/operations/deepworks-exhibition.md",
+      "sha256": "5c13bc4973788c772c266b892739ed54c88a67761341f3704b3a8382c3536562",
+      "bytes": 18803
+    },
+    {
+      "path": "docs/operations/development-claims-remediation-programme.md",
+      "sha256": "91508be4c98b959775070251a3a2f7b8f7a2bda9d93876564b582294f4d47711",
+      "bytes": 14706
+    },
+    {
+      "path": "docs/operations/documentation-maintenance.md",
+      "sha256": "f3de7a4bab92bc23e8efbf1c8540c74ca124c3c56314c4ca793fd41ad2ef6068",
+      "bytes": 6809
+    },
+    {
+      "path": "docs/operations/experiment-tower.md",
+      "sha256": "71a70c087f71062db5d417562ae4e3cad3c50e26233c63dee264d0555c377865",
+      "bytes": 14079
+    },
+    {
+      "path": "docs/operations/explore001-desktop-playtest.md",
+      "sha256": "25924e5ef1d7ab96eab8255404d5cc0611c2ed492748fd7d78c43fea90fbeb56",
+      "bytes": 3762
+    },
+    {
+      "path": "docs/operations/gameplay-recording.md",
+      "sha256": "4af142f26f132ca52d7d28e56719f97827b2934f7601559df30140366872fa06",
+      "bytes": 12266
+    },
+    {
+      "path": "docs/operations/gen008-flatten-qualification.md",
+      "sha256": "f3083780031d5512435c07d4d454ef8f5bdb029ac33f2e1d7181e0b52fa1c862",
+      "bytes": 14140
+    },
+    {
+      "path": "docs/operations/gentek80-evaluation.md",
+      "sha256": "4389f0678dd0ba9ef999f314d22ddc7b4a4e85b592cb4c296ae91b87b4a8c6c8",
+      "bytes": 19749
+    },
+    {
+      "path": "docs/operations/github-development-and-release.md",
+      "sha256": "cf6a4e6581d354bce92672d8c5aa4601ebde1d1538b30bb53b99f70895bbf9c7",
+      "bytes": 18051
+    },
+    {
+      "path": "docs/operations/lcb-manual-comparison-ux.md",
+      "sha256": "e8e92b94b6484a504ccb885bf5952a06bff56e6c437d5081a52881d57dc0b9d4",
+      "bytes": 36321
+    },
+    {
+      "path": "docs/operations/lcb-scenario-catalogue.md",
+      "sha256": "aebe1afadaea2858edfbd9d88391eec77f4f992b83bc484170bab9820378ecbc",
+      "bytes": 25219
+    },
+    {
+      "path": "docs/operations/lcb-water-comparison-and-fixtures.md",
+      "sha256": "1cba76d2f57befebe84f1c8aa5fc3ed227f134b8144da0636c508f8ec8027259",
+      "bytes": 23019
+    },
+    {
+      "path": "docs/operations/liquid-characterization.md",
+      "sha256": "d18df9a9ed150165d6f51fff5469f77ce531374a4c7673a020955a194a826147",
+      "bytes": 4710
+    },
+    {
+      "path": "docs/operations/local-build-and-validation.md",
+      "sha256": "dcfd8dd02793bf0b3ed454053f1089674dc5f5df0649820a5e8b44f96503a110",
+      "bytes": 124320
+    },
+    {
+      "path": "docs/operations/material-catalogue-shadow.md",
+      "sha256": "0f8ed826d60d97f0d863556422559e720f6ac92f38157701b8015d43ea177a66",
+      "bytes": 19717
+    },
+    {
+      "path": "docs/operations/material-liveness-investigation.md",
+      "sha256": "58a260b2f86fa0fc3f47804bbffac83275e77b618bb79fb4cd372bea6b13c0a1",
+      "bytes": 13039
+    },
+    {
+      "path": "docs/operations/materials-lab-authoring.md",
+      "sha256": "44e8e4a4cb3a3d16f421ebb775373724d79390cadc3b6c5991faebfc3f382331",
+      "bytes": 43203
+    },
+    {
+      "path": "docs/operations/microscenario-reference-pack.md",
+      "sha256": "b366797634e5aaf632873395b78d53f582750a5226a335ea96c471c0d60df456",
+      "bytes": 17952
+    },
+    {
+      "path": "docs/operations/microscenarios-programme.md",
+      "sha256": "c8c713f43a8ccb4bcd7f5428456c70abcab9564bb221ed35563eb82dbda881ae",
+      "bytes": 29208
+    },
+    {
+      "path": "docs/operations/microscenarios.md",
+      "sha256": "37a3dc17233192b630252c72647194b07f429b018e49982bb285df0711d2459e",
+      "bytes": 20649
+    },
+    {
+      "path": "docs/operations/neon-reliquary-demo.md",
+      "sha256": "db57bf8976427464069e8dab42a05b78e5876a3be31feaa90a1ba9e1ba5e84ca",
+      "bytes": 14168
+    },
+    {
+      "path": "docs/operations/persistent-area-ramcache-evaluation.md",
+      "sha256": "f17746ef809c3c1740ed4bf0b4d97ad79986db76e5fdcb1b65b977aa34bc8591",
+      "bytes": 7813
+    },
+    {
+      "path": "docs/operations/persistent-areas-evaluation.md",
+      "sha256": "1586af0c4a4609799e2f6a83743066401e8bc7a90ee8cc2a0742db74698a955e",
+      "bytes": 7205
+    },
+    {
+      "path": "docs/operations/physical-actor-programme.md",
+      "sha256": "383b894b238bfd883e786f6f2f2cf10423e4c9c960e44fd64efbed4b348aab10",
+      "bytes": 15666
+    },
+    {
+      "path": "docs/operations/physics-characterisation-plan.md",
+      "sha256": "c306e1e0539835caefa668c72f5a118f2d34f0fb0235305ce7462aaca75d3a0d",
+      "bytes": 22957
+    },
+    {
+      "path": "docs/operations/physics-characterisation.md",
+      "sha256": "cec934e26ddc204d538ad2cfb79b9a670b9c62a0d3464b13695de0894ca634f3",
+      "bytes": 22281
+    },
+    {
+      "path": "docs/operations/play-desktop-manual-qualification.md",
+      "sha256": "67b59b8c82feb2ddf269a60fb418f36a92990f169f8856ce8ea72b4e7c09c784",
+      "bytes": 9578
+    },
+    {
+      "path": "docs/operations/procedural-qualification.md",
+      "sha256": "15cfd957d8f8763c06aa635533757e991b154d373b5b4e5a821ba01acb6dd414",
+      "bytes": 21341
+    },
+    {
+      "path": "docs/operations/profiling-observability-and-performance.md",
+      "sha256": "2f218b3b07dee019d2432eb8a677380c244ff027611754bb7ad8c126a1990588",
+      "bytes": 11287
+    },
+    {
+      "path": "docs/operations/publication-custody.md",
+      "sha256": "e8f364acdfe88364e88cca683c67053cf9bb7443490afb21557517af4820d07b",
+      "bytes": 17956
+    },
+    {
+      "path": "docs/operations/pubpres-completion-001.md",
+      "sha256": "f2f2cf724502f368dd3681974ac611e00566a29037af62be721c3faf7e752cb2",
+      "bytes": 23627
+    },
+    {
+      "path": "docs/operations/pubpres-integration-evaluation.md",
+      "sha256": "f05c04243c6ab5c28a7cb9c0baa36989d7c2dfc2bda4bcaad8fdba91a94a5e55",
+      "bytes": 28703
+    },
+    {
+      "path": "docs/operations/pubpres-mainline-convergence.md",
+      "sha256": "5c717a85411cda739408babbd3ed5c97686c5f14dd0e4cb3fd5d3f58fafb663d",
+      "bytes": 28225
+    },
+    {
+      "path": "docs/operations/pubpres-playability-evaluation.md",
+      "sha256": "6e2f6e182a0efeb4341525cf300e355d0916a5a12ffb0cefa25670d63d42c757",
+      "bytes": 27350
+    },
+    {
+      "path": "docs/operations/pubpres-playability-final-001.md",
+      "sha256": "969844d3cc0ff01a86314ef241b680c9529fa4390a3edc47b63959d51865faf2",
+      "bytes": 17745
+    },
+    {
+      "path": "docs/operations/ramcache-strata-integration.md",
+      "sha256": "8ec7f4cb5263849669aee25fc27051daeb8c43b39d3f6f61da948e561ce46e8c",
+      "bytes": 16914
+    },
+    {
+      "path": "docs/operations/rapier-2d-migration-runbook.md",
+      "sha256": "9ed786d3217f87a1ec6641b9744b8b196009da59cf8d56f673b6537a8efb98e7",
+      "bytes": 6574
+    },
+    {
+      "path": "docs/operations/semantic-depth-authoring.md",
+      "sha256": "be6b9a9f6c2d1a4893a1a136e18544ec38a57c21ef6938b9c1d5e96d76314dc6",
+      "bytes": 10897
+    },
+    {
+      "path": "docs/operations/soliding-macro-fracture-fixture.md",
+      "sha256": "a5f29551330843705a1360108965609a9973d0d167604755dd9ba5b9d8ffdd43",
+      "bytes": 8314
+    },
+    {
+      "path": "docs/operations/soliding-measurement.md",
+      "sha256": "029b9fc75960e23e00737fd4a8ef5de4d93a9b68b53173a31b144890246f7127",
+      "bytes": 16631
+    },
+    {
+      "path": "docs/operations/soliding-programme.md",
+      "sha256": "dc5630e2b4c41dd8f83ca3df9013a831a08f5cc8ee94250f546a3a408bb6a74b",
+      "bytes": 10536
+    },
+    {
+      "path": "docs/operations/soliding-stage3-freeze.md",
+      "sha256": "e9bb416fbc00534936f31ec823ff4200084b9839e29b104ca06c6e5842a8f855",
+      "bytes": 25036
+    },
+    {
+      "path": "docs/operations/soliding-stage3b-production-plan.md",
+      "sha256": "a2c8b0df12e69eaddb5e36200fdac89d978d43ce5190242022cf83a6bef43919",
+      "bytes": 22377
+    },
+    {
+      "path": "docs/operations/source-checkpoint-and-recovery.md",
+      "sha256": "9b140c00a949cd9d3a3753c0c5f079cf188d7f23c55018a87161c3650fc3b431",
+      "bytes": 27552
+    },
+    {
+      "path": "docs/operations/state-precision-experiment.md",
+      "sha256": "5ec8493d0aea4114c3049380cd6eae3be4d34a0dfc4ca8bfbebc67df3e800c0a",
+      "bytes": 10075
+    },
+    {
+      "path": "docs/operations/strata-optical-composition.md",
+      "sha256": "6aa2163f90be068dce494621330136b68d3683dbc638261ded81e11f8fdbc286",
+      "bytes": 24859
+    },
+    {
+      "path": "docs/operations/strata-optics-evaluation.md",
+      "sha256": "583e45203d9af3fc896440827ebeedfa4112f9dd7e65001fa6a072397d630633",
+      "bytes": 16414
+    },
+    {
+      "path": "docs/operations/strata-workbench-evaluation.md",
+      "sha256": "fcc4997bdea4d0612268998b82fe694c86b81bb172d07f1a02a4396132e8e203",
+      "bytes": 15619
+    },
+    {
+      "path": "docs/operations/swarm004-workbench-playtest.md",
+      "sha256": "12445d01914d636cc1639cafff61bb06f1e1f9e793c5e389eaa5eda9a591f12b",
+      "bytes": 15547
+    },
+    {
+      "path": "docs/operations/swarm005-workbench-playtest.md",
+      "sha256": "4cbeb0b58cbd2c340792c6a340e5e7fe7fbb8b7b80bf9fcaa469e0dcca1bf65d",
+      "bytes": 4357
+    },
+    {
+      "path": "docs/operations/swarm006-integration-finisher.md",
+      "sha256": "3e341128c42fc108fc5305a8d2f2c7afb7c915b4bb7806e8a8514d7f327128f4",
+      "bytes": 21376
+    },
+    {
+      "path": "docs/operations/swarm006-workbench-playtest.md",
+      "sha256": "879c93c39f2fa303ca52008c186aaf214126556b960413becba99f7eea4f84ed",
+      "bytes": 18076
+    },
+    {
+      "path": "docs/operations/swarm45-mainline-integration.md",
+      "sha256": "b62ae338211e6a72afb8b1270d6eae5a4a1590404a08f83a289a28b4cc255b2b",
+      "bytes": 15860
+    },
+    {
+      "path": "docs/operations/swarm456-owner-acceptance.md",
+      "sha256": "7100b0f559bdfc0c499ed20b619c0e65ccd3a46fad6f3aa45605a0f8153da429",
+      "bytes": 7641
+    },
+    {
+      "path": "docs/operations/swarm456-unified-mainline.md",
+      "sha256": "7eb767a7b6f8d3716123bc38f565465c89ffe36dc0d6116bc5af7842439d49e6",
+      "bytes": 29381
+    },
+    {
+      "path": "docs/operations/testing-validation-and-replay.md",
+      "sha256": "4ca126819d5ae73123dfe68bc410a2c69ae83f63c6085e3a3f279e7e717d4dab",
+      "bytes": 32428
+    },
+    {
+      "path": "docs/operations/troubleshooting.md",
+      "sha256": "eddf1c8591c8396dc22c2d257410e249caee20d189ff998601d472784f731b7d",
+      "bytes": 5027
+    },
+    {
+      "path": "docs/operations/water-feel-lab-experiment.md",
+      "sha256": "6591cef26939419b7421ad5ddd25c7164ce08869f76b181aef6a8223c3e6e3d9",
+      "bytes": 15503
+    },
+    {
+      "path": "docs/operations/water-hybrid-pressure-extension-programme.md",
+      "sha256": "d8f703b16bf61620571828f117dc7fcaee950b5dd0d051f6f7488b792970399d",
+      "bytes": 39009
+    },
+    {
+      "path": "docs/operations/wave-flow-evaluation.md",
+      "sha256": "06c835853789226ee90968c4b93adf7b4b3436ac342534d4a6a1279cc4466bb4",
+      "bytes": 17230
+    },
+    {
+      "path": "docs/operations/wb-art-paint-integrated-candidate.md",
+      "sha256": "de75e024d6b86b5a40cd7a0d148ea86295acc3dfd91565a3f917f16a13e37db8",
+      "bytes": 40397
+    },
+    {
+      "path": "docs/operations/web-threading.md",
+      "sha256": "47c5c6b5e10363f9d5a8bf18c643470e94bcbc70e92d15337310cfa341ec55c4",
+      "bytes": 6183
+    },
+    {
+      "path": "docs/operations/workbench-actor-composition.md",
+      "sha256": "b8df5941986e197c223f7b5f5fc011c2ab6028122a32800737bb48786eaca07b",
+      "bytes": 23937
+    },
+    {
+      "path": "docs/operations/workbench-water-lab.md",
+      "sha256": "726497a27ac4745af06a4941cf4b658983a2833e0aa9c0eef3aed4c28342b35b",
+      "bytes": 15344
+    },
+    {
+      "path": "docs/operations/world-steer-architecture.md",
+      "sha256": "73a8a6a4b3b34e00f6591d0186e141a882733f08bd304964f71da47ef775c4b1",
+      "bytes": 13978
+    },
+    {
+      "path": "docs/operations/world-steer-batch-lab.md",
+      "sha256": "0fa6df2c256afc53158313e6bfd026d110646f29bd615c42da3a563162bec9c2",
+      "bytes": 19895
+    },
+    {
+      "path": "docs/operations/world-steer-collaborative-architecture.md",
+      "sha256": "e12cb2255ac3c39c453211cbe2d0af2c177208e63b40d67ec0847a8df00515cf",
+      "bytes": 21471
+    },
+    {
+      "path": "docs/operations/world-steer-first-model-trial.md",
+      "sha256": "ce3f9972bfedb31915528a4297a215c3479ccf67981ff94262bf65e848fa0001",
+      "bytes": 11171
+    },
+    {
+      "path": "docs/reference/configuration-reference.md",
+      "sha256": "2b5c869fce633e08707f5e313b31e7defe95cb0646216d3f8a3fb227867dc5e7",
+      "bytes": 96096
+    },
+    {
+      "path": "docs/reference/glossary.md",
+      "sha256": "123cb43131703c15362ff8f85ef5e343844db526c3107d90937e7c8288debdde",
+      "bytes": 6071
+    },
+    {
+      "path": "docs/reference/interfaces-and-message-contracts.md",
+      "sha256": "7852864ce1b185bd8d0d26aeab2b964258b4017ace20165e75c1946126c5c06c",
+      "bytes": 102099
+    },
+    {
+      "path": "docs/reference/invariants.md",
+      "sha256": "766ce3697b41aab18c743ff6a40db05f3412add9402fa80c60b3646fdd2c7aa1",
+      "bytes": 48769
+    },
+    {
+      "path": "docs/reference/level-saves-and-replay.md",
+      "sha256": "d87a265668c1bc9de681a116b353571dac837a33437ca19afab70205acb01dd7",
+      "bytes": 16243
+    },
+    {
+      "path": "docs/reference/material-effects-register.md",
+      "sha256": "21f4071dd5d558ad5e85f7b7f273dc56bc3f8a30d33141faed77faac0e0bc00b",
+      "bytes": 12618
+    },
+    {
+      "path": "docs/reference/procedural-spatial-operators.md",
+      "sha256": "2aa8a05ab1566fae6b5cf9a187954a3d16bb6b95b999aa15f89d24e1c31e1037",
+      "bytes": 11102
+    },
+    {
+      "path": "docs/reference/product-intent-and-priorities.md",
+      "sha256": "26bdf009e5a19bc03ed76573e0ff6d42d56bfe2bc7a4eb89eb87a3d56a3f2a42",
+      "bytes": 21752
+    },
+    {
+      "path": "docs/reference/status-and-roadmap.md",
+      "sha256": "5ef51ca456e7d2db4554440a142baecf7896b76707c1c30802c396d4c2b72559",
+      "bytes": 181656
+    },
+    {
+      "path": "docs/reference/validation-evidence.md",
+      "sha256": "9df6df7fb51fe3227bd92f56b813e329f6da17df7e078a134fd0d892c9a47b58",
+      "bytes": 80195
+    },
+    {
+      "path": "docs/research/bounded-decompression-impulse-events.md",
+      "sha256": "f7e168691be4c3534894004f1c11c0e4c35e1016eda94825a74c884f3fe5e102",
+      "bytes": 16290
+    },
+    {
+      "path": "docs/research/lumped-gas-region-pressure-bookkeeping.md",
+      "sha256": "dfa36ee21cb19208fd7bc2bd30992381df0ff780f5c86c474e23e3f26473c550",
+      "bytes": 20849
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/README.md",
+      "sha256": "f532651b734e5573d1754bf18a51b3b01bbf57f867e475f55cc286c3e8d38f25",
+      "bytes": 6235
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/application-findings.md",
+      "sha256": "6d645d087d271ffdfb89d58e526a9f67282cc1a921ef0663d287c1acc4251d1b",
+      "bytes": 13349
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/application-protocol.md",
+      "sha256": "330618139048af6a90d47653333aab79039ba899192db87750fe85f4c7382b2f",
+      "bytes": 8576
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/architecture-hypotheses.md",
+      "sha256": "b90ee4e8fa3349b6dd4cd9537dbc05670b608956996fb83a031fca61b9e4eeff",
+      "bytes": 12143
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/backend-requirements.md",
+      "sha256": "94f997e93219ba685813a7cbc2e2e89f10da1b10c9a52a86a5e5e948e7498249",
+      "bytes": 12914
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/computational/README.md",
+      "sha256": "ce007518750b93dbe97cbf8b5b52d32cee923b2f39c6e362016cdf9cf2392152",
+      "bytes": 20371
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/hydromechanics/README.md",
+      "sha256": "4884f83f53eed1dc673330b019db4b9e5fa9f79ddef4411d63963832f8db582c",
+      "bytes": 11622
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/mechanical-quality.md",
+      "sha256": "696a6f16e63eae61536e68094ca7271ae62e87e6012f454085cc7c456f3df126",
+      "bytes": 14802
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/methodology.md",
+      "sha256": "b88e5becc7039221f6755e62549c1215583678da427ebd6fd19b9c1ef5fa3c04",
+      "bytes": 5605
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/structural/README.md",
+      "sha256": "43fca08a3fdd56ba060767dddd2470ea2ec8073e5724039dd1cd02026613b04b",
+      "bytes": 13631
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/workload-atlas.md",
+      "sha256": "6cd53b2d3ae9f4011e30a1e04c018718546e8a5b5e5ac5cf80cdb5c3c2857f8a",
+      "bytes": 14075
+    },
+    {
+      "path": "docs/research/sandspiel-performance-and-material-port.md",
+      "sha256": "239d4fc9ca44d86a0971659305c61decec2dcd7c14b5a3d17a0f79844fa61791",
+      "bytes": 7166
+    },
+    {
+      "path": "docs/systems/activity-dirty-regions-and-waking.md",
+      "sha256": "7015ad1a820b6f5ab9153f816bed23e2c178d832a1f94f1464a6c897e555b44a",
+      "bytes": 12979
+    },
+    {
+      "path": "docs/systems/actor-control-prototypes.md",
+      "sha256": "8138d39e7323c4fdfa22b93eb8718a7dddaa3f1ac972f01c8deedde1b961495f",
+      "bytes": 18075
+    },
+    {
+      "path": "docs/systems/actor-rigs.md",
+      "sha256": "3d8894b3be355871c4b1086e91c9ca53445ca447354996587c7adac5b4945f6c",
+      "bytes": 25275
+    },
+    {
+      "path": "docs/systems/actor-usables.md",
+      "sha256": "5d8b808400fa16719ff978c5b661a439670080961043f0c45eced329186356cc",
+      "bytes": 16427
+    },
+    {
+      "path": "docs/systems/ambient-actors.md",
+      "sha256": "d0889c375e744a832eacb99737d12f178cc870343699d99cc5dae5383ae97742",
+      "bytes": 26222
+    },
+    {
+      "path": "docs/systems/ambient-living-inhabitants.md",
+      "sha256": "dc8322c75a513806140c8b2163b2261c04c2ae69a5921182674e75261596413b",
+      "bytes": 17947
+    },
+    {
+      "path": "docs/systems/architectural-generator.md",
+      "sha256": "b9a500aa2ad7545b53ce03fe40f12b9a09cfc7c7d16661a541dd82fcfa485072",
+      "bytes": 24845
+    },
+    {
+      "path": "docs/systems/architectural-knowledge-and-evaluation.md",
+      "sha256": "c1fa6355dbe804da4cf808d046248a542def0c07d30100c936cf0ee931a9c158",
+      "bytes": 10974
+    },
+    {
+      "path": "docs/systems/architecture-planning-and-composition.md",
+      "sha256": "1bcdb48508bc38d5c90032ef0b365e4de1b92dc558604fcdc976b751a2ed45f4",
+      "bytes": 15788
+    },
+    {
+      "path": "docs/systems/architecture-proposal-owner-seam.md",
+      "sha256": "2b6e47d96beabf3a9f4710eb26621207f1cc45903926a2971d77e2903f389f30",
+      "bytes": 10795
+    },
+    {
+      "path": "docs/systems/architecture-staged-construction.md",
+      "sha256": "711ddbabda170482f1040638a76341fa993fd60f480904ec295ece7e9565aaeb",
+      "bytes": 10035
+    },
+    {
+      "path": "docs/systems/art-native-context-proposals.md",
+      "sha256": "6e6e0022e2718c95a67a1f64a0f02b2b1c25d0affc039f4868692b910506b2ff",
+      "bytes": 14467
+    },
+    {
+      "path": "docs/systems/art-owned-proposal-transport.md",
+      "sha256": "6576ac32598817dcb1a456f11056a8a2eb072e02bf6d1eb65294b4510d892797",
+      "bytes": 13364
+    },
+    {
+      "path": "docs/systems/building-material-catalogue.md",
+      "sha256": "d6c8ade8fdc3783919ac92f4b3b2a310adeba3f1ed903c00b86ea25b67b10afd",
+      "bytes": 13193
+    },
+    {
+      "path": "docs/systems/depth-layers-and-parallax.md",
+      "sha256": "f7a93ae1b3ff41ca76e65ddec483c8004d8977e63e1c0a299adadd36fc3823ba",
+      "bytes": 12876
+    },
+    {
+      "path": "docs/systems/explore001-generated-playable-maps.md",
+      "sha256": "f017e09591b12e75de8d9144263a3367b39604b9595bb70872958e6efa4a8111",
+      "bytes": 13442
+    },
+    {
+      "path": "docs/systems/flow-transport-and-profiles.md",
+      "sha256": "fd452353ab27a31c73cbffa72afeecf447af16d05cd7b211dcc2db03761d2e4c",
+      "bytes": 7881
+    },
+    {
+      "path": "docs/systems/generation-workbench-2.md",
+      "sha256": "4600d90476a96137ddec0da2b0d279488f87ade7d71cad6a6d9cff485a6acf46",
+      "bytes": 21861
+    },
+    {
+      "path": "docs/systems/gentek-negotiated-recovery.md",
+      "sha256": "fc5aadb55369056146ed09be889f88686fa4a3f4b8e8499ad4754dc73a779c7c",
+      "bytes": 9864
+    },
+    {
+      "path": "docs/systems/gentek-reciprocal-assembly.md",
+      "sha256": "77fe0f9489fa3d0d61de01b9b586749c5742711d38852e688e1c26f9e57d241e",
+      "bytes": 10830
+    },
+    {
+      "path": "docs/systems/granular-interaction-policy.md",
+      "sha256": "d3c64b172e1b701471cf4a4823cc1919f9a1dcf9cb49be5dad5805c387644688",
+      "bytes": 12363
+    },
+    {
+      "path": "docs/systems/intermaterial-interactions.md",
+      "sha256": "7438daa1478dd70b7ed1d7769ffdc36c750acc4521c42c81037bb8d86bcfcfad",
+      "bytes": 11701
+    },
+    {
+      "path": "docs/systems/material-appearance-and-rendering.md",
+      "sha256": "6e1f9612e46f72fdc97080132ff789c50d9570e56ca49c76f389ba691e834e6f",
+      "bytes": 18581
+    },
+    {
+      "path": "docs/systems/material-audition-consumers.md",
+      "sha256": "ce3763cbf6c0c890ac5af8c6ebe03fbc9f5d96287b62a0bbb9e20f8943904408",
+      "bytes": 20213
+    },
+    {
+      "path": "docs/systems/material-audition.md",
+      "sha256": "04cd2c9ac87b3afdc80c1d76e6c726fd54ca41f9d672cc0143ab119e4135ac23",
+      "bytes": 13957
+    },
+    {
+      "path": "docs/systems/material-visual-pattern-library.md",
+      "sha256": "ec9f21593de8f92af9499ba217993330378782abddf1e3481f1a8e9943206b8a",
+      "bytes": 23049
+    },
+    {
+      "path": "docs/systems/materials-and-rule-kernels.md",
+      "sha256": "2140d649728829bf1b5163eb0686ab8eadd6493be7512ad5e25e21359a5c2e24",
+      "bytes": 14476
+    },
+    {
+      "path": "docs/systems/native-architectural-modules.md",
+      "sha256": "5888dc6bc15cc7ed1ae0643561f8f3b201660e74118bc28dd3d1954a414ddd88",
+      "bytes": 12765
+    },
+    {
+      "path": "docs/systems/native-curated-parts.md",
+      "sha256": "992283a3af3406fbbdebc1b724e2f3c81b8e1317a892bbb2f098042d025ab8d8",
+      "bytes": 7704
+    },
+    {
+      "path": "docs/systems/native-detail-jobs.md",
+      "sha256": "d4ba2d52295afb8c3b132952c70355a75b69f45d2cb4b2de51b0036e53743044",
+      "bytes": 9747
+    },
+    {
+      "path": "docs/systems/native-module-connections-v2.md",
+      "sha256": "df3e7f6133971d518017dad77d2acee5aa73c8b405971da237d2a6e0aecab591",
+      "bytes": 9047
+    },
+    {
+      "path": "docs/systems/paint-editor-bounded-shapes.md",
+      "sha256": "9c247c85de387815063f76b42919b97b0133878e982db8fccc802e9a6637dc8e",
+      "bytes": 24140
+    },
+    {
+      "path": "docs/systems/persistent-area-residency.md",
+      "sha256": "d639ff2b324bc2230622608134e028388bce945f00220f9bee51b4b315378f30",
+      "bytes": 15335
+    },
+    {
+      "path": "docs/systems/persistent-authored-areas.md",
+      "sha256": "666fbc790cf578afcd0e475d4869d8341c1f2e1eb9a4602b5bd847ed698261a3",
+      "bytes": 15076
+    },
+    {
+      "path": "docs/systems/physical-actor-rigs.md",
+      "sha256": "a225a6eb34244544f1d1d9448bf6d737ce8c3ce7f403a2b0df04ff488be33963",
+      "bytes": 21869
+    },
+    {
+      "path": "docs/systems/physical-flight-lab.md",
+      "sha256": "aef00ef8bef9327a46491c20b00ce093273ac16305adce440655ac019f4b9874",
+      "bytes": 17283
+    },
+    {
+      "path": "docs/systems/physical-free-flight.md",
+      "sha256": "da8dc262e3bba975e04f9fc2706ce0cf82aeb4afb17a899a04570146eb2c33b3",
+      "bytes": 21218
+    },
+    {
+      "path": "docs/systems/player-control-playground.md",
+      "sha256": "2d2c0eea6d986ee6d78222fc66088047242613d9cb30943dc0e3b688872b210f",
+      "bytes": 62162
+    },
+    {
+      "path": "docs/systems/player-environment-profiles-and-traversal.md",
+      "sha256": "d2d3b683c30868f4f9161ad9a8b7b9b26146e99049be950443f3557554f38042",
+      "bytes": 6898
+    },
+    {
+      "path": "docs/systems/procedural-generation-fields-and-modifiers.md",
+      "sha256": "9b0d490b8d0e1f94e600d355f3574782f520edb6e0f64a2cb99d8cd044cbf6ba",
+      "bytes": 22273
+    },
+    {
+      "path": "docs/systems/procedural-hierarchical-generation.md",
+      "sha256": "c5a17691ee02b1eeb3c132093f71596b0f7fe2011e39b41b55f758ecd4ba0897",
+      "bytes": 20322
+    },
+    {
+      "path": "docs/systems/procedural-semantic-planes.md",
+      "sha256": "5f5877cf5deb48f29a18f7aecc48dcddb84a441162166416074fb912c7a98fa1",
+      "bytes": 12923
+    },
+    {
+      "path": "docs/systems/procedural-typed-spatial-fields.md",
+      "sha256": "5062c1899617444cc02a2d9d0a743ab5507bda4f776e2583f200eec275f373eb",
+      "bytes": 23376
+    },
+    {
+      "path": "docs/systems/procedural-world-generation.md",
+      "sha256": "0edcd936c2a82cc7e0e8c0e5b586a84fa9841e87bb7b5edd74c60c96dd82afc3",
+      "bytes": 28537
+    },
+    {
+      "path": "docs/systems/settled-region-discovery.md",
+      "sha256": "1bb29704ecd99425abadfbd2dd58d753bb12bbbdb00679f70562e8821778c1ba",
+      "bytes": 22753
+    },
+    {
+      "path": "docs/systems/smoke-heat-pressure-roadmap.md",
+      "sha256": "a147e13269dac95dd5b4d57c329686c2761acec4c64209c6a49c2e2d8ba2019c",
+      "bytes": 6117
+    },
+    {
+      "path": "docs/systems/strata-authoring.md",
+      "sha256": "49e1c2becf60234019463cf25dfef0f8409a806ac4bfb9b6f846f8122f993afd",
+      "bytes": 13830
+    },
+    {
+      "path": "docs/systems/strata-environments.md",
+      "sha256": "4f1488029e55742e8a7d2eead36ad51a573efc7ce758b3f188d124055bbc84d1",
+      "bytes": 14260
+    },
+    {
+      "path": "docs/systems/strata-optics.md",
+      "sha256": "a3aab259c0a19c6de46859d4bf62cc9f651d3596d9848606f74c28cb58993635",
+      "bytes": 22617
+    },
+    {
+      "path": "docs/systems/strata-workbench.md",
+      "sha256": "74108fdfe51ed5f05413e601695d68afe927ff36ca2efe10897857fc5f555648",
+      "bytes": 20721
+    },
+    {
+      "path": "docs/systems/themed-construction-materials.md",
+      "sha256": "8b9f5995299aef16d2d94939ea904b8445c6b738495d8a6653763f9a02a63170",
+      "bytes": 9963
+    },
+    {
+      "path": "docs/systems/thunderbowl-control-reference.md",
+      "sha256": "71c2487a64b566b0a708a79278e47ce2303778c014a3e94a7fe922b24a0f9107",
+      "bytes": 41184
+    },
+    {
+      "path": "docs/systems/water-design.md",
+      "sha256": "a4407b765d29a36a0b26be7cec74a065076cd299792172b96ffc11fcf12e8b9b",
+      "bytes": 20422
+    },
+    {
+      "path": "docs/systems/workbench-actor-composition.md",
+      "sha256": "26157894e444443a25f69c0117227176c4fe19dd7d5b391dbc69bd184a43187b",
+      "bytes": 30702
+    },
+    {
+      "path": "docs/systems/workbench-art-providers.md",
+      "sha256": "1726906c0ba75881da1fb32ba18597f84f8e9d406dea9396fac119254ece0e0d",
+      "bytes": 38871
+    },
+    {
+      "path": "docs/systems/workbench-direct-art-batches.md",
+      "sha256": "41c649ab3b0a8ffeb48a3ac875556ca6649884aa2a3796b6000d4dc2c8c6a8c5",
+      "bytes": 14491
+    },
+    {
+      "path": "docs/systems/workbench-liquid-equipment.md",
+      "sha256": "21d0d16074f0d1e3203addc8c5707bcaa70d85b6d7f0eec6e3ca12e3db96890c",
+      "bytes": 11007
+    },
+    {
+      "path": "docs/systems/world-storage-and-interest-region.md",
+      "sha256": "de44534954f0d38639f220cab5a56135fec0a0589777be21460543400885953b",
+      "bytes": 12516
+    },
+    {
+      "path": "docs/tools/art-pipeline-unification.md",
+      "sha256": "d24aa9fe1631a5506044ace6653cc035e2f469d0add9bc5f037943b6c483f281",
+      "bytes": 11786
+    },
+    {
+      "path": "docs/tools/world-art-capture.md",
+      "sha256": "4aa4f20c295f3dd92fc4854d4c02e5571c3acb49a3cf90c1e0538909ceaae72a",
+      "bytes": 16243
+    },
+    {
+      "path": "docs/tools/world-art-evaluation.md",
+      "sha256": "8f9527023a1636b8cb3e411eb9ada4f5436bb3f2afa5f5f27721e4f1ed87d33f",
+      "bytes": 12488
+    },
+    {
+      "path": "docs/tools/world-art-preview.md",
+      "sha256": "99ce3e3d637d456d18d93fbf1e22f1fcf713df1753a24dd2928b4702bce34b44",
+      "bytes": 8616
+    }
+  ],
+  "document_count": 210,
+  "chunk_count": 2570,
+  "summary": {
+    "questions": 5,
+    "canonical_hit_at_1": 2,
+    "canonical_hit_at_k": 4,
+    "mrr_at_k": 0.6,
+    "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+  },
+  "results": [
+    {
+      "id": "RR002-01",
+      "query": "What is the accepted runtime and source for RAPIER RENAISSANCE002 and does its research replace production physics?",
+      "canonical": [
+        "research/rapier-renaissance-002/README.md"
+      ],
+      "facts": [
+        "Accepted main is frozen at 2e8d81dd9510657e537e52a6e9e493e9576bf89c.",
+        "The selected Godot Rapier addon is v0.35.2 with the retained cooperative deferred-BVH repair; addon and crate versions are distinct.",
+        "Draft/HOLD research selects no dependency and claims no production qualification."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/README.md"
+      ],
+      "revision_sensitive": true,
+      "canonical_rank": 2,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 19.517731,
+          "path": "operations/cybersand-codex-development-handover.md",
+          "title": "Development handover",
+          "heading": "Development handover > RAPIER-RENAISSANCE-002 applied physics research — 2026-11-30",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: Development handover\nPath: operations/cybersand-codex-development-handover.md\nauthority: current-documentation\ndocument-kind: guide\nstatus: Current\nscope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes\ncanonical-for: [development-onboarding]\nlast-reviewed: 2026-11-27\nSection: Development handover > RAPIER-RENAISSANCE-002 applied physics research — 2026-11-30\nUse the [research index](../research/rapier-renaissance-002/README.md) for exact accepted-main/runtime controls, ordinary Workbench fixtures, structural/hydromechanical/computational dossiers, retained failures and owner research procedures. Work remains isolated on `research/rapier-renaissance-002-applied-physics`, Draft/HOLD PR #809. Frozen accepted main is `2e8d81dd9510657e537e52a6e9e493e9576bf89c`; unmerged ObjectShard and Pixelboats have separate identities. The corpus informs subsequent backend qualification and does not replace production physics, merge main or change another mission's active branch. RENAISSANCE-001 independently owns the upstream and deferred-BVH research."
+        },
+        {
+          "rank": 2,
+          "score": 16.364398,
+          "path": "research/rapier-renaissance-002/README.md",
+          "title": "RAPIER-RENAISSANCE-002 applied physics research index",
+          "heading": "RAPIER-RENAISSANCE-002 — applied physics research > Accepted runtime control",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RAPIER-RENAISSANCE-002 applied physics research index\nPath: research/rapier-renaissance-002/README.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Isolated Draft/HOLD research into CyberSand mechanical requirements, workloads and computational architecture; no production qualification\ncanonical-for: [rapier-renaissance-002-research]\nlast-reviewed: 2026-11-30\nSection: RAPIER-RENAISSANCE-002 — applied physics research > Accepted runtime control\nThe inspected accepted control is Godot `4.7.stable.official.5b4e0cb0f`, Godot Rapier addon `v0.35.2`, with the selected Windows/Linux x86-64 cooperative deferred-BVH join repair. The underlying crate recorded by the accepted repair provenance is `rapier2d 0.35.1`; addon and crate version numbers are distinct. The fresh [native input verification](evidence/accepted-native-input-equivalence.json) checks all 123 recorded build-input hashes for each accepted Linux and Windows manifest against the frozen source. Each executed fixture separately verifies actual binary bytes. The original native build identity remains distinct from input-equivalent application source; nothing is rebuilt or relabelled as a newer accepted runtime."
+        },
+        {
+          "rank": 3,
+          "score": 16.14056,
+          "path": "research/rapier-renaissance-002/README.md",
+          "title": "RAPIER-RENAISSANCE-002 applied physics research index",
+          "heading": "RAPIER-RENAISSANCE-002 — applied physics research",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RAPIER-RENAISSANCE-002 applied physics research index\nPath: research/rapier-renaissance-002/README.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Isolated Draft/HOLD research into CyberSand mechanical requirements, workloads and computational architecture; no production qualification\ncanonical-for: [rapier-renaissance-002-research]\nlast-reviewed: 2026-11-30\nSection: RAPIER-RENAISSANCE-002 — applied physics research\n**Draft/HOLD. Research in progress.** This branch investigates what CyberSand needs from its mechanical backend. It changes no selected dependency, accepted runtime, production solver, authority contract or mainline behavior."
+        },
+        {
+          "rank": 4,
+          "score": 15.614427,
+          "path": "research/rapier-renaissance-002/structural/README.md",
+          "title": "RAPIER-RENAISSANCE-002 structural mechanics dossier",
+          "heading": "Structural mechanics, geometry and lifecycle > Navigation",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RAPIER-RENAISSANCE-002 structural mechanics dossier\nPath: research/rapier-renaissance-002/structural/README.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Draft/HOLD source investigation and isolated research apparatus; no production qualification\ncanonical-for: [rapier-renaissance-002-structural]\nlast-reviewed: 2026-11-30\nSection: Structural mechanics, geometry and lifecycle > Navigation\n- [Physics experiment protocol](physics-protocol.md): controlled geometry, mechanical checks, timing boundaries and variant limitations. - [Execution reset and evidence retention](outage-and-evidence.md): distinguishes surviving transcript observations from reproducible fresh raw measurements. - [Portable source manifest](../../../../tools/rapier_renaissance_002/structural/frozen/manifest.json): byte identities of the frozen public source and accepted runtime provenance. - [Research runner](../../../../tools/rapier_renaissance_002/structural/run_physics.py): compiler-free Godot/PhysicsServer apparatus for Linux and Windows."
+        },
+        {
+          "rank": 5,
+          "score": 15.488725,
+          "path": "research/rapier-renaissance-002/README.md",
+          "title": "RAPIER-RENAISSANCE-002 applied physics research index",
+          "heading": "RAPIER-RENAISSANCE-002 — applied physics research > Research ownership",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RAPIER-RENAISSANCE-002 applied physics research index\nPath: research/rapier-renaissance-002/README.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Isolated Draft/HOLD research into CyberSand mechanical requirements, workloads and computational architecture; no production qualification\ncanonical-for: [rapier-renaissance-002-research]\nlast-reviewed: 2026-11-30\nSection: RAPIER-RENAISSANCE-002 — applied physics research > Research ownership\n| Investigator | Owned work | | --- | --- | | Principal investigator | Live reconciliation, workload atlas, application experiments, requirements, mechanical quality and synthesis | | Structural investigator | ObjectShard, pixel geometry, mutation, fragmentation and structural quality | | Hydromechanics investigator | Water, Pixelboats, force models, temporal coupling and active environments | | Computational investigator | Application execution, native workers, Rapier interface costs and workload scaling | The primary application control is accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. [Exact source/runtime identities](source-identities.json) separately identify unmerged ObjectShard, Pixelboats, performance, telemetry and Web work. A PR's existence, body or local checkout is not evidence that its source has landed."
+        }
+      ]
+    },
+    {
+      "id": "RR002-02",
+      "query": "How should CyberSand physics workloads distinguish body count sleeping collider mutation and native Water cost?",
+      "canonical": [
+        "research/rapier-renaissance-002/workload-atlas.md"
+      ],
+      "facts": [
+        "The atlas has sixteen independent dimensions, including actual bodies, colliders, constraints, mutation, sleeping, native activity and stepping mode.",
+        "Native material contacts are not Rapier contact-pair counts.",
+        "Admission ceilings and isolated 512-body fixtures do not establish interactive capacity."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/workload-atlas.md"
+      ],
+      "revision_sensitive": true,
+      "canonical_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 23.539354,
+          "path": "research/rapier-renaissance-002/workload-atlas.md",
+          "title": "RR002 application workload atlas",
+          "heading": "CyberSand mechanical workload atlas",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 application workload atlas\nPath: research/rapier-renaissance-002/workload-atlas.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Source-bound ordinary, adversarial and prospective mechanical workloads with separately identified measurements\ncanonical-for: [rr002-workload-atlas]\nlast-reviewed: 2026-11-30\nSection: CyberSand mechanical workload atlas\nThe unit of qualification is a workload with an authority contract, actual admitted work and a physical purpose. “Body count” alone does not describe CyberSand. One large mutable compound can stress shape housekeeping more than hundreds of freely moving simple bodies; sleeping bodies can still incur readback; a quiet obstacle can affect future cellular activity. The [machine-readable atlas](workload-atlas.json) lists sixteen axes for every family: bodies, active bodies, colliders, complexity, contacts, constraints, geometry mutation, creation/retirement, sleeping, queries, Water interaction, cellular activity, native load, rendering, stepping and persistence. Unknown measurements remain unknown. Native material contacts are never substituted for Rapier contact-pair density."
+        },
+        {
+          "rank": 2,
+          "score": 21.816043,
+          "path": "research/rapier-renaissance-002/workload-atlas.md",
+          "title": "RR002 application workload atlas",
+          "heading": "CyberSand mechanical workload atlas > Everyday and adversarial families",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 application workload atlas\nPath: research/rapier-renaissance-002/workload-atlas.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Source-bound ordinary, adversarial and prospective mechanical workloads with separately identified measurements\ncanonical-for: [rr002-workload-atlas]\nlast-reviewed: 2026-11-30\nSection: CyberSand mechanical workload atlas > Everyday and adversarial families\n| Family | Purpose and dominant dimensions | Reusable instrument and scope | | --- | --- | --- | | Empty world | Fixed native/application work, idle scheduling; zero physical owners | `app-empty-512` uses native completion time. It does not secretly add a body or claim to time an empty Rapier step. | | Resting structures | Sleep, static contacts, drift and transfer overhead | `app-rest-1-512`, `app-rest-16-512`; isolated sleeping/pile controls in computational apparatus. Barrels are a contact reference, not a complete building. | | Dense dynamic bodies | Active-contact transition and solver/interface scaling | Computational free-body/pile profiles through 512 bodies. Counts, sleeping and activation are retained; this is an isolated future-load instrument. | | Complex compounds | Equal occupied union, different decomposition and mutation cost | Structural rectangle/packing, connected perforated and partitioned compound controls. Synthetic partitions and canonical native covers are labelled separately. | | Mutable terrain | Revision handoff, bounded collider work, collision after an edit | `app-terrain-edit-512` uses ordinary paint, Play, Save and Load. | | ObjectShard-like structures | Erosion, disconnected components, split admission, moments and lifecycle | Frozen supplementary ObjectShard source, native geometry/lifecycle probes and accepted-Rapier mutation experiments. | | Physical actors | Real articulated ownership, contacts, controls and reset | `app-actor-runner-512` has six bodies/five joints; mixed workshop contains several authored models. | | Floating bodies | Force/torque, equilibrium, oscillation, symmetry and cover dependence | Hydro prescribed-pose native adapter plus dynamic accepted-Rapier/diagnostic-native trajectories; accepted-main Water stays separately labelled. | | Pixelboats | Interactive thrust, drag, buoyancy, trim and changing boundaries | Pinned supplementary implementation and hydro analytical/adapter controls. Owner piloting is not inferred from headless motion. | | Mechanical assemblies | Joint admission, anchor error, dt, energy and solver settings | Computational 2/8/32-body pin-chain controls, with joint-disabled/freefall controls. | | Mixed active environments | Competition among native material work, bodies, joints and presentation | `app-water-4-512`, `app-reactive-4-512`, `app-mixed-workshop-1024`, plus native reactive/mask controls. | | Workbench editing | Paused work, manual steps, authoring versus runtime state, owner replacement | Application lifecycle, terrain and repeated-owner procedures; exact public entry points and receipts. | Every family can be ordinary or adversarial. A sparse perforated object, a pile that stays awake, local edits during dense contact and a dry body above Wave Water are plausible cases that challenge different assumptions. “Stress” is meaningful only when the actual changed dimension is recorded."
+        },
+        {
+          "rank": 3,
+          "score": 21.157089,
+          "path": "research/rapier-renaissance-002/workload-atlas.md",
+          "title": "RR002 application workload atlas",
+          "heading": "CyberSand mechanical workload atlas > Prospective workload families",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 application workload atlas\nPath: research/rapier-renaissance-002/workload-atlas.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Source-bound ordinary, adversarial and prospective mechanical workloads with separately identified measurements\ncanonical-for: [rr002-workload-atlas]\nlast-reviewed: 2026-11-30\nSection: CyberSand mechanical workload atlas > Prospective workload families\nThe following are parameterised research directions, not measured product capacity or committed features. | Future workload | Dimension to increase | Likely architectural pressure | Useful next fixture | | --- | --- | --- | --- | | Large destructible environment | Occupied span, canonical rectangle count, local edits | Native recomputation, mutation bookkeeping, contact invalidation | Connected sparse/perforated masks with equal edited area and increasing span | | Hundreds of fragments | Active/sleeping body mix and create/retire rate | Admission, per-body transfer, small-fragment policy | Same retained material divided into increasing fragment counts | | Machinery and organisms | Bodies, joints, motors and self contacts | Constraint error, timestep/iteration cost, control latency | Equal-duration chain/branch mechanisms with known work input | | Multi-component ships | Compound geometry, joints, cavities and flooding | Hydro sampling, compartment ownership, changing mass/COM | Hull plus explicit compartment model, separately qualified from a solid-displacement hull | | Floating structures | Long-period oscillation and asymmetric loading | Equilibrium bias, damping, temporal coupling | Analytical flat-reservoir controls followed by cellular disturbances | | Interactive vegetation/flexible structures | Many light links or deformation degrees of freedom | Stiffness, high frequency modes, sleeping and representation choice | Rigid-link approximations with measured compliance before a deformable implementation | | User-authored experiments | Arbitrary geometry, controls and edits | Observability, bounded refusal, reproducibility | Saved fixture/input/parameter manifest with no hidden defaults | | Persistent mechanical worlds | Owner transitions, long duration, serialization | Resource trends, consistent cuts, stable identity and versioning | Continuous-run and repeated-reset controls, then explicit checkpoint/reload design | The isolated 512-body and 512-shape controls, and 32-link chains, are useful stress coordinates. They do not justify extrapolating a single number to all future scenes. Shape density, mutation frequency, contacts, native activity and authoring semantics can move the limiting mechanism."
+        },
+        {
+          "rank": 4,
+          "score": 16.932548,
+          "path": "research/rapier-renaissance-002/README.md",
+          "title": "RAPIER-RENAISSANCE-002 applied physics research index",
+          "heading": "RAPIER-RENAISSANCE-002 — applied physics research > Research ownership",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RAPIER-RENAISSANCE-002 applied physics research index\nPath: research/rapier-renaissance-002/README.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Isolated Draft/HOLD research into CyberSand mechanical requirements, workloads and computational architecture; no production qualification\ncanonical-for: [rapier-renaissance-002-research]\nlast-reviewed: 2026-11-30\nSection: RAPIER-RENAISSANCE-002 — applied physics research > Research ownership\n| Investigator | Owned work | | --- | --- | | Principal investigator | Live reconciliation, workload atlas, application experiments, requirements, mechanical quality and synthesis | | Structural investigator | ObjectShard, pixel geometry, mutation, fragmentation and structural quality | | Hydromechanics investigator | Water, Pixelboats, force models, temporal coupling and active environments | | Computational investigator | Application execution, native workers, Rapier interface costs and workload scaling | The primary application control is accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. [Exact source/runtime identities](source-identities.json) separately identify unmerged ObjectShard, Pixelboats, performance, telemetry and Web work. A PR's existence, body or local checkout is not evidence that its source has landed."
+        },
+        {
+          "rank": 5,
+          "score": 14.399362,
+          "path": "research/rapier-renaissance-002/workload-atlas.md",
+          "title": "RR002 application workload atlas",
+          "heading": "CyberSand mechanical workload atlas > Mixed material activity",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 application workload atlas\nPath: research/rapier-renaissance-002/workload-atlas.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Source-bound ordinary, adversarial and prospective mechanical workloads with separately identified measurements\ncanonical-for: [rr002-workload-atlas]\nlast-reviewed: 2026-11-30\nSection: CyberSand mechanical workload atlas > Mixed material activity\nThe reactive application fixture begins with the same Water/body family and adds lava, sodium, gunpowder and enabled fire. It is a deliberate workload contrast, not an equal-work algorithm comparison. Record actual scanned cells, active blocks, tasks, displaced material, coupling contacts and refusals rather than labelling both scenes “four bodies.” Hydro's source-matched native controls further separate occupancy installation, native tick work, contact history, quantity conservation and full future cell state. Matching Water totals cannot establish identical motion or continuation. A reduced wake cost that changes later cellular evolution needs a new semantic decision or a stronger equivalence proof."
+        }
+      ]
+    },
+    {
+      "id": "RR002-03",
+      "query": "Does an authored Workbench Save retain the live Rapier and native simulation state?",
+      "canonical": [
+        "research/rapier-renaissance-002/backend-requirements.md"
+      ],
+      "facts": [
+        "Authored starting setup and live continuation are different requirements.",
+        "Pause and Step need exact mechanical and native acknowledgements.",
+        "Persistence and cross-platform determinism require separately specified scope."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/backend-requirements.md"
+      ],
+      "revision_sensitive": true,
+      "canonical_rank": null,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 18.667249,
+          "path": "architecture/shared-workbench-authoring-data.md",
+          "title": "Shared workbench authoring data and convergence",
+          "heading": "Shared workbench authoring data and convergence > Flatten and storage compatibility",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: Shared workbench authoring data and convergence\nPath: architecture/shared-workbench-authoring-data.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: Shared authored baseline, acknowledged edits, material-only Flatten, standalone persistence and live-session separation\ncanonical-for: [shared-workbench-authoring-data, workbench-convergence-plan]\nlast-reviewed: 2026-11-22\nSection: Shared workbench authoring data and convergence > Flatten and storage compatibility\n**Current on the GEN-008 implementation branch; approved 11 November 2026:** Flatten copies the complete current native **stored material IDs**, including Empty and identities produced by material motion or reactions. It captures at a completed tick boundary on the existing exclusive worker. It does not read RG8, palette colours, fractional Water dithering, body masks or ballistic presentation. The captured plane becomes the new authored baseline and earlier construction, procedural reconstruction and manual/agent Undo/Redo history are discarded. Subsequent supported edits use the same chronological history relative to it. **The installed live World is unchanged.** There is no prepared-World call during Flatten, no tick restart, cell-state initialization, actor respawn, Rapier rebuild, velocity reset or change to simulation options/material laws. Simulation resumes its ordinary owner loop after copying and may advance while the UI validates the snapshot. Such later simulation changes are deliberately outside the captured baseline. Actors retain live positions and velocities; their existing authored spawns/configuration remain the normal Save/Load reconstruction inputs. Flatten does not Save. Explicit **Save start** writes the standalone baseline, supported acknowledged post-Flatten edits and unchanged Setup-v2 actor/configuration metadata. **Load start** and **Restore start** construct a normal fresh World from that data through the existing prepared native/Rapier transaction. Full saved material identity is checked before publication. Old generator recipes, source files and pre-Flatten painting instructions are unnecessary. Temperature, velocity, fractional fluid quantity, airborne parcels, tick and other transient physical state are not persisted by this material-only format."
+        },
+        {
+          "rank": 2,
+          "score": 16.881882,
+          "path": "architecture/shared-workbench-authoring-data.md",
+          "title": "Shared workbench authoring data and convergence",
+          "heading": "Shared workbench authoring data and convergence > Common authored document semantics",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: Shared workbench authoring data and convergence\nPath: architecture/shared-workbench-authoring-data.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: Shared authored baseline, acknowledged edits, material-only Flatten, standalone persistence and live-session separation\ncanonical-for: [shared-workbench-authoring-data, workbench-convergence-plan]\nlast-reviewed: 2026-11-22\nSection: Shared workbench authoring data and convergence > Common authored document semantics\nThe [Workbench composition contract](../systems/workbench-actor-composition.md#authored-data-options-and-compatibility) retains the accepted optional actor-control extension within existing Setup-v2, generated-start and material-baseline containers. WB-ACTOR-COMPOSE-002R additionally admits optional finite `spawn_rotation_degrees` per actor and version-1 root `sandbox_capacity` logical/body/proxy budgets. Missing fields retain zero rotation and 8/64/64 limits; a saved larger composition is never silently truncated. Source, bounded cadence, starting equipment and compatible tuning are authored values. Live policy memory, leases, issued observations, resource consumption, momentum and evolved cells are not serialized by ordinary Save. Invalid definitions or controls refuse the complete preparation while retaining the previous applied map and session. Paused drag/rotation commits the authored start through one prepared transaction; its value-only preview and temporary live physical mouse grab are not saved. Live Brush/Eraser and their accepted authored strokes remain the existing Workbench contract, including the distinct release endpoint and history fences. **Approved requirements for convergence:** | Part | Meaning | |---|---| | Baseline | Starting terrain supplied by existing ordinary setup, verified procedural reconstruction, or a versioned standalone material baseline | | Authored changes | Ordered accepted edits after the baseline, including erase/replacement semantics; both human and agent changes must survive Save/reopen | | Actors and configuration | Supported authored spawns, selection and applicable response/liquid/material policy; view metadata is separate from material content | | Live session | Evolving native cells, tick, motion, active tasks and transient physics; not implicitly serialized by a starting-map Save | | Provenance | Reconstruction-critical identity where required; descriptive origin/history must be distinguishable from required inputs | These are semantic components, not mandated JSON keys or an unbounded operation journal. Existing bounds remain enforced. Exhaustion must be explicit and must not silently omit an accepted edit from the saved start. Ordinary Save persists the authored start; Restore reconstructs it. Neither implicitly captures evolved materials or promises deterministic coupled simulation replay. **Approved:** use shared reconstruction/validation, native preparation/adoption and authored-state recording services rather than interface-specific copies. Native C++ remains authoritative; the existing worker owns installed cells. Godot owns UI/input and main-thread scene/Rapier objects. Immutable copied snapshots retain their existing lifetime. Remote adapters do not simulate cells. An accepted queue entry is not proof of native application or durable recording; future exact-cell authoring seams need acknowledged application and a defined capacity/failure outcome for the authored record. This requirement is not a claim that today's ordinary brush already has the agent bridge's durable receipts."
+        },
+        {
+          "rank": 3,
+          "score": 14.698177,
+          "path": "reference/level-saves-and-replay.md",
+          "title": "Level saves and exact replay",
+          "heading": "Level saves and exact replay > Workbench material-only Flatten",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: Level saves and exact replay\nPath: reference/level-saves-and-replay.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: CYSD1 finite-level format, ownership and omitted continuation state; accepted main LCB CYPS2 exact accounting/continuation, explicit historical CYPS1 refusal and remaining application replay gaps\ncanonical-for: [cysd1-level-format, save-import-export, replay-persistence]\nlast-reviewed: 2026-11-21\nSection: Level saves and exact replay > Workbench material-only Flatten\nThe GEN-008 candidate adds an independent authored-start representation described in the [shared authoring contract](../architecture/shared-workbench-authoring-data.md#flatten-and-storage-compatibility). Flatten captures complete stored material IDs as uint16 little-endian bytes on the exclusive owner, changes only authoring baseline/history, and leaves the installed native World and Rapier state untouched. It does not use CYSD1 export or clear transient obstacles. Save is separate and never captures subsequent unrecorded simulation changes. Fresh-process Load constructs ordinary initial material/actor state from this standalone plane plus acknowledged edits; it is not a full physical-state checkpoint. Existing Setup-v2, generated-start-v1, CYSD1 and CYPS2 readers retain their own formats and validation semantics."
+        },
+        {
+          "rank": 4,
+          "score": 14.472281,
+          "path": "systems/workbench-actor-composition.md",
+          "title": "Shared Workbench actor composition",
+          "heading": "Shared Workbench actor composition > Paused placement and live physical grabbing",
+          "part": 2,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: Shared Workbench actor composition\nPath: systems/workbench-actor-composition.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: WB-ACTOR-COMPOSE-002R continuous-play manipulation, configurable physical capacity, independent producers and authored composition\ncanonical-for: [workbench-actor-composition, workbench-actor-control]\nlast-reviewed: 2026-11-22\nSection: Shared Workbench actor composition > Paused placement and live physical grabbing\nfocus loss, Pause, configuration entry, Save/Flatten, actor/world replacement, worker failure and session teardown end the force. Fixed/frozen equipment cannot be grabbed. No temporary grab state enters the authored document. The preview and spring line are presentation only and own no simulation body or native cells."
+        },
+        {
+          "rank": 5,
+          "score": 14.407313,
+          "path": "systems/workbench-actor-composition.md",
+          "title": "Shared Workbench actor composition",
+          "heading": "Shared Workbench actor composition > Ownership and lifecycle",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: Shared Workbench actor composition\nPath: systems/workbench-actor-composition.md\nauthority: current-documentation\ndocument-kind: contract\nstatus: Current\nscope: WB-ACTOR-COMPOSE-002R continuous-play manipulation, configurable physical capacity, independent producers and authored composition\ncanonical-for: [workbench-actor-composition, workbench-actor-control]\nlast-reviewed: 2026-11-22\nSection: Shared Workbench actor composition > Ownership and lifecycle\nThe native simulation worker remains the exclusive owner of cellular materials. The existing main-thread physical session and Rapier bridge own bodies and joints. NPCs add no simulation world, polling thread or native worker. A provisional physical space used during a fallible authoring transaction is the existing prepared-owner mechanism: it is held frozen, verified and adopted only after the matching native preparation succeeds. It is not a second running gameplay authority. The inspected actor is independent of the human pilot. Selecting a body, focusing the camera on it, opening its observations or painting beside it does not change its producer. Only the pilot receives ordinary human gameplay input. Other human source actors have no active pilot and receive no fresh human drive. Scripted and policy-fixture actors continue on their own schedules regardless of panel visibility or inspection selection. In ordinary Paint mode, **Brush**, **Eraser** and right-button erasing work while the simulation runs through the existing bounded Workbench disc queue and authored-stamp recorder. A live stroke is not an atomic paused before/after snapshot and does not create paused Undo/Redo authority. Line/rectangle/outline, selection, Fill, copy/paste and their native history transactions still require Pause. The controller retains the same pending-operation, recovery, source and capacity fences for live brushes. Fast press/motion/release sequences retain each admitted disc sample, including a distinct release endpoint, through that existing bounded queue. The overlay does not preview a paused interpolated stroke across unsampled live cells. `set_workbench_control()` uses the existing `takeover()` path. It cancels pending input/edges, tools, issued observations and command leases; advances control generation; then establishes the new source. It preserves the live actor slot, authored identity, run, RIDs, joint graph, pose, momentum and existing resource and equipment state. Handoff does not reinstall terrain or reconstruct bodies. Private controller state is allowed to reset on cancellation; it is not a saved simulation checkpoint. Hand-back retains the actor's current authored equipment selection even when it uses model defaults because no prior source was remembered. Remembered prior sources belong to the current authored world: a new authored installation clears them, and retained actor edits retire entries for deleted/replaced instances. Disabling decisions applies the same cancellation semantics while leaving the body physically present. Passive control leaves physical forces and contacts active without autonomous drive. Lease expiry cancels held actions rather than inventing a release edge for charged equipment. Per-actor fault and command diagnostics remain separate. Missing external output simply expires that actor's authority; the cellular owner never waits for inference. Pause freezes gameplay progression and retires current input. Step uses the ordinary acknowledged"
+        }
+      ]
+    },
+    {
+      "id": "RR002-04",
+      "query": "Can fresh sample age or a small space step timer prove CyberSand responsiveness and pure solver performance?",
+      "canonical": [
+        "research/rapier-renaissance-002/application-protocol.md"
+      ],
+      "facts": [
+        "Completed physical steps differ from display or callback counts.",
+        "The inclusive space_step timer is not solver-only time.",
+        "Native and publication costs need paired identities; hosted headless results do not establish owner responsiveness."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/application-protocol.md"
+      ],
+      "revision_sensitive": true,
+      "canonical_rank": 2,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 24.638547,
+          "path": "research/rapier-renaissance-002/methodology.md",
+          "title": "RAPIER-RENAISSANCE-002 experimental methodology",
+          "heading": "Experimental methodology > Layer boundaries",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RAPIER-RENAISSANCE-002 experimental methodology\nPath: research/rapier-renaissance-002/methodology.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Evidence classes, experiment identity, causal controls and limits for applied physics research\ncanonical-for: [rapier-renaissance-002-methodology]\nlast-reviewed: 2026-11-30\nSection: Experimental methodology > Layer boundaries\nKeep native cell ticks, coupling preparation, Godot-facing conversion, PhysicsServer calls, wrapper/solver stepping, rendering and whole-application latency separate. A timer surrounding `space_step` is an inclusive wrapper/engine observation, not an independently measured solver-only cost. Subtracting unrelated timers does not prove an uninstrumented phase. A pure C++ force model, native World fixture, physics-only Godot scene and ordinary Workbench workload answer different questions. Their results remain separately labelled even when they use the same mask or parameter values."
+        },
+        {
+          "rank": 2,
+          "score": 24.583894,
+          "path": "research/rapier-renaissance-002/application-protocol.md",
+          "title": "RR002 ordinary Workbench experiment protocol",
+          "heading": "Ordinary Workbench experiments > What is measured",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 ordinary Workbench experiment protocol\nPath: research/rapier-renaissance-002/application-protocol.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Application-level fixtures, observation boundaries, lifecycle controls and reproduction\ncanonical-for: [rr002-application-protocol]\nlast-reviewed: 2026-11-30\nSection: Ordinary Workbench experiments > What is measured\nEach completed physical step can retain native tick and worker durations, the bridge's inclusive `space_step` and flush timers, terrain-build observations, active-body counts, native material contact/displacement counters, sample IDs and actual accepted impulse ages. Native contacts are not Rapier contact-pair counts. The publication timer is attached only after the corresponding ordinary body-publication method returns. An earlier observer attached the previous callback's duration; those early results are not used as exact publication timing evidence. Body state reads use authoritative PhysicsServer values after the real completed step. The number of observed bodies is configurable and recorded. Declared node inertia of zero means automatic inertia was requested; it is not a measured physical inertia of zero. A physics-callback duration includes the main script's callback and observer work. `space_step` is an inclusive wrapper/engine timer. Neither is a pure solver timer. Frame callback duration is not GPU render time. The refined observer records native snapshot serial/epoch and checks their association with the bridge's actual application receipt before summarising sample ages. It keeps the first publication timer belonging to the completed step rather than allowing a later same-tick administrative publication to overwrite it. Reported sleeping state is separate from wrapper active-batch membership. Callback counts are retained even if detailed timing samples reach their bounded capacity. On supported Unix hosts, the Python runner records child user/system CPU using a `RUSAGE_CHILDREN` delta around only the Godot subprocess. Its scope includes startup, warm-up, measurement and teardown. Average occupied cores from this quantity is not a measurement-window-only utilisation estimate, a physical-core topology claim or GPU time. Cgroup limits and reported affinity accompany newer runs. Windows reports unavailable Python resource accounting explicitly."
+        },
+        {
+          "rank": 3,
+          "score": 23.329987,
+          "path": "research/rapier-renaissance-002/workload-atlas.md",
+          "title": "RR002 application workload atlas",
+          "heading": "CyberSand mechanical workload atlas > Fresh hosted application observations",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 application workload atlas\nPath: research/rapier-renaissance-002/workload-atlas.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Source-bound ordinary, adversarial and prospective mechanical workloads with separately identified measurements\ncanonical-for: [rr002-workload-atlas]\nlast-reviewed: 2026-11-30\nSection: CyberSand mechanical workload atlas > Fresh hosted application observations\nThe first hosted campaign used the exact accepted application and binary controls, 180 warm-up and 300 measured steps, two requested native workers, a 60 fps main-loop cap, headless execution and the full observation mode. It ran one process per fixture. These are retained measurements, not statistical capacity estimates or owner-hardware results. The Linux host reported four logical CPUs and affinity 0–3. Its native and physical clocks agree on 300 completed ticks/steps for each physical fixture. All reported body-response sample ages were zero. The empty fixture has no physical owner and instead observed 300 native ticks in 5.000064 seconds. [Original Linux campaign](evidence/application-hosted-linux-01/campaign.json) | Linux fixture | Bodies / shapes / joints | Terrain shapes | Native tick median, ms | Inclusive space-step median, ms | Completed physical steps/s | | --- | ---: | ---: | ---: | ---: | ---: | | Empty | 0 / 0 / 0 | 0 | 0.006817 | Not stepped | Not applicable | | Resting 16 | 16 / 16 / 0 | 22 | 2.645218 | 0.0450 | 60.002 | | Runner | 6 / 6 / 5 | 22 | 1.745785 | 0.0970 | 60.004 | | Water 4 | 4 / 4 / 0 | 22 | 5.223371 | 0.0695 | 60.001 | | Mixed workshop | 24 / 24 / 22 | 52 | 9.157979 | 0.1480 | 58.826 | The Windows campaign exercised the sealed portable package's actual PowerShell launcher. Its host reported Windows Server build 20348, an AMD EPYC 9V45 virtual CPU with two reported cores/four logical processors and Microsoft Hyper-V Video. It was not Windows 11 on the owner's Ryzen 5600X/TITAN RTX. All three bounded headless runs passed their recorded lifecycle/health checks and reported zero sample age. [Runner launch identity](evidence/application-hosted-windows-01/20261130T145516Z-7ca8e0fa/launch.json) | Windows hosted fixture | Bodies / joints | Native tick median, ms | Inclusive space-step median, ms | Completed physical steps/s | | --- | ---: | ---: | ---: | ---: | | [Runner](evidence/application-hosted-windows-01/20261130T145516Z-7ca8e0fa/summary.json) | 6 / 5 | 0.860750 | 0.095 | 60.002 | | [Water 4](evidence/application-hosted-windows-01/20261130T145540Z-c24855e1/summary.json) | 4 / 0 | 3.227150 | 0.054 | 60.003 | | [Mixed workshop](evidence/application-hosted-windows-01/20261130T145602Z-f377d322/summary.json) | 24 / 22 | 5.399050 | 0.142 | 60.003 | These tables do not isolate operating-system performance: hardware and launch environment differ. Native tick and space-step medians also do not add into a whole-frame accounting. The native timer omits mask/feedback/publication work; the space timer includes wrapper entry and engine work but excludes later readback. A 60 Hz cap censors available throughput"
+        },
+        {
+          "rank": 4,
+          "score": 20.167183,
+          "path": "research/rapier-renaissance-002/computational/README.md",
+          "title": "RAPIER-RENAISSANCE-002 computational architecture dossier",
+          "heading": "Computational architecture dossier > Instrumentation boundaries",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RAPIER-RENAISSANCE-002 computational architecture dossier\nPath: research/rapier-renaissance-002/computational/README.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Applied scheduling, resource allocation and PhysicsServer research; Draft/HOLD and no production qualification\ncanonical-for: [rr002-computational-architecture]\nlast-reviewed: 2026-11-30\nSection: Computational architecture dossier > Instrumentation boundaries\n| Metric | Includes | Does not establish | |---|---|---| | Native `simulation_time_ms` | World tick plus immediate adapter revision/failure bookkeeping | Mask preparation, feedback extraction, polling, publication or rendering | | Native owner step time | Broader owner turn | Pure kernel cost or a subtractable pair without matching identities | | Bridge `last_step_time_ms` / trace solver timer | Static `space_step` call, wrapper and underlying engine entry/work/completion | Pure solver time; excludes following batch/readback/flush | | Flush time | Explicit query/callback flush | All Godot-facing interface costs | | Active-body count | Wrapper active batch, including the admission-specific discrepancy in the measured report | Registered bodies, independently observed Rapier awake state, contacts or CPU utilization | | Observed native workers | Maximum useful participants in a dispatch; inline path can report 1 | Per-worker time share or proof that a pool existed | | Physics callback rate | Scheduling opportunities | Completed mechanical steps; callbacks can be held | | Render/process rate | Callbacks/submissions according to metric | GPU completion, display scanout or semantic simulation progress | The generic bridge already batches active transforms, then performs three state reads per registered body, including sleeping bodies. Workbench packing obtains direct state and mass/inertia/friction, builds history and dictionaries, and emits 17 packed doubles per rectangle proxy. The isolated eleven-value float packet is a smaller interface control, not full Workbench reproduction. [Generic bridge](https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/godot/scripts/rapier_physics_bridge.gd), [Workbench packing and feedback](https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/godot/scripts/workbench_physics_bridge.gd). Accepted addon features omit profiling; its profiling spans become no-ops. Pure broad phase, narrow phase, solver and wrapper synchronization need a separately identified diagnostic build if such attribution becomes decision-relevant. Preserve the accepted runtime as control. Native start/completion clocks are updated after every successful tick, outside the adjacent independent-coupling block. Initial negative sentinels are unavailable data, not timestamps."
+        },
+        {
+          "rank": 5,
+          "score": 16.857337,
+          "path": "research/rapier-renaissance-002/computational/README.md",
+          "title": "RAPIER-RENAISSANCE-002 computational architecture dossier",
+          "heading": "Computational architecture dossier > Questions and evidence classes",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RAPIER-RENAISSANCE-002 computational architecture dossier\nPath: research/rapier-renaissance-002/computational/README.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Applied scheduling, resource allocation and PhysicsServer research; Draft/HOLD and no production qualification\ncanonical-for: [rr002-computational-architecture]\nlast-reviewed: 2026-11-30\nSection: Computational architecture dossier > Questions and evidence classes\n| ID | Question | Discriminating control | |---|---|---| | C1 | Does the bridge's step timer describe a mechanical transaction? | Separate step, active-body list, transform batch, flush, state reads, packing and queries | | C2 | Can sleeping objects remain costly outside the solver? | Equal registered-body counts, free versus forced sleeping, with actual sleep/motion checks | | C3 | Is a direct-state object cheaper than repeated state calls? | Equal solver calls and exact final-state comparison; three calls versus one object plus properties | | C4 | How do native pool waits depend on useful tasks? | Exact header, all-worker versus actual-task completion, tiny versus substantial arithmetic, serial oracle | | C5 | Does empty-space transition create special lifecycle cost? | Repeated last-body retirement versus a distant retained static sentinel | | C6 | Which clocks describe actual progress? | Callback, native tick, body sample and completed mechanical-step identities in the principal investigator's full application trace | | C7 | What do articulated constraints require? | Actual 2/8/32-body pin chains, anchor errors, and a 32-body joint-disabled control | **Measured** means a run retained from this mission. **Historical** means another retained investigation. **Source** means an exact implementation fact. **Theory** means a derived relationship. **Hypothesis** means an explanation that still needs a discriminating experiment. Hosted Linux or hosted Windows results are not owner Windows 11 / Ryzen 5 5600X / TITAN RTX results."
+        }
+      ]
+    },
+    {
+      "id": "RR002-05",
+      "query": "How should mechanical quality be evaluated for buoyancy topology changes resting jitter and owner feel?",
+      "canonical": [
+        "research/rapier-renaissance-002/mechanical-quality.md"
+      ],
+      "facts": [
+        "Exact contracts, physical-model comparisons and owner judgement are distinct.",
+        "Energy and momentum accounting must include removed material and external work.",
+        "Quality thresholds require justified models or owner evaluation rather than invented limits."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/mechanical-quality.md"
+      ],
+      "revision_sensitive": true,
+      "canonical_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 25.738068,
+          "path": "research/rapier-renaissance-002/mechanical-quality.md",
+          "title": "RR002 mechanical quality and owner evaluation framework",
+          "heading": "Mechanical quality and owner evaluation > Measurement definitions",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 mechanical quality and owner evaluation framework\nPath: research/rapier-renaissance-002/mechanical-quality.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Research measures, analytical controls and owner procedures; no new production quality thresholds or physical acceptance\ncanonical-for: [rr002-mechanical-quality]\nlast-reviewed: 2026-11-30\nSection: Mechanical quality and owner evaluation > Measurement definitions\nUse authoritative centre-of-mass pose and velocity where the quantity requires them. A scene-node origin, collider offset and interpolated display pose can differ. Declared Godot inertia zero requests automatic computation; it is not measured physical inertia zero. The current [Workbench bridge](../../../godot/scripts/workbench_physics_bridge.gd) reads effective state and validates sampled mass, inertia and COM before applying feedback. | Measure | Definition and useful output | Interpretation guard | | --- | --- | --- | | Resting jitter | RMS position about a constant/trend over an identified rest window; also peak-to-peak excursion | Report raw drift and detrended jitter. Detrending must not hide sliding. | | Position drift | End-to-start displacement and fitted velocity | Separate gravity, rolling, currents, controls and moving support. | | Angular jitter/drift | Unwrapped-angle RMS, range and slope | Crossing ±π is not a physical spin. | | Settling duration | Earliest time a specified motion envelope persists for a specified dwell | Publish envelope and dwell. Eight observed steps do not prove settling. | | Penetration | Signed contact separation or controlled distance against a known boundary | Bounding-box overlap is not penetration for irregular bodies. Native occupancy is a separate quantity. | | Missed contact/tunnelling | Barrier crossing without intended interaction, retaining swept path and endpoint poses | Specify shape, speed, timestep and CCD. Endpoint overlap can miss the event. | | Constraint error | Separation of actual world anchors; angular-limit error where applicable | Verify the joint and its local anchors were installed. An invalid RID tests apparatus admission. | | Energy | Kinetic/potential energy and separately accounted actuator/contact/coupling work | Damping, pressure, edits and assists make many scenes open systems. | | Momentum | Linear/angular totals over an explicitly accounted set | Track removed material and retired fragments. Surviving bodies alone can manufacture a loss. | | Buoyancy equilibrium | Mean immersion/COM, oscillation and remaining trend | Small final-window RMS does not prove the equilibrium itself is correct. | | Damping | Decay envelope or logarithmic decrement after a controlled release | Driven, clipped, contact-limited motion need not be a linear oscillator. | | Force consistency | Wrench difference at the same pose, velocity, material state, dt and physical union | Independently control cover, raster phase, surface reconstruction and quadrature. | | Mutation disturbance | COM/velocity jump, installation cost, later contact/energy trajectory and settling | Include deferred work. Restoring sleep can conceal unsupported geometry. | | Feedback age | Body-sample ordinal difference and wall sample/completion-to-use time | Ordinal age zero can coexist with wall latency."
+        },
+        {
+          "rank": 2,
+          "score": 24.656219,
+          "path": "research/rapier-renaissance-002/backend-requirements.md",
+          "title": "RR002 backend requirements specification",
+          "heading": "Backend requirements specification > Mechanical quality expectations",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 backend requirements specification\nPath: research/rapier-renaissance-002/backend-requirements.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Application-derived correctness, quality, reliability, performance and compatibility requirements for future backend candidates\ncanonical-for: [rr002-backend-requirements]\nlast-reviewed: 2026-11-30\nSection: Backend requirements specification > Mechanical quality expectations\n| ID | Expected property | Appropriate evidence; threshold policy | | --- | --- | --- | | QUAL-01 | Stable resting contact without unexplained drift, jitter or persistent penetration | Position/angle traces after a stated settling window; paired current/candidate runs and owner inspection. No universal pixel threshold is invented. | | QUAL-02 | Consistent apparent weight and angular response | Known force/impulse and mass/inertia controls, followed by authored actor handling. Gameplay assistance must be declared before conservation claims. | | QUAL-03 | Predictable contact with thin, irregular and mutable geometry | Feature-size/speed/dt fixtures, impact traces and post-edit queries. A fast projectile's swept distance must be considered relative to actual geometry. | | QUAL-04 | Bounded constraint error at the requested compliance and actuation | Actual installed joints, anchor RMS/max error, mass-ratio and dt controls. A fixture with no valid joint is a failed apparatus, not a solver benchmark. | | QUAL-05 | Coherent buoyancy and angular forces under equivalent physical geometry | Same occupied-union/mass properties across decompositions; translation/reflection controls; analytical submerged area where applicable. | | QUAL-06 | Physically interpretable treatment of surrounding fluid boundaries | Distinguish wet, dry, obstructed and unknown observations. Test real barriers and cavities as counterexamples to any proposed sampling fix. | | QUAL-07 | Understandable interaction during editing and manipulation | Public paused edit/Step and interactive owner procedure with acknowledgement, contact and response observations. | | QUAL-08 | Deliberate damping and energy behaviour | Account for gravity, friction, actuators, drag, material loss and imposed boundary work. An open reactive world is not a closed Hamiltonian system. | These are expectations for investigation and owner acceptance, not claims that every current path already meets them. Equivalent collider decomposition is especially consequential: a representation optimization that changes buoyancy or torque has changed mechanics even when the collision union is identical."
+        },
+        {
+          "rank": 3,
+          "score": 22.102828,
+          "path": "research/rapier-renaissance-002/mechanical-quality.md",
+          "title": "RR002 mechanical quality and owner evaluation framework",
+          "heading": "Mechanical quality and owner evaluation > Three kinds of judgement",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 mechanical quality and owner evaluation framework\nPath: research/rapier-renaissance-002/mechanical-quality.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Research measures, analytical controls and owner procedures; no new production quality thresholds or physical acceptance\ncanonical-for: [rr002-mechanical-quality]\nlast-reviewed: 2026-11-30\nSection: Mechanical quality and owner evaluation > Three kinds of judgement\n**Exact contract checks** concern identity and completed work: a stale generation must not spend current authority, a refused edit must not become a partially accepted body, and an acknowledged manual Step must have its specified native/mechanical effect. Source or the authored fixture supplies the oracle. **Physical comparison** concerns a stated model: free motion without force/damping, buoyancy for a known submerged area under an Archimedean model, or a conservative assembly's energy budget. Specify force law, units, integrator, boundaries and external inputs first. **Owner evaluation** concerns usefulness and feel: apparent weight, piloting, manipulation, collapse and predictability. Compare identified variants under the same task with motion and timing traces. No numerical threshold below silently replaces that judgement."
+        },
+        {
+          "rank": 4,
+          "score": 21.997446,
+          "path": "research/rapier-renaissance-002/mechanical-quality.md",
+          "title": "RR002 mechanical quality and owner evaluation framework",
+          "heading": "Mechanical quality and owner evaluation > Failure taxonomy",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RR002 mechanical quality and owner evaluation framework\nPath: research/rapier-renaissance-002/mechanical-quality.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Research measures, analytical controls and owner procedures; no new production quality thresholds or physical acceptance\ncanonical-for: [rr002-mechanical-quality]\nlast-reviewed: 2026-11-30\nSection: Mechanical quality and owner evaluation > Failure taxonomy\n| Symptom | Plausible layers | Discriminating observation | | --- | --- | --- | | Resting jitter/drift | Manifold, friction, seams, waking, cellular impulses | Matched no-coupling control; sleep and wrench traces | | Energy jump after cut | COM/inertia transfer, replacement, correction, support loss | Cell-moment reference and immediate/later energy ledger | | Ghost/missed contact | Stale terrain, collider lifetime, masks, discrete sweep | Installed revision and query result around the same edit | | Wrong floating height | Mass convention, displaced area, sampling/reconstruction | Fixed-pose native response with area oracle and equal covers | | Symmetric-water roll | Gauge sampling, COM offset, impulse transfer | Mirror fixture and zero-step torque control | | Oscillatory coupling | Stiffness, dt, delay, clipping, interpolation | Equal-duration dt/cadence arms and state/display separation | | Excess damping | Defaults, friction, age attenuation, drag, assists | Free-motion/no-contact controls and applied-work ledger | | Fresh sample but high latency | Scheduling, polling, publication, presentation | Wall sample-to-use and input-to-state clocks | | Expensive mutation | Shape bookkeeping, filter scans, deferred work, native recalc | Stage timers, subsequent steps and equivalent geometry | | Fast idle changes later cells | Wake eligibility, pressure continuation, phase history | Common suffix after idle prefixes; full state/continuation comparison | | Memory/thread increase | Retained pools, caches, asynchronous teardown, leak | Repeated equal epochs, bounded quiescence, post-warm-up trend | | Slow large pile | More contacts, less sleep, instability, readback | Actual sleep/active/contact counts and matched activation | These are diagnostic routes; some remain hypotheses. Confirmed measurements and limits belong in the linked evidence dossiers. A symptom label is not a diagnosis."
+        },
+        {
+          "rank": 5,
+          "score": 19.102678,
+          "path": "research/rapier-renaissance-002/methodology.md",
+          "title": "RAPIER-RENAISSANCE-002 experimental methodology",
+          "heading": "Experimental methodology > Quality and conservation",
+          "part": 1,
+          "authority": "current-documentation",
+          "retrieval_policy": "historical-isolation-v1",
+          "text": "Document: RAPIER-RENAISSANCE-002 experimental methodology\nPath: research/rapier-renaissance-002/methodology.md\nauthority: current-documentation\ndocument-kind: reference\nstatus: Current\nscope: Evidence classes, experiment identity, causal controls and limits for applied physics research\ncanonical-for: [rapier-renaissance-002-methodology]\nlast-reviewed: 2026-11-30\nSection: Experimental methodology > Quality and conservation\nPair speed with an appropriate behavior observation: occupied area, body/geometry identity, material quantities, finite poses, contact/constraint error, energy or momentum under an applicable closed-system model, rest drift, sample sequencing and manual-step count. Mechanical energy is not expected to be conserved under friction, damping, actuators, imposed boundaries, reactive materials or accepted gameplay assistance. Measure the corresponding input/output terms or label the energy comparison incomplete. No universal jitter, latency, penetration, throughput or boat-feel threshold is invented. Existing correctness contracts stay mandatory. New quality thresholds require analytical justification, matched-control evidence or an explicit owner evaluation."
+        }
+      ]
+    }
+  ]
+}

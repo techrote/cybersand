@@ -1,0 +1,70 @@
+{
+  "schema": "rr002-windows-owner-run-v1",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance_recorded": false,
+  "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "research_source": "cc82db4b24fd2d15a2d49dab092c73a7583d4515",
+  "started_at_utc": "2026-11-30T14:55:41.2412181Z",
+  "fixture": "app-water-4-512",
+  "interactive": false,
+  "headless": true,
+  "private_profile": "D:\\a\\_temp\\rr002-package\\diagnostics\\20261130T145540Z-c24855e1\\profile\\roaming",
+  "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "apparatus_sha256": "c34f2af80866184ae77e7708b698ada965f613b0fb06c5ea1344311b8aae49e2",
+  "config_sha256": "259a0693c9ebaa7f77331df539b10a13c7b33e3e6f0d38ca513f2b913b49a1d4",
+  "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+  "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+  "processors": [
+    {
+      "Name": "AMD EPYC 9V45 96-Core Processor                ",
+      "NumberOfCores": 2,
+      "NumberOfLogicalProcessors": 4
+    }
+  ],
+  "graphics": [
+    {
+      "Name": "Microsoft Hyper-V Video"
+    }
+  ],
+  "os": "Microsoft Windows NT 10.0.20348.0",
+  "checks_passed": true,
+  "import": {
+    "arguments": [
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "D:\\a\\_temp\\rr002-package\\diagnostics\\20261130T145540Z-c24855e1\\project",
+      "--editor",
+      "--import",
+      "--quit"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_seconds": 6.8825161,
+    "stdout_sha256": "038c8c1624341e6a4fb1882b66282f9ebe8415c4e336a81060cf475710c0af7d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "execution": {
+    "arguments": [
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--render-thread",
+      "safe",
+      "--path",
+      "D:\\a\\_temp\\rr002-package\\diagnostics\\20261130T145540Z-c24855e1\\project",
+      "--script",
+      "D:\\a\\_temp\\rr002-package\\source\\tools\\rapier_renaissance_002\\application_probe.gd",
+      "--",
+      "--rr002-config=D:\\a\\_temp\\rr002-package\\diagnostics\\20261130T145540Z-c24855e1\\config.json",
+      "--rr002-output=D:\\a\\_temp\\rr002-package\\diagnostics\\20261130T145540Z-c24855e1\\result.json"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_seconds": 13.1981327,
+    "stdout_sha256": "5cef042c9ed4e4154550c68eab918fc121eacf90d3b0c0f836a732dc41519f5e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result_sha256": "023a71c8aeb7567af6574f45bb548ef163a62b17d6c645a6246448e316e89a6d"
+}

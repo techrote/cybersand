@@ -1,0 +1,442 @@
+{
+  "analysis": {
+    "failed_entries": [],
+    "groups": [
+      {
+        "content_hashes": [
+          "8dcfa03aef569ee3"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 0,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.0007116666666666667,
+        "physical_hashes": [
+          "f71c6406e762aa2a"
+        ],
+        "quiescent_hashes": [
+          "35bdbe4d2608ec9e"
+        ],
+        "repeats": 3,
+        "scenario": "dry_clearance",
+        "solved_chunks": 0,
+        "tick_p50_ms_mean": 0.000471,
+        "tick_p50_ms_runs": [
+          0.000471,
+          0.000471,
+          0.000471
+        ],
+        "tick_p95_ms_runs": [
+          0.000491,
+          0.000551,
+          0.000892
+        ],
+        "tick_total_ms_mean": 0.14923966666666666,
+        "wave_phase_ms": {
+          "apply_ns": 0.0,
+          "column_ns": 0.0,
+          "flux_ns": 0.0,
+          "launch_ns": 0.0,
+          "merge_ns": 0.0,
+          "prepare_ns": 0.04717866666666667
+        },
+        "wave_tasks": 0,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "8dcfa03aef569ee3"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 0,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.0007176666666666667,
+        "physical_hashes": [
+          "f71c6406e762aa2a"
+        ],
+        "quiescent_hashes": [
+          "35bdbe4d2608ec9e"
+        ],
+        "repeats": 3,
+        "scenario": "dry_clearance",
+        "solved_chunks": 0,
+        "tick_p50_ms_mean": 0.00047400000000000003,
+        "tick_p50_ms_runs": [
+          0.000471,
+          0.00048,
+          0.000471
+        ],
+        "tick_p95_ms_runs": [
+          0.000481,
+          0.000531,
+          0.000481
+        ],
+        "tick_total_ms_mean": 0.16907633333333333,
+        "wave_phase_ms": {
+          "apply_ns": 0.0,
+          "column_ns": 0.0,
+          "flux_ns": 0.0,
+          "launch_ns": 0.0,
+          "merge_ns": 0.0,
+          "prepare_ns": 0.047058333333333334
+        },
+        "wave_tasks": 0,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "8dcfa03aef569ee3"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 0,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.025397666666666666,
+        "physical_hashes": [
+          "ec354da9572c115e"
+        ],
+        "quiescent_hashes": [
+          "cc0feefa4a21e134"
+        ],
+        "repeats": 3,
+        "scenario": "dry_clearance",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.0848516666666668,
+        "tick_p50_ms_runs": [
+          3.050787,
+          3.090593,
+          3.113175
+        ],
+        "tick_p95_ms_runs": [
+          3.560522,
+          3.977154,
+          5.053711
+        ],
+        "tick_total_ms_mean": 773.6183613333334,
+        "wave_phase_ms": {
+          "apply_ns": 61.18422433333333,
+          "column_ns": 437.267229,
+          "flux_ns": 252.71854433333334,
+          "launch_ns": 0.021634333333333332,
+          "merge_ns": 0.049944333333333334,
+          "prepare_ns": 0.942129
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "8dcfa03aef569ee3"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 0,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.026756666666666665,
+        "physical_hashes": [
+          "ec354da9572c115e"
+        ],
+        "quiescent_hashes": [
+          "cc0feefa4a21e134"
+        ],
+        "repeats": 3,
+        "scenario": "dry_clearance",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 1.9045226666666666,
+        "tick_p50_ms_runs": [
+          1.811154,
+          1.87795,
+          2.024464
+        ],
+        "tick_p95_ms_runs": [
+          2.359567,
+          2.686886,
+          2.767467
+        ],
+        "tick_total_ms_mean": 485.002374,
+        "wave_phase_ms": {
+          "apply_ns": 59.281368666666665,
+          "column_ns": 244.313475,
+          "flux_ns": 150.868237,
+          "launch_ns": 0.10615833333333334,
+          "merge_ns": 0.20122400000000001,
+          "prepare_ns": 1.4872049999999999
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "8dcfa03aef569ee3"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 0,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static_retained",
+        "mask_p50_ms_mean": 0.0007143333333333333,
+        "physical_hashes": [
+          "ccd86946d047881a"
+        ],
+        "quiescent_hashes": [
+          "5f4d11fb58a21a6e"
+        ],
+        "repeats": 3,
+        "scenario": "dry_clearance",
+        "solved_chunks": 0,
+        "tick_p50_ms_mean": 0.0010986666666666666,
+        "tick_p50_ms_runs": [
+          0.001092,
+          0.001102,
+          0.001102
+        ],
+        "tick_p95_ms_runs": [
+          0.001132,
+          0.001132,
+          0.001423
+        ],
+        "tick_total_ms_mean": 0.29930633333333334,
+        "wave_phase_ms": {
+          "apply_ns": 0.0,
+          "column_ns": 0.0,
+          "flux_ns": 0.0,
+          "launch_ns": 0.0,
+          "merge_ns": 0.0,
+          "prepare_ns": 0.213106
+        },
+        "wave_tasks": 0,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "8dcfa03aef569ee3"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 0,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static_retained",
+        "mask_p50_ms_mean": 0.0007146666666666666,
+        "physical_hashes": [
+          "ccd86946d047881a"
+        ],
+        "quiescent_hashes": [
+          "5f4d11fb58a21a6e"
+        ],
+        "repeats": 3,
+        "scenario": "dry_clearance",
+        "solved_chunks": 0,
+        "tick_p50_ms_mean": 0.0011023333333333332,
+        "tick_p50_ms_runs": [
+          0.001112,
+          0.001093,
+          0.001102
+        ],
+        "tick_p95_ms_runs": [
+          0.001152,
+          0.001112,
+          0.001202
+        ],
+        "tick_total_ms_mean": 0.3414873333333333,
+        "wave_phase_ms": {
+          "apply_ns": 0.0,
+          "column_ns": 0.0,
+          "flux_ns": 0.0,
+          "launch_ns": 0.0,
+          "merge_ns": 0.0,
+          "prepare_ns": 0.221274
+        },
+        "wave_tasks": 0,
+        "workers": 4
+      }
+    ],
+    "limitations": [
+      "Hosted standalone native timings, not owner or whole-application performance",
+      "Different mask scenarios change workload and are not optimization pairs",
+      "Equal cell content is weaker than equal full future-affecting state",
+      "Physical and quiescent hashes include Wave sleep/cache continuation state"
+    ],
+    "retained_mask_pairs": [
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": true,
+          "moved_cells": true,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 0,
+        "scenario": "dry_clearance",
+        "workers": 1
+      },
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": true,
+          "moved_cells": true,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 0,
+        "scenario": "dry_clearance",
+        "workers": 4
+      },
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": true,
+          "moved_cells": true,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 1,
+        "scenario": "dry_clearance",
+        "workers": 4
+      },
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": true,
+          "moved_cells": true,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 1,
+        "scenario": "dry_clearance",
+        "workers": 1
+      },
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": true,
+          "moved_cells": true,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 2,
+        "scenario": "dry_clearance",
+        "workers": 1
+      },
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": true,
+          "moved_cells": true,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 2,
+        "scenario": "dry_clearance",
+        "workers": 4
+      }
+    ]
+  },
+  "analysis_source_sha256": "6ff27d2595b4953508d5a95d2f8497a3d6b8567de678d55bc89410ef4d881000",
+  "classification": "reduction of retained raw evidence",
+  "input_name": "native-results.jsonl",
+  "input_uncompressed_sha256": "aade06ecb904bbeaa311da7fd4110b76f91ec9ec9b4306e1f132471cf2efc70c",
+  "integration_model_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+  "kind": "native",
+  "schema": "rr002.hydro-analysis.v1"
+}

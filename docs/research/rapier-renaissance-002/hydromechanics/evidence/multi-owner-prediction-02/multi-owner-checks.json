@@ -1,0 +1,123 @@
+[
+  {
+    "check": "global_bound",
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "global_bound",
+    "fixture": "current_split",
+    "passed": true
+  },
+  {
+    "check": "global_bound",
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "global_bound",
+    "fixture": "wave_split",
+    "passed": true
+  },
+  {
+    "check": "global_bound",
+    "fixture": "wave_split_reverse_ids",
+    "passed": true
+  },
+  {
+    "check": "global_bound",
+    "fixture": "wave_split_six_stationary",
+    "passed": true
+  },
+  {
+    "check": "global_bound",
+    "fixture": "wave_split_six_stationary_reverse_ids",
+    "passed": true
+  },
+  {
+    "check": "single_all_owners_receive_same_work",
+    "passed": true
+  },
+  {
+    "check": "split_predicted_late_owner_truncation",
+    "passed": true
+  },
+  {
+    "check": "equivalent_early_owner_fields",
+    "logical": 0,
+    "passed": true
+  },
+  {
+    "check": "equivalent_early_owner_fields",
+    "logical": 1,
+    "passed": true
+  },
+  {
+    "check": "equivalent_early_owner_fields",
+    "logical": 2,
+    "passed": true
+  },
+  {
+    "check": "equivalent_early_owner_fields",
+    "logical": 3,
+    "passed": true
+  },
+  {
+    "check": "equivalent_early_owner_fields",
+    "logical": 4,
+    "passed": true
+  },
+  {
+    "check": "equivalent_early_owner_fields",
+    "logical": 5,
+    "passed": true
+  },
+  {
+    "check": "Current_cover_control",
+    "logical": 0,
+    "passed": true
+  },
+  {
+    "check": "Current_cover_control",
+    "logical": 1,
+    "passed": true
+  },
+  {
+    "check": "Current_cover_control",
+    "logical": 2,
+    "passed": true
+  },
+  {
+    "check": "Current_cover_control",
+    "logical": 3,
+    "passed": true
+  },
+  {
+    "check": "Current_cover_control",
+    "logical": 4,
+    "passed": true
+  },
+  {
+    "check": "Current_cover_control",
+    "logical": 5,
+    "passed": true
+  },
+  {
+    "check": "Current_cover_control",
+    "logical": 6,
+    "passed": true
+  },
+  {
+    "check": "Current_cover_control",
+    "logical": 7,
+    "passed": true
+  },
+  {
+    "check": "zero_velocity_owners_consume_attempt_budget",
+    "passed": true
+  },
+  {
+    "check": "moving_owners_first_receive_full_feedback",
+    "passed": true
+  }
+]

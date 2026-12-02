@@ -1,0 +1,462 @@
+{
+  "schema": "cybersand.rr002.structural.area-quota.v1",
+  "started_utc": "2026-11-30T16:53:34.035023+00:00",
+  "complete": true,
+  "ok": true,
+  "source_manifest": {
+    "schema": "cybersand.rr002.frozen.v1",
+    "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "bridge": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+    "files": [
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "godot/scripts/object_shard_physics_bridge.gd",
+        "bytes": 91875,
+        "sha256": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+        "git_blob_sha1": "fd5629ae56c0d20bf2b3122727395717629b9352"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "godot/scripts/object_shard_motion_recovery.gd",
+        "bytes": 8680,
+        "sha256": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+        "git_blob_sha1": "b5d9f5c15935415dc13870589a4449ea08d62f1a"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "godot/scripts/object_shard_constraint_geometry.gd",
+        "bytes": 16050,
+        "sha256": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+        "git_blob_sha1": "ca068a898d37bae78eac6c043ac07b8e29b32cf3"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+        "bytes": 2486,
+        "sha256": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+        "git_blob_sha1": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "bytes": 4095,
+        "sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "git_blob_sha1": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "bytes": 4193,
+        "sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+        "git_blob_sha1": "d4e9870d87c0711303f173ba4424ada468613380"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/src/object_shard.cpp",
+        "bytes": 41565,
+        "sha256": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+        "git_blob_sha1": "12de7c56a867a7a65e552dacc30ebd4669e9a6a1"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/object_shard.hpp",
+        "bytes": 13441,
+        "sha256": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+        "git_blob_sha1": "17e737997724edf9d2ff5c2ab8a77ff3afe6af1b"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/precision_storage.hpp",
+        "bytes": 2800,
+        "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+        "git_blob_sha1": "92788b111182b977ba7a781f367732560fefb8fc"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/material.hpp",
+        "bytes": 29262,
+        "sha256": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+        "git_blob_sha1": "dcf05895da3015a2e999e3d1cbbae0fdc7fe32b3"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/interaction_rules.hpp",
+        "bytes": 73581,
+        "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+        "git_blob_sha1": "b70fc9dc2599f648e5374f06e4cc0ae9cb868d79"
+      }
+    ],
+    "scope": "Verbatim application source only; no runtime binaries or production changes."
+  },
+  "source_capsule": {
+    "file": "apparatus-fab6bd945e8948e87e55.zip",
+    "sha256": "da58f2e01acabda1a93ef28c7720d2af0c89e882a3ab0b555abbd1f38b2f3b38",
+    "content_manifest_sha256": "fab6bd945e8948e87e5540fadac15d89e097b413f29f1f6c5963ce65eda68218",
+    "files": {
+      "analyze_physics.py": "8db3aa208bad0d9b0e6330fb7ed18186c700892f82858bc71061920a964b108d",
+      "export_owner_package.py": "291f02cfd0fd32a221ee1a723ecdda6c3fc495768467371fca0e95db2ecc6fdd",
+      "fixture_geometry.py": "3f2c31f1cd40ed92bcd0e0f87200396de3ace1a81c0541123dc4f4bbdebfa5a4",
+      "freeze_main_sources.py": "87406f02d5e810db779f8f5c53357fee0bd30a64bd9a9c026fa3b0de6af07fca",
+      "freeze_sources.py": "a938cac682227f7e3d44ed618d87bd2d83ecc5bfbcb9b06dffc278c22a15f0d2",
+      "frozen/godot/addons/godot-rapier2d/godot-rapier2d.gdextension": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.linux.json": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.windows.json": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+      "frozen/godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+      "frozen/godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+      "frozen/godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+      "frozen/manifest.json": "9e29f9eee4264f9828357a9efd5ff907917b2673be8c024ac4b1d14555e640ad",
+      "frozen/native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "frozen/native/include/cybersand/material.hpp": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+      "frozen/native/include/cybersand/object_shard.hpp": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+      "frozen/native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "frozen/native/src/object_shard.cpp": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+      "frozen_main/godot/scripts/cell_world.gd": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+      "frozen_main/godot/scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "frozen_main/godot/scripts/rigid_body_coupling.gd": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703",
+      "frozen_main/manifest.json": "9104e6ee563d0d6d257bc9d076f0ebd0e3ab096c5048653bbc3359356265dfab",
+      "geometry_representations.py": "c16ccb55db6c304e9babbedfbe5eac0dccf3f3c5b1c143dca90324b9fea32cd2",
+      "native_area_quota_probe.cpp": "b95cab614ee939f74ac1120e37b57c6eed69941cd38b87ecb3775a322bfbac64",
+      "native_fixtures.py": "9e02a4cb05f70551fe4f919d6d4954df77c50bf908728d75967aba256c17664a",
+      "native_geometry_probe.cpp": "9b7481056381ad367aa879394865fff2bc9dd924716f557f86e4978289fba7a8",
+      "native_instrumentation.py": "8959a178e53dcf41af71fc37217775c82027fae991d0556c60d1fa959ea20a1b",
+      "native_lifecycle_probe.cpp": "9e6c65c4bfc5095368fa7af60a79f20e3925797a6d4ba046fa90a74cb012b53e",
+      "native_mass_only_probe.cpp": "3964fff90bd28b7a5c098a7c9d4532976635057a616f30e03e4e40ba4f4f3857",
+      "native_probe_common.hpp": "f03da9c46d26234b1c62777df740c425413f5fb13190977372f52c59cf813479",
+      "physics_probe.gd": "4ea42517b41d5eaf41a92caf4dbafd536fd2c5daae3d6099e3891c5b7f9af647",
+      "plot_mutation_evidence.py": "e7e55a5dc3d77fdf847a81ec9adac563ecabdda73095234cae741e3c1056bc40",
+      "review_hydro_boundary.py": "85d0606cf6b566d46fb902a4d1bede471202a86324cec20cd09051582b2de8c3",
+      "review_hydro_dynamics.py": "cf88556a876a6c2f7111b531bdbe0d95a2d2829271cdd2936b39663558b76fa3",
+      "run_area_quota.py": "93d88a1c1bdbbaebb7546b38a0ba3c9f36c591b3a562f8730f49a61c9e4af2c9",
+      "run_lifecycle.py": "643d9ac3832a416f39ce7edbda22b2d3248cb3f406964ed38a14ceec0ab694e3",
+      "run_mass_only.py": "d7dd9d7c36cbd21ae60742c11e3bbee4d491ee91069fc5308e80fea5e5a69e01",
+      "run_native.py": "f3b09f43cd369b4fb1936e520269aded45df717ede39d8051aa22e4fb8404745",
+      "run_physics.py": "f9e68e32b3efe9235ce60160d2d008ee4033dc736005c1f78b1fdb59f2923d0d",
+      "run_terrain.py": "3006432ded29644b47bfd6ab759fa6d05ff7bda5480cd209634bb356495f2069",
+      "terrain_probe.gd": "b24da3005ef94c2f79e97357d97f0b2eb514203345aedfcd9f7be6980e7456a2",
+      "variant_bridges.py": "013bc43b6c33c6ab5084aa3c2198cc62a1d7d6d0e73fd9c5d5a4b4060e563455"
+    },
+    "captured_before_execution": true
+  },
+  "evidence_class": "executed_frozen_registry_with_synthetic_physics_receipts",
+  "toolchain": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "flags": [
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer"
+    ],
+    "sanitizer_environment": {
+      "ASAN_OPTIONS": "detect_leaks=0"
+    }
+  },
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "method": {
+    "cycles": 2,
+    "warmup_cycles": 0,
+    "local_area_limit": 65536,
+    "per_body_area_limit": 16384,
+    "body_limit": 16,
+    "shape_limit": 512,
+    "parents": 4,
+    "parent_bounds": [
+      128,
+      128
+    ],
+    "structural_cells_per_parent": 256,
+    "islands_per_parent": 64,
+    "authority": "actual Registry; no World material debit or Rapier lifecycle instantiated",
+    "retirement": "explicit authored deletion of256 material cells before releasing a parent allocation",
+    "sanitizer_scope": "address/undefined; leak detection disabled"
+  },
+  "build": {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-I",
+      "/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/frozen/native/include",
+      "-I",
+      "/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural",
+      "/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/frozen/native/src/object_shard.cpp",
+      "/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/native_area_quota_probe.cpp",
+      "-o",
+      "/tmp/rr002-area-quota-nhzxdzcp/area_quota"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "binary_sha256": "d281d5424009f5eb19f06b6954f7ca914484eec4718685a3ed5f873b0ec2c8da",
+  "result": {
+    "returncode": 0,
+    "stderr": "",
+    "rows": [
+      {
+        "cycle": 0,
+        "event": "area_capacity_refusal",
+        "attempt": 0,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 4552891,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 0,
+        "event": "area_capacity_refusal",
+        "attempt": 1,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3838622,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 0,
+        "event": "area_capacity_refusal",
+        "attempt": 2,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3697338,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 0,
+        "event": "area_capacity_refusal",
+        "attempt": 3,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3746300,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 0,
+        "event": "area_capacity_refusal",
+        "attempt": 4,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 4536360,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 0,
+        "event": "area_capacity_refusal",
+        "attempt": 5,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3774744,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 0,
+        "event": "area_capacity_refusal",
+        "attempt": 6,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3777799,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 0,
+        "event": "area_capacity_refusal",
+        "attempt": 7,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3521249,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 0,
+        "event": "cycle_summary",
+        "owners_before": 4,
+        "limit_owners": 16,
+        "occupied_before": 1024,
+        "charged_before": 65536,
+        "refusals": 8,
+        "explicitly_deleted_cells": 256,
+        "child_area": 16,
+        "charged_after_recovery": 49168,
+        "recovered_prepare_ns": 5012042,
+        "retained_before_refusal": 2427600,
+        "retained_after_first_refusal": 2493136,
+        "retained_after_recovery": 1914136,
+        "after_reset_retained_bytes": 158416,
+        "ok": true
+      },
+      {
+        "cycle": 1,
+        "event": "area_capacity_refusal",
+        "attempt": 0,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3922260,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 1,
+        "event": "area_capacity_refusal",
+        "attempt": 1,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3697108,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 1,
+        "event": "area_capacity_refusal",
+        "attempt": 2,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3649489,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 1,
+        "event": "area_capacity_refusal",
+        "attempt": 3,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3867767,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 1,
+        "event": "area_capacity_refusal",
+        "attempt": 4,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 34767667,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 1,
+        "event": "area_capacity_refusal",
+        "attempt": 5,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3801703,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 1,
+        "event": "area_capacity_refusal",
+        "attempt": 6,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3578615,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 1,
+        "event": "area_capacity_refusal",
+        "attempt": 7,
+        "owners": 4,
+        "free_owner_slots": 12,
+        "charged_local_cells": 65536,
+        "structural_cells": 1024,
+        "parent_islands": 64,
+        "prepare_ns": 3518453,
+        "retained_bytes": 2493136,
+        "ok": true
+      },
+      {
+        "cycle": 1,
+        "event": "cycle_summary",
+        "owners_before": 4,
+        "limit_owners": 16,
+        "occupied_before": 1024,
+        "charged_before": 65536,
+        "refusals": 8,
+        "explicitly_deleted_cells": 256,
+        "child_area": 16,
+        "charged_after_recovery": 49168,
+        "recovered_prepare_ns": 5070331,
+        "retained_before_refusal": 2493136,
+        "retained_after_first_refusal": 2493136,
+        "retained_after_recovery": 1914136,
+        "after_reset_retained_bytes": 158416,
+        "ok": true
+      }
+    ],
+    "trace_file": "native-area-quota-address-undefined-01.trace.json.gz",
+    "trace_sha256": "b4ea2b0adbb87cbbdfdab55a200149e5acc97c78e667f63863fb5f73452cf544"
+  },
+  "finished_utc": "2026-11-30T16:53:44.729999+00:00"
+}

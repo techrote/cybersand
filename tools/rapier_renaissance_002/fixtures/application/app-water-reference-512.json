@@ -1,0 +1,13 @@
+{
+  "fixture_id": "app-water-reference-512",
+  "family": "water_reference",
+  "extent": 512,
+  "actors": 2,
+  "native_workers": 2,
+  "warmup_steps": 180,
+  "measurement_steps": 300,
+  "max_fps": 60,
+  "detailed": true,
+  "lifecycle": true,
+  "body_trace_limit": 1
+}

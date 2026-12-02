@@ -1,0 +1,168 @@
+{
+  "apparatus_sha256": "8433bb45cdc36771f46ef9426c645b88842eaaa1cec2c7f73dfd1152db38cc40",
+  "classification": "executed theoretical geometry/hydrostatics analysis, not native simulation",
+  "equilibria": [
+    {
+      "angle_degrees": 3.935587222336323,
+      "angle_radians": 0.06868895502918695,
+      "angular_bracket_centre": 0.0,
+      "buoyancy_first_moment_x": -4.973799150320701e-13,
+      "com_y_relative_to_waterline": -2.584202187748504,
+      "density": 0.02,
+      "displaced_area": 122.49999999999997,
+      "found": true,
+      "mass": 2.4499999999999997,
+      "mass_multiplier": 0.7,
+      "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+      "quasi_static_pitch_stiffness": 22206.31383747923,
+      "restoring_under_quasi_static_heave": true
+    },
+    {
+      "angle_degrees": 182.8112907914732,
+      "angle_radians": 3.1906589341319975,
+      "angular_bracket_centre": 3.141592653589793,
+      "buoyancy_first_moment_x": 3.382183422218077e-12,
+      "com_y_relative_to_waterline": -2.7447624365669494,
+      "density": 0.02,
+      "displaced_area": 122.5,
+      "found": true,
+      "mass": 2.4499999999999997,
+      "mass_multiplier": 0.7,
+      "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+      "quasi_static_pitch_stiffness": 29143.053156803147,
+      "restoring_under_quasi_static_heave": true
+    },
+    {
+      "angle_degrees": 4.156146110106799,
+      "angle_radians": 0.07253843381531841,
+      "angular_bracket_centre": 0.0,
+      "buoyancy_first_moment_x": 2.842170943040401e-14,
+      "com_y_relative_to_waterline": -1.418450158576733,
+      "density": 0.02,
+      "displaced_area": 174.99999999999997,
+      "found": true,
+      "mass": 3.5,
+      "mass_multiplier": 1.0,
+      "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+      "quasi_static_pitch_stiffness": 21898.00682591465,
+      "restoring_under_quasi_static_heave": true
+    },
+    {
+      "angle_degrees": 183.37646476055204,
+      "angle_radians": 3.2005230807389884,
+      "angular_bracket_centre": 3.141592653589793,
+      "buoyancy_first_moment_x": -4.092726157978177e-12,
+      "com_y_relative_to_waterline": -1.657689906178609,
+      "density": 0.02,
+      "displaced_area": 174.99999999999997,
+      "found": true,
+      "mass": 3.5,
+      "mass_multiplier": 1.0,
+      "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+      "quasi_static_pitch_stiffness": 28831.6506920994,
+      "restoring_under_quasi_static_heave": true
+    },
+    {
+      "angle_degrees": 3.8002633376616575,
+      "angle_radians": 0.06632710768502495,
+      "angular_bracket_centre": 0.0,
+      "buoyancy_first_moment_x": 1.4210854715202004e-13,
+      "com_y_relative_to_waterline": 0.8303548127507894,
+      "density": 0.02,
+      "displaced_area": 280.0,
+      "found": true,
+      "mass": 5.6000000000000005,
+      "mass_multiplier": 1.6,
+      "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+      "quasi_static_pitch_stiffness": 28719.224895675437,
+      "restoring_under_quasi_static_heave": true
+    },
+    {
+      "angle_degrees": 184.3030784642723,
+      "angle_radians": 3.2166955407630056,
+      "angular_bracket_centre": 3.141592653589793,
+      "buoyancy_first_moment_x": 3.979039320256561e-13,
+      "com_y_relative_to_waterline": 0.5308318131992396,
+      "density": 0.02,
+      "displaced_area": 280.0,
+      "found": true,
+      "mass": 5.6000000000000005,
+      "mass_multiplier": 1.6,
+      "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+      "quasi_static_pitch_stiffness": 21789.967619487015,
+      "restoring_under_quasi_static_heave": true
+    }
+  ],
+  "integration_model_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+  "limitations": [
+    "Double geometry differs slightly from Godot Vector2 construction",
+    "Ideal connected flat reservoir with sharp waterline",
+    "No source midpoint bias, drag, Wave feedback, contacts or actuator transients",
+    "No handling or owner-hardware measurement",
+    "Curated feel profiles change inertia/drag as well as mass; these roots vary mass alone"
+  ],
+  "profile_sha256": "8866a7882a3ef543481a84f149f3aa5a119085c4860ec9351554fc1c8da8ccb6",
+  "recorded_utc": "2026-11-30T16:04:28.643427+00:00",
+  "reference": {
+    "area": 495.0,
+    "centroid_before_recenter": [
+      -1.1242424242424243,
+      -0.42727272727272725
+    ],
+    "forward_to_full_reverse_seconds": 0.8333333333333334,
+    "forward_to_full_throttle_seconds": 0.4166666666666667,
+    "full_thrust_no_drag_acceleration": 62.857142857142854,
+    "full_thrust_no_drag_angular_acceleration": -1.6346827198008804,
+    "fully_submerged_buoyancy_force": 1544.4,
+    "gentle_forward_force": 77.0,
+    "inertia_double_reference": 595.8342791551883,
+    "mass": 3.5,
+    "rectangles_after_double_precision_recenter": [
+      [
+        -19.875757575757575,
+        0.42727272727272725,
+        6.0,
+        8.0
+      ],
+      [
+        -12.875757575757575,
+        0.42727272727272725,
+        8.0,
+        12.0
+      ],
+      [
+        1.1242424242424243,
+        0.42727272727272725,
+        20.0,
+        12.0
+      ],
+      [
+        14.124242424242425,
+        -0.5727272727272728,
+        6.0,
+        10.0
+      ],
+      [
+        19.624242424242425,
+        -2.0727272727272728,
+        5.0,
+        7.0
+      ],
+      [
+        24.124242424242425,
+        -3.5727272727272728,
+        4.0,
+        4.0
+      ]
+    ],
+    "reverse_force": -121.00000000000001,
+    "stern_mount_after_recenter": [
+      -24.875757575757575,
+      4.427272727272728
+    ],
+    "weight_force": 546.0,
+    "zero_trim_thrust_torque": -974.0000000000001
+  },
+  "schema": "rr002.pixelboat-analytic-reference.v1",
+  "source_commit": "59913b22bfd2bd653718c95fc203d3cb18967d03"
+}

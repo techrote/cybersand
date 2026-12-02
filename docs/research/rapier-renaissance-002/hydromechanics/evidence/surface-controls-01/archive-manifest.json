@@ -1,0 +1,61 @@
+{
+  "archiver_sha256": "86f2891f17511180f609cec54d14b77f746ab7e2dae3b3828d1ad26652b3a518",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 7949,
+      "original_name": "adapter-common.gd",
+      "original_sha256": "18cd1f6f1e027a39bb5c32e903efbc0df30abb48f53f0ef20317916610e44e0a",
+      "stored_bytes": 7949,
+      "stored_name": "adapter-common.gd",
+      "stored_sha256": "18cd1f6f1e027a39bb5c32e903efbc0df30abb48f53f0ef20317916610e44e0a"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 71,
+      "original_name": "adapter-diagnostics.txt",
+      "original_sha256": "037dd8b42ca7058b62b5555724cff76b748c651cb2252ee73dac52a938d0ecd2",
+      "stored_bytes": 71,
+      "stored_name": "adapter-diagnostics.txt",
+      "stored_sha256": "037dd8b42ca7058b62b5555724cff76b748c651cb2252ee73dac52a938d0ecd2"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 29590,
+      "original_name": "adapter-metadata.json",
+      "original_sha256": "4ac183aa0bedb90260729a0523d7a6912e7ef9a757860cce5bc259775bbf0108",
+      "stored_bytes": 29590,
+      "stored_name": "adapter-metadata.json",
+      "stored_sha256": "4ac183aa0bedb90260729a0523d7a6912e7ef9a757860cce5bc259775bbf0108"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 4378,
+      "original_name": "adapter-probe.gd",
+      "original_sha256": "78e57097b23804485aca575e94dbaa4448c9cbbcc7a91aa09b5ba25db7fbfa9f",
+      "stored_bytes": 4378,
+      "stored_name": "adapter-probe.gd",
+      "stored_sha256": "78e57097b23804485aca575e94dbaa4448c9cbbcc7a91aa09b5ba25db7fbfa9f"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 52352,
+      "original_name": "adapter-results.jsonl",
+      "original_sha256": "5f0f314d93cab025510c3d6ce8b1167a668d0fe29a82c10500caa8ff7e327851",
+      "stored_bytes": 52352,
+      "stored_name": "adapter-results.jsonl",
+      "stored_sha256": "5f0f314d93cab025510c3d6ce8b1167a668d0fe29a82c10500caa8ff7e327851"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 7237,
+      "original_name": "adapter-runner.py",
+      "original_sha256": "d43ecbd3823d74f647b6f15c43485ae8744c55c32528f2dab153e5993d69da29",
+      "stored_bytes": 7237,
+      "stored_name": "adapter-runner.py",
+      "stored_sha256": "d43ecbd3823d74f647b6f15c43485ae8744c55c32528f2dab153e5993d69da29"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "surface-controls-01"
+}

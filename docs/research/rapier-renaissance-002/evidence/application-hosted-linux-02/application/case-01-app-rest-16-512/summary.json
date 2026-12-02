@@ -1,0 +1,683 @@
+{
+  "completed_physical_steps": 300,
+  "observed_rows": 300,
+  "measurement_clock": "physical_steps",
+  "measurement_wall_seconds": 5.000018,
+  "physical_steps_per_second": 59.9997840007776,
+  "native_ticks": 300,
+  "checks": 16,
+  "failures": [],
+  "worker_joined": true,
+  "workload": {
+    "applied_liquid_policy": [
+      1279479895,
+      1,
+      1,
+      -2102023270,
+      1854385793,
+      1886533889,
+      84225930,
+      1522979054,
+      582168604,
+      -646713377,
+      -939672877,
+      868616440,
+      1977866421,
+      1930370363,
+      -2119873090,
+      -6981196,
+      870342995,
+      1443932351,
+      -1569267145,
+      11,
+      3,
+      1,
+      0,
+      8,
+      2,
+      0,
+      12,
+      2,
+      0,
+      16,
+      2,
+      0,
+      20,
+      2,
+      0,
+      21,
+      2,
+      0,
+      24,
+      2,
+      0,
+      30,
+      2,
+      0,
+      32,
+      2,
+      0,
+      33,
+      2,
+      0,
+      36,
+      2,
+      0,
+      0,
+      0
+    ],
+    "body_node_properties": [
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      },
+      {
+        "angular_damp": 0.349999994039536,
+        "angular_damp_mode": 0,
+        "can_sleep": true,
+        "center_of_mass_mode": 0,
+        "declared_center_of_mass": [
+          0.0,
+          0.0
+        ],
+        "declared_inertia": 21.6666660308838,
+        "gravity_scale": 0.0939999967813492,
+        "linear_damp": 0.150000005960464,
+        "linear_damp_mode": 0,
+        "mass": 1.0
+      }
+    ],
+    "contact_density": "unobserved; native contacts are not Rapier contact-pair counts",
+    "display_server": "headless",
+    "dynamic_bodies": 16,
+    "dynamic_shapes": 16,
+    "fire_enabled": false,
+    "fixed_dt_seconds": 0.0166666666666667,
+    "independent_coupling_observed": false,
+    "logical_actors": 16,
+    "main_loop_fps_cap": 60,
+    "native_backend": "native-phased",
+    "physical_joints": 0,
+    "physics_callback_target_hz": 60,
+    "pixel_pacing": {
+      "interval_usec": 16667,
+      "sample_wake": true,
+      "target_hz": 60
+    },
+    "rendering_driver": "opengl3",
+    "terrain_shapes": 22,
+    "wait_native_sample": true,
+    "wave_context": {
+      "active_chunks": 12,
+      "capacity_refusals": 0,
+      "chunks": 36,
+      "completed_tick": 0,
+      "construction_options": {
+        "pressure_gas_compartment_capacity": 1024,
+        "workbench_ballistic": true,
+        "workbench_face_budget": 48,
+        "workbench_face_min_height": 6,
+        "workbench_face_period": 3,
+        "workbench_face_release": false,
+        "workbench_face_speed": 192,
+        "workbench_fine_cores": false,
+        "workbench_inertial_signed": false
+      },
+      "enabled": true,
+      "extent": "(512, 512)",
+      "healthy": true,
+      "last_solved_chunks": 0,
+      "last_tasks": 0,
+      "maximum_participants": 0,
+      "native_tick_ms": 0.0,
+      "parameters": {
+        "active_rows": 32,
+        "adhesion_shift": 1,
+        "body_push": 256,
+        "body_push_by_mass": 1,
+        "calm": 128,
+        "calm_damp_shift": 8,
+        "coast": 32,
+        "damp_shift": 16,
+        "deep_gain": 32,
+        "empty_pour_shift": 2,
+        "floor_gain": 1024,
+        "flow_share_shift": 1,
+        "flux_smoothing": 16,
+        "gain": 32,
+        "gain_confined": 4,
+        "level_shift": 3,
+        "maximum_mass": 32000,
+        "rest_head": 1,
+        "sleep_after": 90,
+        "stick": 128,
+        "stiffness": 256,
+        "wake_peak": 1
+      },
+      "physical_save_supported": false,
+      "pressure_gas_compartment_capacity": 1024,
+      "resident_cell_bytes": 5907456,
+      "rounds": 0,
+      "scheduling_core_size": 64,
+      "session_generation": 3,
+      "spill": {
+        "blobs": 1,
+        "coyote_ticks": 4,
+        "deep_draw": 64,
+        "deferred_deposits": 0,
+        "deposited_units": 0,
+        "draw": 127,
+        "draw_head": 255,
+        "enabled": true,
+        "fall": 3,
+        "falling_cells": 0,
+        "falling_units": 0,
+        "full_face": true,
+        "in_flight_units": 0,
+        "launch_budget": 128,
+        "launch_capacity_skips": 0,
+        "launch_deferrals": 0,
+        "launch_min": 16,
+        "launch_ms_per_tick": 0.0,
+        "launch_refusals": 0,
+        "launch_speed": 256,
+        "launched_parcels": 0,
+        "launched_units": 0,
+        "parcel_advance_ms": 0.0,
+        "parcels": true,
+        "parcels_capacity": 4096,
+        "parcels_live": 0,
+        "parcels_peak": 0,
+        "relief_units": 0,
+        "share_shift": 1,
+        "sheet_rate": 64,
+        "spill_faces": 0,
+        "spill_units": 0,
+        "stream": 128,
+        "stream_draw": 0,
+        "stream_share": 0
+      },
+      "storage_bytes": 7732648,
+      "substeps": 2,
+      "task_completion": {
+        "completed_dispatches": 0,
+        "completed_tasks": 0,
+        "mode": "all_workers",
+        "schema": "PUBPRES-TASK-COMPLETION-V1"
+      },
+      "ticks": 0,
+      "transport_configured": false,
+      "version": 2,
+      "water_cells": 0,
+      "water_quantity": "0",
+      "workers_observed": 0,
+      "workers_requested": 2
+    },
+    "world_extent": [
+      512,
+      512
+    ]
+  },
+  "lifecycle": {
+    "manual_after_step": 481,
+    "manual_before": 480,
+    "native_after": {
+      "completed_sample": 483,
+      "epoch": 1,
+      "host_display_tick": 482,
+      "native_tick": 482,
+      "paused": true,
+      "serial": 708,
+      "workbench_step_serial": 1
+    },
+    "native_before": {
+      "completed_sample": 482,
+      "epoch": 1,
+      "host_display_tick": 481,
+      "native_tick": 481,
+      "paused": true,
+      "serial": 701,
+      "workbench_step_serial": 0
+    },
+    "physical_tick_after": 481,
+    "physical_tick_before": 480,
+    "post_step_pause_acknowledged": true,
+    "requested_step_serial": 1,
+    "step_admitted": true,
+    "step_completed": true
+  },
+  "physics_callbacks_seen": 300,
+  "process_callbacks_seen": 300,
+  "callback_sample_capacity": 36000,
+  "space_step_ms": {
+    "n": 300,
+    "min": 0.049,
+    "median": 0.081,
+    "mean": 0.08267999999999999,
+    "p95": 0.109,
+    "p99": 0.135,
+    "max": 0.199
+  },
+  "flush_queries_ms": {
+    "n": 300,
+    "min": 0.001,
+    "median": 0.002,
+    "mean": 0.00177,
+    "p95": 0.002,
+    "p99": 0.003,
+    "max": 0.019
+  },
+  "native_tick_ms": {
+    "n": 300,
+    "min": 2.596137,
+    "median": 2.908797,
+    "mean": 3.4005219600000003,
+    "p95": 4.396374,
+    "p99": 4.564458,
+    "max": 5.12621
+  },
+  "worker_step_ms": {
+    "n": 300,
+    "min": 3.948,
+    "median": 4.4719999999999995,
+    "mean": 4.9969133333333335,
+    "p95": 6.248,
+    "p99": 6.476,
+    "max": 6.821
+  },
+  "terrain_build_ms": {
+    "n": 300,
+    "min": 0.0,
+    "median": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "apply_results_usec": {
+    "n": 300,
+    "min": 262.0,
+    "median": 356.0,
+    "mean": 365.13,
+    "p95": 457.0,
+    "p99": 503.0,
+    "max": 569.0
+  },
+  "publish_body_usec": {
+    "n": 300,
+    "min": 660.0,
+    "median": 805.0,
+    "mean": 825.28,
+    "p95": 1018.0,
+    "p99": 1139.0,
+    "max": 1418.0
+  },
+  "active_bodies": {
+    "n": 300,
+    "min": 0.0,
+    "median": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "native_contacts": {
+    "n": 300,
+    "min": 0.0,
+    "median": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "native_displaced": {
+    "n": 300,
+    "min": 0.0,
+    "median": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "native_unresolved": {
+    "n": 300,
+    "min": 0.0,
+    "median": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "scanned_cells": {
+    "n": 300,
+    "min": 0.0,
+    "median": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "active_blocks": {
+    "n": 300,
+    "min": 7.0,
+    "median": 7.0,
+    "mean": 7.0,
+    "p95": 7.0,
+    "p99": 7.0,
+    "max": 7.0
+  },
+  "scheduler_jobs": {
+    "n": 300,
+    "min": 7.0,
+    "median": 7.0,
+    "mean": 7.0,
+    "p95": 7.0,
+    "p99": 7.0,
+    "max": 7.0
+  },
+  "retained_sample_interval_usec": {
+    "n": 299,
+    "min": 15291.0,
+    "median": 16659.0,
+    "mean": 16665.585284280936,
+    "p95": 17026.0,
+    "p99": 17215.0,
+    "max": 18486.0
+  },
+  "retained_sample_step_delta": {
+    "n": 299,
+    "min": 1.0,
+    "median": 1.0,
+    "mean": 1.0,
+    "p95": 1.0,
+    "p99": 1.0,
+    "max": 1.0
+  },
+  "completion_interval_usec": {
+    "n": 299,
+    "min": 15291.0,
+    "median": 16659.0,
+    "mean": 16665.585284280936,
+    "p95": 17026.0,
+    "p99": 17215.0,
+    "max": 18486.0
+  },
+  "native_completion_to_rapier_completion_usec": {
+    "n": 300,
+    "min": 8147.0,
+    "median": 11427.5,
+    "mean": 11047.066666666668,
+    "p95": 12245.0,
+    "p99": 12409.0,
+    "max": 13533.0
+  },
+  "native_handoff_to_rapier_completion_usec": {
+    "n": 0
+  },
+  "response_association": {
+    "explicitly_matched": 300,
+    "explicitly_unmatched": 0,
+    "historical_unobserved": 0
+  },
+  "applied_sample_age": {
+    "n": 4800,
+    "min": 0.0,
+    "median": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "response_refusals": {},
+  "physics_callbacks_inclusive_usec": {
+    "n": 300,
+    "min": 3017.0,
+    "median": 3630.0,
+    "mean": 3650.5933333333332,
+    "p95": 4232.0,
+    "p99": 4418.0,
+    "max": 6131.0
+  },
+  "process_callbacks_inclusive_usec": {
+    "n": 300,
+    "min": 720.0,
+    "median": 1063.0,
+    "mean": 1069.0766666666666,
+    "p95": 1349.0,
+    "p99": 1404.0,
+    "max": 1529.0
+  },
+  "all_completed_step_response_totals": {
+    "age_histogram": {
+      "0": 4800
+    },
+    "associated_batches": 300,
+    "body_actions": 4800,
+    "refusals": 0,
+    "unassociated_batches": 0,
+    "unassociated_body_actions": 0
+  },
+  "runner_runtime_error_lines": [],
+  "runner_incomplete_procedures": []
+}

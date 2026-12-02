@@ -1,0 +1,15 @@
+{
+  "fixture_id": "app-mixed-workshop-1024",
+  "family": "mixed_workshop",
+  "extent": 1024,
+  "actors": 6,
+  "native_workers": 2,
+  "warmup_steps": 180,
+  "measurement_steps": 600,
+  "max_fps": 0,
+  "detailed": true,
+  "lifecycle": true,
+  "body_trace_limit": 1,
+  "campaign_case": 4,
+  "variant_label": "pacing-fps0-rep2"
+}

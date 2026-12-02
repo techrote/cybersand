@@ -1,0 +1,52 @@
+{
+  "archiver_sha256": "86f2891f17511180f609cec54d14b77f746ab7e2dae3b3828d1ad26652b3a518",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 867,
+      "original_name": "build-diagnostics.txt",
+      "original_sha256": "b2468ef9eb358dfb06c1cb27b61f69bdc596ecaeab27e4983e967e2da2f2e55d",
+      "stored_bytes": 867,
+      "stored_name": "build-diagnostics.txt",
+      "stored_sha256": "b2468ef9eb358dfb06c1cb27b61f69bdc596ecaeab27e4983e967e2da2f2e55d"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 14174,
+      "original_name": "native-metadata.json",
+      "original_sha256": "ca1f4e0b6a9cb812718c3957ac193b456c16fa10713a41027f91e2375f6b55d3",
+      "stored_bytes": 14174,
+      "stored_name": "native-metadata.json",
+      "stored_sha256": "ca1f4e0b6a9cb812718c3957ac193b456c16fa10713a41027f91e2375f6b55d3"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 15480,
+      "original_name": "native-water-probe.cpp",
+      "original_sha256": "e76b66d706596a6a672a762ada4e31dff3f4b06bd15c5f1c117b1fa8903e5673",
+      "stored_bytes": 15480,
+      "stored_name": "native-water-probe.cpp",
+      "stored_sha256": "e76b66d706596a6a672a762ada4e31dff3f4b06bd15c5f1c117b1fa8903e5673"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 8749,
+      "original_name": "native-water-runner.py",
+      "original_sha256": "e6d330a9dbc52932563ebc140be49f16141d975ec21aa090ce129abda1b1accd",
+      "stored_bytes": 8749,
+      "stored_name": "native-water-runner.py",
+      "stored_sha256": "e6d330a9dbc52932563ebc140be49f16141d975ec21aa090ce129abda1b1accd"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 2620,
+      "original_name": "wave-phase-intervention.py",
+      "original_sha256": "f881b88a416a2bbbe981f7a2f830db1b70a21d6da818bc7d2073e75acf79f707",
+      "stored_bytes": 2620,
+      "stored_name": "wave-phase-intervention.py",
+      "stored_sha256": "f881b88a416a2bbbe981f7a2f830db1b70a21d6da818bc7d2073e75acf79f707"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "native-phase-control-01"
+}

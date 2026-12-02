@@ -1,0 +1,110 @@
+{
+  "schema": "cybersand.rr002.structural.hydro-boundary-review.v1",
+  "raw_sha256": {
+    "dynamics-readback-01": "15a1df0a71f22bcbddbdf413c9ce30aef3fcf614f4872b775e0bd8bc437c9c8e",
+    "surface-controls-01": "5f0f314d93cab025510c3d6ce8b1167a668d0fe29a82c10500caa8ff7e327851",
+    "wake-order-03": "507adf85f7063f80b55791d20c75cdf752a2cedeb88a6a1e92af5dfeb9a26e28"
+  },
+  "reviewer_source_sha256": "85d0606cf6b566d46fb902a4d1bede471202a86324cec20cd09051582b2de8c3",
+  "actual_property_controls": 4,
+  "actual_property_controls_pass": true,
+  "surface_cover_torques": {
+    "moving_cover_single": 0.703209719142285,
+    "moving_cover_horizontal_1_11": 0.272304549038486,
+    "moving_cover_horizontal_3_9": 0.395462723671048,
+    "moving_cover_vertical_1_23": 0.702527760033225
+  },
+  "order_pairs": [
+    {
+      "pair": "current_columns",
+      "same_rectangle_multiset": true,
+      "same_native_mask": true,
+      "resistance_x": [
+        -7.16800022125244,
+        -7.16800022125244
+      ],
+      "relative_change": 0.0,
+      "same_retained_flux": true,
+      "flux_triple_symmetric_difference": 0,
+      "equal_flux_sum": true,
+      "capacity_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "wave_columns",
+      "same_rectangle_multiset": true,
+      "same_native_mask": true,
+      "resistance_x": [
+        -7.16800022125244,
+        -6.69734716415405
+      ],
+      "relative_change": 0.0656603016979475,
+      "same_retained_flux": false,
+      "flux_triple_symmetric_difference": 128,
+      "equal_flux_sum": true,
+      "capacity_hits": [
+        25,
+        25
+      ]
+    },
+    {
+      "pair": "current_small_columns",
+      "same_rectangle_multiset": true,
+      "same_native_mask": true,
+      "resistance_x": [
+        -1.79200005531311,
+        -1.79200005531311
+      ],
+      "relative_change": 0.0,
+      "same_retained_flux": true,
+      "flux_triple_symmetric_difference": 0,
+      "equal_flux_sum": true,
+      "capacity_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "wave_small_columns",
+      "same_rectangle_multiset": true,
+      "same_native_mask": true,
+      "resistance_x": [
+        -1.67559421062469,
+        -1.67559421062469
+      ],
+      "relative_change": 0.0,
+      "same_retained_flux": true,
+      "flux_triple_symmetric_difference": 0,
+      "equal_flux_sum": true,
+      "capacity_hits": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "wave_reverse_columns",
+      "same_rectangle_multiset": true,
+      "same_native_mask": true,
+      "resistance_x": [
+        7.16800022125244,
+        7.16614675521851
+      ],
+      "relative_change": -0.0002585750525556597,
+      "same_retained_flux": false,
+      "flux_triple_symmetric_difference": 128,
+      "equal_flux_sum": true,
+      "capacity_hits": [
+        25,
+        25
+      ]
+    }
+  ],
+  "interpretation": "Volume quadrature, surface quadrature and bounded feedback traversal require separate invariance checks.",
+  "limits": [
+    "New property readbacks are a separate control, not observations retroactively inserted into the old trajectories.",
+    "A fixed native preparation transaction does not demonstrate live World/Rapier momentum conservation.",
+    "Current authored Pixelboats hull has a fixed different geometry/order; no live edit defect is inferred."
+  ]
+}

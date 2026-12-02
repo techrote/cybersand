@@ -1,0 +1,24 @@
+{
+  "schema": "rr002-validation-baseline-comparison-v1",
+  "accepted_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "research_source": "1f5322e865a41d1ca5da77a62586ccebf8c5e78a",
+  "reference_method": {
+    "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "purpose": "read-only accepted-tree documentation comparison; unchanged files hardlinked, changed/source-missing files restored from exact Git blobs",
+    "hardlinked_files": 7484,
+    "git_blob_files": 8
+  },
+  "same_errors": true,
+  "baseline_errors": [
+    "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+    "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+    "Q28: missing expected-fact source ../../tools/dev.py",
+    "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+    "Q29: missing expected-fact source ../../tools/dev.py",
+    "Q30: missing expected-fact source ../../validation/browser-results.json"
+  ],
+  "new_errors": [],
+  "frozen_questions_sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+  "frozen_questions_unchanged_from_accepted": true,
+  "scope": "No baseline history or missing external sources were fabricated or rewritten. Full repository check remains failed on six existing reference-path errors; runtime/provenance adds no error."
+}

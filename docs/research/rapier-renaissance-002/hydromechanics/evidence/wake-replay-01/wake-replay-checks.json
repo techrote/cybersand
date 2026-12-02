@@ -1,0 +1,836 @@
+[
+  {
+    "check": "all_retained_face_values",
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 1.7763568394002505e-15,
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 0.0,
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 1.9721522630525295e-31,
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "current_single",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 1.7763568394002505e-15,
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 0.0,
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 4.733165431326071e-30,
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "current_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 1.7763568394002505e-15,
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 0.0,
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 4.733165431326071e-30,
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "current_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 1.7763568394002505e-15,
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 0.0,
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 1.9721522630525295e-31,
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "wave_single",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 1.7763568394002505e-15,
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 0.0,
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 4.733165431326071e-30,
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "wave_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 2.6645352591003757e-15,
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 2.220446049250313e-16,
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 7.888609052210118e-31,
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "wave_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 4.440892098500626e-16,
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 0.0,
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 1.9721522630525295e-31,
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "current_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 4.440892098500626e-16,
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 0.0,
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 1.9721522630525295e-31,
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "current_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 4.884981308350689e-15,
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 2.220446049250313e-16,
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 3.944304526105059e-31,
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "wave_small_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 4.884981308350689e-15,
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 2.220446049250313e-16,
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 3.944304526105059e-31,
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "wave_small_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 1.7763568394002505e-15,
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 0.0,
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 2.7610131682735413e-30,
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "wave_reverse_columns_ascending",
+    "passed": true
+  },
+  {
+    "check": "all_retained_face_values",
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_changed_faces",
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_attempts",
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_skips",
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "wake_capacity",
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_impulse",
+    "error": 4.440892098500626e-15,
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_mean_flow",
+    "error": 2.220446049250313e-16,
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_torque",
+    "error": 0.0,
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_surface_samples",
+    "error": 0,
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_wetted_surface",
+    "error": 0.0,
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_resistance_scale",
+    "error": 0.0,
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "post_wake_capacity_scale",
+    "error": 0.0,
+    "fixture": "wave_reverse_columns_descending",
+    "passed": true
+  },
+  {
+    "check": "counterfactual_full_face_set_order_invariance",
+    "fixture": "wave_",
+    "passed": true
+  },
+  {
+    "check": "counterfactual_pre_feedback_force_order_invariance",
+    "fixture": "wave_",
+    "passed": true
+  },
+  {
+    "check": "counterfactual_full_face_set_order_invariance",
+    "fixture": "wave_small_",
+    "passed": true
+  },
+  {
+    "check": "counterfactual_pre_feedback_force_order_invariance",
+    "fixture": "wave_small_",
+    "passed": true
+  },
+  {
+    "check": "counterfactual_full_face_set_order_invariance",
+    "fixture": "wave_reverse_",
+    "passed": true
+  },
+  {
+    "check": "counterfactual_pre_feedback_force_order_invariance",
+    "fixture": "wave_reverse_",
+    "passed": true
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "schema": "rr002-campaign-request-v1",
+  "request_id": "hosted-control-portability-02",
+  "purpose": "Fresh accepted-main control, corrected runtime-error/completion guards, public terrain/save/reload and sparse repeated-reset apparatus; sealed portable Windows research package, not owner qualification.",
+  "cases": [
+    {
+      "fixture": "app-empty-512"
+    },
+    {
+      "fixture": "app-rest-16-512"
+    },
+    {
+      "fixture": "app-actor-runner-512"
+    },
+    {
+      "fixture": "app-water-4-512"
+    },
+    {
+      "fixture": "app-mixed-workshop-1024"
+    },
+    {
+      "fixture": "app-terrain-edit-512"
+    },
+    {
+      "fixture": "app-water-impact-reset-smoke-512"
+    }
+  ]
+}

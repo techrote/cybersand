@@ -1,0 +1,28 @@
+{
+  "schema": "cybersand.rr002.accepted-terrain-sources.v1",
+  "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "files": [
+    {
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "path": "godot/scripts/rapier_physics_bridge.gd",
+      "bytes": 35512,
+      "sha256": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "git_blob_sha1": "c92d89ae454879565e5ab42ece704cd336e6aa9c"
+    },
+    {
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "path": "godot/scripts/rigid_body_coupling.gd",
+      "bytes": 2802,
+      "sha256": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703",
+      "git_blob_sha1": "70ce5e87468055f669f92f52692f42cabcaf37bf"
+    },
+    {
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "path": "godot/scripts/cell_world.gd",
+      "bytes": 78760,
+      "sha256": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+      "git_blob_sha1": "ea8da8c902f5bb6f68a2c92231b104d9fb26d229"
+    }
+  ],
+  "scope": "Verbatim source; terrain harness loads a clearly identified constants-only CellWorld stand-in."
+}
