@@ -66,6 +66,10 @@ func run_cycle(index: int) -> void:
 		failing.fail_body_at = body_failure
 		var result: Dictionary = failing.stage(self, fixture(true))
 		check(not result.ok and result.reason == "body_allocation", "body allocation refusal %d/%d" % [index, body_failure])
+		check(not failing.resources().active and not failing.resources().owner_initialized,
+			"failed allocation immediately closes physical authority")
+		await process_frame
+		await process_frame
 		check(failing.resources().body_nodes == 0 and failing.resources().joint_rids == 0 and failing.resources().viewport == 0,
 			"partial body resources retired %d/%d" % [index, body_failure])
 		check(root.get_child_count() == initial_children and get_meta(Owner.LEASES_META, {}) == initial_leases,
@@ -76,6 +80,10 @@ func run_cycle(index: int) -> void:
 		failing.fail_joint_at = joint_failure
 		var result: Dictionary = failing.stage(self, fixture(true))
 		check(not result.ok and result.reason == "joint_allocation", "joint allocation refusal %d/%d" % [index, joint_failure])
+		check(not failing.resources().active and not failing.resources().owner_initialized
+			and failing.resources().joint_rids == 0, "joint refusal immediately closes authority and joint resources")
+		await process_frame
+		await process_frame
 		check(failing.resources().body_nodes == 0 and failing.resources().joint_rids == 0 and failing.resources().viewport == 0,
 			"earlier allocated joint and all bodies retired")
 		check(root.get_child_count() == initial_children and get_meta(Owner.LEASES_META, {}) == initial_leases,
@@ -97,7 +105,10 @@ func run_cycle(index: int) -> void:
 	var replacement = Candidate.new()
 	check(replacement.stage(self, current).ok, "fresh replacement staged")
 	check(replacement.activate(live, boundary(live)).ok, "fresh replacement activated")
-	check(live.resources().retired and live.resources().body_nodes == 0 and not live.submit_commands(command(old_generation, 2, 2)).accepted,
+	check(live.resources().retired and not live.resources().active and not live.resources().owner_initialized
+		and live.resources().body_nodes == 1 and live.resources().viewport == 1 and not live.resources().retirement_complete,
+		"old World truthfully reports queued scene resources with closed authority")
+	check(not live.submit_commands(command(old_generation, 2, 2)).accepted,
 		"retired World rejects old commands")
 	check(replacement.generation() != old_generation and replacement.observe().step == 0, "replacement has new generation without hidden steps")
 	check(not replacement.submit_commands(command(old_generation, 1, 1)).accepted, "new World refuses old generation")
@@ -108,11 +119,17 @@ func run_cycle(index: int) -> void:
 		"actual_velocity":velocity(replacement), "old_resources":live.resources()})
 	replacement.retire()
 	replacement.retire()
+	await process_frame
+	await process_frame
+	check(live.resources().body_nodes == 0 and live.resources().viewport == 0 and live.resources().retirement_complete
+		and replacement.resources().body_nodes == 0 and replacement.resources().viewport == 0
+		and replacement.resources().joint_rids == 0 and replacement.resources().retirement_complete,
+		"all old and replacement resources actually destroyed before final accounting")
 	check(root.get_child_count() == initial_children - 1 and (get_meta(Owner.LEASES_META, {}) as Dictionary).is_empty(), "cycle ends with no owned resources or leases")
 
 
 func run() -> void:
 	for index: int in range(8):
-		run_cycle(index)
+		await run_cycle(index)
 	print("RAPIER_PRODUCTION_CONTINUITY_TEST ", JSON.stringify({"ok":failures.is_empty(), "checks":checks, "failures":failures, "receipts":receipts}))
 	quit(0 if failures.is_empty() else 1)
