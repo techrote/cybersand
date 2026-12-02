@@ -85,8 +85,11 @@ python tools/package_web.py --directory build/web \
 The ZIP includes all runtime files, checksums, notices, an evaluator manifest,
 `Open CyberSand.cmd`, a dependency-free PowerShell preview server, a Python
 preview server and owner instructions. Extract the entire ZIP. On Windows run
-`Open CyberSand.cmd`; elsewhere run `python3 serve_web.py --open`. Opening
-`index.html` as a local file is unsupported.
+`Open CyberSand.cmd` from an ordinary Windows account; elsewhere run
+`python3 serve_web.py --open`. The Windows preview uses bounded IPv4/IPv6
+loopback sockets and built-in .NET, with no administrator setup, HTTP.sys URL
+reservation or Python dependency. It keeps `http://localhost:8000/` unless an
+explicit port is supplied. Opening `index.html` as a local file is unsupported.
 
 The builder records native input digests and both profile and WASM identities.
 `--export-only` refuses missing, stale or mismatched native build provenance.
@@ -128,7 +131,13 @@ Both extracted preview servers check SHA256SUMS and application/native/Rapier
 identity before listening. A missing side module, changed file, malformed
 declaration or mixed source fails with an instruction to re-extract the matching
 evaluator. Python's copied verifier needs no repository and creates no unsealed
-bytecode cache. Windows uses built-in PowerShell 5.1. A busy port is reported;
+bytecode cache. Windows uses built-in PowerShell 5.1. The loopback server streams
+sealed files through 64 KiB buffers, admits at most eight active clients, bounds
+headers to 16 KiB and five seconds, and applies a 30-second network transfer-loop
+deadline. Filesystem calls are separate from that network deadline. An idle
+speculative browser connection does not serialize every other request. GET and
+HEAD retain exact lengths, MIME, isolation and no-store headers; unsupported
+methods and paths outside the sealed payload refuse. A busy port is reported;
 the preview never silently changes the origin of persistent storage.
 
 ## Opt-in browser UX laboratory
@@ -264,11 +273,32 @@ Windows Firefox against the extracted evaluators. Draft PRs remain Draft; the
 predecessor integration branch push remains an explicit qualification trigger.
 Successor pushes request the full matrix only when the head commit contains
 `[web-qualify]`; ordinary incremental commits run a small actual-Windows preview
-contract gate with explicitly synthetic transport fixtures. That fast gate does
-not replace actual extracted Godot evaluator checks. Manual dispatch
+contract gate with explicitly synthetic transport fixtures. Its CI-only
+[standard-user wrapper](../../tools/web/test_windows_standard_user.ps1) creates
+one disposable ordinary Users account outside Administrators, grants only its
+owned temporary directory, and copies the payload plus standalone harness.
+Both the harness and actual preview process must have that exact SID and
+non-elevated, non-administrator tokens. Complete multi-chunk WASM/PCK byte checks,
+package refusals and account/directory cleanup remain required. The owner
+launcher never provisions an account or changes machine permissions.
+That fast synthetic gate does not replace actual extracted Godot evaluator checks. Manual dispatch
 and a non-draft pull request retain the existing full qualification path. The separate
 [toolchain workflow](../../.github/workflows/web-toolchain.yml) prewarms a
 verified cache rather than publishing an expiring compiler artifact dependency.
+
+The two Windows core jobs repeat the standard-user transport checks on the real
+extracted evaluator. Their ordinary Firefox application route then uses
+`--windows-preview` to load the private sealed copy through its bundled
+PowerShell server. The browser integration run and standard-user token proof
+have distinct receipts; browser success alone does not prove the account
+privilege. Extended, performance and deliberately plain-host routes retain the
+Python server. A startup refusal never silently falls back to another server.
+
+Eleven native browser/diagnostic fixtures run independently before compatibility
+packaging, retaining every original log. Any failed fixture still blocks that
+package. The real 131-item OptionButton regression checks the ordinary popup
+keyboard contract used by the composed large-world route; selected material,
+painting/progression assertions and route budgets remain unchanged.
 
 Four core browser/profile jobs are complemented by eighteen independent feature
 jobs: Windows Firefox compatibility and Linux Chromium threaded each run
@@ -438,7 +468,7 @@ Rapier trajectory equivalence, or all-platform equality.
 
 Use the [local validation procedure](local-build-and-validation.md), the
 evaluator's `OWNER-TESTING.txt` and the
-[mission handover](../../WEB-RENAISSANCE-001-HANDOVER.md), then verify
+[successor handover](../../WEB-RENAISSANCE-002-HANDOVER.md), then verify
 both profiles: actual worker count, native exception rejection, render patches,
 input/menu/pause/reset, level import and replacement-world lifecycle. Physics
 Pit has separate [Rapier acceptance](rapier-2d-migration-runbook.md).
@@ -469,6 +499,6 @@ its original log. It checks exact native materials, receipts, provenance and
 colour raster, cancellation, explicit proposal restore, semantic bounds and
 maximum/oversized chunks. Actual browser preview/install acceptance remains the
 tools route. Final evaluator identities and evidence are linked from the
-[handover](../../WEB-RENAISSANCE-001-HANDOVER.md). Do not combine PCK, JavaScript,
+[successor handover](../../WEB-RENAISSANCE-002-HANDOVER.md). Do not combine PCK, JavaScript,
 native modules or manifests from different exports. The read-only delivery
 evidence collector preserves original hosted results without rebuilding the app.

@@ -24,10 +24,13 @@ Draft/HOLD; the linked research evidence owns dated results and dispositions.
 
 Continue [Draft/HOLD #824](https://github.com/techrote/cybersand/pull/824) from the
 [successor handover](../../WEB-RENAISSANCE-002-HANDOVER.md). Preserve #805's exact
-application/evaluator identities and failed routes. Accepted main remained
-`2e8d81dd9510657e537e52a6e9e493e9576bf89c` at intake. The owner requires a physical
-Windows Firefox playtest before merge; hosted passes and package verification
-do not supply that decision. No unrelated held branches are admitted.
+application/evaluator identities and failed routes. Final application
+`38bb6136fba15f0a1d6bd796cbce94f6b8c4c208` passed all 28 hosted jobs; retain its
+original compatibility/threaded ZIPs rather than rebuilding delivery-doc commits.
+Accepted main still matched `2e8d81dd9510657e537e52a6e9e493e9576bf89c` at final
+delivery. The owner requires a physical Windows Firefox playtest before merge;
+hosted passes and package verification do not supply that decision. Dense 2048
+and owner input latency remain explicit limits. No unrelated held branches are admitted.
 
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 

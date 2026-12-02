@@ -19,8 +19,8 @@ acceptance remain separate. Dated evidence stays in the linked research record.
 
 **WEB-RENAISSANCE-002 — browser convergence, Draft/HOLD:** the
 [successor handover](../WEB-RENAISSANCE-002-HANDOVER.md) distinguishes predecessor
-runtime evidence, current implementation, exact-source qualification and the
-20-minute Windows Firefox owner evaluation. The [first cost record](audits/2026-12-01-web-renaissance-002-performance.md)
+runtime evidence, the final application's 28/28 hosted jobs and the outstanding
+20-minute Windows Firefox owner evaluation. The [performance record](audits/2026-12-01-web-renaissance-002-performance.md)
 separates native owner work from callback, rendering and observer costs.
 
 **WEB-RENAISSANCE-001 — modern Web integration, Draft/HOLD:** the

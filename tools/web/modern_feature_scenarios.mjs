@@ -1103,10 +1103,23 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
       canvas.y+(y+h/2)*canvas.height/state.viewport[1]);
     const frame=await page.evaluate(()=>window.cybersand.process_frames);
     await page.waitForFunction(before=>window.cybersand.process_frames>before,frame,limit(30000));
-    for(let at=0;at<=index;at++)await page.keyboard.press('ArrowDown');
+    // A mouse-opened Godot OptionButton has no keyboard-focused row. Down
+    // starts at the first item; Up wraps to the last. Choose the nearer edge
+    // through ordinary keys instead of draining hundreds of redundant events
+    // while a large World renders. The exact selected-index ACK stays below.
+    const down=index+1,up=item.options.length-index;
+    const key=up<down?'ArrowUp':'ArrowDown',presses=Math.min(down,up);
+    const selectionStarted=performance.now();
+    const selection={path:item.path,previous_index:item.selected,target_index:index,
+      option_count:item.options.length,key,presses,status:'started'};
+    report.envelope_option_selections ||= [];
+    report.envelope_option_selections.push(selection);
+    for(let at=0;at<presses;at++)await page.keyboard.press(key);
     await page.keyboard.press('Enter');
     await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
       row=>row.path===path&&row.selected===index),{path:item.path,index},limit(30000));
+    selection.elapsed_ms=performance.now()-selectionStarted;
+    selection.status='acknowledged';
   }
 
   for(const side of [1024,2048]) {

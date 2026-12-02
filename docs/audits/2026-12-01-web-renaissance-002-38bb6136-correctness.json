@@ -1,0 +1,1027 @@
+{
+  "schema": "cybersand-web-renaissance-002-final-correctness-v1",
+  "created_at_utc": "2026-12-01T03:59:08.441494+00:00",
+  "disposition": "Draft/HOLD pending explicit physical owner Windows 11 Firefox evaluation. No automatic mainline merge.",
+  "candidate": {
+    "source_commit": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+    "source_tree": "c71e0961b92046783b4ed3a7b932abdd225673f1",
+    "workflow_run_id": 46569061728,
+    "workflow_url": "https://github.com/techrote/cybersand/actions/runs/46569061728",
+    "pull_request": 824,
+    "accepted_main_at_intake": "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+  },
+  "scope": {
+    "native": "Eleven actual pinned Godot 4.7 fixture logs, 584 assertions, original artifact hash independently verified. Copied-counter timing controls are not native-throughput benchmarks.",
+    "browser": "Six complete tools/advanced/capture compositions, 204 assertions. Actual Windows Firefox compatibility and Linux Chromium threaded original artifacts downloaded and SHA256 verified.",
+    "envelopes": "Two complete 1024-to-2048 routes, 19 checks each. A independently read and hashed the same original artifact bytes retained by B.",
+    "workflow": "Terminal GitHub API reports all 28 jobs successful; detailed artifact review in this receipt is limited to the explicitly listed scopes.",
+    "owner": "No physical Windows 11, Ryzen 5 5600X or TITAN RTX acceptance is asserted."
+  },
+  "terminal_workflow": {
+    "schema": "cybersand-web-renaissance-002-terminal-job-ledger-v1",
+    "source_commit": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+    "source_tree": "c71e0961b92046783b4ed3a7b932abdd225673f1",
+    "run_id": 46569061728,
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/46569061728",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-01T03:30:44Z",
+    "updated_at": "2026-12-01T03:53:41Z",
+    "job_count": 28,
+    "successful_jobs": 28,
+    "original_local_ledger_sha256": "f84a7a910c08607722dd376c4c077eff7d21121314d68c3a63f2b57812ee039a"
+  },
+  "native_contracts": {
+    "schema": "cybersand-web-renaissance-002-native-contract-receipt-v1",
+    "source_commit": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+    "source_tree": "c71e0961b92046783b4ed3a7b932abdd225673f1",
+    "run_id": 46569061728,
+    "job_id": 142375316611,
+    "artifact_id": 15450365039,
+    "artifact_name": "web-build-evidence-compat-1",
+    "original_zip_sha256": "a55676fdaff010392425b178b81f57fa6cc41567566921aa44ade5fe9c41559f",
+    "status": "passed",
+    "total_checks": 584,
+    "failures": 0,
+    "godot_reported_version": "4.7.stable.official.5b4e0cb0f",
+    "logs": [
+      {
+        "file": "engine-lab-capture-clock.log",
+        "sha256": "ca0f89e4eefa041c0ad5a22500b46458009e2c963508df93e2f86e1f25fd46c5",
+        "checks": 61,
+        "failures": 0
+      },
+      {
+        "file": "web-capture-identity.log",
+        "sha256": "c05c4071e739d050e6fd12732503577a4b1fcb1293322e37a5c4869c822b6dfb",
+        "checks": 27,
+        "failures": 0
+      },
+      {
+        "file": "web-focus-input.log",
+        "sha256": "cf58c48174241164e6d3c5d5cfa893988f937be3c9556f038650e9f4c8c288f0",
+        "checks": 21,
+        "failures": 0
+      },
+      {
+        "file": "web-generator-preview-budget.log",
+        "sha256": "819d462f510978a7264e8b76fdfe5a0266f790dd95719b2f685ed190cd760096",
+        "checks": 65,
+        "failures": 0
+      },
+      {
+        "file": "web-observation-clock.log",
+        "sha256": "a2a6b960204cd45cbe5ed9584e93c10338d389894a35a7d5579bd4246f2f32d5",
+        "checks": 21,
+        "failures": 0
+      },
+      {
+        "file": "web-observer-collection.log",
+        "sha256": "b9ec2e637c2e53fe4682b7276daf64a7e9b85a11c6cd33d414132509d6c0c09d",
+        "checks": 217,
+        "failures": 0
+      },
+      {
+        "file": "web-observer-coordinates.log",
+        "sha256": "043e0c38150817f2cf40a11e5f534fa2bd7e74253d0607217e73d639cc9fdd98",
+        "checks": 18,
+        "failures": 0
+      },
+      {
+        "file": "web-option-navigation.log",
+        "sha256": "cff278c5d6b8474024787607061cd57e75ecfe757696e5081fa39bcad98e5464",
+        "checks": 20,
+        "failures": 0
+      },
+      {
+        "file": "web-performance-profile.log",
+        "sha256": "779a4e3576ea9e424c79ecec19a6724d84296fdba96678d89b2bd55a9bd54db8",
+        "checks": 6,
+        "failures": 0
+      },
+      {
+        "file": "web-profile-archive.log",
+        "sha256": "556cd2183ae0ae4849e61ce50403620eecb81fea1db8f14bd412466e5a7b4bd6",
+        "checks": 61,
+        "failures": 0
+      },
+      {
+        "file": "web-synchronous-owner.log",
+        "sha256": "57df3df4e79726eeb20347f6ba8a62513b5eea75b37836112eb4be338af43b30",
+        "checks": 67,
+        "failures": 0
+      }
+    ],
+    "capture_fixture": {
+      "checks": 61,
+      "embedded_input_observation": {
+        "coordinate_space": "root viewport local",
+        "lab_focused_after_root_pause": false,
+        "pause_delivered": true,
+        "pause_point": [
+          110.0,
+          25.0
+        ],
+        "pause_rect": "[P: (10.0, 5.0), S: (200.0, 40.0)]",
+        "root_final_transform": "[X: (0.666667, 0.0), Y: (0.0, 0.666667), O: (0.0, 40.0)]",
+        "root_visible_rect": "[P: (0.0, 0.0), S: (1920.0, 1080.0)]",
+        "wheel_point": [
+          610.0,
+          275.0
+        ]
+      },
+      "failures": [],
+      "real_clock_observation": {
+        "capture_clock": {
+          "callback_count": 22,
+          "completed_usec": 12351568,
+          "completion_reason": "deadline",
+          "deadline_lateness_usec": 498924,
+          "deadline_usec": 11852644,
+          "first_callback_after_deadline": true,
+          "kind": "benchmark",
+          "last_callback_usec": 12351525,
+          "maximum_callback_gap_usec": 500382,
+          "owner": "Time.get_ticks_usec",
+          "owner_identity": {
+            "actor_epoch": 2,
+            "actor_session_id": "-9223371956257028511",
+            "world_generation": 3
+          },
+          "previous_callback_usec": 11851588,
+          "process_delta_seconds": 0.356922,
+          "schema": "engine-lab-monotonic-clock-v1",
+          "started_usec": 1852644,
+          "target_seconds": 10.0,
+          "timer": "none",
+          "wall_elapsed_seconds": 10.498924
+        },
+        "elapsed_seconds": 10.498924,
+        "legacy_timer_seconds_left": 9.64307799999999,
+        "process_frames": 21,
+        "scope": "actual Godot loop at 2 FPS / one physics catch-up; copied World counters"
+      },
+      "scope": "actual Lab, pose writer and slow Godot loop; copied World counters; no browser or native-throughput claim"
+    },
+    "option_navigation_fixture": {
+      "checks": 20,
+      "failures": [],
+      "observations": [
+        {
+          "key": "Up",
+          "presses": 1,
+          "previous": 0,
+          "selected": 130,
+          "selected_id": 131,
+          "target": 130
+        },
+        {
+          "key": "Down",
+          "presses": 1,
+          "previous": 130,
+          "selected": 0,
+          "selected_id": 1,
+          "target": 0
+        },
+        {
+          "key": "Down",
+          "presses": 66,
+          "previous": 0,
+          "selected": 65,
+          "selected_id": 66,
+          "target": 65
+        },
+        {
+          "key": "Up",
+          "presses": 2,
+          "previous": 65,
+          "selected": 129,
+          "selected_id": 130,
+          "target": 129
+        },
+        {
+          "key": "Down",
+          "presses": 2,
+          "previous": 129,
+          "selected": 1,
+          "selected_id": 2,
+          "target": 1
+        }
+      ],
+      "root_final_transform": "[X: (0.666667, 0.0), Y: (0.0, 0.666667), O: (0.0, 40.0)]",
+      "scope": "Actual OptionButton and embedded PopupMenu with ordinary engine input; no browser timing claim"
+    },
+    "scope": "Actual pinned headless Godot native/control fixtures. Browser compositions and owner hardware require separate source-bound evidence."
+  },
+  "browser_compositions": [
+    {
+      "route": "firefox-tools",
+      "job_id": 142376960563,
+      "artifact_id": 15448929342,
+      "status": "passed",
+      "checks": 34,
+      "elapsed_ms": 232364.7124,
+      "browser": "firefox",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "profile": "compat",
+      "native_artifact": "libcybersand_native.web.nothreads.wasm",
+      "native_sha256_declared": "586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34",
+      "original_zip_sha256": "3c2a3b16430522fa26dac7d46d82cacf9fc431798cb9ab553533a7e1f39553c6",
+      "original_report_sha256": "bd729e2269e6111ce157ebd69b17724517c4175cc70b1672d05e0176e8838077",
+      "original_report_bytes": 4596275,
+      "phase_timings": [
+        {
+          "phase": "modern-native-generation",
+          "started_ms": 565.9383000000016,
+          "remaining_route_budget_ms": 1172516.6154,
+          "status": "completed",
+          "elapsed_ms": 39678.30550000001
+        },
+        {
+          "phase": "modern-strata-authoring",
+          "started_ms": 40244.263900000005,
+          "remaining_route_budget_ms": 1132838.2981,
+          "status": "completed",
+          "elapsed_ms": 81746.91179999999
+        },
+        {
+          "phase": "modern-material-audition",
+          "started_ms": 121991.1937,
+          "remaining_route_budget_ms": 1051091.3683,
+          "status": "completed",
+          "elapsed_ms": 44412.80489999999
+        }
+      ],
+      "page_error_count": 0,
+      "console_error_groups": [
+        {
+          "phase": "intentional-reload",
+          "message": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "count": 474
+        }
+      ],
+      "retained_navigation_teardown_messages": 474,
+      "console_assertions": [
+        {
+          "count": 0,
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "errors": [],
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "receipt_sha256": "4b564ae477cae36dc6e08e967f508edfb797b7b8aeb03b25dc038b22c84a88ac"
+    },
+    {
+      "route": "chromium-tools",
+      "job_id": 142376960360,
+      "artifact_id": 15449971991,
+      "status": "passed",
+      "checks": 34,
+      "elapsed_ms": 510980.943421,
+      "browser": "chromium",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "profile": "threaded",
+      "native_artifact": "libcybersand_native.web.threads.wasm",
+      "native_sha256_declared": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "original_zip_sha256": "610e6ab18eed2c4b0e2ae44f1ee5d163cb67d9b84ace78c3a4ca3cac0999b6f5",
+      "original_report_sha256": "e1af333ec84bcb598cee1080063e57047722d97b0147adf7cf34d09ab89be3bb",
+      "original_report_bytes": 5191612,
+      "phase_timings": [
+        {
+          "phase": "modern-native-generation",
+          "started_ms": 784.9090550000001,
+          "remaining_route_budget_ms": 1174253.519596,
+          "status": "completed",
+          "elapsed_ms": 63463.337556
+        },
+        {
+          "phase": "modern-strata-authoring",
+          "started_ms": 64248.28367999999,
+          "remaining_route_budget_ms": 1110790.1570620001,
+          "status": "completed",
+          "elapsed_ms": 247301.45668500004
+        },
+        {
+          "phase": "modern-material-audition",
+          "started_ms": 311549.75064,
+          "remaining_route_budget_ms": 863488.6904249999,
+          "status": "completed",
+          "elapsed_ms": 162345.392805
+        }
+      ],
+      "page_error_count": 0,
+      "console_error_groups": [],
+      "retained_navigation_teardown_messages": 0,
+      "console_assertions": [
+        {
+          "count": 0,
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "errors": [],
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "receipt_sha256": "a61ff2b244121c8c297d44125fa466433aeba077ba89d8a27048d0fa484e213b"
+    },
+    {
+      "route": "firefox-advanced",
+      "job_id": 142376960531,
+      "artifact_id": 15448754492,
+      "status": "passed",
+      "checks": 40,
+      "elapsed_ms": 196949.2856,
+      "browser": "firefox",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "profile": "compat",
+      "native_artifact": "libcybersand_native.web.nothreads.wasm",
+      "native_sha256_declared": "586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34",
+      "original_zip_sha256": "e50adb8ad2e9846e827fab558d423f4ccf40a875f3aea3dc243756637e31bc18",
+      "original_report_sha256": "8c17480258642bd01fbf11729be390c71a8cd3f321114c866cac0738083048f0",
+      "original_report_bytes": 5145541,
+      "phase_timings": [
+        {
+          "phase": "advanced-gentek-composition",
+          "started_ms": 0.057499999998981366,
+          "remaining_route_budget_ms": 1180699.4555,
+          "status": "completed",
+          "elapsed_ms": 44246.8851
+        },
+        {
+          "phase": "advanced-native-architecture",
+          "started_ms": 44246.9652,
+          "remaining_route_budget_ms": 1136452.5545,
+          "status": "completed",
+          "elapsed_ms": 26196.296100000014
+        },
+        {
+          "phase": "advanced-wave-flow-water",
+          "started_ms": 70443.27160000001,
+          "remaining_route_budget_ms": 1110256.2483,
+          "status": "completed",
+          "elapsed_ms": 15389.670500000007
+        },
+        {
+          "phase": "advanced-ambient-inhabitants",
+          "started_ms": 85832.9553,
+          "remaining_route_budget_ms": 1094866.5628,
+          "status": "completed",
+          "elapsed_ms": 32510.98119999998
+        },
+        {
+          "phase": "advanced-local-art-native-authoring",
+          "started_ms": 118343.94649999999,
+          "remaining_route_budget_ms": 1062355.5733,
+          "status": "completed",
+          "elapsed_ms": 12777.147599999997
+        },
+        {
+          "phase": "advanced-art-offline-context-and-preview",
+          "started_ms": 131121.1274,
+          "remaining_route_budget_ms": 1049578.3915,
+          "status": "completed",
+          "elapsed_ms": 3914.3822999999975
+        },
+        {
+          "phase": "advanced-art-explicit-preview-refresh",
+          "started_ms": 135035.5451,
+          "remaining_route_budget_ms": 1045663.9732,
+          "status": "completed",
+          "elapsed_ms": 4359.333299999998
+        },
+        {
+          "phase": "advanced-art-approved-stage-and-readback",
+          "started_ms": 139394.9099,
+          "remaining_route_budget_ms": 1041304.6092000001,
+          "status": "completed",
+          "elapsed_ms": 3684.334600000002
+        },
+        {
+          "phase": "advanced-art-original-traffic-download",
+          "started_ms": 143079.2806,
+          "remaining_route_budget_ms": 1037620.2386,
+          "status": "completed",
+          "elapsed_ms": 6353.794999999984
+        }
+      ],
+      "page_error_count": 0,
+      "console_error_groups": [
+        {
+          "phase": "intentional-reload",
+          "message": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "count": 406
+        }
+      ],
+      "retained_navigation_teardown_messages": 406,
+      "console_assertions": [
+        {
+          "count": 0,
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "errors": [],
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "receipt_sha256": "379811209fd18774316019ec051564ee35383d905cd4a4e1c4bee05571dcf767"
+    },
+    {
+      "route": "chromium-advanced",
+      "job_id": 142376960312,
+      "artifact_id": 15449693678,
+      "status": "passed",
+      "checks": 40,
+      "elapsed_ms": 1088283.504911,
+      "browser": "chromium",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "profile": "threaded",
+      "native_artifact": "libcybersand_native.web.threads.wasm",
+      "native_sha256_declared": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "original_zip_sha256": "4ee5575dd0e98a79c276f6b84f89e79b39b3ce2d97c4f82810ae944a5cd96f50",
+      "original_report_sha256": "295c8b61d6c48372e7970b6250d184318ae92bc0be06203556237af882fa8063",
+      "original_report_bytes": 7455501,
+      "phase_timings": [
+        {
+          "phase": "advanced-gentek-composition",
+          "started_ms": 0.1834820000003674,
+          "remaining_route_budget_ms": 1164772.349331,
+          "status": "completed",
+          "elapsed_ms": 339130.075125
+        },
+        {
+          "phase": "advanced-native-architecture",
+          "started_ms": 339130.28154,
+          "remaining_route_budget_ms": 825642.2612320001,
+          "status": "completed",
+          "elapsed_ms": 160131.57083599997
+        },
+        {
+          "phase": "advanced-wave-flow-water",
+          "started_ms": 499261.863096,
+          "remaining_route_budget_ms": 665510.680267,
+          "status": "completed",
+          "elapsed_ms": 136708.484735
+        },
+        {
+          "phase": "advanced-ambient-inhabitants",
+          "started_ms": 635970.3634309999,
+          "remaining_route_budget_ms": 528802.178941,
+          "status": "completed",
+          "elapsed_ms": 175666.48009199998
+        },
+        {
+          "phase": "advanced-local-art-native-authoring",
+          "started_ms": 811636.8539519999,
+          "remaining_route_budget_ms": 353135.689612,
+          "status": "completed",
+          "elapsed_ms": 102148.98797000002
+        },
+        {
+          "phase": "advanced-art-offline-context-and-preview",
+          "started_ms": 913785.870456,
+          "remaining_route_budget_ms": 250986.671525,
+          "status": "completed",
+          "elapsed_ms": 23931.656959999935
+        },
+        {
+          "phase": "advanced-art-explicit-preview-refresh",
+          "started_ms": 937717.555127,
+          "remaining_route_budget_ms": 227054.98699400004,
+          "status": "completed",
+          "elapsed_ms": 35604.15456199995
+        },
+        {
+          "phase": "advanced-art-approved-stage-and-readback",
+          "started_ms": 973321.741408,
+          "remaining_route_budget_ms": 191450.800222,
+          "status": "completed",
+          "elapsed_ms": 27169.96159099997
+        },
+        {
+          "phase": "advanced-art-original-traffic-download",
+          "started_ms": 1000491.731913,
+          "remaining_route_budget_ms": 164280.81018799997,
+          "status": "completed",
+          "elapsed_ms": 34400.72589899984
+        }
+      ],
+      "page_error_count": 0,
+      "console_error_groups": [],
+      "retained_navigation_teardown_messages": 0,
+      "console_assertions": [
+        {
+          "count": 0,
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "errors": [],
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "receipt_sha256": "7dbe8cb44d8337372fccc30d7165376c337a728964c7546deeb9e6ecef74bda2"
+    },
+    {
+      "route": "firefox-capture",
+      "job_id": 142376960506,
+      "artifact_id": 15451030009,
+      "status": "passed",
+      "checks": 28,
+      "elapsed_ms": 137354.0719,
+      "browser": "firefox",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "profile": "compat",
+      "native_artifact": "libcybersand_native.web.nothreads.wasm",
+      "native_sha256_declared": "586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34",
+      "original_zip_sha256": "16be0603aad7dc01edded579d14817cc47a3f4862e2554fbc3453e47aad5faf7",
+      "original_report_sha256": "29121ecf5b838b4d36e5e80cf9a62c266b09523e78085ab898b2ced56819641e",
+      "original_report_bytes": 1598846,
+      "phase_timings": [],
+      "page_error_count": 0,
+      "console_error_groups": [
+        {
+          "phase": "intentional-reload",
+          "message": "[JavaScript Error: \"InvalidStateError: Navigated away from page\"]",
+          "count": 40
+        }
+      ],
+      "retained_navigation_teardown_messages": 40,
+      "console_assertions": [
+        {
+          "count": 0,
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "errors": [],
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "receipt_sha256": "1a99fc73b459593325518ddce394a80f5146e7ee8d40be0bbb778c5aea960302"
+    },
+    {
+      "route": "chromium-capture",
+      "job_id": 142376960406,
+      "artifact_id": 15449992887,
+      "status": "passed",
+      "checks": 28,
+      "elapsed_ms": 162002.864836,
+      "browser": "chromium",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "profile": "threaded",
+      "native_artifact": "libcybersand_native.web.threads.wasm",
+      "native_sha256_declared": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "original_zip_sha256": "43b5f27b60dfb9e0062f098b05f701d039503c70be341c015a320322ff3a75e2",
+      "original_report_sha256": "924ac63f691a73872e84366a5c81febab4825495882fbacfa43a68997f3275f9",
+      "original_report_bytes": 1851436,
+      "phase_timings": [],
+      "page_error_count": 0,
+      "console_error_groups": [],
+      "retained_navigation_teardown_messages": 0,
+      "console_assertions": [
+        {
+          "count": 0,
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "errors": [],
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "receipt_sha256": "025b5053ab5edb0bfda4e7967361350f37c8a4b4eb48e0f9db4a4de5317d51ae"
+    }
+  ],
+  "diagnostic_originals": [
+    {
+      "route": "firefox-capture",
+      "benchmark_original_sha256": "65ac2b0396b8052fcda7fdb4d719c7d2aba92349f91fb2c6d4212cf57aab8e68",
+      "benchmark_original_bytes": 5078,
+      "benchmark_clock": {
+        "callback_count": 53,
+        "completed_usec": 53896320,
+        "completion_reason": "deadline",
+        "deadline_lateness_usec": 121260,
+        "deadline_usec": 53775060,
+        "first_callback_after_deadline": true,
+        "kind": "benchmark",
+        "last_callback_usec": 53896240,
+        "maximum_callback_gap_usec": 267460,
+        "owner": "Time.get_ticks_usec",
+        "owner_identity": {
+          "actor_epoch": 1,
+          "actor_session_id": "325578655320",
+          "world_generation": 3
+        },
+        "previous_callback_usec": 53731120,
+        "process_delta_seconds": 1.77046666666667,
+        "schema": "engine-lab-monotonic-clock-v1",
+        "started_usec": 43775060,
+        "target_seconds": 10.0,
+        "timer": "none",
+        "wall_elapsed_seconds": 10.12126
+      },
+      "benchmark_counts": {
+        "native_ticks": 106,
+        "physics_frames": 106,
+        "process_frames": 52,
+        "rapier_steps": 106,
+        "render_uploaded_serial": 0
+      },
+      "pose_original_sha256": "9da39c7b8d4f32faa9461442dd7bd2af78f12942062d98e36b10b1ddbe7267c9",
+      "pose_original_bytes": 531328,
+      "pose_clock": {
+        "callback_count": 89,
+        "completed_usec": 92713320,
+        "completion_reason": "deadline",
+        "deadline_lateness_usec": 37900,
+        "deadline_usec": 92675420,
+        "first_callback_after_deadline": true,
+        "kind": "pose_trace",
+        "last_callback_usec": 92713240,
+        "maximum_callback_gap_usec": 237980,
+        "owner": "Time.get_ticks_usec",
+        "owner_identity": {
+          "actor_epoch": 1,
+          "actor_session_id": "567053124964",
+          "world_generation": 3
+        },
+        "previous_callback_usec": 92635540,
+        "process_delta_seconds": 2.94322,
+        "schema": "engine-lab-monotonic-clock-v1",
+        "started_usec": 82675420,
+        "target_seconds": 10.0,
+        "timer": "none",
+        "wall_elapsed_seconds": 10.0379
+      },
+      "pose_original_jsonl_frame_rows": 89,
+      "pose_footer_frames": 89,
+      "pose_dropped_frames": 0,
+      "pose_duplicates": 0,
+      "paused_frame_rows": 70,
+      "paused_native_tick": 132,
+      "completed_native_tick": 132,
+      "fixed_physics_delta": 0.0166666666666667,
+      "identity_scope": "Packaged Web manifest declarations; no desktop library or executing WASM is hashed by pose capture.",
+      "pose_source_commit": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+      "pose_native_sha256": "586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34",
+      "interruption": {
+        "clock": {
+          "active": true,
+          "callback_count": 5,
+          "completed_usec": -1,
+          "completion_reason": "",
+          "deadline_usec": 116129360,
+          "kind": "benchmark",
+          "last_callback_usec": 106956960,
+          "maximum_callback_gap_usec": 231320,
+          "owner": "Time.get_ticks_usec",
+          "owner_identity": {
+            "actor_epoch": 1,
+            "actor_session_id": "567053124964",
+            "world_generation": 3
+          },
+          "previous_callback_usec": 106794300,
+          "process_delta_seconds": 0.1582,
+          "remaining_usec": 8979740,
+          "schema": "engine-lab-monotonic-clock-v1",
+          "started_usec": 106129360,
+          "target_seconds": 10,
+          "timer": "none"
+        },
+        "retired_launcher_uptime_ms": 107460.74,
+        "required_launcher_uptime_ms": 107010.98000000001
+      },
+      "all_composed_lifecycle_checks_passed": true
+    },
+    {
+      "route": "chromium-capture",
+      "benchmark_original_sha256": "12317c402a6d9034f66c22a715e03676a97f6ffc5f39e3ce268d44c9bd45390b",
+      "benchmark_original_bytes": 5079,
+      "benchmark_clock": {
+        "callback_count": 31,
+        "completed_usec": 50346475,
+        "completion_reason": "deadline",
+        "deadline_lateness_usec": 70619,
+        "deadline_usec": 50275856,
+        "first_callback_after_deadline": true,
+        "kind": "benchmark",
+        "last_callback_usec": 50346451,
+        "maximum_callback_gap_usec": 386786,
+        "owner": "Time.get_ticks_usec",
+        "owner_identity": {
+          "actor_epoch": 1,
+          "actor_session_id": "326685951576",
+          "world_generation": 3
+        },
+        "previous_callback_usec": 50018930,
+        "process_delta_seconds": 1.02452233333333,
+        "schema": "engine-lab-monotonic-clock-v1",
+        "started_usec": 40275856,
+        "target_seconds": 10.0,
+        "timer": "none",
+        "wall_elapsed_seconds": 10.070619
+      },
+      "benchmark_counts": {
+        "native_ticks": 62,
+        "physics_frames": 62,
+        "process_frames": 30,
+        "rapier_steps": 62,
+        "render_uploaded_serial": 0
+      },
+      "pose_original_sha256": "feac9187149527cf949005bc0f369af6cefc5bd9feb271007debec6a86b1d2f9",
+      "pose_original_bytes": 202438,
+      "pose_clock": {
+        "callback_count": 31,
+        "completed_usec": 104038540,
+        "completion_reason": "deadline",
+        "deadline_lateness_usec": 18494,
+        "deadline_usec": 104020046,
+        "first_callback_after_deadline": true,
+        "kind": "pose_trace",
+        "last_callback_usec": 104038515,
+        "maximum_callback_gap_usec": 404050,
+        "owner": "Time.get_ticks_usec",
+        "owner_identity": {
+          "actor_epoch": 1,
+          "actor_session_id": "561382425956",
+          "world_generation": 3
+        },
+        "previous_callback_usec": 103684170,
+        "process_delta_seconds": 1.042025,
+        "schema": "engine-lab-monotonic-clock-v1",
+        "started_usec": 94020046,
+        "target_seconds": 10.0,
+        "timer": "none",
+        "wall_elapsed_seconds": 10.018494
+      },
+      "pose_original_jsonl_frame_rows": 31,
+      "pose_footer_frames": 31,
+      "pose_dropped_frames": 0,
+      "pose_duplicates": 0,
+      "paused_frame_rows": 14,
+      "paused_native_tick": 122,
+      "completed_native_tick": 122,
+      "fixed_physics_delta": 0.0166666666666667,
+      "identity_scope": "Packaged Web manifest declarations; no desktop library or executing WASM is hashed by pose capture.",
+      "pose_source_commit": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+      "pose_native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "interruption": {
+        "clock": {
+          "active": true,
+          "callback_count": 5,
+          "completed_usec": -1,
+          "completion_reason": "",
+          "deadline_usec": 144712186,
+          "kind": "benchmark",
+          "last_callback_usec": 136072451,
+          "maximum_callback_gap_usec": 382440,
+          "owner": "Time.get_ticks_usec",
+          "owner_identity": {
+            "actor_epoch": 1,
+            "actor_session_id": "561382425956",
+            "world_generation": 3
+          },
+          "previous_callback_usec": 135751435,
+          "process_delta_seconds": 0.170674999999995,
+          "remaining_usec": 8278821,
+          "schema": "engine-lab-monotonic-clock-v1",
+          "started_usec": 134712186,
+          "target_seconds": 10,
+          "timer": "none"
+        },
+        "retired_launcher_uptime_ms": 143509.654,
+        "required_launcher_uptime_ms": 143426.535
+      },
+      "all_composed_lifecycle_checks_passed": true
+    }
+  ],
+  "composed_large_world_closure": [
+    {
+      "job_id": 142376960562,
+      "artifact_id": 15450340938,
+      "status": "passed",
+      "checks": 19,
+      "original_zip_sha256": "45b078c1eab805b0b57e60ec0b7992005f5a8314af51db82a1f183a55c9f6cb7",
+      "original_report_sha256": "1279d5831fe17502de5ee6a06a6038a4f8763b0775d28f6872b30e0565c7109e",
+      "elapsed_ms": 246951.4031,
+      "native_progression": [
+        {
+          "side": 1024,
+          "profile": "gen007-deepworks",
+          "status": "passed",
+          "ticks": 48,
+          "source_sha256": "c89786947fe507488b1bab17578c98ebda03bed0cf5db41a1574ab0be1428978"
+        },
+        {
+          "side": 2048,
+          "profile": "strata-natural",
+          "status": "passed",
+          "ticks": 48,
+          "source_sha256": "07b5649a698c93cf9a9dd34fe469510cc538a87030e21ceb8465460d95637d5f"
+        }
+      ],
+      "material_selection_acknowledgements": [
+        {
+          "previous_index": 2,
+          "target_index": 130,
+          "option_count": 131,
+          "key": "ArrowUp",
+          "presses": 1,
+          "status": "acknowledged",
+          "elapsed_ms": 547.7612999999983
+        },
+        {
+          "previous_index": 2,
+          "target_index": 130,
+          "option_count": 131,
+          "key": "ArrowUp",
+          "presses": 1,
+          "status": "acknowledged",
+          "elapsed_ms": 562.7582999999868
+        }
+      ],
+      "profile": "compat",
+      "all_critical_composition_checks_passed": true
+    },
+    {
+      "job_id": 142376960405,
+      "artifact_id": 15449752117,
+      "status": "passed",
+      "checks": 19,
+      "original_zip_sha256": "d94f9783336474069e28d0316f2f8243f55f2844692d46dfcbad5ccb18666f64",
+      "original_report_sha256": "2b018a53d2167ee94d45537c024ece42ff761a1c9c670eba470df65871444dad",
+      "elapsed_ms": 482446.38229900005,
+      "native_progression": [
+        {
+          "side": 1024,
+          "profile": "gen007-deepworks",
+          "status": "passed",
+          "ticks": 40,
+          "source_sha256": "c89786947fe507488b1bab17578c98ebda03bed0cf5db41a1574ab0be1428978"
+        },
+        {
+          "side": 2048,
+          "profile": "strata-natural",
+          "status": "passed",
+          "ticks": 42,
+          "source_sha256": "07b5649a698c93cf9a9dd34fe469510cc538a87030e21ceb8465460d95637d5f"
+        }
+      ],
+      "material_selection_acknowledgements": [
+        {
+          "previous_index": 2,
+          "target_index": 130,
+          "option_count": 131,
+          "key": "ArrowUp",
+          "presses": 1,
+          "status": "acknowledged",
+          "elapsed_ms": 1656.7805470000021
+        },
+        {
+          "previous_index": 2,
+          "target_index": 130,
+          "option_count": 131,
+          "key": "ArrowUp",
+          "presses": 1,
+          "status": "acknowledged",
+          "elapsed_ms": 2281.9732769999537
+        }
+      ],
+      "profile": "threaded",
+      "all_critical_composition_checks_passed": true
+    }
+  ],
+  "contracts": {
+    "integrated_routes_preserved": true,
+    "global_route_budget_ms": 1200000,
+    "global_route_budget_increased": false,
+    "assertions_relaxed": false,
+    "focused_routes_substituted_for_composition": false,
+    "native_material_ids_laws_and_fixed_quanta_unchanged": true,
+    "pose_fixed_physics_delta_seconds": [
+      0.0166666666666667,
+      0.0166666666666667
+    ],
+    "capture_owner": "Time.get_ticks_usec; completion on the first available process callback after deadline; process delta is recorded separately.",
+    "identity": "Capture and pose headers explicitly report packaged manifest declarations. They do not independently rehash executing WASM; package hash verification is a separate evidence layer.",
+    "sample_accounting": "Original benchmark before/after counters were independently subtracted; original JSONL frame rows equal original footer counts; paused frame native ticks remain fixed after explicit Pause.",
+    "lifecycle": "Ordinary root Pause, Lab toolbar reactivation, original pose download, active-capture focused F2, wait beyond retired deadline, and warm reload all remain in each 28-check composed capture route.",
+    "option_selection": "Pinned real OptionButton fixture passes 20 checks across five key sequences. Both browser envelopes select material index 130 of 131 by one ordinary ArrowUp and exact selected-index acknowledgement, then prove native painting and progression. No direct native setter is used.",
+    "performance_scope": "Selection timing covers keys, Enter and observation acknowledgement after menu opening. It is not GPU scanout latency; whole-route differences are not attributed solely to this change.",
+    "capture_lifecycle_check_names": [
+      "engine-capture-owns-ten-wall-seconds",
+      "engine-capture-original-report-downloaded",
+      "engine-capture-measures-completed-native-and-physical-work",
+      "engine-capture-finishes-on-first-wall-deadline-callback",
+      "engine-capture-preserves-declared-source-and-native-identities",
+      "engine-capture-keeps-original-world-and-actor-owner",
+      "engine-capture-focused-dialog-returns-to-launcher",
+      "engine-pose-remains-active-after-explicit-pause",
+      "engine-pose-wall-deadline-does-not-step-paused-native-world",
+      "engine-pose-lab-reactivation-retains-paused-completed-capture",
+      "engine-pose-original-jsonl-preserves-actual-sample-accounting",
+      "engine-pose-original-header-identifies-web-application-and-native-module",
+      "engine-pose-finishes-on-first-wall-deadline-callback-while-paused",
+      "engine-capture-navigation-starts-from-active-wall-owner",
+      "engine-capture-f2-retires-owner-through-original-deadline",
+      "warm-reload-source-identity-retained"
+    ]
+  },
+  "historical_evidence_preserved": [
+    {
+      "reference": "WEB-RENAISSANCE-002-HANDOVER.md",
+      "purpose": "Complete predecessor/intermediate source dispositions, recovery history and retained failures remain authoritative for their own bytes."
+    },
+    {
+      "pull_request": 805,
+      "application_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "delivery_commit": "f37defc435dba44f3beaaf931df187728be195e9",
+      "recorded_final_jobs": 23,
+      "recorded_successful_jobs": 20,
+      "retained_failed_chromium_routes": [
+        "combined tools",
+        "advanced tools",
+        "Engine Lab capture"
+      ],
+      "original_advanced_zip_sha256": "ceac9e75508a8bf548960a1a1e0a143cf28d11419bd1d1f57bdd643a1749c38b"
+    },
+    {
+      "source_commit": "deb9c71c5fba2ea11f7296bbfb04b09192296dd4",
+      "run_id": 46546298549,
+      "successful_jobs": 12,
+      "failed_jobs": 14,
+      "skipped_jobs": 1,
+      "note": "Original embedded-popup console failures, clipped unfocused Lab/download failures and other integration failures remain retained. The final pass does not relabel those original reports.",
+      "original_firefox_capture_zip_sha256": "11f8dea5a663c700dbe9e3fa7f0d2d6cfcbc891456f813db96214a43b0dd5054",
+      "original_chromium_capture_zip_sha256": "8ab29a2183046096d6b2fa3af8d13e0a15a13e83b8988bcbbf48defabea192e8"
+    },
+    {
+      "source_commit": "4ce4532e6e4ffcfb5dac6065987d77cffe23e65a",
+      "run_id": 46552050180,
+      "note": "Original full-project capture fixture failed two of 61 checks because viewport-local input was transformed twice. Assertions were retained; corrected viewport-local routing then passed on pinned Godot."
+    },
+    {
+      "source_commit": "afe40daea3a6029da633f1416aff1db3d905b0e6",
+      "run_id": 46554831244,
+      "successful_jobs": 27,
+      "failed_jobs": 1,
+      "reference": "docs/audits/2026-12-01-web-renaissance-002-afe40dae-correctness.json",
+      "retained_failure": "Chromium composed envelopes reached 14 positive checks before the unchanged 1200-second global budget expired during the 2048 screenshot; 2048 progression/navigation/reload were not reached.",
+      "artifact_id": 15444662724,
+      "original_zip_sha256": "178d919b7cf770aa040e51f01714e9a365225f2fb97c00212e64f66a459e7661",
+      "original_report_sha256": "86d97b49596e437ed11673d8f1440a3c54434bdfa239adef66c5e1d5f853171e"
+    },
+    {
+      "reference": "WEB-RENAISSANCE-002-HANDOVER.md",
+      "purpose": "Earlier 87fb parse-gate and later Windows standard-user provisioning/readback failures are retained there; this receipt does not convert any earlier failed checkpoint to a pass."
+    }
+  ],
+  "limitations": [
+    "Chromium advanced took 1088.283504911 seconds under the 1200-second budget; hosted variance and substantial phase costs remain visible. No guaranteed realtime or owner-hardware performance is claimed.",
+    "Dense 2048 remains a stress envelope. Successful native progression does not mean 60 FPS, and allocated WASM linear capacity is not a live-allocation or leak measurement.",
+    "Known Firefox intentional-reload InvalidStateError messages remain in the original reports and are counted per route; no new console exception allowance was introduced for this result.",
+    "Later documentation commits may refer to this receipt but must not relabel the sealed 38bb6136 application/runtime bytes."
+  ]
+}

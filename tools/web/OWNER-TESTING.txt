@@ -9,8 +9,9 @@ with any persistent checkpoint: compatibility requires the exact native runtime.
 
 LAUNCH — 2 minutes
 Extract the complete ZIP. Double-click Open CyberSand.cmd and leave its window
-open. No Python or development toolchain is needed on Windows. If another browser
-opens, copy http://localhost:8000/ into Firefox. Choose Development workbench.
+open. Use your ordinary Windows account; no administrator rights, Python or
+development toolchain are needed. If another browser opens, copy
+http://localhost:8000/ into Firefox. Choose Development workbench.
 Note startup time, blank screens, browser warnings or unexpected permissions.
 If port 8000 is busy, stop the earlier preview. Keep the same hostname and port
 when returning to saved work. Do not open index.html directly as a local file.
@@ -49,7 +50,7 @@ import and native Apply remain distinct. Alternatively, edit and install a small
 Strata document. Record confusing controls, sluggish interaction or missing files.
 
 PRESENTATION AND 1024 — 3 minutes
-Open Browser controls, try fullscreen and return, resize the window, and compare
+Open Browser tools, try fullscreen and return, resize the window, and compare
 Crisp pixels with Filtered presentation. Check readable UI and accurate painting
 at your usual Windows display scaling. Create a 1024 world; paint, run and pause.
 Report input latency, smoothness and image quality separately from native speed.
@@ -78,7 +79,7 @@ After an interrupted save, only the last acknowledged generation is promised.
 Storage-unavailable, second-tab and incompatible-runtime refusals must be visible.
 Retain old evaluators with their backups; do not overwrite an incompatible profile.
 Browser storage belongs to this origin, may be evicted, and is often temporary in
-private browsing. Browser controls can request persistent storage, but this is
+private browsing. Browser tools can request persistent storage, but this is
 not a backup. Clearing site data removes it. localhost and 127.0.0.1 are different
 origins. Mouse and keyboard are the qualified input target; touch editing remains
 limited. Desktop subprocesses, private local services and credentials are not

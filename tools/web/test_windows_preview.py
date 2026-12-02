@@ -19,6 +19,158 @@ import urllib.request
 import zipfile
 
 
+def windows_process_identity(process_handle: int | None = None) -> dict:
+    """Query the actual process token, not inherited environment account names."""
+    import ctypes
+    from ctypes import wintypes
+    advapi = ctypes.WinDLL('advapi32', use_last_error=True)
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    handle_p = ctypes.POINTER(wintypes.HANDLE)
+    dword_p = ctypes.POINTER(wintypes.DWORD)
+    advapi.OpenProcessToken.argtypes = [wintypes.HANDLE,wintypes.DWORD,handle_p]
+    advapi.OpenProcessToken.restype = wintypes.BOOL
+    advapi.GetTokenInformation.argtypes = [wintypes.HANDLE,ctypes.c_int,ctypes.c_void_p,wintypes.DWORD,dword_p]
+    advapi.GetTokenInformation.restype = wintypes.BOOL
+    advapi.DuplicateToken.argtypes = [wintypes.HANDLE,ctypes.c_int,handle_p]
+    advapi.DuplicateToken.restype = wintypes.BOOL
+    advapi.CreateWellKnownSid.argtypes = [ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p,dword_p]
+    advapi.CreateWellKnownSid.restype = wintypes.BOOL
+    advapi.CheckTokenMembership.argtypes = [wintypes.HANDLE,ctypes.c_void_p,ctypes.POINTER(wintypes.BOOL)]
+    advapi.CheckTokenMembership.restype = wintypes.BOOL
+    advapi.ConvertSidToStringSidW.argtypes = [ctypes.c_void_p,ctypes.POINTER(wintypes.LPWSTR)]
+    advapi.ConvertSidToStringSidW.restype = wintypes.BOOL
+    kernel.GetCurrentProcess.restype = wintypes.HANDLE
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    kernel.CloseHandle.restype = wintypes.BOOL
+    kernel.LocalFree.argtypes = [ctypes.c_void_p]
+    kernel.LocalFree.restype = ctypes.c_void_p
+    def checked(ok):
+        if not ok:
+            raise ctypes.WinError(ctypes.get_last_error())
+    token = wintypes.HANDLE()
+    duplicate = wintypes.HANDLE()
+    sid_text = wintypes.LPWSTR()
+    process = kernel.GetCurrentProcess() if process_handle is None else process_handle
+    checked(advapi.OpenProcessToken(process,0x000A,ctypes.byref(token)))
+    try:
+        needed = wintypes.DWORD()
+        advapi.GetTokenInformation(token,1,None,0,ctypes.byref(needed))
+        if not 0 < needed.value <= 4096:
+            raise RuntimeError('Cannot determine the process token owner')
+        owner = ctypes.create_string_buffer(needed.value)
+        checked(advapi.GetTokenInformation(token,1,owner,len(owner),ctypes.byref(needed)))
+        owner_sid = ctypes.cast(owner,ctypes.POINTER(ctypes.c_void_p)).contents.value
+        checked(advapi.ConvertSidToStringSidW(owner_sid,ctypes.byref(sid_text)))
+        elevated = wintypes.DWORD()
+        checked(advapi.GetTokenInformation(token,20,ctypes.byref(elevated),
+            ctypes.sizeof(elevated),ctypes.byref(needed)))
+        checked(advapi.DuplicateToken(token,2,ctypes.byref(duplicate)))
+        administrator_sid = ctypes.create_string_buffer(68)
+        sid_size = wintypes.DWORD(len(administrator_sid))
+        checked(advapi.CreateWellKnownSid(26,None,administrator_sid,ctypes.byref(sid_size)))
+        member = wintypes.BOOL()
+        checked(advapi.CheckTokenMembership(duplicate,administrator_sid,ctypes.byref(member)))
+        return {'user_sid':sid_text.value,'token_elevated':bool(elevated.value),
+                'administrators_member':bool(member.value),
+                'proof':'OpenProcessToken/GetTokenInformation and CheckTokenMembership'}
+    finally:
+        if sid_text:
+            kernel.LocalFree(ctypes.cast(sid_text,ctypes.c_void_p))
+        if duplicate:
+            kernel.CloseHandle(duplicate)
+        kernel.CloseHandle(token)
+
+
+def require_standard_identity(identity: dict, expected_sid: str | None = None) -> None:
+    if identity['token_elevated'] or identity['administrators_member']:
+        raise RuntimeError('Standard-user contract was launched with an administrator token')
+    if expected_sid is not None and identity['user_sid'] != expected_sid:
+        raise RuntimeError('Standard-user contract did not run as its owned temporary account')
+
+
+def stream_digest(stream) -> tuple[int,str]:
+    digest = hashlib.sha256()
+    total = 0
+    deadline = time.monotonic()+45
+    while chunk := stream.read(1024*1024):
+        total += len(chunk)
+        digest.update(chunk)
+        if time.monotonic() > deadline:
+            raise RuntimeError('Static payload transfer exceeded its bounded client interval')
+    return total,digest.hexdigest()
+
+
+def raw_http(port: int, request: bytes) -> tuple[int,dict[str,str],bytes]:
+    """Observe wire bytes, including an incorrectly emitted HEAD body."""
+    received = bytearray()
+    with socket.create_connection(('127.0.0.1',port),timeout=10) as client:
+        client.settimeout(10)
+        client.sendall(request)
+        while True:
+            try:
+                chunk = client.recv(4096)
+            except ConnectionResetError:
+                if not received:
+                    raise
+                break
+            if not chunk:
+                break
+            received.extend(chunk)
+            if len(received) > 65536:
+                raise RuntimeError('Small HTTP control returned unbounded bytes')
+    header,separator,body = bytes(received).partition(b'\r\n\r\n')
+    if not separator:
+        raise RuntimeError('Preview omitted the complete HTTP header')
+    lines = header.decode('ascii').split('\r\n')
+    status = int(lines[0].split(' ',2)[1])
+    headers = {name.lower():value.strip() for name,value in
+               (line.split(':',1) for line in lines[1:])}
+    return status,headers,body
+
+
+def qualify_streaming(directory: Path, url: str, port: int, checks: list[dict]) -> None:
+    for name,mime in [('index.wasm','application/wasm'),('index.pck','application/octet-stream')]:
+        with (directory/name).open('rb') as local:
+            expected_size,expected_sha = stream_digest(local)
+        started = time.monotonic()
+        with urllib.request.urlopen(url+name,timeout=10) as response:
+            declared = int(response.headers['Content-Length'])
+            if response.headers.get_content_type() != mime:
+                raise RuntimeError('Streamed payload MIME differs: '+name)
+            size,sha = stream_digest(response)
+        if size != expected_size or declared != expected_size or sha != expected_sha:
+            raise RuntimeError('Streamed payload is incomplete or changed: '+name)
+        checks.append({'name':'actual-powershell-complete-streamed-'+Path(name).suffix[1:],
+            'ok':True,'bytes':size,'sha256':sha,'elapsed_ms':(time.monotonic()-started)*1000,
+            'client_read_chunk_bytes':1024*1024})
+    host = f'Host: localhost:{port}\r\nConnection: close\r\n'
+    status,headers,body = raw_http(port,('HEAD /index.wasm HTTP/1.1\r\n'+host+'\r\n').encode('ascii'))
+    if status != 200 or body or int(headers.get('content-length','-1')) != (directory/'index.wasm').stat().st_size:
+        raise RuntimeError('HEAD emitted a body or failed to declare the full WASM length')
+    checks.append({'name':'actual-powershell-head-has-no-wire-body','ok':True,
+        'body_bytes':len(body),'content_length':int(headers['content-length'])})
+    status,headers,body = raw_http(port,('POST /index.html HTTP/1.1\r\n'+host+'Content-Length: 0\r\n\r\n').encode('ascii'))
+    if status != 405 or headers.get('allow') != 'GET, HEAD':
+        raise RuntimeError('Unsupported method was not explicitly refused')
+    checks.append({'name':'actual-powershell-unsupported-method-refused','ok':True,'http_status':status})
+    status,headers,body = raw_http(port,b'GET /index.html HTTP/1.1\r\nHost: outside.invalid\r\n\r\n')
+    if status != 403:
+        raise RuntimeError('A non-loopback Host was accepted')
+    checks.append({'name':'actual-powershell-unrelated-host-refused','ok':True,'http_status':status})
+    # A browser's speculative idle connection must not occupy the only serving loop.
+    with socket.create_connection(('127.0.0.1',port),timeout=2):
+        with urllib.request.urlopen(f'http://127.0.0.1:{port}/',timeout=2) as response:
+            if response.read() != (directory/'index.html').read_bytes():
+                raise RuntimeError('Idle connection interfered with an ordinary file request')
+    checks.append({'name':'actual-powershell-idle-connection-does-not-block-files','ok':True})
+    oversized = ('GET / HTTP/1.1\r\n'+host+'X-Owned-Header: '+'a'*17000+'\r\n\r\n').encode('ascii')
+    status,headers,body = raw_http(port,oversized)
+    if status != 431:
+        raise RuntimeError('Oversized request headers were not bounded')
+    checks.append({'name':'actual-powershell-header-limit-refused','ok':True,'http_status':status})
+
+
+
 def reserve_port() -> int:
     with socket.socket() as reserve:
         reserve.bind(('127.0.0.1', 0))
@@ -42,6 +194,8 @@ def expect_package_refusal(folder: Path, output: Path, label: str, reason: str) 
                 try:
                     with urllib.request.urlopen(f'http://localhost:{port}/',timeout=.5):
                         raise RuntimeError('Damaged evaluator began serving HTTP: '+label)
+                except urllib.error.HTTPError as response:
+                    raise RuntimeError('Damaged evaluator served HTTP '+str(response.code)+': '+label) from response
                 except (OSError,urllib.error.URLError):
                     pass
                 time.sleep(.05)
@@ -131,6 +285,10 @@ def create_synthetic_evaluator(destination: Path, profile: str) -> Path:
     try:
         fixture.set_profile(profile)
         fixture.add_shell()
+        # Several server write chunks, still synthetic transport bytes without Godot execution.
+        for name in ('index.wasm','index.pck'):
+            (fixture.export/name).write_bytes(('owned-synthetic-transport:'+name+'\n').encode()+bytes(range(256))*513)
+        fixture.seal()
         destination.mkdir(parents=True,exist_ok=True)
         archive = destination/'synthetic-evaluator.zip'
         package(fixture.export,archive)
@@ -141,7 +299,8 @@ def create_synthetic_evaluator(destination: Path, profile: str) -> Path:
         fixture.tearDown()
 
 
-def run_preview(directory: Path, output: Path, synthetic: bool = False) -> int:
+def run_preview(directory: Path, output: Path, synthetic: bool = False,
+                require_standard_user: bool = False, expected_user_sid: str | None = None) -> int:
     port = reserve_port()
     command = [shutil.which('powershell.exe') or 'powershell.exe', '-NoProfile',
                '-ExecutionPolicy', 'Bypass', '-File', str(directory/'Start-WebPreview.ps1'),
@@ -155,7 +314,16 @@ def run_preview(directory: Path, output: Path, synthetic: bool = False) -> int:
     child = None
     outside = None
     try:
-        identity = json.loads((directory/'build-info.json').read_text(encoding='utf-8'))
+        payload = json.loads((directory/'build-info.json').read_text(encoding='utf-8'))
+        report['payload_identity'] = {key:payload.get(key) for key in
+            ('source_commit','source_tree','profile','application_inputs_sha256','has_local_changes')}
+        report['payload_identity']['native_sha256'] = payload.get('water_runtime',{}).get('sha256')
+        report['launcher_sha256'] = hashlib.sha256((directory/'Start-WebPreview.ps1').read_bytes()).hexdigest()
+        harness_identity = windows_process_identity()
+        report['process_identities'] = {'harness':harness_identity}
+        report['standard_user_required'] = require_standard_user
+        if require_standard_user:
+            require_standard_identity(harness_identity,expected_user_sid)
         # Use an existing, owned sibling so a missing file cannot accidentally
         # make an escaping path look safely refused. Windows may reject encoded
         # traversal with 403 before the preview's own 404 response is reached.
@@ -166,6 +334,12 @@ def run_preview(directory: Path, output: Path, synthetic: bool = False) -> int:
         report['outside_fixture_sha256'] = hashlib.sha256(outside_bytes).hexdigest()
         with output.with_suffix('.log').open('w', encoding='utf-8') as log:
             child = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+            preview_identity = windows_process_identity(int(child._handle))
+            report['process_identities']['preview'] = preview_identity
+            if require_standard_user:
+                require_standard_identity(preview_identity,expected_user_sid or harness_identity['user_sid'])
+                report['checks'].append({'name':'actual-powershell-standard-user-token','ok':True,
+                    'harness':harness_identity,'preview':preview_identity})
             url = f'http://localhost:{port}/'
             until = time.monotonic()+45
             response = None
@@ -191,7 +365,7 @@ def run_preview(directory: Path, output: Path, synthetic: bool = False) -> int:
                     raise RuntimeError('WASM MIME type or complete file length differs')
             report['checks'].append({'name':'actual-powershell-wasm-mime-and-size', 'ok':True})
             shell_files = [('cybersand-browser.css','text/css'),('cybersand-browser.js','text/javascript')]
-            lab = identity.get('browser_shell', {}).get('ux_lab')
+            lab = payload.get('browser_shell', {}).get('ux_lab')
             if lab:
                 shell_files += [(name, 'text/css' if name.endswith('.css') else 'text/javascript')
                                 for name in lab['assets']]
@@ -222,6 +396,7 @@ def run_preview(directory: Path, output: Path, synthetic: bool = False) -> int:
                     report['checks'].append({'name':name, 'ok':True,
                         'http_status':error.code, 'target':target,
                         'response_body_sha256':hashlib.sha256(body).hexdigest()})
+            qualify_streaming(directory,url,port,report['checks'])
             # Preserve earlier positive checks if a later control fails.
             qualify_package_refusals(directory,output,report['checks'])
             report['status'] = 'passed'
@@ -242,22 +417,41 @@ def run_preview(directory: Path, output: Path, synthetic: bool = False) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument('--directory', type=Path)
-    source.add_argument('--synthetic-fixture', action='store_true',
-        help='Run real PowerShell transport checks using sealed synthetic files; no Godot execution')
-    parser.add_argument('--profile', choices=('compat','threaded'), default='compat',
-        help='Profile for --synthetic-fixture only')
-    parser.add_argument('--output', type=Path, required=True)
+    source.add_argument('--directory',type=Path)
+    source.add_argument('--synthetic-fixture',action='store_true',
+        help='Run PowerShell transport checks with sealed synthetic files; no Godot execution')
+    source.add_argument('--prepare-synthetic-fixture',type=Path,
+        help='Only package the maintained synthetic fixture for a separate standard-user process')
+    parser.add_argument('--prepared-synthetic',action='store_true',
+        help='The supplied --directory is a synthetic fixture, not a Godot evaluator')
+    parser.add_argument('--profile',choices=('compat','threaded'),default='compat')
+    parser.add_argument('--require-standard-user',action='store_true')
+    parser.add_argument('--expected-user-sid',
+        help='Require the harness and preview tokens to belong to this owned test account')
+    parser.add_argument('--output',type=Path,required=True)
     args = parser.parse_args()
-    if os.name != 'nt':
-        parser.error('This qualification requires actual Windows PowerShell')
     output = args.output.resolve()
     output.parent.mkdir(parents=True,exist_ok=True)
+    if args.prepared_synthetic and args.directory is None:
+        parser.error('--prepared-synthetic requires --directory')
+    if args.expected_user_sid and not args.require_standard_user:
+        parser.error('--expected-user-sid requires --require-standard-user')
+    if args.prepare_synthetic_fixture is not None:
+        directory = create_synthetic_evaluator(args.prepare_synthetic_fixture.resolve(),args.profile)
+        prepared = {'schema':'cybersand-web-preview-fixture-preparation-v1','status':'prepared',
+            'directory':str(directory),'profile':args.profile,
+            'scope':'Sealed synthetic transport/identity fixture only; no server or Godot execution.'}
+        output.write_text(json.dumps(prepared,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(prepared,indent=2))
+        return 0
+    if os.name != 'nt':
+        parser.error('This qualification requires actual Windows PowerShell')
+    options = {'require_standard_user':args.require_standard_user,'expected_user_sid':args.expected_user_sid}
     if args.synthetic_fixture:
         with tempfile.TemporaryDirectory(prefix='web-preview-synthetic-',dir=output.parent) as temporary:
             directory = create_synthetic_evaluator(Path(temporary),args.profile)
-            return run_preview(directory,output,synthetic=True)
-    return run_preview(args.directory.resolve(),output)
+            return run_preview(directory,output,synthetic=True,**options)
+    return run_preview(args.directory.resolve(),output,synthetic=args.prepared_synthetic,**options)
 
 
 if __name__ == '__main__':

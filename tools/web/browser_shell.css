@@ -10,6 +10,10 @@
   color-scheme: dark;
   text-align: left;
 }
+/* Keep the native Launcher [F2] button reachable while this panel is closed. */
+#cybersand-browser-tools:not([open]) {
+  bottom: max(64px, 6dvh, env(safe-area-inset-bottom));
+}
 #cybersand-browser-tools > summary {
   cursor: pointer;
   width: max-content;

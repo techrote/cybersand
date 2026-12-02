@@ -157,50 +157,288 @@ try {
         }
     }
 } catch { throw "Preview refused: $($_.Exception.Message). Extract the complete matching evaluator again." }
-$listener = [Net.HttpListener]::new()
-$url = "http://localhost:$Port/"
-$listener.Prefixes.Add($url)
-try { $listener.Start() }
-catch { throw "Cannot listen on $url. Stop the previous preview. Changing hostname or port changes the browser storage origin. $($_.Exception.Message)" }
-Write-Host "CyberSand Web preview: $url / $($identity.profile) / $($identity.source_commit)"
-Write-Host 'Leave this window open. Press Ctrl+C to stop.'
-if (-not $NoOpen) { Start-Process $url }
-$types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript'; '.mjs'='text/javascript'; '.css'='text/css; charset=utf-8'; '.json'='application/json'; '.wasm'='application/wasm'; '.pck'='application/octet-stream'; '.png'='image/png'; '.svg'='image/svg+xml'; '.ico'='image/x-icon'; '.txt'='text/plain'; '.md'='text/plain; charset=utf-8' }
-try {
-    while ($listener.IsListening) {
-        $context = $listener.GetContext()
-        $response = $context.Response
-        try {
-            $response.Headers.Add('Cross-Origin-Opener-Policy','same-origin')
-            $response.Headers.Add('Cross-Origin-Embedder-Policy','require-corp')
-            $response.Headers.Add('Cross-Origin-Resource-Policy','same-origin')
-            $response.Headers.Add('Cache-Control','no-store')
-            $relative = [Uri]::UnescapeDataString($context.Request.Url.AbsolutePath).TrimStart('/')
-            if ($relative -eq '') { $relative = 'index.html' }
-            $path = [IO.Path]::GetFullPath((Join-Path $root $relative))
-            $allowed = $path.StartsWith($root,[StringComparison]::OrdinalIgnoreCase) -and [IO.File]::Exists($path)
-            if ($allowed) {
-                # Refuse junctions/symlinks in every component, including a
-                # regular file reached through a linked parent directory.
-                $component = $path
-                while ($component.Length -gt $root.TrimEnd('\','/').Length) {
-                    if (([IO.File]::GetAttributes($component) -band [IO.FileAttributes]::ReparsePoint) -ne 0) { $allowed = $false; break }
-                    $component = [IO.Path]::GetDirectoryName($component)
+# HTTP.sys URL registration requires URLACL rights. Ordinary loopback sockets do not.
+if ($Port -lt 1 -or $Port -gt 65535) { throw 'Port must be between 1 and 65535.' }
+$serverSource = @'
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading;
+
+namespace CyberSandPreview {
+    public sealed class LoopbackServer {
+        private const int HeaderLimit = 16384;
+        private const int HeaderMilliseconds = 5000;
+        // Deadline for network writes in the file transfer loop; filesystem calls can block independently.
+        private const int TransferMilliseconds = 30000;
+        private readonly string root;
+        private readonly int port;
+        private readonly HashSet<string> files;
+        private readonly List<TcpListener> listeners = new List<TcpListener>();
+        private readonly List<Thread> acceptors = new List<Thread>();
+        private readonly HashSet<TcpClient> clients = new HashSet<TcpClient>();
+        private readonly object clientGate = new object();
+        private readonly SemaphoreSlim slots = new SemaphoreSlim(8, 8);
+        private volatile bool running;
+        public bool IsRunning { get { return running; } }
+        public string Failure { get; private set; }
+        private static readonly Dictionary<string, string> Types =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                {".html", "text/html; charset=utf-8"}, {".js", "text/javascript"},
+                {".mjs", "text/javascript"}, {".css", "text/css; charset=utf-8"},
+                {".json", "application/json"}, {".wasm", "application/wasm"},
+                {".pck", "application/octet-stream"}, {".png", "image/png"},
+                {".svg", "image/svg+xml"}, {".ico", "image/x-icon"},
+                {".txt", "text/plain; charset=utf-8"}, {".md", "text/plain; charset=utf-8"}
+            };
+        public LoopbackServer(string directory, int listenPort, string[] sealedFiles) {
+            root = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar,
+                Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            port = listenPort;
+            files = new HashSet<string>(sealedFiles, StringComparer.OrdinalIgnoreCase);
+            files.Add("SHA256SUMS");
+        }
+        public void Start() {
+            try {
+                AddListener(IPAddress.Loopback);
+                if (Socket.OSSupportsIPv6) AddListener(IPAddress.IPv6Loopback);
+                running = true;
+                foreach (TcpListener listener in listeners) {
+                    TcpListener current = listener;
+                    Thread thread = new Thread(delegate() { Accept(current); });
+                    thread.IsBackground = true;
+                    acceptors.Add(thread);
+                    thread.Start();
+                }
+            } catch { Stop(); throw; }
+        }
+        private void AddListener(IPAddress address) {
+            TcpListener listener = new TcpListener(address, port);
+            listener.ExclusiveAddressUse = true;
+            if (address.AddressFamily == AddressFamily.InterNetworkV6)
+                listener.Server.DualMode = false;
+            listeners.Add(listener);
+            listener.Start(16);
+        }
+        private void Accept(TcpListener listener) {
+            while (running) {
+                TcpClient client;
+                try { client = listener.AcceptTcpClient(); }
+                catch (SocketException error) {
+                    if (running) { Failure = error.Message; running = false; }
+                    return;
+                } catch (ObjectDisposedException) { return; }
+                client.NoDelay = true;
+                if (!slots.Wait(0)) {
+                    try {
+                        using (NetworkStream stream = client.GetStream()) {
+                            stream.WriteTimeout = 1000;
+                            Error(stream, 503, false);
+                        }
+                    } catch (IOException) { }
+                    finally { client.Close(); }
+                    continue;
+                }
+                lock (clientGate) { clients.Add(client); }
+                ThreadPool.QueueUserWorkItem(delegate(object ignored) { Serve(client); });
+            }
+        }
+        private static string ReadHeader(NetworkStream stream) {
+            byte[] bytes = new byte[HeaderLimit];
+            int used = 0;
+            Stopwatch clock = Stopwatch.StartNew();
+            while (used < bytes.Length) {
+                int left = HeaderMilliseconds - (int)clock.ElapsedMilliseconds;
+                if (left <= 0) { Error(stream, 408, false); return null; }
+                stream.ReadTimeout = left;
+                int read;
+                try { read = stream.Read(bytes, used, Math.Min(1024, bytes.Length - used)); }
+                catch (IOException) { Error(stream, 408, false); return null; }
+                if (read == 0) return null;
+                int previous = used;
+                used += read;
+                for (int i = Math.Max(3, previous); i < used; i++) {
+                    if (bytes[i - 3] == 13 && bytes[i - 2] == 10 &&
+                        bytes[i - 1] == 13 && bytes[i] == 10) {
+                        for (int j = 0; j <= i; j++) {
+                            byte value = bytes[j];
+                            if (value > 126 || (value < 32 && value != 9 && value != 10 && value != 13)) {
+                                Error(stream, 400, false); return null;
+                            }
+                        }
+                        return Encoding.ASCII.GetString(bytes, 0, i - 3);
+                    }
                 }
             }
-            if (-not $allowed -or $context.Request.HttpMethod -notin @('GET','HEAD')) {
-                $response.StatusCode = 404
-            } else {
-                $extension = [IO.Path]::GetExtension($path).ToLowerInvariant()
-                $response.ContentType = if ($types.ContainsKey($extension)) { $types[$extension] } else { 'application/octet-stream' }
-                $stream = [IO.File]::OpenRead($path)
-                try {
-                    $response.ContentLength64 = $stream.Length
-                    if ($context.Request.HttpMethod -eq 'GET') { $stream.CopyTo($response.OutputStream) }
-                } finally { $stream.Dispose() }
+            Error(stream, 431, false);
+            return null;
+        }
+        private bool LocalHost(string value) {
+            if (port == 80 && (value.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+                value.Equals("127.0.0.1", StringComparison.OrdinalIgnoreCase) ||
+                value.Equals("[::1]", StringComparison.OrdinalIgnoreCase))) return true;
+            string suffix = ":" + port.ToString(CultureInfo.InvariantCulture);
+            return value.Equals("localhost" + suffix, StringComparison.OrdinalIgnoreCase) ||
+                value.Equals("127.0.0.1" + suffix, StringComparison.OrdinalIgnoreCase) ||
+                value.Equals("[::1]" + suffix, StringComparison.OrdinalIgnoreCase);
+        }
+        private string Resolve(string target, out int refusal) {
+            refusal = 403;
+            if (!target.StartsWith("/", StringComparison.Ordinal) ||
+                target.StartsWith("//", StringComparison.Ordinal)) return null;
+            int query = target.IndexOf('?');
+            string encoded = query < 0 ? target : target.Substring(0, query);
+            for (int i = 0; i < encoded.Length; i++) {
+                if (encoded[i] != '%') continue;
+                if (i + 2 >= encoded.Length || !Uri.IsHexDigit(encoded[i + 1]) ||
+                    !Uri.IsHexDigit(encoded[i + 2])) { refusal = 400; return null; }
+                i += 2;
             }
-        } catch {
-            Write-Warning $_.Exception.Message
-        } finally { $response.Close() }
+            string relative = Uri.UnescapeDataString(encoded).TrimStart('/');
+            if (relative.IndexOfAny(new char[] {'\\', ':', '\0', '#', '\r', '\n'}) >= 0) return null;
+            if (relative.Length == 0) relative = "index.html";
+            string path;
+            try { path = Path.GetFullPath(Path.Combine(root, relative)); }
+            catch (ArgumentException) { refusal = 400; return null; }
+            catch (NotSupportedException) { refusal = 400; return null; }
+            catch (PathTooLongException) { refusal = 400; return null; }
+            if (!path.StartsWith(root, StringComparison.OrdinalIgnoreCase)) return null;
+            string name = path.Substring(root.Length).Replace('\\', '/');
+            if (!files.Contains(name) || !File.Exists(path)) { refusal = 404; return null; }
+            string component = path;
+            while (component.Length > root.TrimEnd('\\', '/').Length) {
+                if ((File.GetAttributes(component) & FileAttributes.ReparsePoint) != 0) return null;
+                component = Path.GetDirectoryName(component);
+            }
+            return path;
+        }
+        private void Serve(TcpClient client) {
+            try {
+                using (client)
+                using (NetworkStream stream = client.GetStream()) {
+                    stream.WriteTimeout = 5000;
+                    string header = ReadHeader(stream);
+                    if (header == null) return;
+                    string[] lines = header.Split(new string[] {"\r\n"}, StringSplitOptions.None);
+                    string[] request = lines[0].Split(' ');
+                    bool head = request.Length > 0 && request[0] == "HEAD";
+                    if (request.Length != 3 || (request[2] != "HTTP/1.1" && request[2] != "HTTP/1.0")) {
+                        Error(stream, 400, head); return;
+                    }
+                    if (request[0] != "GET" && !head) { Error(stream, 405, false); return; }
+                    string host = null;
+                    bool contentLengthSeen = false;
+                    for (int i = 1; i < lines.Length; i++) {
+                        int colon = lines[i].IndexOf(':');
+                        if (colon < 1 || lines[i][0] == ' ' || lines[i][0] == '\t') {
+                            Error(stream, 400, head); return;
+                        }
+                        string name = lines[i].Substring(0, colon);
+                        foreach (char ch in name) {
+                            if (ch <= 32 || ch >= 127 || "()<>@,;:\\\"/[]?={}".IndexOf(ch) >= 0) {
+                                Error(stream, 400, head); return;
+                            }
+                        }
+                        string value = lines[i].Substring(colon + 1).Trim();
+                        if (name.Equals("Host", StringComparison.OrdinalIgnoreCase)) {
+                            if (host != null) { Error(stream, 400, head); return; }
+                            host = value;
+                        }
+                        if (name.Equals("Transfer-Encoding", StringComparison.OrdinalIgnoreCase)) {
+                            Error(stream, 400, head); return;
+                        }
+                        if (name.Equals("Content-Length", StringComparison.OrdinalIgnoreCase)) {
+                            if (contentLengthSeen || value != "0") { Error(stream, 400, head); return; }
+                            contentLengthSeen = true;
+                        }
+                    }
+                    if (host == null || !LocalHost(host)) { Error(stream, 403, head); return; }
+                    int refusal;
+                    string path = Resolve(request[1], out refusal);
+                    if (path == null) { Error(stream, refusal, head); return; }
+                    string type;
+                    if (!Types.TryGetValue(Path.GetExtension(path), out type)) type = "application/octet-stream";
+                    using (FileStream file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read)) {
+                        Headers(stream, 200, type, file.Length);
+                        if (head) return;
+                        byte[] buffer = new byte[65536];
+                        Stopwatch clock = Stopwatch.StartNew();
+                        int count;
+                        while ((count = file.Read(buffer, 0, buffer.Length)) > 0) {
+                            int remaining = TransferMilliseconds - (int)clock.ElapsedMilliseconds;
+                            if (remaining <= 0) return;
+                            stream.WriteTimeout = Math.Min(5000, remaining);
+                            stream.Write(buffer, 0, count);
+                        }
+                    }
+                }
+            } catch (IOException) { }
+              catch (SocketException) { }
+              catch (ObjectDisposedException) { }
+              catch (UnauthorizedAccessException) { }
+            finally {
+                client.Close();
+                lock (clientGate) { clients.Remove(client); }
+                slots.Release();
+            }
+        }
+        private static void Headers(NetworkStream stream, int status, string type, long length) {
+            string text = "HTTP/1.1 " + status.ToString(CultureInfo.InvariantCulture) + " " + Reason(status) +
+                "\r\nContent-Type: " + type +
+                "\r\nContent-Length: " + length.ToString(CultureInfo.InvariantCulture) +
+                "\r\nConnection: close\r\nCache-Control: no-store" +
+                "\r\nCross-Origin-Opener-Policy: same-origin" +
+                "\r\nCross-Origin-Embedder-Policy: require-corp" +
+                "\r\nCross-Origin-Resource-Policy: same-origin" +
+                (status == 405 ? "\r\nAllow: GET, HEAD" : "") + "\r\n\r\n";
+            byte[] bytes = Encoding.ASCII.GetBytes(text);
+            stream.Write(bytes, 0, bytes.Length);
+        }
+        private static string Reason(int status) {
+            switch (status) {
+                case 200: return "OK";
+                case 400: return "Bad Request";
+                case 403: return "Forbidden";
+                case 404: return "Not Found";
+                case 405: return "Method Not Allowed";
+                case 408: return "Request Timeout";
+                case 431: return "Request Header Fields Too Large";
+                default: return "Service Unavailable";
+            }
+        }
+        private static void Error(NetworkStream stream, int status, bool head) {
+            byte[] body = Encoding.UTF8.GetBytes(Reason(status) + "\n");
+            Headers(stream, status, "text/plain; charset=utf-8", body.Length);
+            if (!head) stream.Write(body, 0, body.Length);
+        }
+        public void Stop() {
+            running = false;
+            foreach (TcpListener listener in listeners) listener.Stop();
+            lock (clientGate) {
+                foreach (TcpClient client in clients) client.Close();
+            }
+            foreach (Thread thread in acceptors) thread.Join(1000);
+        }
     }
-} finally { $listener.Stop(); $listener.Close() }
+}
+'@
+Add-Type -TypeDefinition $serverSource -Language CSharp -ReferencedAssemblies @('System.dll', 'System.Core.dll')
+$url = "http://localhost:$Port/"
+$server = [CyberSandPreview.LoopbackServer]::new($root, $Port, [string[]]@($sealed.Keys))
+try { $server.Start() }
+catch {
+    $reason = $_.Exception.GetBaseException().Message
+    throw "Cannot bind the loopback preview at $url. Close another preview on this port, or check local socket restrictions. No administrator token or URLACL change is required. Changing hostname or port changes the browser storage origin. $reason"
+}
+Write-Host "CyberSand Web preview: $url / $($identity.profile) / $($identity.source_commit)"
+Write-Host 'This preview listens only on this computer. Leave this window open; press Ctrl+C to stop.'
+try {
+    if (-not $NoOpen) { Start-Process $url }
+    while ($server.IsRunning) { Start-Sleep -Milliseconds 200 }
+    if ($server.Failure) { throw "Loopback listener stopped: $($server.Failure)" }
+} finally { $server.Stop() }

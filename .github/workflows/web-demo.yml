@@ -44,13 +44,13 @@ jobs:
       GIT_LFS_SKIP_SMUDGE: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Verify both portable preview profiles without a Godot export
+      - name: Verify both portable previews as actual standard Windows users
         run: |
           python tools/ci/check_ci_provider_policy.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $result = 0
           foreach ($profile in @('compat','threaded')) {
-            python tools/web/test_windows_preview.py --synthetic-fixture --profile $profile --output "evidence/windows-preview-contracts-$profile.json"
+            powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/web/test_windows_standard_user.ps1 -SyntheticFixture -Profile $profile -Output "evidence/windows-preview-contracts-$profile.json"
             if ($LASTEXITCODE -ne 0) { $result = $LASTEXITCODE }
           }
           exit $result
@@ -113,7 +113,7 @@ jobs:
         run: |
           source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
           "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE"
-      - name: Verify original native checkpoint archive contracts
+      - name: Verify native browser, diagnostic and input contracts
         if: matrix.profile == 'compat'
         shell: bash
         run: |
@@ -129,6 +129,7 @@ jobs:
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_coordinates.gd 2>&1 | tee build/qualification/web-observer-coordinates.log || web_contract_status=1
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observer_collection.gd 2>&1 | tee build/qualification/web-observer-collection.log || web_contract_status=1
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_performance_profile.gd 2>&1 | tee build/qualification/web-performance-profile.log || web_contract_status=1
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_option_navigation.gd 2>&1 | tee build/qualification/web-option-navigation.log || web_contract_status=1
           exit "$web_contract_status"
       - name: Package portable evaluator
         env:
@@ -164,6 +165,7 @@ jobs:
             build/qualification/web-observer-coordinates.log
             build/qualification/web-observer-collection.log
             build/qualification/web-performance-profile.log
+            build/qualification/web-option-navigation.log
           retention-days: 90
           if-no-files-found: warn
 
@@ -265,15 +267,15 @@ jobs:
           node --test tools/web/test_browser_shell.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/web/test_browser_shell_dom.mjs --browser firefox --headed true --output evidence/browser-shell-dom
-      - name: Execute actual extracted Windows Firefox evaluator
+      - name: Execute extracted Windows Firefox through its bundled preview
         env:
           WEB_PROFILE: ${{ matrix.profile }}
         run: |
           python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/web/test_windows_preview.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --output "evidence/windows-preview-$env:WEB_PROFILE.json"
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/web/test_windows_standard_user.ps1 -Directory "extracted/CyberSand-Web-$env:WEB_PROFILE" -Output "evidence/windows-preview-$env:WEB_PROFILE.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --output "evidence/firefox-$env:WEB_PROFILE" --timeout-seconds 600 --headed
+          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --output "evidence/firefox-$env:WEB_PROFILE" --timeout-seconds 600 --headed --windows-preview
       - name: Verify browser storage ownership and atomic publication
         env:
           WEB_PROFILE: ${{ matrix.profile }}
