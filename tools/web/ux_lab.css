@@ -1,0 +1,69 @@
+/* Only ?web_ux=1 mounts these elements. Geometry changes are event driven. */
+html[data-cybersand-ux="1"] { --cybersand-ux-top-inset: 48px; }
+#cybersand-ux-viewport { position: fixed; inset: 48px 0 0; margin: 0; padding: 0; border: 0; min-width: 0; min-height: 0; overflow: hidden; background: #07141c; isolation: isolate; }
+#cybersand-ux-viewport:focus-within::after { content: ""; position: fixed; inset: inherit; z-index: 2; box-sizing: border-box; border: 3px solid #9bebe7; box-shadow: inset 0 0 0 1px #07141c; pointer-events: none; }
+#cybersand-ux-lab { color: #e9f0f4; font: 13px/1.5 system-ui, sans-serif; color-scheme: dark; text-align: left; }
+#cybersand-ux-lab *, #cybersand-ux-lab *::before, #cybersand-ux-lab *::after { box-sizing: border-box; }
+#cybersand-ux-bar { position: fixed; z-index: 110; inset: 0 0 auto; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 6px 14px; background: #111d25; border-bottom: 1px solid #36515c; }
+.cybersand-ux-brand { display: flex; gap: 9px; align-items: center; white-space: nowrap; }
+.cybersand-ux-brand strong { font-size: 16px; letter-spacing: -.3px; }
+.cybersand-ux-brand strong span { font-weight: 400; color: #a9c9d3; }
+.cybersand-ux-tag { font-size: 10px; font-weight: 650; letter-spacing: .5px; padding: 1px 5px; background: #28424d; color: #a9ebec; border-radius: 3px; }
+.cybersand-ux-badge { color: #b8ccd3; font-size: 12px; white-space: nowrap; }
+#cybersand-ux-bar nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+#cybersand-ux-lab button, #cybersand-ux-lab select, #cybersand-ux-lab input, #cybersand-ux-lab textarea { font: inherit; color: #eff7fa; background: #223742; border: 1px solid #58717c; border-radius: 4px; padding: 6px 10px; min-height: 34px; }
+#cybersand-ux-lab button { cursor: pointer; }
+#cybersand-ux-lab button:hover:not(:disabled) { background: #30505c; }
+#cybersand-ux-lab button:disabled { cursor: default; opacity: .65; }
+#cybersand-ux-lab :focus-visible { outline: 3px solid #9bebe7; outline-offset: 2px; }
+#cybersand-ux-open { border-color: #6fc5ce !important; color: #c8f5f3 !important; }
+#cybersand-ux-panel { position: fixed; z-index: 111; top: 58px; right: 12px; width: min(352px, calc(100vw - 24px)); max-height: calc(100dvh - 116px); overflow: auto; overscroll-behavior: contain; padding: 16px; border: 1px solid #527a88; border-radius: 8px; box-shadow: 0 8px 40px #0009; background: #111e27; }
+#cybersand-ux-panel[hidden] { display: none; }
+#cybersand-ux-lab [role="tabpanel"][hidden], #cybersand-ux-backdrop[hidden] { display: none; }
+#cybersand-ux-backdrop { position: fixed; z-index: 109; inset: 48px 0 0; background: #020b13b3; }
+#cybersand-ux-lab[data-layout="docked"] #cybersand-ux-panel { bottom: 12px; box-shadow: none; }
+.cybersand-ux-panel-heading { position: sticky; z-index: 2; top: -16px; margin: -16px -16px 12px; padding: 12px 16px 10px; background: #111e27; border-bottom: 1px solid #36515c; }
+.cybersand-ux-panel-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#cybersand-ux-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+#cybersand-ux-tabs button { min-width: 0; padding-inline: 3px; font-size: 12px; }
+#cybersand-ux-tabs [aria-selected="true"] { border-color: #a3e9e1; background: #294c57; color: #e5fffa; }
+#cybersand-ux-storage { border-color: transparent !important; background: transparent !important; padding: 3px 6px !important; }
+#cybersand-ux-panel h1 { margin: 0; font-size: 20px; font-weight: 600; }
+#cybersand-ux-panel h2 { margin: 18px 0 6px; font-size: 15px; color: #a9e2e6; }
+#cybersand-ux-panel h3 { font-size: 14px; }
+#cybersand-ux-panel p { margin: 6px 0 10px; }
+#cybersand-ux-panel select, #cybersand-ux-panel textarea { max-width: 100%; }
+#cybersand-ux-share-link { width: 100%; max-width: 100%; }
+#cybersand-ux-panel details { border-top: 1px solid #324752; padding-top: 10px; margin-top: 14px; }
+#cybersand-ux-panel summary { cursor: pointer; color: #c0dde3; }
+#cybersand-ux-panel dt { color: #caecee; margin-top: 9px; font-weight: 600; }
+#cybersand-ux-panel dd { margin: 3px 0 9px; color: #b5c7d0; }
+#cybersand-ux-panel label { display: block; }
+#cybersand-ux-panel code, #cybersand-ux-source { overflow-wrap: anywhere; }
+.cybersand-ux-muted { color: #b1c4cc; }
+#cybersand-ux-notice:empty { display: none; }
+#cybersand-ux-notice, #cybersand-ux-load-error { position: fixed; z-index: 120; left: 12px; bottom: 12px; max-width: min(560px, calc(100vw - 24px)); margin: 0; padding: 10px 14px; background: #33291d; border: 1px solid #ac926a; color: #f7e4b4; border-radius: 5px; font: 13px/1.5 system-ui, sans-serif; }
+html[data-cybersand-ux-view="focus"] #cybersand-ux-storage,
+html[data-cybersand-ux-view="exhibition"] #cybersand-ux-storage,
+html[data-cybersand-ux-view="exhibition"] #cybersand-ux-profile { display: none; }
+@media (max-width: 700px) {
+  #cybersand-ux-bar { flex-wrap: wrap; gap: 3px 6px; padding-inline: 8px; }
+  #cybersand-ux-bar nav { order: 1; }
+  #cybersand-ux-profile { order: 2; flex: 1; }
+  #cybersand-ux-storage { order: 3; min-height: 25px; }
+}
+@media (max-width: 480px) {
+  .cybersand-ux-brand strong { font-size: 13px; }
+  .cybersand-ux-brand strong span, .cybersand-ux-tag { display: none; }
+  #cybersand-ux-bar nav { gap: 4px; }
+  #cybersand-ux-bar nav button { padding-inline: 6px; font-size: 12px; }
+}
+@media (pointer: coarse) {
+  html[data-cybersand-ux="1"] { --cybersand-ux-top-inset: 56px; }
+  #cybersand-ux-bar { min-height: 56px; }
+  #cybersand-ux-panel { top: 64px; }
+  #cybersand-ux-lab button, #cybersand-ux-lab select, #cybersand-ux-lab input, #cybersand-ux-lab summary { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { #cybersand-ux-lab * { scroll-behavior: auto; } }
+@media (forced-colors: active) { #cybersand-ux-bar, #cybersand-ux-panel, #cybersand-ux-notice { border: 1px solid CanvasText; } }
+@media (forced-colors: active) { #cybersand-ux-viewport:focus-within::after { border-color: Highlight; box-shadow: inset 0 0 0 1px Canvas; forced-color-adjust: none; } }

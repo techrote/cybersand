@@ -10,6 +10,13 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+**WEB-UX-EXPERIMENTS-001 — browser-native laboratory, Draft/HOLD:** the
+[current experiment guide](systems/web-ux-experiments.md) covers opt-in launch,
+pixel presentation, focus/touch, explicit file transport, save acknowledgement
+and identity-safe offline/share limits. WEB-RENAISSANCE-002 owns selective
+adoption; cloud fixtures, exported-application qualification and physical
+acceptance remain separate. Dated evidence stays in the linked research record.
+
 **WEB-RENAISSANCE-002 — browser convergence, Draft/HOLD:** the
 [successor handover](../WEB-RENAISSANCE-002-HANDOVER.md) distinguishes predecessor
 runtime evidence, the final application's 28/28 hosted jobs and the outstanding

@@ -103,7 +103,8 @@ def main() -> int:
     parser.add_argument('--headed',action='store_true')
     parser.add_argument('--windows-preview',action='store_true',help='Run the actual bundled PowerShell preview for browser integration on Windows')
     parser.add_argument('--observe-only',action='store_true',help='Diagnostic launcher observation; never a complete pass')
-    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','engine-capture','wave-visual','envelopes','goblin','launcher-features','browser-shell','performance'),default='workbench')
+    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','engine-capture','wave-visual','envelopes','goblin','launcher-features','browser-shell','browser-ux','ux-file-families','resident-offline','performance'),default='workbench')
+    parser.add_argument('--ux-lab',action='store_true',help='Opt in to the source-bound browser UX laboratory; preserve ordinary scenario gates')
     parser.add_argument('--engine-filesystem-probe',action='store_true',help='Run the pinned engine IDBFS scratch regression without an application main or renderer')
     parser.add_argument('--residency-probe',action='store_true')
     parser.add_argument('--memory-probe',action='store_true')
@@ -159,6 +160,7 @@ def main() -> int:
                        '--browser',args.browser,'--timeout-ms',str(args.timeout_seconds*1000),'--scenario',args.scenario]
             if args.executable: command += ['--executable',str(args.executable.resolve())]
             if args.headed: command += ['--headed','true']
+            if args.ux_lab or args.scenario in ('browser-ux','ux-file-families','resident-offline'): command += ['--ux-lab','true']
             if args.observe_only: command += ['--observe-only','true']
             if args.residency_probe: command += ['--residency-probe','true']
             if args.memory_probe: command += ['--memory-probe','true']

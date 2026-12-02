@@ -12,6 +12,9 @@ import {runPersistenceAdversarialScenarios} from './persistence_adversarial_scen
 import {runPersistentBackupScenarios} from './persistent_backup_scenarios.mjs';
 import {runLauncherFeatureScenarios} from './launcher_feature_scenarios.mjs';
 import {runBrowserShellScenario} from './browser_shell_scenario.mjs';
+import {runBrowserUXScenario} from './ux_app_scenario.mjs';
+import {runUXFileFamilyScenarios} from './ux_file_family_scenarios.mjs';
+import {runResidentOfflineScenario,isExpectedResidentOfflineConsole} from './resident_offline_scenario.mjs';
 import {collectReferencePerformance,runPerformanceScenario} from './performance_scenarios.mjs';
 
 const args = new Map();
@@ -22,6 +25,7 @@ const url = new URL(args.get('--url'));
 const timeout = Number(args.get('--timeout-ms') || 300000);
 const observeOnly = args.get('--observe-only') === 'true';
 const scenario = args.get('--scenario') || 'workbench';
+const uxLab = args.get('--ux-lab') === 'true' || ['browser-ux','ux-file-families','resident-offline'].includes(scenario);
 const withoutIsolation = args.get('--without-isolation') === 'true';
 const expectIsolationRefusal = args.get('--expect-isolation-refusal') === 'true';
 const skipCoreInteraction = args.get('--skip-core-interaction') === 'true';
@@ -32,12 +36,16 @@ const report = {schema:'cybersand-browser-qualification-v1',status:'running',bro
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
   qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='browser-shell'?'ordinary-browser-controls-focus-fullscreen-files':scenario==='performance'?'isolated-native-reference-and-ordinary-pacing-comparison':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='wave-visual'?'ordinary-wave-same-state-camera-visual-discrimination':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],browser_process_events:[],request_failures:[],screenshots:[],build_info:null};
+if(scenario==='ux-file-families')report.qualification_scope='ordinary-staged-file-families-native-application';
+if(scenario==='resident-offline')report.qualification_scope='ordinary-resident-native-session-browser-offline-continuity';
 report.native_probe_requested=nativeProbeRequested;
+report.ux_lab_requested=uxLab;
+if (uxLab) report.qualification_scope += '; opt-in browser UX laboratory';
 report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','ux_app_scenario.mjs','ux_file_family_scenarios.mjs','resident_offline_scenario.mjs','performance_scenarios.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -216,9 +224,9 @@ try {
     // already-crashed page so the existing failure path records it promptly.
     if(event==='crash')page.close().catch(()=>{});
   }});
-  page.on('console',message=>{report.console.push({type:message.type(),text:message.text(),phase,elapsed_ms:performance.now()-started});if(message.type()==='error')save();});
+  page.on('console',message=>{report.console.push({type:message.type(),text:message.text(),location:message.location(),phase,elapsed_ms:performance.now()-started});if(message.type()==='error')save();});
   page.on('pageerror',error=>{report.page_errors.push({text:error.stack||String(error),elapsed_ms:performance.now()-started});save();});
-  page.on('requestfailed',request=>report.request_failures.push({url:request.url(),failure:request.failure()}));
+  page.on('requestfailed',request=>report.request_failures.push({url:request.url(),failure:request.failure(),method:request.method(),resource_type:request.resourceType(),phase,elapsed_ms:performance.now()-started}));
   await context.addInitScript(()=>{
     window.__cybersandBrowser={raf:[],workers_created:0,workers_active:0,worker_errors:[],worker_create_events:[],memory_samples:[]};
     const OriginalWorker=window.Worker;
@@ -245,6 +253,7 @@ try {
     },true);
   });
   url.searchParams.set('web_test','1');
+  if(uxLab)url.searchParams.set('web_ux','1');
   if(scenario==='performance')url.searchParams.set('web_performance_test','1');
   if(scenario==='goblin')url.pathname=new URL('goblin.html',url).pathname;
   if(nativeProbeRequested)url.searchParams.set('web_native_test','1');
@@ -359,7 +368,10 @@ try {
     await runPersistenceAdversarialScenarios({page,context,url,report,output,deadline,
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
-    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&item.expected_refusal!==true);
+    const isTeardown=item=>browserName==='firefox'&&item.phase==='intentional-reload'&&
+      item.text==='[JavaScript Error: "InvalidStateError: Navigated away from page"]';
+    report.navigation_teardown_messages=report.console.filter(isTeardown);
+    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&item.expected_refusal!==true&&!isTeardown(item));
     check('no-engine-browser-console-errors',errors.length===0,{errors});
     report.status='passed';
   }
@@ -574,6 +586,12 @@ try {
     }
     if(scenario==='browser-shell')await runBrowserShellScenario({page,report,output,deadline,
       clickControl,setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    if(scenario==='browser-ux')await runBrowserUXScenario({page,report,output,deadline,
+      clickControl,setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    if(scenario==='ux-file-families')await runUXFileFamilyScenarios({page,report,output,deadline,
+      clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    if(scenario==='resident-offline')await runResidentOfflineScenario({page,report,output,deadline,
+      clickControl,setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='performance')await runPerformanceScenario({page,report,output,deadline,
       clickControl,setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='tools')await runModernFeatureScenarios({page,report,output,deadline,
@@ -605,6 +623,10 @@ try {
     phase='warm-launcher';
     const reloadedIdentity=await page.evaluate(()=>fetch('build-info.json').then(response=>response.json()));
     check('warm-reload-source-identity-retained',JSON.stringify(reloadedIdentity)===JSON.stringify(report.build_info));
+    if(uxLab)check('ux-launcher-guidance-restored-after-reload',await page.evaluate(()=>
+      window.cybersand.scene==='res://feature_launcher.tscn'&&
+      document.getElementById('cybersand-ux-launch-heading')?.textContent==='Choose a feature'&&
+      /Choose a specimen, or open Development workbench/.test(document.getElementById('cybersand-ux-launch-detail')?.textContent)));
     check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
     // Firefox reports old-document callbacks rejected by deliberate navigation.
     // Preserve those messages with their phase; only this exact teardown text
@@ -612,7 +634,11 @@ try {
     const isTeardown=item=>browserName==='firefox'&&item.phase==='intentional-reload'&&
       item.text==='[JavaScript Error: "InvalidStateError: Navigated away from page"]';
     report.navigation_teardown_messages=report.console.filter(isTeardown);
-    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&!isTeardown(item));
+    // Only the deliberate unique offline HTTP control may produce the exact
+    // recorded transport error. Preserve it and reject all unrelated errors.
+    const isOfflineControl=item=>scenario==='resident-offline'&&isExpectedResidentOfflineConsole(item,report);
+    report.resident_offline_transport_messages=report.console.filter(isOfflineControl);
+    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&!isTeardown(item)&&!isOfflineControl(item));
     check('no-engine-browser-console-errors',errors.length===0,{errors});
     report.status='passed';
   }

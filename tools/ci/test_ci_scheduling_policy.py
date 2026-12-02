@@ -1,5 +1,8 @@
 import copy
+import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 import re
@@ -9,6 +12,45 @@ from check_ci_scheduling_policy import check, inventory, matrix_cardinality, rou
 
 
 class SchedulingPolicyTests(unittest.TestCase):
+    def test_empty_discovery_fails_cli_instead_of_qualifying_wrong_checkout(self):
+        checker = Path(__file__).with_name('check_ci_scheduling_policy.py')
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            empty_checkout = folder / 'empty checkout'
+            empty_checkout.mkdir()
+            empty_workflows = folder / 'empty workflows'
+            (empty_workflows / '.github/workflows').mkdir(parents=True)
+            for root in (folder / 'missing checkout', empty_checkout, empty_workflows):
+                with self.subTest(root=root.name):
+                    output = folder / (root.name + '.json')
+                    result = subprocess.run(
+                        [sys.executable, str(checker), '--root', str(root), '--output', str(output)],
+                        capture_output=True, text=True, timeout=30, check=False)
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    report = json.loads(output.read_text(encoding='utf-8'))
+                    self.assertEqual(report['status'], 'failed')
+                    self.assertEqual(report['workflow_count'], 0)
+                    self.assertIn('no Actions workflows discovered', '\n'.join(report['errors']))
+
+    def test_isolated_workflow_passes_cli(self):
+        checker = Path(__file__).with_name('check_ci_scheduling_policy.py')
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / '.github/workflows'
+            folder.mkdir(parents=True)
+            (folder / 'sample.yaml').write_text(
+                'name: Isolated sample\non: push\njobs:\n  test:\n'
+                '    runs-on: ubuntu-24.04\n    steps:\n      - run: echo okay\n',
+                encoding='utf-8')
+            result = subprocess.run(
+                [sys.executable, str(checker), '--root', str(root)],
+                capture_output=True, text=True, timeout=30, check=False)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report['status'], 'passed')
+            self.assertEqual(report['workflow_count'], 1)
+            self.assertEqual(report['errors'], [])
+
     def test_every_workflow_is_inventoried_and_valid(self):
         root = Path(__file__).resolve().parents[2]
         report = inventory(root)

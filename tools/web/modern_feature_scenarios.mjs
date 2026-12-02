@@ -70,7 +70,7 @@ function largestPoseDisplacement(before,after,identity) {
  * The host harness owns browser/process custody, source seals and console gates.
  */
 export async function runModernFeatureScenarios({page,report,output,deadline,
-  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase,materialOnly=false}) {
+  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase,materialOnly=false,importFile=null}) {
   const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit = maximum => ({timeout:Math.min(deadline(),maximum)});
   const current = () => page.evaluate(()=>window.cybersand);
@@ -158,6 +158,8 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   }
 
   async function importFrom(pattern,path) {
+    // Optional qualification transport; ordinary feature routes keep their chooser.
+    if (importFile) return importFile(pattern,path);
     const pending=page.waitForEvent('filechooser',limit(30000));
     await clickControl(pattern);
     const chooser=await pending;

@@ -140,6 +140,20 @@ HEAD retain exact lengths, MIME, isolation and no-store headers; unsupported
 methods and paths outside the sealed payload refuse. A busy port is reported;
 the preview never silently changes the origin of persistent storage.
 
+## Opt-in browser UX laboratory
+
+[WEB-UX-EXPERIMENTS-001](../systems/web-ux-experiments.md) adds an experimental
+`?web_ux=1` presentation shell over the WEB-RENAISSANCE-002 integration source.
+Only that opt-in bootstrap uses a fixed 1280 × 800 backing surface with fit /
+integer presentation; ordinary launch keeps the adaptive sizing described
+above. The LAB adds explicit staged-file confirmation, read-only recovery
+advice and bounded touch/share experiments while preserving existing import,
+native identity and atomic storage ownership. It installs no service worker
+and refuses an unverified controlling worker before LAB engine startup.
+The guide owns controls and qualification boundaries; the linked research
+record owns dated evidence. Draft/HOLD and selective adoption remain with
+WEB-RENAISSANCE-002.
+
 ## Shared application and explicit browser capabilities
 
 | Capability | Browser disposition | Contract |

@@ -1,0 +1,570 @@
+name: Web UX experiments cloud qualification
+
+# Branch-only laboratory. This workflow never changes PR readiness or merges.
+# Ordinary code pushes run contracts; [web-ux-qualify] requests exact application
+# builds and browser routes. [web-ux-backup-qualify] requests fresh builds and
+# only the four checkpoint-backup cells; a full marker takes precedence.
+# Native semantics remain owned by Web Renaissance. A scoped green run never
+# reclassifies an earlier failure in an unexecuted route.
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/web-ux-experiments-001]
+    paths:
+      - .github/workflows/web-ux-experiments.yml
+      - tools/web/**
+      - tools/build_web.py
+      - tools/package_web.py
+      - tools/serve_web.py
+      - tools/web_browser_smoke.py
+      - tools/requirements-build.txt
+      - third_party/web-toolchain.lock.json
+      - godot/scripts/web_platform.gd
+      - godot/scripts/art_batch_panel.gd
+
+permissions:
+  contents: read
+
+# Keep an explicitly requested campaign intact if a later documentation or
+# harness checkpoint is pushed while it runs. Evidence stays source/attempt bound.
+concurrency:
+  group: web-ux-${{ github.event_name }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  contracts:
+    if: github.ref == 'refs/heads/research/web-ux-experiments-001'
+    name: Contracts and DOM (${{ matrix.browser }}, Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [chromium, firefox]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      UX_BROWSER: ${{ matrix.browser }}
+      UX_NATIVE_SCOPE: ${{ (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-ux-qualify]')) && 'full' || contains(github.event.head_commit.message, '[web-ux-backup-qualify]') && 'persistent-backup-only' || 'contracts-only' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out exact laboratory source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Retain contract source identity before execution
+        run: |
+          mkdir -p evidence/source
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          paths = [*Path('tools/web').glob('ux_*.mjs'), *Path('tools/web').glob('ux_*.css'),
+                   *Path('tools/web').glob('test_ux*.mjs'),
+                   Path('tools/web/browser_shell.py'), Path('tools/web/audit_static_deployment.py'),
+                   Path('tools/web/resident_offline_scenario.mjs'),
+                   Path('tools/web/test_resident_offline.mjs'), Path('tools/web/test_resident_offline_browser.mjs'),
+                   Path('godot/scripts/web_platform.gd'), Path('godot/scripts/web_persistent_storage.gd'),
+                   Path('.github/workflows/web-ux-experiments.yml')]
+          receipt = {'schema': 'cybersand-web-ux-contract-source-v1',
+                     'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+                     'source_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+                     'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                     'browser': os.environ['UX_BROWSER'],
+                     'requested_native_scope': os.environ['UX_NATIVE_SCOPE'],
+                     'scope': 'Pure contracts and real-browser fixtures; no Godot/WASM or owner-device acceptance.',
+                     'inputs': {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(paths)}}
+          Path('evidence/source/receipt.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
+          PY
+          cp tools/web/ux_*.mjs tools/web/ux_*.css tools/web/test_ux*.mjs evidence/source/
+          cp tools/web/resident_offline_scenario.mjs tools/web/test_resident_offline*.mjs evidence/source/
+      - name: Prepare pinned Node runtime
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare one pinned browser on this runner
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps "$UX_BROWSER"
+      - name: Verify provider policy and all Web Python contracts
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py | tee evidence/ci-provider-policy.json
+          python3 -m unittest discover -s tools/web -p 'test_*.py' -v 2>&1 | tee evidence/python-contracts.log
+      - name: Verify explicit presentation and transport unit contracts
+        run: |
+          node --test tools/web/test_ux_lab.mjs tools/web/test_ux_display_input.mjs tools/web/test_ux_files.mjs tools/web/test_ux_offline_share.mjs tools/web/test_resident_offline.mjs 2>&1 | tee evidence/javascript-contracts.log
+      - name: Exercise generated laboratory shell and launch refusal
+        run: node tools/web/test_ux_lab_dom.mjs --browser "$UX_BROWSER" --output evidence/ux-shell
+      - name: Exercise display, focus, pointer and bounded touch
+        run: node tools/web/test_ux_display_input_dom.mjs --browser "$UX_BROWSER" --output evidence/ux-display-input
+      - name: Exercise accessible browser controls and clipped-canvas focus
+        run: node tools/web/test_ux_accessibility_dom.mjs --browser "$UX_BROWSER" --output evidence/ux-accessibility
+      - name: Exercise file transport, storage observations and recovery
+        run: node tools/web/test_ux_files_browser.mjs --browser "$UX_BROWSER" --output evidence/ux-files
+      - name: Exercise presentation sharing and real cache-controller refusal
+        run: node tools/web/test_ux_offline_share_dom.mjs --browser "$UX_BROWSER" --output evidence/ux-offline-share
+      - name: Exercise bounded resident-session HTTP controls in a labelled browser fixture
+        run: node tools/web/test_resident_offline_browser.mjs --browser "$UX_BROWSER" --output evidence/resident-offline-helper
+      - name: Retain original contract outcomes and exact harness sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-contracts-${{ matrix.browser }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          if-no-files-found: error
+
+  build:
+    needs: contracts
+    if: >-
+      github.ref == 'refs/heads/research/web-ux-experiments-001' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' &&
+        (contains(github.event.head_commit.message, '[web-ux-qualify]') ||
+         contains(github.event.head_commit.message, '[web-ux-backup-qualify]'))))
+    name: Build and seal (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      SCONS_JOBS: '2'
+      WEB_PROFILE: ${{ matrix.profile }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out exact application source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Restore existing pinned compiler and templates cache
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/cybersand-web-toolchain
+          key: cybersand-web-v3-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
+      - name: Prepare and verify the pinned build dependencies
+        run: |
+          mkdir -p build/web-ux-evidence
+          python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain" 2>&1 | tee build/web-ux-evidence/toolchain.log
+          python3 -m venv "$RUNNER_TEMP/web-python"
+          "$RUNNER_TEMP/web-python/bin/pip" install --require-hashes -r tools/requirements-build.txt
+      - name: Materialize exact editor and Web extension inputs
+        run: |
+          python3 tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" \
+            --output "$RUNNER_TEMP/web-lfs" --allowance-seconds 1200 \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/godot-rapier2d/bin/godot_rapier.wasm \
+            --include godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm
+      - name: Compile and export the exact application with opt-in UX assets
+        run: |
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE" 2>&1 | tee build/web-ux-evidence/build.log
+      - name: Verify native checkpoint, shared focus and original Art storage contracts
+        if: matrix.profile == 'compat'
+        run: |
+          check_godot_log() {
+            python3 - "$1" <<'PY'
+          from pathlib import Path
+          import sys
+          path = Path(sys.argv[1])
+          if 'ERROR:' in path.read_text(encoding='utf-8', errors='replace'):
+              raise SystemExit(f'Godot reported an error in {path}; inspect the retained original log')
+          PY
+          }
+          # The Web build imports its disposable project; these contracts use
+          # the source project and need its own fresh class/resource inventory.
+          timeout 600 "$GODOT_BIN" --headless --editor --path godot --import 2>&1 | tee build/web-ux-evidence/source-import.log
+          check_godot_log build/web-ux-evidence/source-import.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_profile_archive.gd 2>&1 | tee build/web-ux-evidence/web-profile-archive.log
+          check_godot_log build/web-ux-evidence/web-profile-archive.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_focus_input.gd 2>&1 | tee build/web-ux-evidence/web-focus-input.log
+          check_godot_log build/web-ux-evidence/web-focus-input.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_synchronous_owner.gd 2>&1 | tee build/web-ux-evidence/web-synchronous-owner.log
+          check_godot_log build/web-ux-evidence/web-synchronous-owner.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_art_storage_integrity.gd 2>&1 | tee build/web-ux-evidence/art-storage-integrity.log
+          check_godot_log build/web-ux-evidence/art-storage-integrity.log
+      - name: Audit the closed payload and package the portable evaluator
+        run: |
+          if [ "$WEB_PROFILE" = threaded ]; then export_dir=build/web-threaded; else export_dir=build/web; fi
+          python3 tools/web/audit_static_deployment.py --directory "$export_dir" \
+            --output "build/web-ux-evidence/static-inventory-$WEB_PROFILE.json"
+          python3 tools/package_web.py --directory "$export_dir" \
+            --output "build/evaluators/CyberSand-Web-$WEB_PROFILE.zip"
+      - name: Retain complete source-matched evaluator and manifest
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
+          path: build/evaluators/*
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+      - name: Retain original build outcomes and dependency custody even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-build-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/web-ux-evidence
+            build/web-libs/*.build.json
+            ${{ runner.temp }}/web-lfs
+            ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
+          retention-days: 90
+          if-no-files-found: warn
+
+  chromium-linux:
+    needs: build
+    if: >-
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, '[web-ux-backup-qualify]') ||
+      contains(github.event.head_commit.message, '[web-ux-qualify]')
+    name: Application UX (Chromium Linux, ${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WEB_PROFILE: ${{ matrix.profile }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Chromium
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Extract exact evaluator and retain delivery identity
+        run: |
+          mkdir -p evidence/delivery
+          cp downloaded/*.manifest.json evidence/delivery/
+          python3 -m zipfile -e "downloaded/CyberSand-Web-$WEB_PROFILE.zip" extracted
+          python3 tools/web/audit_static_deployment.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
+            --output evidence/delivery/extracted-payload.json
+      - name: Exercise ordinary core and opt-in browser UX in the actual application
+        run: |
+          python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
+            --browser chromium --scenario browser-ux --ux-lab --skip-native-probe \
+            --output "evidence/browser-ux-chromium-$WEB_PROFILE" --timeout-seconds 1200 \
+            --observation-note 'Actual sealed application: ordinary core interaction plus opt-in browser UX. Private native qualification Worlds omitted explicitly; no owner-device acceptance.'
+      - name: Exercise plain-host compatibility or explicit threaded isolation refusal
+        run: |
+          if [ "$WEB_PROFILE" = threaded ]; then
+            python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
+              --browser chromium --ux-lab --without-isolation --expect-isolation-refusal \
+              --output "evidence/plain-host-chromium-$WEB_PROFILE" --timeout-seconds 120
+          else
+            python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
+              --browser chromium --scenario browser-ux --ux-lab --without-isolation --skip-native-probe \
+              --output "evidence/plain-host-chromium-$WEB_PROFILE" --timeout-seconds 1200
+          fi
+      - name: Retain original application results and exact served identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-chromium-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  firefox-windows:
+    needs: build
+    if: >-
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, '[web-ux-backup-qualify]') ||
+      contains(github.event.head_commit.message, '[web-ux-qualify]')
+    name: Application UX (Firefox Windows, ${{ matrix.profile }})
+    runs-on: windows-2022
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WEB_PROFILE: ${{ matrix.profile }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Extract exact evaluator and retain delivery identity
+        run: |
+          New-Item -ItemType Directory -Force evidence/delivery | Out-Null
+          Copy-Item downloaded/*.manifest.json evidence/delivery/
+          python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/web/audit_static_deployment.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --output evidence/delivery/extracted-payload.json
+      - name: Exercise actual extracted Windows preview, refusal and module MIME routes
+        run: python tools/web/test_windows_preview.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --output "evidence/windows-preview-$env:WEB_PROFILE.json"
+      - name: Exercise extracted preview under an owned standard Windows account
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/web/test_windows_standard_user.ps1 -Directory "extracted/CyberSand-Web-$env:WEB_PROFILE" -Output "evidence/windows-preview-standard-user-$env:WEB_PROFILE.json"
+      - name: Exercise ordinary core and opt-in UX in actual headed Firefox
+        run: |
+          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --windows-preview --scenario browser-ux --ux-lab --skip-native-probe --output "evidence/browser-ux-firefox-$env:WEB_PROFILE" --timeout-seconds 1200 --observation-note 'Actual sealed application on a hosted Windows runner: ordinary core interaction plus opt-in browser UX. Private native qualification Worlds omitted explicitly; no physical owner-device acceptance.'
+      - name: Exercise plain-host compatibility or explicit threaded isolation refusal
+        run: |
+          if ($env:WEB_PROFILE -eq 'threaded') {
+            python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --ux-lab --without-isolation --expect-isolation-refusal --output "evidence/plain-host-firefox-$env:WEB_PROFILE" --timeout-seconds 120
+          } else {
+            python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --scenario browser-ux --ux-lab --without-isolation --skip-native-probe --output "evidence/plain-host-firefox-$env:WEB_PROFILE" --timeout-seconds 1200
+          }
+      - name: Retain original Windows/browser reports and exact served identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-firefox-windows-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  recovery-chromium-linux:
+    needs: build
+    name: Recovery (Chromium, ${{ matrix.profile }}, ${{ matrix.scenario }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scenario: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[web-ux-backup-qualify]') && !contains(github.event.head_commit.message, '[web-ux-qualify]') && '["persistent-backup"]' || '["persistent-backup","persistence-adversarial"]') }}
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      UX_SCENARIO: ${{ matrix.scenario }}
+      WEB_PROFILE: ${{ matrix.profile }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Chromium
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Exercise the existing recovery route with the UX experiment enabled
+        run: |
+          mkdir -p evidence/delivery
+          cp downloaded/*.manifest.json evidence/delivery/
+          python3 -m zipfile -e "downloaded/CyberSand-Web-$WEB_PROFILE.zip" extracted
+          python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
+            --browser chromium --scenario "$UX_SCENARIO" --ux-lab --skip-native-probe \
+            --output "evidence/recovery-chromium-$WEB_PROFILE-$UX_SCENARIO" --timeout-seconds 1200 \
+            --observation-note 'Existing ordinary native-checkpoint recovery or two-tab route with web_ux=1. No skip-core-interaction; private native probes remain separately scoped.'
+      - name: Retain original recovery results, including partial failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-recovery-chromium-${{ matrix.profile }}-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  recovery-firefox-windows:
+    needs: build
+    name: Recovery (Firefox Windows, ${{ matrix.profile }}, ${{ matrix.scenario }})
+    runs-on: windows-2022
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scenario: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[web-ux-backup-qualify]') && !contains(github.event.head_commit.message, '[web-ux-qualify]') && '["persistent-backup"]' || '["persistent-backup","persistence-adversarial"]') }}
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      UX_SCENARIO: ${{ matrix.scenario }}
+      WEB_PROFILE: ${{ matrix.profile }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Exercise the existing recovery route with the UX experiment enabled
+        run: |
+          New-Item -ItemType Directory -Force evidence/delivery | Out-Null
+          Copy-Item downloaded/*.manifest.json evidence/delivery/
+          python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --windows-preview --scenario $env:UX_SCENARIO --ux-lab --skip-native-probe --output "evidence/recovery-firefox-$env:WEB_PROFILE-$env:UX_SCENARIO" --timeout-seconds 1200 --observation-note 'Existing ordinary native-checkpoint recovery or two-tab route with web_ux=1 on hosted Windows. No skip-core-interaction; no physical owner acceptance.'
+      - name: Retain original recovery results, including partial failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-recovery-firefox-windows-${{ matrix.profile }}-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  native-workflows-chromium-linux:
+    needs: build
+    if: >-
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, '[web-ux-backup-qualify]') ||
+      contains(github.event.head_commit.message, '[web-ux-qualify]')
+    name: Native workflow (Chromium, ${{ matrix.profile }}, ${{ matrix.scenario }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scenario: [ux-file-families, resident-offline]
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      UX_SCENARIO: ${{ matrix.scenario }}
+      WEB_PROFILE: ${{ matrix.profile }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Chromium
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Exercise the original native workflow with the UX experiment enabled
+        run: |
+          mkdir -p evidence/delivery
+          cp downloaded/*.manifest.json evidence/delivery/
+          python3 -m zipfile -e "downloaded/CyberSand-Web-$WEB_PROFILE.zip" extracted
+          python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" \
+            --browser chromium --scenario "$UX_SCENARIO" --ux-lab --skip-native-probe \
+            --output "evidence/native-workflow-chromium-$WEB_PROFILE-$UX_SCENARIO" --timeout-seconds 1800 \
+            --observation-note 'Original core interaction, selected native workflow and ordinary warm reload. Original native commands, validators and storage remain authoritative; no owner-device acceptance.'
+      - name: Retain original workflow downloads, reports and partial failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-native-workflow-chromium-${{ matrix.profile }}-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  native-workflows-firefox-windows:
+    needs: build
+    if: >-
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, '[web-ux-backup-qualify]') ||
+      contains(github.event.head_commit.message, '[web-ux-qualify]')
+    name: Native workflow (Firefox Windows, ${{ matrix.profile }}, ${{ matrix.scenario }})
+    runs-on: windows-2022
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scenario: [ux-file-families, resident-offline]
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      UX_SCENARIO: ${{ matrix.scenario }}
+      WEB_PROFILE: ${{ matrix.profile }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-ux-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Exercise the original native workflow with the UX experiment enabled
+        run: |
+          New-Item -ItemType Directory -Force evidence/delivery | Out-Null
+          Copy-Item downloaded/*.manifest.json evidence/delivery/
+          python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --windows-preview --scenario $env:UX_SCENARIO --ux-lab --skip-native-probe --output "evidence/native-workflow-firefox-$env:WEB_PROFILE-$env:UX_SCENARIO" --timeout-seconds 1800 --observation-note 'Original core interaction, selected native workflow and ordinary warm reload through the bundled preview on hosted Windows. Original native commands, validators and storage remain authoritative; no physical owner acceptance.'
+      - name: Retain original workflow downloads, reports and partial failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-ux-native-workflow-firefox-windows-${{ matrix.profile }}-${{ matrix.scenario }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error

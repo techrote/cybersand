@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Executable test selection and future gates; dated results and save format live in separate references
 canonical-for: [test-inventory, test-selection, future-validation-gates]
-last-reviewed: 2026-10-31
+last-reviewed: 2026-11-30
 related-documents: [local-build-and-validation.md, ../reference/validation-evidence.md, ../reference/level-saves-and-replay.md]
 ---
 
@@ -70,23 +70,26 @@ when an existing regression does not exercise the suspected path.
 
 ## CI execution sharding
 
-Linux hosted GDExtension validation may execute the current Godot suite as four
-isolated shards after a single verified runtime build. Sharding is an execution
-schedule only: automatic `test_*.gd` discovery, both explicit profile probes and
-scene startup remain in the suite, every non-import case must occur exactly once
-across the four shards, and every shard performs its own import preflight. A failed
-shard fails the aggregate Linux gate while the remaining shards continue to retain
-evidence.
+Linux hosted GDExtension validation uses the complete source-derived matrix from
+[godot_job_plan.py](../../tools/ci/godot_job_plan.py) after a single verified
+runtime build. Sharding is an execution schedule only: automatic `test_*.gd`
+discovery, both explicit profile probes and scene startup remain in the suite,
+every non-import case must occur exactly once across the planned shards, and
+every shard performs its own import preflight. A failed shard fails the aggregate
+Linux gate while the remaining shards continue to retain evidence.
 
 The deterministic planner records the complete assignment and per-case timings.
 Approximate weights are scheduling hints from dated CI evidence, not acceptance
 limits. The initial migration checkpoint executed the unsharded suite against the same
-source/runtime artifact and proved exact case coverage equivalence. The serial lane
-is retained as an explicit opt-in diagnostic, while ordinary PR validation uses the
-four isolated shards.
+source/runtime artifact and proved exact case coverage equivalence. That optional
+workflow lane is retired; ordinary admitted runs use mandatory source-bound
+coverage readers. The local unsharded runner remains available for diagnostics.
+See the [build guide](local-build-and-validation.md#linux-gdextension-ci-sharding)
+for plan generation and execution commands.
 
-Every discovered `test_*_render.gd` case requires a display and executes with the
-OpenGL compatibility renderer. Linux CI provides Xvfb and Mesa software rendering;
+Every discovered `test_*_render.gd` case and the explicitly registered graphical
+cases require a display and execute with the OpenGL compatibility renderer.
+Linux CI provides Xvfb and Mesa software rendering;
 logic cases and import retain `--headless`. An explicit skip, missing display or
 executable, timeout, nonzero exit, or engine/script error fails the applicable
 case. An exit code of zero alone cannot satisfy the gate. Pixel assertions are
@@ -100,12 +103,13 @@ skip/error details, completion state and aggregate status. The planner and runne
 regressions execute child processes to check failure, timeout, skip and
 continuation handling as well as exact discovery and assignment.
 
-The separate GitHub-hosted Windows lane runs import and every applicable headless
-case against the retained Windows DLL, after verifying the committed LFS bytes,
-provenance and complete current native-input set. It uses the same discovery,
-per-case timeouts and strict failure semantics, continues after individual case
-failures, and records graphical cases as explicitly outside its scope. Its
-`windows-execution.json` includes exact case coverage, tool/source/runtime
+The GitHub-hosted Windows lane consumes its same-attempt source-built native
+candidate, verifies source and binary identity, and runs import plus all applicable
+headless and registered graphical cases. The runner's separate retained-runtime
+mode still checks committed LFS bytes, provenance and the complete current
+native-input set; it is not the workflow's candidate-build route. Both modes use
+the same discovery, per-case watchdogs and strict failure semantics, and continue
+after individual case failures. `windows-execution.json` includes exact case coverage, tool/source/runtime
 identities, commands, log hashes and drift/completion checks. The
 [Windows execution procedure](local-build-and-validation.md#windows-retained-runtime-execution)
 owns the job bounds and artifact route. This actual execution gate and the

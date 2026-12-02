@@ -165,9 +165,16 @@ def qualify_streaming(directory: Path, url: str, port: int, checks: list[dict]) 
     checks.append({'name':'actual-powershell-idle-connection-does-not-block-files','ok':True})
     oversized = ('GET / HTTP/1.1\r\n'+host+'X-Owned-Header: '+'a'*17000+'\r\n\r\n').encode('ascii')
     status,headers,body = raw_http(port,oversized)
-    if status != 431:
-        raise RuntimeError('Oversized request headers were not bounded')
-    checks.append({'name':'actual-powershell-header-limit-refused','ok':True,'http_status':status})
+    expected_refusal = b'Request Header Fields Too Large\n'
+    if status != 431 or body != expected_refusal or int(headers.get('content-length','-1')) != len(body):
+        raise RuntimeError('Oversized request headers lacked the complete bounded 431 refusal')
+    checks.append({'name':'actual-powershell-header-limit-refused','ok':True,'http_status':status,
+        'request_bytes':len(oversized),'body_bytes':len(body),
+        'body_sha256':hashlib.sha256(body).hexdigest(),'content_length':int(headers['content-length'])})
+    with urllib.request.urlopen(url,timeout=2) as response:
+        if response.read() != (directory/'index.html').read_bytes():
+            raise RuntimeError('Header-limit refusal interfered with the following ordinary request')
+    checks.append({'name':'actual-powershell-file-served-after-header-refusal','ok':True})
 
 
 
@@ -299,6 +306,59 @@ def create_synthetic_evaluator(destination: Path, profile: str) -> Path:
         fixture.tearDown()
 
 
+def qualify_ux_launch(directory: Path, output: Path, checks: list[dict],
+                      require_standard_user: bool, expected_user_sid: str | None) -> None:
+    """Exercise the explicit launch switch after the ordinary transport controls."""
+    port = reserve_port()
+    url = f'http://localhost:{port}/?web_ux=1'
+    command = [shutil.which('powershell.exe') or 'powershell.exe', '-NoProfile',
+               '-ExecutionPolicy', 'Bypass', '-File', str(directory/'Start-WebPreview.ps1'),
+               '-Port', str(port), '-NoOpen', '-UXLab']
+    log_path = output.with_name(output.stem+'-ux-launch.log')
+    child = None
+    process_identity = None
+    try:
+        with log_path.open('w', encoding='utf-8') as log:
+            child = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+            process_identity = windows_process_identity(int(child._handle))
+            if require_standard_user:
+                require_standard_identity(process_identity, expected_user_sid)
+            until = time.monotonic()+45
+            response = None
+            while time.monotonic() < until and child.poll() is None:
+                try:
+                    response = urllib.request.urlopen(url, timeout=2)
+                    break
+                except (OSError, urllib.error.URLError):
+                    time.sleep(.2)
+            if response is None:
+                raise RuntimeError('Explicit UX preview did not start; its original PowerShell output is retained')
+            with response:
+                if response.read() != (directory/'index.html').read_bytes():
+                    raise RuntimeError('Explicit UX preview returned different HTML bytes')
+                for name, expected in [('Cross-Origin-Opener-Policy','same-origin'),
+                                       ('Cross-Origin-Embedder-Policy','require-corp'),
+                                       ('Cross-Origin-Resource-Policy','same-origin'),
+                                       ('Cache-Control','no-store')]:
+                    if response.headers.get(name) != expected:
+                        raise RuntimeError('Explicit UX preview lost header '+name)
+            wanted = 'Experimental UX laboratory (Draft/HOLD): '+url
+            while wanted not in log_path.read_text(encoding='utf-8',errors='replace') and time.monotonic()<until:
+                if child.poll() is not None:
+                    break
+                time.sleep(.02)
+            if wanted not in log_path.read_text(encoding='utf-8',errors='replace'):
+                raise RuntimeError('Explicit UX preview did not report the unchanged origin and requested query')
+        checks.append({'name':'actual-powershell-explicit-ux-launch-url-and-bytes','ok':True,
+                       'command':command,'launch_url':url,'process_identity':process_identity,
+                       'html_sha256':hashlib.sha256((directory/'index.html').read_bytes()).hexdigest(),
+                       'scope':'No browser was opened; verifies launch selection and HTTP delivery, not LAB execution.'})
+    finally:
+        if child is not None and child.poll() is None:
+            child.terminate()
+            child.wait(timeout=10)
+
+
 def run_preview(directory: Path, output: Path, synthetic: bool = False,
                 require_standard_user: bool = False, expected_user_sid: str | None = None) -> int:
     port = reserve_port()
@@ -364,14 +424,19 @@ def run_preview(directory: Path, output: Path, synthetic: bool = False,
                 if response.headers.get_content_type() != 'application/wasm' or int(response.headers['Content-Length']) != (directory/'index.wasm').stat().st_size:
                     raise RuntimeError('WASM MIME type or complete file length differs')
             report['checks'].append({'name':'actual-powershell-wasm-mime-and-size', 'ok':True})
-            for name,expected in [('cybersand-browser.css','text/css'),('cybersand-browser.js','text/javascript')]:
+            shell_files = [('cybersand-browser.css','text/css'),('cybersand-browser.js','text/javascript')]
+            lab = payload.get('browser_shell', {}).get('ux_lab')
+            if lab:
+                shell_files += [(name, 'text/css' if name.endswith('.css') else 'text/javascript')
+                                for name in lab['assets']]
+            for name,expected in shell_files:
                 with urllib.request.urlopen(url+name+'?v=source-bound-preview',timeout=10) as response:
                     data = response.read()
                     if response.headers.get_content_type()!=expected or data!=(directory/name).read_bytes():
                         raise RuntimeError('Browser shell MIME or served bytes differ: '+name)
                     if response.headers.get('Cache-Control')!='no-store':
                         raise RuntimeError('Browser shell must not retain a stale cached version: '+name)
-                report['checks'].append({'name':'actual-powershell-shell-'+Path(name).suffix[1:]+'-mime-and-bytes',
+                report['checks'].append({'name':'actual-powershell-shell-'+name+'-mime-and-bytes',
                     'ok':True,'sha256':hashlib.sha256(data).hexdigest()})
             requests = [
                 ('/%2e%2e/' + Path(outside.name).name + '/outside.txt',
@@ -394,6 +459,9 @@ def run_preview(directory: Path, output: Path, synthetic: bool = False,
             qualify_streaming(directory,url,port,report['checks'])
             # Preserve earlier positive checks if a later control fails.
             qualify_package_refusals(directory,output,report['checks'])
+            if lab:
+                qualify_ux_launch(directory,output,report['checks'],require_standard_user,
+                                  expected_user_sid or harness_identity['user_sid'])
             report['status'] = 'passed'
     except Exception as error:
         report.update(status='failed', error=str(error))

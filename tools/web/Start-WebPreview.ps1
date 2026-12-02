@@ -1,4 +1,4 @@
-param([int]$Port = 8000, [switch]$NoOpen)
+param([int]$Port = 8000, [switch]$NoOpen, [switch]$UXLab)
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath($PSScriptRoot) + [IO.Path]::DirectorySeparatorChar
 function Get-PayloadFile([string]$Name) {
@@ -137,8 +137,30 @@ try {
         foreach ($pair in @(@('browser_shell.mjs','cybersand-browser.js'),@('browser_shell.css','cybersand-browser.css'))) {
             if ($shell.inputs.($pair[0]) -isnot [string] -or -not $sealed.ContainsKey($pair[1]) -or $shell.inputs.($pair[0]) -cne $sealed[$pair[1]]) { throw "Browser shell asset differs from declared source: $($pair[1])" }
         }
+        $lab = $shell.ux_lab
+        if ($null -ne $lab) {
+            $labNames = @('ux_lab.mjs','ux_lab.css','ux_display_input.mjs','ux_display_input.css','ux_files.mjs','ux_files.css','ux_offline_share.mjs')
+            if ($lab -isnot [PSCustomObject] -or $lab.schema -cne 'cybersand-web-ux-assets-v1' -or
+                $lab.enabled_by -cne 'web_ux=1' -or $lab.service_worker -isnot [bool] -or $lab.service_worker -ne $false -or
+                $lab.reference_size -isnot [array] -or $lab.reference_size.Count -ne 2 -or
+                ($lab.reference_size[0] -isnot [int] -and $lab.reference_size[0] -isnot [long]) -or
+                ($lab.reference_size[1] -isnot [int] -and $lab.reference_size[1] -isnot [long]) -or
+                $lab.reference_size[0] -ne 1280 -or $lab.reference_size[1] -ne 800 -or
+                $lab.assets -isnot [array] -or $lab.assets.Count -ne $labNames.Count -or
+                $lab.inputs -isnot [PSCustomObject] -or @($lab.inputs.PSObject.Properties).Count -ne $labNames.Count) { throw 'Invalid browser UX experiment identity' }
+            for ($i = 0; $i -lt $labNames.Count; $i++) {
+                $name = $labNames[$i]
+                if ($lab.assets[$i] -isnot [string] -or $lab.assets[$i] -cne $name -or
+                    $lab.inputs.$name -isnot [string] -or $lab.inputs.$name -cnotmatch '^[0-9a-f]{64}$' -or
+                    -not $sealed.ContainsKey($name) -or $lab.inputs.$name -cne $sealed[$name]) { throw "Browser UX experiment asset differs from declared source: $name" }
+            }
+        }
     }
 } catch { throw "Preview refused: $($_.Exception.Message). Extract the complete matching evaluator again." }
+
+if ($UXLab -and ($null -eq $identity.browser_shell -or $null -eq $identity.browser_shell.ux_lab)) {
+    throw 'Preview refused: this evaluator has no verified Web UX laboratory. Use its ordinary launcher.'
+}
 # HTTP.sys URL registration requires URLACL rights. Ordinary loopback sockets do not.
 if ($Port -lt 1 -or $Port -gt 65535) { throw 'Port must be between 1 and 65535.' }
 $serverSource = @'
@@ -230,7 +252,7 @@ namespace CyberSandPreview {
                 ThreadPool.QueueUserWorkItem(delegate(object ignored) { Serve(client); });
             }
         }
-        private static string ReadHeader(NetworkStream stream) {
+        private static string ReadHeader(NetworkStream stream, Socket socket) {
             byte[] bytes = new byte[HeaderLimit];
             int used = 0;
             Stopwatch clock = Stopwatch.StartNew();
@@ -258,6 +280,23 @@ namespace CyberSandPreview {
                 }
             }
             Error(stream, 431, false);
+            // A close with unread oversized-header bytes can reset the peer
+            // before it receives the refusal. Finish sending, then discard a
+            // bounded tail; this never admits or parses any additional header.
+            socket.Shutdown(SocketShutdown.Send);
+            byte[] discard = new byte[1024];
+            int remaining = HeaderLimit;
+            Stopwatch draining = Stopwatch.StartNew();
+            while (remaining > 0) {
+                int left = 1000 - (int)draining.ElapsedMilliseconds;
+                if (left <= 0) break;
+                stream.ReadTimeout = left;
+                int read;
+                try { read = stream.Read(discard, 0, Math.Min(discard.Length, remaining)); }
+                catch (IOException) { break; }
+                if (read == 0) break;
+                remaining -= read;
+            }
             return null;
         }
         private bool LocalHost(string value) {
@@ -304,7 +343,7 @@ namespace CyberSandPreview {
                 using (client)
                 using (NetworkStream stream = client.GetStream()) {
                     stream.WriteTimeout = 5000;
-                    string header = ReadHeader(stream);
+                    string header = ReadHeader(stream, client.Client);
                     if (header == null) return;
                     string[] lines = header.Split(new string[] {"\r\n"}, StringSplitOptions.None);
                     string[] request = lines[0].Split(' ');
@@ -411,6 +450,7 @@ namespace CyberSandPreview {
 '@
 Add-Type -TypeDefinition $serverSource -Language CSharp -ReferencedAssemblies @('System.dll', 'System.Core.dll')
 $url = "http://localhost:$Port/"
+$launchUrl = if ($UXLab) { "$($url)?web_ux=1" } else { $url }
 $server = [CyberSandPreview.LoopbackServer]::new($root, $Port, [string[]]@($sealed.Keys))
 try { $server.Start() }
 catch {
@@ -419,8 +459,9 @@ catch {
 }
 Write-Host "CyberSand Web preview: $url / $($identity.profile) / $($identity.source_commit)"
 Write-Host 'This preview listens only on this computer. Leave this window open; press Ctrl+C to stop.'
+if ($UXLab) { Write-Host "Experimental UX laboratory (Draft/HOLD): $launchUrl" }
 try {
-    if (-not $NoOpen) { Start-Process $url }
+    if (-not $NoOpen) { Start-Process $launchUrl }
     while ($server.IsRunning) { Start-Sleep -Milliseconds 200 }
     if ($server.Failure) { throw "Loopback listener stopped: $($server.Failure)" }
 } finally { $server.Stop() }

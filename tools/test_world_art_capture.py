@@ -152,6 +152,32 @@ class UnitTests(unittest.TestCase):
                 stream_png.assemble_rgb_tiles(job, shot)
             self.assertTrue((job / "full.png").is_file(), "earlier PNG is never replaced")
 
+    def test_streamed_edge_sample_counts_include_repeated_colours_and_overlaps(self):
+        # Every sampled pixel counts, even on a flat-colour image. Short images
+        # have overlapping top/bottom strips, both of which still need evidence.
+        for width, height in ((8, 8), (16, 12), (16, 24)):
+            with self.subTest(size=(width, height)), tempfile.TemporaryDirectory() as scratch:
+                job = Path(scratch) / "job"
+                staging = job / "_stream-full"
+                staging.mkdir(parents=True)
+                pixels = bytes((23, 47, 89)) * (width * height)
+                (staging / "tile-0.rgb").write_bytes(pixels)
+                shot = {"id": "full", "file": "full.png", "camera": {"scale": 1},
+                        "assembly": {"directory": str(staging), "width": width, "height": height,
+                                     "tiles": [{"file": "tile-0.rgb", "x": 0, "y": 0,
+                                                "width": width, "height": height,
+                                                "bytes": len(pixels),
+                                                "sha256": hashlib.sha256(pixels).hexdigest()}]}}
+                result = stream_png.assemble_rgb_tiles(job, shot)
+                expected_samples = {"left": 8 * height, "right": 8 * height,
+                                    "top": 8 * width, "bottom": 8 * width}
+                for side, count in expected_samples.items():
+                    self.assertEqual(result["edge_stats"][side]["samples"], count, side)
+                    self.assertEqual(result["edge_stats"][side]["distinct_colours"], 1, side)
+                self.assertFalse(result["stats"]["nonblank"])
+                self.assertEqual(support.inspect_png(job / "full.png")["sha256"],
+                                 result["png_sha256"])
+
     def test_asymmetric_canvas_policy_has_no_native_playability_claim(self):
         # Art-loader limits are not native World simulation dimensions.
         fixtures = [

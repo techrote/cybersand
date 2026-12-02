@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-01",
+  "purpose": "Additive visible development questions for the experimental WEB-UX-EXPERIMENTS-001 boundary. Existing frozen questions and challenges remain unchanged; this is not an independent holdout or runtime qualification.",
+  "questions": [
+    {
+      "id": "WEBUX-ACTIVATION-OWNERSHIP",
+      "query": "How do I enable the Web UX laboratory, what does its 1280 by 800 canvas change, and who owns adoption into CyberSand?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "The experimental Draft/HOLD laboratory is opt-in through web_ux=1; ordinary launch keeps Godot adaptive sizing.",
+        "Only the opt-in bootstrap sets a 1280 by 800 backing surface before engine startup. Native World size, simulation laws and the shared Workbench remain owned by the application.",
+        "WEB-RENAISSANCE-002 owns selective integration; the experiment starts from integration source 83f68cca90dc3b221eed54a39c63d74be24ebdf4 and no automatic mainline merge is implied.",
+        "Readiness depends on the native capability observation, while browser storage protection remains distinct from save acknowledgement."
+      ],
+      "sources": [
+        "../tools/web/browser_shell.py",
+        "../tools/web/ux_lab.mjs",
+        "research/web-ux-experiments-001/README.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-EXPLICIT-FILES-RECOVERY",
+      "query": "In the Web UX experiment, does dropping a JSON file choose its importer, and does a download request or reload warning prove that my profile was saved?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "The inbox stages one opaque nonempty file up to 64 MiB. The user invokes an existing importer and confirms the staged file for that import; ambiguous JSON is never silently routed.",
+        "The original application validators still decide format, compatibility and adoption. A cancelled or superseded read cannot deliver into the next request.",
+        "Download requested means a browser handoff, not proof that a durable downloaded file exists. Check the browser downloads separately.",
+        "The recovery panel observes existing atomic IndexedDB acknowledgement and Web Lock ownership. It never saves, steals a tab lock or rewrites checkpoint identity.",
+        "A conditional beforeunload warning is not a save or crash recovery guarantee. Unsaved, busy and recovery states must use existing application controls."
+      ],
+      "sources": [
+        "../tools/web/ux_files.mjs",
+        "../godot/scripts/web_platform.gd",
+        "../godot/scripts/web_file_transfer.gd",
+        "../godot/scripts/web_persistent_storage.gd"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-OFFLINE-SHARE-IDENTITY",
+      "query": "Does the Web UX laboratory install an offline PWA, what happens under an existing service worker, and what information goes into a presentation link?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "The experiment installs no PWA or service worker. An existing controlling worker or unknown ownership refuses opt-in engine startup without deleting workers, caches or site data.",
+        "Offline use requires the complete verified evaluator and its running local server. A remote page previously opened is not a verified offline package.",
+        "Threaded hosting requires secure cross-origin isolation; compatibility is the separate option where those headers cannot be supplied.",
+        "Links include only the whitelisted web_ux, ux_link, ux_view and ux_scale fields. Link creation removes other query fields, URL credentials and the fragment.",
+        "Worlds, checkpoints, file or profile names, private data and touch settings are not presentation-link state; unknown or incomplete settings apply nothing."
+      ],
+      "sources": [
+        "../tools/web/browser_shell.py",
+        "../tools/web/ux_offline_share.mjs",
+        "../tools/web/audit_static_deployment.py",
+        "../tools/web/hosting/HOSTING.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-INPUT-QUALIFICATION",
+      "query": "Does the browser UX touch LAB establish tablet support, how does it avoid stuck painting during focus changes, and what separates browser fixtures from native application acceptance?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "Touch is off by default. Explicit one-finger paint and pan are bounded experiments; a second finger cancels, and all fingers must lift before a new gesture.",
+        "Pointer exit, lost capture, focus or visibility loss, controls and resize or fullscreen transitions cancel through the existing scene-owned canvas-blur path before held input is released.",
+        "Browser fixtures are executed separately in Firefox and Chromium and label synthetic application sinks. They do not validate native formats or qualify the real World.",
+        "Exported-application qualification requires exact PCK, WASM and shell identity, original results and failures. Physical owner Firefox/TITAN RTX and tablet evaluation are unavailable in this cloud mission."
+      ],
+      "sources": [
+        "../tools/web/ux_display_input.mjs",
+        "../tools/web/test_ux_display_input_dom.mjs",
+        "../tools/web/test_ux_files_browser.mjs",
+        "../tools/web/ux_app_scenario.mjs",
+        "research/web-ux-experiments-001/README.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-READABLE-DOCK-KEYBOARD",
+      "query": "How can I keep CyberSand Workbench controls readable in a small browser window, and how do the scrolling canvas and Web tools dock affect keyboard focus?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "Readable mode keeps the same 1280 by 800 native backing surface at one CSS pixel per canvas pixel; a smaller viewport scrolls instead of shrinking controls. Browser zoom can enlarge presentation without changing World coordinates.",
+        "Wide Web tools docks beside the viewport; smaller windows use an explicitly opened named dialog with the background canvas inert. Display, Files, Share and About remain keyboard reachable.",
+        "Move viewport focuses a named region. Arrow and Page keys scroll that region, Enter returns to the application, and scrolling or clipping a held gesture cancels through the existing native focus adapter.",
+        "Cloud browser emulation is not physical high-DPI, screen-reader or tablet acceptance."
+      ],
+      "sources": [
+        "../tools/web/ux_lab.mjs",
+        "../tools/web/ux_display_input.mjs",
+        "../tools/web/test_ux_lab_dom.mjs",
+        "../tools/web/ux_app_scenario.mjs"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-COMMIT-BEFORE-ACK",
+      "query": "If the browser reloads before CyberSand confirms a profile save, can a completed checkpoint still be recovered, and what does the pre-acknowledgement experiment prove?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "The existing IndexedDB transaction can complete before its callback reaches the application. The original loader checks the complete stored checkpoint, so missing page acknowledgement does not prove the bytes were never committed.",
+        "Work outside a complete committed checkpoint has no recovery promise; beforeunload neither writes a save nor guarantees crash recovery.",
+        "The test holds one original completed-store callback, reads and hashes original stored envelopes, then reloads through the original loader. Synthetic-envelope instrumentation tests are separate from executed native checkpoint tests.",
+        "Original transaction, Web Lock, native validator and identity owners remain unchanged. Power-loss and arbitrary crash durability are not established."
+      ],
+      "sources": [
+        "../godot/scripts/web_persistent_storage.gd",
+        "../tools/web/persistence_adversarial_scenarios.mjs",
+        "../tools/web/ux_files.mjs"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-VIEW-DOCUMENT-IMPORT",
+      "query": "What can a CyberSand view-settings file change, and how do import preview, validation and cancellation protect the live design?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "A view document contains only schema, view and scale; it changes no World, profile, file content or touch mode.",
+        "Import accepts one nonempty strict UTF-8 file up to 4 KB and rejects unknown fields, duplicate decoded keys, unsupported settings and incompatible schema.",
+        "Loading prepares a reviewable preview. The user must apply it, and the actual display provider is checked before reporting success.",
+        "This small settings FileReader can be aborted; generation fencing discards late results. Ordinary native design importers remain separate and authoritative."
+      ],
+      "sources": [
+        "../tools/web/ux_offline_share.mjs",
+        "../tools/web/test_ux_offline_share.mjs",
+        "../tools/web/ux_app_scenario.mjs"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-DELAYED-READINESS",
+      "query": "CyberSand has not reported readiness after 30 seconds. Does the Web UX notice mean loading is continuing or startup has failed, and what should I check?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "One informational deadline points to the original startup message and Web tools About diagnostics; it does not poll, reload, force a dialog, infer native readiness or promise continuing progress.",
+        "Observed readiness clears only the owned startup notice and preserves a separate download notice. An observed native refusal retains the existing failure priority.",
+        "Readiness, refusal or destruction cancels the pending deadline. Loading and native readiness never acknowledge a profile save.",
+        "The controlled-clock generated-shell fixture qualifies notice lifecycle, not native startup speed or recovery from a failed engine."
+      ],
+      "sources": [
+        "../tools/web/ux_lab.mjs",
+        "../tools/web/test_ux_lab_dom.mjs"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEBUX-RESIDENT-OFFLINE-SCOPE",
+      "query": "What does the CyberSand resident-offline experiment prove, and does it qualify a cold offline start, PWA installation or an operating-system disconnection?",
+      "canonical": [
+        "systems/web-ux-experiments.md"
+      ],
+      "facts": [
+        "The route starts with an already loaded source-identified native application and uses explicit browser-context offline emulation.",
+        "It requires one unique uncached same-origin HTTP request to fail, then uses original controls for a new world, paint, play/pause and an authored download.",
+        "Online restoration is attempted even after failure. The complete release identity is checked before the ordinary warm reload.",
+        "Cold offline startup, PWA installability, general network isolation, operating-system disconnection and durable owner-disk saving are outside this route.",
+        "Actual browser/profile results require their own exact source, sealed package and harness receipts; a fixture or test implementation is not native support."
+      ],
+      "sources": [
+        "../tools/web/resident_offline_scenario.mjs",
+        "../tools/web/browser_smoke.mjs",
+        "research/web-ux-experiments-001/offline-share.md"
+      ],
+      "revision_sensitive": true
+    }
+  ],
+  "last_extended_date": "2026-12-02"
+}

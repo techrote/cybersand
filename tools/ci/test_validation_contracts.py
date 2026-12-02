@@ -65,7 +65,9 @@ class ProvenanceOperationBudget(unittest.TestCase):
         self.data = b"synthetic-runtime"
         self.pointer = ("version https://git-lfs.github.com/spec/v1\noid sha256:" + current.digest(self.data)
                         + "\nsize " + str(len(self.data)) + "\n").encode()
-        manifest = {"source_inputs": {}, "artifact": "selected.bin", "sha256": current.digest(self.data), "size": len(self.data)}
+        (self.root / "solver.cpp").write_bytes(b"synthetic source\n")
+        manifest = {"source_inputs": {"solver.cpp": current.digest(b"synthetic source\n")},
+                    "artifact": "selected.bin", "sha256": current.digest(self.data), "size": len(self.data)}
         records = {"third_party/native-toolchain.lock.json": {"artifacts": [{"name": "godot-cpp", "version": current.GODOT_CPP}]},
                    "third_party/godot-runtime.lock.json": {"godot_version": current.GODOT},
                    "godot/third_party/rapier2d.lock.json": {"rapier_tag": "v0.35.2"},
@@ -126,6 +128,18 @@ class CurrentRuntimeChecks(unittest.TestCase):
     def test_source_change_requires_rebuild(self):
         (self.root / "solver.cpp").write_bytes(b"changed source")
         self.assertTrue(current.verify_runtime(self.root, self.manifest))
+
+    def test_missing_empty_or_invalid_source_map_cannot_qualify_runtime(self):
+        (self.root / "solver.cpp").write_bytes(b"changed source")
+        for inputs in ({}, None, [], "solver.cpp"):
+            with self.subTest(inputs=inputs):
+                manifest = dict(self.manifest, source_inputs=inputs)
+                errors = current.verify_runtime(self.root, manifest)
+                self.assertTrue(errors)
+                self.assertIn("nonempty source_inputs object", errors[0])
+        manifest = dict(self.manifest)
+        del manifest["source_inputs"]
+        self.assertTrue(current.verify_runtime(self.root, manifest))
 
     def test_corrupt_runtime_fails(self):
         (self.root / "runtime.dll").write_bytes(b"corrupt")

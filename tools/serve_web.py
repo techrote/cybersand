@@ -26,7 +26,8 @@ except ModuleNotFoundError:
 
 class WebHandler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
-                      '.wasm': 'application/wasm', '.pck': 'application/octet-stream'}
+                      '.wasm': 'application/wasm', '.pck': 'application/octet-stream',
+                      '.mjs': 'text/javascript'}
     isolation_headers = True
 
     def do_GET(self):
@@ -69,6 +70,8 @@ def main(default_directory: Path | None = None):
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--bind', default='127.0.0.1')
     parser.add_argument('--open', action='store_true')
+    parser.add_argument('--ux-lab', action='store_true',
+                        help='Open the optional experimental UX laboratory after verifying its sealed assets')
     parser.add_argument('--without-isolation', action='store_true',
                         help='Test ordinary static hosting without COOP/COEP; threaded exports must refuse startup')
     parser.add_argument('--duration', type=float, default=0,
@@ -81,6 +84,8 @@ def main(default_directory: Path | None = None):
         identity = verify_payload(directory)
     except (OSError, ValueError, TypeError, KeyError) as error:
         parser.error(f'Preview refused: {error}. Extract the complete matching evaluator again.')
+    if args.ux_lab and (identity.get('browser_shell') or {}).get('ux_lab') is None:
+        parser.error('Preview refused: this evaluator has no verified Web UX laboratory. Use its ordinary launcher.')
     class PreviewHandler(WebHandler):
         isolation_headers = not args.without_isolation
     try:
@@ -89,14 +94,18 @@ def main(default_directory: Path | None = None):
         parser.error(f'Cannot listen on {args.bind}:{args.port}: {error}. Stop the previous preview. '
                      'Changing hostname or port changes the browser storage origin.')
     url = f'http://{args.bind}:{server.server_port}/'
+    launch_url = url + ('?web_ux=1' if args.ux_lab else '')
     print(f'Serving {directory}\n{identity["profile"]} / {identity["source_commit"]}\n'
           f'{url}\nPress Ctrl+C to stop.', flush=True)
+    if args.ux_lab:
+        print(f'Experimental UX laboratory (Draft/HOLD): {launch_url}', flush=True)
     if args.ready_file:
         args.ready_file.parent.mkdir(parents=True, exist_ok=True)
-        args.ready_file.write_text(json.dumps({'url': url, 'directory': str(directory),
+        args.ready_file.write_text(json.dumps({'url': url, 'launch_url': launch_url, 'ux_lab': args.ux_lab,
+                                              'directory': str(directory),
                                               'started_unix': time.time()}) + '\n', encoding='utf-8')
     if args.open:
-        threading.Timer(0.2, webbrowser.open, args=(url,)).start()
+        threading.Timer(0.2, webbrowser.open, args=(launch_url,)).start()
     if args.duration > 0:
         stopper = threading.Timer(args.duration, server.shutdown)
         stopper.daemon = True
