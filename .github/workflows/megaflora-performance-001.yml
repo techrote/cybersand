@@ -1,7 +1,7 @@
 name: MEGAFLORA-PERFORMANCE-001 exact optimisation and owner evaluation
 on:
   push:
-    branches: [research/megaflora-performance-001, scouting/material-megaflora-convergence-002]
+    branches: [research/megaflora-performance-001, scouting/material-megaflora-convergence-002, integration/material-renaissance-convergence-002]
     paths:
       - '.github/megaflora-performance-001-run.json'
   workflow_dispatch:
@@ -28,7 +28,7 @@ env:
 jobs:
   registration:
     name: Authenticate campaign scope and unchanged native timing inputs
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -55,7 +55,7 @@ jobs:
   source:
     name: Integrated botanical and retained material invariants
     needs: registration
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
@@ -105,6 +105,7 @@ jobs:
           python3 tools/megaflora002/test_qualification.py > evidence/botanical-delivery-guards.log 2>&1
           python3 tools/megaflora002/test_performance.py > evidence/botanical-performance-guards.log 2>&1
           python3 -m unittest discover -s tools/megaflora_performance -p 'test_*.py' -q > evidence/optimisation-apparatus-tests.log 2>&1
+          python3 -m unittest discover -s tools/material_convergence -p 'test_*.py' -q > evidence/convergence-admission-tests.log 2>&1
           g++-13 -std=c++20 -O2 -pthread -I native/include native/tests/test_megaflora_work_census.cpp -o build/census-off
           ./build/census-off > evidence/census-disabled.log
           g++-13 -std=c++20 -O2 -pthread -DCYBERSAND_BOTANICAL_WORK_CENSUS -I native/include native/tests/test_megaflora_work_census.cpp -o build/census-on
@@ -112,6 +113,8 @@ jobs:
           make -j2 CXX=g++-13 native-work-profile-test > evidence/native-work-profile.log 2>&1
           make -j2 CXX=g++-13 epoch-clear-certificate-test > evidence/epoch-certificate.log 2>&1
           make -j2 CXX=g++-13 epoch-clear-certificate-sanitize > evidence/epoch-certificate-sanitized.log 2>&1
+          g++-13 -std=c++20 -O1 -g1 -pthread -fsanitize=address,undefined -fno-omit-frame-pointer -Inative/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/tests/test_botanical_cache_residency.cpp -o build/botanical-residency-sanitized > evidence/botanical-residency-sanitized-build.log 2>&1
+          ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 ./build/botanical-residency-sanitized > evidence/botanical-residency-sanitized.log 2>&1
           python3 tools/megaflora002/qualify.py --compiler g++-13 --verify-local-reads --output build/botanical-native --evidence evidence/botanical-native
       - name: Retain all native build and execution evidence
         if: always()
@@ -130,7 +133,7 @@ jobs:
   performance:
     name: Registered baseline and candidate material performance
     needs: registration
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
@@ -180,7 +183,7 @@ jobs:
   linux:
     name: Native parity, sanitizers and Linux current-scene audition
     needs: registration
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     outputs:
@@ -290,7 +293,7 @@ jobs:
   windows-build:
     name: Pinned Windows native cross-build
     needs: registration
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     outputs:
@@ -361,7 +364,7 @@ jobs:
   windows-app:
     name: Windows source-bound botanical application qualification
     needs: [registration, windows-build]
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: windows-2022
     timeout-minutes: 150
     outputs:
@@ -465,7 +468,7 @@ jobs:
     # Preserve real graphical/ZIP evidence during a separate performance HOLD.
     # The failed gate travels in the evaluator and still blocks publication.
     if: >-
-      ${{ always() && !cancelled() && (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+      ${{ always() && !cancelled() && (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
           && needs.source.result == 'success' && needs.exact-optimizations.result == 'success'
           && needs.windows-native.result == 'success'
           && needs.windows-build.result == 'success' && needs.linux.result == 'success'
@@ -593,7 +596,7 @@ jobs:
   windows-native:
     name: MSVC native botanical and material regressions
     needs: registration
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: windows-2022
     timeout-minutes: 75
     outputs:
@@ -661,7 +664,7 @@ jobs:
   botanical-costs:
     name: Botanical active growth, maturity and predecessor comparison
     needs: registration
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002') && needs.registration.outputs.run_native_timing == 'true'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002') && needs.registration.outputs.run_native_timing == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
@@ -688,7 +691,7 @@ jobs:
   exact-optimizations:
     name: Exact botanical trajectories, worker parity and sanitizers
     needs: registration
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -701,7 +704,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/exact --compiler g++-13 --full
+          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/exact --compiler g++-13 --full --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE --define CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE
       - name: Run independent ASan and UBSan trajectory campaign
         shell: bash
         env:
@@ -709,7 +712,7 @@ jobs:
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
         run: |
           set -euo pipefail
-          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/sanitized --compiler g++-13 --quick --sanitizers --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE
+          python3 tools/megaflora_performance/compare.py --control-ref 867b31fcb3bee9a7b092e74641e30053fe1bb27a --candidate-ref "$GITHUB_SHA" --output evidence/sanitized --compiler g++-13 --quick --sanitizers --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE --define CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE
       - name: Retain complete exact and rejected observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -722,7 +725,7 @@ jobs:
   matched-timing:
     name: Matched ABBA ${{ matrix.case }}
     needs: registration
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002') && needs.registration.outputs.run_native_timing == 'true'
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002') && needs.registration.outputs.run_native_timing == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     strategy:
@@ -768,7 +771,7 @@ jobs:
   independent-windows:
     name: Independently downloaded Windows archive and shipped commands
     needs: [windows]
-    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002')
+    if: (github.ref == 'refs/heads/research/megaflora-performance-001' || github.ref == 'refs/heads/scouting/material-megaflora-convergence-002' || github.ref == 'refs/heads/integration/material-renaissance-convergence-002')
     runs-on: windows-2022
     timeout-minutes: 150
     steps:
@@ -814,5 +817,29 @@ jobs:
           path: |
             evidence/
             downloaded/*.identity.json
+          if-no-files-found: error
+          retention-days: 90
+
+  material-admission-register:
+    name: Cumulative source-bound material admission register
+    needs: [registration, source, performance, linux, windows-build, windows-app, windows, windows-native, botanical-costs, exact-optimizations, matched-timing, independent-windows]
+    if: ${{ always() && github.ref == 'refs/heads/integration/material-renaissance-convergence-002' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Collect every original execution and enforce current-source gates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/material_convergence/collect.py --output evidence/admission --enforce
+      - name: Retain the admission register including failures and skipped requirements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-convergence-002-admission-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/admission/
           if-no-files-found: error
           retention-days: 90

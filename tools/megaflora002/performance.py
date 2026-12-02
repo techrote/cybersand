@@ -9,6 +9,22 @@ EXTENTS=('512x512','1024x512','1024x1024','2048x1024','4096x1024','8192x1024')
 COMPARISONS=('isolated-2048x1024','grove-2048x1024','wide-forest-8192x1024','rested-cut-recovery-2048x1024')
 BENCHMARK='native/bench/megaflora_scale.cpp'
 COMPILE_FLAGS=['-std=c++20','-O2','-g0','-pthread','-Inative/include','-Wall','-Wextra']
+def hardware(cpuinfo=Path('/proc/cpuinfo')):
+ """Observe host identity once, outside every measured native interval."""
+ model=None;origin=None
+ try:
+  for line in cpuinfo.read_text(encoding='utf-8').splitlines():
+   key,separator,value=line.partition(':')
+   if separator and key.strip()=='model name' and value.strip():
+    model=value.strip();origin='/proc/cpuinfo:model name';break
+ except OSError:pass
+ if model is None:
+  model=platform.processor().strip() or None
+  origin='platform.processor' if model else None
+ return dict(cpu_model=model,cpu_model_source=origin,machine=platform.machine(),
+  logical_cpus=os.cpu_count(),
+  affinity=sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else None,
+  frequency_or_contention_controlled=False)
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def validate_candidate(binary,source,compiler_identity,root=ROOT):
  """Bind the executed apparatus and compiler to the retained build receipt."""
@@ -57,7 +73,7 @@ def main():
  (output/'candidate-build-inputs.json').write_bytes(receipt.read_bytes())
  report=dict(schema='cybersand.megaflora002.performance.v1',status='running',source_commit=source,
   predecessor_commit=PREDECESSOR,candidate_binary_sha256=sha(binary),platform=platform.platform(),
-  compiler=compiler_identity,compile_flags=COMPILE_FLAGS,
+  compiler=compiler_identity,compile_flags=COMPILE_FLAGS,hardware=hardware(),
   cpu_affinity=sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else None,
   classification='Advisory native timing; registered95% acceptance gate remains separate',
   host_note='Sequential workloads; OS and host scheduling are not controlled.',

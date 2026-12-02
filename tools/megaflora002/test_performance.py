@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import performance as p
 
 
@@ -70,6 +71,34 @@ class ApparatusCustody(unittest.TestCase):
     def test_other_commit_remains_refused(self):
         with self.assertRaisesRegex(ValueError, "Binary/source"):
             self.validate(source="b" * 40)
+
+    def test_cpu_model_is_observed_from_named_field(self):
+        cpuinfo = self.root / 'cpuinfo'
+        cpuinfo.write_text('processor : 0\nmodel : 23\nmodel name : AMD measured model\n')
+        result = p.hardware(cpuinfo)
+        self.assertEqual('AMD measured model', result['cpu_model'])
+        self.assertEqual('/proc/cpuinfo:model name', result['cpu_model_source'])
+        self.assertFalse(result['frequency_or_contention_controlled'])
+
+    def test_no_model_field_does_not_infer_vendor_from_processor_number(self):
+        cpuinfo = self.root / 'cpuinfo'
+        cpuinfo.write_text('processor : 0\nmodel : 23\nvendor_id : Unknown\n')
+        with patch.object(p.platform, 'processor', return_value=''):
+            result = p.hardware(cpuinfo)
+        self.assertIsNone(result['cpu_model'])
+        self.assertIsNone(result['cpu_model_source'])
+
+    def test_missing_proc_uses_explicit_platform_observation(self):
+        with patch.object(p.platform, 'processor', return_value='Observed Windows processor'):
+            result = p.hardware(self.root / 'absent')
+        self.assertEqual('Observed Windows processor', result['cpu_model'])
+        self.assertEqual('platform.processor', result['cpu_model_source'])
+
+    def test_unavailable_model_is_explicitly_unknown(self):
+        with patch.object(p.platform, 'processor', return_value=''):
+            result = p.hardware(self.root / 'absent')
+        self.assertIsNone(result['cpu_model'])
+        self.assertIsNone(result['cpu_model_source'])
 
 
 if __name__ == "__main__":

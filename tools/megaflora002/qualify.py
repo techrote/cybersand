@@ -11,7 +11,7 @@ PATH = Path(__file__).resolve().parents[1] / "megaflora/qualify.py"
 spec = importlib.util.spec_from_file_location("megaflora_predecessor_qualification", PATH)
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
-runner.TESTS += ["test_megaflora002_state", "test_botanical_cache_mutations", "test_workbench_extent", "test_material_renaissance_quality",
+runner.TESTS += ["test_megaflora002_state", "test_botanical_cache_mutations", "test_botanical_cache_residency", "test_botanical_noop_cache", "test_workbench_extent", "test_material_renaissance_quality",
                  "test_material_renaissance_exotic", "test_material_renaissance_persistence",
                  "material_renaissance002_artistic_tests"]
 runner.EMBEDDED_WORLD_TESTS.add("test_material_renaissance_quality")

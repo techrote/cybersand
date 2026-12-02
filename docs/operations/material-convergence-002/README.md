@@ -12,7 +12,8 @@ related-documents: [../../reference/status-and-roadmap.md, ../megaflora/performa
 
 **Draft/HOLD.** This is the cumulative integration lane for
 [Material Convergence #839](https://github.com/techrote/cybersand/issues/839).
-The branch is `integration/material-renaissance-convergence-002`.
+[Draft PR #876](https://github.com/techrote/cybersand/pull/876) uses
+`integration/material-renaissance-convergence-002`.
 No mainline merge, Ready transition or physical owner acceptance is implied.
 
 ## Source and retained contracts
@@ -83,3 +84,23 @@ Ryzen 5 5600X, TITAN RTX, 1920×1080, Godot Compatibility renderer. Actual hoste
 Windows execution, independently downloaded extraction and final runtime identity
 must precede a physical owner evaluation recommendation. Earlier runtime artifacts
 retain their own source identities.
+
+## First computational successor
+
+Public native source `0da79b4716889bd4916ddf0c59b30c9d6f646a30` has the
+same complete tree as local staging `682f4034f7fa57f78f7b32b5bea028c81f312ce4`.
+Its lazy byte certificates retain source ownership and the existing coordinator
+invalidation order. Ordinary/halo chunks begin without an allocated array; an
+eligible no-op requests optional storage after the worker barrier. Allocation
+refusal leaves literal execution available. The independent source transition
+register binds these exact native bytes before fresh hosted execution.
+
+A header-only local experiment showed roughly parity in a synthetic rested
+metadata diagnostic. It does not explain the historical AMD rest regression.
+Matched original workloads and the full cost/ordinary-material matrix remain
+required. This successor is selected for qualification, not production admission.
+
+The fresh integration campaign also retains actual producer-attempt identity
+under #845 and records CPU model/source outside the native intervals. The
+original benchmark, 32,768-tick windows, 600-second budgets and worker matrices
+are unchanged. Final source results will be recorded separately from intake.
