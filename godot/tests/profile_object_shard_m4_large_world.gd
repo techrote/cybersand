@@ -6,13 +6,20 @@ const LARGE_EXTENT := Vector2i(1024,1024)
 
 func _initialize() -> void:
 	requested=12
-	medium="water"
+	medium=_selected_medium()
 	seconds=4.0
 	for arg: String in OS.get_cmdline_user_args():
-		if arg.begins_with("--medium="): medium=arg.trim_prefix("--medium=")
-		elif arg=="--trace-stalls": trace_stalls=true
+		if arg=="--trace-stalls": trace_stalls=true
 	matrix_deadline_msec=Time.get_ticks_msec()+Fixture.Watchdogs.milliseconds("complex_fixture_seconds")
 	_run.call_deferred()
+
+func _selected_medium() -> String:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--medium="): return arg.trim_prefix("--medium=")
+	return "water"
+
+func _receipt_schema() -> String:
+	return "objectshard-m4-large-world-population-v1"
 
 func _plank(index: int) -> Vector2i:
 	return Vector2i(24+index*80,932 if index<6 else 416)
@@ -145,7 +152,7 @@ func _exercise() -> bool:
 
 func _run() -> void:
 	var row: Dictionary=await _run_case()
-	row["schema"]="objectshard-m4-large-world-population-v1"
+	row["schema"]=_receipt_schema()
 	row["scope"]="Actual ordinary 1024-square native World, shared Main Rapier, zero/six-active/six-sleeping/twelve-mixed/twelve-sleeping/post-mutation windows, exact full resident inventory and backend retirement. Separate authored specimen; no matched 512-vs1024 causal claim or graphical/FPS claim."
 	print(JSON.stringify(row))
 	quit(0 if row.passed else 1)
