@@ -3,7 +3,8 @@ extends Window
 # ENGINE-LAB-001: second-layer Workbench controls; no modal warnings.
 # Only the explicitly saved native worker request persists between launches.
 const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
-const WORKER_PATH: String = "user://cybersand-engine-lab-workers.json"
+const WorkerPreferences = preload("res://scripts/workbench_worker_preferences.gd")
+const WORKER_PATH: String = WorkerPreferences.PATH
 const BENCH_SECONDS: float = 10.0
 
 var host: Control
@@ -198,22 +199,17 @@ func mount(controller: Control,wb: Control) -> void:
 				int((_widgets["pixel"] as SpinBox).value),value))
 	_note(controls,"Uncheck both for independent clocks. Stale responses and uninstalled terrain remain refused; asynchronous material contact needs separate qualification.")
 
-	_section(controls,"NATIVE WORKER TOPOLOGY (NEXT LAUNCH)")
-	var saved: int = int(ProjectSettings.get_setting("cybersand/native_worker_threads",0))
-	if FileAccess.file_exists(WORKER_PATH):
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(WORKER_PATH))
-		if parsed is Dictionary:
-			saved = clampi(int(parsed.get("native_threads",saved)),0,32)
+	_section(controls,"NATIVE WORKER TOPOLOGY (NEXT WORKBENCH SESSION)")
+	var saved: int = WorkerPreferences.read_saved(int(ProjectSettings.get_setting(WorkerPreferences.SETTING,0)))
+	var saved_advanced: bool = saved > 16
 	_spin(controls,"workers","Native worker count (0 = automatic)",
-		0,16,saved,func(_value: int) -> void: pass)
-	_button(controls,"Save worker request for next launch",_save_workers)
+		0,32 if saved_advanced else 16,saved,func(_value: int) -> void: pass)
+	_button(controls,"Save worker request for next Workbench session",_save_workers)
 
 	_section(controls,"OVERRIDES / QUICK PRESETS")
 	_check(controls,"advanced","Advanced override — unlock up to 1000 Hz and 32 workers",
-		false,func(value: bool) -> void:
-			for key: String in ["fps","render","pixel","rapier"]:
-				(_widgets[key] as SpinBox).max_value = 1000 if value else 240
-			(_widgets["workers"] as SpinBox).max_value = 32 if value else 16)
+		saved_advanced,_set_advanced_limits)
+	if saved_advanced: _set_advanced_limits(true)
 	var actions: HBoxContainer = _row(controls)
 	_button(actions,"Restore baseline",reset_baseline)
 	_button(actions,"Uncouple Pixel + Rapier",func() -> void:
@@ -265,14 +261,17 @@ func _set_toggle(key: String,value: bool) -> void:
 	(_widgets[key] as CheckButton).button_pressed = value
 	_syncing = false
 
+func _set_advanced_limits(enabled: bool) -> void:
+	for key: String in ["fps","render","pixel","rapier"]:
+		(_widgets[key] as SpinBox).max_value = 1000 if enabled else 240
+	(_widgets["workers"] as SpinBox).max_value = 32 if enabled else 16
+
 func _save_workers() -> void:
-	var file: FileAccess = FileAccess.open(WORKER_PATH,FileAccess.WRITE)
-	if file == null:
-		_status.text = "Could not save worker setting."
+	var saved := WorkerPreferences.save_request((_widgets["workers"] as SpinBox).value)
+	if not saved.get("ok",false):
+		_status.text = "Worker setting was not saved. " + str(saved.get("error",""))
 		return
-	file.store_string(JSON.stringify({"native_threads":int((_widgets["workers"] as SpinBox).value)})+"\n")
-	file.close()
-	_status.text = "Native workers saved. Close and relaunch the Workbench to apply."
+	_status.text = "Native workers saved. Return to the launcher and open a new Workbench to apply; the current worker is unchanged."
 
 func reset_baseline() -> void:
 	_set_spin("fps",_default_fps)
