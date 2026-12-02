@@ -263,6 +263,36 @@ func _local_edits() -> void:
 		_sand(world,extent)==inventory,"release returns exact cell custody to native bed")
 	rows.append({"case":"ordinary-brush-and-native-tool-local-invalidation","collect":collected,"release":released})
 
+func _ice_support() -> void:
+	var extent := Vector2i(256,256)
+	var ice: Object = _world(extent)
+	var rock: Object = _world(extent)
+	if ice==null or rock==null:
+		return
+	_check(ice.diagnostic_fill_rect(Vector2i(0,128),Vector2i(256,64),9),"existing native Ice ground")
+	_check(rock.diagnostic_fill_rect(Vector2i(0,128),Vector2i(256,64),1),"matched rigid native ground")
+	var native_before: String = ice.get_physical_state_hash()
+	var input: PackedFloat64Array = _contacts(1)
+	var frozen: Dictionary = ice.mechanical_terramechanics_fleet_step(input,0,true)
+	var rigid: Dictionary = rock.mechanical_terramechanics_fleet_step(input,0,true)
+	_check(bool(frozen.get("ok",false)) and bool(frozen.get("metrics_complete",false)),
+		"native Ice yields complete contact feedback")
+	var ice_contacts: Array = frozen.get("contacts",[])
+	var rock_contacts: Array = rigid.get("contacts",[])
+	_check(ice_contacts.size()==6 and rock_contacts.size()==6,"all Ice and rock stations admitted")
+	for index: int in range(mini(ice_contacts.size(),rock_contacts.size())):
+		var a: Dictionary = ice_contacts[index]
+		var b: Dictionary = rock_contacts[index]
+		_check(str(a.get("outcome",""))=="applied" and int(a.get("support_q8",0))==256 and
+			int(a.get("sinkage_q8",1))==0 and int(a.get("compaction_q8",1))==0,
+			"Ice retains rigid bearing and no soil compaction")
+		_check(int(a.get("traction_capacity_q8",0))>0 and
+			int(a.get("traction_capacity_q8",0))*8<int(b.get("traction_capacity_q8",0)),
+			"Ice has finite traction materially lower than rock")
+	_check(int(frozen.get("removed_cells",1))==0 and ice.get_physical_state_hash()==native_before,
+		"soil application cannot move or transform native Ice tuples")
+	rows.append({"case":"native-ice-rigid-low-friction","ice":frozen,"rock":rigid})
+
 func _run() -> void:
 	if not ClassDB.class_exists(&"CyberNativeCellWorld"):
 		_check(false,"source-matched native runtime available")
@@ -273,11 +303,12 @@ func _run() -> void:
 			_fleet()
 			_step_overlap()
 			_local_edits()
+			_ice_support()
 			_large(Vector2i(8192,1024),Vector2i(7808,768))
 			_large(Vector2i(4096,2048),Vector2i(3904,1960))
 			# Runtime script errors can return from an individual function without
 			# terminating SceneTree. Every mandatory fixture must reach its receipt.
-			_check(rows.size()==5 and completed_continuations==1,"all required native fixture bodies complete")
+			_check(rows.size()==6 and completed_continuations==1,"all required native fixture bodies complete")
 	print("MECHANOGENESIS_TERRAIN_FLEET_RESULT " + JSON.stringify({"schema":1,"checks":checks,
 		"failures":failures,"rows":rows,"owner_physical_acceptance":false,
 		"scope":"native binding, actual cells and clock; combined Rapier operation separately qualified"}))
