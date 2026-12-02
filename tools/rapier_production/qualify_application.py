@@ -32,6 +32,7 @@ CASES = [
     ('continuity-controls', 'test_rapier_production_continuity.gd', 'RAPIER_PRODUCTION_CONTINUITY_TEST', False),
     ('reconstruction-frontiers', 'test_rapier_reconstruction_frontiers.gd', 'RAPIER_RECONSTRUCTION_FRONTIERS', False),
     ('structural-transactions', 'test_rapier_structural_transactions.gd', 'RAPIER_STRUCTURAL_TRANSACTIONS', False),
+    ('structural-native-continuation', 'test_rapier_structural_native_continuation.gd', 'RAPIER_STRUCTURAL_NATIVE_CONTINUATION', False),
     ('semantic-cleanup', 'test_rapier_semantic_cleanup.gd', 'RAPIER_SEMANTIC_CLEANUP', False),
     ('configuration-capture', 'test_rapier_production_configuration.gd', 'RAPIER_PRODUCTION_CONFIGURATION_TEST', False),
     ('publication-frontier', 'test_rapier_publication_frontier.gd', 'RAPIER_PUBLICATION_FRONTIER', False),
