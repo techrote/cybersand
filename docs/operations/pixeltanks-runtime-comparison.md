@@ -150,3 +150,19 @@ inventories, exact retained producer native receipts, every raw process log, cas
 receipt. Final Windows owner acceptance and ordinary graphical Workshop
 qualification remain separate requirements in the
 [PixelTanks evaluation guide](pixeltanks-evaluation.md).
+
+## Asynchronous continuation gate
+
+Performance completeness does not establish ordinary file continuation. Run
+`godot/tests/pixeltanks/test_mechanogenesis_frame_restore.gd` separately against
+the qualified project. It saves and reopens actual moving fleet and loaded
+excavator states, then observes real scene and physics frames before resuming a
+coupled turn. Pose, motion, cargo, soil history and all three clocks must survive
+those observer frames; previous and reconstructed bodies must retire.
+
+Its completion marker is `MECHANOGENESIS_FRAME_RESTORE`; set
+`CYBERSAND_MECHANOGENESIS_FRAME_RESTORE_REPORT` to retain the full JSON receipt.
+The [dated reconstruction witness](../audits/2026-12-02-mechanogenesis-frame-restoration.md)
+preserves the delayed scene-pose overwrite, the intermediate sleep/motion failure
+and the exact hosted-native correction run. This semantic continuation gate does
+not serialize or claim exact continuation of opaque solver caches.
