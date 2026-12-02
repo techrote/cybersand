@@ -3,7 +3,7 @@ extends "res://qualification/phase_original_owned.gd"
 # the path above. No production script or historical workload is modified.
 const PHASE_NAMES: Array[String] = ["membership", "admission_inclusive", "command_admission",
 	"completed_dynamic_reads", "publication", "native_pack", "native_apply", "observe_inclusive",
-	"observation_materialization"]
+	"observation_materialization", "active_pose_batch"]
 var phase_usec := PackedInt64Array()
 var phase_calls := PackedInt64Array()
 

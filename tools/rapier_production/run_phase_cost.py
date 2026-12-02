@@ -28,7 +28,8 @@ NAMES = ('uninstrumented', 'instrumented')
 SESSION = 'tools/rapier_production/phase_cost_session.gd'
 PROBE = 'tools/rapier_production/phase_cost_probe.gd'
 PHASES = ['membership', 'admission_inclusive', 'command_admission', 'completed_dynamic_reads',
-    'publication', 'native_pack', 'native_apply', 'observe_inclusive', 'observation_materialization']
+    'publication', 'native_pack', 'native_apply', 'observe_inclusive', 'observation_materialization',
+    'active_pose_batch']
 
 
 def stage(root, source, destination, backend, native, instrumented):
@@ -40,6 +41,17 @@ def stage(root, source, destination, backend, native, instrumented):
         owner = destination / original.OWNER
         (project / 'qualification/phase_original_owned.gd').write_bytes(owner.read_bytes())
         owner.write_bytes((ROOT / SESSION).read_bytes())
+        # Attribute this exact existing interval; do not guess it by subtracting
+        # independent noisy timers. The other staged source is byte unchanged.
+        base = project / 'scripts/rapier_physics_bridge.gd'
+        text = base.read_text()
+        start = '\tvar active_body_rids: Array = ClassDB.class_call_static('
+        end = '\tvar flush_start_usec: int = Time.get_ticks_usec()'
+        admission.require(text.count(start) == text.count(end) == 1,
+            'Active-pose diagnostic source boundaries changed')
+        text = text.replace(start, '\tvar phase_active_pose_started: int = Time.get_ticks_usec()\n' + start, 1)
+        text = text.replace(end, '\tcall("phase_record", 9, phase_active_pose_started)\n\n' + end, 1)
+        base.write_text(text)
     return matrix.project_inventory(destination)
 
 
@@ -62,7 +74,7 @@ def inspect_phases(result, instrumented):
         observed = int(bool(case['observe_every'] and (tick-1) % int(case['observe_every']) == 0))
         # Registered attribution workloads have no timed command batches and
         # exactly two live-membership fences per admitted completed step.
-        admission.require(row['calls'] == [2, 1, 0, 1, 1, 1, 1, observed, observed],
+        admission.require(row['calls'] == [2, 1, 0, 1, 1, 1, 1, observed, observed, 1],
             'Missing, duplicated or unexpected phase invocation')
         admission.require(all(value == 0 or row['calls'][index] > 0 for index, value in enumerate(row['usec'])),
             'Uninvoked phase reported elapsed work')

@@ -11,7 +11,7 @@ class PhaseEvidenceControls(unittest.TestCase):
         self.result = {'phase_cost_schema':'cybersand.rapier-production.phase-cost.v1',
             'config':{'steps':2,'warmup':60,'observe_every':1},'phase_cost_samples':[
                 {'tick':61+i,'instrumented':True,'names':phase.PHASES,
-                 'usec':[24,16,0,30,10,40,2,15,12],'calls':[2,1,0,1,1,1,1,1,1]} for i in range(2)]}
+                 'usec':[24,16,0,30,10,40,2,15,12,20],'calls':[2,1,0,1,1,1,1,1,1,1]} for i in range(2)]}
 
     def test_complete_nested_evidence_is_not_an_additive_total(self):
         result=phase.inspect_phases(self.result,True)
