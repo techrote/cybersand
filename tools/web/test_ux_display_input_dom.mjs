@@ -32,22 +32,29 @@ html[data-cybersand-ux-view=focus] #host,html[data-cybersand-ux-view=exhibition]
 <canvas id="canvas" tabindex="0" width="1920" height="1080" aria-label="Synthetic pixel grid"></canvas><div id="host"></div>
 <script>
 const canvas = document.querySelector('canvas');
-window.CyberSandUXDisplayBootstrap={schema:'cybersand-web-ux-display-bootstrap-v1',width:1920,height:1080};
+let viewport=null;
+if(new URLSearchParams(location.search).get('viewport')==='1'){
+  canvas.width=1280;canvas.height=800;
+  viewport=document.createElement('div');viewport.id='cybersand-ux-viewport';viewport.tabIndex=-1;
+  Object.assign(viewport.style,{position:'fixed',left:'0',right:'0',top:'48px',bottom:'0',overflow:'hidden',padding:'0',overscrollBehavior:'contain'});
+  canvas.before(viewport);viewport.appendChild(canvas);
+}
+window.CyberSandUXDisplayBootstrap={schema:'cybersand-web-ux-display-bootstrap-v1',width:canvas.width,height:canvas.height};
 const ctx=canvas.getContext('2d');
-for(let y=0;y<1080;y+=32)for(let x=0;x<1920;x+=32){ctx.fillStyle=((x+y)/32)%2?'#173b4c':'#21596b';ctx.fillRect(x,y,32,32)}
-ctx.fillStyle='#d6f7ec';ctx.font='36px sans-serif';ctx.fillText('Synthetic browser input fixture — no Godot / WASM',80,1000);
+for(let y=0;y<canvas.height;y+=32)for(let x=0;x<canvas.width;x+=32){ctx.fillStyle=((x+y)/32)%2?'#173b4c':'#21596b';ctx.fillRect(x,y,32,32)}
+ctx.fillStyle='#d6f7ec';ctx.font='36px sans-serif';ctx.fillText('Synthetic browser input fixture — no Godot / WASM',80,canvas.height-80);
 window.sink={pressed:[],downs:[],ups:[],moves:[],blurs:0,wheels:[],keys:[],touches:0};
 canvas.addEventListener('mousedown',e=>{canvas.focus();sink.pressed.push(e.button);sink.downs.push({button:e.button,x:e.clientX,y:e.clientY,trusted:e.isTrusted});e.preventDefault()});
 window.addEventListener('mouseup',e=>{sink.pressed=sink.pressed.filter(b=>b!==e.button);sink.ups.push({button:e.button,trusted:e.isTrusted})});
 window.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();sink.moves.push({x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height,dx:e.movementX*canvas.width/r.width,dy:e.movementY*canvas.height/r.height,buttons:e.buttons,type:e.pointerType,trusted:e.isTrusted})});
 canvas.addEventListener('blur',()=>{sink.blurs++;sink.pressed=[]});
-canvas.addEventListener('wheel',e=>{sink.wheels.push({deltaY:e.deltaY});e.preventDefault()});
+canvas.addEventListener('wheel',e=>{const r=canvas.getBoundingClientRect();sink.wheels.push({deltaY:e.deltaY,x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height,move_x:sink.moves.at(-1)?.x,move_y:sink.moves.at(-1)?.y});e.preventDefault()});
 canvas.addEventListener('touchstart',()=>sink.touches++);
 canvas.addEventListener('keydown',e=>{sink.keys.push(e.key);e.preventDefault()});
 document.getElementById('fullscreen').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()};
 </script><script type="module">
 import{mountDisplayInputLab}from'/input.mjs';
-window.lab=mountDisplayInputLab({win:window,doc:document,canvas:document.querySelector('canvas'),host:document.getElementById('host')});
+window.lab=mountDisplayInputLab({win:window,doc:document,canvas:document.querySelector('canvas'),host:document.getElementById('host'),viewport:document.getElementById('cybersand-ux-viewport')});
 document.getElementById('summon').onclick=()=>lab.applySettings({view:'standard'});
 </script></body></html>`;
 const server = createServer((request, response) => {
@@ -71,6 +78,11 @@ const check = (name, ok, details = {}) => {
   if (!ok) throw new Error(name);
 };
 let browser, page;
+const observePage = value => {
+  value.on('pageerror', error => report.page_errors.push(String(error)));
+  value.on('console', message => { if (message.type() === 'error') report.console_errors.push(message.text()); });
+  return value;
+};
 try {
   browser = await ({chromium, firefox}[browserName]).launch({headless: args.get('--headed') !== 'true'});
   report.browser_version = browser.version();
@@ -78,9 +90,7 @@ try {
   // PointerEvents. Exercise desktop mouse and emulated touch in distinct
   // contexts rather than calling that automation behavior a product failure.
   let context = await browser.newContext({viewport: {width: 1600, height: 1000}, hasTouch: false});
-  page = await context.newPage();
-  page.on('pageerror', error => report.page_errors.push(String(error)));
-  page.on('console', message => { if (message.type() === 'error') report.console_errors.push(message.text()); });
+  page = observePage(await context.newPage());
   await page.goto(url);
   await page.waitForFunction(() => window.lab);
   check('opt-in-only', await page.evaluate(async () => {
@@ -89,6 +99,10 @@ try {
   }));
   check('invalid-setting-is-atomic', await page.evaluate(() => {
     const before=JSON.stringify(lab.getSettings());return !lab.applySettings({view:'focus',touch:'erase'}).ok&&JSON.stringify(lab.getSettings())===before;
+  }));
+  check('readable-without-viewport-refuses-atomically', await page.evaluate(() => {
+    const before=JSON.stringify(lab.getSettings()),result=lab.applySettings({view:'exhibition',scale:'readable'});
+    return !result.ok&&/scroll viewport/.test(result.error)&&JSON.stringify(lab.getSettings())===before;
   }));
   const dimensions = () => page.locator('canvas').evaluate(c => {const r=c.getBoundingClientRect();return {width:c.width,height:c.height,x:r.x,y:r.y,w:r.width,h:r.height};});
   for (const size of [{width:1600,height:1000},{width:1024,height:768},{width:320,height:640}]) {
@@ -122,6 +136,15 @@ try {
     const before=sink.keys.length,e=new KeyboardEvent('keydown',{key:'r',code:'KeyR',ctrlKey:true,bubbles:true,cancelable:true});
     document.querySelector('canvas').dispatchEvent(e);return !e.defaultPrevented&&sink.keys.length===before;
   }),{input:'synthetic-key-event-default-not-prevented'});
+  check('browser-focus-traversal-retains-its-default',await page.evaluate(()=>{
+    const before=sink.keys.length;
+    for(const shiftKey of [false,true]){
+      const event=new KeyboardEvent('keydown',{key:'F6',code:'F6',shiftKey,bubbles:true,cancelable:true});
+      document.querySelector('canvas').dispatchEvent(event);
+      if(event.defaultPrevented)return false;
+    }
+    return sink.keys.length===before;
+  }),{input:'Synthetic F6 / Shift+F6 propagation contract; physical browser-chrome focus traversal untested'});
   await page.locator('canvas').focus();
   check('ordinary-authoring-shortcut-reaches-engine-sink',await page.evaluate(()=>{
     const e=new KeyboardEvent('keydown',{key:'z',code:'KeyZ',ctrlKey:true,bubbles:true,cancelable:true});
@@ -129,10 +152,108 @@ try {
   }));
   report.desktop_snapshot=await page.evaluate(()=>lab.snapshot());
   await context.close();
+
+  // Production backing size inside a real scrolling wrapper. This remains a
+  // synthetic engine sink: geometry, focus and cancellation are browser proof.
+  context=await browser.newContext({viewport:{width:960,height:700},hasTouch:false});
+  page=observePage(await context.newPage());
+  await page.goto(url+'&viewport=1');await page.waitForFunction(()=>window.lab);
+  await page.locator('#cybersand-ux-scale').selectOption('readable');
+  const readable=await page.evaluate(()=>({snapshot:lab.snapshot(),
+    canvas:[document.querySelector('canvas').width,document.querySelector('canvas').height],
+    document_width:document.documentElement.scrollWidth,window_width:innerWidth}));
+  check('readable-preserves-actual-size-and-full-canvas-scroll',
+    readable.canvas.join(',')==='1280,800'&&readable.snapshot.layout.width===1280&&readable.snapshot.layout.height===800&&
+    readable.snapshot.viewport.scroll_width>=1280&&readable.snapshot.viewport.scroll_height>=800&&
+    readable.document_width===readable.window_width&&readable.snapshot.layout.scrollable,
+    {geometry:readable});
+  await page.screenshot({path:join(output,'readable-960.png')});
+  await page.locator('#cybersand-ux-move-viewport').click();
+  check('readable-keyboard-region-is-named-and-focusable',await page.evaluate(()=>{
+    const v=document.getElementById('cybersand-ux-viewport');
+    return document.activeElement===v&&v.tabIndex===0&&v.getAttribute('role')==='region'&&
+      v.getAttribute('aria-label')==='CyberSand scroll viewport'&&
+      document.getElementById(v.getAttribute('aria-describedby')).textContent.includes('Enter');
+  }));
+  const beforeScrollKeys=await page.evaluate(()=>sink.keys.length);
+  await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowDown');
+  await page.waitForFunction(()=>{
+    const v=document.getElementById('cybersand-ux-viewport');return v.scrollLeft>0&&v.scrollTop>0;
+  },null,{timeout:5000});
+  check('readable-trusted-arrow-keys-scroll-without-gameplay',await page.evaluate(before=>
+    sink.keys.length===before&&document.activeElement===document.getElementById('cybersand-ux-viewport'),beforeScrollKeys),
+    {input:'Trusted browser keyboard arrows on the named scroll region'});
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>document.activeElement===document.querySelector('canvas'),null,{timeout:5000});
+  check('readable-enter-hands-focus-back-without-jumping',await page.evaluate(before=>{
+    const v=document.getElementById('cybersand-ux-viewport');
+    return v.scrollLeft>0&&v.scrollTop>0&&sink.keys.length===before;
+  },beforeScrollKeys));
+  await page.evaluate(()=>{
+    const v=document.getElementById('cybersand-ux-viewport');
+    v.scrollTo({left:100,top:100,behavior:'instant'});v.focus({preventScroll:true});
+  });
+  await page.mouse.click(240,220);
+  check('readable-engine-focus-keeps-scroll-position',await page.evaluate(()=>{
+    const v=document.getElementById('cybersand-ux-viewport');
+    return document.activeElement===document.querySelector('canvas')&&v.scrollLeft===100&&v.scrollTop===100&&sink.pressed.length===0;
+  }),{input:'Trusted pointer click, synthetic engine sink calls canvas.focus() without preventScroll'});
+  await page.mouse.move(240,220);await page.mouse.down();
+  const heldBeforeScroll=await page.evaluate(()=>lab.snapshot().active_gesture==='native-pointer'&&sink.pressed.includes(0));
+  await page.evaluate(()=>document.getElementById('cybersand-ux-viewport').scrollTo({left:140,top:100,behavior:'instant'}));
+  await page.waitForFunction(()=>lab.snapshot().active_gesture===null,null,{timeout:5000});
+  check('readable-scroll-cancels-held-pointer-before-release',heldBeforeScroll&&await page.evaluate(()=>
+    sink.pressed.length===0&&lab.snapshot().last_cancellation==='viewport scrolled'));
+  await page.mouse.up();
+  await page.mouse.move(240,220);await page.mouse.down();
+  const hiddenCanvasPoint=await page.locator('canvas').evaluate(c=>{
+    const r=c.getBoundingClientRect();return 4>=r.left&&4<r.right&&4>=r.top&&4<r.bottom;
+  });
+  await page.mouse.move(4,4);
+  check('readable-clipped-canvas-does-not-paint-behind-toolbar',hiddenCanvasPoint&&await page.evaluate(()=>
+    sink.pressed.length===0&&lab.snapshot().active_gesture===null&&lab.snapshot().last_cancellation==='pointer left the canvas'));
+  await page.mouse.up();
+  await page.mouse.move(240,220);await page.mouse.down();
+  await page.evaluate(()=>{
+    document.getElementById('cybersand-ux-viewport').style.right='280px';
+    window.dispatchEvent(new CustomEvent('cybersand-ux-viewport-change',{detail:{reason:'fixture dock opened'}}));
+  });
+  check('docking-cancels-input-and-keeps-readable-size',await page.evaluate(()=>{
+    const s=lab.snapshot();return !s.active_gesture&&!sink.pressed.length&&s.layout.width===1280&&
+      s.layout.height===800&&s.viewport.width<=680&&s.last_cancellation==='browser layout changed';
+  }));
+  await page.mouse.up();
+  await page.evaluate(()=>{
+    document.getElementById('cybersand-ux-viewport').style.right='0';
+    window.dispatchEvent(new CustomEvent('cybersand-ux-viewport-change'));
+    lab.applySettings({scale:'fit'});
+  });
+  check('leaving-readable-resets-scroll-and-restores-full-fit',await page.evaluate(()=>{
+    const s=lab.snapshot(),v=document.getElementById('cybersand-ux-viewport');
+    return v.scrollLeft===0&&v.scrollTop===0&&v.tabIndex===-1&&!v.hasAttribute('role')&&
+      s.layout.width<=s.viewport.width&&s.layout.height<=s.viewport.height;
+  }));
+  check('changed-backing-buffer-refuses-layout-settings-atomically',await page.evaluate(()=>{
+    const c=document.querySelector('canvas'),before=JSON.stringify(lab.getSettings());
+    c.width=1279;lab.refreshLayout();
+    const result=lab.applySettings({view:'focus',scale:'readable'});
+    const refused=!result.ok&&JSON.stringify(lab.getSettings())===before&&!lab.snapshot().geometry_owned&&
+      document.getElementById('cybersand-ux-scale').disabled;
+    c.width=1280;lab.refreshLayout();
+    return refused&&!document.getElementById('cybersand-ux-scale').disabled;
+  }));
+  report.readable_snapshot=await page.evaluate(()=>lab.snapshot());
+  await page.evaluate(()=>lab.destroy());
+  check('readable-destroy-restores-wrapper-contract',await page.evaluate(()=>{
+    const v=document.getElementById('cybersand-ux-viewport');
+    return v.contains(document.querySelector('canvas'))&&v.tabIndex===-1&&v.style.overflow==='hidden'&&
+      !v.hasAttribute('role')&&!v.hasAttribute('aria-label')&&!v.hasAttribute('aria-describedby')&&
+      document.querySelector('canvas').style.width==='';
+  }));
+  await context.close();
+
   context=await browser.newContext({viewport:{width:1600,height:1000},hasTouch:true});
-  page=await context.newPage();
-  page.on('pageerror',error=>report.page_errors.push(String(error)));
-  page.on('console',message=>{if(message.type()==='error')report.console_errors.push(message.text());});
+  page=observePage(await context.newPage());
   await page.goto(url);await page.waitForFunction(()=>window.lab);
   check('native-touch-must-end-before-lab-takes-over',await page.evaluate(()=>{
     const canvas=document.querySelector('canvas'),r=canvas.getBoundingClientRect();
@@ -197,12 +318,69 @@ try {
   await page.evaluate(()=>lab.destroy());
   check('destroy-retires-ui-and-owned-style',await page.evaluate(()=>!document.getElementById('cybersand-ux-display-input')&&document.querySelector('canvas').style.width===''));
   await context.close();
+
+  context=await browser.newContext({viewport:{width:1600,height:1000},hasTouch:true});
+  page=observePage(await context.newPage());
+  await page.goto(url+'&viewport=1');await page.waitForFunction(()=>window.lab);
+  await page.locator('#cybersand-ux-touch').selectOption('paint');
+  const anchor=await page.locator('canvas').evaluate(c=>{
+    const r=c.getBoundingClientRect();return{x:r.left+640*r.width/c.width,y:r.top+400*r.height/c.height};
+  });
+  await touch('pointerdown',81,anchor.x,anchor.y);await touch('pointerup',81,anchor.x,anchor.y);
+  await page.evaluate(()=>{
+    document.getElementById('cybersand-ux-viewport').style.right='420px';
+    window.dispatchEvent(new CustomEvent('cybersand-ux-viewport-change'));
+  });
+  await page.locator('#cybersand-ux-zoom-in').click();
+  const anchorWheel=await page.evaluate(()=>sink.wheels.at(-1));
+  const wheelCoordinateStep=await page.locator('canvas').evaluate(c=>{
+    const r=c.getBoundingClientRect();return{x:c.width/r.width,y:c.height/r.height};
+  });
+  check('touch-zoom-keeps-backing-anchor-after-layout-change',
+    Math.abs(anchorWheel.x-640)<wheelCoordinateStep.x&&Math.abs(anchorWheel.y-400)<wheelCoordinateStep.y&&
+    Math.abs(anchorWheel.move_x-640)<0.01&&Math.abs(anchorWheel.move_y-400)<0.01,
+    {input:'Synthetic touch anchor; real DOM docking and ordinary zoom button; native camera separately qualified',
+      wheel:anchorWheel,wheel_coordinate_tolerance_css_pixels:1,
+      note:'The preceding PointerEvent preserves the exact anchor. WheelEvent client coordinates may be integer-quantized by the browser.'});
+  await page.evaluate(()=>{
+    lab.applySettings({scale:'readable'});
+    const v=document.getElementById('cybersand-ux-viewport');v.style.right='1280px';
+    window.dispatchEvent(new CustomEvent('cybersand-ux-viewport-change'));
+    v.scrollTo({left:720,top:0,behavior:'instant'});
+  });
+  const wheelsBeforeClip=await page.evaluate(()=>sink.wheels.length);
+  await page.locator('#cybersand-ux-zoom-in').click();
+  check('touch-zoom-refuses-a-scrolled-out-anchor',await page.evaluate(count=>
+    sink.wheels.length===count&&document.getElementById('cybersand-ux-input-note').textContent.includes('outside the viewport'),wheelsBeforeClip));
+  await page.evaluate(()=>document.getElementById('cybersand-ux-viewport').scrollTo({left:500,top:0,behavior:'instant'}));
+  await page.locator('#cybersand-ux-zoom-in').click();
+  check('touch-zoom-restores-visible-anchor-without-scroll-jump',await page.evaluate(count=>{
+    const wheel=sink.wheels.at(-1),v=document.getElementById('cybersand-ux-viewport');
+    return sink.wheels.length===count+1&&Math.abs(wheel.x-640)<0.01&&Math.abs(wheel.y-400)<0.01&&
+      v.scrollLeft===500&&sink.pressed.length===0;
+  },wheelsBeforeClip));
+  await touch('pointerdown',82,100,400);
+  await page.evaluate(()=>document.getElementById('cybersand-ux-viewport').scrollTo({left:540,top:0,behavior:'instant'}));
+  await page.waitForFunction(()=>lab.snapshot().active_gesture===null,null,{timeout:5000});
+  check('readable-scroll-cancels-translated-touch-without-release',await page.evaluate(()=>
+    sink.pressed.length===0&&lab.snapshot().last_cancellation==='viewport scrolled'),
+    {input:'Synthetic touch sequence; actual scroll event and canvas blur'});
+  await touch('pointerup',82,100,400);
+  report.anchor_snapshot=await page.evaluate(()=>lab.snapshot());
+  await context.close();
+
   // High-DPI presentation is a separate real context, not a monkeypatched DPR.
   const high=await browser.newContext({viewport:{width:1920,height:1200},deviceScaleFactor:2});
-  const hp=await high.newPage();await hp.goto(url);await hp.waitForFunction(()=>window.lab);
+  const hp=observePage(await high.newPage());await hp.goto(url);await hp.waitForFunction(()=>window.lab);
   await hp.evaluate(()=>lab.applySettings({scale:'integer'}));
   const hi=await hp.evaluate(()=>lab.snapshot().layout);
-  check('real-high-dpi-integer-scale',hi.device_scale===2&&hi.integer&&!hi.fallback,{layout:hi});await high.close();
+  check('real-high-dpi-integer-scale',hi.device_scale===2&&hi.integer&&!hi.fallback,{layout:hi});
+  await hp.goto(url+'&viewport=1');await hp.waitForFunction(()=>window.lab);
+  await hp.evaluate(()=>lab.applySettings({scale:'readable'}));
+  const readableHi=await hp.evaluate(()=>lab.snapshot().layout);
+  check('real-high-dpi-readable-keeps-css-control-size',readableHi.width===1280&&readableHi.height===800&&
+    readableHi.css_scale===1&&readableHi.device_scale===2,{layout:readableHi});
+  await high.close();
   check('no-browser-errors',!report.page_errors.length&&!report.console_errors.length);
   report.status='passed';
 }catch(error){report.status='failed';report.failure=error.stack||String(error);if(page)try{

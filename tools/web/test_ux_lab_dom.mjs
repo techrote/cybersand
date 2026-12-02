@@ -165,7 +165,10 @@ try {
   });
   check('repeated-semantic-observations-do-not-churn-dom',churn.mutations===0&&churn.renders===0&&churn.observations===60,churn);
   const panel=page.locator('#cybersand-ux-panel');
-  const openPanel=async()=>{if(!(await panel.isVisible()))await page.locator('#cybersand-ux-open').click();};
+  const openPanel=async(section='display')=>{
+    if(!(await panel.isVisible()))await page.locator('#cybersand-ux-open').click();
+    await page.locator('#cybersand-ux-tab-'+section).click();
+  };
   await openPanel();
   const fullscreen=page.locator('#cybersand-ux-fullscreen');
   if(await fullscreen.isEnabled()){
@@ -176,15 +179,58 @@ try {
   }else check('fullscreen-unavailable-is-explicit',await fullscreen.textContent()==='Fullscreen unavailable');
   for(const size of [{width:1600,height:1000},{width:1920,height:1080},{width:360,height:740}]){
     await page.setViewportSize(size);await openPanel();
+    await page.waitForFunction(({width,height})=>{
+      const s=CyberSandUX.snapshot(),v=document.getElementById('cybersand-ux-viewport').getBoundingClientRect();
+      return innerWidth===width&&innerHeight===height&&s.ui.viewport.width===v.width&&
+        s.ui.layout_mode===(width>=1664&&height>=620?'docked':'dialog');
+    },size);
     for(const scale of ['fit','integer']){
       await page.locator('#cybersand-ux-scale').selectOption(scale);
-      const geometry=await page.evaluate(()=>{const c=document.querySelector('canvas'),r=c.getBoundingClientRect(),p=document.getElementById('cybersand-ux-panel').getBoundingClientRect();return{buffer:[c.width,c.height],canvas:r.toJSON(),panel:p.toJSON(),viewport:[innerWidth,innerHeight],scroll:document.documentElement.scrollWidth,layout:CyberSandUX.snapshot().display.layout};});
+      const geometry=await page.evaluate(()=>{const c=document.querySelector('canvas'),r=c.getBoundingClientRect(),p=document.getElementById('cybersand-ux-panel').getBoundingClientRect();return{buffer:[c.width,c.height],canvas:r.toJSON(),panel:p.toJSON(),viewport:[innerWidth,innerHeight],scroll:document.documentElement.scrollWidth,layout:CyberSandUX.snapshot().display.layout,ui:CyberSandUX.snapshot().ui};});
       check(`integrated-layout-${size.width}-${scale}`,JSON.stringify(geometry.buffer)==='[1280,800]'&&geometry.canvas.left>=0&&geometry.canvas.top>=47&&
         geometry.canvas.right<=size.width+1&&geometry.canvas.bottom<=size.height+1&&geometry.panel.left>=0&&geometry.panel.right<=size.width&&geometry.panel.bottom<=size.height&&geometry.scroll<=size.width,geometry);
-      if(size.width===1920&&scale==='integer')check('owner-window-supports-one-whole-pixel-scale',geometry.layout.device_scale===1&&!geometry.layout.fallback);
+      if(size.width===1920&&scale==='integer'){
+        check('owner-window-supports-one-whole-pixel-scale',geometry.layout.device_scale===1&&!geometry.layout.fallback);
+        check('wide-tools-dock-reserves-visible-canvas-space',geometry.ui.layout_mode==='docked'&&geometry.canvas.right<geometry.panel.left&&geometry.ui.viewport.right<=geometry.panel.left,geometry);
+      }
     }
+    if(size.width===360)check('small-window-keeps-profile-storage-and-fullscreen-visible',
+      await page.locator('#cybersand-ux-profile').isVisible()&&await page.locator('#cybersand-ux-storage').isVisible()&&
+      await page.locator('#cybersand-ux-fullscreen').isVisible());
     await page.screenshot({path:join(output,`integrated-panel-${size.width}.png`)});
   }
+  await openPanel('about');
+  check('narrow-tools-are-named-dialog-with-inert-canvas',await page.evaluate(()=>{
+    const r=document.getElementById('cybersand-ux-lab'),v=document.getElementById('cybersand-ux-viewport');
+    return r.getAttribute('role')==='dialog'&&r.getAttribute('aria-modal')==='true'&&
+      r.getAttribute('aria-labelledby')==='cybersand-ux-title'&&v.inert;
+  }));
+  const diagnostics=page.locator('#cybersand-ux-diagnostics');
+  await diagnostics.focus();
+  await diagnostics.evaluate(button=>button.addEventListener('keydown',event=>event.stopPropagation(),{once:true}));
+  await page.keyboard.press('Tab');
+  check('dialog-tab-wrap-survives-child-key-ownership',await page.evaluate(()=>document.activeElement.id==='cybersand-ux-storage'));
+  await page.keyboard.press('Shift+Tab');
+  check('dialog-reverse-tab-wrap-keeps-controls-reachable',await page.evaluate(()=>document.activeElement.id==='cybersand-ux-diagnostics'));
+  await page.locator('#cybersand-ux-tab-display').focus();await page.keyboard.press('ArrowRight');
+  check('tab-arrow-selects-only-files-section',await page.evaluate(()=>
+    document.activeElement.id==='cybersand-ux-tab-files'&&CyberSandUX.snapshot().ui.active_section==='files'&&
+    [...document.querySelectorAll('#cybersand-ux-lab [role="tabpanel"]')].filter(p=>!p.hidden).length===1));
+  await page.keyboard.press('End');
+  check('tab-end-selects-about',await page.evaluate(()=>document.activeElement.id==='cybersand-ux-tab-about'));
+  await page.keyboard.press('Home');
+  check('tab-home-returns-to-display',await page.evaluate(()=>document.activeElement.id==='cybersand-ux-tab-display'));
+  const backdropTop=await page.locator('#cybersand-ux-backdrop').evaluate(node=>node.getBoundingClientRect().top);
+  await page.mouse.click(4,backdropTop+10);
+  check('backdrop-closes-dialog-and-restores-canvas-focus',await page.evaluate(()=>
+    document.getElementById('cybersand-ux-panel').hidden&&!document.getElementById('cybersand-ux-viewport').inert&&
+    document.activeElement===document.querySelector('canvas')&&window.cybersand.main_paused));
+  await page.locator('#cybersand-ux-storage').click();
+  check('profile-badge-opens-file-recovery-section',await page.locator('#cybersand-ux-pane-files').isVisible());
+  await openPanel('about');await diagnostics.click();
+  check('runtime-diagnostics-remain-accessible-through-about',await page.evaluate(()=>
+    document.getElementById('cybersand-ux-panel').hidden&&document.getElementById('cybersand-browser-tools').open&&
+    document.activeElement===document.querySelector('#cybersand-browser-tools summary')));
   await page.setViewportSize({width:1600,height:1000});
   await page.locator('#cybersand-ux-focus').click();
   check('focus-button-closes-panels-without-running-simulation',await page.evaluate(()=>document.activeElement===document.querySelector('canvas')&&
@@ -203,6 +249,7 @@ try {
     const event=new DragEvent('drop',{dataTransfer:transfer,bubbles:true,cancelable:true});document.querySelector('canvas').dispatchEvent(event);return event.defaultPrevented;
   });
   check('drop-opens-hidden-tools-without-implicit-import',dropped&&await panel.isVisible()&&await page.evaluate(()=>CyberSandUXFiles.snapshot().staged&&fixtureImports.length===0));
+  check('dropped-file-selects-files-section',await page.locator('#cybersand-ux-tab-files').getAttribute('aria-selected')==='true'&&await page.locator('[data-file-clear]').isVisible());
   await page.locator('[data-file-clear]').click();await page.locator('#cybersand-ux-focus').click();
   await page.evaluate(()=>CyberSandPlatform.downloadRequested('synthetic-native-backup.cyspbackup',128));
   check('download-notice-visible-with-panel-closed',await panel.isHidden()&&await page.locator('#cybersand-ux-notice').isVisible()&&
@@ -215,6 +262,7 @@ try {
   await openPanel();await page.locator('#cybersand-ux-view').selectOption('standard');await page.locator('#cybersand-ux-scale').selectOption('fit');
   await page.evaluate(()=>{window.dispatchEvent(new Event('online'));window.dispatchEvent(new Event('offline'));fixturePublish();});
   check('subsequent-observations-do-not-reapply-url',await page.evaluate(()=>{const s=CyberSandUX.snapshot().display.settings;return s.view==='standard'&&s.scale==='fit';}));
+  await openPanel('share');
   await page.locator('#cybersand-ux-make-link').click();
   const shareURL=new URL(await page.locator('#cybersand-ux-share-link').inputValue());
   check('prepared-link-contains-only-four-whitelisted-fields',JSON.stringify([...shareURL.searchParams.keys()].sort())===JSON.stringify(['ux_link','ux_scale','ux_view','web_ux'])&&
@@ -227,6 +275,34 @@ try {
     JSON.stringify(Object.keys(value).sort())===JSON.stringify(['scale','schema','view'])&&original.length<256);
   report.final_snapshot=await page.evaluate(()=>CyberSandUX.snapshot());
   await page.screenshot({path:join(output,'integrated-final.png')});
+  const destroyed=await page.evaluate(async()=>{
+    const canvas=document.querySelector('canvas'),tools=document.getElementById('cybersand-browser-tools');
+    window.fixtureOriginalCanvas=canvas;window.fixtureOriginalTools=tools;
+    CyberSandUX.destroy();
+    window.dispatchEvent(new Event('resize'));
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    return {same_canvas:document.querySelector('canvas')===canvas,parent_is_body:canvas.parentElement===document.body,
+      backing:[canvas.width,canvas.height],viewport_gone:!document.getElementById('cybersand-ux-viewport'),
+      lab_gone:!document.getElementById('cybersand-ux-lab')&&!window.CyberSandUX&&!window.CyberSandUXFiles,
+      position_restored:canvas.style.position==='',core_tools_restored:!tools.hidden};
+  });
+  check('destroy-restores-same-original-canvas-and-core-controls',destroyed.same_canvas&&destroyed.parent_is_body&&
+    JSON.stringify(destroyed.backing)==='[1280,800]'&&destroyed.viewport_gone&&destroyed.lab_gone&&
+    destroyed.position_restored&&destroyed.core_tools_restored,destroyed);
+  await page.evaluate(async()=>{
+    fixtureOriginalTools.remove();
+    const [lab,display,files,share]=await Promise.all([
+      import('/ux_lab.mjs'),import(CyberSandUXAssetURLs.display),import(CyberSandUXAssetURLs.files),import(CyberSandUXAssetURLs.share)]);
+    lab.mountUXLab({mounts:{display:display.mountDisplayInputLab,files:files.mountFilesLab,share:share.mountOfflineShareLab}});
+  });
+  check('remount-before-core-tools-refuses-missing-diagnostics',await page.locator('#cybersand-ux-diagnostics').isDisabled()&&
+    await page.locator('#cybersand-ux-diagnostics').textContent()==='Runtime diagnostics unavailable');
+  await page.evaluate(()=>{document.body.appendChild(fixtureOriginalTools);CyberSandUX.observe(window.cybersand);});
+  await openPanel('about');await page.locator('#cybersand-ux-diagnostics').click();
+  check('late-core-tools-become-available-on-existing-observation-path',await page.evaluate(()=>
+    fixtureOriginalTools.open&&!fixtureOriginalTools.hidden&&document.activeElement===fixtureOriginalTools.querySelector('summary')&&
+    document.querySelector('canvas')===fixtureOriginalCanvas));
+  await page.evaluate(()=>CyberSandUX.destroy());
   await context.close();
 
   // Isolated test-origin worker; no fetch handler and no user/service origin.

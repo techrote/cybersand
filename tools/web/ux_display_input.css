@@ -8,6 +8,11 @@
 #cybersand-ux-input-note { color: #f1c987; min-height: 1.45em; }
 .cybersand-ux-touch-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .cybersand-ux-touch-actions button { min-width: 84px; min-height: 44px; font: inherit; }
+#cybersand-ux-viewport-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#cybersand-ux-viewport-actions[hidden] { display: none; }
+#cybersand-ux-viewport-actions button { min-height: 44px; font: inherit; }
+#cybersand-ux-viewport-help { flex-basis: 100%; margin: 0; }
+#cybersand-ux-viewport:focus-visible { outline: 3px solid #b6f5e7; outline-offset: -3px; }
 @media (pointer: coarse) {
   #cybersand-ux-display-input select { min-height: 44px; }
 }

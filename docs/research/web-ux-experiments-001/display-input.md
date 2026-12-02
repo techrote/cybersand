@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Opt-in WEB-UX-EXPERIMENTS-001 presentation, input translation and cloud qualification boundaries
 canonical-for: []
-last-reviewed: 2026-12-01
+last-reviewed: 2026-12-02
 related-documents: [../../operations/web-threading.md]
 ---
 
@@ -22,6 +22,7 @@ continues to own production integration and owner acceptance.
 |---|---|---|
 | Fixed backing canvas / fit | `?web_ux=1` selects a 1280 × 800 backing canvas before engine startup, matching the existing staged Web viewport. CSS fits it uniformly into the remaining window below the browser bar. | CANDIDATE: compare owner readability and GPU cost with ordinary adaptive sizing. |
 | Integer device scaling | Choose the largest whole physical-pixel multiple that fits. Both extent and origin align to device pixels. If even 1× will not fit, visibly report fractional fit rather than crop the application. | CANDIDATE: actual screen appearance remains an owner test. |
+| Readable size / browser scrolling | Keep the complete backing canvas at 100% CSS size inside a named scroll region. Arrow, Page Up/Down and Home/End navigate the region; Enter returns to the same application canvas. Browser zoom can enlarge its controls. | CANDIDATE: separate scroll navigation is a desktop accessibility experiment; native and physical qualification for the new wrapper must be recorded independently. |
 | Focus / exhibition chrome | Set presentation attributes for the parent shell to quiet browser controls while preserving a summon control. The Godot Workbench remains the same application. | LAB: this does not hide application authoring features or replace its UI. |
 | Native pointer boundary | Capture an active mouse pointer and cancel through canvas blur when it leaves the canvas, loses capture/focus, or a lifecycle transition occurs. | CANDIDATE: retain the actual engine focus-release route during integration. |
 | Browser shortcuts | Preserve browser defaults for address/reload/tab/find/zoom/fullscreen commands while leaving application Save, Copy, Paste, Undo and Redo with the application. Fullscreen Escape does not also become a gameplay shortcut. | PROMOTE for focused integration review; actual app qualification remains separate. |
@@ -37,16 +38,17 @@ does not establish that all embedded Godot controls are comfortable on a phone.
 ## Controls and integration seam
 
 [ux_display_input.mjs](../../../tools/web/ux_display_input.mjs) exports
-`mountDisplayInputLab({win, doc, canvas, host})`. The returned object supplies
-`getSettings()`, `applySettings()`, `snapshot()` and `destroy()`. Settings are
+`mountDisplayInputLab({win, doc, canvas, host, viewport})`. The returned object supplies
+`getSettings()`, `applySettings()`, `refreshLayout(reason)`, `focusViewport()`,
+`snapshot()` and `destroy()`. Settings are
 strictly limited to:
 
 ```json
 {"view":"standard","scale":"fit","touch":"off"}
 ```
 
-Accepted views are `standard`, `focus` and `exhibition`; scales are `fit` and
-`integer`; touch modes are `off`, `paint` and `pan`. Invalid settings are refused
+Accepted views are `standard`, `focus` and `exhibition`; scales are `fit`,
+`integer` and `readable`; touch modes are `off`, `paint` and `pan`. Invalid settings are refused
 as one request. The share lane may carry only view/scale; enabling touch is a
 local explicit choice. The adapter reads only the `web_ux=1` opt-in itself and
 does not implement a competing URL parser or preference store.
@@ -54,9 +56,16 @@ does not implement a competing URL parser or preference store.
 The parent shell owns launch status, fullscreen, file UX and mode presentation.
 The display module emits `cybersand-ux-settings-change` and sets
 `data-cybersand-ux-view` / `data-cybersand-ux-scale` on the root HTML element.
-It reads `--cybersand-ux-top-inset` when calculating available height. There is no
-private Godot scene access. The existing full application remains visible in
-every view.
+The parent owns a zero-padding viewport wrapper containing the same canvas
+node, including its measured toolbar and dock bounds. It emits
+`cybersand-ux-viewport-change` on `window` when those bounds change. The display
+module owns only the canvas layout and wrapper overflow. A legacy consumer
+without a wrapper uses `--cybersand-ux-top-inset` and refuses `readable`
+atomically instead of claiming an unavailable scrolling surface. The module
+emits `cybersand-ux-focus-viewport` before moving focus; a parent modal must
+remove `inert` synchronously. There is no private Godot scene access. All
+application controls remain available; readable mode reaches the full canvas
+by scrolling rather than fitting every control into the window at once.
 
 Before constructing `Engine`, the opt-in bootstrap selects
 `GODOT_CONFIG.canvasResizePolicy = 0`, sets the backing dimensions and publishes
@@ -99,21 +108,30 @@ substitutes an ordinary mouseup on a cancelled gesture; doing so could commit a
 selection or shape. Normal touch release deliberately follows the ordinary
 mouse-up commit path.
 
-Cancellation boundaries include leaving the canvas, lost pointer capture,
+Cancellation boundaries include leaving the visible canvas/viewport intersection, lost pointer capture,
 pointer cancellation, another DOM control, canvas/browser focus loss, tab
-visibility loss, page exit, resize and fullscreen transitions. A page lifecycle
+visibility loss, page exit, viewport scrolling/docking, resize and fullscreen
+transitions. Visual-viewport movement also retires held input. A page lifecycle
 boundary retires touch tracking even if the browser never delivers the old
 touch end. A new pointer-down is required to start again.
 
+Touch zoom retains its anchor in backing-canvas coordinates and remaps it through
+the current bounding rectangle. A scrolled-out anchor refuses visibly. A narrow
+inert tools dialog must close before zoom can focus the canvas; no wheel is
+forwarded if focus fails. The ordinary native wheel handler remains authoritative.
+
 The browser-shortcut listener stops propagation to the engine but does not
 prevent the browser's default action. Ctrl/Cmd+S/C/V/Z/Y remain with existing
-authoring controls. DOM selects/buttons keep their own keyboard events.
+authoring controls. F6 and Shift+F6 retain browser defaults; actual browser-chrome
+traversal remains a physical acceptance task. DOM selects/buttons keep their own
+keyboard events. The parent handles its modal Tab boundary.
 
 ## Cost and accessibility boundaries
 
 There is no animation loop, timer, observer, retained event transcript or
 per-frame DOM update in this module. Layout work occurs only on settings,
-resize and fullscreen transitions. Input work is proportional to pointer events;
+resize, fullscreen and explicit parent geometry changes. Input work is
+proportional to pointer, focus and scroll events;
 the snapshot contains counters and current presentation state, never a history
 of coordinates, pressed keys or simulation data.
 
@@ -138,9 +156,11 @@ and browser/application shortcut boundaries.
 
 The [real-browser fixture](../../../tools/web/test_ux_display_input_dom.mjs)
 uses the actual module and CSS against a synthetic engine-shaped input sink.
-It deliberately uses a larger 1920 × 1080 reference to stress generic geometry;
-that fixture size is not the packaged Web reference size. The parent-generated
-integrated fixture separately exercises the actual 1280 × 800 bootstrap.
+Its retained original routes use a larger 1920 × 1080 reference to stress generic
+geometry; that fixture size is not the packaged Web reference size. The new
+wrapper routes use 1280 × 800 and exercise readable scrolling, clipping and
+backing-coordinate touch anchors. The parent-generated integrated fixture
+separately exercises the actual 1280 × 800 bootstrap.
 It exercises native DOM focus, mouse/capture, resize, fullscreen, downloads-free
 touch input and DPR contexts. Chromium drag uses trusted DevTools touch events;
 both browsers use Playwright's trusted touchscreen tap. Firefox drag and
@@ -449,3 +469,135 @@ startup refusal, with no application start and zero created workers.
 The source correction closes the cloud resize-attribution gap. Dispositions
 remain unchanged: selective integration review, Draft-HOLD, and the stated
 physical/ergonomic evaluation gaps.
+
+## Readable viewport continuation — 2026-12-02
+
+This continuation consumes the reconciled integration owner `e0d87528` and
+accepted main `7b991938`; it does not relabel the earlier `4809c59c` native pass
+as evidence for the new wrapper. The root shell now owns tabbed tools, wide
+docking and a narrow modal. The display slice adds readable 100% CSS sizing,
+keyboard scroll navigation, viewport clipping and cancellation, F6 routing,
+live backing-buffer ownership checks and stable backing-coordinate touch zoom.
+Fit remains the default. Readable does not change the native viewport, world
+zoom or simulation law, and it does not hide the application toolbar.
+
+The readable scroll region has an accessible name, instructions and a visible
+focus outline. Its unmodified Arrow, Page Up/Down and Home/End keys scroll
+immediately, without a delayed animation after focus returns to the canvas.
+Enter and a fresh canvas pointer-down preserve the current browser scroll
+position. The implementation follows the browser distinction between a
+[scroll container's focusability](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow#accessibility),
+[viewport-relative element bounds](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect)
+and [visual viewport changes](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport).
+No screen reader, physical browser zoom, tablet viewport navigation or virtual
+keyboard acceptance is inferred from these APIs.
+
+The pure display suite passes **9/9** contracts. The expanded real-browser
+fixture preserves its prior checks and passes **48/48** on Chromium
+141.0.7390.37 and Firefox 142.0.1 in separate headless cloud processes, with
+zero recorded page exceptions and zero console errors. Both final local
+receipts bind exactly:
+
+| Source | SHA-256 |
+|---|---|
+| `ux_display_input.mjs` | `330bab2c4350317d393e22da52eb61a9d63b20a1a14002f3f6c4d8519d131a27` |
+| `ux_display_input.css` | `9382d490cce20355fa7f0e03ded5be232d49bddb441e91a581c3afb275b3f183` |
+| `test_ux_display_input_dom.mjs` | `def662ea67c0d52ccc0cc5c054b5a162f732d6f51e69fb67759605c086563584` |
+
+Receipts are under the external qualification directory
+`continuation-20261202/display-input/`; they are not generated repository files.
+Each browser run records source hashes, browser version, all assertions, error
+arrays, current presentation counters and screenshots. The wrapper screenshots
+show a synthetic pixel surface and the real DOM controls; they are not native
+Workbench readability evidence.
+
+| Retained attempt | Result | Original report SHA-256 |
+|---|---|---|
+| `chromium-attempt1/report.json` | First 41 checks passed; check 42 failed because the fixture expected a fractional WheelEvent client coordinate to survive browser integer quantization. The preceding PointerEvent's native input anchor was exact. | `f4197352412a937686ca4701b0d85ee4b3dbc0768f9b77898972ccb58e709de5` |
+| `chromium-attempt2/report.json` | 48/48 on the initial implementation after the fixture distinguished wheel-coordinate quantization from the exact motion anchor. | `83e15ab4d911ec2c4ab16f6f5c27b1d5871df1feaee78de7d9dd5c8599496dea` |
+| `firefox-attempt1/report.json` | First 24 checks passed; check 25 exposed native animated arrow scrolling continuing after canvas focus, so a later gesture cancelled at an unexpected boundary. | `91524dc08b1c7818360b4eee7fdd145e83a9972b30f5e445ea9e5cc8e47dbee0` |
+| `firefox-attempt2/report.json` | 48/48 after explicit instant scroll-region navigation fixed the delayed-scroll interaction. | `c72bef18ce580fa635df7303170f292252d174ce220058c2d95c3fe4b7a6703c` |
+| `chromium-attempt3/report.json` | 48/48 replay on the same corrected module and fixture as the final Firefox run. | `322acb6a31c00517160f19a9bb28acf91dade984c948d48a14b3f94452544cdf` |
+
+The wheel-coordinate fixture permits at most one CSS pixel of browser event
+quantization while requiring the preceding motion anchor within 0.01 backing
+pixel. Pinned Godot's wheel callback consumes deltas, while its preceding
+pointer callback establishes the cursor position. No native result is inferred
+from this synthetic sink.
+
+The actual application scenario now contains separate source-bound assertions
+for readable scrolling without changing the paused camera/world, native input
+cancellation at scroll and clipping boundaries, real mouse painting after
+browser scrolling, restoration of the full fitted application, and preservation
+of a world-space touch zoom anchor after opening the wide dock. Those new
+native assertions are **pending a fresh hosted application campaign** at this
+checkpoint. The existing default launch, file validation and native authority
+remain unchanged. Readable/docking remain **CANDIDATE**, and touch remains
+**LAB** until the new evidence and subsequent physical ergonomics review exist.
+
+### Accessibility and focus follow-up
+
+The separate [accessibility fixture](../../../tools/web/test_ux_accessibility_dom.mjs)
+mounts the actual shell, display, files and share modules with the exact bridge,
+but supplies only a labelled synthetic canvas/key sink. It reproduced a real
+focus-visibility defect: after scrolling the readable canvas, all four canvas
+edges could lie outside the clipped viewport and the viewport had no indicator
+while its child canvas held keyboard focus. A first computed-outline correction
+still painted below the positioned canvas; visual review and an explicit pixel
+audit caught that gap. The shell now uses a noninteractive
+`#cybersand-ux-viewport:focus-within::after` border above the canvas, with fixed
+insets inherited from the owned viewport. Forced colors use system Highlight
+and Canvas colors. This changes no layout dimension, backing buffer or native
+input behavior.
+
+The final fixture passes **16/16** in headless Chromium 141.0.7390.37 and Firefox
+142.0.1, with zero page exceptions or console errors. It covers the inherited
+canvas accessible name, focus visibility while clipped, focused-tab arrow
+navigation, a DOM-derived ARIA snapshot of the active pane, a real independent
+`<dialog>.showModal()` above narrow Web tools, Tab/close/focus restoration,
+forced-colors and reduced-motion media emulation, and readable 1280 × 800 CSS
+geometry at emulated DPR 1.25 and 2. Two additional pixel witnesses decode the
+owned screenshots through the browser's `createImageBitmap`/canvas API and
+require the focus border at all four clipped viewport edges, including forced
+colors. Reviewed final images visibly show that border. The external dialog seam passed in both
+browsers without changing the root focus handler.
+
+Trusted `Control+=` did **not** change either headless browser's observed DPR,
+layout viewport or visual scale. Its zoom action key stayed out of the canvas
+key sink; the initial Control modifier remained an ordinary input event.
+These results establish shortcut routing, not effective browser zoom. Real
+browser zoom, platform screen readers, physical display contrast/DPI and touch
+ergonomics remain open. Media and DPR emulation are labelled as such in each
+receipt.
+
+Both final receipts bind `ux_lab.mjs` SHA-256
+`e2aca092cb9d6cab570df714804abb3741b9009ed39315f675fc9be866a36809`,
+`ux_lab.css` SHA-256
+`75f557867b98bd215099c35618c40c69c75a477c65915de1fda2a87aff423769`,
+the display module `330bab2c…` above, and accessibility fixture SHA-256
+`d3bd3cece7dd3608dd742d6b01ed3a094b726d9dcffbffaf0978d2460d989b0f`.
+The receipts also hash every mounted module, stylesheet and exact bridge source.
+
+| Retained accessibility attempt | Result | Original report SHA-256 |
+|---|---|---|
+| `chromium-attempt1/report.json` | Check 2 reproduced the missing clipped-canvas focus indicator. | `2b4d4be4821d82449eb4ca3048b78bcb74ac1b2e9804e7ff3ef63020609a2bf2` |
+| `chromium-attempt2/report.json` | Focus correction passed; check 9 exposed a fixture assumption that the initial Control modifier would also be suppressed. | `7c07f6d9e41914e32390db8ad1da88c7b88ad924b953e648183c9371e833e510` |
+| `chromium-attempt3/report.json` | 14/14 on computed-style-only focus checks; this did not prove the indicator was painted above the canvas. | `28a0f23cbabe8cb39a4b09cbd23bae8bc52178011b3fc9efee303436a1195308` |
+| `firefox-attempt1/report.json` | 14/14 on the same limited focus proof. | `deda71cf0c2d0e3819935bc4d7613e07ca6e1c15e1ca9bedb1229cffec437c73` |
+| `chromium-attempt4/report.json` | 14/14 after exact hidden-pane labels and selected-tab counts were strengthened; focus proof was still computed-style only. | `8db1ac7928277ed0492d25fcb44b6dfa8f66639d83e10ccabe84f1bb61fa0837` |
+| `firefox-attempt2/report.json` | 14/14 on that same strengthened, pre-overlay fixture. | `e1a296374e098760803c3150b03b458a61fdeb9c0ec0d001de87403a0e44e8d0` |
+| `chromium-attempt5/report.json` | Normal border pixels passed; forced-colors pixel check exposed the fixture's opaque-color assumption because Chromium's system Highlight includes alpha. | `d88c14e36133e04fddbdcd79b4705932aaaf8acf1236e3efb95216c30b3c2819` |
+| `firefox-attempt3/report.json` | 16/16 on the first overlay/pixel fixture; Firefox's observed Highlight was opaque. | `ef3b365cab2b81845e3444aa9af5e6394d45d96052fe8a73b5ede1b5e895211f` |
+| `chromium-attempt6/report.json` | 16/16 with both four-edge screenshot witnesses and explicit alpha compositing over the known fixture background. | `51fd7b2b41a9a102a57bca11081c3f7d5d06427d44aecced88d1765140f25c9b` |
+| `firefox-attempt4/report.json` | 16/16 on the same final source and alpha-aware fixture. | `c4b4e3e7d48b517ed4248701b51151c94d9e3a87473f7d9d73225b9846d5ee5f` |
+
+The retained `pre-overlay-focus-pixel-audit.json` has SHA-256
+`98fbdb28452c5e6e85a10a003e34c66d3b9e5ce51faa408b0c985859ab40adfd`.
+It binds the earlier screenshot and shows that all four expected indicator
+samples were instead the unchanged synthetic canvas background. Earlier
+computed-style passes are preserved with that explicit qualification limit.
+
+These receipts and screenshots live under
+`continuation-20261202/accessibility/`, separately from the display-input
+fixture. The new native readable/docking assertions still require their own
+fresh application campaign; accessibility fixture passes do not qualify them.
