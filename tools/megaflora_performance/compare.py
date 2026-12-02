@@ -103,23 +103,61 @@ def stage_sources(output: Path, control_ref: str, candidate_root: Path,
     return result
 
 
-def execute(command: list[str], log: Path, cwd: Path, timeout: int = 1800) -> dict:
+def execute(command: list[str], log: Path, cwd: Path, timeout: int = 1800,
+            *, measure_memory: bool = False) -> dict:
     start = time.monotonic()
     row = {"command": command, "timeout_seconds": timeout, "log": str(log)}
     try:
         with log.open("w") as stream:
-            completed = subprocess.run(command, cwd=cwd, stdout=stream,
-                                       stderr=subprocess.STDOUT, timeout=timeout)
-        row["returncode"] = completed.returncode
+            if measure_memory and hasattr(os, "wait4"):
+                process = subprocess.Popen(command, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT)
+                while True:
+                    pid, status, usage = os.wait4(process.pid, os.WNOHANG)
+                    if pid:
+                        process.returncode = os.waitstatus_to_exitcode(status)
+                        row["returncode"] = process.returncode
+                        row["peak_process_rss_bytes"] = int(usage.ru_maxrss) * (1 if platform.system() == "Darwin" else 1024)
+                        row["memory_scope"] = "OS wait4 peak resident set of this native child process"
+                        row["process_cpu_user_seconds"] = usage.ru_utime
+                        row["process_cpu_system_seconds"] = usage.ru_stime
+                        break
+                    if time.monotonic() - start > timeout:
+                        process.kill()
+                        _, status, _ = os.wait4(process.pid, 0)
+                        process.returncode = os.waitstatus_to_exitcode(status)
+                        row.update(returncode=124, timed_out=True)
+                        break
+                    time.sleep(.1)
+            else:
+                completed = subprocess.run(command, cwd=cwd, stdout=stream,
+                                           stderr=subprocess.STDOUT, timeout=timeout)
+                row["returncode"] = completed.returncode
+                if measure_memory:
+                    row.update(peak_process_rss_bytes=None,
+                               memory_scope="Native child peak RSS unavailable on this host; native storage estimates remain separate")
     except subprocess.TimeoutExpired:
         row.update(returncode=124, timed_out=True)
     row.update(wall_seconds=time.monotonic() - start, log_sha256=digest(log))
     return row
 
 
+def compiler_flags(msvc: bool, sanitizers: bool, defines: list[str], static_runtime: bool = False) -> list[str]:
+    if msvc and sanitizers:
+        raise ValueError("--sanitizers requires a GCC/Clang ASan+UBSan compiler")
+    if static_runtime and not msvc:
+        raise ValueError("--static-runtime is explicitly MSVC /MT only")
+    flags = (["/nologo", "/std:c++20", "/O2", "/EHsc", "/MT" if static_runtime else "/MD", "/Inative/include"] if msvc
+             else ["-std=c++20", "-O1" if sanitizers else "-O2", "-g1" if sanitizers else "-g0",
+                   "-pthread", "-Inative/include", "-Wall", "-Wextra"])
+    flags += [("/D" if msvc else "-D") + value for value in defines]
+    if sanitizers:
+        flags += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
+    return flags
+
+
 def build(output: Path, role: str, compiler: str, sanitizers: bool,
           defines: list[str], source: dict, *, apparatus: Path = APPARATUS,
-          binary_name: str = "trajectory") -> tuple[Path, dict]:
+          binary_name: str = "trajectory", static_runtime: bool = False) -> tuple[Path, dict]:
     stage = output / "sources" / role
     if native_inputs(stage) != source["inputs"]:
         raise ValueError("Frozen native snapshot changed before build: " + role)
@@ -128,16 +166,9 @@ def build(output: Path, role: str, compiler: str, sanitizers: bool,
     msvc = Path(compiler).name.lower() in ("cl", "cl.exe")
     identity = subprocess.run([compiler] if msvc else [compiler, "--version"],
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True).stdout
-    if msvc and sanitizers:
-        raise ValueError("--sanitizers requires a GCC/Clang ASan+UBSan compiler")
-    flags = (["/nologo", "/std:c++20", "/O2", "/EHsc", "/MD", "/Inative/include"] if msvc
-             else ["-std=c++20", "-O1" if sanitizers else "-O2", "-g1" if sanitizers else "-g0",
-                   "-pthread", "-Inative/include", "-Wall", "-Wextra"])
-    flags += [("/D" if msvc else "-D") + value for value in defines]
-    if sanitizers:
-        flags += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
+    flags = compiler_flags(msvc, sanitizers, defines, static_runtime)
     receipt = {"source": source, "compiler": identity, "flags": flags,
-               "sanitizers": sanitizers, "processes": [],
+               "sanitizers": sanitizers, "static_msvc_runtime": static_runtime, "processes": [],
                "apparatus": apparatus.as_posix(), "apparatus_sha256": digest(stage / apparatus)}
 
     def compile_one(name: str) -> tuple[Path, dict]:

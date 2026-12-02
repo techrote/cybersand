@@ -78,6 +78,11 @@ def load_bundle(directory: Path) -> tuple[dict, dict]:
     manifest = json.loads((directory / "manifest.json").read_text())
     if manifest.get("schema") != "cybersand.megaflora-performance.portable-native.v1":
         raise ValueError("Unsupported native comparison bundle")
+    control_build, candidate_build = (manifest["builds"][role] for role in ("control", "candidate"))
+    keys = ("compiler", "flags", "sanitizers", "static_msvc_runtime", "apparatus_sha256")
+    if any(key not in control_build or key not in candidate_build or control_build[key] != candidate_build[key]
+           for key in keys):
+        raise ValueError("Native bundle compiler/runtime/apparatus custody differs between roles")
     binaries = {}
     for role in ("control", "candidate"):
         row = manifest["binaries"][role]
@@ -99,6 +104,7 @@ def main() -> None:
     parser.add_argument("--candidate-ref")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--compiler", default="g++")
+    parser.add_argument("--static-runtime", action="store_true", help="MSVC /MT for both portable binaries; default remains /MD")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--quick", action="store_true")
     mode.add_argument("--full", action="store_true")
@@ -108,6 +114,8 @@ def main() -> None:
     parser.add_argument("--build-only", action="store_true", help="Export source-bound native bundle without claiming timing qualification")
     parser.add_argument("--captures", action="store_true")
     args = parser.parse_args()
+    if args.bundle and args.static_runtime:
+        parser.error("bundle runtime flags are already frozen; --static-runtime is a build option")
     output = args.output.resolve()
     if output.exists():
         parser.error("output must be new; evidence is immutable")
@@ -143,7 +151,8 @@ def main() -> None:
             binaries = {}
             for role in ("control", "candidate"):
                 binaries[role], receipt = compare.build(output, role, compiler, False, [], sources[role],
-                                                        apparatus=APPARATUS, binary_name="megaflora-scale")
+                                                        apparatus=APPARATUS, binary_name="megaflora-scale",
+                                                        static_runtime=args.static_runtime)
                 report["builds"][role] = receipt
                 compare.write(output / "report.json", report)
                 print("built scale", role, receipt["binary_sha256"], flush=True)
@@ -171,7 +180,7 @@ def main() -> None:
                         if not args.captures:
                             command += ["--no-captures"]
                         process = compare.execute(command, output / f"{case}-w{count}-{sequence}-{role}.log",
-                                                  output, timeout=1800)
+                                                  output, timeout=1800, measure_memory=True)
                         directory = parent / case
                         result = analyze(directory)
                         if directory.is_dir():

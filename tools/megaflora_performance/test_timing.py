@@ -1,5 +1,8 @@
 """Negative controls for matched-window claims; no synthetic timing is evidence."""
 from copy import deepcopy
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 import timing
@@ -64,6 +67,42 @@ class TimingAdmission(unittest.TestCase):
         self.assertEqual(result["maximum_ms"], 9)
         self.assertEqual(result["p99_ms"], 9)
         self.assertEqual(result["p50_ms"], .002)
+
+
+class PortableRuntimeCustody(unittest.TestCase):
+    def test_static_runtime_is_explicit_and_default_msvc_remains_dynamic(self):
+        dynamic = timing.compare.compiler_flags(True, False, [])
+        static = timing.compare.compiler_flags(True, False, [], True)
+        self.assertIn("/MD", dynamic); self.assertNotIn("/MT", dynamic)
+        self.assertIn("/MT", static); self.assertNotIn("/MD", static)
+        with self.assertRaisesRegex(ValueError, "MSVC"):
+            timing.compare.compiler_flags(False, False, [], True)
+
+    def test_matching_binary_hashes_cannot_hide_different_runtime_flags(self):
+        with tempfile.TemporaryDirectory(prefix="native-runtime-custody-") as temporary:
+            root = Path(temporary)
+            manifest = dict(schema="cybersand.megaflora-performance.portable-native.v1", builds={}, binaries={})
+            for role in ("control", "candidate"):
+                path = root / (role + ".exe"); path.write_bytes(b"synthetic identity, never executed")
+                manifest["binaries"][role] = dict(file=path.name, sha256=timing.compare.digest(path))
+                manifest["builds"][role] = dict(binary_sha256=timing.compare.digest(path),
+                    compiler="same MSVC", flags=["/O2", "/MT"], sanitizers=False,
+                    static_msvc_runtime=True, apparatus_sha256="same apparatus")
+            timing.compare.write(root / "manifest.json", manifest)
+            timing.load_bundle(root)
+            manifest["builds"]["candidate"]["flags"] = ["/O2", "/MD"]
+            timing.compare.write(root / "manifest.json", manifest)
+            with self.assertRaisesRegex(ValueError, "runtime/apparatus custody"):
+                timing.load_bundle(root)
+
+    def test_missing_runtime_receipt_cannot_be_treated_as_equal(self):
+        with tempfile.TemporaryDirectory(prefix="native-runtime-missing-") as temporary:
+            root = Path(temporary)
+            manifest = dict(schema="cybersand.megaflora-performance.portable-native.v1",
+                            builds=dict(control={}, candidate={}))
+            timing.compare.write(root / "manifest.json", manifest)
+            with self.assertRaisesRegex(ValueError, "custody"):
+                timing.load_bundle(root)
 
 
 if __name__ == "__main__":
