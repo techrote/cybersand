@@ -463,7 +463,7 @@ def main() -> int:
     parser.add_argument("--development-runtime", type=Path,
                         help="Explicit non-promotable runtime-reuse receipt; requires producer --candidate")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--suite", action="append", choices=DEFAULT_SUITES)
+    parser.add_argument("--suite", action="append", choices=(*DEFAULT_SUITES, "joint_machinery"))
     parser.add_argument("--graphical", action="store_true")
     parser.add_argument("--soak", action="store_true")
     parser.add_argument("--timeout", type=int, default=900)
