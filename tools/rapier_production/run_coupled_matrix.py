@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Source-bound four-way native/Rapier comparison with full latency distributions.
+
+The unchanged synthesis probe exercises accepted-main legacy and candidate owned
+sources with both selected and authenticated repaired libraries. Each profile
+runs in two independent processes per configuration in opposite traversal order.
+These are headless application-shaped proxies, never graphical application FPS.
+"""
+from __future__ import annotations
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+
+import run_candidate_adversarial as admission
+
+ROOT = Path(__file__).resolve().parents[2]
+CONFIGURATIONS = ("main-legacy-selected", "main-legacy-repaired", "candidate-owned-selected", "candidate-owned-repaired")
+ORDER = CONFIGURATIONS + tuple(reversed(CONFIGURATIONS))
+
+
+def write(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + ".tmp")
+    temp.write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
+    temp.replace(path)
+
+
+def load_module(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def tracked_identity(root):
+    head = admission.git(root, "rev-parse", "HEAD")
+    scopes = ("godot/scripts", "godot/native_extension", "native/src", "native/include")
+    changed = admission.git(root, "diff", "--name-only", "HEAD", "--", *scopes)
+    admission.require(not changed, "Uncommitted executable source: " + changed)
+    paths = admission.git(root, "ls-files", *scopes).splitlines()
+    inputs = {}
+    for relative in paths:
+        data = (root / relative).read_bytes()
+        inputs[relative] = admission.sha(data)
+    return {"head": head, "tree": admission.git(root, "rev-parse", "HEAD^{tree}"), "source_sha256": inputs}
+
+
+def project_inventory(root):
+    return {str(p.relative_to(root)): admission.digest(p) for p in sorted(root.rglob("*"))
+            if p.is_file() and ".godot" not in p.relative_to(root).parts and p.suffix in (".gd", ".gdextension", ".godot", ".json", ".so", ".dll")}
+
+
+def stage(source, candidate, destination, repaired, build):
+    project = destination / "godot"
+    def ignore(directory, names):
+        return [".godot"] if ".godot" in names else []
+    def copy(source_file, target_file):
+        if Path(source_file).suffix in (".so", ".dll"):
+            try:
+                os.link(source_file, target_file)
+                return target_file
+            except OSError:
+                pass
+        return shutil.copy2(source_file, target_file)
+    shutil.copytree(source / "godot", project, ignore=ignore, copy_function=copy)
+    (project / ".godot").mkdir()
+    for filename in ("extension_list.cfg", "global_script_class_cache.cfg", "uid_cache.bin"):
+        original = source / "godot/.godot" / filename
+        if original.exists():
+            shutil.copy2(original, project / ".godot" / filename)
+    # Legacy executes only accepted-main bridge source. The shared probe also
+    # preloads Session; this unused parser dependency is disclosed explicitly.
+    overlays = {}
+    owner_path = "scripts/rapier_owned_session.gd"
+    if not (project / owner_path).exists():
+        shutil.copy2(candidate / "godot" / owner_path, project / owner_path)
+        overlays[owner_path] = admission.digest(project / owner_path)
+    probe = destination / "tools/rapier_synthesis/workload_probe.gd"
+    probe.parent.mkdir(parents=True)
+    shutil.copy2(ROOT / "tools/rapier_synthesis/workload_probe.gd", probe)
+    if repaired:
+        binary = project / build["runtime_path"]
+        binary.unlink()  # May be hardlinked to selected source bytes.
+        shutil.copy2(build["library"], binary)
+        admission.require(admission.digest(binary) == build["runtime_sha256"], "Staged backend mismatch")
+    return {"source": admission.git(source, "rev-parse", "HEAD"), "parser_overlays": overlays,
+            "probe_sha256": admission.digest(probe), "inputs": project_inventory(destination)}
+
+
+def summarize(records, profiles):
+    pairs = {}
+    for profile in profiles:
+        key = "w%d-%s" % (profile["workers"], profile["id"])
+        groups = {name: [r for r in records if r["configuration"] == name and r["profile_key"] == key] for name in CONFIGURATIONS}
+        valid = all(len(rows) == 2 and all(r["status"] == "pass" for r in rows) for rows in groups.values())
+        pair = {"all_pass": valid, "configurations": {}, "comparisons": {}}
+        for name, rows in groups.items():
+            if len(rows) != 2 or any(r["status"] != "pass" for r in rows):
+                continue
+            pair["configurations"][name] = {"semantic_ticks_s": statistics.median(r["transaction_steps_per_second"] for r in rows),
+                "setup_us": [r["setup_us"] for r in rows], "retirement_us": [r["teardown_us"] for r in rows],
+                "repeat_trace_exact": len({r["trace_sha256"] for r in rows}) == 1,
+                "latency_us": {phase: {q: [r["timing_us"][phase][q] for r in rows] for q in ("median", "p95", "p99", "max")} for phase in rows[0]["timing_us"]}}
+        for a, b, label in ((CONFIGURATIONS[0], CONFIGURATIONS[1], "backend_on_legacy"),
+                             (CONFIGURATIONS[0], CONFIGURATIONS[2], "owned_on_selected"),
+                             (CONFIGURATIONS[1], CONFIGURATIONS[3], "owned_on_repaired"),
+                             (CONFIGURATIONS[2], CONFIGURATIONS[3], "backend_on_owned")):
+            rows = groups[a] + groups[b]
+            comparable = len(rows) == 4 and all(r["status"] == "pass" and bool(r.get("trace_sha256")) for r in rows) and len({r.get("trace_sha256") for r in rows}) == 1
+            comparison = {"physical_trace_exact": comparable, "timing_comparable": comparable, "control": a, "candidate": b}
+            if comparable:
+                comparison["semantic_throughput_ratio"] = pair["configurations"][b]["semantic_ticks_s"] / pair["configurations"][a]["semantic_ticks_s"]
+            pair["comparisons"][label] = comparison
+        pairs[key] = pair
+    return pairs
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target-root", type=Path, default=ROOT)
+    parser.add_argument("--baseline-root", type=Path, required=True)
+    parser.add_argument("--expected-baseline", required=True)
+    parser.add_argument("--rapier-build", type=Path, required=True)
+    parser.add_argument("--expected-build-source", required=True)
+    parser.add_argument("--godot", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile-set", choices=("smoke", "full"), default="smoke")
+    parser.add_argument("--workers", type=int, nargs="+", default=[1, 4])
+    parser.add_argument("--wall-budget", type=float, default=5400)
+    args = parser.parse_args(argv)
+    admission.require(bool(args.workers) and len(args.workers) == len(set(args.workers)) and all(1 <= w <= 32 for w in args.workers), "Invalid native worker set")
+    root, baseline, output = args.target_root.resolve(), args.baseline_root.resolve(), args.output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    engine = Path(shutil.which(args.godot) or args.godot).resolve()
+    manifest = admission.strict_json(ROOT / "tools/rapier_production/workload_matrix.json")
+    cases = [dict(manifest["defaults"], **row) for row in manifest["cases"] if args.profile_set == "full" or row["id"] in manifest["smoke_cases"]]
+    profiles = [dict(case, workers=workers) for workers in args.workers for case in cases]
+    report = {"schema": "cybersand.rapier-production.coupled-matrix.v1", "source": {}, "order": ORDER,
+              "profiles": profiles, "rows": [], "pairs": {}, "complete": False, "ok": False,
+              "scope": manifest["scope"], "owner_physical_acceptance": False, "host_contention_controlled": False,
+              "historical_timing_pooling": False, "expected_processes": len(ORDER) * len(profiles)}
+    summary = output / "summary.json"
+    deadline = time.monotonic() + args.wall_budget
+    workloads = load_module(ROOT / "tools/rapier_synthesis/run_workloads.py", "production_matrix_workloads")
+    try:
+        admission.require(admission.git(baseline, "rev-parse", "HEAD") == args.expected_baseline, "Baseline source mismatch")
+        report["source"] = {"baseline": tracked_identity(baseline), "candidate": tracked_identity(root),
+                            "matrix_sha256": admission.digest(ROOT / "tools/rapier_production/workload_matrix.json"),
+                            "runner_sha256": admission.digest(Path(__file__)), "probe_sha256": admission.digest(ROOT / "tools/rapier_synthesis/workload_probe.gd")}
+        build = admission.verify_build(root, args.rapier_build, args.expected_build_source, engine)
+        report["runtime_admission"] = {k: v for k, v in build.items() if k != "library"}
+        version = subprocess.check_output([str(engine), "--version"], text=True, timeout=30).strip()
+        admission.require(version == "4.7.stable.official.5b4e0cb0f", "Engine mismatch")
+        report["engine"] = {"version": version, "sha256": admission.digest(engine)}
+        sys.path.insert(0, str(ROOT / "tools/ci"))
+        import run_rapier_adversarial as original
+        selected = original.verify_lfs(root, root / "godot", report["source"]["candidate"]["head"])
+        baseline_selected = original.verify_lfs(baseline, baseline / "godot", args.expected_baseline)
+        admission.require(selected == baseline_selected, "Native or selected backend differs across source roots; causal comparison refused")
+        report["selected_runtimes"] = selected
+        with tempfile.TemporaryDirectory(prefix="cybersand-production-matrix-") as temp:
+            stages = {}
+            report["staging"] = {}
+            for name in CONFIGURATIONS:
+                destination = Path(temp) / name
+                source = baseline if name.startswith("main-") else root
+                report["staging"][name] = stage(source, root, destination, name.endswith("repaired"), build)
+                stages[name] = destination
+                log = output / (name + "-import.log")
+                with log.open("wb") as stream:
+                    result = subprocess.run([str(engine), "--headless", "--audio-driver", "Dummy", "--path", str(destination / "godot"), "--editor", "--quit"], stdout=stream, stderr=subprocess.STDOUT, timeout=600)
+                text = log.read_text(errors="replace")
+                admission.require(result.returncode == 0 and "SCRIPT ERROR:" not in text and "ERROR:" not in text, "Staged project import failed: " + name)
+            attempts = dict.fromkeys(CONFIGURATIONS, 0)
+            for block, name in enumerate(ORDER):
+                current = profiles if block < len(CONFIGURATIONS) else list(reversed(profiles))
+                for profile in current:
+                    remaining = deadline - time.monotonic()
+                    admission.require(remaining > 0, "Campaign wall budget exhausted")
+                    key = "w%d-%s" % (profile["workers"], profile["id"])
+                    directory = output / ("block-%02d-%s" % (block, name)) / ("w%d" % profile["workers"])
+                    directory.mkdir(parents=True, exist_ok=True)
+                    config = dict(profile, backend="legacy" if name.startswith("main-") else "owned")
+                    row = workloads.run(stages[name], engine, directory, config, attempts[name], min(180, remaining))
+                    row.update(configuration=name, profile_key=key, block=block, phase=profile["phase"])
+                    report["rows"].append(row)
+                    write(summary, report)
+                    print(name, key, row["status"], flush=True)
+                attempts[name] += 1
+            drift = {}
+            for name, initial in report["staging"].items():
+                final = project_inventory(stages[name])
+                drift[name] = sorted(p for p in set(initial["inputs"]) | set(final) if initial["inputs"].get(p) != final.get(p))
+            report["source_drift"] = drift
+            report["pairs"] = summarize(report["rows"], profiles)
+            report["complete"] = len(report["rows"]) == report["expected_processes"] and not any(drift.values())
+            report["ok"] = report["complete"] and all(p["all_pass"] and all(c["physical_trace_exact"] for c in p["comparisons"].values()) for p in report["pairs"].values())
+    except (Exception, SystemExit) as error:
+        report["error"] = type(error).__name__ + ": " + str(error)
+    finally:
+        write(summary, report)
+    return 0 if report["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

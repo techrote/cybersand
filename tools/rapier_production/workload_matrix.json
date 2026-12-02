@@ -1,0 +1,27 @@
+{
+  "schema": "cybersand.rapier-production.workload-matrix.v1",
+  "scope": "Actual headless native World and Rapier transactions; application-shaped proxies, not graphical Workbench or owner-hardware acceptance.",
+  "defaults": {"warmup": 60, "steps": 180, "workers": 1, "extent": [1024, 512]},
+  "cases": [
+    {"id": "population_0", "scenario": "empty", "bodies": 0, "phase": "active"},
+    {"id": "population_1", "scenario": "free", "bodies": 1, "phase": "active"},
+    {"id": "population_3", "scenario": "free", "bodies": 3, "phase": "active"},
+    {"id": "population_6", "scenario": "free", "bodies": 6, "phase": "active"},
+    {"id": "population_12", "scenario": "free", "bodies": 12, "phase": "active"},
+    {"id": "population_32", "scenario": "free", "bodies": 32, "phase": "active"},
+    {"id": "population_64", "scenario": "free", "bodies": 64, "phase": "active"},
+    {"id": "population_128", "scenario": "free", "bodies": 128, "phase": "active"},
+    {"id": "population_256", "scenario": "free", "bodies": 256, "phase": "active"},
+    {"id": "cold_6", "scenario": "free", "bodies": 6, "warmup": 0, "phase": "cold"},
+    {"id": "sand_cold", "scenario": "sand", "bodies": 32, "warmup": 0, "phase": "cold"},
+    {"id": "sand_active", "scenario": "sand", "bodies": 32, "phase": "active"},
+    {"id": "fragments_cold", "scenario": "fragments", "bodies": 64, "warmup": 0, "phase": "cold"},
+    {"id": "fragments_settled", "scenario": "fragments", "bodies": 64, "warmup": 240, "phase": "settled"},
+    {"id": "articulated", "scenario": "chain", "bodies": 8, "phase": "active"},
+    {"id": "vehicle", "scenario": "vehicle", "bodies": 3, "phase": "active"},
+    {"id": "breakup", "scenario": "breakup", "bodies": 8, "phase": "mutation"},
+    {"id": "terrain_removal", "scenario": "terrain_removal", "bodies": 2, "warmup": 120, "phase": "mutation"},
+    {"id": "wide_world", "scenario": "terrain", "bodies": 128, "extent": [8192, 1024], "phase": "active"}
+  ],
+  "smoke_cases": ["population_0", "population_3", "population_12", "population_128", "sand_active", "articulated"]
+}
