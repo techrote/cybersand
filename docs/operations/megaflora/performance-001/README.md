@@ -43,7 +43,9 @@ immutable contact classification table. A conservative zero-epoch certificate
 avoids repeatedly clearing quiet chunks. Compile-time botanical and native
 phase diagnostics remain disabled in ordinary and acceptance builds.
 
-The [native scheduling evidence](../performance-native-scheduling.md) preserves
+The [botanical kernel evidence](botanical-kernel.md) records the exact local
+mechanisms, work census, source-bound incremental comparisons and rejected
+boundary shortcut. The [native scheduling evidence](../performance-native-scheduling.md) preserves
 phase counts and the rejected general activity-table experiment. Source admission
 binds every changed or newly included computation header without repinning the
 original catalogue/cell-law checkpoint. Fresh combined hosted results remain
