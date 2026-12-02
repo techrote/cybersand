@@ -10,6 +10,7 @@ var checks: int = 0
 var failures: Array[String] = []
 var evidence: Array[Dictionary] = []
 var semantic_ticks: int = 0
+var retirements: Array[Dictionary] = []
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -127,11 +128,36 @@ func _roundtrip(runtime: Variant, name: String, expected_cargo: int) -> void:
 		"save": saved, "physical_turns_during_frame_observation": 0,
 		"sleep_semantics": "Saved format does not preserve solver sleeping flags; reconstructed flags must remain stable across observer frames."})
 
+func _descendant_ids(owner: Node) -> Array[int]:
+	var result: Array[int] = [owner.get_instance_id()]
+	for child: Node in owner.get_children(): result.append_array(_descendant_ids(child))
+	return result
+
 func _retire(runtime: Variant) -> void:
 	var parts: Dictionary = _snapshot(runtime)
+	var nodes: Array[int] = _descendant_ids(runtime)
+	# Identity observations retain no strong reference to a resource being
+	# retired. Bodies alone do not witness the native and Rapier space owners.
+	var owners: Dictionary = {"native_world":runtime.world.get_instance_id(),
+		"terrain":runtime.terrain.get_instance_id(), "bridge":runtime.bridge.get_instance_id(),
+		"physics_world":runtime.viewport.world_2d.get_instance_id()}
 	runtime.close()
 	runtime.free()
 	for key: String in parts: check(not is_instance_id_valid(int(parts[key].instance_id)), "final reconstructed body retired " + key)
+	for id: int in nodes: check(not is_instance_id_valid(id), "final reconstructed scene owner retired " + str(id))
+	for key: String in owners: check(not is_instance_id_valid(int(owners[key])), "final reconstructed resource owner retired " + key)
+	# Exercise pending server/tree callbacks after every owner has gone. This
+	# is an actual lifecycle boundary, with no runtime left to advance. Do not
+	# replace it with a sleep or interpret the report marker as a process pass.
+	await physics_frame
+	await process_frame
+	for id: int in nodes: check(not is_instance_id_valid(id), "retired scene remains absent after real frame " + str(id))
+	for key: String in owners: check(not is_instance_id_valid(int(owners[key])), "retired resource remains absent after real frame " + key)
+	var active_objects: int = PhysicsServer2D.get_process_info(PhysicsServer2D.INFO_ACTIVE_OBJECTS)
+	check(active_objects == 0, "no active Rapier objects remain after retirement boundary")
+	retirements.append({"scene_owners":nodes.size(), "resource_owners":owners.keys(),
+		"active_objects_after_boundary":active_objects, "physical_turns_after_retirement":0,
+		"boundary":"physics_frame then process_frame after immediate owner invalidation"})
 
 func _fleet_case() -> void:
 	var runtime: Variant = Runtime.new()
@@ -153,7 +179,7 @@ func _fleet_case() -> void:
 		check(Vector2(observed.velocity).length() > 0.1, "nonzero actual motion exists at capture")
 		check(runtime.fleet.size() == 2 and runtime.objects.count() == 1, "fleet and independent object survive operation")
 		await _roundtrip(runtime, "moving_fleet", 0)
-	_retire(runtime)
+	await _retire(runtime)
 	await process_frame
 
 func _cargo_case() -> void:
@@ -176,7 +202,7 @@ func _cargo_case() -> void:
 	check(healthy and held > 0, "powered bucket captures actual native matter before file continuation")
 	check(runtime._cargo_consistent(), "native and articulated bucket custody agree before save")
 	if healthy and held > 0: await _roundtrip(runtime, "loaded_excavator", held)
-	_retire(runtime)
+	await _retire(runtime)
 	await process_frame
 
 func _run() -> void:
@@ -195,7 +221,7 @@ func _run() -> void:
 		"addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"]:
 		if FileAccess.file_exists("res://" + path): sources[path] = FileAccess.get_sha256("res://" + path)
 	var report: Dictionary = {"schema_version": 1, "specimen": "mechanogenesis_frame_restore", "checks": checks,
-		"failures": failures, "semantic_steps": semantic_ticks, "observations": evidence,
+		"failures": failures, "semantic_steps": semantic_ticks, "observations": evidence, "retirements": retirements,
 		"godot": Engine.get_version_info(), "source_files_sha256": sources,
 		"fixture_sha256": FileAccess.get_sha256(get_script().resource_path),
 		"source_sha": OS.get_environment("MECHANOGENESIS_SOURCE_SHA"), "physical_owner_acceptance": false,

@@ -111,7 +111,8 @@ CYBERSAND_MECHANOGENESIS_FRAME_RESTORE_REPORT=/path/to/new-receipt.json \
 
 The completion marker is `MECHANOGENESIS_FRAME_RESTORE`; retain its JSON, process
 exit status and complete raw log. The optional receipt file adds one checked
-file-open assertion, giving 424 checks when supplied and 423 otherwise. The
+file-open assertion. The original fixture recorded 424 checks when supplied and
+423 otherwise; the retirement-strengthened fixture below records 538 or 537. The
 fixture hashes its source, relevant product files and available runtime files.
 A hash recorded for an unused platform is provenance only, not its execution.
 
@@ -124,3 +125,38 @@ acceptance remains outstanding.
 Focused source diff validation passed. Documentation validation found no new local
 link or corpus errors and retained six missing companion-workspace fact sources;
 the overall documentation gate is therefore not represented as green.
+
+
+## Windows campaign 3 exit failure and stronger retirement observation
+
+Hosted campaign `46802688807`, source
+`ba30caa8ef3dabe0792f20afed63d0058f63e6b2`, completed all 423 original
+assertions and all 872 physical turns, printed the receipt, then exited with
+Windows access violation `3221225477` (`0xC0000005`). This is a failed execution,
+not a Windows continuation pass. The qualification gate correctly refused the
+portable package. The log contains no exception stack after the receipt.
+The retained raw log SHA-256 is
+`029cbf7451902e0c9bcbd7e70fd9b2997f8c3e31c34749db70d20b727143d0c5`.
+
+The original fixture proved body invalidation and an empty scene-owner set, but
+had no explicit post-retirement physics boundary. The strengthened fixture keeps
+all existing assertions and also records every runtime descendant, including
+joint and viewport nodes, and the identities of the native World, terrain
+adapter, bridge and World2D resources. It requires their immediate invalidation
+on close/free, crosses an actual physics frame and process frame with no runtime
+remaining, checks that the same identities remain absent, and requires zero
+active physics objects. It uses no timed sleep and performs no extra semantic
+step. Engine natural exit remains a separate required qualification result.
+
+On the pinned Linux engine and unchanged hosted native bytes, this fixture
+completed 537 checks, zero failures, 872 turns and exited zero. Its moving-fleet
+and loaded-excavator cases retired 21 and 27 scene nodes, respectively, plus all
+four resource-owner identities in each case; both observed zero active physics
+objects after the boundary. The fixture SHA-256 is
+`2abcf349d73404211378d5846739e26f9f720fb94d57ce291497d9bb2f8aca43`;
+the repeated Linux raw log SHA-256 is
+`7e4e8af3421ed3e2758820f713303bd68903af6ca47f4afe3d784027f8eab389`.
+These observations strengthen lifecycle coverage. They do not establish the
+cause or correction of the Windows access violation. That result remains open
+until the exact successor fixture runs and exits normally on hosted Windows.
+No runtime/backend change was made based solely on the shutdown hypothesis.
