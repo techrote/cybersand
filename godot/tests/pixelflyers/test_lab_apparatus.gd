@@ -203,6 +203,21 @@ func _native_tail_profile() -> void:
 func run() -> void:
 	_timing_observations()
 	_native_tail_profile()
+	var frontier: Dictionary = preload("res://scripts/pixelflyers/environments.gd").build("thermal_frontier")
+	var frontier_field := Atmosphere.new()
+	check(frontier_field.configure(frontier.atmosphere),"expedition admits the actual thermal field")
+	var warm_markers := 0
+	var sink_markers := 0
+	for landmark: Dictionary in frontier.landmarks:
+		if str(landmark.kind)!="atmosphere": continue
+		var sample: Dictionary = frontier_field.sample(landmark.position,1.0)
+		if str(landmark.id).begins_with("frontier-thermal-"):
+			warm_markers += 1
+			check(Vector2(sample.wind).y < -20.0,"marked thermal actually supplies rising air: "+str(landmark.id))
+		elif str(landmark.id)=="frontier-sink":
+			sink_markers += 1
+			check(Vector2(sample.wind).y > 10.0,"marked sink actually supplies descending air")
+	check(warm_markers==7 and sink_markers==1,"expedition navigation covers every authored rising column and sink")
 	var field := Atmosphere.new()
 	var model := Flight.new()
 	check(model.configure(Flight.default_profile("surfaces")),"production aerodynamic model configured")

@@ -30,6 +30,7 @@ var weather: RefCounted
 var _weather_view: Control
 var weather_visible := true
 var damage_history: Array = []
+var _impact_damage_times := {}
 var _sky: ColorRect
 var _sky_shader: ShaderMaterial
 
@@ -67,6 +68,10 @@ func load_environment(id: String, extent: Vector2i, model: String, prepared: Dic
 	candidate.next_id = 2
 	candidate.sandbox_capacity = {"version":1,"logical_limit":32,"body_limit":128,"proxy_limit":2048}
 	candidate["pixelflyers_environment"] = {"version":1,"id":id,"seed":1}
+	if prepared.is_empty() and id=="thermal_frontier" and model=="pxf_zephyr":
+		# Explicit sailplane air launch, not a continuing velocity override.
+		candidate.actors[0]["pixelflyers_motion"] = {"velocity":[140.0,0.0],"angular_velocity":0.0}
+		candidate.actors[0].pixelflyers.assistance = "glide"
 	if not prepared.is_empty():
 		candidate.actors[0].spawn = [prepared.initial_position.x,prepared.initial_position.y]
 		candidate.actors[0].spawn_rotation_degrees = rad_to_deg(float(prepared.initial_angle))
@@ -84,6 +89,10 @@ func load_environment(id: String, extent: Vector2i, model: String, prepared: Dic
 	return ok
 
 func installed(preserve_view: bool = false, request_serial: int = 0) -> void:
+	if not preserve_view:
+		_impact_damage_times.clear()
+		_environment_reaction_times.clear()
+		damage_history.clear()
 	if bool(experiment.running):
 		var session = workbench.host.physical_actor_session
 		var pilot: Dictionary = workbench.actor(workbench.applied,workbench.pilot_id())
@@ -100,6 +109,7 @@ func installed(preserve_view: bool = false, request_serial: int = 0) -> void:
 	environment = Environments.build(str(metadata.id),Setup.extent_of(workbench.applied),int(metadata.seed)) if not metadata.is_empty() else {}
 	if is_instance_valid(_navigation): _navigation.hide()
 	if has_aircraft(workbench.applied):
+		DisplayServer.window_set_title("CyberSand · PixelFlyers Aerogenesis II · Draft/HOLD")
 		_install_weather(preserve_view)
 		# A retained reconstruction keeps the owner\'s camera mode and framing.
 		if not preserve_view:
@@ -107,8 +117,10 @@ func installed(preserve_view: bool = false, request_serial: int = 0) -> void:
 			workbench._camera.select(1)
 			workbench.set_camera(1)
 			_camera_lead = Vector2.ZERO
+			workbench.set_flight_view(true)
 		_prepared_camera_zoom = -1
 	elif not preserve_view:
+		workbench.set_flight_view(false)
 		weather = null
 		damage_history.clear()
 	elif weather!=null and workbench.host.physical_actor_session!=null:
@@ -354,7 +366,16 @@ func _poll_impacts() -> void:
 	var session = workbench.host.physical_actor_session
 	if session==null: return
 	var contacts: Array = session.drain_pixelflyers_impacts()
-	if not contacts.is_empty(): queue("impact",{"actors":contacts})
+	var eligible: Array = []
+	for row: Dictionary in contacts:
+		var id := int(row.instance_id)
+		var now := float(session.capture_aircraft_state(id).get("elapsed",0.0))
+		var previous := float(_impact_damage_times.get(id,-1.0))
+		# Aircraft elapsed time survives the ordinary retained reconstruction.
+		# Fresh instances start at zero and are not blocked by an older ID.
+		if now>=previous and now-previous<0.2-0.000001: continue
+		eligible.append(row)
+	if not eligible.is_empty(): queue("impact",{"actors":eligible})
 
 func _poll_environment_contacts() -> void:
 	if workbench.busy() or workbench.host.paused or not _save_name.is_empty(): return
@@ -551,11 +572,15 @@ func _reserve_breakup(candidate: Dictionary, actor: Dictionary, material: RefCou
 func _commit_impacts(candidate: Dictionary, rows: Array, resume: bool) -> bool:
 	var changed := false
 	var receipts: Array = []
+	var admitted_times := {}
 	var generation: int = workbench.host.physical_actor_session.epoch
 	for row: Dictionary in rows.slice(0,8):
 		if int(row.get("generation",-1))!=generation: continue
 		var actor: Dictionary = workbench.actor(candidate,int(row.get("instance_id",0)))
 		if actor.is_empty() or not actor.has("pixelflyers") or not bool(actor.pixelflyers.get("impact_damage",false)): continue
+		var now := float(actor.pixelflyers.get("elapsed",0.0))
+		var previous := float(_impact_damage_times.get(int(actor.id),-1.0))
+		if now>=previous and now-previous<0.2-0.000001: continue
 		var material := Structure.new()
 		if not bool(material.restore(actor.pixelflyers.structure).get("accepted",false)): continue
 		for contact: Dictionary in row.get("contacts",[]):
@@ -570,9 +595,13 @@ func _commit_impacts(candidate: Dictionary, rows: Array, resume: bool) -> bool:
 			receipt["instance_id"] = actor.id
 			receipt["impulse"] = contact.impulse
 			receipt["severity"] = contact.severity
+			receipt["world_point"] = contact.get("world_point",Vector2.ZERO)
+			receipt["tick"] = contact.get("tick",-1)
+			receipt["semantic_elapsed"] = now
 			receipts.append(receipt)
 			if bool(receipt.get("accepted",false)) and int(receipt.get("changed_cells",0))>0:
 				changed = true
+				admitted_times[int(actor.id)] = now
 				actor.pixelflyers.structure = material.export_state()
 				var breakup_error := _reserve_breakup(candidate,actor,material,actor.pixelflyers)
 				if not breakup_error.is_empty(): return workbench.refuse(breakup_error)
@@ -583,6 +612,7 @@ func _commit_impacts(candidate: Dictionary, rows: Array, resume: bool) -> bool:
 	if changed: accepted = workbench.apply(candidate,true,0,false,resume,{}, {},false)
 	elif resume and workbench.host.paused: workbench.toggle_pause()
 	if accepted:
+		for id: int in admitted_times: _impact_damage_times[id] = admitted_times[id]
 		damage_history.append_array(receipts)
 		while damage_history.size()>64: damage_history.pop_front()
 		if changed: workbench.message = "Measured impact changed native structure, flight surfaces and mass; matter retained or admitted as coherent fragments."

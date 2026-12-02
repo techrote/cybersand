@@ -102,6 +102,20 @@ def build(args: argparse.Namespace) -> dict:
         shutil.copyfile(args.output / "tools/pixelflyers" / name, args.output / name)
     for name, script in [("Start PixelFlyers.cmd", "Launch-PixelFlyers.ps1"), ("Verify Package.cmd", "Verify-Package.ps1"), ("Collect Diagnostics.cmd", "Collect-Diagnostics.ps1")]:
         (args.output / name).write_text('@echo off\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0' + script + '"\r\nif errorlevel 1 pause\r\n', encoding="ascii")
+    expeditions = [
+        ("SKYLINE", "skyline", "pxf_kestrel"),
+        ("STRATOS", "stratos", "pxf_helix"),
+        ("Canyon Run", "canyon_run", "pxf_kestrel"),
+        ("Thermal Frontier", "thermal_frontier", "pxf_zephyr"),
+        ("Archipelago", "archipelago", "pxf_pelican"),
+        ("Firewatch", "firewatch", "pxf_nimbus"),
+        ("Airframe Range", "airframe_range", "pxf_wisp"),
+    ]
+    for label, environment, aircraft in expeditions:
+        command = ('@echo off\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File '
+                   '"%~dp0Launch-PixelFlyers.ps1" -Environment ' + environment + ' -Aircraft ' + aircraft
+                   + '\r\nif errorlevel 1 pause\r\n')
+        (args.output / ("Start " + label + ".cmd")).write_text(command, encoding="ascii")
     files = {}
     for path in sorted(args.output.rglob("*")):
         if path.is_file():

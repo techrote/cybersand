@@ -70,6 +70,10 @@ var step_requested := false
 var step_serial := 0
 var step_pending := false
 var message := ""
+var _flight_view := false
+var _flight_view_button: Button
+var _flight_toolbar: HFlowContainer
+var _flight_hidden_controls: Array = []
 var _tool := OptionButton.new()
 var _model := OptionButton.new()
 var _roster := OptionButton.new()
@@ -272,6 +276,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	compact.default_font_size = 13
 	theme = compact
 	var row := _row(self)
+	_flight_toolbar = row
 	_label(row,"Pilot")
 	_picker(row,_roster,["Choose flyer…"],_roster_changed)
 	_fill_roster()
@@ -305,6 +310,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Menu [F2]",func() -> void:
 		if host.has_method(&"request_persistent_exit"): host.call(&"request_persistent_exit","launcher")
 		else: get_tree().change_scene_to_file("res://feature_launcher.tscn"))
+	_flight_view_button = _button(row,"Flight view",func() -> void: set_flight_view(not _flight_view))
 	row = _row(self)
 	_picker(row,_tool,TOOL_NAMES)
 	_tool.item_selected.connect(func(_index: int) -> void: _cancel())
@@ -434,7 +440,16 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
-		pixelflyers_environment.call_deferred("aerolab",Vector2i(512,512),"pxf_wisp")
+		var environment := "aerolab"
+		var aircraft := "pxf_wisp"
+		for argument: String in OS.get_cmdline_user_args():
+			if argument.begins_with("--pixelflyers-environment="):
+				var proposed := argument.trim_prefix("--pixelflyers-environment=")
+				if proposed in preload("res://scripts/pixelflyers/environments.gd").IDS: environment = proposed
+			if argument.begins_with("--pixelflyers-aircraft="):
+				var proposed := argument.trim_prefix("--pixelflyers-aircraft=")
+				if ActorCatalog.PixelFlyers.has_model(proposed) and proposed!=ActorCatalog.PixelFlyers.FRAGMENT: aircraft = proposed
+		pixelflyers_environment.call_deferred(environment,preload("res://scripts/pixelflyers/environments.gd").DEFAULTS[environment],aircraft)
 	elif recovery.is_empty(): new_canvas.call_deferred()
 	else: apply.call_deferred(recovery)
 
@@ -612,6 +627,28 @@ func commit_actor_placement(source: Dictionary, proposed: Dictionary) -> bool:
 	message = "Preparing #%d placement once · current articulation retained; momentum is cleared for this actor; controllers restart." % id
 	return true
 
+
+func set_flight_view(enabled: bool) -> void:
+	if enabled==_flight_view: return
+	if enabled and not pixel_flight.has_aircraft(applied): return
+	if not enabled:
+		for item: Dictionary in _flight_hidden_controls:
+			if is_instance_valid(item.control): item.control.visible = item.visible
+		_flight_hidden_controls.clear()
+	else:
+		for child: Node in get_children():
+			if child is Control and child!=_flight_toolbar and child!=_flight_status:
+				_flight_hidden_controls.append({"control":child,"visible":child.visible})
+				child.hide()
+		for child: Node in _flight_toolbar.get_children():
+			if child in [_roster,_camera,_flight_view_button,_flight_reset_button]: continue
+			if child is Label and child.text=="Pilot": continue
+			if child is Button and child.text in ["Play / Pause [P]","Step [.]","Flight Physics Lab…","Menu [F2]","−","+"]: continue
+			if child is Control:
+				_flight_hidden_controls.append({"control":child,"visible":child.visible})
+				child.hide()
+	_flight_view = enabled
+	_flight_view_button.text = "Workbench view" if enabled else "Flight view"
 
 func _compact_model_ids() -> Array[String]:
 	# Keep the ordinary paint toolbar compact. The expandable composition panel
@@ -2091,6 +2128,19 @@ func _pick(pos: Vector2) -> void:
 
 
 func _world_input(event: InputEvent) -> void:
+	if _flight_view:
+		# Flight view keeps camera access while physical edits remain in the
+		# discoverable Workbench view; hidden paint tools cannot consume clicks.
+		if event is InputEventMouseButton:
+			if event.button_index==MOUSE_BUTTON_MIDDLE:
+				_pan = event.pressed
+				if _pan: _camera.select(0)
+			elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+				zoom_by(-1 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1,event.position)
+		elif event is InputEventMouseMotion and _pan:
+			var area: Rect2 = host.view_content_rect()
+			if area.has_area(): _set_view(Vector2(host.camera_origin)-event.relative*Vector2(host.current_view_size)/area.size,host.current_view_size)
+		return
 	# An external reciprocal job owns this source until it settles, including
 	# when its dock is hidden or territory painting is switched off. PAINT's
 	# own gesture routing remains unchanged when that separate job is idle.

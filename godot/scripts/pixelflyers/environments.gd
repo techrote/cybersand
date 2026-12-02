@@ -65,6 +65,13 @@ static func build(id: String, extent: Vector2i = Vector2i.ZERO, seed: int = 1) -
 		"airframe_range": _airframe_range(result)
 	result.atmosphere = Atmosphere.preset(result.weather,Vector2(extent))
 	result.atmosphere.seed = seed
+	if id=="thermal_frontier":
+		# Navigation must identify the same admitted columns that exert force.
+		for primitive: Dictionary in result.atmosphere.get("lab_primitives",[]):
+			if str(primitive.kind) not in ["thermal","downdraft"]: continue
+			var position := Vector2(float(primitive.center[0]),float(primitive.center[1]))
+			result.landmarks.append({"id":str(primitive.id),"label":"Warm rising air / glide departure" if primitive.kind=="thermal" else "Descending air / sink corridor",
+				"position":position,"kind":"atmosphere","radius":float(primitive.radius[0])})
 	# Analytic thermal positions match terrain landmarks; they are authored
 	# updraft approximations, not temperature-derived fluid dynamics.
 	if id in ["skyline","stratos"]:
@@ -294,7 +301,7 @@ static func _canyon(scene: Dictionary) -> void:
 	_landmark(scene,"finish","Eastern ridge airstrip",0.94,0.70,"landing")
 
 static func _frontier(scene: Dictionary) -> void:
-	scene.description = "Long rolling ridges and broad basins make room to circle, climb and glide. Follow the marked warm columns, cross the sink corridors, and choose one of four landing areas."
+	scene.description = "Long rolling ridges and broad basins make room to climb and glide. Follow the marked warm columns, cross the sink corridors, and choose one of four landing areas."
 	scene.weather = "thermal_frontier"
 	_rolling_ground(scene,[0.86,0.86,0.94,0.72,0.84,0.91,0.61,0.80,0.94,0.75,0.86,0.86])
 	for landing: Array in [[0.025,0.81,0.10],[0.28,0.70,0.07],[0.58,0.57,0.07],[0.90,0.81,0.075]]:
@@ -302,9 +309,6 @@ static func _frontier(scene: Dictionary) -> void:
 		_landmark(scene,"strip-%d" % scene.landmarks.size(),"Ridge landing area",landing[0]+landing[2]*0.5,landing[1]-0.05,"landing")
 	_basin(scene,0.43,0.88,0.08,0.06,"frontier-lake")
 	for index: int in 18: _tree(scene,0.022+index*0.004,0.86,0.025+float(index%3)*0.008)
-	for index: int in 3:
-		var x: float = [0.25,0.50,0.75][index]
-		_landmark(scene,"thermal-%d" % index,"Warm rising air / glide departure",x,0.40,"atmosphere")
 	scene.spawn = Vector2(scene.extent.x*0.065,scene.extent.y*0.56)
 
 static func _firewatch(scene: Dictionary) -> void:

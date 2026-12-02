@@ -125,16 +125,25 @@ func _advance_pixelflyers_weather(delta: float) -> void:
 		return
 	# Bounded source admission derives from actual current engine forces. These
 	# transported exhaust/heat proxies never create or consume native material.
-	if pixelflyers_weather.transport_enabled and tick%30==0:
+	if pixelflyers_weather.transport_enabled and tick%6==0:
 		var admitted := 0
 		for rig in _rigs:
 			if not rig is AircraftRig or rig.bodies().is_empty(): continue
 			var thrust: Vector2 = rig._flight_forces.get("thrust",Vector2.ZERO)
 			if thrust.length()<0.5: continue
 			var mechanics: Dictionary = rig.structure.mechanical_state()
-			var kind := "damaged_engine" if float(mechanics.get("propulsion_fraction",1.0))<0.95 else "clean_engine"
-			pixelflyers_weather.submit_event({"id":"engine-%d-%d" % [epoch,rig.actor_slot],"kind":kind,
-				"position":rig.bodies()[0].global_position,"radius":8.0,"intensity":clampf(thrust.length()/1000.0,0.05,1.0),"duration_ticks":24})
+			var body: RigidBody2D = rig.bodies()[0]
+			var local: Array = rig._aircraft_state.flight.thrust_offset
+			var point := Vector2(float(local[0]),float(local[1]))
+			var lever := (point-body.center_of_mass).rotated(body.global_rotation)
+			var position := body.global_position+point.rotated(body.global_rotation)
+			var velocity := body.linear_velocity+Vector2(-lever.y,lever.x)*body.angular_velocity
+			var wind: Vector2 = pixelflyers_weather.sample(position).wind
+			var receipt := preload("res://scripts/pixelflyers/flight_source_bridge.gd").submit_engine(pixelflyers_weather,
+				{"id":"engine-%d-%d" % [epoch,rig.actor_slot],"position":position,"point_velocity":velocity,"wind":wind,
+				"thrust":thrust,"reference_thrust":maxf(0.01,float(rig._aircraft_state.flight.max_thrust)),
+				"propulsion_fraction":float(mechanics.get("propulsion_fraction",1.0)),"interval_ticks":3})
+			pixelflyers_weather.last_source_receipt = receipt
 			admitted += 1
 			if admitted>=8: break
 
