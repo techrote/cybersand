@@ -185,18 +185,102 @@ export async function runPersistenceAdversarialScenarios({
   for (const key of ['web_native_test', 'web_residency_test', 'web_memory_test'])
     contenderUrl.searchParams.delete(key);
   setPhase('persistent-contending-tab');
-  report.contender_launch = {activated: false, observations: []};
+  // Keep launch diagnostics bounded and observational. HTTP refusal responses
+  // (for example 503) complete normally and do not emit requestfailed.
+  const transport = {limit: 64, observed_requests: 0, omitted_requests: 0, requests: []};
+  const requestRows = new WeakMap();
+  const requestStarted = request => {
+    const row = {id: ++transport.observed_requests,
+      url: request.url().slice(0,2048), method: request.method(),
+      resource_type: request.resourceType(), started_ms: performance.now() - begun};
+    requestRows.set(request,row);
+    transport.requests.push(row);
+    if (transport.requests.length > transport.limit) {
+      transport.requests.shift(); transport.omitted_requests++;
+    }
+  };
+  const responseReceived = response => {
+    const row = requestRows.get(response.request());
+    if (!row) return;
+    const headers = response.headers();
+    Object.assign(row,{response_ms: performance.now() - begun,
+      status: response.status(), status_text: response.statusText().slice(0,128),
+      from_service_worker: response.fromServiceWorker(),
+      content_type: String(headers['content-type'] || '').slice(0,256),
+      content_length: String(headers['content-length'] || '').slice(0,64)});
+  };
+  const requestFinished = request => {
+    const row = requestRows.get(request);
+    if (row) row.completed_ms = performance.now() - begun;
+  };
+  const requestFailed = request => {
+    const row = requestRows.get(request);
+    if (row) Object.assign(row,{failed_ms: performance.now() - begun,
+      failure: String(request.failure()?.errorText || 'Unknown failure').slice(0,1024)});
+  };
+  contender.on('request',requestStarted);
+  contender.on('response',responseReceived);
+  contender.on('requestfinished',requestFinished);
+  contender.on('requestfailed',requestFailed);
+  report.contender_launch = {activated: false, observations: [], transport};
   const observeContenderLaunch = async label => {
     let timer;
     try {
       const state = await Promise.race([
-        contender.evaluate(() => ({ready_state: document.readyState,
-          visibility: document.visibilityState, focused: document.hasFocus(),
-          scene: window.cybersand?.scene || null,
-          process_frames: window.cybersand?.process_frames ?? null,
-          native_available: window.cybersand?.capabilities?.native_available ?? null,
-          bootstrap_refusal: String(window.CyberSandUXBootstrap?.refusal || '').slice(0,512),
-          visible_text: String(document.body?.innerText || '').slice(0,1024)})),
+        contender.evaluate(() => {
+          const loader = id => {
+            const element = document.getElementById(id);
+            if (!element) return null;
+            const style = getComputedStyle(element);
+            const result = {hidden: element.hidden, display: style.display,
+              visibility: style.visibility, text: String(element.textContent || '').slice(0,2048)};
+            if (element instanceof HTMLProgressElement) Object.assign(result,{
+              value: element.hasAttribute('value') ? element.value : null,
+              max: element.max, position: element.position});
+            return result;
+          };
+          let runtime = null;
+          try {
+            const active = typeof engine === 'undefined' ? null : engine?.rtenv;
+            const pool = active?.PThread;
+            runtime = {present: !!active, wasm_linear_memory_bytes: active?.HEAPU8?.buffer?.byteLength ?? null,
+              called_run: typeof active?.calledRun === 'boolean' ? active.calledRun : null,
+              runtime_initialized: typeof active?.runtimeInitialized === 'boolean' ? active.runtimeInitialized : null,
+              pthread_pool: pool ? {running: pool.runningWorkers?.length ?? null,
+                unused: pool.unusedWorkers?.length ?? null, finished: pool.finishedThreads?.size ?? null,
+                pthreads: Object.keys(pool.pthreads || {}).length} : null};
+          } catch (error) { runtime = {error: String(error).slice(0,512)}; }
+          const observer = window.__cybersandBrowser;
+          return {ready_state: document.readyState,
+            visibility: document.visibilityState, focused: document.hasFocus(),
+            cross_origin_isolated: window.crossOriginIsolated,
+            shared_array_buffer: typeof SharedArrayBuffer === 'function',
+            hardware_concurrency: navigator.hardwareConcurrency,
+            scene: window.cybersand?.scene || null,
+            process_frames: window.cybersand?.process_frames ?? null,
+            native_available: window.cybersand?.capabilities?.native_available ?? null,
+            bootstrap_refusal: String(window.CyberSandUXBootstrap?.refusal || '').slice(0,512),
+            loader: Object.fromEntries(['status','status-splash','status-progress','status-notice'].map(id=>[id,loader(id)])),
+            runtime, workers: observer ? {created: observer.workers_created,
+              active: observer.workers_active, errors: observer.worker_errors.slice(-64).map(value=>String(value).slice(0,512)),
+              recent_creations: observer.worker_create_events.slice(-64).map(row=>({
+                time_ms: row.time_ms, name: String(row.name || '').slice(0,128),
+                native_probe_terminal: row.native_probe_terminal === true,
+                residency_probe_terminal: row.residency_probe_terminal === true,
+                memory_probe_terminal: row.memory_probe_terminal === true})),
+              memory_samples: observer.memory_samples.slice(-2).map(row=>({time_ms: row.time_ms,
+                wasm_linear_memory_bytes: row.wasm_linear_memory_bytes,
+                scene: row.scene === null ? null : String(row.scene).slice(0,512),
+                generation: row.generation})), raf_samples: observer.raf.length} : null,
+            worker_count_scope: 'Created minus explicit terminate; separate from PThread running/unused metadata.',
+            resources: performance.getEntriesByType('resource').slice(-64).map(entry=>({
+              name: entry.name.slice(0,2048), initiator_type: entry.initiatorType,
+              start_ms: entry.startTime, duration_ms: entry.duration,
+              response_end_ms: entry.responseEnd, response_status: entry.responseStatus ?? null,
+              transfer_bytes: entry.transferSize, encoded_bytes: entry.encodedBodySize,
+              decoded_bytes: entry.decodedBodySize})),
+            visible_text: String(document.body?.innerText || '').slice(0,1024)};
+        }),
         new Promise((_,reject) => { timer = setTimeout(() =>
           reject(new Error('Contender launch diagnostic exceeded its five-second bound.')),bound(5000)); }),
       ]);
@@ -217,6 +301,12 @@ export async function runPersistenceAdversarialScenarios({
   } catch (error) {
     await observeContenderLaunch('launcher-failed');
     throw error;
+  } finally {
+    contender.off('request',requestStarted);
+    contender.off('response',responseReceived);
+    contender.off('requestfinished',requestFinished);
+    contender.off('requestfailed',requestFailed);
+    transport.stopped_ms = performance.now() - begun;
   }
   await uxRecovery(contender, 'contender-lab-mounted', 'session');
   await clickControl(/^Persistent areas/, contender);

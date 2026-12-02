@@ -508,8 +508,8 @@ Compatibility/Threaded × Chromium/Windows Firefox workflow cells. It retains
 the ordinary core interaction, console, navigation and warm-reload gates; core
 interaction cannot be skipped for this route. Windows uses the original
 bundled preview server, and each route has a bounded 1,800-second deadline. A
-fresh actual exported-application campaign is still required; **no browser or
-native family result is claimed here**.
+fresh actual exported-application campaign was still required at that source-only
+checkpoint. The separate `63bbcf0a` results below now qualify the bounded route.
 
 The local engine discovery for the Art follow-up found Godot
 `4.7.2.stable.official.ed1daf0bf`; this repository pins
@@ -519,8 +519,14 @@ with the wrong engine or missing binaries. The focused existing
 `test_art_storage_integrity.gd` control is now wired into the hosted build's
 pinned, materialized source project under its existing strict error-log gate to
 recheck provider cancellation during closed-file verification and byte-identical
-original audit retention. Its result is pending. It is a provider regression,
-separate from the new actual browser Cancel/prepare/download route.
+original audit retention. The later `63bbcf0a` Compatibility build's original
+[artifact 15567571189](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567571189)
+retains `art-storage-integrity.log`, SHA-256
+`dbdc923e9c44207e9f0e9d26956501be2b2a630a5b52f934b5e136a93ad08adf`,
+with 19 checks and zero failures under the pinned Godot 4.7/Rapier 0.35.2 runtime.
+This is one hosted desktop-headless provider regression; the original workflow
+deliberately skips that step in the Threaded build. It is separate from the four
+actual browser Cancel/prepare/download routes below.
 
 
 ## 2 December 2026 first continuation recovery campaign and harness corrections
@@ -592,6 +598,170 @@ syntax, nine Files unit checks and whitespace checks passed for the corrected
 harness; these are source checks, not new exported-application results. The
 Threaded Chromium adversarial cell was still pending at this checkpoint.
 
+### Final original `d698dc5d` recovery receipt
+
+The eight-cell recovery matrix subsequently completed: all four backup cells
+passed, and all four adversarial cells failed. Threaded Chromium's original
+[artifact 15565259911](https://github.com/techrote/cybersand/actions/runs/46798541098/artifacts/15565259911)
+also records 45 positive checks followed by the revision 11→13 assertion
+failure. Its retained bytes independently confirm the same original session,
+runtime and three native checkpoint records, with zero startup catch-up ticks.
+This post-run source analysis does not change any failed workflow conclusion.
+
+The three revision failures each reached 15 positive recovery UX assertions;
+the Threaded Firefox timeout reached two. Each revision-failure report retains
+the two expected profile-lock warning records. Threaded Firefox recorded no
+console errors before its launcher timeout. All eight reports have no page
+exceptions; the Firefox backup teardown qualification above still applies.
+
+| Original recovery artifact | Exact original ZIP SHA-256 |
+|---|---|
+| Chromium Compatibility backup · 15566041914 | `09f64f27222bd1f58680d2f688bdd8d8b5d6321722fbb9bf1274edbacbb99f96` |
+| Chromium Threaded backup · 15565922878 | `b902af6372b1cb70f3f8d4ab4e842e4dfe142d6c72fb94fb8ae7a27d908fc3e0` |
+| Windows Firefox Compatibility backup · 15566146206 | `bda5fe0c10d0597dfe3918ef11e04aa1132276ce7106b888e1244b753ebc9b84` |
+| Windows Firefox Threaded backup · 15564619329 | `a2e4a0f7cd864f3c2ff04d345d94e9f769a370641bf79638c637184b60976b15` |
+| Chromium Compatibility adversarial · 15566316409 | `0759cee8baf4b7fd91e016be838eabdc08659f66679a597626fd96b96dea511c` |
+| Chromium Threaded adversarial · 15565259911 | `a5522b634d56641cb97d67db95b82370d0f501e697e25d0878bd8f3d37a46a7f` |
+| Windows Firefox Compatibility adversarial · 15564984205 | `5595fe2881ac5b59aadee24a7171e2e03c7232e4e083c8d190209615e21c7343` |
+| Windows Firefox Threaded adversarial · 15565033887 | `614771a7bad61eb1089d145707dad06f3458f988279205d285fa804e3db7e2b7` |
+
+The consolidated `recovery/review.json` in the retained campaign directory joins
+all eight original reports to their sealed packages and exact harness sources.
+Windows CRLF bytes have their own retained hashes and are explicitly normalized
+to LF for Git-source comparison. Compatibility native identity is
+`8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375`;
+Threaded native identity is
+`f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4`.
+These are separate runtime-bound profiles, not cross-profile checkpoint
+translation. The corrected harness's source checks retain SHA-256
+`11b1625e81142ccca23ce8efc6d32b3bd30d268041fbd002209a49264cd87df2`;
+its new exported-application result belongs to a later source and campaign.
+
+## 2 December 2026 second continuation native file and recovery results
+
+The second continuation campaign is
+[46802097684, attempt 1](https://github.com/techrote/cybersand/actions/runs/46802097684),
+at source `63bbcf0a77209a2a411672e87089a99714f04415`, tree
+`fcbd8dfa6b038815a7df7c7e6232b40434913c11`. All twelve Files/recovery cells
+completed: eleven passed, and the Windows Firefox Threaded two-tab route failed.
+These results do not imply that the separate Application UX matrix passed.
+
+| Original route | Result | Original artifact | Exact original ZIP SHA-256 |
+|---|---|---|---|
+| Chromium Compatibility file families | 66/66 passed | [15567379068](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567379068) | `2075181cbdb25ace50757c44ec7e9b7d9bbef66e0274619394e3546114fe0e6f` |
+| Chromium Threaded file families | 66/66 passed | [15567348309](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567348309) | `7b26e2700daacce2de9fb2f26b9aa18f0a79d834789a340499f6cf106f2b7ee6` |
+| Windows Firefox Compatibility file families | 66/66 passed | [15567307027](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567307027) | `f5c5dbec8eb809268a754d33d266200c5cb76e7d551e564bf2325f94ac60c1e5` |
+| Windows Firefox Threaded file families | 66/66 passed | [15567896435](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567896435) | `a6094e1acbf8b5786fc87530ec7bed95ffda3b5d761bd3fa7601f98b3ca57b07` |
+| Chromium Compatibility backup | 36/36 passed | [15567281934](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567281934) | `1b412704f4c8dc4b6c0c4208fd472cea2ed71b7090d306383153aed2002b1aeb` |
+| Chromium Threaded backup | 36/36 passed | [15567378079](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567378079) | `945158149d9cebe1169b0a7bf1361e11aed13b1631cb4dc4a45f61a47d04db8e` |
+| Windows Firefox Compatibility backup | 36/36 passed | [15568030011](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15568030011) | `cc8c26527b6556fbf4ec86f3aa4dd0f594a188f0c7eff256be07b1a9e22ed247` |
+| Windows Firefox Threaded backup | 36/36 passed | [15567012853](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567012853) | `de0376e0fe53fc4803226efdc465d38973abc52554f95d252dc3c73997fd6a2a` |
+| Chromium Compatibility two-tab/pre-ACK | 57/57 passed | [15567886627](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567886627) | `6f9b59eed382ab8fd1324573b23142f76d46a3cd820f96dedb3107ebb1bec2c6` |
+| Chromium Threaded two-tab/pre-ACK | 57/57 passed | [15567492114](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567492114) | `4e72bd9f54bc9043b7d99fdb5f4b534f11892c98efdf7b9a145b6564b743362b` |
+| Windows Firefox Compatibility two-tab/pre-ACK | 57/57 passed | [15568041053](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15568041053) | `9d9445cd5aea73c2fecab9a2d1fe203f53ba8da2110f8cbef1e8695ab6e8ff75` |
+| Windows Firefox Threaded two-tab/pre-ACK | Failed after 9 positive checks | [15567556896](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567556896) | `c324a12dbd535568c5ab52e207eabf7d4a14d97d6df3dfcee51db78156abe4bf` |
+
+Each file-family cell includes 35 added family checks within its 66 total
+checks. It uses the actual exported application, ordinary UI and existing
+validators. Material Audition refuses the altered profile digest, imports the
+original into a draft, and requires explicit Apply before the native effective
+value changes. Architecture stages one native operation, downloads its original
+session, refuses an altered plan digest and reopens the valid session as
+historical, requiring fresh approval. Strata checks the original Rear truss bay
+128×80 native-ID part, refuses the altered digest, inspects the valid bytes and
+performs the existing preview without native writes; placement remains
+unapproved. This is not coverage of arbitrary parts, PNG conversion or all
+authored documents.
+
+Art is **export-only** in this route. An ordinary Direct JSON draw produces an
+original native receipt, followed by preparation, cancellation through the
+existing Cancel export control, fresh preparation and explicit download. Neither
+preparation downloads automatically. The original JSONL retains its completed
+native receipt and contains no provider request event. The receipt reports
+8,633 checked and changed cells, zero refusals; these are original native
+operation counts, not a claim about distinct cells. All four family cells retain
+the original core-interaction, ordinary F2 exit and exact-build warm-reload gates.
+Downloaded and deliberately altered fixture lengths and SHA-256 values were
+verified from the original artifact ZIPs. No validator or automatic format
+interpretation was added.
+
+Each backup cell includes seven recovery UX checks within its 36 total checks.
+All four retain exact original archive bytes, all three imported native
+checkpoint records, and unchanged default-profile records while the imported
+copy advances separately. The three passing two-tab cells each include 19
+recovery UX checks within 57 total checks. They exercise owner conflict, safe
+retry after release, and a separately labelled reload after the real database
+transaction completed but before the original callback reached Godot. Their
+captures retain database generation 22, committed manifest revision 11, and the
+original application acknowledgement at generation 10. The original callback
+remains withheld, all three committed native records are restored exactly, and
+the normal loader publishes exactly revision 13 with zero startup catch-up ticks.
+Each run observed and accepted the browser's beforeunload dialog; this is evidence
+for those runs, not a universal warning guarantee or recovery from work that
+never committed.
+
+The remaining Windows Firefox Threaded failure is earlier than profile conflict:
+the first VM saves correctly, but the second VM never publishes its launcher
+observer within the unchanged 120-second gate. Both retained contender snapshots
+are visible and focused, with a complete document, no bootstrap refusal, no native
+scene and no reported request failure. Explicit activation therefore did not
+resolve the original failure. Its zero console/page-error count does not prove
+transport or worker startup completed. The failure remains open; bounded loader,
+HTTP status/completion and worker diagnostics are a separate later harness change,
+not a reinterpretation of this failed artifact.
+
+That diagnostic follow-up has source SHA-256
+`720519c2d404dcd6662e445a1f548afb42bd74ae3c1c7c39d02e6672cf31d474`.
+It retains at most 64 request/resource/worker rows, bounded strings and two
+whitelisted memory samples, and reads the actual loader notice/progress elements.
+It does not fetch response bodies, change browser preferences, alter the
+32-worker pool, mutate application/storage state or extend the 120-second gate.
+Its event listeners detach when the launch attempt ends. Syntax/whitespace checks
+and an independent lane review passed; receipts are under
+`qualification/continuation-20261202/contender-launch-diagnostic-source-02/`.
+No local two-tab replay was run: the existing pinned Firefox 142.0.1 diagnostic
+on this same cloud host failed WebGL2 creation before native startup, with zero
+native checks. Its original report is
+`continuation-20261202/firefox-zoom-diagnosis/attempt1/report.json`, SHA-256
+`19191814fc0e99b8ec449857b5073e745a0498b123d700b20896844184a9bec8`.
+The new diagnostic still requires a separate Windows-hosted result.
+
+Console classification is precise. Chromium file-family and backup reports have
+zero console errors. Each Firefox file-family report retains 228 exact
+`InvalidStateError: Navigated away from page` messages during intentional reload;
+each Firefox backup retains 26. Each passing adversarial report retains two
+expected profile-lock warning records. The failed Threaded Firefox report has no
+console errors before its timeout. All twelve reports have zero page exceptions,
+and no unclassified console error was found in the passing reports.
+
+The sealed Compatibility package
+[15567915521](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15567915521)
+has application-input SHA-256
+`eb82f5cb837dc74b661ec58878692acf9cf083e3d84a1d525aa3e144d71d73fa`,
+native SHA-256
+`586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34`,
+and PCK SHA-256
+`259f98eca24a8b15ab3691aa64973b7960a89cb96732e32160acfb05a01dcf1b`.
+The sealed Threaded package
+[15565564618](https://github.com/techrote/cybersand/actions/runs/46802097684/artifacts/15565564618)
+has application-input SHA-256
+`cc5c4300aa07976d5112236a40528bbb31ccef6bf48863be1a0d0118cf992c8c`,
+native SHA-256
+`c4a52f31c6ad5538aed15d5e4e967a632bcf0dbe5d822ee55befd65c016d9ada`,
+and PCK SHA-256
+`cafecbf40ab8b6ea95ec2776c428fb58f20783ff163769742d6dd7c4d058fd15`.
+These newly built native identities differ from the first continuation campaign;
+neither profile's checkpoints are silently translated to the other runtime.
+
+Complete original ZIPs, API size/digest receipts, selected original members,
+source-normalized Windows CRLF joins and the consolidated `recovery/review.json`
+are retained under `continuation-20261202/hosted/46802097684/` outside the source
+repository. The family harness's exact Git SHA-256 is
+`9172cc78926a5826e21fe0ee89c54fb8f3b5f84bab571b8ea8012434f48260b9`;
+the recovery harness is the corrected `11b1625e…` source identified above. These
+are cloud-hosted results, not physical owner-device acceptance, and all earlier
+failures and the original lost-`/tmp` custody disclosure remain intact.
+
 ## Disposition and selective adoption
 
 **PROMOTE candidate:** request-only download wording, explicit two-tab guidance,
@@ -600,8 +770,10 @@ remains an integration-owner decision using the source-matched evidence above.
 
 **CANDIDATE:** the staged file inbox and explicit operation confirmation.
 Existing native validators remain authoritative. Staged authored starts passed
-the [exported-application replay](display-input.md); other staged importer
-families and physical desktop evaluation remain unqualified by that route.
+the [exported-application replay](display-input.md); the separate `63bbcf0a` route
+above qualifies the bounded Material Audition, Architecture and Strata examples
+and the export-only Art workflow. Other documents, native checkpoint import
+through this staged inbox, and physical desktop ergonomics remain separate gaps.
 
 **LAB:** selective leave-page warnings. Browser lifecycle coverage is incomplete
 and the observer cannot supply a complete unsaved-state oracle.
