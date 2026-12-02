@@ -7,6 +7,10 @@ import re
 
 
 APPLICATION_RECORDS = {
+    "pixelflyers/test_aerogenesis_water_rendered.gd": ("AEROGENESIS_WATER_RESULT ", None, None),
+    "pixelflyers/test_glider_launch.gd": ("PIXELFLYERS_GLIDER_LAUNCH_RESULT ", "suite", "pixelflyers_ordinary_glider_launch"),
+    "pixelflyers/test_spatial_rig_samples.gd": ("PIXELFLYERS_SPATIAL_RIG_REPORT=", None, None),
+    "pixelflyers/test_flight_sources.gd": ("PIXELFLYERS_FLIGHT_SOURCES_RESULT ", None, None),
     "pixelflyers/test_airframe_coupled_destruction.gd": ("PIXELFLYERS_COUPLED_DESTRUCTION_RESULT ", None, None),
     "pixelflyers/test_weather_population.gd": ("PIXELFLYERS_WEATHER_POPULATION_RESULT ", None, None),
     "pixelflyers/test_aerogenesis_continuity.gd": ("AEROGENESIS_CONTINUITY_RESULT ", None, None),

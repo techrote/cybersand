@@ -726,6 +726,7 @@ func integrated_mixed_operation() -> bool:
 	var traces: Array = []
 	var worker_times: Array[float] = []
 	var physics_times: Array[float] = []
+	var weather_before: float = ui.pixel_flight.weather.seconds
 	var started := Time.get_ticks_usec()
 	if not check(ui.toggle_pause(),"start6000-step mixed operation"): return false
 	if not await physics_steps(3,"mixed operation input rearm"): return false
@@ -797,6 +798,21 @@ func integrated_mixed_operation() -> bool:
 	check(int(cargo.released)>int(before.state.payload.released),"mixed operation dispenses actual native material")
 	check(int(cargo.stock)==int(cargo.supplied)+int(cargo.collected)-int(cargo.released),"mixed operation cargo ledger closes")
 	check(not host.simulation_worker.has_failed() and host._workbench_frame_error.is_empty(),"mixed operation preserves native and presentation owners")
+	var weather_delta: float = ui.pixel_flight.weather.seconds-weather_before
+	check(absf(weather_delta-completed_steps/60.0)<0.00001,"mixed damaged fleet and cargo share exactly the completed host weather time")
+	var mixed_air_samples: Array = []
+	var common_sample_time := -1.0
+	for actor: Dictionary in ui.applied.actors:
+		var slot: int = host.physical_actor_session.slot_for_instance(int(actor.id))
+		var physical: Dictionary = host.physical_actor_session._view(slot,false).pixelflyers
+		var air: Dictionary = physical.atmosphere
+		check(bool(air.get("shared_weather",false)) and bool(physical.forces.get("valid",false)),
+			"mixed actor uses actual shared air and valid applied forces #"+str(actor.id))
+		if common_sample_time<0.0: common_sample_time = float(air.weather_seconds)
+		check(absf(float(air.weather_seconds)-common_sample_time)<0.000001,"all aircraft and detached matter sample one weather phase")
+		mixed_air_samples.append({"instance_id":actor.id,"model":actor.model,"weather_seconds":air.weather_seconds,
+			"wind":air.wind,"control_authority":physical.structure.get("control_authority"),
+			"propulsion_fraction":physical.structure.get("propulsion_fraction"),"mass":physical.mass})
 	var elapsed := float(Time.get_ticks_usec()-started)/1000000.0
 	var statistics := {}
 	for item: Array in [["worker_step_ms",worker_times],["rapier_step_ms",physics_times]]:
@@ -805,6 +821,7 @@ func integrated_mixed_operation() -> bool:
 			statistics[item[0]] = {"samples":values.size(),"p50":values[int(floor(0.50*(values.size()-1)))],
 				"p95":values[int(floor(0.95*(values.size()-1)))],"p99":values[int(floor(0.99*(values.size()-1)))],"maximum":values[-1]}
 	stages.append({"stage":"integrated_mixed_operation","extent":[512,512],"aircraft":models,"weather":"gusts","seed":713,
+		"weather_elapsed":weather_delta,"shared_air_samples":mixed_air_samples,"weather_transport_enabled":ui.pixel_flight.weather.transport_enabled,
 		"physical_steps":completed_steps,"simulated_seconds":completed_steps/60.0,
 		"native_steps":int(after.native_tick)-int(before.native_tick),"wall_seconds":elapsed,
 		"semantic_steps_per_wall_second":completed_steps/maxf(elapsed,0.0001),

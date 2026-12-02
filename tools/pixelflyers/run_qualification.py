@@ -14,6 +14,10 @@ from gate_records import application_result
 MAX_CONSOLE_RECORD_CHARS = 262144
 
 SUITES = [
+    ("pixelflyers/test_aerogenesis_water_rendered.gd",180),
+    ("pixelflyers/test_glider_launch.gd",240),
+    ("pixelflyers/test_spatial_rig_samples.gd",120),
+    ("pixelflyers/test_flight_sources.gd",120),
     ("pixelflyers/test_airframe_coupled_destruction.gd",180),
     ("pixelflyers/test_weather_population.gd",180),
     ("pixelflyers/test_aerogenesis_continuity.gd",180),
@@ -58,8 +62,10 @@ def run(args: argparse.Namespace) -> dict:
         log = args.output / (suite.replace("/","-").removesuffix(".gd")+".log")
         begun = time.monotonic()
         command = [str(args.godot),"--headless","--path",str(args.project),"--script","res://tests/"+suite]
-        if suite in ["pixelflyers/test_flight_workbench.gd", "pixelflyers/test_aerogenesis_continuity.gd", "pixelflyers/test_airframe_coupled_destruction.gd"]:
+        if suite in ["pixelflyers/test_flight_workbench.gd", "pixelflyers/test_aerogenesis_continuity.gd", "pixelflyers/test_airframe_coupled_destruction.gd", "pixelflyers/test_aerogenesis_water_rendered.gd"]:
             command += ["--", "--pixelflyers"]
+        elif suite == "pixelflyers/test_glider_launch.gd":
+            command += ["--", "--pixelflyers", "--pixelflyers-environment=thermal_frontier", "--pixelflyers-aircraft=pxf_zephyr"]
         try:
             with log.open("w",encoding="utf-8") as stream:
                 process = subprocess.run(command,stdout=stream,stderr=subprocess.STDOUT,timeout=timeout)

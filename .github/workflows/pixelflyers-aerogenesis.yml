@@ -190,6 +190,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Actual Compatibility rendering qualification failed' }
           & (Join-Path $Installed 'Verify-Package.ps1')
           if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during rendered run' }
+      - name: Render cloud flight and repeated fragment impacts in the extracted application
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ github.sha }}'
+          python tools/pixelflyers/run_aerogenesis_gallery.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/aerogenesis-gallery
+          if ($LASTEXITCODE -ne 0) { throw 'Actual integrated atmospheric/destruction gallery failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during integrated gallery' }
       - name: Qualify focused live Flight Lab input and measured displays
         shell: powershell
         run: |

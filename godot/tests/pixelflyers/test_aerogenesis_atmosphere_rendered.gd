@@ -202,7 +202,7 @@ func finish() -> void:
 		"scope":"Additional real application atmospheric gallery; retains original eight-capture qualification separately. Physical owner acceptance remains HOLD."}
 	var file := FileAccess.open(directory.path_join("receipt.json"),FileAccess.WRITE)
 	if file!=null: file.store_string(JSON.stringify(result,"\t",true,true)); file.close()
-	print("AEROGENESIS_ATMOSPHERE_RENDERED_RESULT "+JSON.stringify(result))
+	print("AEROGENESIS_ATMOSPHERE_RENDERED_RESULT "+JSON.stringify(result,"",true,true))
 	quit(0 if bool(result.passed) else 1)
 
 func atmosphere_native_path() -> String:
