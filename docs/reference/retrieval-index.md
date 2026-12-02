@@ -20,6 +20,7 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | How do actual payload transfer and the Flight Lab work? | [Logistics contract](../systems/pixelflyers-logistics.md) |
 | How does aircraft buoyancy interact with actual Water? | [Hydromechanics contract](../systems/pixelflyers-hydromechanics.md) |
 | How are first-impulse mass properties synchronized? | [Pinned backend contract](../systems/pixelflyers-mass-properties.md) |
+| How do native spar/linkage damage, source-bound breakup and retained contact debris work? | [Structural support and admission contract](../systems/pixelflyers-structural-support.md) |
 | What are the bounded native structural operations? | [Structures reference](../research/pixelflyers/structures.md) |
 | How is the extracted Windows evaluator used? | [Owner guide](../operations/pixelflyers-evaluation.md) |
 

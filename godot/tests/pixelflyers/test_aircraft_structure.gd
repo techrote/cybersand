@@ -4,6 +4,7 @@ const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
 const Bridge = preload("res://scripts/rapier_physics_bridge.gd")
 const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Aircraft = preload("res://scripts/pixelflyers/catalogue.gd")
+const FragmentContact = preload("res://tests/pixelflyers/fragment_contact_fixture.gd")
 var assertions: int = 0
 var failures: int = 0
 var host: Node2D
@@ -383,6 +384,7 @@ func run() -> void:
 	test_value_lifecycle()
 	test_native_support_topology()
 	test_reserved_breakup_and_damage()
+	metrics["fragment_actual_contacts"] = FragmentContact.new().run(host,expect)
 	test_actual_physics()
 	test_fragment_momentum()
 	test_material_flight_consequence()
