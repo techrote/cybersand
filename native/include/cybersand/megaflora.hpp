@@ -57,6 +57,20 @@ inline constexpr std::array<int,8> kDy{-1,-1,0,1,1,1,0,-1};
  return m==Material::MycoNetwork||m==Material::TowerFungus||
         m==Material::ShelfFungus||m==Material::PuffballColony;
 }
+// A conservative projection of the current planners, not persistent dormancy.
+// These non-root roles have no buds for any local neighbourhood. A visit must
+// still inspect visible hazards and its exact parent before it can do no work.
+// Reclassification uses the live tuple each time; differentiation needs no
+// side metadata or wake protocol. The planner property test guards this seam.
+[[nodiscard]] constexpr bool has_terminal_growth_plan(
+    Material m,std::uint8_t state,std::uint8_t extent) noexcept {
+ if(!is_flora(m)) return false;
+ const auto tissue=role(state);
+ if(tissue==Role::Dead||tissue==Role::Dormant) return true;
+ if(is_woody(m)) return phase(state)==3U&&
+     (tissue==Role::Foliage||(tissue==Role::Branch&&extent==0U));
+ return !is_colony(m)&&tissue==Role::Foliage;
+}
 struct Neighbour { Material material{Material::Empty}; std::uint8_t energy{},state{},development{}; };
 struct Context {
  Material species{Material::Empty}; int x{},y{}; std::uint8_t energy{},state{};

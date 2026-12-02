@@ -11,10 +11,6 @@ case RuleKernel::Megaflora: {
     const auto raw_state = source_cell.state_a_value();
     const auto development = mf::development(raw_state);
     unsigned energy = mf::energy(raw_state);
-    mf::Context ctx;
-    ctx.species=material; ctx.x=static_cast<int>(x); ctx.y=static_cast<int>(y);
-    ctx.energy=static_cast<std::uint8_t>(energy); ctx.development=development;
-    ctx.cells[4]={material,static_cast<std::uint8_t>(energy),bits,development};
     // Read current tuples through the source pointer, never a stale snapshot.
     // The admitted source and its storage geometry remain stable throughout a
     // kernel call, so an interior stencil needs no repeated bounds discovery.
@@ -23,15 +19,54 @@ case RuleKernel::Megaflora: {
     const bool interior=cursor.source.local_x>0&&cursor.source.local_y>0&&
         cursor.source.local_x<width-1&&cursor.source.local_y<width-1;
     const bool has_masks=!transient_obstacles_->occupied_indices.empty();
+    if(mf::has_terminal_growth_plan(material,bits,development)) {
+        // Terminal tissue cannot take food, grow, or relay. It still observes
+        // the complete radius-one hazard plane and directed support in their
+        // original order. No planner context or neighbour state is needed.
+        const auto visible_material=[&](int dx,int dy) {
+            if(!interior) return cursor.visible(x+dx,y+dy);
+            if(has_masks&&transient_obstacle_at(x+dx,y+dy)!=0U) return Material::Wall;
+            const auto result=(&source_cell+static_cast<std::ptrdiff_t>(dy)*width+dx)->material_value();
+#if defined(CYBERSAND_VERIFY_LOCAL_NEIGHBOUR)
+            if(result!=cursor.visible(x+dx,y+dy)) std::terminate();
+#endif
+            return result;
+        };
+        bool hot=false,chemical=false,moist=false;
+        Material parent_material=Material::Empty;
+        const auto parent=mf::parent(bits);
+        for(const auto offset:kMooreNeighbours) {
+            const auto neighbour=visible_material(offset.x,offset.y);
+            hot=hot||is_hot(neighbour);
+            chemical=chemical||neighbour==Material::Acid||neighbour==Material::ToxicSludge;
+            moist=moist||mf::wet(neighbour);
+            if(offset.x==mf::kDx[parent]&&offset.y==mf::kDy[parent]) parent_material=neighbour;
+        }
+        CYBERSAND_BOTANICAL_COUNT(DependencyChecks,1);
+        const bool parent_masked=has_masks&&transient_obstacle_at(x+mf::kDx[parent],y+mf::kDy[parent])!=0U;
+        if(!parent_masked&&!mf::is_flora(parent_material)) {
+            CYBERSAND_BOTANICAL_COUNT(UnsupportedRetirements,1);
+            const bool timber=tissue==mf::Role::Branch;
+            return write_kernel_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
+        }
+        if(hot||chemical) {
+            if(!(hot&&moist&&!chemical?temporal_lane_due(16U,212U):contact_chemistry_due)) {
+                keep_cell_active(x,y,effects); return false;
+            }
+            return write_kernel_cell(x,y,chemical?Material::Dust:Material::Fire,chemical?0U:24U,0,effects);
+        }
+        CYBERSAND_BOTANICAL_COUNT(TerminalNoPlan,1);
+        return false;
+    }
+    mf::Context ctx;
+    ctx.species=material; ctx.x=static_cast<int>(x); ctx.y=static_cast<int>(y);
+    ctx.energy=static_cast<std::uint8_t>(energy); ctx.development=development;
+    ctx.cells[4]={material,static_cast<std::uint8_t>(energy),bits,development};
     const auto tuple=[](const auto& cell) -> mf::Neighbour {
         const auto raw=cell.state_a_value();
         return {cell.material_value(),mf::energy(raw),cell.state_b_value(),mf::development(raw)};
     };
     const auto boundary_tuple=[&](int dx,int dy) -> mf::Neighbour {
-        const auto lx=cursor.source.local_x+dx,ly=cursor.source.local_y+dy;
-        if(lx>=0&&ly>=0&&lx<width&&ly<width)
-            return tuple(cursor.chunk->cells[static_cast<std::size_t>(ly)*
-                static_cast<std::size_t>(width)+static_cast<std::size_t>(lx)]);
         const auto target=address(x+dx,y+dy);
         const auto* chunk=find_chunk(target.chunk);
         return chunk!=nullptr?tuple(chunk->cells[target.index]):mf::Neighbour{};
