@@ -26,8 +26,35 @@ env:
   CYBERSAND_CI_WATCHDOG_SCALE: '1'
 
 jobs:
+  registration:
+    name: Authenticate campaign scope and unchanged native timing inputs
+    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      run_native_timing: ${{ steps.registration.outputs.run_native_timing }}
+      artifact_attempt: ${{ steps.registration.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind execution source separately from delivery source
+        id: registration
+        run: |
+          python3 tools/megaflora_performance/campaign.py --output evidence/campaign-registration.json --github-output "$GITHUB_OUTPUT"
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-performance-001-registration-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/campaign-registration.json
+          if-no-files-found: error
+          retention-days: 90
+
   source:
     name: Integrated botanical and retained material invariants
+    needs: registration
     if: github.ref == 'refs/heads/research/megaflora-performance-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -102,6 +129,7 @@ jobs:
 
   performance:
     name: Registered baseline and candidate material performance
+    needs: registration
     if: github.ref == 'refs/heads/research/megaflora-performance-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -151,6 +179,7 @@ jobs:
 
   linux:
     name: Native parity, sanitizers and Linux current-scene audition
+    needs: registration
     if: github.ref == 'refs/heads/research/megaflora-performance-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -254,6 +283,7 @@ jobs:
 
   windows-build:
     name: Pinned Windows native cross-build
+    needs: registration
     if: github.ref == 'refs/heads/research/megaflora-performance-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 110
@@ -324,7 +354,7 @@ jobs:
 
   windows:
     name: Windows native, graphical and relocated offline evaluator
-    needs: [source, exact-optimizations, windows-native, windows-build, linux, performance]
+    needs: [registration, source, exact-optimizations, windows-native, windows-build, linux, performance]
     # Preserve real graphical/ZIP evidence during a separate performance HOLD.
     # The failed gate travels in the evaluator and still blocks publication.
     if: >-
@@ -471,6 +501,7 @@ jobs:
 
   windows-native:
     name: MSVC native botanical and material regressions
+    needs: registration
     if: github.ref == 'refs/heads/research/megaflora-performance-001'
     runs-on: windows-2022
     timeout-minutes: 75
@@ -529,7 +560,8 @@ jobs:
 
   botanical-costs:
     name: Botanical active growth, maturity and predecessor comparison
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    needs: registration
+    if: github.ref == 'refs/heads/research/megaflora-performance-001' && needs.registration.outputs.run_native_timing == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
@@ -555,6 +587,7 @@ jobs:
 
   exact-optimizations:
     name: Exact botanical trajectories, worker parity and sanitizers
+    needs: registration
     if: github.ref == 'refs/heads/research/megaflora-performance-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -588,7 +621,8 @@ jobs:
 
   matched-timing:
     name: Matched ABBA ${{ matrix.case }}
-    if: github.ref == 'refs/heads/research/megaflora-performance-001'
+    needs: registration
+    if: github.ref == 'refs/heads/research/megaflora-performance-001' && needs.registration.outputs.run_native_timing == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     strategy:

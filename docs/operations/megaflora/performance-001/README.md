@@ -69,6 +69,26 @@ sanitizer, catalogue, registered material, complete botanical scale, Linux
 application, MSVC and Windows evaluator gates. New evidence will be recorded
 against its actual source and binary; initial workflow setup is not a pass.
 
+The first complete campaign executes native source
+`85fcad8363c90688d9049eb90000575bf8e6ecbc` in
+[run 46837479025](https://github.com/techrote/cybersand/actions/runs/46837479025).
+Its [original source-gate failure](evidence/hosted/46837479025/source-first-attempt/receipt.json)
+is retained: the copied Materials Lab source inventory omitted three newly
+required headers and refused before its intended fault injection. The repair
+extends that inventory; the original rejection assertion remains unchanged.
+Fresh source, exact, sanitizer, MSVC, material-retention and application gates
+remain required. A repair campaign can leave the original botanical timings
+running only after authenticating the complete native tree, apparatus, analysis,
+registered thresholds and both original timing-job contracts as identical.
+Execution source and delivery source remain separate; no earlier result is
+transferred or reclassified.
+
+The newer evidence-only #862 checkpoint
+`11eb95e20485de7d21f4e31d1b15292af630c1c5` is retained. Its original
+[Windows tropical landscape failure](../evidence/hosted-candidate-e098/windows/README.md)
+reached 3,702 of 4,096 ticks before the unchanged 600-second watchdog.
+Later scenes and owner packaging were not reached in that predecessor attempt.
+
 ## Integration boundary
 
 [Material convergence #839](https://github.com/techrote/cybersand/issues/839)
