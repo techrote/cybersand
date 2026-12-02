@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools/ci'))
@@ -35,6 +36,29 @@ def main():
         encoding='utf-8', newline='\r\n')
     original_job = owner._WindowsJob
     class DiagnosticJob(original_job):
+        drained = False
+
+        def active(self):
+            active = super().active()
+            if active and not self.drained and self.process.poll() == 0 and not self.termination_requested:
+                self.drained = True
+                # MSVC can leave its VCTIP telemetry child after synchronous CL
+                # completion. Join the exact Job's remaining processes for a
+                # bounded natural-exit interval; never ignore or detach them.
+                # The unchanged owner still refuses any survivor and records
+                # incomplete lifetime-handle coverage as unproven.
+                self._retain_members()
+                began = time.monotonic()
+                deadline = began + 30
+                while active and time.monotonic() < deadline:
+                    time.sleep(0.05)
+                    active = super().active()
+                (out/'natural-descendant-drain.json').write_text(json.dumps({
+                    'seconds':time.monotonic()-began, 'maximum_seconds':30,
+                    'active_after':len(active), 'retained_pids':sorted(self.retained),
+                    'scope':'Exact owned Job; no process-name exclusion or termination'},indent=2)+'\n')
+            return active
+
         def _retain_members(self):
             super()._retain_members()
             from ctypes import wintypes as w
@@ -60,13 +84,16 @@ def main():
         raise
     finally:
         owner._WindowsJob = original_job
+        # Failed executions remain reproducible; these copies carry no PASS
+        # claim and source-and-binaries.json is created only after all gates.
+        for name in ['tests.exe','benchmark.exe','cybersand.dll']:
+            artifact = ROOT/'build'/name
+            if artifact.is_file(): shutil.copy2(artifact,out/name)
     text = log.read_text(errors='replace')
     print(text, end='')
     passed = re.findall(r'^([0-9]+) tests passed\s*$',text,re.M)
     if result.returncode != 0 or len(passed) != 1 or int(passed[0]) < 1 or '[fail]' in text or 'Build completed successfully.' not in text:
         raise RuntimeError('Original MSVC compilation or native execution failed; original log retained')
-    for name in ['tests.exe','benchmark.exe','cybersand.dll']:
-        shutil.copy2(ROOT/'build'/name,out/name)
     record = {'schema':'cybersand.rapier-production.msvc-native.v1','ok':True,
         'source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],cwd=ROOT,text=True).strip(),

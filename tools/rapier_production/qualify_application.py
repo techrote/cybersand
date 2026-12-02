@@ -39,6 +39,7 @@ CASES = [
     ('native-replacement-legacy', 'test_rapier_native_replacement.gd', 'RAPIER_NATIVE_REPLACEMENT', False),
     ('native-replacement-owned', 'test_rapier_native_replacement.gd', 'RAPIER_NATIVE_REPLACEMENT', True),
     ('native-origin-precision', 'test_rapier_native_origin_precision.gd', 'RAPIER_NATIVE_ORIGIN_PRECISION', True),
+    ('consumed-origin-identity', 'test_rapier_production_consumed_origin.gd', 'RAPIER_PRODUCTION_CONSUMED_ORIGIN_TEST', True),
     ('application-retirement-legacy', 'test_rapier_application_retirement.gd', 'RAPIER_APPLICATION_RETIREMENT', False),
     ('application-retirement-owned', 'test_rapier_application_retirement.gd', 'RAPIER_APPLICATION_RETIREMENT', True),
     ('ownership', 'test_rapier_production_ownership.gd', 'RAPIER_PRODUCTION_OWNERSHIP_TEST', False),
