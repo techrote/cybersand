@@ -1,0 +1,2143 @@
+{
+  "api_processes": [
+    {
+      "classification": "FAILED: unsupported raw addon foreign-thread call reaches single-threaded godot-rust binding before the native method guard",
+      "file": "snapshot-api-original.log",
+      "fixture_sha256": "b7640d8508bd9f7e38afb0047f9c023c2eac947ee60bec6941c54b34df53b7f6",
+      "observed_exit_code": 1,
+      "owner_sha256": "c6ee78c4618750dab562f572e91738560e089ff3f4d7596e2325d89af933a203",
+      "sha256": "aae2f2614d3410a2662e1feea269f2cadb40b493f695094f83e0c269b445867d",
+      "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nERROR: [panic /workspace/scratch/e48ae732449c/toolchains/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/godot-ffi-0.5.5/src/binding/single_threaded.rs:140]  attempted to access binding from different thread than main thread; this is UB - use the \"experimental-threads\" feature.\n   at: godot_core::private::install_godot_rust_hook::{{closure}} (/workspace/scratch/e48ae732449c/toolchains/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/godot-core-0.5.5/src/private.rs:331)\n   GDScript backtrace (most recent call first):\n       [0] snapshot (res://tests/test_rapier_completed_snapshot.gd:60)\n       [1] <anonymous lambda> (res://tests/test_rapier_completed_snapshot.gd:141)\n\nSCRIPT ERROR: Bug: Invalid call error code 1337.\n          at: snapshot (res://tests/test_rapier_completed_snapshot.gd:60)\n          GDScript backtrace (most recent call first):\n              [0] snapshot (res://tests/test_rapier_completed_snapshot.gd:60)\n              [1] <anonymous lambda> (res://tests/test_rapier_completed_snapshot.gd:141)\nERROR: COMPLETED_SNAPSHOT: foreign thread refuses before physics state access\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/test_rapier_completed_snapshot.gd:28)\n       [1] run (res://tests/test_rapier_completed_snapshot.gd:143)\nRAPIER_COMPLETED_SNAPSHOT {\"checks\":735,\"failures\":[\"foreign thread refuses before physics state access\"],\"faults\":[{\"kind\":\"count\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":1,\"phase\":\"quarantined\",\"reason\":\"snapshot_count\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"nonfinite\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":2,\"phase\":\"quarantined\",\"reason\":\"snapshot_values\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"wrong_type\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":3,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"refused\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":4,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"wrong_schema\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":5,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"untyped\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":6,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}}],\"ok\":false,\"scope\":\"actual same-space complete body snapshot, no integration side effect, detached values and fail-whole-batch retirement\"}\n",
+      "terminal": {
+        "checks": 735,
+        "failures": [
+          "foreign thread refuses before physics state access"
+        ],
+        "faults": [
+          {
+            "kind": "count",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 1,
+              "phase": "quarantined",
+              "reason": "snapshot_count",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "nonfinite",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 2,
+              "phase": "quarantined",
+              "reason": "snapshot_values",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "wrong_type",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 3,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "refused",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 4,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "wrong_schema",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 5,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "untyped",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 6,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          }
+        ],
+        "ok": false,
+        "scope": "actual same-space complete body snapshot, no integration side effect, detached values and fail-whole-batch retirement"
+      }
+    },
+    {
+      "classification": "FAILED: same final focused fixture against original experiment owner; initial cleanup loses exclusive raw-resource custody",
+      "file": "snapshot-cleanup-final-before.log",
+      "fixture_sha256": "658ef2ef70465805176b17bf76b0ace992f5e55076ad29b6e310fe625d17518a",
+      "observed_exit_code": 1,
+      "owner_sha256": "c6ee78c4618750dab562f572e91738560e089ff3f4d7596e2325d89af933a203",
+      "sha256": "dc34d2011bb7129429513e39ad50d37386b6233bbedfc15fc937670031ad24c2",
+      "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nERROR: COMPLETED_SNAPSHOT: initial_cleanup retains exclusive cleanup lease\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/test_rapier_completed_snapshot.gd:39)\n       [1] cleanup_refusal_case (res://tests/test_rapier_completed_snapshot.gd:139)\n       [2] run (res://tests/test_rapier_completed_snapshot.gd:179)\nERROR: COMPLETED_SNAPSHOT: initial_cleanup exposes retired publication\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/test_rapier_completed_snapshot.gd:39)\n       [1] cleanup_refusal_case (res://tests/test_rapier_completed_snapshot.gd:141)\n       [2] run (res://tests/test_rapier_completed_snapshot.gd:179)\nERROR: COMPLETED_SNAPSHOT: initial_cleanup successor cannot overlap pending raw custody\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/test_rapier_completed_snapshot.gd:39)\n       [1] cleanup_refusal_case (res://tests/test_rapier_completed_snapshot.gd:144)\n       [2] run (res://tests/test_rapier_completed_snapshot.gd:179)\nRAPIER_COMPLETED_SNAPSHOT {\"checks\":31,\"failures\":[\"initial_cleanup retains exclusive cleanup lease\",\"initial_cleanup exposes retired publication\",\"initial_cleanup successor cannot overlap pending raw custody\"],\"faults\":[{\"failed_owner_generation\":0,\"initial_error\":30,\"kind\":\"initial_cleanup\",\"outcome\":{},\"pending\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":0,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[{\"kind\":\"body\",\"rid_id\":35}]},\"retired\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]},\"successor_generation\":2},{\"failed_owner_generation\":3,\"initial_error\":0,\"kind\":\"post_step_cleanup\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":3,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":1},\"pending\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":0,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[{\"kind\":\"body\",\"rid_id\":51}]},\"retired\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]},\"successor_generation\":4}],\"ok\":false,\"scope\":\"actual same-space complete body snapshot, no integration side effect, detached values and fail-whole-batch retirement\"}\n",
+      "terminal": {
+        "checks": 31,
+        "failures": [
+          "initial_cleanup retains exclusive cleanup lease",
+          "initial_cleanup exposes retired publication",
+          "initial_cleanup successor cannot overlap pending raw custody"
+        ],
+        "faults": [
+          {
+            "failed_owner_generation": 0,
+            "initial_error": 30,
+            "kind": "initial_cleanup",
+            "outcome": {},
+            "pending": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 0,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": [
+                {
+                  "kind": "body",
+                  "rid_id": 35
+                }
+              ]
+            },
+            "retired": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            },
+            "successor_generation": 2
+          },
+          {
+            "failed_owner_generation": 3,
+            "initial_error": 0,
+            "kind": "post_step_cleanup",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 3,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 1
+            },
+            "pending": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 0,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": [
+                {
+                  "kind": "body",
+                  "rid_id": 51
+                }
+              ]
+            },
+            "retired": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            },
+            "successor_generation": 4
+          }
+        ],
+        "ok": false,
+        "scope": "actual same-space complete body snapshot, no integration side effect, detached values and fail-whole-batch retirement"
+      }
+    },
+    {
+      "classification": "PASSED: initial and post-step cleanup refusal retains custody; retry and successor continuation",
+      "file": "snapshot-cleanup-after.log",
+      "fixture_sha256": "658ef2ef70465805176b17bf76b0ace992f5e55076ad29b6e310fe625d17518a",
+      "observed_exit_code": 0,
+      "owner_sha256": "a093198310571e3e2acd4ac53bb7c6c31aeeae3792b189d2a73f9e41373a8f5c",
+      "sha256": "9813e56a877e885bb652bcc4665617a3360f2c7d694404f9260997037a34a648",
+      "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_COMPLETED_SNAPSHOT {\"checks\":31,\"failures\":[],\"faults\":[{\"failed_owner_generation\":1,\"initial_error\":30,\"kind\":\"initial_cleanup\",\"outcome\":{},\"pending\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":0,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[{\"kind\":\"body\",\"rid_id\":35}]},\"retired\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]},\"successor_generation\":2},{\"failed_owner_generation\":3,\"initial_error\":0,\"kind\":\"post_step_cleanup\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":3,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":1},\"pending\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":0,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[{\"kind\":\"body\",\"rid_id\":50}]},\"retired\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]},\"successor_generation\":4}],\"ok\":true,\"scope\":\"actual same-space complete body snapshot, no integration side effect, detached values and fail-whole-batch retirement\"}\n",
+      "terminal": {
+        "checks": 31,
+        "failures": [],
+        "faults": [
+          {
+            "failed_owner_generation": 1,
+            "initial_error": 30,
+            "kind": "initial_cleanup",
+            "outcome": {},
+            "pending": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 0,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": [
+                {
+                  "kind": "body",
+                  "rid_id": 35
+                }
+              ]
+            },
+            "retired": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            },
+            "successor_generation": 2
+          },
+          {
+            "failed_owner_generation": 3,
+            "initial_error": 0,
+            "kind": "post_step_cleanup",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 3,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 1
+            },
+            "pending": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 0,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": [
+                {
+                  "kind": "body",
+                  "rid_id": 50
+                }
+              ]
+            },
+            "retired": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            },
+            "successor_generation": 4
+          }
+        ],
+        "ok": true,
+        "scope": "actual same-space complete body snapshot, no integration side effect, detached values and fail-whole-batch retirement"
+      }
+    },
+    {
+      "classification": "PASSED: actual main-thread API and owner refusal/quarantine/custody controls",
+      "file": "snapshot-api-corrected.log",
+      "fixture_sha256": "658ef2ef70465805176b17bf76b0ace992f5e55076ad29b6e310fe625d17518a",
+      "observed_exit_code": 0,
+      "owner_sha256": "a093198310571e3e2acd4ac53bb7c6c31aeeae3792b189d2a73f9e41373a8f5c",
+      "sha256": "4f57eff9ec071d583c8610aa874b5a12fd4962b7aa62bfcd4dcb857169867585",
+      "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_COMPLETED_SNAPSHOT {\"checks\":766,\"failures\":[],\"faults\":[{\"kind\":\"count\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":3,\"phase\":\"quarantined\",\"reason\":\"snapshot_count\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"nonfinite\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":5,\"phase\":\"quarantined\",\"reason\":\"snapshot_values\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"wrong_type\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":7,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"refused\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":9,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"wrong_schema\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":11,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"kind\":\"untyped\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":13,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":2},\"resources\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":0,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}},{\"failed_owner_generation\":14,\"initial_error\":30,\"kind\":\"initial_cleanup\",\"outcome\":{},\"pending\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":0,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[{\"kind\":\"body\",\"rid_id\":318}]},\"retired\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]},\"successor_generation\":15},{\"failed_owner_generation\":16,\"initial_error\":0,\"kind\":\"post_step_cleanup\",\"outcome\":{\"accepted\":false,\"advanced\":true,\"generation\":16,\"phase\":\"quarantined\",\"reason\":\"snapshot_schema\",\"retired\":true,\"step\":1},\"pending\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":0,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[{\"kind\":\"body\",\"rid_id\":333}]},\"retired\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]},\"successor_generation\":17}],\"ok\":true,\"scope\":\"actual same-space complete body snapshot, no integration side effect, detached values and fail-whole-batch retirement\"}\n",
+      "terminal": {
+        "checks": 766,
+        "failures": [],
+        "faults": [
+          {
+            "kind": "count",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 3,
+              "phase": "quarantined",
+              "reason": "snapshot_count",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "nonfinite",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 5,
+              "phase": "quarantined",
+              "reason": "snapshot_values",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "wrong_type",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 7,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "refused",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 9,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "wrong_schema",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 11,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "kind": "untyped",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 13,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 2
+            },
+            "resources": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 0,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          },
+          {
+            "failed_owner_generation": 14,
+            "initial_error": 30,
+            "kind": "initial_cleanup",
+            "outcome": {},
+            "pending": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 0,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": [
+                {
+                  "kind": "body",
+                  "rid_id": 318
+                }
+              ]
+            },
+            "retired": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            },
+            "successor_generation": 15
+          },
+          {
+            "failed_owner_generation": 16,
+            "initial_error": 0,
+            "kind": "post_step_cleanup",
+            "outcome": {
+              "accepted": false,
+              "advanced": true,
+              "generation": 16,
+              "phase": "quarantined",
+              "reason": "snapshot_schema",
+              "retired": true,
+              "step": 1
+            },
+            "pending": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 0,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": [
+                {
+                  "kind": "body",
+                  "rid_id": 333
+                }
+              ]
+            },
+            "retired": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            },
+            "successor_generation": 17
+          }
+        ],
+        "ok": true,
+        "scope": "actual same-space complete body snapshot, no integration side effect, detached values and fail-whole-batch retirement"
+      }
+    }
+  ],
+  "backend": {
+    "build_manifest": {
+      "addon_base_source_blob": "eb098da26fbeb7df3960926cfe734342b0fa686b",
+      "addon_patch_applied": true,
+      "addon_patch_blob": "241a1483c1a86650e628cc2e293384231cb5614e",
+      "addon_patch_sha256": "8912eaf3b0bc5a926d0a9782913f5e3b3b168792558dcb131ac3544a2b5103de",
+      "addon_result_source_sha256": "688dae7564ea22ff9e4ca908e71f81d0e3e1ef9afc05ff943c618379e5e563b2",
+      "artifacts": {
+        "Cargo.lock": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+        "addon-0.35.2-authored-mass-readiness.patch": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
+        "addon-0.35.2-contact-world-identity.patch": "d9ed637fe51bf183ae179045136053ca0efd24a9f7be7a7429a3b8190db79f7a",
+        "addon-0.35.2-pending-capture-guard.patch": "0e7b8f505b7e08e9f9041e7142467d43e9edde9f918433b7cbd0fbfbb330519c",
+        "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e",
+        "addon-0.35.2-query-view.patch": "569c927ec2ecf11730fd07945fc9a1b9673eaf6298af771bb58f82c0efb483d8",
+        "addon-0.35.2-retired-object-shape-owners.patch": "33da4dafd016a663caf8156d6c251c51fdc5f9608bcae85c98e4de5877b1d9b5",
+        "addon-0.35.2-shape-replacement-ownership.patch": "8912eaf3b0bc5a926d0a9782913f5e3b3b168792558dcb131ac3544a2b5103de",
+        "addon-0.35.2-solved-contact-publication.patch": "2cf5b6bf448f9f067c0d41d3d7e235d9ec8a9b4dc1a89cb0f19fd9d112d815b2",
+        "core-boundary.json": "65d470d0b6a5a6add8c196caeb1ad10b312c7617fb7c54d6202c83616517b1df",
+        "core-boundary.log": "2b5c1687db52023016fc89ed430a8f118aa85cef1301f107de876edf5b29199a",
+        "experimental-addon-0.35.2-completed-snapshot.patch": "06dc804ae5f78650689955163850cbcadb472e0c5721bc8ccb6ca1e162b4b707",
+        "join-regression.log": "f77d87c9063ecc870e7b217b031ccfadc5ebe213b054a54607516b753baabf46",
+        "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "2fa9b79bacdd8d1692fb56a1c11f77b7da9097d27d4c0cd364ad39a8eb17494b",
+        "rapier-0.35.1-ccd-invalidation.patch": "3627bbfa344b2b79e9ecbfc6aaf9cd787a57b27d4ee65e6794cc4569025e2f11",
+        "rapier-0.35.1-pending-island-guard.patch": "a4dc15be2f567cab43003ce25e50cd6725156078e8de3cefc3817b0dd5888c48"
+      },
+      "boundary_addon_result_sha256": {
+        "src/nodes/state_manager.rs": "c5bbd9f34d24b9eebc8ca35c6b70333e461473fa7153a8a274f65851e3612f3f",
+        "src/rapier_wrapper/physics_world.rs": "1f881b82283d578390977b8e2bd125b6c469543baf3bf295ebb07fceabc06977",
+        "src/rapier_wrapper/query.rs": "2d17134689d82e35858214aa6a7363093a315f97f8f589c2a9a8ad4d8c57ae85",
+        "src/servers/rapier_physics_server_extra.rs": "2f6160fb194cf37e0b17bcb4e06c26798bd8dd4344f15362bebe0961989d6014",
+        "src/servers/rapier_physics_server_impl.rs": "8947dd15756e0de889f7d0c00a688252a99e00faf9e2af2807c275cd910c4dac",
+        "src/spaces/rapier_space.rs": "908ef714e19014a344f92cc1437fcd6359253460fc00d05583cdf3684986bc89"
+      },
+      "boundary_core_result_sha256": {
+        "src/dynamics/ccd/ccd_solver.rs": "1e2eede3b44dd89a67215dca2416e551f4f805245b05ca88d102baaed2e84616",
+        "src/dynamics/joint/impulse_joint/impulse_joint_set.rs": "160aea4d6162d13cef3f9e0c4f8993704fa71a27615ce11446d70c05977fc9b0",
+        "src/dynamics/joint/multibody_joint/multibody_joint_set.rs": "62c7c3d92bec2726b8ea4d8963dbd9f84d59cd27c90a89222659c6451b6e2abb",
+        "src/pipeline/physics_pipeline/substep.rs": "48c48e034f6ca3db8f39bcf6d939511fa743ca4f3238357117efec34974ce444"
+      },
+      "boundary_patch_sha256": {
+        "addon-0.35.2-pending-capture-guard.patch": "0e7b8f505b7e08e9f9041e7142467d43e9edde9f918433b7cbd0fbfbb330519c",
+        "addon-0.35.2-query-view.patch": "569c927ec2ecf11730fd07945fc9a1b9673eaf6298af771bb58f82c0efb483d8",
+        "rapier-0.35.1-ccd-invalidation.patch": "3627bbfa344b2b79e9ecbfc6aaf9cd787a57b27d4ee65e6794cc4569025e2f11",
+        "rapier-0.35.1-pending-island-guard.patch": "a4dc15be2f567cab43003ce25e50cd6725156078e8de3cefc3817b0dd5888c48"
+      },
+      "boundary_patches_applied": true,
+      "build_inputs": {
+        "addon_commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+        "addon_repository": "https://github.com/appsinacup/godot-rapier-physics.git",
+        "addon_tag": "v0.35.2",
+        "base_join_source_sha256": "b5fffdf4bd0c8e359d1aa52d9ddc95b04e21c11a8438b2ac8c31bebc57c32963",
+        "crate": "rapier2d",
+        "crate_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+        "crate_url": "https://static.crates.io/crates/rapier2d/rapier2d-0.35.1.crate",
+        "crate_version": "0.35.1",
+        "features": [
+          "serde-serialize",
+          "parallel",
+          "register-docs",
+          "single-dim2",
+          "api-custom"
+        ],
+        "patch": "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
+        "patch_sha256": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+        "patched_join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973",
+        "release_overrides": {
+          "CARGO_PROFILE_RELEASE_DEBUG": "1",
+          "CARGO_PROFILE_RELEASE_STRIP": "none"
+        },
+        "rust_toolchain": "1.98.0",
+        "status": "candidate; runtime publication requires paired control and patched evidence",
+        "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+        "upstream_reports": [
+          "https://github.com/dimforge/rapier/issues/1008",
+          "https://github.com/appsinacup/godot-rapier-physics/issues/640"
+        ]
+      },
+      "build_lock_sha256": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+      "core_probe_exit": 0,
+      "core_probe_sha256": "59c74ac44fbcb229dd922facd2e8b89177b9876f0d9309b2b3b880b92903b28c",
+      "core_probe_variant": "boundary-repair",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "join_regression_exit": 0,
+      "join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973",
+      "platform": "linux",
+      "production_addon_result_sha256": {
+        "src/bodies/rapier_body.rs": "b3df9a79c77fc207dbe8d62b23c79bd3511b1aed6ea79a1ec43c5c26c9d75ee4",
+        "src/rapier_wrapper/physics_world.rs": "1f881b82283d578390977b8e2bd125b6c469543baf3bf295ebb07fceabc06977",
+        "src/servers/rapier_physics_server_extra.rs": "2f6160fb194cf37e0b17bcb4e06c26798bd8dd4344f15362bebe0961989d6014"
+      },
+      "production_applicability_sha256": "37125e914003ecddc8eb60422555b23ef9930e098c8024a9b286a5e5d9c11c59",
+      "production_patch_sha256": {
+        "addon-0.35.2-authored-mass-readiness.patch": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
+        "addon-0.35.2-contact-world-identity.patch": "d9ed637fe51bf183ae179045136053ca0efd24a9f7be7a7429a3b8190db79f7a",
+        "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e",
+        "addon-0.35.2-solved-contact-publication.patch": "2cf5b6bf448f9f067c0d41d3d7e235d9ec8a9b4dc1a89cb0f19fd9d112d815b2",
+        "experimental-addon-0.35.2-completed-snapshot.patch": "06dc804ae5f78650689955163850cbcadb472e0c5721bc8ccb6ca1e162b4b707"
+      },
+      "production_patches_applied": true,
+      "resolved_cargo_lock_sha256": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+      "retirement_base_source_blob": "3bda2d705f0d8e81101e5d043f7465189ce12f0a",
+      "retirement_patch_applied": true,
+      "retirement_patch_blob": "ad0026c518ba6bef8ab9bd21b2916b6461dd7d7f",
+      "retirement_patch_sha256": "33da4dafd016a663caf8156d6c251c51fdc5f9608bcae85c98e4de5877b1d9b5",
+      "retirement_result_source_sha256": "8947dd15756e0de889f7d0c00a688252a99e00faf9e2af2807c275cd910c4dac",
+      "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "schema_version": 1,
+      "source_sha": "a3d975fa4e42f566ca717dd6ee5d53835498303c",
+      "source_tree": "59cddfce220847cf0215d2d4c085f7d8d924a8a2",
+      "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+      "variant": "production-repair"
+    },
+    "build_manifest_sha256": "850d7c9c96783cbc88f5363484b037367de63581f291a20a04dfb8d74f15ba0f",
+    "bytes": 117350680,
+    "sha256": "2fa9b79bacdd8d1692fb56a1c11f77b7da9097d27d4c0cd364ad39a8eb17494b"
+  },
+  "base_source": "a3d975fa4e42f566ca717dd6ee5d53835498303c",
+  "base_tree": "59cddfce220847cf0215d2d4c085f7d8d924a8a2",
+  "changes": [
+    "Reserve the World lease after base resource acquisition and before initial snapshot-failure cleanup. Use owned shutdown, retaining exclusive custody when release refuses, and expose a retired completed publication.",
+    "Reject the new snapshot owner refresh on a foreign thread before frontier mutation or entering the single-threaded godot-rust binding. The raw addon API remains main-thread-only.",
+    "Extend the real API fixture with initial/post-step raw-resource release refusals, retry, blocked successor, old-owner shutdown safety, stale command refusal and actual successor continued motion.",
+    "Add completed-snapshot as one additive application registry row without changing any earlier case."
+  ],
+  "comparison_source_identities": {
+    "after_owner_sha256": "a093198310571e3e2acd4ac53bb7c6c31aeeae3792b189d2a73f9e41373a8f5c",
+    "before_owner_sha256": "c6ee78c4618750dab562f572e91738560e089ff3f4d7596e2325d89af933a203",
+    "common_fixture_sha256": "658ef2ef70465805176b17bf76b0ace992f5e55076ad29b6e310fe625d17518a"
+  },
+  "corrective_source_sha256": {
+    "godot/scripts/rapier_owned_session.gd": "a093198310571e3e2acd4ac53bb7c6c31aeeae3792b189d2a73f9e41373a8f5c",
+    "godot/scripts/rapier_physics_bridge.gd": "7703c9bea941a06537fd17fc08f65dd68dc9e1f9ba24a70ff5115278e2459d6b",
+    "godot/tests/test_rapier_compatibility_retirement.gd": "ff88e9c2921c0b11c38b0a185f37fc37d7fd4b9c7d41707f7f15e3cd417be252",
+    "godot/tests/test_rapier_completed_snapshot.gd": "658ef2ef70465805176b17bf76b0ace992f5e55076ad29b6e310fe625d17518a",
+    "godot/tests/test_rapier_mass_publication.gd": "5231707d3730101ccbe3299ce7bab9561048077326cb1d66fa8deb7e0420d197",
+    "godot/tests/test_rapier_native_property_frontier.gd": "ae12f324d1f8dd52473b0fb3217c87f66ead55e6b6929910860d3ffc6738b04b",
+    "godot/tests/test_rapier_observation_demand.gd": "32676cd928174dff46fceb75282f6e321a9e02dd888d1e9bb2070f4223769469",
+    "godot/tests/test_rapier_production_ownership.gd": "32c418ea273da7ce71d39ed6fe87bebd8da02db2938061b77a0a862d22995c04",
+    "godot/tests/test_rapier_semantic_cleanup.gd": "cdf5e8379290ef4cae26f77d27d2169fdfc7971679d898e4a2128cbaf7f35686",
+    "godot/tests/test_rapier_structural_native_continuation.gd": "aa2b47b6f5ffa046837cf880e40cb0c4a6b9f17119dc7e00af4c3c483b66f3e4",
+    "tools/rapier_production/qualify_application.py": "3fe306aae7a6d460d09e0f760b3194a33d8e92fab5b664ceeee54439746d95e5"
+  },
+  "disposition": "EXPERIMENTAL / NOT SELECTED / Draft-HOLD",
+  "engine": {
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "native": {
+    "bytes": 5633856,
+    "committed_lfs_pointer": "version https://git-lfs.github.com/spec/v1\noid sha256:dec571b820bdb921c879e4936e58df041307b05745d9ce9b3c30f1692ec5103c\nsize 5633856",
+    "sha256": "dec571b820bdb921c879e4936e58df041307b05745d9ce9b3c30f1692ec5103c"
+  },
+  "qualification_limits": [
+    "API and seven targeted regression processes ran headless on local Linux.",
+    "Cleanup-failure injection observes adapter allocation/release custody, not backend memory reclamation.",
+    "No performance inference is drawn from these functional process durations.",
+    "This evidence does not select or publish the experimental backend. Fresh source-exact hosted campaigns remain required."
+  ],
+  "regressions": {
+    "ok": true,
+    "rows": [
+      {
+        "command": [
+          "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/e48ae732449c/lane-principal-snapshot/godot",
+          "--script",
+          "res://tests/test_rapier_mass_publication.gd"
+        ],
+        "cwd": "/tmp",
+        "diagnostic_errors": [],
+        "exit_code": 0,
+        "label": "mass-publication",
+        "ok": true,
+        "script_sha256": "5231707d3730101ccbe3299ce7bab9561048077326cb1d66fa8deb7e0420d197",
+        "seconds": 0.6594850209985452,
+        "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_PUBLICATION_FRONTIER {\"callback_count\":1,\"checks\":329,\"dynamic_refreshes_per_step\":[1,1,1,1,1,1,1,1],\"failures\":[],\"ok\":true,\"scope\":\"actual completed server state, sleeping edits, query-flush mutation and detached observations\"}\nRAPIER_MASS_PUBLICATION {\"checks\":330,\"failures\":[],\"mass_callback_revisions\":1,\"mass_revisions\":8,\"ok\":true,\"scope\":\"authoritative completed mass observation; raw changes do not grant native response authority\"}\n",
+        "stdout_sha256": "f541ea76e1cf8b900b011a6fd4a7025cfa797030d8a5d0ab62eed7c5b7c662f7",
+        "terminal": {
+          "checks": 330,
+          "failures": [],
+          "mass_callback_revisions": 1,
+          "mass_revisions": 8,
+          "ok": true,
+          "scope": "authoritative completed mass observation; raw changes do not grant native response authority"
+        }
+      },
+      {
+        "command": [
+          "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/e48ae732449c/lane-principal-snapshot/godot",
+          "--script",
+          "res://tests/test_rapier_observation_demand.gd"
+        ],
+        "cwd": "/tmp",
+        "diagnostic_errors": [],
+        "exit_code": 0,
+        "label": "observation-demand",
+        "ok": true,
+        "script_sha256": "32676cd928174dff46fceb75282f6e321a9e02dd888d1e9bb2070f4223769469",
+        "seconds": 0.6546539390001271,
+        "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_OBSERVATION_DEMAND {\"checks\":236,\"failures\":[],\"ok\":true,\"scope\":\"completed snapshots, delayed observation, cache mutation, dispatch and generation retirement\"}\n",
+        "stdout_sha256": "937fa8ee2309df7813d025aef650e823d477eb7bd75b096e313b702bc8022620",
+        "terminal": {
+          "checks": 236,
+          "failures": [],
+          "ok": true,
+          "scope": "completed snapshots, delayed observation, cache mutation, dispatch and generation retirement"
+        }
+      },
+      {
+        "command": [
+          "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/e48ae732449c/lane-principal-snapshot/godot",
+          "--script",
+          "res://tests/test_rapier_native_property_frontier.gd"
+        ],
+        "cwd": "/tmp",
+        "diagnostic_errors": [],
+        "exit_code": 0,
+        "label": "native-property-frontier",
+        "ok": true,
+        "script_sha256": "ae12f324d1f8dd52473b0fb3217c87f66ead55e6b6929910860d3ffc6738b04b",
+        "seconds": 2.706045812999946,
+        "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_NATIVE_PROPERTY_FRONTIER {\"checks\":581,\"failures\":[],\"ok\":true,\"records\":[{\"applied\":2,\"case\":\"unchanged/ownedfalse/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":1,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":73,\"sample\":1,\"torque\":-0.332499995827675},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":1},{\"applied\":1,\"case\":\"mass/ownedfalse/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"inertia/ownedfalse/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"com/ownedfalse/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"static/ownedfalse/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":2,\"case\":\"unchanged/ownedfalse/angle0.000/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":1,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":73,\"sample\":1,\"torque\":-0.332499995827675},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":1},{\"applied\":1,\"case\":\"mass/ownedfalse/angle0.000/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":1,\"case\":\"inertia/ownedfalse/angle0.000/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":1,\"case\":\"com/ownedfalse/angle0.000/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":2,\"case\":\"unchanged/ownedfalse/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":1,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":73,\"sample\":1,\"torque\":-0.427499994635582},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":1},{\"applied\":1,\"case\":\"mass/ownedfalse/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"inertia/ownedfalse/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"com/ownedfalse/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"static/ownedfalse/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":2,\"case\":\"unchanged/ownedfalse/angle1.571/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":1,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":73,\"sample\":1,\"torque\":-0.427499994635582},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":1},{\"applied\":1,\"case\":\"mass/ownedfalse/angle1.571/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":1,\"case\":\"inertia/ownedfalse/angle1.571/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":1,\"case\":\"com/ownedfalse/angle1.571/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":2,\"case\":\"unchanged/ownedtrue/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":1,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":73,\"sample\":1,\"torque\":-0.332499995827675},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":1},{\"applied\":1,\"case\":\"mass/ownedtrue/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"inertia/ownedtrue/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"com/ownedtrue/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"static/ownedtrue/angle0.000/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":2,\"case\":\"unchanged/ownedtrue/angle0.000/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":1,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":73,\"sample\":1,\"torque\":-0.332499995827675},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":1},{\"applied\":1,\"case\":\"mass/ownedtrue/angle0.000/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":1,\"case\":\"inertia/ownedtrue/angle0.000/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":1,\"case\":\"com/ownedtrue/angle0.000/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.332499995827675}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":2,\"case\":\"unchanged/ownedtrue/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":1,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":73,\"sample\":1,\"torque\":-0.427499994635582},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":1},{\"applied\":1,\"case\":\"mass/ownedtrue/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"inertia/ownedtrue/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"com/ownedtrue/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":1,\"case\":\"static/ownedtrue/angle1.571/frozenfalse\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":2},{\"applied\":2,\"case\":\"unchanged/ownedtrue/angle1.571/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":1,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":73,\"sample\":1,\"torque\":-0.427499994635582},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":1},{\"applied\":1,\"case\":\"mass/ownedtrue/angle1.571/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":1,\"case\":\"inertia/ownedtrue/angle1.571/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3},{\"applied\":1,\"case\":\"com/ownedtrue/angle1.571/frozentrue\",\"receipt\":{\"accepted\":true,\"bodies\":[{\"id\":1,\"refusal\":\"mass_properties\",\"sample\":1},{\"age\":0,\"correction\":\"(0.0, 0.0)\",\"id\":2,\"impulse\":\"(0.0, -0.19)\",\"instance_id\":74,\"sample\":1,\"torque\":-0.427499994635582}],\"refusal\":\"\",\"snapshot\":1},\"steps\":3}]}\n",
+        "stdout_sha256": "9cd299dc5de28e29deb1e0bf2c253c81c168877023aa71dec59b6d89673d12c0",
+        "terminal": {
+          "checks": 581,
+          "failures": [],
+          "ok": true,
+          "records": [
+            {
+              "applied": 2,
+              "case": "unchanged/ownedfalse/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedfalse/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedfalse/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedfalse/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "static/ownedfalse/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedfalse/angle0.000/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedfalse/angle0.000/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedfalse/angle0.000/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedfalse/angle0.000/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedfalse/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedfalse/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedfalse/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedfalse/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "static/ownedfalse/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedfalse/angle1.571/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedfalse/angle1.571/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedfalse/angle1.571/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedfalse/angle1.571/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedtrue/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedtrue/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedtrue/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedtrue/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "static/ownedtrue/angle0.000/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedtrue/angle0.000/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedtrue/angle0.000/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedtrue/angle0.000/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedtrue/angle0.000/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.332499995827675
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedtrue/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedtrue/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedtrue/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedtrue/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 1,
+              "case": "static/ownedtrue/angle1.571/frozenfalse",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 2
+            },
+            {
+              "applied": 2,
+              "case": "unchanged/ownedtrue/angle1.571/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 1,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 73,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 1
+            },
+            {
+              "applied": 1,
+              "case": "mass/ownedtrue/angle1.571/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 1,
+              "case": "inertia/ownedtrue/angle1.571/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            },
+            {
+              "applied": 1,
+              "case": "com/ownedtrue/angle1.571/frozentrue",
+              "receipt": {
+                "accepted": true,
+                "bodies": [
+                  {
+                    "id": 1,
+                    "refusal": "mass_properties",
+                    "sample": 1
+                  },
+                  {
+                    "age": 0,
+                    "correction": "(0.0, 0.0)",
+                    "id": 2,
+                    "impulse": "(0.0, -0.19)",
+                    "instance_id": 74,
+                    "sample": 1,
+                    "torque": -0.427499994635582
+                  }
+                ],
+                "refusal": "",
+                "snapshot": 1
+              },
+              "steps": 3
+            }
+          ]
+        }
+      },
+      {
+        "command": [
+          "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/e48ae732449c/lane-principal-snapshot/godot",
+          "--script",
+          "res://tests/test_rapier_structural_native_continuation.gd"
+        ],
+        "cwd": "/tmp",
+        "diagnostic_errors": [],
+        "exit_code": 0,
+        "label": "structural-native-continuation",
+        "ok": true,
+        "script_sha256": "aa2b47b6f5ffa046837cf880e40cb0c4a6b9f17119dc7e00af4c3c483b66f3e4",
+        "seconds": 4.844889106001574,
+        "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_STRUCTURAL_NATIVE_CONTINUATION {\"checks\":167,\"failures\":[],\"ok\":true,\"scope\":\"explicit authored split; retained native cells, fresh epoch and real continued response; no complete save or arbitrary topology claim\",\"turns\":[{\"bodies\":1,\"epoch\":1,\"generation\":1,\"native_applied\":1,\"native_tick\":0,\"physics_step\":1},{\"bodies\":2,\"epoch\":2,\"generation\":2,\"native_applied\":2,\"native_tick\":1,\"physics_step\":1},{\"bodies\":2,\"epoch\":3,\"generation\":4,\"native_applied\":0,\"native_tick\":1,\"physics_step\":1},{\"bodies\":2,\"epoch\":4,\"generation\":5,\"native_applied\":0,\"native_tick\":1,\"physics_step\":1},{\"bodies\":2,\"epoch\":5,\"generation\":6,\"native_applied\":0,\"native_tick\":1,\"physics_step\":1}]}\n",
+        "stdout_sha256": "69ef0ed6b2095a85ece20c140d70e46d39ac344fef9d509e020373afe49fc0a3",
+        "terminal": {
+          "checks": 167,
+          "failures": [],
+          "ok": true,
+          "scope": "explicit authored split; retained native cells, fresh epoch and real continued response; no complete save or arbitrary topology claim",
+          "turns": [
+            {
+              "bodies": 1,
+              "epoch": 1,
+              "generation": 1,
+              "native_applied": 1,
+              "native_tick": 0,
+              "physics_step": 1
+            },
+            {
+              "bodies": 2,
+              "epoch": 2,
+              "generation": 2,
+              "native_applied": 2,
+              "native_tick": 1,
+              "physics_step": 1
+            },
+            {
+              "bodies": 2,
+              "epoch": 3,
+              "generation": 4,
+              "native_applied": 0,
+              "native_tick": 1,
+              "physics_step": 1
+            },
+            {
+              "bodies": 2,
+              "epoch": 4,
+              "generation": 5,
+              "native_applied": 0,
+              "native_tick": 1,
+              "physics_step": 1
+            },
+            {
+              "bodies": 2,
+              "epoch": 5,
+              "generation": 6,
+              "native_applied": 0,
+              "native_tick": 1,
+              "physics_step": 1
+            }
+          ]
+        }
+      },
+      {
+        "command": [
+          "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/e48ae732449c/lane-principal-snapshot/godot",
+          "--script",
+          "res://tests/test_rapier_compatibility_retirement.gd"
+        ],
+        "cwd": "/tmp",
+        "diagnostic_errors": [],
+        "exit_code": 0,
+        "label": "compatibility-retirement",
+        "ok": true,
+        "script_sha256": "ff88e9c2921c0b11c38b0a185f37fc37d7fd4b9c7d41707f7f15e3cd417be252",
+        "seconds": 0.6215529740002239,
+        "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_COMPATIBILITY_RETIREMENT {\"checks\":13,\"failures\":[],\"final\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]},\"ok\":true,\"pending\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":0,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[{\"kind\":\"body\",\"rid_id\":31}]}}\n",
+        "stdout_sha256": "61b5a9b2cd201bb136184b72dd4584c31a9b7ce1b01fa5987806f1f436eb202c",
+        "terminal": {
+          "checks": 13,
+          "failures": [],
+          "final": {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 1,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          "ok": true,
+          "pending": {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 1,
+            "released_bodies": 0,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": [
+              {
+                "kind": "body",
+                "rid_id": 31
+              }
+            ]
+          }
+        }
+      },
+      {
+        "command": [
+          "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/e48ae732449c/lane-principal-snapshot/godot",
+          "--script",
+          "res://tests/test_rapier_production_ownership.gd"
+        ],
+        "cwd": "/tmp",
+        "diagnostic_errors": [],
+        "exit_code": 0,
+        "label": "production-ownership",
+        "ok": true,
+        "script_sha256": "32c418ea273da7ce71d39ed6fe87bebd8da02db2938061b77a0a862d22995c04",
+        "seconds": 0.3618299139998271,
+        "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_PRODUCTION_OWNERSHIP_TEST {\"assertions\":100,\"bridge_sha256\":\"7703c9bea941a06537fd17fc08f65dd68dc9e1f9ba24a70ff5115278e2459d6b\",\"engine\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"failures\":[],\"ok\":true,\"owner_sha256\":\"a093198310571e3e2acd4ac53bb7c6c31aeeae3792b189d2a73f9e41373a8f5c\",\"platform\":\"Linux\",\"test_sha256\":\"32c418ea273da7ce71d39ed6fe87bebd8da02db2938061b77a0a862d22995c04\"}\n",
+        "stdout_sha256": "2384c9615c83427fa59e0528e5378c3fc3de0b2f7e219d2c4588426f12d8f807",
+        "terminal": {
+          "assertions": 100,
+          "bridge_sha256": "7703c9bea941a06537fd17fc08f65dd68dc9e1f9ba24a70ff5115278e2459d6b",
+          "engine": {
+            "build": "official",
+            "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+            "hex": 263936,
+            "major": 4,
+            "minor": 7,
+            "patch": 0,
+            "status": "stable",
+            "string": "4.7-stable (official)",
+            "timestamp": 0
+          },
+          "failures": [],
+          "ok": true,
+          "owner_sha256": "a093198310571e3e2acd4ac53bb7c6c31aeeae3792b189d2a73f9e41373a8f5c",
+          "platform": "Linux",
+          "test_sha256": "32c418ea273da7ce71d39ed6fe87bebd8da02db2938061b77a0a862d22995c04"
+        }
+      },
+      {
+        "command": [
+          "/workspace/scratch/e48ae732449c/runtime/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/e48ae732449c/lane-principal-snapshot/godot",
+          "--script",
+          "res://tests/test_rapier_semantic_cleanup.gd"
+        ],
+        "cwd": "/tmp",
+        "diagnostic_errors": [],
+        "exit_code": 0,
+        "label": "semantic-cleanup",
+        "ok": true,
+        "script_sha256": "cdf5e8379290ef4cae26f77d27d2169fdfc7971679d898e4a2128cbaf7f35686",
+        "seconds": 0.4636480940007459,
+        "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nRAPIER_SEMANTIC_CLEANUP {\"checks\":18,\"failures\":[],\"ok\":true,\"receipts\":[{\"after\":{\"active\":false,\"body_nodes\":3,\"joint_rids\":0,\"owner_initialized\":false,\"pending_body_nodes\":3,\"pending_viewports\":1,\"retained_worlds\":1,\"retired\":true,\"retirement_complete\":false,\"terrain_rids\":1,\"viewport\":1},\"before\":{\"active\":true,\"body_nodes\":3,\"joint_rids\":2,\"owner_initialized\":true,\"pending_body_nodes\":0,\"pending_viewports\":0,\"retained_worlds\":0,\"retired\":false,\"retirement_complete\":false,\"terrain_rids\":1,\"viewport\":1},\"complete\":false,\"ok\":true,\"reason\":\"resource_retirement_pending\",\"scope\":\"owned resource retirement; external memory evidence is separate\",\"terrain\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":1,\"released_bodies\":0,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[{\"kind\":\"body\",\"rid_id\":42}]}},{\"after\":{\"active\":false,\"body_nodes\":0,\"joint_rids\":0,\"owner_initialized\":false,\"pending_body_nodes\":0,\"pending_viewports\":0,\"retained_worlds\":1,\"retired\":true,\"retirement_complete\":false,\"terrain_rids\":1,\"viewport\":0},\"before\":{\"active\":true,\"body_nodes\":3,\"joint_rids\":2,\"owner_initialized\":true,\"pending_body_nodes\":0,\"pending_viewports\":0,\"retained_worlds\":0,\"retired\":false,\"retirement_complete\":false,\"terrain_rids\":1,\"viewport\":1},\"complete\":false,\"ok\":true,\"reason\":\"resource_retirement_pending\",\"scope\":\"owned resource retirement; external memory evidence is separate\",\"terrain\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":2,\"released_bodies\":0,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[{\"kind\":\"body\",\"rid_id\":42}]}},{\"after\":{\"active\":false,\"body_nodes\":0,\"joint_rids\":0,\"owner_initialized\":false,\"pending_body_nodes\":0,\"pending_viewports\":0,\"retained_worlds\":0,\"retired\":true,\"retirement_complete\":true,\"terrain_rids\":0,\"viewport\":0},\"before\":{\"active\":true,\"body_nodes\":3,\"joint_rids\":2,\"owner_initialized\":true,\"pending_body_nodes\":0,\"pending_viewports\":0,\"retained_worlds\":0,\"retired\":false,\"retirement_complete\":false,\"terrain_rids\":1,\"viewport\":1},\"complete\":true,\"ok\":true,\"reason\":\"retired\",\"scope\":\"owned resource retirement; external memory evidence is separate\",\"terrain\":{\"created_bodies\":1,\"created_shapes\":0,\"registered_bodies\":0,\"registered_shapes\":0,\"release_failures\":2,\"released_bodies\":1,\"released_shapes\":0,\"scope\":\"adapter allocation/release calls; backend memory reclamation requires external evidence\",\"unreleased\":[]}}]}\n",
+        "stdout_sha256": "38cad894f907d9b7e5d559b8971ae766616ca0d1bfe0342c29e28685b3981ec1",
+        "terminal": {
+          "checks": 18,
+          "failures": [],
+          "ok": true,
+          "receipts": [
+            {
+              "after": {
+                "active": false,
+                "body_nodes": 3,
+                "joint_rids": 0,
+                "owner_initialized": false,
+                "pending_body_nodes": 3,
+                "pending_viewports": 1,
+                "retained_worlds": 1,
+                "retired": true,
+                "retirement_complete": false,
+                "terrain_rids": 1,
+                "viewport": 1
+              },
+              "before": {
+                "active": true,
+                "body_nodes": 3,
+                "joint_rids": 2,
+                "owner_initialized": true,
+                "pending_body_nodes": 0,
+                "pending_viewports": 0,
+                "retained_worlds": 0,
+                "retired": false,
+                "retirement_complete": false,
+                "terrain_rids": 1,
+                "viewport": 1
+              },
+              "complete": false,
+              "ok": true,
+              "reason": "resource_retirement_pending",
+              "scope": "owned resource retirement; external memory evidence is separate",
+              "terrain": {
+                "created_bodies": 1,
+                "created_shapes": 0,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 1,
+                "released_bodies": 0,
+                "released_shapes": 0,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": [
+                  {
+                    "kind": "body",
+                    "rid_id": 42
+                  }
+                ]
+              }
+            },
+            {
+              "after": {
+                "active": false,
+                "body_nodes": 0,
+                "joint_rids": 0,
+                "owner_initialized": false,
+                "pending_body_nodes": 0,
+                "pending_viewports": 0,
+                "retained_worlds": 1,
+                "retired": true,
+                "retirement_complete": false,
+                "terrain_rids": 1,
+                "viewport": 0
+              },
+              "before": {
+                "active": true,
+                "body_nodes": 3,
+                "joint_rids": 2,
+                "owner_initialized": true,
+                "pending_body_nodes": 0,
+                "pending_viewports": 0,
+                "retained_worlds": 0,
+                "retired": false,
+                "retirement_complete": false,
+                "terrain_rids": 1,
+                "viewport": 1
+              },
+              "complete": false,
+              "ok": true,
+              "reason": "resource_retirement_pending",
+              "scope": "owned resource retirement; external memory evidence is separate",
+              "terrain": {
+                "created_bodies": 1,
+                "created_shapes": 0,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 2,
+                "released_bodies": 0,
+                "released_shapes": 0,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": [
+                  {
+                    "kind": "body",
+                    "rid_id": 42
+                  }
+                ]
+              }
+            },
+            {
+              "after": {
+                "active": false,
+                "body_nodes": 0,
+                "joint_rids": 0,
+                "owner_initialized": false,
+                "pending_body_nodes": 0,
+                "pending_viewports": 0,
+                "retained_worlds": 0,
+                "retired": true,
+                "retirement_complete": true,
+                "terrain_rids": 0,
+                "viewport": 0
+              },
+              "before": {
+                "active": true,
+                "body_nodes": 3,
+                "joint_rids": 2,
+                "owner_initialized": true,
+                "pending_body_nodes": 0,
+                "pending_viewports": 0,
+                "retained_worlds": 0,
+                "retired": false,
+                "retirement_complete": false,
+                "terrain_rids": 1,
+                "viewport": 1
+              },
+              "complete": true,
+              "ok": true,
+              "reason": "retired",
+              "scope": "owned resource retirement; external memory evidence is separate",
+              "terrain": {
+                "created_bodies": 1,
+                "created_shapes": 0,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 2,
+                "released_bodies": 1,
+                "released_shapes": 0,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": []
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "scope": "local functional regression with experimental snapshot backend; no timing admission"
+  },
+  "safe_materialization": {
+    "artifact_bytes": 117350680,
+    "artifact_sha256": "2fa9b79bacdd8d1692fb56a1c11f77b7da9097d27d4c0cd364ad39a8eb17494b",
+    "build_receipt_sha256": "850d7c9c96783cbc88f5363484b037367de63581f291a20a04dfb8d74f15ba0f",
+    "old_target_shared_principal_inode": true,
+    "principal_sha256_unchanged": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
+    "target_distinct_inode": true
+  },
+  "schema": "cybersand.rapier-production.completed-snapshot-custody-local.v1",
+  "scope": "Local Linux functional execution of the actual experimental backend. No hosted Windows, graphical, performance, mainline or physical-owner acceptance claim. Backend was built by principal; this specialist independently authenticated and exercised the supplied binary, not independently rebuilt it.",
+  "unsupported": [
+    "Direct invocation of the raw addon method from a non-main thread is unsupported by the selected godot-rust build; the original panic and script error remain failed evidence. No experimental-threads feature was enabled."
+  ]
+}

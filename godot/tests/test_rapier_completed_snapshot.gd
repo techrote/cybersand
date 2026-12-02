@@ -15,6 +15,17 @@ class FaultOwner extends "res://scripts/rapier_owned_session.gd":
 			"untyped": value.transforms = []
 		return value
 
+class CleanupFaultOwner extends "res://scripts/rapier_owned_session.gd":
+	var refuse_snapshot := true
+	var refuse_release := true
+	func _read_completed_snapshot() -> Variant:
+		var value: Dictionary = super._read_completed_snapshot()
+		if refuse_snapshot: value.accepted = false
+		return value
+	func _release_terrain_resource(rid: RID, kind: String) -> bool:
+		if refuse_release and kind == "body": return false
+		return super._release_terrain_resource(rid,kind)
+
 var checks := 0
 var failures: Array[String] = []
 var fault_rows: Array = []
@@ -103,9 +114,72 @@ func fault_case(kind: String) -> void:
 	fault_rows.append({"kind":kind,"outcome":result,"resources":owner.terrain_resource_accounting()})
 	f.view.free()
 
+func cleanup_refusal_case(post_step: bool) -> void:
+	var label := "post_step_cleanup" if post_step else "initial_cleanup"
+	var f: Dictionary = fixture(2)
+	var sizes := PackedVector2Array([Vector2(8,8),Vector2(8,8)])
+	var owner := CleanupFaultOwner.new()
+	owner.refuse_snapshot = not post_step
+	var error: Error = owner.initialize(f.space,f.bodies,sizes)
+	var outcome: Dictionary = {}
+	if post_step:
+		check(error == OK,label+" actual owner initializes")
+		check(owner.submit_commands({"generation":owner.generation(),"sequence":1,"target_step":1,
+			"commands":[{"kind":"velocity","body_id":1,"linear":Vector2(12,0),"angular":0.0}]}).accepted,
+			label+" actual command admitted")
+		owner.refuse_snapshot = true
+		outcome = owner.advance()
+		check(not outcome.accepted and outcome.get("advanced",false) and outcome.get("phase")=="quarantined",
+			label+" actual completed step quarantines")
+	else:
+		check(error == ERR_INVALID_DATA,label+" actual initial snapshot refuses")
+	var retained: Dictionary = owner.terrain_resource_accounting()
+	var leases: Dictionary = get_meta(Owned.LEASES_META,{})
+	check(not owner.is_initialized() and retained.unreleased.size()==1,label+" closes command authority and retains refused raw body")
+	check(owner._lease_space_id==f.space.get_id() and owner.generation()>0
+		and leases.get(f.space.get_id(),0)==owner.generation(),label+" retains exclusive cleanup lease")
+	check(owner.observe().get("retired",false),label+" exposes retired publication")
+	var claimant := Owned.new()
+	var claim_error: Error = claimant.initialize(f.space,f.bodies,sizes)
+	check(claim_error==ERR_ALREADY_IN_USE,label+" successor cannot overlap pending raw custody")
+	if claim_error==OK: claimant.shutdown()
+	check(owner.initialize(f.space,f.bodies,sizes)==ERR_ALREADY_IN_USE,label+" failed owner cannot reuse pending custody")
+	owner.refuse_snapshot = false
+	owner.refuse_release = false
+	owner.shutdown()
+	var retired: Dictionary = owner.terrain_resource_accounting()
+	check(retired.unreleased.is_empty() and retired.created_bodies==retired.released_bodies
+		and get_meta(Owned.LEASES_META,{}).is_empty(),label+" explicit retry retires exact raw custody")
+	var successor := Owned.new()
+	check(successor.initialize(f.space,f.bodies,sizes)==OK,label+" fresh successor acquires after cleanup")
+	var successor_generation: int = successor.generation()
+	owner.shutdown()
+	check(get_meta(Owned.LEASES_META,{}).get(f.space.get_id(),0)==successor_generation,
+		label+" repeated old shutdown cannot release successor lease")
+	check(not owner.submit_commands({"generation":owner.generation(),"sequence":1,"target_step":1,
+		"commands":[{"kind":"velocity","body_id":1,"linear":Vector2(99,0),"angular":0.0}]}).accepted,
+		label+" retired authority cannot command successor bodies")
+	var before: Transform2D = PhysicsServer2D.body_get_state(f.rids[0],PhysicsServer2D.BODY_STATE_TRANSFORM)
+	check(successor.submit_commands({"generation":successor_generation,"sequence":1,"target_step":1,
+		"commands":[{"kind":"velocity","body_id":1,"linear":Vector2(12,0),"angular":0.0}]}).accepted,
+		label+" successor command admitted")
+	check(successor.advance().accepted and successor.manual_step_count()==1,label+" successor completes exactly one step")
+	var after: Transform2D = PhysicsServer2D.body_get_state(f.rids[0],PhysicsServer2D.BODY_STATE_TRANSFORM)
+	check(absf(after.origin.x-before.origin.x-0.2)<0.00001,label+" successor has actual continued mechanical motion")
+	successor.shutdown()
+	check(get_meta(Owned.LEASES_META,{}).is_empty(),label+" all generations finally retire")
+	fault_rows.append({"kind":label,"initial_error":error,"outcome":outcome,"pending":retained,"retired":retired,
+		"failed_owner_generation":owner.generation(),"successor_generation":successor_generation})
+	f.view.free()
+
 func run() -> void:
 	check(ClassDB.class_has_method(SERVER,&"space_get_bodies_snapshot"),"built addon exposes the exact snapshot method")
 	if not failures.is_empty(): finish(); return
+	if "--snapshot-cleanup-only" in OS.get_cmdline_user_args():
+		cleanup_refusal_case(false)
+		cleanup_refusal_case(true)
+		finish()
+		return
 	var f: Dictionary = fixture(32)
 	var other: Dictionary = fixture(1)
 	var original: Dictionary = snapshot(f.space,f.rids)
@@ -137,13 +211,28 @@ func run() -> void:
 	over.fill(f.rids[0])
 	refuse(f.space,over,"capacity")
 	check(snapshot(f.space,[]).accepted,"empty request is bounded and ordered")
+	var thread_owner := Owned.new()
+	var thread_sizes := PackedVector2Array()
+	thread_sizes.resize(f.rids.size())
+	thread_sizes.fill(Vector2(8,8))
+	check(thread_owner.initialize(f.space,f.bodies,thread_sizes)==OK,"thread-control owner initializes")
+	var before_thread: Dictionary = thread_owner.completed_snapshot_statistics()
 	var thread := Thread.new()
-	check(thread.start(func() -> Dictionary: return snapshot(f.space,f.rids))==OK,"foreign thread starts")
+	# Calling the raw addon from this thread is unsupported by the selected
+	# godot-rust binding and panics before its method body. The supported owner
+	# boundary must refuse before entering that binding or changing its state.
+	check(thread.start(func() -> Dictionary:
+		thread_owner.refresh_dynamic_states()
+		return thread_owner.observe())==OK,"foreign thread starts")
 	var foreign: Dictionary = thread.wait_to_finish()
-	check(foreign.get("accepted")==false and foreign.get("reason")=="owner_thread","foreign thread refuses before physics state access")
+	check(foreign.is_empty() and thread_owner.completed_snapshot_statistics()==before_thread,
+		"foreign owner access refuses before native entry or frontier mutation")
+	thread_owner.shutdown()
 	f.view.free()
 	other.view.free()
 	for kind: String in ["count","nonfinite","wrong_type","refused","wrong_schema","untyped"]: fault_case(kind)
+	cleanup_refusal_case(false)
+	cleanup_refusal_case(true)
 	finish()
 
 func finish() -> void:

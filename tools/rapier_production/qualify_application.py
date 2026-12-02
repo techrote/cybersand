@@ -37,6 +37,7 @@ CASES = [
     ('configuration-capture', 'test_rapier_production_configuration.gd', 'RAPIER_PRODUCTION_CONFIGURATION_TEST', False),
     ('publication-frontier', 'test_rapier_publication_frontier.gd', 'RAPIER_PUBLICATION_FRONTIER', False),
     ('observation-demand', 'test_rapier_observation_demand.gd', 'RAPIER_OBSERVATION_DEMAND', False),
+    ('completed-snapshot', 'test_rapier_completed_snapshot.gd', 'RAPIER_COMPLETED_SNAPSHOT', False),
     ('membership', 'test_rapier_production_membership.gd', 'RAPIER_PRODUCTION_MEMBERSHIP', False),
     ('native-property-frontier', 'test_rapier_native_property_frontier.gd', 'RAPIER_NATIVE_PROPERTY_FRONTIER', False),
     ('native-roster-admission', 'test_rapier_native_roster_admission.gd', 'RAPIER_NATIVE_ROSTER_ADMISSION', False),

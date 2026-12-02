@@ -147,11 +147,14 @@ func initialize_owned(space: RID, bodies: Array[RigidBody2D], body_sizes: Packed
 	if error != OK:
 		_snapshot_batch_enabled = false
 		return error
-	if _snapshot_batch_enabled and not _snapshot_batch_error.is_empty():
-		super.shutdown()
-		_snapshot_batch_enabled = false
-		return ERR_INVALID_DATA
+	# Base acquisition has allocated raw terrain even if the completed read
+	# now refuses. Reserve custody before cleanup, and keep that lease until
+	# every refused resource is actually retired.
 	_acquire_space_lease(loop, space, previous + 1)
+	if _snapshot_batch_enabled and not _snapshot_batch_error.is_empty():
+		_manual_step_count = 0
+		shutdown()
+		return ERR_INVALID_DATA
 	_logical_ids = logical_ids.duplicate()
 	_logical_slots = slots
 	_queued_commands.clear()
@@ -433,6 +436,10 @@ func refresh_dynamic_states() -> void:
 	if not _snapshot_batch_enabled:
 		super.refresh_dynamic_states()
 		return
+	# The selected godot-rust binding is itself main-thread-only. Its native
+	# method guard cannot run before the binding rejects an off-thread call.
+	# Refuse here before mutating the completed frontier or entering Rust.
+	if not _on_owner_thread(): return
 	_snapshot_batch_step = -1
 	_snapshot_batch_error = "snapshot_schema"
 	var snapshot: Variant = _read_completed_snapshot()
