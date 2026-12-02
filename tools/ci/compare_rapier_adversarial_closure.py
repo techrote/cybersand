@@ -25,7 +25,7 @@ TARGET = '98e8bd06eca11b4ef47d6bad99cc9492c37f1d15'
 JOBS = {142395205046: ('linux', 'direct'), 142395205372: ('windows', 'owned'),
         142395205458: ('windows', 'direct'), 142395205480: ('linux', 'owned')}
 FULL = ('smoke', 'corpus', 'matrix', 'soak', 'service-64', 'service-128', 'service-256')
-NEW_PREFIXES = ('wrench_', 'owned_sleep_false_')
+NEW_PREFIXES = ('wrench_', 'owned_sleep_false_', 'input_cold_', 'input_queue_')
 
 
 def load(path):

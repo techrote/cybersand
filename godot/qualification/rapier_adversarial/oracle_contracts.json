@@ -6524,6 +6524,3518 @@
           }
         }
       ]
+    },
+    "input_cold_direct_auto_com_central": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_lever_arm",
+          "count": 4
+        },
+        {
+          "code": "input_immediate_first_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_first_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        }
+      ]
+    },
+    "input_cold_direct_custom_central": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_lever_arm",
+          "count": 4
+        },
+        {
+          "code": "input_immediate_first_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_first_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        }
+      ]
+    },
+    "input_cold_direct_auto_com_offset": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_lever_arm",
+          "count": 4
+        },
+        {
+          "code": "input_immediate_first_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_first_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        }
+      ]
+    },
+    "input_cold_direct_custom_offset": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_lever_arm",
+          "count": 4
+        },
+        {
+          "code": "input_immediate_first_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_first_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_immediate_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        }
+      ]
+    },
+    "input_cold_direct_auto_com_force": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_lever_arm",
+          "count": 4
+        }
+      ]
+    },
+    "input_cold_direct_custom_force": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_lever_arm",
+          "count": 4
+        }
+      ]
+    },
+    "input_cold_owned_auto_com_central": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        }
+      ]
+    },
+    "input_cold_owned_custom_central": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        }
+      ]
+    },
+    "input_queue_reference": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        }
+      ]
+    },
+    "input_queue_sham": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        }
+      ]
+    },
+    "input_queue_caller_mutation": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        }
+      ]
+    },
+    "input_queue_drop_linear": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        }
+      ]
+    },
+    "input_queue_drop_torque": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        }
+      ]
+    },
+    "input_queue_drop_both": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        }
+      ]
+    },
+    "input_queue_skip_sham": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        },
+        {
+          "code": "input_wrapper_coverage",
+          "count": 1
+        }
+      ]
+    },
+    "input_queue_skip_call": {
+      "required_checks": [
+        {
+          "code": "input_body_created",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_initial_no_steps",
+          "count": 1
+        },
+        {
+          "code": "input_initial_rest",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_before_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_after_turn",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_duration",
+          "count": 1
+        },
+        {
+          "code": "input_delivery_linear",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_linear",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_linear",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_linear",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_angular",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_angular",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_angular",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_angular",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_translation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_translation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_translation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_translation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_delivery_rotation",
+          "count": 1
+        },
+        {
+          "code": "input_sentinel_rotation",
+          "count": {
+            "field": "bodies",
+            "offset": -1
+          }
+        },
+        {
+          "code": "input_recovery_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_coast_rotation",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ],
+            "product_offsets": {
+              "steps": -2
+            }
+          }
+        },
+        {
+          "code": "input_injection_witness_rotation",
+          "count": {
+            "field": "bodies"
+          }
+        },
+        {
+          "code": "input_owner_ready",
+          "count": 1
+        },
+        {
+          "code": "input_owner_initial_generation",
+          "count": 1
+        },
+        {
+          "code": "input_two_batches",
+          "count": 1
+        },
+        {
+          "code": "input_owner_before_step",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_empty_queue_before",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_consumption_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_queue_drained",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_identity",
+          "count": {
+            "field": "steps"
+          }
+        },
+        {
+          "code": "input_publication_body",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_publication_physics",
+          "count": {
+            "product": [
+              "bodies",
+              "steps"
+            ]
+          }
+        },
+        {
+          "code": "input_admission_identity",
+          "count": 2
+        },
+        {
+          "code": "input_queue_original",
+          "count": 2
+        },
+        {
+          "code": "input_queue_treatment",
+          "count": 2
+        },
+        {
+          "code": "input_admission_deferred",
+          "count": 2
+        },
+        {
+          "code": "input_wrapper_coverage",
+          "count": 1
+        }
+      ]
     }
   },
   "schema": "cybersand.rapier-adversarial.oracles.v1",
