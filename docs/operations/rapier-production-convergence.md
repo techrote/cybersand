@@ -32,9 +32,12 @@ Hosted passes and individual evaluator observations do not authorize merge or Re
 
 Godot remains **4.7**, addon **0.35.2**, Rapier2D **0.35.1**. The cooperative BVH
 correction remains mandatory. The separate #855 migration is not a dependency.
-Repository-selected runtime files remain unchanged. Candidate libraries are
-explicit overlays in disposable projects and evaluator packages, admitted only
-with exact engine, compiler, lock, patch, artifact and source-input identities.
+The four desktop runtime pointers and provenance were published at
+`f041acc599ef20703e899c8d0a70b0dff75dde1b`, tree
+`d31bd7b5631db92d46764bfc6d71a6d5ab496cd9`, after complete application
+qualification on both platforms. This is a Draft/HOLD branch publication, not
+mainline or physical-owner acceptance. Original candidate-overlay qualification
+and fresh ordinary-checkout execution remain separately attributed.
 
 The [backend production record](../../research/rapier-backend-repair-001/PRODUCTION.md)
 describes repaired shape ownership, query views, capture and fixed-target CCD,
@@ -51,9 +54,13 @@ Its 128-row supplemental census also retains 16 exploratory clamps and four
 transverse CCD failures. The
 [native run](https://github.com/techrote/cybersand/actions/runs/46845567622)
 builds both extensions. Its separate MSVC core test process reproduced stack
-exhaustion, not a successful full suite; that failed binary/log remains available.
-The test-only heap-storage correction and signed batch-status propagation require
-their own fresh MSVC result. Exact artifact IDs and hashes are recorded in
+exhaustion; that failed binary/log remains available. A test-only heap-storage
+correction preserves assertions and the default stack limit. The fresh
+[native run](https://github.com/techrote/cybersand/actions/runs/46849176820) passes
+the Linux normal and ASan/UBSan suites. Its MSVC log completes all 192 tests with
+`CYBERSAND_MSVC_TEST_EXIT=0`, but the strict process owner still refuses a compiler
+service descendant after a 30-second natural-exit allowance. Test completion and
+that unresolved process-lifecycle gate are distinct. Exact artifact IDs and hashes are recorded in
 [runtime selection](../../tools/rapier_production/runtime-selection.json).
 
 ## Ownership and ordinary Workbench
@@ -157,8 +164,12 @@ The implementation now reuses the base step's refreshed velocity/sleep arrays,
 while still reading every authoritative transform and making detached copies.
 The unchanged 321-check publication fixture verifies active/sleeping bodies,
 contact-callback edits and immutable old observations before and after this change.
-Its performance effect requires fresh matched measurement; no observation or
-physical step is omitted.
+An independent [96-process comparison](../../tools/rapier_production/OWNED-PUBLICATION-ABBA.md)
+preserves all 12 sampled physical traces and detects four sleep/wake controls.
+Publication cost falls in all profiles, including 256 active bodies with one
+native worker from 289.25 to 150 microseconds. Whole-transaction ratios range
+0.821988–1.342856 on the externally contended local host; this is not a blanket
+throughput or equivalence claim. No observation or physical step is omitted.
 
 Retained #856 evidence remains 336 valid coupled processes, 84 paired checks and
 60,480 measured ticks, Windows median throughput ratio approximately 1.006 and
@@ -214,8 +225,20 @@ registry, hosted graphical checks, package-integrity controls and an independent
 fresh Windows extraction/launch. Its inner archive SHA-256 is
 `1ee174a368d8968071bd90a2d62001ad3d8ffe26b280fd30b01179dfe0a46d99`.
 This is a retained intermediate evaluator, not acceptance of later source changes.
-The principal PR identifies the final owner download and its separately qualified
-source. No hosted result substitutes for the requested physical Windows evaluation.
+
+The cumulative [42d application and evaluator run](https://github.com/techrote/cybersand/actions/runs/46849176866)
+at `42d238f01da84b87838061343f34aecb57c8c981` passes all 38 application
+rows on Linux and Windows, the four hosted graphical cases plus import on both
+platforms, and an independent Windows archive review. The latter re-extracts the
+owner ZIP in a path with spaces, exercises integrity refusals and both launchers,
+and closes the actual default graphical application. Its inner ZIP SHA-256 is
+`07583e8ff57d5c8387a7420d8c02de62be3b204cfacc9d9db455251aac1cb5f5`.
+These original full receipts authorize the four published desktop runtime
+identities. The [published-checkout gate](../../tools/rapier_production/qualify_published.py)
+additionally executes committed runtimes directly without overlays; its explicit
+four-case scope does not replace the complete application registry. The principal
+PR identifies the final owner download and its separately qualified source. No
+hosted result substitutes for the requested physical Windows evaluation.
 
 Owner evaluation covers ordinary Workbench progression/input, structural mutation,
 collision/CCD, sleep/wake, articulation, material coupling, bounded reconstruction,
