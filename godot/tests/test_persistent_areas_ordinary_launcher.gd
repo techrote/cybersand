@@ -12,6 +12,7 @@ var checks := 0
 var failures: Array[String] = []
 var output := ""
 var report: Dictionary = {}
+var initial_scale_size: Vector2i
 
 
 func _initialize() -> void:
@@ -54,7 +55,7 @@ func run() -> void:
 		or not check(not "--persistent-areas" in OS.get_cmdline_user_args(),"persistent-area route is not selected"):
 		await finish()
 		return
-	root.content_scale_size = Vector2i.ZERO
+	initial_scale_size = root.content_scale_size
 	root.size = Vector2i(1280,720)
 	if not check(change_scene_to_file("res://feature_launcher.tscn")==OK,"actual feature launcher scene opens"):
 		await finish()
@@ -66,6 +67,8 @@ func run() -> void:
 	host = current_scene
 	bench = host.shared_workbench
 	worker = host.simulation_worker
+	check(root.content_scale_size == Vector2i.ZERO and root.get_visible_rect().size == Vector2(root.size),
+		"actual launcher ordinary startup owns native-window reflow without a test override")
 	if not await until(installed,"ordinary Workbench receives actual native constructor and Main acknowledgement",120000):
 		await finish()
 		return
@@ -185,8 +188,13 @@ func finish() -> void:
 		var navigation := root.get_node_or_null("FeatureNavigation")
 		if check(navigation!=null,"ordinary feature navigation autoload is present"):
 			navigation.return_to_launcher()
+			check(current_scene==host and bench.workspace_layout.exit_dialog.visible,
+				"ordinary menu route requires deliberate launcher confirmation")
+			bench.workspace_layout.exit_dialog.get_ok_button().pressed.emit()
 			await until(func() -> bool: return current_scene!=null and current_scene.scene_file_path=="res://feature_launcher.tscn",
-				"ordinary immediate menu navigation remains functional",30000)
+				"ordinary confirmed menu navigation remains functional",30000)
+			check(root.content_scale_size == initial_scale_size,
+				"actual ordinary exit restores the launcher's original canvas scaling")
 	report.merge({"schema":1,"checks":checks,"failures":failures.size(),"errors":failures,
 		"graphical":DisplayServer.get_name()!="headless","process_id":OS.get_process_id(),
 		"godot":Engine.get_version_info(),"display":DisplayServer.get_name()},true)
