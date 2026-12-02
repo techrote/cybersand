@@ -1,0 +1,26 @@
+{
+  "scope": "pre-registered isolated fixture envelopes only, not production tolerances",
+  "steps": [
+    0,
+    1,
+    10,
+    120,
+    600
+  ],
+  "initial_position_px": 0.002,
+  "initial_speed_px_s": 0.002,
+  "initial_angle_rad": 0.002,
+  "initial_omega_rad_s": 0.002,
+  "initial_sleep_mismatches": 0,
+  "first_speed_delta_px_s": 150,
+  "first_omega_delta_rad_s": 15,
+  "first_acceleration_delta_px_s2": 9000,
+  "pin_error_px": 8,
+  "max_absolute_position_px": 10000,
+  "max_absolute_speed_px_s": 4000,
+  "max_absolute_omega_rad_s": 200,
+  "required_rows": 601,
+  "material_custody": "exact representative ledger",
+  "exact_definition": "all f64 observed motion/sleep projection bytes match; not backend state equality",
+  "semantic_definition": "all registered envelopes hold; contact/energy/long trajectory deltas descriptive; no production acceptance"
+}
