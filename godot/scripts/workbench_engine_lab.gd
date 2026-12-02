@@ -112,6 +112,13 @@ func mount(controller: Control,wb: Control) -> void:
 	_default_fps = Engine.max_fps
 	_default_vsync = DisplayServer.window_get_vsync_mode()
 	_default_rapier_hz = Engine.physics_ticks_per_second
+	var pacing: Dictionary = host.simulation_worker.engine_lab_pixel_pacing()
+	var saved: int = WorkerPreferences.read_saved(int(ProjectSettings.get_setting(WorkerPreferences.SETTING,0)))
+	# Range must be chosen before SpinBox.value is assigned: raising the limit
+	# afterward cannot recover a value the control has already clipped.
+	var advanced_initial: bool = saved > 16 or _default_fps > 240 or _default_rapier_hz > 240 \
+		or host.render_snapshot_hz > 240 or int(pacing.target_hz) > 240
+	var rate_limit: int = 1000 if advanced_initial else 240
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -134,7 +141,7 @@ func mount(controller: Control,wb: Control) -> void:
 	scroll.add_child(controls)
 
 	_section(controls,"DISPLAY / RENDER")
-	_spin(controls,"fps","Frame-rate cap (0 = uncapped)",0,240,Engine.max_fps,
+	_spin(controls,"fps","Frame-rate cap (0 = uncapped)",0,rate_limit,Engine.max_fps,
 		func(value: int) -> void: Engine.max_fps = value)
 	var sync_row: HBoxContainer = _row(controls)
 	var sync_label := _label(sync_row,"VSync mode")
@@ -175,7 +182,7 @@ func mount(controller: Control,wb: Control) -> void:
 	_widgets["publication"] = publication
 	_publication_status = _note(controls,"")
 	_spin(controls,"render","Material snapshot publication target (Hz)",
-		1,240,host.render_snapshot_hz,
+		1,rate_limit,host.render_snapshot_hz,
 		func(value: int) -> void: host.engine_lab_set_render_hz(value))
 	_spin(controls,"ack","Render ACK delay (frame callbacks; 0 = immediate)",
 		0,4,host.engine_lab_ack_delay_frames,
@@ -184,32 +191,29 @@ func mount(controller: Control,wb: Control) -> void:
 
 	_section(controls,"PIXEL / RAPIER CLOCKS")
 	_spin(controls,"pixel","Native Pixel target tick cadence (Hz)",
-		1,240,60,func(value: int) -> void:
+		1,rate_limit,int(pacing.target_hz),func(value: int) -> void:
 			host.simulation_worker.set_engine_lab_pixel_pacing(
 				value,(_widgets["sample_wake"] as CheckButton).button_pressed))
 	_spin(controls,"rapier","Rapier callback cadence (Hz)",
-		1,240,Engine.physics_ticks_per_second,
+		1,rate_limit,Engine.physics_ticks_per_second,
 		func(value: int) -> void: host.engine_lab_set_rapier_hz(value))
 	_note(controls,"Each simulation/flight step retains fixed 1/60 seconds. Non-60 cadence changes wall-clock simulation speed.")
 	_check(controls,"wait_sample","Rapier waits for native sample completion (default)",
 		host.engine_lab_wait_native_sample,func(value: bool) -> void: host.engine_lab_wait_native_sample = value)
 	_check(controls,"sample_wake","Native worker wakes early on a new Rapier sample (default)",
-		bool(host.simulation_worker.engine_lab_pixel_pacing().sample_wake),func(value: bool) -> void:
+		bool(pacing.sample_wake),func(value: bool) -> void:
 			host.simulation_worker.set_engine_lab_pixel_pacing(
 				int((_widgets["pixel"] as SpinBox).value),value))
 	_note(controls,"Uncheck both for independent clocks. Stale responses and uninstalled terrain remain refused; asynchronous material contact needs separate qualification.")
 
 	_section(controls,"NATIVE WORKER TOPOLOGY (NEXT WORKBENCH SESSION)")
-	var saved: int = WorkerPreferences.read_saved(int(ProjectSettings.get_setting(WorkerPreferences.SETTING,0)))
-	var saved_advanced: bool = saved > 16
 	_spin(controls,"workers","Native worker count (0 = automatic)",
-		0,32 if saved_advanced else 16,saved,func(_value: int) -> void: pass)
+		0,32 if advanced_initial else 16,saved,func(_value: int) -> void: pass)
 	_button(controls,"Save worker request for next Workbench session",_save_workers)
 
 	_section(controls,"OVERRIDES / QUICK PRESETS")
 	_check(controls,"advanced","Advanced override — unlock up to 1000 Hz and 32 workers",
-		saved_advanced,_set_advanced_limits)
-	if saved_advanced: _set_advanced_limits(true)
+		advanced_initial,_set_advanced_limits)
 	var actions: HBoxContainer = _row(controls)
 	_button(actions,"Restore baseline",reset_baseline)
 	_button(actions,"Uncouple Pixel + Rapier",func() -> void:
@@ -274,6 +278,11 @@ func _save_workers() -> void:
 	_status.text = "Native workers saved. Return to the launcher and open a new Workbench to apply; the current worker is unchanged."
 
 func reset_baseline() -> void:
+	# Restore may follow an explicit return to the ordinary range. Keep the
+	# displayed rates consistent with the captured session baseline.
+	if _default_fps > 240 or _default_rapier_hz > 240:
+		_set_toggle("advanced",true)
+		_set_advanced_limits(true)
 	_set_spin("fps",_default_fps)
 	_set_spin("render",60)
 	_set_spin("pixel",60)

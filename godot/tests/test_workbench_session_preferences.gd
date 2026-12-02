@@ -20,6 +20,14 @@ class LabHost extends Control:
 	var engine_lab_wait_native_sample := true
 	func material_publication_status() -> Dictionary:
 		return {"requested_mode":"auto", "backend":"full", "submitted_bytes":0, "fallback_reason":""}
+	func engine_lab_set_render_hz(value: int) -> void:
+		render_snapshot_hz = value
+	func engine_lab_set_rapier_hz(value: int) -> void:
+		Engine.physics_ticks_per_second = value
+	func engine_lab_set_ack_delay(value: int) -> void:
+		engine_lab_ack_delay_frames = value
+	func set_material_publication_mode(_mode: String) -> bool:
+		return true
 
 var assertions := 0
 var failures: Array[String] = []
@@ -101,6 +109,49 @@ func _invalid_profiles() -> void:
 		await _mount_lab(2)
 		await _open_launcher(2)
 
+func _advanced_rate_controls() -> void:
+	var fps_before := Engine.max_fps
+	var physics_before := Engine.physics_ticks_per_second
+	Engine.max_fps = 600
+	Engine.physics_ticks_per_second = 300
+	check(Preferences.save_request(4).get("ok",false), "ordinary worker request prepared for advanced-rate test")
+	var controller := LabHost.new()
+	controller.render_snapshot_hz = 480
+	controller.simulation_worker.set_engine_lab_pixel_pacing(360, false)
+	root.add_child(controller)
+	var lab := EngineLab.new()
+	controller.add_child(lab)
+	lab.mount(controller, controller)
+	check(lab._widgets["advanced"].button_pressed,
+		"existing advanced session rates enable their display range")
+	for pair: Array in [["fps",600],["rapier",300],["render",480],["pixel",360]]:
+		check(int(lab._widgets[pair[0]].value) == int(pair[1]),
+			"opening the Lab displays actual " + str(pair[0]) + " without clipping")
+	check(not lab._widgets["sample_wake"].button_pressed,
+		"opening the Lab reflects the existing worker wake setting")
+	check(Engine.max_fps == 600 and Engine.physics_ticks_per_second == 300 \
+		and controller.render_snapshot_hz == 480 \
+		and int(controller.simulation_worker.engine_lab_pixel_pacing().target_hz) == 360,
+		"mounting the controls does not mutate live session rates")
+	lab._widgets["advanced"].button_pressed = false
+	check(Engine.max_fps == 240 and Engine.physics_ticks_per_second == 240,
+		"explicit ordinary range applies supported ordinary rates")
+	lab.reset_baseline()
+	check(lab._widgets["advanced"].button_pressed,
+		"restoring an advanced entry baseline restores its display range")
+	check(int(lab._widgets["fps"].value) == Engine.max_fps and Engine.max_fps == 600,
+		"restored FPS control agrees with the actual entry baseline")
+	check(int(lab._widgets["rapier"].value) == Engine.physics_ticks_per_second \
+		and Engine.physics_ticks_per_second == 300,
+		"restored physics control agrees with the actual entry baseline")
+	check(Preferences.read_saved(-1) == 4,
+		"restoring the session baseline preserves the saved worker request")
+	controller.queue_free()
+	await process_frame
+	await process_frame
+	Engine.max_fps = fps_before
+	Engine.physics_ticks_per_second = physics_before
+
 func _run() -> void:
 	var phase := OS.get_environment("WB_SESSION_PREFERENCES_PHASE")
 	var previous: Variant = ProjectSettings.get_setting(Preferences.SETTING, null)
@@ -115,7 +166,9 @@ func _run() -> void:
 		await _open_launcher(32)
 	elif phase in ["", "write"]:
 		await _write_and_check()
-		if phase.is_empty(): await _invalid_profiles()
+		if phase.is_empty():
+			await _invalid_profiles()
+			await _advanced_rate_controls()
 	else:
 		check(false, "unknown fixture phase")
 	var saved_at_end := Preferences.read_saved(-1)
