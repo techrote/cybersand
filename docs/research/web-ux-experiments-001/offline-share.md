@@ -27,6 +27,7 @@ ownership, the ordinary launcher or accepted main.
 | Observed service-worker control notice | PROMOTE contract | A live controller makes cache identity unknown. The panel never clears storage or unregisters workers. |
 | Generic PWA export toggle or cache-first fallback | REJECT | It supplies no qualified whole-version admission or invalidation contract for this application. |
 | Immutable, fully verified PWA installation | LAB proposal only | No installer, manifest, service worker or offline browser cache is shipped by this experiment. |
+| Context-routing gate for native offline qualification | REJECT gate; LAB counterexample retained | Chromium can omit a followed redirect from automation events and falsely attribute the final response to the permitted origin. No application or offline claim is based on this apparatus. |
 
 These are selective-adoption recommendations, not mainline promotions or
 owner-device acceptance.
@@ -674,3 +675,141 @@ isolation/no-store headers and process identity. Its result explicitly excludes
 browser launch/execution. That actual Windows helper and new complete evaluator
 bytes remain pending the forthcoming hosted campaign; local Python passes and
 unchanged transport text do not supply Windows acceptance.
+
+### Rejected request-policy gate: observed redirect counterexample
+
+The 2026-12-02 follow-on tested a qualification-only context route that allowed
+the exact local preview origin and denied other HTTP origins. It used fresh
+contexts with explicit `serviceWorkers: 'block'`, original streamed responses,
+bounded observations and no third-party target. All browser negative controls
+used a second owned loopback server. The direct page/module/dedicated-worker/
+blob-worker denial controls prevented those four requests from reaching that
+server. Shared workers and other protocols were outside the experiment.
+
+This is **rejected as a native self-contained/offline qualification gate**.
+Playwright documents that a [route handles only the initial URL of a redirected
+request](https://playwright.dev/docs/api/class-page#page-route), that
+[page routes take precedence and routing disables the HTTP cache](https://playwright.dev/docs/api/class-browsercontext#browser-context-route),
+and that service-worker interception has separate limitations. The proposed
+gate therefore attempted to refuse observed redirects or bypasses. A final
+Chromium control demonstrated that those observations themselves can be absent.
+
+The retained failing loopback trace is explicit: the browser's `fetch` returned
+`redirected: true`, a secondary-origin URL, status 200 and the secondary server's
+body; the secondary server also recorded the request. Playwright instead emitted
+one request for the original permitted `/redirect` URL and a status-200 response
+under that same original URL with the secondary response headers. It emitted no
+302 response, redirected-from/to chain or secondary request. The counters showed
+three routed, observed and completed requests and zero redirects, bypasses or
+nonallowed responses, so the proposed gate would falsely accept that session.
+Pinned Playwright 1.56.1 also derives its response URL from its request record;
+comparing those two reported URLs would not independently repair this case.
+
+| Retained control | Exact outcome and evidence scope |
+|---|---|
+| `local-network-chromium-03/report.json` | 17 checks passed, redirect refusal failed; Chromium 141.0.7390.37, original final harness. Report SHA-256 `a15ec52b7fba8796a27556be02182bc814d82c525aa75a0d803350b16f190a10`. |
+| `local-network-firefox-02/report.json` | 21/21 on Firefox 142.0.1 with the same final harness; does not override Chromium's counterexample. Report SHA-256 `3f820177bf2cc7e38e2c777c1db821f0e3025d820ab0ac22b12a823afad82c3b`. |
+| `local-network-redirect-diagnostic/case-03/report.json` | Third of three bounded trace runs reproduced the missing redirect chain; first two observed it. These are diagnosis, not a retry-based acceptance. Report SHA-256 `515bdc8f5bceb4a48389f350a0f80e49c710b1ef22ff9257929987b75a1792d1`. |
+
+Paths above are relative to `../qualification/2026-12-02/`. The failed original,
+all three traces and their exact synthetic source remain retained. The original
+helper SHA-256 is `801e457063735eca8a24071b32171316a0dfedda134ca39513795878a928c947`;
+the final browser harness is
+`911b55b0546695814bd0961495dea803dd6e1f44c1ae81f2a995ac007021da92`.
+The helper and both tests were preserved under
+`local-network-rejected-apparatus/` with a hash receipt, then removed from the
+untracked application-tools candidates. No native dispatcher or workflow uses
+the misleading `assertQualified` gate. There is no proxy redesign, replacement
+cache, PWA installation or claim of physical disconnection.
+
+An earlier apparatus correction is also retained: Playwright's blocked
+service-worker registration resolves as an undefined no-op in this pinned
+version instead of necessarily rejecting. The corrected control observed no
+registration, controller, context worker or service-worker-script request.
+That clarification does not repair the later redirect observation failure.
+
+### First continuation evaluator: exact `d698dc5d` delivery
+
+Hosted run [46798541098](https://github.com/techrote/cybersand/actions/runs/46798541098)
+built both profiles from clean source
+`d698dc5d9aca994ac19d88101938ae708d97c9f3`, tree
+`f6ba692b982be250424e24f0b30d4ba54e22ac5b`. The original artifact ZIPs were
+downloaded, checked against their API SHA-256 digests and CRCs, and retained
+before extraction. The existing delivery verifier independently checked each
+nested evaluator ZIP, all 41 sealed payload files, the application/native source
+join and the 1,585-entry application inventory. `SHA256SUMS` is the 42nd served
+file. The rejected request-policy apparatus is absent from these evaluators.
+
+| Exact item | Compatibility | Threaded |
+|---|---|---|
+| Package artifact ID | `15565457360` | `15564857469` |
+| Original artifact ZIP SHA-256 | `97c3a8acf4b63679091c9a16b121c5a6f504083ccab597ac6e9f21b7014f94c1` | `0c44ad5d6a53ceb77501d57a4b197010eaef030eaeca303fb922e58ac0ede3e5` |
+| Nested evaluator ZIP SHA-256 | `5899be4994ab28bb4cdd480f118387964b109914e67948c3f8744cee9445f66d` | `cfde3935eb74110283cd8a7311a7c61f843429ec569ebeb6adc60c4800272937` |
+| Native module SHA-256 | `8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375` | `f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4` |
+| Application PCK SHA-256 | `0b66f99ff1eac799aeba2a716483329c79188c8d2b843f2927211cfec4bb0c05` | `6a75b78e33efc10f91248b7079e6f8e1b21f971b3ba47d60c994ba5704e5429f` |
+| Application inventory SHA-256 | `6b8df28a7e9312f21e1f92d3dcee195ced0b2e4970601ade0b8001c98befec25` | `07d9de4c5a0b5c4b420253cf481e6df43d81b79889a973a510758f3726ca4e3c` |
+
+Fresh actual HTTP audits at 03:04 UTC on 2026-12-02 passed **46/46** for the
+compatibility evaluator served without isolation headers and **47/47** for the
+threaded evaluator with required isolation. Both used the extracted bundled
+Python preview with its explicit `--ux-lab` option, one selected loopback port,
+and a ready receipt retaining that origin with only `?web_ux=1` added. All 42
+files were compared with their exact local bytes and applicable MIME/framing/
+cache contracts; missing-file refusal remained in the audit. Every payload file
+hash remained unchanged after the checks, and only the two owned preview
+processes were stopped. This is HTTP delivery evidence, not Godot execution,
+external-host cache qualification or physical network-disconnection evidence.
+
+The original HTTP report SHA-256 values are
+`58dc690fcd1af9a956d235836d95dfa27398dc04602296869e3f5178b6ff5c1d`
+(compatibility) and
+`440cd7b742b6cd189ed20b99b6c1faf97744b6695548a7d4ec432034c5dffef6`
+(threaded). Full commands, ready receipts, logs, original seals, package
+verification and compact joins reside under
+`../continuation-20261202/hosted/46798541098/`, including
+`live-http/{compat,threaded}/` and `c-lane-summary.json`.
+
+The hosted ordinary Windows preview controls passed **26/26** for each profile,
+including the explicit UX launch URL/HTML/isolation check. The separate actual
+standard-user checks are **failed**: each retained 20 successful checks,
+including non-administrator/non-elevated process-token proof, complete PCK/WASM
+stream hashes, all seven UX asset MIME/bytes, HEAD, method/Host refusal and idle
+connection behavior, then encountered Windows reset 10054 at the original
+oversized-header refusal. The failure occurred before the additive UX launch
+check and before actual Firefox application execution; it is not reclassified
+as a successful refusal. Original application artifacts `15566125685` and
+`15565344107` retain both ordinary and standard-user reports, with exact package
+identity joins. Any later transport correction requires fresh hosted evidence.
+
+### Narrow Windows refusal correction, awaiting new hosted bytes
+
+The failing header-read/close path originated in the owner's standard-user
+TCP preview; its embedded C# was unchanged in `d698dc5d`. After reading the
+16,384-byte admission limit, it emitted HTTP 431 and immediately disposed the
+connection while the controlled request still had unread tail bytes. The
+observed reset is consistent with an abortive close losing the response.
+[Microsoft's documented shutdown sequence](https://learn.microsoft.com/en-us/windows/win32/api/winsock2/nf-winsock2-shutdown)
+uses Send shutdown and receiving until EOF before close. This is a diagnosis
+from retained behavior and source; the original run did not record a packet
+capture that establishes the kernel's exact close timing.
+
+The bounded correction changes only that 431 path. It keeps the original header
+limit and concurrency cap, emits the original refusal, shuts down sending,
+then discards at most another 16,384 bytes for at most one second before the
+existing disposal. Those discarded bytes are never parsed or admitted. Normal
+file transport, account requirements, bind origin/port and all identity gates
+remain unchanged. The original control now requires the complete exact 431 body
+and matching Content-Length, followed by a successful ordinary file request.
+A reset alone or an incomplete response cannot satisfy the refusal gate; no
+retry is added. The original wire helper may finish reading after a reset, but
+the new assertion still requires the complete exact response body and length.
+
+Python syntax, whitespace checks and the **24/24** local packaging/delivery
+suite pass. Receipt and original log are retained under
+`../qualification/2026-12-02/windows-header-refusal-correction-01/`.
+The corrected CRLF PowerShell SHA-256 is
+`ecdb73ece38975efcfa855409fae4640befcd398c3e2bccc273699656a0ef0f2`;
+the strengthened Python helper SHA-256 is
+`a68962d41f0cf498dbddefd8275f6f4c8f5505a559f737beda6e8bf21b92e11f`.
+No local C# compiler or Windows PowerShell runtime was available. The transport
+correction therefore remains pending fresh actual hosted Windows execution.
