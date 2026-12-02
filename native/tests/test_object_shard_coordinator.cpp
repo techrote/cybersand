@@ -677,6 +677,150 @@ void acid_wood_ownership_continuity() {
     }
 }
 
+// The exact retained lower-neck coordinates missed their first native lanes.
+// Sleeping is an optimization, not permission to lose a pending reaction.
+void acid_grounded_missed_lane_retains_native_deadline() {
+    for (bool phased:{false,true}) {
+        WorldConfig wc;
+        wc.backend=phased ? SimulationBackend::PhasedInPlace : SimulationBackend::SerialInPlace;
+        wc.worker_threads=phased ? 4U : 1U;wc.parallel_job_threshold=1;
+        wc.maximum_chunk_count=128;wc.wave_flow.enabled=phased;wc.wave_flow.substeps=2;
+        World w(wc);const RectI64 region{0,0,512,512};
+        w.reserve_region(region);w.reserve_temperature_region(region);w.set_simulation_region(region);
+        for (int y=443;y<464;++y) for (int x=249;x<256;++x) w.set(x,y,Material::Wall);
+        w.set(251,442,Material::Wall);w.set(249,442,Material::Wood);
+        for (int x=232;x<250;++x) w.set(x,441,Material::Wood);
+        (void)w.tick();w.set(250,442,Material::Acid);
+        std::uint64_t first=0;
+        for (unsigned i=0;i<160;++i) {
+            (void)w.tick();
+            if (!first && w.stored_material(249,442)!=Material::Wood) first=w.completed_tick_index();
+        }
+        CHECK(first==42);
+        CHECK(w.completed_tick_index()==161);
+        CHECK(w.quantity_ledger().material_cells[static_cast<unsigned>(Material::Wood)]==17);
+        // The surviving source can flow beyond the simulation viewport.
+        CHECK(w.quantity_ledger().material_cells[static_cast<unsigned>(Material::Acid)]==1);
+        unsigned acid_cells=0,acid_strength=0;
+        for (int y=-128;y<640;++y) for (int x=-128;x<640;++x)
+            if (w.stored_material(x,y)==Material::Acid) {++acid_cells;acid_strength+=w.stored_state_a(x,y);}
+        CHECK(acid_cells==1&&acid_strength==207);
+        CHECK(w.quantity_ledger().material_cells[static_cast<unsigned>(Material::Wall)]==148);
+        std::printf("ACID_GROUNDED_DEADLINE backend=%s first_neck_loss=%llu ticks=%llu\n",phased?"phased-wave":"serial",
+            static_cast<unsigned long long>(first),static_cast<unsigned long long>(w.completed_tick_index()));
+    }
+}
+
+void acid_attached_owner_cuts_and_fragment_handoff() {
+    namespace chemistry=material_lifecycle;
+    WorldConfig wc;wc.chunk_size=32;wc.activity_block_size=16;wc.scheduling_core_size=32;
+    wc.backend=SimulationBackend::PhasedInPlace;wc.worker_threads=4;wc.parallel_job_threshold=1;
+    wc.maximum_chunk_count=128;wc.wave_flow.enabled=true;wc.wave_flow.substeps=2;
+    World world(wc);const RectI64 domain{0,0,128,96};
+    world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+    world.set_simulation_region(domain);world.configure_transient_obstacles(domain,true);(void)world.tick();
+    Coordinator c(world,small_config());
+    const Payload wood{Material::Wood,71,0,200},wall{Material::Wall,0,0,200};
+    const auto put=[&](int x,int y,Payload payload){return c.edit(x,y,payload).outcome==Outcome::Accepted;};
+    for (int x=30;x<=32;++x) CHECK(put(x,31,wood));
+    const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+    if (prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
+    auto moving=next_poses(c);moving[0].x+=2;moving[0].vx=2;moving[0].sleeping=false;
+    CHECK(c.accept_motion(moving).outcome==Outcome::Accepted);
+    CHECK(world.transient_obstacle_at(33,31)>=Coordinator::kFirstMutableBodyId);
+    // Source below the centre bridge: no lateral, down or diagonal escape.
+    CHECK(put(32,32,wall));CHECK(put(34,32,wall));
+    for (int x=32;x<=34;++x) CHECK(put(x,33,wall));
+    const auto step=[&](bool sleeping) {
+        auto p=next_poses(c);for(auto& b:p)b.sleeping=sleeping;
+        if(c.accept_motion(p).outcome!=Outcome::Accepted) return false;
+        if(c.begin_owner_world_tick().outcome!=Outcome::Accepted) return false;
+        (void)world.tick();
+        return c.after_owner_world_tick().outcome==Outcome::Accepted;
+    };
+    const auto select=[&](int sx,int sy,int dx,int dy) {
+        auto t=world.completed_tick_index()+1;const auto end=t+512;
+        for(;t<end;++t) {
+            const auto off=chemistry::kNeighbours[chemistry::random(t,sx,sy,40)%8];
+            if(chemistry::lane_due(t,sx,sy,2,191)&&off.x==dx&&off.y==dy)break;
+        }
+        return t<end?t:0;
+    };
+    const auto reach=[&](std::uint64_t t,bool sleeping) {
+        if(!t)return false;
+        while(world.completed_tick_index()+1<t)if(!step(sleeping))return false;
+        return true;
+    };
+    const auto acid_index=static_cast<unsigned>(Material::Acid),wood_index=static_cast<unsigned>(Material::Wood);
+    const auto authored_wood=c.accounting().authored_destroyed[wood_index];
+    // Deliberate source ABA at the exclusive owner boundary. The completed
+    // tick actually offered the exact sample, but the source identity changed.
+    auto t=select(33,32,0,-1);CHECK(reach(t,false));
+    CHECK(put(33,32,{Material::Acid,24,0,200}));
+    auto p=next_poses(c);CHECK(c.accept_motion(p).outcome==Outcome::Accepted);
+    CHECK(c.begin_owner_world_tick().outcome==Outcome::Accepted);(void)world.tick();
+    CHECK(world.set_cell_state(33,32,Material::Acid,48,0));
+    CHECK(world.set_cell_state(33,32,Material::Acid,24,0));
+    CHECK(c.after_owner_world_tick().outcome==Outcome::Accepted);
+    CHECK(owned_population(c,Material::Wood)==3&&c.inspect_world(33,32).state_a==24);
+    CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
+    check_population_balance(c);
+    // Fresh deterministic opportunity: consume exactly one source and bridge.
+    // The missed-lane deadline allows the real native tick to cut earlier than
+    // our next selected centre sample if it instead samples a side cell, so
+    // explicitly remove the stale source and author a fresh one at the lane.
+    CHECK(put(33,32,empty()));t=select(33,32,0,-1);CHECK(reach(t,true));
+    CHECK(put(33,32,{Material::Acid,24,0,200}));CHECK(step(true));
+    CHECK(world.completed_tick_index()==t);
+    CHECK(owned_population(c,Material::Wood)==2&&owned_population(c,Material::Acid)==0);
+    CHECK(c.accounting().destroyed[wood_index]==1&&c.accounting().destroyed[acid_index]==1);
+    auto* parent=c.registry().find(prepared.shard);
+    CHECK(parent&&parent->geometry().islands==2&&parent->counts().structural==2);
+    CHECK(c.paused());install_geometry(c);CHECK(!c.paused());check_population_balance(c);
+    // Existing staged fragment ownership protocol, no authored structural cut.
+    const auto child_receipt=c.prepare_next();CHECK(child_receipt.outcome==Outcome::Accepted);
+    if(child_receipt.outcome!=Outcome::Accepted)return;
+    CHECK(c.snapshot(false).promotion.source_parent==prepared.shard);
+    CHECK(c.acknowledge(ack_for(c,AckKind::PhysicsReserved)).outcome==Outcome::Accepted);
+    CHECK(c.acknowledge(ack_for(c,AckKind::TerrainInstalled)).outcome==Outcome::Accepted);
+    install_geometry(c);
+    CHECK(c.acknowledge(ack_for(c,AckKind::BodyActivated)).outcome==Outcome::Accepted);
+    CHECK(c.m4_owner_readback().active_count==2);
+    CHECK(owned_population(c,Material::Wood)==2&&c.accounting().authored_destroyed[wood_index]==authored_wood);
+    check_population_balance(c);
+    // Repeated independent chemistry after ownership/generation handoff.
+    // Real Wall pockets protect the Acid from transport, not the target.
+    for (int x:{32,34}) {
+        CHECK(put(x-1,30,wall));CHECK(put(x+1,30,wall));
+        CHECK(put(x-1,31,wall));CHECK(put(x+1,31,wall));
+        CHECK(put(x,29,wall));
+        const auto before=owned_population(c,Material::Wood);
+        t=select(x,30,0,1);CHECK(reach(t,true));
+        CHECK(put(x,30,{Material::Acid,24,0,200}));CHECK(step(true));
+        CHECK(owned_population(c,Material::Wood)==before-1&&owned_population(c,Material::Acid)==0);
+        install_geometry(c);CHECK(!c.paused());check_population_balance(c);
+    }
+    CHECK(owned_population(c,Material::Wood)==0&&c.accounting().destroyed[wood_index]==3);
+    CHECK(c.accounting().destroyed[acid_index]==3&&c.accounting().authored_destroyed[wood_index]==authored_wood);
+    const auto final_tick=world.completed_tick_index();CHECK(step(true));CHECK(world.completed_tick_index()==final_tick+1);
+    check_population_balance(c);
+    std::printf("ACID_ATTACHED_FRAGMENT cuts=3 actual_fragments=%llu stale_source_aba_refused=true final_tick=%llu\n",
+        static_cast<unsigned long long>(c.metrics().fragments),static_cast<unsigned long long>(world.completed_tick_index()));
+}
+
+void acid_opportunity_slots_are_one_shot_and_generation_fenced() {
+    MutationJournal journal(0,0,2,2);
+    journal.begin_acid_tick(7,Coordinator::kFirstMutableBodyId);
+    CHECK(!journal.acid_mask_candidate(1,7));
+    CHECK(journal.acid_mask_candidate(Coordinator::kFirstMutableBodyId,7));
+    journal.stage_acid(0,0,6,3);CHECK(journal.take_acid(0,0,7)==0);
+    journal.stage_acid(0,0,7,3);CHECK(journal.take_acid(0,0,7)==4);CHECK(journal.take_acid(0,0,7)==0);
+    journal.stage_acid(0,0,7,5);journal.invalidate_acid(0,0);CHECK(journal.take_acid(0,0,7)==0);
+    journal.stage_acid(1,1,7,2);journal.invalidate_all();CHECK(journal.take_acid(1,1,7)==0);
+    journal.begin_acid_tick(8,Coordinator::kFirstMutableBodyId);CHECK(journal.take_acid(1,1,8)==0);
+    journal.stage_acid(0,0,8,8);CHECK(journal.take_acid(0,0,8)==0);
+}
+
 void burning_world_capture_continues_while_sleeping_and_moving() {
     namespace chemistry = material_lifecycle;
     Coordinator coordinator(small_config());
@@ -3419,6 +3563,9 @@ void m4_matched_native_batch_performance() {
 
 int main() {
     acid_wood_ownership_continuity();
+    acid_grounded_missed_lane_retains_native_deadline();
+    acid_attached_owner_cuts_and_fragment_handoff();
+    acid_opportunity_slots_are_one_shot_and_generation_fenced();
     m4_matched_native_batch_performance();
     m4_mainline_wave_pool_and_structural_edits_share_one_owner();
     m4_batch_world_generation_preflight_is_nonwrapping();
