@@ -201,6 +201,118 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
   await capture('05-persistent-checkpoint-continued');
   await menu('backup-continued-copy-released');
 
+  if (uxEnabled) {
+    // Keep the entire original chooser route above. Only the byte transport is
+    // supplied by the explicit inbox; original validators and owners adopt.
+    const inbox=report.persistent_backup_staged_inbox={
+      schema:'cybersand-browser-staged-native-checkpoint-v1',status:'running',
+      scope:'Ordinary staging and original checkpoint importer: refusal, real confirmation cancellation and an independent native copy. No validator or storage call is substituted.',
+      original_archive:{file:'persistent-evolved.cyspbackup',bytes:bytes.length,sha256},
+      corrupted_archive:{file:'persistent-invalid-checksum.cyspbackup',bytes:tampered.length,
+        sha256:createHash('sha256').update(tampered).digest('hex')},
+      confirmations:[],corrupt_refusal:null,cancellation:null,imported_copy:null};
+    const ui=()=>({timeout:Math.min(deadline(),30000)});
+    const files=()=>page.evaluate(()=>window.CyberSandUXFiles.snapshot());
+    const stage=async path=>{
+      if(!await page.locator('#cybersand-ux-panel').isVisible())
+        await page.locator('#cybersand-ux-open').click(ui());
+      await page.locator('#cybersand-ux-tab-files').click(ui());
+      const choosing=page.waitForEvent('filechooser',ui());
+      await page.locator('[data-file-choose]').click(ui());
+      await (await choosing).setFiles(path);
+      await page.waitForFunction(()=>window.CyberSandUXFiles.snapshot().staged,null,limit(30000));
+    };
+    const openStaged=async label=>{
+      await page.locator('#cybersand-ux-focus').click(ui());
+      await clickControl(/^Open persistent checkpoint/);
+      await page.locator('[data-file-confirm]').waitFor({state:'visible',...ui()});
+      await page.waitForFunction(()=>window.CyberSandUXFiles.snapshot().transfer.phase==='confirming',null,limit(30000));
+      const application=await snapshot(label+'-confirmation'),observed=await files();
+      const receipt={label,request_id:observed.transfer.request_id,transfer:observed.transfer,
+        staged_bytes:observed.staged_bytes,process_frames:application.process_frames};
+      inbox.confirmations.push(receipt);
+      check(label+'-requires-confirmation-before-native-adoption',
+        observed.staged&&observed.staged_bytes===bytes.length&&observed.import_pending&&
+        observed.transfer.pending&&observed.transfer.source==='staged'&&
+        await page.locator('[data-file-confirm]').isEnabled()&&
+        (await page.locator('.cyux-file-confirm-types').textContent()).includes('.cyspbackup')&&
+        application.scene.endsWith('feature_launcher.tscn')&&!application.persistent_areas&&!application.native,
+        receipt);
+      return receipt;
+    };
+    const confirm=async (offered,label)=>{
+      await page.locator('[data-file-confirm]').click(ui());
+      await page.waitForFunction(id=>{
+        const state=window.CyberSandUXFiles.snapshot();
+        return state.transfer.request_id===id&&state.transfer.phase==='delivered'&&
+          !state.transfer.pending&&!state.import_pending&&!state.staged;
+      },offered.request_id,limit(30000));
+      const transfer=(await files()).transfer;
+      check(label+'-delivery-does-not-claim-native-validation',
+        transfer.source==='staged'&&transfer.bytes===bytes.length&&
+        !('validated' in transfer)&&!('saved' in transfer),{transfer});
+      return transfer;
+    };
+
+    setPhase('portable-checkpoint-staged-corrupt-refusal');
+    await stage(tamperedPath);
+    const corruptOffer=await openStaged('staged-checkpoint-corrupt');
+    const corruptTransfer=await confirm(corruptOffer,'staged-checkpoint-corrupt');
+    await page.waitForFunction(frame=>window.cybersand?.process_frames>frame&&
+      window.cybersand.controls?.some(item=>/Checkpoint refused:.*checksum/i.test(item.text)),
+    corruptOffer.process_frames,limit());
+    const stagedRefused=await snapshot('staged-checkpoint-original-checksum-refusal');
+    inbox.corrupt_refusal={transfer:corruptTransfer,
+      messages:stagedRefused.controls.filter(item=>/Checkpoint refused:/.test(item.text)).map(item=>item.text)};
+    check('staged-corrupt-checkpoint-refused-before-native-adoption',
+      stagedRefused.scene.endsWith('feature_launcher.tscn')&&!stagedRefused.persistent_areas&&!stagedRefused.native,
+      inbox.corrupt_refusal);
+    await capture('07-staged-checkpoint-original-refusal');
+
+    setPhase('portable-checkpoint-staged-confirmation-cancel');
+    await stage(archivePath);
+    const cancelledOffer=await openStaged('staged-checkpoint-cancel');
+    await page.locator('[data-file-cancel]').click(ui());
+    await page.waitForFunction(({id,frame})=>{
+      const files=window.CyberSandUXFiles.snapshot(),state=window.cybersand;
+      return files.transfer.request_id===id&&files.transfer.phase==='cancelled'&&
+        !files.transfer.pending&&!files.import_pending&&state?.process_frames>frame&&
+        state.controls?.some(item=>/Checkpoint refused: File selection cancelled\./.test(item.text));
+    },{id:cancelledOffer.request_id,frame:cancelledOffer.process_frames},limit(30000));
+    const cancelledState=await snapshot('staged-checkpoint-cancelled-before-reading'),cancelledFiles=await files();
+    const retainedArchive=readFileSync(archivePath);
+    inbox.cancellation={request_id:cancelledOffer.request_id,transfer:cancelledFiles.transfer,
+      staged:cancelledFiles.staged,staged_bytes:cancelledFiles.staged_bytes,
+      original_archive_sha256:createHash('sha256').update(retainedArchive).digest('hex')};
+    check('staged-checkpoint-cancel-retains-file-and-launcher-owner',
+      cancelledFiles.staged&&cancelledFiles.staged_bytes===bytes.length&&
+      cancelledState.scene.endsWith('feature_launcher.tscn')&&!cancelledState.persistent_areas&&!cancelledState.native&&
+      cancelledState.controls.some(item=>/^Open persistent checkpoint/.test(item.text)&&!item.disabled),
+      inbox.cancellation);
+    check('staged-checkpoint-cancel-preserves-original-download-bytes',
+      inbox.cancellation.original_archive_sha256===sha256&&retainedArchive.length===bytes.length,
+      {archive:inbox.original_archive,retained_sha256:inbox.cancellation.original_archive_sha256});
+
+    setPhase('portable-checkpoint-staged-independent-import');
+    // Reuse Cancel's retained file through a fresh ordinary importer request.
+    const validOffer=await openStaged('staged-checkpoint-original-retry');
+    check('staged-checkpoint-retry-has-a-new-original-import-owner',
+      validOffer.request_id>cancelledOffer.request_id,
+      {cancelled_request:cancelledOffer.request_id,retry_request:validOffer.request_id});
+    const validTransfer=await confirm(validOffer,'staged-checkpoint-original-retry');
+    const stagedCopy=await ready('staged-checkpoint-independent-copy-opened');
+    const stagedProfile=stagedCopy.persistent_areas.profile,stagedRecords=records(stagedCopy);
+    check('staged-checkpoint-import-creates-another-independent-profile',
+      stagedCopy.persistent_areas.imported_profile===true&&stagedProfile!==originalProfile&&
+      stagedProfile!==importedProfile&&stagedProfile.includes('/imported-web-'+report.build_info.profile+'-'),
+      {default_profile:originalProfile,chooser_imported_profile:importedProfile,staged_imported_profile:stagedProfile});
+    sameRecords(originalRecords,stagedRecords,'staged-checkpoint-import-preserves-exact-native-record');
+    await uxRecovery('staged-checkpoint-independent-copy-opened','ready');
+    inbox.imported_copy={profile:stagedProfile,records:stagedRecords,transfer:validTransfer};
+    await capture('08-staged-checkpoint-exact-native-copy');
+    await menu('staged-checkpoint-copy-released');
+  }
+
   setPhase('portable-checkpoint-original-retained');
   await clickControl(/^Persistent areas/);
   const retained=await ready('backup-original-profile-reopened');
@@ -210,6 +322,10 @@ export async function runPersistentBackupScenarios({page,report,output,deadline,
   await uxRecovery('backup-original-profile-reopened','ready');
   await capture('06-persistent-original-retained');
   await menu('backup-original-final-release');
+  if(report.persistent_backup_staged_inbox){
+    report.persistent_backup_staged_inbox.default_retained_records=records(retained);
+    report.persistent_backup_staged_inbox.status='completed';
+  }
   report.persistent_backup={schema:'cybersand-browser-native-checkpoint-transport-v1',
     elapsed_ms:performance.now()-begun,archive:{file:'persistent-evolved.cyspbackup',bytes:bytes.length,sha256},
     original_profile:originalProfile,imported_profile:importedProfile,original_records:originalRecords,

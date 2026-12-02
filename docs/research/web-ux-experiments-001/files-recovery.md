@@ -762,6 +762,33 @@ the recovery harness is the corrected `11b1625e…` source identified above. The
 are cloud-hosted results, not physical owner-device acceptance, and all earlier
 failures and the original lost-`/tmp` custody disclosure remain intact.
 
+## Staged checkpoint follow-up: separate preflight
+
+The ordinary `persistent-backup` route now retains every original chooser,
+fresh-VM continuation and default-profile assertion, then adds a bounded
+staged-inbox sequence before the final default-profile check. It supplies the
+original checksum-corrupted download to the original checkpoint importer,
+requires explicit confirmation and observes the original checksum refusal.
+It then stages the valid download, uses the real confirmation's Cancel control,
+checks that the file and original bytes remain available, and retries through a
+new original importer request. The adopted copy must have its own profile and
+all three exact native records; the original default profile must still reopen
+with its own unchanged records. The extension substitutes no validator, native
+operation or storage call.
+
+One local Chromium preflight passed **51/51**, with zero recorded page exceptions
+and console errors, against the unchanged sealed `63bbcf0a` Compatibility
+application. The extension's source SHA-256 is
+`dec1d691f1b8fd5155f35f0ef6dd0cfcff4869ba71d1f5150ba9900425fd666c`.
+All 42 sealed files remained byte-identical before and after execution. The
+original report is retained at
+`continuation-20261202/staged-checkpoint-preflight-chromium-63bb/attempt1/report.json`,
+SHA-256 `967cc3bb3bfaba6b113d0da4eb83c7f27abac2df7b1261ce00b569c1bc108a3d`.
+This older-application/newer-harness result is a preflight, separate from the
+`fe9b8b57` campaign. A new source-matched Compatibility/Threaded and
+Chromium/Windows Firefox qualification is required before promoting that
+particular staged-checkpoint route.
+
 ## Disposition and selective adoption
 
 **PROMOTE candidate:** request-only download wording, explicit two-tab guidance,
