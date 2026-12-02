@@ -18,7 +18,13 @@ const COLD_CASES := [
 	["input_cold_direct_auto_com_force", "direct", "auto_com", "force"],
 	["input_cold_direct_custom_force", "direct", "custom_both", "force"],
 	["input_cold_owned_auto_com_central", "owned", "auto_com", "central"],
-	["input_cold_owned_custom_central", "owned", "custom_both", "central"]
+	["input_cold_owned_custom_central", "owned", "custom_both", "central"],
+	["input_cold_direct_post_attach_central","direct","custom_after_attach","central"],
+	["input_cold_direct_post_attach_offset","direct","custom_after_attach","offset"],
+	["input_cold_direct_post_attach_force","direct","custom_after_attach","force"],
+	["input_cold_owned_post_attach_central","owned","custom_after_attach","central"],
+	["input_cold_direct_custom_velocity","direct","custom_both","velocity"],
+	["input_cold_owned_custom_velocity","owned","custom_both","velocity"]
 ]
 const QUEUE_CASES := ["reference", "sham", "caller_mutation", "drop_linear", "drop_torque", "drop_both", "skip_sham", "skip_call"]
 
@@ -90,14 +96,21 @@ func _commands(recovery: bool) -> Array:
 	if recovery:
 		return [{"kind": "impulse", "body_id": 1, "impulse": Vector2(-2, 4), "torque": -10.0},
 			{"kind": "impulse", "body_id": 2, "impulse": Vector2(4, 2), "torque": 20.0}]
+	if cfg.input_kind == "velocity":
+		return [{"kind": "velocity", "body_id": 1, "linear": Vector2(6, -4), "angular": 2.0},
+			{"kind": "velocity", "body_id": 2, "linear": Vector2(-2, 3), "angular": -1.0}]
 	return [{"kind": "impulse", "body_id": 1, "impulse": Vector2(12, -8), "torque": 40.0},
 		{"kind": "impulse", "body_id": 2, "impulse": Vector2(-4, 6), "torque": -20.0}]
 
 func _canonical(commands: Array) -> Array:
 	var out: Array = []
 	for command: Dictionary in commands:
-		out.append({"kind": command.kind, "slot": int(command.body_id) - 1,
-			"impulse": command.impulse, "torque": command.torque})
+		if command.kind == "velocity":
+			out.append({"kind": command.kind, "slot": int(command.body_id) - 1,
+				"linear": command.linear, "angular": command.angular})
+		else:
+			out.append({"kind": command.kind, "slot": int(command.body_id) - 1,
+				"impulse": command.impulse, "torque": command.torque})
 	return out
 
 func _queue() -> Array:
@@ -119,7 +132,17 @@ func configure(lab, config: Dictionary) -> void:
 			"shapes": [{"kind": "box", "size": Vector2(4, 4)}]}
 		if cfg.input_properties == "custom_both":
 			spec["center_of_mass"] = Vector2.ZERO
-		lab.check(lab.add_body(_id(index), spec), "input_body_created")
+		if cfg.input_properties == "custom_after_attach":
+			spec.erase("inertia")
+		var created: bool = lab.add_body(_id(index), spec)
+		lab.check(created, "input_body_created")
+		if created and cfg.input_properties == "custom_after_attach":
+			lab.set_inertia(_id(index), INERTIA)
+			lab.set_center_of_mass(_id(index), Vector2.ZERO)
+			var authored: Dictionary = lab.state(_id(index))
+			lab.check(lab.step_index == 0 and absf(float(authored.inertia) - INERTIA) <= VE and Vector2(authored.center_of_mass).length() <= VE,
+				"input_authored_after_attach")
+			lab._event("input_properties_after_attach", {"id": index + 1, "inertia": INERTIA, "com": Vector2.ZERO})
 	if cfg.adapter == "owned":
 		var ready: bool = false
 		if _skip_wrapper():
@@ -150,6 +173,7 @@ func configure(lab, config: Dictionary) -> void:
 			generation = int(session.call("generation"))
 			lab.check(generation > 0 and int(session.call("next_step")) == 1, "input_owner_initial_generation")
 	lab.check(lab.step_index == 0, "input_initial_no_steps")
+	lab.check(not PhysicsServer2D.space_is_active(lab._space), "input_space_inactive")
 	lab.metric("input_delivery_registration", {"mass": MASS, "inertia": INERTIA,
 		"input_tick": input_tick, "recovery_tick": recovery_tick, "dt": DT,
 		"mode": cfg.input_mode, "properties": cfg.input_properties, "input_kind": cfg.input_kind,
@@ -179,6 +203,9 @@ func before_step(lab, tick: int) -> void:
 	if session == null:
 		for command: Dictionary in commands:
 			var id: String = _id(int(command.body_id) - 1)
+			if command.kind == "velocity":
+				lab.set_velocity(id, command.linear, float(command.angular))
+				continue
 			var rid: RID = lab._bodies[id].get_rid()
 			var impulse: Vector2 = command.impulse
 			var offset: Vector2 = Vector2(-5, 0) if command.body_id == 1 else Vector2(0, -5)
@@ -233,9 +260,12 @@ func before_step(lab, tick: int) -> void:
 		"commands": turn.submitted, "admission": turn.admission, "queue_before": turn.queue_before,
 		"queue_after": turn.queue_after, "caller_after": turn.caller_after})
 
-func _delta(command: Array, id: int) -> Vector3:
+func _delta(command: Array, id: int, old: Dictionary) -> Vector3:
 	for row: Dictionary in command:
 		if row.body_id == id:
+			if row.kind == "velocity":
+				var change: Vector2 = Vector2(row.linear) - Vector2(old.velocity)
+				return Vector3(change.x, change.y, float(row.angular) - float(old.angular))
 			var v: Vector2 = row.impulse / MASS
 			return Vector3(v.x, v.y, float(row.torque) / INERTIA)
 	return Vector3.ZERO
@@ -303,7 +333,7 @@ func after_step(lab, tick: int) -> void:
 	if turn.before.size() == actual.size():
 		for index: int in range(actual.size()):
 			var old: Dictionary = turn.before[index]
-			var delta: Vector3 = _delta(turn.submitted, index + 1)
+			var delta: Vector3 = _delta(turn.submitted, index + 1, old)
 			var prefix: String = "input_coast"
 			if tick == input_tick:
 				prefix = "input_delivery" if index == 0 else "input_sentinel"
@@ -322,6 +352,13 @@ func after_step(lab, tick: int) -> void:
 					if cfg.input_treatment in ["drop_torque", "drop_both", "skip_call"]:
 						treated.z = 0.0
 				_checks(lab, old, actual[index], treated, "input_injection_witness", true)
+	# Bind this independently read full projection to the ordinary harness sample.
+	var projection: Array = []
+	for s: Dictionary in actual:
+		projection.append([_id(int(s.id) - 1), "dynamic", snappedf(s.position.x, 0.0001),
+			snappedf(s.position.y, 0.0001), snappedf(float(s.angle), 0.0001), snappedf(s.velocity.x, 0.0001),
+			snappedf(s.velocity.y, 0.0001), snappedf(float(s.angular), 0.0001), bool(s.sleeping), float(s.mass)])
+	turn["state_serialized"] = JSON.stringify(projection)
 	rows.append(turn.duplicate(true))
 	lab._event("input_delivery_observed", {"tick": tick, "outcome": turn.outcome, "queue_remaining": turn.queue_remaining,
 		"wrapper_skipped": turn.wrapper_skipped, "wrapper_forwarded": turn.wrapper_forwarded})

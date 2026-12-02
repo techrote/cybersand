@@ -34,3 +34,32 @@ owner implementation, not a stable production extension API.
 All positives are expected PASS; observed cold failures must remain FAIL.
 The first focused workflow may therefore conclude failure even with intact
 evidence. Only actual hosted source-bound receipts can qualify a treatment.
+
+## Independent reader and additional first-input treatments
+
+The first focused campaign, run 46783407308 at 01c8f7c8ad9f6ceeb15561c2b91695fa7f4386d7,
+completed all four jobs with genuine physical FAILs. All comparison reports
+reported custody_valid=true and zero reader errors. New cases: 32 PASS,
+16 FAIL, 16 CONTROL_DETECTED (64 executions). Including existing focused
+specimens: 48 PASS, 16 FAIL, 44 CONTROL_DETECTED (108 executions, 4,472 steps).
+Cold auto-COM references passed all input methods. Cold authored COM plus
+inertia lost both first nonzero inputs (direct central/offset/force and owned
+central), but subsequent distinct impulse/force recovered. Owned failure
+occurs with original queue bytes unchanged; successful admission, consumption
+and publication do not imply physical delivery. Direct getter inverse inertia
+remains zero even after warm recovery, while measured torque response is valid.
+The retained separate dropped-payload and skipped-call treatments detect the
+exact missing linear/angular response; sentinel and recovery checks pass.
+
+The next source adds six distinct cold specimens: authoring both properties
+after attachment instead of before, and first velocity assignment with both
+properties authored before attachment. No prior integration in either. These
+are diagnostic treatments, not changes to the candidate or original tests.
+
+The independent Python reader recomputes every motion check from raw body states
+and fixed mass/inertia/impulse/torque values; it validates original command,
+canonical queue, exact mutation, wrapper forwarding/skipping, ownership and
+publication identity, no replay and subsequent recovery, event correspondence,
+and per-turn full physical projection digests against the ordinary sample
+stream. It rejects mismatched evidence without changing a genuine failed
+physics verdict. Synthetic reader regressions are explicitly not engine runs.

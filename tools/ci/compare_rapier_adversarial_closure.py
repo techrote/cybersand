@@ -13,6 +13,7 @@ from pathlib import Path
 
 from package_rapier_adversarial import inspect_campaign
 from run_rapier_adversarial import strict_json_loads
+from input_delivery_evidence import audit as audit_input_delivery, PREFIXES as INPUT_PREFIXES
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / 'godot/qualification/rapier_adversarial/closure_historical_log_index.json'
@@ -111,9 +112,16 @@ def read_campaign(root, platform, adapter, lab_source, target_source):
         hashes = row.get('artifact_hashes', {})
         receipt_path = directory / 'receipt.json'
         steps = None
+        input_audit = None
         if 'receipt.json' in hashes:
             receipt = load(receipt_path)
             steps = receipt.get('semantic_steps')
+            if row['case'].startswith(INPUT_PREFIXES):
+                samples = [strict_json_loads(line) for line in (directory / 'samples.jsonl').read_text(encoding='utf-8').splitlines()]
+                events = [strict_json_loads(line) for line in (directory / 'events.jsonl').read_text(encoding='utf-8').splitlines()]
+                input_audit = audit_input_delivery(receipt, cfg, samples, events)
+                if input_audit['errors']:
+                    raise ValueError('input_delivery_audit:' + label + ':' + ','.join(input_audit['errors']))
         elif not row.get('errors'):
             raise ValueError('missing_receipt_binding:' + label)
         fresh.append({'suite': root.name, 'case': row['case'], 'bodies': cfg['bodies'],
@@ -125,8 +133,11 @@ def read_campaign(root, platform, adapter, lab_source, target_source):
             'peak_reported_contact_points': row.get('peak_reported_contact_points'),
             'peak_sleeping_bodies': row.get('peak_sleeping_bodies'),
             'peak_godot_static_memory_bytes': row.get('peak_godot_static_memory_bytes'),
-            'trace_digest': row.get('trace_digest'), 'artifact_hashes': hashes})
-    return {'suite': root.name, 'identity_sha256': sha(root / 'identity.json'),
+            'trace_digest': row.get('trace_digest'), 'artifact_hashes': hashes,
+            'input_delivery_audit': input_audit})
+    return {'suite': root.name, 'input_delivery_audits': sum(r['input_delivery_audit'] is not None for r in fresh),
+            'recomputed_motion_checks': sum((r['input_delivery_audit'] or {}).get('recomputed_motion_checks', 0) for r in fresh),
+            'identity_sha256': sha(root / 'identity.json'),
             'campaign_sha256': sha(root / 'campaign.json'), 'counts': campaign['counts'],
             'same_build_repeat_digests': campaign.get('same_build_repeat_digests', [])}, fresh
 
@@ -178,6 +189,8 @@ def main():
         'rows_with_reader_errors')}
     summary['new_specimen_counts'] = dict(Counter(r['disposition'] for r in report['new_specimens']))
     summary['service_specimen_counts'] = dict(Counter(r['disposition'] for r in report['service_specimens']))
+    summary['input_delivery_audits'] = sum(r.get('input_delivery_audits',0) for r in report['campaigns'])
+    summary['recomputed_motion_checks'] = sum(r.get('recomputed_motion_checks',0) for r in report['campaigns'])
     print(json.dumps(summary, sort_keys=True, allow_nan=False), flush=True)
     return 0 if report['custody_valid'] else 1
 
