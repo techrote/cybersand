@@ -236,6 +236,7 @@ def lifetime_reader(metrics):
         def __init__(self):
             super().__init__()
             self.held={}
+            self.pending_query_closures={}
             self.rejected_queries=[]
             self.rejected_query_count=0
             self.kernel.QueryFullProcessImageNameW.argtypes=[W.HANDLE,W.DWORD,W.LPWSTR,ctypes.POINTER(W.DWORD)]
@@ -261,18 +262,38 @@ def lifetime_reader(metrics):
                     if not self.kernel.QueryFullProcessImageNameW(handle,0,buffer,ctypes.byref(size)):
                         raise ctypes.WinError(ctypes.get_last_error())
                     self.held[key]=(handle,dict(result,image_path=buffer.value))
-                except BaseException:
-                    self.kernel.CloseHandle(handle)
+                except BaseException as observation_error:
+                    # A failed partial observation never becomes process
+                    # authority, but its opened query handle still needs exact
+                    # retirement if CloseHandle itself fails.
+                    self.pending_query_closures[handle]=key
+                    failures=self.close_pending_queries()
+                    if failures:
+                        raise RuntimeError('Lifetime observation failed: '
+                            +type(observation_error).__name__+': '+str(observation_error)
+                            +'; '+'; '.join(failures)) from observation_error
                     raise
             return dict(result,image_path=self.held[key][1]['image_path'])
+
+        def close_pending_queries(self):
+            failures=[]
+            for handle,key in tuple(self.pending_query_closures.items()):
+                try:
+                    require(self.kernel.CloseHandle(handle),'Rejected query handle closure failed')
+                    del self.pending_query_closures[handle]
+                except BaseException as error:
+                    failures.append('query-only pid='+str(key[0])+', start='+str(key[1])+': '
+                                    +type(error).__name__+': '+str(error))
+            return failures
 
         def retire_unadmitted(self,identities):
             # observe() precedes ProcessTree's parent/start checks. Query-only
             # handles remain provisional until that exact identity enters
-            # latest; never query them for final times or retain them into the
-            # next sample after a rejection. Inventory/identity bounds remain
-            # the generic sampler's, with a separately bounded diagnostic list.
-            failure=None
+            # latest; never query them for final times after a rejection.
+            # Failed handle closure retains only a separate retirement entry,
+            # never export, window-close or process-termination authority.
+            # Inventory/identity bounds remain the generic sampler's, with a
+            # separately bounded diagnostic list.
             for key in tuple(self.held):
                 if key in identities: continue
                 handle,row=self.held.pop(key)
@@ -280,15 +301,14 @@ def lifetime_reader(metrics):
                 if len(self.rejected_queries)<32:
                     self.rejected_queries.append({name:row[name] for name in
                         ('pid','parent_pid','start_id','image_path')})
-                try:
-                    require(self.kernel.CloseHandle(handle),'Rejected lifetime handle closure failed')
-                except BaseException as error:
-                    if failure is None: failure=error
-            if failure is not None: raise failure
+                self.pending_query_closures[handle]=key
+            failures=self.close_pending_queries()
+            if failures: raise RuntimeError('Rejected lifetime handle closure failed: '+'; '.join(failures))
 
         def rejected_query_receipt(self):
             return {'count':self.rejected_query_count,'maximum_retained_observations':32,
                     'observations':list(self.rejected_queries),
+                    'unretired_query_handle_count':len(self.pending_query_closures),
                     'semantics':'Query identities absent from ProcessTree.latest; no export, close-window or termination authority.'}
 
         def final_rows(self):
@@ -319,6 +339,7 @@ def lifetime_reader(metrics):
                     # retry/accounting; successful independent handles retire.
                     failures.append('pid='+str(key[0])+', start='+str(key[1])+': '
                                     +type(error).__name__+': '+str(error))
+            failures.extend(self.close_pending_queries())
             if failures: raise RuntimeError('Lifetime handle closure failed: '+'; '.join(failures))
     return Reader()
 
@@ -518,10 +539,10 @@ def execute_launcher(folder,output,metrics,*,persistent=False):
         except BaseException as error: cleanup_errors.append('Process lifetimes: '+str(error))
         finally:
             if reader is not None:
-                try: rejected_queries=reader.rejected_query_receipt()
-                except BaseException as error: cleanup_errors.append('Rejected query receipt: '+str(error))
                 try: reader.close()
                 except BaseException as error: cleanup_errors.append('Handle closure: '+str(error))
+                try: rejected_queries=reader.rejected_query_receipt()
+                except BaseException as error: cleanup_errors.append('Rejected query receipt: '+str(error))
         if cleanup_errors and failure is None: failure='Observer cleanup/receipt failure'
         write(output/'resources.json',resources)
         write(output/'lifetimes.json',{'schema':'strata3-cold-process-lifetimes-v1','rows':rows,

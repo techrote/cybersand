@@ -293,6 +293,68 @@ class LifetimeAdmissionControls(unittest.TestCase):
         value.reader.close()
         self.assertFalse(value.reader.held)
 
+    def test_rejected_query_closure_failures_retain_no_process_authority(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),HeldQueryHarness.row(11,10,2100),
+              *[HeldQueryHarness.row(pid,11,1000+pid) for pid in (20,21,22)]]
+        value=self.harness(rows)
+        value.kernel.CloseHandle.side_effect=lambda handle:False if value.handles[handle]['pid'] in (20,21) else value.close(handle)
+        try:
+            with self.assertRaises(RuntimeError) as caught:value.sample()
+            self.assertIn('pid=20, start=1020',str(caught.exception))
+            self.assertIn('pid=21, start=1021',str(caught.exception))
+            self.assertEqual(set(value.reader.held),{(10,2000),(11,2100)})
+            self.assertEqual(set(value.reader.pending_query_closures.values()),{(20,1020),(21,1021)})
+            self.assertEqual(value.reader.rejected_query_receipt()['unretired_query_handle_count'],2)
+            self.assertEqual({row['pid'] for row in value.reader.final_rows()},{10,11})
+            self.assertTrue(any(value.handles[handle]['pid']==22 for handle in value.closed))
+            process=mock.Mock();process.poll.return_value=0
+            cold.kill_owned_tree(process,value.reader,value.tree)
+            self.assertEqual(value.terminated,[(11,2100,124)])
+            with self.assertRaises(RuntimeError):value.reader.retire_unadmitted(value.tree.latest)
+            self.assertEqual(value.reader.rejected_query_count,3)
+        finally:
+            value.kernel.CloseHandle.side_effect=value.close
+        value.reader.close()
+        self.assertFalse(value.reader.pending_query_closures)
+        self.assertEqual(value.reader.rejected_query_receipt()['unretired_query_handle_count'],0)
+
+    def test_rejected_and_admitted_closure_failures_are_independently_aggregated(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0),HeldQueryHarness.row(11,10,2100),
+              HeldQueryHarness.row(20,11,1000)]
+        value=self.harness(rows)
+        value.kernel.CloseHandle.side_effect=lambda handle:False if value.handles[handle]['pid']==20 else value.close(handle)
+        try:
+            with self.assertRaises(RuntimeError):value.sample()
+            value.kernel.CloseHandle.side_effect=lambda handle:False if value.handles[handle]['pid'] in (10,20) else value.close(handle)
+            with self.assertRaises(RuntimeError) as caught:value.reader.close()
+            self.assertIn('pid=10, start=2000',str(caught.exception))
+            self.assertIn('pid=20, start=1000',str(caught.exception))
+            self.assertEqual(set(value.reader.held),{(10,2000)})
+            self.assertEqual(set(value.reader.pending_query_closures.values()),{(20,1000)})
+            self.assertTrue(any(value.handles[handle]['pid']==11 for handle in value.closed))
+        finally:
+            value.kernel.CloseHandle.side_effect=value.close
+        value.reader.close()
+        self.assertFalse(value.reader.held)
+        self.assertFalse(value.reader.pending_query_closures)
+
+    def test_failed_partial_observation_retains_failed_handle_closure(self):
+        rows=[HeldQueryHarness.row(10,1,2000,code=0)]
+        value=self.harness(rows);value.sample()
+        foreign=HeldQueryHarness.row(20,10,1000);value.rows[20]=foreign
+        value.kernel.QueryFullProcessImageNameW.side_effect=OSError('image observation failed')
+        value.kernel.CloseHandle.side_effect=lambda handle:False if value.handles[handle]['pid']==20 else value.close(handle)
+        try:
+            with self.assertRaises(RuntimeError) as caught:value.reader.observe(foreign)
+            self.assertIn('image observation failed',str(caught.exception))
+            self.assertIn('pid=20, start=1000',str(caught.exception))
+            self.assertEqual(set(value.reader.held),{(10,2000)})
+            self.assertEqual(set(value.reader.pending_query_closures.values()),{(20,1000)})
+        finally:
+            value.kernel.CloseHandle.side_effect=value.close
+        value.reader.close()
+        self.assertFalse(value.reader.pending_query_closures)
+
     def test_admitted_live_or_failed_children_remain_visible_and_strictly_refused(self):
         for field,value in [('exited',False),('exit_code',1)]:
             with self.subTest(field=field):

@@ -53,3 +53,17 @@ These were corrected without weakening World-generation, material, or physics
 assertions. A raw editor import without the mandatory preparation also differed
 on known regenerated Rapier settings; the exact prepared sequence subsequently
 passed the unchanged strict importer verifier.
+
+## Provisional query closure follow-up
+
+Three further fault controls reproduced lost handle accounting when rejected
+query handles failed to close, including partial observation failure. The
+corrected reader keeps these handles in a separate retirement ledger. It never
+grants them process termination, window-close or final-lifetime authority.
+Unrelated admitted and rejected handles still retire independently; every
+failed closure remains identified for explicit retry. The rejected-query
+receipt records its remaining handle count after final cleanup.
+
+The expanded 39-test lifetime suite passes. The original failing controls and
+passing complete suite are retained under `query-cleanup/`, with exact hashes
+in its review. `final_rows()` remains source-identical to the predecessor.
