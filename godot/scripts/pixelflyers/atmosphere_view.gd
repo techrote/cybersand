@@ -4,6 +4,7 @@ extends Control
 ## Sampling/presentation never advances weather and never writes native matter.
 const GRID_SIZE := Vector2i(48, 30)
 const MAX_DRAW_PUFFS: int = 512
+const PUFF_OPTICAL_EXPOSURE: float = 24.0
 var vectors_visible: bool = false
 var clouds_visible: bool = true
 var particles_visible: bool = true
@@ -145,8 +146,11 @@ func _draw() -> void:
 			if draw_radius<0.5:
 				culled_puffs+=1
 				continue
+			# Exposure is presentation only. Retained mass/decay and the donor's
+			# extinction samples remain unchanged; clean exhaust stays invisible.
+			var optical_alpha: float = minf(0.65,1.0-exp(-maxf(float(puff.opacity),0.0)*PUFF_OPTICAL_EXPOSURE))
 			for ring: int in 3:
-				color.a = float(puff.opacity) * (0.17 + ring * 0.15) * effective_opacity
+				color.a = optical_alpha * (0.17 + ring * 0.15) * effective_opacity
 				draw_circle(center, maxf(0.5, draw_radius * (1.0 - ring * 0.23)), color)
 			rendered_puffs += 1
 		for cell: Dictionary in _rain:

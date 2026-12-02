@@ -5,8 +5,12 @@ extends "res://tests/pixelflyers/test_flight_rendered.gd"
 # comes from ordinary native World / Rapier progress and the Flight Lab controls.
 const Experiments = preload("res://scripts/pixelflyers/lab_experiments.gd")
 var weather_runs: Array[Dictionary] = []
+var native_sha256_start: String = ""
+var test_source_sha256: String = ""
 
 func run() -> void:
+	native_sha256_start = FileAccess.get_sha256(atmosphere_native_path())
+	test_source_sha256 = str(get_script().source_code).sha256_text()
 	directory = OS.get_environment("PIXELFLYERS_ATMOSPHERE_EVIDENCE")
 	if directory.is_empty() or DisplayServer.get_name()=="headless":
 		push_error("Atmospheric application capture requires a real display and explicit output directory.")
@@ -91,7 +95,9 @@ func weather_specimen(specimen: Dictionary) -> bool:
 	require(is_instance_valid(view) and view.visible and view.diagnostics().active,"ordinary mounted atmospheric renderer is active")
 	var visual: Dictionary = await compare_atmospheric_pixels(view)
 	require(int(visual.changed_pixels)>64 and float(visual.maximum_rgb_delta)>0.01,"actual rendered weather changes visible world pixels")
-	if specimen.powered: require(int(view.diagnostics().rendered_puffs)>0,"actual admitted exhaust puffs are visibly drawn")
+	if specimen.powered:
+		require(int(view.diagnostics().rendered_puffs)>0,"actual admitted exhaust puffs are visibly drawn")
+		require(int(visual.particle_changed_pixels)>4 and float(visual.particle_maximum_rgb_delta)>0.007,"actual engine puffs independently change visible pixels")
 	await capture(root,specimen.label,true)
 	weather_runs.append({"label":specimen.label,"environment":specimen.environment,"aircraft":specimen.model,
 		"extent":[extent.x,extent.y],"initial_position":xy(specimen.position),"initial_velocity":xy(specimen.velocity),
@@ -112,22 +118,37 @@ func matched_particle_motion(before: Array, after: Array) -> float:
 	return largest
 
 func compare_atmospheric_pixels(view: Control) -> Dictionary:
+	# Camera look-ahead smooths during pause. Freeze presentation framing for
+	# paired readback so terrain motion cannot masquerade as atmospheric pixels.
+	var ui = host.shared_workbench
+	var mode: int = ui._camera.selected
+	ui._camera.select(0)
+	ui.set_camera(0)
+	var held_camera: Vector2 = host.camera_origin
+	var held_tick: int = host.physical_actor_session.tick
+	var held_weather: float = ui.pixel_flight.weather.seconds
 	view.clouds_visible = true
 	view.particles_visible = true
 	view.vectors_visible = false
-	if not await completed_draw(): return {"changed_pixels":0,"maximum_rgb_delta":0.0}
+	if not await completed_draw(): return {"changed_pixels":0,"maximum_rgb_delta":0.0,"particle_changed_pixels":0,"particle_maximum_rgb_delta":0.0}
 	var visible: Image = root.get_texture().get_image()
 	view.clouds_visible = false
 	view.particles_visible = false
 	view.queue_redraw()
-	if not await completed_draw(): return {"changed_pixels":0,"maximum_rgb_delta":0.0}
+	if not await completed_draw(): return {"changed_pixels":0,"maximum_rgb_delta":0.0,"particle_changed_pixels":0,"particle_maximum_rgb_delta":0.0}
 	var absent: Image = root.get_texture().get_image()
+	view.clouds_visible = true
+	view.queue_redraw()
+	await completed_draw()
+	var no_particles: Image = root.get_texture().get_image()
 	var content: Rect2 = host.view_content_rect()
 	var screen: Transform2D = host._world_view_screen_transform()
 	var rectangle := Rect2i(screen*content.position,content.size).intersection(Rect2i(Vector2i.ZERO,visible.get_size()))
 	var changed: int = 0
 	var samples: int = 0
 	var maximum: float = 0.0
+	var particle_changed: int = 0
+	var particle_maximum: float = 0.0
 	for y: int in range(rectangle.position.y,rectangle.end.y,8):
 		for x: int in range(rectangle.position.x,rectangle.end.x,8):
 			var a: Color = visible.get_pixel(x,y)
@@ -135,6 +156,10 @@ func compare_atmospheric_pixels(view: Control) -> Dictionary:
 			var delta: float = Vector3(a.r,a.g,a.b).distance_to(Vector3(b.r,b.g,b.b))
 			if delta>0.003: changed+=1
 			maximum=maxf(maximum,delta)
+			var without: Color = no_particles.get_pixel(x,y)
+			var particle_delta: float = Vector3(a.r,a.g,a.b).distance_to(Vector3(without.r,without.g,without.b))
+			if particle_delta>0.003: particle_changed+=1
+			particle_maximum=maxf(particle_maximum,particle_delta)
 			samples+=1
 	var letterbox_changed: int = 0
 	var world_screen: Vector2 = screen*Vector2.ZERO
@@ -150,7 +175,12 @@ func compare_atmospheric_pixels(view: Control) -> Dictionary:
 	view.particles_visible = true
 	view.queue_redraw()
 	await completed_draw()
+	require(host.camera_origin==held_camera and host.physical_actor_session.tick==held_tick \
+		and ui.pixel_flight.weather.seconds==held_weather,"paired atmospheric pixel readback preserves camera, actual physics and weather time")
+	ui._camera.select(mode)
+	ui.set_camera(mode)
 	return {"changed_pixels":changed,"sampled_pixels":samples,"maximum_rgb_delta":maximum,"letterbox_changed_pixels":letterbox_changed,
+		"particle_changed_pixels":particle_changed,"particle_maximum_rgb_delta":particle_maximum,
 		"scope":"Actual paused viewport readback with only atmospheric cloud/puff visibility toggled; physical state unchanged."}
 
 func finish() -> void:
@@ -162,9 +192,11 @@ func finish() -> void:
 		await process_frame
 		await process_frame
 		require(not worker._thread.is_started(),"actual atmospheric gallery worker joins on teardown")
-	var native_name := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
+	var native_sha256_end: String = FileAccess.get_sha256(atmosphere_native_path())
+	require(not native_sha256_start.is_empty() and native_sha256_start==native_sha256_end,"native runtime identity remains unchanged throughout atmospheric gallery")
 	var result := {"schema":"aerogenesis-atmosphere-rendered-v1","source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
-		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+native_name),"context":context,
+		"native_sha256":native_sha256_start,"native_sha256_at_end":native_sha256_end,"test_source_sha256":test_source_sha256,
+		"engine_sha256":FileAccess.get_sha256(OS.get_executable_path()),"context":context,
 		"passed":failures.is_empty() and captures.size()==3 and weather_runs.size()==3,
 		"failures":failures,"captures":captures,"weather_runs":weather_runs,
 		"scope":"Additional real application atmospheric gallery; retains original eight-capture qualification separately. Physical owner acceptance remains HOLD."}
@@ -172,3 +204,6 @@ func finish() -> void:
 	if file!=null: file.store_string(JSON.stringify(result,"\t",true,true)); file.close()
 	print("AEROGENESIS_ATMOSPHERE_RENDERED_RESULT "+JSON.stringify(result))
 	quit(0 if bool(result.passed) else 1)
+
+func atmosphere_native_path() -> String:
+	return "res://addons/cybersand_native/bin/"+("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so")

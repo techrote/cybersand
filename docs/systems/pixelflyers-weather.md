@@ -200,3 +200,29 @@ make scalar cloud banks readable. This changes presentation only. CPU cloud-buil
 and draw-submission timings are separate diagnostics, not GPU completion/FPS.
 The headless view contract passes 86 assertions; the additional actual application
 gallery checks rendered world changes and unchanged letterboxes independently.
+
+The refined three-scene gallery passed on the combined Linux application with
+the pinned engine and real Compatibility rendering through Mesa llvmpipe. Each
+8,192-by-1,024 scene completed 60 actual Rapier steps and 61 native steps. Powered
+SKYLINE and CANYON RUN each admitted twenty moving exhaust puffs without source
+refusals; their puff-only visibility comparisons changed 81 and 62 sampled pixels.
+The unpowered THERMAL FRONTIER glider produced no exhaust or puff-only pixel
+change. Cloud visibility changed 13,206, 12,712 and 9,006 of 26,352 sampled world
+pixels respectively; no sampled letterbox pixel changed. Each scene retained all
+six near/middle/far GPU material-history probes, and teardown joined the worker.
+
+Paired readback holds the ordinary camera framing as well as physics and weather
+time, because paused follow-camera smoothing would otherwise contaminate pixel
+differences with moving terrain. A bounded presentation exposure makes admitted
+exhaust readable while preserving donor mass, decay and extinction samples;
+transparent clean-engine heat remains invisible. All three final PNGs were
+visually inspected. They show actual cellular aircraft, transported cloud banks
+and faint moving engine trails within the native landscape view.
+
+This specialist capture used a frozen copy of the combined working tree plus the
+renderer/test change, with engine, native library, test and capture hashes. It is
+local integration evidence, not final immutable-head Linux/Windows qualification,
+an owner-hardware frame-rate result or physical owner acceptance. The existing
+eight-capture flight gate remains separate and unchanged. Exact measurements,
+source scope and retained failed attempts are recorded in
+`../research/pixelflyers/evidence/weather/beta-rendered-2026-12-02.json`.
