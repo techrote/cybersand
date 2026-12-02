@@ -188,7 +188,7 @@ func _run() -> void:
 		_delivery_case(command)
 	for treatment: String in ["omit", "wrong_body", "duplicate", "linear_lost", "angular_lost", "stale_publication"]:
 		_delivery_case(commands[0], treatment)
-	var report := {"schema": "cybersand.rapier-production.delivery.v1", "checks": checks, "failures": failures,
+	var report := {"schema": "cybersand.rapier-production.delivery.v1", "ok": failures.is_empty(), "checks": checks, "failures": failures,
 		"cases": receipts, "owner_physical_acceptance": false}
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--receipt="):
