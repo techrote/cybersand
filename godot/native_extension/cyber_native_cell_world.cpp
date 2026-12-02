@@ -472,8 +472,7 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
         default_demo_recipe_active_ = true;
         reset_demo_coupling_parameters();
         render_snapshot_full_refresh_required_ = true;
-        current_bodies_.fill({});
-        previous_bodies_.fill({});
+        reset_body_states();
         clear_observations();
         last_stats_ = {};
         simulation_time_ms_ = 0.0;
@@ -628,7 +627,7 @@ void CyberNativeCellWorld::prepare_body_coupling(bool resolve_overlaps) {
     spray_tick_ = {};
     spray_budget_used_.fill(0);
     raster_indices_.clear();
-    for (std::size_t body_id = 1; body_id < current_bodies_.size(); ++body_id) {
+    for (std::size_t body_id = 1; body_id <= current_body_high_water_; ++body_id) {
         const auto& body = current_bodies_[body_id];
         if (!body.valid) continue;
         const auto& previous = previous_bodies_[body_id];
@@ -644,7 +643,7 @@ void CyberNativeCellWorld::prepare_body_coupling(bool resolve_overlaps) {
     coupling_failure_context_ = {"clear final mask"};
     world_->clear_transient_obstacles();
     raster_indices_.clear();
-    for (std::size_t body_id = 1; body_id < current_bodies_.size(); ++body_id) {
+    for (std::size_t body_id = 1; body_id <= current_body_high_water_; ++body_id) {
         coupling_failure_context_ = {"raster final mask", static_cast<std::uint16_t>(body_id)};
         if (current_bodies_[body_id].valid) rasterize_body(current_bodies_[body_id]);
     }
@@ -655,22 +654,50 @@ void CyberNativeCellWorld::prepare_body_coupling(bool resolve_overlaps) {
         if (workbench_) accumulate_workbench_contacts();
         else accumulate_granular_bearing();
     }
-    previous_bodies_ = current_bodies_;
+    retain_previous_body_states();
     coupling_failure_context_ = {};
 }
 
 void CyberNativeCellWorld::clear_observations() {
-    observations_.fill({});
-    if (body_diagnostics_) body_diagnostics_->fill({});
+    // Clear departed IDs as well as the newly admitted interval. Entries above
+    // both bounds have never been written since construction or the last reset.
+    const auto count = std::max(observation_high_water_, current_body_high_water_) + 1;
+    std::fill_n(observations_.begin(), count, BodyObservation{});
+    if (body_diagnostics_) std::fill_n(body_diagnostics_->begin(), count, BodyDiagnostic{});
+    observation_high_water_ = current_body_high_water_;
+}
+
+void CyberNativeCellWorld::reset_body_states() noexcept {
+    current_bodies_.fill({});
+    previous_bodies_.fill({});
+    current_body_high_water_ = previous_body_high_water_ = 0;
+    // Keep observation_high_water_ until clear_observations retires old values.
+}
+
+void CyberNativeCellWorld::replace_body_states(const BodyStates& states,
+                                               std::size_t high_water_bound) noexcept {
+    auto high_water = std::min(high_water_bound, states.size() - 1);
+    while (high_water > 0 && !states[high_water].valid) --high_water;
+    const auto count = std::max(current_body_high_water_, high_water) + 1;
+    std::copy_n(states.begin(), count, current_bodies_.begin());
+    current_body_high_water_ = high_water;
+}
+
+void CyberNativeCellWorld::retain_previous_body_states() noexcept {
+    const auto count = std::max(previous_body_high_water_, current_body_high_water_) + 1;
+    std::copy_n(current_bodies_.begin(), count, previous_bodies_.begin());
+    previous_body_high_water_ = current_body_high_water_;
 }
 
 void CyberNativeCellWorld::parse_body_states(const PackedFloat32Array& states) {
-    parse_body_state_values(current_bodies_, states, false);
+    current_body_high_water_ = parse_body_state_values(
+        current_bodies_, states, false, current_body_high_water_);
 }
 
-void CyberNativeCellWorld::parse_body_state_values(
-    BodyStates& bodies, const PackedFloat32Array& states, bool strict) {
-    bodies.fill({});
+std::size_t CyberNativeCellWorld::parse_body_state_values(
+    BodyStates& bodies, const PackedFloat32Array& states, bool strict, std::size_t clear_high_water) {
+    std::fill_n(bodies.begin(), std::min(clear_high_water, bodies.size() - 1) + 1, BodyState{});
+    std::size_t high_water = 0;
     if (strict && (states.size() % kInputStride != 0 ||
         states.size() / kInputStride > cybersand::World::kMaximumTransientBodies))
         throw std::invalid_argument("Initial body input exceeds its fixed record bound");
@@ -715,7 +742,9 @@ void CyberNativeCellWorld::parse_body_state_values(
         body.mass = std::max(0.001, static_cast<double>(states[offset + kInputMass]));
         body.sample_serial = static_cast<std::int32_t>(serial);
         body.valid = true;
+        high_water = std::max(high_water, static_cast<std::size_t>(id_value));
     }
+    return high_water;
 }
 
 void CyberNativeCellWorld::rasterize_body(const BodyState& body) {
@@ -1014,7 +1043,7 @@ void CyberNativeCellWorld::accumulate_granular_bearing() {
         }
     }
 
-    for (std::size_t body_id = 1; body_id < current_bodies_.size(); ++body_id) {
+    for (std::size_t body_id = 1; body_id <= current_body_high_water_; ++body_id) {
         const auto samples = support_samples[body_id];
         const auto& body = current_bodies_[body_id];
         if (!body.valid || samples == 0U || body.velocity.y <= 0.0) continue;
@@ -1083,7 +1112,7 @@ PackedFloat32Array CyberNativeCellWorld::rigid_body_results() const try {
     if (workbench_) return {};
     PackedFloat32Array results;
     if (world_ == nullptr || world_->has_failed()) return results;
-    for (std::size_t body_id = 1; body_id < current_bodies_.size(); ++body_id) {
+    for (std::size_t body_id = 1; body_id <= current_body_high_water_; ++body_id) {
         const auto& body = current_bodies_[body_id];
         if (!body.valid) continue;
         auto observation = observations_[body_id];
@@ -2122,7 +2151,7 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         worker_threads_ = config.worker_threads;
         displacement_gain_ = displacement; boundary_gain_ = boundary;
         contact_gain_ = contact; impulse_cap_ = cap; density_limit_ = density;
-        current_bodies_.fill({}); previous_bodies_.fill({}); clear_observations();
+        reset_body_states(); clear_observations();
         last_stats_ = {}; tick_failure_count_ = 0; last_tick_error_ = String{};
         render_cells_revision_ = hard_surface_rectangles_revision_ = hard_surface_chunk_rectangles_revision_ = UINT64_MAX;
         render_snapshot_full_refresh_required_ = true;

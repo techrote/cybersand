@@ -238,6 +238,11 @@ private:
     cybersand::TickStats last_stats_{};
     BodyStates current_bodies_{};
     BodyStates previous_bodies_{};
+    // Inclusive highest valid ID, not population count: sparse authored IDs
+    // remain valid. Every replacement/reset updates these together with storage.
+    std::size_t current_body_high_water_ = 0;
+    std::size_t previous_body_high_water_ = 0;
+    std::size_t observation_high_water_ = 0;
     std::array<BodyObservation, cybersand::World::kMaximumTransientBodies + 1U> observations_{};
     std::vector<std::int32_t> raster_indices_;
     mutable PackedByteArray render_cells_;
@@ -421,7 +426,12 @@ private:
     void refresh_simulation_region();
     void refresh_render_cells() const;
     void clear_observations();
-    static void parse_body_state_values(BodyStates& out, const PackedFloat32Array& states, bool strict);
+    void reset_body_states() noexcept;
+    void replace_body_states(const BodyStates& states,
+        std::size_t high_water_bound = cybersand::World::kMaximumTransientBodies) noexcept;
+    void retain_previous_body_states() noexcept;
+    static std::size_t parse_body_state_values(BodyStates& out, const PackedFloat32Array& states,
+        bool strict, std::size_t clear_high_water = cybersand::World::kMaximumTransientBodies);
     [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const PackedByteArray& cells, Vector2i extent);
     // Diagnostic: the chunk packet rebuilt in full from the display projection.
     [[nodiscard]] PackedInt32Array diagnostic_full_hard_surface_chunk_rectangles() const;

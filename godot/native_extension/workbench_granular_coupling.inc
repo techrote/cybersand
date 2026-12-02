@@ -137,7 +137,9 @@ bool CyberNativeCellWorld::prepare_workbench_coupling(const PackedFloat64Array& 
         next.session = next.epoch = 0;
         if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch)) return false;
         workbench_->sample = next;
-        current_bodies_ = next.proxies;
+        // Validated proxy IDs occupy 1..states.size()/17; retain exact sparse
+        // semantics in the common storage helper and clear departed old slots.
+        replace_body_states(next.proxies, static_cast<std::size_t>(states.size() / 17));
         for (auto& bins : workbench_->bins) bins.fill({});
         prepare_body_coupling(resolve_overlaps);
         if (world_->has_failed()) return false;

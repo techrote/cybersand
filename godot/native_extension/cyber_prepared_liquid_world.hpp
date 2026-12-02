@@ -1201,8 +1201,8 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     adapter->last_horizontal_buffer_ = adapter->last_vertical_buffer_ = 0;
     adapter->cadence_lod_enabled_ = pending->cadence;
     adapter->liquid_surface_adhesion_enabled_ = pending->adhesion;
-    adapter->current_bodies_ = adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies;
-    adapter->previous_bodies_ = adapter->current_bodies_; adapter->clear_observations();
+    adapter->replace_body_states(adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies);
+    adapter->retain_previous_body_states(); adapter->clear_observations();
     adapter->raster_indices_.clear(); adapter->last_stats_ = {};
     adapter->simulation_time_ms_ = 0; adapter->tick_failure_count_ = 0; adapter->last_tick_error_ = String();
     adapter->render_cells_revision_ = adapter->hard_surface_rectangles_revision_ = adapter->hard_surface_chunk_rectangles_revision_ = UINT64_MAX;
