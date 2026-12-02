@@ -46,8 +46,8 @@ func _step(runtime: Node, input: Dictionary) -> bool:
 	if count > int(runtime.config.definition.wheel_count) or count < 0 or removed < 0 or removed > 48 or examined > 24576 or int(receipt.lost_cells) != 0 or removed != int(receipt.deposited_cells):
 		_check(false,"paired conservation/work budget refused")
 		return false
-	if bool(receipt.recovery_applied) and count != 0:
-		_check(false,"loaded station recovered")
+	if not _valid_recovery(receipt):
+		_check(false,"localized recovery touched loaded ground or lost its move witness")
 		return false
 	if bool(receipt.recovery_applied): recovery_ticks += 1
 	if count > 0: projected_ticks += 1
@@ -58,6 +58,26 @@ func _step(runtime: Node, input: Dictionary) -> bool:
 	maximum_stations = maxi(maximum_stations,count)
 	max_history = maxi(max_history,int(receipt.history_count))
 	relocated += removed
+	return true
+
+
+func _valid_recovery(receipt: Dictionary) -> bool:
+	# Global deferral has been replaced by local exclusion. Inspect actual move
+	# endpoints independently rather than trusting the summary violation count.
+	if not receipt.has("recovery_moves") or not receipt.has("recovery_protected_regions"): return false
+	var moves: PackedInt32Array = receipt.recovery_moves
+	var regions: PackedInt32Array = receipt.recovery_protected_regions
+	if moves.size()%5!=0 or regions.size()%4!=0: return false
+	if moves.size()/5!=int(receipt.get("recovery_moved_cells",-1)): return false
+	if int(receipt.get("recovery_protection_violations",-1))!=0: return false
+	if not bool(receipt.get("tools_idle",false)) and not moves.is_empty(): return false
+	for i: int in range(0,moves.size(),5):
+		var source := Vector2i(moves[i],moves[i+1])
+		var destination := Vector2i(moves[i+2],moves[i+3])
+		if source==destination: return false
+		for j: int in range(0,regions.size(),4):
+			var protected := Rect2i(regions[j],regions[j+1],regions[j+2],regions[j+3])
+			if protected.has_point(source) or protected.has_point(destination): return false
 	return true
 
 
