@@ -1,0 +1,4 @@
+* -text
+*.json -diff
+*.gz -diff
+*.zip -diff
