@@ -2352,12 +2352,46 @@ void Coordinator::begin_acid_tick() {
     journal.begin_acid_tick(world_->completed_tick_index()+1,attached_ ? kFirstMutableBodyId : 1U);
 }
 
+Bounds Coordinator::acid_scan_bounds() const noexcept {
+    const auto wb=config_.world_bounds;
+    contact::GridRange scan{};
+    for(const auto& physical:bodies_) {
+        const auto* shard=registry_.find(physical.shard);
+        if(!shard || !physical.has_body || physical.geometry_pending || !shard->chemistry_allowed() ||
+            shard->geometry().revision!=shard->applied_physics_revision())continue;
+        const auto frame=contact::frame(contact_pose(physical.pose));
+        // Invalid/unrepresentable bounds retain the previous full traversal.
+        // This is only a work bound; all exact target/refusal predicates below
+        // remain authoritative, including their handling of ambiguous overlap.
+        if(!frame.valid)return wb;
+        const auto bounds=shard->bounds();
+        auto region=contact::transformed_bounds(frame,bounds.width,bounds.height);
+        region.min_x-=1;region.min_y-=1;region.max_x+=1;region.max_y+=1;
+        auto candidates=contact::grid_candidates(region);
+        if(!candidates.valid)return wb;
+        candidates.min_x=std::max(candidates.min_x,wb.x);
+        candidates.min_y=std::max(candidates.min_y,wb.y);
+        candidates.max_x=std::min(candidates.max_x,wb.x+wb.width-1);
+        candidates.max_y=std::min(candidates.max_y,wb.y+wb.height-1);
+        if(candidates.min_x>candidates.max_x || candidates.min_y>candidates.max_y)continue;
+        if(!scan.valid)scan=candidates;
+        else {
+            scan.min_x=std::min(scan.min_x,candidates.min_x);scan.min_y=std::min(scan.min_y,candidates.min_y);
+            scan.max_x=std::max(scan.max_x,candidates.max_x);scan.max_y=std::max(scan.max_y,candidates.max_y);
+        }
+    }
+    if(!scan.valid)return {wb.x,wb.y,0,0};
+    return {scan.min_x,scan.min_y,static_cast<std::uint16_t>(scan.max_x-scan.min_x+1),
+        static_cast<std::uint16_t>(scan.max_y-scan.min_y+1)};
+}
+
 void Coordinator::advance_acid() {
     auto& journal=*world_->object_shard_mutations_;
     const auto tick=world_->completed_tick_index();
     if (!journal.acid_tick_current(tick)) {journal.end_acid_tick();return;}
     // Always expire the entire one-tick observation window, even on failure.
     struct Expire {MutationJournal& journal;~Expire(){journal.end_acid_tick();}} expire{journal};
+    ScopedTime timing{metrics_.chemistry_ns};
     namespace chemistry=material_lifecycle;
     constexpr auto rule=[] {
         for (std::size_t i=0;i<kSpecializedInteractionRules.size();++i)
@@ -2365,7 +2399,11 @@ void Coordinator::advance_acid() {
         return kQuantityNoRule;
     }();
     static_assert(rule!=kQuantityNoRule);
-    const auto wb=config_.world_bounds;
+    // An exact target lies inside an installed body's transformed bounds and
+    // its source is one Moore cell away. One enclosing clipped rectangle keeps
+    // the original global row-major order, including sources competing for one
+    // target; separate per-body loops would change which Acid pays the debit.
+    const auto wb=acid_scan_bounds();
     for (auto y=wb.y;y<wb.y+wb.height;++y) for (auto x=wb.x;x<wb.x+wb.width;++x) {
         const auto candidate=journal.take_acid(x,y,tick);
         if (!candidate) continue;

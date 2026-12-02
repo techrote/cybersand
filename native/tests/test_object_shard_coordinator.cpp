@@ -25,6 +25,7 @@ struct MutationJournalTestAccess {
     }
 };
 struct CoordinatorTestAccess {
+    static Bounds acid_scan_bounds(const Coordinator& coordinator) { return coordinator.acid_scan_bounds(); }
     static World& world(Coordinator& coordinator) { return *coordinator.world_; }
     static Registry& registry(Coordinator& coordinator) { return coordinator.registry_; }
     static BodyView* body(Coordinator& coordinator,Handle handle) { return coordinator.body(handle); }
@@ -981,6 +982,105 @@ void acid_opportunity_slots_are_one_shot_and_generation_fenced() {
     journal.stage_acid(1,1,7,2);journal.invalidate_all();CHECK(journal.take_acid(1,1,7)==0);
     journal.begin_acid_tick(8,Coordinator::kFirstMutableBodyId);CHECK(journal.take_acid(1,1,8)==0);
     journal.stage_acid(0,0,8,8);CHECK(journal.take_acid(0,0,8)==0);
+}
+
+void acid_contact_scan_preserves_row_major_source_debits() {
+    namespace chemistry=material_lifecycle;
+    for(const bool phased:{false,true})for(const bool horizontal:{false,true})for(const bool decoy_first:{false,true}) {
+        WorldConfig wc;wc.chunk_size=32;wc.activity_block_size=16;wc.scheduling_core_size=32;
+        wc.backend=phased?SimulationBackend::PhasedInPlace:SimulationBackend::SerialInPlace;
+        wc.worker_threads=phased?4U:1U;wc.parallel_job_threshold=1;wc.maximum_chunk_count=128;
+        wc.wave_flow.enabled=phased;wc.wave_flow.substeps=2;
+        World world(wc);const RectI64 domain{0,0,128,96};
+        world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+        world.set_simulation_region(domain);world.configure_transient_obstacles(domain,true);(void)world.tick();
+        Coordinator c(world,small_config());
+        CHECK(CoordinatorTestAccess::acid_scan_bounds(c).area()==0);
+        const std::int64_t x=horizontal?25:27,y=31;
+        const auto dx=horizontal?1:0,dy=horizontal?0:1;
+        const Payload wood{Material::Wood,71,0,900},wall{Material::Wall,0,0,200};
+        const auto promote=[&](std::int64_t px,std::int64_t py) {
+            CHECK(c.edit(px,py,wood).outcome==Outcome::Accepted);
+            const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+            if(prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard))return Handle{};
+            return prepared.shard;
+        };
+        Handle target{},decoy{};
+        if(decoy_first) {decoy=promote(x+3*dx,y+3*dy);target=promote(x,y);}
+        else {target=promote(x,y);decoy=promote(x+3*dx,y+3*dy);}
+        if(!target.id || !decoy.id)return;
+        // The decoy's contact envelope includes only the later source. An
+        // incorrect per-body scan would let it debit that source before the
+        // earlier source whenever the decoy occupies the first body slot.
+        const std::array<std::array<std::int64_t,2>,2> sources{{{x-dx,y-dy},{x+dx,y+dy}}};
+        for(const auto source:sources)for(int oy=-1;oy<=1;++oy)for(int ox=-1;ox<=1;++ox) {
+            const auto px=source[0]+ox,py=source[1]+oy;
+            if((!ox&&!oy) || (px==x&&py==y))continue;
+            CHECK(c.edit(px,py,wall).outcome==Outcome::Accepted);
+        }
+        const auto scan=CoordinatorTestAccess::acid_scan_bounds(c);
+        CHECK(scan.area()>0 && scan.area()<c.config().world_bounds.area());
+        for(const auto source:sources)
+            CHECK(source[0]>=scan.x && source[1]>=scan.y && source[0]<scan.x+scan.width && source[1]<scan.y+scan.height);
+        const auto step=[&] {
+            auto poses=next_poses(c);for(auto& pose:poses)pose.sleeping=true;
+            if(c.accept_motion(poses).outcome!=Outcome::Accepted ||
+                c.begin_owner_world_tick().outcome!=Outcome::Accepted)return false;
+            (void)world.tick();return c.after_owner_world_tick().outcome==Outcome::Accepted;
+        };
+        auto selected=world.completed_tick_index()+1;const auto end=selected+1024;
+        for(;selected<end;++selected) {
+            bool offered=true;
+            for(const auto source:sources) {
+                const auto offset=chemistry::kNeighbours[chemistry::random(selected,source[0],source[1],40)%8];
+                offered=offered && chemistry::lane_due(selected,source[0],source[1],2,191) &&
+                    source[0]+offset.x==x && source[1]+offset.y==y;
+            }
+            if(offered)break;
+        }
+        CHECK(selected<end);if(selected==end)return;
+        while(world.completed_tick_index()+1<selected) {const auto progressed=step();CHECK(progressed);if(!progressed)return;}
+        CHECK(c.edit(sources[0][0],sources[0][1],{Material::Acid,48,0,220}).outcome==Outcome::Accepted);
+        CHECK(c.edit(sources[1][0],sources[1][1],{Material::Acid,72,0,330}).outcome==Outcome::Accepted);
+        const auto authored=c.accounting().authored_destroyed;
+        CHECK(step());CHECK(world.completed_tick_index()==selected);
+        CHECK(c.inspect_world(sources[0][0],sources[0][1])==Payload(Material::Acid,24,0,220));
+        CHECK(c.inspect_world(sources[1][0],sources[1][1])==Payload(Material::Acid,72,0,330));
+        CHECK(owned_population(c,Material::Wood)==1 && owned_population(c,Material::Acid)==2);
+        CHECK(c.registry().find(target)->counts().structural==0 && c.registry().find(decoy)->counts().structural==1);
+        CHECK(c.accounting().destroyed[static_cast<unsigned>(Material::Wood)]==1 && c.accounting().authored_destroyed==authored);
+        install_geometry(c);check_population_balance(c);
+        // Bounds are a conservative work hint. Invalid poses use the original
+        // dense scan, while clipped non-intersecting/absent owners do no work.
+        auto* body=CoordinatorTestAccess::body(c,decoy);const auto pose=body->pose;
+        body->pose.rotation=std::numeric_limits<double>::quiet_NaN();
+        CHECK(CoordinatorTestAccess::acid_scan_bounds(c)==c.config().world_bounds);
+        body->pose=pose;body->pose.x=-2;body->pose.y=-2;
+        const auto clipped=CoordinatorTestAccess::acid_scan_bounds(c);
+        CHECK(clipped.x==0 && clipped.y==0 && clipped.width>0 && clipped.height>0);
+        body->pose.x=-20;body->pose.y=-20;CHECK(CoordinatorTestAccess::acid_scan_bounds(c).area()==0);
+        body->pose=pose;
+        std::uint64_t digest=1469598103934665603ULL;
+        const auto word=[&](std::uint64_t value){for(unsigned i=0;i<8;++i){digest^=(value>>(i*8))&255U;digest*=1099511628211ULL;}};
+        const auto payload=[&](Payload value){word(static_cast<unsigned>(value.material));word(value.state_a);word(value.state_b);word(static_cast<std::uint16_t>(value.temperature));};
+        for(std::int64_t py=domain.y;py<domain.y+domain.height;++py)
+            for(std::int64_t px=domain.x;px<domain.x+domain.width;++px)payload(c.inspect_world(px,py));
+        for(const auto& shard:c.registry().shards())if(shard.owns_inventory()) {
+            word(shard.handle().id);word(shard.handle().generation);word(shard.material_revision());word(shard.geometry().revision);
+            word(shard.geometry().mask_digest);word(shard.geometry().shape_digest);
+            for(std::size_t at=0;at<shard.area();++at){payload(shard.payload(at));word(static_cast<unsigned>(shard.role(at)));word(shard.schedule(at).incarnation);}
+        }
+        const auto& account=c.accounting();
+        for(std::size_t at=1;at<kQuantityMaterialSlots;++at) {
+            word(account.authored_created[at]);word(account.authored_destroyed[at]);word(account.destroyed[at]);
+            word(account.promoted[at]);word(static_cast<std::uint64_t>(account.world_tick_delta[at]));
+        }
+        std::printf("ACID_ROW_MAJOR backend=%s axis=%s decoy_first=%s tick=%llu first_strength=%u later_strength=%u receipt_digest=%016llx scan_cells=%llu\n",
+            phased?"phased-wave":"serial",horizontal?"horizontal":"vertical",decoy_first?"true":"false",
+            static_cast<unsigned long long>(selected),static_cast<unsigned>(c.inspect_world(sources[0][0],sources[0][1]).state_a),
+            static_cast<unsigned>(c.inspect_world(sources[1][0],sources[1][1]).state_a),
+            static_cast<unsigned long long>(digest),static_cast<unsigned long long>(scan.area()));
+    }
 }
 
 void lava_observation_fences_and_inert_controls() {
@@ -3900,6 +4000,7 @@ int main() {
     acid_attached_owner_cuts_and_fragment_handoff();
     lava_wood_ownership_continuity();
     simultaneous_lava_and_acid_preserve_owner_transactions();
+    acid_contact_scan_preserves_row_major_source_debits();
     lava_observation_fences_and_inert_controls();
     acid_opportunity_slots_are_one_shot_and_generation_fenced();
     m4_matched_native_batch_performance();

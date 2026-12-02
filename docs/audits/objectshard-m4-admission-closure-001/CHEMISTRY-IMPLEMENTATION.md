@@ -137,7 +137,7 @@ cells ignite, all three Lava cells remain, and authored Wood destruction stays
 zero. The natural Acid release still records genuine terrain contact and
 25.692 cells of body travel. Raw output SHA-256:
 `3466a6b52ebe101b3a897eb1f3865c6e912722f3e28a6ca3f21fc18d1dc8570c`.
-The test script is the isolated witness committed at `bb0a96ebf`; the receipt
+The test script is the isolated witness retained on the principal branch at `66c392e8f`; the receipt
 therefore distinguishes application harness identity from native build source.
 
 This is fresh-source development execution with pinned Godot/godot-cpp/Rapier
@@ -198,6 +198,13 @@ flag selects its success criteria. Both new chemistry witnesses also retain
 original application PNGs at paused milestones when executed with a graphical
 renderer and `CYBERSAND_TEST_ARTIFACT_DIR`. Those hooks are skipped in headless
 execution, and only actual graphical runs can qualify the resulting captures.
+
+## Measured Acid scan work
+
+The later order-preserving Acid scan investigation is recorded in
+[ACID-SCAN-PERFORMANCE.md](ACID-SCAN-PERFORMANCE.md). Its native component timing
+is separate from the earlier actual application witnesses above. A new runtime
+must be built before using those witnesses to qualify this later source change.
 
 ## Thermodynamics handoff
 

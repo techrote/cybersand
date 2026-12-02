@@ -1,0 +1,181 @@
+{
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "build_receipt_sha256": "939672c881c593c338f45e336b8d84f911dfa15fa85ba6f7a725e3bb94d3b476",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "driver_sha256": "c01137b73b1a27991b6a3214f5f22012712e8b5657b58a48172aa3189529a9a1",
+  "output_sha256": "01964f01057d66c69bacb66565672a1bc0eadd9439cbb37ee88a328557c77876",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "probe_sha256": "a9cb393949ac4b39cdbddea05da011552b4c9e04bcbd3abf133697aa56c54e8a",
+  "report": {
+    "cases": [
+      {
+        "World_tick": {
+          "max_us": 1239.887,
+          "mean_us": 8.744,
+          "p50_us": 4.166,
+          "p95_us": 6.479,
+          "p99_us": 37.005,
+          "samples": 1000
+        },
+        "acid_cells": 1,
+        "advance_acid": {
+          "max_us": 1.082,
+          "mean_us": 0.037,
+          "p50_us": 0.03,
+          "p95_us": 0.041,
+          "p99_us": 0.07,
+          "samples": 1000
+        },
+        "bodies": 0,
+        "extent": 1024,
+        "native_ticks": 1200,
+        "owned_wood": 0,
+        "owner_preparation": {
+          "max_us": 56.163,
+          "mean_us": 1.968,
+          "p50_us": 1.462,
+          "p95_us": 2.404,
+          "p99_us": 2.794,
+          "samples": 1000
+        },
+        "remaining_owner_service": {
+          "max_us": 36.113,
+          "mean_us": 3.707,
+          "p50_us": 2.934,
+          "p95_us": 4.927,
+          "p99_us": 6.56,
+          "samples": 1000
+        }
+      },
+      {
+        "World_tick": {
+          "max_us": 1849.234,
+          "mean_us": 17.402,
+          "p50_us": 8.783,
+          "p95_us": 30.515,
+          "p99_us": 99.387,
+          "samples": 1000
+        },
+        "acid_cells": 1,
+        "advance_acid": {
+          "max_us": 7531.539,
+          "mean_us": 3327.41,
+          "p50_us": 2975.132,
+          "p95_us": 5096.998,
+          "p99_us": 5451.263,
+          "samples": 1000
+        },
+        "bodies": 1,
+        "extent": 1024,
+        "native_ticks": 1200,
+        "owned_wood": 9,
+        "owner_preparation": {
+          "max_us": 271.149,
+          "mean_us": 25.708,
+          "p50_us": 20.461,
+          "p95_us": 49.553,
+          "p99_us": 96.151,
+          "samples": 1000
+        },
+        "remaining_owner_service": {
+          "max_us": 159.115,
+          "mean_us": 9.258,
+          "p50_us": 6.62,
+          "p95_us": 20.09,
+          "p99_us": 43.464,
+          "samples": 1000
+        }
+      },
+      {
+        "World_tick": {
+          "max_us": 1261.187,
+          "mean_us": 16.21,
+          "p50_us": 8.453,
+          "p95_us": 20.801,
+          "p99_us": 63.514,
+          "samples": 1000
+        },
+        "acid_cells": 1,
+        "advance_acid": {
+          "max_us": 15853.442,
+          "mean_us": 3300.56,
+          "p50_us": 2914.164,
+          "p95_us": 5090.54,
+          "p99_us": 5452.203,
+          "samples": 1000
+        },
+        "bodies": 6,
+        "extent": 1024,
+        "native_ticks": 1200,
+        "owned_wood": 54,
+        "owner_preparation": {
+          "max_us": 1066.702,
+          "mean_us": 25.425,
+          "p50_us": 20.34,
+          "p95_us": 36.484,
+          "p99_us": 79.097,
+          "samples": 1000
+        },
+        "remaining_owner_service": {
+          "max_us": 2035.759,
+          "mean_us": 15.17,
+          "p50_us": 9.484,
+          "p95_us": 22.022,
+          "p99_us": 53.248,
+          "samples": 1000
+        }
+      },
+      {
+        "World_tick": {
+          "max_us": 32463.479,
+          "mean_us": 44.38,
+          "p50_us": 7.451,
+          "p95_us": 14.271,
+          "p99_us": 35.442,
+          "samples": 1000
+        },
+        "acid_cells": 1,
+        "advance_acid": {
+          "max_us": 8008.233,
+          "mean_us": 2905.528,
+          "p50_us": 2655.611,
+          "p95_us": 4434.75,
+          "p99_us": 5315.312,
+          "samples": 1000
+        },
+        "bodies": 12,
+        "extent": 1024,
+        "native_ticks": 1200,
+        "owned_wood": 108,
+        "owner_preparation": {
+          "max_us": 1555.971,
+          "mean_us": 22.585,
+          "p50_us": 18.678,
+          "p95_us": 27.511,
+          "p99_us": 64.184,
+          "samples": 1000
+        },
+        "remaining_owner_service": {
+          "max_us": 2133.442,
+          "mean_us": 14.786,
+          "p50_us": 9.404,
+          "p95_us": 20.1,
+          "p99_us": 66.218,
+          "samples": 1000
+        }
+      }
+    ],
+    "failures": 0,
+    "schema": "objectshard-acid-scan-component-v1",
+    "scope": "exact supplied runtime native component with real World ticks; native value-pose ownership receipts, no Rapier/render/owner-machine timing claim"
+  },
+  "runtime_sha256": "ace8bda8dd874ce2c0318e966f829af345ff83e7fd51b7eb94356056786f2fd8",
+  "schema": "objectshard-acid-scan-runtime-profile-v1",
+  "source_commit": "a7285e8a594f71c8efb3d3b89d418fbcdef1c134",
+  "status": "measured"
+}

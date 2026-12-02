@@ -1,0 +1,9 @@
+ACID_ROW_MAJOR backend=serial axis=vertical decoy_first=false tick=135 first_strength=24 later_strength=72 receipt_digest=deb476a9d6cb0e49
+ACID_ROW_MAJOR backend=serial axis=vertical decoy_first=true tick=135 first_strength=24 later_strength=72 receipt_digest=b53f09f96fdb89c1
+ACID_ROW_MAJOR backend=serial axis=horizontal decoy_first=false tick=275 first_strength=24 later_strength=72 receipt_digest=856989cf5aa9f901
+ACID_ROW_MAJOR backend=serial axis=horizontal decoy_first=true tick=275 first_strength=24 later_strength=72 receipt_digest=90b2846ce8f39039
+ACID_ROW_MAJOR backend=phased-wave axis=vertical decoy_first=false tick=135 first_strength=24 later_strength=72 receipt_digest=deb476a9d6cb0e49
+ACID_ROW_MAJOR backend=phased-wave axis=vertical decoy_first=true tick=135 first_strength=24 later_strength=72 receipt_digest=b53f09f96fdb89c1
+ACID_ROW_MAJOR backend=phased-wave axis=horizontal decoy_first=false tick=275 first_strength=24 later_strength=72 receipt_digest=856989cf5aa9f901
+ACID_ROW_MAJOR backend=phased-wave axis=horizontal decoy_first=true tick=275 first_strength=24 later_strength=72 receipt_digest=90b2846ce8f39039
+ACID_ORDER_REFERENCE checks=2080 failures=0

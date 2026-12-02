@@ -429,6 +429,7 @@ private:
     [[nodiscard]] bool pocket_fenced(Handle shard,std::uint32_t cell) const noexcept;
     [[nodiscard]] Outcome fence_invalid_entry(Handle shard,std::uint32_t cell);
     void begin_acid_tick();
+    [[nodiscard]] Bounds acid_scan_bounds() const noexcept;
     void advance_acid();
     void begin_lava_tick();
     void advance_lava();
