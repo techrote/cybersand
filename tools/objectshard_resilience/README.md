@@ -4,7 +4,8 @@
 
 `OBJECTSHARD-M4-ADMISSION-CLOSURE-001` uses `run_focus.py --admission-closure`.
 Its fixed inventory includes the original resilience cases, authored save/reopen,
-native Acid severance, reconstructed-fragment dynamics, obstruction release and
+native Acid severance and repeated detached corrosion, reconstructed-fragment
+dynamics, obstruction release and
 detached Lava continuity, all ten shipped admission specimens, and an actual
 refused child-reconstruction plus backend resource-retirement control. The exact
 selected inventory, required Acid continuity expectation, runtime, original logs

@@ -51,6 +51,7 @@ CLOSURE_CASES = {
     'test_object_shard_m4_lava_continuity': 'objectshard-m4-lava-continuity-v1',
     'test_object_shard_m4_admission_scenes': 'objectshard-m4-admission-scenes-v1',
     'test_object_shard_m4_reconstruction_refusal': 'objectshard-m4-reconstruction-refusal-v1',
+    'test_object_shard_m4_repeated_corrosion': 'objectshard-m4-repeated-corrosion-v1',
 }
 PROFILES = {'resilience': CASES, 'admission-save': ADMISSION_CASES,
             'admission-closure': CLOSURE_CASES}
@@ -105,14 +106,21 @@ def receipt(raw, schema):
     return value
 
 
-def case_environment(environment, folder: Path, name: str, *, selection=CASES):
+def inventory_environment(environment, folder: Path, name: str, *, selection):
+    """Reserve one fresh artifact namespace without naming a focus profile."""
     require(name in selection, 'Unknown focused inventory owner')
+    require(isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9_-]+', name), 'Invalid inventory owner name')
     inventory = folder.resolve() / 'inventory' / name
     require(not inventory.parent.is_symlink() and not getattr(inventory.parent, 'is_junction', lambda: False)(),
             'Linked inventory namespace refused')
     require(not inventory.exists() and not inventory.is_symlink(), 'Preserve previous case inventory: ' + name)
     inventory.mkdir(parents=True)
-    return {**environment, **case_overrides(selection, name), 'CYBERSAND_TEST_ARTIFACT_DIR': str(inventory)}
+    return {**environment, 'CYBERSAND_TEST_ARTIFACT_DIR': str(inventory)}
+
+
+def case_environment(environment, folder: Path, name: str, *, selection=CASES):
+    return inventory_environment({**environment, **case_overrides(selection, name)}, folder,
+                                 name, selection=selection)
 
 
 def inventory_files(value, folder: Path, name: str, *, selection=CASES):

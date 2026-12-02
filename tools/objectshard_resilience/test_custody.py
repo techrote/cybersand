@@ -22,6 +22,22 @@ run_focus = focused_driver()
 
 
 class FocusedEvidence(unittest.TestCase):
+    def test_separate_population_inventory_does_not_register_a_focus_profile(self):
+        selection = {'population-water-3': 'objectshard-m4-dynamics-population-v1'}
+        with tempfile.TemporaryDirectory() as value:
+            folder = Path(value)
+            with self.assertRaisesRegex(Exception, 'Unknown qualification selection'):
+                run_focus.case_environment({}, folder, 'population-water-3', selection=selection)
+            self.assertFalse((folder / 'inventory').exists())
+            env = run_focus.inventory_environment({'existing': 'value'}, folder,
+                                                  'population-water-3', selection=selection)
+            self.assertEqual(env, {'existing': 'value', 'CYBERSAND_TEST_ARTIFACT_DIR':
+                                  str(folder / 'inventory/population-water-3')})
+            with self.assertRaisesRegex(Exception, 'Preserve previous case inventory'):
+                run_focus.inventory_environment({}, folder, 'population-water-3', selection=selection)
+            with self.assertRaisesRegex(Exception, 'Unknown focused inventory owner'):
+                run_focus.inventory_environment({}, folder, 'population-water-6', selection=selection)
+
     def test_closure_recording_is_optional_and_legacy_default_is_preserved(self):
         self.assertEqual(launcher.recording_mode('admission-closure'), 'off')
         self.assertEqual(launcher.recording_mode('resilience'), 'on')
