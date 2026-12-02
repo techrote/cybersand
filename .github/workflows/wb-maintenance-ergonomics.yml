@@ -2,7 +2,7 @@ name: Workbench maintenance ergonomics independent graphical qualification
 
 on:
   push:
-    branches: [integration/workbench-maintenance-cumulative-001]
+    branches: [integration/workbench-maintenance-cumulative-retry-001]
 
 permissions:
   contents: read

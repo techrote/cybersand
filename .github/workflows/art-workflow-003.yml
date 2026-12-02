@@ -1,7 +1,7 @@
 name: Creative workflow 003 source and extracted Windows
 on:
   push:
-    branches: ['integration/workbench-maintenance-cumulative-001']
+    branches: ['integration/workbench-maintenance-cumulative-retry-001']
     paths:
       - 'godot/**'
       - 'tools/ci/run_creative_workflow_003.py'

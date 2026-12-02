@@ -2,7 +2,7 @@ name: Save integrity exact-source Linux and Windows qualification
 
 on:
   push:
-    branches: [maintenance/save-integrity-closure-001, integration/workbench-maintenance-cumulative-001]
+    branches: [maintenance/save-integrity-closure-001, integration/workbench-maintenance-cumulative-retry-001]
     paths:
       - '.github/workflows/save-integrity-closure.yml'
       - 'godot/scripts/**'
