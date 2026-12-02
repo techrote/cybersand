@@ -51,12 +51,23 @@ func pose_matches(states: PackedFloat32Array) -> bool:
 	return true
 
 func _run() -> void:
+	# Let the transaction coroutine unwind before starting another host. Its
+	# locals retain retired native World/owner references, freed scene-node
+	# references, and factory/barrier resources; none is used by the cohorts.
+	var bridge: Variant = await _exercise_transactions()
+	if bridge == null:
+		_finish();return
+	for variant: String in ["freemass","reference","cached","cached_dormant","whole"]:
+		await play_cohort(bridge,variant)
+	_finish()
+
+func _exercise_transactions() -> Variant:
 	root.size = Vector2i(1600,1000)
 	desktop = load("res://main.tscn").instantiate()
 	desktop.paused = true
 	root.add_child(desktop)
 	if not await wait_for(func() -> bool: return not desktop.tower_context.get("native_default_demo",{}).is_empty()):
-		expect(false,"actual ordinary Main bootstrap publishes native constructor origin");_finish();return
+		expect(false,"actual ordinary Main bootstrap publishes native constructor origin");return null
 	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 	var pressure: PackedInt32Array = choose(bridge,"pressure_flow_v1")
 	var whole: PackedInt32Array = choose(bridge,"cellular_yield_v1")
@@ -78,7 +89,7 @@ func _run() -> void:
 	expect(panel.apply_active(),"ordinary panel Apply callback queues the selected policy")
 	expect(await wait_for(func() -> bool: return not desktop.simulation_worker.prepared_physical_liquid_values().is_empty()),
 		"exclusive owner publishes private candidate terrain and body identity; status="+str(desktop.tower_context.get("status","unpublished")))
-	if desktop.simulation_worker.prepared_physical_liquid_values().is_empty(): _finish();return
+	if desktop.simulation_worker.prepared_physical_liquid_values().is_empty(): return null
 	var publication: Dictionary = desktop.simulation_worker.prepared_physical_liquid_values()
 	expect(pose_matches(held.initial_body_states()) and publication.initial_bodies==held.initial_body_states(),
 		"actual default positions and signed rotations feed the private permanent graph and native masks")
@@ -218,9 +229,7 @@ func _run() -> void:
 	expect(pose_matches(desktop.rapier_bridge.pack_body_states()) and desktop.character_position==desktop.CHARACTER_SPAWN,
 		"restart preserves original poses and sampled player spawn")
 	desktop.queue_free();desktop = null;await process_frame
-	for variant: String in ["freemass","reference","cached","cached_dormant","whole"]:
-		await play_cohort(bridge,variant)
-	_finish()
+	return bridge
 
 func play_cohort(bridge: Variant, variant: String) -> void:
 	var observer := PlayObserver.new()
