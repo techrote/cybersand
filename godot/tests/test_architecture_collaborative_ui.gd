@@ -19,6 +19,15 @@ func run() -> void:
 	await process_frame
 	check(panel.visible and is_instance_valid(panel.workflow) and panel.workflow.session==panel.session,"shipped panel uses exactly one host workflow and one native session")
 	check(wb.art_batches==null,"opening collaborative Architecture sends no Art request or shared lifecycle mutation")
+	# Qualify the retained specialist route through the shipped disclosure control.
+	var advanced_index: int=-1
+	for index: int in panel.mode_selector.item_count:
+		if str(panel.mode_selector.get_item_metadata(index))=="advanced": advanced_index=index
+	if not check(advanced_index>=0 and panel.mode_selector.is_visible_in_tree() and not panel.mode_selector.disabled,"Advanced workflow is discoverable through an enabled shipped selector"): await finish(); return
+	panel.mode_selector.select(advanced_index)
+	panel.mode_selector.item_selected.emit(advanced_index)
+	await process_frame
+	check(panel.workflow_mode=="advanced" and not panel.tabs.is_tab_hidden(2) and not panel.tabs.is_tab_hidden(4) and panel._show_module_advanced.button_pressed,"explicit Advanced selection reveals the retained metadata and delegated-detail controls")
 	if not check(panel.library.load_library(catalogue_path).ok,"actual harvested forty-part library imports with exact content pins"): await finish(); return
 	panel.search.clear(); panel._refresh_modules()
 	for frame: int in 45: await process_frame
@@ -64,15 +73,23 @@ func run() -> void:
 	check(foundation_actual.config.source_cells==foundation_preview.projected_cells,"whole native region equals the exact approved foundation projection")
 	check(panel.library.summaries().filter(func(item: Dictionary) -> bool: return item.id=="stepped-foundation")[0].native_readback_verified,"identity replay establishes new current-session observation for the exact imported foundation")
 	select_module("tapered-pier")
+	panel.tabs.current_tab=0
+	await panel._reveal_module_control(panel._snap_toggle)
+	panel._snap_toggle.button_pressed=true
+	await panel._reveal_module_control(panel.source_connector)
+	check(panel._snap_body.is_visible_in_tree() and panel.source_connector.is_visible_in_tree() and not panel.source_connector.disabled,"explicit connection disclosure exposes the shipped source selector")
 	panel.origin_fields[0].value=212; panel.origin_fields[1].value=186
 	for index: int in panel.source_connector.item_count:
-		if panel.source_connector.get_item_metadata(index)=="foot": panel.source_connector.select(index)
+		if panel.source_connector.get_item_metadata(index)=="foot":
+			panel.source_connector.select(index)
+			panel.source_connector.item_selected.emit(index)
 	await panel.inspect_snap_targets()
 	var target_index:=-1
 	for index: int in panel._snap_inventory.get("targets",[]).size():
 		if panel._snap_inventory.targets[index].id=="bearing": target_index=index
 	if not check(target_index>=0,"actual native foundation exposes its rechecked authored bearing contact"): await finish(); return
 	panel.target_connector.select(target_index)
+	panel.target_connector.item_selected.emit(target_index)
 	panel.find_snap_poses()
 	var candidate_index:=-1
 	for index: int in panel._snap_candidates.size():
@@ -80,10 +97,17 @@ func run() -> void:
 		if candidate.placement.origin==[212,186] and candidate.placement.transform=="identity": candidate_index=index
 	if not check(candidate_index>=0,"shipped bounded snap controls find the exact opposing full-span native bearing pose"): await finish(); return
 	panel.snap_list.select(candidate_index)
+	panel.snap_list.item_selected.emit(candidate_index)
 	check(panel._snap_candidates[candidate_index].contact.cell_count==24 and panel.snap_list.get_item_text(candidate_index).contains("24 contact cells"),"candidate exposes its complete twenty-four-cell contact span")
 	var snap_unchanged: Dictionary=await wb.capture_batch_source(region)
 	check(snap_unchanged.config.source_cells==foundation_actual.config.source_cells,"inspecting contacts and searching poses performs zero native writes")
 	panel.tabs.current_tab=0
+	await panel._reveal_module_control(panel.snap_button)
+	# ScrollContainer repositions children during its queued layout pass.
+	await process_frame
+	if DisplayServer.get_name()!="headless": await RenderingServer.frame_post_draw
+	var snap_scroll: ScrollContainer=panel._snap_body.get_parent().get_parent() as ScrollContainer
+	check(snap_scroll!=null and panel.snap_list.is_visible_in_tree() and panel.snap_button.is_visible_in_tree() and not panel.snap_button.disabled and snap_scroll.get_global_rect().encloses(panel.snap_list.get_global_rect()) and snap_scroll.get_global_rect().encloses(panel.snap_button.get_global_rect()),"selected candidate and enabled snap-proposal control are visibly framed before capture")
 	await screenshot("collaborative-native-snap","Bounded pose candidates against currently inspected native foundation contacts; still proposals.")
 	panel.propose_snap()
 	check(panel.session.stage().module_bindings.size()==1 and panel.session.preview.is_empty(),"selected snap proposes one pinned instance and explicit binding without applying it")
