@@ -356,6 +356,13 @@ func continuing_fragment_impacts() -> bool:
 		coupled_stages.append({"stage":"fragment_second_impact_failure","contacts":contact_records,
 			"history":ui.pixel_flight.damage_history.slice(history_begin),"body":ui.body_state(fragment_id)})
 		return false
+	for index: int in range(1,contact_records.size()):
+		var previous: Dictionary = contact_records[index-1].receipt
+		var current: Dictionary = contact_records[index].receipt
+		if not check(previous.has("semantic_elapsed") and current.has("semantic_elapsed"),
+				"accepted fragment damage records retained semantic elapsed time"): return false
+		check(float(current.semantic_elapsed)-float(previous.semantic_elapsed)>=0.2-0.000001,
+			"impact erosion cooldown spans physical reconstruction for the same material owner")
 	if not await pause(): return false
 	var after: Dictionary = host.physical_actor_session.capture_aircraft_state(fragment_id)
 	var after_body: Dictionary = ui.body_state(fragment_id).duplicate(true)

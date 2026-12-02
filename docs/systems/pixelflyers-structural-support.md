@@ -129,8 +129,9 @@ engine hashes, material/body counts, physical and native publication identities,
 camera bounds and image hash. `PIXELFLYERS_SOURCE_COMMIT` can supply the runner's
 declared source commit; local file hashes remain independently recorded. Asking
 for images on a headless display refuses rather than producing a false capture.
-With the environment variable unset, the ordinary 88-check headless gate is
-unchanged.
+With the environment variable unset, the current 90-check headless gate exercises
+all four cases without capture work. The accepted repeated damage events must be
+at least 0.2 semantic seconds apart even when the physical cohort is reconstructed.
 
 These fixtures disable gravity and aerodynamic loading to attribute the measured
 effects to actual contact, structural reconstruction and transfer. They complement
