@@ -1,0 +1,74 @@
+{
+  "kelp-full-control.cells": {
+    "bytes": 393229,
+    "retained_as": "kelp-full-control.cells.gz",
+    "retained_sha256": "0b0b239915fed908b68fa3f7601d4994d6cb6952051d4993b0dc4ff3ef2a8b4e",
+    "sha256": "c896a61a0eddc645fac2da0fab71ad283a4725e92715111f88ec21ff3ba4d198"
+  },
+  "kelp-full-control.cyps": {
+    "bytes": 400468,
+    "retained_as": "kelp-full-control.cyps.gz",
+    "retained_sha256": "031914c91c7da577ee5be07f81eb699862a9efbc6eb1854fc9c997a1212aac54",
+    "sha256": "9a0d7cb9cc81d5804acf34f998e592e73fd994f17285f14429fb7aedf62fe285"
+  },
+  "kelp-full-control.ppm": {
+    "bytes": 196623,
+    "retained_as": "kelp-full-control.ppm.gz",
+    "retained_sha256": "54747ef7327db2e303507dfbc76866611a8a83933791b507948f6eaf7068ab13",
+    "sha256": "113e4ef01d97cd83c70f0d678831b6e95e2f12059da62d4672b6967c85834d37"
+  },
+  "kelp-shallow-control.cells": {
+    "bytes": 393229,
+    "retained_as": "kelp-shallow-control.cells.gz",
+    "retained_sha256": "a16bba901fd630bd181a97bf3b0d7b3c9549b0cccf6c2947055f058ad8ebc18b",
+    "sha256": "d644c73d27535ba7fb3d8044eb8aa9f0403e181bf46ff598f994a722e96d7be8"
+  },
+  "kelp-shallow-control.cyps": {
+    "bytes": 597534,
+    "retained_as": "kelp-shallow-control.cyps.gz",
+    "retained_sha256": "3fbcee860c72fd73d25b80bcf0b8ee39694c99d395ee94ad10a2d913dd56ad53",
+    "sha256": "89f87f11a8c851817326f0d2519dd25a91981538b87a10b46eff9d6ea6a088e8"
+  },
+  "kelp-shallow-control.ppm": {
+    "bytes": 196623,
+    "retained_as": "kelp-shallow-control.ppm.gz",
+    "retained_sha256": "45c3ef828557fb6e31491566028b6d1e963d997243fd9ef47d84b5fbd1a73f69",
+    "sha256": "de36a11449c47610111956167e0ee5b66b3d24c210e35eb250a9f8027d1637ca"
+  },
+  "kelp-waterfall-before.cells": {
+    "bytes": 1572877,
+    "retained_as": "kelp-waterfall-before.cells.gz",
+    "retained_sha256": "afcfdb3e74ce23da0e784fcf374bbd8a5aec45c91025a27d3a5e3353760a63f3",
+    "sha256": "0feabd4f67a33d0692cbb8eb15cba79a6c8d15038d1f2b56f93d1619daa4df73"
+  },
+  "kelp-waterfall-before.cyps": {
+    "bytes": 1582832,
+    "retained_as": "kelp-waterfall-before.cyps.gz",
+    "retained_sha256": "1cab8833f49ceac922ae6c6afe74a00ba3487aa5f0595dfcfeef22842e9faf31",
+    "sha256": "291657be7ce8bf9309722d83f2095793f189b53ccd865917fdf91ec03dc127d7"
+  },
+  "kelp-waterfall-before.ppm": {
+    "bytes": 786447,
+    "retained_as": "kelp-waterfall-before.ppm.gz",
+    "retained_sha256": "35b0fdbb6e7cbb645bcbf6b4915eb0ae4dd186e031373410f3411e1ce1c6086a",
+    "sha256": "bf9db1e3699662084bec48d3a7c9902c7574584d579b18f5d09afb9d59b09e87"
+  },
+  "kelp-waterfall-mature.cells": {
+    "bytes": 1572877,
+    "retained_as": "kelp-waterfall-mature.cells.gz",
+    "retained_sha256": "131eeb9a7ed6f305e91953cba61c538d647183a1342ebaf5f5b9c809c04f188e",
+    "sha256": "69c80e9457f7a1b92762bf453299d8ddf3771e1fe59d31a50b3c0b802bc6df0f"
+  },
+  "kelp-waterfall-mature.cyps": {
+    "bytes": 1779930,
+    "retained_as": "kelp-waterfall-mature.cyps.gz",
+    "retained_sha256": "a7fd5b9573a0d07cbc34a8ad8506d991019c6be2d5e6e9ce552f03444b778d86",
+    "sha256": "e34ad474870076bb6cfda14a11cb1d6a98222b71bcc7f8d224bd993bd6c77e70"
+  },
+  "kelp-waterfall-mature.ppm": {
+    "bytes": 786447,
+    "retained_as": "kelp-waterfall-mature.ppm.gz",
+    "retained_sha256": "cea522fb1563a82907dd5f7c0776563e12fba545d9bcbcc300d1c777bdc11e0e",
+    "sha256": "846d48147e9d3726693ee734aa038815af2c062b1ce7e79c74de9e9aeeeda75c"
+  }
+}
