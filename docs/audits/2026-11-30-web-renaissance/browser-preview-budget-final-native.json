@@ -1,0 +1,70 @@
+{
+  "schema": "cybersand-web-preview-budget-hosted-native-v1",
+  "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+  "source_tree": "0c52bb99807771275cac73b2d3e838cb944ce24a",
+  "github_job_id": 141927165908,
+  "observed_gate": {
+    "checks": 65,
+    "failures": 0,
+    "completed_utc": "2026-11-30T14:42:14.5665069Z"
+  },
+  "qualification_scope": "Fresh hosted native execution of the committed reconstructed fixture; not actual browser latency or physical-owner acceptance.",
+  "source_files": {
+    "godot/scripts/workbench_generator_dialog.gd": {
+      "git_blob": "a529a08f0ef6fe64eeae00227327dde45ed24ff3",
+      "sha256": "c18b45d8e18b1d0dac8f6b76f17e22d2f696e92453efbd3db2eebf5aa19b0a75",
+      "bytes": 36028
+    },
+    "godot/tests/test_web_generator_preview_budget.gd": {
+      "git_blob": "d4ba77720b283d081985a606027d2701cf9bba5c",
+      "sha256": "e41857fc7d30c2549f19c84c3de3fa30b037a814ea88008624cc4ba0a165ebf0",
+      "bytes": 7330
+    }
+  },
+  "decoded_job_log": {
+    "sha256": "2668ec9aefd6f118afc3bb9620edc580c3685f9d2afccabd4ea2718a5c588fb7",
+    "bytes": 629290,
+    "scope": "Complete decoded UTF-8 job log fetched from GitHub; original compressed transport is not asserted."
+  },
+  "exact_selected_log_lines": [
+    "2026-11-30T14:42:09.5799914Z WEB_PREVIEW_BUDGET profile=gen007-deepworks desktop_turns=160 browser_turns=30 max_native_control_turn_usec=12949 sha256=5dc2667ec29775ad93c5bf5a90445d565c7fd931599259a89c5b437549be9fd2 scope=native-correctness-control-not-browser-latency",
+    "2026-11-30T14:42:12.9574020Z WEB_PREVIEW_BUDGET profile=strata-natural desktop_turns=48 browser_turns=24 max_native_control_turn_usec=10768 sha256=8918d3ad42b020ff5e386c8c5e23d30d7e05523769f16365bf8430eae84f88ea scope=native-correctness-control-not-browser-latency",
+    "2026-11-30T14:42:14.5665069Z WEB_GENERATOR_PREVIEW_BUDGET checks=65 failures=0"
+  ],
+  "callback_controls": [
+    {
+      "profile": "gen007-deepworks",
+      "desktop_callbacks": 160,
+      "forced_browser_callbacks": 30,
+      "max_observed_native_control_turn_usec": 12949,
+      "materials_sha256": "5dc2667ec29775ad93c5bf5a90445d565c7fd931599259a89c5b437549be9fd2"
+    },
+    {
+      "profile": "strata-natural",
+      "desktop_callbacks": 48,
+      "forced_browser_callbacks": 24,
+      "max_observed_native_control_turn_usec": 10768,
+      "materials_sha256": "8918d3ad42b020ff5e386c8c5e23d30d7e05523769f16365bf8430eae84f88ea"
+    }
+  ],
+  "implemented_budget": {
+    "soft_elapsed_usec": 8000,
+    "max_iterations": 32,
+    "max_requested_cells": 65536,
+    "color_unit_cells": 1024,
+    "atomic_exception": "An existing native call and final digest/texture creation cannot be preempted; elapsed target is not a hard callback deadline."
+  },
+  "observed_controls": [
+    "Byte-identical material/provenance/receipt packets under unchanged desktop and forced browser policies",
+    "Byte-identical complete color raster",
+    "Cancellation during native work and color preparation retires pending/installable state",
+    "Stale attestation refused; explicit restore recovers exact prior accepted proposal",
+    "Phase changes yield before color preparation",
+    "GEN-0072048 semantic bounds still refused",
+    "Actual admitted256 chunk makes65536-cell progress and yields",
+    "Unsupported512 chunk refused by native admission",
+    "Oversized post-admission work unit terminates instead of remaining pending"
+  ],
+  "recovery_boundary": "Original product revision was recovered with its recorded pre-failure SHA-256 b64564c2cf4518671ee760bb0a415e36cdf4ba27eb20b023cb0048ecdb0a2c6d. The both-Web predicate correction creates the new product hash recorded above. The reconstructed fixture was not hash-matched to unavailable local originals; this fresh hosted execution qualifies the committed fixture.",
+  "browser_followup": "Run source-matched Chromium threaded tools and record actual preview/installation/cancellation latency. Native callback counts are not browser speedup measurements."
+}

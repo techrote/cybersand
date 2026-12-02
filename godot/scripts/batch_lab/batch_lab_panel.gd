@@ -38,6 +38,7 @@ var _blind_codes: Dictionary = {}
 var _render_rig: SubViewport
 var _current_file_action := ""
 var _pending_confirmation: Callable
+var _browser_export_directories: Array[String] = []
 
 var grid := GridContainer.new()
 var family := OptionButton.new()
@@ -272,6 +273,10 @@ func _build_ui() -> void:
 	_key.custom_minimum_size.x = 380
 	_key_dialog.add_child(_key)
 	_key_dialog.confirmed.connect(func() -> void:
+		if OS.has_feature("web"):
+			_key.clear()
+			_note(preload("res://scripts/web_execution_policy.gd").model_service_refusal())
+			return
 		controller.set_credential(_key_provider, _key.text)
 		_key.clear()
 		_note("Credential updated for " + _key_provider + ". It remains in this process only."))
@@ -295,9 +300,15 @@ func _build_configuration() -> void:
 	row = _row(form)
 	_label(row, "Provider")
 	for value: String in PROVIDERS: provider.add_item(value)
+	if OS.has_feature("web"):
+		for index: int in range(3,PROVIDERS.size()): provider.set_item_disabled(index,true)
+		provider.tooltip_text = "Procedural, random and Direct JSON execute locally in native Worlds. Model services require desktop."
 	provider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(provider)
-	_button(row, "Key…", _open_key)
+	var key_button := _button(row, "Key…", _open_key)
+	if OS.has_feature("web"):
+		key_button.disabled = true
+		key_button.tooltip_text = preload("res://scripts/web_execution_policy.gd").model_service_refusal()
 	_text_field(_row(form), model, "Model")
 	_text_field(_row(form), endpoint, "Endpoint", "Uses the existing Art provider transport. Cloud calls remain refused without separate spending authority.")
 	row = _row(form)
@@ -648,6 +659,9 @@ func harvest_selected_module() -> void:
 
 
 func _open_key() -> void:
+	if OS.has_feature("web"):
+		_note(preload("res://scripts/web_execution_policy.gd").model_service_refusal())
+		return
 	_key_provider = PROVIDERS[provider.selected]
 	_key.clear()
 	_key_dialog.popup_centered(Vector2i(430, 130))
@@ -1006,6 +1020,22 @@ func _render_one(index: int) -> void:
 
 
 func _open_file(action: String) -> void:
+	if OS.has_feature("web"):
+		if _active(): _note("Stop or wait before importing or exporting a Batch Lab session."); return
+		var transfer := preload("res://scripts/web_file_transfer.gd")
+		if action == "open":
+			var error: Error = transfer.request(self,".json,application/json",transfer.Platform.MAX_IMPORT_BYTES,
+				_browser_session_selected,_note)
+			if error != OK: _note("Browser file selection unavailable: " + error_string(error))
+		elif action == "save":
+			var staged := transfer.temporary_path()
+			if staged.has("error"): _note(str(staged.error)); return
+			if _outcome(controller.save_session(staged.path)):
+				var error: Error = transfer.download_file(self,staged.path,"batch-lab-session.json","application/json")
+				_note("Batch session download requested." if error == OK else "Browser download refused: " + error_string(error) + ". Browser files are limited to 64 MiB.")
+			DirAccess.remove_absolute(staged.path)
+		elif action == "export": _browser_export_grid()
+		return
 	_current_file_action = action
 	_files.clear_filters()
 	_files.current_dir = ProjectSettings.globalize_path("user://")
@@ -1018,6 +1048,32 @@ func _open_file(action: String) -> void:
 		_files.add_filter("*.json", "Batch Lab session")
 		_files.current_file = "batch-lab-session.json"
 	_files.popup_centered_clamped(Vector2i(780, 520), 0.9)
+
+
+func _browser_session_selected(_filename: String, bytes: PackedByteArray) -> void:
+	if _active(): _note("Selected session was not applied: stop or wait for the active grid."); return
+	var staged := preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes)
+	if staged.has("error"): _note(str(staged.error)); return
+	if _outcome(controller.load_session(staged.path)):
+		_grid_replaced()
+		for index: int in controller.tiles.size(): _tile_changed(index)
+	DirAccess.remove_absolute(staged.path)
+
+
+func _browser_export_grid() -> void:
+	var transfer := preload("res://scripts/web_file_transfer.gd")
+	var staged := transfer.temporary_path()
+	if staged.has("error"): _note(str(staged.error)); return
+	var directory: String = staged.path.trim_suffix(".json") + "-results"
+	_browser_export_directories.append(directory)
+	if not _outcome(export_grid(directory)): return
+	var packed := transfer.archive_flat_directory(directory)
+	if packed.has("error"): _note(str(packed.error)); return
+	var error: Error = transfer.download_file(self,packed.path,"cybersand-batch-results.zip","application/zip")
+	_note("Requested ZIP download containing %d original result, image and session files." % packed.files if error == OK else "Browser ZIP download failed: " + error_string(error))
+	DirAccess.remove_absolute(packed.path)
+	transfer.remove_flat_directory(directory)
+	_browser_export_directories.erase(directory)
 
 
 func _file_selected(path: String) -> void:
@@ -1073,3 +1129,5 @@ func _exit_tree() -> void:
 	_render_epoch += 1
 	_source_epoch += 1
 	if is_instance_valid(controller): controller.stop()
+	for directory: String in _browser_export_directories:
+		preload("res://scripts/web_file_transfer.gd").remove_flat_directory(directory)

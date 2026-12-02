@@ -235,6 +235,7 @@ func _read_only_evidence() -> bool:
 	return _historical_only or proposal.get("historical_only",false)
 
 func open_panel() -> void:
+	if OS.has_feature("web"): status = str(_runtime_info().error)
 	show();_paint.button_pressed=true;_refresh()
 
 func inspect_saved_evidence() -> void:
@@ -243,7 +244,11 @@ func inspect_saved_evidence() -> void:
 	var path:=Setup._path(bench._name.text)
 	if path.is_empty(): _say("Choose the saved map name first.");return
 	_historical_only=true
-	_thread=Thread.new();_thread_kind="load_saved";_started=Time.get_ticks_msec()
+	_thread_kind="load_saved";_started=Time.get_ticks_msec()
+	if preload("res://scripts/web_execution_policy.gd").inline_jobs():
+		_consume_thread_result(Protocol.load_saved(path))
+		return
+	_thread=Thread.new()
 	var error:=_thread.start(func()->Dictionary:return Protocol.load_saved(path))
 	if error!=OK: _thread=null;phase="idle";_say("Could not read the saved evidence.");return
 	phase="decoding";_refresh()
@@ -376,6 +381,8 @@ func ownership_preview() -> Dictionary:
 	return _mask_preview
 
 func _runtime_info() -> Dictionary:
+	if OS.has_feature("web"):
+		return Protocol.fail("Reciprocal FRAMEWEAVER × MOSAIC generation uses a desktop executable. Browser Architecture and the native Gentek catalogue remain available; no external process is started.")
 	var path:=OS.get_environment("CYBERSAND_SWARM004_CLI")
 	if not path.is_empty():
 		return _checked_runtime(path,{"source":OS.get_environment("CYBERSAND_SWARM004_SOURCE"),
@@ -404,6 +411,7 @@ static func _checked_runtime(path: String, manifest: Variant, platform: String) 
 	return {"ok":true,"path":path,"source":str(manifest.source),"sha256":str(manifest.sha256)}
 
 func generate() -> bool:
+	if OS.has_feature("web"): return _say(str(_runtime_info().error))
 	bench._commit_field(get_viewport())
 	if busy() or bench.busy(): return _say("Wait for the active native transaction.")
 	if activation.is_empty(): return _say("Paint an activation stroke on the native canvas first.")
@@ -471,6 +479,9 @@ func _poll_process() -> void:
 func _poll_thread() -> void:
 	if _thread==null or _thread.is_alive(): return
 	var result: Dictionary=_thread.wait_to_finish();_thread=null
+	_consume_thread_result(result)
+
+func _consume_thread_result(result: Dictionary) -> void:
 	if _thread_cancelled:
 		_thread_cancelled=false;phase="idle";_cleanup_job();_refresh();return
 	if _thread_kind=="prepare": _launch(result);return

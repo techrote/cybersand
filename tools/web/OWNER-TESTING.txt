@@ -1,0 +1,95 @@
+CYBERSAND WEB — 20-MINUTE OWNER PLAYTEST
+Profile: @PROFILE@
+Application: @SOURCE@
+Disposition: Draft/HOLD pending your physical browser evaluation.
+
+Start with Windows 11 + Firefox, 1920 x 1080, on the Ryzen 5 5600X / TITAN RTX.
+Hosted browser results do not establish how this machine feels. Keep this ZIP
+with any persistent checkpoint: compatibility requires the exact native runtime.
+
+LAUNCH — 2 minutes
+Extract the complete ZIP. Double-click Open CyberSand.cmd and leave its window
+open. Use your ordinary Windows account; no administrator rights, Python or
+development toolchain are needed. If another browser opens, copy
+http://localhost:8000/ into Firefox. Choose Development workbench.
+Note startup time, blank screens, browser warnings or unexpected permissions.
+If port 8000 is busy, stop the earlier preview. Keep the same hostname and port
+when returning to saved work. Do not open index.html directly as a local file.
+
+PAINT AND PLAY — 3 minutes
+Paint Sand and Water against a solid boundary. Drag continuously, move the pointer
+outside the canvas, return, and switch browser focus while a movement key is held.
+Pause, step and resume. Does input remain predictable? Does the UI acknowledge
+pause promptly? Look for lingering paint/key input, stalls and visual artifacts.
+
+GENERATE — 2 minutes
+Use New from generator. Preview and install a modest world; try cancelling a
+preview. A generator can explicitly refuse a size outside its supported region.
+Observe whether progress/cancellation is clear and whether installation stalls.
+
+PHYSICAL SPECIMEN AND CAPTURE — 2 minutes
+Place/select an Actor Workshop specimen and start Play. Try movement and contact
+with terrain. In Engine Lab choose Measure while I fly; it should complete after
+about ten wall seconds, on the next available frame. Download latest capture.
+Try F2 to return to the launcher. Capture navigation must not alter a later world.
+
+PERSISTENCE, RELOAD AND BACKUP — 5 minutes
+Open Persistent areas from the launcher, paint, run briefly and save. Wait for the
+durable acknowledgement before reloading. Confirm the evolved world survives.
+Use Save & download checkpoint. Return to the launcher and Open persistent
+checkpoint, then Continue imported profile. The import is an independent copy.
+An authored start download is a separate editable starting layout; it does not
+claim to preserve the evolved native state in a persistent checkpoint.
+Try a second tab: an already-owned profile should explain its refusal. Close the
+first owner before retrying. Keep the downloaded backup outside the ZIP folder.
+
+ONE ADVANCED TOOL — 3 minutes
+In Material Audition, edit/apply a bounded material setting, download the profile,
+Reset, import the profile privately, then explicitly reapply. Check that preview,
+import and native Apply remain distinct. Alternatively, edit and install a small
+Strata document. Record confusing controls, sluggish interaction or missing files.
+
+PRESENTATION AND 1024 — 3 minutes
+Open Browser tools, try fullscreen and return, resize the window, and compare
+Crisp pixels with Filtered presentation. Check readable UI and accurate painting
+at your usual Windows display scaling. Create a 1024 world; paint, run and pause.
+Report input latency, smoothness and image quality separately from native speed.
+
+OPTIONAL STRESS / PROFILE COMPARISON — up to 5 more minutes
+For 2048 use New from generator > Size 2048 x 2048 > Profile strata-natural >
+Generate preview > Install into workbench. Sparse/resting and dense moving worlds
+are different workloads. Dense 2048 may remain slow; stop if interaction is poor.
+Allocated WASM capacity alone is not evidence of a memory leak.
+If comparing threaded mode, stop this server, extract that evaluator, launch it
+and use the same modest authored start. Observe CPU use, responsiveness and ticks
+separately. More threads need not be faster. Profiles keep independent persistence
+and cannot silently exchange incompatible native checkpoints.
+
+SEND BACK
+Download Browser details and retain original Engine Lab captures. Include Firefox
+version, profile, source above, world size/steps and screenshots. Tell us:
+- Input latency and whether run/pause responds under load.
+- Smoothness, crispness, readability, fullscreen and resize behavior.
+- Any stalls, browser warnings, surprising memory growth or missing downloads.
+- Whether save/reload/backup preserved what you expected.
+- Whether this feels like CyberSand, and the first thing you would change.
+
+RECOVERY AND CAPABILITIES
+After an interrupted save, only the last acknowledged generation is promised.
+Storage-unavailable, second-tab and incompatible-runtime refusals must be visible.
+Retain old evaluators with their backups; do not overwrite an incompatible profile.
+Browser storage belongs to this origin, may be evicted, and is often temporary in
+private browsing. Browser tools can request persistent storage, but this is
+not a backup. Clearing site data removes it. localhost and 127.0.0.1 are different
+origins. Mouse and keyboard are the qualified input target; touch editing remains
+limited. Desktop subprocesses, private local services and credentials are not
+provided by this static application. Offline Art examples remain available.
+
+OTHER DESKTOPS / HOSTING
+On Linux/macOS use Python 3.10+: python3 serve_web.py --open
+The bundled preview verifies the complete payload before listening. A damaged or
+mixed export must be re-extracted, not repaired with unrelated runtime files.
+For static hosting upload the entire payload with relative paths intact. See
+hosting/HOSTING.md for HTTPS, WASM/PCK MIME and COOP/COEP/CORP requirements, and
+hosting/HOST-FILE-SIZES.json for host upload limits. Compatibility can run without
+cross-origin isolation; threaded mode requires it. No private keys belong here.

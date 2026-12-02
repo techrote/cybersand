@@ -1,0 +1,1098 @@
+{
+  "schema": "cybersand-web-renaissance-002-product-evidence-v1",
+  "date": "2026-12-01",
+  "status": "passed-for-described-automated-product-scope",
+  "disposition": "Draft/HOLD pending explicit physical owner browser evaluation; no mainline merge.",
+  "application": {
+    "repository": "techrote/cybersand",
+    "source_commit": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+    "source_tree": "c71e0961b92046783b4ed3a7b932abdd225673f1",
+    "has_local_changes": false,
+    "workflow_run_id": 46569061728,
+    "workflow_url": "https://github.com/techrote/cybersand/actions/runs/46569061728"
+  },
+  "scope": [
+    "Actual extracted compatibility and threaded evaluators through the bundled PowerShell server under freshly created, verified standard Windows accounts.",
+    "Headed Windows Firefox core application behavior through the same bundled PowerShell server implementation in the regular hosted job context.",
+    "Integrated Firefox compatibility and Chromium threaded browser-shell routes, including ordinary input, native popup focus, fullscreen, resize, diagnostic download and warm reload.",
+    "Independent original-artifact SHA256/byte verification and visual inspection of original screenshots."
+  ],
+  "packaged_windows_launcher": {
+    "file": "Start-WebPreview.ps1",
+    "source_blob": "73dd93c964f2ec2155f5caca0af5cfd4c06d5c92",
+    "sha256": "12b6bb55f882ccdcabd7bccf1103b78882582265f07db90a27db80fa49be2c9e",
+    "bytes": 25045,
+    "crlf_count": 426,
+    "lf_count": 426,
+    "independently_read_from_both_fresh_owner_extractions": true,
+    "note": "Both actual package hashes happen to equal the synthetic Windows-checkout launcher hash. The actual packages contain CRLF bytes; no LF-export assumption was used.",
+    "transport": "Bounded loopback TCP static server; preserves localhost origin, preflight seals, GET/HEAD, MIME, isolation and no-store headers without HTTP.sys URLACL reservation."
+  },
+  "windows": [
+    {
+      "profile": "compat",
+      "job_id": 142376960173,
+      "artifact": {
+        "artifact_id": 15450151416,
+        "bytes": 5034844,
+        "sha256": "ba12d967eb8ed49522b7fa9e75bb652284e9ec5ee25b296bb319dee6cb026df7",
+        "original_zip_independently_verified": true,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15450151416"
+      },
+      "payload_identity": {
+        "source_commit": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+        "source_tree": "c71e0961b92046783b4ed3a7b932abdd225673f1",
+        "profile": "compat",
+        "application_inputs_sha256": "5893d28041e6394427223b6388e5720740a84ebd3d05a6187a9e8bfc42997c02",
+        "has_local_changes": false,
+        "native_sha256": "586c9f4a5d36bb744a0ba40088a7544bb0767d147dc428b4958dabe900957a34"
+      },
+      "standard_user_transport": {
+        "scope": "Actual extracted evaluator bytes and HTTP/refusal contracts under a verified standard account; no browser execution in this child.",
+        "report": "windows-preview-compat.json",
+        "report_sha256": "cb62a5efeda079e1811281e8d11dcca37d0655f7f08587e159c581a8c8f95191",
+        "account_report": "windows-preview-compat.standard-user.json",
+        "account_report_sha256": "26a42fff521574c65505c455d8ff6655a9d4a70a7547022e6862f5f5a455f159",
+        "checks": 19,
+        "all_checks_positive": true,
+        "launcher_sha256": "12b6bb55f882ccdcabd7bccf1103b78882582265f07db90a27db80fa49be2c9e",
+        "process_identities": {
+          "harness": {
+            "user_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+            "token_elevated": false,
+            "administrators_member": false,
+            "proof": "OpenProcessToken/GetTokenInformation and CheckTokenMembership"
+          },
+          "preview": {
+            "user_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+            "token_elevated": false,
+            "administrators_member": false,
+            "proof": "OpenProcessToken/GetTokenInformation and CheckTokenMembership"
+          }
+        },
+        "membership_method": "NetLocalGroupGetMembers level 0, local machine, exact SID",
+        "owned_account_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+        "users_member_sids_after": [
+          "S-1-5-4",
+          "S-1-5-11",
+          "S-1-5-21-1995136769-2955844435-1397185536-1000",
+          "S-1-5-21-1995136769-2955844435-1397185536-1003"
+        ],
+        "administrators_member_sids_after": [
+          "S-1-5-21-1995136769-2955844435-1397185536-500",
+          "S-1-5-21-1995136769-2955844435-1397185536-1000"
+        ],
+        "provider_group_names": [
+          "Users"
+        ],
+        "account_removed": true,
+        "workspace_removed": true,
+        "urlacl_changed": false,
+        "preview_elevation_requested": false,
+        "checks_detail": [
+          {
+            "name": "actual-powershell-standard-user-token",
+            "ok": true,
+            "harness": {
+              "user_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+              "token_elevated": false,
+              "administrators_member": false,
+              "proof": "OpenProcessToken/GetTokenInformation and CheckTokenMembership"
+            },
+            "preview": {
+              "user_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+              "token_elevated": false,
+              "administrators_member": false,
+              "proof": "OpenProcessToken/GetTokenInformation and CheckTokenMembership"
+            }
+          },
+          {
+            "name": "actual-powershell-index-and-isolation",
+            "ok": true
+          },
+          {
+            "name": "actual-powershell-wasm-mime-and-size",
+            "ok": true
+          },
+          {
+            "name": "actual-powershell-shell-css-mime-and-bytes",
+            "ok": true,
+            "sha256": "1c2799c8c636ba8b14dc5e65b60c6fd7e9a9bbd193a0ee772d8ed8b33ec34c36"
+          },
+          {
+            "name": "actual-powershell-shell-js-mime-and-bytes",
+            "ok": true,
+            "sha256": "1f2edf7ac33bce59898459810d200061897eeac3b33eb7d31e6f2f01471d96eb"
+          },
+          {
+            "name": "actual-powershell-existing-sibling-refused",
+            "ok": true,
+            "http_status": 403,
+            "target": "/%2e%2e/web-preview-boundary-5xe7pyt0/outside.txt",
+            "response_body_sha256": "c029d1c560ecb35bbb632f9f7102907b41a289e258055d477f92e21884f9ab79"
+          },
+          {
+            "name": "actual-powershell-missing-file-refused",
+            "ok": true,
+            "http_status": 404,
+            "target": "/missing-web-preview-boundary-5xe7pyt0",
+            "response_body_sha256": "7515bf959b73b956ceb967351c7e299cbb3668a53d35f9c770eb72e00d93ced6"
+          },
+          {
+            "name": "actual-powershell-complete-streamed-wasm",
+            "ok": true,
+            "bytes": 1508095,
+            "sha256": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a",
+            "elapsed_ms": 0.0,
+            "client_read_chunk_bytes": 1048576
+          },
+          {
+            "name": "actual-powershell-complete-streamed-pck",
+            "ok": true,
+            "bytes": 15922752,
+            "sha256": "e0a630afd01a3fd29168b1d4cbde70db3a85b56e8c0af82679b2b994803f42a8",
+            "elapsed_ms": 30.99999999994907,
+            "client_read_chunk_bytes": 1048576
+          },
+          {
+            "name": "actual-powershell-head-has-no-wire-body",
+            "ok": true,
+            "body_bytes": 0,
+            "content_length": 1508095
+          },
+          {
+            "name": "actual-powershell-unsupported-method-refused",
+            "ok": true,
+            "http_status": 405
+          },
+          {
+            "name": "actual-powershell-unrelated-host-refused",
+            "ok": true,
+            "http_status": 403
+          },
+          {
+            "name": "actual-powershell-idle-connection-does-not-block-files",
+            "ok": true
+          },
+          {
+            "name": "actual-powershell-header-limit-refused",
+            "ok": true,
+            "http_status": 431
+          },
+          {
+            "name": "actual-powershell-damaged-native-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-compat-damaged-native.log",
+            "log_sha256": "dfc122cfa41bcb5f8531ef938acf89a0e8aef4803f21040f653bbc8b1c30d167",
+            "elapsed_ms": 1061.9999999998981
+          },
+          {
+            "name": "actual-powershell-missing-side-module-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-compat-missing-side-module.log",
+            "log_sha256": "546c4ade971cad219f2ff6a902c895441df0271567bd7ca3371613bf13bff45d",
+            "elapsed_ms": 1063.0000000001019
+          },
+          {
+            "name": "actual-powershell-resealed-source-mismatch-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-compat-resealed-source-mismatch.log",
+            "log_sha256": "ebc63bb21798b46fd3ec9cb4e9178c4dcc35f40d491647b9575801c3204a4ec5",
+            "elapsed_ms": 1061.9999999998981
+          },
+          {
+            "name": "actual-powershell-resealed-scalar-shell-assets-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-compat-resealed-scalar-shell-assets.log",
+            "log_sha256": "d97d89fca14bfd358cdecb1da244330d01d4b545f4dc74c7340830fd1715a941",
+            "elapsed_ms": 3188.000000000102
+          },
+          {
+            "name": "actual-powershell-resealed-application-dirty-type-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-compat-resealed-application-dirty-type.log",
+            "log_sha256": "313c519f7d8093cbabbd26c2e1c12a05bdeb2eba976859bdbbb60292a93b64ce",
+            "elapsed_ms": 1061.9999999998981
+          }
+        ]
+      },
+      "firefox_core": {
+        "report": "firefox-compat/report.json",
+        "report_sha256": "92d0f84b6dc267c310b310d6b92bc41987dc8a6bb879565dd1b2f7baf21d552e",
+        "status": "passed",
+        "checks": 22,
+        "all_checks_positive": true,
+        "browser": "firefox",
+        "browser_version": "142.0.1",
+        "elapsed_ms": 81325.2466,
+        "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+        "scope_from_report": "ordinary-modern-workbench",
+        "preview_transport": {
+          "kind": "bundled-windows-powershell",
+          "command": [
+            "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-browser-export-edt0ds_1\\export\\Start-WebPreview.ps1",
+            "-Port",
+            "53836",
+            "-NoOpen"
+          ],
+          "privilege_scope": "Browser/preview integration; separate standard-user transport gate proves the nonadmin account."
+        },
+        "check_names": [
+          "server-isolation-header-contract",
+          "real-browser-native-extension-available",
+          "cross-origin-isolated",
+          "launcher-visible-rendered-pixels",
+          "real-wasm-authority-parity-rejection-lifecycle",
+          "shared-modern-workbench-opened",
+          "authoritative-native-backend",
+          "native-startup-not-failed",
+          "profile-worker-policy",
+          "workbench-visible-rendered-pixels",
+          "single-click-native-and-render-submission-observed",
+          "real-pointer-changed-native-authority",
+          "native-paint-visible-in-world-pixels",
+          "ordinary-authored-start-download",
+          "native-ticks-actually-progress",
+          "ordinary-malformed-import-preserves-live-owner",
+          "ordinary-malformed-import-retains-original-authored-bytes",
+          "ordinary-file-chooser-restores-authored-start",
+          "normal-navigation-session-closed",
+          "warm-reload-source-identity-retained",
+          "no-browser-runtime-exceptions",
+          "no-engine-browser-console-errors"
+        ]
+      },
+      "additional_routes": [
+        {
+          "report": "persistence-firefox-compat/report.json",
+          "report_sha256": "462199c7fa25dfeb95c0665c62606ee6ac705b19930c95224be43597362be9cc",
+          "status": "passed",
+          "checks": 16,
+          "all_checks_positive": true,
+          "browser": "firefox",
+          "browser_version": "142.0.1",
+          "elapsed_ms": 134907.733,
+          "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+          "scope_from_report": "ordinary-persistent-areas",
+          "preview_transport": {
+            "kind": "python-static-preview"
+          },
+          "check_names": [
+            "server-isolation-header-contract",
+            "real-browser-native-extension-available",
+            "cross-origin-isolated",
+            "launcher-visible-rendered-pixels",
+            "three-native-areas-opened-from-durable-profile",
+            "persistent-profile-is-separated-by-runtime",
+            "persistent-canvas-visible",
+            "persistent-native-game-time-progresses",
+            "native-profile-acknowledges-durable-generation",
+            "resident-area-travel-retains-authoritative-time",
+            "fresh-wasm-session-restores-native-profile",
+            "restored-native-checkpoint-identity-a",
+            "restored-native-checkpoint-identity-b",
+            "restored-native-checkpoint-identity-c",
+            "no-browser-runtime-exceptions",
+            "no-engine-browser-console-errors"
+          ]
+        },
+        {
+          "report": "goblin-firefox-compat/report.json",
+          "report_sha256": "5ebdaebd483e26036619f04a4320bac6ca6e1f00011665bf54475a576e1515d4",
+          "status": "passed",
+          "checks": 12,
+          "all_checks_positive": true,
+          "browser": "firefox",
+          "browser_version": "142.0.1",
+          "elapsed_ms": 44461.610199999996,
+          "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+          "scope_from_report": "isolated-goblin-control-campaign",
+          "preview_transport": {
+            "kind": "python-static-preview"
+          },
+          "check_names": [
+            "server-isolation-header-contract",
+            "real-browser-native-extension-available",
+            "cross-origin-isolated",
+            "isolated-goblin-visible-rendered-pixels",
+            "goblin-exclusive-disposable-filesystem-admitted",
+            "goblin-control-budget-completed",
+            "goblin-original-browser-transcript-downloaded",
+            "goblin-independent-original-transcript-verifier",
+            "goblin-no-persistent-area-database-opened",
+            "goblin-exit-recreates-normal-product-page",
+            "no-browser-runtime-exceptions",
+            "no-engine-browser-console-errors"
+          ]
+        },
+        {
+          "report": "plain-host-firefox-compat/report.json",
+          "report_sha256": "7d45a4198de56900abe2752a4ced6d82361a25fda5ac222f786f5c6c9447e4ef",
+          "status": "passed",
+          "checks": 21,
+          "all_checks_positive": true,
+          "browser": "firefox",
+          "browser_version": "142.0.1",
+          "elapsed_ms": 54694.5175,
+          "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+          "scope_from_report": "ordinary-modern-workbench",
+          "preview_transport": {
+            "kind": "python-static-preview"
+          },
+          "check_names": [
+            "server-isolation-header-contract",
+            "real-browser-native-extension-available",
+            "compatibility-works-without-isolation-headers",
+            "launcher-visible-rendered-pixels",
+            "shared-modern-workbench-opened",
+            "authoritative-native-backend",
+            "native-startup-not-failed",
+            "profile-worker-policy",
+            "workbench-visible-rendered-pixels",
+            "single-click-native-and-render-submission-observed",
+            "real-pointer-changed-native-authority",
+            "native-paint-visible-in-world-pixels",
+            "ordinary-authored-start-download",
+            "native-ticks-actually-progress",
+            "ordinary-malformed-import-preserves-live-owner",
+            "ordinary-malformed-import-retains-original-authored-bytes",
+            "ordinary-file-chooser-restores-authored-start",
+            "normal-navigation-session-closed",
+            "warm-reload-source-identity-retained",
+            "no-browser-runtime-exceptions",
+            "no-engine-browser-console-errors"
+          ]
+        },
+        {
+          "report": "browser-shell-dom/report.json",
+          "report_sha256": "fb78cce9b93892180ebff70fd9aa9bfee5db372d2244062eb620232bed55ef1f",
+          "status": "passed",
+          "checks": 15,
+          "all_checks_positive": true,
+          "browser": "firefox",
+          "browser_version": "142.0.1",
+          "elapsed_ms": 5707.0761999999995,
+          "application_source": null,
+          "scope_from_report": "Synthetic capability/observer fixture with the actual browser shell. Real DOM, fullscreen, focus, resize and download; no Godot/WASM execution, native correctness, IndexedDB durability or physical owner acceptance.",
+          "preview_transport": null,
+          "check_names": [
+            "crisp-default",
+            "ordinary-open",
+            "evictable-initial-status",
+            "smooth-choice",
+            "interpolation-preserves-canvas-and-css-dimensions",
+            "fullscreen-user-gesture",
+            "fullscreen-exit",
+            "one-explicit-protection-request",
+            "protection-is-not-a-save",
+            "original-download-identity-and-observation",
+            "panel-reachable-960",
+            "panel-reachable-320",
+            "return-focus-without-resuming",
+            "preference-survives-reload",
+            "no-runtime-or-console-errors"
+          ]
+        },
+        {
+          "report": "idbfs-firefox-compat/report.json",
+          "report_sha256": "449aca93b5cb17d06c0187cf126cacb7863a89e4be19daa7af1195fb3a2f0f1c",
+          "status": "passed",
+          "checks": 14,
+          "all_checks_positive": true,
+          "browser": "firefox",
+          "browser_version": "142.0.1",
+          "elapsed_ms": null,
+          "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+          "scope_from_report": "Actual pinned Godot WASM filesystem with no application main, scene, renderer or native World. Deliberate filesystem mutation reproduces a transient-file synchronization race; this is not application browser acceptance.",
+          "preview_transport": {
+            "kind": "python-static-preview"
+          },
+          "check_names": [
+            "actual-engine-idbfs-mounted",
+            "original-user-file-synchronized",
+            "legacy-userfs-scratch-race-reproduced",
+            "memfs-scratch-sync-removal-0",
+            "memfs-scratch-sync-removal-1",
+            "memfs-scratch-sync-removal-2",
+            "memfs-scratch-sync-removal-3",
+            "memfs-scratch-sync-removal-4",
+            "memfs-scratch-sync-removal-5",
+            "memfs-scratch-sync-removal-6",
+            "memfs-scratch-sync-removal-7",
+            "persistent-userfs-remounted",
+            "durable-user-file-retained-byte-exactly",
+            "transient-files-never-enter-durable-inventory"
+          ]
+        }
+      ],
+      "storage_fixture": {
+        "report": "storage-firefox-compat.json",
+        "report_sha256": "7d2b0b721239d51e7c3132b6662ed21e10119a57c1ce9045f633a51985f49d91",
+        "status": "passed",
+        "checks": 8,
+        "scope": "Browser ownership/atomic-publication fixture; the separate persistence route covers native checkpoint restoration."
+      }
+    },
+    {
+      "profile": "threaded",
+      "job_id": 142376960188,
+      "artifact": {
+        "artifact_id": 15448599965,
+        "bytes": 3981076,
+        "sha256": "2be245576d5c0689d4ce60f79cc2355a5b8ccd11a88c95b6a90487727350c377",
+        "original_zip_independently_verified": true,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15448599965"
+      },
+      "payload_identity": {
+        "source_commit": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+        "source_tree": "c71e0961b92046783b4ed3a7b932abdd225673f1",
+        "profile": "threaded",
+        "application_inputs_sha256": "cb78ffaf9e836a97c42a0f3d3a646e7f1d7e5f6fd8a658f2fc5b3aacb48dbe22",
+        "has_local_changes": false,
+        "native_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4"
+      },
+      "standard_user_transport": {
+        "scope": "Actual extracted evaluator bytes and HTTP/refusal contracts under a verified standard account; no browser execution in this child.",
+        "report": "windows-preview-threaded.json",
+        "report_sha256": "901488c9a0e21143266d07967c3c161b917da069c4b728508412b0c2fdab29cc",
+        "account_report": "windows-preview-threaded.standard-user.json",
+        "account_report_sha256": "584385f7bbb79be7c3a1a23233c625f5af57d2b067022d612ab5328792732c7a",
+        "checks": 19,
+        "all_checks_positive": true,
+        "launcher_sha256": "12b6bb55f882ccdcabd7bccf1103b78882582265f07db90a27db80fa49be2c9e",
+        "process_identities": {
+          "harness": {
+            "user_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+            "token_elevated": false,
+            "administrators_member": false,
+            "proof": "OpenProcessToken/GetTokenInformation and CheckTokenMembership"
+          },
+          "preview": {
+            "user_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+            "token_elevated": false,
+            "administrators_member": false,
+            "proof": "OpenProcessToken/GetTokenInformation and CheckTokenMembership"
+          }
+        },
+        "membership_method": "NetLocalGroupGetMembers level 0, local machine, exact SID",
+        "owned_account_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+        "users_member_sids_after": [
+          "S-1-5-4",
+          "S-1-5-11",
+          "S-1-5-21-1995136769-2955844435-1397185536-1000",
+          "S-1-5-21-1995136769-2955844435-1397185536-1003"
+        ],
+        "administrators_member_sids_after": [
+          "S-1-5-21-1995136769-2955844435-1397185536-500",
+          "S-1-5-21-1995136769-2955844435-1397185536-1000"
+        ],
+        "provider_group_names": [
+          "Users"
+        ],
+        "account_removed": true,
+        "workspace_removed": true,
+        "urlacl_changed": false,
+        "preview_elevation_requested": false,
+        "checks_detail": [
+          {
+            "name": "actual-powershell-standard-user-token",
+            "ok": true,
+            "harness": {
+              "user_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+              "token_elevated": false,
+              "administrators_member": false,
+              "proof": "OpenProcessToken/GetTokenInformation and CheckTokenMembership"
+            },
+            "preview": {
+              "user_sid": "S-1-5-21-1995136769-2955844435-1397185536-1003",
+              "token_elevated": false,
+              "administrators_member": false,
+              "proof": "OpenProcessToken/GetTokenInformation and CheckTokenMembership"
+            }
+          },
+          {
+            "name": "actual-powershell-index-and-isolation",
+            "ok": true
+          },
+          {
+            "name": "actual-powershell-wasm-mime-and-size",
+            "ok": true
+          },
+          {
+            "name": "actual-powershell-shell-css-mime-and-bytes",
+            "ok": true,
+            "sha256": "1c2799c8c636ba8b14dc5e65b60c6fd7e9a9bbd193a0ee772d8ed8b33ec34c36"
+          },
+          {
+            "name": "actual-powershell-shell-js-mime-and-bytes",
+            "ok": true,
+            "sha256": "1f2edf7ac33bce59898459810d200061897eeac3b33eb7d31e6f2f01471d96eb"
+          },
+          {
+            "name": "actual-powershell-existing-sibling-refused",
+            "ok": true,
+            "http_status": 403,
+            "target": "/%2e%2e/web-preview-boundary-092pgzhp/outside.txt",
+            "response_body_sha256": "c029d1c560ecb35bbb632f9f7102907b41a289e258055d477f92e21884f9ab79"
+          },
+          {
+            "name": "actual-powershell-missing-file-refused",
+            "ok": true,
+            "http_status": 404,
+            "target": "/missing-web-preview-boundary-092pgzhp",
+            "response_body_sha256": "7515bf959b73b956ceb967351c7e299cbb3668a53d35f9c770eb72e00d93ced6"
+          },
+          {
+            "name": "actual-powershell-complete-streamed-wasm",
+            "ok": true,
+            "bytes": 1601069,
+            "sha256": "eb7ab9dcb2c2c484f4dca0acaad466b7fd8448fb86a0a552b5c3e5291952115f",
+            "elapsed_ms": 0.0,
+            "client_read_chunk_bytes": 1048576
+          },
+          {
+            "name": "actual-powershell-complete-streamed-pck",
+            "ok": true,
+            "bytes": 15922768,
+            "sha256": "3dd1242b5f1802328af8d208805851a620fa8dc9007aa48e977fee659acdef03",
+            "elapsed_ms": 31.00000000000591,
+            "client_read_chunk_bytes": 1048576
+          },
+          {
+            "name": "actual-powershell-head-has-no-wire-body",
+            "ok": true,
+            "body_bytes": 0,
+            "content_length": 1601069
+          },
+          {
+            "name": "actual-powershell-unsupported-method-refused",
+            "ok": true,
+            "http_status": 405
+          },
+          {
+            "name": "actual-powershell-unrelated-host-refused",
+            "ok": true,
+            "http_status": 403
+          },
+          {
+            "name": "actual-powershell-idle-connection-does-not-block-files",
+            "ok": true
+          },
+          {
+            "name": "actual-powershell-header-limit-refused",
+            "ok": true,
+            "http_status": 431
+          },
+          {
+            "name": "actual-powershell-damaged-native-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-threaded-damaged-native.log",
+            "log_sha256": "3b3d735bdc8556f55881256e83401e6605483617a699a698406ae991069094d3",
+            "elapsed_ms": 1062.9999999999882
+          },
+          {
+            "name": "actual-powershell-missing-side-module-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-threaded-missing-side-module.log",
+            "log_sha256": "44996783fd180094eca1d61bddb274dcaf5df9a80f5373869d1284b4f06ef0c8",
+            "elapsed_ms": 1062.0000000000118
+          },
+          {
+            "name": "actual-powershell-resealed-source-mismatch-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-threaded-resealed-source-mismatch.log",
+            "log_sha256": "5b3fe8c68461ec7c9a03c80c6e85e09e2ab2a5b45962938c99c9577f49745888",
+            "elapsed_ms": 1062.9999999999882
+          },
+          {
+            "name": "actual-powershell-resealed-scalar-shell-assets-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-threaded-resealed-scalar-shell-assets.log",
+            "log_sha256": "62ff12be862dcb5c5f42a911547b78391175ec1b0ef84a072db07ffda382f31b",
+            "elapsed_ms": 3187.000000000012
+          },
+          {
+            "name": "actual-powershell-resealed-application-dirty-type-refused-before-http",
+            "ok": true,
+            "exit_code": 1,
+            "log": "windows-preview-threaded-resealed-application-dirty-type.log",
+            "log_sha256": "3aaa904c804a6796525e62b7f33a0f6cd2aea063e698fc0671d8605eea9aac1a",
+            "elapsed_ms": 1062.9999999999882
+          }
+        ]
+      },
+      "firefox_core": {
+        "report": "firefox-threaded/report.json",
+        "report_sha256": "68987be60ebd4cedf848e9673355afb27c8be4f4000a22d19986742754dcffca",
+        "status": "passed",
+        "checks": 22,
+        "all_checks_positive": true,
+        "browser": "firefox",
+        "browser_version": "142.0.1",
+        "elapsed_ms": 99874.34550000001,
+        "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+        "scope_from_report": "ordinary-modern-workbench",
+        "preview_transport": {
+          "kind": "bundled-windows-powershell",
+          "command": [
+            "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\cybersand-browser-export-wuw6ieoi\\export\\Start-WebPreview.ps1",
+            "-Port",
+            "57476",
+            "-NoOpen"
+          ],
+          "privilege_scope": "Browser/preview integration; separate standard-user transport gate proves the nonadmin account."
+        },
+        "check_names": [
+          "server-isolation-header-contract",
+          "real-browser-native-extension-available",
+          "cross-origin-isolated",
+          "launcher-visible-rendered-pixels",
+          "real-wasm-authority-parity-rejection-lifecycle",
+          "shared-modern-workbench-opened",
+          "authoritative-native-backend",
+          "native-startup-not-failed",
+          "profile-worker-policy",
+          "workbench-visible-rendered-pixels",
+          "single-click-native-and-render-submission-observed",
+          "real-pointer-changed-native-authority",
+          "native-paint-visible-in-world-pixels",
+          "ordinary-authored-start-download",
+          "native-ticks-actually-progress",
+          "ordinary-malformed-import-preserves-live-owner",
+          "ordinary-malformed-import-retains-original-authored-bytes",
+          "ordinary-file-chooser-restores-authored-start",
+          "normal-navigation-session-closed",
+          "warm-reload-source-identity-retained",
+          "no-browser-runtime-exceptions",
+          "no-engine-browser-console-errors"
+        ]
+      },
+      "additional_routes": [
+        {
+          "report": "persistence-firefox-threaded/report.json",
+          "report_sha256": "18f722922149d642c0e201343302cff4b8f023ed26bcc9f0263d83c3776a4ad0",
+          "status": "passed",
+          "checks": 16,
+          "all_checks_positive": true,
+          "browser": "firefox",
+          "browser_version": "142.0.1",
+          "elapsed_ms": 148318.08529999998,
+          "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+          "scope_from_report": "ordinary-persistent-areas",
+          "preview_transport": {
+            "kind": "python-static-preview"
+          },
+          "check_names": [
+            "server-isolation-header-contract",
+            "real-browser-native-extension-available",
+            "cross-origin-isolated",
+            "launcher-visible-rendered-pixels",
+            "three-native-areas-opened-from-durable-profile",
+            "persistent-profile-is-separated-by-runtime",
+            "persistent-canvas-visible",
+            "persistent-native-game-time-progresses",
+            "native-profile-acknowledges-durable-generation",
+            "resident-area-travel-retains-authoritative-time",
+            "fresh-wasm-session-restores-native-profile",
+            "restored-native-checkpoint-identity-a",
+            "restored-native-checkpoint-identity-b",
+            "restored-native-checkpoint-identity-c",
+            "no-browser-runtime-exceptions",
+            "no-engine-browser-console-errors"
+          ]
+        },
+        {
+          "report": "goblin-firefox-threaded/report.json",
+          "report_sha256": "d5dd03b50dfbbe35cbb37ee9e3fbe5dbd90a12192f35ddef5f44a5a562c00bca",
+          "status": "passed",
+          "checks": 12,
+          "all_checks_positive": true,
+          "browser": "firefox",
+          "browser_version": "142.0.1",
+          "elapsed_ms": 57768.753899999996,
+          "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+          "scope_from_report": "isolated-goblin-control-campaign",
+          "preview_transport": {
+            "kind": "python-static-preview"
+          },
+          "check_names": [
+            "server-isolation-header-contract",
+            "real-browser-native-extension-available",
+            "cross-origin-isolated",
+            "isolated-goblin-visible-rendered-pixels",
+            "goblin-exclusive-disposable-filesystem-admitted",
+            "goblin-control-budget-completed",
+            "goblin-original-browser-transcript-downloaded",
+            "goblin-independent-original-transcript-verifier",
+            "goblin-no-persistent-area-database-opened",
+            "goblin-exit-recreates-normal-product-page",
+            "no-browser-runtime-exceptions",
+            "no-engine-browser-console-errors"
+          ]
+        },
+        {
+          "report": "plain-host-firefox-threaded/report.json",
+          "report_sha256": "90a19e30f8a316ca9d0cd0d895ddbd5fe1dcc56cc9511c8b27bc935dfea8e2cf",
+          "status": "expected-refusal",
+          "checks": 3,
+          "all_checks_positive": true,
+          "browser": "firefox",
+          "browser_version": "142.0.1",
+          "elapsed_ms": 2275.4566,
+          "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+          "scope_from_report": "threaded-required-isolation-refusal",
+          "preview_transport": {
+            "kind": "python-static-preview"
+          },
+          "check_names": [
+            "server-isolation-header-contract",
+            "threaded-required-isolation-refused-before-application",
+            "no-unhandled-browser-exception-on-expected-refusal"
+          ]
+        },
+        {
+          "report": "browser-shell-dom/report.json",
+          "report_sha256": "fd89fdeaf44cc8b4723ab1cf75b67841693c3f65c0d602084fc526b135b0365a",
+          "status": "passed",
+          "checks": 15,
+          "all_checks_positive": true,
+          "browser": "firefox",
+          "browser_version": "142.0.1",
+          "elapsed_ms": 4891.7126,
+          "application_source": null,
+          "scope_from_report": "Synthetic capability/observer fixture with the actual browser shell. Real DOM, fullscreen, focus, resize and download; no Godot/WASM execution, native correctness, IndexedDB durability or physical owner acceptance.",
+          "preview_transport": null,
+          "check_names": [
+            "crisp-default",
+            "ordinary-open",
+            "evictable-initial-status",
+            "smooth-choice",
+            "interpolation-preserves-canvas-and-css-dimensions",
+            "fullscreen-user-gesture",
+            "fullscreen-exit",
+            "one-explicit-protection-request",
+            "protection-is-not-a-save",
+            "original-download-identity-and-observation",
+            "panel-reachable-960",
+            "panel-reachable-320",
+            "return-focus-without-resuming",
+            "preference-survives-reload",
+            "no-runtime-or-console-errors"
+          ]
+        }
+      ],
+      "storage_fixture": {
+        "report": "storage-firefox-threaded.json",
+        "report_sha256": "27e58167d6ccc6f0924a4eae5f5f0295acdfda2b368c8e524a85f2a0d213682d",
+        "status": "passed",
+        "checks": 8,
+        "scope": "Browser ownership/atomic-publication fixture; the separate persistence route covers native checkpoint restoration."
+      }
+    }
+  ],
+  "integrated_browser_shell": [
+    {
+      "report": "extended-firefox-compat-browser-shell/report.json",
+      "report_sha256": "2dc7e6cdcb181003b3d4c8ce39ef82071977a26b5c7bf144e62c6f43cb70d68c",
+      "status": "passed",
+      "checks": 36,
+      "all_checks_positive": true,
+      "browser": "firefox",
+      "browser_version": "142.0.1",
+      "elapsed_ms": 89528.9173,
+      "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+      "scope_from_report": "ordinary-browser-controls-focus-fullscreen-files",
+      "preview_transport": {
+        "kind": "python-static-preview"
+      },
+      "check_names": [
+        "server-isolation-header-contract",
+        "real-browser-native-extension-available",
+        "cross-origin-isolated",
+        "launcher-visible-rendered-pixels",
+        "shared-modern-workbench-opened",
+        "authoritative-native-backend",
+        "native-startup-not-failed",
+        "profile-worker-policy",
+        "workbench-visible-rendered-pixels",
+        "single-click-native-and-render-submission-observed",
+        "real-pointer-changed-native-authority",
+        "native-paint-visible-in-world-pixels",
+        "ordinary-authored-start-download",
+        "native-ticks-actually-progress",
+        "ordinary-malformed-import-preserves-live-owner",
+        "ordinary-malformed-import-retains-original-authored-bytes",
+        "ordinary-file-chooser-restores-authored-start",
+        "browser-shell-observes-pacing-control-and-popup-owner",
+        "browser-shell-embedded-popup-keeps-canvas-and-held-key",
+        "browser-shell-canvas-blur-releases-held-key",
+        "browser-shell-ordinary-open",
+        "browser-shell-exact-application-native-identity",
+        "browser-shell-filtered-presentation",
+        "browser-shell-crisp-presentation",
+        "browser-shell-interpolation-preserves-viewport-and-native-state",
+        "browser-shell-fullscreen-user-gesture",
+        "browser-shell-fullscreen-exit",
+        "browser-shell-resize-controls-remain-reachable",
+        "browser-shell-original-details-download",
+        "browser-shell-return-focus-keeps-paused-state",
+        "browser-shell-popup-dismissal-keeps-pacing-selection",
+        "browser-shell-canvas-keyboard-rearms-after-focus-return",
+        "normal-navigation-session-closed",
+        "warm-reload-source-identity-retained",
+        "no-browser-runtime-exceptions",
+        "no-engine-browser-console-errors"
+      ],
+      "profile": "compat",
+      "job_id": 142376960537,
+      "artifact": {
+        "artifact_id": 15451080055,
+        "bytes": 3083627,
+        "sha256": "5d313b7c25279e6765713ebacb617d630adfd9322555e4ec19418a5d5155bb2e",
+        "original_zip_independently_verified": true,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15451080055"
+      },
+      "host_scope": "Hosted Windows Firefox, headed",
+      "screenshots": [
+        {
+          "file": "extended-firefox-compat-browser-shell/browser-shell-popup-with-held-key.png",
+          "sha256": "e6a3bd30e4c5c9fb12b06c3741a46d7838f95217ea337652aa8ff95cbf028282",
+          "bytes": 158883,
+          "width": 1600,
+          "height": 1000,
+          "visually_reviewed": true,
+          "findings": [
+            "The native pacing popup is visible during the held-W observation.",
+            "Collapsed Browser tools is above the fully visible Launcher [F2] button; their visible rectangles do not overlap.",
+            "The rendered Workbench and painted native material remain visible."
+          ]
+        },
+        {
+          "file": "extended-firefox-compat-browser-shell/browser-shell-resized.png",
+          "sha256": "2e13e93f63134f343e0ec4d13fefe9902abe9e241d26a4c30c67ea0c0d279739",
+          "bytes": 151460,
+          "width": 1280,
+          "height": 800,
+          "visually_reviewed": true,
+          "findings": [
+            "At 1280 by 800 the Browser tools panel fits the viewport and keeps longer content in its bounded scroll area.",
+            "Fullscreen, return-focus and interpolation controls remain readable and reachable.",
+            "Local-save wording distinguishes authored starts, evolved checkpoints and browser eviction protection."
+          ]
+        }
+      ]
+    },
+    {
+      "report": "extended-chromium-threaded-browser-shell/report.json",
+      "report_sha256": "232c13fb8a9f2b123b31fe9125236f8fe515704b4e49fe95d074742baaa18829",
+      "status": "passed",
+      "checks": 36,
+      "all_checks_positive": true,
+      "browser": "chromium",
+      "browser_version": "141.0.7390.37",
+      "elapsed_ms": 164678.134127,
+      "application_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+      "scope_from_report": "ordinary-browser-controls-focus-fullscreen-files",
+      "preview_transport": {
+        "kind": "python-static-preview"
+      },
+      "check_names": [
+        "server-isolation-header-contract",
+        "real-browser-native-extension-available",
+        "cross-origin-isolated",
+        "launcher-visible-rendered-pixels",
+        "shared-modern-workbench-opened",
+        "authoritative-native-backend",
+        "native-startup-not-failed",
+        "profile-worker-policy",
+        "workbench-visible-rendered-pixels",
+        "single-click-native-and-render-submission-observed",
+        "real-pointer-changed-native-authority",
+        "native-paint-visible-in-world-pixels",
+        "ordinary-authored-start-download",
+        "native-ticks-actually-progress",
+        "ordinary-malformed-import-preserves-live-owner",
+        "ordinary-malformed-import-retains-original-authored-bytes",
+        "ordinary-file-chooser-restores-authored-start",
+        "browser-shell-observes-pacing-control-and-popup-owner",
+        "browser-shell-embedded-popup-keeps-canvas-and-held-key",
+        "browser-shell-canvas-blur-releases-held-key",
+        "browser-shell-ordinary-open",
+        "browser-shell-exact-application-native-identity",
+        "browser-shell-filtered-presentation",
+        "browser-shell-crisp-presentation",
+        "browser-shell-interpolation-preserves-viewport-and-native-state",
+        "browser-shell-fullscreen-user-gesture",
+        "browser-shell-fullscreen-exit",
+        "browser-shell-resize-controls-remain-reachable",
+        "browser-shell-original-details-download",
+        "browser-shell-return-focus-keeps-paused-state",
+        "browser-shell-popup-dismissal-keeps-pacing-selection",
+        "browser-shell-canvas-keyboard-rearms-after-focus-return",
+        "normal-navigation-session-closed",
+        "warm-reload-source-identity-retained",
+        "no-browser-runtime-exceptions",
+        "no-engine-browser-console-errors"
+      ],
+      "profile": "threaded",
+      "job_id": 142376960326,
+      "artifact": {
+        "artifact_id": 15449798846,
+        "bytes": 3138627,
+        "sha256": "77c6d118f87914e7f53261267ea05b1f956c2e1d728d48869299b6689f010734",
+        "original_zip_independently_verified": true,
+        "url": "https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15449798846"
+      },
+      "host_scope": "Hosted Linux Chromium, headless",
+      "screenshots": [
+        {
+          "file": "extended-chromium-threaded-browser-shell/browser-shell-popup-with-held-key.png",
+          "sha256": "3d467d1e459372ac22d736f37ce605312a97bfd0c4b0f05647617c4f61339535",
+          "bytes": 112134,
+          "width": 1600,
+          "height": 1000,
+          "visually_reviewed": true,
+          "findings": [
+            "The native pacing popup is visible during the held-W observation.",
+            "Collapsed Browser tools is above the fully visible Launcher [F2] button; their visible rectangles do not overlap.",
+            "The rendered Workbench and painted native material remain visible."
+          ]
+        },
+        {
+          "file": "extended-chromium-threaded-browser-shell/browser-shell-resized.png",
+          "sha256": "f21ecaec58653fe4b06d532920ecbfd9271d49398a857db3791d5750bd5e83d8",
+          "bytes": 160622,
+          "width": 1280,
+          "height": 800,
+          "visually_reviewed": true,
+          "findings": [
+            "At 1280 by 800 the Browser tools panel fits the viewport and keeps longer content in its bounded scroll area.",
+            "Fullscreen, return-focus and interpolation controls remain readable and reachable.",
+            "Local-save wording distinguishes authored starts, evolved checkpoints and browser eviction protection."
+          ]
+        }
+      ]
+    }
+  ],
+  "maintained_synthetic_preview_fixture": {
+    "job_id": 142375316159,
+    "artifact": {
+      "artifact_id": 15448848398,
+      "bytes": 18533,
+      "sha256": "c0fe054a684cc1827d6d2fa8ceb673a23c72214bc751946724aa09997114970c",
+      "original_zip_independently_verified": true,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46569061728/artifacts/15448848398"
+    },
+    "scope": "Actual Windows standard-user transport and refusal checks with explicitly synthetic sealed payloads; no Godot, native World or browser gameplay qualification.",
+    "code_source": "38bb6136fba15f0a1d6bd796cbce94f6b8c4c208",
+    "profiles": [
+      {
+        "profile": "compat",
+        "checks": 19,
+        "report": "windows-preview-contracts-compat.json",
+        "report_sha256": "ac2f8cc6e44502104585c6c80c5436c0ec85e4f50d5df0d0e0ae3fe7a714c83f",
+        "launcher_sha256": "12b6bb55f882ccdcabd7bccf1103b78882582265f07db90a27db80fa49be2c9e",
+        "streaming_controls": [
+          {
+            "name": "actual-powershell-complete-streamed-wasm",
+            "ok": true,
+            "bytes": 131365,
+            "sha256": "a1f2fcd74fd0c51301a5a7797717f92235d2f46f38dc93cff614012e77ee69f7",
+            "elapsed_ms": 0.0,
+            "client_read_chunk_bytes": 1048576
+          },
+          {
+            "name": "actual-powershell-complete-streamed-pck",
+            "ok": true,
+            "bytes": 131364,
+            "sha256": "a512f96913f8431f66b7f72b840fc0ac2eaaa5f24d1d0afae51fb7826da27dfe",
+            "elapsed_ms": 0.0,
+            "client_read_chunk_bytes": 1048576
+          }
+        ]
+      },
+      {
+        "profile": "threaded",
+        "checks": 19,
+        "report": "windows-preview-contracts-threaded.json",
+        "report_sha256": "2ab02fdf710071ae20ca110d22f91a2f82e92df24955c853b866a02b39f92849",
+        "launcher_sha256": "12b6bb55f882ccdcabd7bccf1103b78882582265f07db90a27db80fa49be2c9e",
+        "streaming_controls": [
+          {
+            "name": "actual-powershell-complete-streamed-wasm",
+            "ok": true,
+            "bytes": 131365,
+            "sha256": "a1f2fcd74fd0c51301a5a7797717f92235d2f46f38dc93cff614012e77ee69f7",
+            "elapsed_ms": 0.0,
+            "client_read_chunk_bytes": 1048576
+          },
+          {
+            "name": "actual-powershell-complete-streamed-pck",
+            "ok": true,
+            "bytes": 131364,
+            "sha256": "a512f96913f8431f66b7f72b840fc0ac2eaaa5f24d1d0afae51fb7826da27dfe",
+            "elapsed_ms": 0.0,
+            "client_read_chunk_bytes": 1048576
+          }
+        ]
+      }
+    ]
+  },
+  "historical_standard_user_fixture_failures": [
+    {
+      "source_commit": "c42ec126251e2e2dde35b1f8122111ddbc587414",
+      "run_id": 46566450886,
+      "job_id": 142366508522,
+      "artifact_id": 15448795494,
+      "bytes": 2030,
+      "sha256": "a339b6360790f92ceafd6b364dc949220b4ea761c8726d38f76036234d72853a",
+      "failure": "net.exe long-password confirmation was not satisfied; no account or preview was launched."
+    },
+    {
+      "source_commit": "ba0a93d0d2d693972e522c827d597859f65b105e",
+      "run_id": 46566956232,
+      "job_id": 142368220417,
+      "artifact_id": 15448701571,
+      "bytes": 2155,
+      "sha256": "c0fe04c8442a260776fce07a674be8b0a1ef1b21954357280c62acea5e3b7dc2",
+      "failure": "Owned accounts were created and cleaned up; the pre-launch Users-membership assertion failed."
+    },
+    {
+      "source_commit": "5ac49be0451e6dc761f05feefe3d04ef540d36d3",
+      "run_id": 46567451277,
+      "job_id": 142369885712,
+      "artifact_id": 15448367119,
+      "bytes": 2179,
+      "sha256": "8c7f443bf1bc2203c948c0c1b2f85dbe63a0ba67511ce4bbc5aa892a6816e631",
+      "failure": "ADSI IsMember returned false before and after Add; pre-launch assertion failed and owned resources were removed."
+    }
+  ],
+  "historical_evidence_policy": "These earlier fixture failures and predecessor application results retain their original source identities. This receipt does not relabel them.",
+  "limits": [
+    "Physical Windows 11 + Firefox on the owner Ryzen 5 5600X / TITAN RTX at 1920 by 1080 remains untested and is the explicit owner gate.",
+    "The nonadministrator result qualifies actual package transport/refusal under a standard account. Firefox integration ran in the regular hosted job context; it is not a combined nonadministrator browser gameplay claim.",
+    "Hosted browser timings are route durations, not owner-hardware simulation, GPU or input-latency benchmarks.",
+    "The DOM shell fixture uses synthetic capability/observer state; its 15 checks are separate from each 36-check integrated native application route.",
+    "Mouse and keyboard are the qualified interaction target. Touch editing, installability and service-worker/offline caching are not qualified.",
+    "Owner ZIP custody, fresh Python-preview extraction and overall mission qualification are recorded separately by the principal."
+  ]
+}

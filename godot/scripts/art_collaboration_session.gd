@@ -46,6 +46,8 @@ var _capture_generation := -1
 var _last_conversation_revision := -1
 var _last_endpoint := ""
 var _last_source: Dictionary = {}
+var _preview_started_usec := 0
+var _preview_status_after_usec := 0
 
 func bind(owner: Window, workspace: Control) -> void:
 	panel = owner
@@ -450,6 +452,8 @@ func refresh_preview() -> void:
 	if stage_index > 0 or stale or _state().get("source",{}) != compiled.get("source",{}):
 		_set_status("The existing proposal has changed dependencies. Inspect current context and Develop a new revision."); return
 	if not preview.configure(compiled,context): _set_status(str(preview.result.get("error","Preview refused."))); return
+	_preview_started_usec = Time.get_ticks_usec()
+	_preview_status_after_usec = _preview_started_usec
 	_set_status("Previewing exact native geometry without writing…")
 
 func approve_next() -> void:
@@ -588,7 +592,9 @@ func poll() -> void:
 	if running_batch >= 0 and not panel.executor.active: _stage_finished()
 	if preview.active:
 		preview.poll()
-		if not preview.active:
+		if preview.active:
+			_publish_preview_progress()
+		else:
 			preview_result = preview.result.duplicate(true)
 			panel.provider.log_event("collaboration_preview",preview_result)
 			if preview_result.get("ok",false):
@@ -605,6 +611,17 @@ func poll() -> void:
 		_last_endpoint = endpoint
 		var script: Script = load("res://scripts/art_provider_capabilities.gd") if ResourceLoader.exists("res://scripts/art_provider_capabilities.gd") else null
 		if script != null: view.set_provider_capabilities(script.summary(panel.current_provider,panel.endpoint.text))
+
+func _publish_preview_progress() -> void:
+	var now := Time.get_ticks_usec()
+	if now < _preview_status_after_usec or not is_instance_valid(view): return
+	_preview_status_after_usec = now + 500000
+	status = "Previewing stage %d/%d · %d requested cells checked · %.1f s elapsed · no native writes · Stop available" % [
+		int(preview.result.get("stage",0))+1,int(preview.result.get("stages",0)),
+		int(preview.result.get("requested",0)),float(now-_preview_started_usec)/1000000.0]
+	# Only refresh the small progress/status surface. Rebuilding the complete
+	# proposal and revision widgets every callback adds avoidable browser work.
+	view.set_request_state({"message":status,"busy":true,"can_stop":true})
 
 var _pending_fixture: Dictionary = {}
 

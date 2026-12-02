@@ -1,0 +1,158 @@
+{
+  "schema": "web-renaissance-002-lane-a-review-receipt-v1",
+  "application_commit": "afe40daea3a6029da633f1416aff1db3d905b0e6",
+  "workflow_run": 46554831244,
+  "reviewed_handover_commit": "ee43f8bdefd42874a241423e5ce35142802cb6ab",
+  "full_run_disposition": {
+    "successful_jobs": 27,
+    "failed_jobs": 1,
+    "held": true,
+    "remaining_failure_job": 142329391070
+  },
+  "six_composed_routes": [
+    {
+      "route": "combined-tools",
+      "browser": "Firefox",
+      "profile": "compat",
+      "checks": 34,
+      "job": 142329391185,
+      "artifact": 15443708639,
+      "seconds": 317.368809,
+      "zip_sha256": "52d6b80f0c330568c6c9a130f510661954a76c72964db455de9c488b834a61a6",
+      "report_sha256": "38afb252b1324a165b1b35c22956a299559d9f27476ee350b0c7219f6027fb16"
+    },
+    {
+      "route": "combined-tools",
+      "browser": "Chromium",
+      "profile": "threaded",
+      "checks": 34,
+      "job": 142329391274,
+      "artifact": 15442539735,
+      "seconds": 520.37446321,
+      "zip_sha256": "cf0a348d31d8c7c743f78c4a23252789f5219df3f97829e697575acfffd78d2a",
+      "report_sha256": "f28aae557666c565edaea59ead41aee2f2e68a7b6ba1006b9cd233961785650c"
+    },
+    {
+      "route": "advanced-tools",
+      "browser": "Firefox",
+      "profile": "compat",
+      "checks": 40,
+      "job": 142329391260,
+      "artifact": 15444430963,
+      "seconds": 372.4698604,
+      "zip_sha256": "0c30acd8eb5e7241bd9aa53d9168e27c41493dfe491f3680a16be3d06362d787",
+      "report_sha256": "e9e0712998edd4e2c3e4f878eb253b3d1743a32dac33e5357a1c0e8b9a10eeb8"
+    },
+    {
+      "route": "advanced-tools",
+      "browser": "Chromium",
+      "profile": "threaded",
+      "checks": 40,
+      "job": 142329391149,
+      "artifact": 15445800484,
+      "seconds": 1076.449650974,
+      "zip_sha256": "c723179a96a88606dad5186ad35d7b5c785bccd54e070bd908c25b0962f287e9",
+      "report_sha256": "6b4295610ad94740dc93468887c9942e90e13ab9938d6934c867dc0c5313e7b5"
+    },
+    {
+      "route": "engine-capture",
+      "browser": "Firefox",
+      "profile": "compat",
+      "checks": 28,
+      "job": 142329391286,
+      "artifact": 15445190291,
+      "seconds": 104.5650023,
+      "zip_sha256": "5da8554dbea606412f81adee4c207ab18890fe57682730e73cc8ca6d7c1ce8fa",
+      "report_sha256": "97d5ad0d9e1da6969d6a0956acf003a594ecfabf9632ddf73d3d937cfc518b41",
+      "benchmark_wall_seconds": 10.01414,
+      "benchmark_process_delta_seconds": 2.69678857142857,
+      "pose_wall_seconds": 10.00656,
+      "pose_frames": 137,
+      "pose_dropped": 0,
+      "paused_native_tick": 144,
+      "completed_native_tick": 144,
+      "pose_sha256": "566f73187359cea3da0b84a98a3b47fdc93d7a69475d3e31105b8b0cd936f053"
+    },
+    {
+      "route": "engine-capture",
+      "browser": "Chromium",
+      "profile": "threaded",
+      "checks": 28,
+      "job": 142329391311,
+      "artifact": 15444044939,
+      "seconds": 163.296326606,
+      "zip_sha256": "fe94bbf0aac3660ee04b2c474997e9e5b735d5bb5c1c762ab3e096e205483978",
+      "report_sha256": "f0873e13d04578a8a8be40010a1d11a1deb1be8c14ae602f43d589a8dab1db9a",
+      "benchmark_wall_seconds": 10.126805,
+      "benchmark_process_delta_seconds": 1.036316,
+      "pose_wall_seconds": 10.298079,
+      "pose_frames": 32,
+      "pose_dropped": 0,
+      "paused_native_tick": 120,
+      "completed_native_tick": 120,
+      "pose_sha256": "6765c20fe8e3690f5c1d1e43fcc326bdd9c991efa05d2525437b81b4e40e12dc"
+    }
+  ],
+  "clock_contract": "Every original benchmark and paused pose completed on the first available callback after its monotonic deadline; strict console, original JSONL accounting, F2 retirement past the abandoned deadline and warm reload passed.",
+  "pinned_controls": {
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "capture_checks": 61,
+    "identity_checks": 27,
+    "artifact": 15443890544,
+    "zip_sha256": "67c1e7b9124a47d9356bbb39dde7c6eb43a97fd9da4be699481bfa3cb460e589",
+    "clock_log_sha256": "b148dbab89d018173700b13ffae6a721157c9d10ae8f77adf8fe11dc7ffbbbbc",
+    "slow_frame_wall_seconds": 10.498486,
+    "process_delta_seconds": 0.35693,
+    "legacy_timer_seconds_left": 9.64307
+  },
+  "historical_handover_correction": {
+    "source": "deb9c71c5fba2ea11f7296bbfb04b09192296dd4",
+    "compat_job": 142297811551,
+    "checks": 55,
+    "wall_seconds": 10.000397,
+    "process_delta_seconds": 0.487632666666667,
+    "legacy_timer_seconds_left": 9.51236733333333,
+    "reason": "The handover's previous10.000631/0.483663/9.516337 values belong to87fb4849, not deb9. Current afe values are correct."
+  },
+  "a9_review": {
+    "commit": "0dab3a6006766b21525fb703cdf5027b9abfad0b",
+    "module_blob": "daa93b9b62dbf6d335f98942f813f2839e8fd16d",
+    "test_blob": "fe362d637adccd15923b8b70232644aa5a627f44",
+    "earlier_six_route_prefix_byte_identical": true,
+    "ordinary_input_only": true,
+    "selected_index_acknowledgement_preserved": true,
+    "native_material_131_and_revision_assertions_preserved": true,
+    "global_budget_seconds": 1200,
+    "local_control": {
+      "godot": "4.7.2.stable.official.ed1daf0bf",
+      "checks": 20,
+      "input_sequences": 5,
+      "pinned_replay_pending": true
+    },
+    "contract": "Mouse opening preserves no focused row; PopupMenu hide resets focus to-1. Down starts at0; Up wraps to the last item. Choose min(index+1,count-index), then retain exact-path/index readback. Fixture covers first,last,middle and reopening after different prior selections.",
+    "elapsed_receipt_scope": "Arrow events, Enter and selected-index acknowledgement; menu opening precedes this timer."
+  },
+  "retained_envelope_failure": {
+    "artifact": 15444662724,
+    "zip_sha256": "178d919b7cf770aa040e51f01714e9a365225f2fb97c00212e64f66a459e7661",
+    "report_sha256": "86d97b49596e437ed11673d8f1440a3c54434bdfa239adef66c5e1d5f853171e",
+    "positive_checks": 14,
+    "total_ui_ms": 1201031.567,
+    "screenshot_budget_ms": 8637.986,
+    "unreached": [
+      "2048 native progression",
+      "final navigation",
+      "warm reload"
+    ],
+    "selection_wall_ms": [
+      139362.367,
+      148407.471
+    ],
+    "native_owner_work_ms": [
+      707.742,
+      896.344
+    ],
+    "evidence_custodian": "Browser performance lane; original artifact independently downloaded and hash-verified there."
+  },
+  "limits": "All source distinctions and prior failures remain preserved. A9 and owner-transport follow-ups need separate source-bound qualification. These are hosted correctness/diagnostic results, not physical owner-hardware performance acceptance."
+}

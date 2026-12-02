@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TESTS = {
     "unit": ("test_goblin_policies", "test_goblin_contract", "goblin_gameplay_contracts"),
     "adapter": ("goblin_adapter",),
+    "web_owner": ("goblin_web_owner",),
     "expanded": ("goblin_expanded",),
     "ambient_integration": ("goblin_ambient_integration",),
     "storage": ("goblin_storage_contract",),
@@ -53,7 +54,8 @@ COMPLETION_MARKERS = {"goblin_storage_contract": "GOBLIN_STORAGE_CONTRACT_RESULT
                       "goblin_gameplay": "GOBLIN_GAMEPLAY_RESULT ",
                       "test_goblin_contract": "GOBLIN_CONTRACT_RESULT ",
                       "test_workbench_deferred_paint": "WB_DEFERRED_PAINT ",
-                      "test_workbench_input": "WORKBENCH_INPUT "}
+                      "test_workbench_input": "WORKBENCH_INPUT ",
+                      "goblin_web_owner": "GOBLIN_ADAPTER "}
 
 
 def sha_file(path: Path) -> str:
@@ -419,7 +421,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 if case == "campaign":
                     script = "res://goblin/run_campaign.gd"
-                elif case in ("goblin_storage_contract", "goblin_ambient_integration", "goblin_adapter", "goblin_controller", "goblin_interactive", "goblin_gameplay", "goblin_expanded", "goblin_metamorphic", "goblin_authored_lineage", "goblin_exploration", "goblin_laboratory", "goblin_gameplay_contracts"):
+                elif case in ("goblin_storage_contract", "goblin_ambient_integration", "goblin_adapter", "goblin_controller", "goblin_interactive", "goblin_gameplay", "goblin_expanded", "goblin_metamorphic", "goblin_authored_lineage", "goblin_exploration", "goblin_laboratory", "goblin_gameplay_contracts", "goblin_web_owner"):
                     script = f"res://goblin/tests/test_{case.removeprefix('goblin_')}.gd"
                 else:
                     script = f"res://tests/{case}.gd"

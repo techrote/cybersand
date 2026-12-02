@@ -1,5 +1,7 @@
 extends RefCounted
 
+const WebPolicy = preload("res://scripts/web_execution_policy.gd")
+
 # Workbench 2 owns only copied recipes, plans and diagnostic proposals. No World
 # or scene-tree native owner is reachable from these authoring jobs.
 const PLANES: Array[String] = ["play", "scripted", "effects", "background"]
@@ -164,7 +166,7 @@ func build_view_controls(parent: VBoxContainer) -> void:
 		app.preview.queue_redraw())
 
 func load_qualification() -> bool:
-	var path: String = ProjectSettings.globalize_path("res://../examples/worldgen/gen007-deepworks.json")
+	var path: String = WebPolicy.worldgen_profile("gen007-deepworks.json")
 	var recipe: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not recipe is Dictionary:
 		app._set_error("GEN-007 qualification recipe is unavailable or invalid JSON.")
@@ -967,6 +969,16 @@ func service_auxiliary() -> void:
 		aux_active.owner = owner
 		var size: int = maxi(int(aux_active.recipe.get("chunk_size", 128)), 1)
 		var coordinate := Vector2i(floori(float(aux_active.bounds.position.x) / size), floori(float(aux_active.bounds.position.y) / size))
+		if WebPolicy.inline_jobs():
+			var checked: Dictionary = app._prepare_candidate(owner, aux_active.recipe, coordinate)
+			if not _aux_current(aux_active):
+				aux_active.clear()
+			elif not checked.get("ok", false):
+				_aux_fail(str(checked.get("error", "Auxiliary recipe rejected.")))
+			else:
+				aux_active.prepare_usec = int(checked.get("prepare_usec", 0))
+				_initialize_aux()
+			return
 		aux_thread = Thread.new()
 		var error: Error = aux_thread.start(app._prepare_candidate.bind(owner, aux_active.recipe, coordinate))
 		if error != OK:

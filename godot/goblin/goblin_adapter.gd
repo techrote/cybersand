@@ -146,6 +146,8 @@ static func digest(value: Variant) -> String:
 	return JSON.stringify(json_value(value), "", true).sha256_text()
 
 static func verify_profile() -> Dictionary:
+	if OS.has_feature("web"):
+		return preload("res://goblin/web_goblin_profile.gd").verify()
 	var supplied: String = OS.get_environment("CYBERSAND_GOBLIN_PROFILE").replace("\\", "/").simplify_path().trim_suffix("/")
 	var actual: String = OS.get_user_data_dir().replace("\\", "/").simplify_path()
 	if supplied.is_empty() or not supplied.is_absolute_path():
@@ -479,7 +481,8 @@ func execute(action: Dictionary) -> Dictionary:
 			editor.select_tool(tool)
 			bench._brush.value = 0
 			var count: int = editor.completed_actions
-			_gesture(Vector2i(int(args.x0), int(args.y0)), Vector2i(int(args.x1), int(args.y1)))
+			if not _gesture(Vector2i(int(args.x0), int(args.y0)), Vector2i(int(args.x1), int(args.y1))):
+				return _finish(row, started, "refused", "not_applicable", "The displayed camera does not expose these endpoints as individual pixels. Zoom in or enlarge the canvas.")
 			_admit(row, {"accepted": editor.busy() or id == "select_region"})
 			if not await _until(_settled, "operation_seconds", true): return _finish(row, started, "partial", "cancelled" if stopped else "timeout", last_error)
 			if id != "select_region":
@@ -809,25 +812,38 @@ func _action_region(action: Dictionary) -> Rect2i:
 		return Rect2i(low, high - low + Vector2i.ONE)
 	return Rect2i()
 
-func _gesture(from: Vector2i, to: Vector2i) -> void:
+func _gesture(from: Vector2i, to: Vector2i) -> bool:
+	var start: Vector2 = _local(from)
+	var end: Vector2 = _local(to)
+	# A zoomed-out cell can be smaller than one physical pixel. Do not paint a
+	# neighbouring cell and report it as the requested bounded gesture.
+	if host.world_cell_from_local_point(start,true) != from or host.world_cell_from_local_point(end,true) != to:
+		return false
 	var press := InputEventMouseButton.new()
 	press.button_index = MOUSE_BUTTON_LEFT
 	press.pressed = true
-	press.position = _local(from)
+	press.position = start
 	bench._world_input(press)
 	var motion := InputEventMouseMotion.new()
-	motion.position = _local(to)
+	motion.position = end
 	motion.relative = motion.position - press.position
 	bench._world_input(motion)
 	var release := InputEventMouseButton.new()
 	release.button_index = MOUSE_BUTTON_LEFT
 	release.pressed = false
-	release.position = _local(to)
+	release.position = end
 	bench._world_input(release)
+	return true
 
 func _local(cell: Vector2i) -> Vector2:
-	var area: Rect2 = host.view_content_rect()
-	return area.position + (Vector2(cell) + Vector2(0.5, 0.5) - host.camera_origin.floor()) * area.size / Vector2(host.current_view_size)
+	# Ordinary input addresses the last submitted PUBPRES frame. Requested
+	# camera coordinates can differ during layout, pan and zoom, so invert the
+	# same submitted mapping rather than reconstructing a second camera here.
+	var frame: Dictionary = host.workbench_presentation_frame
+	if not frame.has("camera_mapping"): return Vector2.INF
+	var mapping: Transform2D = frame.camera_mapping
+	var screen: Vector2 = mapping * (Vector2(cell) + Vector2(0.5, 0.5))
+	return host._world_view_screen_transform().affine_inverse() * screen
 
 func _ready_for_action() -> bool:
 	return bench != null and worker != null and not bench.applied.is_empty() and not bench.busy() \

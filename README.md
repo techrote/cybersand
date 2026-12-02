@@ -188,6 +188,24 @@ exact 4.7 pin. Desktop has an asynchronous simulation owner; Web ticks are
 synchronous even with internal pthreads. Rapier objects stay on the main thread.
 The GDScript fallback has different material semantics.
 
+The **WEB-RENAISSANCE-002** [successor handover](WEB-RENAISSANCE-002-HANDOVER.md)
+tracks monotonic captures, browser presentation/focus controls, portable package
+verification and separately scoped performance qualification. It remains
+**Draft/HOLD pending the owner's Windows Firefox playtest**.
+
+The **WEB-RENAISSANCE-001** integration restores the shared modern launcher and
+Workbench in both compatibility and threaded Web exports. The Web Workbench
+starts at512 ×512, offers larger worlds explicitly, uses the current native
+material catalogue and shares desktop painting, generation, physical actors and
+Strata components. Browser file selection/download replaces local-path dialogs
+for supported authored documents; unavailable desktop processes and model
+services report their capability limits. This work remains **Draft/HOLD pending
+owner browser evaluation**, separate from compilation and automated browser
+checks. See the [Web platform runbook](docs/operations/web-threading.md) for
+reproducible builds, portable evaluator ZIPs, hosting headers and real-browser
+tests, and the [mission handover](WEB-RENAISSANCE-001-HANDOVER.md) for exact
+qualification and remaining work.
+
 The desktop sandbox includes 46 experimental
 [articulated actors](docs/systems/physical-actor-rigs.md) in eight sets: the original **SetA**
 Runner/Skimmer/Crawler controls, **SetB** ground machines, **SetF** flight and

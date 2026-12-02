@@ -104,6 +104,8 @@ var _visual_settings_summary := Label.new()
 var _apply_visual_settings := Button.new()
 var _visual_review_token := ""
 var _browse: FileDialog
+var _browser_source_path := ""
+var _browser_mask_path := ""
 var _module := OptionButton.new()
 var _modules: Array = []
 var _composition := OptionButton.new()
@@ -392,6 +394,13 @@ func _replace_palette(entries: Array) -> void:
 
 
 func _choose_source(mask: bool) -> void:
+	if OS.has_feature("web"):
+		var accepted := ".png,image/png" if mask else ".png,.json,image/png,application/json"
+		var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,accepted,
+			preload("res://scripts/depth/strata_import_codec.gd").MAX_PNG_BYTES,
+			_browser_source_selected.bind(mask),func(reason: String) -> void: _source_info.text = reason)
+		if error != OK: _source_info.text = "Browser file selection unavailable: " + error_string(error)
+		return
 	if is_instance_valid(_browse): _browse.queue_free()
 	_browse = FileDialog.new()
 	_browse.access = FileDialog.ACCESS_FILESYSTEM
@@ -410,6 +419,34 @@ func _choose_source(mask: bool) -> void:
 		_invalidate_preview())
 	add_child(_browse)
 	_browse.popup_centered_clamped(Vector2i(900, 640), 0.9)
+
+
+func _browser_source_selected(filename: String, bytes: PackedByteArray, mask: bool) -> void:
+	var suffix := "." + filename.get_extension().to_lower()
+	if (mask and suffix != ".png") or suffix not in [".png", ".json"]:
+		_source_info.text = "Choose a PNG alpha mask." if mask else "Choose a PNG image or native JSON module."
+		return
+	var staged := preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes,suffix)
+	if staged.has("error"): _source_info.text = str(staged.error); return
+	if mask:
+		if not _browser_mask_path.is_empty(): DirAccess.remove_absolute(_browser_mask_path)
+		_browser_mask_path = staged.path
+		_mask.text = staged.path
+		var result := _dict_call("authoring_inspect_source",[staged.path])
+		_mask_preview.set_image(result.get("source_image"))
+		if not result.get("ok",false): _source_info.text = str(result.get("error","Mask inspection refused."))
+	else:
+		if not _browser_source_path.is_empty(): DirAccess.remove_absolute(_browser_source_path)
+		_browser_source_path = staged.path
+		_source.text = staged.path
+		_source.tooltip_text = filename
+		_inspect_source()
+	_invalidate_preview()
+
+
+func _exit_tree() -> void:
+	for path: String in [_browser_source_path,_browser_mask_path]:
+		if not path.is_empty(): DirAccess.remove_absolute(path)
 
 
 func _inspect_source() -> void:
@@ -606,6 +643,17 @@ func _show_plan() -> void:
 func _export_module() -> void:
 	if _module.selected < 0 or _module.selected >= _modules.size(): return
 	var selected_id: String = str(_modules[_module.selected].get("id", ""))
+	if OS.has_feature("web"):
+		var transfer := preload("res://scripts/web_file_transfer.gd")
+		var staged := transfer.temporary_path()
+		if staged.has("error"): _compose_status.text = str(staged.error); return
+		var result := _dict_call("export_module",[selected_id,staged.path])
+		if result.get("ok",false):
+			var error: Error = transfer.download_file(self,staged.path,selected_id.validate_filename()+".json","application/json")
+			_compose_status.text = "Native material module download requested." if error == OK else "Browser download failed: " + error_string(error)
+		else: _compose_status.text = str(result.get("error","Native module export refused."))
+		DirAccess.remove_absolute(staged.path)
+		return
 	var dialog := FileDialog.new()
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE

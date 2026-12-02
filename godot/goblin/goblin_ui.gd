@@ -1,6 +1,7 @@
 extends Node
 
-## Dedicated developer scene. It is absent from the production launcher.
+## Dedicated developer scene. Browser access uses an explicitly isolated,
+## opt-in memory profile; desktop access retains its dedicated-profile guard.
 const Controller = preload("res://goblin/goblin_controller.gd")
 const Fixtures = preload("res://goblin/goblin_fixtures.gd")
 const Policy = preload("res://goblin/goblin_policy.gd")
@@ -29,8 +30,11 @@ class GoblinPointer extends Control:
 			if edit_regions.size() > 32: edit_regions.pop_front()
 	func screen_point(cell: Vector2) -> Vector2:
 		var host: Control = campaign.adapter.host
-		var area: Rect2 = host.view_content_rect()
-		return area.position + (cell - host.camera_origin) * area.size / Vector2(host.current_view_size)
+		var frame: Dictionary = host.workbench_presentation_frame
+		if not frame.has("camera_mapping"): return Vector2(-100,-100)
+		var mapping: Transform2D = frame.camera_mapping
+		var own_screen: Transform2D = get_viewport_transform() * get_global_transform()
+		return own_screen.affine_inverse() * (mapping * cell)
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -54,8 +58,7 @@ class GoblinPointer extends Control:
 			for actor: Dictionary in observation.get("actors", []):
 				if int(actor.id) == int(observation.get("pilot_actor", -1)) and actor.get("observed", false):
 					cell = Vector2(float(actor.position[0]), float(actor.position[1]))
-		var area: Rect2 = host.view_content_rect()
-		var desired: Vector2 = area.position + (cell - host.camera_origin) * area.size / Vector2(host.current_view_size)
+		var desired: Vector2 = screen_point(cell)
 		desired.x = clampf(desired.x, 24, get_viewport_rect().size.x - 24)
 		desired.y = clampf(desired.y - 26, 52, get_viewport_rect().size.y - 28)
 		position_on_canvas = position_on_canvas.lerp(desired, minf(1.0, delta * 12.0))
@@ -179,7 +182,7 @@ func _make_ui() -> void:
 	heading.add_theme_color_override("font_color", Color("b1ec71"))
 	column.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "Real Workbench · disposable test profile"
+	subtitle.text = "Experimental browser evaluator · disposable memory profile" if OS.has_feature("web") else "Real Workbench · disposable test profile"
 	subtitle.add_theme_font_size_override("font_size", 13)
 	column.add_child(subtitle)
 	tab_container = TabContainer.new()
@@ -232,6 +235,9 @@ func _make_ui() -> void:
 	play.add_child(history_label)
 	export_label = _text(column, "Transcripts export automatically after each action.", 12)
 	export_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if OS.has_feature("web"):
+		export_label.text = "Evidence stays in this disposable session. Download it before leaving or reloading."
+		_button(column,"Download current transcript",_download_transcript)
 	var note := _text(play, "The pointer marks goblin's intended tool target or observed pilot. Blue trails and green boxes show actual observations. Pause holds decisions; Step admits one; Stop drains input and pauses the scene.", 12)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_make_discovery_tab()
@@ -294,7 +300,7 @@ func _make_memory_tab() -> void:
 	memory_label.custom_minimum_size = Vector2(320, 300)
 	column.add_child(memory_label)
 	memory_buttons.append(_button(column, "Export memory", _export_memory))
-	memory_buttons.append(_button(column, "Import staged corpus", _import_memory))
+	memory_buttons.append(_button(column, "Import corpus…" if OS.has_feature("web") else "Import staged corpus", _import_memory))
 	memory_buttons.append(_button(column, "Clear experimental memory", _clear_memory))
 	_text(column, "Only fixed marked test files are read or written. The corpus stores authored action prefixes and observation identities; it contains no shell commands, arbitrary paths or full physical checkpoints.", 13)
 
@@ -338,7 +344,7 @@ func _start() -> void:
 	controller.reduction_result.clear()
 	var config := {"fixture_id": Fixtures.ids()[fixture.selected], "policy": Policy.PERSONALITIES[personality.selected],
 		"seed": int(seed_value.value), "budget": int(action_budget.value), "pacing_ms": int(pacing.value),
-		"evidence_kind": "graphical_godot", "reuse_memory": reuse_memory.button_pressed}
+		"evidence_kind": "browser_web" if OS.has_feature("web") else "graphical_godot", "reuse_memory": reuse_memory.button_pressed}
 	var result: Dictionary = await controller.run_campaign(config, launch.provenance)
 	_show_refusal(result)
 
@@ -348,7 +354,8 @@ func _replay() -> void:
 	var replay: Dictionary = last_tape.duplicate(true)
 	controller.reduction_result.clear()
 	recent.clear()
-	var result: Dictionary = await controller.run_campaign({"pacing_ms": int(replay.header.get("pacing_ms", 0)), "evidence_kind": "graphical_godot"}, launch.provenance, replay)
+	var result: Dictionary = await controller.run_campaign({"pacing_ms": int(replay.header.get("pacing_ms", 0)),
+		"evidence_kind": "browser_web" if OS.has_feature("web") else "graphical_godot"}, launch.provenance, replay)
 	_show_refusal(result)
 
 
@@ -368,7 +375,10 @@ func _observed(row: Dictionary) -> void:
 
 func _finished(tape: Dictionary) -> void:
 	if not controller.maintenance_running: last_tape = tape.duplicate(true)
-	export_label.text = "Saved transcript: " + controller.export_path if not controller.export_path.is_empty() else "Evidence export failed: " + controller.last_error
+	if OS.has_feature("web"):
+		export_label.text = "Transcript retained in this disposable session. Download before leaving." if not controller.export_path.is_empty() else "Evidence export failed: " + controller.last_error
+	else:
+		export_label.text = "Saved transcript: " + controller.export_path if not controller.export_path.is_empty() else "Evidence export failed: " + controller.last_error
 	replay_button.disabled = tape.get("steps", []).is_empty()
 	_refresh()
 
@@ -489,17 +499,45 @@ func _reduce() -> void:
 func _export_reproduction() -> void:
 	var result: Dictionary = controller.export_reproduction(last_tape, controller.reduction_result.get("reduced_tape", {}))
 	export_label.text = "Reproduction: " + str(result.get("path", "")) if result.get("ok", false) else str(result.get("error", "export failed"))
+	if OS.has_feature("web") and result.get("ok",false): _download_file(result.path,"cybersand-goblin-reproduction.json")
 
 
 func _export_memory() -> void:
 	var result: Dictionary = controller.export_memory()
 	export_label.text = "Memory: " + str(result.get("path", "")) if result.get("ok", false) else str(result.get("error", "export failed"))
+	if OS.has_feature("web") and result.get("ok",false): _download_file(result.path,"cybersand-goblin-corpus.json")
 
 
 func _import_memory() -> void:
+	if OS.has_feature("web"):
+		if controller.running or controller.maintenance_running:
+			export_label.text = "Stop the current laboratory operation before importing memory."
+			return
+		var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".json,application/json",Controller.Corpus.MAX_BYTES,
+			_browser_corpus_selected,func(reason: String) -> void: export_label.text = reason)
+		if error != OK: export_label.text = "Browser file selection unavailable: " + error_string(error)
+		return
 	var result: Dictionary = controller.import_memory()
 	export_label.text = str(controller.corpus_status) if result.get("ok", false) else str(result.get("error", "import refused"))
 	_refresh()
+
+
+func _browser_corpus_selected(_filename: String, bytes: PackedByteArray) -> void:
+	var result: Dictionary = controller.import_memory_value(JSON.parse_string(bytes.get_string_from_utf8()))
+	export_label.text = str(controller.corpus_status) if result.get("ok",false) else str(result.get("error","Corpus import refused."))
+	_refresh()
+
+
+func _download_transcript() -> void:
+	if not FileAccess.file_exists(Controller.TRANSCRIPT_PATH):
+		export_label.text = "Start a bounded campaign to produce a transcript."
+		return
+	_download_file(Controller.TRANSCRIPT_PATH,"cybersand-goblin-transcript.json")
+
+
+func _download_file(path: String, filename: String) -> void:
+	var error: Error = preload("res://scripts/web_file_transfer.gd").download_file(self,path,filename,"application/json")
+	export_label.text = "Download requested: " + filename if error == OK else "Browser download failed: " + error_string(error)
 
 
 func _clear_memory() -> void:

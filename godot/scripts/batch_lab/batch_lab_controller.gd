@@ -529,10 +529,17 @@ func _process(_delta: float) -> void:
 		owner.queue_free()
 		_active.erase(index)
 		if not tile.material_cells.is_empty():
-			var analysis := Thread.new()
-			var error := analysis.start(_analyse.bind(tile._frozen_config.duplicate(true),tile.source_materials.duplicate(),tile.material_cells.duplicate(),_extent(tile.result_extent)))
-			if error==OK: _active[index] = {"analysis":analysis,"status":status,"reason":reason}
-			else: _finish(index,"partial","Native result retained; could not start bounded analysis worker.")
+			if preload("res://scripts/web_execution_policy.gd").inline_jobs():
+				var measured := _analyse(tile._frozen_config.duplicate(true),tile.source_materials.duplicate(),tile.material_cells.duplicate(),_extent(tile.result_extent))
+				tile.metrics["structure"] = measured.metrics
+				tile.image = measured.image
+				tile.timings["analysis_ms"] = measured.elapsed_ms
+				_finish(index,status,reason)
+			else:
+				var analysis := Thread.new()
+				var error := analysis.start(_analyse.bind(tile._frozen_config.duplicate(true),tile.source_materials.duplicate(),tile.material_cells.duplicate(),_extent(tile.result_extent)))
+				if error==OK: _active[index] = {"analysis":analysis,"status":status,"reason":reason}
+				else: _finish(index,"partial","Native result retained; could not start bounded analysis worker.")
 		else: _finish(index,status,reason)
 	while _active.size()<clampi(max_parallel,1,MAX_PARALLEL) and not _queue.is_empty():
 		_begin(_queue.pop_front())
@@ -650,6 +657,15 @@ func _begin_native(index: int, model_ms: float) -> void:
 	# World construction and its first immutable publication can be expensive.
 	# This private initializer touches copied values/RefCounted native adapters
 	# only; no scene-tree APIs run in it. Main begins polling after its join.
+	if preload("res://scripts/web_execution_policy.gd").inline_jobs():
+		var admitted: Dictionary = owner.begin(config.duplicate(true),tile.source_materials.duplicate(),bool(tile.get("_restore_only",false)))
+		if not admitted.ok:
+			owner.close()
+			owner.queue_free()
+			_finish(index,"refused",admitted.reason)
+			return
+		_active[index] = {"host":owner,"attempt_id":tile.attempt_id,"model_ms":model_ms}
+		return
 	var initializing := Thread.new()
 	var error := initializing.start(owner.begin.bind(config.duplicate(true),tile.source_materials.duplicate(),bool(tile.get("_restore_only",false))))
 	if error!=OK:

@@ -3,6 +3,9 @@ extends SceneTree
 # Actual Main/Workbench and exclusive native worker qualification. The write
 # and reopen modes must run in separate OS processes with the same isolated
 # --persistent-profile path. Headless execution never claims graphical PASS.
+# Use --persistent-cache-off for this original storage-publication fault control;
+# unchanged-state cache saves can correctly skip the injected publication seam.
+# The separate RAMCACHE subclass qualifies cached ownership and publication.
 const PersistentScene = preload("res://persistent_areas.tscn")
 const Fixtures = preload("res://scripts/persistent_area_fixtures.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")

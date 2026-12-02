@@ -54,6 +54,8 @@ var export_button := Button.new()
 var export_cancel := Button.new()
 var export_message := ""
 var export_destination := ""
+var _browser_export_path := ""
+var _browser_export_ready := false
 var settings := ConfigFile.new()
 var _saved_settings_text := ""
 var _settings_were_saved := false
@@ -189,6 +191,8 @@ func _ready() -> void:
 	size_changed.connect(_sync_window_minimum.bind(self,Vector2i(520,320)))
 	transient = true
 	exclusive = false
+	if OS.has_feature("web"):
+		window_input.connect(_on_browser_window_input.bind(self))
 	close_requested.connect(_close_art_window)
 	visibility_changed.connect(_selection_visibility_changed)
 	var dense := Theme.new()
@@ -203,6 +207,9 @@ func _ready() -> void:
 	var column := VBoxContainer.new()
 	margin.add_child(column)
 	var actions := HBoxContainer.new()
+	# Eight shared actions still fit the established 520px minimum. Each
+	# button retains its theme padding; extra row gaps would exceed the inset.
+	actions.add_theme_constant_override("separation",0)
 	draw.text = "Draw"
 	draw.pressed.connect(func() -> void:
 		if input_mode.selected==0: submit_text()
@@ -214,7 +221,11 @@ func _ready() -> void:
 	input_mode.add_item("Direct JSON")
 	input_mode.add_item("Model prompt")
 	input_mode.add_item("Scanline")
-	input_mode.select(1)
+	input_mode.select(0 if OS.has_feature("web") else 1)
+	if OS.has_feature("web"):
+		input_mode.set_item_disabled(1,true)
+		input_mode.set_item_disabled(2,true)
+		input_mode.tooltip_text = preload("res://scripts/web_execution_policy.gd").model_service_refusal()
 	input_mode.item_selected.connect(change_mode)
 	actions.add_child(input_mode)
 	mount_tools(actions)
@@ -230,6 +241,13 @@ func _ready() -> void:
 	collaboration_button.tooltip_text = "Discuss native context, develop a proposal and approve bounded stages. Uses this same Art provider, conversation and native history."
 	collaboration_button.pressed.connect(func() -> void: show_collaboration(not collaboration_page))
 	actions.add_child(collaboration_button)
+	# Native drawing and offline collaboration also produce audited receipts.
+	# Keep their complete redacted traffic available in every authoring mode,
+	# including Web where provider-only rows are deliberately inaccessible.
+	var traffic_button := Button.new()
+	traffic_button.text = "Traffic…"
+	traffic_button.pressed.connect(func() -> void: _show_scaled_window(traffic_window,Vector2i(900,600)); refresh_traffic())
+	actions.add_child(traffic_button)
 	column.add_child(actions)
 	mount_provider_controls(column)
 	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -265,7 +283,8 @@ func _ready() -> void:
 	protected_row.hide()
 	input.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	input.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	input.text = prompt_text
+	input.text = json_text if OS.has_feature("web") else prompt_text
+	if OS.has_feature("web"): previous_mode = 0
 	input.custom_minimum_size.y = 64
 	column.add_child(input)
 	column.add_child(state)
@@ -877,12 +896,10 @@ func mount_provider_controls(column: VBoxContainer) -> void:
 		history.select(0))
 	row.add_child(history)
 	key_button.text = "Key…"
+	key_button.disabled = OS.has_feature("web")
+	if OS.has_feature("web"): key_button.tooltip_text = preload("res://scripts/web_execution_policy.gd").model_service_refusal()
 	key_button.pressed.connect(_open_key_dialog)
 	row.add_child(key_button)
-	var traffic_button := Button.new()
-	traffic_button.text = "Traffic…"
-	traffic_button.pressed.connect(func() -> void: _show_scaled_window(traffic_window,Vector2i(900,600)); refresh_traffic())
-	row.add_child(traffic_button)
 	column.add_child(row); rows.append(row)
 	row = HBoxContainer.new()
 	endpoint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1025,7 +1042,9 @@ func mount_provider_controls(column: VBoxContainer) -> void:
 	save.current_file = "cybersand-art-traffic.jsonl"
 	traffic_window.add_child(save)
 	save.file_selected.connect(_begin_traffic_export)
-	export_button.pressed.connect(func() -> void: save.popup_centered_ratio(0.7))
+	export_button.pressed.connect(func() -> void:
+		if OS.has_feature("web"): _begin_browser_traffic_export()
+		else: save.popup_centered_ratio(0.7))
 	actions.add_child(export_button)
 	export_cancel.text = "Cancel export"
 	export_cancel.disabled = true
@@ -1049,6 +1068,10 @@ func _sync_window_minimum(window: Window, logical_minimum: Vector2i) -> void:
 	if window.min_size != scaled: window.min_size = scaled
 
 func _show_scaled_window(window: Window, logical_size: Vector2i) -> void:
+	if OS.has_feature("web"):
+		var navigation := _on_browser_window_input.bind(window)
+		if not window.window_input.is_connected(navigation):
+			window.window_input.connect(navigation)
 	# Traffic and guidance are independently useful windows, often larger than
 	# compact Art. Preserve their preferred size when the actual host can fit
 	# it; clamp to the embedding viewport or native screen, not Art's own box.
@@ -1066,7 +1089,15 @@ func _show_scaled_window(window: Window, logical_size: Vector2i) -> void:
 		preferred = preferred.min(Vector2i((Vector2(available)*0.9).floor()))
 	window.popup_centered(preferred)
 
+func _on_browser_window_input(event: InputEvent, window: Window) -> void:
+	# Embedded dialogs receive keyboard events in their own viewport. Keep F2
+	# on the shared navigation owner, including persistent-session exit rules.
+	get_node("/root/FeatureNavigation").handle_navigation_input(event,window)
+
 func _open_key_dialog() -> void:
+	if OS.has_feature("web"):
+		input_error = preload("res://scripts/web_execution_policy.gd").model_service_refusal()
+		return
 	# A nonexclusive dialog can outlive a provider switch. Bind the credential
 	# to the provider named in its title, never to the later menu selection.
 	key_dialog_provider = current_provider
@@ -1076,6 +1107,9 @@ func _open_key_dialog() -> void:
 	key_field.grab_focus()
 
 func _apply_provider_key() -> void:
+	if OS.has_feature("web"):
+		key_field.clear()
+		return
 	if key_dialog_provider.is_empty(): return
 	keys[key_dialog_provider] = key_field.text.strip_edges()
 	provider_credentials_revision += 1
@@ -1127,6 +1161,26 @@ func _begin_traffic_export(path: String) -> void:
 	export_message = "Exporting full session · Cancel export or Stop to interrupt" if err == OK else "Export refused (%d): %s" % [err,provider.export_message]
 	_set_traffic_path(export_message)
 
+func _begin_browser_traffic_export() -> void:
+	if provider.export_active: return
+	if _browser_export_ready:
+		var download_error: Error = preload("res://scripts/web_file_transfer.gd").download_file(self,_browser_export_path,"cybersand-art-traffic.jsonl","application/x-ndjson")
+		_set_traffic_path("Full redacted session download requested." if download_error == OK else "Browser download refused: " + error_string(download_error) + ". Browser exports are limited to 64 MiB.")
+		DirAccess.remove_absolute(_browser_export_path)
+		_browser_export_path = ""
+		_browser_export_ready = false
+		export_button.text = "Save full JSONL…"
+		return
+	var staged := preload("res://scripts/web_file_transfer.gd").temporary_path(".jsonl")
+	if staged.has("error"):
+		_set_traffic_path(str(staged.error))
+		return
+	_browser_export_path = staged.path
+	_begin_traffic_export(_browser_export_path)
+	if not provider.export_active:
+		DirAccess.remove_absolute(_browser_export_path)
+		_browser_export_path = ""
+
 func _poll_traffic_export() -> void:
 	if not provider.export_active: return
 	var progress: Dictionary = provider.poll_export()
@@ -1134,14 +1188,32 @@ func _poll_traffic_export() -> void:
 		var err := int(progress.get("error",FAILED))
 		export_message = "Full session export completed: "+export_destination if err == OK else "Export refused (%d). %s" % [err,provider.export_message]
 		if err == OK and not provider.export_message.is_empty(): export_message += " · "+provider.export_message
+		if not _browser_export_path.is_empty():
+			if err == OK:
+				# Start the browser download from a fresh explicit input event;
+				# asynchronous encoding may outlive the original click gesture.
+				_browser_export_ready = true
+				export_button.text = "Download prepared JSONL"
+				export_message = "Full redacted session is prepared. Click Download prepared JSONL to save it."
+			else:
+				DirAccess.remove_absolute(_browser_export_path)
+				_browser_export_path = ""
 	else:
 		var phase := "Verifying closed export" if progress.get("phase", "") == "verify" else "Exporting"
 		export_message = "%s · %.1f / %.1f MiB · Cancel export or Stop to interrupt" % [phase,float(progress.get("bytes",0))/1048576.0,float(progress.get("total",0))/1048576.0]
 	_set_traffic_path(export_message)
 
 func _cancel_traffic_export() -> void:
+	if _browser_export_ready:
+		DirAccess.remove_absolute(_browser_export_path)
+		_browser_export_path = ""
+		_browser_export_ready = false
+		export_button.text = "Save full JSONL…"
 	if not provider.export_active: return
 	provider.cancel_export()
+	if not _browser_export_path.is_empty():
+		DirAccess.remove_absolute(_browser_export_path)
+		_browser_export_path = ""
 	export_message = provider.export_message if not provider.export_message.is_empty() else "Export cancelled; this export did not replace the destination."
 	_set_traffic_path(export_message)
 

@@ -1,0 +1,8 @@
+{
+  "schema": "cybersand-web-delivery-request-v1",
+  "run_id": 46441415924,
+  "expected_source": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+  "wait_seconds": 0,
+  "scope": "Terminal read-only exact-source collection after all 23 qualification jobs completed. Preserve all three failed Chromium routes, original screenshots and reports; integrity success is not browser acceptance. Draft/HOLD.",
+  "collection_label": "terminal-2026-11-30T15:28Z"
+}

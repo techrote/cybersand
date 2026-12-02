@@ -64,6 +64,10 @@ func action(id: String, args: Dictionary = {}, expected_status: String = "comple
 	return row
 
 func run() -> void:
+	# Headless Godot otherwise exposes a 64px physical window. Ordinary input
+	# uses physical pixel centres, so retain the actual application's extent;
+	# subpixel cells cannot be individually addressed by a pointer gesture.
+	root.size = Vector2i(1920,1080)
 	check(Adapter.validate_action({"id": "brush", "args": {"x": 40, "y": 40, "radius": 0}}).ok, "typed valid brush")
 	check(Adapter.validate_action(JSON.parse_string('{"id":"camera","args":{"x":0,"y":0,"width":480,"height":270}}')).ok,
 		"JSON numeric camera arguments preserve the finite integer vocabulary")

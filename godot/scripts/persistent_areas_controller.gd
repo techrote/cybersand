@@ -12,6 +12,7 @@ const AreaCache = preload("res://scripts/persistent_area_cache.gd")
 const AreaWriteback = preload("res://scripts/persistent_area_writeback.gd")
 const Connectivity = preload("res://scripts/persistent_area_connectivity.gd")
 const AreaRecovery = preload("res://scripts/persistent_area_recovery.gd")
+const WebArchive = preload("res://scripts/web_profile_archive.gd")
 const PROFILE_ID := "gen006-three-areas-v1"
 const DOMAIN_ID := "gen006-current-freemass-512-cyps2-v1"
 const MAX_OPERATION_TICKS := 600
@@ -68,6 +69,10 @@ var _measurement_slice_sequence := 0
 var _native_library := ""
 var _exit_destination := ""
 var _profile_open := false
+var _requires_existing_profile := false
+var _restore_selection_error := ""
+var _download_after_save := false
+var _last_checkpoint_download: Dictionary = {}
 var _lease_held := false
 var _start_paused := false
 var _publication_uncertain := false
@@ -112,6 +117,19 @@ var _io_metrics := {"profile_read_calls":0,"profile_read_bytes":0,"native_deseri
 	"prefetch_hits":0,"prefetch_missed_deadlines":0,"prefetch_native_ticks":0,"recovery_publications":0}
 
 
+static func profile_uri_for_platform(web: bool, threaded: bool, arguments: PackedStringArray) -> String:
+	# Exact native continuations bind the runtime binary. Keep the two browser
+	# exports in separate default namespaces on the same preview origin, so
+	# choosing the other evaluator cannot collide with or replace its save.
+	# An explicit profile remains the caller's deliberate compatibility choice.
+	var uri := "user://persistent-areas/three-areas-v1"
+	if web: uri += "-web-threaded" if threaded else "-web-compat"
+	for argument: String in arguments:
+		if argument.begins_with("--persistent-profile="):
+			uri = argument.trim_prefix("--persistent-profile=")
+	return uri
+
+
 func setup(controller: Control) -> void:
 	host = controller
 	name = "PersistentAreasController"
@@ -123,6 +141,7 @@ func setup(controller: Control) -> void:
 	panel.ahead_requested.connect(request_ahead)
 	panel.catch_up_requested.connect(request_catch_up)
 	panel.save_requested.connect(request_save)
+	panel.checkpoint_download_requested.connect(request_checkpoint_download)
 	panel.exit_requested.connect(func() -> void: request_exit("launcher"))
 	panel.cancel_requested.connect(request_cancel)
 	panel.retry_requested.connect(request_retry)
@@ -134,10 +153,16 @@ func setup(controller: Control) -> void:
 	panel.recoverable_save_requested.connect(request_save_recoverable)
 	panel.recovery_exit_requested.connect(request_recovery_exit)
 	_configure_profile_controls()
-	profile_path = ProjectSettings.globalize_path("user://persistent-areas/three-areas-v1")
-	for argument: String in OS.get_cmdline_user_args():
-		if argument.begins_with("--persistent-profile="):
-			profile_path = ProjectSettings.globalize_path(argument.trim_prefix("--persistent-profile="))
+	profile_path = ProjectSettings.globalize_path(profile_uri_for_platform(
+		OS.has_feature("web"),OS.has_feature("threads"),OS.get_cmdline_user_args()))
+	if OS.has_feature("web") and str(get_tree().get_meta("cybersand_feature",""))=="persistent_restored":
+		_requires_existing_profile = true
+		var selection: Variant = get_tree().get_meta("cybersand_web_restored_profile",{})
+		var identity := WebArchive.runtime_identity()
+		if identity.get("ok",false) and WebArchive.valid_bookmark(selection,identity):
+			profile_path = ProjectSettings.globalize_path(str(selection.uri))
+		else:
+			_restore_selection_error = "The imported checkpoint selection does not identify this exact native runtime. Reopen its download from the launcher."
 	_start_paused = "--persistent-start-paused" in OS.get_cmdline_user_args()
 	for argument: String in OS.get_cmdline_user_args():
 		if argument == "--persistent-cache-off": _cache_configuration.enabled = false
@@ -148,6 +173,8 @@ func setup(controller: Control) -> void:
 			_cache_configuration.budget_bytes = clampi(int(argument.trim_prefix("--persistent-cache-mib=")),1,8192)*1024*1024
 	_native_library = "res://addons/cybersand_native/bin/" + (
 		"cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so")
+	if OS.has_feature("web"):
+		_native_library = "res://addons/cybersand_native/runtime-provenance.web.json"
 	_begin("open","a")
 	_open_profile.call_deferred()
 
@@ -248,6 +275,8 @@ func status() -> Dictionary:
 			areas[id]["durability"] = "Changes not yet saved" if areas[id].dirty else "Durably saved"
 	return {"ready":active_ready,"busy":busy,"active_area":active_area,"state":lifecycle,"message":message,
 		"profile":profile_path,"session_id":manifest.get("session_id",""),
+		"browser_profile":("threaded" if OS.has_feature("threads") else "compat") if OS.has_feature("web") else "",
+		"imported_profile":_requires_existing_profile,"checkpoint_download":_last_checkpoint_download.duplicate(true),
 		"durable_generation":int(manifest.get("revision",0)),"game_tick":int(clock.game_ticks),
 		"accounted_tick":int(clock.areas.get(active_area,{}).get("accounted_ticks",0)),
 		"debt_ticks":maxi(0,AreaClock.debt(clock,active_area)),"areas":areas,
@@ -367,6 +396,13 @@ func request_save() -> bool:
 	if not blocked.is_empty(): return _refuse(blocked)
 	_begin("save",active_area)
 	(_run_cached_operation if _cache_open and _cache_configuration.enabled else _run_operation).call_deferred(0)
+	return true
+
+
+func request_checkpoint_download() -> bool:
+	if not OS.has_feature("web"): return _refuse("Use the desktop profile directory for original checkpoint files.")
+	if not request_save(): return false
+	_download_after_save = true
 	return true
 
 
@@ -643,6 +679,7 @@ func request_recovery_exit(destination: String, expected_revision: int = 0) -> b
 
 func _begin(kind: String, target: String) -> void:
 	busy = true
+	_download_after_save = false
 	_cancel_requested = false
 	_candidate_durable = false
 	_candidate_committed = false
@@ -674,6 +711,9 @@ func _begin(kind: String, target: String) -> void:
 
 func _open_profile() -> void:
 	_set_phase("Loading","Opening the isolated profile and verifying its runtime and storage identities…")
+	if not _restore_selection_error.is_empty():
+		await _fail(_restore_selection_error,true)
+		return
 	var opened := await _io("_open_with_identity",[profile_path,_native_library])
 	if not opened.get("ok",false):
 		_recovery_available = bool(opened.get("recovery_available",false))
@@ -686,6 +726,9 @@ func _open_profile() -> void:
 	_accept_manifest(opened.manifest)
 	_recovery_available = bool(opened.get("recovery_available",false))
 	if opened.get("fresh",false):
+		if _requires_existing_profile:
+			await _fail("The imported browser checkpoint is missing. Seed regeneration is refused; reopen the downloaded checkpoint from the launcher.",true)
+			return
 		var seeded := await _seed_profile()
 		if not seeded.get("ok",false):
 			await _fail(str(seeded.error),true)
@@ -2254,6 +2297,10 @@ func _io(method: String, arguments: Array) -> Dictionary:
 	await _wait_writeback()
 	if _io_busy: return _error("Overlapping persistent profile I/O was refused.")
 	_io_busy = true
+	if OS.has_feature("web"):
+		var web_result: Dictionary = await _run_web_io(method,arguments.duplicate(true))
+		_io_busy = false
+		return web_result
 	_io_thread = Thread.new()
 	var copied := arguments.duplicate(true)
 	var error := _io_thread.start(_run_io.bind(method,copied))
@@ -2273,9 +2320,39 @@ func _io(method: String, arguments: Array) -> Dictionary:
 	return _error("Persistent profile I/O returned no valid result for " + method + ".")
 
 
+func _run_web_io(method: String, arguments: Array) -> Dictionary:
+	# File staging remains on the serialized Main owner. IndexedDB is asynchronous;
+	# no busy wait, OS file lock, MEMFS fsync or native owner lease is substituted
+	# for the original transaction-complete acknowledgement.
+	if method == "_open_with_identity":
+		var prepared: Dictionary = await _store.prepare_web_profile(str(arguments[0]))
+		if not prepared.get("ok",false): return prepared
+	# Closing releases the owner and discards unacknowledged staging, as the
+	# desktop Store does. Save/exit already awaited its durable publication.
+	# Retrying a quarantined transaction must be able to close and reopen the
+	# last acknowledged generation even when flush() now refuses that owner.
+	var result: Variant = _run_io(method,arguments)
+	if method == "close_profile" and result == null: return {"ok":true}
+	if not result is Dictionary:
+		return _error("Browser profile operation returned no result: " + method)
+	if not result.get("ok",false): return result
+	var committed: Dictionary = await _store.flush_web_storage()
+	if not committed.get("ok",false):
+		committed["quarantined"] = true
+		# The shared Store may have advanced its in-memory manifest. The controller
+		# must reopen the last committed database generation before another ACK.
+		committed["publication_uncertain"] = true
+		return committed
+	result["browser_storage"] = committed
+	return result
+
+
 func _run_io(method: String, arguments: Array) -> Variant:
 	if method == "_open_with_identity":
 		var digest := FileAccess.get_sha256(str(arguments[1]))
+		if OS.has_feature("web"):
+			var provenance: Variant = JSON.parse_string(FileAccess.get_file_as_string(str(arguments[1])))
+			digest = str(provenance.get("sha256","")) if provenance is Dictionary else ""
 		if digest.length() != 64: return _error("The installed native runtime cannot be identified; profile opening was refused.")
 		return _store.open_profile(str(arguments[0]),PROFILE_ID,DOMAIN_ID+":"+digest)
 	if method == "_qualification_inventory":
@@ -2304,6 +2381,23 @@ func _finish(detail: String) -> void:
 	if not _resident_advancement.get("pending",{}).is_empty():
 		await _fail("The resident native tick interval still needs its original completion acknowledgement.",true,false)
 		return
+	if _download_after_save:
+		_download_after_save = false
+		if not _cancel_requested and operation.kind=="save":
+			_set_phase("Preparing download","The save is acknowledged. Copying the original native checkpoint envelopes…")
+			var exported := await _io("export_profile_files",[])
+			if exported.get("ok",false): exported = WebArchive.encode(exported.files,str(manifest.compatibility))
+			if exported.get("ok",false):
+				var platform := preload("res://scripts/web_platform.gd").ensure(get_tree())
+				var profile := "threaded" if OS.has_feature("threads") else "compat"
+				var filename := "cybersand-areas-%s-r%d.cyspbackup" % [profile,int(manifest.revision)]
+				var downloaded: Error = platform.download_bytes(exported.bytes,filename)
+				if downloaded==OK:
+					_last_checkpoint_download = {"sha256":exported.sha256,"bytes":exported.bytes.size(),
+						"revision":manifest.revision,"compatibility":manifest.compatibility}
+					detail = "All areas are saved; checkpoint download requested. Open it from the launcher as an independent copy using this exact native runtime."
+				else: detail = "All areas are saved, but the checkpoint download was refused: "+error_string(downloaded)
+			else: detail = "All areas are saved, but checkpoint download was refused: "+str(exported.get("error","Unknown archive failure"))
 	if _lease_held:
 		if _cache_open: _cache.release_reservation(str(operation.operation_id))
 		var released := await _worker({"kind":"release","operation_id":operation.operation_id})

@@ -44,7 +44,21 @@ func _ready() -> void:
 	var column: VBoxContainer = VBoxContainer.new()
 	column.custom_minimum_size = Vector2(540, 0)
 	column.add_theme_constant_override("separation", 9)
-	margin.add_child(column)
+	if OS.has_feature("web"):
+		# Embedded windows cannot grow beyond the browser viewport. Keep the
+		# shared form reachable and avoid an unbounded provisional wrap size.
+		wrap_controls = false
+		size = Vector2i(620, 740)
+		window_input.connect(_on_browser_window_input)
+		var browser_scroll := ScrollContainer.new()
+		browser_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		browser_scroll.follow_focus = true
+		browser_scroll.custom_minimum_size.y = 160
+		margin.add_child(browser_scroll)
+		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		browser_scroll.add_child(column)
+	else:
+		margin.add_child(column)
 	var title: Label = Label.new()
 	title.text = "ACTOR-RIGS"
 	title.add_theme_font_size_override("font_size", 23)
@@ -303,13 +317,22 @@ func _apply() -> void:
 		npc_choice.button_pressed)
 
 
+func _on_browser_window_input(event: InputEvent) -> void:
+	# An embedded PopupPanel owns a separate input viewport. Reuse the same
+	# ordinary F2 navigation/cancellation owner as the shared Play form.
+	get_node("/root/FeatureNavigation").handle_navigation_input(event, self)
+
+
 func show_selection() -> void:
-	popup_centered(Vector2i(620, 780))
+	var requested := Vector2i(620, 780)
+	if OS.has_feature("web"):
+		requested = requested.min(Vector2i(get_tree().root.size) - Vector2i(32, 32))
+	popup_centered(requested)
 	# Wrapped labels need one layout frame before their final minimum height.
 	# Fit again on first opening rather than retaining a tall provisional popup.
 	await get_tree().process_frame
 	if visible:
-		popup_centered(Vector2i(620, 780))
+		popup_centered(requested)
 
 
 func set_context(map_name: String) -> void:

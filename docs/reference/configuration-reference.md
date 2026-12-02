@@ -748,8 +748,16 @@ not process-wide allocation ceilings. Target pacing does not guarantee actual
 
 ## Web quality
 
-Source: [web_demo_controller.gd::set_quality](../../godot/scripts/web_demo_controller.gd).
-Default quality is NORMAL.
+The modern shared Workbench defaults to512 ×512 on Web, with explicit larger
+world choices and the ordinary shared view/zoom controls. The staged browser
+viewport is1280 ×800 and stretches with the browser canvas. WebGL2 selects the
+source-bound bounded-crossfade palette in
+`CyberPaletteShader.for_current_renderer`; desktop OpenGL is unchanged. These
+presentation defaults do not alter cellular laws, material IDs or tick quanta.
+
+The retained reference `web_main.tscn` uses
+[web_demo_controller.gd::set_quality](../../godot/scripts/web_demo_controller.gd).
+Its default quality is NORMAL; the following table is not the modern Workbench:
 
 | Quality | Logical view | Per-side margin | Publication target |
 |---|---|---|---:|

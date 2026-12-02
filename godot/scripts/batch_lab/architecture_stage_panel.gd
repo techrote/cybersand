@@ -186,7 +186,7 @@ func _build() -> void:
 	body.add_child(top)
 	_button(top,"Save session…",func() -> void: _choose_file("save_session"))
 	_button(top,"Open session…",func() -> void: _choose_file("open_session"))
-	_button(top,"Save modules",save_modules)
+	_button(top,"Download modules" if OS.has_feature("web") else "Save modules",save_modules)
 	_button(top,"Build 8 starter parts",build_starter_parts,"Construct the typed structural parts in private native Batch tiles, then harvest their actual readback. Existing Batch experiments are preserved.")
 	_button(top,"Add curated templates",add_curated_templates,"Add forty code-authored part templates without writing to a World. They remain unexecuted source projections until an exact native replay is observed.")
 	_button(top,"Import module…",func() -> void: _choose_file("import_module"))
@@ -195,6 +195,7 @@ func _build() -> void:
 	_button(top,"Undo native edit",func() -> void: _history(false),"Uses the ordinary Workbench authoring history.")
 	_button(top,"Redo native edit",func() -> void: _history(true))
 	_button(top,"Stop / cancel",stop_all,"Cancel planning and stop any admitted native work. Already applied cells remain in ordinary Undo history.")
+	_button(top,"Close Architecture",_close,"Stop pending work and return to the Workbench. Completed native edits remain in ordinary Undo history.")
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.max_lines_visible = 3
 	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -810,7 +811,13 @@ func annotate_module() -> void:
 		_result(library.save())
 
 func save_modules() -> void:
-	_result(library.save())
+	if not _result(library.save()): return
+	if OS.has_feature("web"):
+		var error: Error = preload("res://scripts/web_file_transfer.gd").download_file(
+			self,Library.DEFAULT_PATH,"architecture-modules.json","application/json")
+		if error != OK: _note("Architecture library download failed: " + error_string(error)); return
+		preload("res://scripts/web_platform.gd").ensure(get_tree()).flush_user_storage()
+		_note("Complete Architecture library download requested. Browser storage sync was requested separately; retain the downloaded library for a portable copy.")
 
 func add_curated_templates() -> void:
 	if session.busy() or _harvesting or _building_starters: _note("Wait for the current architecture action."); return
@@ -1101,13 +1108,39 @@ func _history(redo: bool) -> void:
 
 func _choose_file(action: String) -> void:
 	if session.busy() or _harvesting: _note("Wait for the current architecture action."); return
+	if OS.has_feature("web"):
+		var transfer := preload("res://scripts/web_file_transfer.gd")
+		if action in ["save_session","export_module","save_decisions"]:
+			var staged := transfer.temporary_path()
+			if staged.has("error"): _note(str(staged.error)); return
+			_apply_file(staged.path,action)
+			if FileAccess.file_exists(staged.path):
+				var error: Error = transfer.download_file(self,staged.path,"architecture-" + action.trim_prefix("save_").trim_prefix("export_") + ".json","application/json")
+				_note("Browser download requested for " + action.replace("_"," ") + "." if error == OK else "Browser download failed: " + error_string(error))
+				DirAccess.remove_absolute(staged.path)
+		else:
+			var maximum: int = Compiler.MAX_INPUT_BYTES if action == "import_plan" else Library.MAX_FILE_BYTES
+			var error: Error = transfer.request(self,".json,application/json",maximum,
+				_browser_file_selected.bind(action),_note)
+			if error != OK: _note("Browser file selection unavailable: " + error_string(error))
+		return
 	_action = action
 	_file.file_mode = FileDialog.FILE_MODE_SAVE_FILE if action in ["save_session","export_module","save_decisions"] else FileDialog.FILE_MODE_OPEN_FILE
 	_file.title = action.replace("_"," ").capitalize()
 	_file.popup_centered_ratio(0.8)
 
 func _file_selected(path: String) -> void:
-	match _action:
+	_apply_file(path,_action)
+
+func _browser_file_selected(_filename: String, bytes: PackedByteArray, action: String) -> void:
+	if session.busy() or _harvesting: _note("Selected file was not applied: wait for the current architecture action."); return
+	var staged := preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes)
+	if staged.has("error"): _note(str(staged.error)); return
+	_apply_file(staged.path,action)
+	DirAccess.remove_absolute(staged.path)
+
+func _apply_file(path: String, action: String) -> void:
+	match action:
 		"save_session": _result(session.save_session(path))
 		"open_session":
 			var opened: Dictionary=workflow.open_session(path) if is_instance_valid(workflow) and workflow.has_method("open_session") else session.open_session(path)

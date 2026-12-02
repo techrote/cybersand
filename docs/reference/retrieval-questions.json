@@ -34,7 +34,7 @@
       ],
       "sources": [
         "../godot/scripts/simulation_worker.gd::_worker_loop",
-        "../godot/scripts/web_demo_controller.gd::_physics_process",
+        "../godot/scripts/main.gd::_physics_process",
         "../native/include/cybersand/world.hpp::World"
       ]
     },
@@ -51,7 +51,7 @@
         "Desktop has an asynchronous Godot worker."
       ],
       "sources": [
-        "../godot/scripts/web_demo_controller.gd::_physics_process",
+        "../godot/scripts/main.gd::_physics_process",
         "../godot/scripts/simulation_worker.gd::_worker_loop"
       ]
     },
@@ -81,11 +81,11 @@
       "facts": [
         "No shared exact lockstep is established.",
         "Desktop character update precedes cells in the asynchronous owner; main-thread Rapier exchanges samples/results.",
-        "Web applies previous results, steps Rapier, prepares the mask, ticks cells, then moves the character; pending terrain chunks gate Web advancement."
+        "Modern shared Web reuses the owner character-before-cells path, then guarded main-thread Rapier service. The retained web_main reference controller has the older character-after-cells order; these schedules do not establish identical desktop/Web trajectories."
       ],
       "sources": [
         "../godot/scripts/simulation_worker.gd::_worker_loop",
-        "../godot/scripts/web_demo_controller.gd::_physics_process",
+        "../godot/scripts/main.gd::_physics_process",
         "../godot/scripts/main.gd::_physics_process"
       ]
     },
@@ -494,12 +494,13 @@
       "id": "Q29",
       "query": "If an export checksum passes or build-info names the base commit, is the browser build proven current?",
       "canonical": [
+        "operations/web-threading.md",
         "operations/github-development-and-release.md",
         "operations/testing-validation-and-replay.md"
       ],
       "facts": [
-        "No: export-only structural validation/checksums do not prove fresh source-to-artifact build or browser execution.",
-        "source_commit records a snapshot base, not full local changes; retain current source and binary identities with dated evidence.",
+        "No: current export-only validates native input/profile/module provenance, but neither checksums nor matching source establish actual browser execution.",
+        "The current builder separately records actual application HEAD/tree/local changes and native input hashes; an acquisition-base label alone is not current-source proof.",
         "HTTP checks, headless fixtures, actual browser runtime and visual inspection are different validation scopes."
       ],
       "sources": [
@@ -540,7 +541,7 @@
         "The old check compares current files to M11; strict comparison still reports drift, including unresolved payload pointers. Preserve previous failures.",
         "M11 integrity now checks all 28 original source hashes against the audited Git revision and 18 retained records. Never rewrite historical hashes.",
         "Current checks independently validate documentation, dependency versions and source-bound runtime/LFS identity; identity does not prove execution.",
-        "Web CI/toolchain/template/export provenance contradictions remain separate issue #3 obligations."
+        "WEB-RENAISSANCE-001 implements the toolchain, workflow and export identity corrections; actual exact-source browser qualification and owner acceptance remain separate."
       ],
       "sources": [
         "../tools/ci/check_m11_consistency.py",
@@ -583,6 +584,43 @@
         "../tools/ci/check_ci_scheduling_policy.py",
         "../.github/workflows/gdextension.yml",
         "../.github/workflows/native.yml"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEB-BUILD-001",
+      "query": "How do I reproducibly build, package, host and qualify the modern CyberSand Web Workbench in compatibility and threaded browsers?",
+      "canonical": [
+        "operations/web-threading.md"
+      ],
+      "facts": [
+        "Use pinned Godot 4.7, Emscripten 4.0.20, SCons 4.10.1, godot-cpp and matching Rapier Web libraries/templates through tools/web/prepare_toolchain.py and tools/build_web.py.",
+        "Both profiles use the shared launcher and Workbench, with synchronous native ownership; threaded native jobs do not imply asynchronous Web ownership.",
+        "Export-only checks compiled input manifests, application manifests record Git/local content identity, and SHA256SUMS seals the payload.",
+        "Extract a complete evaluator and use its loopback preview server; threaded hosting requires a secure origin and COOP/COEP isolation.",
+        "Actual Firefox on Windows and Chromium execution is separate from export success and from owner browser acceptance."
+      ],
+      "sources": [
+        "operations/web-threading.md::Build and preview",
+        "operations/web-threading.md::Permanent browser qualification"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEB-PERSISTENCE-001",
+      "query": "How are CyberSand browser persistent profiles saved durably, protected against another tab, and limited by storage and runtime compatibility?",
+      "canonical": [
+        "operations/web-threading.md"
+      ],
+      "facts": [
+        "The browser backend uses an exclusive origin-scoped Web Lock, generation compare-and-swap and atomic IndexedDB transaction completion before save acknowledgement.",
+        "Native continuation and manifest validators retain authority; staging writes and IDBFS sync requests are not durable acknowledgements.",
+        "The backend bounds profiles to 64 files, 64 MiB per file and 128 MiB per profile, separately from browser quota and native residency budgets.",
+        "Browser origin storage can be cleared; portable authored starts are not complete dynamic replays.",
+        "Goblin uses an isolated disposable memory filesystem and cannot open ordinary persistent profiles."
+      ],
+      "sources": [
+        "operations/web-threading.md::Shared application and explicit browser capabilities"
       ],
       "revision_sensitive": true
     }

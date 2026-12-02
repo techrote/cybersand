@@ -4,11 +4,26 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-01
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
+
+**WEB-RENAISSANCE-002 — browser convergence, Draft/HOLD:** the
+[successor handover](../WEB-RENAISSANCE-002-HANDOVER.md) distinguishes predecessor
+runtime evidence, the final application's 28/28 hosted jobs and the outstanding
+20-minute Windows Firefox owner evaluation. The [performance record](audits/2026-12-01-web-renaissance-002-performance.md)
+separates native owner work from callback, rendering and observer costs.
+
+**WEB-RENAISSANCE-001 — modern Web integration, Draft/HOLD:** the
+[Web platform runbook](operations/web-threading.md) covers the shared launcher
+and synchronous Workbench owner, compatibility/threaded toolchains, portable
+evaluator ZIPs, browser file capabilities, hosting and actual Firefox/Chromium
+qualification. The [mission handover](../WEB-RENAISSANCE-001-HANDOVER.md) records
+the accepted main baseline, exact source/artifact evidence and continuation
+backlog. Older Web deferrals and qualification statements below retain their
+original programme/source scope; they do not describe this later mission.
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
