@@ -1,0 +1,288 @@
+{
+  "schema": "objectshard-m4-independent-owner-scene-graphics-v1",
+  "source_commit": "30757148f417b980800f2e5015972afe88c5c2fc",
+  "admission_run": 46835976224,
+  "campaign_status": "failed retained-file custody; no package or extracted execution",
+  "qualification_scope": "Eight inspected original hosted application PNGs plus exact printed capture/display receipts. No physical owner, frame pacing, collider-only or final-source acceptance claim.",
+  "platforms": {
+    "linux": {
+      "artifact_id": 15584281066,
+      "archive_sha256": "e91ed36ba8fe8ff4834413c9ec9fee480e307df224a9fa77dce84f13887ee836",
+      "case_checks": 1749,
+      "case_failures": [],
+      "rendered": true,
+      "log_sha256": "e7e3ddbdca31afdb9109a72280defc4371a34a565e43ea24d43c8ed1d0285a2a",
+      "scenes": [
+        {
+          "scene": "fragment_garden",
+          "recipe_sha256": "eb234a1402c475d85fb6b16c967392791e380e4b9ea8964b95917ba637343ed7",
+          "expected_bodies": 6,
+          "final_bodies": 6,
+          "final_tick": 300,
+          "display": {
+            "between_callback_observations": 87,
+            "draw_observations": 87,
+            "examples": [],
+            "foreign_draw_callbacks": 0,
+            "incoherent_observations": 0,
+            "scope": "actual uploaded World and displayed native shard publication identity at every observed callback; frame_post_draw is renderer submission, not physical monitor presentation"
+          },
+          "captures": [
+            {
+              "bytes": 167541,
+              "path": "/home/runner/work/_temp/resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-003-admission-fragment_garden-start.png",
+              "rendered": true,
+              "retained": true,
+              "scope": "original application viewport after the paused coherent publication",
+              "sha256": "ed9a867b4d3fcbd1940bab63842c0041d2cd1b1c4248252d309bce3e442b88bb",
+              "tick": 9,
+              "world_generation": 3,
+              "member": "resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-003-admission-fragment_garden-start.png",
+              "dimensions": [
+                1920,
+                1080
+              ],
+              "viewed_original": true
+            },
+            {
+              "bytes": 157325,
+              "path": "/home/runner/work/_temp/resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-004-admission-fragment_garden-continued.png",
+              "rendered": true,
+              "retained": true,
+              "scope": "original application viewport after the paused coherent publication",
+              "sha256": "2711aa0ca70d63e12f9a214e4e9b7bc9865673ba9d0c7d2d81ca09320b8b9283",
+              "tick": 300,
+              "world_generation": 3,
+              "member": "resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-004-admission-fragment_garden-continued.png",
+              "dimensions": [
+                1920,
+                1080
+              ],
+              "viewed_original": true
+            }
+          ]
+        },
+        {
+          "scene": "repeated_destruction",
+          "recipe_sha256": "37c9a1db49128465456d9e991bfe0aaa8f7ce4569a9265464ef8ab242d80d917",
+          "expected_bodies": 3,
+          "final_bodies": 3,
+          "final_tick": 299,
+          "display": {
+            "between_callback_observations": 90,
+            "draw_observations": 90,
+            "examples": [],
+            "foreign_draw_callbacks": 0,
+            "incoherent_observations": 0,
+            "scope": "actual uploaded World and displayed native shard publication identity at every observed callback; frame_post_draw is renderer submission, not physical monitor presentation"
+          },
+          "captures": [
+            {
+              "bytes": 158482,
+              "path": "/home/runner/work/_temp/resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-009-admission-repeated_destruction-start.png",
+              "rendered": true,
+              "retained": true,
+              "scope": "original application viewport after the paused coherent publication",
+              "sha256": "ad77ae7709b32926c22d4c98f46bfd6f707682a5dfad5fa09247d1110f9a50be",
+              "tick": 9,
+              "world_generation": 3,
+              "member": "resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-009-admission-repeated_destruction-start.png",
+              "dimensions": [
+                1920,
+                1080
+              ],
+              "viewed_original": true
+            },
+            {
+              "bytes": 149543,
+              "path": "/home/runner/work/_temp/resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-010-admission-repeated_destruction-continued.png",
+              "rendered": true,
+              "retained": true,
+              "scope": "original application viewport after the paused coherent publication",
+              "sha256": "e5dd2d0ee8890fd325e409bffba020dd2d33daca7befd222ac80ec085f7de79a",
+              "tick": 299,
+              "world_generation": 3,
+              "member": "resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-010-admission-repeated_destruction-continued.png",
+              "dimensions": [
+                1920,
+                1080
+              ],
+              "viewed_original": true
+            }
+          ]
+        }
+      ]
+    },
+    "windows": {
+      "artifact_id": 15584088010,
+      "archive_sha256": "672bb74f4974ff1853382c11a8b9c1000ebde59d29506438248dc5498d50d13f",
+      "case_checks": 1749,
+      "case_failures": [],
+      "rendered": true,
+      "log_sha256": "5a532b314e4d9a3cc514fa71a8e1b11eb2832cb02d80997f79848d6963cfd9b0",
+      "scenes": [
+        {
+          "scene": "fragment_garden",
+          "recipe_sha256": "eb234a1402c475d85fb6b16c967392791e380e4b9ea8964b95917ba637343ed7",
+          "expected_bodies": 6,
+          "final_bodies": 6,
+          "final_tick": 289,
+          "display": {
+            "between_callback_observations": 164,
+            "draw_observations": 164,
+            "examples": [],
+            "foreign_draw_callbacks": 0,
+            "incoherent_observations": 0,
+            "scope": "actual uploaded World and displayed native shard publication identity at every observed callback; frame_post_draw is renderer submission, not physical monitor presentation"
+          },
+          "captures": [
+            {
+              "bytes": 91345,
+              "path": "D:\\a\\_temp\\resilience-focused\\inventory\\test_object_shard_m4_admission_scenes/inventory-003-admission-fragment_garden-start.png",
+              "rendered": true,
+              "retained": true,
+              "scope": "original application viewport after the paused coherent publication",
+              "sha256": "fd351440dc50f7e6e051b7072707d85080568c0c99336c4be8e57fe2d22b23b7",
+              "tick": 3,
+              "world_generation": 3,
+              "member": "resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-003-admission-fragment_garden-start.png",
+              "dimensions": [
+                1028,
+                578
+              ],
+              "viewed_original": true
+            },
+            {
+              "bytes": 86602,
+              "path": "D:\\a\\_temp\\resilience-focused\\inventory\\test_object_shard_m4_admission_scenes/inventory-004-admission-fragment_garden-continued.png",
+              "rendered": true,
+              "retained": true,
+              "scope": "original application viewport after the paused coherent publication",
+              "sha256": "6ed8020f0ba1364286445d3e0901740d79d4f10cb926971845cea230fe99e1c5",
+              "tick": 289,
+              "world_generation": 3,
+              "member": "resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-004-admission-fragment_garden-continued.png",
+              "dimensions": [
+                1028,
+                578
+              ],
+              "viewed_original": true
+            }
+          ]
+        },
+        {
+          "scene": "repeated_destruction",
+          "recipe_sha256": "37c9a1db49128465456d9e991bfe0aaa8f7ce4569a9265464ef8ab242d80d917",
+          "expected_bodies": 3,
+          "final_bodies": 3,
+          "final_tick": 284,
+          "display": {
+            "between_callback_observations": 175,
+            "draw_observations": 175,
+            "examples": [],
+            "foreign_draw_callbacks": 0,
+            "incoherent_observations": 0,
+            "scope": "actual uploaded World and displayed native shard publication identity at every observed callback; frame_post_draw is renderer submission, not physical monitor presentation"
+          },
+          "captures": [
+            {
+              "bytes": 85039,
+              "path": "D:\\a\\_temp\\resilience-focused\\inventory\\test_object_shard_m4_admission_scenes/inventory-009-admission-repeated_destruction-start.png",
+              "rendered": true,
+              "retained": true,
+              "scope": "original application viewport after the paused coherent publication",
+              "sha256": "8f596356554d05b96fdf91002d04845a8aaf795e8a640ab117b46b54b80a0be8",
+              "tick": 2,
+              "world_generation": 3,
+              "member": "resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-009-admission-repeated_destruction-start.png",
+              "dimensions": [
+                1028,
+                578
+              ],
+              "viewed_original": true
+            },
+            {
+              "bytes": 79797,
+              "path": "D:\\a\\_temp\\resilience-focused\\inventory\\test_object_shard_m4_admission_scenes/inventory-010-admission-repeated_destruction-continued.png",
+              "rendered": true,
+              "retained": true,
+              "scope": "original application viewport after the paused coherent publication",
+              "sha256": "100843eab96255f0415a7aa41de4462a7b793cb9d6ecb142142a84209db8bfcc",
+              "tick": 284,
+              "world_generation": 3,
+              "member": "resilience-focused/inventory/test_object_shard_m4_admission_scenes/inventory-010-admission-repeated_destruction-continued.png",
+              "dimensions": [
+                1028,
+                578
+              ],
+              "viewed_original": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "visual_findings": [
+    {
+      "scene": "fragment_garden",
+      "observation": "The start shows six Wood/brick pieces, four with visible holes, suspended above three terrain plinths. The continued capture shows six pieces along the floor/plinths with holes visibly retained; UI reports 6/16 bodies. Same relationship in original Linux and Windows captures."
+    },
+    {
+      "scene": "repeated_destruction",
+      "observation": "The start shows four horizontal timber levels connected by thin central links above a terrain stem. The continued capture shows upper levels tilted and displaced while lower levels remain near the stem; UI reports 3/16 bodies. Same relationship in original Linux and Windows captures."
+    }
+  ],
+  "limitations": [
+    "Static before/after images do not demonstrate smooth motion, frame timing, native accounting or contact forces by themselves.",
+    "Original Windows captures are 1028x578; Linux captures are1920x1080. No target Windows machine1920x1080 acceptance is inferred.",
+    "Continued captures retain a presentation pending status message; printed display witnesses report zero incoherent observations. No stale-render defect is inferred solely from that text.",
+    "These images belong to the first failed custody campaign and precede the later reabsorption scratch correction."
+  ],
+  "retained_archive": {
+    "path": "originals.tar.gz",
+    "bytes": 988151,
+    "sha256": "afac8972cc62f01b7df4d648fae12d37cda5c6d4fcf22b152a6b1512cca5c503",
+    "members": {
+      "linux/inventory-003-admission-fragment_garden-start.png": {
+        "bytes": 167541,
+        "sha256": "ed9a867b4d3fcbd1940bab63842c0041d2cd1b1c4248252d309bce3e442b88bb"
+      },
+      "linux/inventory-004-admission-fragment_garden-continued.png": {
+        "bytes": 157325,
+        "sha256": "2711aa0ca70d63e12f9a214e4e9b7bc9865673ba9d0c7d2d81ca09320b8b9283"
+      },
+      "linux/inventory-009-admission-repeated_destruction-start.png": {
+        "bytes": 158482,
+        "sha256": "ad77ae7709b32926c22d4c98f46bfd6f707682a5dfad5fa09247d1110f9a50be"
+      },
+      "linux/inventory-010-admission-repeated_destruction-continued.png": {
+        "bytes": 149543,
+        "sha256": "e5dd2d0ee8890fd325e409bffba020dd2d33daca7befd222ac80ec085f7de79a"
+      },
+      "linux/test_object_shard_m4_admission_scenes.log": {
+        "bytes": 624385,
+        "sha256": "e7e3ddbdca31afdb9109a72280defc4371a34a565e43ea24d43c8ed1d0285a2a"
+      },
+      "windows/inventory-003-admission-fragment_garden-start.png": {
+        "bytes": 91345,
+        "sha256": "fd351440dc50f7e6e051b7072707d85080568c0c99336c4be8e57fe2d22b23b7"
+      },
+      "windows/inventory-004-admission-fragment_garden-continued.png": {
+        "bytes": 86602,
+        "sha256": "6ed8020f0ba1364286445d3e0901740d79d4f10cb926971845cea230fe99e1c5"
+      },
+      "windows/inventory-009-admission-repeated_destruction-start.png": {
+        "bytes": 85039,
+        "sha256": "8f596356554d05b96fdf91002d04845a8aaf795e8a640ab117b46b54b80a0be8"
+      },
+      "windows/inventory-010-admission-repeated_destruction-continued.png": {
+        "bytes": 79797,
+        "sha256": "100843eab96255f0415a7aa41de4462a7b793cb9d6ecb142142a84209db8bfcc"
+      },
+      "windows/test_object_shard_m4_admission_scenes.log": {
+        "bytes": 643544,
+        "sha256": "5a532b314e4d9a3cc514fa71a8e1b11eb2832cb02d80997f79848d6963cfd9b0"
+      }
+    }
+  }
+}
