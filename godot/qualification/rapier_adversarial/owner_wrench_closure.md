@@ -52,3 +52,30 @@ reproduction authority.
 - Sleep:false, accepted-but-not-applied mutation, full mechanical service
   envelopes, complete backend RID accounting and final full campaign remain open.
   No owner physical evaluation or acceptance implied.
+
+## Focused checkpoint 242f04f
+
+All four hosted jobs passed at the exact first implementation checkpoint:
+[run 46779507706](https://github.com/techrote/cybersand/actions/runs/46779507706).
+Each OS independently completed four positive PASS and ten CONTROL_DETECTED,
+two repeats per case; 28 total executions, 2,520 semantic steps, no reader
+errors or source drift reported. Historical outcomes remain unchanged. Four
+original Actions archives (API-reported SHA-256; not independently extracted):
+- Linux direct 15556401585: 22987983b7ab97b70cb2f9b4b258be248f8b1059c2974e56612fdce6b1833ea8
+- Linux owned 15555537857: d6b4f9d47faa47e312da92c6fc32c83b3de26d794251fc11f8ef1c6a283520b1
+- Windows direct 15557210136: 95e728d619cb63aaa6eddc18d2927b538f3014060bd3e3b3f1b14686c8999fa5
+- Windows owned 15556566457: 01f41becc97a2de30cf35f31e370b983762284f92a1aff064b81a6524ad15bfe
+
+## Second focused checkpoint (new execution required)
+
+Four additive cases: actual offset impulse via PhysicsServer2D at global-axis
+offset (-5,0), equivalence to central impulse plus torque for a centered COM;
+deliberately discard the admitted wrench payload while preserving accepted
+sequence and consumed count (pinned-candidate white-box laboratory mutation);
+explicit sleep:false and its omitted-command control. The latter uses a distinct
+one-turn wake observation BEFORE a later independent velocity command. Both arms
+must start that turn asleep. No assumption about velocity stored during sleep
+is made on the wake-only turn. No production API expansion, workaround, or
+shared source edit. These are narrower regressions; first-input, arbitrary COM,
+mass/geometry mutation, and production application-point command delivery still
+require independent evidence.

@@ -1,7 +1,7 @@
 extends SceneTree
 
 const Context = preload("res://qualification/rapier_adversarial/lab_context.gd")
-const LANES := ["pathological", "destruction", "machinery", "flight_water", "lifecycle_diagnostics", "command_diagnostics", "mixed_load_diagnostics", "owned_sleep_diagnostics", "sleep_ratio_diagnostics", "owner_wrench_closure"]
+const LANES := ["pathological", "destruction", "machinery", "flight_water", "lifecycle_diagnostics", "command_diagnostics", "mixed_load_diagnostics", "owned_sleep_diagnostics", "sleep_ratio_diagnostics", "owner_wrench_closure", "owner_explicit_wake_closure"]
 const ORACLE_CONTRACTS := "res://qualification/rapier_adversarial/oracle_contracts.json"
 const EXECUTION_KEYS := ["bodies", "capacity", "seed", "steps", "adapter", "receipt", "sample_path", "events_path", "graphical", "request", "ordinal", "label", "repetition", "sample_retention_limit", "success_check_retention_limit", "lifecycle_drain_world_boundaries"]
 const MATRIX_KEYS := ["colliders", "static_ratio", "sleep_ratio", "shape_scale", "mass_ratio", "velocity", "ccd"]

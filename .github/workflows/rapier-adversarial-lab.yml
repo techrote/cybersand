@@ -190,7 +190,7 @@ jobs:
           if [ "$RAPIER_COVERAGE" = focused ]; then
             python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
               --target-root ../target --adapter "$RAPIER_ADAPTER" \
-              --cases wrench_direct_reference,wrench_owned_reference,wrench_owned_omit_control,wrench_owned_refuse_control,wrench_owned_wrong_body_control,wrench_owned_late_control,wrench_owned_stale_control \
+              --cases wrench_direct_reference,wrench_owned_reference,wrench_owned_omit_control,wrench_owned_refuse_control,wrench_owned_wrong_body_control,wrench_owned_late_control,wrench_owned_stale_control,wrench_direct_offset_reference,wrench_owned_dropped_control,owned_sleep_false_reference,owned_sleep_false_omitted_control \
               --bodies 2 --seed 1701 --repeat 2 --timeout 180 \
               --output build/rapier-adversarial/smoke
           else
@@ -385,7 +385,7 @@ jobs:
           if [ "$RAPIER_COVERAGE" = focused ]; then
             python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
               --target-root ../target --adapter "$RAPIER_ADAPTER" \
-              --cases wrench_direct_reference,wrench_owned_reference,wrench_owned_omit_control,wrench_owned_refuse_control,wrench_owned_wrong_body_control,wrench_owned_late_control,wrench_owned_stale_control \
+              --cases wrench_direct_reference,wrench_owned_reference,wrench_owned_omit_control,wrench_owned_refuse_control,wrench_owned_wrong_body_control,wrench_owned_late_control,wrench_owned_stale_control,wrench_direct_offset_reference,wrench_owned_dropped_control,owned_sleep_false_reference,owned_sleep_false_omitted_control \
               --bodies 2 --seed 1701 --repeat 2 --timeout 180 \
               --output build/rapier-adversarial/smoke
           else

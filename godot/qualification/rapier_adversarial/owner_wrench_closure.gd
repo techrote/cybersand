@@ -11,7 +11,7 @@ const VE := 0.001
 const PE := 0.02
 const AE := 0.002
 const OE := 0.0001
-const FAULTS := ["omit", "refuse", "wrong_body", "late", "stale"]
+const FAULTS := ["omit", "refuse", "wrong_body", "late", "stale", "dropped"]
 var cfg: Dictionary
 var session: RefCounted
 var generation: int = 0
@@ -31,7 +31,7 @@ static func _row(id: String, adapters: Array) -> Dictionary:
 		"tags": ["commands", "torque", "publication"]}
 
 static func cases() -> Array[Dictionary]:
-	var rows: Array[Dictionary] = [_row("wrench_direct_reference", ["direct"]), _row("wrench_owned_reference", ["owned"])]
+	var rows: Array[Dictionary] = [_row("wrench_direct_reference", ["direct"]), _row("wrench_owned_reference", ["owned"]), _row("wrench_direct_offset_reference", ["direct"])]
 	for treatment: String in FAULTS:
 		var row: Dictionary = _row("wrench_owned_" + treatment + "_control", ["owned"])
 		row.expected = "fail"
@@ -105,6 +105,15 @@ func before_step(lab, tick: int) -> void:
 		for command: Dictionary in commands:
 			if command.kind == "velocity":
 				lab.set_velocity(_id(int(command.body_id) - 1), command.linear, command.angular)
+			elif cfg.id == "wrench_direct_offset_reference":
+				# Public Godot server API, global-axis offset from body origin. The
+				# centered box COM is at the origin and (-5,0) cross (12,-8) = 40.
+				var body: RigidBody2D = lab._bodies[_id(int(command.body_id) - 1)]
+				var offset := Vector2(-5.0, 0.0)
+				lab.check(is_instance_valid(body) and absf(offset.cross(IMPULSE) - TORQUE) <= VE,
+					"wrench_offset_geometry", {"offset": offset, "impulse": IMPULSE})
+				PhysicsServer2D.body_apply_impulse(body.get_rid(), command.impulse, offset)
+				lab._event("wrench_offset_stimulus", {"tick": tick, "offset": offset, "impulse": command.impulse})
 			else:
 				lab.apply_impulse(_id(int(command.body_id) - 1), command.impulse, command.torque)
 		lab._event("wrench_direct_stimulus", {"tick": tick, "commands": commands})
@@ -121,6 +130,24 @@ func before_step(lab, tick: int) -> void:
 		if accepted:
 			sequence += 1
 			submitted += 1
+			if fault == "dropped" and tick == TURN:
+				# Deliberate test-only mutation of this pinned owner implementation.
+				# Preserve count, slot, generation, sequence and acceptance; discard
+				# only the physical payload before consumption. Never production code.
+				var queue: Variant = session.get("_queued_commands")
+				var original_ok: bool = queue is Array and queue.size() == 1 and queue[0] is Dictionary \
+					and queue[0].get("kind") == "impulse" and queue[0].get("slot") == 0 \
+					and queue[0].get("impulse") == IMPULSE and queue[0].get("torque") == TORQUE
+				lab.check(original_ok, "wrench_queue_original", {"tick": tick})
+				if original_ok:
+					var item: Dictionary = queue[0]
+					item["impulse"] = Vector2.ZERO
+					item["torque"] = 0.0
+					var readback: Array = session.get("_queued_commands")
+					lab.check(readback.size() == 1 and readback[0].get("slot") == 0 \
+						and readback[0].get("impulse") == Vector2.ZERO and readback[0].get("torque") == 0.0,
+						"wrench_queue_injection", {"tick": tick})
+					lab._event("wrench_accepted_payload_discarded", {"tick": tick, "sequence": sequence})
 	lab.check(_projection(lab) == before and session.call("observe") == prior, "wrench_deferred", {"tick": tick})
 	lab._event("wrench_submission", {"tick": tick, "commands": commands, "admission": admission})
 
@@ -137,7 +164,7 @@ func _expected(index: int, tick: int, old: Dictionary, injected: bool) -> Dictio
 			target = 1
 		elif fault == "late":
 			delivery += 1
-		elif fault in ["omit", "refuse"]:
+		elif fault in ["omit", "refuse", "dropped"]:
 			delivery = -1
 	if tick == delivery and index == target:
 		v += IMPULSE / MASS
