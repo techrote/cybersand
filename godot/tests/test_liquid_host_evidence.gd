@@ -80,13 +80,26 @@ func run() -> void:
 		var resource_paths: Array[String] = []
 		for key: Variant in manifest.get("build_inputs",{}):
 			if key is String and key.begins_with("godot/") and key.ends_with(".gd"): resource_paths.append(key)
-		expect(not resource_paths.is_empty() and runtime.publication_manifest.script_status == "observed"
-			and runtime.publication_manifest.resource_script_observations.size() == resource_paths.size(),
-			"older script-promising publication retains real nonempty declared resource observations")
+		# The historical script-promising manifest can exceed the intentionally
+		# bounded observation reader. Refusal is not a complete observation.
+		resource_paths.sort()
+		var expected_count: int = mini(resource_paths.size(), Evidence.MAX_SCRIPT_INPUTS)
+		var expected_status: String = "capacity_refused" if resource_paths.size() > Evidence.MAX_SCRIPT_INPUTS else "observed"
+		expect(not resource_paths.is_empty() and runtime.publication_manifest.script_status == expected_status
+			and runtime.publication_manifest.resource_script_observations.size() == expected_count,
+			"older script-promising publication retains exactly its bounded declared resource prefix")
+		var retained_paths: Array[String] = []
 		for item: Dictionary in runtime.publication_manifest.resource_script_observations:
+			retained_paths.append(item.path)
+			var resource: String = "res://"+item.path.trim_prefix("godot/")
+			var git_text_hash: String = FileAccess.get_file_as_string(resource).replace("\r\n","\n").sha256_text()
 			expect(item.status == "observed" and item.declared_sha256 == manifest.build_inputs.get(item.path)
-				and item.raw_file_sha256 == FileAccess.get_sha256("res://"+item.path.trim_prefix("godot/")),
-				"actual declared resource records its independent current-file hash without executed-script authority")
+				and item.raw_file_sha256 == FileAccess.get_sha256(resource)
+				and item.git_text_sha256 == git_text_hash
+				and item.matches_declared_git_text == (git_text_hash == item.declared_sha256),
+				"actual declared resource records independent raw and normalized file hashes without executed-script authority")
+		expect(retained_paths == resource_paths.slice(0,expected_count),
+			"retained script observations are the exact sorted prefix, without omissions or duplicates")
 	var script_path: String = "godot/tests/test_liquid_host_evidence.gd"
 	var script_hash: String = FileAccess.get_file_as_string("res://tests/test_liquid_host_evidence.gd").replace("\r\n","\n").sha256_text()
 	var listed: Dictionary = Evidence.resource_script_observations({"build_inputs":{script_path:script_hash}})
@@ -122,7 +135,8 @@ func run() -> void:
 	promised.erase("build_inputs")
 	expect(Evidence.resource_script_observations(promised).script_status == "missing_or_invalid_input_map",
 		"deleting a script-promising input map refuses observation")
-	for mutation: String in ["source","binary","input_hash","input_type","missing_inputs","script_input","missing_binding","promised_type"]:
+	for mutation: String in ["source","binary","input_hash","input_type","missing_inputs","script_input","missing_binding","promised_type",
+		"missing_tree","builder","missing_original_digest","missing_application","promotion"]:
 		var malformed: Dictionary = native_only.duplicate(true)
 		match mutation:
 			"source": malformed.source_commit = "1".repeat(40)
@@ -133,8 +147,23 @@ func run() -> void:
 			"script_input": malformed.source_inputs[script_path] = script_hash
 			"missing_binding": malformed.erase("native_input_binding")
 			"promised_type": malformed.build_inputs = null
+			"missing_tree": malformed.erase("source_tree")
+			"builder": malformed.native_input_binding.dependency_builder_commit = "1".repeat(40)
+			"missing_original_digest": malformed.native_input_binding.erase("original_manifest_sha256")
+			"missing_application": malformed.native_input_binding.erase("application")
+			"promotion": malformed.native_input_binding.production_runtime_promotion = true
 		expect(Evidence.resource_script_observations(malformed).script_status in ["missing_or_invalid_input_map","invalid_input_map"],
 			"malformed or unrelated native-only binding refuses: "+mutation)
+	var promised_native: Dictionary = native_only.duplicate(true)
+	promised_native.build_inputs = {script_path:script_hash}
+	var promised_observed: Dictionary = Evidence.resource_script_observations(promised_native)
+	expect(promised_observed.script_status == "observed" and promised_observed.resource_script_observations.size() == 1,
+		"native-only kind cannot suppress explicitly promised script observations")
+	var wrong_script_hash: String = "0".repeat(64) if script_hash != "0".repeat(64) else "1".repeat(64)
+	var wrong_script: Dictionary = Evidence.resource_script_observations({"build_inputs":{script_path:wrong_script_hash}})
+	expect(wrong_script.script_status == "observed" and wrong_script.resource_script_observations.size() == 1
+		and not wrong_script.resource_script_observations[0].matches_declared_git_text,
+		"well-formed but unrelated script digest is observed as a mismatch, never promoted")
 	expect(Evidence.resource_script_observations({"build_inputs":{script_path:"not-a-digest"}}).script_status == "invalid_input_map",
 		"promised script hash must be a complete SHA-256 identity")
 	expect(Evidence.resource_script_observations({"build_inputs":{}}).script_status == "no_resource_scripts_listed",
@@ -151,6 +180,12 @@ func run() -> void:
 	var overflow: Dictionary = Evidence.resource_script_observations({"build_inputs":full})
 	expect(overflow.script_status == "capacity_refused" and overflow.resource_script_observations.size() == Evidence.MAX_SCRIPT_INPUTS,
 		"one additional script refuses at the unchanged bound")
+	var expected_prefix: Array = full.keys()
+	expected_prefix.sort()
+	var overflow_paths: Array = []
+	for item: Dictionary in overflow.resource_script_observations: overflow_paths.append(item.path)
+	expect(overflow_paths == expected_prefix.slice(0,Evidence.MAX_SCRIPT_INPUTS),
+		"overflow retains only the exact sorted prefix, not a complete observation")
 	expect(runtime.source_execution_binding == "unverified" and runtime.mapped_module_binding == "unverified",
 		"current files do not assert executed script or mapped library identity")
 	var source: Dictionary = Runner.read_text(PATH)

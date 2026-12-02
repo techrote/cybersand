@@ -1,0 +1,1824 @@
+{
+  "schema": "objectshard-m4-independent-preflight-register-v1",
+  "as_of_utc": "2026-12-02",
+  "disposition": "Draft/HOLD",
+  "principal_pr": 851,
+  "application": {
+    "commit": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+    "tree": "699eca028ee4bd90d5650088af9664f47eacd9c2",
+    "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+    "request_sequence": 4
+  },
+  "predecessor": {
+    "commit": "3286d5646cb1b96c2b7c3d62b0b50fc506518177",
+    "tree": "a1fc0935fe4083eedffe4d917acbd8f862eb2e1b",
+    "credit": "historical only"
+  },
+  "runs": [
+    {
+      "id": 46847975644,
+      "name": "Native C++ validation",
+      "head_sha": "3286d5646cb1b96c2b7c3d62b0b50fc506518177",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "total_jobs": 9,
+      "returned_jobs": 9,
+      "jobs": [
+        {
+          "id": 143345043488,
+          "name": "Native evidence and provider policy",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345045853,
+          "name": "ready validation scope",
+          "status": "completed",
+          "conclusion": "skipped",
+          "failed_steps": []
+        },
+        {
+          "id": 143345567190,
+          "name": "Native family / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345567219,
+          "name": "Native family / worldgen",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345567223,
+          "name": "Native family / soliding-asan",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345567242,
+          "name": "Native family / native-normal",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345567365,
+          "name": "Native family / tsan",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345568052,
+          "name": "Native family / soliding-normal",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143358030934,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46847975446,
+      "name": "ObjectShard M4 cumulative admission closure",
+      "head_sha": "3286d5646cb1b96c2b7c3d62b0b50fc506518177",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "total_jobs": 7,
+      "returned_jobs": 7,
+      "jobs": [
+        {
+          "id": 143345041638,
+          "name": "Material compatibility, maintenance and provenance controls",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345042177,
+          "name": "Exact candidate runtime linux",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345042256,
+          "name": "Exact candidate runtime windows",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345042265,
+          "name": "Complete ObjectShard native and sanitizer assertions",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143350219869,
+          "name": "Focused actual Linux Workbench and Rapier",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Measure complete matched population and environmental windows"
+          ]
+        },
+        {
+          "id": 143350220951,
+          "name": "Windows closure and complete portable evaluator",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Execute scoped actual Windows Workbench assertions"
+          ]
+        },
+        {
+          "id": 143362572198,
+          "name": "Independent extracted Windows evaluator",
+          "status": "completed",
+          "conclusion": "skipped",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46847975463,
+      "name": "GDExtension build and current Godot regression",
+      "head_sha": "3286d5646cb1b96c2b7c3d62b0b50fc506518177",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "total_jobs": 89,
+      "returned_jobs": 89,
+      "jobs": [
+        {
+          "id": 143345044215,
+          "name": "linux build x86_64",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345044905,
+          "name": "complete execution budgets",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345044938,
+          "name": "windows x86_64",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143345045954,
+          "name": "physical-actor-stress",
+          "status": "completed",
+          "conclusion": "skipped",
+          "failed_steps": []
+        },
+        {
+          "id": 143345123823,
+          "name": "ready validation scope",
+          "status": "completed",
+          "conclusion": "skipped",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557116,
+          "name": "windows regression shard 0",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557147,
+          "name": "windows regression shard 5",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557151,
+          "name": "windows regression shard 1",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557158,
+          "name": "windows regression shard 4",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557172,
+          "name": "windows regression shard 8",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Verify retained runtime and execute every applicable Windows case"
+          ]
+        },
+        {
+          "id": 143347557177,
+          "name": "windows regression shard 14",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557199,
+          "name": "windows regression shard 3",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557201,
+          "name": "windows regression shard 10",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557207,
+          "name": "windows regression shard 7",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557215,
+          "name": "windows regression shard 9",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557218,
+          "name": "windows regression shard 6",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557233,
+          "name": "windows regression shard 2",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557253,
+          "name": "windows regression shard 16",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557261,
+          "name": "windows regression shard 12",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557266,
+          "name": "windows regression shard 13",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557302,
+          "name": "windows regression shard 11",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557405,
+          "name": "windows regression shard 15",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347557591,
+          "name": "windows regression shard 17",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347559664,
+          "name": "windows regression shard 18",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347559811,
+          "name": "windows regression shard 19",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347560718,
+          "name": "windows regression shard 22",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347560733,
+          "name": "windows regression shard 21",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347560834,
+          "name": "windows regression shard 20",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347560862,
+          "name": "windows regression shard 23",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347561202,
+          "name": "windows regression shard 24",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347561412,
+          "name": "windows regression shard 25",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347562565,
+          "name": "windows regression shard 26",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347562600,
+          "name": "windows regression shard 27",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347562608,
+          "name": "windows regression shard 28",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347563133,
+          "name": "windows regression shard 29",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347563974,
+          "name": "windows regression shard 30",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347563985,
+          "name": "windows regression shard 32",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347563990,
+          "name": "windows regression shard 31",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347564318,
+          "name": "windows regression shard 33",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347564366,
+          "name": "windows regression shard 34",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347564649,
+          "name": "windows regression shard 35",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347565633,
+          "name": "windows regression shard 37",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347565703,
+          "name": "windows regression shard 38",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143347565758,
+          "name": "windows regression shard 36",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349855182,
+          "name": "art workbench graphical smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856833,
+          "name": "linux regression shard 4",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856849,
+          "name": "linux regression shard 7",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856862,
+          "name": "linux regression shard 5",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856868,
+          "name": "linux regression shard 3",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856874,
+          "name": "linux regression shard 1",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856895,
+          "name": "linux regression shard 2",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856898,
+          "name": "linux regression shard 0",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856941,
+          "name": "linux regression shard 9",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856942,
+          "name": "linux regression shard 10",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856953,
+          "name": "linux regression shard 8",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run isolated regression shard with actual rendered-pixel tests"
+          ]
+        },
+        {
+          "id": 143349856969,
+          "name": "linux regression shard 11",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856976,
+          "name": "linux regression shard 6",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349856979,
+          "name": "linux regression shard 15",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349857028,
+          "name": "linux regression shard 12",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349857033,
+          "name": "linux regression shard 17",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349857051,
+          "name": "linux regression shard 14",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349857094,
+          "name": "linux regression shard 16",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349857119,
+          "name": "linux regression shard 13",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349860011,
+          "name": "linux regression shard 19",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349860015,
+          "name": "linux regression shard 20",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349860101,
+          "name": "linux regression shard 18",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349860435,
+          "name": "linux regression shard 22",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349860490,
+          "name": "linux regression shard 23",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349860682,
+          "name": "linux regression shard 24",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349860777,
+          "name": "linux regression shard 21",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349860847,
+          "name": "linux regression shard 25",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349861401,
+          "name": "linux regression shard 26",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349861852,
+          "name": "linux regression shard 27",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349862722,
+          "name": "linux regression shard 28",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349863216,
+          "name": "linux regression shard 29",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349863352,
+          "name": "linux regression shard 30",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349863451,
+          "name": "linux regression shard 32",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349863484,
+          "name": "linux regression shard 33",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349863510,
+          "name": "linux regression shard 31",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349863708,
+          "name": "linux regression shard 35",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349863716,
+          "name": "linux regression shard 34",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349864518,
+          "name": "linux regression shard 36",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349864774,
+          "name": "linux regression shard 37",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349865664,
+          "name": "linux regression shard 38",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349865924,
+          "name": "linux regression shard 39",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143349866097,
+          "name": "linux regression shard 40",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143390328475,
+          "name": "windows sharded execution coverage",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Resolve exact producer and complete shard custody",
+            "Independently verify complete, unique Windows case execution"
+          ]
+        },
+        {
+          "id": 143395056818,
+          "name": "retained execution and physical timing history",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143395057032,
+          "name": "linux x86_64",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Resolve exact producer and complete shard custody",
+            "Independently prove complete source and runtime matched Linux coverage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46949229432,
+      "name": "Native C++ validation",
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "total_jobs": 9,
+      "returned_jobs": 9,
+      "jobs": [
+        {
+          "id": 143705659605,
+          "name": "Native evidence and provider policy",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143705687288,
+          "name": "ready validation scope",
+          "status": "completed",
+          "conclusion": "skipped",
+          "failed_steps": []
+        },
+        {
+          "id": 143708125422,
+          "name": "Native family / native-normal",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143708125503,
+          "name": "Native family / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143708125586,
+          "name": "Native family / soliding-normal",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143708125624,
+          "name": "Native family / soliding-asan",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143708125663,
+          "name": "Native family / worldgen",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143708126543,
+          "name": "Native family / tsan",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143732747876,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46949229514,
+      "name": "ObjectShard M4 cumulative admission closure",
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "event": "push",
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null,
+      "total_jobs": 7,
+      "returned_jobs": 7,
+      "jobs": [
+        {
+          "id": 143705658647,
+          "name": "Complete ObjectShard native and sanitizer assertions",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143705658893,
+          "name": "Exact candidate runtime windows",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143705659116,
+          "name": "Exact candidate runtime linux",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143705659149,
+          "name": "Material compatibility, maintenance and provenance controls",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713564059,
+          "name": "Windows closure and complete portable evaluator",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713564087,
+          "name": "Focused actual Linux Workbench and Rapier",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143747817947,
+          "name": "Independent extracted Windows evaluator",
+          "status": "in_progress",
+          "conclusion": null,
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46949229564,
+      "name": "GDExtension build and current Godot regression",
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "total_jobs": 89,
+      "returned_jobs": 89,
+      "jobs": [
+        {
+          "id": 143705662741,
+          "name": "linux build x86_64",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143705663281,
+          "name": "complete execution budgets",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143705663369,
+          "name": "windows x86_64",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143705688569,
+          "name": "ready validation scope",
+          "status": "completed",
+          "conclusion": "skipped",
+          "failed_steps": []
+        },
+        {
+          "id": 143705689682,
+          "name": "physical-actor-stress",
+          "status": "completed",
+          "conclusion": "skipped",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861486,
+          "name": "windows regression shard 5",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861487,
+          "name": "windows regression shard 2",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861494,
+          "name": "windows regression shard 14",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861497,
+          "name": "windows regression shard 15",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861515,
+          "name": "windows regression shard 3",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861541,
+          "name": "windows regression shard 6",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861566,
+          "name": "windows regression shard 10",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861575,
+          "name": "windows regression shard 9",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Check out exact tested source",
+            "Retain actual Windows execution evidence"
+          ]
+        },
+        {
+          "id": 143710861584,
+          "name": "windows regression shard 7",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861622,
+          "name": "windows regression shard 4",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861635,
+          "name": "windows regression shard 1",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861640,
+          "name": "windows regression shard 17",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861653,
+          "name": "windows regression shard 8",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Verify retained runtime and execute every applicable Windows case"
+          ]
+        },
+        {
+          "id": 143710861674,
+          "name": "windows regression shard 13",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861719,
+          "name": "windows regression shard 11",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861756,
+          "name": "windows regression shard 12",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Check out exact tested source",
+            "Retain actual Windows execution evidence"
+          ]
+        },
+        {
+          "id": 143710861774,
+          "name": "windows regression shard 0",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710861780,
+          "name": "windows regression shard 16",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710865401,
+          "name": "windows regression shard 18",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710865611,
+          "name": "windows regression shard 19",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710865787,
+          "name": "windows regression shard 21",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710865875,
+          "name": "windows regression shard 20",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710865897,
+          "name": "windows regression shard 22",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710865991,
+          "name": "windows regression shard 23",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710866101,
+          "name": "windows regression shard 25",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Check out exact tested source",
+            "Retain actual Windows execution evidence"
+          ]
+        },
+        {
+          "id": 143710866170,
+          "name": "windows regression shard 26",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710866264,
+          "name": "windows regression shard 24",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710866270,
+          "name": "windows regression shard 27",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710868749,
+          "name": "windows regression shard 28",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710868768,
+          "name": "windows regression shard 29",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710869197,
+          "name": "windows regression shard 30",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710869570,
+          "name": "windows regression shard 31",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710869722,
+          "name": "windows regression shard 32",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Check out exact tested source",
+            "Retain actual Windows execution evidence"
+          ]
+        },
+        {
+          "id": 143710869737,
+          "name": "windows regression shard 34",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710869788,
+          "name": "windows regression shard 36",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710869846,
+          "name": "windows regression shard 35",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710869926,
+          "name": "windows regression shard 33",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710869967,
+          "name": "windows regression shard 37",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143710871764,
+          "name": "windows regression shard 38",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Check out exact tested source",
+            "Retain actual Windows execution evidence"
+          ]
+        },
+        {
+          "id": 143713294590,
+          "name": "art workbench graphical smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297464,
+          "name": "linux regression shard 4",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297506,
+          "name": "linux regression shard 3",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297577,
+          "name": "linux regression shard 11",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297597,
+          "name": "linux regression shard 1",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297607,
+          "name": "linux regression shard 12",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297608,
+          "name": "linux regression shard 2",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297616,
+          "name": "linux regression shard 10",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297632,
+          "name": "linux regression shard 13",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297667,
+          "name": "linux regression shard 16",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297670,
+          "name": "linux regression shard 5",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297686,
+          "name": "linux regression shard 17",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297743,
+          "name": "linux regression shard 8",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run isolated regression shard with actual rendered-pixel tests"
+          ]
+        },
+        {
+          "id": 143713297778,
+          "name": "linux regression shard 6",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297790,
+          "name": "linux regression shard 9",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297809,
+          "name": "linux regression shard 0",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297811,
+          "name": "linux regression shard 14",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713297821,
+          "name": "linux regression shard 15",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713298005,
+          "name": "linux regression shard 7",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713300953,
+          "name": "linux regression shard 18",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713301021,
+          "name": "linux regression shard 19",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713301437,
+          "name": "linux regression shard 20",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713301485,
+          "name": "linux regression shard 21",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713301521,
+          "name": "linux regression shard 22",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713301635,
+          "name": "linux regression shard 23",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713301724,
+          "name": "linux regression shard 27",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713301738,
+          "name": "linux regression shard 24",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713301752,
+          "name": "linux regression shard 26",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713301910,
+          "name": "linux regression shard 25",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713304271,
+          "name": "linux regression shard 29",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713304512,
+          "name": "linux regression shard 28",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713305030,
+          "name": "linux regression shard 30",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713305046,
+          "name": "linux regression shard 31",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713305076,
+          "name": "linux regression shard 32",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713305129,
+          "name": "linux regression shard 33",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713305349,
+          "name": "linux regression shard 37",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713305364,
+          "name": "linux regression shard 36",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713305449,
+          "name": "linux regression shard 35",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713305523,
+          "name": "linux regression shard 34",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713307798,
+          "name": "linux regression shard 38",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143713308476,
+          "name": "linux regression shard 39",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Check out exact source"
+          ]
+        },
+        {
+          "id": 143713309278,
+          "name": "linux regression shard 40",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143732198391,
+          "name": "linux x86_64",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Resolve exact producer and complete shard custody",
+            "Independently prove complete source and runtime matched Linux coverage"
+          ]
+        },
+        {
+          "id": 143733801191,
+          "name": "retained execution and physical timing history",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143733801265,
+          "name": "windows sharded execution coverage",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Resolve exact producer and complete shard custody",
+            "Independently verify complete, unique Windows case execution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46949005165,
+      "name": "Art Workbench collaborative qualification",
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "total_jobs": 4,
+      "returned_jobs": 4,
+      "jobs": [
+        {
+          "id": 143704899715,
+          "name": "Identify separately registered mergedown campaign",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143706318039,
+          "name": "Verify application qualification source",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143708228651,
+          "name": "Windows 4.7 collaborative Art and installed evaluator",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Package exact source with retained Windows runtime"
+          ]
+        },
+        {
+          "id": 143708228688,
+          "name": "Linux 4.7 native and displayed collaborative Art",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46949005323,
+      "name": "Native",
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "total_jobs": 4,
+      "returned_jobs": 4,
+      "jobs": [
+        {
+          "id": 143704900924,
+          "name": "candidate_asan",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143704901489,
+          "name": "windows_msvc",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143704901837,
+          "name": "candidate_ubsan",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 143704901874,
+          "name": "baseline_original_ubsan",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15649700097,
+      "name": "objectshard-admission-windows-evidence-46949229514-1",
+      "bytes": 13015023,
+      "provider_digest": "sha256:1cd021528856f320e51a83a23beb2ce1bcc1e3a6e97fbf54ae0d90d8b728c9a7",
+      "expired": false,
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b"
+    },
+    {
+      "id": 15648521286,
+      "name": "objectshard-admission-windows-evaluator-46949229514-1",
+      "bytes": 1593972676,
+      "provider_digest": "sha256:52f8e7aba1b545bfe31076859d7124a6f351d118ca72970564a26b042f893c85",
+      "expired": false,
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b"
+    },
+    {
+      "id": 15646282379,
+      "name": "objectshard-admission-linux-46949229514-1",
+      "bytes": 15341436,
+      "provider_digest": "sha256:a57dcba964ecebbcafb1397534f865c70678e2f32a3bbe3350a0bbb8cf1c7e3b",
+      "expired": false,
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b"
+    },
+    {
+      "id": 15644386006,
+      "name": "objectshard-admission-runtime-windows-46949229514-1",
+      "bytes": 2832619,
+      "provider_digest": "sha256:12a8b022987e4882e31afedf911a34f851002037fcc8943ab6eb72ffbaff12cb",
+      "expired": false,
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b"
+    },
+    {
+      "id": 15643639734,
+      "name": "objectshard-admission-runtime-linux-46949229514-1",
+      "bytes": 2516138,
+      "provider_digest": "sha256:6e6924b5b211e9b32919af85909ce757f8eaabb1169e1605b9c58085c185d5da",
+      "expired": false,
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b"
+    },
+    {
+      "id": 15643423037,
+      "name": "objectshard-admission-source-46949229514-1",
+      "bytes": 29863,
+      "provider_digest": "sha256:96351cf00e8bdfcfee7cc99ad2bd62306d938c95bd18ab9c6775c817d3c2580e",
+      "expired": false,
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b"
+    },
+    {
+      "id": 15643172797,
+      "name": "objectshard-admission-native-46949229514-1",
+      "bytes": 89245101,
+      "provider_digest": "sha256:6da4b6fb8c9762ed59276170184819e44e7ef43bb863c6fcf424444d04234d20",
+      "expired": false,
+      "head_sha": "7d8dee034ef3411e3a45638b2c6488ed09273e9b"
+    }
+  ],
+  "independent_local": {
+    "fixed_cases": 48,
+    "fixed_assertions": 97677,
+    "population_specimens": 40,
+    "windows": 120,
+    "distributions": 720,
+    "process_log_hashes": 54,
+    "empty_single_windows": {
+      "linux": 60,
+      "windows": 9
+    },
+    "zip_crc": "PASS both focused evidence ZIPs",
+    "archive_digest": "PASS both focused evidence ZIPs",
+    "reabsorption": {
+      "linux_checks": 152,
+      "windows_checks": 152,
+      "windows_requested": [
+        140,
+        456
+      ],
+      "windows_selected": [
+        141,
+        457
+      ],
+      "native_return": "PASS receipts"
+    },
+    "controls": {
+      "positive": 2,
+      "negative": 13,
+      "execution": "PASS local Python 3",
+      "blob": "382622cec6ba3ab8d77a3d8887b7ff79f36b4d12"
+    }
+  },
+  "ordinary": {
+    "manifest_failure": {
+      "linux_shard": 8,
+      "windows_shard": 8,
+      "assertions": 1082,
+      "failures_per_case": 1,
+      "declared_scripts": 1201,
+      "limit": 1024,
+      "classification": "apparatus FAIL; correction unexecuted"
+    },
+    "checkout_timeouts": {
+      "linux": [
+        39
+      ],
+      "windows": [
+        9,
+        12,
+        25,
+        32,
+        38
+      ],
+      "classification": "infrastructure failure; no case execution"
+    },
+    "aggregate": "FAIL"
+  },
+  "package": {
+    "producer": "PASS",
+    "artifact_id": 15648521286,
+    "inner_sha256": "6508897b42d3e9dde576fadf9a38627844562bf2715a4aca13689e2aa8f529aa",
+    "inner_bytes": 1593971343,
+    "independent_extracted_job": {
+      "id": 143747817947,
+      "name": "Independent extracted Windows evaluator",
+      "status": "in_progress",
+      "conclusion": null,
+      "failed_steps": []
+    },
+    "local_archive_execution": "NOT RUN; no Windows host here"
+  },
+  "owner": "NOT RUN",
+  "candidate_changes": "test-only correction; requires fresh source-bound ordinary and admission evidence; no branch movement or production publication"
+}
