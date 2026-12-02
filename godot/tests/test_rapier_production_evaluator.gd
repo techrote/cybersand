@@ -32,6 +32,18 @@ func run() -> void:
 		generation = scene.status().generation
 		check(not scene.reconstruct().get("ok",true),"stale GUI capture refuses")
 		check(scene.status().generation==generation and scene.step_once().get("accepted",false),"failed GUI replacement preserves active assembly")
+		if mode==0:
+			check(scene.command("impulse").get("accepted",false),"retain effect before attempted split")
+			check(not scene.structural_change("split").get("ok",true),"structural GUI refuses pending effect")
+			check(scene.step_once().get("accepted",false),"refused split preserves pending effect")
+			check(scene.structural_change("split").get("ok",false),"GUI admits bounded free-body split")
+			check(scene.status().observations.body_ids==PackedInt64Array([102,103]),"split publishes both real fragment identities")
+			check(scene.step_once().get("accepted",false),"split fragments continue physically")
+		elif mode==1:
+			check(scene.structural_change("spring").get("ok",false),"GUI replaces pin with actual spring")
+			check(scene.step_once().get("accepted",false),"replacement spring executes")
+			check(scene.structural_change("release").get("ok",false),"GUI releases actual constraints")
+			check(scene.step_once().get("accepted",false),"released body continues physically")
 		modes.append(scene.status())
 	await process_frame
 	for node: Node in scene.find_children("*","Button",true,false):

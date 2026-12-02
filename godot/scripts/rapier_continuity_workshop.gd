@@ -53,6 +53,12 @@ func _ready() -> void:
 	button(row,"Reconstruct captured",reconstruct)
 	button(row,"Fresh assembly",func() -> void: select_mode(_mode))
 	button(row,"Physics workshop",func() -> void: get_tree().change_scene_to_file("res://rapier_synthesis.tscn"))
+	var changes := HBoxContainer.new()
+	changes.add_theme_constant_override("separation",10)
+	column.add_child(changes)
+	button(changes,"Split free body",func() -> void: structural_change("split"))
+	button(changes,"Pin to spring",func() -> void: structural_change("spring"))
+	button(changes,"Release joints",func() -> void: structural_change("release"))
 	_status = Label.new(); column.add_child(_status)
 	_notice = Label.new(); _notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_notice.modulate = Color(0.85,0.79,0.57); column.add_child(_notice)
@@ -145,6 +151,61 @@ func command(kind: String) -> Dictionary:
 		"target_step":int(_candidate.observe().step)+1,"commands":[values]})
 	if result.get("accepted",false): _sequence += 1
 	record("command_"+kind,result)
+	return result
+
+func structural_change(kind: String) -> Dictionary:
+	set_paused(true)
+	var captured: Dictionary = _candidate.capture(frontier())
+	if not captured.get("ok",false):
+		record("structural_"+kind,captured); return captured
+	var expected: Dictionary = captured.state
+	var replacement: Dictionary = expected.duplicate(true)
+	var refused := {"ok":false,"reason":"unsupported_structural_request"}
+	if kind == "release":
+		if replacement.joints.is_empty():
+			record("structural_"+kind,refused); return refused
+		replacement.joints.clear()
+	elif kind == "spring":
+		if replacement.joints.size()!=1 or replacement.joints[0].kind!="pin":
+			record("structural_"+kind,refused); return refused
+		var first: Dictionary = replacement.bodies[0]
+		var second: Dictionary = replacement.bodies[1]
+		var distance: float = first.pose.origin.distance_to(second.pose.origin)
+		replacement.joints[0] = {"id":501,"kind":"spring","a":101,"b":102,
+			"anchor_a":Vector2.ZERO,"anchor_b":Vector2.ZERO,"collisions_disabled":true,
+			"parameters":{"rest_length":maxf(8.0,distance*0.75),"stiffness":8.0,"damping":1.0}}
+	elif kind == "split":
+		if not replacement.joints.is_empty() or replacement.bodies.size()!=1:
+			refused.reason = "Use the free body assembly; coupled native material is outside this bench"
+			record("structural_"+kind,refused); return refused
+		var original: Dictionary = replacement.bodies[0].duplicate(true)
+		var separation: float = float(original.shapes[0].data.y)*0.25
+		var remaining_inertia: float = float(original.inertia)-float(original.mass)*separation*separation
+		if remaining_inertia<=0.0:
+			refused.reason = "Authored inertia cannot support this bounded split"
+			record("structural_"+kind,refused); return refused
+		replacement.bodies.clear()
+		for side: int in [-1,1]:
+			var fragment: Dictionary = original.duplicate(true)
+			var offset: Vector2 = original.pose.basis_xform(Vector2(0,side*separation))
+			fragment.id = 102 if side<0 else 103
+			fragment.pose.origin += offset
+			fragment.rest_pose.origin += original.rest_pose.basis_xform(Vector2(0,side*separation))
+			fragment.velocity += Vector2(-offset.y,offset.x)*float(original.omega)
+			fragment.mass = float(original.mass)*0.5
+			fragment.inertia = remaining_inertia*0.5
+			fragment.shapes[0].data.y *= 0.5
+			replacement.bodies.append(fragment)
+	else:
+		record("structural_"+kind,refused); return refused
+	var prepared: RefCounted = Candidate.new()
+	var result: Dictionary = prepared.stage_transaction(get_tree(),expected,replacement)
+	if result.get("ok",false): result = prepared.activate(_candidate,frontier())
+	if not result.get("ok",false):
+		prepared.retire(); record("structural_"+kind,result); return result
+	_candidate = prepared; _sequence = 0; _replacements += 1; _snapshot = {}
+	_observation = _candidate.observe()
+	record("structural_"+kind,result)
 	return result
 
 func step_once() -> Dictionary:
