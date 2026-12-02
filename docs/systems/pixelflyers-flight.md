@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Optional planar aircraft forces, bounded atmospheric fields and actual Rapier flight witnesses; integrated Windows owner qualification is separate
 canonical-for: [pixelflyers-flight, pixelflyers-atmosphere]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-02
 related-documents: [physical-free-flight.md, physical-actor-rigs.md, ../architecture/rigid-body-and-cellular-coupling.md, ../research/pixelflyers/evidence/flight/README.md]
 ---
 
@@ -53,7 +53,21 @@ The actual-step force/torque oracle qualifies this convention independently.
 
 Relative air velocity is body velocity minus sampled wind. Each distributed
 surface adds the rigid body's rotational velocity at that surface relative to
-its actual center of mass. Effective dynamic pressure is `0.5 * density *
+its actual center of mass. The host can call `sampling_points(motion, material)`
+to obtain at most 16 `{id, position, offset}` values, then query the shared
+atmosphere at each world position. Pass those samples as
+`atmosphere.surface_samples`, each with `id`, finite world-coordinate `wind`,
+`density` in 0–4, and optional Boolean `valid`. A supplied array must cover every
+configured surface exactly once; invalid, duplicate, unknown or missing samples
+refuse the whole force step. Omitting that field retains the original single
+ambient sample convention. A thrust-only model has no lifting-surface samples.
+
+Sampling and force placement use the same surviving-region centroid and lumped
+COM policy, so a structural change cannot leave the sampling point at the old
+authored location. Each surface receipt distinguishes `point_velocity`, `wind`,
+`relative_velocity`, `density` and whether a spatial sample was supplied. The
+body-centre `airspeed` and `wind` remain separately identified. Ambient velocity
+is subtracted once; no wind force is added independently. Effective dynamic pressure is `0.5 * density *
 airspeed^2 * aero_scale`. The positive angle-of-attack convention is flight-path
 angle minus body/surface chord angle in the y-down frame. Lift is perpendicular
 to relative flow; drag opposes it. A bounded linear attached-flow coefficient

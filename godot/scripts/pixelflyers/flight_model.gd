@@ -91,6 +91,21 @@ func cancel() -> void:
 	reset()
 
 
+func sampling_points(motion: Dictionary, material: Dictionary = {}) -> Array:
+	# One geometry helper owns both sampling and force placement, including a
+	# moved material centroid and the explicit lumped-at-COM approximation.
+	if not _validate_step(motion, {}, {"valid": true, "density": 1.0, "wind": Vector2.ZERO}, 1.0 / 60.0, material).is_empty():
+		return []
+	var result: Array = []
+	var angle: float = wrapf(float(motion.angle), -PI, PI)
+	var regions: Dictionary = _material_surfaces(material)
+	for surface: Dictionary in _surfaces():
+		var geometry: Dictionary = _surface_geometry(surface, motion, material, regions)
+		var offset: Vector2 = Vector2(geometry.center).rotated(angle)
+		result.append({"id": str(surface.id), "position": Vector2(motion.position) + offset, "offset": offset})
+	return result
+
+
 static func validate(value: Dictionary) -> String:
 	var defaults: Dictionary = default_profile()
 	for key: Variant in value:
@@ -196,46 +211,33 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 	var airbrake: float = 1.0 if bool(controls.get("airbrake", false)) else 0.0
 	var flaps: float = 1.0 if bool(controls.get("flaps", false)) else 0.0
 	var trim: float = float(controls.get("trim", 0.0))
-	var surface_data: Array = []
-	if _profile.model == "lumped":
-		surface_data = [{"id": "main_wing", "offset": _profile.wing_offset, "area": _profile.wing_area,
-			"incidence": 0.0, "lift_slope": _profile.lift_slope, "camber": _profile.camber,
-			"drag_coefficient": _profile.drag_coefficient, "induced_drag": _profile.induced_drag,
-			"stall_angle": _profile.stall_angle}]
-	elif _profile.model == "surfaces":
-		surface_data = _profile.surfaces
-	var material_surfaces: Dictionary = {}
-	for entry: Dictionary in material.get("aerodynamic_surfaces", []):
-		material_surfaces[str(entry.id)] = entry
+	var surface_data: Array = _surfaces()
+	var material_surfaces: Dictionary = _material_surfaces(material)
+	var surface_air: Dictionary = {}
+	for sample: Dictionary in atmosphere.get("surface_samples", []):
+		surface_air[str(sample.id)] = sample
 	var total_area: float = maxf(0.01, float(_profile.body_drag_area))
 	for surface: Dictionary in surface_data:
 		total_area += float(surface.area)
 	for surface: Dictionary in surface_data:
 		var id: String = str(surface.id)
-		var fraction: float = float(material.get("surface_availability", {}).get(id, 1.0))
-		var local_offset: Vector2 = _vector(surface.offset)
-		var retained_fraction: float = fraction
-		if material_surfaces.has(id):
-			retained_fraction = float(material_surfaces[id].area_fraction)
-			# #833 distinguishes occupied material from supported lifting material.
-			# Until its native owner is adopted, #820 supplies only occupied area.
-			fraction = float(material_surfaces[id].get("supported_fraction", retained_fraction))
-			local_offset = material_surfaces[id].center
-		var material_center: Vector2 = local_offset
-		if _profile.model == "lumped" and bool(_profile.lumped_at_center_of_mass):
-			# Tier-B whole-aircraft force approximation. Distributed surfaces keep
-			# occupied centroids and their emergent aerodynamic torque.
-			local_offset = motion.get("center_of_mass", Vector2.ZERO)
+		var geometry: Dictionary = _surface_geometry(surface, motion, material, material_surfaces)
+		var fraction: float = float(geometry.fraction)
+		var retained_fraction: float = float(geometry.retained_fraction)
+		var local_offset: Vector2 = geometry.center
+		var material_center: Vector2 = geometry.material_center
 		var offset: Vector2 = local_offset.rotated(angle)
 		var lever: Vector2 = offset - com
 		var rotational_velocity := Vector2(-lever.y, lever.x) * angular_velocity
-		var local_relative: Vector2 = _limited(sampled_relative + rotational_velocity, 10000.0)
+		var local_wind: Vector2 = surface_air[id].wind if surface_air.has(id) else wind
+		var local_density: float = float(surface_air[id].density) if surface_air.has(id) else density
+		var local_relative: Vector2 = _limited(_limited(velocity - local_wind, 10000.0) + rotational_velocity, 10000.0)
 		var speed: float = _length(local_relative)
 		var area: float = float(surface.area) * fraction
 		var incidence: float = float(surface.incidence) + trim * float(_profile.trim_angle)
 		var alpha: float = wrapf(local_relative.angle() - angle - incidence, -PI, PI) if speed > 0.000001 else 0.0
 		var coefficients: Dictionary = aerodynamic_coefficients(alpha, surface, flaps, airbrake)
-		var dynamic_pressure: float = 0.5 * density * speed * speed * float(_profile.aero_scale)
+		var dynamic_pressure: float = 0.5 * local_density * speed * speed * float(_profile.aero_scale)
 		var direction: Vector2 = local_relative / speed if speed > 0.000001 else Vector2.ZERO
 		var lift: Vector2 = Vector2(direction.y, -direction.x) * dynamic_pressure * area * float(coefficients.lift)
 		var raw_drag: float = dynamic_pressure * area * float(coefficients.drag)
@@ -250,7 +252,9 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		surface_receipts.append({"id": id, "area": area, "area_fraction": fraction, "retained_area_fraction": retained_fraction, "center": local_offset, "material_center": material_center,
 			"alpha": alpha, "stalled": bool(coefficients.stalled), "stall_blend": coefficients.stall_blend,
 			"lift_coefficient": coefficients.lift, "drag_coefficient": coefficients.drag,
-			"airspeed": speed, "lift": lift, "drag": drag, "offset": offset})
+			"airspeed": speed, "lift": lift, "drag": drag, "offset": offset,
+			"point_velocity": velocity + rotational_velocity, "relative_velocity": local_relative,
+			"wind": local_wind, "density": local_density, "spatial_air_sample": surface_air.has(id)})
 	var airspeed: float = _length(sampled_relative)
 	var body_drag_coefficient: float = float(_profile.body_drag_coefficient) + airbrake * float(_profile.airbrake_drag)
 	var body_drag_magnitude: float = 0.5 * density * airspeed * airspeed * float(_profile.aero_scale) \
@@ -382,6 +386,20 @@ func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictio
 	if not bool(atmosphere.get("valid", true)) or not _number(atmosphere.get("density")) or float(atmosphere.density) < 0.0 or float(atmosphere.density) > 4.0 \
 		or not atmosphere.get("wind") is Vector2 or not Vector2(atmosphere.wind).is_finite() or Vector2(atmosphere.wind).length() > 321.0:
 		return "invalid atmosphere"
+	if atmosphere.has("surface_samples"):
+		var samples: Variant = atmosphere.surface_samples
+		var required: Dictionary = {}
+		for surface: Dictionary in _surfaces():
+			required[str(surface.id)] = true
+		if not samples is Array or samples.size() != required.size() or samples.size() > MAX_SURFACES:
+			return "surface atmosphere capacity or incomplete sample set"
+		for sample: Variant in samples:
+			if not sample is Dictionary or not sample.get("id") is String or not required.has(sample.id):
+				return "surface atmosphere identity"
+			required.erase(sample.id)
+			if not sample.get("valid", true) is bool or not bool(sample.get("valid", true)) or not _number(sample.get("density")) or float(sample.density) < 0.0 or float(sample.density) > 4.0 \
+				or not sample.get("wind") is Vector2 or not Vector2(sample.wind).is_finite() or Vector2(sample.wind).length() > 321.0:
+				return "invalid surface atmosphere"
 	for key: Variant in controls:
 		if key not in CONTROL_KEYS:
 			return "unknown flight control: " + str(key)
@@ -423,6 +441,41 @@ func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictio
 		if not key is String or not _number(availability[key]) or float(availability[key]) < 0.0 or float(availability[key]) > 1.0:
 			return "invalid surface availability fraction"
 	return ""
+
+
+func _surfaces() -> Array:
+	if _profile.model == "lumped":
+		return [{"id": "main_wing", "offset": _profile.wing_offset, "area": _profile.wing_area,
+			"incidence": 0.0, "lift_slope": _profile.lift_slope, "camber": _profile.camber,
+			"drag_coefficient": _profile.drag_coefficient, "induced_drag": _profile.induced_drag,
+			"stall_angle": _profile.stall_angle}]
+	if _profile.model == "surfaces":
+		return _profile.surfaces
+	return []
+
+
+func _material_surfaces(material: Dictionary) -> Dictionary:
+	var result: Dictionary = {}
+	for entry: Dictionary in material.get("aerodynamic_surfaces", []):
+		result[str(entry.id)] = entry
+	return result
+
+
+func _surface_geometry(surface: Dictionary, motion: Dictionary, material: Dictionary, regions: Dictionary) -> Dictionary:
+	var id: String = str(surface.id)
+	var fraction: float = float(material.get("surface_availability", {}).get(id, 1.0))
+	var center: Vector2 = _vector(surface.offset)
+	var retained_fraction: float = fraction
+	if regions.has(id):
+		retained_fraction = float(regions[id].area_fraction)
+		# Occupied matter and structurally supported lifting matter are separate.
+		fraction = float(regions[id].get("supported_fraction", retained_fraction))
+		center = regions[id].center
+	var material_center: Vector2 = center
+	if _profile.model == "lumped" and bool(_profile.lumped_at_center_of_mass):
+		center = motion.get("center_of_mass", Vector2.ZERO)
+	return {"fraction": fraction, "retained_fraction": retained_fraction,
+		"center": center, "material_center": material_center}
 
 
 func _empty(reason: String, start_usec: int) -> Dictionary:

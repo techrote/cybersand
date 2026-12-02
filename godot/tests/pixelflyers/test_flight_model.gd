@@ -224,6 +224,68 @@ func test_wind_lab_preflight() -> void:
 	measurements.wind_lab_preflight = {"cases":force_cases,"interpolated_wind":middle.wind}
 
 
+func test_surface_atmosphere() -> void:
+	var flight = Flight.new()
+	check(flight.configure({"model": "surfaces", "max_thrust": 0.0}), "spatial-surface flight configures")
+	var state: Dictionary = motion(Vector2(100.0, 0.0), -0.1)
+	var baseline: Dictionary = flight.advance(state, {}, air(), DT)
+	var matched: Dictionary = air()
+	matched.surface_samples = [{"id": "main_wing", "wind": Vector2.ZERO, "density": 1.0},
+		{"id": "tail", "wind": Vector2.ZERO, "density": 1.0}]
+	var explicit: Dictionary = flight.advance(state, {}, matched, DT)
+	check(explicit.valid and explicit.total_force == baseline.total_force and explicit.total_torque == baseline.total_torque,
+		"explicit uniform local samples preserve undamaged force baseline exactly")
+	var spatial: Dictionary = matched.duplicate(true)
+	spatial.surface_samples[0].wind = Vector2(20.0, 0.0)
+	spatial.surface_samples[0].density = 0.5
+	spatial.surface_samples[1].wind = Vector2(-20.0, 0.0)
+	var sampled: Dictionary = flight.advance(state, {}, spatial, DT)
+	check(sampled.valid and Vector2(sampled.surfaces[0].lift).distance_to(Vector2(baseline.surfaces[0].lift) * 0.32) < 0.001,
+		"local wing density and tailwind follow independent rho*v-squared oracle")
+	check(Vector2(sampled.surfaces[1].lift).distance_to(Vector2(baseline.surfaces[1].lift) * 1.44) < 0.001,
+		"tail uses its own headwind without applying body-centre wind twice")
+	check(Vector2(sampled.surfaces[0].relative_velocity) == Vector2(80.0, 0.0)
+		and Vector2(sampled.surfaces[1].relative_velocity) == Vector2(120.0, 0.0), "surface relative-air receipts differ spatially")
+	check(sampled.wind == baseline.wind and sampled.airspeed == baseline.airspeed, "body-centre instrumentation retains its own sample")
+	state.angle = 0.0
+	state.angular_velocity = 2.0
+	state.center_of_mass = Vector2(2.0, -1.0)
+	var material: Dictionary = {"aerodynamic_surfaces": [
+		{"id": "main_wing", "area_fraction": 0.5, "center": Vector2(5.0, -1.0)},
+		{"id": "tail", "area_fraction": 1.0, "center": Vector2(-8.0, 0.0)}]}
+	var points: Array = flight.sampling_points(state, material)
+	var rotating: Dictionary = flight.advance(state, {}, spatial, DT, material)
+	check(points.size() == 2 and points[0].position == Vector2(state.position) + Vector2(5.0, -1.0),
+		"sampling uses surviving material centroid in world coordinates")
+	check(Vector2(rotating.surfaces[0].point_velocity) == Vector2(100.0, 6.0)
+		and Vector2(rotating.surfaces[1].point_velocity) == Vector2(98.0, -20.0), "surface velocity includes independent omega-cross-lever oracle")
+	check(Vector2(rotating.surfaces[0].relative_velocity) == Vector2(80.0, 6.0)
+		and Vector2(rotating.surfaces[1].relative_velocity) == Vector2(118.0, -20.0), "rotating point velocity subtracts its own ambient wind")
+	for index: int in range(points.size()):
+		check(points[index].offset == rotating.surfaces[index].offset, "sample and application offset are identical")
+		check(Vector2(rotating.surfaces[index].drag).dot(Vector2(rotating.surfaces[index].relative_velocity)) <= 0.0,
+			"local drag opposes actual local relative air")
+	var invalid_sets: Array = [[], [matched.surface_samples[0]],
+		[matched.surface_samples[0], matched.surface_samples[0]],
+		[{"id": "missing", "wind": Vector2.ZERO, "density": 1.0}, matched.surface_samples[1]],
+		[{"id": "main_wing", "wind": Vector2(NAN, 0.0), "density": 1.0}, matched.surface_samples[1]],
+		[{"id": "main_wing", "wind": Vector2.ZERO, "density": -1.0}, matched.surface_samples[1]],
+		[{"id": "main_wing", "wind": Vector2.ZERO, "density": 1.0, "valid": false}, matched.surface_samples[1]],
+		[{"id": "main_wing", "wind": Vector2.ZERO, "density": 1.0, "valid": 1}, matched.surface_samples[1]]]
+	for invalid: Array in invalid_sets:
+		var malformed: Dictionary = air()
+		malformed.surface_samples = invalid
+		check(not flight.advance(state, {}, malformed, DT).valid, "incomplete, duplicate or invalid local atmosphere refused")
+	check(flight.configure({"model": "lumped"}), "central lumped surface configures")
+	points = flight.sampling_points(state, material)
+	check(points.size() == 1 and points[0].position == Vector2(state.position) + Vector2(state.center_of_mass),
+		"lumped COM approximation samples at actual force application point")
+	check(flight.configure({"model": "thrust"}) and flight.sampling_points(state).is_empty(),
+		"thrust-only model requests no wing samples")
+	measurements.surface_atmosphere = {"uniform_force": explicit.total_force, "spatial_force": sampled.total_force,
+		"spatial_torque": sampled.total_torque, "rotating_surfaces": rotating.surfaces}
+
+
 func test_bounded_stress() -> void:
 	var flight = Flight.new()
 	flight.configure({"model": "surfaces"})
@@ -268,6 +330,7 @@ func run() -> void:
 	test_controls()
 	test_atmosphere()
 	test_wind_lab_preflight()
+	test_surface_atmosphere()
 	test_bounded_stress()
 	var report: Dictionary = {"suite": "pixelflyers_flight_model", "engine": Engine.get_version_info().string,
 		"assertions": assertions, "failures": failures, "passed": failures.is_empty(),
