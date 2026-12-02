@@ -91,3 +91,13 @@ negative controls.
 The focused Python driver is loaded under a private module name. The retained
 native reader keeps its own historical `run_focus` module; the actual package,
 owner launcher and extracted verifier import-order regression guards this boundary.
+
+The shared held-process observer's exceptional cleanup visits each admitted
+`(pid, creation time)` independently. A failed lifetime query, termination or
+handle close is retained in an aggregate error after other admitted processes
+have received their own cleanup attempt. A fresh termination handle must still
+match the admitted creation time; rejected identities and reused PIDs grant no
+termination authority. `final_rows()` remains strict: an unreadable admitted
+lifetime still invalidates final evidence. The new fault controls execute the
+real reader and ownership filters with simulated Win32 responses; they do not
+claim physical Windows execution.

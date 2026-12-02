@@ -340,24 +340,62 @@ def admitted_lifetime_rows(reader, tree):
 
 def kill_owned_tree(process,reader,tree=None):
     """Only clean up this launch, never unrelated processes or a reused PID."""
-    if process.poll() is None:
-        # Popen holds the actual root process handle. Numeric taskkill /T can
-        # traverse a reused parent PID outside the sampled ownership boundary.
-        process.kill()
-    if reader is None:
+    errors=[]
+
+    def failed(stage,error,identity=None):
+        owner='root' if identity is None else 'pid='+str(identity[0])+', start='+str(identity[1])
+        errors.append(owner+' '+stage+': '+type(error).__name__+': '+str(error))
+
+    try:
+        if process.poll() is None:
+            # Popen holds the actual root process handle. Numeric taskkill /T can
+            # traverse a reused parent PID outside the sampled ownership boundary.
+            process.kill()
+    except BaseException as error:
+        failed('termination',error)
+    if reader is not None and tree is not None:
+        from ctypes import wintypes as W
+        reader.kernel.TerminateProcess.argtypes=[W.HANDLE,W.UINT]
+        reader.kernel.TerminateProcess.restype=W.BOOL
+        # final_rows() remains deliberately strict and all-or-nothing evidence.
+        # Cleanup instead visits each independently admitted held identity. One
+        # failed readback must not strand every later sibling/descendant.
+        for identity in sorted(tree.latest):
+            pid,start=identity
+            handle=None
+            try:
+                held,row=reader.held[identity]
+                require((row['pid'],row['start_id'])==identity,'Held cleanup identity differs')
+                require(reader.times(held)[0]==start,'Held process identity changed')
+                code=W.DWORD()
+                require(reader.kernel.GetExitCodeProcess(held,ctypes.byref(code)),
+                        'Held process exit readback failed')
+                if code.value!=259: continue
+                handle=reader.kernel.OpenProcess(0x1000|0x0001,False,pid)
+                if not handle:
+                    # The admitted process can exit between its held-handle
+                    # readback and OpenProcess. Only an observed exit excuses it.
+                    require(reader.kernel.GetExitCodeProcess(held,ctypes.byref(code)),
+                            'Exit-after-open-failure readback failed')
+                    require(code.value!=259,'Live admitted process could not be opened for cleanup')
+                    continue
+                # Never terminate a new incarnation at a reused numeric PID.
+                if reader.times(handle)[0]!=start: continue
+                require(reader.kernel.TerminateProcess(handle,124),'Owned process termination failed')
+            except BaseException as error:
+                failed('cleanup',error,identity)
+            finally:
+                if handle:
+                    try:
+                        require(reader.kernel.CloseHandle(handle),'Termination handle closure failed')
+                    except BaseException as error:
+                        failed('handle closure',error,identity)
+    try:
         if process.poll() is None: process.wait(timeout=10)
-        return
-    from ctypes import wintypes as W
-    reader.kernel.TerminateProcess.argtypes=[W.HANDLE,W.UINT]
-    reader.kernel.TerminateProcess.restype=W.BOOL
-    for row in admitted_lifetime_rows(reader, tree):
-        if row['exited']: continue
-        handle=reader.kernel.OpenProcess(0x1000|0x0001,False,row['pid'])
-        if not handle: continue
-        try:
-            if reader.times(handle)[0]==row['start_id']: reader.kernel.TerminateProcess(handle,124)
-        finally: reader.kernel.CloseHandle(handle)
-    if process.poll() is None: process.wait(timeout=10)
+    except BaseException as error:
+        failed('join',error)
+    if errors:
+        raise RuntimeError('Owned process cleanup failed: '+'; '.join(errors))
 
 
 def persistent_readiness(text):
