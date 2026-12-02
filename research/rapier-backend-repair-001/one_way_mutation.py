@@ -44,6 +44,7 @@ def inspect(raw):
     require(len(rows) == len(expected) == raw["world_lifetimes"] == 112, "World census differs")
     require({key(row) for row in rows} == expected, "Specimen census differs")
     require(raw["semantic_steps"] == sum(row["steps"] for row in rows) == 4872, "Completed-step census differs")
+    indexed = {key(row):row for row in rows}
     failures = []
     for row in rows:
         direction, delay = row["direction"], row["delay"]
@@ -69,17 +70,27 @@ def inspect(raw):
             passed &= near(frame["free"], [100000, expected_y, 0, 0, 120 * direction, 0, False])
             passed &= math.isfinite(frame["energy"]) and -.001 <= frame["energy"] <= 7200.01
             if row["dual"]:
-                passed &= frame["solid"][1] * direction <= -6.95 and abs(frame["solid"][0]) < .001
+                # These ordinary low-speed controls do not enable CCD. The
+                # first overlap may span one discrete translation: speed * dt
+                # is2px against the combined7px radius/half-height extent.
+                passed &= frame["solid"][1] * direction <= -(7 - 120 / 60) + .001 and abs(frame["solid"][0]) < .001
             if row["operation"] not in ("solid", "late_disable") and direction < 0:
                 passed &= near(frame["mover"], [row["target_x"], expected_y, 0, 0, -120, 0, False])
-                passed &= frame["contact"]["reported_count"] == 0
+                # A filtered, nonblocking geometric overlap may still have a
+                # reported contact. Its physical impulse must remain zero.
+                passed &= near(frame["contact"]["normal_impulse"], [0, 0]) and abs(frame["contact"]["friction_magnitude"]) < .001
             else:
-                passed &= frame["mover"][1] * direction <= -6.95
+                passed &= frame["mover"][1] * direction <= -(7 - 120 / 60) + .001
         final = row["trajectory"][-1]
         if row["operation"] in ("solid", "late_disable") or direction > 0:
             passed &= abs(final["mover"][4]) < .001 and abs(final["mover"][1] + 7 * direction) < .05
         if row["dual"]:
             passed &= abs(final["solid"][4]) < .001 and abs(final["solid"][1] + 7 * direction) < .05
+        canonical = {"late_enable":"authored", "late_disable":"solid", "toggle":"authored",
+                     "reenable_shape":"authored", "repeat_enable":"authored"}.get(row["operation"])
+        if canonical:
+            reference = indexed[(row["cycle"], row["dual"], canonical, direction, delay)]
+            passed &= row["trajectory"] == reference["trajectory"]
         if not passed:
             failures.append(list(key(row)))
     return {"world_lifetimes":112, "semantic_steps":4872, "passed":112 - len(failures), "failed":failures}
@@ -179,7 +190,7 @@ def main():
                 for repeat in range(a.repeats):
                     left = {key(r):r for r in raw_runs[f"baseline-r{repeat}"]["rows"]}
                     right = {key(r):r for r in raw_runs[f"candidate-r{repeat}"]["rows"]}
-                    preserved = [k for k in left if k[2] in ("solid", "authored", "late_disable", "repeat_enable")]
+                    preserved = [k for k in left if k[2] in ("solid", "authored", "reenable_shape", "repeat_enable")]
                     changed = [list(k) for k in preserved if left[k]["trajectory"] != right[k]["trajectory"]]
                     report["comparisons"].append({"repeat":repeat, "preservation_rows":len(preserved), "changed_preservation_rows":changed})
             require(sha(engine) == report["engine_sha256"] and sha(executed) == report["executed_engine_sha256"], "Engine changed during execution")
