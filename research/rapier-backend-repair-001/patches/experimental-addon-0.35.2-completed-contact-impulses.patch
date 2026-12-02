@@ -1,0 +1,231 @@
+--- a/src/rapier_wrapper/event_handler.rs
++++ b/src/rapier_wrapper/event_handler.rs
+@@ -1,23 +1,39 @@
+-use std::sync::mpsc::Sender;
++use std::sync::{mpsc::Sender, Mutex};
++use crate::rapier_wrapper::query::CompletedContactImpulses;
+ 
+ use godot::global::godot_error;
+ use rapier::prelude::*;
+ pub struct ContactEventHandler {
+     collision_send: Sender<CollisionEvent>,
+     contact_force_send: Sender<ContactPair>,
++    completed_impulses: Mutex<CompletedContactImpulses>,
+ }
+ impl ContactEventHandler {
+     pub fn new(
+         collision_send: Sender<CollisionEvent>,
+         contact_force_send: Sender<ContactPair>,
++        completed_impulses: CompletedContactImpulses,
+     ) -> Self {
+         ContactEventHandler {
+             collision_send,
+             contact_force_send,
++            completed_impulses: Mutex::new(completed_impulses),
+         }
++    }
++    pub fn into_completed_impulses(self) -> CompletedContactImpulses {
++        self.completed_impulses.into_inner().expect("completed contact ledger poisoned")
+     }
+ }
+ impl EventHandler for ContactEventHandler {
++    fn wants_completed_contact_impulses(&self) -> bool { true }
++    fn handle_contact_manifold_impulse_boundary(
++        &self, colliders: &ColliderSet, a: ColliderHandle, b: ColliderHandle,
++        manifold_index: u32, manifold: &ContactManifold, completed: bool,
++    ) {
++        self.completed_impulses.lock().expect("completed contact ledger poisoned")
++            .observe(colliders, a, b, manifold_index, manifold, completed);
++    }
++
+     fn handle_collision_event(
+         &self,
+         _bodies: &RigidBodySet,
+--- a/src/rapier_wrapper/physics_world.rs
++++ b/src/rapier_wrapper/physics_world.rs
+@@ -172,6 +172,7 @@
+ }
+ pub struct PhysicsWorld {
+     pub physics_objects: PhysicsObjects,
++    pub completed_contact_impulses: crate::rapier_wrapper::query::CompletedContactImpulses,
+     // Explicit, read-only query view. Never part of PhysicsObjects or a snapshot.
+     query_view: Option<(DefaultBroadPhase, ColliderSet, Real, Real)>,
+     pub physics_pipeline: PhysicsPipeline,
+@@ -203,6 +204,7 @@
+                 handle: WorldHandle::default(),
+             },
+             physics_pipeline,
++            completed_contact_impulses: Default::default(),
+             query_view: None,
+             fluids_pipeline: FluidsPipeline::new_with_boundary_coef(
+                 settings.particle_radius,
+@@ -298,7 +300,9 @@
+         // Initialize the event collector.
+         let (collision_send, collision_recv) = mpsc::channel();
+         let (contact_force_send, contact_force_recv) = mpsc::channel();
+-        let event_handler = ContactEventHandler::new(collision_send, contact_force_send);
++        let mut completed_impulses = std::mem::take(&mut self.completed_contact_impulses);
++        completed_impulses.clear();
++        let event_handler = ContactEventHandler::new(collision_send, contact_force_send, completed_impulses);
+         {
+             let _solver_span = profiler::scope(profiler::Span::Solver);
+             #[cfg(feature = "parallel")]
+@@ -337,6 +341,7 @@
+                 &event_handler,
+             );
+         }
++        self.completed_contact_impulses = event_handler.into_completed_impulses();
+         if self.fluids_pipeline.liquid_world.fluids().len() > 0 {
+             let _span = profiler::scope(profiler::Span::Fluids);
+             self.fluids_pipeline.step(
+@@ -827,6 +832,7 @@
+             physics_world.fluids_pipeline = new_physics_world.fluids_pipeline;
+             physics_world.physics_pipeline = new_physics_world.physics_pipeline;
+             physics_world.physics_objects = new_physics_world.physics_objects;
++            physics_world.completed_contact_impulses.clear();
+             return true;
+         }
+         false
+--- a/src/rapier_wrapper/query.rs
++++ b/src/rapier_wrapper/query.rs
+@@ -130,7 +130,7 @@
+     hit_info.feature = intersection.feature;
+     true
+ }
+-#[derive(Default)]
++#[derive(Default, Clone, Copy)]
+ pub struct ContactImpulseInfo {
+     pub total_impulse: Vector,
+     /// Sum of magnitudes, so opposing contacts do not cancel out.
+@@ -139,28 +139,63 @@
+     pub max_normal: Vector,
+     pub total_tangent_impulse: Real,
+ }
+-fn accumulate_contact_impulse(
+-    pair: &ContactPair,
+-    collider_handle: ColliderHandle,
+-    info: &mut ContactImpulseInfo,
+-) {
+-    // Manifold normals point from collider1 towards collider2.
+-    let sign = if pair.collider1 == collider_handle {
+-        -1.0
+-    } else {
+-        1.0
+-    };
+-    for manifold in pair.solver_manifolds() {
+-        let mut manifold_impulse = 0.0;
+-        for point in &manifold.points {
+-            manifold_impulse += point.data.impulse;
+-            info.total_tangent_impulse += tangent_impulse_magnitude(point.data.tangent_impulse);
+-        }
+-        info.total_impulse += manifold.data.normal * (manifold_impulse * sign);
+-        info.total_magnitude += manifold_impulse;
+-        if manifold_impulse > info.max_impulse {
+-            info.max_impulse = manifold_impulse;
+-            info.max_normal = manifold.data.normal * sign;
++impl ContactImpulseInfo {
++    fn merge(&mut self, other: Self) {
++        self.total_impulse += other.total_impulse;
++        self.total_magnitude += other.total_magnitude;
++        self.total_tangent_impulse += other.total_tangent_impulse;
++        if other.max_impulse > self.max_impulse {
++            self.max_impulse = other.max_impulse;
++            self.max_normal = other.max_normal;
++        }
++    }
++}
++
++/// Detached last-completed-step observations; never serialized as physical state.
++/// Keys include full Rapier generations. Capacity is reused across steps.
++#[derive(Default)]
++pub struct CompletedContactImpulses {
++    seeds: std::collections::HashMap<(ColliderHandle, ColliderHandle, u32, usize), (Real, rapier::math::TangentImpulse<Real>)>,
++    totals: std::collections::HashMap<RigidBodyHandle, ContactImpulseInfo>,
++    pairs: std::collections::HashMap<(RigidBodyHandle, RigidBodyHandle), ContactImpulseInfo>,
++}
++impl CompletedContactImpulses {
++    pub fn clear(&mut self) { self.seeds.clear(); self.totals.clear(); self.pairs.clear(); }
++    pub fn observe(&mut self, colliders: &ColliderSet, a: ColliderHandle, b: ColliderHandle, manifold_index: u32, manifold: &ContactManifold, completed: bool) {
++        if !completed {
++            for (index, point) in manifold.points.iter().enumerate() {
++                if manifold.data.solver_contacts.iter().any(|c| c.contact_indices()[0] as usize == index) {
++                    self.seeds.insert((a, b, manifold_index, index), (point.data.warmstart_impulse, point.data.warmstart_tangent_impulse));
++                }
++            }
++            return;
++        }
++        let Some(body_a) = colliders.get(a).and_then(|c| c.parent()) else { return; };
++        let Some(body_b) = colliders.get(b).and_then(|c| c.parent()) else { return; };
++        if body_a == body_b { return; }
++        let mut magnitude = 0.0;
++        let mut friction = 0.0;
++        for (index, point) in manifold.points.iter().enumerate() {
++            // Only points selected by this solve carry a current-step impulse.
++            if manifold.data.solver_contacts.iter().any(|c| c.contact_indices()[0] as usize == index) {
++                // The selected solver adds the retained seed to its accumulator on
++                // the first update, before that seed is scaled and applied. Remove
++                // this reporting-only carry-in; actual warm-starting is unchanged.
++                let seed = self.seeds.get(&(a, b, manifold_index, index)).expect("selected contact missing pre-solve seed");
++                magnitude += point.data.impulse - seed.0;
++                friction += tangent_impulse_magnitude(point.data.tangent_impulse - seed.1);
++            }
++        }
++        for (body, other, sign) in [(body_a, body_b, -1.0), (body_b, body_a, 1.0)] {
++            let value = ContactImpulseInfo {
++                total_impulse: manifold.data.normal * (magnitude * sign),
++                total_magnitude: magnitude,
++                max_impulse: magnitude,
++                max_normal: manifold.data.normal * sign,
++                total_tangent_impulse: friction,
++            };
++            self.totals.entry(body).or_default().merge(value);
++            self.pairs.entry((body, other)).or_default().merge(value);
+         }
+     }
+ }
+@@ -171,36 +206,16 @@
+         body_handle: RigidBodyHandle,
+         other: Option<RigidBodyHandle>,
+     ) -> ContactImpulseInfo {
+-        let mut info = ContactImpulseInfo::default();
+-        let Some(physics_world) = self.get_world(world_handle) else {
+-            return info;
+-        };
+-        let rigid_body_set = &physics_world.physics_objects.rigid_body_set;
+-        let Some(body) = rigid_body_set.get(body_handle) else {
+-            return info;
+-        };
+-        let narrow_phase = &physics_world.physics_objects.narrow_phase;
+-        if let Some(other_handle) = other {
+-            let Some(other_body) = rigid_body_set.get(other_handle) else {
+-                return info;
+-            };
+-            // Indexing the contact graph directly beats walking every pair this body is in and
+-            // discarding the misses, which for ground or platform colliders can be hundreds.
+-            for &collider_handle in body.colliders() {
+-                for &other_collider in other_body.colliders() {
+-                    if let Some(pair) = narrow_phase.contact_pair(collider_handle, other_collider) {
+-                        accumulate_contact_impulse(pair, collider_handle, &mut info);
+-                    }
+-                }
+-            }
++        let Some(world) = self.get_world(world_handle) else { return ContactImpulseInfo::default(); };
++        if !world.physics_objects.rigid_body_set.contains(body_handle) {
++            return ContactImpulseInfo::default();
++        }
++        if let Some(other) = other {
++            if !world.physics_objects.rigid_body_set.contains(other) { return ContactImpulseInfo::default(); }
++            world.completed_contact_impulses.pairs.get(&(body_handle, other)).copied().unwrap_or_default()
+         } else {
+-            for &collider_handle in body.colliders() {
+-                for pair in narrow_phase.contact_pairs_with(collider_handle) {
+-                    accumulate_contact_impulse(pair, collider_handle, &mut info);
+-                }
+-            }
+-        }
+-        info
++            world.completed_contact_impulses.totals.get(&body_handle).copied().unwrap_or_default()
++        }
+     }
+ 
+     #[allow(clippy::too_many_arguments)]

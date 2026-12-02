@@ -1,0 +1,88 @@
+--- a/src/geometry/narrow_phase/solver_graph.rs
++++ b/src/geometry/narrow_phase/solver_graph.rs
+@@ -450,6 +450,27 @@
+         }
+     }
+ 
++    /// Read the exact persistent solver selection after the solve. Sleeping,
++    /// sensor, filtered and unselected cached manifolds are absent from this graph.
++    pub(crate) fn emit_completed_contact_impulses(
++        &self,
++        colliders: &ColliderSet,
++        events: &dyn EventHandler,
++        completed: bool,
++    ) {
++        let visit = |reference: &ContactRef| {
++            let pair = &self.contact_graph.graph.edges[reference.edge as usize].weight;
++            let manifold = &pair.solver_manifolds()[reference.manifold as usize];
++            events.handle_contact_manifold_impulse_boundary(
++                colliders, pair.collider1, pair.collider2, reference.manifold, manifold, completed,
++            );
++        };
++        for (_, references) in self.solver_contact_graph.buckets() {
++            for reference in references { visit(reference); }
++        }
++        for reference in self.solver_contact_graph.generic() { visit(reference); }
++    }
++
+     /// The solver-active pairs with contact-force events enabled — the exact set
+     /// the pipeline's post-solve force-event pass must inspect.
+     /// Emits the contact force events of the solver-active pairs that request them, and
+--- a/src/pipeline/event_handler.rs
++++ b/src/pipeline/event_handler.rs
+@@ -3,7 +3,7 @@
+ #[cfg(all(feature = "std", feature = "alloc"))]
+ use crate::geometry::ContactForceEvent;
+ #[cfg(feature = "alloc")]
+-use crate::geometry::{ColliderSet, CollisionEvent, ContactPair};
++use crate::geometry::{ColliderHandle, ColliderSet, CollisionEvent, ContactManifold, ContactPair};
+ #[cfg(feature = "alloc")]
+ use crate::math::Real;
+ 
+@@ -116,6 +116,24 @@
+         contact_pair: Option<&ContactPair>,
+     );
+ 
++    /// Opt in to read-only post-solve contact manifold observations, independently
++    /// of optional collider event flags. The default adds no manifold traversal.
++    fn wants_completed_contact_impulses(&self) -> bool { false }
++
++    /// Read-only boundaries around each selected velocity solve. The pre-solve
++    /// boundary exposes retained warm-start seeds; the post-solve boundary exposes
++    /// accumulated solver impulses before another CCD substep can replace them.
++    /// No contact-reporting flag is required. `completed` distinguishes the boundary.
++    fn handle_contact_manifold_impulse_boundary(
++        &self,
++        _colliders: &ColliderSet,
++        _collider1: ColliderHandle,
++        _collider2: ColliderHandle,
++        _manifold_index: u32,
++        _manifold: &ContactManifold,
++        _completed: bool,
++    ) {}
++
+     /// Called when contact forces exceed a threshold.
+     ///
+     /// Triggered when the total force magnitude between two colliders exceeds the
+--- a/src/pipeline/physics_pipeline/solve.rs
++++ b/src/pipeline/physics_pipeline/solve.rs
+@@ -370,6 +370,9 @@
+             #[cfg(not(feature = "parallel"))]
+             let num_threads = 1;
+ 
++            if events.wants_completed_contact_impulses() {
++                narrow_phase.emit_completed_contact_impulses(colliders, events, false);
++            }
+             let joint_assembly_epoch = impulse_joints.assembly_epoch;
+             self.staged_solver.init_and_solve(
+                 num_threads,
+@@ -386,6 +389,9 @@
+                 multibody_joints,
+                 unsafe { contact_color_masks.as_slice() },
+             );
++            if events.wants_completed_contact_impulses() {
++                narrow_phase.emit_completed_contact_impulses(colliders, events, true);
++            }
+         }
+ 
+         // Generate contact force events if needed, and update each pair's

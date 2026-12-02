@@ -1,0 +1,45 @@
+{
+  "schema": "rapier-completed-contact-impulse-experiment/v1",
+  "status": "EXPERIMENTAL_NOT_ADOPTED",
+  "variant": "experimental-completed-contact-impulses",
+  "requires_variant": "production-repair",
+  "separate_from_translated_ccd": true,
+  "packages": {
+    "addon": {
+      "patch": "experimental-addon-0.35.2-completed-contact-impulses.patch",
+      "patch_sha256": "837707089d271cee240204ceb57f96cc867ab9ca6d760654c9a107885ee301af",
+      "sources": {
+        "src/rapier_wrapper/event_handler.rs": {
+          "base_sha256": "54d5801e03e31fa3ab40b1963dcf8af40d695973af5af2d43f7bb90be96b9bb5",
+          "result_sha256": "fa0d28dd69b7a6e29b9f79bdc6c540222240959c0570e5fc6adc0b913d9487d4"
+        },
+        "src/rapier_wrapper/physics_world.rs": {
+          "base_sha256": "1f881b82283d578390977b8e2bd125b6c469543baf3bf295ebb07fceabc06977",
+          "result_sha256": "3c30986847adba439816fe41db50802725d557096946ce612c2ca4ade81b0fc6"
+        },
+        "src/rapier_wrapper/query.rs": {
+          "base_sha256": "2d17134689d82e35858214aa6a7363093a315f97f8f589c2a9a8ad4d8c57ae85",
+          "result_sha256": "0a346f084c20ec8da1002a7432f885454c0572880a193931827fbc0e24007a3e"
+        }
+      }
+    },
+    "rapier2d": {
+      "patch": "experimental-rapier-0.35.1-completed-contact-observer.patch",
+      "patch_sha256": "2e0123e80762a63677df8b05d141d470248d84068bc9234e1ac77f24d422314f",
+      "sources": {
+        "src/geometry/narrow_phase/solver_graph.rs": {
+          "base_sha256": "fa3f2ec3ec644d2803a12763bbbefad4750b95784e8f1a7c46ec47c22f749f72",
+          "result_sha256": "eb0cbcc67824bc0d7d3d5273e5403219d3072c15d4855e4e192bc8fc3293296a"
+        },
+        "src/pipeline/event_handler.rs": {
+          "base_sha256": "439c7b317d91ef93cc806d97d182ad52cef658728b683a489beed12abf239591",
+          "result_sha256": "2596b7503a7444ab35f9c19fa88f26708445a33d406292ab86db1de3c285b149"
+        },
+        "src/pipeline/physics_pipeline/solve.rs": {
+          "base_sha256": "283b008051eefc382b4475101bed48615cd7c3c71ffaf40a6f4ad8a8d11927e7",
+          "result_sha256": "4b1bdf336f76f76dbc22c96daeafcdb8e59a17fc77e5e7f7d3e6c90fb0561666"
+        }
+      }
+    }
+  }
+}
